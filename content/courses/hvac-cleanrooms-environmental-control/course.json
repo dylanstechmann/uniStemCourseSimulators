@@ -1,0 +1,1780 @@
+{
+  "schema_version": "1.0",
+  "id": "hvac-cleanrooms-environmental-control",
+  "title": "Building Thermal Envelopes, HVAC, Cleanrooms & Lab Environmental Control",
+  "description": "First-principles building thermal envelopes, HVAC, cleanrooms, and laboratory environmental control linking multilayer wall conduction and composite U-values, linear thermal bridges and solar fenestration gain budgets, stack-effect and blower-door leakage models, moist-air psychrometrics and dew-point condensation, sensible and latent cooling loads with SHR and bypass-factor coils, mixing boxes and HRV/ERV heat recovery, duct pressure-drop networks and cubic fan affinity laws, airborne particle distributions and HEPA/ULPA MPPS filtration, well-mixed cleanroom mass balances and ACH recovery half-times, multi-zone positive/negative differential pressure cascades, fume-hood and biosafety-cabinet make-up air energy penalties, modular low-cost clean enclosures and dehumidification budgets, synthetic particle-decay and envelope virtual labs, combined uncertainty budgets, cumulative coupled synthesis, and model-identifiability case analysis. Original, unreviewed, and formative-only.",
+  "domain": "Civil and construction engineering",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.2.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-24 (0.2.0): Initial AI-assisted original Building Thermal Envelopes, HVAC, Cleanrooms & Lab Environmental Control course package across 14 proposed weeks (17 modules/lessons, 51 lesson objectives mapped to 6 course outcomes, 118 practice items including 17 seeded authored-variants-v1 numeric items, 2 AST-allowlisted SymPy symbolic items, and 2 interactive SVG coordinate-graph items, 80 retrieval cards, 3 synthetic virtual-lab CSVs, optional synthetic modular lab cleanroom capstone audit with rehearsal/candidate CSVs and separate worked example, and 6 Case studio self-assessments). Strictly educational synthetic models conferring no PE mechanical stamp, ISO-14644 cleanroom certification, or BSL commissioning authorization; link-only third-party references with zero imported external prose, figures, problems, or datasets."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "thermodynamics",
+      "heat-mass-transfer",
+      "fluid-mechanics"
+    ],
+    "recommended_course_ids": [
+      "construction-engineering",
+      "lab-biosafety",
+      "power-systems-lab-energy"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "First-law control-volume thermodynamics, ideal-gas mixtures, and enthalpy balances (or completion of thermodynamics)",
+      "Steady one-dimensional conduction, convective heat transfer, and heat-exchanger effectiveness (or completion of heat-mass-transfer)",
+      "Incompressible internal duct friction, Bernoulli/orifice pressure drops, and turbomachinery scaling (or completion of fluid-mechanics)"
+    ],
+    "statement": "Recommended sequence: Thermodynamics, Heat and Mass Transfer, and Fluid Mechanics; recommend Construction Engineering, Lab Biosafety, and Power Systems and Lab Energy. These project-planned dependencies do not establish university admission, credit transfer, professional licensure, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "hvac-cleanrooms-environmental-control-outcome-1",
+      "description": "Model building thermal envelopes, composite U-values, linear thermal bridges, solar fenestration heat gains, and buoyancy/wind-driven infiltration using blower-door power-law leakage models.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-outcome-2",
+      "description": "Compute moist-air psychrometric state properties, dew-point condensation risk, sensible and latent cooling loads, sensible heat ratios (SHR), mixing-box enthalpy balances, and HRV/ERV heat-recovery effectiveness.",
+      "bloom": "apply"
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-outcome-3",
+      "description": "Design low-velocity HVAC duct pressure-drop networks using Darcy-Weisbach friction and minor fitting loss coefficients, and apply fan affinity laws (P ∝ Q³) to evaluate variable-air-volume energy savings.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-outcome-4",
+      "description": "Quantify airborne particle distributions, HEPA/ULPA most-penetrating particle size (MPPS) filtration efficiency, well-mixed cleanroom mass balances, ACH recovery half-times, and multi-zone positive/negative differential pressure cascades.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-outcome-5",
+      "description": "Evaluate laboratory fume-hood and biosafety-cabinet make-up air energy penalties, modular clean-enclosure dehumidification budgets, synthetic particle-decay/envelope virtual-lab datasets, and combined HVAC uncertainty budgets.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-outcome-6",
+      "description": "Synthesize and audit a synthetic modular laboratory cleanroom integration concept, diagnosing coupled energy-cleanliness trade-offs and model identifiability while separating educational screening from PE mechanical stamping, ISO 14644 certification, or BSL commissioning authority.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "hvac-cleanrooms-environmental-control-1-objective-1",
+      "description": "Compute steady one-dimensional series thermal resistance, overall U-values, and conductive heat losses across multilayer walls.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-1"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-1-objective-2",
+      "description": "Evaluate parallel-path versus isothermal-plane composite U-value bounds for timber- and steel-framed wall assemblies.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-1"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-1-objective-3",
+      "description": "Calculate interior wall surface temperatures and hyperbolic diminishing returns from continuous insulation additions.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-1"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-2-objective-1",
+      "description": "Quantify linear (Ψ) and point (χ) thermal bridge penalties and assemble total facade transmission coefficients H_tr.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-1"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-2-objective-2",
+      "description": "Compute fenestration SHGC solar heat gains and net summer/winter window thermal balances with exterior shading.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-1"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-2-objective-3",
+      "description": "Screen facade junctions using dimensionless temperature factor f_Rsi and balance window-to-wall ratio energy trade-offs.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-1"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-3-objective-1",
+      "description": "Apply the blower-door power law Q = C·(ΔP)^n to calculate ACH_50 and Effective Leakage Area (ELA).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-1"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-3-objective-2",
+      "description": "Derive and evaluate hydrostatic stack pressure, aerodynamic wind pressure, and LBL quadrature infiltration rates.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-1"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-3-objective-3",
+      "description": "Quantify sensible infiltration heating loads and evaluate air-sealing retrofits versus envelope conduction.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-1"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-4-objective-1",
+      "description": "Compute saturation vapor pressure, humidity ratio W, and relative humidity shifts during sensible heating and cooling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-2"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-4-objective-2",
+      "description": "Calculate moist-air specific enthalpy h and separate sensible versus latent enthalpy differences across ventilation streams.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-2"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-4-objective-3",
+      "description": "Compute closed-form dew-point temperature T_dp and diagnose surface condensation and ESD dryness hazards.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-2"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-5-objective-1",
+      "description": "Calculate sensible, latent, and total cooling-coil thermal loads from moist-air dry-bulb and humidity-ratio states.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-2"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-5-objective-2",
+      "description": "Evaluate Sensible Heat Ratio (SHR) and liquid condensate drainage mass flow across dehumidifying coils.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-2"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-5-objective-3",
+      "description": "Apply apparatus dew point and bypass factor models to quantify part-load overcooling-reheat penalties and DOAS mitigation.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-2"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-6-objective-1",
+      "description": "Compute adiabatic air-handling mixing-box temperature, humidity ratio, and enthalpy from outdoor-air fraction f_OA.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-2"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-6-objective-2",
+      "description": "Formulate and evaluate balanced HRV sensible effectiveness and ERV latent and total enthalpy effectiveness.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-2"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-6-objective-3",
+      "description": "Compare recovered cooling/heating power against core fan pressure-drop penalties, economizer traps, and exhaust isolation limits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-2"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-7-objective-1",
+      "description": "Compute rectangular duct hydraulic diameter, Darcy-Weisbach friction loss, and minor fitting pressure drops.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-3"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-7-objective-2",
+      "description": "Calculate fan electrical input power, wire-to-air efficiency impacts, and airstream fan-heat temperature rise.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-3"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-7-objective-3",
+      "description": "Apply cubic fan affinity laws (P ∝ Q³) to quantify VFD energy savings versus mechanical damper throttling.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-3"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-8-objective-1",
+      "description": "Evaluate cumulative airborne particle distributions and explain single-fiber Brownian, interception, and impaction MPPS mechanics.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-4"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-8-objective-2",
+      "description": "Compute exponential fibrous-media penetration, filter Figure of Merit (FOM), and multi-stage series filtration efficiency.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-4"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-8-objective-3",
+      "description": "Quantify effective penetration amplification from HEPA perimeter gasket bypass leaks and filter operational failure modes.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-4"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-9-objective-1",
+      "description": "Derive and solve well-mixed cleanroom steady-state airborne particle concentration C_ss = G / (Q·η).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-4"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-9-objective-2",
+      "description": "Compute transient exponential particle decay, recovery half-time t_1/2, and 100:1 recovery time t_100.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-4"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-9-objective-3",
+      "description": "Diagnose non-ideal airflow short-circuiting via mixing factor K_mix and contrast turbulent dilution against unidirectional flow.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-4"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-10-objective-1",
+      "description": "Apply the sharp-edged crack orifice balance to size supply-exhaust airflow offsets ΔQ and steady differential pressures ΔP.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-4"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-10-objective-2",
+      "description": "Design multi-zone positive cleanroom and negative containment pressure cascades including cascade, bubble, and sink airlocks.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-4"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-10-objective-3",
+      "description": "Quantify door-opening pressure collapse, partition-gap sensitivity, and thermal-buoyancy doorway exchange backflow.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-4"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-11-objective-1",
+      "description": "Calculate chemical fume-hood exhaust airflow rates and time-averaged VAV sash-turndown reductions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-5"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-11-objective-2",
+      "description": "Contrast Biosafety Cabinet Class II Type A2 versus Type B2 exhaust penalties and non-cross-contaminating run-around coils.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-5"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-11-objective-3",
+      "description": "Compute seasonal make-up air heating, cooling, and fan energy budgets plus run-around glycol fuel savings.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-5"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-12-objective-1",
+      "description": "Scale cleanroom volume down to modular FFU clean enclosures and compute unit counts and steady motor heat-gain rise.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-5"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-12-objective-2",
+      "description": "Construct enclosure moisture mass balances and compute refrigerant versus desiccant dehumidifier power via SMER.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-5"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-12-objective-3",
+      "description": "Audit annualized synthetic energy costs and simple payback periods for modular enclosures and seam-sealing retrofits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-5"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-13-objective-1",
+      "description": "Reconcile synthetic cleanroom particle-decay records against well-mixed exponential theory while flagging bypass anomalies and blanks.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-5"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-13-objective-2",
+      "description": "Fit blower-door power-law leakage parameters (C, n) on fixed-aperture rows while excluding damper-pop breakdowns and blanks.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-5"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-13-objective-3",
+      "description": "Reconcile heat-flux-meter wall assemblies against 1D series conduction and quantify localized thermal-bridge anomalies.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-5"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-14-objective-1",
+      "description": "Select HVAC and cleanroom architectures from multi-constraint matrices spanning containment, humidity, energy, and isolation.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-5",
+        "hvac-cleanrooms-environmental-control-outcome-6"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-14-objective-2",
+      "description": "Evaluate primary Pitot-static velocity measurements, Poisson OPC counting precision, and open-loop flow-subtraction traps.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-5",
+        "hvac-cleanrooms-environmental-control-outcome-6"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-14-objective-3",
+      "description": "Construct quadrature uncertainty budgets for cubic fan power and orifice pressure cascades and identify dominant variance shares.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-5",
+        "hvac-cleanrooms-environmental-control-outcome-6"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-15-objective-1",
+      "description": "Implement the five-link synthetic modular cleanroom audit chain with verified SI bookkeeping and synthetic-original provenance.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-6"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-15-objective-2",
+      "description": "Screen rehearsal and evaluation cleanroom candidates against declared teaching thresholds and report per-link failure patterns.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-6"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-15-objective-3",
+      "description": "Separate synthetic algebraic screening strictly from PE mechanical stamping, ISO 14644 certification, and BSL commissioning authority.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-6"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-16-objective-1",
+      "description": "Chain envelope conduction, ERV make-up air, fan affinity heat, HEPA dilution, and pressure cascades into one coupled balance.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-5",
+        "hvac-cleanrooms-environmental-control-outcome-6"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-16-objective-2",
+      "description": "Quantify coupled perturbation sensitivities and the cubic cleanliness-versus-fan-power Pareto trade-off across airflow and crack changes.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-5",
+        "hvac-cleanrooms-environmental-control-outcome-6"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-16-objective-3",
+      "description": "Identify conclusions that survive coupled algebraic synthesis versus unverified 3D airflow, sub-metering, and field assumptions.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-6"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-17-objective-1",
+      "description": "Diagnose structural non-identifiability and sensitivity Jacobian rank deficiency in single-point cleanroom and blower-door diagnostics.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-5",
+        "hvac-cleanrooms-environmental-control-outcome-6"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-17-objective-2",
+      "description": "Design minimal orthogonal diagnostic probes and compute practical model-discrimination SNR against sensor noise floors.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-6"
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-17-objective-3",
+      "description": "Distinguish model discrimination from physical validation and report conservative heating/cleanliness bounds under model ambiguity.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "hvac-cleanrooms-environmental-control-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Building thermal envelopes, multilayer conduction & composite U-values",
+        "lesson_ids": [
+          "hvac-cleanrooms-environmental-control-1"
+        ],
+        "assessment_ids": [
+          "hvac-cleanrooms-environmental-control-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Thermal bridges, fenestration SHGC & solar heat gain budgets",
+        "lesson_ids": [
+          "hvac-cleanrooms-environmental-control-2"
+        ],
+        "assessment_ids": [
+          "hvac-cleanrooms-environmental-control-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Infiltration, stack effect, wind pressure & blower-door leakage models",
+        "lesson_ids": [
+          "hvac-cleanrooms-environmental-control-3"
+        ],
+        "assessment_ids": [
+          "hvac-cleanrooms-environmental-control-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Moist-air psychrometrics: vapor pressure, humidity ratio, enthalpy & dew point",
+        "lesson_ids": [
+          "hvac-cleanrooms-environmental-control-4"
+        ],
+        "assessment_ids": [
+          "hvac-cleanrooms-environmental-control-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Sensible & latent cooling loads, SHR & dehumidification coils",
+        "lesson_ids": [
+          "hvac-cleanrooms-environmental-control-5"
+        ],
+        "assessment_ids": [
+          "hvac-cleanrooms-environmental-control-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Air-handling mixing boxes, economizers & HRV/ERV heat recovery",
+        "lesson_ids": [
+          "hvac-cleanrooms-environmental-control-6"
+        ],
+        "assessment_ids": [
+          "hvac-cleanrooms-environmental-control-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Duct friction & fitting pressure-drop networks & cubic fan affinity laws",
+        "lesson_ids": [
+          "hvac-cleanrooms-environmental-control-7"
+        ],
+        "assessment_ids": [
+          "hvac-cleanrooms-environmental-control-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Airborne particle distributions & HEPA/ULPA MPPS filtration efficiency",
+        "lesson_ids": [
+          "hvac-cleanrooms-environmental-control-8"
+        ],
+        "assessment_ids": [
+          "hvac-cleanrooms-environmental-control-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Well-mixed cleanroom particle mass balance & ACH recovery half-time",
+        "lesson_ids": [
+          "hvac-cleanrooms-environmental-control-9"
+        ],
+        "assessment_ids": [
+          "hvac-cleanrooms-environmental-control-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Multi-zone differential pressure cascades: positive cleanrooms vs. negative containment",
+        "lesson_ids": [
+          "hvac-cleanrooms-environmental-control-10"
+        ],
+        "assessment_ids": [
+          "hvac-cleanrooms-environmental-control-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Fume-hood & biosafety-cabinet exhaust flows & make-up air energy penalties",
+        "lesson_ids": [
+          "hvac-cleanrooms-environmental-control-11"
+        ],
+        "assessment_ids": [
+          "hvac-cleanrooms-environmental-control-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Modular clean enclosures & dehumidification budgets plus synthetic virtual lab",
+        "lesson_ids": [
+          "hvac-cleanrooms-environmental-control-12",
+          "hvac-cleanrooms-environmental-control-13"
+        ],
+        "assessment_ids": [
+          "hvac-cleanrooms-environmental-control-12-practice",
+          "hvac-cleanrooms-environmental-control-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "HVAC architecture selection & uncertainty budgets plus capstone guide",
+        "lesson_ids": [
+          "hvac-cleanrooms-environmental-control-14",
+          "hvac-cleanrooms-environmental-control-15"
+        ],
+        "assessment_ids": [
+          "hvac-cleanrooms-environmental-control-14-practice",
+          "hvac-cleanrooms-environmental-control-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative coupled energy-cleanliness synthesis, model identifiability & capstone case",
+        "lesson_ids": [
+          "hvac-cleanrooms-environmental-control-16",
+          "hvac-cleanrooms-environmental-control-17"
+        ],
+        "assessment_ids": [
+          "hvac-cleanrooms-environmental-control-16-practice",
+          "hvac-cleanrooms-environmental-control-17-practice",
+          "hvac-cleanrooms-environmental-control-integrative-project",
+          "hvac-cleanrooms-environmental-control-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, synthetic virtual lab, and optional capstone durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "hvac-cleanrooms-environmental-control-module-1",
+      "title": "Building Thermal Envelopes, Multilayer Conduction & Composite U-Values",
+      "source_ids": [
+        "hcec-mit-4-401",
+        "hcec-mit-4-401-syllabus",
+        "hcec-mit-4-42j"
+      ],
+      "lessons": [
+        {
+          "id": "hvac-cleanrooms-environmental-control-1",
+          "title": "Building Thermal Envelopes, Multilayer Conduction & Composite U-Values",
+          "reading": "modules/01-building-thermal-envelopes-and-composite-u-values.md",
+          "worked_example": "A synthetic 120 m² timber-framed laboratory wall with 15% stud area (R_stud = 1.38 m²·K/W) and 85% insulated mineral-wool cavity (R_cav = 3.88 m²·K/W) has parallel-path U_eff = 0.3278 W/(m²·K), conductive loss 983.3 W at ΔT = 25.0 K, and interior stud-face temperature 18.64 °C; adding 50 mm continuous exterior foam drops U_eff by 42.4% to 0.1889 W/(m²·K) and warms the stud face to 20.04 °C.",
+          "objectives": [
+            "hvac-cleanrooms-environmental-control-1-objective-1",
+            "hvac-cleanrooms-environmental-control-1-objective-2",
+            "hvac-cleanrooms-environmental-control-1-objective-3"
+          ],
+          "question_ids": [
+            "hvac-cleanrooms-environmental-control-1:series-wall-uvalue",
+            "hvac-cleanrooms-environmental-control-1:parallel-composite-uvalue",
+            "hvac-cleanrooms-environmental-control-1:envelope-conduction-loss",
+            "hvac-cleanrooms-environmental-control-1:interior-surface-temp",
+            "hvac-cleanrooms-environmental-control-1:continuous-insulation-upgrade",
+            "hvac-cleanrooms-environmental-control-1:envelope-bounds-select",
+            "hvac-cleanrooms-environmental-control-1:metal-stud-bound-choice",
+            "hvac-cleanrooms-environmental-control-1:graph-envelope-heat-loss-vs-r-value"
+          ],
+          "card_ids": [
+            "hvac-cleanrooms-environmental-control-1-card-1",
+            "hvac-cleanrooms-environmental-control-1-card-2",
+            "hvac-cleanrooms-environmental-control-1-card-3",
+            "hvac-cleanrooms-environmental-control-1-card-4",
+            "hvac-cleanrooms-environmental-control-1-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-module-2",
+      "title": "Thermal Bridges, Fenestration SHGC & Solar Heat Gain Budgets",
+      "source_ids": [
+        "hcec-mit-4-401",
+        "hcec-mit-4-42j",
+        "hcec-doe-bto"
+      ],
+      "lessons": [
+        {
+          "id": "hvac-cleanrooms-environmental-control-2",
+          "title": "Thermal Bridges, Fenestration SHGC & Solar Heat Gain Budgets",
+          "reading": "modules/02-thermal-bridges-glazing-and-solar-gain-budgets.md",
+          "worked_example": "A synthetic 200 m² south laboratory facade (30% WWR, 140 m² wall at U = 0.24, 60 m² glazing at U_g = 1.60 and SHGC = 0.42, plus slab-edge and window-perimeter linear bridges and 10 brackets) has total H_tr = 155.0 W/K; summer afternoon unshaded window load reaches 15.01 kW (92% solar), cut 64.6% to 5.31 kW by exterior louvers (F_shade = 0.30), while f_Rsi = 0.68 depresses winter slab corners to 11.4 °C.",
+          "objectives": [
+            "hvac-cleanrooms-environmental-control-2-objective-1",
+            "hvac-cleanrooms-environmental-control-2-objective-2",
+            "hvac-cleanrooms-environmental-control-2-objective-3"
+          ],
+          "question_ids": [
+            "hvac-cleanrooms-environmental-control-2:facade-htr-total",
+            "hvac-cleanrooms-environmental-control-2:bridge-effective-u",
+            "hvac-cleanrooms-environmental-control-2:glazing-solar-gain",
+            "hvac-cleanrooms-environmental-control-2:cold-corner-frsi",
+            "hvac-cleanrooms-environmental-control-2:exterior-louver-shading-audit",
+            "hvac-cleanrooms-environmental-control-2:bridges-glazing-select",
+            "hvac-cleanrooms-environmental-control-2:mold-surface-rh-choice"
+          ],
+          "card_ids": [
+            "hvac-cleanrooms-environmental-control-2-card-1",
+            "hvac-cleanrooms-environmental-control-2-card-2",
+            "hvac-cleanrooms-environmental-control-2-card-3",
+            "hvac-cleanrooms-environmental-control-2-card-4",
+            "hvac-cleanrooms-environmental-control-2-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-module-3",
+      "title": "Infiltration, Stack Effect, Wind Pressure & Blower-Door Leakage Models",
+      "source_ids": [
+        "hcec-mit-4-42j",
+        "hcec-nist-buildings",
+        "hcec-doe-bto"
+      ],
+      "lessons": [
+        {
+          "id": "hvac-cleanrooms-environmental-control-3",
+          "title": "Infiltration, Stack Effect, Wind Pressure & Blower-Door Leakage Models",
+          "reading": "modules/03-infiltration-stack-effect-and-blower-door-leakage.md",
+          "worked_example": "A synthetic 400 m³ laboratory wing following Q = 0.040·(ΔP)^0.65 yields Q_50 = 0.5086 m³/s, ACH_50 = 4.577 1/h, and LBL Effective Leakage Area 381.5 cm² at 4.0 Pa; winter ΔT = 25.0 K over H = 4.0 m produces ΔP_stack = 4.37 Pa, and quadrature combination of 0.045 m³/s stack and 0.060 m³/s wind flows yields 0.0750 m³/s infiltration imposing 2.471 kW of sensible heating load.",
+          "objectives": [
+            "hvac-cleanrooms-environmental-control-3-objective-1",
+            "hvac-cleanrooms-environmental-control-3-objective-2",
+            "hvac-cleanrooms-environmental-control-3-objective-3"
+          ],
+          "question_ids": [
+            "hvac-cleanrooms-environmental-control-3:blower-door-ach50",
+            "hvac-cleanrooms-environmental-control-3:effective-leakage-area",
+            "hvac-cleanrooms-environmental-control-3:stack-pressure-winter",
+            "hvac-cleanrooms-environmental-control-3:infiltration-sensible-load",
+            "hvac-cleanrooms-environmental-control-3:wind-pressure-stack-comparison",
+            "hvac-cleanrooms-environmental-control-3:infiltration-models-select",
+            "hvac-cleanrooms-environmental-control-3:reverse-stack-summer-choice"
+          ],
+          "card_ids": [
+            "hvac-cleanrooms-environmental-control-3-card-1",
+            "hvac-cleanrooms-environmental-control-3-card-2",
+            "hvac-cleanrooms-environmental-control-3-card-3",
+            "hvac-cleanrooms-environmental-control-3-card-4",
+            "hvac-cleanrooms-environmental-control-3-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-module-4",
+      "title": "Moist-Air Psychrometrics: Vapor Pressure, Humidity Ratio, Enthalpy & Dew-Point Condensation",
+      "source_ids": [
+        "hcec-mit-4-401",
+        "hcec-mit-2-51",
+        "hcec-mit-4-42j"
+      ],
+      "lessons": [
+        {
+          "id": "hvac-cleanrooms-environmental-control-4",
+          "title": "Moist-Air Psychrometrics: Vapor Pressure, Humidity Ratio, Enthalpy & Dew-Point Condensation",
+          "reading": "modules/04-psychrometrics-humidity-ratio-enthalpy-and-dew-point.md",
+          "worked_example": "Synthetic indoor cleanroom air at 22.0 °C and 50% RH (101,325 Pa) has p_sat = 2639.0 Pa, p_v = 1319.5 Pa, humidity ratio W = 8.206 g/kg, specific enthalpy h = 42.99 kJ/kg, and dew point T_dp = 11.10 °C; conditioning humid outdoor air at 32.0 °C and 65% RH (W = 19.57 g/kg, h = 82.31 kJ/kg, T_dp = 24.62 °C) removes 39.32 kJ/kg total enthalpy, of which 74.4% is latent moisture removal.",
+          "objectives": [
+            "hvac-cleanrooms-environmental-control-4-objective-1",
+            "hvac-cleanrooms-environmental-control-4-objective-2",
+            "hvac-cleanrooms-environmental-control-4-objective-3"
+          ],
+          "question_ids": [
+            "hvac-cleanrooms-environmental-control-4:magnus-psat-22c",
+            "hvac-cleanrooms-environmental-control-4:humidity-ratio-room",
+            "hvac-cleanrooms-environmental-control-4:moist-air-enthalpy",
+            "hvac-cleanrooms-environmental-control-4:dew-point-room",
+            "hvac-cleanrooms-environmental-control-4:summer-outdoor-dewpoint-audit",
+            "hvac-cleanrooms-environmental-control-4:psychrometrics-select",
+            "hvac-cleanrooms-environmental-control-4:winter-esd-dryness-choice"
+          ],
+          "card_ids": [
+            "hvac-cleanrooms-environmental-control-4-card-1",
+            "hvac-cleanrooms-environmental-control-4-card-2",
+            "hvac-cleanrooms-environmental-control-4-card-3",
+            "hvac-cleanrooms-environmental-control-4-card-4",
+            "hvac-cleanrooms-environmental-control-4-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-module-5",
+      "title": "Sensible & Latent Cooling Loads, Sensible Heat Ratio (SHR) & Dehumidification Coils",
+      "source_ids": [
+        "hcec-mit-4-401",
+        "hcec-mit-4-401-syllabus",
+        "hcec-mit-2-51"
+      ],
+      "lessons": [
+        {
+          "id": "hvac-cleanrooms-environmental-control-5",
+          "title": "Sensible & Latent Cooling Loads, Sensible Heat Ratio (SHR) & Dehumidification Coils",
+          "reading": "modules/05-sensible-latent-cooling-loads-and-coil-shr.md",
+          "worked_example": "Treating 2.00 kg/s of entering air (26.0 °C, 14.0 g/kg) across a chilled coil with T_ADP = 10.0 °C (W_ADP = 7.65 g/kg) and bypass factor BF = 0.15 yields leaving state 12.40 °C and 8.6025 g/kg, sensible cooling 27.74 kW, latent cooling 27.00 kW, total load 54.74 kW, SHR = 0.5068, condensate drainage 38.86 kg/h, and a 10.20 kW reheat penalty if warmed back to 17.40 °C.",
+          "objectives": [
+            "hvac-cleanrooms-environmental-control-5-objective-1",
+            "hvac-cleanrooms-environmental-control-5-objective-2",
+            "hvac-cleanrooms-environmental-control-5-objective-3"
+          ],
+          "question_ids": [
+            "hvac-cleanrooms-environmental-control-5:coil-sensible-load",
+            "hvac-cleanrooms-environmental-control-5:coil-latent-load",
+            "hvac-cleanrooms-environmental-control-5:coil-shr-ratio",
+            "hvac-cleanrooms-environmental-control-5:coil-leaving-temp-bf",
+            "hvac-cleanrooms-environmental-control-5:part-load-reheat-audit",
+            "hvac-cleanrooms-environmental-control-5:cooling-coils-select",
+            "hvac-cleanrooms-environmental-control-5:condensate-mass-flow-choice"
+          ],
+          "card_ids": [
+            "hvac-cleanrooms-environmental-control-5-card-1",
+            "hvac-cleanrooms-environmental-control-5-card-2",
+            "hvac-cleanrooms-environmental-control-5-card-3",
+            "hvac-cleanrooms-environmental-control-5-card-4",
+            "hvac-cleanrooms-environmental-control-5-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-module-6",
+      "title": "Air-Handling Mixing Boxes, Economizers & Sensible/Enthalpy Heat Recovery (HRV/ERV)",
+      "source_ids": [
+        "hcec-mit-4-42j",
+        "hcec-mit-4-42j-syllabus",
+        "hcec-doe-bto"
+      ],
+      "lessons": [
+        {
+          "id": "hvac-cleanrooms-environmental-control-6",
+          "title": "Air-Handling Mixing Boxes, Economizers & Sensible/Enthalpy Heat Recovery (HRV/ERV)",
+          "reading": "modules/06-air-handling-mixing-boxes-and-heat-recovery.md",
+          "worked_example": "A balanced membrane ERV (Q_o = 1.50 m³/s, m_o = 1.80 kg/s, ε_s = 0.75, ε_L = 0.65, ε_h = 0.70) conditioning 34.0 °C / 18.0 g/kg outdoor air against 22.0 °C / 8.0 g/kg exhaust delivers 25.0 °C / 11.5 g/kg supply air, recovering 47.74 kW total cooling (nearly 3× sensible-only HRV) and saving 11.04 kW net electricity at chiller COP = 4.0 after subtracting 0.90 kW core fan drop.",
+          "objectives": [
+            "hvac-cleanrooms-environmental-control-6-objective-1",
+            "hvac-cleanrooms-environmental-control-6-objective-2",
+            "hvac-cleanrooms-environmental-control-6-objective-3"
+          ],
+          "question_ids": [
+            "hvac-cleanrooms-environmental-control-6:mixing-box-temp",
+            "hvac-cleanrooms-environmental-control-6:mixing-box-humidity",
+            "hvac-cleanrooms-environmental-control-6:hrv-supply-temp",
+            "hvac-cleanrooms-environmental-control-6:erv-recovered-power",
+            "hvac-cleanrooms-environmental-control-6:erv-net-power-and-hazard-audit",
+            "hvac-cleanrooms-environmental-control-6:economizer-erv-select",
+            "hvac-cleanrooms-environmental-control-6:drybulb-economizer-trap",
+            "hvac-cleanrooms-environmental-control-6:symbolic-hrv-sensible-effectiveness"
+          ],
+          "card_ids": [
+            "hvac-cleanrooms-environmental-control-6-card-1",
+            "hvac-cleanrooms-environmental-control-6-card-2",
+            "hvac-cleanrooms-environmental-control-6-card-3",
+            "hvac-cleanrooms-environmental-control-6-card-4",
+            "hvac-cleanrooms-environmental-control-6-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-module-7",
+      "title": "Duct Friction & Fitting Pressure-Drop Networks, System Curves & Fan Affinity Laws",
+      "source_ids": [
+        "hcec-mit-4-401",
+        "hcec-mit-2-51",
+        "hcec-doe-bto"
+      ],
+      "lessons": [
+        {
+          "id": "hvac-cleanrooms-environmental-control-7",
+          "title": "Duct Friction & Fitting Pressure-Drop Networks, System Curves & Fan Affinity Laws",
+          "reading": "modules/07-duct-pressure-drop-networks-and-fan-affinity-laws.md",
+          "worked_example": "Pushing 2.40 m³/s of standard air through a 40.0 m, 0.80 m × 0.50 m trunk duct (D_h = 0.6154 m, v = 6.00 m/s, f = 0.018, ΣK = 3.20) creates 94.39 Pa duct/fitting drop plus 520 Pa AHU drop (614.4 Pa total), drawing 2.458 kW at η_tot = 0.60 and warming air 0.848 K; under cubic fan affinity laws, turning an 8.00 kW blower down to 75% and 50% flow drops shaft power to 3.375 and 1.000 kW.",
+          "objectives": [
+            "hvac-cleanrooms-environmental-control-7-objective-1",
+            "hvac-cleanrooms-environmental-control-7-objective-2",
+            "hvac-cleanrooms-environmental-control-7-objective-3"
+          ],
+          "question_ids": [
+            "hvac-cleanrooms-environmental-control-7:duct-hydraulic-diameter",
+            "hvac-cleanrooms-environmental-control-7:duct-friction-fittings-dp",
+            "hvac-cleanrooms-environmental-control-7:fan-electrical-power",
+            "hvac-cleanrooms-environmental-control-7:fan-affinity-turndown",
+            "hvac-cleanrooms-environmental-control-7:fan-heat-and-throttling-audit",
+            "hvac-cleanrooms-environmental-control-7:duct-fan-laws-select",
+            "hvac-cleanrooms-environmental-control-7:vav-static-pressure-reset",
+            "hvac-cleanrooms-environmental-control-7:graph-fan-power-vs-airflow-ratio"
+          ],
+          "card_ids": [
+            "hvac-cleanrooms-environmental-control-7-card-1",
+            "hvac-cleanrooms-environmental-control-7-card-2",
+            "hvac-cleanrooms-environmental-control-7-card-3",
+            "hvac-cleanrooms-environmental-control-7-card-4",
+            "hvac-cleanrooms-environmental-control-7-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-module-8",
+      "title": "Airborne Particle Size Distributions, Single-Fiber Mechanics & HEPA/ULPA MPPS Filtration",
+      "source_ids": [
+        "hcec-mit-2-51",
+        "hcec-nist-buildings",
+        "hcec-mit-4-401"
+      ],
+      "lessons": [
+        {
+          "id": "hvac-cleanrooms-environmental-control-8",
+          "title": "Airborne Particle Size Distributions, Single-Fiber Mechanics & HEPA/ULPA MPPS Filtration",
+          "reading": "modules/08-airborne-particles-and-hepa-ulpa-filtration.md",
+          "worked_example": "An H14 HEPA medium (η = 99.995% at MPPS, Z = 0.50 mm, α = 0.08, d_f = 1.2 μm, ΔP = 220 Pa) requires single-fiber efficiency η_Σ = 0.2147 and achieves FOM = 0.04502 1/Pa; pairing with a MERV-13 prefilter reaches 99.99925% series capture, whereas a 0.20% frame gasket bypass leak raises effective penetration 41.0× to 0.00205 (η_eff = 99.795%).",
+          "objectives": [
+            "hvac-cleanrooms-environmental-control-8-objective-1",
+            "hvac-cleanrooms-environmental-control-8-objective-2",
+            "hvac-cleanrooms-environmental-control-8-objective-3"
+          ],
+          "question_ids": [
+            "hvac-cleanrooms-environmental-control-8:iso-powerlaw-conc",
+            "hvac-cleanrooms-environmental-control-8:filter-figure-of-merit",
+            "hvac-cleanrooms-environmental-control-8:series-filtration-eff",
+            "hvac-cleanrooms-environmental-control-8:gasket-bypass-eff",
+            "hvac-cleanrooms-environmental-control-8:hepa-bypass-amplification-audit",
+            "hvac-cleanrooms-environmental-control-8:hepa-filtration-select",
+            "hvac-cleanrooms-environmental-control-8:electret-degradation-choice"
+          ],
+          "card_ids": [
+            "hvac-cleanrooms-environmental-control-8-card-1",
+            "hvac-cleanrooms-environmental-control-8-card-2",
+            "hvac-cleanrooms-environmental-control-8-card-3",
+            "hvac-cleanrooms-environmental-control-8-card-4",
+            "hvac-cleanrooms-environmental-control-8-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-module-9",
+      "title": "Well-Mixed Cleanroom Particle Mass Balance, Steady-State Concentration & ACH Recovery Half-Time",
+      "source_ids": [
+        "hcec-nist-buildings",
+        "hcec-mit-2-51",
+        "hcec-mit-4-42j"
+      ],
+      "lessons": [
+        {
+          "id": "hvac-cleanrooms-environmental-control-9",
+          "title": "Well-Mixed Cleanroom Particle Mass Balance, Steady-State Concentration & ACH Recovery Half-Time",
+          "reading": "modules/09-cleanroom-particle-mass-balance-and-ach-recovery.md",
+          "worked_example": "A synthetic 60.0 m³ well-mixed cleanroom supplied with 1200 m³/h (ACH = 20.0 1/h, H14 η = 0.99995, K_mix = 1.0) under G = 800 particles/s holds steady concentration C_ss = 2400.1 1/m³, achieves recovery half-time t_1/2 = 2.080 min and 100:1 recovery in 13.82 min, whereas diffuser short-circuiting (K_mix = 0.55) degrades 12 min concentration from 1832 to 11,082 1/m³ and stretches t_100 to 25.12 min.",
+          "objectives": [
+            "hvac-cleanrooms-environmental-control-9-objective-1",
+            "hvac-cleanrooms-environmental-control-9-objective-2",
+            "hvac-cleanrooms-environmental-control-9-objective-3"
+          ],
+          "question_ids": [
+            "hvac-cleanrooms-environmental-control-9:cleanroom-steady-conc",
+            "hvac-cleanrooms-environmental-control-9:recovery-half-time",
+            "hvac-cleanrooms-environmental-control-9:recovery-100to1-time",
+            "hvac-cleanrooms-environmental-control-9:decay-concentration-6min",
+            "hvac-cleanrooms-environmental-control-9:short-circuiting-kmix-audit",
+            "hvac-cleanrooms-environmental-control-9:cleanroom-balance-select",
+            "hvac-cleanrooms-environmental-control-9:outdoor-vs-recirc-removal-choice",
+            "hvac-cleanrooms-environmental-control-9:symbolic-cleanroom-steady-concentration"
+          ],
+          "card_ids": [
+            "hvac-cleanrooms-environmental-control-9-card-1",
+            "hvac-cleanrooms-environmental-control-9-card-2",
+            "hvac-cleanrooms-environmental-control-9-card-3",
+            "hvac-cleanrooms-environmental-control-9-card-4",
+            "hvac-cleanrooms-environmental-control-9-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-module-10",
+      "title": "Multi-Zone Differential Pressure Cascades: Positive Cleanrooms vs. Negative Containment Boundaries",
+      "source_ids": [
+        "hcec-nist-buildings",
+        "hcec-mit-4-401",
+        "hcec-mit-4-42j"
+      ],
+      "lessons": [
+        {
+          "id": "hvac-cleanrooms-environmental-control-10",
+          "title": "Multi-Zone Differential Pressure Cascades: Positive Cleanrooms vs. Negative Containment Boundaries",
+          "reading": "modules/10-multizone-differential-pressure-cascades.md",
+          "worked_example": "A three-zone synthetic cleanroom cascade (Core +30 Pa, Gowning +15 Pa, Corridor 0 Pa; C_d = 0.61, ρ = 1.20 kg/m³) requires 0.08257 m³/s core offset across A_12 = 0.020 m² and A_10 = 0.005 m² plus 0.01525 m³/s mechanical offset in gowning; meanwhile, a negative containment lab (−17.92 Pa at ΔQ = −0.100 m³/s, A_crack = 0.030 m²) drops 2.25× to −7.96 Pa if an unsealed ceiling gap widens crack area 50%.",
+          "objectives": [
+            "hvac-cleanrooms-environmental-control-10-objective-1",
+            "hvac-cleanrooms-environmental-control-10-objective-2",
+            "hvac-cleanrooms-environmental-control-10-objective-3"
+          ],
+          "question_ids": [
+            "hvac-cleanrooms-environmental-control-10:orifice-crack-flow",
+            "hvac-cleanrooms-environmental-control-10:negative-containment-dp",
+            "hvac-cleanrooms-environmental-control-10:doorway-thermal-exchange-vel",
+            "hvac-cleanrooms-environmental-control-10:unsealed-ceiling-gap-collapse",
+            "hvac-cleanrooms-environmental-control-10:airlock-topology-audit",
+            "hvac-cleanrooms-environmental-control-10:pressure-cascades-select",
+            "hvac-cleanrooms-environmental-control-10:overpressurization-door-force"
+          ],
+          "card_ids": [
+            "hvac-cleanrooms-environmental-control-10-card-1",
+            "hvac-cleanrooms-environmental-control-10-card-2",
+            "hvac-cleanrooms-environmental-control-10-card-3",
+            "hvac-cleanrooms-environmental-control-10-card-4",
+            "hvac-cleanrooms-environmental-control-10-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-module-11",
+      "title": "Fume-Hood & Biosafety-Cabinet Exhaust Flows, Variable Air Volume & Make-Up Air Energy Penalties",
+      "source_ids": [
+        "hcec-doe-bto",
+        "hcec-mit-4-42j",
+        "hcec-nist-buildings"
+      ],
+      "lessons": [
+        {
+          "id": "hvac-cleanrooms-environmental-control-11",
+          "title": "Fume-Hood & Biosafety-Cabinet Exhaust Flows, Variable Air Volume & Make-Up Air Energy Penalties",
+          "reading": "modules/11-fume-hood-and-bsc-makeup-air-energy-penalties.md",
+          "worked_example": "One synthetic 1.50 m CAV fume hood at v_face = 0.50 m/s and H = 0.45 m exhausts 0.3375 m³/s continuously, consuming 39,302 kW·h/yr of total site heating, cooling, and fan energy; VAV sash turndown to 0.15 m during 6760 idle hours cuts average exhaust 51.4% to 0.1639 m³/s, a run-around glycol loop (ε_RA = 0.50) saves 14,380 kW·h/yr winter fuel, and avoiding an unnecessary Type B2 BSC saves over 52,400 kW·h/yr.",
+          "objectives": [
+            "hvac-cleanrooms-environmental-control-11-objective-1",
+            "hvac-cleanrooms-environmental-control-11-objective-2",
+            "hvac-cleanrooms-environmental-control-11-objective-3"
+          ],
+          "question_ids": [
+            "hvac-cleanrooms-environmental-control-11:fume-hood-exhaust-open",
+            "hvac-cleanrooms-environmental-control-11:vav-annual-avg-flow",
+            "hvac-cleanrooms-environmental-control-11:mua-annual-heating-kwh",
+            "hvac-cleanrooms-environmental-control-11:mua-annual-cooling-kwh",
+            "hvac-cleanrooms-environmental-control-11:runaround-coil-and-bsc-audit",
+            "hvac-cleanrooms-environmental-control-11:fume-hood-energy-select",
+            "hvac-cleanrooms-environmental-control-11:hood-crossdraft-choice"
+          ],
+          "card_ids": [
+            "hvac-cleanrooms-environmental-control-11-card-1",
+            "hvac-cleanrooms-environmental-control-11-card-2",
+            "hvac-cleanrooms-environmental-control-11-card-3",
+            "hvac-cleanrooms-environmental-control-11-card-4",
+            "hvac-cleanrooms-environmental-control-11-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-module-12",
+      "title": "Modular Low-Cost Lab Clean-Enclosures, Fan-Filter Units & Dehumidification Energy Budgets",
+      "source_ids": [
+        "hcec-doe-bto",
+        "hcec-mit-4-401",
+        "hcec-nist-buildings"
+      ],
+      "lessons": [
+        {
+          "id": "hvac-cleanrooms-environmental-control-12",
+          "title": "Modular Low-Cost Lab Clean-Enclosures, Fan-Filter Units & Dehumidification Energy Budgets",
+          "reading": "modules/12-modular-clean-enclosures-and-dehumidification-budgets.md",
+          "worked_example": "Shrinking controlled ACH = 48 1/h volume from a 120 m³ room (8 FFUs, 880 W) to a 15.0 m³ modular enclosure (1 FFU, 110 W) cuts FFU electricity 8× and saves 924 CU/yr; with 450 W bench gear, enclosure ΔT is 2.32 K, infiltration drives 88.5% of the 0.7812 kg/h moisture load (434 W refrigerant dehumidifier at SMER = 1.80), and 360 CU seam sealing pays back in 1.38 years.",
+          "objectives": [
+            "hvac-cleanrooms-environmental-control-12-objective-1",
+            "hvac-cleanrooms-environmental-control-12-objective-2",
+            "hvac-cleanrooms-environmental-control-12-objective-3"
+          ],
+          "question_ids": [
+            "hvac-cleanrooms-environmental-control-12:ffu-unit-count",
+            "hvac-cleanrooms-environmental-control-12:enclosure-temp-rise",
+            "hvac-cleanrooms-environmental-control-12:dehumidifier-power-smer",
+            "hvac-cleanrooms-environmental-control-12:seam-sealing-payback",
+            "hvac-cleanrooms-environmental-control-12:desiccant-vs-refrigerant-audit",
+            "hvac-cleanrooms-environmental-control-12:modular-enclosure-select",
+            "hvac-cleanrooms-environmental-control-12:sealed-enclosure-overheating"
+          ],
+          "card_ids": [
+            "hvac-cleanrooms-environmental-control-12-card-1",
+            "hvac-cleanrooms-environmental-control-12-card-2",
+            "hvac-cleanrooms-environmental-control-12-card-3",
+            "hvac-cleanrooms-environmental-control-12-card-4",
+            "hvac-cleanrooms-environmental-control-12-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-module-13",
+      "title": "Virtual Lab: Synthetic Cleanroom Particle-Decay, Blower-Door Leakage & Thermal-Envelope Calibration",
+      "source_ids": [
+        "hcec-nist-buildings",
+        "hcec-mit-4-42j",
+        "hcec-doe-bto"
+      ],
+      "lessons": [
+        {
+          "id": "hvac-cleanrooms-environmental-control-13",
+          "title": "Virtual Lab: Synthetic Cleanroom Particle-Decay, Blower-Door Leakage & Thermal-Envelope Calibration",
+          "reading": "modules/13-virtual-lab-particle-decay-and-envelope-calibration.md",
+          "worked_example": "Reconciling the three synthetic virtual-lab CSVs confirms exponential decay across P1–P3 and P6 while flagging short-circuiting anomaly P5 (K_mix = 0.55), fits blower-door C = 0.040 and n = 0.65 across B1–B3 and B6 while gating out damper-pop breakdown B5 (85 Pa, +51.1% excess), verifies 1D wall conduction across E1–E3 and E6 while isolating slab-edge bridge E5 (+50.3% excess), and preserves blank rows P4, B4, and E4 un-imputed.",
+          "objectives": [
+            "hvac-cleanrooms-environmental-control-13-objective-1",
+            "hvac-cleanrooms-environmental-control-13-objective-2",
+            "hvac-cleanrooms-environmental-control-13-objective-3"
+          ],
+          "question_ids": [
+            "hvac-cleanrooms-environmental-control-13:lab-p2-decay-pred",
+            "hvac-cleanrooms-environmental-control-13:lab-b6-blower-flow",
+            "hvac-cleanrooms-environmental-control-13:lab-p5-kmix-reconciliation",
+            "hvac-cleanrooms-environmental-control-13:lab-reconciliation-structured",
+            "hvac-cleanrooms-environmental-control-13:lab-diagnostics-select",
+            "hvac-cleanrooms-environmental-control-13:lab-e5-excess-choice"
+          ],
+          "card_ids": [
+            "hvac-cleanrooms-environmental-control-13-card-1",
+            "hvac-cleanrooms-environmental-control-13-card-2",
+            "hvac-cleanrooms-environmental-control-13-card-3",
+            "hvac-cleanrooms-environmental-control-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-module-14",
+      "title": "HVAC & Cleanroom Architecture Selection, Airflow Metrology & Combined Uncertainty Budgets",
+      "source_ids": [
+        "hcec-nist-buildings",
+        "hcec-doe-bto",
+        "hcec-mit-4-401"
+      ],
+      "lessons": [
+        {
+          "id": "hvac-cleanrooms-environmental-control-14",
+          "title": "HVAC & Cleanroom Architecture Selection, Airflow Metrology & Combined Uncertainty Budgets",
+          "reading": "modules/14-hvac-system-architecture-and-uncertainty-budgets.md",
+          "worked_example": "A calibrated Pitot-static probe reading 29.40 Pa in standard air verifies mean duct speed 7.00 m/s; propagating u_r(Q) = 4.0%, u_r(K_sys) = 3.0%, and u_r(η_tot) = 2.5% into cubic fan power yields u_r(P) = 12.62% with airflow driving 90.42% of variance, while an orifice cascade budget yields u_r(ΔP) = 19.82% (crack area driving 65.1% of variance) and OPC counting requires N ≥ 400 counts for 5% precision.",
+          "objectives": [
+            "hvac-cleanrooms-environmental-control-14-objective-1",
+            "hvac-cleanrooms-environmental-control-14-objective-2",
+            "hvac-cleanrooms-environmental-control-14-objective-3"
+          ],
+          "question_ids": [
+            "hvac-cleanrooms-environmental-control-14:pitot-duct-velocity",
+            "hvac-cleanrooms-environmental-control-14:fan-power-quadrature-unc",
+            "hvac-cleanrooms-environmental-control-14:variance-share-metrology-audit",
+            "hvac-cleanrooms-environmental-control-14:architecture-metrology-structured",
+            "hvac-cleanrooms-environmental-control-14:metrology-uncertainty-select",
+            "hvac-cleanrooms-environmental-control-14:cascade-unc-driver-choice"
+          ],
+          "card_ids": [
+            "hvac-cleanrooms-environmental-control-14-card-1",
+            "hvac-cleanrooms-environmental-control-14-card-2",
+            "hvac-cleanrooms-environmental-control-14-card-3",
+            "hvac-cleanrooms-environmental-control-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-module-15",
+      "title": "Capstone Project Guide: Synthetic Modular Lab Cleanroom Envelope, Airflow, Filtration & Energy Integration Audit",
+      "source_ids": [
+        "hcec-doe-bto",
+        "hcec-nist-buildings",
+        "hcec-mit-4-42j"
+      ],
+      "lessons": [
+        {
+          "id": "hvac-cleanrooms-environmental-control-15",
+          "title": "Capstone Project Guide: Synthetic Modular Lab Cleanroom Envelope, Airflow, Filtration & Energy Integration Audit",
+          "reading": "assignments/capstone-cleanroom-audit-guide.md",
+          "worked_example": "Rehearsal cleanroom R_LAB_1 passes all five synthetic screens (U_eff = 0.240 W/(m²·K), Q_env = 960 W, C_ss = 2000.5 1/m³, t_1/2 = 1.733 min, ΔP = 16.51 Pa, Q_MUA = 4.05 kW, FPI = 25.00 W/m²), whereas R_LAB_2 passes envelope and pressure while failing cleanliness, MUA (18.90 kW), and FPI (37.50 W/m²); across evaluation candidates P_LAB_1 through P_LAB_4, P_LAB_2 is the unique all-pass design.",
+          "objectives": [
+            "hvac-cleanrooms-environmental-control-15-objective-1",
+            "hvac-cleanrooms-environmental-control-15-objective-2",
+            "hvac-cleanrooms-environmental-control-15-objective-3"
+          ],
+          "question_ids": [
+            "hvac-cleanrooms-environmental-control-15:capstone-rlab1-dp",
+            "hvac-cleanrooms-environmental-control-15:capstone-rlab2-mua",
+            "hvac-cleanrooms-environmental-control-15:capstone-plab4-fpi-audit",
+            "hvac-cleanrooms-environmental-control-15:capstone-audit-structured",
+            "hvac-cleanrooms-environmental-control-15:capstone-select",
+            "hvac-cleanrooms-environmental-control-15:capstone-single-fix-plab1"
+          ],
+          "card_ids": [
+            "hvac-cleanrooms-environmental-control-15-card-1",
+            "hvac-cleanrooms-environmental-control-15-card-2",
+            "hvac-cleanrooms-environmental-control-15-card-3",
+            "hvac-cleanrooms-environmental-control-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-module-16",
+      "title": "Cumulative Synthesis: Coupled Envelope-Psychrometric-Filtration-Cascade Environmental Balance",
+      "source_ids": [
+        "hcec-mit-4-42j",
+        "hcec-doe-bto",
+        "hcec-nist-buildings"
+      ],
+      "lessons": [
+        {
+          "id": "hvac-cleanrooms-environmental-control-16",
+          "title": "Cumulative Synthesis: Coupled Envelope-Psychrometric-Filtration-Cascade Environmental Balance",
+          "reading": "modules/15-cumulative-synthesis-coupled-cleanroom-energy-balance.md",
+          "worked_example": "Chaining all five R_LAB_1 subsystems with 2.00 kW bench gear at chiller COP = 4.0 gives nominal site power 3.315 kW; boosting airflow +20% to cut recovery half-time 16.7% explodes fan power +72.8% to 2160 W (FPI = 43.20 W/m² failing ≤ 35) and adds 1.138 kW total site power, while a +25% crack expansion collapses ΔP_room from 16.51 to 10.57 Pa.",
+          "objectives": [
+            "hvac-cleanrooms-environmental-control-16-objective-1",
+            "hvac-cleanrooms-environmental-control-16-objective-2",
+            "hvac-cleanrooms-environmental-control-16-objective-3"
+          ],
+          "question_ids": [
+            "hvac-cleanrooms-environmental-control-16:synthesis-perturbed-fpi",
+            "hvac-cleanrooms-environmental-control-16:synthesis-coupled-site-power",
+            "hvac-cleanrooms-environmental-control-16:synthesis-crack-expansion-audit",
+            "hvac-cleanrooms-environmental-control-16:synthesis-pareto-structured",
+            "hvac-cleanrooms-environmental-control-16:synthesis-select",
+            "hvac-cleanrooms-environmental-control-16:synthesis-identifiability-bridge"
+          ],
+          "card_ids": [
+            "hvac-cleanrooms-environmental-control-16-card-1",
+            "hvac-cleanrooms-environmental-control-16-card-2",
+            "hvac-cleanrooms-environmental-control-16-card-3",
+            "hvac-cleanrooms-environmental-control-16-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-module-17",
+      "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Cleanroom & Envelope Diagnostics",
+      "source_ids": [
+        "hcec-nist-buildings",
+        "hcec-mit-4-42j",
+        "hcec-mit-2-51"
+      ],
+      "lessons": [
+        {
+          "id": "hvac-cleanrooms-environmental-control-17",
+          "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Cleanroom & Envelope Diagnostics",
+          "reading": "modules/16-case-analysis-hvac-cleanroom-model-identifiability.md",
+          "worked_example": "Orifice model M1 (n = 0.50) and laminar-crack model M2 (n = 0.80) both predict exactly 0.500 m³/s at 50 Pa yet diverge by −53.1% at natural 4 Pa infiltration (0.1414 vs. 0.0663 m³/s, 4268 vs. 2001 W heating); a safe 15 Pa orthogonal probe resolves M1 from M2 at 5.53σ (σ_Q = 0.015 m³/s) without risking 100 Pa damper pop, while balometer plus HEPA scan lifts cleanroom Jacobian rank from 1 to 3.",
+          "objectives": [
+            "hvac-cleanrooms-environmental-control-17-objective-1",
+            "hvac-cleanrooms-environmental-control-17-objective-2",
+            "hvac-cleanrooms-environmental-control-17-objective-3"
+          ],
+          "question_ids": [
+            "hvac-cleanrooms-environmental-control-17:case-m1-natural-4pa",
+            "hvac-cleanrooms-environmental-control-17:case-m2-natural-4pa",
+            "hvac-cleanrooms-environmental-control-17:case-probe-snr-audit",
+            "hvac-cleanrooms-environmental-control-17:case-identifiability-structured",
+            "hvac-cleanrooms-environmental-control-17:case-identifiability-select",
+            "hvac-cleanrooms-environmental-control-17:case-wind-confounder-choice"
+          ],
+          "card_ids": [
+            "hvac-cleanrooms-environmental-control-17-card-1",
+            "hvac-cleanrooms-environmental-control-17-card-2",
+            "hvac-cleanrooms-environmental-control-17-card-3",
+            "hvac-cleanrooms-environmental-control-17-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "hvac-cleanrooms-environmental-control-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Building Thermal Envelopes, Multilayer Conduction & Composite U-Values practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-1-objective-1",
+        "hvac-cleanrooms-environmental-control-1-objective-2",
+        "hvac-cleanrooms-environmental-control-1-objective-3",
+        "hvac-cleanrooms-environmental-control-outcome-1"
+      ],
+      "question_ids": [
+        "hvac-cleanrooms-environmental-control-1:series-wall-uvalue",
+        "hvac-cleanrooms-environmental-control-1:parallel-composite-uvalue",
+        "hvac-cleanrooms-environmental-control-1:envelope-conduction-loss",
+        "hvac-cleanrooms-environmental-control-1:interior-surface-temp",
+        "hvac-cleanrooms-environmental-control-1:continuous-insulation-upgrade",
+        "hvac-cleanrooms-environmental-control-1:envelope-bounds-select",
+        "hvac-cleanrooms-environmental-control-1:metal-stud-bound-choice",
+        "hvac-cleanrooms-environmental-control-1:graph-envelope-heat-loss-vs-r-value"
+      ],
+      "points": 12
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Thermal Bridges, Fenestration SHGC & Solar Heat Gain Budgets practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-2-objective-1",
+        "hvac-cleanrooms-environmental-control-2-objective-2",
+        "hvac-cleanrooms-environmental-control-2-objective-3",
+        "hvac-cleanrooms-environmental-control-outcome-1"
+      ],
+      "question_ids": [
+        "hvac-cleanrooms-environmental-control-2:facade-htr-total",
+        "hvac-cleanrooms-environmental-control-2:bridge-effective-u",
+        "hvac-cleanrooms-environmental-control-2:glazing-solar-gain",
+        "hvac-cleanrooms-environmental-control-2:cold-corner-frsi",
+        "hvac-cleanrooms-environmental-control-2:exterior-louver-shading-audit",
+        "hvac-cleanrooms-environmental-control-2:bridges-glazing-select",
+        "hvac-cleanrooms-environmental-control-2:mold-surface-rh-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Infiltration, Stack Effect, Wind Pressure & Blower-Door Leakage Models practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-3-objective-1",
+        "hvac-cleanrooms-environmental-control-3-objective-2",
+        "hvac-cleanrooms-environmental-control-3-objective-3",
+        "hvac-cleanrooms-environmental-control-outcome-1"
+      ],
+      "question_ids": [
+        "hvac-cleanrooms-environmental-control-3:blower-door-ach50",
+        "hvac-cleanrooms-environmental-control-3:effective-leakage-area",
+        "hvac-cleanrooms-environmental-control-3:stack-pressure-winter",
+        "hvac-cleanrooms-environmental-control-3:infiltration-sensible-load",
+        "hvac-cleanrooms-environmental-control-3:wind-pressure-stack-comparison",
+        "hvac-cleanrooms-environmental-control-3:infiltration-models-select",
+        "hvac-cleanrooms-environmental-control-3:reverse-stack-summer-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Moist-Air Psychrometrics: Vapor Pressure, Humidity Ratio, Enthalpy & Dew-Point Condensation practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-4-objective-1",
+        "hvac-cleanrooms-environmental-control-4-objective-2",
+        "hvac-cleanrooms-environmental-control-4-objective-3",
+        "hvac-cleanrooms-environmental-control-outcome-2"
+      ],
+      "question_ids": [
+        "hvac-cleanrooms-environmental-control-4:magnus-psat-22c",
+        "hvac-cleanrooms-environmental-control-4:humidity-ratio-room",
+        "hvac-cleanrooms-environmental-control-4:moist-air-enthalpy",
+        "hvac-cleanrooms-environmental-control-4:dew-point-room",
+        "hvac-cleanrooms-environmental-control-4:summer-outdoor-dewpoint-audit",
+        "hvac-cleanrooms-environmental-control-4:psychrometrics-select",
+        "hvac-cleanrooms-environmental-control-4:winter-esd-dryness-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Sensible & Latent Cooling Loads, Sensible Heat Ratio (SHR) & Dehumidification Coils practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-5-objective-1",
+        "hvac-cleanrooms-environmental-control-5-objective-2",
+        "hvac-cleanrooms-environmental-control-5-objective-3",
+        "hvac-cleanrooms-environmental-control-outcome-2"
+      ],
+      "question_ids": [
+        "hvac-cleanrooms-environmental-control-5:coil-sensible-load",
+        "hvac-cleanrooms-environmental-control-5:coil-latent-load",
+        "hvac-cleanrooms-environmental-control-5:coil-shr-ratio",
+        "hvac-cleanrooms-environmental-control-5:coil-leaving-temp-bf",
+        "hvac-cleanrooms-environmental-control-5:part-load-reheat-audit",
+        "hvac-cleanrooms-environmental-control-5:cooling-coils-select",
+        "hvac-cleanrooms-environmental-control-5:condensate-mass-flow-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Air-Handling Mixing Boxes, Economizers & Sensible/Enthalpy Heat Recovery (HRV/ERV) practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-6-objective-1",
+        "hvac-cleanrooms-environmental-control-6-objective-2",
+        "hvac-cleanrooms-environmental-control-6-objective-3",
+        "hvac-cleanrooms-environmental-control-outcome-2"
+      ],
+      "question_ids": [
+        "hvac-cleanrooms-environmental-control-6:mixing-box-temp",
+        "hvac-cleanrooms-environmental-control-6:mixing-box-humidity",
+        "hvac-cleanrooms-environmental-control-6:hrv-supply-temp",
+        "hvac-cleanrooms-environmental-control-6:erv-recovered-power",
+        "hvac-cleanrooms-environmental-control-6:erv-net-power-and-hazard-audit",
+        "hvac-cleanrooms-environmental-control-6:economizer-erv-select",
+        "hvac-cleanrooms-environmental-control-6:drybulb-economizer-trap",
+        "hvac-cleanrooms-environmental-control-6:symbolic-hrv-sensible-effectiveness"
+      ],
+      "points": 10
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Duct Friction & Fitting Pressure-Drop Networks, System Curves & Fan Affinity Laws practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-7-objective-1",
+        "hvac-cleanrooms-environmental-control-7-objective-2",
+        "hvac-cleanrooms-environmental-control-7-objective-3",
+        "hvac-cleanrooms-environmental-control-outcome-3"
+      ],
+      "question_ids": [
+        "hvac-cleanrooms-environmental-control-7:duct-hydraulic-diameter",
+        "hvac-cleanrooms-environmental-control-7:duct-friction-fittings-dp",
+        "hvac-cleanrooms-environmental-control-7:fan-electrical-power",
+        "hvac-cleanrooms-environmental-control-7:fan-affinity-turndown",
+        "hvac-cleanrooms-environmental-control-7:fan-heat-and-throttling-audit",
+        "hvac-cleanrooms-environmental-control-7:duct-fan-laws-select",
+        "hvac-cleanrooms-environmental-control-7:vav-static-pressure-reset",
+        "hvac-cleanrooms-environmental-control-7:graph-fan-power-vs-airflow-ratio"
+      ],
+      "points": 12
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Airborne Particle Size Distributions, Single-Fiber Mechanics & HEPA/ULPA MPPS Filtration practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-8-objective-1",
+        "hvac-cleanrooms-environmental-control-8-objective-2",
+        "hvac-cleanrooms-environmental-control-8-objective-3",
+        "hvac-cleanrooms-environmental-control-outcome-4"
+      ],
+      "question_ids": [
+        "hvac-cleanrooms-environmental-control-8:iso-powerlaw-conc",
+        "hvac-cleanrooms-environmental-control-8:filter-figure-of-merit",
+        "hvac-cleanrooms-environmental-control-8:series-filtration-eff",
+        "hvac-cleanrooms-environmental-control-8:gasket-bypass-eff",
+        "hvac-cleanrooms-environmental-control-8:hepa-bypass-amplification-audit",
+        "hvac-cleanrooms-environmental-control-8:hepa-filtration-select",
+        "hvac-cleanrooms-environmental-control-8:electret-degradation-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Well-Mixed Cleanroom Particle Mass Balance, Steady-State Concentration & ACH Recovery Half-Time practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-9-objective-1",
+        "hvac-cleanrooms-environmental-control-9-objective-2",
+        "hvac-cleanrooms-environmental-control-9-objective-3",
+        "hvac-cleanrooms-environmental-control-outcome-4"
+      ],
+      "question_ids": [
+        "hvac-cleanrooms-environmental-control-9:cleanroom-steady-conc",
+        "hvac-cleanrooms-environmental-control-9:recovery-half-time",
+        "hvac-cleanrooms-environmental-control-9:recovery-100to1-time",
+        "hvac-cleanrooms-environmental-control-9:decay-concentration-6min",
+        "hvac-cleanrooms-environmental-control-9:short-circuiting-kmix-audit",
+        "hvac-cleanrooms-environmental-control-9:cleanroom-balance-select",
+        "hvac-cleanrooms-environmental-control-9:outdoor-vs-recirc-removal-choice",
+        "hvac-cleanrooms-environmental-control-9:symbolic-cleanroom-steady-concentration"
+      ],
+      "points": 10
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Multi-Zone Differential Pressure Cascades: Positive Cleanrooms vs. Negative Containment Boundaries practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-10-objective-1",
+        "hvac-cleanrooms-environmental-control-10-objective-2",
+        "hvac-cleanrooms-environmental-control-10-objective-3",
+        "hvac-cleanrooms-environmental-control-outcome-4"
+      ],
+      "question_ids": [
+        "hvac-cleanrooms-environmental-control-10:orifice-crack-flow",
+        "hvac-cleanrooms-environmental-control-10:negative-containment-dp",
+        "hvac-cleanrooms-environmental-control-10:doorway-thermal-exchange-vel",
+        "hvac-cleanrooms-environmental-control-10:unsealed-ceiling-gap-collapse",
+        "hvac-cleanrooms-environmental-control-10:airlock-topology-audit",
+        "hvac-cleanrooms-environmental-control-10:pressure-cascades-select",
+        "hvac-cleanrooms-environmental-control-10:overpressurization-door-force"
+      ],
+      "points": 10
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Fume-Hood & Biosafety-Cabinet Exhaust Flows, Variable Air Volume & Make-Up Air Energy Penalties practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-11-objective-1",
+        "hvac-cleanrooms-environmental-control-11-objective-2",
+        "hvac-cleanrooms-environmental-control-11-objective-3",
+        "hvac-cleanrooms-environmental-control-outcome-5"
+      ],
+      "question_ids": [
+        "hvac-cleanrooms-environmental-control-11:fume-hood-exhaust-open",
+        "hvac-cleanrooms-environmental-control-11:vav-annual-avg-flow",
+        "hvac-cleanrooms-environmental-control-11:mua-annual-heating-kwh",
+        "hvac-cleanrooms-environmental-control-11:mua-annual-cooling-kwh",
+        "hvac-cleanrooms-environmental-control-11:runaround-coil-and-bsc-audit",
+        "hvac-cleanrooms-environmental-control-11:fume-hood-energy-select",
+        "hvac-cleanrooms-environmental-control-11:hood-crossdraft-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Modular Low-Cost Lab Clean-Enclosures, Fan-Filter Units & Dehumidification Energy Budgets practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-12-objective-1",
+        "hvac-cleanrooms-environmental-control-12-objective-2",
+        "hvac-cleanrooms-environmental-control-12-objective-3",
+        "hvac-cleanrooms-environmental-control-outcome-5"
+      ],
+      "question_ids": [
+        "hvac-cleanrooms-environmental-control-12:ffu-unit-count",
+        "hvac-cleanrooms-environmental-control-12:enclosure-temp-rise",
+        "hvac-cleanrooms-environmental-control-12:dehumidifier-power-smer",
+        "hvac-cleanrooms-environmental-control-12:seam-sealing-payback",
+        "hvac-cleanrooms-environmental-control-12:desiccant-vs-refrigerant-audit",
+        "hvac-cleanrooms-environmental-control-12:modular-enclosure-select",
+        "hvac-cleanrooms-environmental-control-12:sealed-enclosure-overheating"
+      ],
+      "points": 9
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-13-lab",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Virtual Lab: Synthetic Cleanroom Particle-Decay, Blower-Door Leakage & Thermal-Envelope Calibration (open practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-13-objective-1",
+        "hvac-cleanrooms-environmental-control-13-objective-2",
+        "hvac-cleanrooms-environmental-control-13-objective-3",
+        "hvac-cleanrooms-environmental-control-outcome-5"
+      ],
+      "question_ids": [
+        "hvac-cleanrooms-environmental-control-13:lab-p2-decay-pred",
+        "hvac-cleanrooms-environmental-control-13:lab-b6-blower-flow",
+        "hvac-cleanrooms-environmental-control-13:lab-p5-kmix-reconciliation",
+        "hvac-cleanrooms-environmental-control-13:lab-reconciliation-structured",
+        "hvac-cleanrooms-environmental-control-13:lab-diagnostics-select",
+        "hvac-cleanrooms-environmental-control-13:lab-e5-excess-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "HVAC & Cleanroom Architecture Selection, Airflow Metrology & Combined Uncertainty Budgets practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-14-objective-1",
+        "hvac-cleanrooms-environmental-control-14-objective-2",
+        "hvac-cleanrooms-environmental-control-14-objective-3",
+        "hvac-cleanrooms-environmental-control-outcome-5",
+        "hvac-cleanrooms-environmental-control-outcome-6"
+      ],
+      "question_ids": [
+        "hvac-cleanrooms-environmental-control-14:pitot-duct-velocity",
+        "hvac-cleanrooms-environmental-control-14:fan-power-quadrature-unc",
+        "hvac-cleanrooms-environmental-control-14:variance-share-metrology-audit",
+        "hvac-cleanrooms-environmental-control-14:architecture-metrology-structured",
+        "hvac-cleanrooms-environmental-control-14:metrology-uncertainty-select",
+        "hvac-cleanrooms-environmental-control-14:cascade-unc-driver-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone rehearsal: synthetic modular lab cleanroom envelope, airflow, filtration & energy audit (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-15-objective-1",
+        "hvac-cleanrooms-environmental-control-15-objective-2",
+        "hvac-cleanrooms-environmental-control-15-objective-3",
+        "hvac-cleanrooms-environmental-control-outcome-6"
+      ],
+      "question_ids": [
+        "hvac-cleanrooms-environmental-control-15:capstone-rlab1-dp",
+        "hvac-cleanrooms-environmental-control-15:capstone-rlab2-mua",
+        "hvac-cleanrooms-environmental-control-15:capstone-plab4-fpi-audit",
+        "hvac-cleanrooms-environmental-control-15:capstone-audit-structured",
+        "hvac-cleanrooms-environmental-control-15:capstone-select",
+        "hvac-cleanrooms-environmental-control-15:capstone-single-fix-plab1"
+      ],
+      "points": 10
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Synthesis: Coupled Envelope-Psychrometric-Filtration-Cascade Environmental Balance practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-16-objective-1",
+        "hvac-cleanrooms-environmental-control-16-objective-2",
+        "hvac-cleanrooms-environmental-control-16-objective-3",
+        "hvac-cleanrooms-environmental-control-outcome-5",
+        "hvac-cleanrooms-environmental-control-outcome-6"
+      ],
+      "question_ids": [
+        "hvac-cleanrooms-environmental-control-16:synthesis-perturbed-fpi",
+        "hvac-cleanrooms-environmental-control-16:synthesis-coupled-site-power",
+        "hvac-cleanrooms-environmental-control-16:synthesis-crack-expansion-audit",
+        "hvac-cleanrooms-environmental-control-16:synthesis-pareto-structured",
+        "hvac-cleanrooms-environmental-control-16:synthesis-select",
+        "hvac-cleanrooms-environmental-control-16:synthesis-identifiability-bridge"
+      ],
+      "points": 10
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Cleanroom & Envelope Diagnostics practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-17-objective-1",
+        "hvac-cleanrooms-environmental-control-17-objective-2",
+        "hvac-cleanrooms-environmental-control-17-objective-3",
+        "hvac-cleanrooms-environmental-control-outcome-5",
+        "hvac-cleanrooms-environmental-control-outcome-6"
+      ],
+      "question_ids": [
+        "hvac-cleanrooms-environmental-control-17:case-m1-natural-4pa",
+        "hvac-cleanrooms-environmental-control-17:case-m2-natural-4pa",
+        "hvac-cleanrooms-environmental-control-17:case-probe-snr-audit",
+        "hvac-cleanrooms-environmental-control-17:case-identifiability-structured",
+        "hvac-cleanrooms-environmental-control-17:case-identifiability-select",
+        "hvac-cleanrooms-environmental-control-17:case-wind-confounder-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Synthetic modular lab cleanroom envelope, airflow, filtration & energy integration audit milestones M1–M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "HVAC and cleanroom model-discrimination and parameter-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/cleanroom-particle-decay-synthetic.csv",
+    "labs/blower-door-leakage-synthetic.csv",
+    "labs/thermal-envelope-uvalue-synthetic.csv",
+    "assignments/capstone-rehearsal.csv",
+    "assignments/capstone-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-24",
+      "summary": "Initial AI-assisted original Building Thermal Envelopes, HVAC, Cleanrooms & Lab Environmental Control course package across 14 proposed weeks (17 modules/lessons, 118 practice items with 17 seeded variants, 2 symbolic items, 2 interactive graph items, 80 retrieval cards, 5 synthetic CSV tables, optional modular cleanroom capstone audit with separate worked example, and 6 Case studio self-checks). Remains partial, unreviewed, formative-only, and strictly educational with no PE mechanical stamp, ISO-14644 cleanroom certification, or BSL commissioning authorization."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All building envelopes, blower-door curves, psychrometric states, HEPA filters, cleanroom particle decays, fume-hood budgets, and capstone candidates are strictly synthetic-original educational models rather than measured facility data.",
+    "Confers no Professional Engineer (PE) mechanical design stamp, no statutory energy-code or building-permit compliance sign-off, no ISO-14644 cleanroom certification, and no Biosafety Level (BSL) or chemical-hygiene commissioning authorization.",
+    "Three-dimensional computational fluid dynamics (CFD), hourly transient thermal-mass building simulation (EnergyPlus/TRNSYS), vapor-compression refrigeration cycle design, and fire/smoke life-safety damper code engineering are not implemented.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances.",
+    "Economic payback audits use arbitrary synthetic unitless currency (CU) rather than live utility tariffs or contractor bids."
+  ],
+  "intentionally_omitted": [
+    "Professional Engineer (PE) mechanical design stamps, permit-ready HVAC load calculations, and ASHRAE 90.1 / IECC statutory energy-code certification.",
+    "ISO-14644 cleanroom qualification certificates, IEST-RP-CC001 HEPA aerosol photometer testing, and FDA/EU GMP sterile facility validation.",
+    "Biosafety Level (BSL) facility commissioning, NSF/ANSI 49 biosafety cabinet certification, ASHRAE 110 fume-hood containment testing, and chemical hygiene SOPs.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}

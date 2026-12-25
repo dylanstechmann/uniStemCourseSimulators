@@ -1,6 +1,6 @@
 # Materials Engineering for Fabrication
 
-**Maturity: partial. Version: 0.4.0.**
+**Maturity: partial. Version: 0.5.0.**
 
 This original package is an **explicitly partial advanced university/industry design-review survey**, not a complete or measured course. It offers **fourteen lesson routes in twelve thematic modules** across a fourteen-week semester sequence: service-driven selection; process–structure–property/defects; comparative fabrication/joining and DFM/DFA; datums/GD&T/fits/stacks; metrology/SPC/capability/yield; drawing-to-release governance with a synthetic evidence lab and optional release-evidence gap-analysis project in module six; R0–R5 fabrication readiness levels, physical bounds and fail-closed release-gate holds in module seven; solidification, casting shrinkage and thermal-mismatch stress in module eight; polymer cure conversion, shrinkage warpage and composite laminate stiffness bounds in module nine; subtractive mechanics, surface-integrity geometry and fatigue-notch sensitivity in module ten; joining mechanics, dilution and NDE flaw detectability in module eleven; and Weibull lot reliability, environmental margin and digital-thread DFM synthesis in module twelve.
 
@@ -35,7 +35,7 @@ The fourteen weeks below are proposed study blocks, not measured instructional w
 
 ## Assessment and study policy
 
-Every core module route has three lesson objectives, seven public formative items and four retrieval cards, while the synthetic evidence lab and project-guide routes retain six items and three cards each: **42 objectives, fourteen outcomes, 96 items worth 110 practice points and 54 cards** overall. Every lesson objective and course outcome has public practice mapping. There are **54 base numeric items and 54 authored numeric variants** (108 numeric forms), all independently recomputed with misconception and tolerance-boundary tests. No numeric form requires unit entry, significant-figure checking or dimensional checking in the grader, so learners must show units and derivations themselves.
+Every route has three lesson objectives; nine of the twelve core module routes carry seven public formative items and four retrieval cards each, Lessons 1 and 4 carry eight items and four cards each, Lesson 5 carries nine items and four cards, and the synthetic evidence lab and project-guide routes retain six items and three cards each: **42 objectives, fourteen outcomes, 100 items worth 118 practice points and 54 cards** overall (including 2 symbolic rational-expression checks and 2 interactive SVG coordinate-graph checks added in version 0.5.0). Every lesson objective and course outcome has public practice mapping. There are **54 base numeric items and 54 authored numeric variants** (108 numeric forms), all independently recomputed with misconception and tolerance-boundary tests. No numeric form requires unit entry, significant-figure checking or dimensional checking in the grader, so learners must show units and derivations themselves.
 
 The Case studio contains **six zero-point cases**: one integrative case and five optional project milestones. All rubric criteria carry zero points and all cases are self-assessment. Nothing is graded, and there are no protected examinations, deadlines or late penalties.
 

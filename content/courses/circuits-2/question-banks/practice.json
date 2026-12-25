@@ -5468,6 +5468,396 @@
           "Original synthetic electrical circuits multiple-select item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "circuits-2-10:symbolic-rlc-resonant-omega-squared",
+      "type": "symbolic",
+      "prompt": "In an ideal synthetic series RLC resonant branch with positive inductance L and capacitance C, reactance vanishes when w0 · L = 1 / (w0 · C). Enter a rational symbolic expression for the squared resonant angular frequency w0² in terms of L and C.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-10-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "1 / (L * C)",
+        "variables": [
+          "L",
+          "C"
+        ],
+        "assumptions": {
+          "L": {
+            "positive": true
+          },
+          "C": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Set inductive reactance w0 · L equal to capacitive reactance 1 / (w0 · C) and solve for w0².",
+        "solution": "Equating w0 · L = 1 / (w0 · C) yields w0² · L · C = 1, so the squared resonant angular frequency is w0² = 1 / (L · C).",
+        "lesson_ids": [
+          "circuits-2-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic electrical circuits II symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-10:symbolic-series-rlc-quality-factor",
+      "type": "symbolic",
+      "prompt": "For a synthetic series RLC circuit with positive series resistance R, inductance L, and resonant angular frequency w0, enter a rational symbolic expression for the series resonance quality factor Q in terms of w0, L, and R.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-2-10-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "w0 * L / R",
+        "variables": [
+          "w0",
+          "L",
+          "R"
+        ],
+        "assumptions": {
+          "w0": {
+            "positive": true
+          },
+          "L": {
+            "positive": true
+          },
+          "R": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Take the ratio of the inductive reactance magnitude at resonance (w0 · L) to the series resistance R.",
+        "solution": "At series resonance, the quality factor equals the ratio of reactive energy storage per radian to dissipative loss, giving Q = w0 · L / R.",
+        "lesson_ids": [
+          "circuits-2-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic electrical circuits II symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-10:graph-series-rlc-impedance-ratio",
+      "type": "graph",
+      "prompt": "Using the synthetic sinusoidal sweep replicates below for a series RLC branch (R = 10.0 Ω, L = 16.0 mH, C = 62.5 μF, giving w0 = 1000 rad/s, w0 · L = 16.0 Ω, and Q = 1.60), compute each normalized frequency ratio's mean impedance magnitude |Z| and plot the three (w/w0, |Z|) coordinates at w/w0 = 0.5, 1.0, and 2.0.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Normalized frequency ratio w / w0",
+          "minimum": 0,
+          "maximum": 2.5
+        },
+        "y_axis": {
+          "label": "Mean impedance magnitude |Z| (Ω)",
+          "minimum": 0,
+          "maximum": 32
+        },
+        "points": [
+          {
+            "id": "ratio_0p5",
+            "label": "w/w0 = 0.5 (below resonance)"
+          },
+          {
+            "id": "ratio_1p0",
+            "label": "w/w0 = 1.0 (resonance)"
+          },
+          {
+            "id": "ratio_2p0",
+            "label": "w/w0 = 2.0 (above resonance)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "ratio_0p5",
+            "x": 0.5,
+            "values": [
+              25.7,
+              26.0,
+              26.3
+            ]
+          },
+          {
+            "id": "ratio_1p0",
+            "x": 1,
+            "values": [
+              9.8,
+              10.0,
+              10.2
+            ]
+          },
+          {
+            "id": "ratio_2p0",
+            "x": 2,
+            "values": [
+              25.7,
+              26.0,
+              26.3
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "circuits-2-10-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "ratio_0p5",
+            "x": 0.5,
+            "y": 26,
+            "x_tolerance": 0,
+            "y_tolerance": 0.2
+          },
+          {
+            "id": "ratio_1p0",
+            "x": 1,
+            "y": 10,
+            "x_tolerance": 0,
+            "y_tolerance": 0.2
+          },
+          {
+            "id": "ratio_2p0",
+            "x": 2,
+            "y": 26,
+            "x_tolerance": 0,
+            "y_tolerance": 0.2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "ratio_0p5_x",
+            "criterion": "Sub-resonant normalized frequency coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The below-resonance test point is plotted at w/w0 = 0.5."
+            ]
+          },
+          {
+            "id": "ratio_0p5_y",
+            "criterion": "Sub-resonant mean impedance magnitude coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [25.7, 26.0, 26.3] average to |Z| = 26.0 Ω = sqrt(10² + (-24)²)."
+            ]
+          },
+          {
+            "id": "ratio_1p0_x",
+            "criterion": "Resonant normalized frequency coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The series resonance point is plotted at w/w0 = 1.0."
+            ]
+          },
+          {
+            "id": "ratio_1p0_y",
+            "criterion": "Resonant mean impedance magnitude coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [9.8, 10.0, 10.2] average to the minimum impedance |Z| = R = 10.0 Ω."
+            ]
+          },
+          {
+            "id": "ratio_2p0_x",
+            "criterion": "Super-resonant normalized frequency coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The above-resonance test point is plotted at w/w0 = 2.0."
+            ]
+          },
+          {
+            "id": "ratio_2p0_y",
+            "criterion": "Super-resonant mean impedance magnitude coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [25.7, 26.0, 26.3] average to |Z| = 26.0 Ω = sqrt(10² + 24²)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three impedance replicates at each w/w0 ratio and verify |Z(w)| = sqrt(R² + (16.0 · (w/w0 - w0/w))²).",
+        "solution": "The sample means are (0.5, 26.0), (1.0, 10.0), and (2.0, 26.0), capturing the purely resistive minimum |Z| = R = 10.0 Ω at resonance and geometric symmetry across reciprocal frequency ratios w/w0 = 0.5 and 2.0.",
+        "lesson_ids": [
+          "circuits-2-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic electrical circuits II interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-2:graph-real-power-vs-power-factor",
+      "type": "graph",
+      "prompt": "Using the synthetic wattmeter replicates below for a single-phase AC load operating at fixed apparent power |S| = V_rms · I_rms = 1000 VA (obeying P = |S| · cos(phi)), compute each operating point's mean real power delivered P and plot the three (cos(phi), P) coordinates at cos(phi) = 0.6, 0.8, and 1.0.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Load power factor cos(phi)",
+          "minimum": 0,
+          "maximum": 1.2
+        },
+        "y_axis": {
+          "label": "Mean real power delivered P (W)",
+          "minimum": 0,
+          "maximum": 1200
+        },
+        "points": [
+          {
+            "id": "pf_0p6",
+            "label": "cos(phi) = 0.6"
+          },
+          {
+            "id": "pf_0p8",
+            "label": "cos(phi) = 0.8"
+          },
+          {
+            "id": "pf_1p0",
+            "label": "cos(phi) = 1.0 (unity)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "pf_0p6",
+            "x": 0.6,
+            "values": [
+              595,
+              600,
+              605
+            ]
+          },
+          {
+            "id": "pf_0p8",
+            "x": 0.8,
+            "values": [
+              795,
+              800,
+              805
+            ]
+          },
+          {
+            "id": "pf_1p0",
+            "x": 1,
+            "values": [
+              995,
+              1000,
+              1005
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "circuits-2-2-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "pf_0p6",
+            "x": 0.6,
+            "y": 600,
+            "x_tolerance": 0,
+            "y_tolerance": 5
+          },
+          {
+            "id": "pf_0p8",
+            "x": 0.8,
+            "y": 800,
+            "x_tolerance": 0,
+            "y_tolerance": 5
+          },
+          {
+            "id": "pf_1p0",
+            "x": 1,
+            "y": 1000,
+            "x_tolerance": 0,
+            "y_tolerance": 5
+          }
+        ],
+        "rubric": [
+          {
+            "id": "pf_0p6_x",
+            "criterion": "Low power-factor coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The low power-factor condition is plotted at cos(phi) = 0.6."
+            ]
+          },
+          {
+            "id": "pf_0p6_y",
+            "criterion": "Low power-factor mean real power coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [595, 600, 605] average to P = 600 W = 1000 × 0.6."
+            ]
+          },
+          {
+            "id": "pf_0p8_x",
+            "criterion": "Intermediate power-factor coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The intermediate power-factor condition is plotted at cos(phi) = 0.8."
+            ]
+          },
+          {
+            "id": "pf_0p8_y",
+            "criterion": "Intermediate power-factor mean real power coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [795, 800, 805] average to P = 800 W = 1000 × 0.8."
+            ]
+          },
+          {
+            "id": "pf_1p0_x",
+            "criterion": "Unity power-factor coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The unity power-factor condition is plotted at cos(phi) = 1.0."
+            ]
+          },
+          {
+            "id": "pf_1p0_y",
+            "criterion": "Unity power-factor mean real power coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [995, 1000, 1005] average to P = 1000 W = |S|."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three real-power replicates at each power factor and confirm linear proportionality P = 1000 · cos(phi).",
+        "solution": "The sample means are (0.6, 600), (0.8, 800), and (1.0, 1000), illustrating linear growth of real power P with cos(phi) at fixed apparent power |S| = 1000 VA.",
+        "lesson_ids": [
+          "circuits-2-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic electrical circuits II interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

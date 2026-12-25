@@ -9,7 +9,7 @@ import {
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { benchCatalog } from "../benchCatalog";
-import { studyTools } from "../studyTools";
+import { studyToolCatalog } from "../studyToolCatalog";
 import type { CourseSummary, CurriculumMap, Source } from "../types";
 import { CourseCatalog } from "./CourseCatalog";
 
@@ -305,7 +305,7 @@ describe("catalog maturity and filtering", () => {
     ).toBeInTheDocument();
     expect(
       within(tracksSection).getByRole("heading", {
-        name: "Advanced & Queued",
+        name: "Advanced",
       }),
     ).toBeInTheDocument();
     expect(
@@ -1018,7 +1018,7 @@ describe("catalog maturity and filtering", () => {
     ).not.toBeInTheDocument();
 
     // Verify dynamic linked Study tools & Bench practice counts and links
-    const expectedNuclearTools = studyTools.filter((tool) =>
+    const expectedNuclearTools = studyToolCatalog.filter((tool) =>
       tool.courseIds.includes("nuclear-engineering"),
     ).length;
     const expectedNuclearBench = benchCatalog.filter((protocol) =>
@@ -1326,10 +1326,18 @@ describe("catalog maturity and filtering", () => {
       const copyBtn = screen.getByRole("button", {
         name: "Copy track link for Electrical & Computer Engineering",
       });
-      const copyControl = copyBtn.closest(".copy-control") as HTMLElement;
+      const trackActions = copyBtn.closest(".track-actions") as HTMLElement;
       expect(copyBtn).toHaveAttribute("type", "button");
       expect(copyBtn).toBeEnabled();
-      expect(within(copyControl).queryByRole("status")).toBeNull();
+
+      const status = trackActions.querySelector(
+        ".track-actions-status",
+      ) as HTMLElement;
+      expect(status).not.toBeNull();
+      expect(status).toHaveAttribute("aria-live", "polite");
+      expect(status).toHaveAttribute("aria-atomic", "true");
+      expect(status.textContent).toBe("");
+      expect(status.querySelector('[aria-live], [role="status"]')).toBeNull();
 
       vi.useFakeTimers();
       await act(async () => {
@@ -1340,8 +1348,6 @@ describe("catalog maturity and filtering", () => {
       );
       expect(copyBtn).toBeEnabled();
       expect(copyBtn).toHaveAttribute("data-copied", "");
-
-      const status = within(copyControl).getByRole("status");
       expect(copyBtn.contains(status)).toBe(false);
       expect(status.textContent).toBe("Copied track link");
 
@@ -1349,31 +1355,696 @@ describe("catalog maturity and filtering", () => {
       await act(async () => {
         fireEvent.click(copyBtn);
       });
-      expect(within(copyControl).getByRole("status").textContent).toBe(
-        "Copied track link\u00A0",
-      );
+      expect(status.textContent).toBe("Copied track link\u00A0");
 
       // Clears after 2000ms
       act(() => {
         vi.advanceTimersByTime(2000);
       });
-      expect(within(copyControl).queryByRole("status")).toBeNull();
+      expect(status.textContent).toBe("");
 
-      // Failure path
+      // Failure path persists past 2000ms until user retries
       writeText.mockRejectedValueOnce(new Error("Clipboard denied"));
       await act(async () => {
         fireEvent.click(copyBtn);
       });
       expect(copyBtn).toBeEnabled();
       expect(copyBtn).toHaveAttribute("data-failed", "");
-      expect(within(copyControl).getByRole("status").textContent).toBe(
-        "Copy failed",
-      );
+      expect(status.textContent).toBe("Copy failed");
+
+      act(() => {
+        vi.advanceTimersByTime(5000);
+      });
+      expect(status.textContent).toBe("Copy failed");
+
+      // Retry clears failure and announces success
+      await act(async () => {
+        fireEvent.click(copyBtn);
+      });
+      expect(copyBtn).toHaveAttribute("data-copied", "");
+      expect(status.textContent).toBe("Copied track link");
     } finally {
       Object.defineProperty(navigator, "clipboard", {
         configurable: true,
         value: originalClipboard,
       });
     }
+  });
+
+  it("downloads a degree track Markdown study plan with disambiguated label, Blob invocation, deferred revocation, and live status announcement", async () => {
+    const createObjectURL = vi.fn(() => "blob:track-plan-url");
+    const revokeObjectURL = vi.fn();
+    const clickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(() => {});
+    const removeSpy = vi.spyOn(HTMLAnchorElement.prototype, "remove");
+    let capturedAnchor: HTMLAnchorElement | null = null;
+    const originalAppend = document.body.append.bind(document.body);
+    vi.spyOn(document.body, "append").mockImplementation((...nodes) => {
+      for (const node of nodes) {
+        if (node instanceof HTMLAnchorElement) {
+          capturedAnchor = node;
+        }
+      }
+      originalAppend(...nodes);
+    });
+    const originalCreate = URL.createObjectURL;
+    const originalRevoke = URL.revokeObjectURL;
+
+    Object.defineProperty(URL, "createObjectURL", {
+      configurable: true,
+      value: createObjectURL,
+    });
+    Object.defineProperty(URL, "revokeObjectURL", {
+      configurable: true,
+      value: revokeObjectURL,
+    });
+
+    const downloadCurriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Download test map.",
+      nodes: [
+        {
+          id: "cell-biology",
+          title: "Foundations of Cell and Molecular Biology",
+          domain: "Life sciences",
+          level: "Year 1",
+          maturity: "partial",
+          description: "Cells.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "cell-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "circuits",
+          title: "Circuits I",
+          domain: "Engineering",
+          level: "Year 2",
+          maturity: "partial",
+          description: "Circuits.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "circuits",
+          related_package_ids: [],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [
+        {
+          id: "track-regen",
+          title: "Regenerative Medicine & Bioengineering",
+          goal: "Cell biology and biofabrication.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["cell-biology"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+        {
+          id: "!!!",
+          title: "Electrical & Computer Engineering",
+          goal: "Circuits and electronics.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: [],
+          core_course_ids: ["circuits"],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+      ],
+    };
+
+    try {
+      render(
+        <CourseCatalog
+          courses={courses}
+          enrollments={[
+            {
+              course_id: "cell-biology",
+              content_version: "0.1",
+              created_at: "2026-01-01T00:00:00Z",
+            },
+          ]}
+          bookmarks={[]}
+          curriculum={downloadCurriculum}
+        />,
+      );
+
+      fireEvent.click(screen.getByRole("button", { name: "Expand all" }));
+
+      const downloadBtn = screen.getByRole("button", {
+        name: "Download study plan (.md) for Regenerative Medicine & Bioengineering",
+      });
+      const fallbackDownloadBtn = screen.getByRole("button", {
+        name: "Download study plan (.md) for Electrical & Computer Engineering",
+      });
+      expect(fallbackDownloadBtn).toBeInTheDocument();
+
+      const trackActions = downloadBtn.closest(".track-actions") as HTMLElement;
+      expect(downloadBtn).toHaveAttribute("type", "button");
+      expect(downloadBtn).toBeEnabled();
+
+      const status = trackActions.querySelector(
+        ".track-actions-status",
+      ) as HTMLElement;
+      expect(status).not.toBeNull();
+      expect(status).toHaveAttribute("aria-live", "polite");
+      expect(status).toHaveAttribute("aria-atomic", "true");
+      expect(status.textContent).toBe("");
+      expect(status.querySelector('[aria-live], [role="status"]')).toBeNull();
+
+      vi.useFakeTimers();
+      act(() => {
+        fireEvent.click(downloadBtn);
+      });
+
+      expect(createObjectURL).toHaveBeenCalledTimes(1);
+      const blobArg = (createObjectURL.mock.calls[0] as unknown[])[0] as Blob;
+      expect(blobArg).toBeInstanceOf(Blob);
+      expect(blobArg.type).toBe("text/markdown;charset=utf-8");
+      expect(capturedAnchor).not.toBeNull();
+      expect(capturedAnchor!.download).toBe("track-regen-study-plan.md");
+      expect(clickSpy).toHaveBeenCalledTimes(1);
+      expect(removeSpy).toHaveBeenCalledTimes(1);
+      expect(capturedAnchor!.isConnected).toBe(false);
+
+      expect(downloadBtn).toBeEnabled();
+      expect(downloadBtn).toHaveAttribute("data-downloaded", "");
+      expect(downloadBtn.contains(status)).toBe(false);
+      expect(status.textContent).toBe("Downloaded study plan");
+      expect(revokeObjectURL).not.toHaveBeenCalled();
+
+      // Repeat click appends \u00A0 for VoiceOver repeat announcement
+      act(() => {
+        fireEvent.click(downloadBtn);
+      });
+      expect(status.textContent).toBe("Downloaded study plan\u00A0");
+
+      // Feedback clears after 2000ms while Blob URL revocation stays deferred until 10_000 ms
+      act(() => {
+        vi.advanceTimersByTime(2000);
+      });
+      expect(status.textContent).toBe("");
+      expect(revokeObjectURL).not.toHaveBeenCalled();
+
+      act(() => {
+        vi.advanceTimersByTime(8000);
+      });
+      expect(revokeObjectURL).toHaveBeenCalledWith("blob:track-plan-url");
+
+      // Verify safeId fallback when track.id sanitizes to empty string
+      act(() => {
+        fireEvent.click(fallbackDownloadBtn);
+      });
+      expect(capturedAnchor!.download).toBe("degree-track-study-plan.md");
+      const fallbackStatus = fallbackDownloadBtn
+        .closest(".track-actions")!
+        .querySelector(".track-actions-status") as HTMLElement;
+      expect(fallbackStatus.textContent).toBe("Downloaded study plan");
+
+      // Failure path persists past 2000ms until retry
+      Object.defineProperty(URL, "createObjectURL", {
+        configurable: true,
+        value: undefined,
+      });
+      act(() => {
+        fireEvent.click(downloadBtn);
+      });
+      expect(downloadBtn).toBeEnabled();
+      expect(downloadBtn).toHaveAttribute("data-failed", "");
+      expect(status.textContent).toBe("Download failed");
+
+      act(() => {
+        vi.advanceTimersByTime(5000);
+      });
+      expect(status.textContent).toBe("Download failed");
+
+      // Retry restores success
+      Object.defineProperty(URL, "createObjectURL", {
+        configurable: true,
+        value: createObjectURL,
+      });
+      act(() => {
+        fireEvent.click(downloadBtn);
+      });
+      expect(downloadBtn).toHaveAttribute("data-downloaded", "");
+      expect(status.textContent).toBe("Downloaded study plan");
+
+      // Verify .md contents
+      vi.useRealTimers();
+      const mdText = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsText(blobArg);
+      });
+      expect(mdText).toContain(
+        "# Regenerative Medicine & Bioengineering — Self-Study Plan",
+      );
+      expect(mdText).toContain(
+        "- [x] Foundations of Cell and Molecular Biology",
+      );
+    } finally {
+      Object.defineProperty(URL, "createObjectURL", {
+        configurable: true,
+        value: originalCreate,
+      });
+      Object.defineProperty(URL, "revokeObjectURL", {
+        configurable: true,
+        value: originalRevoke,
+      });
+    }
+  });
+
+  it("filters courses by Prerequisites met for both unauthenticated readers and authenticated learners with enrollments", async () => {
+    const user = userEvent.setup();
+    const stagedCourses: CourseSummary[] = [
+      {
+        id: "cell-biology",
+        title: "Foundations of Cell and Molecular Biology",
+        description: "Introductory cell biology.",
+        domain: "Life sciences",
+        level: "Year 1",
+        maturity: "partial",
+        version: "0.1",
+        lesson_count: 6,
+        limitations: [],
+      },
+      {
+        id: "biomaterials",
+        title: "Biomaterials & Polymer Scaffolds",
+        description: "Scaffold design requiring cell biology.",
+        domain: "Bioengineering",
+        level: "Year 3",
+        maturity: "partial",
+        version: "0.1",
+        lesson_count: 10,
+        limitations: [],
+      },
+      {
+        id: "bioprinting-capstone",
+        title: "Tissue Bioprinting Capstone",
+        description: "Requires both cell biology and biomaterials.",
+        domain: "Bioengineering",
+        level: "Year 4",
+        maturity: "partial",
+        version: "0.1",
+        lesson_count: 8,
+        limitations: [],
+      },
+    ];
+    const prereqCurriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Prerequisite filter test map.",
+      nodes: [
+        {
+          id: "cell-biology",
+          title: "Foundations of Cell and Molecular Biology",
+          domain: "Life sciences",
+          level: "Year 1",
+          maturity: "partial",
+          description: "Entry-level course.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "None.",
+          },
+          package_id: "cell-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "biomaterials",
+          title: "Biomaterials & Polymer Scaffolds",
+          domain: "Bioengineering",
+          level: "Year 3",
+          maturity: "partial",
+          description: "Requires cell biology.",
+          prerequisites: {
+            course_ids: ["cell-biology"],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "Requires cell biology.",
+          },
+          package_id: "biomaterials",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "bioprinting-capstone",
+          title: "Tissue Bioprinting Capstone",
+          domain: "Bioengineering",
+          level: "Year 4",
+          maturity: "partial",
+          description: "Requires cell biology and biomaterials.",
+          prerequisites: {
+            course_ids: ["cell-biology", "biomaterials"],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "Requires cell biology and biomaterials.",
+          },
+          package_id: "bioprinting-capstone",
+          related_package_ids: [],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [],
+    };
+
+    // Without curriculum nodes, checkbox is hidden
+    const { container, rerender } = render(
+      <CourseCatalog courses={stagedCourses} enrollments={[]} bookmarks={[]} />,
+    );
+    expect(
+      screen.queryByRole("checkbox", { name: "Prerequisites met" }),
+    ).toBeNull();
+
+    // Unauthenticated reader (0 enrollments): only 0-prerequisite courses shown when checked
+    rerender(
+      <CourseCatalog
+        courses={stagedCourses}
+        enrollments={[]}
+        bookmarks={[]}
+        curriculum={prereqCurriculum}
+      />,
+    );
+
+    const grid = container.querySelector(".course-grid") as HTMLElement;
+    const prereqToggle = screen.getByRole("checkbox", {
+      name: "Prerequisites met",
+    });
+    expect(prereqToggle).not.toBeChecked();
+    expect(
+      within(grid).getByRole("link", {
+        name: "Biomaterials & Polymer Scaffolds",
+      }),
+    ).toBeInTheDocument();
+
+    await user.click(prereqToggle);
+    expect(prereqToggle).toBeChecked();
+    expect(
+      within(grid).getByRole("link", {
+        name: "Foundations of Cell and Molecular Biology",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(grid).queryByRole("link", {
+        name: "Biomaterials & Polymer Scaffolds",
+      }),
+    ).toBeNull();
+    expect(
+      within(grid).queryByRole("link", {
+        name: "Tissue Bioprinting Capstone",
+      }),
+    ).toBeNull();
+
+    // Authenticated learner enrolled in cell-biology unlocks Biomaterials while keeping Capstone hidden
+    rerender(
+      <CourseCatalog
+        courses={stagedCourses}
+        enrollments={[
+          {
+            course_id: "cell-biology",
+            content_version: "0.1",
+            created_at: "2026-01-01T00:00:00Z",
+          },
+        ]}
+        bookmarks={[]}
+        curriculum={prereqCurriculum}
+      />,
+    );
+
+    expect(
+      within(grid).getByRole("link", {
+        name: "Foundations of Cell and Molecular Biology",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(grid).getByRole("link", {
+        name: "Biomaterials & Polymer Scaffolds",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(grid).queryByRole("link", {
+        name: "Tissue Bioprinting Capstone",
+      }),
+    ).toBeNull();
+  });
+
+  it("shows Clear filters button in empty state and clarifies Prerequisites met hint via hasSession", async () => {
+    const user = userEvent.setup();
+    const prereqCurriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Hint test map.",
+      nodes: [
+        {
+          id: "cell-biology",
+          title: "Foundations of Cell and Molecular Biology",
+          domain: "Life sciences",
+          level: "Year 1",
+          maturity: "partial",
+          description: "Entry.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "None.",
+          },
+          package_id: "cell-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [],
+    };
+
+    const { rerender } = render(
+      <CourseCatalog
+        courses={courses}
+        enrollments={[]}
+        bookmarks={[]}
+        hasSession={false}
+        curriculum={prereqCurriculum}
+      />,
+    );
+
+    const prereqCheckbox = screen.getByRole("checkbox", {
+      name: "Prerequisites met",
+    });
+    expect(prereqCheckbox).toHaveAccessibleDescription(
+      "Shows entry courses with no required prerequisites.",
+    );
+
+    // Authenticated with enrollments updates the hint
+    rerender(
+      <CourseCatalog
+        courses={courses}
+        enrollments={[
+          {
+            course_id: "cell-biology",
+            content_version: "0.1",
+            created_at: "2026-01-01T00:00:00Z",
+          },
+        ]}
+        bookmarks={[]}
+        hasSession
+        curriculum={prereqCurriculum}
+      />,
+    );
+    expect(prereqCheckbox).toHaveAccessibleDescription(
+      "Shows courses whose required prerequisites are enrolled.",
+    );
+
+    // Empty state renders Clear filters and resets filters on click
+    const searchInput = screen.getByLabelText("Search courses");
+    await user.type(searchInput, "nonexistent-course-query");
+    expect(
+      screen.getByText("No courses match these filters."),
+    ).toBeInTheDocument();
+    const clearBtn = screen.getByRole("button", { name: "Clear filters" });
+    await user.click(clearBtn);
+    expect(searchInput).toHaveValue("");
+    expect(
+      screen.getByRole("link", {
+        name: "Foundations of Cell and Molecular Biology",
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it("scrolls and focuses the matched track summary on initialTrackId while respecting prefers-reduced-motion", () => {
+    const scrollIntoView = vi.fn();
+    Object.defineProperty(Element.prototype, "scrollIntoView", {
+      configurable: true,
+      value: scrollIntoView,
+    });
+    const originalMatchMedia = window.matchMedia;
+    Object.defineProperty(window, "matchMedia", {
+      configurable: true,
+      value: vi.fn().mockImplementation((query: string) => ({
+        matches: query === "(prefers-reduced-motion: reduce)",
+        media: query,
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      })),
+    });
+
+    try {
+      const trackCurriculum: CurriculumMap = {
+        schema_version: "1.0",
+        description: "Focus test map.",
+        nodes: [],
+        pathways: [],
+        alignment_maps: [],
+        degree_tracks: [
+          {
+            id: "track-a",
+            title: "Track Alpha",
+            goal: "Alpha goal.",
+            non_credential_disclaimer: "Self-study only.",
+            foundation_course_ids: [],
+            core_course_ids: [],
+            advanced_or_queued_course_ids: [],
+            hands_on_projects: [],
+          },
+          {
+            id: "track-b",
+            title: "Track Beta",
+            goal: "Beta goal.",
+            non_credential_disclaimer: "Self-study only.",
+            foundation_course_ids: [],
+            core_course_ids: [],
+            advanced_or_queued_course_ids: [],
+            hands_on_projects: [],
+          },
+        ],
+      };
+
+      const { container } = render(
+        <CourseCatalog
+          courses={courses}
+          enrollments={[]}
+          bookmarks={[]}
+          curriculum={trackCurriculum}
+          initialTrackId="track-b"
+        />,
+      );
+
+      const summaries = container.querySelectorAll(
+        "details.track-card > summary",
+      );
+      expect(summaries[1]).toHaveFocus();
+      expect(scrollIntoView).toHaveBeenCalledWith({
+        behavior: "auto",
+        block: "nearest",
+      });
+    } finally {
+      Object.defineProperty(window, "matchMedia", {
+        configurable: true,
+        value: originalMatchMedia,
+      });
+    }
+  });
+
+  it("scrolls and focuses the matched track summary when switching from a different track group via initialTrackId", async () => {
+    const user = userEvent.setup();
+    const scrollIntoView = vi.fn();
+    Object.defineProperty(Element.prototype, "scrollIntoView", {
+      configurable: true,
+      value: scrollIntoView,
+    });
+
+    const groupSwitchCurriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Cross-group deep-link focus test map.",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [
+        {
+          id: "track-foundational-stem-engineering-core",
+          title: "Foundational STEM & Quantitative Engineering Core",
+          goal: "STEM core.",
+          non_credential_disclaimer: "Self-study only.",
+          foundation_course_ids: [],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+        {
+          id: "track-electrical-computer-engineering",
+          title: "Electrical & Computer Engineering",
+          goal: "ECE.",
+          non_credential_disclaimer: "Self-study only.",
+          foundation_course_ids: [],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+      ],
+    };
+
+    const { container, rerender } = render(
+      <CourseCatalog
+        courses={courses}
+        enrollments={[]}
+        bookmarks={[]}
+        curriculum={groupSwitchCurriculum}
+      />,
+    );
+
+    const tracksSection = screen
+      .getByRole("heading", { name: "Goal-Driven Degree Tracks" })
+      .closest("section")!;
+    await user.click(
+      within(tracksSection).getByRole("button", {
+        name: "Interdisciplinary missions (1)",
+      }),
+    );
+    expect(
+      within(tracksSection).queryByText("Electrical & Computer Engineering"),
+    ).toBeNull();
+
+    rerender(
+      <CourseCatalog
+        courses={courses}
+        enrollments={[]}
+        bookmarks={[]}
+        curriculum={groupSwitchCurriculum}
+        initialTrackId="track-electrical-computer-engineering"
+      />,
+    );
+
+    const summaries = container.querySelectorAll(
+      "details.track-card > summary",
+    );
+    expect(summaries).toHaveLength(2);
+    expect(summaries[1]).toHaveFocus();
+    expect(scrollIntoView).toHaveBeenCalled();
   });
 });

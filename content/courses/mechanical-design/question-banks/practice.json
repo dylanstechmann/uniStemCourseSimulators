@@ -5495,6 +5495,396 @@
           "Original synthetic mechanical design practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "mechanical-design-2:symbolic-static-safety-factor",
+      "type": "symbolic",
+      "prompt": "For a synthetic ductile machine component with yield strength Sy subjected to a static maximum equivalent (von Mises) stress sig_max under proportional loading, enter a symbolic expression for the static yield factor of safety n_y in terms of Sy and sig_max.",
+      "points": 1,
+      "objective_ids": [
+        "mechanical-design-2-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "Sy / sig_max",
+        "variables": [
+          "Sy",
+          "sig_max"
+        ],
+        "assumptions": {
+          "Sy": {
+            "positive": true
+          },
+          "sig_max": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Divide the material yield strength Sy by the maximum equivalent stress sig_max.",
+        "solution": "Under proportional static loading, the yield factor of safety is n_y = Sy / sig_max.",
+        "lesson_ids": [
+          "mechanical-design-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic mechanical design symbolic formative item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "mechanical-design-11:symbolic-spur-gear-output-torque",
+      "type": "symbolic",
+      "prompt": "In a synthetic lossless (100% efficient) involute spur-gear stage where an input pinion with N1 teeth receives steady input torque T_in and drives an output gear with N2 teeth, enter a symbolic expression for the steady output gear torque T_out in terms of T_in, N1, and N2.",
+      "points": 1,
+      "objective_ids": [
+        "mechanical-design-11-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "T_in * N2 / N1",
+        "variables": [
+          "T_in",
+          "N1",
+          "N2"
+        ],
+        "assumptions": {
+          "T_in": {
+            "positive": true
+          },
+          "N1": {
+            "positive": true
+          },
+          "N2": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Use ideal power conservation T_in · ω_1 = T_out · ω_2 together with the involute speed ratio ω_1 / ω_2 = N2 / N1.",
+        "solution": "Equal tangential tooth force at the pitch point (or lossless power balance) multiplies torque by the tooth ratio: T_out = T_in * N2 / N1.",
+        "lesson_ids": [
+          "mechanical-design-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic mechanical design symbolic formative item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "mechanical-design-7:graph-bolted-joint-load-fraction",
+      "type": "graph",
+      "prompt": "Using the synthetic preloaded bolted-joint measurements below obeying the elastic load-sharing relation C(r) = k_b / (k_b + k_m) = r / (1 + r), where r = k_b / k_m is the bolt-to-member stiffness ratio, compute each stiffness ratio's mean external load fraction C carried by the bolt and plot the three (r, C) coordinates at r = 0.25, 1.0, and 3.0.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Bolt-to-member stiffness ratio r = k_b / k_m (dimensionless)",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "y_axis": {
+          "label": "Mean external load fraction carried by bolt C",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "points": [
+          {
+            "id": "r_0p25",
+            "label": "r = 0.25"
+          },
+          {
+            "id": "r_1p0",
+            "label": "r = 1.0"
+          },
+          {
+            "id": "r_3p0",
+            "label": "r = 3.0"
+          }
+        ],
+        "observations": [
+          {
+            "id": "r_0p25",
+            "x": 0.25,
+            "values": [
+              0.18,
+              0.2,
+              0.22
+            ]
+          },
+          {
+            "id": "r_1p0",
+            "x": 1.0,
+            "values": [
+              0.48,
+              0.5,
+              0.52
+            ]
+          },
+          {
+            "id": "r_3p0",
+            "x": 3.0,
+            "values": [
+              0.73,
+              0.75,
+              0.77
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "mechanical-design-7-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "r_0p25",
+            "x": 0.25,
+            "y": 0.2,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "r_1p0",
+            "x": 1.0,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "r_3p0",
+            "x": 3.0,
+            "y": 0.75,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          }
+        ],
+        "rubric": [
+          {
+            "id": "r_0p25_x",
+            "criterion": "Stiff-member stiffness ratio coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The stiff-member flange condition is plotted at r = 0.25."
+            ]
+          },
+          {
+            "id": "r_0p25_y",
+            "criterion": "Stiff-member mean bolt load fraction coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.18, 0.20, 0.22] average to C = 0.20 = 0.25 / 1.25."
+            ]
+          },
+          {
+            "id": "r_1p0_x",
+            "criterion": "Matched-stiffness ratio coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The equal-stiffness joint condition is plotted at r = 1.0."
+            ]
+          },
+          {
+            "id": "r_1p0_y",
+            "criterion": "Matched-stiffness mean bolt load fraction coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.48, 0.50, 0.52] average to C = 0.50 = 1.0 / 2.0."
+            ]
+          },
+          {
+            "id": "r_3p0_x",
+            "criterion": "Compliant-member stiffness ratio coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The soft-gasket joint condition is plotted at r = 3.0."
+            ]
+          },
+          {
+            "id": "r_3p0_y",
+            "criterion": "Compliant-member mean bolt load fraction coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.73, 0.75, 0.77] average to C = 0.75 = 3.0 / 4.0."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three synthetic bolt load-fraction replicates at each ratio r and verify C = r / (1 + r).",
+        "solution": "The sample means are (0.25, 0.20), (1.0, 0.50), and (3.0, 0.75), showing how stiffer clamped members (smaller r) shield the bolt from fluctuating external tension.",
+        "lesson_ids": [
+          "mechanical-design-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic mechanical design interactive graph item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "mechanical-design-11:graph-gear-output-torque-ratio",
+      "type": "graph",
+      "prompt": "Using the synthetic dynamometer output-torque replicates below for a lossless spur-gear mesh driven at constant input torque T_in = 40.0 N·m (T_out = T_in · N2 / N1), compute each gear ratio's mean output torque T_out and plot the three (N2/N1, T_out) coordinates at N2/N1 = 1.5, 3.0, and 4.5.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Gear tooth ratio N2/N1 (dimensionless)",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "y_axis": {
+          "label": "Mean steady output torque T_out (N·m)",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "points": [
+          {
+            "id": "mg_1p5",
+            "label": "N2/N1 = 1.5"
+          },
+          {
+            "id": "mg_3p0",
+            "label": "N2/N1 = 3.0"
+          },
+          {
+            "id": "mg_4p5",
+            "label": "N2/N1 = 4.5"
+          }
+        ],
+        "observations": [
+          {
+            "id": "mg_1p5",
+            "x": 1.5,
+            "values": [
+              58.5,
+              60.0,
+              61.5
+            ]
+          },
+          {
+            "id": "mg_3p0",
+            "x": 3.0,
+            "values": [
+              118.0,
+              120.0,
+              122.0
+            ]
+          },
+          {
+            "id": "mg_4p5",
+            "x": 4.5,
+            "values": [
+              177.5,
+              180.0,
+              182.5
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "mechanical-design-11-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "mg_1p5",
+            "x": 1.5,
+            "y": 60.0,
+            "x_tolerance": 0,
+            "y_tolerance": 1.5
+          },
+          {
+            "id": "mg_3p0",
+            "x": 3.0,
+            "y": 120.0,
+            "x_tolerance": 0,
+            "y_tolerance": 1.5
+          },
+          {
+            "id": "mg_4p5",
+            "x": 4.5,
+            "y": 180.0,
+            "x_tolerance": 0,
+            "y_tolerance": 1.5
+          }
+        ],
+        "rubric": [
+          {
+            "id": "mg_1p5_x",
+            "criterion": "Low gear-ratio coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first reduction stage is plotted at N2/N1 = 1.5."
+            ]
+          },
+          {
+            "id": "mg_1p5_y",
+            "criterion": "Low gear-ratio mean output torque coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [58.5, 60.0, 61.5] average to T_out = 60.0 N·m = 40.0 × 1.5."
+            ]
+          },
+          {
+            "id": "mg_3p0_x",
+            "criterion": "Mid gear-ratio coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The intermediate reduction stage is plotted at N2/N1 = 3.0."
+            ]
+          },
+          {
+            "id": "mg_3p0_y",
+            "criterion": "Mid gear-ratio mean output torque coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [118.0, 120.0, 122.0] average to T_out = 120.0 N·m = 40.0 × 3.0."
+            ]
+          },
+          {
+            "id": "mg_4p5_x",
+            "criterion": "High gear-ratio coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The high reduction stage is plotted at N2/N1 = 4.5."
+            ]
+          },
+          {
+            "id": "mg_4p5_y",
+            "criterion": "High gear-ratio mean output torque coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [177.5, 180.0, 182.5] average to T_out = 180.0 N·m = 40.0 × 4.5."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three synthetic output-torque replicates at each tooth ratio and verify proportional scaling T_out = 40.0 · (N2 / N1) N·m.",
+        "solution": "The sample means are (1.5, 60.0), (3.0, 120.0), and (4.5, 180.0), illustrating direct linear torque amplification with gear tooth ratio N2/N1 in an ideal mesh.",
+        "lesson_ids": [
+          "mechanical-design-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic mechanical design interactive graph item authored with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
     }
   ]
 }

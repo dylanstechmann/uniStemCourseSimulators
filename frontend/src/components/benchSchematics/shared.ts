@@ -47,10 +47,44 @@ export function latestActionEntry(
   return undefined;
 }
 
+export function readoutData(
+  log: BenchLogEntry[],
+  actionName: string,
+): Record<string, unknown> | undefined {
+  return latestActionEntry(log, actionName)?.events.find(
+    (e) => e.kind === "readout",
+  )?.data;
+}
+
+export function finiteNumber(value: unknown): number | null {
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
 export function parseFirstNumber(text: string | undefined): number | null {
   if (!text) return null;
   const match = text.match(/-?\d+(?:\.\d+)?/);
   return match ? Number(match[0]) : null;
+}
+
+export function themeFill(state: BadgeState): string {
+  if (state === "ok") return "var(--ok-bg)";
+  if (state === "warn") return "var(--warn-bg)";
+  if (state === "alert") return "var(--alert-bg)";
+  return "var(--wash)";
+}
+
+export function themeStroke(state: BadgeState): string {
+  if (state === "ok") return "var(--pine)";
+  if (state === "warn") return "var(--warn-border)";
+  if (state === "alert") return "var(--red)";
+  return "var(--graph-border)";
+}
+
+export function themeInk(state: BadgeState): string {
+  if (state === "ok") return "var(--ok-ink)";
+  if (state === "warn") return "var(--warn-ink)";
+  if (state === "alert") return "var(--alert-ink)";
+  return "var(--muted)";
 }
 
 export function strokeFor(state: BadgeState): string {

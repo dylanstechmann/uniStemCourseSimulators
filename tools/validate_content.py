@@ -258,27 +258,52 @@ def check_text(
         )
 
 
+_SCHEMA_VALIDATOR_CACHE: dict[
+    tuple[tuple[str, str], ...], dict[str, Draft202012Validator]
+] = {}
+
+
 def schema_validators(root: Path, report: Report) -> dict[str, Draft202012Validator]:
-    documents = {}
-    for path in sorted((root / "content/schemas").glob("*.schema.json")):
+    schemas_dir = root / "content/schemas"
+    schema_paths = sorted(schemas_dir.glob("*.schema.json"))
+    cache_key: tuple[tuple[str, str], ...] | None = None
+    if schema_paths:
+        try:
+            cache_key = tuple(
+                (path.name, sha256(path.read_bytes()).hexdigest())
+                for path in schema_paths
+            )
+        except OSError:
+            cache_key = None
+        if cache_key is not None and cache_key in _SCHEMA_VALIDATOR_CACHE:
+            return _SCHEMA_VALIDATOR_CACHE[cache_key]
+
+    documents: dict[str, Any] = {}
+    all_valid = bool(schema_paths)
+    for path in schema_paths:
         schema = load_json(path, report)
         if not schema:
+            all_valid = False
             continue
         try:
             Draft202012Validator.check_schema(schema)
         except SchemaError as exc:
             report.error("invalid-schema", path, str(exc))
+            all_valid = False
             continue
         documents[path.name] = schema
     registry = Registry().with_resources(
         (schema["$id"], Resource.from_contents(schema)) for schema in documents.values()
     )
-    return {
+    validators = {
         name: Draft202012Validator(
             schema, registry=registry, format_checker=FormatChecker()
         )
         for name, schema in documents.items()
     }
+    if cache_key is not None and all_valid:
+        _SCHEMA_VALIDATOR_CACHE[cache_key] = validators
+    return validators
 
 
 def apply_schema(

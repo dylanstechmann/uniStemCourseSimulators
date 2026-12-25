@@ -1456,6 +1456,15 @@ ol {
   accent-color: var(--pine);
   cursor: pointer;
 }
+.catalog-filter-with-hint {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.catalog-filter-hint {
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
 .catalog-toggle-button {
   min-height: 44px;
   padding: 0.5rem 0.9rem;
@@ -1522,6 +1531,74 @@ ol {
 }
 .course-tools-list li + li {
   margin-top: 8px;
+}
+.course-track-membership-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.course-track-membership-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.course-track-membership-item a {
+  font-weight: 650;
+}
+.course-track-stage-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--notice-border);
+  background: var(--pine-soft);
+  color: var(--pine-dark);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.course-track-stage-pill.course-track-stage-core {
+  background: var(--avail-bg);
+  border-color: var(--avail-ink);
+  color: var(--avail-ink);
+}
+.course-track-stage-pill.course-track-stage-advanced {
+  background: var(--queued-bg);
+  border-color: var(--queued-ink);
+  color: var(--queued-ink);
+}
+.course-prereq-list {
+  margin: 0.45rem 0 1rem;
+}
+.course-prereq-item + .course-prereq-item {
+  margin-top: 6px;
+}
+.course-prereq-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: 0.5rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 0.76rem;
+  font-weight: 650;
+  line-height: 1.35;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.course-prereq-status-chip.is-satisfied {
+  background: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-ink);
+}
+.course-prereq-status-chip.is-pending {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-ink);
 }
 .workspace-grid {
   display: grid;
@@ -1869,6 +1946,12 @@ footer {
 .empty {
   padding: 30px;
   border: 1px dashed var(--line);
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+.empty p {
+  margin: 0;
 }
 .large-text {
   font-size: 18px;
@@ -2422,7 +2505,8 @@ footer {
   font-size: 0.84rem;
   line-height: 1.2;
 }
-.copy-button[data-copied] {
+.copy-button[data-copied],
+.copy-button[data-downloaded] {
   border-color: var(--pine);
   background: var(--pine-soft);
   color: var(--pine-dark);
@@ -2441,13 +2525,23 @@ footer {
   opacity: 0;
   transition: opacity 0.15s ease;
 }
-.copy-status[data-state="copied"] {
+.copy-status[data-state="copied"],
+.copy-status[data-state="downloaded"] {
   opacity: 1;
   color: var(--pine-dark);
 }
 .copy-status[data-state="failed"] {
   opacity: 1;
   color: var(--error-ink);
+}
+.track-actions-status {
+  min-height: 1.2em;
+}
+.track-download-control {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
 }
 .course-reading-progress {
   max-width: 720px;
@@ -3176,7 +3270,11 @@ footer {
 .high-contrast .case-export-actions button,
 .high-contrast .track-filter-banner-actions button,
 .high-contrast .track-select-filter select,
-.high-contrast .learning-next-course-link {
+.high-contrast .learning-next-course-link,
+.high-contrast .course-track-stage-pill,
+.high-contrast .course-prereq-status-chip,
+.high-contrast .track-actions .copy-button,
+.high-contrast .track-download-control .copy-button {
   border-color: var(--ink);
 }
 
@@ -3595,6 +3693,8 @@ dialog::backdrop {
   .actions,
   .topbar-controls,
   .copy-control,
+  .track-actions-status,
+  .track-download-control,
   .bench-debrief-actions,
   .gradebook-filters,
   .track-toolbar,

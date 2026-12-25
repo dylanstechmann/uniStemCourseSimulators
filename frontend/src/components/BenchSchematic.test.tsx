@@ -39,11 +39,12 @@ describe("BenchSchematic", () => {
       import("./benchSchematics/wave9EngineeringViews"),
       import("./benchSchematics/wave10CoreScienceViews"),
       import("./benchSchematics/wave15OpticsMicrofluidicsViews"),
+      import("./benchSchematics/wave16HardwareEnergyViews"),
     ]);
   }, 30_000);
 
-  it("renders nothing for unknown protocols and registers all 35 schematic protocols", () => {
-    expect(SCHEMATIC_PROTOCOLS.size).toBe(35);
+  it("renders nothing for unknown protocols and registers all 37 schematic protocols", () => {
+    expect(SCHEMATIC_PROTOCOLS.size).toBe(37);
     const { container } = render(
       <BenchSchematic run={makeRun("nonexistent-bench-protocol", [])} />,
     );
@@ -1912,10 +1913,1084 @@ describe("BenchSchematic", () => {
     active.unmount();
   });
 
-  it("covers all catalog courses in benchCatalog.ts (including Wave 15 courses) and registers schematics for all 35 protocols", () => {
+  it("renders lithium-cell EIS Nyquist, 4-cell balance & thermal-interlock schematic cleanly in neutral and active fault states with CSS tokens only", async () => {
+    const viewsSource = readFileSync(
+      resolve(
+        process.cwd(),
+        "src/components/benchSchematics/wave16HardwareEnergyViews.tsx",
+      ),
+      "utf8",
+    );
+    expect(viewsSource).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
+
+    const neutral = render(
+      <BenchSchematic
+        run={makeRun("battery-eis-and-capacity-fade-triage", [
+          {
+            title: "Synthetic lithium-cell cycler & EIS bench",
+            rows: [
+              [
+                "Enclosure thermal interlock",
+                "NOT VERIFIED (enclosure thermal interlock & scope boundary pending)",
+              ],
+              ["4S cell OCV & balance", "not scanned"],
+              ["Thermocouple continuity", "not checked"],
+              ["EIS Nyquist sweep (0.1 Hz–10 kHz)", "not swept"],
+              ["1C reference discharge pulse", "not run"],
+              ["Capacity retention & CE audit", "not audited"],
+            ],
+          },
+        ])}
+      />,
+    );
+    const neutralSvg = await screen.findByRole("img", {
+      name: "Synthetic lithium-cell Nyquist EIS, 4-cell balance & thermal-interlock schematic",
+    });
+    expect(neutralSvg).toHaveAttribute("aria-labelledby");
+    expect(neutralSvg.querySelector("title")).not.toBeNull();
+    expect(neutralSvg.querySelector("desc")).not.toBeNull();
+    expect(
+      screen.getByRole("list", { name: "Schematic status indicators" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Interlock: Unverified")).toBeInTheDocument();
+    expect(
+      screen.queryByText(
+        /OHMIC RISE|POLARIZATION|IMBALANCED|OPEN CIRCUIT|TRIP/,
+      ),
+    ).toBeNull();
+    neutral.unmount();
+
+    const nyquistPoints = [
+      { freq_hz: 10000, z_real_mohm: 22.1, z_neg_imag_mohm: 1.1 },
+      { freq_hz: 1000, z_real_mohm: 24.5, z_neg_imag_mohm: 14.2 },
+      { freq_hz: 100, z_real_mohm: 62.0, z_neg_imag_mohm: 64.5 },
+      { freq_hz: 10, z_real_mohm: 148.0, z_neg_imag_mohm: 42.0 },
+      { freq_hz: 1, z_real_mohm: 162.5, z_neg_imag_mohm: 11.4 },
+      { freq_hz: 0.1, z_real_mohm: 168.0, z_neg_imag_mohm: 9.8 },
+    ];
+    const active = render(
+      <BenchSchematic
+        run={makeRun(
+          "battery-eis-and-capacity-fade-triage",
+          [
+            {
+              title: "Synthetic lithium-cell cycler & EIS bench",
+              rows: [
+                [
+                  "Enclosure thermal interlock",
+                  "PARKED SAFE (0.0 A DC load open, standby relay latched)",
+                ],
+                [
+                  "4S cell OCV & balance",
+                  "C1 3.850 V, C2 3.848 V, C3 3.562 V, C4 3.851 V (spread 289.0 mV, IMBALANCE ALERT)",
+                ],
+                [
+                  "Thermocouple continuity",
+                  "OPEN CIRCUIT on Cell 2 (loop > 1000 Ω, INTERLOCK FAULT)",
+                ],
+                [
+                  "EIS Nyquist sweep (0.1 Hz–10 kHz)",
+                  "10.0 mV AC: R_s 22.0 mΩ, R_ct 140.5 mΩ (HIGH R_ct)",
+                ],
+                [
+                  "1C reference discharge pulse",
+                  "INTERLOCK TRIP (0.0 A delivered on 1.00C request; open TC inhibited load)",
+                ],
+                [
+                  "Capacity retention & CE audit",
+                  "retention 81.4% (limit ≥ 92%), CE 97.10% (limit ≥ 99.0%) (FADE / CE ALERT)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "scan_four_cell_ocv_balance",
+              label: "Scan 4-cell OCV",
+              params: {},
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Imbalance detected.",
+                  data: {
+                    cell_voltages_v: [3.85, 3.848, 3.562, 3.851],
+                    spread_mv: 289.0,
+                    balance_pass: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "check_thermocouple_continuity",
+              label: "Check thermocouples",
+              params: {},
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Cell 2 open.",
+                  data: {
+                    tc_pass: false,
+                    open_channel: "Cell 2",
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "run_eis_sweep",
+              label: "Run EIS sweep",
+              params: { ac_amplitude_mv: 10 },
+              clock_minutes: 5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "High R_ct.",
+                  data: {
+                    r_s_mohm: 22.0,
+                    r_ct_mohm: 140.5,
+                    ohmic_alert: false,
+                    ct_alert: true,
+                    amplitude_alert: false,
+                    nyquist_points: nyquistPoints,
+                  },
+                },
+              ],
+            },
+            {
+              index: 3,
+              name: "run_1c_discharge_pulse",
+              label: "Run 1C pulse",
+              params: { c_rate: 1.0, cutoff_voltage_v: 3.0 },
+              clock_minutes: 7,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Interlock trip.",
+                  data: {
+                    interlock_tripped: true,
+                    early_cutoff: false,
+                    sag_alert: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 4,
+              name: "audit_coulombic_efficiency_retention",
+              label: "Audit CE",
+              params: {},
+              clock_minutes: 8.5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Retention fade.",
+                  data: {
+                    capacity_retention_pct: 81.4,
+                    coulombic_eff_pct: 97.1,
+                    retention_pass: false,
+                    ce_pass: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+
+    const svg = await screen.findByRole("img", {
+      name: "Synthetic lithium-cell Nyquist EIS, 4-cell balance & thermal-interlock schematic",
+    });
+    expect(screen.getByText("Load: PARKED SAFE (0 A)")).toBeInTheDocument();
+    expect(screen.getByText("TC: OPEN CIRCUIT (Cell 2)")).toBeInTheDocument();
+    expect(
+      screen.getByText("EIS: R_ct 140.5 mΩ (POLARIZATION)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("1C Pulse: INTERLOCK TRIP (0 A)"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("R_s")).toBeInTheDocument();
+    expect(screen.getByText("R_s+R_ct")).toBeInTheDocument();
+    expect(screen.getByText("81.4%")).toBeInTheDocument();
+    expect(svg.querySelector("polyline")).not.toBeNull();
+    expect(svg.querySelector('rect[fill="var(--graph-bg)"]')).not.toBeNull();
+    expect(svg.querySelector('rect[fill="#ffffff"]')).toBeNull();
+    active.unmount();
+  });
+
+  it("renders cleanroom 3-zone cascade, HEPA loading & 0.5 µm particle schematic cleanly in neutral and active fault states", async () => {
+    const neutral = render(
+      <BenchSchematic
+        run={makeRun("cleanroom-hepa-pressure-cascade-triage", [
+          {
+            title: "Synthetic ISO-7 cleanroom & HEPA bench",
+            rows: [
+              [
+                "Manometer zero & AHU boundary",
+                "NOT ZEROED (manometer zero-check & non-certification scope pending)",
+              ],
+              ["3-zone pressure cascade", "not scanned"],
+              ["Prefilter & HEPA static ΔP", "not read"],
+              ["HEPA face vel & perimeter leak", "not scanned"],
+              ["0.5 µm optical particle sweep", "not swept"],
+              ["Airlock door seal & interlock", "not inspected"],
+            ],
+          },
+        ])}
+      />,
+    );
+    const neutralSvg = await screen.findByRole("img", {
+      name: "Synthetic 3-zone cleanroom cascade, HEPA loading & 0.5 µm particle schematic",
+    });
+    expect(neutralSvg).toHaveAttribute("aria-labelledby");
+    expect(neutralSvg.querySelector("title")).not.toBeNull();
+    expect(neutralSvg.querySelector("desc")).not.toBeNull();
+    expect(
+      screen.getByRole("list", { name: "Schematic status indicators" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Manometer: Unverified")).toBeInTheDocument();
+    expect(
+      screen.queryByText(
+        /REVERSED|GASKET LEAK|LOADED|INTERLOCK FAIL|EXCEEDANCE/,
+      ),
+    ).toBeNull();
+    neutral.unmount();
+
+    const active = render(
+      <BenchSchematic
+        run={makeRun(
+          "cleanroom-hepa-pressure-cascade-triage",
+          [
+            {
+              title: "Synthetic ISO-7 cleanroom & HEPA bench",
+              rows: [
+                [
+                  "Manometer zero & AHU boundary",
+                  "AHU SAFE STANDBY (hold tag applied, damper/blower locked for maintenance)",
+                ],
+                [
+                  "3-zone pressure cascade",
+                  "Suite→Airlock -4.8 Pa, Airlock→Corridor +6.2 Pa (Suite vs Corr +1.4 Pa, REVERSAL ALERT)",
+                ],
+                [
+                  "Prefilter & HEPA static ΔP",
+                  "Prefilter 388.0 Pa (limit ≤ 250 Pa), HEPA 192.0 Pa (limit ≤ 350 Pa) (PREFILTER LOADED)",
+                ],
+                [
+                  "HEPA face vel & perimeter leak",
+                  "face vel 0.25 m/s, perimeter leak 0.124% (scan 3.0 cm/s, GASKET LEAK, LOW FACE VEL)",
+                ],
+                [
+                  "0.5 µm optical particle sweep",
+                  "614,200 /m³ @ 0.5 µm (limit ≤ 352,000 /m³, vol 28.3 L, ISO-7 EXCEEDANCE)",
+                ],
+                [
+                  "Airlock door seal & interlock",
+                  "INTERLOCK FAULT, seal gap 5.40 mm, leak 42.0 L/s (FAIL)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "scan_zone_pressure_cascade",
+              label: "Scan cascade",
+              params: {},
+              clock_minutes: 2.5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Pressure reversal.",
+                  data: {
+                    dp_suite_to_airlock_pa: -4.8,
+                    dp_airlock_to_corridor_pa: 6.2,
+                    suite_vs_corridor_pa: 1.4,
+                    reversal_alert: true,
+                    cascade_pass: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "read_filter_static_pressure_drops",
+              label: "Read filter ΔP",
+              params: {},
+              clock_minutes: 3.5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Prefilter loaded.",
+                  data: {
+                    prefilter_dp_pa: 388.0,
+                    hepa_dp_pa: 192.0,
+                    prefilter_alert: true,
+                    hepa_dp_alert: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "scan_hepa_face_and_perimeter_leak",
+              label: "Scan HEPA",
+              params: { scan_speed_cm_s: 3.0 },
+              clock_minutes: 5.5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Gasket bypass.",
+                  data: {
+                    face_velocity_m_s: 0.25,
+                    perimeter_leak_pct: 0.124,
+                    leak_alert: true,
+                    velocity_alert: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 3,
+              name: "sweep_optical_particle_counter",
+              label: "Sweep particles",
+              params: { sample_volume_l: 28.3 },
+              clock_minutes: 7.5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "ISO-7 exceedance.",
+                  data: {
+                    particles_05_per_m3: 614200,
+                    iso7_pass: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 4,
+              name: "inspect_door_seal_and_interlock",
+              label: "Inspect door",
+              params: {},
+              clock_minutes: 8.5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Door interlock fault.",
+                  data: {
+                    door_interlock_ok: false,
+                    door_gap_mm: 5.4,
+                    door_pass: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+
+    const svg = await screen.findByRole("img", {
+      name: "Synthetic 3-zone cleanroom cascade, HEPA loading & 0.5 µm particle schematic",
+    });
+    expect(
+      screen.getByText("AHU: SAFE STANDBY (Hold Tag)"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Cascade: REVERSED (-4.8 Pa)")).toBeInTheDocument();
+    expect(screen.getByText("HEPA: GASKET LEAK (0.124%)")).toBeInTheDocument();
+    expect(
+      screen.getByText("0.5 µm: 614,200 /m³ (ISO-7 FAIL)"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("DOOR INTERLOCK FAIL!")).toBeInTheDocument();
+    expect(screen.getByText("614,200 particles/m³")).toBeInTheDocument();
+    expect(svg.querySelector('rect[fill="var(--graph-bg)"]')).not.toBeNull();
+    expect(svg.querySelector('rect[fill="#ffffff"]')).toBeNull();
+    expect(viewsSourceNoRed()).toBe(true);
+    expect(
+      svg.querySelectorAll('line[stroke="var(--paper)"][stroke-width="3.2"]'),
+    ).toHaveLength(3);
+    expect(
+      svg.querySelector(
+        '[fill="var(--legend-secondary)"], [stroke="var(--legend-secondary)"]',
+      ),
+    ).not.toBeNull();
+    active.unmount();
+
+    function viewsSourceNoRed(): boolean {
+      const src = readFileSync(
+        resolve(
+          process.cwd(),
+          "src/components/benchSchematics/wave16HardwareEnergyViews.tsx",
+        ),
+        "utf8",
+      );
+      return !src.includes("var(--red)");
+    }
+  });
+
+  it.each([
+    {
+      fault: "sei-ohmic-rise",
+      ocvPass: true,
+      tcPass: true,
+      rS: 82.5,
+      rCt: 30.0,
+      ohmicAlert: true,
+      ctAlert: false,
+      ampAlert: false,
+      earlyCutoff: false,
+      sagAlert: true,
+      interlockTripped: false,
+      expectedTexts: ["OHMIC RISE", "HIGH SAG", "Cells & TCs: PASS"],
+    },
+    {
+      fault: "cathode-charge-transfer-polarization",
+      ocvPass: true,
+      tcPass: true,
+      rS: 22.0,
+      rCt: 140.5,
+      ohmicAlert: false,
+      ctAlert: true,
+      ampAlert: false,
+      earlyCutoff: false,
+      sagAlert: false,
+      interlockTripped: false,
+      expectedTexts: ["POLARIZATION", "Cells & TCs: PASS"],
+    },
+    {
+      fault: "cell-imbalance-cutoff",
+      ocvPass: false,
+      tcPass: true,
+      rS: 21.0,
+      rCt: 29.0,
+      ohmicAlert: false,
+      ctAlert: false,
+      ampAlert: false,
+      earlyCutoff: true,
+      sagAlert: false,
+      interlockTripped: false,
+      expectedTexts: ["4S OCV: IMBALANCED", "Early 3.0 V Cutoff"],
+    },
+    {
+      fault: "thermocouple-open-interlock",
+      ocvPass: true,
+      tcPass: false,
+      rS: 20.5,
+      rCt: 28.0,
+      ohmicAlert: false,
+      ctAlert: false,
+      ampAlert: false,
+      earlyCutoff: false,
+      sagAlert: false,
+      interlockTripped: true,
+      expectedTexts: [
+        "TC: OPEN CIRCUIT (Cell 2)",
+        "1C Pulse: INTERLOCK TRIP (0 A)",
+      ],
+    },
+  ])(
+    "renders Battery EIS fault mode $fault accurately from readout.data",
+    async ({
+      ocvPass,
+      tcPass,
+      rS,
+      rCt,
+      ohmicAlert,
+      ctAlert,
+      ampAlert,
+      earlyCutoff,
+      sagAlert,
+      interlockTripped,
+      expectedTexts,
+    }) => {
+      const { container, unmount } = render(
+        <BenchSchematic
+          run={makeRun(
+            "battery-eis-and-capacity-fade-triage",
+            [
+              {
+                title: "Synthetic lithium-cell cycler & EIS bench",
+                rows: [
+                  [
+                    "Enclosure thermal interlock",
+                    "VERIFIED (enclosure closed, synthetic educational cycler armed)",
+                  ],
+                ],
+              },
+            ],
+            [
+              {
+                index: 0,
+                name: "scan_four_cell_ocv_balance",
+                label: "Scan 4-cell OCV",
+                params: {},
+                clock_minutes: 2,
+                events: [
+                  {
+                    kind: "readout",
+                    text: "OCV scan",
+                    data: {
+                      cell_voltages_v: ocvPass
+                        ? [3.85, 3.849, 3.851, 3.85]
+                        : [3.85, 3.848, 3.562, 3.851],
+                      spread_mv: ocvPass ? 2.0 : 289.0,
+                      balance_pass: ocvPass,
+                    },
+                  },
+                ],
+              },
+              {
+                index: 1,
+                name: "check_thermocouple_continuity",
+                label: "Check TC",
+                params: {},
+                clock_minutes: 3,
+                events: [
+                  {
+                    kind: "readout",
+                    text: "TC check",
+                    data: {
+                      tc_pass: tcPass,
+                      open_channel: tcPass ? null : "Cell 2",
+                    },
+                  },
+                ],
+              },
+              {
+                index: 2,
+                name: "run_eis_sweep",
+                label: "Run EIS",
+                params: { ac_amplitude_mv: 10 },
+                clock_minutes: 4,
+                events: [
+                  {
+                    kind: "readout",
+                    text: "EIS sweep",
+                    data: {
+                      r_s_mohm: rS,
+                      r_ct_mohm: rCt,
+                      ohmic_alert: ohmicAlert,
+                      ct_alert: ctAlert,
+                      amplitude_alert: ampAlert,
+                      nyquist_points: [
+                        { freq_hz: 1000, z_real_mohm: rS, z_neg_imag_mohm: 5 },
+                        {
+                          freq_hz: 1,
+                          z_real_mohm: rS + rCt,
+                          z_neg_imag_mohm: 2,
+                        },
+                      ],
+                    },
+                  },
+                ],
+              },
+              {
+                index: 3,
+                name: "run_1c_discharge_pulse",
+                label: "Run pulse",
+                params: {},
+                clock_minutes: 5,
+                events: [
+                  {
+                    kind: "readout",
+                    text: "Pulse",
+                    data: {
+                      interlock_tripped: interlockTripped,
+                      early_cutoff: earlyCutoff,
+                      sag_alert: sagAlert,
+                    },
+                  },
+                ],
+              },
+              {
+                index: 4,
+                name: "audit_coulombic_efficiency_retention",
+                label: "Audit CE",
+                params: {},
+                clock_minutes: 6,
+                events: [
+                  {
+                    kind: "readout",
+                    text: "CE audit",
+                    data: {
+                      capacity_retention_pct: interlockTripped ? 96.5 : 82.0,
+                      coulombic_eff_pct: 99.4,
+                      retention_pass: interlockTripped,
+                      ce_pass: true,
+                    },
+                  },
+                ],
+              },
+            ],
+          )}
+        />,
+      );
+
+      await screen.findByRole("img", {
+        name: "Synthetic lithium-cell Nyquist EIS, 4-cell balance & thermal-interlock schematic",
+      });
+      for (const expectedText of expectedTexts) {
+        expect(container.textContent).toContain(expectedText);
+      }
+      unmount();
+    },
+  );
+
+  it("handles Battery EIS partial checks, NONLINEAR >15 mV, and malformed cell_voltages_v length !== 4 without regex fallbacks", async () => {
+    const partial = render(
+      <BenchSchematic
+        run={makeRun(
+          "battery-eis-and-capacity-fade-triage",
+          [
+            {
+              title: "Synthetic lithium-cell cycler & EIS bench",
+              rows: [
+                // Deliberately misleading panel text to verify regex fallbacks are removed
+                ["4S cell OCV & balance", "C1 3.85 V (PASS)"],
+                [
+                  "EIS Nyquist sweep (0.1 Hz–10 kHz)",
+                  "10.0 mV AC: R_s 18.0 mΩ, R_ct 22.0 mΩ (PASS)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "scan_four_cell_ocv_balance",
+              label: "Scan 4-cell OCV",
+              params: {},
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "OCV",
+                  data: {
+                    cell_voltages_v: [3.85, 3.84, 3.85], // length !== 4
+                    spread_mv: 10.0,
+                    balance_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "run_eis_sweep",
+              label: "Run EIS",
+              params: { ac_amplitude_mv: 45 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "EIS",
+                  data: {
+                    r_s_mohm: 20.0,
+                    r_ct_mohm: 28.0,
+                    ohmic_alert: false,
+                    ct_alert: false,
+                    amplitude_alert: true,
+                    nyquist_points: [
+                      { freq_hz: 1000, z_real_mohm: 20, z_neg_imag_mohm: 4 },
+                    ],
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+
+    await screen.findByRole("img", {
+      name: "Synthetic lithium-cell Nyquist EIS, 4-cell balance & thermal-interlock schematic",
+    });
+    expect(screen.getByText("OCV: PASS · TC: pending")).toBeInTheDocument();
+    expect(screen.queryByText(/Cells & TCs: PASS/)).toBeNull();
+    expect(
+      screen.getAllByText(/NONLINEAR >15 mV/).length,
+    ).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText("—")).toHaveLength(4);
+    partial.unmount();
+  });
+
+  it.each([
+    {
+      fault: "hepa-gasket-bypass",
+      dpSA: 16.0,
+      dpAC: 14.5,
+      reversalAlert: false,
+      cascadePass: true,
+      preDp: 110.0,
+      preAlert: false,
+      faceVel: 0.45,
+      leakPct: 0.125,
+      leakAlert: true,
+      velAlert: false,
+      doorPass: true,
+      particles: 620000,
+      iso7Pass: false,
+      expectedTexts: [
+        "HEPA: GASKET LEAK (0.125%)",
+        "0.5 µm: 620,000 /m³ (ISO-7 FAIL)",
+      ],
+    },
+    {
+      fault: "exhaust-damper-reversal",
+      dpSA: -4.2,
+      dpAC: -2.0,
+      reversalAlert: true,
+      cascadePass: false,
+      preDp: 115.0,
+      preAlert: false,
+      faceVel: 0.44,
+      leakPct: 0.002,
+      leakAlert: false,
+      velAlert: false,
+      doorPass: true,
+      particles: 510000,
+      iso7Pass: false,
+      expectedTexts: [
+        "Cascade: REVERSED (-4.2 Pa)",
+        "REVERSED!",
+        "Filters, HEPA & Door: PASS",
+      ],
+    },
+    {
+      fault: "prefilter-loading-drop",
+      dpSA: 6.0,
+      dpAC: 5.0,
+      reversalAlert: false,
+      cascadePass: false,
+      preDp: 390.0,
+      preAlert: true,
+      faceVel: 0.24,
+      leakPct: 0.002,
+      leakAlert: false,
+      velAlert: true,
+      doorPass: true,
+      particles: 440000,
+      iso7Pass: false,
+      expectedTexts: ["Prefilter: LOADED (390 Pa)", "LOW FACE VEL"],
+    },
+    {
+      fault: "door-interlock-leak",
+      dpSA: 3.5,
+      dpAC: 2.8,
+      reversalAlert: false,
+      cascadePass: false,
+      preDp: 105.0,
+      preAlert: false,
+      faceVel: 0.45,
+      leakPct: 0.002,
+      leakAlert: false,
+      velAlert: false,
+      doorPass: false,
+      particles: 480000,
+      iso7Pass: false,
+      expectedTexts: ["Airlock Door: INTERLOCK FAIL", "DOOR INTERLOCK FAIL!"],
+    },
+  ])(
+    "renders Cleanroom HEPA fault mode $fault accurately from readout.data",
+    async ({
+      dpSA,
+      dpAC,
+      reversalAlert,
+      cascadePass,
+      preDp,
+      preAlert,
+      faceVel,
+      leakPct,
+      leakAlert,
+      velAlert,
+      doorPass,
+      particles,
+      iso7Pass,
+      expectedTexts,
+    }) => {
+      const { container, unmount } = render(
+        <BenchSchematic
+          run={makeRun(
+            "cleanroom-hepa-pressure-cascade-triage",
+            [
+              {
+                title: "Synthetic ISO-7 cleanroom & HEPA bench",
+                rows: [
+                  [
+                    "Manometer zero & AHU boundary",
+                    "ZEROED (0.0 Pa ambient ref, non-certification educational sim)",
+                  ],
+                ],
+              },
+            ],
+            [
+              {
+                index: 0,
+                name: "scan_zone_pressure_cascade",
+                label: "Cascade",
+                params: {},
+                clock_minutes: 1,
+                events: [
+                  {
+                    kind: "readout",
+                    text: "Cascade",
+                    data: {
+                      dp_suite_to_airlock_pa: dpSA,
+                      dp_airlock_to_corridor_pa: dpAC,
+                      suite_vs_corridor_pa: dpSA + dpAC,
+                      reversal_alert: reversalAlert,
+                      cascade_pass: cascadePass,
+                    },
+                  },
+                ],
+              },
+              {
+                index: 1,
+                name: "read_filter_static_pressure_drops",
+                label: "Filter dP",
+                params: {},
+                clock_minutes: 2,
+                events: [
+                  {
+                    kind: "readout",
+                    text: "Filter",
+                    data: {
+                      prefilter_dp_pa: preDp,
+                      hepa_dp_pa: 185.0,
+                      prefilter_alert: preAlert,
+                      hepa_dp_alert: false,
+                      filters_pass: !preAlert,
+                    },
+                  },
+                ],
+              },
+              {
+                index: 2,
+                name: "scan_hepa_face_and_perimeter_leak",
+                label: "HEPA",
+                params: {},
+                clock_minutes: 3,
+                events: [
+                  {
+                    kind: "readout",
+                    text: "HEPA",
+                    data: {
+                      face_velocity_m_s: faceVel,
+                      perimeter_leak_pct: leakPct,
+                      speed_valid: true,
+                      leak_alert: leakAlert,
+                      velocity_alert: velAlert,
+                      hepa_pass: !leakAlert && !velAlert,
+                    },
+                  },
+                ],
+              },
+              {
+                index: 3,
+                name: "sweep_optical_particle_counter",
+                label: "Particles",
+                params: {},
+                clock_minutes: 4,
+                events: [
+                  {
+                    kind: "readout",
+                    text: "Particles",
+                    data: {
+                      particles_05_per_m3: particles,
+                      volume_valid: true,
+                      iso7_pass: iso7Pass,
+                    },
+                  },
+                ],
+              },
+              {
+                index: 4,
+                name: "inspect_door_seal_and_interlock",
+                label: "Door",
+                params: {},
+                clock_minutes: 5,
+                events: [
+                  {
+                    kind: "readout",
+                    text: "Door",
+                    data: {
+                      door_pass: doorPass,
+                    },
+                  },
+                ],
+              },
+            ],
+          )}
+        />,
+      );
+
+      await screen.findByRole("img", {
+        name: "Synthetic 3-zone cleanroom cascade, HEPA loading & 0.5 µm particle schematic",
+      });
+      for (const expectedText of expectedTexts) {
+        expect(container.textContent).toContain(expectedText);
+      }
+      unmount();
+    },
+  );
+
+  it("handles Cleanroom HEPA partial checks, SCAN TOO FAST, UNDER-SAMPLED, and post-sweep prompt", async () => {
+    // 1. Partial checks + speed_valid=false + volume_valid=false
+    const invalidRun = render(
+      <BenchSchematic
+        run={makeRun(
+          "cleanroom-hepa-pressure-cascade-triage",
+          [
+            {
+              title: "Synthetic ISO-7 cleanroom & HEPA bench",
+              rows: [
+                [
+                  "Manometer zero & AHU boundary",
+                  "ZEROED (0.0 Pa ambient ref, non-certification educational sim)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "scan_hepa_face_and_perimeter_leak",
+              label: "HEPA",
+              params: {},
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "HEPA",
+                  data: {
+                    face_velocity_m_s: 0.45,
+                    perimeter_leak_pct: 0.002,
+                    speed_valid: false,
+                    leak_alert: false,
+                    velocity_alert: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "sweep_optical_particle_counter",
+              label: "Particles",
+              params: {},
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Particles",
+                  data: {
+                    particles_05_per_m3: 45000,
+                    volume_valid: false,
+                    iso7_pass: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+
+    await screen.findByRole("img", {
+      name: "Synthetic 3-zone cleanroom cascade, HEPA loading & 0.5 µm particle schematic",
+    });
+    expect(screen.getAllByText(/SCAN TOO FAST/).length).toBeGreaterThanOrEqual(
+      2,
+    );
+    expect(
+      screen.getByText("0.5 µm: 45,000 /m³ (ISO-7 PASS · UNDER-SAMPLED)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("UNDER-SAMPLED (< 10 L) — re-run ≥ 10 L sweep"),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Filters, HEPA & Door: PASS")).toBeNull();
+    invalidRun.unmount();
+
+    // 2. Partial filter-only run + valid 28.3 L sweep updates post-sweep prompt
+    const validSweep = render(
+      <BenchSchematic
+        run={makeRun(
+          "cleanroom-hepa-pressure-cascade-triage",
+          [
+            {
+              title: "Synthetic ISO-7 cleanroom & HEPA bench",
+              rows: [
+                [
+                  "Manometer zero & AHU boundary",
+                  "ZEROED (0.0 Pa ambient ref, non-certification educational sim)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "read_filter_static_pressure_drops",
+              label: "Filter",
+              params: {},
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Filter",
+                  data: {
+                    prefilter_dp_pa: 110.0,
+                    hepa_dp_pa: 185.0,
+                    prefilter_alert: false,
+                    hepa_dp_alert: false,
+                    filters_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "sweep_optical_particle_counter",
+              label: "Particles",
+              params: { sample_volume_l: 28.3 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Particles",
+                  data: {
+                    particles_05_per_m3: 45000,
+                    volume_valid: true,
+                    iso7_pass: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+
+    await screen.findByRole("img", {
+      name: "Synthetic 3-zone cleanroom cascade, HEPA loading & 0.5 µm particle schematic",
+    });
+    expect(screen.getByText("Filters: PASS · pending")).toBeInTheDocument();
+    expect(screen.queryByText("Filters, HEPA & Door: PASS")).toBeNull();
+    expect(
+      screen.getByText(
+        "Particle sweep complete — park AHU safe before sign-off",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/UNDER-SAMPLED/)).toBeNull();
+    validSweep.unmount();
+  });
+
+  it("covers all catalog courses in benchCatalog.ts (including Wave 15 & Wave 16 courses) and registers schematics for all 37 protocols", () => {
     expect(benchCategories.map((c) => c.id)).toContain("core-science");
     expect(benchCategories).toHaveLength(5);
-    expect(benchCatalog).toHaveLength(35);
+    expect(benchCatalog).toHaveLength(37);
 
     for (const proto of benchCatalog) {
       expect(SCHEMATIC_PROTOCOLS.has(proto.id)).toBe(true);
@@ -1942,15 +3017,19 @@ describe("BenchSchematic", () => {
     );
     expect(unlinked).toEqual([]);
 
-    for (const wave15Course of [
+    for (const waveCourse of [
       "optics-photonics-microscopy",
       "microfluidics-lab-on-a-chip",
       "computational-biology-bioinformatics",
       "machine-learning-autonomous-science",
+      "electrochemistry-batteries-energy-storage",
+      "hvac-cleanrooms-environmental-control",
+      "precision-manufacturing-open-hardware-fabrication",
+      "synthetic-biology-genetic-circuits",
     ]) {
-      expect(
-        benchProtocolsForCourse(wave15Course).length,
-      ).toBeGreaterThanOrEqual(1);
+      expect(benchProtocolsForCourse(waveCourse).length).toBeGreaterThanOrEqual(
+        1,
+      );
     }
   });
 });

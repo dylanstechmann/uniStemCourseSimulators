@@ -1,6 +1,6 @@
 # Biotherapeutic Manufacturing Scope Crosswalk
 
-This crosswalk covers `biotherapeutic-manufacturing` version `0.2.0` (14 proposed weeks, 17 modules/lessons; Wave 6H quantitative deepening of modules 01–12 completed 2026-12-20). It is an AI-assisted comparison against official public MIT OpenCourseWare, LibreTexts, and NIST/SEMATECH comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or GMP/regulatory qualification.
+This crosswalk covers `biotherapeutic-manufacturing` version `0.3.0` (14 proposed weeks, 17 modules/lessons; 118 formative practice items including +2 AST-allowlisted `symbolic` and +2 fixed-axis `graph` items added in Wave 16D on 2026-12-24, plus 17 seeded `authored-variants-v1` items, 80 retrieval cards, and 6 zero-point Case Studio entries; Wave 6H quantitative deepening of modules 01–12 completed 2026-12-20). It is an AI-assisted comparison against official public MIT OpenCourseWare, LibreTexts, and NIST/SEMATECH comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or GMP/regulatory qualification.
 
 ## Comparator boundaries
 

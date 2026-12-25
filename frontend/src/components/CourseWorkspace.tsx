@@ -1,13 +1,14 @@
 import { useEffect, useId, useState } from "react";
 import { api, errorMessage } from "../api";
 import { benchProtocolsForCourse } from "../benchCatalog";
-import { studyToolsForCourse } from "../studyTools";
+import { studyToolsForCourse } from "../studyToolCatalog";
 import type {
   Attempt,
   AssessmentPlan,
   CardRating,
   Course,
   CourseSummary,
+  CurriculumMap,
   Gradebook,
   GradedSubmission,
   Lesson,
@@ -37,6 +38,8 @@ export function CourseWorkspace({
   showCases = false,
   enrollmentVersion,
   catalog,
+  curriculum = null,
+  enrolledCourseIds = [],
   enrolled,
   hasSession,
   bookmarked,
@@ -54,6 +57,8 @@ export function CourseWorkspace({
   showCases?: boolean;
   enrollmentVersion?: string;
   catalog: CourseSummary[];
+  curriculum?: CurriculumMap | null;
+  enrolledCourseIds?: string[];
   enrolled: boolean;
   hasSession: boolean;
   bookmarked: boolean;
@@ -342,17 +347,40 @@ export function CourseWorkspace({
   const courseLink = archivedVersion
     ? `#/course/${encodeURIComponent(id)}/version/${encodeURIComponent(archivedVersion)}`
     : `#/course/${encodeURIComponent(id)}`;
-  function prerequisites(ids: string[]) {
+  const enrolledCourseIdSet = new Set(enrolledCourseIds);
+  function prerequisites(ids: string[], showReadiness = false) {
     return ids.length ? (
-      <ul>
-        {ids.map((prerequisite) => (
-          <li key={prerequisite}>
-            <a href={`#/course/${encodeURIComponent(prerequisite)}`}>
-              {catalog.find((item) => item.id === prerequisite)?.title ||
-                prerequisite}
-            </a>
-          </li>
-        ))}
+      <ul className="course-prereq-list">
+        {ids.map((prerequisite) => {
+          const catalogEntry = catalog.find((item) => item.id === prerequisite);
+          const title =
+            catalogEntry?.title ||
+            curriculum?.nodes.find((node) => node.id === prerequisite)?.title ||
+            prerequisite;
+          const satisfied = enrolledCourseIdSet.has(prerequisite);
+          return (
+            <li key={prerequisite} className="course-prereq-item">
+              {catalogEntry ? (
+                <a href={`#/course/${encodeURIComponent(prerequisite)}`}>
+                  {title}
+                </a>
+              ) : (
+                <span>{title}</span>
+              )}
+              {showReadiness && hasSession && (
+                <span
+                  className={`course-prereq-status-chip ${
+                    satisfied ? "is-satisfied" : "is-pending"
+                  }`}
+                  data-satisfied={satisfied ? "true" : "false"}
+                >
+                  <span aria-hidden="true">{satisfied ? "✓" : "○"}</span>{" "}
+                  {satisfied ? "Enrolled" : "Not yet enrolled"}
+                </span>
+              )}
+            </li>
+          );
+        })}
       </ul>
     ) : (
       <p>None represented in the current course graph.</p>
@@ -893,8 +921,69 @@ export function CourseWorkspace({
               {(() => {
                 const relatedTools = studyToolsForCourse(course.id);
                 const relatedBench = benchProtocolsForCourse(course.id);
+                const matchingTracks = (curriculum?.degree_tracks ?? [])
+                  .map((track) => {
+                    const stage = track.foundation_course_ids.includes(
+                      course.id,
+                    )
+                      ? ("Foundation" as const)
+                      : track.core_course_ids.includes(course.id)
+                        ? ("Core" as const)
+                        : track.advanced_or_queued_course_ids.includes(
+                              course.id,
+                            )
+                          ? ("Advanced" as const)
+                          : null;
+                    return stage ? { track, stage } : null;
+                  })
+                  .filter(
+                    (
+                      entry,
+                    ): entry is {
+                      track: NonNullable<
+                        CurriculumMap["degree_tracks"]
+                      >[number];
+                      stage: "Foundation" | "Core" | "Advanced";
+                    } => entry !== null,
+                  );
                 return (
                   <>
+                    {matchingTracks.length > 0 && (
+                      <section
+                        className="card"
+                        aria-labelledby="course-degree-tracks-heading"
+                      >
+                        <h2 id="course-degree-tracks-heading">
+                          Degree tracks containing this course
+                        </h2>
+                        <p className="muted">
+                          Goal-driven self-study tracks that include this course
+                          (planning guides only; not accredited credentials).
+                        </p>
+                        <ul
+                          className="course-track-membership-list"
+                          role="list"
+                        >
+                          {matchingTracks.map(({ track, stage }) => (
+                            <li
+                              key={track.id}
+                              className="course-track-membership-item"
+                            >
+                              <span
+                                className={`course-track-stage-pill course-track-stage-${stage.toLowerCase()}`}
+                              >
+                                {stage}
+                              </span>
+                              <a
+                                href={`#/courses?track=${encodeURIComponent(track.id)}`}
+                              >
+                                {track.title}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+                    )}
                     {relatedTools.length > 0 && (
                       <section
                         className="card"
@@ -959,7 +1048,7 @@ export function CourseWorkspace({
                   ))}
                 </ul>
                 <h3>Required course dependencies</h3>
-                {prerequisites(course.prerequisites.course_ids)}
+                {prerequisites(course.prerequisites.course_ids, true)}
                 <h3>Recommended preparation</h3>
                 {prerequisites(course.prerequisites.recommended_course_ids)}
                 <h3>Concurrent course dependencies</h3>

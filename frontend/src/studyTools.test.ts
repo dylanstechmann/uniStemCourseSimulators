@@ -1,5 +1,6 @@
 import katex from "katex";
 import { describe, expect, it } from "vitest";
+import { studyToolCatalog } from "./studyToolCatalog";
 import {
   calculateStudyTool,
   studyToolCategories,
@@ -331,7 +332,7 @@ describe("scientific study calculations", () => {
 
 describe("materials and chemical engineering study tools", () => {
   it("registers the study tools and their engineering course relationships", () => {
-    expect(studyTools).toHaveLength(63);
+    expect(studyTools).toHaveLength(67);
     expect(
       studyTools.find((tool) => tool.id === "water-storage-interval")
         ?.courseIds,
@@ -768,8 +769,8 @@ describe("storage vs generation dispatch and booking custody tool", () => {
 
 describe("Wave 4 cross-track study tools", () => {
   it("categorizes every tool across the 4 track groups and resolves course-linked tools", () => {
-    expect(studyTools).toHaveLength(63);
-    expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(86);
+    expect(studyTools).toHaveLength(67);
+    expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(90);
     const validCategories = new Set(studyToolCategories.map((item) => item.id));
     for (const tool of studyTools) {
       expect(validCategories.has(tool.category)).toBe(true);
@@ -1235,8 +1236,8 @@ describe("radiation detection and measurement study tools", () => {
 });
 
 describe("Wave 13 domain-native study tools", () => {
-  it("reaches 63 tools with expected category counts", () => {
-    expect(studyTools).toHaveLength(63);
+  it("reaches 67 tools with expected category counts", () => {
+    expect(studyTools).toHaveLength(67);
     const counts = Object.fromEntries(
       studyToolCategories.map((cat) => [
         cat.id,
@@ -1245,9 +1246,9 @@ describe("Wave 13 domain-native study tools", () => {
     );
     expect(counts).toEqual({
       foundational: 20,
-      regenerative: 12,
-      "autonomous-labs": 9,
-      "facilities-nuclear": 22,
+      regenerative: 13,
+      "autonomous-labs": 10,
+      "facilities-nuclear": 24,
     });
   });
 
@@ -1637,8 +1638,8 @@ describe("Wave 15C-1 new course study tools", () => {
     "bayes-opt-gp-acquisition",
   ];
 
-  it("renders valid strict KaTeX equationTex for all 63 tools and avoids raw E-notation in Wave 15C-1 copy", () => {
-    expect(studyTools).toHaveLength(63);
+  it("renders valid strict KaTeX equationTex for all 67 tools and avoids raw E-notation in Wave 15C-1 copy", () => {
+    expect(studyTools).toHaveLength(67);
     for (const tool of studyTools) {
       expect(tool.equationTex.trim().length).toBeGreaterThan(0);
       const html = katex.renderToString(tool.equationTex, {
@@ -1803,7 +1804,7 @@ describe("Wave 15C-1 new course study tools", () => {
       studyToolsForCourse("computational-biology-bioinformatics").map(
         (t) => t.id,
       ),
-    ).toEqual(["bioinformatics-fba-hill-fdr"]);
+    ).toContain("bioinformatics-fba-hill-fdr");
   });
 
   it("computes Bayesian UCB, standardized improvement, F1, Dice-from-IoU, and ridge shrinkage", () => {
@@ -1846,5 +1847,235 @@ describe("Wave 15C-1 new course study tools", () => {
         (t) => t.id,
       ),
     ).toEqual(["bayes-opt-gp-acquisition"]);
+  });
+});
+
+describe("Wave 16C-1 new course study tools", () => {
+  const wave16Ids: StudyToolId[] = [
+    "electrochem-nernst-butler-volmer",
+    "manufacturing-taylor-mrr-abbe",
+    "synbio-rbs-toggle-burden",
+    "hvac-cleanroom-ach-psychrometrics",
+  ];
+
+  it("renders strict KaTeX equationTex for all 67 tools, matches studyToolCatalog parity, uses camelCase field IDs, and enforces synthetic/limitations copy without raw E-notation", () => {
+    expect(studyTools).toHaveLength(67);
+    expect(studyToolCatalog).toHaveLength(67);
+    expect(
+      studyTools.map(({ id, category, title, description, courseIds }) => ({
+        id,
+        category,
+        title,
+        description,
+        courseIds,
+      })),
+    ).toEqual(studyToolCatalog);
+    for (const tool of studyTools) {
+      for (const field of tool.fields) {
+        expect(field.id).not.toContain("_");
+      }
+    }
+    const hvacTool = studyTools.find(
+      (item) => item.id === "hvac-cleanroom-ach-psychrometrics",
+    )!;
+    expect(hvacTool.equationTex).toContain("100\\,\\exp");
+    const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
+    for (const id of wave16Ids) {
+      const tool = studyTools.find((item) => item.id === id)!;
+      const html = katex.renderToString(tool.equationTex, {
+        displayMode: true,
+        throwOnError: true,
+        strict: "error",
+      });
+      expect(html).toContain("katex");
+      expect(html).not.toContain("katex-error");
+      expect(tool.assumptions.toLowerCase()).toContain("synthetic");
+      expect(tool.assumptions.toLowerCase()).toContain("non-operational");
+      expect(tool.assumptions.toLowerCase()).toContain("limitations");
+      for (const text of [
+        tool.title,
+        tool.description,
+        tool.equation,
+        tool.assumptions,
+        ...tool.fields.map((field) => field.label),
+      ]) {
+        expect(text).not.toMatch(rawENotation);
+      }
+      for (const row of calculate(id)) {
+        expect(row.label).not.toMatch(rawENotation);
+        expect(row.unit).not.toMatch(rawENotation);
+      }
+    }
+  });
+
+  it("computes Nernst OCV, linearized Butler–Volmer polarization, power, round-trip efficiency, and ohmic heating", () => {
+    const res = calculate("electrochem-nernst-butler-volmer");
+    const expectedEoc =
+      3.7 - ((8.314462618 * 298.15) / 96485.33212) * Math.log(2);
+    const expectedEta = 2.0 * (0.25 + 0.15);
+    const expectedVd = expectedEoc - expectedEta;
+    expect(res[0].value).toBeCloseTo(expectedEoc, 6);
+    expect(res[1].value).toBeCloseTo(expectedEta, 6);
+    expect(res[2].value).toBeCloseTo(expectedVd, 6);
+    expect(res[3].value).toBeCloseTo(expectedVd * 2.0, 6);
+    expect(res[4].value).toBeCloseTo(99 * (expectedVd / 4.1), 5);
+    expect(res[5].value).toBeCloseTo(1.0, 6);
+
+    const openCircuit = calculate("electrochem-nernst-butler-volmer", {
+      I: "0",
+      qRxn: "1",
+    });
+    expect(openCircuit[0].value).toBeCloseTo(3.7, 6);
+    expect(openCircuit[1].value).toBe(0);
+    expect(openCircuit[2].value).toBeCloseTo(3.7, 6);
+    expect(openCircuit[3].value).toBe(0);
+    expect(openCircuit[5].value).toBe(0);
+
+    expect(() =>
+      calculate("electrochem-nernst-butler-volmer", { n: "1.5" }),
+    ).toThrow(/integer/);
+    expect(() =>
+      calculate("electrochem-nernst-butler-volmer", { I: "20" }),
+    ).toThrow(/short-circuit/);
+    expect(() =>
+      calculate("electrochem-nernst-butler-volmer", { vC: "3.2" }),
+    ).toThrow(/V_c must be at least/);
+    expect(() =>
+      calculate("electrochem-nernst-butler-volmer", {
+        E0: "0.01",
+        qRxn: "1000",
+      }),
+    ).toThrow(/must be positive/);
+    expect(
+      studyToolsForCourse("electrochemistry-batteries-energy-storage").map(
+        (t) => t.id,
+      ),
+    ).toEqual(["electrochem-nernst-butler-volmer"]);
+  });
+
+  it("computes Taylor tool life, MRR, ideal roughness, Abbe offset error, thermal drift, and combined linear error", () => {
+    const res = calculate("manufacturing-taylor-mrr-abbe");
+    expect(res[0].value).toBeCloseTo(16, 6);
+    expect(res[1].value).toBeCloseTo(8, 6);
+    expect(res[2].value).toBeCloseTo(0.5625, 6);
+    expect(res[3].value).toBeCloseTo(3.0, 6);
+    expect(res[4].value).toBeCloseTo(2.808, 6);
+    expect(res[5].value).toBeCloseTo(5.808, 6);
+
+    const doubleSpeed = calculate("manufacturing-taylor-mrr-abbe", {
+      V: "300",
+    });
+    expect(doubleSpeed[0].value).toBeCloseTo(1, 6);
+
+    const zeroOffset = calculate("manufacturing-taylor-mrr-abbe", {
+      lAbbe: "0",
+    });
+    expect(zeroOffset[3].value).toBe(0);
+    expect(zeroOffset[4].value).toBe(0);
+    expect(zeroOffset[5].value).toBe(0);
+
+    expect(() =>
+      calculate("manufacturing-taylor-mrr-abbe", { nTaylor: "1.2" }),
+    ).toThrow(/at most 1/);
+    expect(() =>
+      calculate("manufacturing-taylor-mrr-abbe", { V: "0" }),
+    ).toThrow(/greater than 0/);
+    expect(() =>
+      calculate("manufacturing-taylor-mrr-abbe", {
+        V: "1",
+        cTaylor: "1000",
+        nTaylor: "0.001",
+      }),
+    ).toThrow(/numeric range/);
+    expect(
+      studyToolsForCourse(
+        "precision-manufacturing-open-hardware-fabrication",
+      ).map((t) => t.id),
+    ).toEqual(["manufacturing-taylor-mrr-abbe"]);
+  });
+
+  it("computes leaky Hill repression, fold-change, and ribosomal-burden growth and output attenuation", () => {
+    const res = calculate("synbio-rbs-toggle-burden");
+    expect(res[0].value).toBeCloseTo(24.0, 6);
+    expect(res[1].value).toBeCloseTo(100 / 24, 6);
+    expect(res[2].value).toBeCloseTo(0.96, 6);
+    expect(res[3].value).toBeCloseTo(19.2, 6);
+    expect(res[4].value).toBeCloseTo(20.0, 6);
+
+    const unrepressed = calculate("synbio-rbs-toggle-burden", {
+      R: "0",
+      bLoad: "0",
+    });
+    expect(unrepressed[0].value).toBeCloseTo(100, 6);
+    expect(unrepressed[1].value).toBeCloseTo(1, 6);
+    expect(unrepressed[2].value).toBeCloseTo(1.2, 6);
+    expect(unrepressed[3].value).toBeCloseTo(100, 6);
+    expect(unrepressed[4].value).toBe(0);
+
+    const saturatedLeaky = calculate("synbio-rbs-toggle-burden", {
+      R: "1e100",
+      n: "20",
+    });
+    expect(saturatedLeaky[0].value).toBeCloseTo(5.0, 6);
+    expect(saturatedLeaky[1].value).toBeCloseTo(20.0, 6);
+
+    expect(() =>
+      calculate("synbio-rbs-toggle-burden", {
+        R: "1e100",
+        n: "20",
+        fLeak: "0",
+      }),
+    ).toThrow(/numeric range/);
+    expect(() =>
+      calculate("synbio-rbs-toggle-burden", { fLeak: "1.1" }),
+    ).toThrow(/at most 1/);
+    expect(
+      studyToolsForCourse("synthetic-biology-genetic-circuits").map(
+        (t) => t.id,
+      ),
+    ).toEqual(["synbio-rbs-toggle-burden"]);
+    expect(
+      studyToolsForCourse("computational-biology-bioinformatics").map(
+        (t) => t.id,
+      ),
+    ).toEqual(["bioinformatics-fba-hill-fdr", "synbio-rbs-toggle-burden"]);
+  });
+
+  it("computes cleanroom HEPA decay rate, remaining particle fraction, t_99, envelope load, and ERV sensible savings", () => {
+    const res = calculate("hvac-cleanroom-ach-psychrometrics");
+    const kEff = 20 * 0.9997;
+    const remPct = 100 * Math.exp((-kEff * 10) / 60);
+    const t99 = (60 * Math.log(100)) / kEff;
+    const qGross = 1.2 * 1.005 * 0.5 * 15;
+    expect(res[0].value).toBeCloseTo(kEff, 6);
+    expect(res[1].value).toBeCloseTo(remPct, 5);
+    expect(res[2].value).toBeCloseTo(t99, 5);
+    expect(res[3].value).toBeCloseTo(0.81, 6);
+    expect(res[4].value).toBeCloseTo(0.25 * qGross, 6);
+    expect(res[5].value).toBeCloseTo(0.75 * qGross, 6);
+    expect(res[4].value + res[5].value).toBeCloseTo(qGross, 6);
+
+    const zeroTimeNoErv = calculate("hvac-cleanroom-ach-psychrometrics", {
+      tMin: "0",
+      epsErv: "0",
+    });
+    expect(zeroTimeNoErv[1].value).toBeCloseTo(100, 6);
+    expect(zeroTimeNoErv[4].value).toBeCloseTo(qGross, 6);
+    expect(zeroTimeNoErv[5].value).toBe(0);
+
+    expect(() =>
+      calculate("hvac-cleanroom-ach-psychrometrics", { etaHepa: "0" }),
+    ).toThrow(/greater than 0/);
+    expect(() =>
+      calculate("hvac-cleanroom-ach-psychrometrics", { epsErv: "105" }),
+    ).toThrow(/at most 100/);
+    expect(
+      studyToolsForCourse("hvac-cleanrooms-environmental-control").map(
+        (t) => t.id,
+      ),
+    ).toEqual(["hvac-cleanroom-ach-psychrometrics"]);
+    expect(studyToolsForCourse("lab-biosafety").map((t) => t.id)).toContain(
+      "hvac-cleanroom-ach-psychrometrics",
+    );
   });
 });

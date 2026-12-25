@@ -1,6 +1,6 @@
 # Materials Science scope crosswalk
 
-This crosswalk covers version 0.3.0, an explicitly partial university survey with fourteen routes grouped into twelve thematic modules across fourteen proposed periods. It was updated with AI assistance on 2026-12-22 from the deepened first-principles KaTeX readings and the official public comparator pages. It is an **agent-run comparison**, not scientific or engineering review. Topic alignment establishes no equivalence, credit, endorsement, physical validation or material approval.
+This crosswalk covers version 0.4.0, an explicitly partial university survey with fourteen routes grouped into twelve thematic modules across fourteen proposed periods (100 formative practice items including 24 seeded numeric variants and +2 AST-allowlisted `symbolic` / +2 fixed-axis `graph` items added in Wave 16D on 2026-12-24, alongside 54 retrieval cards and 6 zero-point Case Studio entries). It was updated with AI assistance on 2026-12-22 from the deepened first-principles KaTeX readings and on 2026-12-24 for Wave 16D from the official public comparator pages. It is an **agent-run comparison**, not scientific or engineering review. Topic alignment establishes no equivalence, credit, endorsement, physical validation or material approval.
 
 ## Comparator boundaries
 

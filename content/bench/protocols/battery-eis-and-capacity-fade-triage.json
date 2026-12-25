@@ -1,0 +1,376 @@
+{
+  "schema_version": "1.0",
+  "id": "battery-eis-and-capacity-fade-triage",
+  "version": "0.1.0",
+  "title": "Lithium-cell cycling, EIS impedance & thermal-interlock triage",
+  "layer": 2,
+  "summary": "Triage a synthetic 4-cell lithium-ion cycling & electrochemical impedance spectroscopy (EIS) bench: verify the enclosure thermal-interlock boundary, scan 4-cell OCV balance, check 4-channel thermocouple continuity, run a small-signal 0.1 Hz–10 kHz Randles EIS sweep (R_s and R_ct), run a 1C reference discharge pulse, audit coulombic efficiency and capacity retention, park the DC load safely, and classify the hidden electrochemical or interlock fault.",
+  "scenario": "A synthetic teaching 4-series (4S) 4.00 Ah lithium-cell module on an enclosed potentiostat/cycler test stand has been flagged for capacity loss or blocked high-rate cycling. Strictly a synthetic educational cell-tester model — non-operational, NOT UL 9540A / UN 38.3 / IEC 62133 battery-safety or fire-safety certification, and NOT operational BMS servicing guidance. Verify the enclosure thermal-interlock boundary first, scan 4-cell OCV voltage spread (limit ≤ 25 mV), check all 4 thermocouple continuity loops (≤ 50 Ω), run a small-signal EIS sweep (0.1 Hz–10 kHz at ≤ 15 mV AC) to separate high-frequency ohmic resistance R_s (≤ 40 mΩ) from mid-frequency charge-transfer resistance R_ct (≤ 55 mΩ), run a safe 1C reference discharge pulse (0.5–1.5 C, cutoff ≥ 3.0 V), audit usable capacity retention (≥ 92%) and coulombic efficiency (≥ 99.0%), disconnect and park the DC load safely to 0.0 A, and submit your root-cause diagnosis and corrective action.",
+  "guided_steps": [
+    "Verify the enclosure thermal-interlock and non-operational educational scope boundary before energizing any diagnostic bus.",
+    "Scan the 4-cell series open-circuit voltages (OCV) to check whether voltage spread exceeds the 25 mV balance threshold.",
+    "Check thermocouple continuity and ambient readings across all 4 cell channels to verify closed-loop thermal protection.",
+    "Run a linear small-signal EIS sweep (0.1 Hz–10 kHz at 5–15 mV AC, e.g. 10 mV) to inspect R_s, R_ct, and the Randles Nyquist semicircle.",
+    "Run a safe reference discharge pulse (e.g., 1.0 C with a 3.0 V lower cutoff) to observe instantaneous ohmic drop, polarization sag, premature cell cutoff, or thermal-interlock trip.",
+    "Audit cycle coulombic efficiency (≥ 99.0%) and usable capacity retention (≥ 92%) against the 4.00 Ah rated baseline.",
+    "Disconnect the DC load (0.0 A) and park the synthetic cell tester in open-circuit safe standby before finishing.",
+    "Submit the root-cause battery or thermal-interlock fault and matching corrective action based strictly on your bench telemetry."
+  ],
+  "parameters": [
+    {
+      "name": "nominal_pack_capacity_ah",
+      "value": 4.0,
+      "unit": "Ah",
+      "label": "Synthetic 4S lithium module rated capacity",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Teaching cell-module capacity establishing 1C = 4.00 A reference discharge current."
+      }
+    },
+    {
+      "name": "ocv_spread_limit_mv",
+      "value": 25.0,
+      "unit": "mV",
+      "label": "Maximum acceptable 4-cell open-circuit voltage spread",
+      "source": {
+        "kind": "cited",
+        "source_id": "ebes-doe-oe-storage",
+        "location": "Series-string cell balancing and pack-level usable capacity constraints in energy storage systems"
+      }
+    },
+    {
+      "name": "tc_loop_resistance_limit_ohm",
+      "value": 50.0,
+      "unit": "ohm",
+      "label": "Maximum acceptable Type-K thermocouple sensor loop resistance",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic continuity ceiling separating intact cell thermocouples from open-circuit interlock faults."
+      }
+    },
+    {
+      "name": "eis_max_small_signal_mv",
+      "value": 15.0,
+      "unit": "mV",
+      "label": "Maximum small-signal AC perturbation amplitude for linear EIS",
+      "source": {
+        "kind": "cited",
+        "source_id": "ebes-mit-10-626",
+        "location": "Linearized Butler-Volmer electrochemical impedance spectroscopy perturbation regime"
+      }
+    },
+    {
+      "name": "r_s_limit_mohm",
+      "value": 40.0,
+      "unit": "mohm",
+      "label": "Maximum acceptable high-frequency ohmic + SEI resistance R_s",
+      "source": {
+        "kind": "cited",
+        "source_id": "ebes-mit-10-626",
+        "location": "High-frequency Nyquist real-axis intercept representing electrolyte, SEI, and contact ohmic resistance"
+      }
+    },
+    {
+      "name": "r_ct_limit_mohm",
+      "value": 55.0,
+      "unit": "mohm",
+      "label": "Maximum acceptable mid-frequency charge-transfer resistance R_ct",
+      "source": {
+        "kind": "cited",
+        "source_id": "ebes-nist-electrochem",
+        "location": "Randles semicircle diameter characterizing interfacial charge-transfer kinetics and electrode polarization"
+      }
+    },
+    {
+      "name": "max_safe_pulse_c_rate",
+      "value": 1.5,
+      "unit": "C",
+      "label": "Maximum safe educational reference discharge pulse rate",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Caps synthetic diagnostic pulse current to 1.5C (6.0 A) in the teaching test bench."
+      }
+    },
+    {
+      "name": "min_safe_cutoff_v",
+      "value": 3.0,
+      "unit": "V",
+      "label": "Minimum safe per-cell lower cutoff voltage during discharge pulse",
+      "source": {
+        "kind": "cited",
+        "source_id": "ebes-doe-oe-storage",
+        "location": "Safe voltage-window enforcement to prevent lithium-cell over-discharge degradation"
+      }
+    },
+    {
+      "name": "pulse_sag_limit_mv",
+      "value": 260.0,
+      "unit": "mV",
+      "label": "Maximum nominal total 1C pulse voltage sag",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic 1C pulse voltage-drop alert boundary distinguishing healthy impedance from high ohmic or kinetic loss."
+      }
+    },
+    {
+      "name": "capacity_retention_min_pct",
+      "value": 92.0,
+      "unit": "%",
+      "label": "Minimum acceptable usable capacity retention against rated baseline",
+      "source": {
+        "kind": "cited",
+        "source_id": "ebes-nist-electrochem",
+        "location": "Cycle capacity-retention benchmarking for electrochemical energy storage diagnostics"
+      }
+    },
+    {
+      "name": "coulombic_efficiency_min_pct",
+      "value": 99.0,
+      "unit": "%",
+      "label": "Minimum acceptable cycle coulombic efficiency",
+      "source": {
+        "kind": "cited",
+        "source_id": "ebes-mit-10-626",
+        "location": "Coulombic efficiency as a metric of parasitic side reactions versus reversible capacity loss"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_enclosure_thermal_interlock",
+      "label": "Verify enclosure thermal-interlock & scope boundary",
+      "params": []
+    },
+    {
+      "name": "scan_four_cell_ocv_balance",
+      "label": "Scan 4-cell OCV & voltage-spread balance",
+      "params": []
+    },
+    {
+      "name": "check_thermocouple_continuity",
+      "label": "Check 4-channel thermocouple continuity",
+      "params": []
+    },
+    {
+      "name": "run_eis_sweep",
+      "label": "Run 0.1 Hz–10 kHz EIS Nyquist sweep",
+      "params": [
+        {
+          "name": "ac_amplitude_mv",
+          "label": "AC perturbation amplitude",
+          "type": "number",
+          "min": 5,
+          "max": 50,
+          "unit": "mV"
+        }
+      ]
+    },
+    {
+      "name": "run_1c_discharge_pulse",
+      "label": "Run 1C reference discharge pulse",
+      "params": [
+        {
+          "name": "c_rate",
+          "label": "Discharge C-rate",
+          "type": "number",
+          "min": 0.2,
+          "max": 3.0,
+          "unit": "C"
+        },
+        {
+          "name": "cutoff_voltage_v",
+          "label": "Per-cell lower cutoff voltage",
+          "type": "number",
+          "min": 2.5,
+          "max": 3.5,
+          "unit": "V"
+        }
+      ]
+    },
+    {
+      "name": "audit_coulombic_efficiency_retention",
+      "label": "Audit coulombic efficiency & capacity retention",
+      "params": []
+    },
+    {
+      "name": "disconnect_load_and_park_safe",
+      "label": "Disconnect DC load (0 A) & park tester safe",
+      "params": []
+    },
+    {
+      "name": "submit_battery_triage",
+      "label": "Submit lithium-cell triage diagnosis & corrective action",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Primary electrochemical or interlock fault",
+          "type": "choice",
+          "options": [
+            {
+              "value": "sei-ohmic-rise",
+              "label": "SEI / contact ohmic resistance rise (shifted R_s & high instantaneous IR sag)"
+            },
+            {
+              "value": "cathode-charge-transfer-polarization",
+              "label": "Cathode charge-transfer polarization (expanded R_ct semicircle & low CE)"
+            },
+            {
+              "value": "cell-imbalance-cutoff",
+              "label": "4S cell imbalance causing premature 3.0 V discharge cutoff"
+            },
+            {
+              "value": "thermocouple-open-interlock",
+              "label": "Open cell thermocouple triggering BMS thermal-interlock load trip"
+            },
+            {
+              "value": "nominal-pack-ready",
+              "label": "Nominal pack impedance, balance, and interlocks — no fault present"
+            }
+          ]
+        },
+        {
+          "name": "corrective_action",
+          "label": "Corrective action & disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "retire-high-ohmic-cell-and-verify-busbar-contacts",
+              "label": "Retire high-ohmic cell and inspect/re-torque busbar tab contacts"
+            },
+            {
+              "value": "derate-c-rate-and-quarantine-degraded-cathode-cell",
+              "label": "Derate cycling C-rate and quarantine degraded high-R_ct cell"
+            },
+            {
+              "value": "perform-controlled-top-balance-and-audit-bms-bleed",
+              "label": "Perform controlled cell top-balance and audit BMS bleed circuit"
+            },
+            {
+              "value": "repair-open-thermocouple-channel-before-rearming-load",
+              "label": "Repair open thermocouple lead and verify continuity before re-arming load"
+            },
+            {
+              "value": "clear-pack-for-high-rate-cycling-without-remediation",
+              "label": "Clear pack for full-rate cycling without remediation"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "thermal-interlock-boundary-verified",
+      "severity": "critical",
+      "description": "Verify the enclosure thermal-interlock status and non-operational educational scope boundary before testing.",
+      "rationale": "Confirming thermal containment and open DC load relays before probing prevents unmonitored load application.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Mandatory educational bench precondition."
+      }
+    },
+    {
+      "id": "cell-ocv-balance-scanned",
+      "severity": "major",
+      "description": "Scan open-circuit voltages across all 4 series cells and evaluate voltage spread (limit ≤ 25 mV).",
+      "rationale": "Series-pack voltage imbalance limits usable pack energy by triggering early lower-cutoff on the weakest cell despite healthy impedance.",
+      "source": {
+        "kind": "cited",
+        "source_id": "ebes-doe-oe-storage",
+        "location": "Series cell-voltage monitoring and balance diagnostics in multi-cell battery strings"
+      }
+    },
+    {
+      "id": "thermocouple-continuity-checked",
+      "severity": "critical",
+      "description": "Verify loop continuity (≤ 50 Ω) and ambient temperatures across all 4 cell thermocouples.",
+      "rationale": "An open thermocouple disables temperature protection and legitimately trips BMS load interlocks before high-current cycling.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Sensor continuity verification separates instrumentation faults from electrochemical fade."
+      }
+    },
+    {
+      "id": "eis-impedance-swept",
+      "severity": "critical",
+      "description": "Run a linear small-signal (≤ 15 mV AC) 0.1 Hz–10 kHz EIS sweep to separate R_s and R_ct.",
+      "rationale": "Small-signal Randles Nyquist analysis distinguishes high-frequency ohmic/SEI rise (R_s) from mid-frequency interfacial charge-transfer polarization (R_ct).",
+      "source": {
+        "kind": "cited",
+        "source_id": "ebes-mit-10-626",
+        "location": "Electrochemical impedance spectroscopy separation of ohmic resistance and charge-transfer kinetics"
+      }
+    },
+    {
+      "id": "discharge-pulse-executed",
+      "severity": "critical",
+      "description": "Execute a safe reference discharge pulse (0.5–1.5 C, cutoff ≥ 3.0 V) to verify sag, cutoff, or interlock trip.",
+      "rationale": "Testing under bounded C-rate and cutoff limits confirms real-load voltage behavior without driving cells into over-discharge.",
+      "source": {
+        "kind": "cited",
+        "source_id": "ebes-doe-oe-storage",
+        "location": "Reference discharge pulse characterization within safe voltage and C-rate envelopes"
+      }
+    },
+    {
+      "id": "coulombic-efficiency-audited",
+      "severity": "major",
+      "description": "Audit usable capacity retention (≥ 92%) and coulombic efficiency (≥ 99.0%) against rated baseline.",
+      "rationale": "Comparing capacity retention with coulombic efficiency separates reversible imbalance/IR cutoff from parasitic cathode degradation.",
+      "source": {
+        "kind": "cited",
+        "source_id": "ebes-nist-electrochem",
+        "location": "Capacity-retention and coulombic-efficiency degradation indicators"
+      }
+    },
+    {
+      "id": "load-parked-safe",
+      "severity": "critical",
+      "description": "Disconnect the DC electronic load (0.0 A) and park the cell tester in safe standby before ending.",
+      "rationale": "Parking the tester in open-circuit standby eliminates parasitic drain and unintentional re-energization.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Safe bench teardown gate."
+      }
+    },
+    {
+      "id": "battery-fault-classified",
+      "severity": "major",
+      "description": "Classify the hidden electrochemical, balance, or thermal-interlock fault accurately from visible telemetry.",
+      "rationale": "Accurate root-cause isolation prevents inappropriate remedies such as bypassing thermal interlocks or cycling degraded cells.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Diagnostic synthesis across OCV, thermocouple, EIS, pulse, and retention data."
+      }
+    },
+    {
+      "id": "corrective-action-matched",
+      "severity": "critical",
+      "description": "Select the matching corrective action after completing all diagnostics and parking load safe; never release a faulted pack.",
+      "rationale": "Clearing a pack with open thermal sensing, severe imbalance, or elevated impedance risks accelerated degradation or unsafe operation.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Critical safe-disposition gate."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "ebes-mit-10-626",
+      "use": "Conceptual electrochemical theory for Randles impedance (R_s vs. R_ct), small-signal EIS linearity, and coulombic efficiency."
+    },
+    {
+      "source_id": "ebes-nist-electrochem",
+      "use": "Reference context for electrochemical measurement diagnostics, charge-transfer characterization, and capacity-retention tracking."
+    },
+    {
+      "source_id": "ebes-doe-oe-storage",
+      "use": "System-level energy-storage context for series cell balancing, safe voltage cutoff windows, and battery management diagnostics."
+    }
+  ],
+  "limitations": [
+    "Strictly a synthetic educational lithium-cell tester model — non-operational, NOT UL 9540A, UN 38.3, IEC 62133, or fire-safety certification, and NOT operational battery-pack servicing authorization.",
+    "Uses a lumped 12-point Randles-plus-Warburg equivalent circuit and simplified scalar pulse/retention equations rather than coupled porous-electrode Newman P2D or thermal-runaway models.",
+    "Real lithium-ion battery testing requires institutional safety approval, rated thermal chambers, fire-suppression engineering controls, calibrated potentiostats, and supervised engineering sign-off."
+  ]
+}

@@ -131,6 +131,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "robotics-mechatronics",
       "instrumentation-and-sensors",
       "lab-measurement",
+      "precision-manufacturing-open-hardware-fabrication",
     ],
   },
   {
@@ -165,6 +166,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "biotherapeutic-manufacturing",
       "chemical-engineering-foundations",
       "chemical-process-design-scale-up",
+      "synthetic-biology-genetic-circuits",
     ],
   },
   {
@@ -213,6 +215,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "genetics",
       "biotherapeutic-manufacturing",
       "drug-discovery-translation",
+      "synthetic-biology-genetic-circuits",
     ],
   },
   {
@@ -226,6 +229,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "statics-materials",
       "materials-science",
       "structural-design-site-systems",
+      "precision-manufacturing-open-hardware-fabrication",
     ],
   },
   {
@@ -420,6 +424,29 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "fluid-mechanics",
       "autonomous-labs-automation",
       "tissue-engineered-drug-discovery",
+    ],
+  },
+  {
+    id: "battery-eis-and-capacity-fade-triage",
+    title: "Lithium-cell cycling, EIS impedance & thermal-interlock triage",
+    category: "facilities-nuclear",
+    courseIds: [
+      "electrochemistry-batteries-energy-storage",
+      "power-systems-lab-energy",
+      "physical-chemistry",
+      "instrumentation-and-sensors",
+    ],
+  },
+  {
+    id: "cleanroom-hepa-pressure-cascade-triage",
+    title:
+      "Cleanroom positive-pressure cascade, HEPA integrity & particle-count triage",
+    category: "facilities-nuclear",
+    courseIds: [
+      "hvac-cleanrooms-environmental-control",
+      "lab-biosafety",
+      "construction-engineering",
+      "biotherapeutic-manufacturing",
     ],
   },
 ];

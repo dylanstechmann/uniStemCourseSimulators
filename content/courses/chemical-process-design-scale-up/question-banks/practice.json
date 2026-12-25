@@ -4740,6 +4740,404 @@
           }
         ]
       }
+    },
+    {
+      "id": "chemical-process-design-scale-up-1:symbolic-sensible-exchanger-duty",
+      "type": "symbolic",
+      "prompt": "For a synthetic single-phase generic-species process stream of mass flow rate m_dot and constant specific heat capacity Cp heated from inlet temperature T_in to outlet temperature T_out with negligible phase change, shaft work, and heat loss, enter a symbolic expression for the sensible heat exchanger duty Q_dot in terms of m_dot, Cp, T_out, and T_in.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-process-design-scale-up-1-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "m_dot * Cp * (T_out - T_in)",
+        "variables": [
+          "m_dot",
+          "Cp",
+          "T_out",
+          "T_in"
+        ],
+        "assumptions": {
+          "m_dot": {
+            "positive": true
+          },
+          "Cp": {
+            "positive": true
+          },
+          "T_out": {
+            "real": true
+          },
+          "T_in": {
+            "real": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Multiply the heat-capacity flow rate (m_dot · Cp) by the temperature change (T_out − T_in).",
+        "solution": "Under the declared steady constant-Cp single-phase model, sensible exchanger duty is Q_dot = m_dot * Cp * (T_out - T_in). This screening energy balance does not supply an equipment rating or mechanical design.",
+        "lesson_ids": [
+          "chemical-process-design-scale-up-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.4.0): Original synthetic chemical process design symbolic formative item authored with AI assistance; all streams and generic species A/B/I are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-process-design-scale-up-10:symbolic-purge-inert-balance",
+      "type": "symbolic",
+      "prompt": "In a synthetic steady-state reactor-recycle-purge flowsheet where fresh feed of total molar flow rate F_in carries generic inert species I at mole fraction x_in, and inert I exits the envelope exclusively in a purge stream at mole fraction x_p (zero reaction or product-stream loss of I), enter a symbolic expression for the required total purge molar flow rate F_p in terms of F_in, x_in, and x_p.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-process-design-scale-up-10-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "F_in * x_in / x_p",
+        "variables": [
+          "F_in",
+          "x_in",
+          "x_p"
+        ],
+        "assumptions": {
+          "F_in": {
+            "positive": true
+          },
+          "x_in": {
+            "positive": true
+          },
+          "x_p": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Equate the steady-state overall inert inflow (F_in · x_in) to the purge inert outflow (F_p · x_p) and solve for F_p.",
+        "solution": "From the overall steady-state inert balance F_in * x_in = F_p * x_p, the required purge flow rate is F_p = F_in * x_in / x_p.",
+        "lesson_ids": [
+          "chemical-process-design-scale-up-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.4.0): Original synthetic chemical process design symbolic formative item authored with AI assistance; all streams and generic species A/B/I are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-process-design-scale-up-12:graph-countercurrent-hx-temperature-profile",
+      "type": "graph",
+      "prompt": "Using the synthetic temperature replicates below for a balanced counter-current heat exchanger (equal heat-capacity flow rates, constant overall transfer coefficient, zero heat loss) in which generic hot stream H1 cools from 420 K at normalized axial position z = 0 to 340 K at z = 1 against generic cold stream C1 heating from 320 K at z = 1 to 400 K at z = 0 (so T_H(z) = 420 − 80·z K with uniform 20 K approach), compute each axial station's mean hot-stream temperature T_H and plot the three (z, T_H) coordinates at z = 0.25, 0.50, and 0.75.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Normalized axial position z = x / L (dimensionless)",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y_axis": {
+          "label": "Mean hot-stream temperature T_H (K)",
+          "minimum": 320,
+          "maximum": 440
+        },
+        "points": [
+          {
+            "id": "z_0p25",
+            "label": "z = 0.25"
+          },
+          {
+            "id": "z_0p50",
+            "label": "z = 0.50"
+          },
+          {
+            "id": "z_0p75",
+            "label": "z = 0.75"
+          }
+        ],
+        "observations": [
+          {
+            "id": "z_0p25",
+            "x": 0.25,
+            "values": [
+              398,
+              400,
+              402
+            ]
+          },
+          {
+            "id": "z_0p50",
+            "x": 0.5,
+            "values": [
+              378,
+              380,
+              382
+            ]
+          },
+          {
+            "id": "z_0p75",
+            "x": 0.75,
+            "values": [
+              358,
+              360,
+              362
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "chemical-process-design-scale-up-12-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "z_0p25",
+            "x": 0.25,
+            "y": 400,
+            "x_tolerance": 0,
+            "y_tolerance": 2
+          },
+          {
+            "id": "z_0p50",
+            "x": 0.5,
+            "y": 380,
+            "x_tolerance": 0,
+            "y_tolerance": 2
+          },
+          {
+            "id": "z_0p75",
+            "x": 0.75,
+            "y": 360,
+            "x_tolerance": 0,
+            "y_tolerance": 2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "z_0p25_x",
+            "criterion": "Quarter-length axial position coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first axial station is plotted at z = 0.25."
+            ]
+          },
+          {
+            "id": "z_0p25_y",
+            "criterion": "Quarter-length mean hot-stream temperature coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [398, 400, 402] average to T_H = 400 K = 420 − 80(0.25)."
+            ]
+          },
+          {
+            "id": "z_0p50_x",
+            "criterion": "Mid-length axial position coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The center axial station is plotted at z = 0.50."
+            ]
+          },
+          {
+            "id": "z_0p50_y",
+            "criterion": "Mid-length mean hot-stream temperature coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [378, 380, 382] average to T_H = 380 K = 420 − 80(0.50)."
+            ]
+          },
+          {
+            "id": "z_0p75_x",
+            "criterion": "Three-quarter-length axial position coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The downstream axial station is plotted at z = 0.75."
+            ]
+          },
+          {
+            "id": "z_0p75_y",
+            "criterion": "Three-quarter-length mean hot-stream temperature coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [358, 360, 362] average to T_H = 360 K = 420 − 80(0.75)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three synthetic temperature replicates at each normalized position z and verify linear cooling T_H(z) = 420 − 80·z K for a balanced counter-current exchanger.",
+        "solution": "The sample means are (0.25, 400), (0.50, 380), and (0.75, 360), reflecting the linear temperature profile and constant 20 K driving force of a balanced counter-current exchanger.",
+        "lesson_ids": [
+          "chemical-process-design-scale-up-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.4.0): Original synthetic chemical process design interactive graph item authored with AI assistance; all streams and generic species A/B/I are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-process-design-scale-up-10:graph-purge-flow-vs-inert-ceiling",
+      "type": "graph",
+      "prompt": "Using the synthetic purge-flow replicates below for a steady-state reactor-recycle-purge loop receiving generic inert species I at constant fresh-feed rate F_in·x_in = 6.0 kmol/h (so F_p(x_p) = 6.0 / x_p kmol/h), compute each inert ceiling's mean required purge flow F_p and plot the three (x_p, F_p) coordinates at x_p = 0.10, 0.20, and 0.40.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Recycle/purge inert mole-fraction ceiling x_p (dimensionless)",
+          "minimum": 0,
+          "maximum": 0.5
+        },
+        "y_axis": {
+          "label": "Mean required purge flow F_p (kmol/h)",
+          "minimum": 0,
+          "maximum": 70
+        },
+        "points": [
+          {
+            "id": "xp_0p10",
+            "label": "x_p = 0.10"
+          },
+          {
+            "id": "xp_0p20",
+            "label": "x_p = 0.20"
+          },
+          {
+            "id": "xp_0p40",
+            "label": "x_p = 0.40"
+          }
+        ],
+        "observations": [
+          {
+            "id": "xp_0p10",
+            "x": 0.1,
+            "values": [
+              58.5,
+              60.0,
+              61.5
+            ]
+          },
+          {
+            "id": "xp_0p20",
+            "x": 0.2,
+            "values": [
+              29.0,
+              30.0,
+              31.0
+            ]
+          },
+          {
+            "id": "xp_0p40",
+            "x": 0.4,
+            "values": [
+              14.5,
+              15.0,
+              15.5
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "chemical-process-design-scale-up-10-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "xp_0p10",
+            "x": 0.1,
+            "y": 60.0,
+            "x_tolerance": 0,
+            "y_tolerance": 1.0
+          },
+          {
+            "id": "xp_0p20",
+            "x": 0.2,
+            "y": 30.0,
+            "x_tolerance": 0,
+            "y_tolerance": 1.0
+          },
+          {
+            "id": "xp_0p40",
+            "x": 0.4,
+            "y": 15.0,
+            "x_tolerance": 0,
+            "y_tolerance": 1.0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "xp_0p10_x",
+            "criterion": "Strict inert-ceiling mole-fraction coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The strictest recycle inert cap is plotted at x_p = 0.10."
+            ]
+          },
+          {
+            "id": "xp_0p10_y",
+            "criterion": "Strict inert-ceiling mean purge flow coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [58.5, 60.0, 61.5] average to F_p = 60.0 kmol/h = 6.0 / 0.10."
+            ]
+          },
+          {
+            "id": "xp_0p20_x",
+            "criterion": "Moderate inert-ceiling mole-fraction coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The intermediate recycle inert cap is plotted at x_p = 0.20."
+            ]
+          },
+          {
+            "id": "xp_0p20_y",
+            "criterion": "Moderate inert-ceiling mean purge flow coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [29.0, 30.0, 31.0] average to F_p = 30.0 kmol/h = 6.0 / 0.20."
+            ]
+          },
+          {
+            "id": "xp_0p40_x",
+            "criterion": "Relaxed inert-ceiling mole-fraction coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The highest recycle inert cap is plotted at x_p = 0.40."
+            ]
+          },
+          {
+            "id": "xp_0p40_y",
+            "criterion": "Relaxed inert-ceiling mean purge flow coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [14.5, 15.0, 15.5] average to F_p = 15.0 kmol/h = 6.0 / 0.40."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three synthetic purge-flow replicates at each inert ceiling x_p and verify inverse scaling F_p = 6.0 / x_p kmol/h.",
+        "solution": "The sample means are (0.10, 60.0), (0.20, 30.0), and (0.40, 15.0), illustrating the hyperbolic surge in total purge rate (and associated reactant loss) when the recycle inert ceiling x_p is tightened.",
+        "lesson_ids": [
+          "chemical-process-design-scale-up-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.4.0): Original synthetic chemical process design interactive graph item authored with AI assistance; all streams and generic species A/B/I are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
     }
   ]
 }

@@ -6,7 +6,7 @@
   "domain": "Bioprocess engineering",
   "level": "Year 4",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Biotherapeutic Manufacturing course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV downstream-train virtual lab, 1 optional purification-train audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-20 (0.2.0): Deepened 12 core readings (modules 01-12, lessons biotherapeutic-manufacturing-1 through biotherapeutic-manufacturing-12) to MIT 10.37 / 10.426 / Shuler-Kargi / Harrison-Todd-Rudge-Petrides bioprocess engineering derivation rigor with step-by-step first-principles KaTeX proofs, quantitative scaling/regime tables, and process-confounder breakdown analyses; added 12 derivation-level numeric practice items (102 -> 114 total, preserving 17 seeded variants), 12 retrieval cards (68 -> 80 total), and a deepened quantitative biotherapeutic-manufacturing:case rubric while preserving partial, unreviewed, formative-only status and null workload."
+      "2026-12-20 (0.2.0): Deepened 12 core readings (modules 01-12, lessons biotherapeutic-manufacturing-1 through biotherapeutic-manufacturing-12) to MIT 10.37 / 10.426 / Shuler-Kargi / Harrison-Todd-Rudge-Petrides bioprocess engineering derivation rigor with step-by-step first-principles KaTeX proofs, quantitative scaling/regime tables, and process-confounder breakdown analyses; added 12 derivation-level numeric practice items (102 -> 114 total, preserving 17 seeded variants), 12 retrieval cards (68 -> 80 total), and a deepened quantitative biotherapeutic-manufacturing:case rubric while preserving partial, unreviewed, formative-only status and null workload.",
+      "2026-12-24 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on three-step downstream cumulative yield and Darcy membrane ultrafiltration flux; 2 interactive SVG coordinate-graph checks on cumulative purification yield vs. downstream step number and ultrafiltration permeate flux vs. transmembrane pressure with gel-polarization ceiling; 114 -> 118 items) while preserving partial, unreviewed, formative-only status and non-clinical/non-regulatory scope exclusions."
     ]
   },
   "prerequisites": {
@@ -847,7 +848,9 @@
             "biotherapeutic-manufacturing-6:tff-select",
             "biotherapeutic-manufacturing-6:diavolume-double",
             "biotherapeutic-manufacturing-6:seq-uf-df",
-            "biotherapeutic-manufacturing-6:tff-leveque-flux-scaling"
+            "biotherapeutic-manufacturing-6:tff-leveque-flux-scaling",
+            "biotherapeutic-manufacturing-6:symbolic-uf-darcy-flux",
+            "biotherapeutic-manufacturing-6:graph-uf-flux-vs-tmp-ceiling"
           ],
           "card_ids": [
             "biotherapeutic-manufacturing-6-card-1",
@@ -996,7 +999,9 @@
             "biotherapeutic-manufacturing-10:cqa-select",
             "biotherapeutic-manufacturing-10:ppm-dilution",
             "biotherapeutic-manufacturing-10:yield-compounding",
-            "biotherapeutic-manufacturing-10:second-order-aggregation-hold"
+            "biotherapeutic-manufacturing-10:second-order-aggregation-hold",
+            "biotherapeutic-manufacturing-10:symbolic-three-step-cumulative-yield",
+            "biotherapeutic-manufacturing-10:graph-cumulative-yield-vs-step"
           ],
           "card_ids": [
             "biotherapeutic-manufacturing-10-card-1",
@@ -1400,9 +1405,11 @@
         "biotherapeutic-manufacturing-6:tff-select",
         "biotherapeutic-manufacturing-6:diavolume-double",
         "biotherapeutic-manufacturing-6:seq-uf-df",
-        "biotherapeutic-manufacturing-6:tff-leveque-flux-scaling"
+        "biotherapeutic-manufacturing-6:tff-leveque-flux-scaling",
+        "biotherapeutic-manufacturing-6:symbolic-uf-darcy-flux",
+        "biotherapeutic-manufacturing-6:graph-uf-flux-vs-tmp-ceiling"
       ],
-      "points": 11
+      "points": 16
     },
     {
       "id": "biotherapeutic-manufacturing-7-practice",
@@ -1496,9 +1503,11 @@
         "biotherapeutic-manufacturing-10:cqa-select",
         "biotherapeutic-manufacturing-10:ppm-dilution",
         "biotherapeutic-manufacturing-10:yield-compounding",
-        "biotherapeutic-manufacturing-10:second-order-aggregation-hold"
+        "biotherapeutic-manufacturing-10:second-order-aggregation-hold",
+        "biotherapeutic-manufacturing-10:symbolic-three-step-cumulative-yield",
+        "biotherapeutic-manufacturing-10:graph-cumulative-yield-vs-step"
       ],
-      "points": 11
+      "points": 15
     },
     {
       "id": "biotherapeutic-manufacturing-11-practice",
@@ -1729,10 +1738,15 @@
       "version": "0.2.0",
       "date": "2026-12-20",
       "summary": "Wave 6H quantitative deepening of modules 01-12 with first-principles KaTeX derivations, scaling tables, and process confounders; added 12 derivation-level numeric items (102 -> 114), 12 retrieval cards (68 -> 80), and deepened biotherapeutic-manufacturing:case identifiability rubric. Remains partial, unreviewed, and formative-only with null workload."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-24",
+      "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 6 and 10. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All cell-line titers, centrifuge Sigma values, resin isotherms, LRV challenge loads, and process capability distributions are synthetic teaching models rather than GMP facility measurements.",
     "Clinical translation protocols, clinical trials, FDA/EMA regulatory BLA/IND/NDA/CMC approval pathways, commercial distribution or lot release, and human/patient dosing calculations are explicitly out of scope.",

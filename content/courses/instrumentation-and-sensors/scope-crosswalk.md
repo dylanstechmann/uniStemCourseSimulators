@@ -1,6 +1,6 @@
 # Instrumentation and Sensors Scope Crosswalk
 
-This crosswalk documents `instrumentation-and-sensors` version `0.2.0` (14 proposed weeks, 17 modules/lessons, 114 public practice items with 17 seeded variants, 80 retrieval cards, and 6 zero-point Case studio entries). It is an AI-assisted comparison against official public MIT OpenCourseWare, NIST, LibreTexts, and Analog Devices University reference pages verified on 2026-12-14 and deepened on 2026-12-19 with first-principles KaTeX derivations, quantitative regime tables, and hardware-confounder diagnostics across modules 01–12. It does not constitute scientific review, university equivalency, accreditation, or medical-device regulatory qualification.
+This crosswalk documents `instrumentation-and-sensors` version `0.3.0` (14 proposed weeks, 17 modules/lessons, 118 public practice items including +2 AST-allowlisted `symbolic` and +2 fixed-axis `graph` items added in Wave 16D on 2026-12-24 plus 17 seeded variants, 80 retrieval cards, and 6 zero-point Case studio entries). It is an AI-assisted comparison against official public MIT OpenCourseWare, NIST, LibreTexts, and Analog Devices University reference pages verified on 2026-12-14 and deepened on 2026-12-19 with first-principles KaTeX derivations, quantitative regime tables, and hardware-confounder diagnostics across modules 01–12. It does not constitute scientific review, university equivalency, accreditation, or medical-device regulatory qualification.
 
 ## Comparator boundaries
 

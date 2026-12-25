@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "course_id": "electrochemistry-batteries-energy-storage",
+  "cases": [
+    {
+      "id": "electrochemistry-batteries-energy-storage:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 13). Build the five-link facility energy-storage audit pipeline for the rehearsal and candidate CSVs: compute usable end-of-life autonomy energy margin, peak DC current with C-rate and ohmic voltage sag, AC-to-AC round-trip energy efficiency, Bernardi ohmic-plus-entropic steady-state thermal rise, and parabolic end-of-life SOH with synthetic LCOS. Document unit conversions, formulas, and synthetic-original provenance.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-15-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I converted all power, bus-voltage, resistance, thermal, and energy inputs accurately and implemented all five coupled equations (Psi_E, C_peak/delta_V_sag, eta_RT_AC, Delta_T_ss, SOH_pred/LCOS).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I accounted for inverter efficiency twice in AC-to-AC round-trip efficiency (charge and discharge) and retained the sign convention of the reversible entropic term -I*T*(dE/dT).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I labeled all rows synthetic-original and documented every idealizing assumption explicitly.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 13). Reconcile rehearsal candidates R_ESS_1 and R_ESS_2 against all five synthetic screens and verify agreement with assignments/capstone-worked-example.md. Explain physically why R_ESS_2 passes autonomy and thermal rise while failing voltage sag, round-trip efficiency, and lifecycle/LCOS.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-15-objective-1",
+        "electrochemistry-batteries-energy-storage-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced all five quantitative outputs for R_ESS_1 and R_ESS_2 within rounding against the separate worked example.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I reported the exact per-link pass/fail pattern rather than collapsing into a single composite score.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I linked R_ESS_2's failures to specific design parameters (0.300 ohm pack resistance, 0.88 inverter efficiency and wide voltage gap, 0.40 %/sqrt(cycle) fade, and 360,000 CU CAPEX).",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link screening table for candidates P_ESS_1 through P_ESS_4, propagate independent current (±2%), resistance (±5%), and thermal-conductance (±6%) uncertainties into peak steady-state temperature rise, and identify each candidate's limiting bottleneck.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-15-objective-2",
+        "electrochemistry-batteries-energy-storage-14-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed all five outputs accurately for P_ESS_1 through P_ESS_4 and identified P_ESS_2 as the unique all-pass candidate.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I propagated current, resistance, and conductance uncertainties in quadrature and quantified the dominant variance driver.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I distinguished P_ESS_1's autonomy/thermal failures, P_ESS_3's impedance/efficiency/LCOS failures despite strong SOH, and P_ESS_4's sag/SOH fade failures despite low LCOS.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 13). Perform a coupled sensitivity and identifiability audit: perturb pack resistance R_pack (+50% aging), ambient temperature, and inverter efficiency across candidates, identify which pass/fail flags flip, and explain why a single DC voltage-drop reading cannot separate ohmic series resistance from nonlinear Butler-Volmer kinetic polarization.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-15-objective-2",
+        "electrochemistry-batteries-energy-storage-16-objective-2",
+        "electrochemistry-batteries-energy-storage-17-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I varied R_pack, ambient temperature, and inverter efficiency quantitatively and identified robustness margins and screen-flip thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I traced the coupled resistance-heating-Arrhenius-aging feedback loop and contrasted over-sizing CAPEX against thermal and fade margins.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I diagnosed ohmic-versus-kinetic degeneracy and proposed minimal orthogonal probes (multi-current sweep and EIS) to restore identifiability.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Author the scope and non-operational limitations memo: state at least two idealizing assumptions (for example, isothermal lumped pack temperature, uniform series-string cells with zero imbalance, constant internal resistance over SOC, or parabolic fade without cold-charging plating knees), propose an analytical check for each, and explicitly separate synthetic screening from UL 9540/UL 9540A/UL 1973 certification, NFPA 855 fire-safety approval, battery-pack qualification, and IEEE 1547 grid-interconnection authorization.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I stated at least two explicit electrochemical or thermal idealizations in the five-link synthetic model.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed a concrete non-operational analytical check or bounding calculation for each idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed UL 9540/UL 9540A/UL 1973 certification, NFPA 855 fire-safety compliance, battery-pack qualification, hazardous-electrolyte handling, and IEEE 1547 grid-interconnection authorization.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage:case",
+      "prompt": "A synthetic battery cell exhibits a steady DC voltage drop of 0.11418 V at I_0 = 2.00 A (298.15 K)—consistent with both purely ohmic degradation model M1 (R_s,1 = 0.05709 ohm) and ohmic-plus-Butler-Volmer model M2 (R_s,2 = 0.0200 ohm, I_0 = 0.500 A)—alongside a single full-cell capacity measurement at cycle 1600. Demonstrate via sensitivity Jacobian rank why scalar observations leave R_s, I_0, LLI, and LAM degenerate, compute the M1-versus-M2 voltage separation at 6.00 A and 0.40 A against a 2.0 mV noise floor, design minimal orthogonal probes (multi-current sweep, EIS, and dQ/dV), and report conservative peak thermal dissipation bounds without making UL, fire-safety, battery-pack certification, or grid-interconnection claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-13-objective-3",
+        "electrochemistry-batteries-energy-storage-16-objective-3",
+        "electrochemistry-batteries-energy-storage-17-objective-1",
+        "electrochemistry-batteries-energy-storage-17-objective-2",
+        "electrochemistry-batteries-energy-storage-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I demonstrated Jacobian rank deficiency for a single-current DC voltage drop and single full-cell capacity measurement, showing why repeating one setpoint does not break parameter degeneracy.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I computed M1 versus M2 predictions at 6.00 A (0.34254 V vs 0.24804 V, -94.50 mV, 27.6% separation, 47.3 sigma) and 0.40 A (0.02284 V vs 0.02804 V, +5.21 mV, 2.6 sigma) and linked probe choice to the 2.0 mV noise model.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I designed minimal orthogonal probes (multi-current sweep, high-to-mid-frequency EIS separating R_s from R_ct, and incremental capacity dQ/dV or reference-electrode tests for LLI vs LAM) and noted remaining confounders.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I reported conservative irreversible heat-generation bounds across M1 (2.055 W) and M2 (1.488 W) at 6.00 A and explicitly disclaimed UL/fire-safety certification, pack qualification, and grid-interconnection authorization.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import App from "./App";
@@ -1160,5 +1160,161 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
       "href",
       "#/tools?track=track-electrical-computer-engineering",
     );
+  });
+
+  it("passes curriculum and enrolledCourseIds into CourseWorkspace for degree track membership and prerequisite readiness", async () => {
+    const bioCourse: Course = {
+      id: "cell-biology",
+      title: "Foundations of Cell and Molecular Biology",
+      description: "Cell experiments.",
+      domain: "Life sciences",
+      level: "Year 1",
+      maturity: "partial",
+      version: "0.2.0",
+      lesson_count: 6,
+      limitations: [],
+      prerequisites: {
+        course_ids: [],
+        recommended_course_ids: [],
+        concurrent_course_ids: [],
+        knowledge: [],
+        statement: "",
+      },
+      outcomes: [],
+      lesson_objectives: [],
+      modules: [],
+      weeks: [],
+      syllabus_markdown: "Cell bio syllabus.",
+      license: "CC-BY-4.0",
+      review_status: "unreviewed",
+      assessment_policy: {},
+    };
+    const biomaterialsCourse: Course = {
+      ...bioCourse,
+      id: "biomaterials",
+      title: "Biomaterials & Polymer Scaffolds",
+      domain: "Bioengineering",
+      level: "Year 3",
+      prerequisites: {
+        course_ids: ["cell-biology", "organic-chemistry"],
+        recommended_course_ids: [],
+        concurrent_course_ids: [],
+        knowledge: [],
+        statement: "Complete cell biology and organic chemistry first.",
+      },
+    };
+    const orgChemCourse: Course = {
+      ...bioCourse,
+      id: "organic-chemistry",
+      title: "Organic Chemistry",
+      domain: "Chemistry",
+      level: "Year 2",
+    };
+    const curriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Workspace wiring test map.",
+      nodes: [
+        {
+          id: "cell-biology",
+          title: bioCourse.title,
+          domain: bioCourse.domain,
+          level: bioCourse.level,
+          maturity: "partial",
+          description: bioCourse.description,
+          prerequisites: bioCourse.prerequisites,
+          package_id: "cell-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "organic-chemistry",
+          title: orgChemCourse.title,
+          domain: orgChemCourse.domain,
+          level: orgChemCourse.level,
+          maturity: "partial",
+          description: orgChemCourse.description,
+          prerequisites: orgChemCourse.prerequisites,
+          package_id: "organic-chemistry",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "biomaterials",
+          title: biomaterialsCourse.title,
+          domain: biomaterialsCourse.domain,
+          level: biomaterialsCourse.level,
+          maturity: "partial",
+          description: biomaterialsCourse.description,
+          prerequisites: biomaterialsCourse.prerequisites,
+          package_id: "biomaterials",
+          related_package_ids: [],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [
+        {
+          id: "track-regen",
+          title: "Regenerative Medicine & Bioengineering",
+          goal: "Organize cell biology and biomaterials.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["cell-biology"],
+          core_course_ids: ["biomaterials"],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+      ],
+    };
+
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: { id: "guest-workspace", email: null, is_guest: true },
+      csrf_token: "token",
+    });
+    vi.spyOn(api, "courses").mockResolvedValue([
+      bioCourse,
+      orgChemCourse,
+      biomaterialsCourse,
+    ]);
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    vi.spyOn(api, "curriculum").mockResolvedValue(curriculum);
+    vi.spyOn(api, "enrollments").mockResolvedValue([
+      {
+        course_id: "cell-biology",
+        content_version: "0.2.0",
+        created_at: "2026-01-01T00:00:00Z",
+      },
+    ]);
+    vi.spyOn(api, "bookmarks").mockResolvedValue([]);
+    vi.spyOn(api, "course").mockResolvedValue(biomaterialsCourse);
+
+    window.location.hash = "/course/biomaterials";
+    render(<App />);
+
+    const tracksHeading = await screen.findByRole("heading", {
+      name: "Degree tracks containing this course",
+    });
+    const tracksCard = tracksHeading.closest("section") as HTMLElement;
+    expect(tracksCard).toHaveAttribute(
+      "aria-labelledby",
+      "course-degree-tracks-heading",
+    );
+    expect(tracksCard).toHaveTextContent("Core");
+    expect(
+      screen.getByRole("link", {
+        name: "Regenerative Medicine & Bioengineering",
+      }),
+    ).toHaveAttribute("href", "#/courses?track=track-regen");
+
+    const reqHeading = await screen.findByRole("heading", {
+      name: "Required course dependencies",
+    });
+    const reqList = reqHeading.nextElementSibling as HTMLElement;
+    const enrolledChip = await within(reqList).findByText("Enrolled");
+    expect(enrolledChip).toHaveTextContent("✓ Enrolled");
+    expect(enrolledChip).toHaveAttribute("data-satisfied", "true");
+    const pendingChip = within(reqList).getByText("Not yet enrolled");
+    expect(pendingChip).toHaveTextContent("○ Not yet enrolled");
+    expect(pendingChip).toHaveAttribute("data-satisfied", "false");
   });
 });

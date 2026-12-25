@@ -342,8 +342,8 @@ DATA_INTERPRETATION_020 = {
 
 
 def test_structure_assessment_links_and_generated_schemas():
-    assert (MANIFEST["title"], MANIFEST["version"]) == ("Chemical Process Design & Scale-Up", "0.3.0")
-    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0", "0.3.0"]
+    assert (MANIFEST["title"], MANIFEST["version"]) == ("Chemical Process Design & Scale-Up", "0.4.0")
+    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0", "0.3.0", "0.4.0"]
     assert (MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("partial", "unreviewed")
     assert MANIFEST["license"] == "CC-BY-4.0" and MANIFEST["content_origin"]["kind"] == "original"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
@@ -357,8 +357,10 @@ def test_structure_assessment_links_and_generated_schemas():
     assert len(MANIFEST["outcomes"]) == 14 and len(OBJECTIVES) == 42
     assert len(MANIFEST["modules"]) == 12 and len(LESSONS) == 14
     assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1]
-    assert len(BANK) == 96 and len(CARDS) == 54 and len(CASES) == 6
-    assert sum(q["points"] for q in BANK.values()) == 113
+    assert len(BANK) == 100 and len(CARDS) == 54 and len(CASES) == 6
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    assert sum(q["points"] for q in BANK.values()) == 121
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
     assert all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
@@ -367,10 +369,12 @@ def test_structure_assessment_links_and_generated_schemas():
     assert sorted(scheduled) == sorted(lesson["id"] for lesson in LESSONS)
     di_lessons = {f"{CID}-10", f"{CID}-12", f"{CID}-13"}
     core_lessons = {f"{CID}-{n}" for n in [*range(1, 7), *range(8, 14)]}
+    extra_questions = {f"{CID}-1": 1, f"{CID}-9": 2, f"{CID}-11": 1}
+    extra_points = {f"{CID}-1": 1, f"{CID}-9": 4, f"{CID}-11": 3}
     for lesson in LESSONS:
         is_core = lesson["id"] in core_lessons
         assert len(lesson["objectives"]) == 3
-        assert len(lesson["question_ids"]) == (7 if is_core else 6)
+        assert len(lesson["question_ids"]) == (7 if is_core else 6) + extra_questions.get(lesson["id"], 0)
         assert len(lesson["card_ids"]) == (4 if is_core else 3)
         if lesson["id"] == f"{CID}-project-guide":
             aid = f"{CID}-project-rehearsal-practice"
@@ -381,7 +385,7 @@ def test_structure_assessment_links_and_generated_schemas():
             out_num = num if num <= 7 else num + 1
         assessment = next(a for a in MANIFEST["assessments"] if a["id"] == aid)
         base_points = 8 if lesson["id"] in di_lessons else 7
-        expected_points = base_points + (1 if is_core else 0)
+        expected_points = base_points + (1 if is_core else 0) + extra_points.get(lesson["id"], 0)
         assert assessment["mode"] == "practice" and assessment["points"] == expected_points
         assert set(assessment["question_ids"]) == set(lesson["question_ids"])
         assert set(assessment["objective_ids"]) == {*lesson["objectives"], f"{CID}-outcome-{out_num}"}
@@ -745,3 +749,75 @@ def test_no_real_species_operational_design_or_release_instruction():
     for row in load_csv("assignments/industry-design-review-rehearsal.csv") + load_csv("labs/process-design-evidence.csv"):
         assert row["expected_disposition"] in {"synthetic_review_complete", "evidence_gaps_remain"}
         assert row["expected_gate_state"] in {"REVIEW_COMPLETE_SYNTHETIC_ONLY", "HOLD"}
+
+
+def test_chemical_process_design_scale_up_symbolic_and_graph_items_grade():
+    symbolic_cases = [
+        (
+            f"{CID}-1:symbolic-sensible-exchanger-duty",
+            "m_dot * Cp * T_out - m_dot * Cp * T_in",
+            "m_dot * Cp * (T_in - T_out)",
+        ),
+        (
+            f"{CID}-10:symbolic-purge-inert-balance",
+            "(x_in * F_in) * x_p**(-1)",
+            "F_in * x_p / x_in",
+        ),
+    ]
+    for qid, equiv_expr, wrong_expr in symbolic_cases:
+        item = BANK[qid]
+        assert item["type"] == "symbolic"
+        spec = item["solution_spec"]
+        v0 = spec["variables"][0]
+
+        canonical_res = grade(item, AttemptRequest(response=spec["expression"]))
+        assert canonical_res.correct is True and canonical_res.score == pytest.approx(item["points"]), qid
+
+        equiv_res = grade(item, AttemptRequest(response=equiv_expr))
+        assert equiv_res.correct is True and equiv_res.score == pytest.approx(item["points"]), qid
+
+        wrong_res = grade(item, AttemptRequest(response=wrong_expr))
+        assert wrong_res.correct is False and wrong_res.feedback.diagnosis == "symbolic_mismatch", qid
+
+        disallowed_res = grade(item, AttemptRequest(response=f"sin({v0})"))
+        assert disallowed_res.correct is False and disallowed_res.feedback.diagnosis == "malformed_response", qid
+
+    for qid in (
+        f"{CID}-12:graph-countercurrent-hx-temperature-profile",
+        f"{CID}-10:graph-purge-flow-vs-inert-ceiling",
+    ):
+        item = BANK[qid]
+        assert item["type"] == "graph"
+        pts = item["solution_spec"]["points"]
+        obs = {o["id"]: o for o in item["graph_spec"]["observations"]}
+        for p in pts:
+            assert p["x"] == pytest.approx(obs[p["id"]]["x"], abs=p["x_tolerance"]), (qid, p["id"])
+            mean_y = sum(obs[p["id"]]["values"]) / len(obs[p["id"]]["values"])
+            assert p["y"] == pytest.approx(mean_y, abs=max(p["y_tolerance"], 1e-9)), (qid, p["id"])
+
+        full_resp = {
+            **{f"{p['id']}_x": str(p["x"]) for p in pts},
+            **{f"{p['id']}_y": str(p["y"]) for p in pts},
+        }
+        full_res = grade(item, AttemptRequest(response=full_resp))
+        assert full_res.correct is True
+        assert full_res.score == pytest.approx(item["points"])
+        assert full_res.feedback.diagnosis == "graph_coordinates_complete"
+
+        first = pts[0]
+        partial_res = grade(
+            item,
+            AttemptRequest(response={f"{first['id']}_x": str(first["x"]), f"{first['id']}_y": str(first["y"])}),
+        )
+        assert partial_res.correct is False
+        assert 0 < partial_res.score < item["points"]
+        assert partial_res.feedback.diagnosis == "graph_coordinates_partial"
+
+        wrong_resp = {
+            **{f"{p['id']}_x": str(p["x"] + max(p["x_tolerance"], 1.0) * 10 + 100.0) for p in pts},
+            **{f"{p['id']}_y": str(p["y"] + max(p["y_tolerance"], 1.0) * 10 + 100.0) for p in pts},
+        }
+        wrong_res = grade(item, AttemptRequest(response=wrong_resp))
+        assert wrong_res.correct is False
+        assert wrong_res.score == 0
+        assert wrong_res.feedback.diagnosis == "graph_coordinates_incorrect"

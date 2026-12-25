@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "course_id": "synthetic-biology-genetic-circuits",
+  "cases": [
+    {
+      "id": "synthetic-biology-genetic-circuits:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 13). Build the deterministic five-link synthetic circuit audit script for `assignments/capstone-rehearsal.csv` and `assignments/capstone-candidates.csv`: compute dynamic range DR = y_max/y_min, verify u*(1 + (u*)^2) = alpha and toggle eigenvalue lambda_1, compute burdened growth g(c) = g_0/(1 + b*c) with 0.25 1/h viability check, evolutionary half-life T_50, and effective layered biocontainment decades D_eff under common-mode coupling. Preserve all missing CSV blanks without zero-filling.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-15-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed all five links with verified formulas, exact cubic fixed-point validation, and consistent units.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I separated viability collapse (g < 0.25 1/h) from ordinary burden failure and preserved blank containment assays without imputation.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I documented synthetic-original provenance and explicit non-wet-lab boundaries.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 13). Reconcile rehearsal designs R_SYN_1 and R_SYN_2 against all five synthetic screens and verify every figure against `assignments/capstone-worked-example.md`. Explain why R_SYN_2 fails burden, evolution, and common-mode containment even while passing dynamic range and toggle bistability.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-15-objective-1",
+        "synthetic-biology-genetic-circuits-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced all five quantitative metrics for R_SYN_1 and R_SYN_2 matching the worked example within rounding.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I reported per-link pass/fail flags rather than collapsing into a single composite score.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I demonstrated why R_SYN_2's 5.5-decade common-mode floor defeats its naive 10.0-decade layer sum.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link screening table for candidates P_SYN_1 through P_SYN_4 in `assignments/capstone-candidates.csv`, diagnosing P_SYN_2's monostability and high-f0 evolutionary decay, P_SYN_3's leaky dynamic range and 6.0-decade common-mode containment failure, and P_SYN_4's viability collapse and missing decades_2.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I verified P_SYN_1 passes all five screens and reproduced exact failure sets for P_SYN_2, P_SYN_3, and P_SYN_4.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I explained why P_SYN_2 passes Link 3 burden (74.07%) while failing Link 4 evolution (17.72 gen).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I documented all five screening boundaries as authored pedagogical inequalities.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 13). Conduct a multi-parameter sensitivity and coupling audit across the capstone designs: perturb basal leakiness y_min, toggle strength alpha, burden demand c, initial escaper fraction f_0, and common-mode decade d_cm to determine which flags flip near thresholds and illustrate how burden c couples Links 3 and 4 simultaneously.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-15-objective-2",
+        "synthetic-biology-genetic-circuits-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I perturbed at least four circuit parameters and identified exact pass/fail flip boundaries.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I quantified the coupled impact of burden index c across growth retention, productivity peak u = 1, and T_50.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I diagnosed structural parameter degeneracies (Phi_P*k_RBS, Hill n/K, gamma/(1+R)) and proposed orthogonal probes.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Author the engineering idealizations and biosafety/non-clinical scope statement: list at least two structural idealizations per link, propose non-operational analytical checks, and explicitly disclaim wet-lab DNA construction, pathogen/dual-use work, GMP biomanufacturing, clinical therapy, and regulatory biosafety certification.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I listed concrete structural idealizations per link (junction RNA folding, stochastic toggle switching, dilution feedback, Luria-Delbrück jackpots, cross-feeding).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed computational or analytical validation checks for each idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed wet-lab protocols, clinical use, GMP biomanufacturing, and institutional biosafety approval.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits:case",
+      "prompt": "A synthetic circuit characterization memo reports: (a) a single steady-state fluorescence level P_ss = 18,000 proteins/cell consistent with infinitely many (Phi_P, k_RBS) pairs; (b) a single-dose repressor output 50.0 RPU at R_0 = 20.0 nM matched by both monomeric M1 (n = 1) and dimeric M2 (n = 2) models; and (c) a single loaded decay rate gamma_obs = 0.020 1/min matched by both unloaded slow turnover L1 (gamma = 0.020, R = 0) and loaded fast turnover L2 (gamma = 0.060, R = 2.0). Compute the M1 vs. M2 separation and discrimination SNR at R_1 = 40.0 nM (sigma_meas = 3.20 RPU), compute the unloaded L1 vs. L2 transient separation at t = 20.0 min from x_0 = 100.0 nM, and specify the minimal orthogonal probe suite restoring full Jacobian rank without claiming literal mechanistic proof or operational biosafety approval.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-14-objective-3",
+        "synthetic-biology-genetic-circuits-16-objective-3",
+        "synthetic-biology-genetic-circuits-17-objective-1",
+        "synthetic-biology-genetic-circuits-17-objective-2",
+        "synthetic-biology-genetic-circuits-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I proved the (Phi_P, k_RBS) log-Jacobian null space (1, -1) and specified mRNA or Fano-noise probes to lift rank to 2.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I computed the Hill M1 vs M2 separation at R_1 = 40 nM (13.33 RPU, SNR = 4.17 sigma) and proved extra replicates at R_0 = 20 nM give 0.0 sigma.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I computed the unloaded retroactivity probe separation at t = 20 min (36.91 nM between 67.03 and 30.12 nM).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I separated relative model discrimination from literal proof and enforced strict synthetic, non-clinical, non-GMP scope boundaries.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

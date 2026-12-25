@@ -5308,6 +5308,436 @@
           "Original synthetic biotherapeutic manufacturing practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-10:symbolic-three-step-cumulative-yield",
+      "type": "symbolic",
+      "prompt": "A synthetic downstream bioprocess purification train connects three non-recycled unit operations in series (affinity capture, intermediate polishing, and final polishing) with fractional step yields Y1, Y2, and Y3. Enter a rational symbolic expression for the overall three-step cumulative yield Y_cum in terms of Y1, Y2, and Y3.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-10-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "Y1 * Y2 * Y3",
+        "variables": [
+          "Y1",
+          "Y2",
+          "Y3"
+        ],
+        "assumptions": {
+          "Y1": {
+            "positive": true
+          },
+          "Y2": {
+            "positive": true
+          },
+          "Y3": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "With no recycle streams, the output product mass of each stage feeds the next stage, so fractional yields compound multiplicatively.",
+        "solution": "Chaining M_out = Y3 · (Y2 · (Y1 · M_in)) gives overall three-step cumulative recovery Y_cum = M_out / M_in = Y1 · Y2 · Y3.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic biotherapeutic manufacturing symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-6:symbolic-uf-darcy-flux",
+      "type": "symbolic",
+      "prompt": "In the low-pressure, clean-membrane Darcy ultrafiltration regime (before concentration polarization and gel limitation), permeate flux J is driven by transmembrane pressure P_tmp across hydraulic membrane resistance R_m for a permeate fluid of dynamic viscosity mu. Enter a rational symbolic expression for J in terms of P_tmp, mu, and R_m.",
+      "points": 1,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-6-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "P_tmp / (mu * R_m)",
+        "variables": [
+          "P_tmp",
+          "mu",
+          "R_m"
+        ],
+        "assumptions": {
+          "P_tmp": {
+            "positive": true
+          },
+          "mu": {
+            "positive": true
+          },
+          "R_m": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Divide the driving transmembrane pressure P_tmp by the product of permeate viscosity mu and hydraulic membrane resistance R_m.",
+        "solution": "Darcy's law for clean-membrane ultrafiltration gives permeate flux J = P_tmp / (mu · R_m), scaling linearly with P_tmp until concentration polarization sets a flux ceiling.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic biotherapeutic manufacturing symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-10:graph-cumulative-yield-vs-step",
+      "type": "graph",
+      "prompt": "Using the synthetic mass-accounting replicates below for a three-stage downstream purification train where each consecutive unit operation achieves 80.0% step recovery (obeying cumulative yield Y_cum(k) = 100 · (0.80)^k %), compute each stage's mean cumulative purification yield and plot the three (k, Y_cum) coordinates after downstream steps k = 1, 2, and 3.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Downstream purification step number k",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "y_axis": {
+          "label": "Mean cumulative purification yield (%)",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "points": [
+          {
+            "id": "step_1",
+            "label": "Step 1 (capture)"
+          },
+          {
+            "id": "step_2",
+            "label": "Step 2 (polish 1)"
+          },
+          {
+            "id": "step_3",
+            "label": "Step 3 (polish 2)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "step_1",
+            "x": 1,
+            "values": [
+              79.0,
+              80.0,
+              81.0
+            ]
+          },
+          {
+            "id": "step_2",
+            "x": 2,
+            "values": [
+              63.0,
+              64.0,
+              65.0
+            ]
+          },
+          {
+            "id": "step_3",
+            "x": 3,
+            "values": [
+              50.4,
+              51.2,
+              52.0
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-10-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "step_1",
+            "x": 1,
+            "y": 80,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          },
+          {
+            "id": "step_2",
+            "x": 2,
+            "y": 64,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          },
+          {
+            "id": "step_3",
+            "x": 3,
+            "y": 51.2,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          }
+        ],
+        "rubric": [
+          {
+            "id": "step_1_x",
+            "criterion": "First downstream step number coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first purification stage is plotted at k = 1."
+            ]
+          },
+          {
+            "id": "step_1_y",
+            "criterion": "First-step mean cumulative yield coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [79.0, 80.0, 81.0] average to 80.0% = 100 × 0.80."
+            ]
+          },
+          {
+            "id": "step_2_x",
+            "criterion": "Second downstream step number coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The second purification stage is plotted at k = 2."
+            ]
+          },
+          {
+            "id": "step_2_y",
+            "criterion": "Second-step mean cumulative yield coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [63.0, 64.0, 65.0] average to 64.0% = 100 × 0.80²."
+            ]
+          },
+          {
+            "id": "step_3_x",
+            "criterion": "Third downstream step number coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The third purification stage is plotted at k = 3."
+            ]
+          },
+          {
+            "id": "step_3_y",
+            "criterion": "Third-step mean cumulative yield coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [50.4, 51.2, 52.0] average to 51.2% = 100 × 0.80³."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three yield replicates after each step and verify geometric compounding 100 · (0.80)^k %.",
+        "solution": "The sample means are (1, 80.0), (2, 64.0), and (3, 51.2), showing how moderate 80.0% per-step recovery compounds down to 51.2% overall across three downstream stages.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic biotherapeutic manufacturing interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biotherapeutic-manufacturing-6:graph-uf-flux-vs-tmp-ceiling",
+      "type": "graph",
+      "prompt": "Using the synthetic tangential-flow ultrafiltration permeate flux replicates below—rising linearly in the low-TMP Darcy regime (J = 400 · TMP LMH) before flattening at a pressure-independent gel-polarization ceiling J_lim = 45.0 LMH—compute each transmembrane pressure's mean permeate flux J and plot the four (TMP, J) coordinates at TMP = 0.05, 0.10, 0.20, and 0.30 MPa.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Transmembrane pressure TMP (MPa)",
+          "minimum": 0,
+          "maximum": 0.35
+        },
+        "y_axis": {
+          "label": "Mean permeate flux J (LMH)",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "points": [
+          {
+            "id": "tmp_0p05",
+            "label": "TMP = 0.05 MPa (Darcy)"
+          },
+          {
+            "id": "tmp_0p10",
+            "label": "TMP = 0.10 MPa (Darcy)"
+          },
+          {
+            "id": "tmp_0p20",
+            "label": "TMP = 0.20 MPa (gel ceiling)"
+          },
+          {
+            "id": "tmp_0p30",
+            "label": "TMP = 0.30 MPa (gel ceiling)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "tmp_0p05",
+            "x": 0.05,
+            "values": [
+              19.5,
+              20.0,
+              20.5
+            ]
+          },
+          {
+            "id": "tmp_0p10",
+            "x": 0.1,
+            "values": [
+              39.5,
+              40.0,
+              40.5
+            ]
+          },
+          {
+            "id": "tmp_0p20",
+            "x": 0.2,
+            "values": [
+              44.5,
+              45.0,
+              45.5
+            ]
+          },
+          {
+            "id": "tmp_0p30",
+            "x": 0.3,
+            "values": [
+              44.5,
+              45.0,
+              45.5
+            ]
+          }
+        ]
+      },
+      "points": 4,
+      "objective_ids": [
+        "biotherapeutic-manufacturing-6-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "tmp_0p05",
+            "x": 0.05,
+            "y": 20,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          },
+          {
+            "id": "tmp_0p10",
+            "x": 0.1,
+            "y": 40,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          },
+          {
+            "id": "tmp_0p20",
+            "x": 0.2,
+            "y": 45,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          },
+          {
+            "id": "tmp_0p30",
+            "x": 0.3,
+            "y": 45,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          }
+        ],
+        "rubric": [
+          {
+            "id": "tmp_0p05_x",
+            "criterion": "Low Darcy transmembrane pressure coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first low-TMP operating point is plotted at TMP = 0.05 MPa."
+            ]
+          },
+          {
+            "id": "tmp_0p05_y",
+            "criterion": "Low Darcy mean permeate flux coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [19.5, 20.0, 20.5] average to J = 20.0 LMH = 400 × 0.05."
+            ]
+          },
+          {
+            "id": "tmp_0p10_x",
+            "criterion": "Upper Darcy transmembrane pressure coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The second low-TMP operating point is plotted at TMP = 0.10 MPa."
+            ]
+          },
+          {
+            "id": "tmp_0p10_y",
+            "criterion": "Upper Darcy mean permeate flux coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [39.5, 40.0, 40.5] average to J = 40.0 LMH = 400 × 0.10."
+            ]
+          },
+          {
+            "id": "tmp_0p20_x",
+            "criterion": "Gel-ceiling onset transmembrane pressure coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first gel-polarized operating point is plotted at TMP = 0.20 MPa."
+            ]
+          },
+          {
+            "id": "tmp_0p20_y",
+            "criterion": "Gel-ceiling onset mean permeate flux coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [44.5, 45.0, 45.5] average to the ceiling J = 45.0 LMH."
+            ]
+          },
+          {
+            "id": "tmp_0p30_x",
+            "criterion": "High pressure-independent transmembrane pressure coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The high-TMP plateau operating point is plotted at TMP = 0.30 MPa."
+            ]
+          },
+          {
+            "id": "tmp_0p30_y",
+            "criterion": "High pressure-independent mean permeate flux coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [44.5, 45.0, 45.5] average to J = 45.0 LMH, unchanged despite higher TMP."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three permeate flux replicates at each TMP to separate linear Darcy scaling (0.05 to 0.10 MPa) from the flat gel-polarization plateau (0.20 to 0.30 MPa).",
+        "solution": "The sample means are (0.05, 20.0), (0.10, 40.0), (0.20, 45.0), and (0.30, 45.0), showing linear pressure-controlled flux doubling from 20.0 to 40.0 LMH followed by a pressure-independent gel-polarization ceiling at 45.0 LMH.",
+        "lesson_ids": [
+          "biotherapeutic-manufacturing-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic biotherapeutic manufacturing interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

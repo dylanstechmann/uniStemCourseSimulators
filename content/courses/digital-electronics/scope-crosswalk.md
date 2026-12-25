@@ -1,6 +1,6 @@
 # Digital Logic and Computer Interfaces Scope Crosswalk
 
-This crosswalk covers `digital-electronics` version `0.2.0` (14 proposed weeks, 17 modules/lessons; Wave 6J quantitative deepening completed 2026-12-20). It is an AI-assisted comparison against official public MIT OpenCourseWare and Engineering LibreTexts comparator/reference pages checked on 2026-12-14. It does not constitute engineering sign-off, university equivalency, accreditation, or hardware safety certification.
+This crosswalk covers `digital-electronics` version `0.3.0` (14 proposed weeks, 17 modules/lessons; 118 formative practice items including +2 AST-allowlisted `symbolic` and +2 fixed-axis `graph` items added in Wave 16D on 2026-12-24, plus 17 seeded `authored-variants-v1` items, 80 retrieval cards, and 6 zero-point Case Studio entries; Wave 6J quantitative deepening completed 2026-12-20). It is an AI-assisted comparison against official public MIT OpenCourseWare and Engineering LibreTexts comparator/reference pages checked on 2026-12-14. It does not constitute engineering sign-off, university equivalency, accreditation, or hardware safety certification.
 
 ## Comparator boundaries
 

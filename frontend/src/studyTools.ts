@@ -1,77 +1,15 @@
-export type StudyToolId =
-  | "dilution"
-  | "buffer"
-  | "enzyme"
-  | "rc"
-  | "diffusion"
-  | "ohm"
-  | "habitat-ledger"
-  | "habitat-outage"
-  | "workspace-overlap"
-  | "water-storage-interval"
-  | "storage-vs-generation-dispatch"
-  | "crystal-diffraction"
-  | "stream-balance"
-  | "tolerance-stack"
-  | "process-capability"
-  | "wlc-polymer-force"
-  | "nernst-ghk-membrane"
-  | "dlvo-colloid-stability"
-  | "scaffold-porosity-modulus"
-  | "reactor-six-factor"
-  | "gamma-shielding-attenuation"
-  | "carnot-rankine-cycle"
-  | "pipe-reynolds-darcy"
-  | "beam-bending-deflection"
-  | "second-order-control-response"
-  | "adc-quantization-nyquist"
-  | "dose-response-hill-binding"
-  | "cell-population-doublings-passage"
-  | "hardy-weinberg-chi-square"
-  | "beer-lambert-lod-calibration"
-  | "arrhenius-eyring-kinetics"
-  | "rlc-impedance-resonance"
-  | "opamp-gain-gbw-margin"
-  | "digital-logic-timing-power"
-  | "projectile-harmonic-dynamics"
-  | "matrix-2x2-eigen-condition"
-  | "numerical-ode-stability-error"
-  | "sample-size-confidence-interval"
-  | "exponential-logistic-growth"
-  | "bolt-preload-shaft-torsion"
-  | "bioethics-dp-fdr-budget"
-  | "biosafety-ach-bigelow-clearance"
-  | "bateman-decay-counting"
-  | "one-group-inhour-prompt-jump"
-  | "counting-statistics-mda"
-  | "dnbr-quality-margin"
-  | "natural-circulation-margin"
-  | "qpcr-amplification-efficiency"
-  | "viral-vector-moi-poisson"
-  | "nanocarrier-two-compartment-pk"
-  | "planar-2link-kinematics-jacobian"
-  | "cache-amat-amdahl-roofline"
-  | "lumped-biot-heat-exchanger"
-  | "euler-buckling-column-capacity"
-  | "boltzmann-partition-quantum-well"
-  | "decay-heat-shutdown-budget"
-  | "activation-saturation-activity"
-  | "fuel-pin-radial-conduction"
-  | "multilayer-shield-transmission"
-  | "optics-abbe-gaussian-snr"
-  | "microfluidic-poiseuille-peclet"
-  | "bioinformatics-fba-hill-fdr"
-  | "bayes-opt-gp-acquisition";
+import type { StudyToolMeta } from "./studyToolCatalog";
 
-export type StudyToolCategory =
-  "foundational" | "regenerative" | "autonomous-labs" | "facilities-nuclear";
-
-export const studyToolCategories: { id: StudyToolCategory; label: string }[] = [
-  { id: "foundational", label: "Foundational STEM & Core" },
-  { id: "regenerative", label: "Regenerative & Bioengineering" },
-  { id: "autonomous-labs", label: "Autonomous Labs & Robotics" },
-  { id: "facilities-nuclear", label: "Facilities, Energy & Nuclear" },
-];
+export {
+  studyToolCategories,
+  studyToolCategoryForId,
+  studyToolsForCourse,
+} from "./studyToolCatalog";
+export type {
+  StudyToolCategory,
+  StudyToolId,
+  StudyToolMeta,
+} from "./studyToolCatalog";
 
 type Field = {
   id: string;
@@ -93,17 +31,12 @@ type StudyToolControl = {
   }[];
 };
 
-export type StudyTool = {
-  id: StudyToolId;
-  category: StudyToolCategory;
-  title: string;
-  description: string;
+export type StudyTool = StudyToolMeta & {
   equation: string;
   equationTex: string;
   assumptions: string;
   fields: Field[];
   controls?: StudyToolControl[];
-  courseIds: string[];
 };
 
 export const studyTools: StudyTool[] = [
@@ -3576,11 +3509,335 @@ export const studyTools: StudyTool[] = [
       "statistics",
     ],
   },
+  {
+    id: "electrochem-nernst-butler-volmer",
+    category: "facilities-nuclear",
+    title:
+      "Electrochemical Nernst potential, cell polarization & round-trip efficiency",
+    description:
+      "Evaluate Nernst open-circuit EMF, linearized ohmic plus Butler–Volmer polarization voltage drop, discharge power, ohmic heating, and coulombic-voltage round-trip energy efficiency.",
+    equation:
+      "E_oc = E° − (RT/(nF)) ln Q_rxn; η_tot = I(R_s + R_ct); V_d = E_oc − η_tot; P_d = V_d I; η_E = η_c (V_d / V_c); P_Ω = I² R_s",
+    equationTex:
+      "\\begin{gathered} E_{\\mathrm{oc}} = E^\\circ - \\frac{R T}{n F}\\ln Q_{\\mathrm{rxn}}, \\quad \\eta_{\\mathrm{tot}} = I(R_s + R_{\\mathrm{ct}}), \\quad V_d = E_{\\mathrm{oc}} - \\eta_{\\mathrm{tot}} \\\\ P_d = V_d I, \\quad \\eta_E = \\eta_c\\,\\frac{V_d}{V_c}, \\quad P_{\\Omega} = I^2 R_s \\end{gathered}",
+    assumptions:
+      "Isothermal single-step Nernst equilibrium (R = 8.314462618 J/(mol·K), F = 96485.33212 C/mol) with linearized low-overpotential Butler–Volmer charge-transfer resistance R_ct in series with ohmic resistance R_s (converted from mΩ to Ω) and constant mean charge terminal voltage V_c (physically valid cycling assumes V_c ≥ E_oc ≥ V_d). Limitations: neglects nonlinear Tafel/sinh activation kinetics at high current density, concentration/diffusion polarization, state-of-charge OCV hysteresis, self-heating feedback, and calendar/cycle aging. Synthetic electrochemical teaching model only — non-operational, not battery management system (BMS) protection, cell safety certification, or thermal-runaway qualification.",
+    fields: [
+      {
+        id: "E0",
+        label: "Standard cell EMF E° (V)",
+        initial: "3.70",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "T",
+        label: "Temperature T (K)",
+        initial: "298.15",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "n",
+        label: "Electrons transferred n (integer ≥ 1)",
+        initial: "1",
+        minimum: 1,
+        maximum: 12,
+      },
+      {
+        id: "qRxn",
+        label: "Reaction quotient Q_rxn",
+        initial: "2.0",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "I",
+        label: "Discharge current I (A)",
+        initial: "2.0",
+        minimum: 0,
+      },
+      {
+        id: "rS",
+        label: "Ohmic series resistance R_s (mΩ)",
+        initial: "250",
+        minimum: 0,
+      },
+      {
+        id: "rCt",
+        label: "Charge-transfer resistance R_ct (mΩ)",
+        initial: "150",
+        minimum: 0,
+      },
+      {
+        id: "etaC",
+        label: "Coulombic efficiency η_c (%)",
+        initial: "99",
+        minimum: 0,
+        maximum: 100,
+      },
+      {
+        id: "vC",
+        label: "Mean charge voltage V_c (V)",
+        initial: "4.10",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+    ],
+    courseIds: [
+      "electrochemistry-batteries-energy-storage",
+      "physical-chemistry",
+      "general-chemistry-2",
+      "power-systems-lab-energy",
+    ],
+  },
+  {
+    id: "manufacturing-taylor-mrr-abbe",
+    category: "autonomous-labs",
+    title:
+      "CNC cutting speed (Taylor life), MRR, roughness & Abbe/thermal error",
+    description:
+      "Compute Taylor tool life, rectangular milling material removal rate, ideal geometric turning surface roughness, Abbe angular offset error, and linear thermal expansion drift.",
+    equation:
+      "T_life = (C/V)^(1/n); MRR = d·w·v_f / 1000; R_a = 1000·f_rev²/(32 r_nose); e_Abbe = 10⁻³ L_abbe θ; e_th = 10⁻³ L_abbe α ΔT; e_tot = e_Abbe + e_th",
+    equationTex:
+      "\\begin{gathered} T_{\\mathrm{life}} = \\left(\\frac{C}{V}\\right)^{1/n}, \\quad \\mathrm{MRR} = \\frac{d\\,w\\,v_f}{1000}, \\quad R_a = \\frac{1000\\,f_{\\mathrm{rev}}^2}{32\\,r_{\\mathrm{nose}}} \\\\ e_{\\mathrm{Abbe}} = 10^{-3} L_{\\mathrm{abbe}}\\,\\theta, \\quad e_{\\mathrm{th}} = 10^{-3} L_{\\mathrm{abbe}}\\,\\alpha\\,\\Delta T, \\quad e_{\\mathrm{tot}} = e_{\\mathrm{Abbe}} + e_{\\mathrm{th}} \\end{gathered}",
+    assumptions:
+      "Basic single-exponent Taylor wear relation V·Tⁿ = C (cutting speed V and constant C in m/min at 1 min), steady rectangular milling MRR = d·w·v_f/1000, ideal kinematic turning roughness R_a ≈ f_rev²/(32 r_nose) (for f_rev < 2 r_nose), small-angle Abbe error e_Abbe = L_abbe·θ, and uniform linear thermal expansion e_th = L_abbe·α·ΔT summed into a conservative worst-case linear error bound e_tot = e_Abbe + e_th without assuming statistical independence. Limitations: omits extended Taylor feed/depth exponents, spindle power and chatter stability lobes, tool runout, built-up edge, transient thermal gradients, and machine-tool geometric calibration maps. Synthetic precision-manufacturing teaching model only — non-operational, not CNC G-code certification, machining safety sign-off, or metrology inspection calibration.",
+    fields: [
+      {
+        id: "V",
+        label: "Cutting speed V (m/min)",
+        initial: "150",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "cTaylor",
+        label: "Taylor speed constant C (m/min)",
+        initial: "300",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "nTaylor",
+        label: "Taylor exponent n (0 < n ≤ 1)",
+        initial: "0.25",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 1,
+      },
+      {
+        id: "d",
+        label: "Axial depth of cut d (mm)",
+        initial: "2.0",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "w",
+        label: "Radial width of cut w (mm)",
+        initial: "10.0",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "vF",
+        label: "Table feed rate v_f (mm/min)",
+        initial: "400",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "fRev",
+        label: "Feed per revolution f_rev (mm/rev)",
+        initial: "0.12",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "rNose",
+        label: "Tool nose radius r_nose (mm)",
+        initial: "0.8",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "lAbbe",
+        label: "Abbe offset arm L_abbe (mm)",
+        initial: "120",
+        minimum: 0,
+      },
+      {
+        id: "thetaUrad",
+        label: "Angular pitch error θ (μrad)",
+        initial: "25",
+        minimum: 0,
+      },
+      {
+        id: "alphaPpm",
+        label: "Thermal expansion CTE α (ppm/K)",
+        initial: "11.7",
+        minimum: 0,
+      },
+      {
+        id: "dT",
+        label: "Temperature shift ΔT (K)",
+        initial: "2.0",
+        minimum: 0,
+      },
+    ],
+    courseIds: [
+      "precision-manufacturing-open-hardware-fabrication",
+      "materials-engineering-fabrication",
+      "mechanical-design",
+      "engineering-design-experimental-methods",
+    ],
+  },
+  {
+    id: "synbio-rbs-toggle-burden",
+    category: "regenerative",
+    title: "Genetic circuit Hill repression, fold-change & ribosomal burden",
+    description:
+      "Model cooperative Hill transcriptional repression with basal promoter leak, fold-repression dynamic range, and host ribosomal-burden growth attenuation.",
+    equation:
+      "Y_unburdened = V_max [f_leak + (1 − f_leak)/(1 + (R/K)ⁿ)]; FC = V_max / Y_unburdened; g_eff = g_0/(1 + b_load); Y_eff = Y_unburdened/(1 + b_load); Δg = 100·b_load/(1 + b_load)",
+    equationTex:
+      "\\begin{gathered} Y_{\\mathrm{unburdened}} = V_{\\max}\\!\\left(f_{\\mathrm{leak}} + \\frac{1 - f_{\\mathrm{leak}}}{1 + (R/K)^n}\\right), \\quad \\mathrm{FC} = \\frac{V_{\\max}}{Y_{\\mathrm{unburdened}}} \\\\ g_{\\mathrm{eff}} = \\frac{g_0}{1 + b_{\\mathrm{load}}}, \\quad Y_{\\mathrm{eff}} = \\frac{Y_{\\mathrm{unburdened}}}{1 + b_{\\mathrm{load}}}, \\quad \\Delta g_{\\%} = \\frac{100\\,b_{\\mathrm{load}}}{1 + b_{\\mathrm{load}}} \\end{gathered}",
+    assumptions:
+      "Steady-state cooperative Hill repression with constant basal leak fraction f_leak ∈ [0, 1] and lumped ribosomal-competition burden factor 1/(1 + b_load) attenuating both host growth rate g_0 and translational circuit output identically. Limitations: omits stochastic gene-expression noise, repressor dilution/degradation feedback, retroactivity from downstream load, plasmid copy-number variation, and multi-gene toggle bistability dynamics. Synthetic biological-circuit teaching model only — non-operational, not wet-lab strain design, biosafety risk assessment, or biomanufacturing release qualification.",
+    fields: [
+      {
+        id: "R",
+        label: "Repressor concentration R (nM)",
+        initial: "80",
+        minimum: 0,
+      },
+      {
+        id: "K",
+        label: "Dissociation constant K (nM)",
+        initial: "40",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "n",
+        label: "Hill coefficient n",
+        initial: "2.0",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 20,
+      },
+      {
+        id: "vMax",
+        label: "Max promoter rate V_max (a.u./min)",
+        initial: "100",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "fLeak",
+        label: "Basal leak fraction f_leak (0–1)",
+        initial: "0.05",
+        minimum: 0,
+        maximum: 1,
+      },
+      {
+        id: "bLoad",
+        label: "Ribosomal burden load b_load (≥ 0)",
+        initial: "0.25",
+        minimum: 0,
+      },
+      {
+        id: "g0",
+        label: "Baseline host growth rate g_0 (h⁻¹)",
+        initial: "1.2",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+    ],
+    courseIds: [
+      "synthetic-biology-genetic-circuits",
+      "molecular-biology",
+      "computational-biology-bioinformatics",
+      "bioreactors",
+    ],
+  },
+  {
+    id: "hvac-cleanroom-ach-psychrometrics",
+    category: "facilities-nuclear",
+    title: "Cleanroom particle decay (ACH/HEPA), envelope load & ERV recovery",
+    description:
+      "Compute HEPA-adjusted airborne particle decay rate, remaining particle fraction, 99% clean-up time, conductive envelope heat load, net sensible ventilation load, and energy-recovery ventilator (ERV) savings.",
+    equation:
+      "k_eff = ACH·(η_hepa/100); C(t)/C₀ = 100·exp(−k_eff·t/60); t_99 = 60 ln(100)/k_eff; Q_cond = U·A_env·ΔT/1000; Q_vent_net = (1 − ε_erv/100)·ρ c_p Q_vent ΔT; Q_saved = (ε_erv/100)·ρ c_p Q_vent ΔT",
+    equationTex:
+      "\\begin{gathered} k_{\\mathrm{eff}} = \\mathrm{ACH}\\,\\frac{\\eta_{\\mathrm{hepa}}}{100}, \\quad \\frac{C(t)}{C_0} = 100\\,\\exp\\!\\left(-k_{\\mathrm{eff}}\\frac{t}{60}\\right), \\quad t_{99} = \\frac{60\\ln 100}{k_{\\mathrm{eff}}} \\\\ Q_{\\mathrm{cond}} = \\frac{U A_{\\mathrm{env}} \\Delta T}{1000}, \\quad Q_{\\mathrm{vent,net}} = \\left(1 - \\frac{\\varepsilon_{\\mathrm{erv}}}{100}\\right)\\rho c_p Q_{\\mathrm{vent}}\\Delta T, \\quad Q_{\\mathrm{saved}} = \\frac{\\varepsilon_{\\mathrm{erv}}}{100}\\,\\rho c_p Q_{\\mathrm{vent}}\\Delta T \\end{gathered}",
+    assumptions:
+      "Well-mixed single-zone exponential airborne particle clearance with zero internal particle generation after t = 0 and uniform HEPA single-pass efficiency η_hepa; steady-state 1D conductive envelope heat transfer and dry-air sensible ventilation load using standard sea-level volumetric heat capacity ρ c_p = 1.206 kJ/(m³·K) (ρ = 1.2 kg/m³, c_p = 1.005 kJ/(kg·K)). Limitations: omits non-uniform airflow short-circuiting, continuous occupant particle shedding, latent dehumidification/psychrometric condensation enthalpy, solar/internal equipment gains, infiltration, and fan-power reheat. Synthetic cleanroom HVAC teaching model only — non-operational, not ISO 14644 cleanroom certification, ASHRAE compliance sign-off, or hospital/biosafety ventilation commissioning.",
+    fields: [
+      {
+        id: "ACH",
+        label: "Air changes per hour ACH (h⁻¹)",
+        initial: "20",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "etaHepa",
+        label: "HEPA filtration efficiency η_hepa (%)",
+        initial: "99.97",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 100,
+      },
+      {
+        id: "tMin",
+        label: "Elapsed recovery time t_min (min)",
+        initial: "10",
+        minimum: 0,
+      },
+      {
+        id: "aEnv",
+        label: "Room envelope area A_env (m²)",
+        initial: "120",
+        minimum: 0,
+      },
+      {
+        id: "U",
+        label: "Composite U-value (W/(m²·K))",
+        initial: "0.45",
+        minimum: 0,
+      },
+      {
+        id: "dT",
+        label: "Indoor–outdoor ΔT (K)",
+        initial: "15",
+        minimum: 0,
+      },
+      {
+        id: "epsErv",
+        label: "ERV effectiveness ε_erv (%)",
+        initial: "75",
+        minimum: 0,
+        maximum: 100,
+      },
+      {
+        id: "qVent",
+        label: "Ventilation flow Q_vent (m³/s)",
+        initial: "0.5",
+        minimum: 0,
+      },
+    ],
+    courseIds: [
+      "hvac-cleanrooms-environmental-control",
+      "construction-engineering",
+      "agriculture-construction-habitats",
+      "lab-biosafety",
+      "heat-mass-transfer",
+    ],
+  },
 ];
-
-export function studyToolsForCourse(courseId: string): StudyTool[] {
-  return studyTools.filter((tool) => tool.courseIds.includes(courseId));
-}
 
 export type StudyToolResult = {
   label: string;
@@ -5768,6 +6025,170 @@ export function calculateStudyTool(
           label: "1D ridge shrinkage factor 1/(1 + λ/s²)",
           value: ridgeShrink,
           unit: "",
+        },
+      ];
+      break;
+    }
+    case "electrochem-nernst-butler-volmer": {
+      if (!Number.isInteger(values.n)) {
+        throw new Error(
+          "Electrons transferred n must be an integer between 1 and 12.",
+        );
+      }
+      const rGas = 8.314462618;
+      const faraday = 96485.33212;
+      const eOc =
+        values.E0 -
+        ((rGas * values.T) / (values.n * faraday)) * Math.log(values.qRxn);
+      if (!Number.isFinite(eOc) || eOc <= 0) {
+        throw new Error(
+          "Nernst open-circuit potential E_oc must be positive for galvanic discharge (reduce Q_rxn or increase E°).",
+        );
+      }
+      if (values.vC < eOc) {
+        throw new Error(
+          "Mean charge voltage V_c must be at least Nernst open-circuit potential E_oc (V_c ≥ E_oc ≥ V_d).",
+        );
+      }
+      const rSOhm = values.rS * 1e-3;
+      const rCtOhm = values.rCt * 1e-3;
+      const etaTot = values.I * (rSOhm + rCtOhm);
+      if (!Number.isFinite(etaTot) || etaTot > eOc) {
+        throw new Error(
+          "Total polarization overpotential η_tot exceeds Nernst open-circuit potential E_oc (current exceeds short-circuit limit).",
+        );
+      }
+      const rawVd = eOc - etaTot;
+      const vD = rawVd <= 1e-12 * eOc ? 0 : rawVd;
+      const pD = vD * values.I;
+      const etaE = values.etaC * (vD / values.vC);
+      const pOhm = values.I * values.I * rSOhm;
+      result = [
+        {
+          label: "Nernst open-circuit potential E_oc",
+          value: eOc,
+          unit: "V",
+        },
+        { label: "Total overpotential η_tot", value: etaTot, unit: "V" },
+        { label: "Loaded discharge voltage V_d", value: vD, unit: "V" },
+        { label: "Discharge power P_d", value: pD, unit: "W" },
+        {
+          label: "Round-trip energy efficiency η_E",
+          value: etaE,
+          unit: "%",
+        },
+        { label: "Ohmic heating I²R_s", value: pOhm, unit: "W" },
+      ];
+      break;
+    }
+    case "manufacturing-taylor-mrr-abbe": {
+      const tLife = (values.cTaylor / values.V) ** (1 / values.nTaylor);
+      if (!Number.isFinite(tLife) || tLife <= 0) {
+        throw new Error(
+          "Taylor tool life exceeds the calculator’s numeric range. Adjust V, C, or n.",
+        );
+      }
+      const mrr = (values.d * values.w * values.vF) / 1000;
+      const rA = ((values.fRev * values.fRev) / (32 * values.rNose)) * 1000;
+      const eAbbe = values.lAbbe * values.thetaUrad * 1e-3;
+      const eTh = values.lAbbe * values.alphaPpm * values.dT * 1e-3;
+      const eTot = eAbbe + eTh;
+      result = [
+        { label: "Taylor tool life T_life", value: tLife, unit: "min" },
+        {
+          label: "Material removal rate MRR",
+          value: mrr,
+          unit: "cm³/min",
+        },
+        { label: "Ideal surface roughness R_a", value: rA, unit: "μm" },
+        { label: "Abbe offset error e_Abbe", value: eAbbe, unit: "μm" },
+        { label: "Thermal drift e_th", value: eTh, unit: "μm" },
+        {
+          label: "Combined linear error bound e_tot",
+          value: eTot,
+          unit: "μm",
+        },
+      ];
+      break;
+    }
+    case "synbio-rbs-toggle-burden": {
+      let phi = 1;
+      if (values.R > 0) {
+        if (values.R >= values.K) {
+          const inv = (values.K / values.R) ** values.n;
+          phi = inv / (1 + inv);
+        } else {
+          phi = 1 / (1 + (values.R / values.K) ** values.n);
+        }
+      }
+      const activityFrac = values.fLeak + (1 - values.fLeak) * phi;
+      const yUnburdened = values.vMax * activityFrac;
+      if (!Number.isFinite(activityFrac) || activityFrac <= 0) {
+        throw new Error(
+          "Fold-repression exceeds the calculator’s numeric range when basal leak f_leak = 0 and R/K is extreme.",
+        );
+      }
+      const fc = 1 / activityFrac;
+      const burdenDenom = 1 + values.bLoad;
+      const gEff = values.g0 / burdenDenom;
+      const yEff = yUnburdened / burdenDenom;
+      const growthPenaltyPct = (values.bLoad / burdenDenom) * 100;
+      result = [
+        {
+          label: "Repressed steady-state output Y_unburdened",
+          value: yUnburdened,
+          unit: "a.u./min",
+        },
+        { label: "Fold-repression FC", value: fc, unit: "×" },
+        {
+          label: "Burden-attenuated growth rate g_eff",
+          value: gEff,
+          unit: "h⁻¹",
+        },
+        {
+          label: "Burden-adjusted circuit output Y_eff",
+          value: yEff,
+          unit: "a.u./min",
+        },
+        {
+          label: "Fractional growth penalty",
+          value: growthPenaltyPct,
+          unit: "%",
+        },
+      ];
+      break;
+    }
+    case "hvac-cleanroom-ach-psychrometrics": {
+      const kEff = values.ACH * (values.etaHepa / 100);
+      if (!Number.isFinite(kEff) || kEff <= 0) {
+        throw new Error("Effective decay rate k_eff must be positive.");
+      }
+      const remPct = 100 * Math.exp((-kEff * values.tMin) / 60);
+      const t99 = (60 * Math.log(100)) / kEff;
+      const qCond = (values.U * values.aEnv * values.dT) / 1000;
+      const rhoCpAir = 1.2 * 1.005;
+      const qVentGross = rhoCpAir * values.qVent * values.dT;
+      const ervFrac = values.epsErv / 100;
+      const qSaved = ervFrac * qVentGross;
+      const qVentNet = (1 - ervFrac) * qVentGross;
+      result = [
+        { label: "Effective decay rate k_eff", value: kEff, unit: "h⁻¹" },
+        {
+          label: "Remaining particle fraction C(t)/C0",
+          value: remPct,
+          unit: "%",
+        },
+        { label: "Time to 99% clean-up t_99", value: t99, unit: "min" },
+        { label: "Conductive envelope load Q_cond", value: qCond, unit: "kW" },
+        {
+          label: "Unrecovered ventilation sensible load Q_vent_net",
+          value: qVentNet,
+          unit: "kW",
+        },
+        {
+          label: "ERV sensible power saved Q_saved",
+          value: qSaved,
+          unit: "kW",
         },
       ];
       break;

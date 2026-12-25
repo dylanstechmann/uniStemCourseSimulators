@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "precision-manufacturing-open-hardware-fabrication",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-1-card-1",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-1",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-1-objective-1"
+      ],
+      "front": "State the manufacturing unit-cost amortization equation across batch size N.",
+      "back": "C_unit(N) = c_v + C_t / N, where c_v is per-part variable stock and processing cost and C_t is fixed setup or hard tooling investment."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-1-card-2",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-1",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-1-objective-1"
+      ],
+      "front": "How do you solve the economic break-even crossover batch size N* between CNC milling and die casting?",
+      "back": "Equate unit costs to obtain N* = (C_t,2 − C_t,1) / (c_v,1 − c_v,2); below N* low-tooling CNC wins, while above N* hard tooling wins."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-1-card-3",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-1",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-1-objective-2"
+      ],
+      "front": "What Ashby merit index minimizes mass for a stiffness-limited square structural beam?",
+      "back": "M_1 = E^(1/2) / rho; 6061-T6 aluminum scores roughly 1.7× higher than 1018 carbon steel for equal bending stiffness per unit mass."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-1-card-4",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-1",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-1-objective-2"
+      ],
+      "front": "What Ashby merit index resists steady localized thermal bowing under heat input?",
+      "back": "M_th = k / alpha (thermal conductivity divided by CTE); 6061-T6 aluminum beats 304 stainless steel by more than 7×."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-1-card-5",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-1",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-1-objective-3"
+      ],
+      "front": "Define billet buy-to-fly ratio B_fly and its relation to chip scrap fraction.",
+      "back": "B_fly = m_billet / m_part and f_scrap = 1 − 1 / B_fly; a buy-to-fly ratio of 4.0 turns 75% of starting bar stock into chips."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-2-card-1",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-2",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-2-objective-1"
+      ],
+      "front": "Define chip thickness ratio r_c and the exact orthogonal shear-plane angle equation.",
+      "back": "r_c = t_0 / t_c = V_c / V < 1, and tan(phi) = r_c cos(alpha) / (1 − r_c sin(alpha)), letting shear angle be measured from chip thickness."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-2-card-2",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-2",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-2-objective-1"
+      ],
+      "front": "Write the orthogonal primary-zone plastic shear strain formula and explain how low phi affects it.",
+      "back": "gamma_s = cot(phi) + tan(phi − alpha); lowering shear angle phi inflates cot(phi) sharply, creating thick heavily strained chips and higher forces."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-2-card-3",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-2",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-2-objective-2"
+      ],
+      "front": "How are tool-chip friction coefficient mu_f and friction angle beta computed from dynamometer forces?",
+      "back": "mu_f = tan(beta) = (F_t + F_c tan(alpha)) / (F_c − F_t tan(alpha)), resolving cutting force F_c and thrust force F_t onto the tilted rake face."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-2-card-4",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-2",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-2-objective-2"
+      ],
+      "front": "State Merchant's minimum-energy shear plane angle equation.",
+      "back": "phi_M = 45° + alpha/2 − beta/2; more positive rake alpha raises phi and lowers force, while higher friction angle beta lowers phi."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-2-card-5",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-2",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-2-objective-3"
+      ],
+      "front": "Define specific cutting energy u_c and explain the machining size effect.",
+      "back": "u_c = F_c / (w t_0) (MPa = J/cm³); when uncut chip thickness approaches the edge hone radius, ploughing raises u_c sharply above bulk shearing."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-3-card-1",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-3",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-3-objective-1"
+      ],
+      "front": "Write the CNC spindle speed N and milling table feed rate v_f formulas.",
+      "back": "N = 1000 V_c / (pi D) in 1/min (with V_c in m/min, D in mm), and table feed v_f = N * z * f_z in mm/min."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-3-card-2",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-3",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-3-objective-1"
+      ],
+      "front": "State the volumetric material removal rate formula for CNC milling and turning.",
+      "back": "Milling MRR = w * d * v_f (divide mm³/min by 1000 for cm³/min); single-point turning MRR = V_c * d * f in cm³/min."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-3-card-3",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-3",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-3-objective-2"
+      ],
+      "front": "How do net cutting power P_c, gross spindle power P_m, and tangential force F_t relate?",
+      "back": "P_c [W] = u_c [MPa] * MRR [cm³/min] / 60, gross P_m = P_c / eta_m, and mean tangential force F_t [N] = 60 P_c / V_c [m/min]."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-3-card-4",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-3",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-3-objective-3"
+      ],
+      "front": "State the radial chip thinning formula when milling radial engagement w < D / 2.",
+      "back": "h_max = 2 f_z sqrt((w/D)(1 − w/D)); at 10% engagement (w = 0.10 D), actual chip thickness drops 40%, requiring feed boost to prevent rubbing."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-3-card-5",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-3",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-3-objective-3"
+      ],
+      "front": "How does static cantilever end-mill deflection scale with stickout L_o, diameter D, and tool modulus E?",
+      "back": "delta_tool = 64 F_r L_o³ / (3 pi E D_eff⁴); doubling stickout multiplies deflection 8×, while halving cutter diameter multiplies it 16×."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-4-card-1",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-4",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-4-objective-1"
+      ],
+      "front": "State Taylor's tool-life equation and how a +20% speed increase affects carbide life (n = 0.25).",
+      "back": "V T^n = C gives T_2 / T_1 = (V_1 / V_2)^(1/n); with n = 0.25, +20% cutting speed slashes carbide tool life by 51.8% (1.20⁻⁴ = 0.482)."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-4-card-2",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-4",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-4-objective-2"
+      ],
+      "front": "State ideal turning peak-to-valley roughness R_max and arithmetic average roughness R_a.",
+      "back": "For f ≪ r, R_max = f² / (8 r) and R_a ≈ f² / (32 r); halving finishing feed f quarters theoretical surface roughness."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-4-card-3",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-4",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-4-objective-2"
+      ],
+      "front": "Write the ideal cusp (scallop) height formula for a 3-axis ball-end mill stepped over by distance s.",
+      "back": "h_sc ≈ s² / (8 R_b) for s ≪ R_b, scaling quadratically with lateral stepover s and inversely with ball radius R_b."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-4-card-4",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-4",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-4-objective-3"
+      ],
+      "front": "Compare Gilbert's minimum-cost tool life T_opt and maximum-production tool life T_max.",
+      "back": "T_opt = ((1−n)/n)(t_c + C_e/C_o) and T_max = ((1−n)/n) t_c; rational machining always sits in the high-efficiency band V_opt ≤ V ≤ V_max."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-4-card-5",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-4",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-4-objective-3"
+      ],
+      "front": "Why do ideal Taylor and R_a = f²/(32 r) equations break down at very low cutting speeds?",
+      "back": "Built-up edge (BUE) welds work-hardened metal onto the rake face, causing tool life to plunge and tearing surface roughness 3× to 5× above ideal."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-5-card-1",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-5",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-5-objective-1"
+      ],
+      "front": "Write the FDM volumetric extrusion flow rate and inclined-wall staircase cusp error formulas.",
+      "back": "Q_ext = w_bead * h_L * v_p (capped by hotend melt rate), and normal staircase cusp height is delta_stair = h_L cos(theta) for slope angle theta from horizontal."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-5-card-2",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-5",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-5-objective-1"
+      ],
+      "front": "State Jacobs' SLA photopolymer working curve for cure depth C_d.",
+      "back": "C_d = D_p ln(E_max / E_c); typical recipes cure 1.3–1.6 h_L to bond layers without excessive downward print-through."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-5-card-3",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-5",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-5-objective-1"
+      ],
+      "front": "Write the powder-bed laser volumetric energy density E_v and name its low- and high-energy defects.",
+      "back": "E_v = P / (v_s h_s t_L) in J/mm³; too low causes jagged lack-of-fusion pores, while too high drives unstable keyhole gas porosity."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-5-card-4",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-5",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-5-objective-2"
+      ],
+      "front": "State the Euler-Bernoulli thermal warping deflection formula for an unconstrained printed bar.",
+      "back": "delta_warp = alpha * Delta T * L² / (8 H); curl grows quadratically with uninterrupted length L² and falls linearly when chamber heating reduces Delta T."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-5-card-5",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-5",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-5-objective-3"
+      ],
+      "front": "Why is Z-axis tensile strength typically 35% to 55% lower than XY strength in thermoplastic FDM?",
+      "back": "Rapid cooling below T_g limits polymer chain reptation across horizontal layer interfaces and leaves inter-bead geometric stress notches."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-6-card-1",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-6",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-6-objective-1"
+      ],
+      "front": "Define sheet-metal bend allowance BA, bend deduction BD, and flat-blank length L_flat.",
+      "back": "BA = theta_rad (R_i + K t), BD = 2(R_i + t) tan(theta/2) − BA, and L_flat = L_1 + L_2 − BD, where K t locates the inward-shifted neutral axis."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-6-card-2",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-6",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-6-objective-1"
+      ],
+      "front": "Write the V-die air-bending force formula and its thickness scaling.",
+      "back": "F_b = K_bf * sigma_UTS * w * t² / W_d (with K_bf ≈ 1.33); doubling sheet thickness at fixed die opening W_d quadruples press force."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-6-card-3",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-6",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-6-objective-2"
+      ],
+      "front": "State the linearized plane-strain elastic springback recovery angle formula.",
+      "back": "Delta theta = theta_load * 3 sigma_y (R_i + t/2) / (E' t) with E' = E / (1 − nu²); high sigma_y/E' alloys and large R_i/t require greater over-bend."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-6-card-4",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-6",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-6-objective-2"
+      ],
+      "front": "Write the conservative outer-fiber bending tensile strain formula used to screen bend cracking.",
+      "back": "eps_out = 1 / (2 R_i/t + 1); tight R_i/t = 1 imposes 33% strain, cracking brittle 6061-T6 aluminum unless R_i is increased to 2–3 t."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-6-card-5",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-6",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-6-objective-3"
+      ],
+      "front": "State Chvorinov's casting solidification rule and exact mold-cavity shrinkage scaling.",
+      "back": "t_s = B_m (V/A)² (size risers with M_riser ≥ 1.2 M_cast to solidify last), and cavity dimension L_mold = L_part / (1 − s) for linear shrinkage s."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-7-card-1",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-7",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-7-objective-1"
+      ],
+      "front": "Contrast Maxwell and Kelvin 6-DOF exact-constraint kinematic couplings.",
+      "back": "Maxwell seats 3 spheres in 3 symmetric 120° V-grooves (2+2+2 = 6 contacts, thermal-center invariant); Kelvin uses cone-groove-flat (3+2+1 = 6 contacts)."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-7-card-2",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-7",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-7-objective-2"
+      ],
+      "front": "Write the Hertzian contact radius, approach deflection, and peak pressure for a sphere on a flat groove wall.",
+      "back": "a = (3 P_n R / (4 E*))^(1/3), delta_H = a² / R, and p_0 = 3 P_n / (2 pi a²) where 1/E* = (1−nu_1²)/E_1 + (1−nu_2²)/E_2."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-7-card-3",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-7",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-7-objective-3"
+      ],
+      "front": "State translation stiffness k_x and peak root stress sigma_max for an n_b-blade parallel monolithic flexure.",
+      "back": "k_x = n_b E b_f t_f³ / L_f³ and sigma_max = 3 E t_f Delta x / L_f²; blade thickness carries cubic stiffness sensitivity and linear stress sensitivity."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-7-card-4",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-7",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-7-objective-3"
+      ],
+      "front": "Write the parasitic arc-shortening error and natural frequency of a parallel-blade flexure stage.",
+      "back": "Delta y ≈ 3 (Delta x)² / (5 L_f) (second-order inward pull), and fundamental resonance is f_n = (1/(2 pi)) sqrt(k_x / m)."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-7-card-5",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-7",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-7-objective-3"
+      ],
+      "front": "Which alloy property ratio maximizes elastic stroke Delta x_max of a monolithic flexure at fixed geometry?",
+      "back": "Elastic resilience ratio sigma_y / E (since Delta x_max = sigma_all L_f² / (3 E t_f)); 7075-T6 aluminum and Ti-6Al-4V outperform mild steel by 2–3×."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-8-card-1",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-8",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-8-objective-1"
+      ],
+      "front": "State Ernst Abbe's principle and the first-order Abbe positioning error formula.",
+      "back": "Align the measuring scale collinearly with the functional axis; any perpendicular offset L_Abbe amplifies angular error theta as eps_Abbe = L_Abbe * theta."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-8-card-2",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-8",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-8-objective-1"
+      ],
+      "front": "Write the cosine alignment error formula and contrast its order and sign with Abbe error.",
+      "back": "eps_cos = L(1 − cos psi) ≈ 0.5 L psi²; unlike first-order Abbe error, cosine error is second-order in misalignment angle psi and strictly one-sided."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-8-card-3",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-8",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-8-objective-2"
+      ],
+      "front": "State the two-material opposing thermal loop drift equation and passive athermal matching condition.",
+      "back": "Delta L_loop = (alpha_1 L_1 − alpha_2 L_2) Delta T; matching alpha_1 L_1 = alpha_2 L_2 cancels uniform ambient temperature drift passively."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-8-card-4",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-8",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-8-objective-3"
+      ],
+      "front": "Write the lumped machine-frame thermal time constant and 95% settling duration.",
+      "back": "tau_th = m c_p / (h_conv A_s) and t_95% ≈ 3.0 tau_th; massive cast-iron columns often require 2+ hours to reach thermal equilibrium."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-8-card-5",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-8",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-8-objective-3"
+      ],
+      "front": "How does an asymmetric cross-section temperature gradient Delta T_grad bow a gantry rail?",
+      "back": "delta_bow = alpha * Delta T_grad * L² / (8 H), growing quadratically with rail span L² even in uniform single-alloy machines."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-9-card-1",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-9",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-9-objective-1"
+      ],
+      "front": "How does a GD&T 3-2-1 datum reference frame correspond to rigid-body constraint counting?",
+      "back": "Primary Datum A removes 3 DOF (z, theta_x, theta_y), Secondary B removes 2 DOF (y, theta_z), and Tertiary C removes 1 DOF (x), totaling 6 DOF."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-9-card-2",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-9",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-9-objective-1"
+      ],
+      "front": "Define virtual condition VC and MMC bonus tolerance for an internal clearance hole.",
+      "back": "VC_hole = MMC_hole − t_pos = H_min − t_pos; actual oversize adds bonus t_bonus = D_actual − H_min so total position becomes t_pos + t_bonus without risk of interference."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-9-card-3",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-9",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-9-objective-1"
+      ],
+      "front": "Contrast the floating-fastener and symmetric fixed-fastener position tolerance formulas.",
+      "back": "Floating fastener allows t_pos = H_min − F_max in each plate, whereas fixed fastener splits clearance across both parts (t_1 + t_2 = H_min − F_max, or half each)."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-9-card-4",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-9",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-9-objective-2"
+      ],
+      "front": "Write the 1D worst-case, RSS, and Bender inflated-RSS tolerance stack-up bounds.",
+      "back": "T_WC = sum(|a_i| t_i), T_RSS = sqrt(sum((a_i t_i)²)), and T_Bender = 1.5 T_RSS to guard against realistic component mean shifts."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-9-card-5",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-9",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-9-objective-3"
+      ],
+      "front": "When does plain independent RSS tolerance stack-up dangerously underestimate assembly interference?",
+      "back": "When multiple components share correlated tool-wear or fixture-setup offsets in the same direction, or when batch size N is too small for statistical cancellation."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-10-card-1",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-10",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-10-objective-1"
+      ],
+      "front": "Define GUM expanded uncertainty U (k = 2) and Test Uncertainty Ratio TUR.",
+      "back": "u_c = sqrt(u_A² + u_B²), U = 2 u_c, and TUR = (USL − LSL) / (2 U); dimensional inspection targets TUR ≥ 4 to avoid heavy guard-banding."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-10-card-2",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-10",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-10-objective-1"
+      ],
+      "front": "Write %GRR_tol and explain how gage noise inflates observed part variation.",
+      "back": "sigma_GRR = sqrt(sigma_repeat² + sigma_repro²), %GRR_tol = 100 * 6 sigma_GRR / (USL − LSL), and sigma_obs = sqrt(sigma_part² + sigma_GRR²)."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-10-card-3",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-10",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-10-objective-2"
+      ],
+      "front": "State Shewhart X-bar and R chart control limits for n = 5 subgroups (NIST constants).",
+      "back": "UCL/LCL_Xbar = Xbarbar ± 0.577 Rbar, UCL_R = 2.114 Rbar, LCL_R = 0, and within-subgroup sigma_w = Rbar / 2.326; always verify the R-chart first."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-10-card-4",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-10",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-10-objective-3"
+      ],
+      "front": "Define C_p and C_pk and explain what high C_p with low C_pk diagnoses.",
+      "back": "C_p = (USL − LSL)/(6 sigma) and C_pk = min((USL−mu)/(3 sigma), (mu−LSL)/(3 sigma)); high C_p with low C_pk means tight inherent spread shifted off-center by wear or offset."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-10-card-5",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-10",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-10-objective-2"
+      ],
+      "front": "Why must Shewhart control limits never be confused with engineering blueprint specification limits?",
+      "back": "Control limits (±3 sigma_Xbar) detect statistical process drift early before individual parts violate wider blueprint specification limits (USL/LSL)."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-11-card-1",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-11",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-11-objective-1"
+      ],
+      "front": "Write the yield-adjusted amortized unit cost formula for open-hardware fabrication.",
+      "back": "c_unit(N) = (C_NRE + C_fix) / N + c_var / Y, where c_var includes COTS BOM plus machining and assembly labor and Y is first-pass yield."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-11-card-2",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-11",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-11-objective-2"
+      ],
+      "front": "State the make-versus-buy break-even unit count N_BE and its positive-margin feasibility condition.",
+      "back": "N_BE = (C_NRE + C_fix) / (P_buy − c_var / Y); break-even exists only when P_buy > c_var / Y."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-11-card-3",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-11",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-11-objective-2"
+      ],
+      "front": "How do you compute the standalone labor payback batch size N_fix for a dedicated CNC pallet fixture?",
+      "back": "N_fix = C_fix / (Delta t * r_shop), dividing upfront fixture cost by per-part setup/cycle labor savings (plus any scrap-yield benefit)."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-11-card-4",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-11",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-11-objective-3"
+      ],
+      "front": "What is hybrid COTS substitution in precision open-hardware design?",
+      "back": "Buying mass-produced precision dowel pins, linear rails, and metric fasteners while focusing custom CNC tolerances strictly on structural adapter plates and flexures."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-11-card-5",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-11",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-11-objective-3"
+      ],
+      "front": "How does sharing open-hardware CAD and STEP files alter NRE amortization across research labs?",
+      "back": "Downstream adopting labs inherit near-zero C_NRE, slashing per-unit cost and shifting break-even down to tiny single-digit cohorts."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-12-card-1",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-12",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-12-objective-1"
+      ],
+      "front": "State the frictional workholding clamp load formula and explain why positive hard stops are preferred.",
+      "back": "F_clamp = S_F * F_t / mu_c; low jaw friction (0.2–0.3) requires 8–12× cutting force, risking thin-wall clamping bow that positive stops avoid."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-12-card-2",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-12",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-12-objective-1"
+      ],
+      "front": "How does clamping across an unsupported hollow wall cause post-release flatness error?",
+      "back": "Clamping bows the wall elastically by delta_wall = F_c L³ / (48 E I); milling it flat while stressed makes it spring back out of flatness once unclamped."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-12-card-3",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-12",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-12-objective-2"
+      ],
+      "front": "Write series structural-loop stiffness k_eff and identify which element dominates static form error.",
+      "back": "1/k_eff = 1/k_spindle + 1/k_tool + 1/k_fixture; effective stiffness is always lower than the single weakest link, which carries the largest share of delta_form = F_r / k_eff."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-12-card-4",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-12",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-12-objective-3"
+      ],
+      "front": "State Tlusty's unconditional regenerative chatter axial depth limit b_lim.",
+      "back": "b_lim = 2 k_eff zeta (1 + zeta) / K_s; raising loop stiffness or damping lifts b_lim linearly, while tougher alloys (higher K_s) lower it inversely."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-12-card-5",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-12",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-12-objective-3"
+      ],
+      "front": "How does tooth-passing frequency f_tp = N z / 60 access deep stability lobe pockets above b_lim?",
+      "back": "Tuning spindle RPM so f_tp aligns with integer submultiples of the dominant structural frequency f_n keeps successive surface waves in phase without chip-thickness regeneration."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-13-card-1",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-13",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-13-objective-1"
+      ],
+      "front": "In Virtual Lab Table 1, how do you distinguish regenerative chatter row C5 from rigid milling runs C1–C3 and C6?",
+      "back": "C5's measured power (941.1 W) sits +46% above rigid prediction (644.6 W) with 215 μm wall taper (2.23× static deflection), excluding it from u_c regression."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-13-card-2",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-13",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-13-objective-2"
+      ],
+      "front": "In Virtual Lab Table 2, why must low-speed run T6 (25 m/min) be excluded from Taylor log-log regression?",
+      "back": "T6 enters the built-up edge (BUE) regime, crashing tool life to 18.5 min (vs. 20,736 min extrapolation) and inflating R_a 3.6× above ideal f²/(32 r)."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-13-card-3",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-13",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-13-objective-3"
+      ],
+      "front": "What is the mandatory handling policy for blank virtual-lab rows C4, T4, and S4?",
+      "back": "Keep blank CSV entries un-imputed (never zero-fill), and report any model-based predictions under separate clearly labeled headings."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-13-card-4",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-13",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-13-objective-1"
+      ],
+      "front": "Why can matching spindle power P_m in Table 1 never identify u_c and spindle efficiency eta_m separately?",
+      "back": "Because P_m = (u_c / eta_m) * MRR / 60 constrains only the single ratio u_c / eta_m unless a dynamometer or motor loss test breaks degeneracy."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-14-card-1",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-14",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-14-objective-3"
+      ],
+      "front": "Define variance share S_i in a quadrature error budget and state its Pareto lesson.",
+      "back": "S_i = u_i² / u_c²; because errors square, cutting the largest source (e.g., 8 μm thermal drift at 56.6% share) beats optimizing a minor 2 μm CMM term (3.5% share)."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-14-card-2",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-14",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-14-objective-2"
+      ],
+      "front": "Order common dimensional metrology tools from lowest to highest measurement uncertainty.",
+      "back": "Laser interferometer / Grade 0 gage blocks < temperature-controlled bridge CMM < Abbe-compliant outside micrometer < digital calipers."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-14-card-3",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-14",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-14-objective-3"
+      ],
+      "front": "Contrast correlated thermal uncertainty (rho_12 = +1) for opposing versus additive structural loop legs.",
+      "back": "Opposing legs cancel to |u_1 − u_2| (quadrature overestimates drift), while same-sign stacked legs add linearly to u_1 + u_2 (quadrature underestimates drift)."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-14-card-4",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-14",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-14-objective-1"
+      ],
+      "front": "When inspecting a ±20 μm precision bore, why are digital calipers (U = 30 μm) disqualified?",
+      "back": "Their Test Uncertainty Ratio is TUR = 40 / (2 × 30) = 0.67 ≪ 4.0, causing unacceptable false rejects and missed out-of-spec bores."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-15-card-1",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-15",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-15-objective-1"
+      ],
+      "front": "List the five coupled synthetic screens audited in the precision optical-stage capstone.",
+      "back": "Link 1: P_m ≤ 1500 W & delta_tool ≤ 15 μm; Link 2: SF_flex ≥ 2.00; Link 3: eps_RSS ≤ 25 μm; Link 4: C_pk ≥ 1.33; Link 5: F_cost ≥ 3.00 fold."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-15-card-2",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-15",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-15-objective-2"
+      ],
+      "front": "Which evaluation candidate passes all five capstone screens and how does one setup change rescue P_STAGE_1?",
+      "back": "P_STAGE_2 uniquely passes all five screens; shortening P_STAGE_1's cutter stickout from 52 to 22 mm slashes delta_tool to 7.40 μm and eps_RSS to 9.72 μm."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-15-card-3",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-15",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-15-objective-2"
+      ],
+      "front": "Why does rehearsal candidate R_STAGE_2 fail despite passing machining and open-hardware cost screens?",
+      "back": "Short thick blades cut SF_flex to 1.071, 180 mm Abbe offset plus 200 mm aluminum thermal loop push eps_RSS to 31.71 μm, and 12 μm bore offset drops C_pk to 0.867."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-15-card-4",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-15",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-15-objective-3"
+      ],
+      "front": "What operational claims are strictly excluded even when a capstone candidate passes all five screens?",
+      "back": "Synthetic algebraic passes provide no CNC machine-safety authorization, production release approval, ISO/IEC 17025 calibration certification, or structural sign-off."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-16-card-1",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-16",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-16-objective-1"
+      ],
+      "front": "Rank the geometric perturbation exponents of cutter diameter D, stickout L_o, blade thickness t_f, and Abbe offset L_Abbe.",
+      "back": "Cutter diameter scales as D⁻⁴ in deflection, stickout L_o³ and blade thickness t_f³ scale cubically, and Abbe offset scales linearly as L_Abbe¹."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-16-card-2",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-16",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-16-objective-2"
+      ],
+      "front": "How does a +15% blade-thickness machining undercut shift stiffness k_x and safety factor SF_flex on R_STAGE_1?",
+      "back": "k_x jumps +52.1% (51.75 to 78.71 N/mm, boosting required actuator force), while peak bending stress rises +15% and SF_flex drops −13.0% (2.667 to 2.319)."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-16-card-3",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-16",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-16-objective-2"
+      ],
+      "front": "State the coupled flexure Pareto identity relating sigma_max to target stiffness k_x, blade length L_f, and width b_f.",
+      "back": "sigma_max = (3 Delta x / L_f) (E_f² k_x / (n_b b_f))^(1/3); lengthening L_f (at constant t_f/L_f) or widening b_f lowers stress without sacrificing stiffness."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-16-card-4",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-16",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-16-objective-3"
+      ],
+      "front": "What physical hazards remain unverified even after a coupled algebraic synthesis passes every screen?",
+      "back": "Multi-mode dynamic chatter lobes, fillet root stress concentrations K_t, high-cycle fatigue endurance, residual plate warp, and shop machine safety."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-17-card-1",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-17",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-17-objective-1"
+      ],
+      "front": "Why can repeating a single warm-state CNC positioning check twenty times never separate scale gain s, Abbe pitch theta, and thermal drift alpha_eff?",
+      "back": "Every repeat duplicates the exact same row in Jacobian J = [x, L_Abbe, x Delta T], keeping rank(J) = 1 < 3 with a two-dimensional unobservable null space."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-17-card-2",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-17",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-17-objective-2"
+      ],
+      "front": "Which minimal three-probe metrology plan restores full column rank 3 in the CNC positioning case?",
+      "back": "Combine the warm baseline (200, 200, 5 K) with cold-start Probe A (Delta T = 0 K) and zero-Abbe Probe B (L_Abbe = 0 mm), giving det(J) ≠ 0 and 8.0σ separation."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-17-card-3",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-17",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-17-objective-2"
+      ],
+      "front": "Define practical discrimination signal-to-noise ratio SNR_disc and compute it for short-travel Probe C (2.40 vs. 13.20 μm, sigma = 1.50 μm).",
+      "back": "SNR_disc = |eps_M2 − eps_M1| / sigma_meas = 10.80 / 1.50 = 7.20σ (cleanly above the ≥ 3σ practical discrimination threshold)."
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-17-card-4",
+      "lesson_id": "precision-manufacturing-open-hardware-fabrication-17",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-17-objective-3"
+      ],
+      "front": "Why does decisive model discrimination favoring M2 over M1 not prove M2 is completely exact?",
+      "back": "Discrimination ranks only tested hypotheses; unmodeled spatially varying pitch theta(x), backlash hysteresis, or fixture clamping bow can still confound predictions."
+    }
+  ]
+}

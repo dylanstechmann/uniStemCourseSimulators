@@ -75,34 +75,40 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
     ),
   ).toBeVisible();
 
-  expect(curriculum.degree_tracks).toHaveLength(15);
+  expect(curriculum.degree_tracks).toHaveLength(18);
   for (const track of curriculum.degree_tracks) {
     await expect(
       tracksSection.locator("summary", { hasText: track.title }),
     ).toBeVisible();
   }
 
-  // Verify Wave 14/15 group filters ("All tracks", "Interdisciplinary missions", "Discipline degrees") and Expand/Collapse all.
+  // Verify Wave 14–16 group filters ("All tracks", "Interdisciplinary missions", "Discipline degrees") and Expand/Collapse all.
   const trackFilterGroup = tracksSection.getByRole("group", {
     name: "Filter degree tracks by type",
   });
   await expect(trackFilterGroup).toBeVisible();
   await expect(
-    trackFilterGroup.getByRole("button", { name: "All tracks (15)" }),
+    trackFilterGroup.getByRole("button", { name: "All tracks (18)" }),
   ).toHaveAttribute("aria-pressed", "true");
   await trackFilterGroup
-    .getByRole("button", { name: "Discipline degrees (11)" })
+    .getByRole("button", { name: "Discipline degrees (14)" })
     .click();
-  await expect(tracksSection.locator("details.track-card")).toHaveCount(11);
+  await expect(tracksSection.locator("details.track-card")).toHaveCount(14);
   await expect(
     tracksSection.locator("summary", {
       hasText: "Biomedical Engineering (BME)",
     }),
   ).toBeVisible();
+  await expect(
+    tracksSection.locator("summary", {
+      hasText:
+        "Materials Science, Precision Manufacturing & Open-Hardware Fabrication",
+    }),
+  ).toBeVisible();
   await trackFilterGroup
-    .getByRole("button", { name: "All tracks (15)" })
+    .getByRole("button", { name: "All tracks (18)" })
     .click();
-  await expect(tracksSection.locator("details.track-card")).toHaveCount(15);
+  await expect(tracksSection.locator("details.track-card")).toHaveCount(18);
 
   // Expand the Regenerative Medicine & Bioengineering track via keyboard.
   const regenTrack = curriculum.degree_tracks.find(
@@ -126,7 +132,7 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
     regenCard.getByRole("heading", { name: "Core", exact: true }),
   ).toBeVisible();
   await expect(
-    regenCard.getByRole("heading", { name: "Advanced & Queued", exact: true }),
+    regenCard.getByRole("heading", { name: "Advanced", exact: true }),
   ).toBeVisible();
   await expect(
     regenCard.getByRole("heading", {
@@ -136,6 +142,11 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
   ).toBeVisible();
   await expect(
     regenCard.getByText(regenTrack.hands_on_projects[0].title),
+  ).toBeVisible();
+  await expect(
+    regenCard.getByRole("button", {
+      name: `Download study plan (.md) for ${regenTrack.title}`,
+    }),
   ).toBeVisible();
 
   await expectBasicAccessibility(page);
@@ -202,8 +213,20 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
   await expect(statusBanner).toBeHidden();
   await expect(trackSelect).toHaveValue("all");
 
-  // Filter catalog by Level inside the semantic <search> landmark.
+  // Filter catalog by Level and Prerequisites met inside the semantic <search> landmark.
   const searchRegion = page.getByRole("search", { name: "Filter courses" });
+  const prereqsMetCheckbox = searchRegion.getByRole("checkbox", {
+    name: "Prerequisites met",
+  });
+  await expect(prereqsMetCheckbox).toBeVisible();
+  await prereqsMetCheckbox.check();
+  await expect(
+    page.locator(".course-grid").getByRole("link", {
+      name: "Electrochemistry, Batteries & Facility Energy Storage",
+    }),
+  ).toBeHidden();
+  await prereqsMetCheckbox.uncheck();
+
   const levelSelect = searchRegion.getByRole("combobox", { name: "Level" });
   await levelSelect.selectOption("Year 4");
   await expect(

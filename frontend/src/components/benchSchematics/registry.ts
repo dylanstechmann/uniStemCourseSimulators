@@ -5,7 +5,8 @@ export type SchematicGroup =
   | "wetlab-culture"
   | "wave9-engineering"
   | "wave10-core-science"
-  | "wave15-optics-microfluidics";
+  | "wave15-optics-microfluidics"
+  | "wave16-hardware-energy";
 
 export const SCHEMATIC_GROUP_BY_PROTOCOL: Record<string, SchematicGroup> = {
   // Wave 4–5 & 14D hardware & engineering schematics (6)
@@ -51,6 +52,9 @@ export const SCHEMATIC_GROUP_BY_PROTOCOL: Record<string, SchematicGroup> = {
   "fluorescence-microscope-alignment-and-snr-triage":
     "wave15-optics-microfluidics",
   "microfluidic-droplet-chip-and-bubble-triage": "wave15-optics-microfluidics",
+  // Wave 16C-2 lithium-cell EIS & cleanroom HEPA cascade triage schematics (2)
+  "battery-eis-and-capacity-fade-triage": "wave16-hardware-energy",
+  "cleanroom-hepa-pressure-cascade-triage": "wave16-hardware-energy",
 };
 
 export const SCHEMATIC_PROTOCOLS = new Set(

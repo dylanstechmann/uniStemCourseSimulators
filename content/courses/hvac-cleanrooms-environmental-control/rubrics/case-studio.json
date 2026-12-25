@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "course_id": "hvac-cleanrooms-environmental-control",
+  "cases": [
+    {
+      "id": "hvac-cleanrooms-environmental-control:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 13). Implement the five-link modular cleanroom audit pipeline for the rehearsal and candidate CSVs: compute bridge-adjusted U_eff and Q_env, HEPA bypass efficiency η_eff with steady-state particle count C_ss and recovery half-time t_1/2, positive differential pressure ΔP_room across door cracks, ERV-reduced make-up air conditioning power Q_MUA, and fan electrical power intensity FPI. Document SI unit bookkeeping, exact formulas, and synthetic-original provenance.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-15-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I converted all inputs consistently to SI units (including ACH to Q_sup = ACH·V/3600) and implemented all five coupled screening equations.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified the HEPA bypass identity η_eff = (1 − f_bypass)·η_HEPA and orifice constants ρ = 1.20 kg/m³, C_d = 0.61.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I preserved synthetic-original provenance labels and stated every idealizing assumption explicitly.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 13). Reconcile rehearsal candidates R_LAB_1 and R_LAB_2 against all five synthetic screens and verify agreement with assignments/capstone-worked-example.md. Explain physically why R_LAB_2 passes envelope and pressure screens while failing cleanliness, make-up air energy, and fan power intensity.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-15-objective-1",
+        "hvac-cleanrooms-environmental-control-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced every quantitative output for R_LAB_1 and R_LAB_2 within rounding against assignments/capstone-worked-example.md.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I reported explicit per-link pass/fail patterns rather than collapsing distinct failures into a single composite score.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I traced R_LAB_2's failures directly to low ACH (15 1/h) plus 0.5% bypass, zero ERV (ε_h = 0), and high 1500 Pa static pressure at η_fan = 0.50.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link screening table for evaluation candidates P_LAB_1 through P_LAB_4, identify P_LAB_2 as the unique all-pass design, propagate independent measurement uncertainties (u_r(Q_sup) = 4%, u_r(ΔQ) = 5%, u_r(A_crack) = 8%) into fan power intensity and differential pressure, and diagnose each failing candidate's root bottleneck.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-15-objective-2",
+        "hvac-cleanrooms-environmental-control-14-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I calculated all five links accurately for P_LAB_1 through P_LAB_4 and confirmed P_LAB_2 as the sole all-pass candidate.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I propagated quadrature uncertainties into cubic fan power and quadratic orifice pressure and identified dominant variance drivers.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I distinguished P_LAB_1's envelope/MUA failures from P_LAB_3's cleanliness/under-pressure failures and P_LAB_4's over-pressure/FPI failures.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 13). Conduct a coupled sensitivity and identifiability audit around R_LAB_1 and P_LAB_2: perturb ACH (±20%), system static pressure from filter dust loading (+30%), and crack area A_crack (+25%), identify which pass/fail screens flip, and explain why a single steady C_ss or single 50 Pa blower-door reading leaves underlying parameters non-identifiable.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-15-objective-2",
+        "hvac-cleanrooms-environmental-control-16-objective-2",
+        "hvac-cleanrooms-environmental-control-17-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I quantified screen-flip thresholds under +20% airflow (FPI jumping +72.8%), +30% filter loading, and +25% crack expansion (ΔP dropping 36%).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I applied the coupled Pareto scaling P_fan ∝ (G/(C_ss η_eff))³ and the (1 + 1/COP) airstream fan-heat multiplier.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I diagnosed Jacobian rank deficiency in scalar cleanroom and blower-door observations and specified minimal orthogonal probes.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Write a concise scope-and-limitations memo: state at least two physical idealizations in the five-link synthetic cleanroom model (such as K_mix = 1 well-mixed airflow, zero 3D CFD dead zones, omitted ERV core fan drop, or steady climate ΔT), propose an analytical check for each, and explicitly separate educational screening from PE mechanical stamping, ISO 14644 cleanroom certification, and BSL commissioning authority.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I documented at least two explicit physical idealizations in the five-link algebraic cleanroom model.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed a concrete non-operational analytical check or bounding calculation for each idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed PE mechanical stamps, ISO 14644 cleanroom certification, ASHRAE legal compliance, and BSL commissioning approval.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control:case",
+      "prompt": "A synthetic laboratory envelope measures Q(50 Pa) = 0.500 m³/s in a single-point blower-door test—consistent with both turbulent-orifice Model M1 (n = 0.50, C = 0.07071) and laminar-crack Model M2 (n = 0.80, C = 0.02187)—while an adjacent cleanroom logs a single elevated steady OPC count C_ss. Prove via logarithmic sensitivity Jacobian rank why scalar observations leave (C, n) and (G, Q_sup, η_eff) degenerate, compute M1 versus M2 divergence at 4 Pa (natural winter infiltration) and discrimination SNR at 15 Pa and 100 Pa (σ_Q = 0.015 m³/s), design minimal orthogonal probes, and report conservative heating bounds without claiming PE, ISO 14644, or BSL certification.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-13-objective-2",
+        "hvac-cleanrooms-environmental-control-16-objective-3",
+        "hvac-cleanrooms-environmental-control-17-objective-1",
+        "hvac-cleanrooms-environmental-control-17-objective-2",
+        "hvac-cleanrooms-environmental-control-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I demonstrated Jacobian rank deficiency for single-point C_ss (rank 1 < 3) and single-pressure Q_50 (rank 1 < 2) and proved why replication does not break structural degeneracy.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I calculated M1 vs. M2 predictions at 4 Pa (0.1414 vs. 0.0663 m³/s; 4268 vs. 2001 W) and probe SNR at 15 Pa (5.53σ) versus 100 Pa (10.90σ, damper-pop risk).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I designed minimal orthogonal probes (15–60 Pa multi-point sweep; calibrated balometer/Pitot flow plus HEPA scan/decay) and identified residual confounders such as wind pressure drift.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I reported conservative upper-bound infiltration heating load (4268 W) prior to multi-point resolution and explicitly disclaimed PE stamping, ISO 14644 certification, and BSL commissioning.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

@@ -195,7 +195,25 @@ export default function App() {
     };
   }, [session.user?.id, session.user?.is_guest]);
   useEffect(() => {
-    mainRef.current?.focus();
+    const qIndex = route.indexOf("?");
+    const pathPart = qIndex === -1 ? route : route.slice(0, qIndex);
+    const queryPart = qIndex === -1 ? "" : route.slice(qIndex + 1);
+    const segs = pathPart.split("/").filter(Boolean);
+    const isCatalogRoute =
+      segs.length === 0 ||
+      (segs[0] !== "course" &&
+        segs[0] !== "tools" &&
+        segs[0] !== "bench" &&
+        segs[0] !== "account" &&
+        segs[0] !== "notebook" &&
+        segs[0] !== "instructor" &&
+        segs[0] !== "learning");
+    const hasTrackParam = Boolean(
+      new URLSearchParams(queryPart).get("track")?.trim(),
+    );
+    if (!(isCatalogRoute && hasTrackParam)) {
+      mainRef.current?.focus();
+    }
   }, [route]);
   async function enroll(course_id: string) {
     const enrollment = await api.enroll(course_id);
@@ -496,6 +514,8 @@ export default function App() {
               showReview={segments[2] === "review"}
               showCases={segments[lessonSegment] === "cases"}
               catalog={courses}
+              curriculum={curriculum}
+              enrolledCourseIds={enrollments.map((item) => item.course_id)}
               enrollmentVersion={
                 enrollments.find((item) => item.course_id === courseId)
                   ?.content_version
@@ -522,6 +542,7 @@ export default function App() {
               courses={courses}
               enrollments={enrollments}
               bookmarks={bookmarks}
+              hasSession={sessionReady && !!session.user}
               curriculum={curriculum}
               sources={sources}
               initialTrackId={initialTrackId}

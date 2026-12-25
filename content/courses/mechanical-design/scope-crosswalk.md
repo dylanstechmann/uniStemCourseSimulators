@@ -1,6 +1,6 @@
 # Mechanical Design Scope Crosswalk
 
-This crosswalk covers `mechanical-design` version `0.2.0` (14 proposed weeks, 17 modules/lessons; Wave 6K quantitative deepening completed on 2026-12-21). It is an AI-assisted comparison against official public MIT OpenCourseWare, Engineering LibreTexts, and NIST/SEMATECH comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, Professional Engineer (PE) sign-off, or product safety certification.
+This crosswalk covers `mechanical-design` version `0.3.0` (14 proposed weeks, 17 modules/lessons; 118 formative practice items including +2 AST-allowlisted `symbolic` and +2 fixed-axis `graph` items added in Wave 16D on 2026-12-24, plus 17 seeded `authored-variants-v1` items, 80 retrieval cards, and 6 zero-point Case Studio entries; Wave 6K quantitative deepening completed on 2026-12-21). It is an AI-assisted comparison against official public MIT OpenCourseWare, Engineering LibreTexts, and NIST/SEMATECH comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, Professional Engineer (PE) sign-off, or product safety certification.
 
 ## Comparator boundaries
 

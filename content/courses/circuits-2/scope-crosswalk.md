@@ -1,6 +1,6 @@
 # Electrical Circuits II Scope Crosswalk
 
-This crosswalk covers `circuits-2` version `0.2.0` (14 proposed weeks, 17 modules/lessons; Wave 6J quantitative deepening applied 2026-12-20 across Modules 01–12). It is an AI-assisted comparison against official public MIT OpenCourseWare, OpenStax, and Engineering LibreTexts comparator/reference pages checked on 2026-12-14. This package remains partial, unreviewed, and formative-only; it does not constitute scientific review, university equivalency, accreditation, or electrical safety/regulatory qualification.
+This crosswalk covers `circuits-2` version `0.3.0` (14 proposed weeks, 17 modules/lessons; 118 formative practice items including +2 AST-allowlisted `symbolic` and +2 fixed-axis `graph` items added in Wave 16D on 2026-12-24, plus 17 seeded `authored-variants-v1` items, 80 retrieval cards, and 6 zero-point Case Studio entries; Wave 6J quantitative deepening applied 2026-12-20 across Modules 01–12). It is an AI-assisted comparison against official public MIT OpenCourseWare, OpenStax, and Engineering LibreTexts comparator/reference pages checked on 2026-12-14. This package remains partial, unreviewed, and formative-only; it does not constitute scientific review, university equivalency, accreditation, or electrical safety/regulatory qualification.
 
 ## Comparator boundaries
 
