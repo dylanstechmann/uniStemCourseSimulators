@@ -5551,6 +5551,396 @@
           "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "statics-5:symbolic-beam-right-reaction",
+      "type": "symbolic",
+      "prompt": "A synthetic simply supported horizontal beam of positive span length L rests on a left pin at A (x = 0) and a right roller at B (x = L), carrying a single positive downward point load P at positive distance a from pin A (0 < a < L). Taking moments about pin A, enter a rational symbolic expression for the upward right-support reaction R_B in terms of P, a, and L.",
+      "points": 2,
+      "objective_ids": [
+        "statics-5-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "P * a / L",
+        "variables": [
+          "P",
+          "a",
+          "L"
+        ],
+        "assumptions": {
+          "P": {
+            "positive": true
+          },
+          "a": {
+            "positive": true
+          },
+          "L": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Sum moments about the left pin A so R_A drops out: R_B · L - P · a = 0.",
+        "solution": "Setting the counterclockwise moment about pin A to zero gives R_B · L = P · a, so the right roller reaction is R_B = P · a / L.",
+        "lesson_ids": [
+          "statics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic engineering statics symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-11:symbolic-impending-slip-friction",
+      "type": "symbolic",
+      "prompt": "A synthetic rigid block rests on a dry planar surface with positive static friction coefficient mu_s and positive normal contact force magnitude N. Under Amontons-Coulomb dry friction at the threshold of impending slip, enter a symbolic expression for the maximum static friction force magnitude f_max in terms of mu_s and N.",
+      "points": 2,
+      "objective_ids": [
+        "statics-11-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "mu_s * N",
+        "variables": [
+          "mu_s",
+          "N"
+        ],
+        "assumptions": {
+          "mu_s": {
+            "positive": true
+          },
+          "N": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "At impending slip, the static friction inequality |f| <= mu_s · N reaches equality.",
+        "solution": "At the onset of dry-friction slip, the limiting tangential force equals the product of the static friction coefficient and normal force: f_max = mu_s · N.",
+        "lesson_ids": [
+          "statics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic engineering statics symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-10:graph-beam-shear-force-diagram",
+      "type": "graph",
+      "prompt": "Using the synthetic section-cut replicates below for a simply supported 6.0 m beam carrying a uniform downward load w = 10.0 kN/m (R_A = R_B = 30.0 kN, obeying V(x) = 30.0 - 10.0 · x kN), compute each station's mean internal shear force V(x) and plot the three (x, V(x)) coordinates at x = 1.0, 3.0, and 5.0 m.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Beam position x (m)",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "y_axis": {
+          "label": "Mean internal shear force V(x) (kN)",
+          "minimum": -30,
+          "maximum": 30
+        },
+        "points": [
+          {
+            "id": "x_1p0",
+            "label": "x = 1.0 m (left span)"
+          },
+          {
+            "id": "x_3p0",
+            "label": "x = 3.0 m (midspan zero-crossing)"
+          },
+          {
+            "id": "x_5p0",
+            "label": "x = 5.0 m (right span)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "x_1p0",
+            "x": 1,
+            "values": [
+              19.7,
+              20.0,
+              20.3
+            ]
+          },
+          {
+            "id": "x_3p0",
+            "x": 3,
+            "values": [
+              -0.3,
+              0.0,
+              0.3
+            ]
+          },
+          {
+            "id": "x_5p0",
+            "x": 5,
+            "values": [
+              -20.3,
+              -20.0,
+              -19.7
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "statics-10-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "x_1p0",
+            "x": 1,
+            "y": 20,
+            "x_tolerance": 0,
+            "y_tolerance": 0.3
+          },
+          {
+            "id": "x_3p0",
+            "x": 3,
+            "y": 0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.3
+          },
+          {
+            "id": "x_5p0",
+            "x": 5,
+            "y": -20,
+            "x_tolerance": 0,
+            "y_tolerance": 0.3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "x_1p0_x",
+            "criterion": "Left-span station position coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The left-span shear station is plotted at x = 1.0 m."
+            ]
+          },
+          {
+            "id": "x_1p0_y",
+            "criterion": "Left-span mean internal shear force coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [19.7, 20.0, 20.3] average to V(1.0) = 20.0 kN."
+            ]
+          },
+          {
+            "id": "x_3p0_x",
+            "criterion": "Midspan station position coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The midspan zero-shear station is plotted at x = 3.0 m."
+            ]
+          },
+          {
+            "id": "x_3p0_y",
+            "criterion": "Midspan mean internal shear force coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [-0.3, 0.0, 0.3] average to V(3.0) = 0.0 kN."
+            ]
+          },
+          {
+            "id": "x_5p0_x",
+            "criterion": "Right-span station position coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The right-span shear station is plotted at x = 5.0 m."
+            ]
+          },
+          {
+            "id": "x_5p0_y",
+            "criterion": "Right-span mean internal shear force coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [-20.3, -20.0, -19.7] average to V(5.0) = -20.0 kN."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three shear replicates at each beam station and check V(x) = 30.0 - 10.0 · x kN.",
+        "solution": "The sample means are (1, 20), (3, 0), and (5, -20), capturing the constant negative slope dV/dx = -w = -10.0 kN/m and midspan zero-crossing at x = 3.0 m.",
+        "lesson_ids": [
+          "statics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic engineering statics interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-5:graph-support-reaction-vs-load-position",
+      "type": "graph",
+      "prompt": "Using the synthetic load-cell replicates below for a simply supported 8.0 m beam carrying a single downward point load P = 40.0 kN positioned at distance a from the left pin A (obeying R_B(a) = P · a / L = 5.0 · a kN), compute each load position's mean right-support reaction R_B(a) and plot the three (a, R_B(a)) coordinates at a = 2.0, 4.0, and 6.0 m.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Point-load distance a from left pin A (m)",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "y_axis": {
+          "label": "Mean right-support reaction R_B(a) (kN)",
+          "minimum": 0,
+          "maximum": 40
+        },
+        "points": [
+          {
+            "id": "pos_2m",
+            "label": "a = 2.0 m (quarter span)"
+          },
+          {
+            "id": "pos_4m",
+            "label": "a = 4.0 m (midspan)"
+          },
+          {
+            "id": "pos_6m",
+            "label": "a = 6.0 m (three-quarter span)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "pos_2m",
+            "x": 2,
+            "values": [
+              9.8,
+              10.0,
+              10.2
+            ]
+          },
+          {
+            "id": "pos_4m",
+            "x": 4,
+            "values": [
+              19.8,
+              20.0,
+              20.2
+            ]
+          },
+          {
+            "id": "pos_6m",
+            "x": 6,
+            "values": [
+              29.8,
+              30.0,
+              30.2
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "statics-5-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "pos_2m",
+            "x": 2,
+            "y": 10,
+            "x_tolerance": 0,
+            "y_tolerance": 0.3
+          },
+          {
+            "id": "pos_4m",
+            "x": 4,
+            "y": 20,
+            "x_tolerance": 0,
+            "y_tolerance": 0.3
+          },
+          {
+            "id": "pos_6m",
+            "x": 6,
+            "y": 30,
+            "x_tolerance": 0,
+            "y_tolerance": 0.3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "pos_2m_x",
+            "criterion": "Quarter-span load-position coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The quarter-span load condition is plotted at a = 2.0 m."
+            ]
+          },
+          {
+            "id": "pos_2m_y",
+            "criterion": "Quarter-span mean right-support reaction coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [9.8, 10.0, 10.2] average to R_B(2.0) = 10.0 kN."
+            ]
+          },
+          {
+            "id": "pos_4m_x",
+            "criterion": "Midspan load-position coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The midspan load condition is plotted at a = 4.0 m."
+            ]
+          },
+          {
+            "id": "pos_4m_y",
+            "criterion": "Midspan mean right-support reaction coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [19.8, 20.0, 20.2] average to R_B(4.0) = 20.0 kN."
+            ]
+          },
+          {
+            "id": "pos_6m_x",
+            "criterion": "Three-quarter-span load-position coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The three-quarter-span load condition is plotted at a = 6.0 m."
+            ]
+          },
+          {
+            "id": "pos_6m_y",
+            "criterion": "Three-quarter-span mean right-support reaction coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [29.8, 30.0, 30.2] average to R_B(6.0) = 30.0 kN."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three support-reaction replicates at each load location a and verify linear leverage R_B(a) = (40.0 / 8.0) · a = 5.0 · a kN.",
+        "solution": "The sample means are (2, 10), (4, 20), and (6, 30), demonstrating linear influence-line growth of R_B(a) as the point load moves from pin A toward roller B.",
+        "lesson_ids": [
+          "statics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic engineering statics interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

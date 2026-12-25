@@ -1,4 +1,4 @@
-"""Medicinal Chemistry 0.2.0 package validation, provenance, CSV & independent recalculations."""
+"""Medicinal Chemistry 0.3.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -427,7 +427,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_medicinal_chemistry_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -437,7 +437,7 @@ def test_medicinal_chemistry_package_structure_provenance_and_exclusions():
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert all("course_outcome_ids" in obj for obj in MANIFEST["lesson_objectives"])
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 34
 
     expected_num_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}
@@ -454,6 +454,13 @@ def test_medicinal_chemistry_package_structure_provenance_and_exclusions():
     assert len(expected_di_ids) == 17
     assert sum(1 for q in BANK.values() if q["type"] == "single_choice") == 34
     assert sum(1 for q in BANK.values() if q["type"] == "multiple_select") == 17
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    for assessment in MANIFEST["assessments"]:
+        if assessment["question_ids"]:
+            assert assessment["points"] == sum(
+                BANK[qid]["points"] for qid in assessment["question_ids"]
+            ), assessment["id"]
 
     assert not list((COURSE / "assessment-specs").glob("*-candidate.json"))
     assert (COURSE / "assessment-specs/ligand-mpo-candidates.csv").is_file()
@@ -675,3 +682,81 @@ def test_medicinal_chemistry_csv_traces_rehearsal_and_project_candidates():
     for cid in ("P_M1", "P_M2", "P_M3", "P_M4"):
         assert cid in guide
     assert "4.20" in guide
+
+
+def test_medicinal_chemistry_symbolic_and_graph_items_grade():
+    symbolic_cases = [
+        (
+            f"{CID}-2:symbolic-ligand-efficiency",
+            "(137 / 100) * (pIC50 / N_heavy)",
+            "1.37 * N_heavy / pIC50",
+        ),
+        (
+            f"{CID}-10:symbolic-well-stirred-extraction-ratio",
+            "1 - Q_h / (Q_h + f_u * CL_int)",
+            "Q_h / (Q_h + f_u * CL_int)",
+        ),
+    ]
+    for qid, equiv_expr, wrong_expr in symbolic_cases:
+        item = BANK[qid]
+        assert item["type"] == "symbolic" and item["points"] == 2
+        spec = item["solution_spec"]
+        v0 = spec["variables"][0]
+
+        canonical_res = grade(item, AttemptRequest(response=spec["expression"]))
+        assert canonical_res.correct is True
+        assert canonical_res.score == pytest.approx(item["points"]), qid
+
+        equiv_res = grade(item, AttemptRequest(response=equiv_expr))
+        assert equiv_res.correct is True
+        assert equiv_res.score == pytest.approx(item["points"]), qid
+
+        wrong_res = grade(item, AttemptRequest(response=wrong_expr))
+        assert wrong_res.correct is False and wrong_res.score == 0
+        assert wrong_res.feedback.diagnosis == "symbolic_mismatch", qid
+
+        disallowed_res = grade(item, AttemptRequest(response=f"sin({v0})"))
+        assert disallowed_res.correct is False and disallowed_res.score == 0
+        assert disallowed_res.feedback.diagnosis == "malformed_response", qid
+
+    for qid in (
+        f"{CID}-2:graph-ligand-efficiency-vs-heavy-atoms",
+        f"{CID}-1:graph-receptor-occupancy-vs-normalized-concentration",
+    ):
+        item = BANK[qid]
+        assert item["type"] == "graph" and item["points"] == 3
+        pts = item["solution_spec"]["points"]
+        obs = {o["id"]: o for o in item["graph_spec"]["observations"]}
+        for p in pts:
+            assert p["x"] == pytest.approx(obs[p["id"]]["x"], abs=p["x_tolerance"]), (qid, p["id"])
+            mean_y = sum(obs[p["id"]]["values"]) / len(obs[p["id"]]["values"])
+            assert p["y"] == pytest.approx(mean_y, abs=max(p["y_tolerance"], 1e-9)), (qid, p["id"])
+
+        full_resp = {
+            **{f"{p['id']}_x": str(p["x"]) for p in pts},
+            **{f"{p['id']}_y": str(p["y"]) for p in pts},
+        }
+        full_res = grade(item, AttemptRequest(response=full_resp))
+        assert full_res.correct is True
+        assert full_res.score == pytest.approx(item["points"])
+        assert full_res.feedback.diagnosis == "graph_coordinates_complete"
+
+        first = pts[0]
+        one_wrong_resp = {
+            **full_resp,
+            f"{first['id']}_x": str(first["x"] + max(first["x_tolerance"], 1.0) * 10 + 100.0),
+            f"{first['id']}_y": str(first["y"] + max(first["y_tolerance"], 1.0) * 10 + 100.0),
+        }
+        partial_res = grade(item, AttemptRequest(response=one_wrong_resp))
+        assert partial_res.correct is False
+        assert 0 < partial_res.score < item["points"]
+        assert partial_res.feedback.diagnosis == "graph_coordinates_partial"
+
+        wrong_resp = {
+            **{f"{p['id']}_x": str(p["x"] + max(p["x_tolerance"], 1.0) * 10 + 100.0) for p in pts},
+            **{f"{p['id']}_y": str(p["y"] + max(p["y_tolerance"], 1.0) * 10 + 100.0) for p in pts},
+        }
+        wrong_res = grade(item, AttemptRequest(response=wrong_resp))
+        assert wrong_res.correct is False
+        assert wrong_res.score == 0
+        assert wrong_res.feedback.diagnosis == "graph_coordinates_incorrect"

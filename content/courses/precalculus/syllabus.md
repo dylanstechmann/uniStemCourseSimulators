@@ -1,6 +1,6 @@
 # Precalculus and Quantitative Foundations
 
-**Maturity: partial. Version: 0.2.0.**
+**Maturity: partial. Version: 0.3.0.**
 
 First-principles quantitative precalculus linking function domains, difference quotients, coordinate transformations, and inverse mappings; linear, piecewise, and absolute-value tolerance models; quadratic optimization, polynomial division, and complex conjugate roots; rational asymptotes and sign-chart inequalities; exponential scaling, logarithms, and log-linearization; unit-circle and sinusoidal modeling, inverse trigonometric principal branches, and analytic identities; oblique triangle laws, 2D vectors, polar/parametric curves, and De Moivre's Theorem; conic sections, matrix systems, partial fractions, sequences/series, the Binomial Theorem, mathematical induction, coupled multi-constraint trade-offs, and precalculus algebraic limits and continuity foundations.
 
@@ -24,9 +24,9 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
 | 1 | [Functions, Domains, Difference Quotients, Transformations & Inverse Mappings](modules/01-functions-transformations-inverses.md) | 7 | 5 |
-| 2 | [Linear Models, Piecewise Functions, Absolute-Value Inequalities & Average Rates of Change](modules/02-linear-piecewise-rates-inequalities.md) | 7 | 5 |
-| 3 | [Quadratic Optimization, Polynomial Division, Remainder/Factor Theorems & Complex Roots](modules/03-polynomials-division-complex-roots.md) | 7 | 5 |
-| 4 | [Rational Functions, Vertical/Horizontal/Slant Asymptotes, Holes & Sign-Chart Inequalities](modules/04-rational-functions-asymptotes-inequalities.md) | 7 | 5 |
+| 2 | [Linear Models, Piecewise Functions, Absolute-Value Inequalities & Average Rates of Change](modules/02-linear-piecewise-rates-inequalities.md) | 8 | 5 |
+| 3 | [Quadratic Optimization, Polynomial Division, Remainder/Factor Theorems & Complex Roots](modules/03-polynomials-division-complex-roots.md) | 9 | 5 |
+| 4 | [Rational Functions, Vertical/Horizontal/Slant Asymptotes, Holes & Sign-Chart Inequalities](modules/04-rational-functions-asymptotes-inequalities.md) | 8 | 5 |
 | 5 | [Exponential Growth/Decay, Continuous Compounding, Logarithmic Laws & Log-Linearization](modules/05-exponentials-logarithms-scaling.md) | 7 | 5 |
 | 6 | [Radian Measure, Unit-Circle Trigonometry, Reference Angles & Arc-Sector Kinematics](modules/06-radian-unit-circle-trigonometry.md) | 7 | 5 |
 | 7 | [Sinusoidal Modeling, Phase Shifts, Damped-Oscillation Envelopes & Inverse Trigonometric Principal Branches](modules/07-sinusoidal-modeling-inverse-trig.md) | 7 | 5 |
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory: 17 modules/lessons (with deepened first-principles derivations, scaling tables, and numerical-pitfall analyses across core modules 1–12), 114 public practice items (with 17 seeded `authored-variants-v1` variants), 80 retrieval cards, 1 synthetic CSV function/signal virtual lab (`labs/function-signal-traces-lab.md`), 1 optional trajectory-envelope audit project guide (`assignments/trajectory-envelope-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version `0.3.0`, formative-only): 17 modules/lessons (with deepened first-principles derivations, scaling tables, and numerical-pitfall analyses across core modules 1–12), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, including 2 symbolic and 2 interactive graph items added in 0.3.0, plus 17 seeded `authored-variants-v1` variants), 80 retrieval cards, 1 synthetic CSV function/signal virtual lab (`labs/function-signal-traces-lab.md`), 1 optional trajectory-envelope audit project guide (`assignments/trajectory-envelope-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

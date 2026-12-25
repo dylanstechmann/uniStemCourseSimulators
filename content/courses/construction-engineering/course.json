@@ -6,7 +6,7 @@
   "domain": "Civil and construction engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Construction Engineering course package across 14 proposed weeks (16 modules/lessons, 96 practice items with 16 seeded authored-variants-v1 variants, 64 retrieval cards, 1 synthetic CSV structural/site virtual lab, 1 optional modular facility audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-12, lessons construction-engineering-1 through construction-engineering-12) to MIT 1.050 / 1.054 / 1.032 / 1.401 university derivation rigor with step-by-step first-principles KaTeX proofs, quantitative scaling/regime tables, and model-breakdown field confounders; added 12 derivation-level numeric practice items (96 -> 108 total, preserving 16 seeded authored-variants-v1 variants), 12 retrieval cards (64 -> 76 total), and a deepened quantitative construction-engineering:case rubric while preserving partial, unreviewed, formative-only status and null workload."
+      "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-12, lessons construction-engineering-1 through construction-engineering-12) to MIT 1.050 / 1.054 / 1.032 / 1.401 university derivation rigor with step-by-step first-principles KaTeX proofs, quantitative scaling/regime tables, and model-breakdown field confounders; added 12 derivation-level numeric practice items (96 -> 108 total, preserving 16 seeded authored-variants-v1 variants), 12 retrieval cards (64 -> 76 total), and a deepened quantitative construction-engineering:case rubric while preserving partial, unreviewed, formative-only status and null workload.",
+      "2026-12-25 (0.3.0): Added 4 original formative items (2 AST-allowlisted symbolic rational-expression checks on two-layer composite wall thermal resistance and crane overturning moment; 2 fixed-axis interactive SVG graph checks on conductive wall heat flux vs. insulation thickness and critical-path total project duration vs. bottleneck task delay; 108 -> 112 items) across Lessons 9, 10, and 11 while preserving partial, unreviewed, formative-only status and non-licensing scope exclusions."
     ]
   },
   "prerequisites": {
@@ -608,7 +609,7 @@
   "workload": {
     "estimated_total_hours": null,
     "estimated_hours_per_week": null,
-    "basis": "Unmeasured in partial 0.2.0 release; no empirical cohort timing study has been conducted."
+    "basis": "Unmeasured in partial 0.3.0 release; no empirical cohort timing study has been conducted."
   },
   "modules": [
     {
@@ -934,7 +935,9 @@
             "construction-engineering-9:envelope-select",
             "construction-engineering-9:steel-stud-bridge",
             "construction-engineering-9:warm-side-retarder",
-            "construction-engineering-9:transient-co2-dilution"
+            "construction-engineering-9:transient-co2-dilution",
+            "construction-engineering-9:symbolic-composite-wall-thermal-resistance",
+            "construction-engineering-9:graph-conductive-heat-flux-vs-insulation-thickness"
           ],
           "card_ids": [
             "construction-engineering-9-card-1",
@@ -971,7 +974,8 @@
             "construction-engineering-10:prefab-rigging-select",
             "construction-engineering-10:sling-30deg",
             "construction-engineering-10:wc-vs-rss",
-            "construction-engineering-10:crane-max-pick-radius"
+            "construction-engineering-10:crane-max-pick-radius",
+            "construction-engineering-10:symbolic-crane-overturning-moment"
           ],
           "card_ids": [
             "construction-engineering-10-card-1",
@@ -1008,7 +1012,8 @@
             "construction-engineering-11:cpm-select",
             "construction-engineering-11:backward-pass-rule",
             "construction-engineering-11:parallel-crash-trap",
-            "construction-engineering-11:parallel-branch-crash-cost"
+            "construction-engineering-11:parallel-branch-crash-cost",
+            "construction-engineering-11:graph-cpm-duration-vs-bottleneck-delay"
           ],
           "card_ids": [
             "construction-engineering-11-card-1",
@@ -1419,9 +1424,11 @@
         "construction-engineering-9:envelope-select",
         "construction-engineering-9:steel-stud-bridge",
         "construction-engineering-9:warm-side-retarder",
-        "construction-engineering-9:transient-co2-dilution"
+        "construction-engineering-9:transient-co2-dilution",
+        "construction-engineering-9:symbolic-composite-wall-thermal-resistance",
+        "construction-engineering-9:graph-conductive-heat-flux-vs-insulation-thickness"
       ],
-      "points": 10
+      "points": 15
     },
     {
       "id": "construction-engineering-10-practice",
@@ -1443,9 +1450,10 @@
         "construction-engineering-10:prefab-rigging-select",
         "construction-engineering-10:sling-30deg",
         "construction-engineering-10:wc-vs-rss",
-        "construction-engineering-10:crane-max-pick-radius"
+        "construction-engineering-10:crane-max-pick-radius",
+        "construction-engineering-10:symbolic-crane-overturning-moment"
       ],
-      "points": 10
+      "points": 12
     },
     {
       "id": "construction-engineering-11-practice",
@@ -1467,9 +1475,10 @@
         "construction-engineering-11:cpm-select",
         "construction-engineering-11:backward-pass-rule",
         "construction-engineering-11:parallel-crash-trap",
-        "construction-engineering-11:parallel-branch-crash-cost"
+        "construction-engineering-11:parallel-branch-crash-cost",
+        "construction-engineering-11:graph-cpm-duration-vs-bottleneck-delay"
       ],
-      "points": 10
+      "points": 13
     },
     {
       "id": "construction-engineering-12-practice",
@@ -1653,10 +1662,15 @@
       "version": "0.2.0",
       "date": "2026-12-19",
       "summary": "Wave 6F quantitative deepening of modules 01-12 with first-principles KaTeX derivations, scaling tables, and field confounders; added 12 derivation-level numeric practice items (96 -> 108), 12 retrieval cards (64 -> 76), and deepened construction-engineering:case identifiability rubric. Remains partial, unreviewed, and formative-only with null workload."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-25",
+      "summary": "Added 2 AST-allowlisted symbolic rational-expression items and 2 fixed-axis interactive SVG graph items to the public practice bank (108 -> 112 items) across Lessons 9, 10, and 11. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "Partial unreviewed release (version 0.2.0): qualified civil/structural engineering subject-matter review has not yet been performed.",
+    "Partial unreviewed release (version 0.3.0): qualified civil/structural engineering subject-matter review has not yet been performed.",
     "Formative-only inventory with unlimited practice retries; no summative exam bank, PE stamp, or academic credit is implemented.",
     "Workload hours are null until empirical cohort timing measurements exist.",
     "All footing pressures, soil profiles, beam sections, runoff records, schedules, and facility candidates are original synthetic models."

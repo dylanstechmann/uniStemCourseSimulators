@@ -5333,6 +5333,401 @@
           "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "precalculus-3:symbolic-quadratic-vertex-x",
+      "type": "symbolic",
+      "prompt": "For a synthetic quadratic function f(x) = a · x² + b · x + c with nonzero real leading coefficient a and real linear coefficient b, completing the square locates the parabola's axis of symmetry at x = h. Enter a rational symbolic expression for the vertex x-coordinate h in terms of a and b.",
+      "points": 2,
+      "objective_ids": [
+        "precalculus-3-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "-b / (2 * a)",
+        "variables": [
+          "a",
+          "b"
+        ],
+        "assumptions": {
+          "a": {
+            "real": true,
+            "nonzero": true
+          },
+          "b": {
+            "real": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Factor a from a · x² + b · x to write a · (x + b / (2 · a))² + k and read the horizontal shift h.",
+        "solution": "Completing the square yields f(x) = a · (x - (-b / (2 · a)))² + c - b² / (4 · a), placing the vertex at h = -b / (2 · a).",
+        "lesson_ids": [
+          "precalculus-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic precalculus symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-2:symbolic-average-rate-of-change",
+      "type": "symbolic",
+      "prompt": "A synthetic real-valued function passes through two distinct coordinate points (x1, y1) and (x2, y2) with x2 not equal to x1. Enter a rational symbolic expression for the average rate of change (secant slope) between these points in terms of x1, x2, y1, and y2.",
+      "points": 2,
+      "objective_ids": [
+        "precalculus-2-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "(y2 - y1) / (x2 - x1)",
+        "variables": [
+          "x1",
+          "x2",
+          "y1",
+          "y2"
+        ],
+        "assumptions": {
+          "x1": {
+            "real": true
+          },
+          "x2": {
+            "real": true
+          },
+          "y1": {
+            "real": true
+          },
+          "y2": {
+            "real": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Divide the net change in output (y2 - y1) by the corresponding change in input (x2 - x1).",
+        "solution": "The average rate of change across [x1, x2] equals the secant slope (y2 - y1) / (x2 - x1), equivalently (y1 - y2) / (x1 - x2).",
+        "lesson_ids": [
+          "precalculus-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic precalculus symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-3:graph-quadratic-parabola-vertex-intercepts",
+      "type": "graph",
+      "prompt": "Using the synthetic sample replicates below for the quadratic parabola f(x) = x² - 4 · x = (x - 2)² - 4, compute each landmark's mean function value f(x) and plot the three (x, f(x)) coordinates locating the left x-intercept and y-intercept at x = 0, the vertex at x = 2, and the right x-intercept at x = 4.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Input coordinate x",
+          "minimum": -1,
+          "maximum": 5
+        },
+        "y_axis": {
+          "label": "Mean quadratic value f(x)",
+          "minimum": -5,
+          "maximum": 2
+        },
+        "points": [
+          {
+            "id": "left_int",
+            "label": "x = 0 (y-intercept and left x-intercept)"
+          },
+          {
+            "id": "vertex",
+            "label": "x = 2 (parabola vertex)"
+          },
+          {
+            "id": "right_int",
+            "label": "x = 4 (right x-intercept)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "left_int",
+            "x": 0,
+            "values": [
+              -0.1,
+              0.0,
+              0.1
+            ]
+          },
+          {
+            "id": "vertex",
+            "x": 2,
+            "values": [
+              -4.1,
+              -4.0,
+              -3.9
+            ]
+          },
+          {
+            "id": "right_int",
+            "x": 4,
+            "values": [
+              -0.1,
+              0.0,
+              0.1
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "precalculus-3-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "left_int",
+            "x": 0,
+            "y": 0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.2
+          },
+          {
+            "id": "vertex",
+            "x": 2,
+            "y": -4,
+            "x_tolerance": 0,
+            "y_tolerance": 0.2
+          },
+          {
+            "id": "right_int",
+            "x": 4,
+            "y": 0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "left_int_x",
+            "criterion": "Origin intercept horizontal coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The shared y-intercept and left x-intercept is plotted at x = 0."
+            ]
+          },
+          {
+            "id": "left_int_y",
+            "criterion": "Origin intercept mean function value",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [-0.1, 0.0, 0.1] average to f(0) = 0.0."
+            ]
+          },
+          {
+            "id": "vertex_x",
+            "criterion": "Parabola vertex horizontal coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The vertex axis of symmetry is plotted at x = 2."
+            ]
+          },
+          {
+            "id": "vertex_y",
+            "criterion": "Parabola vertex mean minimum value",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [-4.1, -4.0, -3.9] average to f(2) = -4.0."
+            ]
+          },
+          {
+            "id": "right_int_x",
+            "criterion": "Right x-intercept horizontal coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The right x-intercept is plotted at x = 4."
+            ]
+          },
+          {
+            "id": "right_int_y",
+            "criterion": "Right x-intercept mean function value",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [-0.1, 0.0, 0.1] average to f(4) = 0.0."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average each triple of f(x) replicates and check f(x) = (x - 2)² - 4 at x = 0, 2, and 4.",
+        "solution": "The sample means are (0, 0), (2, -4), and (4, 0), illustrating symmetry of the intercepts around the vertex (2, -4).",
+        "lesson_ids": [
+          "precalculus-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic precalculus interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-4:graph-shifted-hyperbola",
+      "type": "graph",
+      "prompt": "Using the synthetic evaluation replicates below for the shifted hyperbola g(x) = 1 / (x - 2) + 3 (vertical asymptote x = 2 and horizontal asymptote y = 3), compute each station's mean output g(x) and plot the three (x, g(x)) coordinates at x = 1, 3, and 4.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Input coordinate x",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "y_axis": {
+          "label": "Mean shifted hyperbola value g(x)",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "points": [
+          {
+            "id": "left_branch",
+            "label": "x = 1 (left of vertical asymptote x = 2)"
+          },
+          {
+            "id": "right_near",
+            "label": "x = 3 (right of vertical asymptote x = 2)"
+          },
+          {
+            "id": "right_far",
+            "label": "x = 4 (approaching asymptote y = 3)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "left_branch",
+            "x": 1,
+            "values": [
+              1.95,
+              2.0,
+              2.05
+            ]
+          },
+          {
+            "id": "right_near",
+            "x": 3,
+            "values": [
+              3.95,
+              4.0,
+              4.05
+            ]
+          },
+          {
+            "id": "right_far",
+            "x": 4,
+            "values": [
+              3.45,
+              3.5,
+              3.55
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "precalculus-4-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "left_branch",
+            "x": 1,
+            "y": 2,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          },
+          {
+            "id": "right_near",
+            "x": 3,
+            "y": 4,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          },
+          {
+            "id": "right_far",
+            "x": 4,
+            "y": 3.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "left_branch_x",
+            "criterion": "Left-branch horizontal input coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The left-branch evaluation point is plotted at x = 1."
+            ]
+          },
+          {
+            "id": "left_branch_y",
+            "criterion": "Left-branch mean hyperbola output coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.95, 2.00, 2.05] average to g(1) = 2.0 = -1 + 3."
+            ]
+          },
+          {
+            "id": "right_near_x",
+            "criterion": "Near right-branch horizontal input coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The near right-branch evaluation point is plotted at x = 3."
+            ]
+          },
+          {
+            "id": "right_near_y",
+            "criterion": "Near right-branch mean hyperbola output coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [3.95, 4.00, 4.05] average to g(3) = 4.0 = 1 + 3."
+            ]
+          },
+          {
+            "id": "right_far_x",
+            "criterion": "Far right-branch horizontal input coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The far right-branch evaluation point is plotted at x = 4."
+            ]
+          },
+          {
+            "id": "right_far_y",
+            "criterion": "Far right-branch mean hyperbola output coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [3.45, 3.50, 3.55] average to g(4) = 3.5 = 0.5 + 3."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three replicates at each x and confirm g(x) = 1 / (x - 2) + 3 flips across the vertical asymptote x = 2 while approaching y = 3.",
+        "solution": "The sample means are (1, 2.0), (3, 4.0), and (4, 3.5), showing opposite-sign branches across x = 2 and decay toward the horizontal asymptote y = 3.",
+        "lesson_ids": [
+          "precalculus-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic precalculus interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

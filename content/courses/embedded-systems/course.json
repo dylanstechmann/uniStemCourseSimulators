@@ -6,7 +6,7 @@
   "domain": "Electrical and computer engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Embedded Systems course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV timing/bus/ADC virtual lab, 1 optional coupled embedded-node audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-19 (0.2.0): Wave 6G quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 6.115 / Lee-Seshia / Buttazzo real-time embedded systems rigor), quantitative scaling/regime tables, and hardware/timing confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 seeded variants), 12 retrieval cards (68 -> 80), and expanded Case studio rubric covering RMS-vs-EDF deadline-miss identifiability, priority-inversion vs. DMA/cache jitter separation, and ADC/fixed-point noise-budget diagnostics. Remains partial, unreviewed, and formative-only."
+      "2026-12-19 (0.2.0): Wave 6G quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 6.115 / Lee-Seshia / Buttazzo real-time embedded systems rigor), quantitative scaling/regime tables, and hardware/timing confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 seeded variants), 12 retrieval cards (68 -> 80), and expanded Case studio rubric covering RMS-vs-EDF deadline-miss identifiability, priority-inversion vs. DMA/cache jitter separation, and ADC/fixed-point noise-budget diagnostics. Remains partial, unreviewed, and formative-only.",
+      "2026-12-25 (0.3.0): Wave 17D added 4 original formative items (2 AST-allowlisted symbolic rational-expression checks on PWM average output voltage V_cc*t_on/T_pwm and UART baud-rate divisor f_clk/(16*baud); 2 fixed-axis interactive SVG graph checks on PWM average output voltage vs. duty cycle and DMA ring-buffer occupancy vs. burst packet count; 114 -> 118 items) across Lessons 2, 4, and 5 while preserving partial, unreviewed, formative-only status and null workload."
     ]
   },
   "prerequisites": {
@@ -697,7 +698,9 @@
             "embedded-systems-2:timer-pwm-select",
             "embedded-systems-2:overflow-16bit",
             "embedded-systems-2:pfd-window",
-            "embedded-systems-2:pwm-quantization-error-pct"
+            "embedded-systems-2:pwm-quantization-error-pct",
+            "embedded-systems-2:symbolic-pwm-average-voltage",
+            "embedded-systems-2:graph-pwm-average-voltage-vs-duty-cycle"
           ],
           "card_ids": [
             "embedded-systems-2-card-1",
@@ -771,7 +774,8 @@
             "embedded-systems-4:dma-spsc-select",
             "embedded-systems-4:false-sharing-dma",
             "embedded-systems-4:dma-bus-fraction",
-            "embedded-systems-4:dma-contention-pingpong-size"
+            "embedded-systems-4:dma-contention-pingpong-size",
+            "embedded-systems-4:graph-dma-ring-buffer-occupancy"
           ],
           "card_ids": [
             "embedded-systems-4-card-1",
@@ -808,7 +812,8 @@
             "embedded-systems-5:uart-drift-select",
             "embedded-systems-5:uart-oversample-cost",
             "embedded-systems-5:uart-framing-error",
-            "embedded-systems-5:uart-oversample8-drift-bound"
+            "embedded-systems-5:uart-oversample8-drift-bound",
+            "embedded-systems-5:symbolic-uart-baud-divisor"
           ],
           "card_ids": [
             "embedded-systems-5-card-1",
@@ -1300,9 +1305,11 @@
         "embedded-systems-2:timer-pwm-select",
         "embedded-systems-2:overflow-16bit",
         "embedded-systems-2:pfd-window",
-        "embedded-systems-2:pwm-quantization-error-pct"
+        "embedded-systems-2:pwm-quantization-error-pct",
+        "embedded-systems-2:symbolic-pwm-average-voltage",
+        "embedded-systems-2:graph-pwm-average-voltage-vs-duty-cycle"
       ],
-      "points": 11
+      "points": 16
     },
     {
       "id": "embedded-systems-3-practice",
@@ -1348,9 +1355,10 @@
         "embedded-systems-4:dma-spsc-select",
         "embedded-systems-4:false-sharing-dma",
         "embedded-systems-4:dma-bus-fraction",
-        "embedded-systems-4:dma-contention-pingpong-size"
+        "embedded-systems-4:dma-contention-pingpong-size",
+        "embedded-systems-4:graph-dma-ring-buffer-occupancy"
       ],
-      "points": 11
+      "points": 14
     },
     {
       "id": "embedded-systems-5-practice",
@@ -1372,9 +1380,10 @@
         "embedded-systems-5:uart-drift-select",
         "embedded-systems-5:uart-oversample-cost",
         "embedded-systems-5:uart-framing-error",
-        "embedded-systems-5:uart-oversample8-drift-bound"
+        "embedded-systems-5:uart-oversample8-drift-bound",
+        "embedded-systems-5:symbolic-uart-baud-divisor"
       ],
-      "points": 11
+      "points": 13
     },
     {
       "id": "embedded-systems-6-practice",
@@ -1725,10 +1734,15 @@
       "version": "0.2.0",
       "date": "2026-12-19",
       "summary": "Wave 6G quantitative deepening: expanded core reading modules 01-12 with step-by-step first-principles KaTeX derivations, quantitative scaling/regime tables, and hardware/timing confounder subsections; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 variants), 12 retrieval cards (68 -> 80), and deepened Case studio identifiability criteria. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-25",
+      "summary": "Wave 17D added 2 symbolic rational-expression items (2 points each) and 2 fixed-axis interactive graph items (3 points each) to the public practice bank (114 -> 118 items) across Lessons 2, 4, and 5. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All peripheral maps, clock trees, latency traces, I2C/SPI/CAN bus parameters, ADC noise models, and battery budgets are synthetic teaching models rather than physical silicon characterization.",
     "Functional-safety certification (ISO 26262 ASIL, DO-178C, IEC 61508, IEC 62304), clinical medical device FDA/EMA regulatory approval, human patient dosing or stimulation, live mains or high-voltage switching procedures, EMC compliance testing, and commercial product deployment are explicitly out of scope.",

@@ -6,7 +6,7 @@
   "domain": "Autonomous labs and robotics",
   "level": "Year 4",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Autonomous Laboratories course package across 14 proposed weeks (17 modules/lessons, 102 practice items with seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV liquid-handling/schedule virtual lab, 1 optional closed-loop workcell audit project guide with rehearsal CSV and candidate CSV, and 6 zero-point self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-11 and 12/lesson 13) to MIT/industry-grade autonomous-laboratory quantitative rigor with step-by-step first-principles KaTeX derivations, quantitative scaling/regime tables, and model-breakdown/hardware-confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114 total, preserving 17 authored variants), 12 retrieval cards (68 -> 80 total), and a deepened quantitative autonomous-labs-automation:case rubric while preserving partial, unreviewed, formative-only status and null workload."
+      "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-11 and 12/lesson 13) to MIT/industry-grade autonomous-laboratory quantitative rigor with step-by-step first-principles KaTeX derivations, quantitative scaling/regime tables, and model-breakdown/hardware-confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114 total, preserving 17 authored variants), 12 retrieval cards (68 -> 80 total), and a deepened quantitative autonomous-labs-automation:case rubric while preserving partial, unreviewed, formative-only status and null workload.",
+      "2026-12-25 (0.3.0): Added 4 original formative items (2 AST-allowlisted symbolic rational-expression checks on batch liquid-handler throughput and single-step dilution stock volume; 2 fixed-axis interactive SVG graph checks on assay plate throughput vs. batch size and gravimetric dispense linearity vs. target volume; 114 -> 118 items) across Lessons 2, 4, and 6 while preserving partial, unreviewed, formative-only status and non-certified/non-regulatory scope exclusions."
     ]
   },
   "prerequisites": {
@@ -700,7 +701,8 @@
             "autonomous-labs-automation-2:air-physics-select",
             "autonomous-labs-automation-2:evap-conc-shift",
             "autonomous-labs-automation-2:dead-vol-ratio",
-            "autonomous-labs-automation-2:deep-deriv-calc"
+            "autonomous-labs-automation-2:deep-deriv-calc",
+            "autonomous-labs-automation-2:symbolic-dilution-stock-volume"
           ],
           "card_ids": [
             "autonomous-labs-automation-2-card-1",
@@ -775,7 +777,8 @@
             "autonomous-labs-automation-4:metrology-select",
             "autonomous-labs-automation-4:evap-back-extrap",
             "autonomous-labs-automation-4:nir-pathlength-check",
-            "autonomous-labs-automation-4:deep-deriv-calc"
+            "autonomous-labs-automation-4:deep-deriv-calc",
+            "autonomous-labs-automation-4:graph-gravimetric-dispense-linearity"
           ],
           "card_ids": [
             "autonomous-labs-automation-4-card-1",
@@ -849,7 +852,9 @@
             "autonomous-labs-automation-6:scheduling-select",
             "autonomous-labs-automation-6:kingman-saturation",
             "autonomous-labs-automation-6:serial-vs-pipeline",
-            "autonomous-labs-automation-6:deep-deriv-calc"
+            "autonomous-labs-automation-6:deep-deriv-calc",
+            "autonomous-labs-automation-6:symbolic-batch-liquid-handler-throughput",
+            "autonomous-labs-automation-6:graph-assay-throughput-vs-batch-size"
           ],
           "card_ids": [
             "autonomous-labs-automation-6-card-1",
@@ -1307,9 +1312,10 @@
         "autonomous-labs-automation-2:air-physics-select",
         "autonomous-labs-automation-2:evap-conc-shift",
         "autonomous-labs-automation-2:dead-vol-ratio",
-        "autonomous-labs-automation-2:deep-deriv-calc"
+        "autonomous-labs-automation-2:deep-deriv-calc",
+        "autonomous-labs-automation-2:symbolic-dilution-stock-volume"
       ],
-      "points": 10
+      "points": 12
     },
     {
       "id": "autonomous-labs-automation-3-practice",
@@ -1355,9 +1361,10 @@
         "autonomous-labs-automation-4:metrology-select",
         "autonomous-labs-automation-4:evap-back-extrap",
         "autonomous-labs-automation-4:nir-pathlength-check",
-        "autonomous-labs-automation-4:deep-deriv-calc"
+        "autonomous-labs-automation-4:deep-deriv-calc",
+        "autonomous-labs-automation-4:graph-gravimetric-dispense-linearity"
       ],
-      "points": 10
+      "points": 13
     },
     {
       "id": "autonomous-labs-automation-5-practice",
@@ -1403,9 +1410,11 @@
         "autonomous-labs-automation-6:scheduling-select",
         "autonomous-labs-automation-6:kingman-saturation",
         "autonomous-labs-automation-6:serial-vs-pipeline",
-        "autonomous-labs-automation-6:deep-deriv-calc"
+        "autonomous-labs-automation-6:deep-deriv-calc",
+        "autonomous-labs-automation-6:symbolic-batch-liquid-handler-throughput",
+        "autonomous-labs-automation-6:graph-assay-throughput-vs-batch-size"
       ],
-      "points": 10
+      "points": 15
     },
     {
       "id": "autonomous-labs-automation-7-practice",
@@ -1732,6 +1741,11 @@
       "version": "0.2.0",
       "date": "2026-12-19",
       "summary": "Wave 6C quantitative deepening: expanded 12 core readings with first-principles KaTeX derivations, scaling tables, and hardware confounders; added 12 derivation numeric items (102 -> 114), 12 retrieval cards (68 -> 80), and deepened case rubric (partial, unreviewed, formative-only)."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-25",
+      "summary": "Added 2 AST-allowlisted symbolic rational-expression items and 2 fixed-axis interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 2, 4, and 6. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [

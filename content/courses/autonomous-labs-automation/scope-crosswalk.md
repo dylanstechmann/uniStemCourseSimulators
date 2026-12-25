@@ -1,6 +1,6 @@
 # Autonomous Laboratories Scope Crosswalk
 
-This crosswalk covers `autonomous-labs-automation` version `0.2.0` (14 proposed weeks, 17 modules/lessons, 114 practice items, 80 retrieval cards; 12 core readings deepened on 2026-12-19 with first-principles KaTeX derivations, scaling tables, and hardware-confounder diagnostics). It is an AI-assisted comparison against official public MIT OpenCourseWare, NIST, OpenStax, and scikit-learn comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or safety certification.
+This crosswalk covers `autonomous-labs-automation` version `0.3.0` (14 proposed weeks, 17 modules/lessons, 118 practice items including +2 AST-allowlisted `symbolic` and +2 fixed-axis `graph` items added on 2026-12-25, 17 seeded `authored-variants-v1` variants, 80 retrieval cards; 12 core readings deepened on 2026-12-19 with first-principles KaTeX derivations, scaling tables, and hardware-confounder diagnostics). It is an AI-assisted comparison against official public MIT OpenCourseWare, NIST, OpenStax, and scikit-learn comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or safety certification.
 
 ## Comparator boundaries
 

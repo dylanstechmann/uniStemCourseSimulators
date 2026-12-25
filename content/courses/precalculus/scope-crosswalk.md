@@ -1,6 +1,6 @@
 # Precalculus Scope Crosswalk
 
-This crosswalk covers `precalculus` version `0.2.0` (14 proposed weeks, 17 modules/lessons; deepened on 2026-12-21 with first-principles derivations, scaling tables, numerical pitfalls, +12 derivation-level numeric practice items, +12 retrieval cards, and expanded Case studio identifiability probes across core modules 1–12). It is an AI-assisted comparison against official public OpenStax Precalculus 2e, MIT OpenCourseWare 18.01SC, and LibreTexts Precalculus pages checked on 2026-12-14. It does not constitute mathematical review, university equivalency, placement certification, or accreditation.
+This crosswalk covers `precalculus` version `0.3.0` (14 proposed weeks, 17 modules/lessons; 118 formative practice items including +2 AST-allowlisted `symbolic` and +2 fixed-axis `graph` items added in Wave 17D on 2026-12-25, plus 17 seeded `authored-variants-v1` variants, 80 retrieval cards, and 6 zero-point Case studio entries; deepened on 2026-12-21 with first-principles derivations, scaling tables, numerical pitfalls, +12 derivation-level numeric practice items, +12 retrieval cards, and expanded Case studio identifiability probes across core modules 1–12). It is an AI-assisted comparison against official public OpenStax Precalculus 2e, MIT OpenCourseWare 18.01SC, and LibreTexts Precalculus pages checked on 2026-12-14. It does not constitute mathematical review, university equivalency, placement certification, or accreditation.
 
 ## Comparator boundaries
 

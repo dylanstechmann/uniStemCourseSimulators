@@ -1,4 +1,4 @@
-"""Precalculus 0.2.0 package validation, provenance, CSV & independent recalculations."""
+"""Precalculus 0.3.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from courselab.symbolic import equivalent
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/precalculus"
@@ -364,7 +365,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_precalculus_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -372,8 +373,15 @@ def test_precalculus_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == []
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
+    for assessment in MANIFEST["assessments"]:
+        if assessment["question_ids"]:
+            assert assessment["points"] == sum(
+                BANK[qid]["points"] for qid in assessment["question_ids"]
+            ), assessment["id"]
 
     actual_numeric_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}
     assert actual_numeric_ids == set(expected_numeric_map())
@@ -596,3 +604,88 @@ def test_precalculus_csv_traces_rehearsal_and_project_candidates():
     for cid in ("P_T1", "P_T2", "P_T3", "P_T4", "R_PATH_1", "R_PATH_2"):
         assert cid in guide
     assert "0.8660" in guide
+
+
+def test_precalculus_symbolic_and_graph_items_grade():
+    symbolic_cases = [
+        (
+            f"{CID}-3:symbolic-quadratic-vertex-x",
+            "-b * (2 * a)**(-1)",
+            "b / (2 * a)",
+        ),
+        (
+            f"{CID}-2:symbolic-average-rate-of-change",
+            "(y1 - y2) / (x1 - x2)",
+            "(x2 - x1) / (y2 - y1)",
+        ),
+    ]
+    for qid, equiv_expr, wrong_expr in symbolic_cases:
+        item = BANK[qid]
+        assert item["type"] == "symbolic" and item["points"] == 2
+        spec = item["solution_spec"]
+        v0 = spec["variables"][0]
+
+        assert equivalent(equiv_expr, spec["expression"], spec["variables"], spec["assumptions"])
+        assert not equivalent(wrong_expr, spec["expression"], spec["variables"], spec["assumptions"])
+
+        canonical_res = grade(item, AttemptRequest(response=spec["expression"]))
+        assert canonical_res.correct is True and canonical_res.score == pytest.approx(2.0), qid
+
+        equiv_res = grade(item, AttemptRequest(response=equiv_expr))
+        assert equiv_res.correct is True and equiv_res.score == pytest.approx(2.0), qid
+
+        wrong_res = grade(item, AttemptRequest(response=wrong_expr))
+        assert wrong_res.correct is False and wrong_res.score == 0
+        assert wrong_res.feedback.diagnosis == "symbolic_mismatch", qid
+
+        disallowed_res = grade(item, AttemptRequest(response=f"sin({v0})"))
+        assert disallowed_res.correct is False and disallowed_res.score == 0
+        assert disallowed_res.feedback.diagnosis == "malformed_response", qid
+
+    for qid in (
+        f"{CID}-3:graph-quadratic-parabola-vertex-intercepts",
+        f"{CID}-4:graph-shifted-hyperbola",
+    ):
+        item = BANK[qid]
+        assert item["type"] == "graph" and item["points"] == 3
+        pts = item["solution_spec"]["points"]
+        obs = {o["id"]: o for o in item["graph_spec"]["observations"]}
+        for p in pts:
+            assert p["x"] == pytest.approx(obs[p["id"]]["x"], abs=p["x_tolerance"]), (qid, p["id"])
+            mean_y = sum(obs[p["id"]]["values"]) / len(obs[p["id"]]["values"])
+            assert p["y"] == pytest.approx(mean_y, abs=max(p["y_tolerance"], 1e-9)), (qid, p["id"])
+
+        full_resp = {
+            **{f"{p['id']}_x": str(p["x"]) for p in pts},
+            **{f"{p['id']}_y": str(p["y"]) for p in pts},
+        }
+        full_res = grade(item, AttemptRequest(response=full_resp))
+        assert full_res.correct is True
+        assert full_res.score == pytest.approx(3.0)
+        assert full_res.feedback.diagnosis == "graph_coordinates_complete"
+
+        first = pts[0]
+        one_wrong_resp = {
+            **full_resp,
+            f"{first['id']}_x": str(first["x"] + max(first["x_tolerance"], 1.0) * 10 + 50.0),
+            f"{first['id']}_y": str(first["y"] + max(first["y_tolerance"], 1.0) * 10 + 50.0),
+        }
+        partial_res = grade(item, AttemptRequest(response=one_wrong_resp))
+        assert partial_res.correct is False
+        assert 0 < partial_res.score < item["points"]
+        assert partial_res.feedback.diagnosis == "graph_coordinates_partial"
+
+        wrong_resp = {
+            **{
+                f"{p['id']}_x": str(p["x"] + max(p["x_tolerance"], 1.0) * 10 + 100.0)
+                for p in pts
+            },
+            **{
+                f"{p['id']}_y": str(p["y"] + max(p["y_tolerance"], 1.0) * 10 + 100.0)
+                for p in pts
+            },
+        }
+        wrong_res = grade(item, AttemptRequest(response=wrong_resp))
+        assert wrong_res.correct is False
+        assert wrong_res.score == 0
+        assert wrong_res.feedback.diagnosis == "graph_coordinates_incorrect"

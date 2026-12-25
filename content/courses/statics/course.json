@@ -6,7 +6,7 @@
   "domain": "Mechanical engineering",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Engineering Statics course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV truss-beam-capstan virtual lab, 1 optional coupled gantry-truss & friction-brake rig project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-21 (0.2.0): Wave 6K quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (3D vector/projection sensitivity, shallow-cable geometric stiffness, virtual-work moment/Varignon/skew-axis proofs, Poinsot wrench reduction, 2D/3D constraint Jacobians and Plucker rank degeneracy, Maxwell-Calladine truss index theorem, Ritter sections, virtual-work machine mechanical advantage, infinitesimal beam ODEs and jump conditions, Coulomb slip-tip/screw-wedge/Euler-Eytelwein proofs, and Pappus-Guldinus/submerged planar-curved hydrostatics), quantitative scaling tables, and physical confounders; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 variants), 12 retrieval cards (68 -> 80), and deepened statics:case identifiability/stability rubric. Remains partial, unreviewed, and formative-only with null workload."
+      "2026-12-21 (0.2.0): Wave 6K quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (3D vector/projection sensitivity, shallow-cable geometric stiffness, virtual-work moment/Varignon/skew-axis proofs, Poinsot wrench reduction, 2D/3D constraint Jacobians and Plucker rank degeneracy, Maxwell-Calladine truss index theorem, Ritter sections, virtual-work machine mechanical advantage, infinitesimal beam ODEs and jump conditions, Coulomb slip-tip/screw-wedge/Euler-Eytelwein proofs, and Pappus-Guldinus/submerged planar-curved hydrostatics), quantitative scaling tables, and physical confounders; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 variants), 12 retrieval cards (68 -> 80), and deepened statics:case identifiability/stability rubric. Remains partial, unreviewed, and formative-only with null workload.",
+      "2026-12-25 (0.3.0): Wave 17D added 4 original formative items (2 AST-allowlisted symbolic rational-expression checks on simply supported beam right reaction P*a/L and impending-slip friction force mu_s*N; 2 fixed-axis interactive SVG graph checks on beam shear-force diagram V(x) vs. position x and support reaction R_B(a) vs. point-load location a; 114 -> 118 items) across Lessons 5, 10, and 11 while preserving partial, unreviewed, formative-only status and null workload."
     ]
   },
   "prerequisites": {
@@ -808,7 +809,9 @@
             "statics-5:determinacy-constraints-select",
             "statics-5:two-force-member-rule",
             "statics-5:statical-indeterminacy",
-            "statics-5:inclined-roller-sensitivity"
+            "statics-5:inclined-roller-sensitivity",
+            "statics-5:symbolic-beam-right-reaction",
+            "statics-5:graph-support-reaction-vs-load-position"
           ],
           "card_ids": [
             "statics-5-card-1",
@@ -994,7 +997,8 @@
             "statics-10:differential-relations-select",
             "statics-10:internal-sign-convention",
             "statics-10:shear-jump-rule",
-            "statics-10:triangular-beam-peak-moment"
+            "statics-10:triangular-beam-peak-moment",
+            "statics-10:graph-beam-shear-force-diagram"
           ],
           "card_ids": [
             "statics-10-card-1",
@@ -1031,7 +1035,8 @@
             "statics-11:coulomb-friction-select",
             "statics-11:self-locking-wedge",
             "statics-11:wrap-angle-units",
-            "statics-11:power-screw-raising-torque"
+            "statics-11:power-screw-raising-torque",
+            "statics-11:symbolic-impending-slip-friction"
           ],
           "card_ids": [
             "statics-11-card-1",
@@ -1375,9 +1380,11 @@
         "statics-5:determinacy-constraints-select",
         "statics-5:two-force-member-rule",
         "statics-5:statical-indeterminacy",
-        "statics-5:inclined-roller-sensitivity"
+        "statics-5:inclined-roller-sensitivity",
+        "statics-5:symbolic-beam-right-reaction",
+        "statics-5:graph-support-reaction-vs-load-position"
       ],
-      "points": 11
+      "points": 16
     },
     {
       "id": "statics-6-practice",
@@ -1495,9 +1502,10 @@
         "statics-10:differential-relations-select",
         "statics-10:internal-sign-convention",
         "statics-10:shear-jump-rule",
-        "statics-10:triangular-beam-peak-moment"
+        "statics-10:triangular-beam-peak-moment",
+        "statics-10:graph-beam-shear-force-diagram"
       ],
-      "points": 11
+      "points": 14
     },
     {
       "id": "statics-11-practice",
@@ -1519,9 +1527,10 @@
         "statics-11:coulomb-friction-select",
         "statics-11:self-locking-wedge",
         "statics-11:wrap-angle-units",
-        "statics-11:power-screw-raising-torque"
+        "statics-11:power-screw-raising-torque",
+        "statics-11:symbolic-impending-slip-friction"
       ],
-      "points": 11
+      "points": 13
     },
     {
       "id": "statics-12-practice",
@@ -1728,10 +1737,15 @@
       "version": "0.2.0",
       "date": "2026-12-21",
       "summary": "Wave 6K quantitative deepening of modules 01-12 with first-principles KaTeX derivations, scaling tables, and physical confounders; added 12 derivation-level numeric items (102 -> 114, preserving 17 variants), 12 retrieval cards (68 -> 80), and deepened statics:case identifiability and friction-sensitivity rubric. Remains partial, unreviewed, and formative-only with null workload."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-25",
+      "summary": "Wave 17D added 2 symbolic rational-expression items (2 points each) and 2 fixed-axis interactive graph items (3 points each) to the public practice bank (114 -> 118 items) across Lessons 5, 10, and 11. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All trusses, beams, frames, capstan friction traces, and rigging candidates are synthetic rigid-body teaching models rather than experimental structural tests.",
     "Equilibrium calculations and synthetic threshold screening are strictly educational models—not Professional Engineer (PE) structural certification, building-code compliance (IBC/ASCE/AISC/ACI), construction approval, fabrication release, or clinical/human biomechanical guidance.",

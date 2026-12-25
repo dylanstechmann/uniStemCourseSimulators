@@ -4954,6 +4954,400 @@
           "Original synthetic regenerative medicine practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "regenerative-medicine-3:symbolic-krogh-diffusion-radius-squared",
+      "type": "symbolic",
+      "prompt": "In a synthetic axisymmetric cylindrical tissue construct bathed at boundary oxygen concentration C_0 with oxygen diffusivity D and uniform zero-order volumetric consumption rate R_o2, steady radial reaction-diffusion gives C(r) = C_0 - (R_o2 / (4 * D)) * (R^2 - r^2), reaching an anoxic centerline C(0) = 0 at the characteristic cylindrical Krogh diffusion-limit radius R_lim. Enter a rational symbolic expression for the squared diffusion-limit radius R_lim^2 in terms of D, C_0, and R_o2.",
+      "points": 2,
+      "objective_ids": [
+        "regenerative-medicine-3-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "4 * D * C_0 / R_o2",
+        "variables": [
+          "D",
+          "C_0",
+          "R_o2"
+        ],
+        "assumptions": {
+          "D": {
+            "positive": true
+          },
+          "C_0": {
+            "positive": true
+          },
+          "R_o2": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Set C(0) = 0 in C(0) = C_0 - (R_o2 / (4 * D)) * R_lim^2 and isolate R_lim^2 algebraically.",
+        "solution": "Equating C_0 = R_o2 * R_lim^2 / (4 * D) solves directly for the squared cylindrical Krogh diffusion-limit radius R_lim^2 = 4 * D * C_0 / R_o2.",
+        "lesson_ids": [
+          "regenerative-medicine-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic regenerative medicine symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-2:symbolic-scaffold-cell-seeding-density",
+      "type": "symbolic",
+      "prompt": "In a synthetic non-operational scaffold-seeding mass balance, a well-mixed cell suspension of volume V_susp and volumetric cell concentration rho_c is deposited uniformly onto a porous biomaterial scaffold of available attachment surface area A_scaf (assuming complete uniform capture with zero washout). Enter a rational symbolic expression for the scaffold cell-seeding surface density sigma_cell in terms of V_susp, rho_c, and A_scaf.",
+      "points": 2,
+      "objective_ids": [
+        "regenerative-medicine-2-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "V_susp * rho_c / A_scaf",
+        "variables": [
+          "V_susp",
+          "rho_c",
+          "A_scaf"
+        ],
+        "assumptions": {
+          "V_susp": {
+            "positive": true
+          },
+          "rho_c": {
+            "positive": true
+          },
+          "A_scaf": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Multiply suspension volume V_susp by volumetric cell concentration rho_c to get total seeded cells, then divide by scaffold attachment area A_scaf.",
+        "solution": "Total seeded cells N_cells = V_susp * rho_c spread uniformly across surface area A_scaf yields surface seeding density sigma_cell = V_susp * rho_c / A_scaf.",
+        "lesson_ids": [
+          "regenerative-medicine-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic regenerative medicine symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-3:graph-avascular-oxygen-profile-vs-depth",
+      "type": "graph",
+      "prompt": "Using the synthetic avascular planar tissue-construct oxygen replicates below (bathed at surface x = 0 with C_0 = 0.200 mol/m^3 toward a zero-flux symmetry midplane at x = L = 200 μm, D_O2 = 2000 μm^2/s, Q = 0.016 mol/(m^3*s), obeying the parabolic profile C(x) = 0.200 - 0.160 * [1 - (1 - x/200)^2] mol/m^3), compute each depth's mean dissolved oxygen concentration and plot the three (x, C(x)) coordinates at x = 0, 100, and 200 μm.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Depth from bathed surface x (μm)",
+          "minimum": 0,
+          "maximum": 220
+        },
+        "y_axis": {
+          "label": "Mean dissolved oxygen concentration C(x) (mol/m^3)",
+          "minimum": 0,
+          "maximum": 0.24
+        },
+        "points": [
+          {
+            "id": "depth_0",
+            "label": "x = 0 μm (surface)"
+          },
+          {
+            "id": "depth_100",
+            "label": "x = 100 μm (half-depth)"
+          },
+          {
+            "id": "depth_200",
+            "label": "x = 200 μm (midplane)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "depth_0",
+            "x": 0,
+            "values": [
+              0.195,
+              0.200,
+              0.205
+            ]
+          },
+          {
+            "id": "depth_100",
+            "x": 100,
+            "values": [
+              0.075,
+              0.080,
+              0.085
+            ]
+          },
+          {
+            "id": "depth_200",
+            "x": 200,
+            "values": [
+              0.035,
+              0.040,
+              0.045
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "regenerative-medicine-3-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "depth_0",
+            "x": 0,
+            "y": 0.2,
+            "x_tolerance": 0,
+            "y_tolerance": 0.005
+          },
+          {
+            "id": "depth_100",
+            "x": 100,
+            "y": 0.08,
+            "x_tolerance": 0,
+            "y_tolerance": 0.005
+          },
+          {
+            "id": "depth_200",
+            "x": 200,
+            "y": 0.04,
+            "x_tolerance": 0,
+            "y_tolerance": 0.005
+          }
+        ],
+        "rubric": [
+          {
+            "id": "depth_0_x",
+            "criterion": "Bathed construct surface depth x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The bathed boundary is plotted at depth x = 0 μm."
+            ]
+          },
+          {
+            "id": "depth_0_y",
+            "criterion": "Bathed construct surface mean oxygen coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.195, 0.200, 0.205] average to C(0) = 0.200 mol/m^3."
+            ]
+          },
+          {
+            "id": "depth_100_x",
+            "criterion": "Half-depth interior position x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The intermediate depth probe sits at x = 100 μm."
+            ]
+          },
+          {
+            "id": "depth_100_y",
+            "criterion": "Half-depth mean dissolved oxygen coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.075, 0.080, 0.085] average to C(100) = 0.080 mol/m^3."
+            ]
+          },
+          {
+            "id": "depth_200_x",
+            "criterion": "Symmetry midplane depth x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The zero-flux symmetry midplane sits at x = 200 μm."
+            ]
+          },
+          {
+            "id": "depth_200_y",
+            "criterion": "Symmetry midplane mean dissolved oxygen coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.035, 0.040, 0.045] average to C(200) = 0.040 mol/m^3."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three oxygen replicates at each depth; note that 75% of the parabolic oxygen drop occurs in the outer 100 μm before flattening at the zero-flux midplane.",
+        "solution": "The sample means are (0, 0.200), (100, 0.080), and (200, 0.040), capturing the concave-up parabolic depletion profile of a zero-order avascular slab.",
+        "lesson_ids": [
+          "regenerative-medicine-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic regenerative medicine interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-3:graph-max-slab-thickness-vs-o2-consumption",
+      "type": "graph",
+      "prompt": "Using the synthetic planar hypoxia-ceiling replicates below for a tissue slab with D_O2 = 2000 μm^2/s and usable oxygen drop C_0 - C_crit = 0.180 mol/m^3 (obeying L_max = sqrt(2 * D_O2 * (C_0 - C_crit) / Q) = sqrt(720000 / Q_mmol) μm where Q_mmol is volumetric consumption in mmol/(m^3*s)), compute the mean maximum oxygenated slab half-thickness L_max at Q = 8, 18, and 32 mmol/(m^3*s) and plot the three (Q, L_max) coordinates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Volumetric oxygen consumption rate Q (mmol/(m^3*s))",
+          "minimum": 0,
+          "maximum": 40
+        },
+        "y_axis": {
+          "label": "Mean max oxygenated slab half-thickness L_max (μm)",
+          "minimum": 0,
+          "maximum": 350
+        },
+        "points": [
+          {
+            "id": "q_8",
+            "label": "Q = 8 mmol/(m^3*s)"
+          },
+          {
+            "id": "q_18",
+            "label": "Q = 18 mmol/(m^3*s)"
+          },
+          {
+            "id": "q_32",
+            "label": "Q = 32 mmol/(m^3*s)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "q_8",
+            "x": 8,
+            "values": [
+              296.0,
+              300.0,
+              304.0
+            ]
+          },
+          {
+            "id": "q_18",
+            "x": 18,
+            "values": [
+              197.0,
+              200.0,
+              203.0
+            ]
+          },
+          {
+            "id": "q_32",
+            "x": 32,
+            "values": [
+              148.0,
+              150.0,
+              152.0
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "regenerative-medicine-3-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "q_8",
+            "x": 8,
+            "y": 300.0,
+            "x_tolerance": 0,
+            "y_tolerance": 4.0
+          },
+          {
+            "id": "q_18",
+            "x": 18,
+            "y": 200.0,
+            "x_tolerance": 0,
+            "y_tolerance": 3.0
+          },
+          {
+            "id": "q_32",
+            "x": 32,
+            "y": 150.0,
+            "x_tolerance": 0,
+            "y_tolerance": 2.0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "q_8_x",
+            "criterion": "Low metabolic consumption rate x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The low-consumption condition is plotted at Q = 8 mmol/(m^3*s)."
+            ]
+          },
+          {
+            "id": "q_8_y",
+            "criterion": "Low consumption mean slab half-thickness coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [296.0, 300.0, 304.0] average to L_max = 300.0 μm = sqrt(720000 / 8)."
+            ]
+          },
+          {
+            "id": "q_18_x",
+            "criterion": "Moderate metabolic consumption rate x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The moderate-consumption condition is plotted at Q = 18 mmol/(m^3*s)."
+            ]
+          },
+          {
+            "id": "q_18_y",
+            "criterion": "Moderate consumption mean slab half-thickness coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [197.0, 200.0, 203.0] average to L_max = 200.0 μm = sqrt(720000 / 18)."
+            ]
+          },
+          {
+            "id": "q_32_x",
+            "criterion": "High metabolic consumption rate x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The high-consumption condition is plotted at Q = 32 mmol/(m^3*s)."
+            ]
+          },
+          {
+            "id": "q_32_y",
+            "criterion": "High consumption mean slab half-thickness coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [148.0, 150.0, 152.0] average to L_max = 150.0 μm = sqrt(720000 / 32)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three thickness replicates at each consumption rate Q and verify inverse square-root scaling L_max proportional to Q^(-1/2).",
+        "solution": "The sample means are (8, 300.0), (18, 200.0), and (32, 150.0), illustrating how quadrupling cellular oxygen demand from 8 to 32 mmol/(m^3*s) halves maximum viable slab half-thickness from 300 to 150 μm.",
+        "lesson_ids": [
+          "regenerative-medicine-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic regenerative medicine interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

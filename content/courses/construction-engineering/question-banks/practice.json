@@ -4912,6 +4912,400 @@
           "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "construction-engineering-9:symbolic-composite-wall-thermal-resistance",
+      "type": "symbolic",
+      "prompt": "Under steady one-dimensional conduction without surface-film terms, a synthetic two-layer composite wall consists of an interior layer of thickness L1 and thermal conductivity k1 in series with an exterior insulation layer of thickness L2 and thermal conductivity k2. Enter a rational symbolic expression for the total series wall thermal resistance R_wall in terms of L1, k1, L2, and k2.",
+      "points": 2,
+      "objective_ids": [
+        "construction-engineering-9-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "L1 / k1 + L2 / k2",
+        "variables": [
+          "L1",
+          "k1",
+          "L2",
+          "k2"
+        ],
+        "assumptions": {
+          "L1": {
+            "positive": true
+          },
+          "k1": {
+            "positive": true
+          },
+          "L2": {
+            "positive": true
+          },
+          "k2": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "In steady 1D series conduction, each homogeneous layer contributes thermal resistance L / k, and series resistances add directly.",
+        "solution": "Summing the two layer thermal resistances in series yields R_wall = L1 / k1 + L2 / k2 = (L1 * k2 + L2 * k1) / (k1 * k2).",
+        "lesson_ids": [
+          "construction-engineering-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic construction engineering symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-10:symbolic-crane-overturning-moment",
+      "type": "symbolic",
+      "prompt": "In a simplified static crane tipping balance (neglecting boom self-weight and wind drag), a suspended prefabricated module exerts vertical dynamic load W at horizontal lever arm d_arm measured outward from the leeward outrigger tipping fulcrum. Enter a rational symbolic expression for the load-induced crane overturning moment M_ot in terms of W and d_arm.",
+      "points": 2,
+      "objective_ids": [
+        "construction-engineering-10-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "W * d_arm",
+        "variables": [
+          "W",
+          "d_arm"
+        ],
+        "assumptions": {
+          "W": {
+            "positive": true
+          },
+          "d_arm": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Multiply the vertical lifted load W by its perpendicular horizontal moment arm d_arm about the outrigger tipping fulcrum.",
+        "solution": "Taking moments about the outrigger tipping fulcrum gives the load-induced crane overturning moment M_ot = W * d_arm.",
+        "lesson_ids": [
+          "construction-engineering-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic construction engineering symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-9:graph-conductive-heat-flux-vs-insulation-thickness",
+      "type": "graph",
+      "prompt": "Using the synthetic steady 1D wall-conduction replicates below across a fixed indoor-outdoor temperature difference Delta T = 30.0 K (baseline sheathing plus surface films R_base = 0.50 m^2*K/W in series with mineral-wool insulation of conductivity k_ins = 0.040 W/(m*K), obeying q'' = 30.0 / (0.50 + L_ins / 40) W/m^2 with L_ins in mm), compute each insulation thickness's mean conductive wall heat flux q'' and plot the three (L_ins, q'') coordinates at L_ins = 40, 100, and 220 mm.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Insulation thickness L_ins (mm)",
+          "minimum": 0,
+          "maximum": 250
+        },
+        "y_axis": {
+          "label": "Mean conductive wall heat flux q'' (W/m^2)",
+          "minimum": 0,
+          "maximum": 25
+        },
+        "points": [
+          {
+            "id": "ins_40",
+            "label": "L_ins = 40 mm"
+          },
+          {
+            "id": "ins_100",
+            "label": "L_ins = 100 mm"
+          },
+          {
+            "id": "ins_220",
+            "label": "L_ins = 220 mm"
+          }
+        ],
+        "observations": [
+          {
+            "id": "ins_40",
+            "x": 40,
+            "values": [
+              19.6,
+              20.0,
+              20.4
+            ]
+          },
+          {
+            "id": "ins_100",
+            "x": 100,
+            "values": [
+              9.7,
+              10.0,
+              10.3
+            ]
+          },
+          {
+            "id": "ins_220",
+            "x": 220,
+            "values": [
+              4.8,
+              5.0,
+              5.2
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "construction-engineering-9-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "ins_40",
+            "x": 40,
+            "y": 20.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.4
+          },
+          {
+            "id": "ins_100",
+            "x": 100,
+            "y": 10.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.3
+          },
+          {
+            "id": "ins_220",
+            "x": 220,
+            "y": 5.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "ins_40_x",
+            "criterion": "Thin-insulation thickness x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first wall assembly uses insulation thickness L_ins = 40 mm."
+            ]
+          },
+          {
+            "id": "ins_40_y",
+            "criterion": "Thin-insulation mean conductive heat flux coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [19.6, 20.0, 20.4] average to q'' = 20.0 W/m^2 = 30.0 / 1.50."
+            ]
+          },
+          {
+            "id": "ins_100_x",
+            "criterion": "Mid-insulation thickness x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The second wall assembly uses insulation thickness L_ins = 100 mm."
+            ]
+          },
+          {
+            "id": "ins_100_y",
+            "criterion": "Mid-insulation mean conductive heat flux coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [9.7, 10.0, 10.3] average to q'' = 10.0 W/m^2 = 30.0 / 3.00."
+            ]
+          },
+          {
+            "id": "ins_220_x",
+            "criterion": "Thick-insulation thickness x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The third wall assembly uses insulation thickness L_ins = 220 mm."
+            ]
+          },
+          {
+            "id": "ins_220_y",
+            "criterion": "Thick-insulation mean conductive heat flux coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [4.8, 5.0, 5.2] average to q'' = 5.0 W/m^2 = 30.0 / 6.00."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three heat-flux replicates at each thickness and verify hyperbolic diminishing returns q'' = Delta T / (R_base + L_ins / k_ins).",
+        "solution": "The sample means are (40, 20.0), (100, 10.0), and (220, 5.0), illustrating hyperbolic diminishing heat-loss reductions as series insulation resistance grows.",
+        "lesson_ids": [
+          "construction-engineering-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic construction engineering interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-11:graph-cpm-duration-vs-bottleneck-delay",
+      "type": "graph",
+      "prompt": "Using the synthetic critical-path scheduling (CPM) simulation replicates below for a project whose baseline critical path totals T_0 = 20.0 days (so every day of delay on a zero-float bottleneck activity slips total duration day-for-day, T_proj = 20.0 + delay), compute the mean total project duration at bottleneck task delays of 0, 4, and 8 days and plot the three (delay, T_proj) coordinates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Bottleneck critical task delay (days)",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "y_axis": {
+          "label": "Mean total project duration T_proj (days)",
+          "minimum": 15,
+          "maximum": 32
+        },
+        "points": [
+          {
+            "id": "delay_0",
+            "label": "Delay = 0 days (baseline)"
+          },
+          {
+            "id": "delay_4",
+            "label": "Delay = 4 days"
+          },
+          {
+            "id": "delay_8",
+            "label": "Delay = 8 days"
+          }
+        ],
+        "observations": [
+          {
+            "id": "delay_0",
+            "x": 0,
+            "values": [
+              19.8,
+              20.0,
+              20.2
+            ]
+          },
+          {
+            "id": "delay_4",
+            "x": 4,
+            "values": [
+              23.8,
+              24.0,
+              24.2
+            ]
+          },
+          {
+            "id": "delay_8",
+            "x": 8,
+            "values": [
+              27.8,
+              28.0,
+              28.2
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "construction-engineering-11-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "delay_0",
+            "x": 0,
+            "y": 20.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.3
+          },
+          {
+            "id": "delay_4",
+            "x": 4,
+            "y": 24.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.3
+          },
+          {
+            "id": "delay_8",
+            "x": 8,
+            "y": 28.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "delay_0_x",
+            "criterion": "Zero-delay baseline x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The baseline critical-path schedule is plotted at bottleneck delay = 0 days."
+            ]
+          },
+          {
+            "id": "delay_0_y",
+            "criterion": "Zero-delay mean total project duration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [19.8, 20.0, 20.2] average to T_proj = 20.0 days."
+            ]
+          },
+          {
+            "id": "delay_4_x",
+            "criterion": "Four-day bottleneck delay x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The intermediate delay scenario is plotted at bottleneck delay = 4 days."
+            ]
+          },
+          {
+            "id": "delay_4_y",
+            "criterion": "Four-day delay mean total project duration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [23.8, 24.0, 24.2] average to T_proj = 24.0 days = 20.0 + 4.0."
+            ]
+          },
+          {
+            "id": "delay_8_x",
+            "criterion": "Eight-day bottleneck delay x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The severe delay scenario is plotted at bottleneck delay = 8 days."
+            ]
+          },
+          {
+            "id": "delay_8_y",
+            "criterion": "Eight-day delay mean total project duration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [27.8, 28.0, 28.2] average to T_proj = 28.0 days = 20.0 + 8.0."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three project-duration replicates at each delay; because a critical bottleneck task has TF = 0, each day of delay adds one day to T_proj.",
+        "solution": "The sample means are (0, 20.0), (4, 24.0), and (8, 28.0), demonstrating the unit-slope day-for-day slip of a zero-float critical-path bottleneck.",
+        "lesson_ids": [
+          "construction-engineering-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic construction engineering interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }
