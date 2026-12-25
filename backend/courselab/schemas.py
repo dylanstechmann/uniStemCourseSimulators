@@ -321,6 +321,7 @@ class TrackProject(BaseModel):
 class DegreeTrack(BaseModel):
     id: str
     title: str
+    track_group: Literal["mission", "discipline"] | None = None
     goal: str
     non_credential_disclaimer: str
     foundation_course_ids: list[str]

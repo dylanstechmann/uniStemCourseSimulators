@@ -720,8 +720,13 @@ def test_real_repository_exposes_degree_tracks_and_expanded_course_routes():
         "track-materials-manufacturing-open-hardware",
         "track-energy-systems-electrochemistry-thermal",
         "track-synthetic-biology-biomanufacturing",
+        "track-semiconductors-photonics-microsystems",
+        "track-water-environmental-regenerative-infrastructure",
     ]
+    assert [track.track_group for track in curriculum.degree_tracks[:4]] == ["mission"] * 4
+    assert [track.track_group for track in curriculum.degree_tracks[4:]] == ["discipline"] * 16
     for track in curriculum.degree_tracks:
+        assert track.track_group in ("mission", "discipline")
         disclaimer = track.non_credential_disclaimer.lower()
         assert "not" in disclaimer or "no " in disclaimer
         assert "credit" in disclaimer or "accredit" in disclaimer
