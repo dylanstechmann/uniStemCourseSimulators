@@ -495,7 +495,7 @@ class WaterRoUvTriageModel(ProtocolModel):
             coach(
                 state,
                 events,
-                "Salt rejection dropped sharply below 94% and permeate conductivity spiked above 30 µS/cm despite normal vessel ΔP — classic O-ring permeate-tube bypass.",
+                f"Salt rejection dropped sharply below {bypass_lim:.0f}% and permeate conductivity spiked above {perm_lim:.0f} µS/cm despite normal vessel ΔP — classic O-ring permeate-tube bypass.",
             )
         return events
 
@@ -556,9 +556,14 @@ class WaterRoUvTriageModel(ProtocolModel):
         if uvt_alert:
             notes.append(f"LOW 254 nm UVT ({uvt_pct:.1f}% < {uvt_min:.0f}% floor)")
         if fluence_alert:
-            notes.append(
-                f"LOW UV-C FLUENCE ({delivered_fluence:.1f} mJ/cm² < {fluence_min:.0f} mJ/cm² minimum — quartz sleeve fouled!)"
-            )
+            if flow_valid or uvt_alert:
+                notes.append(
+                    f"LOW UV-C FLUENCE ({delivered_fluence:.1f} mJ/cm² < {fluence_min:.0f} mJ/cm² minimum — quartz sleeve fouled!)"
+                )
+            else:
+                notes.append(
+                    f"LOW UV-C FLUENCE ({delivered_fluence:.1f} mJ/cm² < {fluence_min:.0f} mJ/cm² minimum due to out-of-window flow)"
+                )
         if not notes:
             notes.append(
                 f"PASS (UVT ≥ {uvt_min:.0f}%, delivered fluence ≥ {fluence_min:.0f} mJ/cm²)"
@@ -686,7 +691,7 @@ class WaterRoUvTriageModel(ProtocolModel):
 
         results["permeate-salt-rejection-audited"] = (
             state["rejection_audited"],
-            f"Audited permeate conductivity ({state['rejection_data']['permeate_cond_us_cm']:.1f} µS/cm ≤ {perm_lim:.0f} µS/cm) and salt rejection ({state['rejection_data']['salt_rejection_pct']:.2f}% vs ≥ {rej_min:.1f}%)."
+            f"Audited permeate conductivity ({state['rejection_data']['permeate_cond_us_cm']:.1f} µS/cm vs ≤ {perm_lim:.0f} µS/cm) and salt rejection ({state['rejection_data']['salt_rejection_pct']:.2f}% vs ≥ {rej_min:.1f}%)."
             if state["rejection_audited"] and state["rejection_data"]
             else f"Audit permeate conductivity (≤ {perm_lim:.0f} µS/cm) and salt rejection (≥ {rej_min:.1f}%).",
         )

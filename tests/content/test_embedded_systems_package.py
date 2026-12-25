@@ -14,7 +14,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
-from courselab.symbolic import equivalent
+from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/embedded-systems"
@@ -618,85 +618,22 @@ def test_embedded_systems_csv_traces_rehearsal_and_project_candidates():
 
 
 def test_embedded_systems_symbolic_and_graph_items_grade():
-    symbolic_cases = [
+    assert_symbolic_and_graph_items(
+        BANK,
+        [
+            (
+                f"{CID}-2:symbolic-pwm-average-voltage",
+                "(t_on / T_pwm) * V_cc",
+                "V_cc * T_pwm / t_on",
+            ),
+            (
+                f"{CID}-5:symbolic-uart-baud-divisor",
+                "(f_clk / baud) / 16",
+                "16 * f_clk / baud",
+            ),
+        ],
         (
-            f"{CID}-2:symbolic-pwm-average-voltage",
-            "(t_on / T_pwm) * V_cc",
-            "V_cc * T_pwm / t_on",
+            f"{CID}-2:graph-pwm-average-voltage-vs-duty-cycle",
+            f"{CID}-4:graph-dma-ring-buffer-occupancy",
         ),
-        (
-            f"{CID}-5:symbolic-uart-baud-divisor",
-            "(f_clk / baud) / 16",
-            "16 * f_clk / baud",
-        ),
-    ]
-    for qid, equiv_expr, wrong_expr in symbolic_cases:
-        item = BANK[qid]
-        assert item["type"] == "symbolic" and item["points"] == 2
-        spec = item["solution_spec"]
-        v0 = spec["variables"][0]
-
-        assert equivalent(equiv_expr, spec["expression"], spec["variables"], spec["assumptions"])
-        assert not equivalent(wrong_expr, spec["expression"], spec["variables"], spec["assumptions"])
-
-        canonical_res = grade(item, AttemptRequest(response=spec["expression"]))
-        assert canonical_res.correct is True and canonical_res.score == pytest.approx(2.0), qid
-
-        equiv_res = grade(item, AttemptRequest(response=equiv_expr))
-        assert equiv_res.correct is True and equiv_res.score == pytest.approx(2.0), qid
-
-        wrong_res = grade(item, AttemptRequest(response=wrong_expr))
-        assert wrong_res.correct is False and wrong_res.score == 0
-        assert wrong_res.feedback.diagnosis == "symbolic_mismatch", qid
-
-        disallowed_res = grade(item, AttemptRequest(response=f"sin({v0})"))
-        assert disallowed_res.correct is False and disallowed_res.score == 0
-        assert disallowed_res.feedback.diagnosis == "malformed_response", qid
-
-    for qid in (
-        f"{CID}-2:graph-pwm-average-voltage-vs-duty-cycle",
-        f"{CID}-4:graph-dma-ring-buffer-occupancy",
-    ):
-        item = BANK[qid]
-        assert item["type"] == "graph" and item["points"] == 3
-        pts = item["solution_spec"]["points"]
-        obs = {o["id"]: o for o in item["graph_spec"]["observations"]}
-        for p in pts:
-            assert p["x"] == pytest.approx(obs[p["id"]]["x"], abs=p["x_tolerance"]), (qid, p["id"])
-            mean_y = sum(obs[p["id"]]["values"]) / len(obs[p["id"]]["values"])
-            assert p["y"] == pytest.approx(mean_y, abs=max(p["y_tolerance"], 1e-9)), (qid, p["id"])
-
-        full_resp = {
-            **{f"{p['id']}_x": str(p["x"]) for p in pts},
-            **{f"{p['id']}_y": str(p["y"]) for p in pts},
-        }
-        full_res = grade(item, AttemptRequest(response=full_resp))
-        assert full_res.correct is True
-        assert full_res.score == pytest.approx(3.0)
-        assert full_res.feedback.diagnosis == "graph_coordinates_complete"
-
-        first = pts[0]
-        one_wrong_resp = {
-            **full_resp,
-            f"{first['id']}_x": str(first["x"] + max(first["x_tolerance"], 1.0) * 10 + 50.0),
-            f"{first['id']}_y": str(first["y"] + max(first["y_tolerance"], 1.0) * 10 + 50.0),
-        }
-        partial_res = grade(item, AttemptRequest(response=one_wrong_resp))
-        assert partial_res.correct is False
-        assert 0 < partial_res.score < item["points"]
-        assert partial_res.feedback.diagnosis == "graph_coordinates_partial"
-
-        wrong_resp = {
-            **{
-                f"{p['id']}_x": str(p["x"] + max(p["x_tolerance"], 1.0) * 10 + 100.0)
-                for p in pts
-            },
-            **{
-                f"{p['id']}_y": str(p["y"] + max(p["y_tolerance"], 1.0) * 10 + 100.0)
-                for p in pts
-            },
-        }
-        wrong_res = grade(item, AttemptRequest(response=wrong_resp))
-        assert wrong_res.correct is False
-        assert wrong_res.score == 0
-        assert wrong_res.feedback.diagnosis == "graph_coordinates_incorrect"
+    )

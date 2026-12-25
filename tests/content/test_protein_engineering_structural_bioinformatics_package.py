@@ -439,6 +439,22 @@ def test_package_structure_sources_objectives_and_biosafety_disclaimers():
             for f in q["solution_spec"]["field_specs"]:
                 if f["type"] == "numeric":
                     parse_unit(f["unit"])
+                    if f["unit"] == "%" and f["answer"] < 100.0:
+                        assert f["answer"] + f["tolerance"] < 100.0, (q["id"], f["id"])
+                        if f["answer"] >= 80.0:
+                            bad_resp = {
+                                other["id"]: (
+                                    "100 %"
+                                    if other["id"] == f["id"]
+                                    else (
+                                        format_numeric(other["answer"], other["unit"])
+                                        if other["type"] == "numeric"
+                                        else str(other["answer"])
+                                    )
+                                )
+                                for other in q["solution_spec"]["field_specs"]
+                            }
+                            assert not grade(q, AttemptRequest(response=bad_resp)).correct, (q["id"], f["id"])
 
     # 80 cards, 6 Case Studio prompts, 5 learner_resources CSVs
     assert len(CARDS) == 80
@@ -606,6 +622,9 @@ def test_data_interpretation_fields_recompute_and_grade(qid: str, fid: str, fami
         else:
             response[other["id"]] = str(other["answer"])
     assert grade(item, AttemptRequest(response=response)).correct, qid
+    wrong = expected + max(abs(expected) * 0.25, spec["tolerance"] * 4.0 + 1.0)
+    bad_response = {**response, fid: format_numeric(wrong, spec["unit"])}
+    assert not grade(item, AttemptRequest(response=bad_response)).correct, (qid, fid)
 
 
 def test_choice_and_structured_items_grade():

@@ -12,7 +12,7 @@ This is a personal hobby and learning open-source STEM course package developed 
 
 ## Prerequisites
 
-Biochemistry, Molecular Biology, and Physical Chemistry; recommended Biophysics, Computational Biology, Bioinformatics & Systems Modeling, and Synthetic Biology, Genetic Circuits & Genome Engineering. These project-planned dependencies do not establish university admission, credentialing, or course-equivalency rules.
+Biochemistry (`biochemistry`), Molecular Biology (`molecular-biology`), and Physical Chemistry (`physical-chemistry`); recommended Biophysics (`biophysics`), Computational Biology, Bioinformatics & Systems Modeling (`computational-biology-bioinformatics`), and Synthetic Biology, Genetic Circuits & Genome Engineering (`synthetic-biology-genetic-circuits`). These project-planned dependencies do not establish university admission, credentialing, or course-equivalency rules.
 
 ## 14-week schedule
 

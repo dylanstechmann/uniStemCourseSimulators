@@ -8,7 +8,6 @@ import re
 from pathlib import Path
 
 import pytest
-from fastapi.testclient import TestClient
 
 from courselab.bench import BenchLibrary
 from courselab.bench.engine import ActionRejected, replay
@@ -17,12 +16,9 @@ from courselab.bench.semiconductor_mosfet_photodiode_triage import (
     EXPECTED_FINDING,
     FAULTS,
 )
-from courselab.config import Settings
-from courselab.main import create_app
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTENT = ROOT / "content"
-ORIGIN = "http://localhost:8080"
 PROTOCOL_ID = "semiconductor-mosfet-iv-and-photodiode-triage"
 RAW_ENOTATION_RE = re.compile(r"\b\d+(?:\.\d+)?[eE][+-]?\d+\b")
 
@@ -30,24 +26,6 @@ RAW_ENOTATION_RE = re.compile(r"\b\d+(?:\.\d+)?[eE][+-]?\d+\b")
 @pytest.fixture(scope="module")
 def library():
     return BenchLibrary(CONTENT)
-
-
-@pytest.fixture(scope="module")
-def api(tmp_path_factory):
-    tmp_dir = tmp_path_factory.mktemp("semi_api")
-    settings = Settings(
-        database_url=f"sqlite:///{tmp_dir / 'bench.db'}",
-        content_root=CONTENT,
-        private_assessments_root=tmp_dir / "private",
-        allowed_origins=(ORIGIN,),
-        cookie_secure=False,
-    )
-    from courselab.db import Base
-
-    app = create_app(settings)
-    Base.metadata.create_all(app.state.engine)
-    with TestClient(app) as client:
-        yield client
 
 
 def act(name: str, **params) -> dict:
@@ -185,7 +163,9 @@ def test_semiconductor_triage_all_four_fault_modes_and_determinism(library):
         elif fault == "photodiode-dark-current-saturation":
             assert pd_data["dark_alert"] is True
             assert pd_data["i_dark_na"] > 200.0
+            assert pd_data["resp_alert"] is True
             assert pd_data["snr_alert"] is True
+            assert "LOW RESPONSIVITY" in practice_view["panels"][0]["rows"][5][1]
             assert gate_data["gate_leakage_alert"] is False
             assert transfer_data["vth_alert"] is False
             assert output_data["ron_alert"] is False
@@ -370,20 +350,20 @@ def test_semiconductor_triage_unparked_and_incomplete_reject_correct_diagnosis(l
 
 
 @pytest.mark.parametrize(
-    "kwargs, failed_checkpoint",
+    "kwargs, failed_checkpoint, action_idx",
     [
-        ({"v_gs_stress_v": 0.6}, "gate-leakage-measured"),
-        ({"v_gs_stress_v": 4.2}, "gate-leakage-measured"),
-        ({"v_ds_bias_v": 0.8}, "mosfet-transfer-swept"),
-        ({"v_ds_bias_v": 4.5}, "mosfet-transfer-swept"),
-        ({"v_gs_step_v": 1.0}, "mosfet-output-swept"),
-        ({"v_gs_step_v": 4.0}, "mosfet-output-swept"),
-        ({"optical_power_uw": 5.0}, "photodiode-responsivity-measured"),
-        ({"optical_power_uw": 350.0}, "photodiode-responsivity-measured"),
+        ({"v_gs_stress_v": 0.6}, "gate-leakage-measured", 2),
+        ({"v_gs_stress_v": 4.2}, "gate-leakage-measured", 2),
+        ({"v_ds_bias_v": 0.8}, "mosfet-transfer-swept", 3),
+        ({"v_ds_bias_v": 4.5}, "mosfet-transfer-swept", 3),
+        ({"v_gs_step_v": 0.8}, "mosfet-output-swept", 4),
+        ({"v_gs_step_v": 4.0}, "mosfet-output-swept", 4),
+        ({"optical_power_uw": 5.0}, "photodiode-responsivity-measured", 5),
+        ({"optical_power_uw": 350.0}, "photodiode-responsivity-measured", 5),
     ],
 )
 def test_semiconductor_triage_isolated_unsafe_parameter_violations(
-    library, kwargs, failed_checkpoint
+    library, kwargs, failed_checkpoint, action_idx
 ):
     model = library.get(PROTOCOL_ID)
     fault = "gate-oxide-leakage"
@@ -402,6 +382,15 @@ def test_semiconductor_triage_isolated_unsafe_parameter_violations(
     assert cm[failed_checkpoint] is False
     assert cm["corrective-action-matched"] is False
     assert view["debrief"]["all_critical_met"] is False
+    assert any(
+        ev["kind"] == "warning" for ev in view["log"][action_idx]["events"]
+    )
+    if kwargs.get("v_gs_step_v") == 0.8:
+        output_ev = view["log"][4]["events"][0]
+        assert output_ev["data"]["ron_alert"] is True
+        assert output_ev["data"]["step_valid"] is False
+        assert "elevated series contact resistance" not in output_ev["text"]
+        assert "out-of-window gate step" in output_ev["text"]
     if kwargs.get("v_gs_step_v") == 4.0:
         assert view["log"][4]["events"][0]["data"]["compliance_tripped"] is True
 
@@ -463,55 +452,94 @@ def test_semiconductor_triage_latest_run_overwrites_valid_sweeps(library):
     assert cm["corrective-action-matched"] is False
 
 
-def test_semiconductor_triage_fastapi_http_integration(library, api):
-    list_resp = api.get("/api/v1/bench/protocols")
-    assert list_resp.status_code == 200
-    ids = {item["id"] for item in list_resp.json()}
-    assert PROTOCOL_ID in ids
+def test_semiconductor_triage_wrong_finding_and_wrong_corrective_action_fail_grading(library):
+    model = library.get(PROTOCOL_ID)
+    fault = "series-contact-resistance"
+    seed = seed_where(model, lambda h: h["fault"] == fault)
 
-    detail_resp = api.get(f"/api/v1/bench/protocols/{PROTOCOL_ID}")
-    assert detail_resp.status_code == 200
-    detail = detail_resp.json()
-    assert detail["id"] == PROTOCOL_ID
-    assert "checkpoints" not in detail and "parameters" not in detail and "guided_steps" not in detail
-    assert len(detail["actions"]) == 8
+    wrong_fault = "gate-oxide-leakage"
+    wrong_finding_view = replay(
+        model,
+        seed,
+        "practice",
+        full_diagnostic_actions(
+            EXPECTED_FINDING[wrong_fault],
+            EXPECTED_CORRECTIVE_ACTION[wrong_fault],
+        ),
+    ).view()
+    cm_wrong_finding = checkpoint_map(wrong_finding_view)
+    assert cm_wrong_finding["smu-outputs-parked-safe"] is True
+    assert cm_wrong_finding["semiconductor-fault-classified"] is False
+    assert cm_wrong_finding["corrective-action-matched"] is False
+    assert wrong_finding_view["debrief"]["all_critical_met"] is False
 
+    wrong_action_view = replay(
+        model,
+        seed,
+        "practice",
+        full_diagnostic_actions(
+            EXPECTED_FINDING[fault],
+            "release-wafer-lot-without-remediation",
+        ),
+    ).view()
+    cm_wrong_action = checkpoint_map(wrong_action_view)
+    assert cm_wrong_action["smu-outputs-parked-safe"] is True
+    assert cm_wrong_action["semiconductor-fault-classified"] is True
+    assert cm_wrong_action["corrective-action-matched"] is False
+    assert wrong_action_view["debrief"]["all_critical_met"] is False
+
+
+def test_semiconductor_triage_present_view_bounds_repeated_sweep_payloads(library):
     model = library.get(PROTOCOL_ID)
     fault = "threshold-voltage-shift"
     seed = seed_where(model, lambda h: h["fault"] == fault)
 
-    running = api.post(
-        f"/api/v1/bench/protocols/{PROTOCOL_ID}/replay",
-        headers={"Origin": ORIGIN},
-        json={
-            "seed": seed,
-            "mode": "guided",
-            "actions": [act("verify_esd_and_smu_compliance")],
-        },
-    )
-    assert running.status_code == 200
-    running_json = running.json()
-    assert running_json["finished"] is False
-    assert running_json["debrief"] is None
-    assert "hidden" not in json.dumps(running_json)
-
-    finished = api.post(
-        f"/api/v1/bench/protocols/{PROTOCOL_ID}/replay",
-        headers={"Origin": ORIGIN},
-        json={
-            "seed": seed,
-            "mode": "practice",
-            "actions": full_diagnostic_actions(
-                EXPECTED_FINDING[fault],
-                EXPECTED_CORRECTIVE_ACTION[fault],
+    actions = [
+        act("verify_esd_and_smu_compliance"),
+        act("check_probe_continuity_zero_bias"),
+        act("measure_gate_leakage", v_gs_stress_v=2.0),
+    ]
+    for _ in range(5):
+        actions.append(act("sweep_mosfet_transfer", v_ds_bias_v=2.5))
+        actions.append(act("sweep_mosfet_output", v_gs_step_v=2.5))
+    actions.extend(
+        [
+            act("measure_photodiode_responsivity", optical_power_uw=50.0),
+            act("disable_smu_outputs_park_safe"),
+            act(
+                "submit_semiconductor_triage",
+                finding=EXPECTED_FINDING[fault],
+                corrective_action=EXPECTED_CORRECTIVE_ACTION[fault],
             ),
-        },
+        ]
     )
-    assert finished.status_code == 200
-    finished_json = finished.json()
-    assert finished_json["finished"] is True
-    assert finished_json["debrief"]["all_critical_met"] is True
-    assert all(v is True for v in checkpoint_map(finished_json).values())
+
+    view = replay(model, seed, "practice", actions).view()
+    transfer_entries = [e for e in view["log"] if e["name"] == "sweep_mosfet_transfer"]
+    output_entries = [e for e in view["log"] if e["name"] == "sweep_mosfet_output"]
+    assert len(transfer_entries) == 5
+    assert len(output_entries) == 5
+
+    for earlier in transfer_entries[:-1]:
+        data = earlier["events"][0]["data"]
+        assert "transfer_points" not in data
+        assert {"v_th_v", "peak_gm_ms", "i_d_at_3v_ma", "vth_alert"}.issubset(data)
+    latest_transfer = transfer_entries[-1]["events"][0]["data"]
+    assert len(latest_transfer["transfer_points"]) == 13
+
+    for earlier in output_entries[:-1]:
+        data = earlier["events"][0]["data"]
+        assert "output_points" not in data
+        assert {"r_on_ohm", "i_d_max_ma", "ron_alert"}.issubset(data)
+    latest_output = output_entries[-1]["events"][0]["data"]
+    assert len(latest_output["output_points"]) == 10
+
+    # Debrief detail uses explicit comma-separated limit phrasing
+    pd_cp = next(
+        row for row in view["debrief"]["checkpoints"]
+        if row["id"] == "photodiode-responsivity-measured"
+    )
+    assert ", limit ≤ 200 nA" in pd_cp["detail"]
 
 
 def test_semiconductor_manifest_sources_enotation_and_disclaimers():

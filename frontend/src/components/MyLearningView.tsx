@@ -1,11 +1,9 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { benchCatalog } from "../benchCatalog";
-import { getTrackCourseIds, isPrerequisitesEnrolled } from "../curriculumGraph";
-import { studyToolCatalog } from "../studyToolCatalog";
+import { useEffect, useId, useMemo, useRef } from "react";
 import {
-  buildTrackStudyPlanMarkdown,
-  downloadTrackStudyPlanMarkdown,
-} from "../trackExport";
+  getTrackCourseIds,
+  isAuthoredCurriculumNode,
+  isPrerequisitesEnrolled,
+} from "../curriculumGraph";
 import type {
   CourseSummary,
   CurriculumMap,
@@ -13,6 +11,11 @@ import type {
   Enrollment,
 } from "../types";
 import { MaturityBadge } from "./MaturityBadge";
+import {
+  DownloadTrackPlanButton,
+  TrackPinButton,
+  useTransientStatus,
+} from "./TrackActions";
 
 const EMPTY_PINNED_TRACK_IDS: readonly string[] = [];
 
@@ -36,21 +39,15 @@ export function MyLearningView({
   onTogglePinTrack?: (trackId: string) => void;
 }) {
   const idPrefix = useId();
-  const [downloadFeedback, setDownloadFeedback] = useState<{
-    trackId: string | null;
-    state: "idle" | "downloaded" | "failed";
-    message: string;
-  }>({ trackId: null, state: "idle", message: "" });
-  const downloadTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const lastDownloadMessageRef = useRef("");
-
-  useEffect(() => {
-    return () => {
-      if (downloadTimerRef.current !== null) {
-        clearTimeout(downloadTimerRef.current);
-      }
-    };
-  }, []);
+  const { status: trackStatus, report: reportTrackStatus } =
+    useTransientStatus<string>();
+  const cardRefs = useRef<Map<string, HTMLElement>>(new Map());
+  const tracksHeadingRef = useRef<HTMLHeadingElement>(null);
+  const emptyExploreLinkRef = useRef<HTMLAnchorElement>(null);
+  const pendingUnpinFocusRef = useRef<{
+    trackId: string;
+    index: number;
+  } | null>(null);
 
   const courseById = useMemo(
     () => new Map(courses.map((course) => [course.id, course])),
@@ -69,10 +66,7 @@ export function MyLearningView({
     [pinnedTrackIds],
   );
   const pinnedTracksCount = useMemo(
-    () =>
-      degreeTracks.length > 0
-        ? degreeTracks.filter((track) => pinnedTrackIdSet.has(track.id)).length
-        : pinnedTrackIdSet.size,
+    () => degreeTracks.filter((track) => pinnedTrackIdSet.has(track.id)).length,
     [degreeTracks, pinnedTrackIdSet],
   );
   const enrolledEntries = useMemo(
@@ -130,12 +124,7 @@ export function MyLearningView({
           .map((id) => {
             const node = nodesById.get(id);
             const courseSummary = courseById.get(id);
-            const isAuthored = node
-              ? Boolean(node.package_id)
-              : Boolean(
-                  courseSummary && courseSummary.maturity !== "catalog-only",
-                );
-            if (!isAuthored) return null;
+            if (!isAuthoredCurriculumNode(node, courseSummary)) return null;
             const ready = isPrerequisitesEnrolled(node, enrolledIds);
             return {
               id,
@@ -177,37 +166,50 @@ export function MyLearningView({
       );
   }, [degreeTracks, enrolledIds, nodesById, courseById, pinnedTrackIdSet]);
 
-  function handleDownloadStudyPlan(track: DegreeTrack) {
-    if (downloadTimerRef.current !== null) {
-      clearTimeout(downloadTimerRef.current);
-      downloadTimerRef.current = null;
+  useEffect(() => {
+    const pending = pendingUnpinFocusRef.current;
+    if (!pending) return;
+    if (pinnedTrackIdSet.has(pending.trackId)) return;
+    pendingUnpinFocusRef.current = null;
+    if (
+      activeTrackProgress.some((entry) => entry.track.id === pending.trackId)
+    ) {
+      return;
     }
-    const markdown = buildTrackStudyPlanMarkdown({
-      track,
-      nodesById,
-      enrolledCourseIds: enrolledIds,
-      studyTools: studyToolCatalog,
-      benchProtocols: benchCatalog,
-    });
-    const ok = downloadTrackStudyPlanMarkdown(track, markdown);
-    let message = ok
-      ? `Downloaded study plan for ${track.title}`
-      : `Download failed for ${track.title}`;
-    if (message === lastDownloadMessageRef.current) {
-      message += "\u00A0";
+    if (activeTrackProgress.length > 0) {
+      const nextEntry =
+        activeTrackProgress[
+          Math.min(pending.index, activeTrackProgress.length - 1)
+        ];
+      const nextCard = cardRefs.current.get(nextEntry.track.id);
+      const focusTarget =
+        nextCard?.querySelector<HTMLElement>(".track-pin-button") ??
+        nextCard?.querySelector<HTMLElement>("h3 a") ??
+        tracksHeadingRef.current;
+      focusTarget?.focus();
+      return;
     }
-    lastDownloadMessageRef.current = message;
-    setDownloadFeedback({
-      trackId: track.id,
-      state: ok ? "downloaded" : "failed",
-      message,
-    });
-    if (ok) {
-      downloadTimerRef.current = setTimeout(() => {
-        setDownloadFeedback({ trackId: null, state: "idle", message: "" });
-        downloadTimerRef.current = null;
-      }, 2000);
+    (emptyExploreLinkRef.current ?? tracksHeadingRef.current)?.focus();
+  }, [activeTrackProgress, pinnedTrackIdSet]);
+
+  function handlePinToggle(
+    track: DegreeTrack,
+    isPinned: boolean,
+    index: number,
+  ) {
+    reportTrackStatus(
+      isPinned ? "unpinned" : "pinned",
+      isPinned
+        ? `Unpinned target track: ${track.title}`
+        : `Pinned target track: ${track.title}`,
+      track.id,
+    );
+    if (isPinned) {
+      pendingUnpinFocusRef.current = { trackId: track.id, index };
+    } else {
+      pendingUnpinFocusRef.current = null;
     }
+    onTogglePinTrack?.(track.id);
   }
 
   return (
@@ -254,164 +256,170 @@ export function MyLearningView({
           className="learning-section"
           aria-labelledby="learning-tracks-heading"
         >
-          <h2 id="learning-tracks-heading">Degree track progress</h2>
+          <h2 id="learning-tracks-heading" ref={tracksHeadingRef} tabIndex={-1}>
+            Degree track progress
+          </h2>
+          <p className="muted learning-track-storage-note">
+            Pinned target tracks are stored only in this browser and are
+            excluded from server-side learner exports.
+          </p>
+          <div
+            className="copy-status learning-track-status"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            data-state={trackStatus.state}
+          >
+            {trackStatus.message}
+          </div>
           {activeTrackProgress.length > 0 ? (
-            <>
-              <div
-                className="copy-status learning-track-status"
-                role="status"
-                aria-atomic="true"
-                data-state={downloadFeedback.state}
-              >
-                {downloadFeedback.message}
-              </div>
-              <div className="learning-track-grid">
-                {activeTrackProgress.map((entry) => {
-                  const {
-                    track,
-                    isPinned,
-                    totalCount,
-                    enrolledCount,
-                    foundationEnrolled,
-                    foundationTotal,
-                    coreEnrolled,
-                    coreTotal,
-                    advancedEnrolled,
-                    advancedTotal,
-                    completionPct,
-                    hasUnenrolledAuthored,
-                    nextReadyCourses,
-                  } = entry;
-                  const trackHref = `#/courses?track=${encodeURIComponent(track.id)}`;
-                  const toolsHref = `#/tools?track=${encodeURIComponent(track.id)}`;
-                  const benchHref = `#/bench?track=${encodeURIComponent(track.id)}`;
-                  const progressLabelId = `${idPrefix}-learning-track-progress-${track.id}`;
-                  const emptyNextNote =
-                    enrolledCount >= totalCount
-                      ? "All courses in this track are currently enrolled."
-                      : !hasUnenrolledAuthored
-                        ? "All currently authored courses in this track are enrolled; remaining topics are queued."
-                        : "Enroll in earlier prerequisite courses to unlock the next authored courses in this track.";
-                  const isDownloadActive =
-                    downloadFeedback.trackId === track.id;
+            <div className="learning-track-grid">
+              {activeTrackProgress.map((entry, index) => {
+                const {
+                  track,
+                  isPinned,
+                  totalCount,
+                  enrolledCount,
+                  foundationEnrolled,
+                  foundationTotal,
+                  coreEnrolled,
+                  coreTotal,
+                  advancedEnrolled,
+                  advancedTotal,
+                  completionPct,
+                  hasUnenrolledAuthored,
+                  nextReadyCourses,
+                } = entry;
+                const trackHref = `#/courses?track=${encodeURIComponent(track.id)}`;
+                const toolsHref = `#/tools?track=${encodeURIComponent(track.id)}`;
+                const benchHref = `#/bench?track=${encodeURIComponent(track.id)}`;
+                const progressLabelId = `${idPrefix}-learning-track-progress-${track.id}`;
+                const emptyNextNote =
+                  enrolledCount >= totalCount
+                    ? "All courses in this track are currently enrolled."
+                    : !hasUnenrolledAuthored
+                      ? "All currently authored courses in this track are enrolled; remaining topics are queued."
+                      : "Enroll in earlier prerequisite courses to unlock the next authored courses in this track.";
+                const isDownloadActive = trackStatus.meta === track.id;
 
-                  return (
-                    <article
-                      className="card learning-track-card"
-                      key={track.id}
-                    >
-                      <div className="learning-track-header">
-                        <span className="eyebrow">
-                          Self-study degree track · No credit
-                        </span>
-                        {isPinned && (
-                          <span className="tag tag-pinned">Pinned target</span>
-                        )}
-                      </div>
-                      <h3>
-                        <a href={trackHref}>{track.title}</a>
-                      </h3>
-                      <div className="track-progress">
-                        <div className="track-progress-header">
-                          <span
-                            id={progressLabelId}
-                            className="track-progress-label"
-                          >
-                            {enrolledCount} of {totalCount} courses enrolled ·
-                            Foundation {foundationEnrolled}/{foundationTotal} ·
-                            Core {coreEnrolled}/{coreTotal} · Advanced{" "}
-                            {advancedEnrolled}/{advancedTotal}
-                          </span>
-                          <span
-                            className="track-progress-pct"
-                            aria-hidden="true"
-                          >
-                            {completionPct}%
-                          </span>
-                        </div>
-                        <progress
-                          className="track-progress-bar"
-                          value={enrolledCount}
-                          max={Math.max(1, totalCount)}
-                          aria-labelledby={progressLabelId}
-                        />
-                      </div>
-                      <div className="learning-next-courses">
-                        <h4>Next prerequisite-ready courses</h4>
-                        {nextReadyCourses.length > 0 ? (
-                          <ul className="learning-next-course-list">
-                            {nextReadyCourses.map((nextCourse) => (
-                              <li key={nextCourse.id}>
-                                <a
-                                  className="learning-next-course-link"
-                                  href={`#/course/${encodeURIComponent(nextCourse.packageId)}`}
-                                >
-                                  {nextCourse.title}
-                                </a>
-                              </li>
-                            ))}
-                          </ul>
-                        ) : (
-                          <p className="muted learning-next-empty">
-                            {emptyNextNote}
-                          </p>
-                        )}
-                      </div>
-                      <div className="card-bottom learning-card-actions">
-                        <a href={trackHref}>
-                          Open track
-                          <span className="sr-only">: {track.title}</span>
-                        </a>
-                        <a href={toolsHref}>
-                          Track study tools{" "}
-                          <span className="sr-only">for {track.title}</span>
-                        </a>
-                        <a href={benchHref}>
-                          Track bench labs{" "}
-                          <span className="sr-only">for {track.title}</span>
-                        </a>
-                        {onTogglePinTrack && (
-                          <button
-                            type="button"
-                            className="track-pin-button"
-                            aria-pressed={isPinned}
-                            onClick={() => onTogglePinTrack(track.id)}
-                          >
-                            {isPinned ? "Pinned target" : "Pin target track"}{" "}
-                            <span className="sr-only">for {track.title}</span>
-                          </button>
-                        )}
-                        <button
-                          type="button"
-                          className="copy-button"
-                          onClick={() => handleDownloadStudyPlan(track)}
-                          data-downloaded={
-                            isDownloadActive &&
-                            downloadFeedback.state === "downloaded"
-                              ? ""
-                              : undefined
-                          }
-                          data-failed={
-                            isDownloadActive &&
-                            downloadFeedback.state === "failed"
-                              ? ""
-                              : undefined
-                          }
+                return (
+                  <article
+                    className="card learning-track-card"
+                    key={track.id}
+                    ref={(el) => {
+                      if (el) {
+                        cardRefs.current.set(track.id, el);
+                      } else {
+                        cardRefs.current.delete(track.id);
+                      }
+                    }}
+                  >
+                    <div className="learning-track-header">
+                      <span className="eyebrow">
+                        Self-study degree track · No credit
+                      </span>
+                      {isPinned && (
+                        <span className="tag tag-pinned">Pinned target</span>
+                      )}
+                    </div>
+                    <h3>
+                      <a href={trackHref}>{track.title}</a>
+                    </h3>
+                    <div className="track-progress">
+                      <div className="track-progress-header">
+                        <span
+                          id={progressLabelId}
+                          className="track-progress-label"
                         >
-                          Download study plan (.md){" "}
-                          <span className="sr-only">for {track.title}</span>
-                        </button>
+                          {enrolledCount} of {totalCount} courses enrolled ·
+                          Foundation {foundationEnrolled}/{foundationTotal} ·
+                          Core {coreEnrolled}/{coreTotal} · Advanced{" "}
+                          {advancedEnrolled}/{advancedTotal}
+                        </span>
+                        <span className="track-progress-pct" aria-hidden="true">
+                          {completionPct}%
+                        </span>
                       </div>
-                    </article>
-                  );
-                })}
-              </div>
-            </>
+                      <progress
+                        className="track-progress-bar"
+                        value={enrolledCount}
+                        max={Math.max(1, totalCount)}
+                        aria-labelledby={progressLabelId}
+                      />
+                    </div>
+                    <div className="learning-next-courses">
+                      <h4>Next prerequisite-ready courses</h4>
+                      {nextReadyCourses.length > 0 ? (
+                        <ul className="learning-next-course-list">
+                          {nextReadyCourses.map((nextCourse) => (
+                            <li key={nextCourse.id}>
+                              <a
+                                className="learning-next-course-link"
+                                href={`#/course/${encodeURIComponent(nextCourse.packageId)}`}
+                              >
+                                {nextCourse.title}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="muted learning-next-empty">
+                          {emptyNextNote}
+                        </p>
+                      )}
+                    </div>
+                    <div className="card-bottom learning-card-actions">
+                      <a href={trackHref}>
+                        Open track
+                        <span className="sr-only">: {track.title}</span>
+                      </a>
+                      <a href={toolsHref}>
+                        Track study tools{" "}
+                        <span className="sr-only">for {track.title}</span>
+                      </a>
+                      <a href={benchHref}>
+                        Track bench labs{" "}
+                        <span className="sr-only">for {track.title}</span>
+                      </a>
+                      {onTogglePinTrack && (
+                        <TrackPinButton
+                          trackId={track.id}
+                          trackTitle={track.title}
+                          isPinned={isPinned}
+                          onTogglePinTrack={() =>
+                            handlePinToggle(track, isPinned, index)
+                          }
+                        />
+                      )}
+                      <DownloadTrackPlanButton
+                        track={track}
+                        nodesById={nodesById}
+                        enrolledCourseIds={enrolledIds}
+                        activeState={
+                          isDownloadActive ? trackStatus.state : "idle"
+                        }
+                        onFeedback={(state) =>
+                          reportTrackStatus(
+                            state,
+                            state === "downloaded"
+                              ? `Downloaded study plan for ${track.title}`
+                              : `Download failed for ${track.title}`,
+                            track.id,
+                          )
+                        }
+                      />
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           ) : (
             <p className="empty">
               No active or pinned degree tracks yet.{" "}
-              <a href="#/courses">Explore self-study degree tracks</a> to pin a
-              target track or enroll in its foundation courses.
+              <a ref={emptyExploreLinkRef} href="#/courses">
+                Explore self-study degree tracks
+              </a>{" "}
+              to pin a target track or enroll in its foundation courses.
             </p>
           )}
         </section>

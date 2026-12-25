@@ -437,7 +437,7 @@ def test_package_structure_sources_objectives_and_non_operational_scope():
             parse_unit(spec["unit"])
             if spec["unit"] == "%" and spec["answer"] > 90.0:
                 assert spec["answer"] + spec["tolerance"] < 100.0, q["id"]
-                base_q = {k: v for k, v in q.items() if k != "randomization"}
+                base_q = resolve_variant(q, "base") if "randomization" in q else q
                 assert not grade(base_q, AttemptRequest(response="100 %")).correct, q["id"]
             for v in q.get("randomization", {}).get("variants", []):
                 vspec = v["solution_spec"]
@@ -562,7 +562,8 @@ def test_package_structure_sources_objectives_and_non_operational_scope():
 
 @pytest.mark.parametrize("qid,family,params", NUM_CASES)
 def test_numeric_items_recompute_and_grade(qid: str, family: str, params: list):
-    item = {k: v for k, v in BANK[qid].items() if k != "randomization"}
+    raw_item = BANK[qid]
+    item = resolve_variant(raw_item, "base") if "randomization" in raw_item else raw_item
     spec = item["solution_spec"]
     expected = calc(family, params)
     assert spec["answer"] == pytest.approx(expected, abs=max(spec["tolerance"], 1e-5)), qid
@@ -596,6 +597,9 @@ def test_data_interpretation_fields_recompute_and_grade(qid: str, fid: str, fami
         else:
             response[other["id"]] = str(other["answer"])
     assert grade(item, AttemptRequest(response=response)).correct, qid
+    wrong = expected + max(abs(expected) * 0.25, spec["tolerance"] * 4.0 + 1.0)
+    bad_response = {**response, fid: format_numeric(wrong, spec["unit"])}
+    assert not grade(item, AttemptRequest(response=bad_response)).correct, (qid, fid)
 
 
 def test_choice_and_structured_items_grade():

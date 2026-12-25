@@ -697,6 +697,9 @@ def test_data_interpretation_fields_recompute_and_grade(
         else:
             response[other["id"]] = str(other["answer"])
     assert grade(item, AttemptRequest(response=response)).correct, qid
+    wrong = expected + max(abs(expected) * 0.25, spec["tolerance"] * 4.0 + 1.0)
+    bad_response = {**response, fid: format_numeric(wrong, spec["unit"])}
+    assert not grade(item, AttemptRequest(response=bad_response)).correct, (qid, fid)
 
 
 def test_choice_and_structured_items_grade():

@@ -1,24 +1,199 @@
 import type { BenchRun } from "../../types";
 import {
+  adaptiveThemeStroke,
   finiteNumber,
   panelMap,
   readoutData,
   themeFill,
   themeInk,
-  themeStroke,
   type BadgeState,
   type SchematicView,
   type StatusBadge,
 } from "./shared";
 
-function wave17Stroke(state: BadgeState): string {
-  return state === "alert" ? "var(--legend-secondary)" : themeStroke(state);
-}
-
 type TransferPoint = {
   v_gs_v: number;
   i_d_ma: number;
 };
+
+type ThresholdBarProps = {
+  x: number;
+  y: number;
+  width: number;
+  height?: number;
+  label: string;
+  readout: string;
+  readoutFill: string;
+  fillWidth: number | null;
+  fillColor: string;
+  thresholdX?: number;
+  thresholdHalved?: boolean;
+};
+
+function ThresholdBar({
+  x,
+  y,
+  width,
+  height = 12,
+  label,
+  readout,
+  readoutFill,
+  fillWidth,
+  fillColor,
+  thresholdX,
+  thresholdHalved = false,
+}: ThresholdBarProps) {
+  const rightX = x + width;
+  const barY = y + 5;
+  const topY = barY - (thresholdHalved ? 2 : 3);
+  const botY = barY + height + (thresholdHalved ? 2 : 3);
+  return (
+    <>
+      <text
+        x={x}
+        y={y}
+        fontSize="8.5"
+        fontWeight="600"
+        fill="var(--graph-text)"
+      >
+        {label}
+      </text>
+      <text
+        x={rightX}
+        y={y}
+        textAnchor="end"
+        fontSize="8.5"
+        fontWeight="700"
+        fill={readoutFill}
+      >
+        {readout}
+      </text>
+      <rect
+        x={x}
+        y={barY}
+        width={width}
+        height={height}
+        rx="3"
+        fill="var(--paper)"
+        stroke="var(--graph-border)"
+        strokeWidth="1"
+      />
+      {fillWidth !== null && (
+        <rect
+          x={x}
+          y={barY + 1}
+          width={Math.max(3, fillWidth).toFixed(1)}
+          height={height - 2}
+          rx="2"
+          fill={fillColor}
+        />
+      )}
+      {thresholdX !== undefined && (
+        <>
+          <line
+            x1={thresholdX.toFixed(1)}
+            y1={topY}
+            x2={thresholdX.toFixed(1)}
+            y2={botY}
+            stroke="var(--paper)"
+            strokeWidth="3.2"
+          />
+          <line
+            x1={thresholdX.toFixed(1)}
+            y1={topY}
+            x2={thresholdX.toFixed(1)}
+            y2={botY}
+            stroke="var(--warn-ink)"
+            strokeWidth="1.6"
+            strokeDasharray="2 2"
+          />
+        </>
+      )}
+    </>
+  );
+}
+
+type FlowsheetStageProps = {
+  x: number;
+  width: number;
+  title: string;
+  metricText: string;
+  stageState: BadgeState;
+  pillState: BadgeState;
+  pillText: string;
+};
+
+function FlowsheetStage({
+  x,
+  width,
+  title,
+  metricText,
+  stageState,
+  pillState,
+  pillText,
+}: FlowsheetStageProps) {
+  const cx = x + width / 2;
+  const pillFill =
+    pillState === "neutral" ? "var(--paper)" : themeFill(pillState);
+  const pillStroke =
+    pillState === "neutral"
+      ? "var(--graph-border)"
+      : adaptiveThemeStroke(pillState);
+  return (
+    <>
+      <rect
+        x={x}
+        y="34"
+        width={width}
+        height="68"
+        rx="5"
+        fill={themeFill(stageState)}
+        stroke={adaptiveThemeStroke(stageState)}
+        strokeWidth="1.5"
+      />
+      <text
+        x={cx}
+        y="49"
+        textAnchor="middle"
+        fontSize="9.5"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
+        {title}
+      </text>
+      <text
+        x={cx}
+        y="65"
+        textAnchor="middle"
+        fontSize="8.5"
+        fontWeight="600"
+        fill={themeInk(stageState)}
+      >
+        {metricText}
+      </text>
+      <rect
+        x={x + 10}
+        y="74"
+        width={width - 20}
+        height="20"
+        rx="3"
+        fill={pillFill}
+        stroke={pillStroke}
+        strokeWidth="1.2"
+      />
+      <text
+        x={cx}
+        y="87"
+        textAnchor="middle"
+        fontSize="8"
+        fontWeight="700"
+        fill={themeInk(pillState)}
+      >
+        {pillText}
+      </text>
+    </>
+  );
+}
 
 /* 1. Semiconductor MOSFET I-V, Gate-Leakage & Photodiode Responsivity ------ */
 
@@ -97,6 +272,7 @@ export function buildSemiconductorMosfetPhotodiodeView(
     typeof outputData?.step_valid === "boolean"
       ? outputData.step_valid
       : outputDone && !outputOverStep && !outputUnderStep;
+  const effectiveRonAlert = outputStepValid && ronAlert;
   const outputPass =
     outputDone && outputStepValid && !ronAlert && !outputCompTrip;
 
@@ -106,6 +282,7 @@ export function buildSemiconductorMosfetPhotodiodeView(
   const iIllumUa = finiteNumber(pdData?.i_illum_ua);
   const opticalSnrDb = finiteNumber(pdData?.optical_snr_db);
   const darkAlert = pdData?.dark_alert === true;
+  const respAlert = pdData?.resp_alert === true;
   const snrAlert = pdData?.snr_alert === true;
   const pdOverPower = pdData?.over_power === true;
   const pdUnderPower = pdData?.under_power === true;
@@ -113,7 +290,10 @@ export function buildSemiconductorMosfetPhotodiodeView(
     typeof pdData?.power_valid === "boolean"
       ? pdData.power_valid
       : pdDone && !pdOverPower && !pdUnderPower;
-  const pdPass = pdDone && pdPowerValid && !darkAlert && !snrAlert;
+  const pdPass =
+    typeof pdData?.photodiode_pass === "boolean"
+      ? pdData.photodiode_pass
+      : pdDone && pdPowerValid && !darkAlert && !respAlert && !snrAlert;
 
   // Card states
   const transferCardState: BadgeState = !transferDone
@@ -125,7 +305,7 @@ export function buildSemiconductorMosfetPhotodiodeView(
         : "ok";
 
   const gateRonCardState: BadgeState =
-    gateLeakAlert || ronAlert || outputCompTrip
+    gateLeakAlert || effectiveRonAlert || outputCompTrip
       ? "alert"
       : (gateDone && !gateStressValid) || (outputDone && !outputStepValid)
         ? "warn"
@@ -135,11 +315,13 @@ export function buildSemiconductorMosfetPhotodiodeView(
 
   const pdCardState: BadgeState = !pdDone
     ? "neutral"
-    : darkAlert || snrAlert
+    : darkAlert || respAlert || snrAlert
       ? "alert"
       : !pdPowerValid
         ? "warn"
-        : "ok";
+        : !pdPass
+          ? "alert"
+          : "ok";
 
   // Transfer curve plot geometry (left card: x=46..326, y=34..176)
   const plotX = 46;
@@ -188,15 +370,13 @@ export function buildSemiconductorMosfetPhotodiodeView(
       ? (Math.min(ronMaxOhm, Math.max(0, rOnOhm)) / ronMaxOhm) * metricBarW
       : 0;
 
-  // Photodiode dark vs illuminated bars (both plotted in uA on 0..100 uA scale, with dark cap at 0.2 uA amplified visually for dark bar)
+  // Photodiode dark current on monotonic log10 scale (1 nA..20 µA, cap 200 nA) & illuminated linear bar (0..100 µA)
   const pdBarX = 358;
   const pdBarW = 258;
-  const darkMaxNa = 16000;
-  const darkFillW =
-    iDarkNa !== null
-      ? (Math.min(darkMaxNa, Math.max(0, iDarkNa)) / darkMaxNa) * pdBarW
-      : 0;
-  const darkCapX = pdBarX + (200 / darkMaxNa) * pdBarW + 14; // offset visibly near left edge
+  const darkLogPos = (na: number) =>
+    (Math.log10(Math.min(20000, Math.max(1, na))) / Math.log10(20000)) * pdBarW;
+  const darkCapX = pdBarX + darkLogPos(200);
+  const darkFillW = iDarkNa !== null ? darkLogPos(iDarkNa) : 0;
   const illumMaxUa = 100;
   const illumFillW =
     iIllumUa !== null
@@ -241,7 +421,7 @@ export function buildSemiconductorMosfetPhotodiodeView(
   } else if (vthAlert) {
     mosfetIvLabel = `MOSFET: V_th SHIFT (${vTh !== null ? `${vTh.toFixed(3)} V` : "out of spec"})`;
     mosfetIvState = "alert";
-  } else if (ronAlert) {
+  } else if (effectiveRonAlert) {
     mosfetIvLabel = `MOSFET: HIGH R_on (${rOnOhm !== null ? `${rOnOhm.toFixed(1)} Ω` : ">120 Ω"})`;
     mosfetIvState = "alert";
   } else if (transferDone && !transferBiasValid) {
@@ -266,17 +446,23 @@ export function buildSemiconductorMosfetPhotodiodeView(
   }
 
   let pdBadgeLabel = "Photodiode 850 nm: pending";
-  if (darkAlert || snrAlert) {
-    const pwrNote = pdOverPower
-      ? " · OVER-POWER"
-      : pdUnderPower
-        ? " · UNDER-POWER"
-        : "";
-    pdBadgeLabel = `Photodiode: DARK SATURATION (${iDarkNa !== null ? `${iDarkNa.toFixed(0)} nA` : ">200 nA"}${opticalSnrDb !== null ? ` · SNR ${opticalSnrDb.toFixed(1)} dB` : ""}${pwrNote})`;
+  const pdPwrNote = pdOverPower
+    ? " · OVER-POWER"
+    : pdUnderPower
+      ? " · UNDER-POWER"
+      : "";
+  if (darkAlert) {
+    pdBadgeLabel = `Photodiode: DARK SATURATION (${iDarkNa !== null ? `${iDarkNa.toFixed(0)} nA` : ">200 nA"}${opticalSnrDb !== null ? ` · SNR ${opticalSnrDb.toFixed(1)} dB` : ""}${pdPwrNote})`;
+  } else if (respAlert) {
+    pdBadgeLabel = `Photodiode: LOW RESPONSIVITY (${iIllumUa !== null ? `${iIllumUa.toFixed(2)} µA` : "low"}${opticalSnrDb !== null ? ` · SNR ${opticalSnrDb.toFixed(1)} dB` : ""}${pdPwrNote})`;
+  } else if (snrAlert) {
+    pdBadgeLabel = `Photodiode: LOW OPTICAL SNR (${opticalSnrDb !== null ? `${opticalSnrDb.toFixed(1)} dB` : "<20 dB"}${pdPwrNote})`;
   } else if (pdDone && !pdPowerValid) {
     pdBadgeLabel = pdOverPower
       ? "Photodiode: OVER-POWER (>150 µW)"
       : "Photodiode: UNDER-POWER (<20 µW)";
+  } else if (pdDone && !pdPass) {
+    pdBadgeLabel = `Photodiode: CHECK FAILED${opticalSnrDb !== null ? ` (SNR ${opticalSnrDb.toFixed(1)} dB)` : ""}`;
   } else if (pdPass) {
     pdBadgeLabel = `Photodiode: PASS${opticalSnrDb !== null ? ` (SNR ${opticalSnrDb.toFixed(1)} dB)` : ""}`;
   }
@@ -328,7 +514,7 @@ export function buildSemiconductorMosfetPhotodiodeView(
         height="200"
         rx="6"
         fill="var(--paper)"
-        stroke={wave17Stroke(transferCardState)}
+        stroke={adaptiveThemeStroke(transferCardState)}
         strokeWidth="1.4"
       />
       <text
@@ -593,7 +779,7 @@ export function buildSemiconductorMosfetPhotodiodeView(
         height="100"
         rx="6"
         fill={themeFill(gateRonCardState)}
-        stroke={wave17Stroke(gateRonCardState)}
+        stroke={adaptiveThemeStroke(gateRonCardState)}
         strokeWidth="1.4"
       />
       <text
@@ -621,141 +807,55 @@ export function buildSemiconductorMosfetPhotodiodeView(
       </text>
 
       {/* Gate leakage gauge (cap 50 nA) */}
-      <text
-        x="358"
-        y="41"
-        fontSize="8.5"
-        fontWeight="600"
-        fill="var(--graph-text)"
-      >
-        Gate I_G (cap 50 nA)
-      </text>
-      <text
-        x="616"
-        y="41"
-        textAnchor="end"
-        fontSize="8.5"
-        fontWeight="700"
-        fill={
+      <ThresholdBar
+        x={metricBarX}
+        y={41}
+        width={metricBarW}
+        label="Gate I_G (cap 50 nA)"
+        readout={
+          iGNa !== null
+            ? `${iGNa.toFixed(1)} nA${gateLeakAlert ? " LEAK!" : gateOverStress ? " OVER-STRESS" : gateUnderStress ? " UNDER-BIAS" : ""}`
+            : "pending"
+        }
+        readoutFill={
           gateLeakAlert
             ? "var(--alert-ink)"
             : gateDone && !gateStressValid
               ? "var(--warn-ink)"
               : "var(--graph-text)"
         }
-      >
-        {iGNa !== null
-          ? `${iGNa.toFixed(1)} nA${gateLeakAlert ? " LEAK!" : gateOverStress ? " OVER-STRESS" : gateUnderStress ? " UNDER-BIAS" : ""}`
-          : "pending"}
-      </text>
-      <rect
-        x={metricBarX}
-        y="46"
-        width={metricBarW}
-        height="12"
-        rx="3"
-        fill="var(--paper)"
-        stroke="var(--graph-border)"
-        strokeWidth="1"
-      />
-      {iGNa !== null && (
-        <rect
-          x={metricBarX}
-          y="47"
-          width={Math.max(3, igFillW).toFixed(1)}
-          height="10"
-          rx="2"
-          fill={gateLeakAlert ? "var(--legend-secondary)" : "var(--pine)"}
-        />
-      )}
-      <line
-        x1={igCapX.toFixed(1)}
-        y1="43"
-        x2={igCapX.toFixed(1)}
-        y2="61"
-        stroke="var(--paper)"
-        strokeWidth="3.2"
-      />
-      <line
-        x1={igCapX.toFixed(1)}
-        y1="43"
-        x2={igCapX.toFixed(1)}
-        y2="61"
-        stroke="var(--warn-ink)"
-        strokeWidth="1.6"
-        strokeDasharray="2 2"
+        fillWidth={iGNa !== null ? igFillW : null}
+        fillColor={gateLeakAlert ? "var(--legend-secondary)" : "var(--pine)"}
+        thresholdX={igCapX}
       />
 
       {/* Linear R_on gauge (cap 120 ohm) */}
-      <text
-        x="358"
-        y="76"
-        fontSize="8.5"
-        fontWeight="600"
-        fill="var(--graph-text)"
-      >
-        Linear R_on (cap 120 Ω)
-      </text>
-      <text
-        x="616"
-        y="76"
-        textAnchor="end"
-        fontSize="8.5"
-        fontWeight="700"
-        fill={
-          ronAlert || outputCompTrip
+      <ThresholdBar
+        x={metricBarX}
+        y={76}
+        width={metricBarW}
+        label="Linear R_on (cap 120 Ω)"
+        readout={
+          outputCompTrip
+            ? "COMPLIANCE TRIP!"
+            : rOnOhm !== null
+              ? `${rOnOhm.toFixed(1)} Ω${outputOverStep ? " OVER-STRESS" : outputUnderStep ? " LOW V_GS" : effectiveRonAlert ? " HIGH R_on!" : ""}`
+              : "pending"
+        }
+        readoutFill={
+          effectiveRonAlert || outputCompTrip
             ? "var(--alert-ink)"
             : outputDone && !outputStepValid
               ? "var(--warn-ink)"
               : "var(--graph-text)"
         }
-      >
-        {outputCompTrip
-          ? "COMPLIANCE TRIP!"
-          : rOnOhm !== null
-            ? `${rOnOhm.toFixed(1)} Ω${ronAlert ? " HIGH R_on!" : outputOverStep ? " OVER-STRESS" : outputUnderStep ? " LOW V_GS" : ""}`
-            : "pending"}
-      </text>
-      <rect
-        x={metricBarX}
-        y="81"
-        width={metricBarW}
-        height="12"
-        rx="3"
-        fill="var(--paper)"
-        stroke="var(--graph-border)"
-        strokeWidth="1"
-      />
-      {rOnOhm !== null && (
-        <rect
-          x={metricBarX}
-          y="82"
-          width={Math.max(3, ronFillW).toFixed(1)}
-          height="10"
-          rx="2"
-          fill={
-            ronAlert || outputCompTrip
-              ? "var(--legend-secondary)"
-              : "var(--legend-tertiary)"
-          }
-        />
-      )}
-      <line
-        x1={ronCapX.toFixed(1)}
-        y1="78"
-        x2={ronCapX.toFixed(1)}
-        y2="96"
-        stroke="var(--paper)"
-        strokeWidth="3.2"
-      />
-      <line
-        x1={ronCapX.toFixed(1)}
-        y1="78"
-        x2={ronCapX.toFixed(1)}
-        y2="96"
-        stroke="var(--warn-ink)"
-        strokeWidth="1.6"
-        strokeDasharray="2 2"
+        fillWidth={rOnOhm !== null ? ronFillW : null}
+        fillColor={
+          effectiveRonAlert || outputCompTrip
+            ? "var(--legend-secondary)"
+            : "var(--legend-tertiary)"
+        }
+        thresholdX={ronCapX}
       />
 
       {/* Bottom-right card: Dark vs Illuminated 850 nm Photodiode Current Bars */}
@@ -766,7 +866,7 @@ export function buildSemiconductorMosfetPhotodiodeView(
         height="94"
         rx="6"
         fill={themeFill(pdCardState)}
-        stroke={wave17Stroke(pdCardState)}
+        stroke={adaptiveThemeStroke(pdCardState)}
         strokeWidth="1.4"
       />
       <text
@@ -790,118 +890,77 @@ export function buildSemiconductorMosfetPhotodiodeView(
           ? "pending"
           : darkAlert
             ? "DARK SAT!"
-            : pdOverPower
-              ? "OVER-POWER"
-              : pdUnderPower
-                ? "UNDER-POWER"
-                : opticalSnrDb !== null
-                  ? `SNR ${opticalSnrDb.toFixed(1)} dB`
-                  : "OK"}
+            : respAlert
+              ? "LOW RESP!"
+              : snrAlert
+                ? "LOW SNR!"
+                : pdOverPower
+                  ? "OVER-POWER"
+                  : pdUnderPower
+                    ? "UNDER-POWER"
+                    : !pdPass
+                      ? "CHECK FAIL!"
+                      : opticalSnrDb !== null
+                        ? `SNR ${opticalSnrDb.toFixed(1)} dB`
+                        : "OK"}
       </text>
 
-      {/* Dark current bar */}
-      <text
-        x="358"
-        y="147"
-        fontSize="8.5"
-        fontWeight="600"
-        fill="var(--graph-text)"
-      >
-        I_dark (cap 200 nA)
-      </text>
-      <text
-        x="616"
-        y="147"
-        textAnchor="end"
-        fontSize="8.5"
-        fontWeight="700"
-        fill={darkAlert ? "var(--alert-ink)" : "var(--graph-text)"}
-      >
-        {iDarkNa !== null ? `${iDarkNa.toFixed(1)} nA` : "—"}
-      </text>
-      <rect
+      {/* Dark current bar (log10 1 nA..20 µA, cap 200 nA) */}
+      <ThresholdBar
         x={pdBarX}
-        y="152"
+        y={145}
         width={pdBarW}
-        height="11"
-        rx="3"
-        fill="var(--paper)"
-        stroke="var(--graph-border)"
-        strokeWidth="1"
+        height={10}
+        label="I_dark (log 1 nA–20 µA, cap 200 nA)"
+        readout={iDarkNa !== null ? `${iDarkNa.toFixed(1)} nA` : "—"}
+        readoutFill={darkAlert ? "var(--alert-ink)" : "var(--graph-text)"}
+        fillWidth={iDarkNa !== null ? darkFillW : null}
+        fillColor={darkAlert ? "var(--legend-secondary)" : "var(--pine)"}
+        thresholdX={darkCapX}
+        thresholdHalved
       />
-      {iDarkNa !== null && (
-        <rect
-          x={pdBarX}
-          y="153"
-          width={Math.max(3, darkFillW).toFixed(1)}
-          height="9"
-          rx="2"
-          fill={darkAlert ? "var(--legend-secondary)" : "var(--pine)"}
-        />
-      )}
-      <line
-        x1={darkCapX.toFixed(1)}
-        y1="149"
-        x2={darkCapX.toFixed(1)}
-        y2="166"
-        stroke="var(--paper)"
-        strokeWidth="3.2"
-      />
-      <line
-        x1={darkCapX.toFixed(1)}
-        y1="149"
-        x2={darkCapX.toFixed(1)}
-        y2="166"
-        stroke="var(--warn-ink)"
-        strokeWidth="1.6"
-        strokeDasharray="2 2"
-      />
+      <text x={pdBarX} y="169" fontSize="7" fill="var(--muted)">
+        1 nA
+      </text>
+      <text
+        x={darkCapX.toFixed(1)}
+        y="169"
+        textAnchor="middle"
+        fontSize="7"
+        fontWeight="700"
+        fill="var(--warn-ink)"
+      >
+        200 nA cap
+      </text>
+      <text
+        x={pdBarX + pdBarW}
+        y="169"
+        textAnchor="end"
+        fontSize="7"
+        fill="var(--muted)"
+      >
+        20 µA
+      </text>
 
       {/* Illuminated current bar */}
-      <text
-        x="358"
-        y="180"
-        fontSize="8.5"
-        fontWeight="600"
-        fill="var(--graph-text)"
-      >
-        I_illum (850 nm photocurrent + dark)
-      </text>
-      <text
-        x="616"
-        y="180"
-        textAnchor="end"
-        fontSize="8.5"
-        fontWeight="700"
-        fill={snrAlert ? "var(--alert-ink)" : "var(--graph-text)"}
-      >
-        {iIllumUa !== null ? `${iIllumUa.toFixed(2)} µA` : "—"}
-      </text>
-      <rect
+      <ThresholdBar
         x={pdBarX}
-        y="185"
+        y={180}
         width={pdBarW}
-        height="11"
-        rx="3"
-        fill="var(--paper)"
-        stroke="var(--graph-border)"
-        strokeWidth="1"
+        height={9}
+        label="I_illum (850 nm photocurrent + dark)"
+        readout={iIllumUa !== null ? `${iIllumUa.toFixed(2)} µA` : "—"}
+        readoutFill={
+          respAlert || snrAlert ? "var(--alert-ink)" : "var(--graph-text)"
+        }
+        fillWidth={iIllumUa !== null ? illumFillW : null}
+        fillColor={
+          darkAlert || respAlert || snrAlert
+            ? "var(--legend-secondary)"
+            : "var(--legend-tertiary)"
+        }
       />
-      {iIllumUa !== null && (
-        <rect
-          x={pdBarX}
-          y="186"
-          width={Math.max(3, illumFillW).toFixed(1)}
-          height="9"
-          rx="2"
-          fill={
-            darkAlert || snrAlert
-              ? "var(--legend-secondary)"
-              : "var(--legend-tertiary)"
-          }
-        />
-      )}
-      <text x="358" y="206" fontSize="7.5" fill="var(--muted)">
+      <text x="358" y="205" fontSize="7.5" fill="var(--muted)">
         {smuParked
           ? "SMU 0.0 V relays open · optical source shuttered"
           : pdDone && !pdPowerValid
@@ -988,38 +1047,49 @@ export function buildWaterRoUvTriageView(run: BenchRun): SchematicView {
     typeof uvData?.flow_valid === "boolean"
       ? uvData.flow_valid
       : uvDone && !underFlow && !overFlow;
+  // Stage states
+  const effectiveFluxAlert = pressureValid && fluxAlert;
+  const effectiveFluenceAlert = flowValid && fluenceAlert;
   const uvPass = uvDone && flowValid && !uvtAlert && !fluenceAlert;
 
-  // Stage states
   const feedStageState: BadgeState = calFail
     ? "alert"
     : calDone && feedDone && calPass
       ? "ok"
       : "neutral";
 
-  const roStageState: BadgeState =
-    dpAlert || fluxAlert || bypassAlert || rejAlert || permCondAlert
-      ? "alert"
-      : fluxDone && !pressureValid
-        ? "warn"
-        : feedDone && fluxDone && rejDone && !dpAlert && !fluxAlert && rejPass
-          ? "ok"
-          : "neutral";
+  const roPillAlert =
+    dpAlert || effectiveFluxAlert || bypassAlert || rejAlert || permCondAlert;
+  const roPillWarn = !roPillAlert && fluxDone && !pressureValid;
+  const roPillOk =
+    !roPillAlert && !roPillWarn && feedDone && fluxDone && rejDone && rejPass;
+
+  const roStageState: BadgeState = roPillAlert
+    ? "alert"
+    : roPillWarn
+      ? "warn"
+      : roPillOk
+        ? "ok"
+        : "neutral";
 
   const uvStageState: BadgeState = !uvDone
     ? "neutral"
-    : uvtAlert || fluenceAlert
+    : uvtAlert || effectiveFluenceAlert
       ? "alert"
       : !flowValid
         ? "warn"
         : "ok";
 
   const foulingCardState: BadgeState =
-    dpAlert || fluxAlert
+    dpAlert || effectiveFluxAlert
       ? "alert"
       : fluxDone && !pressureValid
         ? "warn"
-        : feedDone && fluxDone && !dpAlert && !fluxAlert && pressureValid
+        : feedDone &&
+            fluxDone &&
+            !dpAlert &&
+            !effectiveFluxAlert &&
+            pressureValid
           ? "ok"
           : "neutral";
 
@@ -1069,13 +1139,18 @@ export function buildWaterRoUvTriageView(run: BenchRun): SchematicView {
   if (calFail) {
     calRoLabel = `Probe Cal: DRIFT (${calErrPct !== null ? `${calErrPct.toFixed(1)}%` : ">5%"})`;
     calRoState = "alert";
-  } else if (dpAlert || fluxAlert) {
+  } else if (fluxDone && !pressureValid && !dpAlert) {
+    calRoLabel = overPressure
+      ? "RO Flux: OVER-PRESSURE (>16 bar)"
+      : "RO Flux: UNDER-PRESSURE (<10 bar)";
+    calRoState = "warn";
+  } else if (dpAlert || effectiveFluxAlert) {
     const parts: string[] = [];
     if (dpAlert)
       parts.push(
         `ΔP ${dpBar !== null ? `${dpBar.toFixed(2)} bar` : ">2.2 bar"}`,
       );
-    if (fluxAlert)
+    if (effectiveFluxAlert)
       parts.push(
         `Flux ${fluxLmh !== null ? `${fluxLmh.toFixed(1)} LMH` : "<18 LMH"}`,
       );
@@ -1083,18 +1158,13 @@ export function buildWaterRoUvTriageView(run: BenchRun): SchematicView {
     if (overPressure) parts.push("OVER-PRESSURE");
     calRoLabel = `RO Scaling: ${parts.join(" · ")}`;
     calRoState = "alert";
-  } else if (fluxDone && !pressureValid) {
-    calRoLabel = overPressure
-      ? "RO Flux: OVER-PRESSURE (>16 bar)"
-      : "RO Flux: UNDER-PRESSURE (<10 bar)";
-    calRoState = "warn";
   } else if (
     calDone &&
     feedDone &&
     fluxDone &&
     calPass &&
     !dpAlert &&
-    !fluxAlert &&
+    !effectiveFluxAlert &&
     pressureValid
   ) {
     calRoLabel = `Cal, ΔP & Flux: PASS${fluxLmh !== null ? ` (${fluxLmh.toFixed(1)} LMH)` : ""}`;
@@ -1103,7 +1173,8 @@ export function buildWaterRoUvTriageView(run: BenchRun): SchematicView {
     const done: string[] = [];
     if (calDone && calPass) done.push("Cal: PASS");
     if (feedDone && !dpAlert) done.push("ΔP: PASS");
-    if (fluxDone && !fluxAlert && pressureValid) done.push("Flux: PASS");
+    if (fluxDone && !effectiveFluxAlert && pressureValid)
+      done.push("Flux: PASS");
     calRoLabel = `${done.join(" · ")} · pending`;
     calRoState = "neutral";
   }
@@ -1120,17 +1191,17 @@ export function buildWaterRoUvTriageView(run: BenchRun): SchematicView {
 
   // Badge 4: UV-C transmittance & fluence
   let uvBadgeLabel = "254 nm UV-C: pending";
-  if (uvtAlert || fluenceAlert) {
+  if (uvDone && !flowValid && !uvtAlert) {
+    uvBadgeLabel = overFlow
+      ? "UV-C: OVER-FLOW (>8 L/min)"
+      : "UV-C: UNDER-FLOW (<3 L/min)";
+  } else if (uvtAlert || effectiveFluenceAlert) {
     const flowSuffix = underFlow
       ? " · UNDER-FLOW"
       : overFlow
         ? " · OVER-FLOW"
         : "";
     uvBadgeLabel = `UV-C: SLEEVE FOULING (${uvtPct !== null ? `${uvtPct.toFixed(0)}% UVT` : "<75%"}${fluenceMj !== null ? ` · ${fluenceMj.toFixed(1)} mJ/cm²` : ""}${flowSuffix})`;
-  } else if (uvDone && !flowValid) {
-    uvBadgeLabel = overFlow
-      ? "UV-C: OVER-FLOW (>8 L/min)"
-      : "UV-C: UNDER-FLOW (<3 L/min)";
   } else if (uvPass) {
     uvBadgeLabel = `UV-C: PASS (${fluenceMj !== null ? `${fluenceMj.toFixed(1)} mJ/cm²` : "≥40"})`;
   }
@@ -1157,6 +1228,27 @@ export function buildWaterRoUvTriageView(run: BenchRun): SchematicView {
       state: uvStageState,
     },
   ];
+
+  const feedPillState: BadgeState = calFail
+    ? "alert"
+    : calDone
+      ? "ok"
+      : "neutral";
+  const roPillState: BadgeState = roPillAlert
+    ? "alert"
+    : roPillWarn
+      ? "warn"
+      : roPillOk
+        ? "ok"
+        : "neutral";
+  const uvPillState: BadgeState =
+    uvtAlert || effectiveFluenceAlert
+      ? "alert"
+      : uvDone && !flowValid
+        ? "warn"
+        : uvPass
+          ? "ok"
+          : "neutral";
 
   const svg = (
     <>
@@ -1210,80 +1302,25 @@ export function buildWaterRoUvTriageView(run: BenchRun): SchematicView {
       </text>
 
       {/* Stage 1: Feed Tank & KCl Probe */}
-      <rect
-        x="24"
-        y="34"
-        width="154"
-        height="68"
-        rx="5"
-        fill={themeFill(feedStageState)}
-        stroke={wave17Stroke(feedStageState)}
-        strokeWidth="1.5"
+      <FlowsheetStage
+        x={24}
+        width={154}
+        title="1. Feed Tank & Probe"
+        metricText={
+          feedCond !== null
+            ? `Feed: ${feedCond.toFixed(0)} µS/cm`
+            : "Feed: pending"
+        }
+        stageState={feedStageState}
+        pillState={feedPillState}
+        pillText={
+          calFail
+            ? `CAL DRIFT (${calErrPct !== null ? `${calErrPct.toFixed(1)}%` : ">5%"})`
+            : calDone
+              ? "2-pt KCl Cal PASS"
+              : "KCl cal pending"
+        }
       />
-      <text
-        x="101"
-        y="49"
-        textAnchor="middle"
-        fontSize="9.5"
-        fontWeight="700"
-        fill="var(--graph-text)"
-      >
-        1. Feed Tank &amp; Probe
-      </text>
-      <text
-        x="101"
-        y="65"
-        textAnchor="middle"
-        fontSize="8.5"
-        fontWeight="600"
-        fill={themeInk(feedStageState)}
-      >
-        {feedCond !== null
-          ? `Feed: ${feedCond.toFixed(0)} µS/cm`
-          : "Feed: pending"}
-      </text>
-      <rect
-        x="34"
-        y="74"
-        width="134"
-        height="20"
-        rx="3"
-        fill={
-          calFail
-            ? "var(--alert-bg)"
-            : calDone
-              ? "var(--ok-bg)"
-              : "var(--paper)"
-        }
-        stroke={
-          calFail
-            ? "var(--legend-secondary)"
-            : calDone
-              ? "var(--pine)"
-              : "var(--graph-border)"
-        }
-        strokeWidth="1.2"
-      />
-      <text
-        x="101"
-        y="87"
-        textAnchor="middle"
-        fontSize="8"
-        fontWeight="700"
-        fill={
-          calFail
-            ? "var(--alert-ink)"
-            : calDone
-              ? "var(--ok-ink)"
-              : "var(--muted)"
-        }
-      >
-        {calFail
-          ? `CAL DRIFT (${calErrPct !== null ? `${calErrPct.toFixed(1)}%` : ">5%"})`
-          : calDone
-            ? "2-pt KCl Cal PASS"
-            : "KCl cal pending"}
-      </text>
 
       {/* Arrow 1: Feed -> RO */}
       <line
@@ -1300,92 +1337,33 @@ export function buildWaterRoUvTriageView(run: BenchRun): SchematicView {
       />
 
       {/* Stage 2: RO Membrane Skid */}
-      <rect
-        x="216"
-        y="34"
-        width="184"
-        height="68"
-        rx="5"
-        fill={themeFill(roStageState)}
-        stroke={wave17Stroke(roStageState)}
-        strokeWidth="1.5"
+      <FlowsheetStage
+        x={216}
+        width={184}
+        title="2. Spiral-Wound RO Skid"
+        metricText={
+          dpBar !== null
+            ? `ΔP ${dpBar.toFixed(2)} bar${fluxLmh !== null ? ` · ${fluxLmh.toFixed(1)} LMH` : ""}`
+            : "ΔP & flux pending"
+        }
+        stageState={roStageState}
+        pillState={roPillState}
+        pillText={
+          bypassAlert
+            ? "O-RING PERMEATE BYPASS!"
+            : dpAlert || effectiveFluxAlert
+              ? "SCALING / FLUX DROP!"
+              : rejAlert || permCondAlert
+                ? "LOW SALT REJECTION!"
+                : overPressure
+                  ? "OVER-PRESSURE (>16 bar)"
+                  : underPressure
+                    ? "UNDER-PRESSURE (<10 bar)"
+                    : roPillOk
+                      ? `RO PASS (${feedPressureBar !== null ? `${feedPressureBar.toFixed(0)} bar` : "OK"})`
+                      : "RO pressure/flux pending"
+        }
       />
-      <text
-        x="308"
-        y="49"
-        textAnchor="middle"
-        fontSize="9.5"
-        fontWeight="700"
-        fill="var(--graph-text)"
-      >
-        2. Spiral-Wound RO Skid
-      </text>
-      <text
-        x="308"
-        y="65"
-        textAnchor="middle"
-        fontSize="8.5"
-        fontWeight="600"
-        fill={themeInk(roStageState)}
-      >
-        {dpBar !== null
-          ? `ΔP ${dpBar.toFixed(2)} bar${fluxLmh !== null ? ` · ${fluxLmh.toFixed(1)} LMH` : ""}`
-          : "ΔP & flux pending"}
-      </text>
-      <rect
-        x="226"
-        y="74"
-        width="164"
-        height="20"
-        rx="3"
-        fill={
-          dpAlert || fluxAlert || bypassAlert
-            ? "var(--alert-bg)"
-            : fluxDone && !pressureValid
-              ? "var(--warn-bg)"
-              : feedDone && fluxDone && rejDone && rejPass
-                ? "var(--ok-bg)"
-                : "var(--paper)"
-        }
-        stroke={
-          dpAlert || fluxAlert || bypassAlert
-            ? "var(--legend-secondary)"
-            : fluxDone && !pressureValid
-              ? "var(--warn-border)"
-              : feedDone && fluxDone && rejDone && rejPass
-                ? "var(--pine)"
-                : "var(--graph-border)"
-        }
-        strokeWidth="1.2"
-      />
-      <text
-        x="308"
-        y="87"
-        textAnchor="middle"
-        fontSize="8"
-        fontWeight="700"
-        fill={
-          dpAlert || fluxAlert || bypassAlert
-            ? "var(--alert-ink)"
-            : fluxDone && !pressureValid
-              ? "var(--warn-ink)"
-              : feedDone && fluxDone && rejDone && rejPass
-                ? "var(--ok-ink)"
-                : "var(--muted)"
-        }
-      >
-        {bypassAlert
-          ? "O-RING PERMEATE BYPASS!"
-          : dpAlert || fluxAlert
-            ? "SCALING / FLUX DROP!"
-            : overPressure
-              ? "OVER-PRESSURE (>16 bar)"
-              : underPressure
-                ? "UNDER-PRESSURE (<10 bar)"
-                : feedDone && fluxDone && rejDone && rejPass
-                  ? `RO PASS (${feedPressureBar !== null ? `${feedPressureBar.toFixed(0)} bar` : "OK"})`
-                  : "RO pressure/flux pending"}
-      </text>
 
       {/* Arrow 2: RO -> UV-C */}
       <line
@@ -1402,90 +1380,29 @@ export function buildWaterRoUvTriageView(run: BenchRun): SchematicView {
       />
 
       {/* Stage 3: 254 nm UV-C Reactor */}
-      <rect
-        x="438"
-        y="34"
-        width="178"
-        height="68"
-        rx="5"
-        fill={themeFill(uvStageState)}
-        stroke={wave17Stroke(uvStageState)}
-        strokeWidth="1.5"
+      <FlowsheetStage
+        x={438}
+        width={178}
+        title="3. 254 nm UV-C Reactor"
+        metricText={
+          fluenceMj !== null && uvtPct !== null
+            ? `${fluenceMj.toFixed(1)} mJ/cm² · UVT ${uvtPct.toFixed(1)}%`
+            : "UV-C fluence pending"
+        }
+        stageState={uvStageState}
+        pillState={uvPillState}
+        pillText={
+          uvtAlert || effectiveFluenceAlert
+            ? "QUARTZ SLEEVE FOULED!"
+            : overFlow
+              ? "OVER-FLOW (>8 L/min)"
+              : underFlow
+                ? "UNDER-FLOW (<3 L/min)"
+                : uvPass
+                  ? "UV-C ≥ 40 mJ/cm² PASS"
+                  : "Target ≥ 40 mJ/cm²"
+        }
       />
-      <text
-        x="527"
-        y="49"
-        textAnchor="middle"
-        fontSize="9.5"
-        fontWeight="700"
-        fill="var(--graph-text)"
-      >
-        3. 254 nm UV-C Reactor
-      </text>
-      <text
-        x="527"
-        y="65"
-        textAnchor="middle"
-        fontSize="8.5"
-        fontWeight="600"
-        fill={themeInk(uvStageState)}
-      >
-        {fluenceMj !== null && uvtPct !== null
-          ? `${fluenceMj.toFixed(1)} mJ/cm² · UVT ${uvtPct.toFixed(1)}%`
-          : "UV-C fluence pending"}
-      </text>
-      <rect
-        x="448"
-        y="74"
-        width="158"
-        height="20"
-        rx="3"
-        fill={
-          uvtAlert || fluenceAlert
-            ? "var(--alert-bg)"
-            : uvDone && !flowValid
-              ? "var(--warn-bg)"
-              : uvPass
-                ? "var(--ok-bg)"
-                : "var(--paper)"
-        }
-        stroke={
-          uvtAlert || fluenceAlert
-            ? "var(--legend-secondary)"
-            : uvDone && !flowValid
-              ? "var(--warn-border)"
-              : uvPass
-                ? "var(--pine)"
-                : "var(--graph-border)"
-        }
-        strokeWidth="1.2"
-      />
-      <text
-        x="527"
-        y="87"
-        textAnchor="middle"
-        fontSize="8"
-        fontWeight="700"
-        fill={
-          uvtAlert || fluenceAlert
-            ? "var(--alert-ink)"
-            : uvDone && !flowValid
-              ? "var(--warn-ink)"
-              : uvPass
-                ? "var(--ok-ink)"
-                : "var(--muted)"
-        }
-      >
-        {uvtAlert || fluenceAlert
-          ? "QUARTZ SLEEVE FOULED!"
-          : overFlow
-            ? "OVER-FLOW (>8 L/min)"
-            : underFlow
-              ? "UNDER-FLOW (<3 L/min)"
-              : uvPass
-                ? "UV-C ≥ 40 mJ/cm² PASS"
-                : "Target ≥ 40 mJ/cm²"}
-      </text>
 
       {/* Bottom-left card: RO Fouling ΔP & Permeate Flux Gauges */}
       <rect
@@ -1495,7 +1412,7 @@ export function buildWaterRoUvTriageView(run: BenchRun): SchematicView {
         height="92"
         rx="6"
         fill={themeFill(foulingCardState)}
-        stroke={wave17Stroke(foulingCardState)}
+        stroke={adaptiveThemeStroke(foulingCardState)}
         strokeWidth="1.4"
       />
       <text
@@ -1509,131 +1426,47 @@ export function buildWaterRoUvTriageView(run: BenchRun): SchematicView {
       </text>
 
       {/* ΔP gauge (cap 2.2 bar) */}
-      <text
-        x="24"
-        y="147"
-        fontSize="8.5"
-        fontWeight="600"
-        fill="var(--graph-text)"
-      >
-        Membrane ΔP (cap 2.2 bar)
-      </text>
-      <text
-        x="306"
-        y="147"
-        textAnchor="end"
-        fontSize="8.5"
-        fontWeight="700"
-        fill={dpAlert ? "var(--alert-ink)" : "var(--graph-text)"}
-      >
-        {dpBar !== null
-          ? `${dpBar.toFixed(2)} bar${dpAlert ? " SCALED!" : ""}`
-          : "—"}
-      </text>
-      <rect
+      <ThresholdBar
         x={barX}
-        y="152"
+        y={147}
         width={barW}
-        height="12"
-        rx="3"
-        fill="var(--paper)"
-        stroke="var(--graph-border)"
-        strokeWidth="1"
-      />
-      {dpBar !== null && (
-        <rect
-          x={barX}
-          y="153"
-          width={Math.max(3, dpFillW).toFixed(1)}
-          height="10"
-          rx="2"
-          fill={dpAlert ? "var(--legend-secondary)" : "var(--pine)"}
-        />
-      )}
-      <line
-        x1={dpCapX.toFixed(1)}
-        y1="149"
-        x2={dpCapX.toFixed(1)}
-        y2="167"
-        stroke="var(--paper)"
-        strokeWidth="3.2"
-      />
-      <line
-        x1={dpCapX.toFixed(1)}
-        y1="149"
-        x2={dpCapX.toFixed(1)}
-        y2="167"
-        stroke="var(--warn-ink)"
-        strokeWidth="1.6"
-        strokeDasharray="2 2"
+        label="Membrane ΔP (cap 2.2 bar)"
+        readout={
+          dpBar !== null
+            ? `${dpBar.toFixed(2)} bar${dpAlert ? " SCALED!" : ""}`
+            : "—"
+        }
+        readoutFill={dpAlert ? "var(--alert-ink)" : "var(--graph-text)"}
+        fillWidth={dpBar !== null ? dpFillW : null}
+        fillColor={dpAlert ? "var(--legend-secondary)" : "var(--pine)"}
+        thresholdX={dpCapX}
       />
 
       {/* Flux gauge (floor 18 LMH) */}
-      <text
-        x="24"
-        y="180"
-        fontSize="8.5"
-        fontWeight="600"
-        fill="var(--graph-text)"
-      >
-        Permeate Flux (floor 18 LMH)
-      </text>
-      <text
-        x="306"
-        y="180"
-        textAnchor="end"
-        fontSize="8.5"
-        fontWeight="700"
-        fill={
-          fluxAlert
+      <ThresholdBar
+        x={barX}
+        y={180}
+        width={barW}
+        label="Permeate Flux (floor 18 LMH)"
+        readout={
+          fluxLmh !== null
+            ? `${fluxLmh.toFixed(1)} LMH${effectiveFluxAlert ? " LOW!" : overPressure ? " OVER-P" : underPressure ? " UNDER-P" : ""}`
+            : "—"
+        }
+        readoutFill={
+          effectiveFluxAlert
             ? "var(--alert-ink)"
             : fluxDone && !pressureValid
               ? "var(--warn-ink)"
               : "var(--graph-text)"
         }
-      >
-        {fluxLmh !== null
-          ? `${fluxLmh.toFixed(1)} LMH${fluxAlert ? " LOW!" : overPressure ? " OVER-P" : underPressure ? " UNDER-P" : ""}`
-          : "—"}
-      </text>
-      <rect
-        x={barX}
-        y="185"
-        width={barW}
-        height="12"
-        rx="3"
-        fill="var(--paper)"
-        stroke="var(--graph-border)"
-        strokeWidth="1"
-      />
-      {fluxLmh !== null && (
-        <rect
-          x={barX}
-          y="186"
-          width={Math.max(3, fluxFillW).toFixed(1)}
-          height="10"
-          rx="2"
-          fill={
-            fluxAlert ? "var(--legend-secondary)" : "var(--legend-tertiary)"
-          }
-        />
-      )}
-      <line
-        x1={fluxFloorX.toFixed(1)}
-        y1="182"
-        x2={fluxFloorX.toFixed(1)}
-        y2="200"
-        stroke="var(--paper)"
-        strokeWidth="3.2"
-      />
-      <line
-        x1={fluxFloorX.toFixed(1)}
-        y1="182"
-        x2={fluxFloorX.toFixed(1)}
-        y2="200"
-        stroke="var(--warn-ink)"
-        strokeWidth="1.6"
-        strokeDasharray="2 2"
+        fillWidth={fluxLmh !== null ? fluxFillW : null}
+        fillColor={
+          effectiveFluxAlert
+            ? "var(--legend-secondary)"
+            : "var(--legend-tertiary)"
+        }
+        thresholdX={fluxFloorX}
       />
 
       {/* Bottom-right card: Type-I/II Permeate Salt-Rejection Bar & Conductivity */}
@@ -1644,7 +1477,7 @@ export function buildWaterRoUvTriageView(run: BenchRun): SchematicView {
         height="92"
         rx="6"
         fill={themeFill(permCardState)}
-        stroke={wave17Stroke(permCardState)}
+        stroke={adaptiveThemeStroke(permCardState)}
         strokeWidth="1.4"
       />
       <text

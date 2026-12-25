@@ -1,20 +1,20 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   FALLBACK_MISSION_TRACK_IDS,
-  PINNED_TRACKS_STORAGE_KEY,
   getDownstreamUnlocks,
   getTrackCourseIds,
   getTrackGroup,
   getTrackStages,
   getTracksForCourse,
+  isAuthoredCurriculumNode,
   isPrerequisitesEnrolled,
-  parsePinnedTrackIds,
-  readPinnedTrackIds,
-  subscribePinnedTrackChanges,
-  togglePinnedTrackId,
-  writePinnedTrackIds,
 } from "./curriculumGraph";
-import type { CurriculumMap, CurriculumNode, DegreeTrack } from "./types";
+import type {
+  CourseSummary,
+  CurriculumMap,
+  CurriculumNode,
+  DegreeTrack,
+} from "./types";
 
 function makeNode(
   overrides: Partial<CurriculumNode> & Pick<CurriculumNode, "id" | "title">,
@@ -51,15 +51,6 @@ function makeTrack(
     ...overrides,
   };
 }
-
-afterEach(() => {
-  vi.restoreAllMocks();
-  try {
-    window.localStorage.clear();
-  } catch {
-    // Ignore storage restriction during cleanup.
-  }
-});
 
 describe("curriculumGraph track classification and stage helpers", () => {
   it("classifies tracks using explicit track_group first and falls back to the 4 mission track IDs", () => {
@@ -160,6 +151,62 @@ describe("curriculumGraph track classification and stage helpers", () => {
     ]);
     expect(getTracksForCourse(null, "cell-biology")).toEqual([]);
     expect(getTracksForCourse(undefined, "cell-biology")).toEqual([]);
+  });
+});
+
+describe("isAuthoredCurriculumNode", () => {
+  it("recognizes authored curriculum nodes and falls back to courseSummary when node is missing", () => {
+    expect(
+      isAuthoredCurriculumNode(
+        makeNode({
+          id: "cell-biology",
+          title: "Cell Biology",
+          package_id: "cell-biology",
+          maturity: "partial",
+        }),
+      ),
+    ).toBe(true);
+    expect(
+      isAuthoredCurriculumNode(
+        makeNode({
+          id: "outlined-node",
+          title: "Outlined Node",
+          package_id: null,
+          maturity: "outlined",
+        }),
+      ),
+    ).toBe(true);
+    expect(
+      isAuthoredCurriculumNode(
+        makeNode({
+          id: "queued-node",
+          title: "Queued Node",
+          package_id: null,
+          maturity: "catalog-only",
+        }),
+      ),
+    ).toBe(false);
+
+    const partialSummary: CourseSummary = {
+      id: "cell-biology",
+      title: "Cell Biology",
+      description: "Desc",
+      domain: "Life sciences",
+      level: "Year 1",
+      maturity: "partial",
+      version: "0.1.0",
+      lesson_count: 1,
+      limitations: [],
+    };
+    const catalogOnlySummary: CourseSummary = {
+      ...partialSummary,
+      id: "queued",
+      maturity: "catalog-only",
+    };
+
+    expect(isAuthoredCurriculumNode(undefined, partialSummary)).toBe(true);
+    expect(isAuthoredCurriculumNode(undefined, catalogOnlySummary)).toBe(false);
+    expect(isAuthoredCurriculumNode(undefined, undefined)).toBe(false);
   });
 });
 
@@ -280,74 +327,5 @@ describe("getDownstreamUnlocks and isPrerequisitesEnrolled", () => {
         new Set(["cell-biology", "organic-chemistry"]),
       ),
     ).toBe(true);
-  });
-});
-
-describe("pinned target tracks localStorage persistence", () => {
-  it("reads, writes, deduplicates, toggles, and handles corrupt JSON or denied storage safely", () => {
-    expect(readPinnedTrackIds()).toEqual([]);
-
-    expect(writePinnedTrackIds(["track-a", "track-b", "track-a", "  "])).toBe(
-      true,
-    );
-    expect(window.localStorage.getItem(PINNED_TRACKS_STORAGE_KEY)).toBe(
-      JSON.stringify(["track-a", "track-b"]),
-    );
-    expect(readPinnedTrackIds()).toEqual(["track-a", "track-b"]);
-
-    const initial = ["track-a"];
-    const added = togglePinnedTrackId(initial, "track-b");
-    expect(added).toEqual(["track-a", "track-b"]);
-    expect(initial).toEqual(["track-a"]);
-    expect(togglePinnedTrackId(added, "track-a")).toEqual(["track-b"]);
-
-    // Corrupt JSON and non-array payloads recover cleanly
-    expect(parsePinnedTrackIds("{not-json")).toEqual([]);
-    expect(parsePinnedTrackIds('{"id":"track-a"}')).toEqual([]);
-    expect(
-      parsePinnedTrackIds('[123, null, "", " track-x ", "track-x"]'),
-    ).toEqual(["track-x"]);
-    window.localStorage.setItem(PINNED_TRACKS_STORAGE_KEY, "{broken");
-    expect(readPinnedTrackIds()).toEqual([]);
-
-    // Restricted / throwing storage never throws
-    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
-      throw new DOMException("Denied", "SecurityError");
-    });
-    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
-      throw new DOMException("Denied", "SecurityError");
-    });
-    expect(readPinnedTrackIds()).toEqual([]);
-    expect(writePinnedTrackIds(["track-a"])).toBe(false);
-  });
-
-  it("synchronizes pinned tracks across tabs via storage events", () => {
-    const onChange = vi.fn();
-    const unsubscribe = subscribePinnedTrackChanges(onChange);
-
-    // Unrelated key is ignored
-    window.dispatchEvent(
-      new StorageEvent("storage", {
-        key: "other-key",
-        newValue: '["track-z"]',
-      }),
-    );
-    expect(onChange).not.toHaveBeenCalled();
-
-    // Matching key updates subscribers
-    window.dispatchEvent(
-      new StorageEvent("storage", {
-        key: PINNED_TRACKS_STORAGE_KEY,
-        newValue: JSON.stringify(["track-a", "track-b"]),
-      }),
-    );
-    expect(onChange).toHaveBeenLastCalledWith(["track-a", "track-b"]);
-
-    // Storage clear (key: null) re-reads localStorage
-    window.localStorage.clear();
-    window.dispatchEvent(new StorageEvent("storage", { key: null }));
-    expect(onChange).toHaveBeenLastCalledWith([]);
-
-    unsubscribe();
   });
 });

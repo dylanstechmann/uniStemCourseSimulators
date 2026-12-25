@@ -159,17 +159,15 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
   });
   await expect(pinButton).toHaveAttribute("aria-pressed", "false");
   await pinButton.click();
-  const pinnedButton = regenCard.getByRole("button", {
-    name: `Pinned target for ${regenTrack.title}`,
-  });
-  await expect(pinnedButton).toHaveAttribute("aria-pressed", "true");
+  await expect(pinButton).toHaveAttribute("aria-pressed", "true");
   const pinnedFilterBtn = trackFilterGroup.getByRole("button", {
     name: "Pinned targets (1)",
   });
   await expect(pinnedFilterBtn).toBeVisible();
   await pinnedFilterBtn.click();
   await expect(tracksSection.locator("details.track-card")).toHaveCount(1);
-  await pinnedButton.click();
+  await pinButton.click();
+  await expect(pinButton).toHaveAttribute("aria-pressed", "false");
   await expect(pinnedFilterBtn).toBeHidden();
   await expect(tracksSection.locator("details.track-card")).toHaveCount(20);
 

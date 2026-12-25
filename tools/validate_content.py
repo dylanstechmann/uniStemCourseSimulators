@@ -589,6 +589,12 @@ def validate_curriculum_map(
         unique_ids(degree_tracks, "degree track", path, report)
         for track in degree_tracks:
             track_id = track["id"]
+            if track.get("track_group") not in {"mission", "discipline"}:
+                report.error(
+                    "degree-track-group",
+                    path,
+                    f"Degree track {track_id} must set track_group to 'mission' or 'discipline'.",
+                )
             foundation = track["foundation_course_ids"]
             core = track["core_course_ids"]
             advanced = track["advanced_or_queued_course_ids"]

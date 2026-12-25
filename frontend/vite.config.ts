@@ -8,7 +8,15 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (!id.includes("node_modules")) return undefined;
-          if (id.includes("/katex/")) return "katex";
+          if (
+            id.includes("/katex/") ||
+            id.includes("/rehype-katex/") ||
+            id.includes("/remark-math/") ||
+            id.includes("/mdast-util-math/") ||
+            id.includes("/micromark-extension-math/")
+          ) {
+            return "katex";
+          }
           if (
             id.includes("/react-markdown/") ||
             id.includes("/remark-") ||

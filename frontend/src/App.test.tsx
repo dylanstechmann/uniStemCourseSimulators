@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import App from "./App";
 import { api } from "./api";
+import { PINNED_TRACKS_STORAGE_KEY } from "./pinnedTracks";
 import type {
   AssessmentPlan,
   Course,
@@ -14,6 +15,7 @@ import type {
 
 beforeAll(async () => {
   await Promise.all([
+    import("./components/CourseWorkspace"),
     import("./components/StudyTools"),
     import("./components/BenchPractice"),
     import("./components/MathMarkdown"),
@@ -904,7 +906,7 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
     ) as HTMLDetailsElement[];
     expect(trackCards[0].open).toBe(false);
     expect(trackCards[1].open).toBe(true);
-    expect(screen.getByRole("status")).toHaveTextContent(
+    expect(container.querySelector(".track-filter-status")).toHaveTextContent(
       /Electrical & Computer Engineering/,
     );
 
@@ -934,9 +936,11 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
       "#/courses?track=track-regenerative-medicine-bioengineering",
     );
 
-    expect(await screen.findByRole("status")).toHaveTextContent(
-      /Regenerative Medicine, Anti-Aging & Bioengineering/,
-    );
+    await vi.waitFor(() => {
+      expect(container.querySelector(".track-filter-status")).toHaveTextContent(
+        /Regenerative Medicine, Anti-Aging & Bioengineering/,
+      );
+    });
     expect(trackCards[0].open).toBe(true);
   });
 
@@ -1406,7 +1410,7 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
       name: "Pin target track for Regenerative Medicine & Bioengineering",
     });
     await user.click(pinButton);
-    expect(window.localStorage.getItem("unistem.pinnedTracks.v1")).toBe(
+    expect(window.localStorage.getItem(PINNED_TRACKS_STORAGE_KEY)).toBe(
       JSON.stringify(["track-regenerative-medicine-bioengineering"]),
     );
 
@@ -1428,12 +1432,12 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
     ).toHaveAttribute("href", "#/course/cell-biology");
 
     // Unpin from My learning updates localStorage and removes the 0-enrollment track card
-    await user.click(
-      screen.getByRole("button", {
-        name: "Pinned target for Regenerative Medicine & Bioengineering",
-      }),
-    );
-    expect(window.localStorage.getItem("unistem.pinnedTracks.v1")).toBe("[]");
+    const unpinBtn = screen.getByRole("button", {
+      name: "Pin target track for Regenerative Medicine & Bioengineering",
+    });
+    expect(unpinBtn).toHaveAttribute("aria-pressed", "true");
+    await user.click(unpinBtn);
+    expect(window.localStorage.getItem(PINNED_TRACKS_STORAGE_KEY)).toBe("[]");
     expect(
       screen.getByText(/No active or pinned degree tracks yet\./),
     ).toBeInTheDocument();
@@ -1442,7 +1446,7 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
     act(() => {
       window.dispatchEvent(
         new StorageEvent("storage", {
-          key: "unistem.pinnedTracks.v1",
+          key: PINNED_TRACKS_STORAGE_KEY,
           newValue: JSON.stringify([
             "track-regenerative-medicine-bioengineering",
           ]),
@@ -1455,5 +1459,186 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
         level: 3,
       }),
     ).toBeInTheDocument();
+  });
+
+  it("prunes stale pinned track IDs on curriculum load and StorageEvent, and isolates pinned tracks on sign-out, delete, and user switch", async () => {
+    const user = userEvent.setup();
+    const cellCourse: Course = {
+      id: "cell-biology",
+      title: "Foundations of Cell and Molecular Biology",
+      description: "Cell experiments.",
+      domain: "Life sciences",
+      level: "Year 1",
+      maturity: "partial",
+      version: "0.2.0",
+      lesson_count: 6,
+      limitations: [],
+      prerequisites: {
+        course_ids: [],
+        recommended_course_ids: [],
+        concurrent_course_ids: [],
+        knowledge: [],
+        statement: "",
+      },
+      outcomes: [],
+      lesson_objectives: [],
+      modules: [],
+      weeks: [],
+      syllabus_markdown: "Cell bio syllabus.",
+      license: "CC-BY-4.0",
+      review_status: "unreviewed",
+      assessment_policy: {},
+    };
+    const curriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Pruning and isolation map.",
+      nodes: [
+        {
+          id: "cell-biology",
+          title: cellCourse.title,
+          domain: cellCourse.domain,
+          level: cellCourse.level,
+          maturity: "partial",
+          description: cellCourse.description,
+          prerequisites: cellCourse.prerequisites,
+          package_id: "cell-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [
+        {
+          id: "track-valid",
+          title: "Valid Self-Study Track",
+          track_group: "mission",
+          goal: "Valid goal.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["cell-biology"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+      ],
+    };
+
+    window.localStorage.setItem(
+      PINNED_TRACKS_STORAGE_KEY,
+      JSON.stringify(["track-valid", "track-stale-deleted"]),
+    );
+
+    vi.spyOn(api, "session")
+      .mockResolvedValueOnce({
+        user: { id: "guest-1", email: null, is_guest: true },
+        csrf_token: "token",
+      })
+      .mockResolvedValueOnce({ user: null, csrf_token: null });
+    vi.spyOn(api, "courses").mockResolvedValue([cellCourse]);
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    vi.spyOn(api, "curriculum").mockResolvedValue(curriculum);
+    vi.spyOn(api, "enrollments").mockResolvedValue([]);
+    vi.spyOn(api, "bookmarks").mockResolvedValue([]);
+    vi.spyOn(api, "register").mockResolvedValue({
+      user: { id: "guest-1", email: "user@example.org", is_guest: false },
+      csrf_token: "token-2",
+    });
+    vi.spyOn(api, "login").mockResolvedValue({
+      user: { id: "user-2", email: "other@example.org", is_guest: false },
+      csrf_token: "token-3",
+    });
+    vi.spyOn(api, "logout").mockResolvedValue({ ok: true } as never);
+
+    window.location.hash = "/learning";
+    render(<App />);
+
+    expect(
+      await screen.findByRole("heading", {
+        name: "Valid Self-Study Track",
+        level: 3,
+      }),
+    ).toBeInTheDocument();
+
+    // Stale ID was pruned from both state and localStorage once curriculum loaded
+    await vi.waitFor(() => {
+      expect(window.localStorage.getItem(PINNED_TRACKS_STORAGE_KEY)).toBe(
+        JSON.stringify(["track-valid"]),
+      );
+    });
+
+    // Cross-tab StorageEvent with stale + valid IDs filters out stale IDs
+    act(() => {
+      window.dispatchEvent(
+        new StorageEvent("storage", {
+          key: PINNED_TRACKS_STORAGE_KEY,
+          newValue: JSON.stringify(["track-stale-2", "track-valid"]),
+        }),
+      );
+    });
+    await vi.waitFor(() => {
+      expect(window.localStorage.getItem(PINNED_TRACKS_STORAGE_KEY)).toBe(
+        JSON.stringify(["track-valid"]),
+      );
+    });
+
+    // Guest-to-registered upgrade keeping same user.id preserves pinned tracks
+    await user.click(screen.getByRole("link", { name: "Account and data" }));
+    await user.type(screen.getByLabelText("Email address"), "user@example.org");
+    await user.type(screen.getByLabelText("Password"), "correct-horse-battery");
+    await user.click(screen.getByRole("button", { name: "Create account" }));
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      /Account created/,
+    );
+    expect(window.localStorage.getItem(PINNED_TRACKS_STORAGE_KEY)).toBe(
+      JSON.stringify(["track-valid"]),
+    );
+
+    // Signing out clears pinned tracks
+    await user.click(screen.getByRole("button", { name: "Sign out" }));
+    expect(await screen.findByRole("status")).toHaveTextContent("Signed out.");
+    expect(window.localStorage.getItem(PINNED_TRACKS_STORAGE_KEY)).toBeNull();
+
+    // Starting a guest session from public reader preserves local pins, then switching directly to user-2 clears them
+    vi.spyOn(api, "guest").mockResolvedValue({
+      user: { id: "guest-2", email: null, is_guest: true },
+      csrf_token: "token-g2",
+    });
+    act(() => {
+      window.localStorage.setItem(
+        PINNED_TRACKS_STORAGE_KEY,
+        JSON.stringify(["track-valid"]),
+      );
+      window.dispatchEvent(
+        new StorageEvent("storage", {
+          key: PINNED_TRACKS_STORAGE_KEY,
+          newValue: JSON.stringify(["track-valid"]),
+        }),
+      );
+    });
+    await user.click(
+      screen.getByRole("button", { name: "Start guest session" }),
+    );
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      /Guest session started/,
+    );
+    expect(window.localStorage.getItem(PINNED_TRACKS_STORAGE_KEY)).toBe(
+      JSON.stringify(["track-valid"]),
+    );
+
+    await user.click(
+      screen.getByRole("button", { name: "Use an existing account" }),
+    );
+    await user.clear(screen.getByLabelText("Email address"));
+    await user.type(
+      screen.getByLabelText("Email address"),
+      "other@example.org",
+    );
+    await user.clear(screen.getByLabelText("Password"));
+    await user.type(screen.getByLabelText("Password"), "correct-horse-battery");
+    await user.click(screen.getByRole("button", { name: "Sign in" }));
+    expect(await screen.findByRole("status")).toHaveTextContent("Signed in.");
+    await vi.waitFor(() => {
+      expect(window.localStorage.getItem(PINNED_TRACKS_STORAGE_KEY)).toBeNull();
+    });
   });
 });

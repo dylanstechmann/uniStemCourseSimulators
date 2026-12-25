@@ -344,7 +344,10 @@ describe("catalog maturity and filtering", () => {
     await userEvent.click(filterButton);
     expect(filterButton).toHaveAttribute("aria-pressed", "true");
 
-    const status = screen.getByRole("status");
+    const status = container.querySelector(
+      ".track-filter-status",
+    ) as HTMLElement;
+    expect(status).not.toBeNull();
     expect(status).toHaveTextContent(
       /Showing 2 of 2 authored course package\(s\) in Regenerative Medicine & Bioengineering\./,
     );
@@ -365,7 +368,7 @@ describe("catalog maturity and filtering", () => {
     await userEvent.click(
       within(status).getByRole("button", { name: "Show all tracks" }),
     );
-    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    expect(container.querySelector(".track-filter-status")).toBeNull();
     expect(filterButton).toHaveAttribute("aria-pressed", "false");
     expect(
       within(grid).getByRole("link", { name: "Circuits I" }),
@@ -375,7 +378,7 @@ describe("catalog maturity and filtering", () => {
       screen.getByLabelText("Track"),
       "track-regen",
     );
-    expect(screen.getByRole("status")).toHaveTextContent(
+    expect(container.querySelector(".track-filter-status")).toHaveTextContent(
       /Regenerative Medicine & Bioengineering/,
     );
 
@@ -1162,7 +1165,10 @@ describe("catalog maturity and filtering", () => {
     expect(trackCards[0].open).toBe(false);
     expect(trackCards[1].open).toBe(true);
 
-    const status = screen.getByRole("status");
+    const status = container.querySelector(
+      ".track-filter-status",
+    ) as HTMLElement;
+    expect(status).not.toBeNull();
     expect(status).toHaveTextContent(/Electrical & Computer Engineering/);
     const grid = container.querySelector(".course-grid") as HTMLElement;
     expect(
@@ -1203,7 +1209,7 @@ describe("catalog maturity and filtering", () => {
       tracksSection.querySelectorAll("details.track-card"),
     ) as HTMLDetailsElement[];
     expect(updatedCards[0].open).toBe(true);
-    expect(screen.getByRole("status")).toHaveTextContent(
+    expect(container.querySelector(".track-filter-status")).toHaveTextContent(
       /Regenerative Medicine, Anti-Aging & Bioengineering/,
     );
     expect(
@@ -2185,7 +2191,7 @@ describe("catalog maturity and filtering", () => {
     expect(eceSummary.querySelector("button, a")).toBeNull();
 
     const pinnedBtn = within(tracksSection).getByRole("button", {
-      name: "Pinned target for Electrical & Computer Engineering",
+      name: "Pin target track for Electrical & Computer Engineering",
     });
     expect(pinnedBtn).toHaveAttribute("aria-pressed", "true");
 
@@ -2217,6 +2223,209 @@ describe("catalog maturity and filtering", () => {
     ).toHaveAttribute("aria-pressed", "true");
     expect(tracksSection.querySelectorAll("details.track-card")).toHaveLength(
       2,
+    );
+  });
+
+  it("resets pinned filter on unpinned deep-link, announces pin/unpin in persistent live region, and recovers focus on unpin under pinned filter", async () => {
+    const user = userEvent.setup();
+    const curriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Focus recovery and unpinned deep-link map.",
+      nodes: [
+        {
+          id: "cell-biology",
+          title: "Foundations of Cell and Molecular Biology",
+          domain: "Life sciences",
+          level: "Year 1",
+          maturity: "partial",
+          description: "Cells.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "cell-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "circuits",
+          title: "Circuits I",
+          domain: "Engineering",
+          level: "Year 2",
+          maturity: "partial",
+          description: "Circuits.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "circuits",
+          related_package_ids: [],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [
+        {
+          id: "track-mission-1",
+          title: "Mission One",
+          track_group: "mission",
+          goal: "Mission 1.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["cell-biology"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+        {
+          id: "track-discipline-1",
+          title: "Discipline One",
+          track_group: "discipline",
+          goal: "Discipline 1.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["circuits"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+      ],
+    };
+
+    let pinnedIds = ["track-mission-1", "track-discipline-1"];
+    const { container, rerender } = render(
+      <CourseCatalog
+        courses={courses}
+        enrollments={[]}
+        bookmarks={[]}
+        curriculum={curriculum}
+        pinnedTrackIds={pinnedIds}
+        onTogglePinTrack={(id) => {
+          pinnedIds = pinnedIds.includes(id)
+            ? pinnedIds.filter((item) => item !== id)
+            : [...pinnedIds, id];
+          rerender(
+            <CourseCatalog
+              courses={courses}
+              enrollments={[]}
+              bookmarks={[]}
+              curriculum={curriculum}
+              pinnedTrackIds={pinnedIds}
+              onTogglePinTrack={() => {}}
+            />,
+          );
+        }}
+      />,
+    );
+
+    const tracksSection = screen
+      .getByRole("heading", { name: "Goal-Driven Degree Tracks" })
+      .closest("section")!;
+    const actionStatus = tracksSection.querySelector(
+      ".track-action-status",
+    ) as HTMLElement;
+    expect(actionStatus).toHaveAttribute("role", "status");
+    expect(actionStatus).toHaveAttribute("aria-live", "polite");
+
+    // Re-render with live toggle handler that preserves itself
+    const togglePin = (id: string) => {
+      pinnedIds = pinnedIds.includes(id)
+        ? pinnedIds.filter((item) => item !== id)
+        : [...pinnedIds, id];
+      rerender(
+        <CourseCatalog
+          courses={courses}
+          enrollments={[]}
+          bookmarks={[]}
+          curriculum={curriculum}
+          pinnedTrackIds={pinnedIds}
+          onTogglePinTrack={togglePin}
+        />,
+      );
+    };
+    rerender(
+      <CourseCatalog
+        courses={courses}
+        enrollments={[]}
+        bookmarks={[]}
+        curriculum={curriculum}
+        pinnedTrackIds={pinnedIds}
+        onTogglePinTrack={togglePin}
+      />,
+    );
+
+    // Filter to Pinned targets (2), open first track, unpin it -> focus moves to remaining pinned summary
+    await user.click(
+      within(tracksSection).getByRole("button", { name: "Pinned targets (2)" }),
+    );
+    await user.click(within(tracksSection).getByText("Mission One"));
+    const missionPinBtn = within(tracksSection).getByRole("button", {
+      name: "Pin target track for Mission One",
+    });
+    missionPinBtn.focus();
+    await user.click(missionPinBtn);
+
+    expect(actionStatus).toHaveTextContent(
+      "Unpinned target track: Mission One.",
+    );
+    const remainingCard = tracksSection.querySelector(
+      "details.track-card",
+    ) as HTMLDetailsElement;
+    expect(remainingCard.querySelector("summary")).toHaveFocus();
+
+    // Unpin the last remaining pinned track -> filter resets to All tracks and focus moves to All tracks button
+    await user.click(within(tracksSection).getByText("Discipline One"));
+    const discPinBtn = within(tracksSection).getByRole("button", {
+      name: "Pin target track for Discipline One",
+    });
+    discPinBtn.focus();
+    await user.click(discPinBtn);
+
+    expect(actionStatus).toHaveTextContent(
+      "Unpinned target track: Discipline One. Showing all 2 tracks.",
+    );
+    const allTracksBtn = within(tracksSection).getByRole("button", {
+      name: "All tracks (2)",
+    });
+    expect(allTracksBtn).toHaveAttribute("aria-pressed", "true");
+    expect(allTracksBtn).toHaveFocus();
+
+    // Deep-link to an unpinned track while pinned filter is active resets group filter to "all"
+    pinnedIds = ["track-mission-1"];
+    rerender(
+      <CourseCatalog
+        courses={courses}
+        enrollments={[]}
+        bookmarks={[]}
+        curriculum={curriculum}
+        pinnedTrackIds={pinnedIds}
+        onTogglePinTrack={togglePin}
+      />,
+    );
+    await user.click(
+      within(tracksSection).getByRole("button", { name: "Pinned targets (1)" }),
+    );
+    expect(within(tracksSection).queryByText("Discipline One")).toBeNull();
+
+    rerender(
+      <CourseCatalog
+        courses={courses}
+        enrollments={[]}
+        bookmarks={[]}
+        curriculum={curriculum}
+        pinnedTrackIds={pinnedIds}
+        initialTrackId="track-discipline-1"
+        onTogglePinTrack={togglePin}
+      />,
+    );
+    expect(allTracksBtn).toHaveAttribute("aria-pressed", "true");
+    expect(container.querySelector(".track-filter-status")).toHaveTextContent(
+      "Discipline One",
     );
   });
 });

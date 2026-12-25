@@ -69,7 +69,7 @@ Parallel course workers **MUST NOT** modify any of the following shared files in
 3. **`tools/settlement_contribution.py` (`COURSE_ZONE_MAPPING`)**:
    - `COURSE_ZONE_MAPPING` must exhaustively partition every directory in `content/courses/*/course.json` into exactly one `primary_zone` (checked by `tests/test_settlement_contribution.py` and `tests/test_settlement_multisite.py`).
    - Do **not** mutate `examples/settlement-001/contribution.json` (pinned by `FROZEN_PHASE2_CONTRIBUTION_SHA256`).
-4. **Generated Reports & Repository Indexes**:
+4. **Generated Reports & Shared Repository Docs/Indexes**:
    - `docs/ASSESSMENT_CANDIDATE_REPORT.md`
    - `docs/COURSE_GAP_REPORT.md`
    - `docs/OBJECTIVE_COVERAGE_REPORT.md`
@@ -77,6 +77,11 @@ Parallel course workers **MUST NOT** modify any of the following shared files in
    - `docs/COURSE_PLAN_COMPLETION.md`
    - `docs/SEMESTER_DEPTH_EXPANSION.md`
    - `docs/ROADMAP.md`
+   - `docs/ARCHITECTURE.md`
+   - `docs/CURRICULUM_MAP.md`
+   - `docs/WET_LAB_PRACTICE_PLAN.md`
+   - `docs/AUTHORING_GUIDE.md`
+   - `docs/AUTOGRADER_DESIGN.md`
    - `README.md`
 
 ### 3.3 Cross-Course Uniqueness Rules
@@ -141,7 +146,7 @@ The single Integrator merges validated worker branches one at a time onto `integ
      /workspace/uniStemCourseSimulators/.venv/bin/python tools/objective_coverage.py > docs/COURSE_GAP_REPORT.md
      /workspace/uniStemCourseSimulators/.venv/bin/python tools/objective_coverage.py > docs/OBJECTIVE_COVERAGE_REPORT.md
      ```
-   - Update `docs/COURSE_SCOPE_AUDIT.md`, `docs/SEMESTER_DEPTH_EXPANSION.md`, `docs/ROADMAP.md`, and `README.md`.
+   - Update `docs/COURSE_SCOPE_AUDIT.md`, `docs/SEMESTER_DEPTH_EXPANSION.md`, `docs/ROADMAP.md`, `docs/ARCHITECTURE.md`, `docs/CURRICULUM_MAP.md`, `docs/WET_LAB_PRACTICE_PLAN.md`, `docs/AUTHORING_GUIDE.md`, `docs/AUTOGRADER_DESIGN.md`, and `README.md`.
 6. **Update repository-count assertions cleanly** where needed (e.g., `tests/content/test_content_validation.py`, `tests/content/test_course_plan_completion.py`, `tests/content/test_assessment_candidates.py`, `tests/content/test_robotics_recalculations.py`, and `catalog_only` count checks in `tests/content/test_*_package.py`).
 7. **Run full integration verification gate**:
    ```sh

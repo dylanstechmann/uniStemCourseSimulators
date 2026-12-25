@@ -1690,10 +1690,14 @@ def test_phase_b_models_are_registered_with_their_canonical_protocols(library):
 
 
 def test_default_presenter_is_identity_for_every_other_model(library):
-    for protocol_id in set(MODELS) - {CRYO}:
+    for protocol_id in set(MODELS) - {CRYO, "semiconductor-mosfet-iv-and-photodiode-triage"}:
         model = library.get(protocol_id)
         view = replay(model, 0, "practice", []).view()
         assert model.present_view(view) is view, protocol_id
+
+    semi_model = library.get("semiconductor-mosfet-iv-and-photodiode-triage")
+    semi_view = replay(semi_model, 0, "practice", []).view()
+    assert semi_model.present_view(semi_view) is not semi_view
 
 
 def test_run_view_invokes_presenter_exactly_once_per_view(library, monkeypatch):
@@ -4421,6 +4425,38 @@ def test_wave17c_semiconductor_mosfet_and_water_ro_uv_api_checks(library, api):
     assert water_finished_json["finished"] is True
     assert water_finished_json["debrief"]["all_critical_met"] is True
     assert all(v is True for v in checkpoint_map(water_finished_json).values())
+
+    # HTTP 422 action rejections with detail and rejected_index
+    semi_422 = api.post(
+        f"/api/v1/bench/protocols/{SEMICONDUCTOR_MOSFET_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": semi_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_esd_and_smu_compliance"),
+                act("sweep_mosfet_output", v_gs_step_v=2.5),
+            ],
+        },
+    )
+    assert semi_422.status_code == 422
+    semi_422_json = semi_422.json()
+    assert "detail" in semi_422_json
+    assert semi_422_json["rejected_index"] == 1
+
+    water_422 = api.post(
+        f"/api/v1/bench/protocols/{WATER_RO_UV_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": water_seed,
+            "mode": "practice",
+            "actions": [act("scan_ro_feed_and_dp")],
+        },
+    )
+    assert water_422.status_code == 422
+    water_422_json = water_422.json()
+    assert "detail" in water_422_json
+    assert water_422_json["rejected_index"] == 0
 
 
 

@@ -1,11 +1,7 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { api, errorMessage } from "../api";
 import { benchProtocolsForCourse } from "../benchCatalog";
-import {
-  getDownstreamUnlocks,
-  getTracksForCourse,
-  isPrerequisitesEnrolled,
-} from "../curriculumGraph";
+import { getDownstreamUnlocks, getTracksForCourse } from "../curriculumGraph";
 import { studyToolsForCourse } from "../studyToolCatalog";
 import type {
   Attempt,
@@ -328,12 +324,18 @@ export function CourseWorkspace({
     }
     return result;
   }
-  const cardSchedules = Object.fromEntries(
-    reviewQueue
-      ? [...reviewQueue.due, ...reviewQueue.new, ...reviewQueue.upcoming].map(
-          (card) => [card.card_id, card.schedule],
-        )
-      : [],
+  const cardSchedules = useMemo(
+    () =>
+      Object.fromEntries(
+        reviewQueue
+          ? [
+              ...reviewQueue.due,
+              ...reviewQueue.new,
+              ...reviewQueue.upcoming,
+            ].map((card) => [card.card_id, card.schedule])
+          : [],
+      ),
+    [reviewQueue],
   );
   async function saveNote(body: string) {
     const note = await api.saveNote(id, lessonId!, body);
@@ -352,15 +354,45 @@ export function CourseWorkspace({
   const courseLink = archivedVersion
     ? `#/course/${encodeURIComponent(id)}/version/${encodeURIComponent(archivedVersion)}`
     : `#/course/${encodeURIComponent(id)}`;
-  const enrolledCourseIdSet = new Set(enrolledCourseIds);
+  const enrolledCourseIdSet = useMemo(
+    () => new Set(enrolledCourseIds),
+    [enrolledCourseIds],
+  );
+  const catalogById = useMemo(
+    () => new Map(catalog.map((item) => [item.id, item])),
+    [catalog],
+  );
+  const nodesById = useMemo(
+    () => new Map((curriculum?.nodes ?? []).map((node) => [node.id, node])),
+    [curriculum?.nodes],
+  );
+  const relatedTools = useMemo(
+    () => (course ? studyToolsForCourse(course.id) : []),
+    [course],
+  );
+  const relatedBench = useMemo(
+    () => (course ? benchProtocolsForCourse(course.id) : []),
+    [course],
+  );
+  const matchingTracks = useMemo(
+    () => (course ? getTracksForCourse(curriculum, course.id) : []),
+    [curriculum, course],
+  );
+  const { requiredBy, recommendedBy } = useMemo(
+    () =>
+      course
+        ? getDownstreamUnlocks(curriculum, course.id)
+        : { requiredBy: [], recommendedBy: [] },
+    [curriculum, course],
+  );
   function prerequisites(ids: string[], showReadiness = false) {
     return ids.length ? (
       <ul className="course-prereq-list">
         {ids.map((prerequisite) => {
-          const catalogEntry = catalog.find((item) => item.id === prerequisite);
+          const catalogEntry = catalogById.get(prerequisite);
           const title =
             catalogEntry?.title ||
-            curriculum?.nodes.find((node) => node.id === prerequisite)?.title ||
+            nodesById.get(prerequisite)?.title ||
             prerequisite;
           const satisfied = enrolledCourseIdSet.has(prerequisite);
           return (
@@ -463,13 +495,54 @@ export function CourseWorkspace({
     !showReview &&
     !showCases &&
     flatLessons.length > 0;
-  const relatedTools = studyToolsForCourse(course.id);
-  const relatedBench = benchProtocolsForCourse(course.id);
-  const matchingTracks = getTracksForCourse(curriculum, course.id);
-  const { requiredBy, recommendedBy } = getDownstreamUnlocks(
-    curriculum,
-    course.id,
-  );
+  function renderUnlockItem(node: (typeof requiredBy)[number]) {
+    const isAlreadyEnrolled = enrolledCourseIdSet.has(node.id);
+    const missingRequiredPrereqs = (
+      node.prerequisites?.course_ids ?? []
+    ).filter((reqId) => !enrolledCourseIdSet.has(reqId));
+    const isReady = !isAlreadyEnrolled && missingRequiredPrereqs.length === 0;
+    const isSoleSelfPrereqMissing =
+      !isAlreadyEnrolled &&
+      missingRequiredPrereqs.length === 1 &&
+      missingRequiredPrereqs[0] === course!.id;
+    const statusClass = isAlreadyEnrolled
+      ? "is-satisfied"
+      : isReady
+        ? "is-ready"
+        : "is-pending";
+    const statusState = isAlreadyEnrolled
+      ? "enrolled"
+      : isReady
+        ? "ready"
+        : "pending";
+    const statusSymbol = isAlreadyEnrolled ? "✓" : isReady ? "→" : "○";
+    const statusLabel = isAlreadyEnrolled
+      ? "Enrolled"
+      : isReady
+        ? "Ready to enroll"
+        : isSoleSelfPrereqMissing
+          ? "Enroll in this course first"
+          : `${missingRequiredPrereqs.length} more ${
+              missingRequiredPrereqs.length === 1
+                ? "prerequisite"
+                : "prerequisites"
+            } needed`;
+    return (
+      <li key={node.id} className="course-unlocks-item">
+        <a href={`#/course/${encodeURIComponent(node.package_id ?? node.id)}`}>
+          {node.title}
+        </a>
+        {hasSession && (
+          <span
+            className={`course-prereq-status-chip ${statusClass}`}
+            data-unlock-status={statusState}
+          >
+            <span aria-hidden="true">{statusSymbol}</span> {statusLabel}
+          </span>
+        )}
+      </li>
+    );
+  }
   return (
     <>
       <div className="section-heading">
@@ -589,7 +662,7 @@ export function CourseWorkspace({
           </p>
           <a href={`#/course/${encodeURIComponent(id)}`}>
             Open the current course version (
-            {catalog.find((item) => item.id === id)?.version || "current"})
+            {catalogById.get(id)?.version || "current"})
           </a>
           {!!course.case_studies?.length && (
             <p>
@@ -718,10 +791,9 @@ export function CourseWorkspace({
                           {item.title}
                         </a>
                         {!archivedVersion &&
-                          progress.some(
-                            (mark) =>
-                              mark.lesson_id === item.id && mark.completed,
-                          ) && <span className="read-label">Read</span>}
+                          completedLessonIds.has(item.id) && (
+                            <span className="read-label">Read</span>
+                          )}
                       </li>
                     ))}
                   </ol>
@@ -979,52 +1051,7 @@ export function CourseWorkspace({
                         Required prerequisite for
                       </h3>
                       <ul className="course-unlocks-list" role="list">
-                        {requiredBy.map((node) => {
-                          const isAlreadyEnrolled = enrolledCourseIdSet.has(
-                            node.id,
-                          );
-                          const isReady =
-                            !isAlreadyEnrolled &&
-                            isPrerequisitesEnrolled(node, enrolledCourseIdSet);
-                          const statusClass = isAlreadyEnrolled
-                            ? "is-satisfied"
-                            : isReady
-                              ? "is-ready"
-                              : "is-pending";
-                          const statusState = isAlreadyEnrolled
-                            ? "enrolled"
-                            : isReady
-                              ? "ready"
-                              : "pending";
-                          const statusSymbol = isAlreadyEnrolled
-                            ? "✓"
-                            : isReady
-                              ? "→"
-                              : "○";
-                          const statusLabel = isAlreadyEnrolled
-                            ? "Enrolled"
-                            : isReady
-                              ? "Ready to enroll"
-                              : "More prerequisites needed";
-                          return (
-                            <li key={node.id} className="course-unlocks-item">
-                              <a
-                                href={`#/course/${encodeURIComponent(node.package_id ?? node.id)}`}
-                              >
-                                {node.title}
-                              </a>
-                              {hasSession && (
-                                <span
-                                  className={`course-prereq-status-chip ${statusClass}`}
-                                  data-unlock-status={statusState}
-                                >
-                                  <span aria-hidden="true">{statusSymbol}</span>{" "}
-                                  {statusLabel}
-                                </span>
-                              )}
-                            </li>
-                          );
-                        })}
+                        {requiredBy.map((node) => renderUnlockItem(node))}
                       </ul>
                     </>
                   )}
@@ -1034,15 +1061,7 @@ export function CourseWorkspace({
                         Recommended follow-on courses ({recommendedBy.length})
                       </summary>
                       <ul className="course-unlocks-list" role="list">
-                        {recommendedBy.map((node) => (
-                          <li key={node.id} className="course-unlocks-item">
-                            <a
-                              href={`#/course/${encodeURIComponent(node.package_id ?? node.id)}`}
-                            >
-                              {node.title}
-                            </a>
-                          </li>
-                        ))}
+                        {recommendedBy.map((node) => renderUnlockItem(node))}
                       </ul>
                     </details>
                   )}

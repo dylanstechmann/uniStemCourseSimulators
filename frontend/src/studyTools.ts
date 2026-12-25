@@ -4028,7 +4028,7 @@ export const studyTools: StudyTool[] = [
       },
       {
         id: "sampleSize",
-        label: "Minimal model sample size s (integer ≥ 1)",
+        label: "Minimal model sample size s (integer 1–20)",
         initial: "4",
         minimum: 1,
         maximum: 20,
@@ -4077,7 +4077,7 @@ export const studyTools: StudyTool[] = [
       },
       {
         id: "permCoeff",
-        label: "Water permeability A_w (LMH/bar)",
+        label: "Water permeability A_w (LMH (L/(m²·h))/bar)",
         initial: "1.2",
         minimum: 0,
         exclusiveMinimum: true,

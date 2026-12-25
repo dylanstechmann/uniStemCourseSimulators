@@ -196,7 +196,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
   },
   {
     id: "hplc-van-deemter-and-column-triage",
-    title: "RP-HPLC van Deemter & column fault triage",
+    title: "RP-HPLC Van Deemter efficiency & column/detector triage",
     category: "facilities-nuclear",
     courseIds: [
       "analytical-chemistry",
@@ -460,7 +460,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
     id: "semiconductor-mosfet-iv-and-photodiode-triage",
     title:
       "Semiconductor MOSFET I–V, gate-leakage & photodiode responsivity triage",
-    category: "facilities-nuclear",
+    category: "automation-electronics-biofab",
     courseIds: [
       "semiconductor-devices-photonics-microfabrication",
       "analog-electronics",

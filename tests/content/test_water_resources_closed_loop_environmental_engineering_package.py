@@ -522,15 +522,37 @@ def test_package_structure_provenance_sources_units_and_scope_disclaimers():
         elif q["type"] == "numeric":
             spec = q["solution_spec"]
             parse_unit(spec["unit"])
-            if spec["unit"] == "%" and spec["answer"] >= 98.0:
-                assert spec["tolerance"] <= 0.05, qid
+            if spec["unit"] == "%" and spec["answer"] > 90.0:
                 assert spec["answer"] + spec["tolerance"] < 100.0, qid
+                resolved_base = resolve_variant(q, "base") if "randomization" in q else q
+                assert not grade(resolved_base, AttemptRequest(response="100 %")).correct, qid
             for v in q.get("randomization", {}).get("variants", []):
-                parse_unit(v["solution_spec"]["unit"])
+                vspec = v["solution_spec"]
+                parse_unit(vspec["unit"])
+                if vspec["unit"] == "%" and vspec["answer"] > 90.0:
+                    assert vspec["answer"] + vspec["tolerance"] < 100.0, (qid, v["id"])
+                    resolved_v = resolve_variant(q, v["id"])
+                    assert not grade(resolved_v, AttemptRequest(response="100 %")).correct, (qid, v["id"])
         elif q["type"] == "data_interpretation":
             for fs in q["solution_spec"]["field_specs"]:
                 if fs["type"] == "numeric":
                     parse_unit(fs["unit"])
+                    if fs["unit"] == "%" and fs["answer"] < 100.0:
+                        assert fs["answer"] + fs["tolerance"] < 100.0, (qid, fs["id"])
+                        if fs["answer"] >= 80.0:
+                            bad_resp = {
+                                other["id"]: (
+                                    "100 %"
+                                    if other["id"] == fs["id"]
+                                    else (
+                                        format_numeric(other["answer"], other["unit"])
+                                        if other["type"] == "numeric"
+                                        else str(other["answer"])
+                                    )
+                                )
+                                for other in q["solution_spec"]["field_specs"]
+                            }
+                            assert not grade(q, AttemptRequest(response=bad_resp)).correct, (qid, fs["id"])
 
     # 80 retrieval cards, 6 Case Studio prompts
     assert len(CARDS) == 80
@@ -650,7 +672,8 @@ def test_package_structure_provenance_sources_units_and_scope_disclaimers():
 
 @pytest.mark.parametrize("qid,family,params", NUM_CASES)
 def test_numeric_items_recompute_and_grade(qid: str, family: str, params: list):
-    item = {k: v for k, v in BANK[qid].items() if k != "randomization"}
+    raw_item = BANK[qid]
+    item = resolve_variant(raw_item, "base") if "randomization" in raw_item else raw_item
     spec = item["solution_spec"]
     expected = calc(family, params)
     assert spec["answer"] == pytest.approx(expected, abs=max(spec["tolerance"], 1e-5)), qid
@@ -667,7 +690,8 @@ def test_near_100_percent_items_reject_100_and_unmodified_baselines():
         (f"{CID}-15:capstone-rwtr1-obs-rejection", ["100 %", "99.26 %", "98.5 %"]),
     ]
     for qid, rejected_inputs in tight_cases:
-        item = {k: v for k, v in BANK[qid].items() if k != "randomization"}
+        raw_item = BANK[qid]
+        item = resolve_variant(raw_item, "base") if "randomization" in raw_item else raw_item
         spec = item["solution_spec"]
         assert spec["tolerance"] <= 0.05, qid
         assert spec["answer"] + spec["tolerance"] < 100.0, qid
@@ -700,6 +724,9 @@ def test_data_interpretation_fields_recompute_and_grade(qid: str, fid: str, fami
         else:
             response[other["id"]] = str(other["answer"])
     assert grade(item, AttemptRequest(response=response)).correct, qid
+    wrong = expected + max(abs(expected) * 0.25, spec["tolerance"] * 4.0 + 1.0)
+    bad_response = {**response, fid: format_numeric(wrong, spec["unit"])}
+    assert not grade(item, AttemptRequest(response=bad_response)).correct, (qid, fid)
 
 
 def test_choice_and_structured_items_grade():

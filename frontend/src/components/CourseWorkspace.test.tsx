@@ -1045,7 +1045,9 @@ describe("course schedule activity deep links", () => {
         name: "Biomaterials & Polymer Scaffolds",
       }),
     ).toHaveAttribute("href", "#/course/biomaterials");
-    const pendingChip = within(items[0]).getByText("More prerequisites needed");
+    const pendingChip = within(items[0]).getByText(
+      "1 more prerequisite needed",
+    );
     expect(pendingChip).toHaveAttribute("data-unlock-status", "pending");
 
     expect(
@@ -1063,7 +1065,7 @@ describe("course schedule activity deep links", () => {
     // Catalog-only node excluded
     expect(within(section).queryByText("Queued Bioprinting")).toBeNull();
 
-    // Recommended follow-on disclosure lists Biophysics (and does not duplicate Molecular Biology)
+    // Recommended follow-on disclosure lists Biophysics with status chip (and does not duplicate Molecular Biology)
     const recommendedDetails = section.querySelector(
       "details.course-unlocks-recommended",
     ) as HTMLDetailsElement;
@@ -1071,9 +1073,44 @@ describe("course schedule activity deep links", () => {
     expect(
       within(recommendedDetails).getByText("Recommended follow-on courses (1)"),
     ).toBeInTheDocument();
+    const recItem = within(recommendedDetails)
+      .getByRole("link", { name: "Biophysics" })
+      .closest("li") as HTMLElement;
     expect(
-      within(recommendedDetails).getByRole("link", { name: "Biophysics" }),
+      within(recItem).getByRole("link", { name: "Biophysics" }),
     ).toHaveAttribute("href", "#/course/biophysics");
+    expect(within(recItem).getByText("Ready to enroll")).toHaveAttribute(
+      "data-unlock-status",
+      "ready",
+    );
+
+    // When signed in with 0 enrollments, sole missing self-prereq shows "Enroll in this course first"
+    // and 2 missing prereqs shows "2 more prerequisites needed"
+    rerender(
+      <CourseWorkspace
+        id={course.id}
+        showGradebook={false}
+        catalog={[course]}
+        curriculum={curriculum}
+        enrolledCourseIds={[]}
+        enrolled={false}
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    const updatedItems = within(
+      within(section).getAllByRole("list")[0],
+    ).getAllByRole("listitem");
+    expect(
+      within(updatedItems[0]).getByText("2 more prerequisites needed"),
+    ).toHaveAttribute("data-unlock-status", "pending");
+    expect(
+      within(updatedItems[2]).getByText("Enroll in this course first"),
+    ).toHaveAttribute("data-unlock-status", "pending");
 
     // Signed-out reader omits readiness chips while keeping downstream links
     rerender(
@@ -1094,7 +1131,7 @@ describe("course schedule activity deep links", () => {
     );
     expect(
       within(section).queryByText(
-        /Enrolled|Ready to enroll|More prerequisites needed/,
+        /Enrolled|Ready to enroll|Enroll in this course first|\d+ more prerequisites? needed/,
       ),
     ).toBeNull();
     expect(

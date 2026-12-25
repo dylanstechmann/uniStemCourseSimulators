@@ -3366,6 +3366,251 @@ describe("BenchSchematic", () => {
     expect(screen.queryByText(/Probe & Gate: PASS/)).toBeNull();
     expect(screen.queryByText(/MOSFET V_th & R_on: PASS/)).toBeNull();
     invalid.unmount();
+
+    const partialSemiconductor = render(
+      <BenchSchematic
+        run={makeRun(
+          "semiconductor-mosfet-iv-and-photodiode-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "check_probe_continuity_zero_bias",
+              label: "Continuity",
+              params: {},
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Continuity",
+                  data: { continuity_pass: true, max_contact_ohm: 1.4 },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "sweep_mosfet_output",
+              label: "Output",
+              params: { v_gs_step_v: 0.9 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Output",
+                  data: {
+                    r_on_ohm: 240.0,
+                    ron_alert: true,
+                    under_step: true,
+                    over_step: false,
+                    step_valid: false,
+                    compliance_tripped: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    await screen.findByRole("img", {
+      name: "Synthetic MOSFET transfer curve, gate-leakage & photodiode responsivity schematic",
+    });
+    expect(
+      screen.getByText("Probe: PASS · Gate I_G: pending"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Output: LOW V_GS")).toBeInTheDocument();
+    expect(screen.queryByText(/HIGH R_on/)).toBeNull();
+    partialSemiconductor.unmount();
+
+    const respOnly = render(
+      <BenchSchematic
+        run={makeRun(
+          "semiconductor-mosfet-iv-and-photodiode-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "measure_photodiode_responsivity",
+              label: "Photodiode",
+              params: { optical_power_uw: 50.0 },
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Photodiode",
+                  data: {
+                    i_dark_na: 16.0,
+                    i_illum_ua: 8.5,
+                    optical_snr_db: 28.0,
+                    dark_alert: false,
+                    resp_alert: true,
+                    snr_alert: false,
+                    power_valid: true,
+                    photodiode_pass: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const respSvg = await screen.findByRole("img", {
+      name: "Synthetic MOSFET transfer curve, gate-leakage & photodiode responsivity schematic",
+    });
+    expect(
+      screen.getByText("Photodiode: LOW RESPONSIVITY (8.50 µA · SNR 28.0 dB)"),
+    ).toBeInTheDocument();
+    expect(respSvg.textContent).toContain("LOW RESP!");
+    expect(screen.queryByText(/DARK SATURATION|DARK SAT!/)).toBeNull();
+    respOnly.unmount();
+
+    const snrOnly = render(
+      <BenchSchematic
+        run={makeRun(
+          "semiconductor-mosfet-iv-and-photodiode-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "measure_photodiode_responsivity",
+              label: "Photodiode",
+              params: { optical_power_uw: 50.0 },
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Photodiode",
+                  data: {
+                    i_dark_na: 180.0,
+                    i_illum_ua: 22.0,
+                    optical_snr_db: 14.2,
+                    dark_alert: false,
+                    resp_alert: false,
+                    snr_alert: true,
+                    power_valid: true,
+                    photodiode_pass: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const snrSvg = await screen.findByRole("img", {
+      name: "Synthetic MOSFET transfer curve, gate-leakage & photodiode responsivity schematic",
+    });
+    expect(
+      screen.getByText("Photodiode: LOW OPTICAL SNR (14.2 dB)"),
+    ).toBeInTheDocument();
+    expect(snrSvg.textContent).toContain("LOW SNR!");
+    expect(screen.queryByText(/DARK SATURATION|DARK SAT!/)).toBeNull();
+    snrOnly.unmount();
+
+    const pdCheckFailed = render(
+      <BenchSchematic
+        run={makeRun(
+          "semiconductor-mosfet-iv-and-photodiode-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "measure_photodiode_responsivity",
+              label: "Photodiode",
+              params: { optical_power_uw: 50.0 },
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Photodiode",
+                  data: {
+                    i_dark_na: 18.0,
+                    i_illum_ua: 24.0,
+                    optical_snr_db: 32.0,
+                    dark_alert: false,
+                    resp_alert: false,
+                    snr_alert: false,
+                    power_valid: true,
+                    photodiode_pass: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const pdFailSvg = await screen.findByRole("img", {
+      name: "Synthetic MOSFET transfer curve, gate-leakage & photodiode responsivity schematic",
+    });
+    expect(
+      screen.getByText("Photodiode: CHECK FAILED (SNR 32.0 dB)"),
+    ).toBeInTheDocument();
+    expect(pdFailSvg.textContent).toContain("CHECK FAIL!");
+    expect(screen.queryByText(/Photodiode 850 nm: pending/)).toBeNull();
+    expect(screen.queryByText(/Photodiode: PASS/)).toBeNull();
+    pdCheckFailed.unmount();
+
+    const transferWarnThenRonAlert = render(
+      <BenchSchematic
+        run={makeRun(
+          "semiconductor-mosfet-iv-and-photodiode-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "sweep_mosfet_transfer",
+              label: "Transfer",
+              params: { v_ds_bias_v: 4.0 },
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Transfer",
+                  data: {
+                    v_th_v: 0.78,
+                    peak_gm_ms: 85.0,
+                    vth_alert: false,
+                    over_bias: true,
+                    under_bias: false,
+                    bias_valid: false,
+                    compliance_tripped: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "sweep_mosfet_output",
+              label: "Output",
+              params: { v_gs_step_v: 2.5 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Output",
+                  data: {
+                    r_on_ohm: 210.0,
+                    ron_alert: true,
+                    over_step: false,
+                    under_step: false,
+                    step_valid: true,
+                    compliance_tripped: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    await screen.findByRole("img", {
+      name: "Synthetic MOSFET transfer curve, gate-leakage & photodiode responsivity schematic",
+    });
+    expect(screen.getByText("MOSFET: HIGH R_on (210.0 Ω)")).toBeInTheDocument();
+    expect(screen.queryByText("Transfer: V_DS OVER-STRESS")).toBeNull();
+    transferWarnThenRonAlert.unmount();
   });
 
   it("renders Wave 17 water RO & UV-C schematic in neutral initial state with threshold halo underlays", async () => {
@@ -3637,7 +3882,7 @@ describe("BenchSchematic", () => {
     },
   );
 
-  it("handles Water RO & UV-C partial checks, OVER-PRESSURE, UNDER-PRESSURE, and OVER-FLOW states", async () => {
+  it("handles Water RO & UV-C partial checks, out-of-window flow/pressure gating, and LOW SALT REJECTION", async () => {
     const outOfSpec = render(
       <BenchSchematic
         run={makeRun(
@@ -3672,18 +3917,18 @@ describe("BenchSchematic", () => {
               index: 1,
               name: "run_ro_permeate_flux_test",
               label: "Flux",
-              params: { feed_pressure_bar: 20.0 },
+              params: { feed_pressure_bar: 7.0 },
               clock_minutes: 2,
               events: [
                 {
                   kind: "readout",
                   text: "Flux",
                   data: {
-                    feed_pressure_bar: 20.0,
-                    flux_lmh: 42.0,
-                    flux_alert: false,
-                    over_pressure: true,
-                    under_pressure: false,
+                    feed_pressure_bar: 7.0,
+                    flux_lmh: 12.0,
+                    flux_alert: true,
+                    over_pressure: false,
+                    under_pressure: true,
                     pressure_valid: false,
                   },
                 },
@@ -3701,9 +3946,9 @@ describe("BenchSchematic", () => {
                   text: "UV-C",
                   data: {
                     uvt_254_pct: 95.0,
-                    delivered_fluence_mj_cm2: 45.0,
+                    delivered_fluence_mj_cm2: 31.0,
                     uvt_alert: false,
-                    fluence_alert: false,
+                    fluence_alert: true,
                     over_flow: true,
                     under_flow: false,
                     flow_valid: false,
@@ -3716,15 +3961,70 @@ describe("BenchSchematic", () => {
       />,
     );
 
-    await screen.findByRole("img", {
+    const outOfSpecSvg = await screen.findByRole("img", {
       name: "Synthetic 3-stage RO membrane, UV-C reactor & permeate conductivity schematic",
     });
     expect(
-      screen.getByText("RO Flux: OVER-PRESSURE (>16 bar)"),
+      screen.getByText("RO Flux: UNDER-PRESSURE (<10 bar)"),
     ).toBeInTheDocument();
     expect(screen.getByText("UV-C: OVER-FLOW (>8 L/min)")).toBeInTheDocument();
+    expect(outOfSpecSvg.textContent).not.toContain("SCALING / FLUX DROP!");
+    expect(outOfSpecSvg.textContent).not.toContain("QUARTZ SLEEVE FOULED!");
+    expect(screen.queryByText(/RO Scaling|SLEEVE FOULING/)).toBeNull();
     expect(screen.queryByText(/Cal, ΔP & Flux: PASS/)).toBeNull();
     outOfSpec.unmount();
+
+    const partialWater = render(
+      <BenchSchematic
+        run={makeRun(
+          "water-ro-membrane-fouling-and-uv-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "check_conductivity_probe_cal",
+              label: "Cal",
+              params: {},
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Cal",
+                  data: { max_abs_error_pct: 0.8, cal_pass: true },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "audit_permeate_salt_rejection",
+              label: "Rejection",
+              params: {},
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Rejection",
+                  data: {
+                    permeate_cond_us_cm: 22.0,
+                    salt_rejection_pct: 95.8,
+                    bypass_alert: false,
+                    rejection_alert: true,
+                    permeate_cond_alert: false,
+                    rejection_pass: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const partialSvg = await screen.findByRole("img", {
+      name: "Synthetic 3-stage RO membrane, UV-C reactor & permeate conductivity schematic",
+    });
+    expect(screen.getByText("Cal: PASS · pending")).toBeInTheDocument();
+    expect(partialSvg.textContent).toContain("LOW SALT REJECTION!");
+    partialWater.unmount();
   });
 
   it("covers all catalog courses in benchCatalog.ts (including Wave 15, Wave 16 & Wave 17 courses) and registers schematics for all 39 protocols", () => {

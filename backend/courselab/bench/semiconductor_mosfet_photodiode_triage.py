@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import math
 import random
 
@@ -270,6 +271,8 @@ class SemiconductorMosfetPhotodiodeTriageModel(ProtocolModel):
             flags = []
             if pd["dark_alert"]:
                 flags.append("DARK SATURATION")
+            if pd["resp_alert"]:
+                flags.append("LOW RESPONSIVITY")
             if pd["snr_alert"]:
                 flags.append(f"LOW SNR < {snr_min:.0f} dB")
             if pd["over_power"]:
@@ -619,9 +622,14 @@ class SemiconductorMosfetPhotodiodeTriageModel(ProtocolModel):
         if any_tripped:
             notes.append(f"SMU COMPLIANCE TRIP ({comp_ma:.0f} mA ceiling hit!)")
         if ron_alert:
-            notes.append(
-                f"HIGH R_on LINEAR SLOPE FLATTENING ({r_on_ohm:.1f} Ω > {ron_lim:.0f} Ω limit — elevated series contact resistance!)"
-            )
+            if step_valid:
+                notes.append(
+                    f"HIGH R_on LINEAR SLOPE FLATTENING ({r_on_ohm:.1f} Ω > {ron_lim:.0f} Ω limit — elevated series contact resistance!)"
+                )
+            else:
+                notes.append(
+                    f"HIGH R_on ({r_on_ohm:.1f} Ω > {ron_lim:.0f} Ω limit at out-of-window gate step)"
+                )
         if not notes:
             notes.append(f"PASS (R_on ≤ {ron_lim:.0f} Ω, healthy linear & saturation slope)")
 
@@ -723,6 +731,8 @@ class SemiconductorMosfetPhotodiodeTriageModel(ProtocolModel):
             )
         elif snr_alert:
             notes.append(f"LOW OPTICAL SNR ({optical_snr_db:.1f} dB < {snr_min:.0f} dB limit)")
+        if resp_alert:
+            notes.append(f"LOW RESPONSIVITY (R = {responsivity_a_w:.3f} A/W < {resp_min:.2f} A/W limit)")
         if not notes:
             notes.append(
                 f"PASS (I_dark ≤ {dark_lim:.0f} nA, R ≥ {resp_min:.2f} A/W, SNR ≥ {snr_min:.0f} dB)"
@@ -891,7 +901,7 @@ class SemiconductorMosfetPhotodiodeTriageModel(ProtocolModel):
         )
         if pd_ok and state["photodiode_data"]:
             pd_detail = (
-                f"Characterized photodiode within safe optical power window (I_dark = {state['photodiode_data']['i_dark_na']:.1f} nA ≤ {dark_lim:.0f} nA limit, SNR = {state['photodiode_data']['optical_snr_db']:.1f} dB)."
+                f"Characterized photodiode within safe optical power window (I_dark = {state['photodiode_data']['i_dark_na']:.1f} nA, limit ≤ {dark_lim:.0f} nA, SNR = {state['photodiode_data']['optical_snr_db']:.1f} dB)."
             )
         elif state["photodiode_done"]:
             pd_detail = (
@@ -933,6 +943,32 @@ class SemiconductorMosfetPhotodiodeTriageModel(ProtocolModel):
             f"Selected corrective action '{action}' (expected '{expected_action}'; requires complete diagnostics and safe SMU park).",
         )
         return results
+
+    def present_view(self, view: dict) -> dict:
+        """Return a deep presentation copy keeping sweep point arrays only on the latest sweeps."""
+        copied = copy.deepcopy(view)
+        log = copied.get("log")
+        if not isinstance(log, list):
+            return copied
+        last_transfer_idx: int | None = None
+        last_output_idx: int | None = None
+        for idx, entry in enumerate(log):
+            name = entry.get("name")
+            if name == "sweep_mosfet_transfer":
+                last_transfer_idx = idx
+            elif name == "sweep_mosfet_output":
+                last_output_idx = idx
+        for idx, entry in enumerate(log):
+            name = entry.get("name")
+            if name == "sweep_mosfet_transfer" and idx != last_transfer_idx:
+                for event in entry.get("events", []):
+                    if event.get("kind") == "readout" and isinstance(event.get("data"), dict):
+                        event["data"].pop("transfer_points", None)
+            elif name == "sweep_mosfet_output" and idx != last_output_idx:
+                for event in entry.get("events", []):
+                    if event.get("kind") == "readout" and isinstance(event.get("data"), dict):
+                        event["data"].pop("output_points", None)
+        return copied
 
     def reveal(self, state: dict) -> list[str]:
         h = state["hidden"]

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { api, errorMessage } from "./api";
 import type {
   CourseSummary,
@@ -9,18 +9,18 @@ import type {
 } from "./types";
 import { AccountPanel } from "./components/AccountPanel";
 import { CourseCatalog } from "./components/CourseCatalog";
-import { CourseWorkspace } from "./components/CourseWorkspace";
 import { MyLearningView } from "./components/MyLearningView";
 import {
   openQuickJumpDialog,
   QuickJumpDialog,
 } from "./components/QuickJumpDialog";
 import {
+  clearPinnedTrackIds,
   readPinnedTrackIds,
   subscribePinnedTrackChanges,
   togglePinnedTrackId,
   writePinnedTrackIds,
-} from "./curriculumGraph";
+} from "./pinnedTracks";
 import {
   applyThemeMeta,
   computeComfortToggleTarget,
@@ -36,6 +36,11 @@ import {
 const BenchPractice = lazy(() =>
   import("./components/BenchPractice").then((module) => ({
     default: module.BenchPractice,
+  })),
+);
+const CourseWorkspace = lazy(() =>
+  import("./components/CourseWorkspace").then((module) => ({
+    default: module.CourseWorkspace,
   })),
 );
 const InstructorReview = lazy(() =>
@@ -118,6 +123,18 @@ export default function App() {
   const effectiveTheme = resolveTheme(themePreference, systemTheme);
   const mainRef = useRef<HTMLElement>(null);
   const quickJumpRef = useRef<HTMLDialogElement>(null);
+  const pinnedTrackIdsRef = useRef<string[]>(pinnedTrackIds);
+  pinnedTrackIdsRef.current = pinnedTrackIds;
+  const prevUserIdRef = useRef<string | null | undefined>(undefined);
+  const validTrackIds = useMemo(() => {
+    const tracks = curriculum?.degree_tracks;
+    if (!tracks || tracks.length === 0) return null;
+    return new Set(tracks.map((track) => track.id));
+  }, [curriculum?.degree_tracks]);
+  const enrolledCourseIds = useMemo(
+    () => enrollments.map((item) => item.course_id),
+    [enrollments],
+  );
   function updateThemePreference(next: ThemePreference) {
     setThemePreference(next);
     writeThemePreference(next);
@@ -143,11 +160,15 @@ export default function App() {
     });
   }
   function handleTogglePinTrack(trackId: string) {
-    setPinnedTrackIds((previous) => {
-      const next = togglePinnedTrackId(previous, trackId);
-      writePinnedTrackIds(next);
-      return next;
-    });
+    const next = togglePinnedTrackId(pinnedTrackIdsRef.current, trackId);
+    pinnedTrackIdsRef.current = next;
+    writePinnedTrackIds(next);
+    setPinnedTrackIds(next);
+  }
+  function handleClearPinnedTracks() {
+    pinnedTrackIdsRef.current = [];
+    clearPinnedTrackIds();
+    setPinnedTrackIds([]);
   }
   useEffect(() => {
     applyThemeMeta(themePreference);
@@ -160,7 +181,40 @@ export default function App() {
       }),
     [],
   );
-  useEffect(() => subscribePinnedTrackChanges(setPinnedTrackIds), []);
+  useEffect(
+    () =>
+      subscribePinnedTrackChanges((nextIds) => {
+        const filtered = validTrackIds
+          ? nextIds.filter((id) => validTrackIds.has(id))
+          : nextIds;
+        pinnedTrackIdsRef.current = filtered;
+        setPinnedTrackIds(filtered);
+      }),
+    [validTrackIds],
+  );
+  useEffect(() => {
+    if (!validTrackIds) return;
+    const pruned = pinnedTrackIds.filter((id) => validTrackIds.has(id));
+    if (pruned.length !== pinnedTrackIds.length) {
+      pinnedTrackIdsRef.current = pruned;
+      writePinnedTrackIds(pruned);
+      setPinnedTrackIds(pruned);
+    }
+  }, [validTrackIds, pinnedTrackIds]);
+  useEffect(() => {
+    if (!sessionReady) return;
+    const nextUserId = session.user?.id ?? null;
+    if (
+      prevUserIdRef.current !== undefined &&
+      prevUserIdRef.current !== null &&
+      prevUserIdRef.current !== nextUserId
+    ) {
+      pinnedTrackIdsRef.current = [];
+      clearPinnedTrackIds();
+      setPinnedTrackIds([]);
+    }
+    prevUserIdRef.current = nextUserId;
+  }, [sessionReady, session.user?.id]);
   useEffect(() => {
     const update = () => setRoute(currentRoute());
     window.addEventListener("hashchange", update);
@@ -484,6 +538,7 @@ export default function App() {
               themePreference={themePreference}
               systemTheme={systemTheme}
               onThemeChange={updateThemePreference}
+              onClearPinnedTracks={handleClearPinnedTracks}
             />
           ) : page === "instructor" ? (
             <Suspense fallback={<p role="status">Loading view…</p>}>
@@ -521,30 +576,34 @@ export default function App() {
               />
             </Suspense>
           ) : courseId ? (
-            <CourseWorkspace
-              key={`${courseId}:${archivedVersion || "current"}`}
-              id={courseId}
-              archivedVersion={archivedVersion}
-              lessonId={lessonId}
-              assessmentId={assessmentId}
-              showGradebook={segments[2] === "gradebook"}
-              showReview={segments[2] === "review"}
-              showCases={segments[lessonSegment] === "cases"}
-              catalog={courses}
-              curriculum={curriculum}
-              enrolledCourseIds={enrollments.map((item) => item.course_id)}
-              enrollmentVersion={
-                enrollments.find((item) => item.course_id === courseId)
-                  ?.content_version
-              }
-              enrolled={enrollments.some((item) => item.course_id === courseId)}
-              hasSession={sessionReady && !!session.user}
-              bookmarked={bookmarks.includes(courseId)}
-              sources={sources}
-              onEnroll={() => enroll(courseId)}
-              onUpgrade={() => upgradeEnrollment(courseId)}
-              onBookmark={(saved) => bookmark(courseId, saved)}
-            />
+            <Suspense fallback={<p role="status">Loading course…</p>}>
+              <CourseWorkspace
+                key={`${courseId}:${archivedVersion || "current"}`}
+                id={courseId}
+                archivedVersion={archivedVersion}
+                lessonId={lessonId}
+                assessmentId={assessmentId}
+                showGradebook={segments[2] === "gradebook"}
+                showReview={segments[2] === "review"}
+                showCases={segments[lessonSegment] === "cases"}
+                catalog={courses}
+                curriculum={curriculum}
+                enrolledCourseIds={enrolledCourseIds}
+                enrollmentVersion={
+                  enrollments.find((item) => item.course_id === courseId)
+                    ?.content_version
+                }
+                enrolled={enrollments.some(
+                  (item) => item.course_id === courseId,
+                )}
+                hasSession={sessionReady && !!session.user}
+                bookmarked={bookmarks.includes(courseId)}
+                sources={sources}
+                onEnroll={() => enroll(courseId)}
+                onUpgrade={() => upgradeEnrollment(courseId)}
+                onBookmark={(saved) => bookmark(courseId, saved)}
+              />
+            </Suspense>
           ) : page === "learning" ? (
             <MyLearningView
               courses={courses}

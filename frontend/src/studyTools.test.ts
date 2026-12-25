@@ -2210,6 +2210,31 @@ describe("Wave 17C-1 new course study tools", () => {
     expect(hotUnfolded[0].value).toBeGreaterThan(0);
     expect(hotUnfolded[1].value).toBeLessThan(1e-6);
 
+    // ligandNm < kDNm branch (K_D = 100 nM, L = 25 nM -> occupancy = 20%)
+    const subKd = calculate("protein-folding-spr-library", {
+      kOff: "1e-2",
+      kOn: "1e5",
+      ligandNm: "25",
+    });
+    expect(subKd[2].value).toBeCloseTo(100, 6);
+    expect(subKd[3].value).toBeCloseTo(20, 6);
+
+    // arg > 700 clamp -> exact 0% folded (no NaN / overflow)
+    const clampedUnfolded = calculate("protein-folding-spr-library", {
+      tempC: "120",
+      tMeltC: "20",
+      dH: "500000",
+    });
+    expect(clampedUnfolded[1].value).toBe(0);
+
+    // kDNm overflow throws clear range error
+    expect(() =>
+      calculate("protein-folding-spr-library", {
+        kOff: "1e305",
+        kOn: "1e-10",
+      }),
+    ).toThrow(/exceeds the calculator’s numeric range/);
+
     expect(() => calculate("protein-folding-spr-library", { dH: "0" })).toThrow(
       /greater than 0/,
     );
@@ -2244,6 +2269,14 @@ describe("Wave 17C-1 new course study tools", () => {
       inlierFrac: "1",
     });
     expect(allInliers[3].value).toBe(1);
+
+    // w^s underflows to 0 in double precision -> clear range error
+    expect(() =>
+      calculate("vision-stereo-depth-ransac", {
+        inlierFrac: "1e-20",
+        sampleSize: "20",
+      }),
+    ).toThrow(/underflows to zero/);
 
     expect(() =>
       calculate("vision-stereo-depth-ransac", { sampleSize: "3.5" }),
