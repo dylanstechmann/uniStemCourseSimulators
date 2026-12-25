@@ -1,4 +1,4 @@
-"""Developmental Biology 0.2.0 package validation, provenance, CSV & independent recalculations."""
+"""Developmental Biology 0.3.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/developmental-biology"
@@ -364,7 +365,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_developmental_biology_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -373,8 +374,15 @@ def test_developmental_biology_package_structure_provenance_and_exclusions():
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    for assessment in MANIFEST["assessments"]:
+        if assessment["question_ids"]:
+            assert assessment["points"] == sum(
+                BANK[qid]["points"] for qid in assessment["question_ids"]
+            ), assessment["id"]
 
     expected_num = expected_numeric_map()
     actual_num = {qid for qid, item in BANK.items() if item["type"] == "numeric"}
@@ -584,3 +592,25 @@ def test_developmental_biology_csv_traces_rehearsal_and_project_candidates():
     for cid in ("P_D1", "P_D2", "P_D3", "P_D4"):
         assert cid in guide
     assert "0.04883" in guide
+
+
+def test_developmental_biology_symbolic_and_graph_items_grade():
+    assert_symbolic_and_graph_items(
+        BANK,
+        [
+            (
+                f"{CID}-5:symbolic-apical-wedge-radius",
+                "(h * w_a + h * w_b) / (2 * w_b - 2 * w_a)",
+                "h * (w_b - w_a) / (2 * (w_a + w_b))",
+            ),
+            (
+                f"{CID}-8:symbolic-doppler-somite-length",
+                "(v_wf * v_phi * T_osc) / (v_phi + v_wf)",
+                "v_wf * T_osc * (1 + v_wf / v_phi)",
+            ),
+        ],
+        (
+            f"{CID}-4:graph-hill-transition-width-vs-cooperativity",
+            f"{CID}-11:graph-blastema-rate-vs-innervation-index",
+        ),
+    )

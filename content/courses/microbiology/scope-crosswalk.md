@@ -1,6 +1,6 @@
 # Microbiology Scope Crosswalk
 
-This crosswalk covers `microbiology` version `0.2.0` (14 proposed weeks, 17 modules/lessons; Wave 6L quantitative deepening on 2026-12-21 expanding core modules 1–12 with first-principles derivations, scaling tables, model breakdowns, +12 derivation numeric items, +12 retrieval cards, and deepened identifiability rubric probes). It is an AI-assisted comparison against official public OpenStax Microbiology, MIT OpenCourseWare, and Biology LibreTexts comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or clinical/biosafety authorization.
+This crosswalk covers `microbiology` version `0.3.0` (14 proposed weeks, 17 modules/lessons, 118 public practice items including +2 AST-allowlisted `symbolic` and +2 fixed-axis `graph` items added on 2026-12-25 across Modules 5 and 11, preserving 17 seeded variants, 80 retrieval cards, and 6 Case studio self-checks; Wave 6L quantitative deepening on 2026-12-21 expanded core modules 1–12 with first-principles derivations, scaling tables, model breakdowns, +12 derivation numeric items, +12 retrieval cards, and deepened identifiability rubric probes). It is an AI-assisted comparison against official public OpenStax Microbiology, MIT OpenCourseWare, and Biology LibreTexts comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or clinical/biosafety authorization.
 
 ## Comparator boundaries
 

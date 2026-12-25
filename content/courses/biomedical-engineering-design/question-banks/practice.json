@@ -5359,6 +5359,416 @@
           "Original synthetic biomedical engineering design practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "biomedical-engineering-design-5:symbolic-goodman-safety-factor",
+      "type": "symbolic",
+      "prompt": "A synthetic notched biomedical flexure experiences positive alternating stress amplitude sigma_a, nonnegative tensile mean stress sigma_m, positive fatigue notch factor K_f, positive endurance limit sigma_e, and positive ultimate tensile strength sigma_u. Under the modified Goodman criterion K_f · sigma_a / sigma_e + sigma_m / sigma_u = 1 / n_f, enter a rational symbolic expression for the cyclic fatigue safety factor n_f in terms of K_f, sigma_a, sigma_e, sigma_m, and sigma_u.",
+      "points": 2,
+      "objective_ids": [
+        "biomedical-engineering-design-5-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "1 / (K_f * sigma_a / sigma_e + sigma_m / sigma_u)",
+        "variables": [
+          "K_f",
+          "sigma_a",
+          "sigma_e",
+          "sigma_m",
+          "sigma_u"
+        ],
+        "assumptions": {
+          "K_f": {
+            "positive": true
+          },
+          "sigma_a": {
+            "positive": true
+          },
+          "sigma_e": {
+            "positive": true
+          },
+          "sigma_m": {
+            "nonnegative": true
+          },
+          "sigma_u": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Invert the Goodman damage sum K_f * sigma_a / sigma_e + sigma_m / sigma_u, applying K_f only to the alternating stress term.",
+        "solution": "Solving K_f * sigma_a / sigma_e + sigma_m / sigma_u = 1 / n_f gives n_f = 1 / (K_f * sigma_a / sigma_e + sigma_m / sigma_u) = (sigma_e * sigma_u) / (K_f * sigma_a * sigma_u + sigma_m * sigma_e).",
+        "lesson_ids": [
+          "biomedical-engineering-design-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic biomedical engineering design symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "biomedical-engineering-design-9:symbolic-pennes-steady-temp-rise",
+      "type": "symbolic",
+      "prompt": "In a uniform, spatially homogeneous synthetic tissue-phantom Pennes bioheat balance with negligible conduction gradients, positive phantom density rho, positive specific absorption rate SAR, positive volumetric perfusion rate omega_b, positive perfusate density rho_b, and positive perfusate specific heat c_b, enter a rational symbolic expression for the conceptual steady-state temperature rise dT_ss in terms of rho, SAR, omega_b, rho_b, and c_b.",
+      "points": 2,
+      "objective_ids": [
+        "biomedical-engineering-design-9-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "(rho * SAR) / (omega_b * rho_b * c_b)",
+        "variables": [
+          "rho",
+          "SAR",
+          "omega_b",
+          "rho_b",
+          "c_b"
+        ],
+        "assumptions": {
+          "rho": {
+            "positive": true
+          },
+          "SAR": {
+            "positive": true
+          },
+          "omega_b": {
+            "positive": true
+          },
+          "rho_b": {
+            "positive": true
+          },
+          "c_b": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Balance volumetric energy deposition rho * SAR against steady perfusive heat removal omega_b * rho_b * c_b * dT_ss.",
+        "solution": "At steady state with zero conduction gradient, omega_b * rho_b * c_b * dT_ss = rho * SAR, so dT_ss = (rho * SAR) / (omega_b * rho_b * c_b).",
+        "lesson_ids": [
+          "biomedical-engineering-design-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic biomedical engineering design symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "biomedical-engineering-design-4:graph-dialyzer-clearance-vs-nt",
+      "type": "graph",
+      "prompt": "Using the synthetic bench-separator replicates below for a balanced countercurrent hollow-fiber module (flow ratio Z = Q_B / Q_D = 1) at constant test flow Q_B = 300 mL/min (obeying K(N_T) = 300 · N_T / (1 + N_T) mL/min), compute each membrane sizing's mean diffusive clearance K and plot the three (N_T, K) coordinates at N_T = 1.0, 2.0, and 5.0.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Number of mass-transfer units N_T (dimensionless)",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "y_axis": {
+          "label": "Mean balanced countercurrent clearance K (mL/min)",
+          "minimum": 0,
+          "maximum": 300
+        },
+        "points": [
+          {
+            "id": "nt_1",
+            "label": "N_T = 1.0 (50.0% effectiveness)"
+          },
+          {
+            "id": "nt_2",
+            "label": "N_T = 2.0 (66.7% effectiveness)"
+          },
+          {
+            "id": "nt_5",
+            "label": "N_T = 5.0 (83.3% effectiveness)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "nt_1",
+            "x": 1.0,
+            "values": [
+              148.0,
+              150.0,
+              152.0
+            ]
+          },
+          {
+            "id": "nt_2",
+            "x": 2.0,
+            "values": [
+              197.5,
+              200.0,
+              202.5
+            ]
+          },
+          {
+            "id": "nt_5",
+            "x": 5.0,
+            "values": [
+              247.0,
+              250.0,
+              253.0
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "biomedical-engineering-design-4-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "nt_1",
+            "x": 1.0,
+            "y": 150.0,
+            "x_tolerance": 0,
+            "y_tolerance": 2.5
+          },
+          {
+            "id": "nt_2",
+            "x": 2.0,
+            "y": 200.0,
+            "x_tolerance": 0,
+            "y_tolerance": 2.5
+          },
+          {
+            "id": "nt_5",
+            "x": 5.0,
+            "y": 250.0,
+            "x_tolerance": 0,
+            "y_tolerance": 2.5
+          }
+        ],
+        "rubric": [
+          {
+            "id": "nt_1_x",
+            "criterion": "N_T = 1.0 mass-transfer unit coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first module sizing is plotted at N_T = 1.0."
+            ]
+          },
+          {
+            "id": "nt_1_y",
+            "criterion": "N_T = 1.0 mean diffusive clearance coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [148.0, 150.0, 152.0] average to K = 150.0 mL/min."
+            ]
+          },
+          {
+            "id": "nt_2_x",
+            "criterion": "N_T = 2.0 mass-transfer unit coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The second module sizing is plotted at N_T = 2.0."
+            ]
+          },
+          {
+            "id": "nt_2_y",
+            "criterion": "N_T = 2.0 mean diffusive clearance coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [197.5, 200.0, 202.5] average to K = 200.0 mL/min."
+            ]
+          },
+          {
+            "id": "nt_5_x",
+            "criterion": "N_T = 5.0 mass-transfer unit coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The third module sizing is plotted at N_T = 5.0."
+            ]
+          },
+          {
+            "id": "nt_5_y",
+            "criterion": "N_T = 5.0 mean diffusive clearance coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [247.0, 250.0, 253.0] average to K = 250.0 mL/min."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three clearance replicates at each N_T setting and check saturation K(N_T) = 300 · N_T / (1 + N_T) mL/min.",
+        "solution": "The sample means are (1.0, 150.0), (2.0, 200.0), and (5.0, 250.0), illustrating diminishing returns as balanced countercurrent clearance approaches the flow-rate ceiling Q_B = 300 mL/min.",
+        "lesson_ids": [
+          "biomedical-engineering-design-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic biomedical engineering design interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomedical-engineering-design-7:graph-drl-common-mode-attenuation",
+      "type": "graph",
+      "prompt": "Using the synthetic benchtop bioinstrumentation replicates below for an active driven-right-leg (DRL) loop attenuating an open-loop mains interference V_cm,open = 100.0 mV according to V_cm,DRL = 100.0 / (1 + G_DRL) mV, compute each loop setting's mean residual common-mode voltage V_cm,DRL and plot the three (G_DRL, V_cm,DRL) coordinates at G_DRL = 1, 4, and 9.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Driven-right-leg loop gain G_DRL (dimensionless)",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "y_axis": {
+          "label": "Mean residual common-mode voltage V_cm,DRL (mV)",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "points": [
+          {
+            "id": "gain_1",
+            "label": "G_DRL = 1 (unity feedback gain)"
+          },
+          {
+            "id": "gain_4",
+            "label": "G_DRL = 4 (moderate feedback gain)"
+          },
+          {
+            "id": "gain_9",
+            "label": "G_DRL = 9 (high feedback gain)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "gain_1",
+            "x": 1,
+            "values": [
+              49.2,
+              50.0,
+              50.8
+            ]
+          },
+          {
+            "id": "gain_4",
+            "x": 4,
+            "values": [
+              19.4,
+              20.0,
+              20.6
+            ]
+          },
+          {
+            "id": "gain_9",
+            "x": 9,
+            "values": [
+              9.5,
+              10.0,
+              10.5
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "biomedical-engineering-design-7-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "gain_1",
+            "x": 1,
+            "y": 50.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.8
+          },
+          {
+            "id": "gain_4",
+            "x": 4,
+            "y": 20.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.8
+          },
+          {
+            "id": "gain_9",
+            "x": 9,
+            "y": 10.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.8
+          }
+        ],
+        "rubric": [
+          {
+            "id": "gain_1_x",
+            "criterion": "Unity DRL loop-gain coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The unity-gain condition is plotted at G_DRL = 1."
+            ]
+          },
+          {
+            "id": "gain_1_y",
+            "criterion": "Unity DRL loop-gain mean residual voltage coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [49.2, 50.0, 50.8] average to V_cm,DRL = 50.0 mV."
+            ]
+          },
+          {
+            "id": "gain_4_x",
+            "criterion": "Moderate DRL loop-gain coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The moderate-gain condition is plotted at G_DRL = 4."
+            ]
+          },
+          {
+            "id": "gain_4_y",
+            "criterion": "Moderate DRL loop-gain mean residual voltage coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [19.4, 20.0, 20.6] average to V_cm,DRL = 20.0 mV."
+            ]
+          },
+          {
+            "id": "gain_9_x",
+            "criterion": "High DRL loop-gain coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The high-gain condition is plotted at G_DRL = 9."
+            ]
+          },
+          {
+            "id": "gain_9_y",
+            "criterion": "High DRL loop-gain mean residual voltage coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [9.5, 10.0, 10.5] average to V_cm,DRL = 10.0 mV."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three residual voltage replicates at each G_DRL setting and check feedback attenuation 100.0 / (1 + G_DRL) mV.",
+        "solution": "The sample means are (1, 50.0), (4, 20.0), and (9, 10.0), showing inverse 1 / (1 + G_DRL) attenuation of common-mode interference by active DRL feedback.",
+        "lesson_ids": [
+          "biomedical-engineering-design-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic biomedical engineering design interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

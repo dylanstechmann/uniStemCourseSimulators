@@ -5415,6 +5415,404 @@
           "Original synthetic drug discovery and translational science practice item developed with AI assistance on 2026-12-15; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "drug-discovery-translation-6:symbolic-morrison-competitive-ic50",
+      "type": "symbolic",
+      "prompt": "In a strictly synthetic nonclinical biochemical kinase assay running at catalytically active enzyme concentration E_T, substrate concentration S, and Michaelis constant K_m, a reversible competitive tight-binding inhibitor has intrinsic dissociation constant K_i. Enter a rational symbolic expression for the exact Morrison tight-binding midpoint IC50 in terms of K_i, S, K_m, and E_T.",
+      "points": 2,
+      "objective_ids": [
+        "drug-discovery-translation-6-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "K_i * (1 + S / K_m) + E_T / 2",
+        "variables": [
+          "K_i",
+          "S",
+          "K_m",
+          "E_T"
+        ],
+        "assumptions": {
+          "K_i": {
+            "positive": true
+          },
+          "S": {
+            "positive": true
+          },
+          "K_m": {
+            "positive": true
+          },
+          "E_T": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Add the competitive apparent inhibition constant K_i * (1 + S / K_m) to the stoichiometric half-enzyme depletion floor E_T / 2.",
+        "solution": "At 50% inhibition, half of active enzyme sites are bound (X = E_T / 2) and free inhibitor equals K_i^app = K_i * (1 + S / K_m), giving IC50 = K_i * (1 + S / K_m) + E_T / 2.",
+        "lesson_ids": [
+          "drug-discovery-translation-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic preclinical drug-discovery symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "drug-discovery-translation-12:symbolic-cluster-effective-sample-size",
+      "type": "symbolic",
+      "prompt": "In a strictly synthetic nested preclinical assay design with N independent biological batches per arm, m technical replicate wells per batch, and intraclass correlation coefficient rho, enter a rational symbolic expression for the cluster-adjusted effective sample size N_eff in terms of N, m, and rho.",
+      "points": 2,
+      "objective_ids": [
+        "drug-discovery-translation-12-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "N * m / (1 + (m - 1) * rho)",
+        "variables": [
+          "N",
+          "m",
+          "rho"
+        ],
+        "assumptions": {
+          "N": {
+            "positive": true
+          },
+          "m": {
+            "positive": true
+          },
+          "rho": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Divide the total well count N * m by the cluster design effect DEFF = 1 + (m - 1) * rho.",
+        "solution": "Because within-batch correlation inflates arm-mean variance by DEFF = 1 + (m - 1) * rho, the effective sample size is N_eff = N * m / (1 + (m - 1) * rho) = N / (rho + (1 - rho) / m).",
+        "lesson_ids": [
+          "drug-discovery-translation-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic preclinical drug-discovery symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "drug-discovery-translation-2:graph-hts-zprime-vs-signal-to-background",
+      "type": "graph",
+      "prompt": "Using the synthetic 384-well primary HTS plate replicates below (fixed symmetric control coefficients of variation CV_p = CV_n = 0.05 so dimensionless Z'-factor obeys Z' = 1 - 3 * (0.05 * (S/B) + 0.05) / (S/B - 1) across signal-to-background ratios S/B = 2, 4, and 16), compute each plate format's mean Z'-factor and plot the three (S/B, Z') coordinates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Control signal-to-background ratio S/B",
+          "minimum": 0,
+          "maximum": 18
+        },
+        "y_axis": {
+          "label": "Mean plate Z'-factor",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "points": [
+          {
+            "id": "sb_2",
+            "label": "S/B = 2 (narrow window)"
+          },
+          {
+            "id": "sb_4",
+            "label": "S/B = 4 (moderate window)"
+          },
+          {
+            "id": "sb_16",
+            "label": "S/B = 16 (wide window)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "sb_2",
+            "x": 2,
+            "values": [
+              0.53,
+              0.55,
+              0.57
+            ]
+          },
+          {
+            "id": "sb_4",
+            "x": 4,
+            "values": [
+              0.73,
+              0.75,
+              0.77
+            ]
+          },
+          {
+            "id": "sb_16",
+            "x": 16,
+            "values": [
+              0.81,
+              0.83,
+              0.85
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "drug-discovery-translation-2-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "sb_2",
+            "x": 2,
+            "y": 0.55,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "sb_4",
+            "x": 4,
+            "y": 0.75,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "sb_16",
+            "x": 16,
+            "y": 0.83,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          }
+        ],
+        "rubric": [
+          {
+            "id": "sb_2_x",
+            "criterion": "Narrow-window signal-to-background x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The narrow-window HTS format is plotted at S/B = 2."
+            ]
+          },
+          {
+            "id": "sb_2_y",
+            "criterion": "Narrow-window mean Z'-factor y-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.53, 0.55, 0.57] average to Z' = 0.55 = 1 - 0.45 / 1."
+            ]
+          },
+          {
+            "id": "sb_4_x",
+            "criterion": "Moderate-window signal-to-background x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The moderate-window HTS format is plotted at S/B = 4."
+            ]
+          },
+          {
+            "id": "sb_4_y",
+            "criterion": "Moderate-window mean Z'-factor y-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.73, 0.75, 0.77] average to Z' = 0.75 = 1 - 0.75 / 3."
+            ]
+          },
+          {
+            "id": "sb_16_x",
+            "criterion": "Wide-window signal-to-background x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The wide-window HTS format is plotted at S/B = 16."
+            ]
+          },
+          {
+            "id": "sb_16_y",
+            "criterion": "Wide-window mean Z'-factor y-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.81, 0.83, 0.85] average to Z' = 0.83 = 1 - 2.55 / 15."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three plate replicates at each S/B ratio and check asymptotic approach toward 1 - 3 * CV_p = 0.85.",
+        "solution": "The sample means are (2, 0.55), (4, 0.75), and (16, 0.83), showing rapid diminishing Z' gains above S/B = 4 as Z' approaches its precision ceiling 0.85.",
+        "lesson_ids": [
+          "drug-discovery-translation-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic preclinical drug-discovery interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "drug-discovery-translation-8:graph-uwl-series-permeability-vs-membrane-pm",
+      "type": "graph",
+      "prompt": "Using the synthetic in-vitro Transwell permeability replicates below (fixed unstirred-water-layer ceiling P_UWL = 30.0 × 10⁻⁶ cm/s so series resistance gives P_app = 30 * P_m / (P_m + 30) in units of 10⁻⁶ cm/s across intrinsic membrane permeabilities P_m = 10, 30, and 90 × 10⁻⁶ cm/s), compute each condition's mean apparent permeability P_app and plot the three (P_m, P_app) coordinates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Intrinsic membrane permeability P_m (10⁻⁶ cm/s)",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "y_axis": {
+          "label": "Mean apparent permeability P_app (10⁻⁶ cm/s)",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "points": [
+          {
+            "id": "pm_10",
+            "label": "P_m = 10 (membrane-limited)"
+          },
+          {
+            "id": "pm_30",
+            "label": "P_m = 30 (equal resistance)"
+          },
+          {
+            "id": "pm_90",
+            "label": "P_m = 90 (UWL-approaching)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "pm_10",
+            "x": 10,
+            "values": [
+              7.2,
+              7.5,
+              7.8
+            ]
+          },
+          {
+            "id": "pm_30",
+            "x": 30,
+            "values": [
+              14.5,
+              15.0,
+              15.5
+            ]
+          },
+          {
+            "id": "pm_90",
+            "x": 90,
+            "values": [
+              21.8,
+              22.5,
+              23.2
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "drug-discovery-translation-8-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "pm_10",
+            "x": 10,
+            "y": 7.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          },
+          {
+            "id": "pm_30",
+            "x": 30,
+            "y": 15.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          },
+          {
+            "id": "pm_90",
+            "x": 90,
+            "y": 22.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          }
+        ],
+        "rubric": [
+          {
+            "id": "pm_10_x",
+            "criterion": "Membrane-limited permeability x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The membrane-limited analog is plotted at P_m = 10 (10⁻⁶ cm/s)."
+            ]
+          },
+          {
+            "id": "pm_10_y",
+            "criterion": "Membrane-limited mean apparent permeability y-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [7.2, 7.5, 7.8] average to P_app = 7.5 = 300 / 40."
+            ]
+          },
+          {
+            "id": "pm_30_x",
+            "criterion": "Equal-resistance permeability x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The matched-resistance analog is plotted at P_m = 30 (10⁻⁶ cm/s)."
+            ]
+          },
+          {
+            "id": "pm_30_y",
+            "criterion": "Equal-resistance mean apparent permeability y-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [14.5, 15.0, 15.5] average to P_app = 15.0 = 900 / 60."
+            ]
+          },
+          {
+            "id": "pm_90_x",
+            "criterion": "UWL-approaching permeability x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The high-lipophilicity analog is plotted at P_m = 90 (10⁻⁶ cm/s)."
+            ]
+          },
+          {
+            "id": "pm_90_y",
+            "criterion": "UWL-approaching mean apparent permeability y-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [21.8, 22.5, 23.2] average to P_app = 22.5 = 2700 / 120."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three replicates at each P_m value and verify series resistance P_app = 30 * P_m / (P_m + 30).",
+        "solution": "The sample means are (10, 7.5), (30, 15.0), and (90, 22.5) × 10⁻⁶ cm/s, demonstrating how tripling P_m from 30 to 90 raises P_app by only 50% under a 30 × 10⁻⁶ cm/s unstirred-water-layer ceiling.",
+        "lesson_ids": [
+          "drug-discovery-translation-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic preclinical drug-discovery interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

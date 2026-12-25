@@ -1,4 +1,4 @@
-"""Tissue-Engineered Systems for Drug Discovery 0.2.0 package validation, provenance, CSV & independent recalculations."""
+"""Tissue-Engineered Systems for Drug Discovery 0.3.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/tissue-engineered-drug-discovery"
@@ -432,7 +433,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_tissue_engineered_drug_discovery_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -446,7 +447,14 @@ def test_tissue_engineered_drug_discovery_package_structure_provenance_and_exclu
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    for assessment in MANIFEST["assessments"]:
+        if assessment["question_ids"]:
+            assert assessment["points"] == sum(
+                BANK[qid]["points"] for qid in assessment["question_ids"]
+            ), assessment["id"]
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
 
     expected_num = expected_numeric_map()
@@ -642,3 +650,25 @@ def test_tissue_engineered_drug_discovery_csv_traces_rehearsal_and_project_candi
     for cid in ("P_M1", "P_M2", "P_M3", "P_M4", "X_MPS"):
         assert cid in guide
     assert "0.4000" in guide
+
+
+def test_tissue_engineered_drug_discovery_symbolic_and_graph_items_grade():
+    assert_symbolic_and_graph_items(
+        BANK,
+        [
+            (
+                f"{CID}-4:symbolic-poiseuille-wall-shear",
+                "(6 * mu * Q / w) * h^(-2)",
+                "6 * mu * Q / (w * h^3)",
+            ),
+            (
+                f"{CID}-7:symbolic-pdms-sorption-free-fraction",
+                "1 / (1 / f_u + K_pdms * r_V)",
+                "f_u / (1 + K_pdms * r_V)",
+            ),
+        ],
+        (
+            f"{CID}-4:graph-wall-shear-vs-channel-height",
+            f"{CID}-7:graph-pdms-free-fraction-vs-partition-coeff",
+        ),
+    )

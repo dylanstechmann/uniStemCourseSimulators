@@ -5533,6 +5533,416 @@
           "Original synthetic gene-therapy practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "gene-therapy-2:symbolic-entry-chain-pi-ratio",
+      "type": "symbolic",
+      "prompt": "In a synthetic four-step viral vector entry cascade, an input particle succeeds with surface binding probability p_bind, internalization branching fraction k_int / (k_off + k_int), endosomal escape branching fraction k_esc / (k_esc + k_deg), and nuclear import probability p_nuc, giving net transduction efficiency eta_trans = p_bind * (k_int / (k_off + k_int)) * (k_esc / (k_esc + k_deg)) * p_nuc. Enter a rational symbolic expression for the physical-to-infectious particle ratio P/I = 1 / eta_trans in terms of p_bind, k_off, k_int, k_esc, k_deg, and p_nuc.",
+      "points": 2,
+      "objective_ids": [
+        "gene-therapy-2-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "(k_off + k_int) * (k_esc + k_deg) / (p_bind * k_int * k_esc * p_nuc)",
+        "variables": [
+          "p_bind",
+          "k_off",
+          "k_int",
+          "k_esc",
+          "k_deg",
+          "p_nuc"
+        ],
+        "assumptions": {
+          "p_bind": {
+            "positive": true
+          },
+          "k_off": {
+            "positive": true
+          },
+          "k_int": {
+            "positive": true
+          },
+          "k_esc": {
+            "positive": true
+          },
+          "k_deg": {
+            "positive": true
+          },
+          "p_nuc": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Take the algebraic reciprocal of the product of all four sequential step probabilities.",
+        "solution": "Inverting eta_trans = p_bind * (k_int / (k_off + k_int)) * (k_esc / (k_esc + k_deg)) * p_nuc yields P/I = (k_off + k_int) * (k_esc + k_deg) / (p_bind * k_int * k_esc * p_nuc).",
+        "lesson_ids": [
+          "gene-therapy-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic gene therapy symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "gene-therapy-10:symbolic-uv-full-capsid-fraction",
+      "type": "symbolic",
+      "prompt": "In a synthetic two-component Beer-Lambert UV absorbance assay of a purified capsid suspension free of unencapsidated DNA, pure empty capsids have absorbance ratio R_E = A_260 / A_280, pure full capsids have ratio R_F > R_E, and the full-to-empty 280 nm molar extinction ratio is alpha > 1. Given observed suspension ratio R_obs between R_E and R_F, enter the exact rational symbolic expression for the molar full-capsid fraction f_full in terms of R_obs, R_E, R_F, and alpha.",
+      "points": 2,
+      "objective_ids": [
+        "gene-therapy-10-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "(R_obs - R_E) / ((R_obs - R_E) + alpha * (R_F - R_obs))",
+        "variables": [
+          "R_obs",
+          "R_E",
+          "R_F",
+          "alpha"
+        ],
+        "assumptions": {
+          "R_obs": {
+            "positive": true
+          },
+          "R_E": {
+            "positive": true
+          },
+          "R_F": {
+            "positive": true
+          },
+          "alpha": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Solve R_obs = ((1 - f_full) * R_E + f_full * alpha * R_F) / ((1 - f_full) + f_full * alpha) for f_full.",
+        "solution": "Cross-multiplying the two-component Beer-Lambert ratio equation and isolating f_full yields f_full = (R_obs - R_E) / ((R_obs - R_E) + alpha * (R_F - R_obs)).",
+        "lesson_ids": [
+          "gene-therapy-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic gene therapy symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "gene-therapy-2:graph-langmuir-receptor-occupancy-vs-vector",
+      "type": "graph",
+      "prompt": "Using the synthetic surface-receptor binding replicates below for a non-clinical model vector with equilibrium dissociation constant K_D = 12.0 nM (obeying Langmuir occupancy theta([V]) = [V] / ([V] + 12.0)), compute each concentration's mean fractional receptor occupancy theta and plot the three ([V], theta) coordinates at [V] = 4, 12, and 36 nM.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Free synthetic vector concentration [V] (nM)",
+          "minimum": 0,
+          "maximum": 40
+        },
+        "y_axis": {
+          "label": "Mean surface-receptor occupancy fraction theta (dimensionless)",
+          "minimum": 0,
+          "maximum": 1.0
+        },
+        "points": [
+          {
+            "id": "v_4",
+            "label": "[V] = 4 nM (K_D / 3)"
+          },
+          {
+            "id": "v_12",
+            "label": "[V] = 12 nM (K_D)"
+          },
+          {
+            "id": "v_36",
+            "label": "[V] = 36 nM (3 * K_D)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "v_4",
+            "x": 4,
+            "values": [
+              0.23,
+              0.25,
+              0.27
+            ]
+          },
+          {
+            "id": "v_12",
+            "x": 12,
+            "values": [
+              0.48,
+              0.5,
+              0.52
+            ]
+          },
+          {
+            "id": "v_36",
+            "x": 36,
+            "values": [
+              0.73,
+              0.75,
+              0.77
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "gene-therapy-2-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "v_4",
+            "x": 4,
+            "y": 0.25,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "v_12",
+            "x": 12,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "v_36",
+            "x": 36,
+            "y": 0.75,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          }
+        ],
+        "rubric": [
+          {
+            "id": "v_4_x",
+            "criterion": "Low vector concentration [V] x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition [V] = 4 nM (K_D / 3) is plotted at x = 4."
+            ]
+          },
+          {
+            "id": "v_4_y",
+            "criterion": "Low vector concentration mean receptor occupancy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.23, 0.25, 0.27] average to mean y = 0.25."
+            ]
+          },
+          {
+            "id": "v_12_x",
+            "criterion": "Half-saturation vector concentration [V] x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition [V] = 12 nM (K_D) is plotted at x = 12."
+            ]
+          },
+          {
+            "id": "v_12_y",
+            "criterion": "Half-saturation mean receptor occupancy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.48, 0.5, 0.52] average to mean y = 0.5."
+            ]
+          },
+          {
+            "id": "v_36_x",
+            "criterion": "High vector concentration [V] x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition [V] = 36 nM (3 * K_D) is plotted at x = 36."
+            ]
+          },
+          {
+            "id": "v_36_y",
+            "criterion": "High vector concentration mean receptor occupancy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.73, 0.75, 0.77] average to mean y = 0.75."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three occupancy replicates at each concentration [V]; notice that ninefold concentration growth from 4 to 36 nM raises theta symmetrically from 0.25 to 0.75.",
+        "solution": "The sample means are (4, 0.25), (12, 0.50), and (36, 0.75), matching 4/16 = 0.25, 12/24 = 0.50, and 36/48 = 0.75 on the Langmuir isotherm.",
+        "lesson_ids": [
+          "gene-therapy-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic gene therapy interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "gene-therapy-10:graph-uv-full-capsid-vs-a260-a280",
+      "type": "graph",
+      "prompt": "Using the synthetic two-wavelength UV capsid deconvolution replicates below with empty ratio R_E = 0.600, full ratio R_F = 1.350, and 280 nm extinction enhancement alpha = 1.500 (obeying f_full(R_obs) = (R_obs - 0.600) / ((R_obs - 0.600) + 1.500 * (1.350 - R_obs))), compute each absorbance ratio's mean molar full-capsid fraction f_full and plot the three (R_obs, f_full) coordinates at R_obs = 0.85, 1.05, and 1.25.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Observed UV absorbance ratio R_obs = A_260 / A_280 (dimensionless)",
+          "minimum": 0.6,
+          "maximum": 1.4
+        },
+        "y_axis": {
+          "label": "Mean molar full-capsid fraction f_full (dimensionless)",
+          "minimum": 0,
+          "maximum": 1.0
+        },
+        "points": [
+          {
+            "id": "r_0_85",
+            "label": "R_obs = 0.85"
+          },
+          {
+            "id": "r_1_05",
+            "label": "R_obs = 1.05"
+          },
+          {
+            "id": "r_1_25",
+            "label": "R_obs = 1.25"
+          }
+        ],
+        "observations": [
+          {
+            "id": "r_0_85",
+            "x": 0.85,
+            "values": [
+              0.235,
+              0.25,
+              0.265
+            ]
+          },
+          {
+            "id": "r_1_05",
+            "x": 1.05,
+            "values": [
+              0.485,
+              0.5,
+              0.515
+            ]
+          },
+          {
+            "id": "r_1_25",
+            "x": 1.25,
+            "values": [
+              0.7975,
+              0.8125,
+              0.8275
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "gene-therapy-10-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "r_0_85",
+            "x": 0.85,
+            "y": 0.25,
+            "x_tolerance": 0,
+            "y_tolerance": 0.015
+          },
+          {
+            "id": "r_1_05",
+            "x": 1.05,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.015
+          },
+          {
+            "id": "r_1_25",
+            "x": 1.25,
+            "y": 0.8125,
+            "x_tolerance": 0,
+            "y_tolerance": 0.015
+          }
+        ],
+        "rubric": [
+          {
+            "id": "r_0_85_x",
+            "criterion": "Low UV absorbance ratio R_obs x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition R_obs = 0.85 is plotted at x = 0.85."
+            ]
+          },
+          {
+            "id": "r_0_85_y",
+            "criterion": "Low UV absorbance ratio mean full-capsid fraction coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.235, 0.25, 0.265] average to mean y = 0.25."
+            ]
+          },
+          {
+            "id": "r_1_05_x",
+            "criterion": "Midpoint UV absorbance ratio R_obs x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition R_obs = 1.05 is plotted at x = 1.05."
+            ]
+          },
+          {
+            "id": "r_1_05_y",
+            "criterion": "Midpoint UV absorbance ratio mean full-capsid fraction coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.485, 0.5, 0.515] average to mean y = 0.5."
+            ]
+          },
+          {
+            "id": "r_1_25_x",
+            "criterion": "High UV absorbance ratio R_obs x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition R_obs = 1.25 is plotted at x = 1.25."
+            ]
+          },
+          {
+            "id": "r_1_25_y",
+            "criterion": "High UV absorbance ratio mean full-capsid fraction coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.7975, 0.8125, 0.8275] average to mean y = 0.8125."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three full-fraction replicates at each R_obs value and note the concave-up curvature lying strictly below naive linear interpolation.",
+        "solution": "The sample means are (0.85, 0.2500), (1.05, 0.5000), and (1.25, 0.8125), confirming that alpha > 1 bows the exact Beer-Lambert curve below the naive straight line.",
+        "lesson_ids": [
+          "gene-therapy-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic gene therapy interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

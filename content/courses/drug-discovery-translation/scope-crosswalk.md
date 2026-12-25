@@ -1,6 +1,6 @@
 # Drug Discovery and Translational Science Scope Crosswalk
 
-This crosswalk covers `drug-discovery-translation` version `0.2.0` (14 proposed weeks, 17 modules/lessons, 114 practice items, 80 retrieval cards). It is an AI-assisted comparison against official public NIH/NCATS Assay Guidance Manual (NCBI Bookshelf), MIT OpenCourseWare, EMBL-EBI ChEMBL, and NIH PubChem comparator/reference pages checked on 2026-12-15 and updated for 0.2.0 quantitative deepening on 2026-12-21. It does not constitute scientific review, university equivalency, accreditation, prescribing or medical advice, or regulatory/clinical qualification.
+This crosswalk covers `drug-discovery-translation` version `0.3.0` (14 proposed weeks, 17 modules/lessons, 118 practice items including +2 AST-allowlisted `symbolic` and +2 fixed-axis `graph` items added on 2026-12-25, preserving 17 seeded `authored-variants-v1` variants, 80 retrieval cards, and 6 Case studio self-checks). It is an AI-assisted comparison against official public NIH/NCATS Assay Guidance Manual (NCBI Bookshelf), MIT OpenCourseWare, EMBL-EBI ChEMBL, and NIH PubChem comparator/reference pages checked on 2026-12-15 and updated for 0.2.0 quantitative deepening on 2026-12-21. It does not constitute scientific review, university equivalency, accreditation, prescribing or medical advice, or regulatory/clinical qualification.
 
 ## Comparator boundaries
 

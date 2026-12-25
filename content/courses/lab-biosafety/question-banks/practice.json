@@ -2884,6 +2884,388 @@
           }
         ]
       }
+    },
+    {
+      "id": "lab-biosafety-2:symbolic-room-air-changes-per-hour",
+      "type": "symbolic",
+      "prompt": "In a synthetic well-mixed laboratory room of positive internal air volume V_room (in m³) ventilated at positive exhaust volumetric airflow rate Q_m3h (in m³/h), enter a rational symbolic expression for the room air-change rate ACH (in air changes per hour) in terms of Q_m3h and V_room.",
+      "points": 2,
+      "objective_ids": [
+        "lab-biosafety-2-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "Q_m3h / V_room",
+        "variables": [
+          "Q_m3h",
+          "V_room"
+        ],
+        "assumptions": {
+          "Q_m3h": {
+            "positive": true
+          },
+          "V_room": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Divide volumetric exhaust airflow rate Q_m3h (m³/h) by room air volume V_room (m³) to obtain room turnovers per hour.",
+        "solution": "Air changes per hour equal the volumetric airflow rate divided by room volume: ACH = Q_m3h / V_room. Inverting the ratio gives mean air residence time in hours instead of ACH.",
+        "lesson_ids": [
+          "lab-biosafety-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic laboratory biosafety symbolic formative item authored with AI assistance; no external problem or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "lab-biosafety-3:symbolic-hepa-penetration-fraction",
+      "type": "symbolic",
+      "prompt": "In a synthetic single-stage HEPA filtration model at the most penetrating particle size without gasket bypass, a filter captures fractional efficiency eta_hepa (dimensionless, strictly between 0 and 1) of incident challenge aerosol. Enter a rational symbolic expression for the single-stage fractional penetration P_hepa (fraction passing through the filter) in terms of eta_hepa.",
+      "points": 2,
+      "objective_ids": [
+        "lab-biosafety-3-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "1 - eta_hepa",
+        "variables": [
+          "eta_hepa"
+        ],
+        "assumptions": {
+          "eta_hepa": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Captured fraction and penetrating fraction sum to 1 across an intact single HEPA filter stage.",
+        "solution": "By aerosol particle conservation across an intact single-stage HEPA filter, fractional penetration is the uncaptured complement: P_hepa = 1 - eta_hepa.",
+        "lesson_ids": [
+          "lab-biosafety-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic laboratory biosafety symbolic formative item authored with AI assistance; no external problem or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "lab-biosafety-3:graph-bsc-face-velocity-vs-sash-height",
+      "type": "graph",
+      "prompt": "Using the synthetic anemometer replicates below for a 6.0 ft wide Class II biosafety cabinet drawing constant inflow Q = 400 cfm across a sash opening of height H inches (obeying continuity face velocity v_face(H) = 800 / H lfm), compute each sash height's mean inflow face velocity v_face and plot the three (H, v_face) coordinates at sash heights H = 8, 10, and 16 in.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Sash opening height H (in)",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "y_axis": {
+          "label": "Mean inflow face velocity v_face (lfm)",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "points": [
+          {
+            "id": "sash_8in",
+            "label": "H = 8 in (design sash height)"
+          },
+          {
+            "id": "sash_10in",
+            "label": "H = 10 in (partially raised sash)"
+          },
+          {
+            "id": "sash_16in",
+            "label": "H = 16 in (excessively raised sash)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "sash_8in",
+            "x": 8,
+            "values": [
+              98.5,
+              100.0,
+              101.5
+            ]
+          },
+          {
+            "id": "sash_10in",
+            "x": 10,
+            "values": [
+              78.5,
+              80.0,
+              81.5
+            ]
+          },
+          {
+            "id": "sash_16in",
+            "x": 16,
+            "values": [
+              48.5,
+              50.0,
+              51.5
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "lab-biosafety-3-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "sash_8in",
+            "x": 8,
+            "y": 100.0,
+            "x_tolerance": 0,
+            "y_tolerance": 1.0
+          },
+          {
+            "id": "sash_10in",
+            "x": 10,
+            "y": 80.0,
+            "x_tolerance": 0,
+            "y_tolerance": 1.0
+          },
+          {
+            "id": "sash_16in",
+            "x": 16,
+            "y": 50.0,
+            "x_tolerance": 0,
+            "y_tolerance": 1.0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "sash_8in_x",
+            "criterion": "Design sash-height coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The design sash opening condition is plotted at H = 8 in."
+            ]
+          },
+          {
+            "id": "sash_8in_y",
+            "criterion": "Design sash-height mean face velocity coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [98.5, 100.0, 101.5] average to v_face(8) = 100.0 lfm."
+            ]
+          },
+          {
+            "id": "sash_10in_x",
+            "criterion": "Partially raised sash-height coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The partially raised sash condition is plotted at H = 10 in."
+            ]
+          },
+          {
+            "id": "sash_10in_y",
+            "criterion": "Partially raised sash mean face velocity coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [78.5, 80.0, 81.5] average to v_face(10) = 80.0 lfm."
+            ]
+          },
+          {
+            "id": "sash_16in_x",
+            "criterion": "Excessively raised sash-height coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The excessively raised sash condition is plotted at H = 16 in."
+            ]
+          },
+          {
+            "id": "sash_16in_y",
+            "criterion": "Excessively raised sash mean face velocity coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [48.5, 50.0, 51.5] average to v_face(16) = 50.0 lfm."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three face-velocity replicates at each sash height H and verify inverse continuity scaling v_face(H) = 400 / (6.0 · H / 12) = 800 / H lfm.",
+        "solution": "The sample means are (8, 100), (10, 80), and (16, 50), showing how raising the sash above its design height inversely reduces inflow face velocity and degrades personnel protection.",
+        "lesson_ids": [
+          "lab-biosafety-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic laboratory biosafety interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "lab-biosafety-4:graph-bleach-stock-volume-vs-target-ppm",
+      "type": "graph",
+      "prompt": "Using the synthetic dilution-preparation replicates below for preparing V_2 = 1200 mL of fresh working hypochlorite solution from a synthetic 6.0% (60,000 ppm) stock bleach (obeying C_1 · V_1 = C_2 · V_2, or V_1 = 0.020 · C_2 mL), compute each concentration's mean stock bleach volume V_1 and plot the three (C_2, V_1) coordinates at target concentrations C_2 = 1000, 2500, and 5000 ppm.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Target free-chlorine concentration C_2 (ppm)",
+          "minimum": 0,
+          "maximum": 6000
+        },
+        "y_axis": {
+          "label": "Mean 6.0% stock volume V_1 (mL)",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "points": [
+          {
+            "id": "ppm_1000",
+            "label": "C_2 = 1000 ppm (routine surface wipe)"
+          },
+          {
+            "id": "ppm_2500",
+            "label": "C_2 = 2500 ppm (intermediate dilution)"
+          },
+          {
+            "id": "ppm_5000",
+            "label": "C_2 = 5000 ppm (high-organic spill)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "ppm_1000",
+            "x": 1000,
+            "values": [
+              19.7,
+              20.0,
+              20.3
+            ]
+          },
+          {
+            "id": "ppm_2500",
+            "x": 2500,
+            "values": [
+              49.5,
+              50.0,
+              50.5
+            ]
+          },
+          {
+            "id": "ppm_5000",
+            "x": 5000,
+            "values": [
+              99.4,
+              100.0,
+              100.6
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "lab-biosafety-4-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "ppm_1000",
+            "x": 1000,
+            "y": 20.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.6
+          },
+          {
+            "id": "ppm_2500",
+            "x": 2500,
+            "y": 50.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.6
+          },
+          {
+            "id": "ppm_5000",
+            "x": 5000,
+            "y": 100.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.6
+          }
+        ],
+        "rubric": [
+          {
+            "id": "ppm_1000_x",
+            "criterion": "Routine-concentration target coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The routine wipe concentration is plotted at C_2 = 1000 ppm."
+            ]
+          },
+          {
+            "id": "ppm_1000_y",
+            "criterion": "Routine-concentration mean stock volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [19.7, 20.0, 20.3] average to V_1(1000) = 20.0 mL."
+            ]
+          },
+          {
+            "id": "ppm_2500_x",
+            "criterion": "Intermediate-concentration target coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The intermediate concentration is plotted at C_2 = 2500 ppm."
+            ]
+          },
+          {
+            "id": "ppm_2500_y",
+            "criterion": "Intermediate-concentration mean stock volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [49.5, 50.0, 50.5] average to V_1(2500) = 50.0 mL."
+            ]
+          },
+          {
+            "id": "ppm_5000_x",
+            "criterion": "High-organic-load target coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The high-organic spill concentration is plotted at C_2 = 5000 ppm."
+            ]
+          },
+          {
+            "id": "ppm_5000_y",
+            "criterion": "High-organic-load mean stock volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [99.4, 100.0, 100.6] average to V_1(5000) = 100.0 mL."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three stock-volume replicates at each target free-chlorine concentration C_2 and check V_1 = (1200 / 60000) · C_2 = 0.020 · C_2 mL.",
+        "solution": "The sample means are (1000, 20), (2500, 50), and (5000, 100), confirming linear dilution scaling V_1 = (V_2 / C_1) · C_2 across synthetic working chlorine targets.",
+        "lesson_ids": [
+          "lab-biosafety-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic laboratory biosafety interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

@@ -6,7 +6,7 @@
   "domain": "Life sciences",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Molecular Biology course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, 1 synthetic transcriptional/CRISPRi CSV virtual lab, 1 optional integrative gene-circuit audit project guide with rehearsal CSV and candidate CSV, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-20 (0.2.0): Deepened 12 core readings (modules 01-12, lessons molecular-biology-1 through molecular-biology-12) to MIT 7.28 / Phillips-Kondev-Theriot-Garcia quantitative derivation depth with step-by-step first-principles KaTeX proofs, quantitative scaling/regime comparison tables, and model-breakdown confounders; added 12 derivation-level numeric practice items (102 -> 114 total, preserving exact 30 seeded variants), 12 retrieval cards (68 -> 80 total), and deepened quantitative molecular-biology:case identifiability rubric while preserving partial, unreviewed, formative-only status and null workload."
+      "2026-12-20 (0.2.0): Deepened 12 core readings (modules 01-12, lessons molecular-biology-1 through molecular-biology-12) to MIT 7.28 / Phillips-Kondev-Theriot-Garcia quantitative derivation depth with step-by-step first-principles KaTeX proofs, quantitative scaling/regime comparison tables, and model-breakdown confounders; added 12 derivation-level numeric practice items (102 -> 114 total, preserving exact 30 seeded variants), 12 retrieval cards (68 -> 80 total), and deepened quantitative molecular-biology:case identifiability rubric while preserving partial, unreviewed, formative-only status and null workload.",
+      "2026-12-25 (0.3.0): Added 4 original non-clinical formative items (2 AST-allowlisted symbolic rational-expression checks on pause-delayed RNAP elongation speed and two-state telegraph transcript Fano factor; 2 fixed-axis interactive SVG graph checks on effective RNAP elongation speed vs. pause site count and telegraph Fano factor vs. promoter activation rate; 114 -> 118 items) across Lessons 5 and 11 while preserving partial, unreviewed, formative-only status and strict non-clinical/non-dosing scope exclusions."
     ]
   },
   "prerequisites": {
@@ -806,7 +807,9 @@
             "molecular-biology-5:transcription-physics-select",
             "molecular-biology-5:footprint-queue-limit",
             "molecular-biology-5:weak-promoter-breakdown",
-            "molecular-biology-5:mcclure-tau-isomerization"
+            "molecular-biology-5:mcclure-tau-isomerization",
+            "molecular-biology-5:symbolic-pause-elongation-speed",
+            "molecular-biology-5:graph-elongation-speed-vs-pauses"
           ],
           "card_ids": [
             "molecular-biology-5-card-1",
@@ -1028,7 +1031,9 @@
             "molecular-biology-11:stochastic-noise-select",
             "molecular-biology-11:translational-burst-amplification",
             "molecular-biology-11:dual-reporter-assumptions",
-            "molecular-biology-11:negbin-burst-zero-prob"
+            "molecular-biology-11:negbin-burst-zero-prob",
+            "molecular-biology-11:symbolic-telegraph-fano-factor",
+            "molecular-biology-11:graph-telegraph-fano-vs-kon"
           ],
           "card_ids": [
             "molecular-biology-11-card-1",
@@ -1370,9 +1375,11 @@
         "molecular-biology-5:transcription-physics-select",
         "molecular-biology-5:footprint-queue-limit",
         "molecular-biology-5:weak-promoter-breakdown",
-        "molecular-biology-5:mcclure-tau-isomerization"
+        "molecular-biology-5:mcclure-tau-isomerization",
+        "molecular-biology-5:symbolic-pause-elongation-speed",
+        "molecular-biology-5:graph-elongation-speed-vs-pauses"
       ],
-      "points": 10
+      "points": 15
     },
     {
       "id": "molecular-biology-6-practice",
@@ -1514,9 +1521,11 @@
         "molecular-biology-11:stochastic-noise-select",
         "molecular-biology-11:translational-burst-amplification",
         "molecular-biology-11:dual-reporter-assumptions",
-        "molecular-biology-11:negbin-burst-zero-prob"
+        "molecular-biology-11:negbin-burst-zero-prob",
+        "molecular-biology-11:symbolic-telegraph-fano-factor",
+        "molecular-biology-11:graph-telegraph-fano-vs-kon"
       ],
-      "points": 10
+      "points": 15
     },
     {
       "id": "molecular-biology-12-practice",
@@ -1714,7 +1723,7 @@
     "review_status": "unreviewed"
   },
   "limitations": [
-    "Partial 0.2.0 package awaiting qualified subject-matter review and measured learner workload timing.",
+    "Partial 0.3.0 package awaiting qualified subject-matter review and measured learner workload timing.",
     "Formative-only practice items and zero-point self-assessment Case studio rubrics; no summative exams or academic credit.",
     "All loci, thermodynamic energies, rate constants, sequencing counts, and screening candidates are original synthetic mathematical models."
   ],
@@ -1733,6 +1742,11 @@
       "version": "0.2.0",
       "date": "2026-12-20",
       "summary": "Wave 6I quantitative deepening of modules 01-12 with first-principles KaTeX derivations, quantitative scaling tables, and experimental confounders; added 12 derivation-level numeric items (102 -> 114, preserving exact 30 variants), 12 retrieval cards (68 -> 80), and deepened molecular-biology:case identifiability rubric. Remains partial, unreviewed, and formative-only with null workload."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-25",
+      "summary": "Added 2 AST-allowlisted symbolic rational-expression items and 2 fixed-axis interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 5 and 11. Remains partial, unreviewed, and formative-only with null workload."
     }
   ]
 }
