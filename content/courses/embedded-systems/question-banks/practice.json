@@ -5369,6 +5369,396 @@
           "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "embedded-systems-2:symbolic-pwm-average-voltage",
+      "type": "symbolic",
+      "prompt": "An ideal synthetic unipolar microcontroller PWM output switches between 0 V and positive supply rail V_cc, staying high for nonnegative pulse width t_on during each positive switching period T_pwm (0 <= t_on <= T_pwm). Enter a rational symbolic expression for the time-averaged DC output voltage V_avg in terms of V_cc, t_on, and T_pwm.",
+      "points": 2,
+      "objective_ids": [
+        "embedded-systems-2-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "V_cc * t_on / T_pwm",
+        "variables": [
+          "V_cc",
+          "t_on",
+          "T_pwm"
+        ],
+        "assumptions": {
+          "V_cc": {
+            "positive": true
+          },
+          "t_on": {
+            "nonnegative": true
+          },
+          "T_pwm": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Multiply the high-level rail voltage V_cc by the duty cycle D = t_on / T_pwm.",
+        "solution": "Integrating a unipolar pulse of height V_cc and width t_on over period T_pwm yields V_avg = V_cc · t_on / T_pwm.",
+        "lesson_ids": [
+          "embedded-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic embedded systems symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-5:symbolic-uart-baud-divisor",
+      "type": "symbolic",
+      "prompt": "A synthetic microcontroller UART peripheral uses 16x oversampling clocked by positive peripheral clock frequency f_clk to generate a positive target symbol rate baud. Enter a rational symbolic expression for the ideal baud-rate clock divisor DIV in terms of f_clk and baud.",
+      "points": 2,
+      "objective_ids": [
+        "embedded-systems-5-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "f_clk / (16 * baud)",
+        "variables": [
+          "f_clk",
+          "baud"
+        ],
+        "assumptions": {
+          "f_clk": {
+            "positive": true
+          },
+          "baud": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Under 16x oversampling, baud = f_clk / (16 · DIV); solve this relation for DIV.",
+        "solution": "Dividing the peripheral clock f_clk by the 16x oversampling rate (16 · baud) gives DIV = f_clk / (16 · baud).",
+        "lesson_ids": [
+          "embedded-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic embedded systems symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-2:graph-pwm-average-voltage-vs-duty-cycle",
+      "type": "graph",
+      "prompt": "Using the synthetic low-pass-filtered PWM replicates below for an ideal 5.00 V unipolar timer output (obeying V_avg(D) = 5.00 · D where D = t_on / T_pwm), compute each operating point's mean output voltage V_avg and plot the three (D, V_avg) coordinates at D = 0.2, 0.5, and 0.8.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "PWM duty cycle D (dimensionless)",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y_axis": {
+          "label": "Mean PWM average output voltage V_avg (V)",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "points": [
+          {
+            "id": "duty_0p2",
+            "label": "D = 0.2 (20% duty cycle)"
+          },
+          {
+            "id": "duty_0p5",
+            "label": "D = 0.5 (50% duty cycle)"
+          },
+          {
+            "id": "duty_0p8",
+            "label": "D = 0.8 (80% duty cycle)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "duty_0p2",
+            "x": 0.2,
+            "values": [
+              0.98,
+              1.0,
+              1.02
+            ]
+          },
+          {
+            "id": "duty_0p5",
+            "x": 0.5,
+            "values": [
+              2.48,
+              2.5,
+              2.52
+            ]
+          },
+          {
+            "id": "duty_0p8",
+            "x": 0.8,
+            "values": [
+              3.98,
+              4.0,
+              4.02
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "embedded-systems-2-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "duty_0p2",
+            "x": 0.2,
+            "y": 1,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "duty_0p5",
+            "x": 0.5,
+            "y": 2.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "duty_0p8",
+            "x": 0.8,
+            "y": 4,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "duty_0p2_x",
+            "criterion": "Low duty-cycle horizontal coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The 20% duty-cycle operating point is plotted at D = 0.2."
+            ]
+          },
+          {
+            "id": "duty_0p2_y",
+            "criterion": "Low duty-cycle mean PWM output voltage",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.98, 1.00, 1.02] average to V_avg = 1.00 V."
+            ]
+          },
+          {
+            "id": "duty_0p5_x",
+            "criterion": "Mid-scale duty-cycle horizontal coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The 50% duty-cycle operating point is plotted at D = 0.5."
+            ]
+          },
+          {
+            "id": "duty_0p5_y",
+            "criterion": "Mid-scale duty-cycle mean PWM output voltage",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [2.48, 2.50, 2.52] average to V_avg = 2.50 V."
+            ]
+          },
+          {
+            "id": "duty_0p8_x",
+            "criterion": "High duty-cycle horizontal coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The 80% duty-cycle operating point is plotted at D = 0.8."
+            ]
+          },
+          {
+            "id": "duty_0p8_y",
+            "criterion": "High duty-cycle mean PWM output voltage",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [3.98, 4.00, 4.02] average to V_avg = 4.00 V."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three voltage replicates at each duty cycle and verify linear scaling V_avg = 5.00 · D.",
+        "solution": "The sample means are (0.2, 1.00), (0.5, 2.50), and (0.8, 4.00), confirming linear DC proportionality of filtered PWM voltage to duty cycle.",
+        "lesson_ids": [
+          "embedded-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic embedded systems interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-4:graph-dma-ring-buffer-occupancy",
+      "type": "graph",
+      "prompt": "Using the synthetic telemetry replicates below for a 64-slot lock-free SPSC DMA ring buffer (63 usable slots, initial backlog 8 slots, net accumulation +4 slots per burst packet from 6 DMA writes minus 2 CPU reads), compute each burst size's mean ring-buffer occupancy and plot the three (n, occupancy) coordinates at n = 2, 6, and 12 burst packets.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Burst packet count n (packets)",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "y_axis": {
+          "label": "Mean DMA ring-buffer occupancy (slots)",
+          "minimum": 0,
+          "maximum": 64
+        },
+        "points": [
+          {
+            "id": "burst_2",
+            "label": "n = 2 burst packets"
+          },
+          {
+            "id": "burst_6",
+            "label": "n = 6 burst packets"
+          },
+          {
+            "id": "burst_12",
+            "label": "n = 12 burst packets"
+          }
+        ],
+        "observations": [
+          {
+            "id": "burst_2",
+            "x": 2,
+            "values": [
+              15,
+              16,
+              17
+            ]
+          },
+          {
+            "id": "burst_6",
+            "x": 6,
+            "values": [
+              31,
+              32,
+              33
+            ]
+          },
+          {
+            "id": "burst_12",
+            "x": 12,
+            "values": [
+              55,
+              56,
+              57
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "embedded-systems-4-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "burst_2",
+            "x": 2,
+            "y": 16,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          },
+          {
+            "id": "burst_6",
+            "x": 6,
+            "y": 32,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          },
+          {
+            "id": "burst_12",
+            "x": 12,
+            "y": 56,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          }
+        ],
+        "rubric": [
+          {
+            "id": "burst_2_x",
+            "criterion": "Short-burst packet count coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The short-burst condition is plotted at n = 2 packets."
+            ]
+          },
+          {
+            "id": "burst_2_y",
+            "criterion": "Short-burst mean ring-buffer occupancy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [15, 16, 17] average to 16 slots = 8 + 4 · 2."
+            ]
+          },
+          {
+            "id": "burst_6_x",
+            "criterion": "Medium-burst packet count coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The medium-burst condition is plotted at n = 6 packets."
+            ]
+          },
+          {
+            "id": "burst_6_y",
+            "criterion": "Medium-burst mean ring-buffer occupancy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [31, 32, 33] average to 32 slots = 8 + 4 · 6."
+            ]
+          },
+          {
+            "id": "burst_12_x",
+            "criterion": "Long-burst packet count coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The long-burst condition is plotted at n = 12 packets."
+            ]
+          },
+          {
+            "id": "burst_12_y",
+            "criterion": "Long-burst mean ring-buffer occupancy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [55, 56, 57] average to 56 slots = 8 + 4 · 12 (below 63-slot capacity)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three slot-occupancy replicates at each burst count n and verify q(n) = 8 + 4 · n remains below the 63-slot usable capacity.",
+        "solution": "The sample means are (2, 16), (6, 32), and (12, 56), illustrating linear queue buildup toward the 63-slot usable SPSC ceiling as burst length grows.",
+        "lesson_ids": [
+          "embedded-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic embedded systems interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

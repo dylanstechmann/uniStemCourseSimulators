@@ -1,4 +1,4 @@
-"""Precalculus 0.2.0 package validation, provenance, CSV & independent recalculations."""
+"""Precalculus 0.3.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/precalculus"
@@ -364,7 +365,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_precalculus_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -372,8 +373,15 @@ def test_precalculus_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == []
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
+    for assessment in MANIFEST["assessments"]:
+        if assessment["question_ids"]:
+            assert assessment["points"] == sum(
+                BANK[qid]["points"] for qid in assessment["question_ids"]
+            ), assessment["id"]
 
     actual_numeric_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}
     assert actual_numeric_ids == set(expected_numeric_map())
@@ -596,3 +604,25 @@ def test_precalculus_csv_traces_rehearsal_and_project_candidates():
     for cid in ("P_T1", "P_T2", "P_T3", "P_T4", "R_PATH_1", "R_PATH_2"):
         assert cid in guide
     assert "0.8660" in guide
+
+
+def test_precalculus_symbolic_and_graph_items_grade():
+    assert_symbolic_and_graph_items(
+        BANK,
+        [
+            (
+                f"{CID}-3:symbolic-quadratic-vertex-x",
+                "-b * (2 * a)**(-1)",
+                "b / (2 * a)",
+            ),
+            (
+                f"{CID}-2:symbolic-average-rate-of-change",
+                "(y1 - y2) / (x1 - x2)",
+                "(x2 - x1) / (y2 - y1)",
+            ),
+        ],
+        (
+            f"{CID}-3:graph-quadratic-parabola-vertex-intercepts",
+            f"{CID}-4:graph-shifted-hyperbola",
+        ),
+    )

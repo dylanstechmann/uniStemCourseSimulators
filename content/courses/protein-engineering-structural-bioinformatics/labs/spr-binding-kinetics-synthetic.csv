@@ -1,0 +1,9 @@
+run_id,data_status,binder_id,analyte_nM,k_obs_1_s,r_eq_ru,theta_occ,qc_status,notes
+SPR_01,synthetic-original,SynBind-1,5.0,0.00625,20.00,0.2000,ok,low analyte concentration (0.25*Kd) matching 1:1 Langmuir model (kon=250000 1/(M*s) koff=0.0050 1/s Kd=20.0 nM Rmax=100 RU)
+SPR_02,synthetic-original,SynBind-1,10.0,0.00750,33.33,0.3333,ok,half-Kd analyte injection matching kobs = 0.00750 1/s and Req = 33.33 RU
+SPR_03,synthetic-original,SynBind-1,20.0,0.01000,50.00,0.5000,ok,exact midpoint [L] = Kd matching half-maximal saturation Req = 50.00 RU
+SPR_04,synthetic-original,SynBind-1,40.0,0.01500,66.67,0.6667,ok,2*Kd analyte injection matching kobs = 0.01500 1/s and theta = 0.6667
+SPR_05,synthetic-original,SynBind-1,80.0,0.02500,80.00,0.8000,ok,4*Kd analyte injection matching kobs = 0.02500 1/s and theta = 0.8000
+SPR_06,synthetic-original,SynBind-1,160.0,0.04500,88.89,0.8889,ok,8*Kd high-occupancy injection approaching Rmax plateau cleanly
+SPR_07,synthetic-original,SynBind-1,100.0,0.01400,83.33,,mass-transport-limited,excessive surface immobilization density depressed apparent kobs to 0.0140 1/s vs true 0.0300 1/s; quarantine from 1:1 kinetic fit
+SPR_08,synthetic-original,SynBind-1,30.0,,,,missing-injection,unrecorded analyte injection channel; preserve blank k_obs r_eq and theta without zero-filling

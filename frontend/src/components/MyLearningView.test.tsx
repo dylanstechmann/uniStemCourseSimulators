@@ -1,5 +1,6 @@
-import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { CourseSummary, CurriculumMap, Enrollment } from "../types";
 import { MyLearningView } from "./MyLearningView";
 
@@ -40,6 +41,11 @@ const courses: CourseSummary[] = [
 ];
 
 describe("MyLearningView personal study dashboard", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
   it("renders summary metrics, version-update alert, enrolled quick-actions, and bookmarked-for-later section", () => {
     const enrollments: Enrollment[] = [
       {
@@ -505,5 +511,380 @@ describe("MyLearningView personal study dashboard", () => {
         name: "Explore self-study degree tracks",
       }),
     ).toHaveAttribute("href", "#/courses");
+  });
+
+  it("shows pinned target tracks at 0 enrollments sorted first, supports unpinning, and downloads track study plan (.md) with live status feedback", async () => {
+    const user = userEvent.setup();
+    const createObjectURL = vi.fn(() => "blob:learning-track-plan");
+    const revokeObjectURL = vi.fn();
+    const clickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(() => {});
+    const originalCreate = URL.createObjectURL;
+    const originalRevoke = URL.revokeObjectURL;
+    Object.defineProperty(URL, "createObjectURL", {
+      configurable: true,
+      value: createObjectURL,
+    });
+    Object.defineProperty(URL, "revokeObjectURL", {
+      configurable: true,
+      value: revokeObjectURL,
+    });
+
+    const curriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Pinned tracks dashboard test.",
+      nodes: [
+        {
+          id: "cell-biology",
+          title: "Foundations of Cell and Molecular Biology",
+          domain: "Life sciences",
+          level: "Year 1",
+          maturity: "partial",
+          description: "Starter course.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "cell-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "circuits",
+          title: "Circuits I",
+          domain: "Engineering",
+          level: "Year 2",
+          maturity: "partial",
+          description: "Circuits.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "circuits",
+          related_package_ids: [],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [
+        {
+          id: "track-regen",
+          title: "Regenerative Medicine & Bioengineering",
+          goal: "Cell biology to biofabrication.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["cell-biology"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+        {
+          id: "track-ece",
+          title: "Electrical & Computer Engineering",
+          goal: "Circuits and embedded systems.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["circuits"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+      ],
+    };
+
+    const onTogglePinTrack = vi.fn();
+    try {
+      render(
+        <MyLearningView
+          courses={courses}
+          enrollments={[
+            {
+              course_id: "circuits",
+              content_version: "0.3.0",
+              created_at: "2026-01-01T00:00:00Z",
+            },
+          ]}
+          bookmarks={[]}
+          hasSession
+          needsVersionReview={false}
+          curriculum={curriculum}
+          pinnedTrackIds={["track-regen"]}
+          onTogglePinTrack={onTogglePinTrack}
+        />,
+      );
+
+      // Summary shows Pinned tracks count alongside Enrolled & Bookmarked
+      const summary = screen.getByLabelText("Learning summary");
+      expect(
+        within(summary).getByText("Pinned tracks").nextElementSibling,
+      ).toHaveTextContent("1");
+
+      const tracksSection = screen
+        .getByRole("heading", { name: "Degree track progress", level: 2 })
+        .closest("section")!;
+      const cards = Array.from(
+        tracksSection.querySelectorAll("article.learning-track-card"),
+      ) as HTMLElement[];
+
+      // Pinned track (0% enrolled) sorts ahead of unpinned track (100% enrolled)
+      expect(cards).toHaveLength(2);
+      expect(
+        within(cards[0]).getByRole("heading", {
+          name: "Regenerative Medicine & Bioengineering",
+          level: 3,
+        }),
+      ).toBeInTheDocument();
+      const trackHeader = cards[0].querySelector(
+        ".learning-track-header",
+      ) as HTMLElement;
+      expect(
+        within(trackHeader).getByText("Pinned target"),
+      ).toBeInTheDocument();
+      // Starter course is immediately recommended at 0 enrollments
+      expect(
+        within(cards[0]).getByRole("link", {
+          name: "Foundations of Cell and Molecular Biology",
+        }),
+      ).toHaveAttribute("href", "#/course/cell-biology");
+
+      // Toggle pin button calls callback with track id
+      const pinBtn = within(cards[0]).getByRole("button", {
+        name: "Pin target track for Regenerative Medicine & Bioengineering",
+      });
+      expect(pinBtn).toHaveAttribute("aria-pressed", "true");
+      await user.click(pinBtn);
+      expect(onTogglePinTrack).toHaveBeenCalledWith("track-regen");
+
+      // Single persistent live region for Download study plan (.md)
+      const statusRegions = within(tracksSection).getAllByRole("status");
+      expect(statusRegions).toHaveLength(1);
+      expect(
+        statusRegions[0].querySelector('[aria-live], [role="status"]'),
+      ).toBeNull();
+
+      const downloadBtn = within(cards[0]).getByRole("button", {
+        name: "Download study plan (.md) for Regenerative Medicine & Bioengineering",
+      });
+      vi.useFakeTimers();
+      act(() => {
+        fireEvent.click(downloadBtn);
+      });
+      expect(createObjectURL).toHaveBeenCalledTimes(1);
+      expect(clickSpy).toHaveBeenCalledTimes(1);
+      expect(downloadBtn).toHaveAttribute("data-downloaded", "");
+      expect(statusRegions[0]).toHaveTextContent(
+        "Downloaded study plan for Regenerative Medicine & Bioengineering",
+      );
+
+      const blobArg = (createObjectURL.mock.calls[0] as unknown[])[0] as Blob;
+      // Clears after 2000ms
+      act(() => {
+        vi.advanceTimersByTime(2000);
+      });
+      expect(statusRegions[0]).toHaveTextContent("");
+      expect(downloadBtn).not.toHaveAttribute("data-downloaded");
+
+      // Failed download persists past 2000ms
+      createObjectURL.mockImplementationOnce(() => {
+        throw new Error("Blob blocked");
+      });
+      act(() => {
+        fireEvent.click(downloadBtn);
+      });
+      expect(downloadBtn).toHaveAttribute("data-failed", "");
+      expect(statusRegions[0]).toHaveTextContent(
+        "Download failed for Regenerative Medicine & Bioengineering",
+      );
+      act(() => {
+        vi.advanceTimersByTime(5000);
+      });
+      expect(statusRegions[0]).toHaveTextContent(
+        "Download failed for Regenerative Medicine & Bioengineering",
+      );
+
+      vi.useRealTimers();
+      const mdText = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsText(blobArg);
+      });
+      expect(mdText).toContain(
+        "# Regenerative Medicine & Bioengineering — Self-Study Plan",
+      );
+      expect(mdText).toContain(
+        "- [ ] Foundations of Cell and Molecular Biology",
+      );
+    } finally {
+      Object.defineProperty(URL, "createObjectURL", {
+        configurable: true,
+        value: originalCreate,
+      });
+      Object.defineProperty(URL, "revokeObjectURL", {
+        configurable: true,
+        value: originalRevoke,
+      });
+    }
+  });
+
+  it("ignores stale pinned track IDs in summary count, keeps persistent live region mounted, and recovers focus on unpin", async () => {
+    const user = userEvent.setup();
+    const curriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Unpin focus recovery test map.",
+      nodes: [
+        {
+          id: "cell-biology",
+          title: "Foundations of Cell and Molecular Biology",
+          domain: "Life sciences",
+          level: "Year 1",
+          maturity: "partial",
+          description: "Cells.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "cell-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "circuits",
+          title: "Circuits I",
+          domain: "Engineering",
+          level: "Year 2",
+          maturity: "partial",
+          description: "Circuits.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "circuits",
+          related_package_ids: [],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [
+        {
+          id: "track-regen",
+          title: "Regenerative Medicine & Bioengineering",
+          goal: "Cell biology.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["cell-biology"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+        {
+          id: "track-ece",
+          title: "Electrical & Computer Engineering",
+          goal: "Circuits.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["circuits"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+      ],
+    };
+
+    // Stale pinned IDs do not inflate Pinned tracks count even when degree_tracks is absent
+    const { rerender } = render(
+      <MyLearningView
+        courses={courses}
+        enrollments={[]}
+        bookmarks={[]}
+        hasSession
+        needsVersionReview={false}
+        curriculum={null}
+        pinnedTrackIds={["track-stale"]}
+      />,
+    );
+    const summaryNoTracks = screen.getByLabelText("Learning summary");
+    expect(within(summaryNoTracks).queryByText("Pinned tracks")).toBeNull();
+
+    // Also 0 when curriculum has degree_tracks that do not match the stale ID
+    let pinnedIds = ["track-stale", "track-regen", "track-ece"];
+    const handleToggle = (id: string) => {
+      pinnedIds = pinnedIds.includes(id)
+        ? pinnedIds.filter((item) => item !== id)
+        : [...pinnedIds, id];
+      rerender(
+        <MyLearningView
+          courses={courses}
+          enrollments={[]}
+          bookmarks={[]}
+          hasSession
+          needsVersionReview={false}
+          curriculum={curriculum}
+          pinnedTrackIds={pinnedIds}
+          onTogglePinTrack={handleToggle}
+        />,
+      );
+    };
+    rerender(
+      <MyLearningView
+        courses={courses}
+        enrollments={[]}
+        bookmarks={[]}
+        hasSession
+        needsVersionReview={false}
+        curriculum={curriculum}
+        pinnedTrackIds={pinnedIds}
+        onTogglePinTrack={handleToggle}
+      />,
+    );
+    expect(
+      within(screen.getByLabelText("Learning summary")).getByText(
+        "Pinned tracks",
+      ).nextElementSibling,
+    ).toHaveTextContent("2");
+    expect(
+      screen.getByText(/Pinned target tracks are stored only in this browser/),
+    ).toBeInTheDocument();
+
+    // Unpinning the first 0-enrollment track moves focus to the next remaining card's pin button
+    const ecePinBtn = screen.getByRole("button", {
+      name: "Pin target track for Electrical & Computer Engineering",
+    });
+    ecePinBtn.focus();
+    await user.click(ecePinBtn);
+
+    const regenPinBtn = screen.getByRole("button", {
+      name: "Pin target track for Regenerative Medicine & Bioengineering",
+    });
+    expect(regenPinBtn).toHaveFocus();
+
+    const tracksSection = screen
+      .getByRole("heading", { name: "Degree track progress", level: 2 })
+      .closest("section")!;
+    const persistentStatus = within(tracksSection).getByRole("status");
+    expect(persistentStatus).toHaveTextContent(
+      "Unpinned target track: Electrical & Computer Engineering",
+    );
+
+    // Unpinning the last remaining 0-enrollment card keeps live region mounted and moves focus to empty-state link
+    await user.click(regenPinBtn);
+    expect(persistentStatus).toBeInTheDocument();
+    expect(persistentStatus).toHaveTextContent(
+      "Unpinned target track: Regenerative Medicine & Bioengineering",
+    );
+    expect(
+      screen.getByRole("link", { name: "Explore self-study degree tracks" }),
+    ).toHaveFocus();
   });
 });

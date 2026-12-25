@@ -2,7 +2,7 @@
 
 Global live catalog totals, prerequisite DAG acyclicity, track stage monotonicity,
 global non-credential disclaimers, and global version citations are consolidated in
-tests/content/test_wave16_degree_tracks.py.
+tests/content/test_wave17_degree_tracks.py.
 """
 
 from __future__ import annotations

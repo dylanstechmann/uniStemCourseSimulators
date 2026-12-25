@@ -1,6 +1,23 @@
-import { useId, useMemo } from "react";
-import type { CourseSummary, CurriculumMap, Enrollment } from "../types";
+import { useEffect, useId, useMemo, useRef } from "react";
+import {
+  getTrackCourseIds,
+  isAuthoredCurriculumNode,
+  isPrerequisitesEnrolled,
+} from "../curriculumGraph";
+import type {
+  CourseSummary,
+  CurriculumMap,
+  DegreeTrack,
+  Enrollment,
+} from "../types";
 import { MaturityBadge } from "./MaturityBadge";
+import {
+  DownloadTrackPlanButton,
+  TrackPinButton,
+  useTransientStatus,
+} from "./TrackActions";
+
+const EMPTY_PINNED_TRACK_IDS: readonly string[] = [];
 
 export function MyLearningView({
   courses,
@@ -9,6 +26,8 @@ export function MyLearningView({
   hasSession,
   needsVersionReview,
   curriculum,
+  pinnedTrackIds = EMPTY_PINNED_TRACK_IDS,
+  onTogglePinTrack,
 }: {
   courses: CourseSummary[];
   enrollments: Enrollment[];
@@ -16,8 +35,20 @@ export function MyLearningView({
   hasSession: boolean;
   needsVersionReview: boolean;
   curriculum?: CurriculumMap | null;
+  pinnedTrackIds?: readonly string[];
+  onTogglePinTrack?: (trackId: string) => void;
 }) {
   const idPrefix = useId();
+  const { status: trackStatus, report: reportTrackStatus } =
+    useTransientStatus<string>();
+  const cardRefs = useRef<Map<string, HTMLElement>>(new Map());
+  const tracksHeadingRef = useRef<HTMLHeadingElement>(null);
+  const emptyExploreLinkRef = useRef<HTMLAnchorElement>(null);
+  const pendingUnpinFocusRef = useRef<{
+    trackId: string;
+    index: number;
+  } | null>(null);
+
   const courseById = useMemo(
     () => new Map(courses.map((course) => [course.id, course])),
     [courses],
@@ -29,6 +60,14 @@ export function MyLearningView({
   const degreeTracks = useMemo(
     () => curriculum?.degree_tracks ?? [],
     [curriculum?.degree_tracks],
+  );
+  const pinnedTrackIdSet = useMemo(
+    () => new Set(pinnedTrackIds),
+    [pinnedTrackIds],
+  );
+  const pinnedTracksCount = useMemo(
+    () => degreeTracks.filter((track) => pinnedTrackIdSet.has(track.id)).length,
+    [degreeTracks, pinnedTrackIdSet],
   );
   const enrolledEntries = useMemo(
     () =>
@@ -64,13 +103,8 @@ export function MyLearningView({
   const activeTrackProgress = useMemo(() => {
     return degreeTracks
       .map((track) => {
-        const allIds = [
-          ...new Set([
-            ...track.foundation_course_ids,
-            ...track.core_course_ids,
-            ...track.advanced_or_queued_course_ids,
-          ]),
-        ];
+        const allIds = getTrackCourseIds(track);
+        const isPinned = pinnedTrackIdSet.has(track.id);
         const totalCount = allIds.length;
         const enrolledCount = allIds.filter((id) => enrolledIds.has(id)).length;
         const foundationEnrolled = track.foundation_course_ids.filter((id) =>
@@ -90,16 +124,8 @@ export function MyLearningView({
           .map((id) => {
             const node = nodesById.get(id);
             const courseSummary = courseById.get(id);
-            const isAuthored = node
-              ? Boolean(node.package_id)
-              : Boolean(
-                  courseSummary && courseSummary.maturity !== "catalog-only",
-                );
-            if (!isAuthored) return null;
-            const prereqIds = node?.prerequisites.course_ids ?? [];
-            const ready = prereqIds.every((prereqId) =>
-              enrolledIds.has(prereqId),
-            );
+            if (!isAuthoredCurriculumNode(node, courseSummary)) return null;
+            const ready = isPrerequisitesEnrolled(node, enrolledIds);
             return {
               id,
               packageId: node?.package_id ?? courseSummary?.id ?? id,
@@ -115,6 +141,7 @@ export function MyLearningView({
 
         return {
           track,
+          isPinned,
           totalCount,
           enrolledCount,
           foundationEnrolled,
@@ -129,14 +156,61 @@ export function MyLearningView({
           nextReadyCourses,
         };
       })
-      .filter((entry) => entry.enrolledCount >= 1)
+      .filter((entry) => entry.enrolledCount >= 1 || entry.isPinned)
       .sort(
         (a, b) =>
+          Number(b.isPinned) - Number(a.isPinned) ||
           b.completionRatio - a.completionRatio ||
           b.enrolledCount - a.enrolledCount ||
           a.track.title.localeCompare(b.track.title),
       );
-  }, [degreeTracks, enrolledIds, nodesById, courseById]);
+  }, [degreeTracks, enrolledIds, nodesById, courseById, pinnedTrackIdSet]);
+
+  useEffect(() => {
+    const pending = pendingUnpinFocusRef.current;
+    if (!pending) return;
+    if (pinnedTrackIdSet.has(pending.trackId)) return;
+    pendingUnpinFocusRef.current = null;
+    if (
+      activeTrackProgress.some((entry) => entry.track.id === pending.trackId)
+    ) {
+      return;
+    }
+    if (activeTrackProgress.length > 0) {
+      const nextEntry =
+        activeTrackProgress[
+          Math.min(pending.index, activeTrackProgress.length - 1)
+        ];
+      const nextCard = cardRefs.current.get(nextEntry.track.id);
+      const focusTarget =
+        nextCard?.querySelector<HTMLElement>(".track-pin-button") ??
+        nextCard?.querySelector<HTMLElement>("h3 a") ??
+        tracksHeadingRef.current;
+      focusTarget?.focus();
+      return;
+    }
+    (emptyExploreLinkRef.current ?? tracksHeadingRef.current)?.focus();
+  }, [activeTrackProgress, pinnedTrackIdSet]);
+
+  function handlePinToggle(
+    track: DegreeTrack,
+    isPinned: boolean,
+    index: number,
+  ) {
+    reportTrackStatus(
+      isPinned ? "unpinned" : "pinned",
+      isPinned
+        ? `Unpinned target track: ${track.title}`
+        : `Pinned target track: ${track.title}`,
+      track.id,
+    );
+    if (isPinned) {
+      pendingUnpinFocusRef.current = { trackId: track.id, index };
+    } else {
+      pendingUnpinFocusRef.current = null;
+    }
+    onTogglePinTrack?.(track.id);
+  }
 
   return (
     <>
@@ -157,6 +231,12 @@ export function MyLearningView({
           <dt>Bookmarked courses</dt>
           <dd>{bookmarks.length}</dd>
         </div>
+        {pinnedTracksCount > 0 && (
+          <div className="learning-stat">
+            <dt>Pinned tracks</dt>
+            <dd>{pinnedTracksCount}</dd>
+          </div>
+        )}
       </dl>
       {showVersionAlert && (
         <aside
@@ -176,12 +256,28 @@ export function MyLearningView({
           className="learning-section"
           aria-labelledby="learning-tracks-heading"
         >
-          <h2 id="learning-tracks-heading">Degree track progress</h2>
+          <h2 id="learning-tracks-heading" ref={tracksHeadingRef} tabIndex={-1}>
+            Degree track progress
+          </h2>
+          <p className="muted learning-track-storage-note">
+            Pinned target tracks are stored only in this browser and are
+            excluded from server-side learner exports.
+          </p>
+          <div
+            className="copy-status learning-track-status"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            data-state={trackStatus.state}
+          >
+            {trackStatus.message}
+          </div>
           {activeTrackProgress.length > 0 ? (
             <div className="learning-track-grid">
-              {activeTrackProgress.map((entry) => {
+              {activeTrackProgress.map((entry, index) => {
                 const {
                   track,
+                  isPinned,
                   totalCount,
                   enrolledCount,
                   foundationEnrolled,
@@ -204,12 +300,28 @@ export function MyLearningView({
                     : !hasUnenrolledAuthored
                       ? "All currently authored courses in this track are enrolled; remaining topics are queued."
                       : "Enroll in earlier prerequisite courses to unlock the next authored courses in this track.";
+                const isDownloadActive = trackStatus.meta === track.id;
 
                 return (
-                  <article className="card learning-track-card" key={track.id}>
-                    <span className="eyebrow">
-                      Self-study degree track · No credit
-                    </span>
+                  <article
+                    className="card learning-track-card"
+                    key={track.id}
+                    ref={(el) => {
+                      if (el) {
+                        cardRefs.current.set(track.id, el);
+                      } else {
+                        cardRefs.current.delete(track.id);
+                      }
+                    }}
+                  >
+                    <div className="learning-track-header">
+                      <span className="eyebrow">
+                        Self-study degree track · No credit
+                      </span>
+                      {isPinned && (
+                        <span className="tag tag-pinned">Pinned target</span>
+                      )}
+                    </div>
                     <h3>
                       <a href={trackHref}>{track.title}</a>
                     </h3>
@@ -269,6 +381,33 @@ export function MyLearningView({
                         Track bench labs{" "}
                         <span className="sr-only">for {track.title}</span>
                       </a>
+                      {onTogglePinTrack && (
+                        <TrackPinButton
+                          trackId={track.id}
+                          trackTitle={track.title}
+                          isPinned={isPinned}
+                          onTogglePinTrack={() =>
+                            handlePinToggle(track, isPinned, index)
+                          }
+                        />
+                      )}
+                      <DownloadTrackPlanButton
+                        track={track}
+                        nodesById={nodesById}
+                        enrolledCourseIds={enrolledIds}
+                        activeState={
+                          isDownloadActive ? trackStatus.state : "idle"
+                        }
+                        onFeedback={(state) =>
+                          reportTrackStatus(
+                            state,
+                            state === "downloaded"
+                              ? `Downloaded study plan for ${track.title}`
+                              : `Download failed for ${track.title}`,
+                            track.id,
+                          )
+                        }
+                      />
                     </div>
                   </article>
                 );
@@ -276,9 +415,11 @@ export function MyLearningView({
             </div>
           ) : (
             <p className="empty">
-              No active degree tracks yet.{" "}
-              <a href="#/courses">Explore self-study degree tracks</a> to pick a
-              track and enroll in its foundation courses.
+              No active or pinned degree tracks yet.{" "}
+              <a ref={emptyExploreLinkRef} href="#/courses">
+                Explore self-study degree tracks
+              </a>{" "}
+              to pin a target track or enroll in its foundation courses.
             </p>
           )}
         </section>

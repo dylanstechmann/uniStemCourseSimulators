@@ -1,6 +1,6 @@
 # Engineering Statics Scope Crosswalk
 
-This crosswalk covers `statics` version `0.2.0` (14 proposed weeks, 17 modules/lessons; Wave 6K 2026-12-21 quantitative deepening of modules 01–12 with first-principles KaTeX derivations, scaling tables, physical confounders, +12 derivation-level numeric practice items, +12 retrieval cards, and deepened `statics:case` rubric). It is an AI-assisted comparison against official public MIT OpenCourseWare, OpenStax, and Engineering LibreTexts comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, PE licensure, or building-code qualification.
+This crosswalk covers `statics` version `0.3.0` (14 proposed weeks, 17 modules/lessons; 118 formative practice items including +2 AST-allowlisted `symbolic` and +2 fixed-axis `graph` items added in Wave 17D on 2026-12-25, plus 17 seeded `authored-variants-v1` variants, 80 retrieval cards, and 6 zero-point Case studio entries; Wave 6K 2026-12-21 quantitative deepening of modules 01–12 with first-principles KaTeX derivations, scaling tables, physical confounders, +12 derivation-level numeric practice items, +12 retrieval cards, and deepened `statics:case` rubric). It is an AI-assisted comparison against official public MIT OpenCourseWare, OpenStax, and Engineering LibreTexts comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, PE licensure, or building-code qualification.
 
 ## Comparator boundaries
 

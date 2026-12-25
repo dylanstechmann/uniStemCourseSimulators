@@ -720,8 +720,13 @@ def test_real_repository_exposes_degree_tracks_and_expanded_course_routes():
         "track-materials-manufacturing-open-hardware",
         "track-energy-systems-electrochemistry-thermal",
         "track-synthetic-biology-biomanufacturing",
+        "track-semiconductors-photonics-microsystems",
+        "track-water-environmental-regenerative-infrastructure",
     ]
+    assert [track.track_group for track in curriculum.degree_tracks[:4]] == ["mission"] * 4
+    assert [track.track_group for track in curriculum.degree_tracks[4:]] == ["discipline"] * 16
     for track in curriculum.degree_tracks:
+        assert track.track_group in ("mission", "discipline")
         disclaimer = track.non_credential_disclaimer.lower()
         assert "not" in disclaimer or "no " in disclaimer
         assert "credit" in disclaimer or "accredit" in disclaimer
@@ -766,3 +771,137 @@ def test_real_repository_exposes_degree_tracks_and_expanded_course_routes():
         first_question = repository.questions(course_id)[0]
         public = repository.public_question(first_question)
         assert "solution_spec" not in public.model_dump()
+
+
+def test_repository_caches_manifest_catalog_curriculum_and_sources_safely(content_root, monkeypatch):
+    repository = ContentRepository(content_root)
+
+    # Missing optional sources/registry.json returns [] cleanly without caching failure
+    assert repository.sources() == []
+
+    # Manifest cache hit, deep-copy isolation, and disk invalidation
+    original_read = repository._read
+    manifest_reads = []
+
+    def counting_read(course_id, relative):
+        if relative == "course.json":
+            manifest_reads.append(course_id)
+        return original_read(course_id, relative)
+
+    monkeypatch.setattr(repository, "_read", counting_read)
+
+    m1 = repository.manifest("test-course")
+    m1["title"] = "Mutated by caller"
+    m1["modules"][0]["title"] = "Mutated module"
+    m2 = repository.manifest("test-course")
+    assert m2["title"] == "Fixture"
+    assert m2["modules"][0]["title"] == "Controls"
+    assert len(manifest_reads) == 1
+
+    # Catalog & curriculum cache hits and defensive copy isolation
+    c1 = repository.catalog()
+    c1[0].title = "Mutated catalog"
+    c2 = repository.catalog()
+    assert c2[0].title == "Fixture"
+    assert len(manifest_reads) == 1
+
+    cur1 = repository.curriculum()
+    cur1.nodes[0].title = "Mutated node"
+    cur2 = repository.curriculum()
+    assert cur2.nodes[0].title == "Fixture"
+    assert len(manifest_reads) == 1
+
+    # Disk mutation on course.json invalidates manifest, catalog, and curriculum immediately
+    manifest_path = content_root / "courses" / "test-course" / "course.json"
+    updated_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    updated_manifest["title"] = "Updated Fixture Title"
+    manifest_path.write_text(json.dumps(updated_manifest), encoding="utf-8")
+    stat = manifest_path.stat()
+    os.utime(manifest_path, ns=(stat.st_atime_ns, stat.st_mtime_ns + 1_000_000))
+
+    assert repository.manifest("test-course")["title"] == "Updated Fixture Title"
+    assert repository.catalog()[0].title == "Updated Fixture Title"
+    assert repository.curriculum().nodes[0].title == "Updated Fixture Title"
+    assert len(manifest_reads) == 2
+
+    # Disk mutation on curriculum-map.json invalidates curriculum()
+    map_path = content_root / "curriculum-map.json"
+    updated_map = json.loads(map_path.read_text(encoding="utf-8"))
+    updated_map["description"] = "Updated map description"
+    map_path.write_text(json.dumps(updated_map), encoding="utf-8")
+    map_stat = map_path.stat()
+    os.utime(map_path, ns=(map_stat.st_atime_ns, map_stat.st_mtime_ns + 1_000_000))
+    assert repository.curriculum().description == "Updated map description"
+
+    # Sources cache hit, defensive dict copy, and disk invalidation
+    sources_dir = content_root / "sources"
+    sources_dir.mkdir(exist_ok=True)
+    registry_path = sources_dir / "registry.json"
+    registry_path.write_text(
+        json.dumps({"sources": [{"id": "s1", "title": "Source 1", "url": "https://example.org", "institution": "Inst", "license": "CC-BY-4.0"}]}),
+        encoding="utf-8",
+    )
+    s1 = repository.sources()
+    s1[0]["title"] = "Mutated source"
+    s2 = repository.sources()
+    assert s2[0]["title"] == "Source 1"
+
+    registry_path.write_text(
+        json.dumps({"sources": [{"id": "s1", "title": "Source 1 Revised", "url": "https://example.org", "institution": "Inst", "license": "CC-BY-4.0"}]}),
+        encoding="utf-8",
+    )
+    reg_stat = registry_path.stat()
+    os.utime(registry_path, ns=(reg_stat.st_atime_ns, reg_stat.st_mtime_ns + 1_000_000))
+    assert repository.sources()[0]["title"] == "Source 1 Revised"
+
+    # Archived package_snapshot mode bypasses disk stat caching cleanly
+    archived = ContentRepository(
+        content_root,
+        package_snapshot=("test-course", repository.package_files("test-course")),
+        archived_version="0.1.0",
+    )
+    assert archived.manifest("test-course")["title"] == "Updated Fixture Title"
+    assert archived._manifest_cache == {}
+
+
+def test_question_cache_lru_eviction_and_stale_version_cleanup(content_root):
+    repository = ContentRepository(content_root)
+    base_course = content_root / "courses" / "test-course"
+    base_manifest = json.loads((base_course / "course.json").read_text(encoding="utf-8"))
+    base_bank = json.loads((base_course / "question-banks" / "practice.json").read_text(encoding="utf-8"))
+
+    # Create 35 course banks to exceed _MAX_QUESTION_CACHE_ENTRIES (32)
+    for idx in range(35):
+        cid = f"course-{idx:02d}"
+        cdir = content_root / "courses" / cid
+        (cdir / "question-banks").mkdir(parents=True)
+        (cdir / "course.json").write_text(
+            json.dumps({**base_manifest, "id": cid}),
+            encoding="utf-8",
+        )
+        (cdir / "question-banks" / "practice.json").write_text(
+            json.dumps({**base_bank, "course_id": cid}),
+            encoding="utf-8",
+        )
+
+    for idx in range(35):
+        repository.questions(f"course-{idx:02d}")
+
+    assert len(repository._question_cache) == 32
+    cached_courses = {key[0] for key in repository._question_cache}
+    assert "course-00" not in cached_courses
+    assert "course-02" not in cached_courses
+    assert "course-03" in cached_courses
+    assert "course-34" in cached_courses
+
+    # Updating course-34 evicts its previous version rather than keeping two entries
+    bank_34 = content_root / "courses" / "course-34" / "question-banks" / "practice.json"
+    updated_34 = json.loads(bank_34.read_text(encoding="utf-8"))
+    updated_34["questions"][0]["prompt"] = "Updated 34 prompt"
+    bank_34.write_text(json.dumps(updated_34), encoding="utf-8")
+    stat = bank_34.stat()
+    os.utime(bank_34, ns=(stat.st_atime_ns, stat.st_mtime_ns + 1_000_000))
+
+    assert repository.questions("course-34")[0]["prompt"] == "Updated 34 prompt"
+    assert sum(1 for key in repository._question_cache if key[0] == "course-34") == 1
+    assert len(repository._question_cache) == 32

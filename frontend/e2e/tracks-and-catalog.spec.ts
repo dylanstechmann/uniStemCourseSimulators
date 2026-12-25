@@ -75,25 +75,25 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
     ),
   ).toBeVisible();
 
-  expect(curriculum.degree_tracks).toHaveLength(18);
+  expect(curriculum.degree_tracks).toHaveLength(20);
   for (const track of curriculum.degree_tracks) {
     await expect(
       tracksSection.locator("summary", { hasText: track.title }),
     ).toBeVisible();
   }
 
-  // Verify Wave 14–16 group filters ("All tracks", "Interdisciplinary missions", "Discipline degrees") and Expand/Collapse all.
+  // Verify Wave 14–17 group filters ("All tracks", "Interdisciplinary missions", "Discipline degrees") and Expand/Collapse all.
   const trackFilterGroup = tracksSection.getByRole("group", {
     name: "Filter degree tracks by type",
   });
   await expect(trackFilterGroup).toBeVisible();
   await expect(
-    trackFilterGroup.getByRole("button", { name: "All tracks (18)" }),
+    trackFilterGroup.getByRole("button", { name: "All tracks (20)" }),
   ).toHaveAttribute("aria-pressed", "true");
   await trackFilterGroup
-    .getByRole("button", { name: "Discipline degrees (14)" })
+    .getByRole("button", { name: "Discipline degrees (16)" })
     .click();
-  await expect(tracksSection.locator("details.track-card")).toHaveCount(14);
+  await expect(tracksSection.locator("details.track-card")).toHaveCount(16);
   await expect(
     tracksSection.locator("summary", {
       hasText: "Biomedical Engineering (BME)",
@@ -101,14 +101,18 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
   ).toBeVisible();
   await expect(
     tracksSection.locator("summary", {
-      hasText:
-        "Materials Science, Precision Manufacturing & Open-Hardware Fabrication",
+      hasText: "Semiconductors, Photonics, Sensors & Microsystems",
+    }),
+  ).toBeVisible();
+  await expect(
+    tracksSection.locator("summary", {
+      hasText: "Environmental, Water & Closed-Loop Facility Systems",
     }),
   ).toBeVisible();
   await trackFilterGroup
-    .getByRole("button", { name: "All tracks (18)" })
+    .getByRole("button", { name: "All tracks (20)" })
     .click();
-  await expect(tracksSection.locator("details.track-card")).toHaveCount(18);
+  await expect(tracksSection.locator("details.track-card")).toHaveCount(20);
 
   // Expand the Regenerative Medicine & Bioengineering track via keyboard.
   const regenTrack = curriculum.degree_tracks.find(
@@ -148,6 +152,24 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
       name: `Download study plan (.md) for ${regenTrack.title}`,
     }),
   ).toBeVisible();
+
+  // Wave 17: Pin target track -> "Pinned targets (1)" pill -> unpin falls back cleanly to All tracks (20) with zero API writes.
+  const pinButton = regenCard.getByRole("button", {
+    name: `Pin target track for ${regenTrack.title}`,
+  });
+  await expect(pinButton).toHaveAttribute("aria-pressed", "false");
+  await pinButton.click();
+  await expect(pinButton).toHaveAttribute("aria-pressed", "true");
+  const pinnedFilterBtn = trackFilterGroup.getByRole("button", {
+    name: "Pinned targets (1)",
+  });
+  await expect(pinnedFilterBtn).toBeVisible();
+  await pinnedFilterBtn.click();
+  await expect(tracksSection.locator("details.track-card")).toHaveCount(1);
+  await pinButton.click();
+  await expect(pinButton).toHaveAttribute("aria-pressed", "false");
+  await expect(pinnedFilterBtn).toBeHidden();
+  await expect(tracksSection.locator("details.track-card")).toHaveCount(20);
 
   await expectBasicAccessibility(page);
 

@@ -5912,6 +5912,396 @@
           "Original synthetic medicinal chemistry practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "medicinal-chemistry-2:symbolic-ligand-efficiency",
+      "type": "symbolic",
+      "prompt": "Using the standard 298 K medicinal-chemistry approximation R * T * ln(10) = 1.37 kcal/mol, a synthetic nonclinical ligand exhibits potency pIC50 and contains N_heavy non-hydrogen (heavy) atoms. Enter a rational symbolic expression for its heavy-atom Ligand Efficiency (LE, in kcal/(mol*HA)) in terms of pIC50 and N_heavy using the numerical constant 1.37.",
+      "points": 2,
+      "objective_ids": [
+        "medicinal-chemistry-2-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "1.37 * pIC50 / N_heavy",
+        "variables": [
+          "pIC50",
+          "N_heavy"
+        ],
+        "assumptions": {
+          "pIC50": {
+            "positive": true
+          },
+          "N_heavy": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Multiply pIC50 by the standard-temperature free-energy factor 1.37 and divide by the heavy-atom count N_heavy.",
+        "solution": "Normalizing binding free energy -Delta G^o approx 1.37 * pIC50 by non-hydrogen atom count yields LE = 1.37 * pIC50 / N_heavy.",
+        "lesson_ids": [
+          "medicinal-chemistry-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic nonclinical medicinal chemistry symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "medicinal-chemistry-10:symbolic-well-stirred-extraction-ratio",
+      "type": "symbolic",
+      "prompt": "In a strictly synthetic, nonclinical well-stirred hepatic clearance teaching model (excluding clinical pharmacokinetics, regulatory filings, or dosing claims), a well-mixed venous-equilibrium compartment with hepatic blood flow Q_h clears a compound having unbound fraction f_u and organ-scaled unbound intrinsic clearance CL_int. Enter a rational symbolic expression for the hepatic extraction ratio E_H in terms of f_u, CL_int, and Q_h.",
+      "points": 2,
+      "objective_ids": [
+        "medicinal-chemistry-10-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "f_u * CL_int / (Q_h + f_u * CL_int)",
+        "variables": [
+          "f_u",
+          "CL_int",
+          "Q_h"
+        ],
+        "assumptions": {
+          "f_u": {
+            "positive": true
+          },
+          "CL_int": {
+            "positive": true
+          },
+          "Q_h": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Divide the effective intrinsic clearance term f_u * CL_int by the sum of hepatic blood flow Q_h and f_u * CL_int.",
+        "solution": "Steady-state venous-equilibrium mass balance Q_h * (C_in - C_out) = f_u * CL_int * C_out solves to E_H = (C_in - C_out) / C_in = f_u * CL_int / (Q_h + f_u * CL_int).",
+        "lesson_ids": [
+          "medicinal-chemistry-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic nonclinical medicinal chemistry symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "medicinal-chemistry-2:graph-ligand-efficiency-vs-heavy-atoms",
+      "type": "graph",
+      "prompt": "Using the synthetic nonclinical analog replicates below—all maintaining fixed potency pIC50 = 6.00 while inactive molecular bulk expands heavy-atom count N_heavy from 15 to 20 to 30 (obeying LE = 1.37 * 6.00 / N_heavy = 8.22 / N_heavy kcal/(mol*HA))—compute each analog's mean ligand efficiency LE and plot the three (N_heavy, LE) coordinates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Heavy-atom count N_heavy",
+          "minimum": 10,
+          "maximum": 35
+        },
+        "y_axis": {
+          "label": "Mean ligand efficiency LE (kcal/(mol*HA))",
+          "minimum": 0,
+          "maximum": 0.7
+        },
+        "points": [
+          {
+            "id": "nha_15",
+            "label": "N_heavy = 15 (fragment)"
+          },
+          {
+            "id": "nha_20",
+            "label": "N_heavy = 20 (lead)"
+          },
+          {
+            "id": "nha_30",
+            "label": "N_heavy = 30 (inflated analog)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "nha_15",
+            "x": 15,
+            "values": [
+              0.538,
+              0.548,
+              0.558
+            ]
+          },
+          {
+            "id": "nha_20",
+            "x": 20,
+            "values": [
+              0.401,
+              0.411,
+              0.421
+            ]
+          },
+          {
+            "id": "nha_30",
+            "x": 30,
+            "values": [
+              0.264,
+              0.274,
+              0.284
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "medicinal-chemistry-2-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "nha_15",
+            "x": 15,
+            "y": 0.548,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "nha_20",
+            "x": 20,
+            "y": 0.411,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "nha_30",
+            "x": 30,
+            "y": 0.274,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          }
+        ],
+        "rubric": [
+          {
+            "id": "nha_15_x",
+            "criterion": "Fragment heavy-atom count x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The compact fragment analog has N_heavy = 15 heavy atoms."
+            ]
+          },
+          {
+            "id": "nha_15_y",
+            "criterion": "Fragment mean ligand efficiency coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.538, 0.548, 0.558] average to LE = 0.548 kcal/(mol*HA) = 8.22 / 15."
+            ]
+          },
+          {
+            "id": "nha_20_x",
+            "criterion": "Lead heavy-atom count x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The mid-size lead analog has N_heavy = 20 heavy atoms."
+            ]
+          },
+          {
+            "id": "nha_20_y",
+            "criterion": "Lead mean ligand efficiency coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.401, 0.411, 0.421] average to LE = 0.411 kcal/(mol*HA) = 8.22 / 20."
+            ]
+          },
+          {
+            "id": "nha_30_x",
+            "criterion": "Inflated analog heavy-atom count x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The expanded analog has N_heavy = 30 heavy atoms."
+            ]
+          },
+          {
+            "id": "nha_30_y",
+            "criterion": "Inflated analog mean ligand efficiency coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.264, 0.274, 0.284] average to LE = 0.274 kcal/(mol*HA) = 8.22 / 30."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three LE replicates at each heavy-atom count and verify inverse scaling LE = 8.22 / N_heavy.",
+        "solution": "The sample means are (15, 0.548), (20, 0.411), and (30, 0.274), showing how doubling molecular size without improving potency halves LE below the 0.30 efficiency benchmark.",
+        "lesson_ids": [
+          "medicinal-chemistry-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic nonclinical medicinal chemistry interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "medicinal-chemistry-1:graph-receptor-occupancy-vs-normalized-concentration",
+      "type": "graph",
+      "prompt": "Using the synthetic nonclinical reversible 1:1 Langmuir binding replicates below (obeying fractional receptor occupancy theta = u / (1 + u) where u = [L]/K_d is normalized free ligand concentration), compute the mean fractional occupancy at [L]/K_d = 1, 3, and 9 and plot the three ([L]/K_d, theta) coordinates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Normalized free ligand concentration [L]/K_d",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "y_axis": {
+          "label": "Mean fractional receptor occupancy theta",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "points": [
+          {
+            "id": "ratio_1",
+            "label": "[L]/K_d = 1"
+          },
+          {
+            "id": "ratio_3",
+            "label": "[L]/K_d = 3"
+          },
+          {
+            "id": "ratio_9",
+            "label": "[L]/K_d = 9"
+          }
+        ],
+        "observations": [
+          {
+            "id": "ratio_1",
+            "x": 1,
+            "values": [
+              0.48,
+              0.50,
+              0.52
+            ]
+          },
+          {
+            "id": "ratio_3",
+            "x": 3,
+            "values": [
+              0.73,
+              0.75,
+              0.77
+            ]
+          },
+          {
+            "id": "ratio_9",
+            "x": 9,
+            "values": [
+              0.88,
+              0.90,
+              0.92
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "medicinal-chemistry-1-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "ratio_1",
+            "x": 1,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "ratio_3",
+            "x": 3,
+            "y": 0.75,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "ratio_9",
+            "x": 9,
+            "y": 0.9,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          }
+        ],
+        "rubric": [
+          {
+            "id": "ratio_1_x",
+            "criterion": "Half-saturation concentration ratio x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Half-maximal occupancy occurs at normalized concentration [L]/K_d = 1."
+            ]
+          },
+          {
+            "id": "ratio_1_y",
+            "criterion": "Half-saturation mean occupancy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.48, 0.50, 0.52] average to theta = 0.50 = 1 / (1 + 1)."
+            ]
+          },
+          {
+            "id": "ratio_3_x",
+            "criterion": "Three-fold K_d concentration ratio x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The intermediate binding condition is plotted at [L]/K_d = 3."
+            ]
+          },
+          {
+            "id": "ratio_3_y",
+            "criterion": "Three-fold K_d mean occupancy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.73, 0.75, 0.77] average to theta = 0.75 = 3 / (1 + 3)."
+            ]
+          },
+          {
+            "id": "ratio_9_x",
+            "criterion": "Nine-fold K_d concentration ratio x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Ninety-percent occupancy occurs at normalized concentration [L]/K_d = 9."
+            ]
+          },
+          {
+            "id": "ratio_9_y",
+            "criterion": "Nine-fold K_d mean occupancy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.88, 0.90, 0.92] average to theta = 0.90 = 9 / (1 + 9)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three occupancy replicates at each [L]/K_d ratio and check Langmuir saturation theta = ([L]/K_d) / (1 + [L]/K_d).",
+        "solution": "The sample means are (1, 0.50), (3, 0.75), and (9, 0.90), showing saturating hyperbolic diminishing returns as concentration rises from K_d to 9 * K_d.",
+        "lesson_ids": [
+          "medicinal-chemistry-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic nonclinical medicinal chemistry interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

@@ -92,9 +92,9 @@ describe("QuickJumpDialog native modal palette", () => {
     expect(toolResult).toHaveAttribute("href", "#/tools/diffusion");
 
     await user.clear(searchInput);
-    await user.type(searchInput, "van Deemter");
+    await user.type(searchInput, "Van Deemter");
     const benchResult = screen.getByRole("link", {
-      name: /RP-HPLC van Deemter & column fault triage/,
+      name: /RP-HPLC Van Deemter efficiency & column\/detector triage/,
     });
     expect(benchResult).toHaveAttribute(
       "href",

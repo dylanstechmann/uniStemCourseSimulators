@@ -1,4 +1,4 @@
-"""Medicinal Chemistry 0.2.0 package validation, provenance, CSV & independent recalculations."""
+"""Medicinal Chemistry 0.3.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/medicinal-chemistry"
@@ -427,7 +428,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_medicinal_chemistry_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -437,7 +438,7 @@ def test_medicinal_chemistry_package_structure_provenance_and_exclusions():
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert all("course_outcome_ids" in obj for obj in MANIFEST["lesson_objectives"])
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 34
 
     expected_num_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}
@@ -454,6 +455,13 @@ def test_medicinal_chemistry_package_structure_provenance_and_exclusions():
     assert len(expected_di_ids) == 17
     assert sum(1 for q in BANK.values() if q["type"] == "single_choice") == 34
     assert sum(1 for q in BANK.values() if q["type"] == "multiple_select") == 17
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    for assessment in MANIFEST["assessments"]:
+        if assessment["question_ids"]:
+            assert assessment["points"] == sum(
+                BANK[qid]["points"] for qid in assessment["question_ids"]
+            ), assessment["id"]
 
     assert not list((COURSE / "assessment-specs").glob("*-candidate.json"))
     assert (COURSE / "assessment-specs/ligand-mpo-candidates.csv").is_file()
@@ -675,3 +683,25 @@ def test_medicinal_chemistry_csv_traces_rehearsal_and_project_candidates():
     for cid in ("P_M1", "P_M2", "P_M3", "P_M4"):
         assert cid in guide
     assert "4.20" in guide
+
+
+def test_medicinal_chemistry_symbolic_and_graph_items_grade():
+    assert_symbolic_and_graph_items(
+        BANK,
+        [
+            (
+                f"{CID}-2:symbolic-ligand-efficiency",
+                "(137 / 100) * (pIC50 / N_heavy)",
+                "1.37 * N_heavy / pIC50",
+            ),
+            (
+                f"{CID}-10:symbolic-well-stirred-extraction-ratio",
+                "1 - Q_h / (Q_h + f_u * CL_int)",
+                "Q_h / (Q_h + f_u * CL_int)",
+            ),
+        ],
+        (
+            f"{CID}-2:graph-ligand-efficiency-vs-heavy-atoms",
+            f"{CID}-1:graph-receptor-occupancy-vs-normalized-concentration",
+        ),
+    )

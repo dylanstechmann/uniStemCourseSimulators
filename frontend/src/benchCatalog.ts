@@ -132,6 +132,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "instrumentation-and-sensors",
       "lab-measurement",
       "precision-manufacturing-open-hardware-fabrication",
+      "computer-vision-perception-autonomous-robotics",
     ],
   },
   {
@@ -195,7 +196,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
   },
   {
     id: "hplc-van-deemter-and-column-triage",
-    title: "RP-HPLC van Deemter & column fault triage",
+    title: "RP-HPLC Van Deemter efficiency & column/detector triage",
     category: "facilities-nuclear",
     courseIds: [
       "analytical-chemistry",
@@ -203,11 +204,12 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "organic-chemistry-2",
       "biochemistry",
       "drug-discovery-translation",
+      "protein-engineering-structural-bioinformatics",
     ],
   },
   {
     id: "ddpcr-vector-titer-and-contamination-triage",
-    title: "ddPCR vector titer, Poisson λ & contamination triage",
+    title: "Synthetic ddPCR AAV vector titer & contamination triage",
     category: "cell-culture",
     courseIds: [
       "gene-therapy",
@@ -220,7 +222,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
   },
   {
     id: "tensile-and-rosette-strain-gauge-triage",
-    title: "Tensile bench & 0°/45°/90° strain-rosette triage",
+    title: "Uniaxial tensile & 0°/45°/90° rosette strain-gauge triage",
     category: "facilities-nuclear",
     courseIds: [
       "mechanics-of-materials",
@@ -234,7 +236,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
   },
   {
     id: "thermal-hydraulics-loop-and-dnb-margin-triage",
-    title: "Electrically heated thermal-hydraulics loop & DNBR margin triage",
+    title: "Pressurized thermal-hydraulics loop & DNB margin triage",
     category: "facilities-nuclear",
     courseIds: [
       "nuclear-thermal-hydraulics-materials",
@@ -248,7 +250,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
   },
   {
     id: "embedded-pid-and-adc-aliasing-triage",
-    title: "Embedded PID bring-up & ADC anti-aliasing triage",
+    title: "Embedded PID loop bring-up & ADC aliasing triage",
     category: "automation-electronics-biofab",
     courseIds: [
       "embedded-systems",
@@ -259,11 +261,13 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "robotics-mechatronics",
       "robotics",
       "signals-control",
+      "computer-vision-perception-autonomous-robotics",
     ],
   },
   {
     id: "dls-nanoparticle-sizing-and-dlvo-triage",
-    title: "DLS nanoparticle sizing & DLVO colloidal stability triage",
+    title:
+      "Dynamic light scattering (DLS) nanoparticle sizing & DLVO stability triage",
     category: "automation-electronics-biofab",
     courseIds: [
       "nanomedicine",
@@ -275,7 +279,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
   },
   {
     id: "elisa-standard-curve-and-hook-effect-triage",
-    title: "Sandwich ELISA 4PL standard-curve & hook-effect triage",
+    title: "Synthetic sandwich ELISA 4PL standard curve & hook-effect triage",
     category: "cell-culture",
     courseIds: [
       "immunology",
@@ -284,11 +288,12 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "tissue-engineered-drug-discovery",
       "analytical-chemistry",
       "biochemistry",
+      "protein-engineering-structural-bioinformatics",
     ],
   },
   {
     id: "concrete-cylinder-compression-and-rebar-qa-triage",
-    title: "Concrete cylinder compression & rebar cover/UPV QA triage",
+    title: "Concrete cylinder compression & structural rebar QA triage",
     category: "facilities-nuclear",
     courseIds: [
       "construction-engineering",
@@ -300,7 +305,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
   },
   {
     id: "microgrid-inverter-sync-and-relay-triage",
-    title: "Two-inverter microgrid synchrocheck, 87B relay & droop triage",
+    title: "Microgrid inverter synchronization & protective relay triage",
     category: "facilities-nuclear",
     courseIds: [
       "power-systems-lab-energy",
@@ -313,7 +318,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
   },
   {
     id: "enzyme-kinetics-and-uv-vis-unknown-triage",
-    title: "UV-Vis 340 nm enzyme kinetics & Beer–Lambert linearity triage",
+    title: "Enzyme kinetics & UV-Vis 340 nm unknown triage",
     category: "wet-lab-biosafety",
     courseIds: [
       "biochemistry",
@@ -324,6 +329,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "medicinal-chemistry",
       "cell-biology",
       "physiology",
+      "protein-engineering-structural-bioinformatics",
     ],
   },
   {
@@ -412,6 +418,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "cell-biology",
       "biophysics",
       "biomedical-engineering-design",
+      "computer-vision-perception-autonomous-robotics",
     ],
   },
   {
@@ -447,6 +454,32 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "lab-biosafety",
       "construction-engineering",
       "biotherapeutic-manufacturing",
+    ],
+  },
+  {
+    id: "semiconductor-mosfet-iv-and-photodiode-triage",
+    title:
+      "Semiconductor MOSFET I–V, gate-leakage & photodiode responsivity triage",
+    category: "automation-electronics-biofab",
+    courseIds: [
+      "semiconductor-devices-photonics-microfabrication",
+      "analog-electronics",
+      "digital-electronics",
+      "optics-photonics-microscopy",
+      "materials-science",
+    ],
+  },
+  {
+    id: "water-ro-membrane-fouling-and-uv-triage",
+    title:
+      "Reverse-osmosis membrane fouling, salt-rejection & UV-C fluence triage",
+    category: "facilities-nuclear",
+    courseIds: [
+      "water-resources-closed-loop-environmental-engineering",
+      "fluid-mechanics",
+      "chemical-engineering-foundations",
+      "hvac-cleanrooms-environmental-control",
+      "agriculture-construction-habitats",
     ],
   },
 ];

@@ -951,6 +951,13 @@ ol {
 .track-card > summary::marker {
   color: var(--pine);
 }
+.track-summary-heading {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
+}
 .pathway-title {
   font-weight: 750;
   line-height: 1.35;
@@ -1595,10 +1602,56 @@ ol {
   border-color: var(--ok-border);
   color: var(--ok-ink);
 }
+.course-prereq-status-chip.is-ready {
+  background: var(--avail-bg);
+  border-color: var(--avail-ink);
+  color: var(--avail-ink);
+}
 .course-prereq-status-chip.is-pending {
   background: var(--warn-bg);
   border-color: var(--warn-border);
   color: var(--warn-ink);
+}
+.course-unlocks-subheading {
+  font-size: 0.92rem;
+  margin: 12px 0 8px;
+  color: var(--pine-dark);
+}
+.course-unlocks-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.course-unlocks-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+.course-unlocks-item a {
+  font-weight: 650;
+}
+.course-unlocks-item .course-prereq-status-chip {
+  margin-inline-start: 0;
+}
+.course-unlocks-recommended {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.course-unlocks-recommended > summary {
+  cursor: pointer;
+  font-weight: 650;
+  font-size: 0.9rem;
+  color: var(--pine-dark);
+  min-block-size: 36px;
+  display: list-item;
+  padding: 4px 0;
+}
+.course-unlocks-recommended .course-unlocks-list {
+  margin-top: 10px;
 }
 .workspace-grid {
   display: grid;
@@ -2485,6 +2538,8 @@ footer {
 }
 @media (pointer: coarse) {
   .copy-button,
+  .track-pin-button,
+  .course-unlocks-recommended > summary,
   .track-filter-banner-actions a,
   .track-filter-banner-actions button {
     min-block-size: 44px;
@@ -2497,13 +2552,24 @@ footer {
   align-items: center;
   gap: 0.5rem;
 }
-.copy-button {
+.copy-button,
+.track-pin-button {
   min-inline-size: 44px;
   min-block-size: 40px;
   min-height: 40px;
   padding: 0.35rem 0.75rem;
   font-size: 0.84rem;
   line-height: 1.2;
+}
+.track-pin-button[aria-pressed="true"] {
+  background: var(--primary-bg);
+  border-color: var(--primary-bg);
+  color: var(--primary-ink);
+  box-shadow: inset 0 -2px 0 var(--lime);
+}
+.track-pin-button[aria-pressed="true"]:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
 }
 .copy-button[data-copied],
 .copy-button[data-downloaded] {
@@ -2522,16 +2588,8 @@ footer {
   font-size: 0.82rem;
   font-weight: 650;
   color: var(--pine-dark);
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-.copy-status[data-state="copied"],
-.copy-status[data-state="downloaded"] {
-  opacity: 1;
-  color: var(--pine-dark);
 }
 .copy-status[data-state="failed"] {
-  opacity: 1;
   color: var(--error-ink);
 }
 .track-actions-status {
@@ -3273,8 +3331,11 @@ footer {
 .high-contrast .learning-next-course-link,
 .high-contrast .course-track-stage-pill,
 .high-contrast .course-prereq-status-chip,
+.high-contrast .tag-pinned,
+.high-contrast .track-pin-button,
 .high-contrast .track-actions .copy-button,
-.high-contrast .track-download-control .copy-button {
+.high-contrast .track-download-control .copy-button,
+.high-contrast .learning-card-actions .copy-button {
   border-color: var(--ink);
 }
 
@@ -3443,6 +3504,25 @@ footer {
   min-width: 0;
 }
 
+.learning-track-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  margin-bottom: 0.5rem;
+}
+
+.learning-track-header .eyebrow {
+  margin-bottom: 0;
+}
+
+.learning-track-status {
+  display: block;
+  min-height: 1.4em;
+  margin: 0 0 10px;
+}
+
 .learning-track-card h3 {
   font-size: 1.15rem;
   line-height: 1.35;
@@ -3533,6 +3613,12 @@ footer {
   background: var(--warn-bg);
   color: var(--warn-ink);
   border: 1px solid var(--warn-border);
+}
+
+.tag-pinned {
+  background: var(--avail-bg);
+  color: var(--avail-ink);
+  border: 1px solid var(--avail-ink);
 }
 
 .learning-bookmark-hint {
@@ -3694,6 +3780,7 @@ dialog::backdrop {
   .topbar-controls,
   .copy-control,
   .track-actions-status,
+  .learning-track-status,
   .track-download-control,
   .bench-debrief-actions,
   .gradebook-filters,

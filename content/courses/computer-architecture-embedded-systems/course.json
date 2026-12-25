@@ -6,7 +6,7 @@
   "domain": "Electrical and computer engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Computer Architecture & Embedded Systems course package across 14 proposed weeks (16 modules/lessons, 96 practice items with seeded authored-variants-v1 variants, 64 retrieval cards, 1 synthetic CSV timing/cache/bus virtual lab, 1 optional real-time firmware audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-20 (0.2.0): Wave 6J quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 6.004 / 6.823 / Hennessy-Patterson / Buttazzo university rigor), quantitative scaling/regime tables, and microarchitectural/real-time confounder diagnostics; added 12 derivation-level numeric practice items (96 -> 108, preserving all 22 seeded variants), 12 retrieval cards (64 -> 76), and expanded Case studio rubric covering Roofline memory-vs-compute identifiability, AMAT/TLB vs. CRPD WCET inflation separation, and DVFS-vs-race-to-sleep energy crossover checks. Remains partial, unreviewed, and formative-only."
+      "2026-12-20 (0.2.0): Wave 6J quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 6.004 / 6.823 / Hennessy-Patterson / Buttazzo university rigor), quantitative scaling/regime tables, and microarchitectural/real-time confounder diagnostics; added 12 derivation-level numeric practice items (96 -> 108, preserving all 22 seeded variants), 12 retrieval cards (64 -> 76), and expanded Case studio rubric covering Roofline memory-vs-compute identifiability, AMAT/TLB vs. CRPD WCET inflation separation, and DVFS-vs-race-to-sleep energy crossover checks. Remains partial, unreviewed, and formative-only.",
+      "2026-12-25 (0.3.0): Wave 17D added 4 original formative items (2 AST-allowlisted symbolic rational-expression checks on Amdahl speedup 1/((1-f)+f/S) and cache AMAT t_hit+m*t_miss; 2 fixed-axis interactive SVG graph checks on Amdahl speedup vs. parallel core count S and cache AMAT vs. L1 miss rate m; 108 -> 112 items) across Lessons 1 and 4 while preserving partial, unreviewed, formative-only status and null workload."
     ]
   },
   "prerequisites": {
@@ -634,7 +635,9 @@
             "comp-arch-1:isa-encoding-select",
             "comp-arch-1:critical-path-slack",
             "comp-arch-1:amdahl-ceiling",
-            "comp-arch-1:gustafson-scaled-speedup"
+            "comp-arch-1:gustafson-scaled-speedup",
+            "comp-arch-1:symbolic-amdahl-speedup",
+            "comp-arch-1:graph-amdahl-speedup-vs-cores"
           ],
           "card_ids": [
             "computer-architecture-embedded-systems-1-card-1",
@@ -745,7 +748,9 @@
             "comp-arch-4:three-cs-select",
             "comp-arch-4:conflict-miss-associativity",
             "comp-arch-4:write-allocate-tradeoff",
-            "comp-arch-4:wb-wt-traffic-ratio"
+            "comp-arch-4:wb-wt-traffic-ratio",
+            "comp-arch-4:symbolic-cache-amat",
+            "comp-arch-4:graph-cache-amat-vs-miss-rate"
           ],
           "card_ids": [
             "computer-architecture-embedded-systems-4-card-1",
@@ -1215,9 +1220,11 @@
         "comp-arch-1:isa-encoding-select",
         "comp-arch-1:critical-path-slack",
         "comp-arch-1:amdahl-ceiling",
-        "comp-arch-1:gustafson-scaled-speedup"
+        "comp-arch-1:gustafson-scaled-speedup",
+        "comp-arch-1:symbolic-amdahl-speedup",
+        "comp-arch-1:graph-amdahl-speedup-vs-cores"
       ],
-      "points": 10
+      "points": 15
     },
     {
       "id": "computer-architecture-embedded-systems-2-practice",
@@ -1287,9 +1294,11 @@
         "comp-arch-4:three-cs-select",
         "comp-arch-4:conflict-miss-associativity",
         "comp-arch-4:write-allocate-tradeoff",
-        "comp-arch-4:wb-wt-traffic-ratio"
+        "comp-arch-4:wb-wt-traffic-ratio",
+        "comp-arch-4:symbolic-cache-amat",
+        "comp-arch-4:graph-cache-amat-vs-miss-rate"
       ],
-      "points": 11
+      "points": 16
     },
     {
       "id": "computer-architecture-embedded-systems-5-practice",
@@ -1641,10 +1650,15 @@
       "version": "0.2.0",
       "date": "2026-12-20",
       "summary": "Wave 6J quantitative deepening of core reading modules 01-12 with first-principles KaTeX proofs, quantitative scaling/regime tables, and microarchitectural confounders; expanded formative bank to 108 practice items (+12 derivation-level numeric items, preserving 22 authored variants) and 76 retrieval cards (+12), and deepened Case studio identifiability checks. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-25",
+      "summary": "Wave 17D added 2 symbolic rational-expression items (2 points each) and 2 fixed-axis interactive graph items (3 points each) to the public practice bank (108 -> 112 items) across Lessons 1 and 4. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All processor timings, cache miss rates, bus traces, real-time task sets, and power profiles are synthetic analytical models rather than physical silicon or HIL oscilloscope measurements.",
     "Functional-safety certification claims (ISO 26262, DO-178C, IEC 61508, ASIL/DAL compliance), clinical/medical device claims, human dosing, PCB layout/fabrication recipes, operational controller tuning targets, and commercialization are explicitly out of scope.",

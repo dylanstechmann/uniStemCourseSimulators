@@ -1,4 +1,4 @@
-"""Construction Engineering 0.2.0 package validation, link-only provenance, CSV & independent recalculations."""
+"""Construction Engineering 0.3.0 package validation, link-only provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/construction-engineering"
@@ -412,13 +413,20 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_construction_engineering_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
     assert len(MANIFEST["modules"]) == 16 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 48
-    assert len(BANK) == 108 and len(CARDS) == 76 and len(CASES) == 6
+    assert len(BANK) == 112 and len(CARDS) == 76 and len(CASES) == 6
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    for assessment in MANIFEST["assessments"]:
+        if assessment["question_ids"]:
+            assert assessment["points"] == sum(
+                BANK[qid]["points"] for qid in assessment["question_ids"]
+            ), assessment["id"]
 
     assert {m["module_id"] for m in SOURCE_MAP["modules"]} == {m["id"] for m in MANIFEST["modules"]}
     for sid in EXPECTED_SOURCES:
@@ -596,3 +604,25 @@ def test_construction_engineering_csv_traces_rehearsal_and_project_candidates():
     for cid in ("P_F1", "P_F2", "P_F3", "P_F4"):
         assert cid in guide
     assert "2.500" in guide
+
+
+def test_construction_engineering_symbolic_and_graph_items_grade():
+    assert_symbolic_and_graph_items(
+        BANK,
+        [
+            (
+                f"{CID}-9:symbolic-composite-wall-thermal-resistance",
+                "(L1 * k2 + L2 * k1) / (k1 * k2)",
+                "(L1 + L2) / (k1 + k2)",
+            ),
+            (
+                f"{CID}-10:symbolic-crane-overturning-moment",
+                "d_arm * W",
+                "W / d_arm",
+            ),
+        ],
+        (
+            f"{CID}-9:graph-conductive-heat-flux-vs-insulation-thickness",
+            f"{CID}-11:graph-cpm-duration-vs-bottleneck-delay",
+        ),
+    )

@@ -6,7 +6,7 @@
   "domain": "Chemistry",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Medicinal Chemistry course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 34 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV SAR-ADME virtual lab, 1 optional ligand MPO audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-12) to upper-division quantitative medicinal chemistry derivation rigor with step-by-step first-principles KaTeX proofs, scaling/regime comparison tables, and model-breakdown/experimental-confounder diagnostics (also fixing a tab typo in module 11); added 12 derivation-level numeric practice items (102 -> 114 total, 34 variants preserved), 12 retrieval cards (68 -> 80 total), and a deepened quantitative medicinal-chemistry:case rubric while preserving partial, unreviewed, formative-only status."
+      "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-12) to upper-division quantitative medicinal chemistry derivation rigor with step-by-step first-principles KaTeX proofs, scaling/regime comparison tables, and model-breakdown/experimental-confounder diagnostics (also fixing a tab typo in module 11); added 12 derivation-level numeric practice items (102 -> 114 total, 34 variants preserved), 12 retrieval cards (68 -> 80 total), and a deepened quantitative medicinal-chemistry:case rubric while preserving partial, unreviewed, formative-only status.",
+      "2026-12-25 (0.3.0): Added 4 original nonclinical formative items (2 AST-allowlisted symbolic rational-expression checks on heavy-atom ligand efficiency and synthetic well-stirred unbound hepatic extraction ratio; 2 fixed-axis interactive SVG graph checks on ligand efficiency vs. heavy-atom count and fractional receptor occupancy vs. normalized concentration; 114 -> 118 items) across Lessons 1, 2, and 10 while preserving partial, unreviewed, formative-only status and nonclinical/non-dosing scope exclusions."
     ]
   },
   "prerequisites": {
@@ -661,7 +662,8 @@
             "medicinal-chemistry-1:thermo-compensation-select",
             "medicinal-chemistry-1:occupancy-ninety-pct",
             "medicinal-chemistry-1:desolvation-penalty",
-            "medicinal-chemistry-1:vant-hoff-cp-dg"
+            "medicinal-chemistry-1:vant-hoff-cp-dg",
+            "medicinal-chemistry-1:graph-receptor-occupancy-vs-normalized-concentration"
           ],
           "card_ids": [
             "medicinal-chemistry-1-card-1",
@@ -698,7 +700,9 @@
             "medicinal-chemistry-2:efficiency-bounds-select",
             "medicinal-chemistry-2:lelp-meaning",
             "medicinal-chemistry-2:ro5-tpsa-check",
-            "medicinal-chemistry-2:group-efficiency-ge"
+            "medicinal-chemistry-2:group-efficiency-ge",
+            "medicinal-chemistry-2:symbolic-ligand-efficiency",
+            "medicinal-chemistry-2:graph-ligand-efficiency-vs-heavy-atoms"
           ],
           "card_ids": [
             "medicinal-chemistry-2-card-1",
@@ -1000,7 +1004,8 @@
             "medicinal-chemistry-10:metabolism-pathways-select",
             "medicinal-chemistry-10:metabolic-switching",
             "medicinal-chemistry-10:flow-limited-lever",
-            "medicinal-chemistry-10:kie-metabolic-switching"
+            "medicinal-chemistry-10:kie-metabolic-switching",
+            "medicinal-chemistry-10:symbolic-well-stirred-extraction-ratio"
           ],
           "card_ids": [
             "medicinal-chemistry-10-card-1",
@@ -1284,9 +1289,10 @@
         "medicinal-chemistry-1:thermo-compensation-select",
         "medicinal-chemistry-1:occupancy-ninety-pct",
         "medicinal-chemistry-1:desolvation-penalty",
-        "medicinal-chemistry-1:vant-hoff-cp-dg"
+        "medicinal-chemistry-1:vant-hoff-cp-dg",
+        "medicinal-chemistry-1:graph-receptor-occupancy-vs-normalized-concentration"
       ],
-      "points": 11
+      "points": 14
     },
     {
       "id": "medicinal-chemistry-2-practice",
@@ -1308,9 +1314,11 @@
         "medicinal-chemistry-2:efficiency-bounds-select",
         "medicinal-chemistry-2:lelp-meaning",
         "medicinal-chemistry-2:ro5-tpsa-check",
-        "medicinal-chemistry-2:group-efficiency-ge"
+        "medicinal-chemistry-2:group-efficiency-ge",
+        "medicinal-chemistry-2:symbolic-ligand-efficiency",
+        "medicinal-chemistry-2:graph-ligand-efficiency-vs-heavy-atoms"
       ],
-      "points": 11
+      "points": 16
     },
     {
       "id": "medicinal-chemistry-3-practice",
@@ -1500,9 +1508,10 @@
         "medicinal-chemistry-10:metabolism-pathways-select",
         "medicinal-chemistry-10:metabolic-switching",
         "medicinal-chemistry-10:flow-limited-lever",
-        "medicinal-chemistry-10:kie-metabolic-switching"
+        "medicinal-chemistry-10:kie-metabolic-switching",
+        "medicinal-chemistry-10:symbolic-well-stirred-extraction-ratio"
       ],
-      "points": 11
+      "points": 13
     },
     {
       "id": "medicinal-chemistry-11-practice",
@@ -1733,10 +1742,15 @@
       "version": "0.2.0",
       "date": "2026-12-19",
       "summary": "Deepened 12 core readings (modules 01-12) with first-principles KaTeX derivations, quantitative scaling/regime tables, and model-breakdown/experimental-confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114, 34 variants preserved), 12 retrieval cards (68 -> 80), and a deepened medicinal-chemistry:case rubric. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-25",
+      "summary": "Added 2 AST-allowlisted symbolic rational-expression items and 2 fixed-axis interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 1, 2, and 10. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All binding constants, enthalpies, enzyme rates, microsomal half-lives, PAMPA concentrations, and hERG ratios are synthetic teaching models rather than experimental measurements.",
     "Clinical translation protocols, clinical trials (Phase I-III), FDA or EMA regulatory approval pathways (IND/NDA/MAA), drug commercialization and distribution, wet-lab preparative synthesis recipes, and human or patient dosing calculations are explicitly out of scope.",

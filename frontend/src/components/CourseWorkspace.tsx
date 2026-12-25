@@ -1,6 +1,7 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import { api, errorMessage } from "../api";
 import { benchProtocolsForCourse } from "../benchCatalog";
+import { getDownstreamUnlocks, getTracksForCourse } from "../curriculumGraph";
 import { studyToolsForCourse } from "../studyToolCatalog";
 import type {
   Attempt,
@@ -323,12 +324,18 @@ export function CourseWorkspace({
     }
     return result;
   }
-  const cardSchedules = Object.fromEntries(
-    reviewQueue
-      ? [...reviewQueue.due, ...reviewQueue.new, ...reviewQueue.upcoming].map(
-          (card) => [card.card_id, card.schedule],
-        )
-      : [],
+  const cardSchedules = useMemo(
+    () =>
+      Object.fromEntries(
+        reviewQueue
+          ? [
+              ...reviewQueue.due,
+              ...reviewQueue.new,
+              ...reviewQueue.upcoming,
+            ].map((card) => [card.card_id, card.schedule])
+          : [],
+      ),
+    [reviewQueue],
   );
   async function saveNote(body: string) {
     const note = await api.saveNote(id, lessonId!, body);
@@ -347,15 +354,45 @@ export function CourseWorkspace({
   const courseLink = archivedVersion
     ? `#/course/${encodeURIComponent(id)}/version/${encodeURIComponent(archivedVersion)}`
     : `#/course/${encodeURIComponent(id)}`;
-  const enrolledCourseIdSet = new Set(enrolledCourseIds);
+  const enrolledCourseIdSet = useMemo(
+    () => new Set(enrolledCourseIds),
+    [enrolledCourseIds],
+  );
+  const catalogById = useMemo(
+    () => new Map(catalog.map((item) => [item.id, item])),
+    [catalog],
+  );
+  const nodesById = useMemo(
+    () => new Map((curriculum?.nodes ?? []).map((node) => [node.id, node])),
+    [curriculum?.nodes],
+  );
+  const relatedTools = useMemo(
+    () => (course ? studyToolsForCourse(course.id) : []),
+    [course],
+  );
+  const relatedBench = useMemo(
+    () => (course ? benchProtocolsForCourse(course.id) : []),
+    [course],
+  );
+  const matchingTracks = useMemo(
+    () => (course ? getTracksForCourse(curriculum, course.id) : []),
+    [curriculum, course],
+  );
+  const { requiredBy, recommendedBy } = useMemo(
+    () =>
+      course
+        ? getDownstreamUnlocks(curriculum, course.id)
+        : { requiredBy: [], recommendedBy: [] },
+    [curriculum, course],
+  );
   function prerequisites(ids: string[], showReadiness = false) {
     return ids.length ? (
       <ul className="course-prereq-list">
         {ids.map((prerequisite) => {
-          const catalogEntry = catalog.find((item) => item.id === prerequisite);
+          const catalogEntry = catalogById.get(prerequisite);
           const title =
             catalogEntry?.title ||
-            curriculum?.nodes.find((node) => node.id === prerequisite)?.title ||
+            nodesById.get(prerequisite)?.title ||
             prerequisite;
           const satisfied = enrolledCourseIdSet.has(prerequisite);
           return (
@@ -458,6 +495,54 @@ export function CourseWorkspace({
     !showReview &&
     !showCases &&
     flatLessons.length > 0;
+  function renderUnlockItem(node: (typeof requiredBy)[number]) {
+    const isAlreadyEnrolled = enrolledCourseIdSet.has(node.id);
+    const missingRequiredPrereqs = (
+      node.prerequisites?.course_ids ?? []
+    ).filter((reqId) => !enrolledCourseIdSet.has(reqId));
+    const isReady = !isAlreadyEnrolled && missingRequiredPrereqs.length === 0;
+    const isSoleSelfPrereqMissing =
+      !isAlreadyEnrolled &&
+      missingRequiredPrereqs.length === 1 &&
+      missingRequiredPrereqs[0] === course!.id;
+    const statusClass = isAlreadyEnrolled
+      ? "is-satisfied"
+      : isReady
+        ? "is-ready"
+        : "is-pending";
+    const statusState = isAlreadyEnrolled
+      ? "enrolled"
+      : isReady
+        ? "ready"
+        : "pending";
+    const statusSymbol = isAlreadyEnrolled ? "✓" : isReady ? "→" : "○";
+    const statusLabel = isAlreadyEnrolled
+      ? "Enrolled"
+      : isReady
+        ? "Ready to enroll"
+        : isSoleSelfPrereqMissing
+          ? "Enroll in this course first"
+          : `${missingRequiredPrereqs.length} more ${
+              missingRequiredPrereqs.length === 1
+                ? "prerequisite"
+                : "prerequisites"
+            } needed`;
+    return (
+      <li key={node.id} className="course-unlocks-item">
+        <a href={`#/course/${encodeURIComponent(node.package_id ?? node.id)}`}>
+          {node.title}
+        </a>
+        {hasSession && (
+          <span
+            className={`course-prereq-status-chip ${statusClass}`}
+            data-unlock-status={statusState}
+          >
+            <span aria-hidden="true">{statusSymbol}</span> {statusLabel}
+          </span>
+        )}
+      </li>
+    );
+  }
   return (
     <>
       <div className="section-heading">
@@ -577,7 +662,7 @@ export function CourseWorkspace({
           </p>
           <a href={`#/course/${encodeURIComponent(id)}`}>
             Open the current course version (
-            {catalog.find((item) => item.id === id)?.version || "current"})
+            {catalogById.get(id)?.version || "current"})
           </a>
           {!!course.case_studies?.length && (
             <p>
@@ -706,10 +791,9 @@ export function CourseWorkspace({
                           {item.title}
                         </a>
                         {!archivedVersion &&
-                          progress.some(
-                            (mark) =>
-                              mark.lesson_id === item.id && mark.completed,
-                          ) && <span className="read-label">Read</span>}
+                          completedLessonIds.has(item.id) && (
+                            <span className="read-label">Read</span>
+                          )}
                       </li>
                     ))}
                   </ol>
@@ -918,125 +1002,116 @@ export function CourseWorkspace({
           ) : (
             <>
               <CourseSchedule courseId={id} weeks={course.weeks} />
-              {(() => {
-                const relatedTools = studyToolsForCourse(course.id);
-                const relatedBench = benchProtocolsForCourse(course.id);
-                const matchingTracks = (curriculum?.degree_tracks ?? [])
-                  .map((track) => {
-                    const stage = track.foundation_course_ids.includes(
-                      course.id,
-                    )
-                      ? ("Foundation" as const)
-                      : track.core_course_ids.includes(course.id)
-                        ? ("Core" as const)
-                        : track.advanced_or_queued_course_ids.includes(
-                              course.id,
-                            )
-                          ? ("Advanced" as const)
-                          : null;
-                    return stage ? { track, stage } : null;
-                  })
-                  .filter(
-                    (
-                      entry,
-                    ): entry is {
-                      track: NonNullable<
-                        CurriculumMap["degree_tracks"]
-                      >[number];
-                      stage: "Foundation" | "Core" | "Advanced";
-                    } => entry !== null,
-                  );
-                return (
-                  <>
-                    {matchingTracks.length > 0 && (
-                      <section
-                        className="card"
-                        aria-labelledby="course-degree-tracks-heading"
+              {matchingTracks.length > 0 && (
+                <section
+                  className="card"
+                  aria-labelledby="course-degree-tracks-heading"
+                >
+                  <h2 id="course-degree-tracks-heading">
+                    Degree tracks containing this course
+                  </h2>
+                  <p className="muted">
+                    Goal-driven self-study tracks that include this course
+                    (planning guides only; not accredited credentials).
+                  </p>
+                  <ul className="course-track-membership-list" role="list">
+                    {matchingTracks.map(({ track, stage }) => (
+                      <li
+                        key={track.id}
+                        className="course-track-membership-item"
                       >
-                        <h2 id="course-degree-tracks-heading">
-                          Degree tracks containing this course
-                        </h2>
-                        <p className="muted">
-                          Goal-driven self-study tracks that include this course
-                          (planning guides only; not accredited credentials).
-                        </p>
-                        <ul
-                          className="course-track-membership-list"
-                          role="list"
+                        <span
+                          className={`course-track-stage-pill course-track-stage-${stage.toLowerCase()}`}
                         >
-                          {matchingTracks.map(({ track, stage }) => (
-                            <li
-                              key={track.id}
-                              className="course-track-membership-item"
-                            >
-                              <span
-                                className={`course-track-stage-pill course-track-stage-${stage.toLowerCase()}`}
-                              >
-                                {stage}
-                              </span>
-                              <a
-                                href={`#/courses?track=${encodeURIComponent(track.id)}`}
-                              >
-                                {track.title}
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      </section>
-                    )}
-                    {relatedTools.length > 0 && (
-                      <section
-                        className="card"
-                        aria-labelledby="course-study-tools-heading"
-                      >
-                        <h2 id="course-study-tools-heading">
-                          Interactive study tools
-                        </h2>
-                        <p className="muted">
-                          Deterministic calculators paired with this course’s
-                          models (ungraded scratch work).
-                        </p>
-                        <ul className="course-tools-list">
-                          {relatedTools.map((tool) => (
-                            <li key={tool.id}>
-                              <a href={`#/tools/${tool.id}`}>{tool.title}</a>
-                              <span className="muted">
-                                {" "}
-                                — {tool.description}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                      </section>
-                    )}
-                    {relatedBench.length > 0 && (
-                      <section
-                        className="card"
-                        aria-labelledby="course-bench-practice-heading"
-                      >
-                        <h2 id="course-bench-practice-heading">
-                          Bench practice simulations
-                        </h2>
-                        <p className="muted">
-                          Server-replayed formative procedure simulations paired
-                          with this course (ungraded, non-operational).
-                        </p>
-                        <ul className="course-tools-list">
-                          {relatedBench.map((protocol) => (
-                            <li key={protocol.id}>
-                              <a
-                                href={`#/bench/${encodeURIComponent(protocol.id)}`}
-                              >
-                                {protocol.title}
-                              </a>
-                            </li>
-                          ))}
-                        </ul>
-                      </section>
-                    )}
-                  </>
-                );
-              })()}
+                          {stage}
+                        </span>
+                        <a
+                          href={`#/courses?track=${encodeURIComponent(track.id)}`}
+                        >
+                          {track.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {(requiredBy.length > 0 || recommendedBy.length > 0) && (
+                <section
+                  className="card"
+                  aria-labelledby="course-unlocks-next-heading"
+                >
+                  <h2 id="course-unlocks-next-heading">Unlocks next</h2>
+                  <p className="muted">
+                    Courses in the catalog that build on this course (planning
+                    guidance only; not credit equivalency).
+                  </p>
+                  {requiredBy.length > 0 && (
+                    <>
+                      <h3 className="course-unlocks-subheading">
+                        Required prerequisite for
+                      </h3>
+                      <ul className="course-unlocks-list" role="list">
+                        {requiredBy.map((node) => renderUnlockItem(node))}
+                      </ul>
+                    </>
+                  )}
+                  {recommendedBy.length > 0 && (
+                    <details className="course-unlocks-recommended">
+                      <summary>
+                        Recommended follow-on courses ({recommendedBy.length})
+                      </summary>
+                      <ul className="course-unlocks-list" role="list">
+                        {recommendedBy.map((node) => renderUnlockItem(node))}
+                      </ul>
+                    </details>
+                  )}
+                </section>
+              )}
+              {relatedTools.length > 0 && (
+                <section
+                  className="card"
+                  aria-labelledby="course-study-tools-heading"
+                >
+                  <h2 id="course-study-tools-heading">
+                    Interactive study tools
+                  </h2>
+                  <p className="muted">
+                    Deterministic calculators paired with this course’s models
+                    (ungraded scratch work).
+                  </p>
+                  <ul className="course-tools-list">
+                    {relatedTools.map((tool) => (
+                      <li key={tool.id}>
+                        <a href={`#/tools/${tool.id}`}>{tool.title}</a>
+                        <span className="muted"> — {tool.description}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              {relatedBench.length > 0 && (
+                <section
+                  className="card"
+                  aria-labelledby="course-bench-practice-heading"
+                >
+                  <h2 id="course-bench-practice-heading">
+                    Bench practice simulations
+                  </h2>
+                  <p className="muted">
+                    Server-replayed formative procedure simulations paired with
+                    this course (ungraded, non-operational).
+                  </p>
+                  <ul className="course-tools-list">
+                    {relatedBench.map((protocol) => (
+                      <li key={protocol.id}>
+                        <a href={`#/bench/${encodeURIComponent(protocol.id)}`}>
+                          {protocol.title}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
               <section className="card">
                 <h2>Syllabus</h2>
                 <MarkdownReader>{course.syllabus_markdown}</MarkdownReader>

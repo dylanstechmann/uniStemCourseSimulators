@@ -1,6 +1,6 @@
 # Computer Engineering: Architecture, Real-Time Firmware & Hardware Interfaces Scope Crosswalk
 
-This crosswalk covers `computer-architecture-embedded-systems` version `0.2.0` (14 proposed weeks, 16 modules/lessons; deepened on 2026-12-20 with first-principles KaTeX derivations, scaling tables, microarchitectural confounders, +12 derivation-level numeric items, +12 retrieval cards, and expanded Case studio identifiability checks). It is an AI-assisted comparison against official public MIT OpenCourseWare, RISC-V, and FreeRTOS comparator/reference pages checked on 2026-12-14. It does not constitute engineering review, university equivalency, accreditation, or functional-safety certification.
+This crosswalk covers `computer-architecture-embedded-systems` version `0.3.0` (14 proposed weeks, 16 modules/lessons; 112 formative practice items including +2 AST-allowlisted `symbolic` and +2 fixed-axis `graph` items added in Wave 17D on 2026-12-25, preserving 22 seeded `authored-variants-v1` variants, 76 retrieval cards, and 6 zero-point Case studio entries; deepened on 2026-12-20 with first-principles KaTeX derivations, scaling tables, microarchitectural confounders, +12 derivation-level numeric items, +12 retrieval cards, and expanded Case studio identifiability checks). It is an AI-assisted comparison against official public MIT OpenCourseWare, RISC-V, and FreeRTOS comparator/reference pages checked on 2026-12-14. It does not constitute engineering review, university equivalency, accreditation, or functional-safety certification.
 
 ## Comparator boundaries
 

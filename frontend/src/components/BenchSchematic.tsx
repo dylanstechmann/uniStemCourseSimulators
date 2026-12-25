@@ -189,6 +189,17 @@ const Wave16HardwareEnergySchematic = lazy(async () => {
   };
 });
 
+const Wave17MicrosystemsWaterSchematic = lazy(async () => {
+  const mod = await import("./benchSchematics/wave17MicrosystemsWaterViews");
+  return {
+    default: makeGroupComponent({
+      "semiconductor-mosfet-iv-and-photodiode-triage":
+        mod.buildSemiconductorMosfetPhotodiodeView,
+      "water-ro-membrane-fouling-and-uv-triage": mod.buildWaterRoUvTriageView,
+    }),
+  };
+});
+
 const GROUP_COMPONENTS: Record<
   SchematicGroup,
   ComponentType<{ run: BenchRun }>
@@ -201,6 +212,7 @@ const GROUP_COMPONENTS: Record<
   "wave10-core-science": Wave10CoreScienceSchematic,
   "wave15-optics-microfluidics": Wave15OpticsMicrofluidicsSchematic,
   "wave16-hardware-energy": Wave16HardwareEnergySchematic,
+  "wave17-microsystems-water": Wave17MicrosystemsWaterSchematic,
 };
 
 export default function BenchSchematic({ run }: { run: BenchRun }) {

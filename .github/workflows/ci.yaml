@@ -69,7 +69,7 @@ jobs:
       - name: Verify the web image contains the built reader
         run: >-
           docker run --rm --network none uni-stem-course-simulators-web:ci
-          sh -ec 'test -s /usr/share/nginx/html/index.html && grep -q "Archived package" /usr/share/nginx/html/assets/index-*.js'
+          sh -ec 'test -s /usr/share/nginx/html/index.html && grep -q "uniStemCourseSimulators" /usr/share/nginx/html/assets/index-*.js && grep -q "Archived package" /usr/share/nginx/html/assets/CourseWorkspace-*.js'
       - name: Validate production Compose configuration
         env:
           COURSELAB_DOMAIN: example.invalid

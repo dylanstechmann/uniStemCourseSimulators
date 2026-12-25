@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "course_id": "semiconductor-devices-photonics-microfabrication",
+  "cases": [
+    {
+      "id": "semiconductor-devices-photonics-microfabrication:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 13). Build the five-link CMOS-photodiode and silicon-MEMS microdevice audit pipeline for assignments/capstone-rehearsal.csv and assignments/capstone-candidates.csv: compute photodiode pixel SNR, readout MOSFET saturation drive current with channel-length modulation, Rayleigh photolithography resolution and depth of focus, silicon MEMS cantilever stiffness and fundamental flexural resonance, and Murphy die yield with synthetic unit cost per good die. Document unit conversions, equations, and synthetic-original provenance.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "semiconductor-devices-photonics-microfabrication-15-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I converted optical power (pW), current (pA/μA), geometry (μm/nm), modulus (MPa/Pa), and area (cm^2) accurately and implemented all five coupled screening equations.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified MOSFET saturation headroom (V_DS >= V_GS − V_th) and separated dual-sided constraints in Link 3 (R_min and DOF), Link 4 (k_mems and f_0), and Link 5 (Y_M and C_good).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I labeled all records synthetic-original and documented every idealizing physical assumption explicitly.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "semiconductor-devices-photonics-microfabrication:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 13). Reconcile rehearsal candidates R_DEV_1 and R_DEV_2 against all five synthetic screens and verify numerical agreement with assignments/capstone-worked-example.md. Explain physically why R_DEV_2 passes photodiode SNR and MEMS mechanics while failing MOSFET drive, lithography DOF (despite passing resolution), and Murphy yield/unit cost.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "semiconductor-devices-photonics-microfabrication-15-objective-1",
+        "semiconductor-devices-photonics-microfabrication-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced all quantitative outputs for R_DEV_1 and R_DEV_2 within rounding against the separate worked example.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I reported exact per-link pass/fail flags without collapsing independent failure modes into a single composite score.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I traced R_DEV_2's failures directly to low k_n (220 μA/V^2) and overdrive, excessive NA = 0.80 collapsing DOF to 285.2 nm, and large 1.00 cm^2 die area with 0.80 cm^-2 defect density.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "semiconductor-devices-photonics-microfabrication:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link screening table for candidates P_DEV_1 through P_DEV_4, confirm P_DEV_2 as the unique all-pass candidate, and diagnose each failing candidate's bottlenecks (including P_DEV_4 passing Murphy yield yet failing synthetic unit die cost).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "semiconductor-devices-photonics-microfabrication-15-objective-2",
+        "semiconductor-devices-photonics-microfabrication-14-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed all five links accurately for P_DEV_1 through P_DEV_4 and verified that P_DEV_2 is the unique all-pass candidate.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I distinguished P_DEV_1's dark-current SNR and yield/cost failures, P_DEV_3's low-NA CD and floppy-cantilever f_0 failures, and P_DEV_4's MOSFET, stiff-beam, and wafer-cost failures.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I evaluated quadrature uncertainty propagation on key metrology inputs (such as beam thickness t^3 sensitivity in k_mems and NA^2 sensitivity in DOF).",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "semiconductor-devices-photonics-microfabrication:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 13). Conduct a coupled electro-optical-process sensitivity and identifiability audit on R_DEV_1: perturb gate oxide thickness (−20%), die temperature (+20 K dark-current quadrupling), and die area (−20% shrink), identify which margins improve or tighten, and explain why a single DC MOSFET drain current reading cannot separate intrinsic k_n from source series resistance R_s.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "semiconductor-devices-photonics-microfabrication-15-objective-2",
+        "semiconductor-devices-photonics-microfabrication-16-objective-2",
+        "semiconductor-devices-photonics-microfabrication-17-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I quantified how −20% t_ox boosts I_D,sat +25% (to 275 μA) while raising oxide field and gate capacitance +25%, and how +20 K heating drops R_DEV_1 SNR from 36.94 to 31.26.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I quantified the compounded −23.8% cost reduction (10.22 to 7.79 CU/die) from a −20% die-area shrink via simultaneous N_gross and Murphy-yield gains.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I diagnosed rank-1 (k_n, R_s) degeneracy and specified orthogonal multi-V_GS and multi-L TLM probes to restore identifiability.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "semiconductor-devices-photonics-microfabrication:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Author the scope and non-operational limitations memo: document at least two model idealizations (for example, long-channel square-law without velocity saturation, uniform across-wafer defect density without edge-die or hot-pixel outliers, linear cantilever bending without residual film stress or squeeze-film air damping, or zero packaging/NRE back-end cost), propose an analytical bounding check for each, and explicitly disclaim cleanroom chemical/HF-handling safety authorization, foundry tape-out sign-off, laser/electrical safety certification, academic credit, and HR credentialing.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "semiconductor-devices-photonics-microfabrication-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I stated at least two explicit physical or process idealizations in the five-link synthetic microdevice audit.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed a concrete non-operational analytical check or sensitivity bound for each idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed cleanroom chemical/HF-handling safety authorization, foundry tape-out sign-off, laser/electrical safety certification, academic credit, and HR credentialing.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "semiconductor-devices-photonics-microfabrication:case",
+      "prompt": "A synthetic readout NMOS transistor measures I_D = 1.000 mA at V_GS = 2.00 V (V_th = 0.60 V, V_DS = 3.30 V)—equally consistent with ideal long-channel model M1 (k_n1 = 1.0204 mA/V^2, R_s = 0 Ω) and source-degenerated model M2 (k_n2 = 2.00 mA/V^2, R_s = 400.0 Ω)—alongside a single flatband voltage measurement V_FB at one oxide thickness and a single unshuttered photodiode reading. Prove via sensitivity Jacobian rank why scalar single-point measurements leave (k_n, R_s), (φ_ms, Q_f'), and (I_dark, stray light) degenerate; compute M1-versus-M2 separation at V_GS = 3.60 V and 1.10 V against a 50 μA noise floor; design minimal orthogonal diagnostic probes (multi-V_GS sweep, multi-L TLM, multi-t_ox C–V, and dark-shutter temperature sweep); and report conservative dissipation bounds without making cleanroom safety, foundry tape-out, laser/electrical certification, or credentialing claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "semiconductor-devices-photonics-microfabrication-13-objective-3",
+        "semiconductor-devices-photonics-microfabrication-16-objective-3",
+        "semiconductor-devices-photonics-microfabrication-17-objective-1",
+        "semiconductor-devices-photonics-microfabrication-17-objective-2",
+        "semiconductor-devices-photonics-microfabrication-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I proved Jacobian rank-1 deficiency for single-setpoint (k_n, R_s), single-thickness (φ_ms, Q_f'), and unshuttered photodiode measurements.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I computed M1 vs M2 currents at V_GS = 3.60 V (4.592 mA vs 3.099 mA, 1.493 mA difference, 29.9 σ) and 1.10 V (0.128 mA vs 0.182 mA, 1.1 σ) against σ_I = 50 μA.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I designed minimal orthogonal probes (multi-V_GS sweep, multi-L R_on(L) / TLM, multi-t_ox C–V, and opaque-shutter temperature sweep) and noted remaining unmodeled confounders like self-heating.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I reported conservative worst-case dissipation bounds (M1's 15.15 mW vs M2's 10.23 mW at V_DS = 3.30 V) and explicitly disclaimed cleanroom HF safety, foundry tape-out sign-off, laser/electrical safety certification, and academic credit.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

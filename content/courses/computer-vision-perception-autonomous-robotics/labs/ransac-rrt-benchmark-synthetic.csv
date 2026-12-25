@@ -1,0 +1,7 @@
+run_id,data_status,inlier_ratio_w,subset_s,target_conf_p,ransac_iters_obs,passage_prob,rrt_nodes_n,clearance_mm,path_length_m,notes
+B1,synthetic-original,0.60,4,0.99,34,0.020,600,18.0,0.82,clean lab deck with high feature inlier ratio and generous corridor clearance
+B2,synthetic-original,0.50,4,0.99,72,0.010,1000,15.0,0.85,moderate clutter matching exact 99% P4P RANSAC bound and stable RRT* clearance
+B3,synthetic-original,0.40,4,0.99,178,0.005,1800,12.5,0.91,higher clutter requiring 178 RANSAC trials and 1800 RRT* nodes through tighter passage
+B4,synthetic-original,0.45,4,0.99,,0.008,1200,,,unlogged timeout benchmark row; keep missing and do not impute
+B5,synthetic-original,0.20,4,0.99,500,0.001,400,3.2,1.42,heavy occlusion RANSAC budget starvation (capped at 500 vs 2876 required) and RRT narrow-passage clearance violation
+B6,synthetic-original,0.50,3,0.99,35,0.015,800,16.0,0.80,P3P minimal subset s = 3 more than halving RANSAC iterations relative to s = 4

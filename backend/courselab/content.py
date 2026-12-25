@@ -5,10 +5,13 @@ They are not restricted production examinations. They still never ship as a
 frontend static asset or through a learner content response.
 """
 
+import copy
 import hashlib
 import json
 import posixpath
 import re
+import threading
+from collections import OrderedDict
 from collections.abc import Callable
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
@@ -40,6 +43,8 @@ class ContentInvalid(ValueError):
 
 
 class ContentRepository:
+    _MAX_QUESTION_CACHE_ENTRIES = 32
+
     def __init__(
         self,
         root: Path,
@@ -54,7 +59,14 @@ class ContentRepository:
         self.private_assessments_root = (
             private_assessments_root.resolve() if private_assessments_root else None
         )
-        self._question_cache: dict[tuple, list[dict]] = {}
+        self._cache_lock = threading.RLock()
+        self._question_cache: OrderedDict[tuple, list[dict]] = OrderedDict()
+        self._manifest_cache: dict[str, tuple[tuple[int, int], dict]] = {}
+        self._catalog_cache: tuple[tuple[tuple[str, int, int], ...], list[CourseSummary]] | None = None
+        self._curriculum_cache: (
+            tuple[tuple[tuple[tuple[str, int, int], ...], int, int], PublicCurriculum] | None
+        ) = None
+        self._sources_cache: tuple[tuple[int, int], list[dict]] | None = None
         if package_snapshot is not None and self.private_assessments_root is not None:
             raise ValueError("Archived public content cannot access private assessment sources")
         if self.private_assessments_root and (
@@ -79,9 +91,23 @@ class ContentRepository:
         return candidate
 
     def manifest(self, course_id: str) -> dict:
+        if self.package_snapshot is not None:
+            item = json.loads(self._read(course_id, "course.json"))
+            if item.get("id") != course_id:
+                raise ContentInvalid("Manifest ID mismatch")
+            return item
+        path = self._file(course_id, "course.json")
+        stat = path.stat()
+        sig = (stat.st_mtime_ns, stat.st_size)
+        with self._cache_lock:
+            cached = self._manifest_cache.get(course_id)
+            if cached is not None and cached[0] == sig:
+                return copy.deepcopy(cached[1])
         item = json.loads(self._read(course_id, "course.json"))
         if item.get("id") != course_id:
             raise ContentInvalid("Manifest ID mismatch")
+        with self._cache_lock:
+            self._manifest_cache[course_id] = (sig, copy.deepcopy(item))
         return item
 
     def package_files(self, course_id: str) -> dict[str, bytes]:
@@ -185,10 +211,31 @@ class ContentRepository:
             lesson_count=sum(len(module["lessons"]) for module in manifest["modules"]),
         )
 
+    def _courses_signature(self) -> tuple[tuple[str, int, int], ...]:
+        courses_dir = self.root / "courses"
+        if not courses_dir.is_dir():
+            return ()
+        sig: list[tuple[str, int, int]] = []
+        for path in sorted(courses_dir.glob("*/course.json")):
+            if path.is_file():
+                stat = path.stat()
+                sig.append((path.parent.name, stat.st_mtime_ns, stat.st_size))
+        return tuple(sig)
+
     def catalog(self) -> list[CourseSummary]:
-        items = []
-        for path in sorted((self.root / "courses").glob("*/course.json")):
-            items.append(self._summary(self.manifest(path.parent.name)))
+        if self.package_snapshot is not None:
+            items = []
+            for path in sorted((self.root / "courses").glob("*/course.json")):
+                if path.is_file():
+                    items.append(self._summary(self.manifest(path.parent.name)))
+            return items
+        sig = self._courses_signature()
+        with self._cache_lock:
+            if self._catalog_cache is not None and self._catalog_cache[0] == sig:
+                return [item.model_copy(deep=True) for item in self._catalog_cache[1]]
+        items = [self._summary(self.manifest(course_id)) for course_id, _, _ in sig]
+        with self._cache_lock:
+            self._catalog_cache = (sig, [item.model_copy(deep=True) for item in items])
         return items
 
     def curriculum(self) -> PublicCurriculum:
@@ -196,10 +243,39 @@ class ContentRepository:
         map_path = self.root / "curriculum-map.json"
         if not map_path.is_file():
             raise ContentInvalid("Curriculum map is unavailable")
+        if self.package_snapshot is not None:
+            source = json.loads(map_path.read_text(encoding="utf-8"))
+            nodes = []
+            for path in sorted((self.root / "courses").glob("*/course.json")):
+                if not path.is_file():
+                    continue
+                manifest = self.manifest(path.parent.name)
+                nodes.append({
+                    "id": manifest["id"], "title": manifest["title"],
+                    "domain": manifest["domain"], "level": manifest["level"],
+                    "maturity": manifest["maturity"], "description": manifest["description"],
+                    "prerequisites": manifest["prerequisites"], "package_id": manifest["id"],
+                    "related_package_ids": [], "relation_note": None,
+                })
+            for item in source["catalog_only"]:
+                nodes.append({
+                    **item, "package_id": None,
+                })
+            return PublicCurriculum(
+                schema_version=source["schema_version"], description=source["description"],
+                nodes=nodes, pathways=source["pathways"], alignment_maps=source["alignment_maps"],
+                degree_tracks=source.get("degree_tracks", []),
+            )
+        map_stat = map_path.stat()
+        courses_sig = self._courses_signature()
+        cache_key = (courses_sig, map_stat.st_mtime_ns, map_stat.st_size)
+        with self._cache_lock:
+            if self._curriculum_cache is not None and self._curriculum_cache[0] == cache_key:
+                return self._curriculum_cache[1].model_copy(deep=True)
         source = json.loads(map_path.read_text(encoding="utf-8"))
         nodes = []
-        for path in sorted((self.root / "courses").glob("*/course.json")):
-            manifest = self.manifest(path.parent.name)
+        for course_id, _, _ in courses_sig:
+            manifest = self.manifest(course_id)
             nodes.append({
                 "id": manifest["id"], "title": manifest["title"],
                 "domain": manifest["domain"], "level": manifest["level"],
@@ -211,20 +287,38 @@ class ContentRepository:
             nodes.append({
                 **item, "package_id": None,
             })
-        return PublicCurriculum(
+        result = PublicCurriculum(
             schema_version=source["schema_version"], description=source["description"],
             nodes=nodes, pathways=source["pathways"], alignment_maps=source["alignment_maps"],
             degree_tracks=source.get("degree_tracks", []),
         )
+        with self._cache_lock:
+            self._curriculum_cache = (cache_key, result.model_copy(deep=True))
+        return result
 
     def sources(self) -> list[dict]:
         registry = self.root / "sources" / "registry.json"
         if not registry.is_file():
+            with self._cache_lock:
+                self._sources_cache = None
             return []
+        if self.package_snapshot is not None:
+            data = json.loads(registry.read_text(encoding="utf-8"))
+            entries = data if isinstance(data, list) else data.get("sources", [])
+            return [{key: entry.get(key) for key in ("id", "title", "url", "institution", "license")}
+                    for entry in entries]
+        stat = registry.stat()
+        sig = (stat.st_mtime_ns, stat.st_size)
+        with self._cache_lock:
+            if self._sources_cache is not None and self._sources_cache[0] == sig:
+                return [dict(item) for item in self._sources_cache[1]]
         data = json.loads(registry.read_text(encoding="utf-8"))
         entries = data if isinstance(data, list) else data.get("sources", [])
-        return [{key: entry.get(key) for key in ("id", "title", "url", "institution", "license")}
-                for entry in entries]
+        items = [{key: entry.get(key) for key in ("id", "title", "url", "institution", "license")}
+                 for entry in entries]
+        with self._cache_lock:
+            self._sources_cache = (sig, [dict(item) for item in items])
+        return items
 
     def course(self, course_id: str) -> PublicCourse:
         manifest = self.manifest(course_id)
@@ -515,9 +609,11 @@ class ContentRepository:
             path = self._file(course_id, reference)
             stat = path.stat()
             key = (course_id, reference, stat.st_mtime_ns, stat.st_size)
-        cached = self._question_cache.get(key)
-        if cached is not None:
-            return list(cached)
+        with self._cache_lock:
+            cached = self._question_cache.get(key)
+            if cached is not None:
+                self._question_cache.move_to_end(key)
+                return list(cached)
         package = json.loads(self._read(course_id, reference))
         if package.get("course_id") != course_id:
             raise ContentInvalid("Question-bank course mismatch")
@@ -526,7 +622,18 @@ class ContentRepository:
         # or readable through this repository interface.
         questions = [question for question in package["questions"]
                      if question.get("visibility") == "public-practice-authoring"]
-        self._question_cache[key] = questions
+        with self._cache_lock:
+            stale_keys = [
+                existing_key
+                for existing_key in self._question_cache
+                if existing_key[:2] == (course_id, reference) and existing_key != key
+            ]
+            for stale_key in stale_keys:
+                self._question_cache.pop(stale_key, None)
+            self._question_cache[key] = questions
+            self._question_cache.move_to_end(key)
+            while len(self._question_cache) > self._MAX_QUESTION_CACHE_ENTRIES:
+                self._question_cache.popitem(last=False)
         return list(questions)
 
     def question(self, course_id: str, question_id: str) -> dict:

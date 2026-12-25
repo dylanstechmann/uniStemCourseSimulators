@@ -1,4 +1,9 @@
-"""Validation and structural tests for goal-driven degree tracks, catalog nodes, and authoring plan."""
+"""Validation and structural tests for promoted Wave 2/3 catalog nodes, parallel plan docs, and validator error codes.
+
+Canonical live totals (20 tracks / 94 courses / 71 tools / 39 benches), JSON Schema validation,
+track_group partitioning, disjoint stages, global DAG acyclicity, and non-credential disclaimers
+live in tests/content/test_wave17_degree_tracks.py.
+"""
 
 from __future__ import annotations
 
@@ -6,7 +11,6 @@ import json
 from copy import deepcopy
 from pathlib import Path
 
-import jsonschema
 import pytest
 
 from tests.content.test_content_validation import minimal_repository
@@ -14,7 +18,6 @@ from tools.validate_content import validate_repository
 
 ROOT = Path(__file__).resolve().parents[2]
 CURRICULUM_PATH = ROOT / "content/curriculum-map.json"
-CURRICULUM_SCHEMA_PATH = ROOT / "content/schemas/curriculum-map.schema.json"
 
 EXPECTED_TRACK_IDS = {
     "track-foundational-stem-engineering-core",
@@ -35,6 +38,8 @@ EXPECTED_TRACK_IDS = {
     "track-materials-manufacturing-open-hardware",
     "track-energy-systems-electrochemistry-thermal",
     "track-synthetic-biology-biomanufacturing",
+    "track-semiconductors-photonics-microsystems",
+    "track-water-environmental-regenerative-infrastructure",
 }
 
 WAVE3_PROMOTED_AND_NEW_IDS = {
@@ -111,75 +116,23 @@ def isolated_repo(tmp_path: Path) -> Path:
     return minimal_repository(tmp_path / "repo")
 
 
-def test_degree_tracks_and_new_catalog_nodes_validate_and_stay_acyclic():
+def test_promoted_wave2_and_wave3_nodes_are_authored_and_tracked():
     curriculum = read_json(CURRICULUM_PATH)
-    schema = read_json(CURRICULUM_SCHEMA_PATH)
-    jsonschema.Draft202012Validator(schema).validate(curriculum)
-
-    tracks = curriculum.get("degree_tracks", [])
-    assert {t["id"] for t in tracks} == EXPECTED_TRACK_IDS
-    assert len(tracks) == 18
-
-    catalog_nodes = {node["id"]: node for node in curriculum["catalog_only"]}
-    assert len(catalog_nodes) == 0
-
-    # Authored packages must never also reside in catalog_only, and all 90 courses must be authored and tracked.
     authored_ids = {p.parent.name for p in (ROOT / "content/courses").glob("*/course.json")}
-    assert len(authored_ids) == 90
-    assert ({"biophysics", "nanomedicine", "biomaterials", "materials-science"} | PROMOTED_NEW_NODE_IDS) <= authored_ids
-    assert not (authored_ids & set(catalog_nodes))
+    assert (
+        {"biophysics", "nanomedicine", "biomaterials", "materials-science"}
+        | PROMOTED_NEW_NODE_IDS
+    ) <= authored_ids
     tracked_ids = {
         cid
-        for track in tracks
+        for track in curriculum.get("degree_tracks", [])
         for cid in (
             track["foundation_course_ids"]
             + track["core_course_ids"]
             + track["advanced_or_queued_course_ids"]
         )
     }
-    assert authored_ids <= tracked_ids
-
-    registry_ids = {s["id"] for s in read_json(ROOT / "content/sources/registry.json")["sources"]}
-    all_nodes = {p.parent.name: read_json(p) for p in (ROOT / "content/courses").glob("*/course.json")}
-    all_nodes.update(catalog_nodes)
-
-    for track in tracks:
-        staged = (
-            track["foundation_course_ids"]
-            + track["core_course_ids"]
-            + track["advanced_or_queued_course_ids"]
-        )
-        assert len(staged) == len(set(staged)), track["id"]
-        assert set(staged) <= set(all_nodes), track["id"]
-        disclaimer = track["non_credential_disclaimer"].casefold()
-        assert any(w in disclaimer for w in ("certificate", "credit", "accreditation", "degree"))
-        assert any(neg in disclaimer for neg in ("no ", "not ", "neither ", "without "))
-        assert "self-study" in disclaimer or "open-source" in disclaimer
-        assert len(track["hands_on_projects"]) >= 1
-        for project in track["hands_on_projects"]:
-            assert len(project["cost_and_sourcing_focus"]) >= 30
-            assert set(project["course_ids"]) <= set(all_nodes)
-            assert set(project.get("source_ids", [])) <= registry_ids
-
-    # Check combined prerequisite graph (course_ids, recommended_course_ids, concurrent_course_ids) is acyclic.
-    visiting: set[str] = set()
-    visited: set[str] = set()
-
-    def visit(node_id: str) -> None:
-        assert node_id not in visiting, f"Cycle detected at {node_id}"
-        if node_id in visited:
-            return
-        visiting.add(node_id)
-        prereqs = all_nodes[node_id]["prerequisites"]
-        for field in ("course_ids", "recommended_course_ids", "concurrent_course_ids"):
-            for pred in prereqs.get(field, []):
-                assert pred in all_nodes, (node_id, pred)
-                visit(pred)
-        visiting.remove(node_id)
-        visited.add(node_id)
-
-    for nid in all_nodes:
-        visit(nid)
+    assert PROMOTED_NEW_NODE_IDS <= tracked_ids
 
 
 def test_all_16_disciplines_and_parallel_plan_docs_are_documented():
@@ -211,6 +164,7 @@ def test_all_16_disciplines_and_parallel_plan_docs_are_documented():
     ("mutation", "expected_code"),
     [
         ("duplicate-track-id", "duplicate-id"),
+        ("missing-track-group", "degree-track-group"),
         ("duplicate-course-in-track", "duplicate-track-course"),
         ("missing-disclaimer-negation", "degree-track-disclaimer"),
         ("unknown-track-node", "reference"),
@@ -223,6 +177,8 @@ def test_degree_track_validator_rejects_invalid_track_mutations(isolated_repo: P
     tracks = deepcopy(cm["degree_tracks"])
     if mutation == "duplicate-track-id":
         tracks[1]["id"] = tracks[0]["id"]
+    elif mutation == "missing-track-group":
+        tracks[0].pop("track_group", None)
     elif mutation == "duplicate-course-in-track":
         tracks[0]["core_course_ids"].append(tracks[0]["foundation_course_ids"][0])
     elif mutation == "missing-disclaimer-negation":

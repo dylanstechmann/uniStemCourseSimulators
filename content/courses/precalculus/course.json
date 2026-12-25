@@ -6,7 +6,7 @@
   "domain": "Mathematics",
   "level": "Foundation",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Precalculus and Quantitative Foundations course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV signal-trace virtual lab, 1 optional trajectory-envelope project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-21 (0.2.0): Quantitative deepening across all 12 core reading modules (first-principles derivations with clean KaTeX display math including M04 and M11, quantitative scaling/regime tables, and edge-case/numerical pitfall analyses), +12 derivation-level numeric practice items (102 -> 114, preserving exact 17 seeded variants), +12 retrieval cards (68 -> 80), and deepened quantitative identifiability probes in precalculus:case (preserving 6 formative-only cases). Remains partial, unreviewed, and formative-only."
+      "2026-12-21 (0.2.0): Quantitative deepening across all 12 core reading modules (first-principles derivations with clean KaTeX display math including M04 and M11, quantitative scaling/regime tables, and edge-case/numerical pitfall analyses), +12 derivation-level numeric practice items (102 -> 114, preserving exact 17 seeded variants), +12 retrieval cards (68 -> 80), and deepened quantitative identifiability probes in precalculus:case (preserving 6 formative-only cases). Remains partial, unreviewed, and formative-only.",
+      "2026-12-25 (0.3.0): Wave 17D added 4 original formative items (2 AST-allowlisted symbolic rational-expression checks on quadratic vertex x-coordinate -b/(2*a) and average rate of change (y2-y1)/(x2-x1); 2 fixed-axis interactive SVG graph checks on quadratic parabola f(x) vertex and intercepts and shifted hyperbola 1/(x-h)+k; 114 -> 118 items) across Lessons 2, 3, and 4 while preserving partial, unreviewed, formative-only status and null workload."
     ]
   },
   "prerequisites": {
@@ -691,7 +692,8 @@
             "precalculus-2:linear-abs-select",
             "precalculus-2:breakeven-threshold",
             "precalculus-2:piecewise-evaluation",
-            "precalculus-2:point-line-distance"
+            "precalculus-2:point-line-distance",
+            "precalculus-2:symbolic-average-rate-of-change"
           ],
           "card_ids": [
             "precalculus-2-card-1",
@@ -727,7 +729,9 @@
             "precalculus-3:polynomial-roots-select",
             "precalculus-3:rational-zero-candidates",
             "precalculus-3:polynomial-from-zeros",
-            "precalculus-3:vieta-cubic-sum-squares"
+            "precalculus-3:vieta-cubic-sum-squares",
+            "precalculus-3:symbolic-quadratic-vertex-x",
+            "precalculus-3:graph-quadratic-parabola-vertex-intercepts"
           ],
           "card_ids": [
             "precalculus-3-card-1",
@@ -763,7 +767,8 @@
             "precalculus-4:rational-behavior-select",
             "precalculus-4:vertical-asymptote-parity",
             "precalculus-4:rational-inequality-roots",
-            "precalculus-4:slant-asymptote-crossing"
+            "precalculus-4:slant-asymptote-crossing",
+            "precalculus-4:graph-shifted-hyperbola"
           ],
           "card_ids": [
             "precalculus-4-card-1",
@@ -1289,9 +1294,10 @@
         "precalculus-2:linear-abs-select",
         "precalculus-2:breakeven-threshold",
         "precalculus-2:piecewise-evaluation",
-        "precalculus-2:point-line-distance"
+        "precalculus-2:point-line-distance",
+        "precalculus-2:symbolic-average-rate-of-change"
       ],
-      "points": 10
+      "points": 12
     },
     {
       "id": "precalculus-3-practice",
@@ -1313,9 +1319,11 @@
         "precalculus-3:polynomial-roots-select",
         "precalculus-3:rational-zero-candidates",
         "precalculus-3:polynomial-from-zeros",
-        "precalculus-3:vieta-cubic-sum-squares"
+        "precalculus-3:vieta-cubic-sum-squares",
+        "precalculus-3:symbolic-quadratic-vertex-x",
+        "precalculus-3:graph-quadratic-parabola-vertex-intercepts"
       ],
-      "points": 10
+      "points": 15
     },
     {
       "id": "precalculus-4-practice",
@@ -1337,9 +1345,10 @@
         "precalculus-4:rational-behavior-select",
         "precalculus-4:vertical-asymptote-parity",
         "precalculus-4:rational-inequality-roots",
-        "precalculus-4:slant-asymptote-crossing"
+        "precalculus-4:slant-asymptote-crossing",
+        "precalculus-4:graph-shifted-hyperbola"
       ],
-      "points": 11
+      "points": 14
     },
     {
       "id": "precalculus-5-practice",
@@ -1714,10 +1723,15 @@
       "version": "0.2.0",
       "date": "2026-12-21",
       "summary": "Deepened all 12 core reading modules with first-principles derivations, scaling/regime tables, and numerical pitfalls; added 12 derivation-level numeric practice items (102 -> 114, keeping 17 variants intact), 12 retrieval cards (68 -> 80), and expanded quantitative model-identifiability probes in precalculus:case. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-25",
+      "summary": "Wave 17D added 2 symbolic rational-expression items (2 points each) and 2 fixed-axis interactive graph items (3 points each) to the public practice bank (114 -> 118 items) across Lessons 2, 3, and 4. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, placement equivalency, or credential.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, placement equivalency, or credential.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All algebraic curves, synthetic signal traces, candidate tables, and screening bounds are synthetic teaching models rather than experimental measurements.",
     "Differential and integral calculus, L'Hôpital's rule, Taylor series, differential equations, and n-dimensional linear algebra are explicitly out of scope and deferred to calculus-1, calculus-2, calculus-3, differential-equations, and linear-algebra.",

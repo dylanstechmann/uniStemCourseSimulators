@@ -7,6 +7,7 @@ import {
   type RefObject,
 } from "react";
 import { benchCatalog, benchCategories } from "../benchCatalog";
+import { getTrackCourseIds } from "../curriculumGraph";
 import { studyToolCatalog } from "../studyToolCatalog";
 import type { CourseSummary, DegreeTrack } from "../types";
 
@@ -134,16 +135,12 @@ export function QuickJumpDialog({
       benchCategories.map((category) => [category.id, category.label]),
     );
     const trackItems: QuickJumpItem[] = degreeTracks.map((track) => {
-      const courseIds = new Set([
-        ...track.foundation_course_ids,
-        ...track.core_course_ids,
-        ...track.advanced_or_queued_course_ids,
-      ]);
+      const courseIds = getTrackCourseIds(track);
       return {
         key: `track:${track.id}`,
         kind: "Degree track",
         title: track.title,
-        subtitle: `${courseIds.size} courses · ${track.hands_on_projects.length} hands-on builds`,
+        subtitle: `${courseIds.length} courses · ${track.hands_on_projects.length} hands-on builds`,
         href: `#/courses?track=${encodeURIComponent(track.id)}`,
         titleLower: track.title.toLowerCase(),
         haystack: [

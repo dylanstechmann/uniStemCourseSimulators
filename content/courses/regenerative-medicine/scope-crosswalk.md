@@ -1,6 +1,6 @@
 # Regenerative Medicine Scope Crosswalk
 
-This crosswalk covers `regenerative-medicine` version `0.2.0` (14 proposed weeks, 16 modules/lessons, 108 public practice items with 16 authored variants, 76 retrieval cards, and 6 Case studio self-checks; core readings 01–11 and 12 deepened on 2026-12-19 with first-principles derivations, quantitative scaling tables, and experimental confounder analyses). It is an AI-assisted comparison against official public MIT OpenCourseWare, NIH NIBIB, and OpenStax comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or clinical validation.
+This crosswalk covers `regenerative-medicine` version `0.3.0` (14 proposed weeks, 16 modules/lessons, 112 public practice items including +2 AST-allowlisted `symbolic` and +2 fixed-axis `graph` items added on 2026-12-25, preserving 16 authored variants, 76 retrieval cards, and 6 Case studio self-checks; core readings 01–11 and 12 deepened on 2026-12-19 with first-principles derivations, quantitative scaling tables, and experimental confounder analyses). It is an AI-assisted comparison against official public MIT OpenCourseWare, NIH NIBIB, and OpenStax comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or clinical validation.
 
 ## Comparator boundaries
 

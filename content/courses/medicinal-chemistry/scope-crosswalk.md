@@ -1,6 +1,6 @@
 # Medicinal Chemistry Scope Crosswalk
 
-This crosswalk covers `medicinal-chemistry` version `0.2.0` (14 proposed weeks, 17 modules/lessons; Wave 6E quantitative deepening of modules 01–12 updated 2026-12-19). It is an AI-assisted comparison against official public MIT OpenCourseWare, EMBL-EBI ChEMBL, NIH PubChem, RCSB PDB, Chemistry LibreTexts, and OpenStax comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or regulatory qualification.
+This crosswalk covers `medicinal-chemistry` version `0.3.0` (14 proposed weeks, 17 modules/lessons; 118 formative practice items including +2 AST-allowlisted `symbolic` and +2 fixed-axis `graph` items added on 2026-12-25, preserving 34 seeded `authored-variants-v1` variants, 80 retrieval cards, and 6 Case studio self-checks; Wave 6E quantitative deepening of modules 01–12 updated 2026-12-19). It is an AI-assisted comparison against official public MIT OpenCourseWare, EMBL-EBI ChEMBL, NIH PubChem, RCSB PDB, Chemistry LibreTexts, and OpenStax comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or regulatory qualification.
 
 ## Comparator boundaries
 

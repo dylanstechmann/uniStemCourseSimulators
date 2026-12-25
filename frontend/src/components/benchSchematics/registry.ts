@@ -6,7 +6,8 @@ export type SchematicGroup =
   | "wave9-engineering"
   | "wave10-core-science"
   | "wave15-optics-microfluidics"
-  | "wave16-hardware-energy";
+  | "wave16-hardware-energy"
+  | "wave17-microsystems-water";
 
 export const SCHEMATIC_GROUP_BY_PROTOCOL: Record<string, SchematicGroup> = {
   // Wave 4–5 & 14D hardware & engineering schematics (6)
@@ -55,6 +56,9 @@ export const SCHEMATIC_GROUP_BY_PROTOCOL: Record<string, SchematicGroup> = {
   // Wave 16C-2 lithium-cell EIS & cleanroom HEPA cascade triage schematics (2)
   "battery-eis-and-capacity-fade-triage": "wave16-hardware-energy",
   "cleanroom-hepa-pressure-cascade-triage": "wave16-hardware-energy",
+  // Wave 17C-2 semiconductor MOSFET/photodiode & water RO/UV triage schematics (2)
+  "semiconductor-mosfet-iv-and-photodiode-triage": "wave17-microsystems-water",
+  "water-ro-membrane-fouling-and-uv-triage": "wave17-microsystems-water",
 };
 
 export const SCHEMATIC_PROTOCOLS = new Set(

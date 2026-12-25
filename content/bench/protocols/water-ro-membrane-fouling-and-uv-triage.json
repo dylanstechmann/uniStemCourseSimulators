@@ -1,0 +1,407 @@
+{
+  "schema_version": "1.0",
+  "id": "water-ro-membrane-fouling-and-uv-triage",
+  "version": "0.1.0",
+  "title": "Reverse-osmosis membrane fouling, salt-rejection & UV-C fluence triage",
+  "layer": 2,
+  "summary": "Triage a synthetic non-potable lab-utility reverse-osmosis (RO) and 254 nm UV-C water polishing skid: verify skid bypass isolation and non-potable scope, check 2-point KCl conductivity probe calibration, scan RO feed conductivity and pressure-vessel differential ΔP, run a normalized permeate flux test, audit permeate conductivity and salt rejection, measure 254 nm UV-C transmittance (UVT) and delivered fluence, depressurize and park the skid safely, and classify the hidden membrane, seal, UV, or sensor fault.",
+  "scenario": "A synthetic non-potable laboratory-utility RO/DI and 254 nm UV-C polishing skid has triggered a permeate-quality, differential-pressure, or UV-dose alarm. Strictly a synthetic educational water-utility model — non-operational, NOT EPA drinking-water compliance, NOT NSF/ANSI 55 or 58 certification, and NOT clinical or pharmaceutical purified-water release authorization. Verify bypass isolation and non-potable scope first, run a 2-point KCl conductivity probe calibration check (84 and 1413 µS/cm within ±5%), scan RO feed conductivity and vessel ΔP (limit ≤ 2.2 bar), test permeate flux (target ≥ 18 LMH) within a safe feed-pressure window (10–16 bar), audit permeate conductivity (≤ 30 µS/cm) and salt rejection (≥ 98.5%, bypass alert < 94%), measure 254 nm UV-C transmittance (≥ 75%) and delivered fluence (≥ 40 mJ/cm²) within a safe flow window (3–8 L/min), depressurize the RO vessel to 0.0 bar and park the UV lamp in safe standby, and submit your root-cause diagnosis and corrective action.",
+  "guided_steps": [
+    "Verify lab-utility skid bypass isolation, pressure-relief status, and the non-potable educational scope boundary before operating pumps or UV lamps.",
+    "Check the feed conductivity probe against 84 µS/cm and 1413 µS/cm KCl standards (tolerance ±5%) to rule out sensor calibration drift.",
+    "Scan RO feed temperature, conductivity, and pressure-vessel differential pressure ΔP (limit ≤ 2.2 bar) to detect spacer scaling or fouling.",
+    "Run an RO permeate flux test within the safe 10–16 bar feed-pressure window (e.g. 12.0 bar) and compare against the ≥ 18 LMH flux target.",
+    "Audit steady-state permeate conductivity (≤ 30 µS/cm) and verified salt rejection (≥ 98.5%; bypass alert < 94%) to distinguish intact membranes from O-ring bypass.",
+    "Measure 254 nm UV-C transmittance (≥ 75%) and delivered fluence (≥ 40 mJ/cm²) within the safe 3–8 L/min reactor flow window (e.g. 5.0 L/min).",
+    "Stop the RO booster pump, depressurize the vessel to 0.0 bar, shutter the UV-C lamp in safe standby, and apply the maintenance hold tag.",
+    "Submit the root-cause RO, UV-C, or instrumentation fault and matching corrective action based strictly on your bench telemetry."
+  ],
+  "parameters": [
+    {
+      "name": "cond_cal_tolerance_pct",
+      "value": 5.0,
+      "unit": "%",
+      "label": "Maximum acceptable 2-point KCl conductivity probe calibration error",
+      "source": {
+        "kind": "cited",
+        "source_id": "wcee-epa-water",
+        "location": "Water-quality conductivity sensor calibration verification and drift screening practices"
+      }
+    },
+    {
+      "name": "cond_low_std_us_cm",
+      "value": 84.0,
+      "unit": "uS/cm",
+      "label": "Low-range KCl calibration buffer conductivity standard at 25 °C",
+      "source": {
+        "kind": "cited",
+        "source_id": "wcee-nist-water",
+        "location": "Standard aqueous potassium chloride electrolytic conductivity reference values"
+      }
+    },
+    {
+      "name": "cond_high_std_us_cm",
+      "value": 1413.0,
+      "unit": "uS/cm",
+      "label": "Mid-range 0.01 M KCl calibration buffer conductivity standard at 25 °C",
+      "source": {
+        "kind": "cited",
+        "source_id": "wcee-nist-water",
+        "location": "Standard 0.01 M aqueous KCl electrolytic conductivity reference solution"
+      }
+    },
+    {
+      "name": "ro_dp_limit_bar",
+      "value": 2.2,
+      "unit": "bar",
+      "label": "Maximum acceptable spiral-wound RO vessel differential pressure ΔP",
+      "source": {
+        "kind": "cited",
+        "source_id": "wcee-mit-1-85",
+        "location": "Reverse-osmosis membrane fouling, feed-spacer pressure drop, and clean-in-place triggers"
+      }
+    },
+    {
+      "name": "ro_feed_pressure_min_bar",
+      "value": 10.0,
+      "unit": "bar",
+      "label": "Minimum safe RO operating feed pressure for flux benchmarking",
+      "source": {
+        "kind": "cited",
+        "source_id": "wcee-mit-1-85",
+        "location": "Brackish-water reverse-osmosis net driving pressure envelope"
+      }
+    },
+    {
+      "name": "ro_feed_pressure_max_bar",
+      "value": 16.0,
+      "unit": "bar",
+      "label": "Maximum safe RO operating feed pressure before membrane compaction risk",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Teaching pressure ceiling preventing synthetic polyamide membrane compaction during diagnostic runs."
+      }
+    },
+    {
+      "name": "ro_flux_min_lmh",
+      "value": 18.0,
+      "unit": "LMH",
+      "label": "Minimum acceptable normalized RO permeate flux (L/m²·h)",
+      "source": {
+        "kind": "cited",
+        "source_id": "wcee-mit-1-061",
+        "location": "Membrane permeability and hydraulic flux decline under scaling and concentration polarization"
+      }
+    },
+    {
+      "name": "ro_salt_rejection_min_pct",
+      "value": 98.5,
+      "unit": "%",
+      "label": "Minimum nominal polyamide RO salt rejection",
+      "source": {
+        "kind": "cited",
+        "source_id": "wcee-mit-1-85",
+        "location": "Reverse-osmosis dissolved-solids salt rejection benchmarking"
+      }
+    },
+    {
+      "name": "ro_bypass_rejection_alert_pct",
+      "value": 94.0,
+      "unit": "%",
+      "label": "Severe salt-rejection failure threshold indicating O-ring permeate bypass",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Separates minor membrane aging from mechanical interconnector O-ring bypass leaks."
+      }
+    },
+    {
+      "name": "permeate_cond_limit_us_cm",
+      "value": 30.0,
+      "unit": "uS/cm",
+      "label": "Maximum acceptable RO permeate conductivity before DI polishing",
+      "source": {
+        "kind": "cited",
+        "source_id": "wcee-epa-water",
+        "location": "Conductivity-based membrane integrity and permeate quality monitoring"
+      }
+    },
+    {
+      "name": "uv_flow_min_lpm",
+      "value": 3.0,
+      "unit": "L/min",
+      "label": "Minimum safe UV-C reactor hydraulic flow rate preventing lamp stagnation",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Ensures adequate water cooling across the synthetic 254 nm UV-C quartz sleeve."
+      }
+    },
+    {
+      "name": "uv_flow_max_lpm",
+      "value": 8.0,
+      "unit": "L/min",
+      "label": "Maximum rated UV-C reactor hydraulic flow rate for target residence time",
+      "source": {
+        "kind": "cited",
+        "source_id": "wcee-mit-1-061",
+        "location": "Reactor residence-time scaling with volumetric flow rate in continuous-flow treatment units"
+      }
+    },
+    {
+      "name": "uvt_min_pct",
+      "value": 75.0,
+      "unit": "%",
+      "label": "Minimum acceptable 254 nm UV-C transmittance (UVT)",
+      "source": {
+        "kind": "cited",
+        "source_id": "wcee-epa-water",
+        "location": "UV-254 transmittance monitoring for UV disinfection reactor performance"
+      }
+    },
+    {
+      "name": "uvc_fluence_min_mj_cm2",
+      "value": 40.0,
+      "unit": "mJ/cm2",
+      "label": "Minimum target delivered 254 nm UV-C fluence",
+      "source": {
+        "kind": "cited",
+        "source_id": "wcee-mit-1-85",
+        "location": "UV-C germicidal dose (fluence) design targets in water-treatment engineering"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_isolation_and_non_potable_scope",
+      "label": "Verify skid isolation & non-potable scope boundary",
+      "params": []
+    },
+    {
+      "name": "check_conductivity_probe_cal",
+      "label": "Check 2-point KCl conductivity probe calibration",
+      "params": []
+    },
+    {
+      "name": "scan_ro_feed_and_dp",
+      "label": "Scan RO feed conductivity & vessel differential ΔP",
+      "params": []
+    },
+    {
+      "name": "run_ro_permeate_flux_test",
+      "label": "Run RO permeate flux & recovery test",
+      "params": [
+        {
+          "name": "feed_pressure_bar",
+          "label": "RO feed pressure",
+          "type": "number",
+          "min": 4.0,
+          "max": 22.0,
+          "unit": "bar"
+        }
+      ]
+    },
+    {
+      "name": "audit_permeate_salt_rejection",
+      "label": "Audit permeate conductivity & salt rejection",
+      "params": []
+    },
+    {
+      "name": "measure_uvc_fluence_and_uvt",
+      "label": "Measure 254 nm UV-C transmittance & delivered fluence",
+      "params": [
+        {
+          "name": "flow_lpm",
+          "label": "UV-C reactor flow rate",
+          "type": "number",
+          "min": 1.0,
+          "max": 20.0,
+          "unit": "L/min"
+        }
+      ]
+    },
+    {
+      "name": "depressurize_and_park_ro_standby",
+      "label": "Depressurize RO skid (0 bar) & park UV standby",
+      "params": []
+    },
+    {
+      "name": "submit_water_triage",
+      "label": "Submit RO/UV water-utility triage diagnosis",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Primary RO membrane, UV-C, or sensor fault",
+          "type": "choice",
+          "options": [
+            {
+              "value": "membrane-scaling-flux-drop",
+              "label": "RO membrane scaling & flux drop (ΔP > 2.2 bar, flux < 18 LMH, salt rejection intact)"
+            },
+            {
+              "value": "o-ring-permeate-bypass",
+              "label": "Interconnector O-ring permeate bypass (salt rejection < 94%, permeate > 30 µS/cm, normal ΔP)"
+            },
+            {
+              "value": "uv-quartz-sleeve-fouling",
+              "label": "UV-C quartz sleeve fouling (UVT < 75% and delivered fluence < 40 mJ/cm², intact RO)"
+            },
+            {
+              "value": "feed-conductivity-probe-drift",
+              "label": "Feed conductivity probe calibration drift (> ±5% KCl buffer error; RO & UV nominal)"
+            },
+            {
+              "value": "nominal-ro-uv-ready",
+              "label": "Nominal RO membrane, UV-C reactor, and instrumentation — no fault present"
+            }
+          ]
+        },
+        {
+          "name": "corrective_action",
+          "label": "Corrective action & disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "perform-citric-acid-cip-descaling-and-audit-antiscalant-dosing",
+              "label": "Perform citric-acid CIP descaling flush and audit antiscalant dosing"
+            },
+            {
+              "value": "replace-damaged-interconnector-o-ring-and-retest-salt-rejection",
+              "label": "Replace damaged interconnector O-ring seal and re-verify salt rejection"
+            },
+            {
+              "value": "clean-uv-quartz-sleeve-and-reverify-254nm-fluence",
+              "label": "Clean fouled UV-C quartz sleeve and re-verify 254 nm UVT and fluence"
+            },
+            {
+              "value": "recalibrate-feed-conductivity-probe-with-kcl-standards",
+              "label": "Recalibrate feed conductivity probe against 2-point KCl standards"
+            },
+            {
+              "value": "return-skid-to-service-without-remediation",
+              "label": "Return RO/UV skid to utility service without remediation"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "isolation-and-scope-verified",
+      "severity": "critical",
+      "description": "Verify skid bypass isolation, pressure-relief valve status, and non-potable educational scope before testing.",
+      "rationale": "Isolating the utility distribution loop prevents off-spec water or pressure transients from reaching laboratory points of use.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Mandatory educational water-skid safety precondition."
+      }
+    },
+    {
+      "id": "conductivity-probe-cal-checked",
+      "severity": "critical",
+      "description": "Verify the feed conductivity probe against 84 µS/cm and 1413 µS/cm KCl standards within ±5%.",
+      "rationale": "Checking sensor calibration first prevents mistaking a drifted feed conductivity probe for genuine RO membrane degradation.",
+      "source": {
+        "kind": "cited",
+        "source_id": "wcee-epa-water",
+        "location": "Two-point calibration verification for process conductivity sensors"
+      }
+    },
+    {
+      "id": "ro-feed-and-dp-scanned",
+      "severity": "major",
+      "description": "Scan RO feed temperature, conductivity, and vessel differential pressure ΔP (limit ≤ 2.2 bar).",
+      "rationale": "Rising feed-to-concentrate differential pressure signals mineral scaling or biofouling across spiral-wound feed spacers.",
+      "source": {
+        "kind": "cited",
+        "source_id": "wcee-mit-1-85",
+        "location": "Spiral-wound reverse-osmosis differential pressure monitoring"
+      }
+    },
+    {
+      "id": "ro-permeate-flux-tested",
+      "severity": "critical",
+      "description": "Run a permeate flux test within 10–16 bar feed pressure and evaluate against the ≥ 18 LMH floor.",
+      "rationale": "Measuring flux within bounded operating pressure separates true permeability loss from under-pressurization without risking membrane compaction.",
+      "source": {
+        "kind": "cited",
+        "source_id": "wcee-mit-1-061",
+        "location": "Net driving pressure and membrane permeate flux diagnostics"
+      }
+    },
+    {
+      "id": "permeate-salt-rejection-audited",
+      "severity": "critical",
+      "description": "Audit steady-state permeate conductivity (≤ 30 µS/cm) and salt rejection (≥ 98.5%, bypass alert < 94%).",
+      "rationale": "Sharp salt-rejection collapse with normal ΔP and flux isolates a mechanical O-ring permeate bypass from membrane scaling.",
+      "source": {
+        "kind": "cited",
+        "source_id": "wcee-mit-1-85",
+        "location": "Permeate conductivity and salt-rejection integrity verification"
+      }
+    },
+    {
+      "id": "uvc-fluence-and-uvt-measured",
+      "severity": "critical",
+      "description": "Measure 254 nm UVT (≥ 75%) and delivered UV-C fluence (≥ 40 mJ/cm²) within the safe 3–8 L/min flow window.",
+      "rationale": "Testing inside the rated reactor flow window isolates quartz-sleeve fouling from hydraulic over-flow or thermal stagnation.",
+      "source": {
+        "kind": "cited",
+        "source_id": "wcee-epa-water",
+        "location": "UV-254 transmittance and delivered disinfection fluence validation"
+      }
+    },
+    {
+      "id": "ro-skid-depressurized-safe",
+      "severity": "critical",
+      "description": "Depressurize the RO vessel to 0.0 bar, shutter the UV-C lamp, and park the skid in safe standby before submitting.",
+      "rationale": "Depressurizing pressure vessels and shuttering 254 nm UV-C lamps prevents stored-energy sprays and UV exposure during maintenance.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Safe skid teardown gate."
+      }
+    },
+    {
+      "id": "water-fault-classified",
+      "severity": "major",
+      "description": "Classify the hidden RO membrane, O-ring seal, UV-C sleeve, or conductivity-probe fault from visible telemetry.",
+      "rationale": "Accurate root-cause isolation prevents unnecessary chemical CIP cleans on healthy membranes or returning under-dosed UV skids to service.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Diagnostic synthesis across probe cal, ΔP, flux, salt rejection, and UV-C fluence."
+      }
+    },
+    {
+      "id": "corrective-action-matched",
+      "severity": "critical",
+      "description": "Select the matching corrective action after completing all safe diagnostics and depressurizing the skid.",
+      "rationale": "Returning a scaled, bypassing, under-irradiated, or miscalibrated water skid to service compromises downstream laboratory processes.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Critical safe-disposition gate."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "wcee-mit-1-85",
+      "use": "Water-treatment engineering context for RO membrane fouling, differential pressure drop, salt rejection, and UV-C germicidal fluence."
+    },
+    {
+      "source_id": "wcee-mit-1-061",
+      "use": "Environmental transport context for membrane hydraulic permeability, concentration polarization, and continuous-flow UV reactor residence time."
+    },
+    {
+      "source_id": "wcee-epa-water",
+      "use": "Monitoring context for conductivity probe calibration verification, permeate integrity screening, and 254 nm UV transmittance."
+    },
+    {
+      "source_id": "wcee-nist-water",
+      "use": "Thermophysical fluid-property and aqueous KCl electrolytic conductivity reference context."
+    }
+  ],
+  "limitations": [
+    "Strictly a synthetic educational non-potable lab-utility RO/UV water-treatment model — non-operational, NOT EPA drinking-water compliance, NOT NSF/ANSI 55 or 58 certification, and NOT clinical or pharmaceutical purified-water release authorization.",
+    "Uses lumped net-driving-pressure membrane flux and simplified scalar UV-C fluence/transmittance equations rather than full spiral-wound CFD, solution-diffusion boundary-layer models, or biodosimetry challenge rigs.",
+    "Real pressurized RO vessels and 254 nm UV-C reactors require lockout/tagout depressurization, UV-blocking eye/skin PPE, certified calibration buffers, and institutional facilities approval."
+  ]
+}

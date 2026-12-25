@@ -3089,6 +3089,302 @@ export function buildAutonomousOrFacilitiesCurve(
       };
     }
 
+    case "semiconductor-pn-mosfet-lithography": {
+      const xMax = Math.max(v.vGs * 1.4, v.vTh + 2.5);
+      const halfPitchNm = (v.k1 * v.wavelengthNm) / v.na;
+      const dofNm = (0.5 * v.wavelengthNm) / (v.na * v.na);
+      if (
+        !Number.isFinite(xMax) ||
+        xMax <= 0 ||
+        !Number.isFinite(halfPitchNm) ||
+        !Number.isFinite(dofNm)
+      )
+        return null;
+      const vOvActive = Math.max(0, v.vGs - v.vTh);
+      const iDActive = 0.5 * v.kN * vOvActive * vOvActive;
+      const gMActive = v.kN * vOvActive;
+      const nPts = 54;
+      const vSamples = new Set<number>([0, xMax]);
+      if (v.vTh > 0 && v.vTh < xMax) vSamples.add(v.vTh);
+      if (v.vGs > 0 && v.vGs < xMax) vSamples.add(v.vGs);
+      for (let i = 1; i < nPts; i += 1) {
+        vSamples.add((i / nPts) * xMax);
+      }
+      const vGrid = Array.from(vSamples).sort((a, b) => a - b);
+      const idPts: CurvePoint[] = [];
+      const halfKnPts: CurvePoint[] = [];
+      const gmVals: number[] = [];
+      for (const vg of vGrid) {
+        const ov = Math.max(0, vg - v.vTh);
+        const iVal = 0.5 * v.kN * ov * ov;
+        const gVal = v.kN * ov;
+        if (!Number.isFinite(iVal) || !Number.isFinite(gVal)) return null;
+        idPts.push({ x: vg, y: iVal });
+        halfKnPts.push({ x: vg, y: 0.5 * iVal });
+        gmVals.push(gVal);
+      }
+      const yMax = Math.max(idPts[idPts.length - 1].y, iDActive) * 1.08;
+      if (
+        !Number.isFinite(iDActive) ||
+        !Number.isFinite(gMActive) ||
+        !Number.isFinite(yMax) ||
+        yMax <= 0
+      )
+        return null;
+      const regimeNote =
+        v.vGs > v.vTh
+          ? `saturation (V_ov = ${fmtSci(vOvActive)} V, I_D = ${fmtSci(iDActive)} mA, g_m = ${fmtSci(gMActive)} mS)`
+          : `cutoff (V_GS ≤ V_th, I_D = 0 mA, g_m = 0 mS)`;
+      const idxs = sampleIndices(idPts.length);
+      return {
+        title: "Long-channel MOSFET transfer curve I_D(V_GS)",
+        caption: `Operating in ${regimeNote} above threshold V_th = ${fmtSci(v.vTh)} V. Paired Rayleigh lithography checks: half-pitch R = ${fmtSci(halfPitchNm)} nm and DOF = ${fmtSci(dofNm)} nm (k₂ = 0.5). Synthetic teaching model only.`,
+        xLabel: "Gate-source voltage V_GS (V)",
+        yLabel: "Saturation drain current I_D (mA)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: `Active transfer I_D(V_GS) (k_n = ${fmtSci(v.kN)} mA/V²)`,
+            tone: "primary",
+            style: "solid",
+            points: idPts,
+          },
+          {
+            label: `Half-sizing reference (0.5·k_n = ${fmtSci(0.5 * v.kN)} mA/V²)`,
+            tone: "secondary",
+            style: "dashed",
+            points: halfKnPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active V_GS = ${fmtSci(v.vGs)} V (I_D = ${fmtSci(iDActive)} mA)`,
+            x: v.vGs,
+            y: iDActive,
+            tone: "accent",
+          },
+          {
+            label: `Threshold V_th = ${fmtSci(v.vTh)} V`,
+            x: v.vTh,
+            y: 0,
+            tone: "secondary",
+          },
+        ],
+        tableHeaders: [
+          "Gate voltage V_GS (V)",
+          "Drain current I_D (mA)",
+          "Transconductance g_m (mS)",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmtSci(idPts[idx].x),
+          fmtSci(idPts[idx].y),
+          fmtSci(gmVals[idx]),
+        ]),
+      };
+    }
+
+    case "vision-stereo-depth-ransac": {
+      if (!Number.isInteger(v.sampleSize) || v.confProb >= 1) return null;
+      const baselineM = v.baselineMm / 1000;
+      const fB = v.focalPx * baselineM;
+      if (!Number.isFinite(fB) || fB <= 0) return null;
+      let ransacTrials = 1;
+      if (v.inlierFrac < 1) {
+        const pAll = v.inlierFrac ** v.sampleSize;
+        if (!Number.isFinite(pAll) || pAll <= 0) return null;
+        const denom = Math.log1p(-pAll);
+        if (!Number.isFinite(denom) || denom >= 0) return null;
+        const kRaw = Math.log1p(-v.confProb) / denom;
+        if (!Number.isFinite(kRaw)) return null;
+        ransacTrials = Math.max(1, Math.ceil(kRaw));
+      }
+      const xMin = 0.2 * v.depthM;
+      const xMax = 2.0 * v.depthM;
+      if (!Number.isFinite(xMin) || !Number.isFinite(xMax) || xMax <= xMin)
+        return null;
+      const dispActive = fB / v.depthM;
+      const dzActive = (1000 * v.depthM * v.depthM * v.dispErrPx) / fB;
+      const latActive = (1000 * v.depthM) / v.focalPx;
+      const nPts = 52;
+      const dzPts: CurvePoint[] = [];
+      const doubleBasePts: CurvePoint[] = [];
+      const dispVals: number[] = [];
+      const latVals: number[] = [];
+      for (let i = 0; i <= nPts; i += 1) {
+        const z = xMin + (i / nPts) * (xMax - xMin);
+        const dz = (1000 * z * z * v.dispErrPx) / fB;
+        const dPx = fB / z;
+        const dx = (1000 * z) / v.focalPx;
+        if (
+          !Number.isFinite(dz) ||
+          !Number.isFinite(dPx) ||
+          !Number.isFinite(dx)
+        )
+          return null;
+        dzPts.push({ x: z, y: dz });
+        doubleBasePts.push({ x: z, y: 0.5 * dz });
+        dispVals.push(dPx);
+        latVals.push(dx);
+      }
+      const dzMax = dzPts[dzPts.length - 1].y;
+      const yMax = dzMax * 1.08;
+      if (
+        !Number.isFinite(dispActive) ||
+        !Number.isFinite(dzActive) ||
+        !Number.isFinite(latActive) ||
+        !Number.isFinite(yMax) ||
+        yMax <= 0
+      )
+        return null;
+      const idxs = sampleIndices(dzPts.length);
+      return {
+        title: "Stereo depth uncertainty δz vs. standoff distance z",
+        caption: `Quadratic δz ∝ z² growth quadruples uncertainty when standoff doubles (4× δz = ${fmtSci(dzMax)} mm at ${fmtSci(xMax)} m). Active standoff: d = ${fmtSci(dispActive)} px, Δx = ${fmtSci(latActive)} mm/px; RANSAC budget k = ${fmtSci(ransacTrials)} trials at p = ${fmtSci(v.confProb)}. Synthetic teaching model only.`,
+        xLabel: "Standoff distance z (m)",
+        yLabel: "Depth uncertainty δz (mm)",
+        xMin,
+        xMax,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: `Active baseline B = ${fmtSci(v.baselineMm)} mm (δz ∝ z²)`,
+            tone: "primary",
+            style: "solid",
+            points: dzPts,
+          },
+          {
+            label: `Double-baseline reference 2B = ${fmtSci(2 * v.baselineMm)} mm`,
+            tone: "secondary",
+            style: "dashed",
+            points: doubleBasePts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active z = ${fmtSci(v.depthM)} m (δz = ${fmtSci(dzActive)} mm)`,
+            x: v.depthM,
+            y: dzActive,
+            tone: "accent",
+          },
+          {
+            label: `2× standoff z = ${fmtSci(xMax)} m (δz = ${fmtSci(dzMax)} mm)`,
+            x: xMax,
+            y: dzMax,
+            tone: "secondary",
+          },
+        ],
+        tableHeaders: [
+          "Standoff z (m)",
+          "Depth error δz (mm)",
+          "Disparity d (px)",
+          "Lateral Δx (mm/px)",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmtSci(dzPts[idx].x),
+          fmtSci(dzPts[idx].y),
+          fmtSci(dispVals[idx]),
+          fmtSci(latVals[idx]),
+        ]),
+      };
+    }
+
+    case "water-ro-osmotic-uv-disinfection": {
+      const osmoticWall = v.cpModulus * v.osmoticBar;
+      const ndpActive = Math.max(0, v.feedBar - osmoticWall);
+      const fluxActive = v.permCoeff * ndpActive;
+      const doseProduct = v.kUv * v.fluenceMjCm2;
+      const log10Inact = doseProduct / Math.LN10;
+      const reductionPct = -Math.expm1(-doseProduct) * 100;
+      const xMax = Math.max(v.feedBar * 1.6, osmoticWall * 2.2, 10);
+      if (
+        !Number.isFinite(osmoticWall) ||
+        !Number.isFinite(fluxActive) ||
+        !Number.isFinite(log10Inact) ||
+        !Number.isFinite(xMax) ||
+        xMax <= 0
+      )
+        return null;
+      const nPts = 52;
+      const pSamples = new Set<number>([0, xMax]);
+      if (v.osmoticBar > 0 && v.osmoticBar < xMax) pSamples.add(v.osmoticBar);
+      if (osmoticWall > 0 && osmoticWall < xMax) pSamples.add(osmoticWall);
+      if (v.feedBar > 0 && v.feedBar < xMax) pSamples.add(v.feedBar);
+      for (let i = 1; i < nPts; i += 1) {
+        pSamples.add((i / nPts) * xMax);
+      }
+      const pGrid = Array.from(pSamples).sort((a, b) => a - b);
+      const polPts: CurvePoint[] = [];
+      const idealPts: CurvePoint[] = [];
+      for (const p of pGrid) {
+        const jPol = v.permCoeff * Math.max(0, p - osmoticWall);
+        const jIdeal = v.permCoeff * Math.max(0, p - v.osmoticBar);
+        if (!Number.isFinite(jPol) || !Number.isFinite(jIdeal)) return null;
+        polPts.push({ x: p, y: jPol });
+        idealPts.push({ x: p, y: jIdeal });
+      }
+      const yMax =
+        Math.max(
+          idealPts[idealPts.length - 1].y,
+          polPts[polPts.length - 1].y,
+          fluxActive,
+          1,
+        ) * 1.08;
+      if (!Number.isFinite(yMax) || yMax <= 0) return null;
+      const idxs = sampleIndices(polPts.length);
+      return {
+        title: "Reverse osmosis permeate flux J_w vs. feed pressure ΔP",
+        caption: `Concentration polarization (CP = ${fmtSci(v.cpModulus)}) shifts the osmotic threshold from Π_feed = ${fmtSci(v.osmoticBar)} bar to Π_wall = ${fmtSci(osmoticWall)} bar, leaving NDP = ${fmtSci(ndpActive)} bar and J_w = ${fmtSci(fluxActive)} LMH. Paired UV-C Chick–Watson disinfection achieves ${fmtSci(log10Inact)} log₁₀ inactivation (${fmtSci(reductionPct)}% reduction). Synthetic teaching model only.`,
+        xLabel: "Feed transmembrane pressure ΔP (bar)",
+        yLabel: "Permeate flux J_w (LMH)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: `Polarized flux J_w(ΔP) (CP = ${fmtSci(v.cpModulus)})`,
+            tone: "primary",
+            style: "solid",
+            points: polPts,
+          },
+          {
+            label: "Ideal unpolarized reference (CP = 1)",
+            tone: "secondary",
+            style: "dashed",
+            points: idealPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active ΔP = ${fmtSci(v.feedBar)} bar (J_w = ${fmtSci(fluxActive)} LMH)`,
+            x: v.feedBar,
+            y: fluxActive,
+            tone: "accent",
+          },
+          {
+            label: `Wall osmotic threshold Π_wall = ${fmtSci(osmoticWall)} bar`,
+            x: osmoticWall,
+            y: 0,
+            tone: "secondary",
+          },
+        ],
+        tableHeaders: [
+          "Feed ΔP (bar)",
+          "Polarized J_w (LMH)",
+          "Ideal CP=1 J_w (LMH)",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmtSci(polPts[idx].x),
+          fmtSci(polPts[idx].y),
+          fmtSci(idealPts[idx].y),
+        ]),
+      };
+    }
+
     default:
       return null;
   }

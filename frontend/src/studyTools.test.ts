@@ -332,7 +332,7 @@ describe("scientific study calculations", () => {
 
 describe("materials and chemical engineering study tools", () => {
   it("registers the study tools and their engineering course relationships", () => {
-    expect(studyTools).toHaveLength(67);
+    expect(studyTools).toHaveLength(71);
     expect(
       studyTools.find((tool) => tool.id === "water-storage-interval")
         ?.courseIds,
@@ -769,8 +769,8 @@ describe("storage vs generation dispatch and booking custody tool", () => {
 
 describe("Wave 4 cross-track study tools", () => {
   it("categorizes every tool across the 4 track groups and resolves course-linked tools", () => {
-    expect(studyTools).toHaveLength(67);
-    expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(90);
+    expect(studyTools).toHaveLength(71);
+    expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(94);
     const validCategories = new Set(studyToolCategories.map((item) => item.id));
     for (const tool of studyTools) {
       expect(validCategories.has(tool.category)).toBe(true);
@@ -781,6 +781,7 @@ describe("Wave 4 cross-track study tools", () => {
       "nernst-ghk-membrane",
       "boltzmann-partition-quantum-well",
       "optics-abbe-gaussian-snr",
+      "protein-folding-spr-library",
     ]);
     expect(
       studyToolsForCourse("nuclear-engineering").map((tool) => tool.id),
@@ -1236,8 +1237,8 @@ describe("radiation detection and measurement study tools", () => {
 });
 
 describe("Wave 13 domain-native study tools", () => {
-  it("reaches 67 tools with expected category counts", () => {
-    expect(studyTools).toHaveLength(67);
+  it("reaches 71 tools with expected category counts", () => {
+    expect(studyTools).toHaveLength(71);
     const counts = Object.fromEntries(
       studyToolCategories.map((cat) => [
         cat.id,
@@ -1246,9 +1247,9 @@ describe("Wave 13 domain-native study tools", () => {
     );
     expect(counts).toEqual({
       foundational: 20,
-      regenerative: 13,
-      "autonomous-labs": 10,
-      "facilities-nuclear": 24,
+      regenerative: 14,
+      "autonomous-labs": 12,
+      "facilities-nuclear": 25,
     });
   });
 
@@ -1638,8 +1639,8 @@ describe("Wave 15C-1 new course study tools", () => {
     "bayes-opt-gp-acquisition",
   ];
 
-  it("renders valid strict KaTeX equationTex for all 67 tools and avoids raw E-notation in Wave 15C-1 copy", () => {
-    expect(studyTools).toHaveLength(67);
+  it("renders valid strict KaTeX equationTex for all 71 tools and avoids raw E-notation in Wave 15C-1 copy", () => {
+    expect(studyTools).toHaveLength(71);
     for (const tool of studyTools) {
       expect(tool.equationTex.trim().length).toBeGreaterThan(0);
       const html = katex.renderToString(tool.equationTex, {
@@ -1714,7 +1715,11 @@ describe("Wave 15C-1 new course study tools", () => {
     ).toThrow(/at least 1/);
     expect(
       studyToolsForCourse("optics-photonics-microscopy").map((t) => t.id),
-    ).toEqual(["optics-abbe-gaussian-snr"]);
+    ).toEqual([
+      "optics-abbe-gaussian-snr",
+      "semiconductor-pn-mosfet-lithography",
+      "vision-stereo-depth-ransac",
+    ]);
   });
 
   it("computes microchannel Hagen–Poiseuille resistance, h⁻³ scaling, shear, Re, Pe, and Lmix", () => {
@@ -1846,7 +1851,7 @@ describe("Wave 15C-1 new course study tools", () => {
       studyToolsForCourse("machine-learning-autonomous-science").map(
         (t) => t.id,
       ),
-    ).toEqual(["bayes-opt-gp-acquisition"]);
+    ).toEqual(["bayes-opt-gp-acquisition", "vision-stereo-depth-ransac"]);
   });
 });
 
@@ -1858,9 +1863,9 @@ describe("Wave 16C-1 new course study tools", () => {
     "hvac-cleanroom-ach-psychrometrics",
   ];
 
-  it("renders strict KaTeX equationTex for all 67 tools, matches studyToolCatalog parity, uses camelCase field IDs, and enforces synthetic/limitations copy without raw E-notation", () => {
-    expect(studyTools).toHaveLength(67);
-    expect(studyToolCatalog).toHaveLength(67);
+  it("renders strict KaTeX equationTex for all 71 tools, matches studyToolCatalog parity, uses camelCase field IDs, and enforces synthetic/limitations copy without raw E-notation", () => {
+    expect(studyTools).toHaveLength(71);
+    expect(studyToolCatalog).toHaveLength(71);
     expect(
       studyTools.map(({ id, category, title, description, courseIds }) => ({
         id,
@@ -2033,7 +2038,7 @@ describe("Wave 16C-1 new course study tools", () => {
       studyToolsForCourse("synthetic-biology-genetic-circuits").map(
         (t) => t.id,
       ),
-    ).toEqual(["synbio-rbs-toggle-burden"]);
+    ).toEqual(["synbio-rbs-toggle-burden", "protein-folding-spr-library"]);
     expect(
       studyToolsForCourse("computational-biology-bioinformatics").map(
         (t) => t.id,
@@ -2073,9 +2078,255 @@ describe("Wave 16C-1 new course study tools", () => {
       studyToolsForCourse("hvac-cleanrooms-environmental-control").map(
         (t) => t.id,
       ),
-    ).toEqual(["hvac-cleanroom-ach-psychrometrics"]);
+    ).toEqual([
+      "hvac-cleanroom-ach-psychrometrics",
+      "water-ro-osmotic-uv-disinfection",
+    ]);
     expect(studyToolsForCourse("lab-biosafety").map((t) => t.id)).toContain(
       "hvac-cleanroom-ach-psychrometrics",
     );
+  });
+});
+
+describe("Wave 17C-1 new course study tools", () => {
+  const wave17Ids: StudyToolId[] = [
+    "semiconductor-pn-mosfet-lithography",
+    "protein-folding-spr-library",
+    "vision-stereo-depth-ransac",
+    "water-ro-osmotic-uv-disinfection",
+  ];
+
+  it("reaches 71 tools covering 94 courses with strict camelCase field IDs, strict KaTeX, catalog parity, and clean synthetic/limitations copy", () => {
+    expect(studyTools).toHaveLength(71);
+    expect(studyToolCatalog).toHaveLength(71);
+    expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(94);
+    expect(
+      studyTools.map(({ id, category, title, description, courseIds }) => ({
+        id,
+        category,
+        title,
+        description,
+        courseIds,
+      })),
+    ).toEqual(studyToolCatalog);
+
+    const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
+    const strictCamelCase = /^[a-z][a-zA-Z0-9]*$/;
+    for (const id of wave17Ids) {
+      const tool = studyTools.find((item) => item.id === id)!;
+      for (const field of tool.fields) {
+        expect(field.id).toMatch(strictCamelCase);
+      }
+      const html = katex.renderToString(tool.equationTex, {
+        displayMode: true,
+        throwOnError: true,
+        strict: "error",
+      });
+      expect(html).toContain("katex");
+      expect(html).not.toContain("katex-error");
+      expect(tool.assumptions.toLowerCase()).toContain("synthetic");
+      expect(tool.assumptions.toLowerCase()).toContain("non-operational");
+      expect(tool.assumptions.toLowerCase()).toContain("limitations");
+      for (const text of [
+        tool.title,
+        tool.description,
+        tool.equation,
+        tool.assumptions,
+        ...tool.fields.map((field) => field.label),
+      ]) {
+        expect(text).not.toMatch(rawENotation);
+      }
+      for (const row of calculate(id)) {
+        expect(row.label).not.toMatch(rawENotation);
+        expect(row.unit).not.toMatch(rawENotation);
+      }
+    }
+  });
+
+  it("computes long-channel MOSFET saturation/cutoff transfer and Rayleigh lithography half-pitch & DOF", () => {
+    const res = calculate("semiconductor-pn-mosfet-lithography");
+    expect(res[0].value).toBeCloseTo(1.2, 6);
+    expect(res[1].value).toBeCloseTo(1.44, 6);
+    expect(res[2].value).toBeCloseTo(2.4, 6);
+    expect(res[3].value).toBeCloseTo((0.4 * 193) / 0.85, 6);
+    expect(res[4].value).toBeCloseTo((0.5 * 193) / (0.85 * 0.85), 6);
+
+    const cutoff = calculate("semiconductor-pn-mosfet-lithography", {
+      vGs: "0.4",
+    });
+    expect(cutoff[0].value).toBe(0);
+    expect(cutoff[1].value).toBe(0);
+    expect(cutoff[2].value).toBe(0);
+
+    const thresholdEdge = calculate("semiconductor-pn-mosfet-lithography", {
+      vGs: "0.6",
+    });
+    expect(thresholdEdge[1].value).toBe(0);
+    expect(thresholdEdge[2].value).toBe(0);
+
+    expect(() =>
+      calculate("semiconductor-pn-mosfet-lithography", { kN: "0" }),
+    ).toThrow(/greater than 0/);
+    expect(() =>
+      calculate("semiconductor-pn-mosfet-lithography", { na: "0" }),
+    ).toThrow(/greater than 0/);
+    expect(() =>
+      calculate("semiconductor-pn-mosfet-lithography", { na: "1.6" }),
+    ).toThrow(/at most 1.5/);
+    expect(
+      studyToolsForCourse(
+        "semiconductor-devices-photonics-microfabrication",
+      ).map((t) => t.id),
+    ).toEqual(["semiconductor-pn-mosfet-lithography"]);
+  });
+
+  it("computes two-state protein folding stability, SPR KD/occupancy, and Poisson library coverage", () => {
+    const res = calculate("protein-folding-spr-library");
+    const tK = 55 + 273.15;
+    const tMeltK = 62 + 273.15;
+    const expectedDg = -250 * (1 - tK / tMeltK);
+    const expectedFold =
+      100 / (1 + Math.exp(expectedDg / (8.314462618e-3 * tK)));
+    expect(res[0].value).toBeCloseTo(expectedDg, 6);
+    expect(res[1].value).toBeCloseTo(expectedFold, 6);
+    expect(res[2].value).toBeCloseTo(10, 6);
+    expect(res[3].value).toBeCloseTo((100 * 25) / 35, 6);
+    expect(res[4].value).toBeCloseTo((1 - Math.exp(-3)) * 100, 6);
+
+    const atTm = calculate("protein-folding-spr-library", {
+      tempC: "62",
+      ligandNm: "0",
+      screenedN: "0",
+    });
+    expect(atTm[0].value).toBeCloseTo(0, 8);
+    expect(atTm[1].value).toBeCloseTo(50, 6);
+    expect(atTm[3].value).toBe(0);
+    expect(atTm[4].value).toBe(0);
+
+    const hotUnfolded = calculate("protein-folding-spr-library", {
+      tempC: "120",
+      dH: "5000",
+    });
+    expect(hotUnfolded[0].value).toBeGreaterThan(0);
+    expect(hotUnfolded[1].value).toBeLessThan(1e-6);
+
+    // ligandNm < kDNm branch (K_D = 100 nM, L = 25 nM -> occupancy = 20%)
+    const subKd = calculate("protein-folding-spr-library", {
+      kOff: "1e-2",
+      kOn: "1e5",
+      ligandNm: "25",
+    });
+    expect(subKd[2].value).toBeCloseTo(100, 6);
+    expect(subKd[3].value).toBeCloseTo(20, 6);
+
+    // arg > 700 clamp -> exact 0% folded (no NaN / overflow)
+    const clampedUnfolded = calculate("protein-folding-spr-library", {
+      tempC: "120",
+      tMeltC: "20",
+      dH: "500000",
+    });
+    expect(clampedUnfolded[1].value).toBe(0);
+
+    // kDNm overflow throws clear range error
+    expect(() =>
+      calculate("protein-folding-spr-library", {
+        kOff: "1e305",
+        kOn: "1e-10",
+      }),
+    ).toThrow(/exceeds the calculator’s numeric range/);
+
+    expect(() => calculate("protein-folding-spr-library", { dH: "0" })).toThrow(
+      /greater than 0/,
+    );
+    expect(() =>
+      calculate("protein-folding-spr-library", { kOn: "0" }),
+    ).toThrow(/greater than 0/);
+    expect(() =>
+      calculate("protein-folding-spr-library", { libraryL: "0" }),
+    ).toThrow(/greater than 0/);
+    expect(
+      studyToolsForCourse("protein-engineering-structural-bioinformatics").map(
+        (t) => t.id,
+      ),
+    ).toEqual(["protein-folding-spr-library"]);
+  });
+
+  it("computes stereo disparity, quadratic depth uncertainty, lateral footprint, and RANSAC minimum trials", () => {
+    const res = calculate("vision-stereo-depth-ransac");
+    expect(res[0].value).toBeCloseTo(48, 6);
+    expect(res[1].value).toBeCloseTo(2000 / 96, 6);
+    expect(res[2].value).toBeCloseTo(2.5, 6);
+    expect(res[3].value).toBe(34);
+
+    const doubleDepth = calculate("vision-stereo-depth-ransac", {
+      depthM: "4.0",
+    });
+    expect(doubleDepth[0].value).toBeCloseTo(res[0].value / 2, 6);
+    expect(doubleDepth[1].value).toBeCloseTo(res[1].value * 4, 6);
+    expect(doubleDepth[2].value).toBeCloseTo(res[2].value * 2, 6);
+
+    const allInliers = calculate("vision-stereo-depth-ransac", {
+      inlierFrac: "1",
+    });
+    expect(allInliers[3].value).toBe(1);
+
+    // w^s underflows to 0 in double precision -> clear range error
+    expect(() =>
+      calculate("vision-stereo-depth-ransac", {
+        inlierFrac: "1e-20",
+        sampleSize: "20",
+      }),
+    ).toThrow(/underflows to zero/);
+
+    expect(() =>
+      calculate("vision-stereo-depth-ransac", { sampleSize: "3.5" }),
+    ).toThrow(/integer/);
+    expect(() =>
+      calculate("vision-stereo-depth-ransac", { confProb: "1" }),
+    ).toThrow(/strictly less than 1/);
+    expect(() =>
+      calculate("vision-stereo-depth-ransac", { inlierFrac: "0" }),
+    ).toThrow(/greater than 0/);
+    expect(
+      studyToolsForCourse("computer-vision-perception-autonomous-robotics").map(
+        (t) => t.id,
+      ),
+    ).toEqual(["vision-stereo-depth-ransac"]);
+  });
+
+  it("computes concentration-polarized RO permeate flux and UV-C Chick–Watson disinfection", () => {
+    const res = calculate("water-ro-osmotic-uv-disinfection");
+    expect(res[0].value).toBeCloseTo(28.75, 6);
+    expect(res[1].value).toBeCloseTo(26.25, 6);
+    expect(res[2].value).toBeCloseTo(31.5, 6);
+    expect(res[3].value).toBeCloseTo((0.23 * 40) / Math.LN10, 6);
+    expect(res[4].value).toBeCloseTo(100 * Math.exp(-9.2), 6);
+    expect(res[5].value).toBeCloseTo(100 * (1 - Math.exp(-9.2)), 6);
+    expect(res[4].value + res[5].value).toBeCloseTo(100, 6);
+
+    const belowOsmotic = calculate("water-ro-osmotic-uv-disinfection", {
+      feedBar: "20",
+      fluenceMjCm2: "0",
+    });
+    expect(belowOsmotic[1].value).toBe(0);
+    expect(belowOsmotic[2].value).toBe(0);
+    expect(belowOsmotic[3].value).toBe(0);
+    expect(belowOsmotic[4].value).toBe(100);
+    expect(belowOsmotic[5].value).toBe(0);
+
+    expect(() =>
+      calculate("water-ro-osmotic-uv-disinfection", { cpModulus: "0.95" }),
+    ).toThrow(/at least 1/);
+    expect(() =>
+      calculate("water-ro-osmotic-uv-disinfection", { permCoeff: "0" }),
+    ).toThrow(/greater than 0/);
+    expect(() =>
+      calculate("water-ro-osmotic-uv-disinfection", { kUv: "0" }),
+    ).toThrow(/greater than 0/);
+    expect(
+      studyToolsForCourse(
+        "water-resources-closed-loop-environmental-engineering",
+      ).map((t) => t.id),
+    ).toEqual(["water-ro-osmotic-uv-disinfection"]);
   });
 });

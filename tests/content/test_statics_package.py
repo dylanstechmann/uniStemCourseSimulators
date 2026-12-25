@@ -1,4 +1,4 @@
-"""Engineering Statics 0.2.0 package validation, provenance, CSV & independent recalculations."""
+"""Engineering Statics 0.3.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/statics"
@@ -445,7 +446,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_statics_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -453,8 +454,15 @@ def test_statics_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == []
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
+    for assessment in MANIFEST["assessments"]:
+        if assessment["question_ids"]:
+            assert assessment["points"] == sum(
+                BANK[qid]["points"] for qid in assessment["question_ids"]
+            ), assessment["id"]
 
     actual_numeric_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}
     assert set(expected_numeric_map()) == actual_numeric_ids
@@ -651,3 +659,25 @@ def test_statics_csv_traces_rehearsal_and_project_candidates():
     for cid in ("P_S1", "P_S2", "P_S3", "P_S4"):
         assert cid in guide
     assert "0.9545" in guide
+
+
+def test_statics_symbolic_and_graph_items_grade():
+    assert_symbolic_and_graph_items(
+        BANK,
+        [
+            (
+                f"{CID}-5:symbolic-beam-right-reaction",
+                "(a / L) * P",
+                "P * (L - a) / L",
+            ),
+            (
+                f"{CID}-11:symbolic-impending-slip-friction",
+                "N * mu_s",
+                "N / mu_s",
+            ),
+        ],
+        (
+            f"{CID}-10:graph-beam-shear-force-diagram",
+            f"{CID}-5:graph-support-reaction-vs-load-position",
+        ),
+    )

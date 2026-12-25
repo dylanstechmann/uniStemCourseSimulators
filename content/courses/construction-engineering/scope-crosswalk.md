@@ -1,6 +1,6 @@
 # Construction Engineering Scope Crosswalk
 
-This crosswalk covers `construction-engineering` version `0.2.0` (14 proposed weeks, 16 modules/lessons; Wave 6F quantitative deepening of modules 01–12 completed 2026-12-19 with first-principles KaTeX derivations, scaling tables, field confounders, +12 numeric derivation items, +12 retrieval cards, and a deepened capstone identifiability rubric). It is an AI-assisted comparison against official public MIT OpenCourseWare, USGS, and NIST comparator/reference pages checked on 2026-12-14. It does not constitute engineering review, PE stamping, university equivalency, or accreditation.
+This crosswalk covers `construction-engineering` version `0.3.0` (14 proposed weeks, 16 modules/lessons; 112 formative practice items including +2 AST-allowlisted `symbolic` and +2 fixed-axis `graph` items added on 2026-12-25, preserving 16 seeded `authored-variants-v1` variants, 76 retrieval cards, and 6 Case studio self-checks; Wave 6F quantitative deepening of modules 01–12 completed 2026-12-19 with first-principles KaTeX derivations, scaling tables, field confounders, +12 numeric derivation items, +12 retrieval cards, and a deepened capstone identifiability rubric). It is an AI-assisted comparison against official public MIT OpenCourseWare, USGS, and NIST comparator/reference pages checked on 2026-12-14. It does not constitute engineering review, PE stamping, university equivalency, or accreditation.
 
 ## Comparator boundaries
 

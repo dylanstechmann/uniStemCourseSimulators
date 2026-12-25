@@ -1,19 +1,15 @@
 import type { BenchRun } from "../../types";
 import {
+  adaptiveThemeStroke,
   finiteNumber,
   panelMap,
   readoutData,
   themeFill,
   themeInk,
-  themeStroke,
   type BadgeState,
   type SchematicView,
   type StatusBadge,
 } from "./shared";
-
-function wave16Stroke(state: BadgeState): string {
-  return state === "alert" ? "var(--legend-secondary)" : themeStroke(state);
-}
 
 type NyquistPoint = {
   freq_hz: number;
@@ -266,7 +262,7 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
         height="200"
         rx="6"
         fill="var(--paper)"
-        stroke={wave16Stroke(eisState)}
+        stroke={adaptiveThemeStroke(eisState)}
         strokeWidth="1.4"
       />
       <text
@@ -544,7 +540,7 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
         height="108"
         rx="6"
         fill={themeFill(balanceState)}
-        stroke={wave16Stroke(balanceState)}
+        stroke={adaptiveThemeStroke(balanceState)}
         strokeWidth="1.4"
       />
       <text
@@ -667,7 +663,7 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
         height="66"
         rx="5"
         fill={themeFill(thermalState)}
-        stroke={wave16Stroke(thermalState)}
+        stroke={adaptiveThemeStroke(thermalState)}
         strokeWidth="1.4"
       />
       <text
@@ -719,7 +715,7 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
         height="66"
         rx="5"
         fill={themeFill(retentionState)}
-        stroke={wave16Stroke(retentionState)}
+        stroke={adaptiveThemeStroke(retentionState)}
         strokeWidth="1.4"
       />
       <text
@@ -1067,7 +1063,7 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         height="68"
         rx="5"
         fill={themeFill(suiteZoneState)}
-        stroke={wave16Stroke(suiteZoneState)}
+        stroke={adaptiveThemeStroke(suiteZoneState)}
         strokeWidth="1.5"
       />
       {/* Terminal HEPA diffuser bar inside Suite */}
@@ -1200,7 +1196,7 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         height="18"
         rx="4"
         fill={themeFill(cascadeState)}
-        stroke={wave16Stroke(cascadeState)}
+        stroke={adaptiveThemeStroke(cascadeState)}
         strokeWidth="1.2"
       />
       <text
@@ -1222,7 +1218,7 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         height="68"
         rx="5"
         fill={themeFill(airlockZoneState)}
-        stroke={wave16Stroke(airlockZoneState)}
+        stroke={adaptiveThemeStroke(airlockZoneState)}
         strokeWidth="1.5"
       />
       <text
@@ -1348,7 +1344,7 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         height="18"
         rx="4"
         fill={themeFill(cascadeState)}
-        stroke={wave16Stroke(cascadeState)}
+        stroke={adaptiveThemeStroke(cascadeState)}
         strokeWidth="1.2"
       />
       <text
@@ -1411,7 +1407,7 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         height="92"
         rx="6"
         fill={themeFill(filterCardState)}
-        stroke={wave16Stroke(filterCardState)}
+        stroke={adaptiveThemeStroke(filterCardState)}
         strokeWidth="1.4"
       />
       <text
@@ -1558,7 +1554,7 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         height="92"
         rx="6"
         fill={themeFill(particleState)}
-        stroke={wave16Stroke(particleState)}
+        stroke={adaptiveThemeStroke(particleState)}
         strokeWidth="1.4"
       />
       <text

@@ -17,8 +17,8 @@ function defaultsFor(id: StudyToolId) {
 const ALL_TOOL_IDS: StudyToolId[] = studyTools.map((tool) => tool.id);
 
 describe("interactive Study Tool SVG curves", () => {
-  it("covers all 67 Study Tools with finite curve series and accessible tables", () => {
-    expect(ALL_TOOL_IDS).toHaveLength(67);
+  it("covers all 71 Study Tools with finite curve series and accessible tables", () => {
+    expect(ALL_TOOL_IDS).toHaveLength(71);
   });
 
   it.each(ALL_TOOL_IDS)(
@@ -632,6 +632,172 @@ describe("Wave 16C-1 new course study tool curves", () => {
     "manufacturing-taylor-mrr-abbe",
     "synbio-rbs-toggle-burden",
     "hvac-cleanroom-ach-psychrometrics",
+  ] as StudyToolId[])(
+    "emits zero raw E-notation across captions, labels, markers, and tables for %s",
+    (id) => {
+      const { tool, input } = defaultsFor(id);
+      const curve = buildStudyToolCurve(tool, input)!;
+      const texts = [
+        curve.title,
+        curve.caption,
+        curve.xLabel,
+        curve.yLabel,
+        ...curve.series.map((s) => s.label),
+        ...curve.markers.map((m) => m.label),
+        ...curve.tableHeaders,
+        ...curve.tableRows.flat(),
+      ];
+      for (const text of texts) {
+        expect(text).not.toMatch(rawENotation);
+      }
+    },
+  );
+});
+
+describe("Wave 17C-1 new course study tool curves", () => {
+  const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
+
+  it("builds MOSFET transfer curve I_D(V_GS) with threshold and operating markers across saturation and cutoff", () => {
+    const { tool, input } = defaultsFor("semiconductor-pn-mosfet-lithography");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBe(0);
+    expect(curve!.xMax).toBeCloseTo(3.1, 6);
+    expect(curve!.series).toHaveLength(2);
+    expect(curve!.markers).toHaveLength(2);
+    expect(curve!.markers[0].x).toBeCloseTo(1.8, 6);
+    expect(curve!.markers[0].y).toBeCloseTo(1.44, 6);
+    expect(curve!.markers[1].x).toBeCloseTo(0.6, 6);
+    expect(curve!.markers[1].y).toBe(0);
+    expect(curve!.caption).toContain("saturation");
+
+    const cutoff = buildStudyToolCurve(tool, { ...input, vGs: "0.3" });
+    expect(cutoff).not.toBeNull();
+    expect(cutoff!.markers[0].y).toBe(0);
+    expect(cutoff!.yMax).toBeGreaterThan(0);
+    expect(cutoff!.caption).toContain("cutoff");
+
+    expect(buildStudyToolCurve(tool, { ...input, kN: "0" })).toBeNull();
+    expect(buildStudyToolCurve(tool, { ...input, na: "2.0" })).toBeNull();
+  });
+
+  it("builds protein thermal denaturation curve f_fold(T) over [T_m - 25, T_m + 25] with T_m midpoint marker", () => {
+    const { tool, input } = defaultsFor("protein-folding-spr-library");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBeCloseTo(37, 6);
+    expect(curve!.xMax).toBeCloseTo(87, 6);
+    expect(curve!.yMin).toBe(0);
+    expect(curve!.yMax).toBe(105);
+    expect(curve!.series).toHaveLength(3);
+    expect(curve!.markers[1].x).toBeCloseTo(62, 6);
+    expect(curve!.markers[1].y).toBe(50);
+    const pts = curve!.series[0].points;
+    expect(pts[0].y).toBeGreaterThan(95);
+    expect(pts[pts.length - 1].y).toBeLessThan(5);
+
+    const coldExpanded = buildStudyToolCurve(tool, { ...input, tempC: "20" });
+    expect(coldExpanded).not.toBeNull();
+    expect(coldExpanded!.xMin).toBe(20);
+    expect(coldExpanded!.markers[0].x).toBe(20);
+
+    expect(buildStudyToolCurve(tool, { ...input, dH: "0" })).toBeNull();
+    expect(buildStudyToolCurve(tool, { ...input, kOn: "-1" })).toBeNull();
+    expect(
+      buildStudyToolCurve(tool, { ...input, kOff: "1e305", kOn: "1e-10" }),
+    ).toBeNull();
+    expect(buildStudyToolCurve(tool, { ...input, tempC: "-280" })).toBeNull();
+    const clampedUnfolded = buildStudyToolCurve(tool, {
+      ...input,
+      tempC: "120",
+      tMeltC: "20",
+      dH: "500000",
+    });
+    expect(clampedUnfolded).not.toBeNull();
+    expect(clampedUnfolded!.markers[0].y).toBe(0);
+  });
+
+  it("builds stereo depth uncertainty curve δz(z) from 0.2z to 2.0z showing quadratic 4× growth", () => {
+    const { tool, input } = defaultsFor("vision-stereo-depth-ransac");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBeCloseTo(0.4, 6);
+    expect(curve!.xMax).toBeCloseTo(4.0, 6);
+    expect(curve!.series).toHaveLength(2);
+    expect(curve!.markers[0].x).toBeCloseTo(2.0, 6);
+    expect(curve!.markers[0].y).toBeCloseTo(2000 / 96, 5);
+    expect(curve!.markers[1].y).toBeCloseTo((2000 / 96) * 4, 5);
+    for (let i = 0; i < curve!.series[0].points.length; i += 1) {
+      expect(curve!.series[1].points[i].y).toBeCloseTo(
+        0.5 * curve!.series[0].points[i].y,
+        8,
+      );
+    }
+
+    const pureInliers = buildStudyToolCurve(tool, {
+      ...input,
+      inlierFrac: "1",
+    });
+    expect(pureInliers).not.toBeNull();
+    expect(pureInliers!.caption).toContain("k = 1 trials");
+
+    expect(
+      buildStudyToolCurve(tool, { ...input, sampleSize: "2.5" }),
+    ).toBeNull();
+    expect(buildStudyToolCurve(tool, { ...input, confProb: "1" })).toBeNull();
+    expect(
+      buildStudyToolCurve(tool, {
+        ...input,
+        inlierFrac: "1e-20",
+        sampleSize: "20",
+      }),
+    ).toBeNull();
+    expect(
+      buildStudyToolCurve(tool, {
+        ...input,
+        focalPx: "1e308",
+        baselineMm: "1e10",
+      }),
+    ).toBeNull();
+  });
+
+  it("builds RO permeate flux curve J_w(ΔP) marking osmotic wall threshold Π_wall and polarization gap", () => {
+    const { tool, input } = defaultsFor("water-ro-osmotic-uv-disinfection");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBe(0);
+    expect(curve!.xMax).toBeCloseTo(88, 6);
+    expect(curve!.series).toHaveLength(2);
+    expect(curve!.markers[0].x).toBeCloseTo(55, 6);
+    expect(curve!.markers[0].y).toBeCloseTo(31.5, 6);
+    expect(curve!.markers[1].x).toBeCloseTo(28.75, 6);
+    expect(curve!.markers[1].y).toBe(0);
+    for (let i = 0; i < curve!.series[0].points.length; i += 1) {
+      expect(curve!.series[0].points[i].y).toBeLessThanOrEqual(
+        curve!.series[1].points[i].y + 1e-12,
+      );
+    }
+
+    const zeroPressures = buildStudyToolCurve(tool, {
+      ...input,
+      feedBar: "0",
+      osmoticBar: "0",
+    });
+    expect(zeroPressures).not.toBeNull();
+    expect(zeroPressures!.xMax).toBe(10);
+    expect(zeroPressures!.yMax).toBeGreaterThan(0);
+
+    expect(
+      buildStudyToolCurve(tool, { ...input, cpModulus: "0.8" }),
+    ).toBeNull();
+    expect(buildStudyToolCurve(tool, { ...input, kUv: "0" })).toBeNull();
+  });
+
+  it.each([
+    "semiconductor-pn-mosfet-lithography",
+    "protein-folding-spr-library",
+    "vision-stereo-depth-ransac",
+    "water-ro-osmotic-uv-disinfection",
   ] as StudyToolId[])(
     "emits zero raw E-notation across captions, labels, markers, and tables for %s",
     (id) => {

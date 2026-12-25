@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "protein-engineering-structural-bioinformatics",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "protein-engineering-structural-bioinformatics-1-card-1",
+      "lesson_id": "protein-engineering-structural-bioinformatics-1",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-1-objective-1"
+      ],
+      "front": "Why is the polypeptide peptide bond (C'-N) nearly planar?",
+      "back": "Nitrogen lone-pair resonance into the carbonyl pi* orbital confers ~40% double-bond character, shortening C'-N to ~0.133 nm and imposing a ~80 kJ/mol rotational barrier around omega."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-1-card-2",
+      "lesson_id": "protein-engineering-structural-bioinformatics-1",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-1-objective-1"
+      ],
+      "front": "Why are cis peptide bonds far more common before proline than before other amino acids?",
+      "back": "Proline's cyclic pyrrolidine ring crowds the preceding C_alpha comparably in both trans and cis isomers, shrinking dG_cis_trans to ~2 kJ/mol so cis-Pro occurs at ~5%-30% versus <0.1% for non-Pro."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-1-card-3",
+      "lesson_id": "protein-engineering-structural-bioinformatics-1",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-1-objective-1"
+      ],
+      "front": "State the axial rise per residue and intra-helical H-bond count for an N-residue canonical alpha-helix versus beta-strand.",
+      "back": "An alpha-helix rises 0.15 nm/residue (3.6 res/turn, pitch 0.54 nm) with N - 4 intra-helical i -> i+4 H-bonds; an extended beta-strand rises ~0.34 nm/residue (~2.27x longer)."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-1-card-4",
+      "lesson_id": "protein-engineering-structural-bioinformatics-1",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-1-objective-2"
+      ],
+      "front": "Write the backbone conformational entropy free-energy penalty for folding N independent residues from Omega_u unfolded states to 1 native basin.",
+      "back": "Delta S_conf = -N*R*ln(Omega_u), opposing folding by -T*Delta S_conf = N*R*T*ln(Omega_u)."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-1-card-5",
+      "lesson_id": "protein-engineering-structural-bioinformatics-1",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-1-objective-3"
+      ],
+      "front": "Contrast how glycine and proline depart from standard L-amino-acid Ramachandran maps.",
+      "back": "Glycine lacks a C_beta atom and accesses positive-phi regions (e.g., tight turns); proline's ring locks phi near -63 degrees and lacks an amide H-bond donor."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-2-card-1",
+      "lesson_id": "protein-engineering-structural-bioinformatics-2",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-2-objective-1"
+      ],
+      "front": "Write the two-state Boltzmann folded fraction f_N(T) in terms of unfolding free energy dGu = G_U - G_N.",
+      "back": "With K_u = [U]/[N] = exp(-dGu / RT), the native folded fraction is f_N = 1 / (1 + exp(-dGu / RT)), equal to 0.50 at T = Tm where dGu = 0."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-2-card-2",
+      "lesson_id": "protein-engineering-structural-bioinformatics-2",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-2-objective-1"
+      ],
+      "front": "Write the modified Gibbs-Helmholtz equation for dGu(T) with constant heat-capacity change dCp > 0.",
+      "back": "dGu(T) = dHm*(1 - T/Tm) - dCp*((Tm - T) - T*ln(Tm/T))."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-2-card-3",
+      "lesson_id": "protein-engineering-structural-bioinformatics-2",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-2-objective-2"
+      ],
+      "front": "How does dCp > 0 generate a temperature of maximal stability T_S and cold denaturation?",
+      "back": "Because d^2(dGu)/dT^2 = -dCp/T < 0, dGu(T) forms an inverted dome peaking at T_S = Tm*exp(-dHm/(Tm*dCp)) where dS_u = 0 and curving back below zero at low temperature."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-2-card-4",
+      "lesson_id": "protein-engineering-structural-bioinformatics-2",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-2-objective-2"
+      ],
+      "front": "Write Pace's linear chemical denaturation model and midpoint concentration C_m.",
+      "back": "dGu([D]) = dGu(H2O) - m*[D], giving denaturation midpoint C_m = dGu(H2O) / m where m scales with exposed Delta SASA."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-2-card-5",
+      "lesson_id": "protein-engineering-structural-bioinformatics-2",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-2-objective-3"
+      ],
+      "front": "How does the calorimetric cooperativity ratio dH_vH / dH_cal audit two-state folding?",
+      "back": "dH_vH / dH_cal near 1.0 supports two-state folding; < 1.0 diagnoses populated equilibrium intermediates, and > 1.0 indicates cooperative oligomeric association."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-3-card-1",
+      "lesson_id": "protein-engineering-structural-bioinformatics-3",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-3-objective-1"
+      ],
+      "front": "Write the thermodynamic double-mutant cycle interaction coupling energy ddG_int.",
+      "back": "ddG_int = ddG_ab - (ddG_a + ddG_b) = dG_wt + dG_ab - dG_a - dG_b; zero implies strict additivity."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-3-card-2",
+      "lesson_id": "protein-engineering-structural-bioinformatics-3",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-3-objective-2"
+      ],
+      "front": "State the Becktel-Schellman linear approximation linking mutational stability shift ddGu to melting-point shift dTm.",
+      "back": "dTm = ddGu * Tm / dHm (equivalently ddGu = dS_m * dTm), valid for small |dTm| when dCp stays nearly unchanged."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-3-card-3",
+      "lesson_id": "protein-engineering-structural-bioinformatics-3",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-3-objective-2"
+      ],
+      "front": "How does a destabilizing shift |ddG| scale the equilibrium unfolded fraction in the stable native limit (f_U << 1)?",
+      "back": "Unfolded equilibrium constant grows exponentially: K_u,mut / K_u,wt = exp(|ddG| / RT), increasing 10-fold for every 5.71 kJ/mol lost at 298 K."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-3-card-4",
+      "lesson_id": "protein-engineering-structural-bioinformatics-3",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-3-objective-3"
+      ],
+      "front": "Define reciprocal sign epistasis and explain its consequence for single-step directed evolution.",
+      "back": "Both single mutants A and B are individually worse than WT while double mutant AB outperforms WT, creating a fitness valley that blocks single-step greedy climbs."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-3-card-5",
+      "lesson_id": "protein-engineering-structural-bioinformatics-3",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-3-objective-3"
+      ],
+      "front": "Why does a nonzero ddG_int not guarantee direct van der Waals contact between two mutated residues?",
+      "back": "Backbone relaxation, long-range electrostatics, water-network shifts, or residual unfolded-state interactions can mediate energetic coupling without direct side-chain contact."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-4-card-1",
+      "lesson_id": "protein-engineering-structural-bioinformatics-4",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-4-objective-1"
+      ],
+      "front": "What physical energy barrier does the enzyme specificity constant k_cat / K_M measure?",
+      "back": "k_cat / K_M measures the overall activation free-energy barrier from free enzyme plus free substrate (E + S) to the highest rate-limiting transition state (ES*)."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-4-card-2",
+      "lesson_id": "protein-engineering-structural-bioinformatics-4",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-4-objective-2"
+      ],
+      "front": "Write the Wolfenden transition-state stabilization relation linking k_cat / k_uncat to ddG_cat and K_TX.",
+      "back": "ddG_cat = RT * ln(k_cat / k_uncat) and K_TX = K_S * (k_uncat / k_cat): enzymes bind the transition state tighter than ground-state substrate by the rate-enhancement factor."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-4-card-3",
+      "lesson_id": "protein-engineering-structural-bioinformatics-4",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-4-objective-2"
+      ],
+      "front": "How is mutational transition-state energy shift ddG_TS computed from kinetic constants?",
+      "back": "ddG_TS = -RT * ln((k_cat/K_M)_mut / (k_cat/K_M)_wt), positive when the mutation raises the activation barrier and impairs catalysis."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-4-card-4",
+      "lesson_id": "protein-engineering-structural-bioinformatics-4",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-4-objective-1"
+      ],
+      "front": "What governs initial reaction selectivity v_A / v_B when two substrates compete for the same enzyme pool?",
+      "back": "Free [E] cancels identically, giving v_A / v_B = ((k_cat/K_M)_A * [A]) / ((k_cat/K_M)_B * [B]), governed strictly by specificity constants rather than k_cat or K_M alone."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-4-card-5",
+      "lesson_id": "protein-engineering-structural-bioinformatics-4",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-4-objective-3"
+      ],
+      "front": "Explain the uniform ground-state binding trap in enzyme engineering.",
+      "back": "Lowering ground-state ES energy without lowering transition-state ES* deepens the reactant well, raising the ES -> ES* barrier and slashing saturating turnover k_cat."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-5-card-1",
+      "lesson_id": "protein-engineering-structural-bioinformatics-5",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-5-objective-1"
+      ],
+      "front": "Write the two-state fractional binding occupancy theta([L]), K_D, and standard binding free energy dG_bind.",
+      "back": "theta = [L] / (K_D + [L]), K_D = k_off / k_on, and dG_bind = RT * ln(K_D / 1 M); every 10-fold tighter K_D adds -5.71 kJ/mol at 298 K."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-5-card-2",
+      "lesson_id": "protein-engineering-structural-bioinformatics-5",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-5-objective-2"
+      ],
+      "front": "Write the 1:1 Langmuir SPR association and dissociation sensorgram equations.",
+      "back": "Association: R(t) = R_eq*(1 - exp(-k_obs*t)) with k_obs = k_on*[L] + k_off; dissociation washout: R(t) = R_0*exp(-k_off*t)."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-5-card-3",
+      "lesson_id": "protein-engineering-structural-bioinformatics-5",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-5-objective-2"
+      ],
+      "front": "Define complex residence time tau_res and dissociation half-life t_1/2 from k_off.",
+      "back": "Residence time is tau_res = 1 / k_off and dissociation half-life is t_1/2 = ln(2) / k_off = 0.6931 / k_off."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-5-card-4",
+      "lesson_id": "protein-engineering-structural-bioinformatics-5",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-5-objective-3"
+      ],
+      "front": "When does tight-binding ligand depletion invalidate using total ligand [L]_T in theta = [L] / (K_D + [L])?",
+      "back": "Whenever solution receptor concentration [R]_T is comparable to or exceeds K_D, bound complex depletes free ligand and shifts apparent half-saturation upward toward K_D + 0.5*[R]_T."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-5-card-5",
+      "lesson_id": "protein-engineering-structural-bioinformatics-5",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-5-objective-3"
+      ],
+      "front": "How do you diagnose and mitigate SPR surface mass-transport limitation (MTL)?",
+      "back": "Increase buffer flow rate and decrease immobilized surface density R_max; MTL-depressed rates accelerate toward true intrinsic values while intrinsic 1:1 kinetics stay invariant."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-6-card-1",
+      "lesson_id": "protein-engineering-structural-bioinformatics-6",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-6-objective-1"
+      ],
+      "front": "Write the exact number of unique k-site protein variants across a polypeptide of length L.",
+      "back": "N_var(L, k) = C(L, k) * 19^k, growing from 1,900 single mutants to 1,786,950 double mutants for L = 100 residues."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-6-card-2",
+      "lesson_id": "protein-engineering-structural-bioinformatics-6",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-6-objective-1"
+      ],
+      "front": "Compare DNA degeneracy and stop-codon rates of NNN, NNK, NDT, and 22c-trick codons.",
+      "back": "NNN has 64 codons (3 stops, 6:1 skew), NNK has 32 codons (1 stop, 3:1 skew), NDT has 12 codons (0 stops, 12 aa), and 22c-trick has 22 codons (0 stops, all 20 aa)."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-6-card-3",
+      "lesson_id": "protein-engineering-structural-bioinformatics-6",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-6-objective-2"
+      ],
+      "front": "Write the Patrick-Firth uniform Poisson library screening coverage equation and its 1x and 3x benchmarks.",
+      "back": "F_cov = 1 - exp(-N / M); N = M covers only 63.21% due to duplicate sampling, while N = 3*M reaches 95.02% and N = 4.605*M reaches 99.00%."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-6-card-4",
+      "lesson_id": "protein-engineering-structural-bioinformatics-6",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-6-objective-2"
+      ],
+      "front": "How does single-codon amino-acid skew inflate screening requirements in an m-site NNK library?",
+      "back": "The rarest combination has probability p_min = (1/32)^m, requiring N = -ln(1 - P) / p_min clones—for example, 3,068 clones at m = 2 for 95% probability despite only 400 protein variants."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-6-card-5",
+      "lesson_id": "protein-engineering-structural-bioinformatics-6",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-6-objective-3"
+      ],
+      "front": "Name two experimental biases that reduce effective sampled library diversity below nominal transformant counts.",
+      "back": "Wild-type parental template carryover / oligonucleotide synthesis skew and differential cellular growth-rate competition during library outgrowth."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-7-card-1",
+      "lesson_id": "protein-engineering-structural-bioinformatics-7",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-7-objective-1"
+      ],
+      "front": "Write Shannon column entropy H_i and sequence-logo information content I_i (in bits) for an MSA column.",
+      "back": "H_i = -sum(p_i(a)*log_2(p_i(a))) and I_i = log_2(20) - H_i = 4.3219 - H_i; invariant columns give I_i = 4.322 bits."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-7-card-2",
+      "lesson_id": "protein-engineering-structural-bioinformatics-7",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-7-objective-1"
+      ],
+      "front": "Write the pseudocount-regularized amino-acid frequency and PSSM log-odds score.",
+      "back": "p_i(a) = (n_i(a) + alpha*q(a)) / (N + alpha) and S_i(a) = log_2(p_i(a) / q(a)), avoiding minus-infinity scores for zero counts."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-7-card-3",
+      "lesson_id": "protein-engineering-structural-bioinformatics-7",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-7-objective-2"
+      ],
+      "front": "What is the Average Product Correction (APC) applied to pairwise Mutual Information?",
+      "back": "APC_ij = (MI_bar_i * MI_bar_j) / MI_bar; subtracting APC_ij from raw MI_ij removes shared phylogenetic and column-entropy background."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-7-card-4",
+      "lesson_id": "protein-engineering-structural-bioinformatics-7",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-7-objective-2"
+      ],
+      "front": "How does Direct Coupling Analysis (Potts model) outperform raw Mutual Information for 3D contact prediction?",
+      "back": "Fitting a global energy function E(sigma) = -sum h_i - sum J_ij separates direct 3D spatial couplings J_ij from indirect transitive chains (A <-> B <-> C)."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-7-card-5",
+      "lesson_id": "protein-engineering-structural-bioinformatics-7",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-7-objective-3"
+      ],
+      "front": "Why does effective alignment depth N_eff matter more than raw sequence count M?",
+      "back": "Inverse-cluster reweighting collapses near-identical redundant clades so N_eff measures genuinely independent evolutionary substitutions available for coevolution."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-8-card-1",
+      "lesson_id": "protein-engineering-structural-bioinformatics-8",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-8-objective-1"
+      ],
+      "front": "List the five energy terms in a standard Class I additive molecular mechanics force field.",
+      "back": "Harmonic bond stretching, harmonic angle bending, periodic proper/improper dihedrals, Lennard-Jones 12-6 van der Waals interactions, and Coulomb electrostatics."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-8-card-2",
+      "lesson_id": "protein-engineering-structural-bioinformatics-8",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-8-objective-1"
+      ],
+      "front": "State the Lennard-Jones 12-6 potential, equilibrium contact distance r_min, and well depth.",
+      "back": "U_LJ(r) = 4*epsilon*((sigma/r)^12 - (sigma/r)^6); its minimum occurs at r_min = 2^(1/6)*sigma = 1.12246*sigma with U_LJ(r_min) = -epsilon and U_LJ(sigma) = 0."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-8-card-3",
+      "lesson_id": "protein-engineering-structural-bioinformatics-8",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-8-objective-1"
+      ],
+      "front": "State the Lorentz-Berthelot combining rules for heteroatomic Lennard-Jones pairs.",
+      "back": "Arithmetic mean for collision diameter sigma_ij = (sigma_i + sigma_j)/2 and geometric mean for well depth epsilon_ij = sqrt(epsilon_i * epsilon_j)."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-8-card-4",
+      "lesson_id": "protein-engineering-structural-bioinformatics-8",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-8-objective-2"
+      ],
+      "front": "Compare Coulomb and Debye-Huckel electrostatic energy in a dry pocket (eps_r = 4) versus physiological water (eps_r = 78.4).",
+      "back": "U_DH(r) = (138.935*q_1*q_2 / (eps_r*r)) * exp(-r/lambda_D); high water dielectric plus salt screening reduces surface salt-bridge attraction by more than an order of magnitude."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-8-card-5",
+      "lesson_id": "protein-engineering-structural-bioinformatics-8",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-8-objective-3"
+      ],
+      "front": "Name two physical phenomena that standard fixed-charge Class I force fields cannot simulate directly.",
+      "back": "Covalent bond cleavage/formation (harmonic bonds diverge as r grows; requires QM/MM) and induced electronic polarization or dynamic microenvironment pKa shifts."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-9-card-1",
+      "lesson_id": "protein-engineering-structural-bioinformatics-9",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-9-objective-1"
+      ],
+      "front": "Write the continuum Born solvation free energy of a spherical ion of charge q and radius a.",
+      "back": "dG_Born = -(138.935*q^2 / (2*a)) * (1 - 1/eps_out) kJ/mol, scaling quadratically with charge q^2 and inversely with cavity radius a."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-9-card-2",
+      "lesson_id": "protein-engineering-structural-bioinformatics-9",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-9-objective-1"
+      ],
+      "front": "How does the SASA model quantify nonpolar hydrophobic burial upon folding or binding?",
+      "back": "dG_np = gamma * Delta SASA + b (with gamma ~ 2.5 kJ/(mol*nm^2)); burying nonpolar area releases restricted hydration-shell water entropically."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-9-card-3",
+      "lesson_id": "protein-engineering-structural-bioinformatics-9",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-9-objective-2"
+      ],
+      "front": "Why can burying an oppositely charged salt bridge inside a dry protein core be net destabilizing?",
+      "back": "The large positive Born desolvation penalty required to strip hydration water from both ions can exceed the favorable low-dielectric Coulomb attraction."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-9-card-4",
+      "lesson_id": "protein-engineering-structural-bioinformatics-9",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-9-objective-2"
+      ],
+      "front": "List the four end-state components summed in an MM-PBSA/GBSA binding free-energy decomposition.",
+      "back": "Vacuum molecular-mechanics energy (dE_vdW + dE_elec + dE_int), continuum polar desolvation (dG_PB/GB), nonpolar SASA burial (dG_np), and conformational entropy (-T*dS_conf)."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-9-card-5",
+      "lesson_id": "protein-engineering-structural-bioinformatics-9",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-9-objective-3"
+      ],
+      "front": "Name three major error pitfalls in single-trajectory MM-PBSA/GBSA calculations.",
+      "back": "Large opposite-sign cancellation between dE_elec and dG_PB, omitted unbound-to-bound receptor reorganization energy, noisy/omitted -T*dS_conf, and erased discrete bridging waters."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-10-card-1",
+      "lesson_id": "protein-engineering-structural-bioinformatics-10",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-10-objective-1"
+      ],
+      "front": "Define Ligand Efficiency (LE) and explain what docking scoring bias it exposes.",
+      "back": "LE = -dG_bind / N_heavy; dividing by heavy-atom count exposes molecular-weight inflation where additive docking scores artificially reward oversized greasy molecules."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-10-card-2",
+      "lesson_id": "protein-engineering-structural-bioinformatics-10",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-10-objective-2"
+      ],
+      "front": "Write the virtual-screening enrichment factor EF_chi and its prevalence-dependent ceiling EF_chi,max.",
+      "back": "EF_chi = (n_act(chi) / N_sel(chi)) / (N_act / N_tot), capped strictly at EF_chi,max = min(1/chi, N_tot / N_act)."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-10-card-3",
+      "lesson_id": "protein-engineering-structural-bioinformatics-10",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-10-objective-2"
+      ],
+      "front": "Why must virtual-screening evaluations report early enrichment (EF1%) alongside global ROC-AUC?",
+      "back": "Global ROC-AUC weights the entire ranked list uniformly and can exceed 0.80 even when zero actives enter the top 1% early-recognition window tested in practice."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-10-card-4",
+      "lesson_id": "protein-engineering-structural-bioinformatics-10",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-10-objective-3"
+      ],
+      "front": "Distinguish property-mismatched decoy bias from congeneric analog bias in docking benchmarks.",
+      "back": "Property-mismatched decoys differ in MW/logP/charge so 1D shortcuts mimic 3D scoring; analog bias duplicates one active scaffold repeatedly, inflating apparent generalization."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-10-card-5",
+      "lesson_id": "protein-engineering-structural-bioinformatics-10",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-10-objective-3"
+      ],
+      "front": "What is the non-clinical scope boundary of empirical docking and virtual-screening benchmarks?",
+      "back": "Synthetic docking scores and EF1% are coarse geometric filters with weak affinity correlation and carry zero validation of clinical efficacy, human dosing, or ADMET safety."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-11-card-1",
+      "lesson_id": "protein-engineering-structural-bioinformatics-11",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-11-objective-1"
+      ],
+      "front": "Why does global C_alpha RMSD misrepresent fold accuracy when a protein has a short disordered terminal tail?",
+      "back": "RMSD averages squared errors (sqrt(sum w_k * RMSD_k^2)), so a 10% tail displaced by 15 A swamps a 1.0 A folded core and inflates global RMSD to 4.84 A."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-11-card-2",
+      "lesson_id": "protein-engineering-structural-bioinformatics-11",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-11-objective-1"
+      ],
+      "front": "Write the TM-score formula, its length scale d_0(L), and its shared-fold threshold.",
+      "back": "TM = (1/L)*sum(1 / (1 + (d_i/d_0)^2)) with d_0(L) = 1.24*(L - 15)^(1/3) - 1.8 A; TM >= 0.50 indicates shared global fold topology, versus ~0.17 for random pairs."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-11-card-3",
+      "lesson_id": "protein-engineering-structural-bioinformatics-11",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-11-objective-2"
+      ],
+      "front": "How is local lDDT computed without global rigid-body superposition?",
+      "back": "For each residue, lDDT averages the fraction of neighbor inter-atomic distances (< 15 A) preserved within 0.5, 1.0, 2.0, and 4.0 A error thresholds."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-11-card-4",
+      "lesson_id": "protein-engineering-structural-bioinformatics-11",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-11-objective-2"
+      ],
+      "front": "Define the domain-hinge trap in neural structure-prediction confidence auditing.",
+      "back": "Two individually folded domains both score high local pLDDT (> 90) while off-diagonal inter-domain PAE blocks are high (> 15-20 A), meaning relative domain orientation is uncertain."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-11-card-5",
+      "lesson_id": "protein-engineering-structural-bioinformatics-11",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-11-objective-3"
+      ],
+      "front": "Why should high mutant pLDDT never be equated with thermodynamic folding stability?",
+      "back": "MSA-conditioned structure predictors routinely output near-identical wild-type coordinates with high pLDDT even for core mutations that severely unfold the protein."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-12-card-1",
+      "lesson_id": "protein-engineering-structural-bioinformatics-12",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-12-objective-1"
+      ],
+      "front": "Write first-order thermal inactivation retention and the Eyring kinetic stabilization barrier shift ddG_inact.",
+      "back": "f_ret(t) = exp(-k_inact*t), t_1/2 = ln(2)/k_inact, and ddG_inact = RT * ln(t_1/2,mut / t_1/2,wt)."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-12-card-2",
+      "lesson_id": "protein-engineering-structural-bioinformatics-12",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-12-objective-2"
+      ],
+      "front": "Write soluble active mass yield Y_sol and effective delivered reagent units per liter U_eff.",
+      "back": "Y_sol = Y_tot * f_sol and U_eff = Y_sol * a_spec * r_ship, combining expression titer, soluble fraction, specific activity, and shipping retention."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-12-card-3",
+      "lesson_id": "protein-engineering-structural-bioinformatics-12",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-12-objective-2"
+      ],
+      "front": "Write the multiplicative cost-per-reaction reduction fold for an engineered open-source reagent enzyme at equal batch cost.",
+      "back": "c_wt / c_eng = (Y_sol,eng / Y_sol,wt) * (a_spec,eng / a_spec,wt) * (r_ship,eng / r_ship,wt)."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-12-card-4",
+      "lesson_id": "protein-engineering-structural-bioinformatics-12",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-12-objective-3"
+      ],
+      "front": "Explain why aggressive thermostabilization can accidentally raise reagent cost per reaction.",
+      "back": "Hyper-rigidifying catalytic loops or adding exposed hydrophobic patches can slash specific activity a_spec and soluble fraction f_sol far more than shipping retention improves."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-12-card-5",
+      "lesson_id": "protein-engineering-structural-bioinformatics-12",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-12-objective-3"
+      ],
+      "front": "State the non-GMP and biosafety scope boundary of this course's reagent enzyme models.",
+      "back": "SynPol-A and SynLig-B are strictly benign synthetic teaching models; the course excludes wet-lab expression/purification protocols, GMP claims, and pathogen/toxin agents."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-13-card-1",
+      "lesson_id": "protein-engineering-structural-bioinformatics-13",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-13-objective-1"
+      ],
+      "front": "Define Pareto dominance and explain why linear scalarization misses non-convex frontier solutions.",
+      "back": "A dominates B iff A is at least as good on every objective and strictly better on at least one; linear weighted sums touch only the convex hull and skip inward-curving Pareto optima."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-13-card-2",
+      "lesson_id": "protein-engineering-structural-bioinformatics-13",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-13-objective-2"
+      ],
+      "front": "Write GUM first-order RSS uncertainty propagation for K_D = k_off / k_on and dG_bind = RT*ln(K_D/C0).",
+      "back": "Relative uncertainty r_KD = sqrt(r_on^2 + r_off^2) (independent rates), and absolute binding-energy uncertainty is u(dG_bind) = RT * r_KD."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-13-card-3",
+      "lesson_id": "protein-engineering-structural-bioinformatics-13",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-13-objective-3"
+      ],
+      "front": "Contrast Type A repeatability uncertainty against Type B systematic calibration floors.",
+      "back": "Type A scatter u_A = s/sqrt(n) shrinks with replicates, whereas Type B systematic calibration bias u_B does not, setting an irreducible floor u_c = sqrt(u_A^2 + u_B^2) >= u_B."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-13-card-4",
+      "lesson_id": "protein-engineering-structural-bioinformatics-13",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-13-objective-3"
+      ],
+      "front": "State the k = 2 guard-band acceptance criterion for a lower-bounded biophysical specification x_spec.",
+      "back": "Require x_hat - 2*u_c >= x_spec rather than checking only the point estimate x_hat >= x_spec, protecting against borderline false passes."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-14-card-1",
+      "lesson_id": "protein-engineering-structural-bioinformatics-14",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-14-objective-1"
+      ],
+      "front": "How must missing replicates (TM_09) and irreversible thermal precipitation (TM_10) be handled in `labs/thermal-melting-stability-synthetic.csv`?",
+      "back": "Preserve TM_09's blank rep_2_fn and rep_3_fn without zero-filling, and quarantine TM_10 (aggregation-precipitated) from reversible Gibbs-Helmholtz and van 't Hoff fits."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-14-card-2",
+      "lesson_id": "protein-engineering-structural-bioinformatics-14",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-14-objective-2"
+      ],
+      "front": "How do clean rows SPR_01-SPR_06 and quarantined row SPR_07 verify SPR kinetic hygiene?",
+      "back": "SPR_01-SPR_06 verify linear k_obs = k_on*[L] + k_off matching steady-state K_D = 20 nM; SPR_07 shows depressed k_obs (0.014 vs 0.030 1/s) from mass-transport limitation and is quarantined."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-14-card-3",
+      "lesson_id": "protein-engineering-structural-bioinformatics-14",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-14-objective-3"
+      ],
+      "front": "What two benchmark flaws appear in `labs/docking-enrichment-benchmark-synthetic.csv` rows VS_05, VS_06, and VS_07?",
+      "back": "VS_05 shows late-enrichment dissociation (AUC 0.830 but EF1% 4.0); VS_06 (property-mismatched) and VS_07 (analog-biased) inflate scores artificially and must be quarantined."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-14-card-4",
+      "lesson_id": "protein-engineering-structural-bioinformatics-14",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-14-objective-3"
+      ],
+      "front": "Why is silent zero-filling of blank CSV cells forbidden across all three virtual-lab tables?",
+      "back": "Replacing missing replicates, injections, or benchmark splits with zero fabricates physically false zero-signal observations and biases fitted thermodynamic or enrichment parameters."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-15-card-1",
+      "lesson_id": "protein-engineering-structural-bioinformatics-15",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-15-objective-1"
+      ],
+      "front": "List the five independent screening links in the Capstone Binder & Enzyme Engineering Audit.",
+      "back": "Link 1: Gibbs-Helmholtz stability at 310 K & Tm; Link 2: SPR K_D & half-life t_1/2; Link 3: pLDDT & interface PAE; Link 4: soluble yield & aggregation floor; Link 5: property-matched EF1%."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-15-card-2",
+      "lesson_id": "protein-engineering-structural-bioinformatics-15",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-15-objective-2"
+      ],
+      "front": "Summarize the verified failure modes of candidates P_ENG_1 through P_ENG_4 in `assignments/capstone-candidates.csv`.",
+      "back": "P_ENG_1 passes all five; P_ENG_2 fails affinity-kinetics (t1/2 46.2 s) and hinge-pae-trap; P_ENG_3 fails stability and decoy-biased; P_ENG_4 fails aggregation-collapsed and both missing audits."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-15-card-3",
+      "lesson_id": "protein-engineering-structural-bioinformatics-15",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-15-objective-2"
+      ],
+      "front": "Why does P_ENG_4 trigger `aggregation-collapsed` separately from ordinary `solubility` failure?",
+      "back": "Its soluble fraction f_sol = 0.15 drops below the 0.25 inclusion-body collapse floor, separating severe precipitation from modest solubility shortfalls like R_ENG_2 (f_sol = 0.40)."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-15-card-4",
+      "lesson_id": "protein-engineering-structural-bioinformatics-15",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-15-objective-3"
+      ],
+      "front": "What real-world authorizations do the five synthetic capstone screening inequalities NOT grant?",
+      "back": "They are purely pedagogical bounds on synthetic CSVs and grant zero wet-lab viability, clinical translation, human dosing, therapeutic efficacy, or GMP manufacturing approval."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-16-card-1",
+      "lesson_id": "protein-engineering-structural-bioinformatics-16",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-16-objective-1"
+      ],
+      "front": "Write the coupled end-to-end functional yield F_eff linking folding stability, solubility, and binding occupancy.",
+      "back": "F_eff = f_N(dGu) * f_sol * theta([L], K_D), where all three biophysical gates act multiplicatively."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-16-card-2",
+      "lesson_id": "protein-engineering-structural-bioinformatics-16",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-16-objective-2"
+      ],
+      "front": "Write the logarithmic elasticities of F_eff with respect to K_D, f_sol, and dGu.",
+      "back": "eps_(F, KD) = -(1 - theta), eps_(F, f_sol) = +1.0, and eps_(F, dGu) = (dGu / RT)*(1 - f_N)."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-16-card-3",
+      "lesson_id": "protein-engineering-structural-bioinformatics-16",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-16-objective-2"
+      ],
+      "front": "Why did greedy affinity maturation (AffMut) lower net F_eff below WT despite tightening K_D ten-fold?",
+      "back": "Burning the stability buffer (f_N -> 80.4%) and cutting solubility (f_sol -> 0.35) outweighed the 2.5x occupancy gain (F_eff = 0.2345 < 0.2657)."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-16-card-4",
+      "lesson_id": "protein-engineering-structural-bioinformatics-16",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-16-objective-3"
+      ],
+      "front": "How does a distal consensus stabilizing mutation act as an evolutionary capacitor in protein engineering?",
+      "back": "Restoring dGu well above RT lifts the scaffold back onto the flat high-f_N plateau, allowing functional active-site or interface mutations to boost net F_eff without triggering unfolding collapse."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-17-card-1",
+      "lesson_id": "protein-engineering-structural-bioinformatics-17",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-17-objective-1"
+      ],
+      "front": "Distinguish structural non-identifiability from practical non-identifiability in biophysical modeling.",
+      "back": "Structural non-identifiability is exact Jacobian rank deficiency (nonzero null space invariant even at zero noise); practical non-identifiability is noise-limited Fisher-information conditioning."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-17-card-2",
+      "lesson_id": "protein-engineering-structural-bioinformatics-17",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-17-objective-2"
+      ],
+      "front": "What is the exact null space of equilibrium ln(K_D) with respect to (ln k_on, ln k_off), and what orthogonal probe lifts it?",
+      "back": "Null vector (1, 1) scales k_on and k_off identically leaving K_D invariant; a time-resolved SPR dissociation washout measures k_off directly and lifts Jacobian rank to 2."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-17-card-3",
+      "lesson_id": "protein-engineering-structural-bioinformatics-17",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-17-objective-2"
+      ],
+      "front": "How do off-midpoint melting measurements and DSC resolve midpoint (T = Tm) melting degeneracy?",
+      "back": "All melting curves cross f_N = 0.50 identically at Tm; off-midpoint flank probes separate steep two-state from broad intermediate curves at high SNR, and DSC audits dH_vH / dH_cal directly."
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-17-card-4",
+      "lesson_id": "protein-engineering-structural-bioinformatics-17",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-17-objective-3"
+      ],
+      "front": "State the core non-clinical and biosafety governance rule for structural bioinformatics case reports.",
+      "back": "Separate relative model discrimination from literal proof, report identifiable parameter envelopes, and strictly disclaim clinical translation, human dosing, GMP manufacture, wet-lab synthesis, and pathogen/toxin/gain-of-function design."
+    }
+  ]
+}

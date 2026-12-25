@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "water-resources-closed-loop-environmental-engineering",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-1-card-1",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-1",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-1-objective-1"
+      ],
+      "front": "How are calcium and magnesium concentrations converted to Total Hardness in mg/L as CaCO₃?",
+      "back": "Divide C_Ca by 40.08 g/mol and C_Mg by 24.305 g/mol to get mmol/L, sum them, and multiply by 100.09 mg/mmol: TH = (C_Ca/40.08 + C_Mg/24.305) × 100.09."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-1-card-2",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-1",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-1-objective-1"
+      ],
+      "front": "How do carbonate hardness (CH) and non-carbonate hardness (NCH) partition Total Hardness against alkalinity?",
+      "back": "In consistent mg/L as CaCO₃ units, CH = min(TH, Alk) and NCH = max(0, TH − Alk). Alkalinity in meq/L converts via Alk_CaCO3 = 50.045 × Alk(meq/L)."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-1-card-3",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-1",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-1-objective-2"
+      ],
+      "front": "Write the thermodynamic Langelier Saturation Index (LSI) and saturation pH_s at 25 °C.",
+      "back": "LSI = pH − pH_s, where pH_s = 1.85 − log₁₀[Ca²⁺] − log₁₀[HCO₃⁻] + 2.545·√I/(1 + √I). LSI > 0 indicates calcite supersaturation (scaling); LSI < 0 indicates undersaturation."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-1-card-4",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-1",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-1-objective-2"
+      ],
+      "front": "How does increasing inert background ionic strength I affect calcite saturation pH_s?",
+      "back": "Higher ionic strength lowers ion activity coefficients γ_z via Debye shielding, raising Δ_IS and pH_s modestly—making calcite slightly more soluble at fixed molarity."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-1-card-5",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-1",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-1-objective-3"
+      ],
+      "front": "Why does high-recovery reverse osmosis push non-scaling feedwater into calcite supersaturation?",
+      "back": "Concentrating both [Ca²⁺] and [HCO₃⁻] by CF = 1/(1 − Y) lowers pH_s by roughly 2·log₁₀(CF) (about 1.2 units at Y = 75%), driving LSI_brine sharply positive unless acidified or softened."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-2-card-1",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-2",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-2-objective-1"
+      ],
+      "front": "Write the Camp-Stein root-mean-square velocity gradient G and dimensionless Camp number Gt.",
+      "back": "G = sqrt(P / (μ·V)) in 1/s, and Camp number Ca = G·t where t = V / Q is basin hydraulic retention time in seconds."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-2-card-2",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-2",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-2-objective-2"
+      ],
+      "front": "How do flocculator paddle power P and velocity gradient G scale with relative blade velocity v_r?",
+      "back": "P_paddle = 0.5·C_D·ρ_w·A_p·v_r³ scales cubically with v_r, so G = sqrt(P/(μV)) scales as v_r^(3/2); doubling paddle speed multiplies power 8× and G by 2.83×."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-2-card-3",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-2",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-2-objective-1"
+      ],
+      "front": "How does winter water cooling affect shaft power required to hold constant velocity gradient G?",
+      "back": "Because P = μ·V·G² and water viscosity μ rises ~52% from 20 °C to 5 °C, maintaining constant G in cold winter water requires ~52% more mechanical shaft power."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-2-card-4",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-2",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-2-objective-2"
+      ],
+      "front": "Write the first-order orthokinetic flocculation equation and explain why low-turbidity water needs sweep floc.",
+      "back": "ln(N₀ / N) = (4/π)·η_c·φ·G·t. When native solid volume fraction φ is tiny, collisions stall unless extra alum precipitates Al(OH)₃ hydroxide solids to boost φ."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-2-card-5",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-2",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-2-objective-3"
+      ],
+      "front": "How much alkalinity (in mg/L as CaCO₃) does 1 mg/L of hydrated alum (MW 594.4 g/mol) consume?",
+      "back": "One mole of alum consumes 6 eq alkalinity (300.27 g as CaCO₃), so ΔAlk = 0.5052 × D_alum; exhausting alkalinity crashes pH and releases soluble Al³⁺."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-3-card-1",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-3",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-3-objective-1"
+      ],
+      "front": "Write Stokes' law for discrete terminal settling velocity and its required Reynolds number bound.",
+      "back": "v_s = g·(ρ_p − ρ_w)·d_p² / (18·μ), strictly valid only in creeping laminar flow where particle Reynolds number Re_p = ρ_w·v_s·d_p / μ < 1."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-3-card-2",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-3",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-3-objective-1"
+      ],
+      "front": "What happens when Stokes' law is applied blindly to coarse sand grains with Re_p > 1?",
+      "back": "Wake separation adds form drag (C_D > 24/Re_p), causing naive Stokes' law to severely overpredict true terminal settling velocity."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-3-card-3",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-3",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-3-objective-2"
+      ],
+      "front": "State the Camp-Hazen ideal horizontal clarifier theorem for critical settling velocity v_c.",
+      "back": "v_c = Q / A_surf (surface overflow rate, SOR), completely independent of basin depth H for Type-I discrete settling because depth cancels between fall height and detention time."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-3-card-4",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-3",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-3-objective-2"
+      ],
+      "front": "How is fractional discrete removal calculated for particles slower than the surface overflow rate v_c?",
+      "back": "Particles with v_s ≥ v_c achieve 100% ideal capture, while slower particles achieve f = v_s / v_c; overall removal sums w_i · min(1, v_s,i / v_c) across size bins."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-3-card-5",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-3",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-3-objective-3"
+      ],
+      "front": "Write the effective projected settling area of an inclined-plate (lamella) settler.",
+      "back": "A_eff = N_p · L_p · W_p · cos(θ) for N_p parallel plates inclined at angle θ from horizontal (typically 55°–60° for gravity sludge sliding)."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-4-card-1",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-4",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-4-objective-1"
+      ],
+      "front": "Write the Carman-Kozeny clean-bed headloss equation for laminar granular-media filtration.",
+      "back": "h_L,0 = 180·μ·(1 − ε)²·L·v_f / (ρ_w·g·ε³·(ψ·d_g)²), valid for Re_bed = ρ_w·v_f·d_g / (μ(1 − ε)) < 10."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-4-card-2",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-4",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-4-objective-1"
+      ],
+      "front": "Why does slight pore clogging inside a sand filter cause dramatic headloss escalation?",
+      "back": "Headloss scales with (1 − ε)² / ε³: reducing porosity from 0.42 to 0.36 nearly doubles clean-bed headloss (+93%) at constant filtration rate."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-4-card-3",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-4",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-4-objective-2"
+      ],
+      "front": "Write the minimum fluidization headloss h_L,mf during upward granular-filter backwash.",
+      "back": "h_L,mf = L·(1 − ε)·(ρ_s − ρ_w) / ρ_w, balancing the submerged weight of the grains and independent of grain size d_g, viscosity μ, and excess backwash velocity."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-4-card-4",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-4",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-4-objective-2"
+      ],
+      "front": "How is expanded filter bed height L_e determined from fluidized porosity ε_e during backwash?",
+      "back": "By solid grain volume conservation (1 − ε)·L = (1 − ε_e)·L_e, yielding L_e = L·(1 − ε)/(1 − ε_e); troughs must sit above L_e to prevent media washout."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-4-card-5",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-4",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-4-objective-3"
+      ],
+      "front": "Define the filter cycle backwash water fraction f_bw and net production efficiency.",
+      "back": "f_bw = (v_bw · t_bw) / (v_f · t_run) and η_net = 1 − f_bw; keeping f_bw ≤ 5% requires long run times t_run supported by effective upstream clarification."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-5-card-1",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-5",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-5-objective-1"
+      ],
+      "front": "Write the van 't Hoff osmotic pressure equation and typical magnitudes for brackish water versus seawater.",
+      "back": "Π = i·M·R·T (R = 8.3145 J/(mol·K), M in mol/m³ for Pa). At 25 °C, 3000 mg/L NaCl gives ~0.255 MPa, while 35,000 mg/L NaCl gives ~2.97 MPa ideal."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-5-card-2",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-5",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-5-objective-2"
+      ],
+      "front": "Write the solution-diffusion reverse-osmosis permeate flux and unfouled salt rejection formulas.",
+      "back": "J_w = A_w·(ΔP − ΔΠ) where NDP = ΔP − ΔΠ, and unfouled rejection R = 1 − C_p/C_f = J_w / (J_w + B_s) — so higher flux dilutes permeate and improves rejection."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-5-card-3",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-5",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-5-objective-2"
+      ],
+      "front": "How does RO brine concentration factor CF relate to volumetric recovery ratio Y = Q_p / Q_f?",
+      "back": "CF = C_b/C_f = (1 − Y(1 − R))/(1 − Y) ≈ 1/(1 − Y) at high rejection: Y = 50% gives CF = 2, Y = 75% gives CF = 4, and Y = 80% gives CF = 5."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-5-card-4",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-5",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-5-objective-3"
+      ],
+      "front": "Write the reversible thermodynamic minimum desalination energy SEC_min at recovery Y.",
+      "back": "SEC_min = (Π_f / Y)·ln(1 / (1 − Y)) in MJ/m³ (for Π_f in MPa); divide by 3.6 MJ/(kW·h) to express in kW·h/m³."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-5-card-5",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-5",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-5-objective-3"
+      ],
+      "front": "Write practical high-pressure RO pumping specific energy SEC_RO with an isobaric energy recovery device (ERD).",
+      "back": "SEC_RO (kW·h/m³) = (ΔP_f,MPa / (3.6·η_p)) · (1 − η_ERD·(1 − Y)) / Y, recovering hydraulic pressure energy from the high-pressure reject brine stream."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-6-card-1",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-6",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-6-objective-1"
+      ],
+      "front": "Write the film-theory concentration polarization modulus CP and list its three operational penalties.",
+      "back": "CP = (C_m − C_p)/(C_b − C_p) = exp(J_w / k_m). Higher CP amplifies wall osmotic backpressure, increases permeate salt passage, and triggers premature membrane scaling."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-6-card-2",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-6",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-6-objective-2"
+      ],
+      "front": "Write the exact observed bulk salt rejection R_obs including concentration polarization modulus CP.",
+      "back": "R_obs = J_w / (J_w + CP·B_s), which is strictly lower than intrinsic rejection R_int = J_w / (J_w + B_s) whenever CP > 1."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-6-card-3",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-6",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-6-objective-2"
+      ],
+      "front": "How do crossflow velocity and feed spacers suppress concentration polarization?",
+      "back": "Higher crossflow Reynolds number and spacer turbulence thin the boundary layer δ_c, raising k_m = D_s/δ_c and lowering CP = exp(J_w/k_m) exponentially."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-6-card-4",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-6",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-6-objective-3"
+      ],
+      "front": "Write the constant-pressure rigid cake-filtration flux decline equation.",
+      "back": "1 / J_w(t)² = 1 / J_0² + K_c·t, where K_c = 2·μ·α_c·C_foul / NDP and J_0 = NDP / (μ·R_m), yielding a straight line when 1/J_w² is plotted against time."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-6-card-5",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-6",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-6-objective-3"
+      ],
+      "front": "Define the Silt Density Index SDI_15 and note its mathematical upper ceiling.",
+      "back": "SDI_15 = 100·(1 − t_i / t_f) / 15 in %/min across a 0.45 μm dead-end test filter; even as t_f → ∞, SDI_15 cannot exceed 100/15 = 6.67."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-7-card-1",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-7",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-7-objective-1"
+      ],
+      "front": "Define Empty-Bed Contact Time (EBCT), Bed Volumes (BV), and Bohart-Adams MTZ bed utilization.",
+      "back": "EBCT = V_bed / Q, BV = V_treated / V_bed, and symmetric mass-transfer-zone utilization is f_util = 1 − L_MTZ / (2·L_bed), giving operating capacity q_op = f_util·q_tot."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-7-card-2",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-7",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-7-objective-1"
+      ],
+      "front": "How is packed-bed ion-exchange breakthrough volume V_bt calculated from feed ionic normality?",
+      "back": "BV_bt = q_op / C_in,eq and V_bt = q_op·V_bed / C_in,eq; placing an RO pre-stage ahead of mixed-bed DI lowers C_in,eq ~50× and extends runtime ~50×."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-7-card-3",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-7",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-7-objective-2"
+      ],
+      "front": "Write Faraday's law for DC stack current I and specific energy SEC_EDI in continuous electrodeionization (EDI).",
+      "back": "I = F·Q_p·ΔC_eq / (η_curr·N_cell) with F = 96,485 C/eq; stack power P_EDI = I·V_stack and SEC_EDI = P_EDI / (1000·Q_p,h) in kW·h/m³."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-7-card-4",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-7",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-7-objective-2"
+      ],
+      "front": "Why does EDI operate intentionally at Faradaic current efficiency η_curr < 1 (typically 25%–50%)?",
+      "back": "The remaining current splits water (H₂O → H⁺ + OH⁻) continuously inside diluting resin beds, electro-regenerating SAC/SBA beads without acid or caustic chemicals."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-7-card-5",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-7",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-7-objective-3"
+      ],
+      "front": "What is the theoretical electrical resistivity ceiling of pure water at 25 °C, and why must it be measured inline?",
+      "back": "Self-ionization ([H⁺] = [OH⁻] = 10⁻⁷ M) sets κ_min = 0.0550 μS/cm and ρ_max = 18.18 MΩ·cm; open air dissolves CO₂ within minutes, collapsing resistivity to ~1 MΩ·cm."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-8-card-1",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-8",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-8-objective-1"
+      ],
+      "front": "Relate 1-cm UV transmittance (UVT_1cm) to decadic absorbance a_254 and Napierian attenuation α_e.",
+      "back": "UVT_1cm = 10^(−a_254·ℓ) = exp(−α_e·ℓ), so a_254 = −log₁₀(UVT_1cm) and α_e = −ln(UVT_1cm) = a_254·ln(10) in cm⁻¹."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-8-card-2",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-8",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-8-objective-1"
+      ],
+      "front": "Write the Beer-Lambert depth-averaged UV-C irradiance E_avg across an absorbing water layer of thickness b.",
+      "back": "E_avg = E₀·(1 − exp(−α_e·b)) / (α_e·b); delivered plug-flow fluence is F = E_avg·τ_hyd in J/m² (where 10 J/m² = 1 mJ/cm²)."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-8-card-3",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-8",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-8-objective-2"
+      ],
+      "front": "Write the Chick-Watson log-inactivation law and corresponding percent inactivation.",
+      "back": "LRV = log₁₀(N₀ / N) = k_UV · F, and η_inact (%) = 100·(1 − 10^(−LRV)); D_10 = 1/k_UV is the fluence needed per 1-log reduction."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-8-card-4",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-8",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-8-objective-3"
+      ],
+      "front": "Compare ideal plug-flow (PFR) versus single-CSTR UV-C log inactivation at equal mean dose k_e·F.",
+      "back": "PFR gives N/N₀ = exp(−k_e·F), whereas CSTR gives N/N₀ = 1/(1 + k_e·F); at 4.0-log PFR dose (k_e·F = 9.21), a single CSTR achieves only 1.01-log!"
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-8-card-5",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-8",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-8-objective-3"
+      ],
+      "front": "Why does even 1% hydraulic bypass cripple a 4-log UV-C reactor?",
+      "back": "Untreated bypass leaves N/N₀ ≥ 0.01 regardless of lamp wattage in the active zone, capping overall system inactivation strictly below 2.00-log."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-9-card-1",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-9",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-9-objective-1"
+      ],
+      "front": "Write the steady-state CMAS Monod effluent soluble substrate equation and its striking operational property.",
+      "back": "S_e = K_s·(1 + k_d·θ_c) / (θ_c·(μ_max − k_d) − 1); in an ideal CMAS bioreactor, S_e depends solely on SRT θ_c and microbial kinetics, independent of S₀ and HRT."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-9-card-2",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-9",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-9-objective-1"
+      ],
+      "front": "Write the minimum washout solids retention time θ_c,min for a CMAS bioreactor.",
+      "back": "θ_c,min = (K_s + S₀) / (μ_max·S₀ − k_d·(K_s + S₀)) ≈ 1/(μ_max − k_d); operating below θ_c,min washes biomass out faster than cells reproduce."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-9-card-3",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-9",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-9-objective-2"
+      ],
+      "front": "Write observed biomass yield Y_obs and steady reactor MLVSS concentration X in activated sludge.",
+      "back": "Y_obs = Y / (1 + k_d·θ_c) and X = (θ_c / τ)·Y_obs·(S₀ − S_e); clarifier recycle raises θ_c/τ by 20×–60× to concentrate active biomass."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-9-card-4",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-9",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-9-objective-3"
+      ],
+      "front": "Write the stoichiometric carbonaceous oxygen demand balance for activated sludge.",
+      "back": "M_O2 = Q·(S₀ − S_e) − 1.42·P_X, where 1.42 g COD/g VSS is the electron equivalence of empirical C₅H₇O₂N biomass exported in waste sludge P_X."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-9-card-5",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-9",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-9-objective-3"
+      ],
+      "front": "What operational trade-off occurs when operators lengthen activated-sludge SRT θ_c?",
+      "back": "Longer θ_c increases endogenous respiration, lowering Y_obs and waste sludge tonnage P_X while increasing aeration blower oxygen demand and clarifier MLVSS load."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-10-card-1",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-10",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-10-objective-1"
+      ],
+      "front": "Derive the theoretical STP methane gas yield per kilogram of COD converted anaerobically.",
+      "back": "CH₄ + 2 O₂ → CO₂ + 2 H₂O consumes 64.0 g COD per mol CH₄; dividing 22.414 NL/mol by 64.0 g/mol gives exactly 0.3502 Nm³ CH₄ per kg COD_CH4."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-10-card-2",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-10",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-10-objective-1"
+      ],
+      "front": "How is anaerobic biomass synthesis accounted for before computing methane production?",
+      "back": "Multiply removed COD by (1 − 1.42·Y_an) to subtract COD retained in new anaerobic VSS (typically ~11% at Y_an = 0.08), leaving ~89% converted to CH₄."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-10-card-3",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-10",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-10-objective-2"
+      ],
+      "front": "How are continuous biogas thermal power and CHP electrical power computed from standard methane flow?",
+      "back": "Multiply daily V_CH4 (Nm³/d) by LHV_CH4 = 9.9444 kW·h/Nm³ and divide by 24 h/d for P_th (kW), then multiply by η_CHP for continuous P_elec."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-10-card-4",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-10",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-10-objective-3"
+      ],
+      "front": "State the equimolar stoichiometry and mass yield of struvite (MgNH₄PO₄·6H₂O, MW 245.41 g/mol) precipitation.",
+      "back": "Mg²⁺ + NH₄⁺ + PO₄³⁻ + 6 H₂O → struvite precipitates 1:1:1 molar Mg:N:P, yielding 7.923 kg solid struvite and capturing 0.452 kg N per kg P recovered."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-10-card-5",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-10",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-10-objective-3"
+      ],
+      "front": "Why is magnesium typically the dosed reagent in centrate struvite crystallizers?",
+      "back": "Anaerobic centrate carries excess ammonium (N:P ≈ 5:1 to 12:1) and high orthophosphate but very little soluble Mg²⁺, so MgCl₂/Mg(OH)₂ is dosed at ~1.2:1 Mg:P."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-11-card-1",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-11",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-11-objective-1"
+      ],
+      "front": "Write the rooftop single-storm rainwater harvesting yield equation with first-flush diversion.",
+      "back": "V_rain = C_r·A_roof·max(0, P_storm − h_ff), where C_r is runoff coefficient and h_ff (typically 1–2.5 mm) diverts dirty initial runoff."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-11-card-2",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-11",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-11-objective-2"
+      ],
+      "front": "Write the closed-loop greywater reuse closure fraction R_loop and residual fresh makeup flow.",
+      "back": "R_loop = r_gw · Y_tr and Q_makeup = Q_dem·(1 − r_gw·Y_tr), combining greywater capture fraction r_gw with treatment volumetric recovery Y_tr."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-11-card-3",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-11",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-11-objective-2"
+      ],
+      "front": "Write steady-state Cycles of Concentration (CoC) for an evaporative cooling loop versus a non-evaporative rinse loop.",
+      "back": "Evaporative: CoC = Q_makeup/Q_bleed = C_loop/C_makeup with Q_bleed = Q_evap/(CoC − 1). Non-evaporative rinse: C_loop,ss = C_makeup + M_added/Q_bleed."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-11-card-4",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-11",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-11-objective-3"
+      ],
+      "front": "Define volumetric reliability R_v and Rippl critical dry-spell storage S_crit for cistern sizing.",
+      "back": "R_v = 1 − ΣDeficit / ΣD from YAS storage updates, and S_crit = max cumulative (D_t − I_t) over consecutive deficit periods."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-11-card-5",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-11",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-11-objective-3"
+      ],
+      "front": "Why is a 'zero-bleed' closed-loop recirculating water system thermodynamically impossible without a salt sink?",
+      "back": "Every non-volatile ion entering via makeup or rinsing accumulates indefinitely as Q_bleed → 0 until mineral scaling forces shutdown; salt must exit via bleed, RO brine, or resin."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-12-card-1",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-12",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-12-objective-1"
+      ],
+      "front": "Write the Capital Recovery Factor CRF(r, N) used to annualize water-equipment CAPEX.",
+      "back": "CRF(r, N) = r·(1 + r)^N / ((1 + r)^N − 1), converting upfront CAPEX into equivalent uniform annual capital charges C_cap,ann = CAPEX·CRF."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-12-card-2",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-12",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-12-objective-2"
+      ],
+      "front": "How do ionic exhaustion and calendar biofouling floors combine to set annual DI cartridge demand?",
+      "back": "n_cart,yr = max(V_yr·C_feed,eq / q_cart, n_cal); low-volume labs hit the fixed calendar floor n_cal, driving unit water cost sharply upward."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-12-card-3",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-12",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-12-objective-2"
+      ],
+      "front": "Write the Levelized Cost of Ultrapure Water (LCOW) in synthetic unitless currency (CU).",
+      "back": "LCOW = (C_cap,ann + C_cart,yr + C_elec,yr + C_feed,yr + C_maint,yr) / V_yr in CU/L or CU/m³."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-12-card-4",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-12",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-12-objective-3"
+      ],
+      "front": "Write the make-versus-buy breakeven annual demand V_BE comparing bottled water against on-site polishing.",
+      "back": "V_BE = C_fixed,yr / (p_buy − c_var); remember to check whether the calendar cartridge floor binds at V_BE, shifting cartridge cost into C_fixed,yr!"
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-12-card-5",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-12",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-12-objective-3"
+      ],
+      "front": "Why can Type-I ionic resistivity never authorize pharmaceutical Water for Injection (WFI) release?",
+      "back": "WFI requires compendial validation of endotoxins, TOC, microbial counts, and QA release procedures that ionic conductivity meters cannot measure."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-13-card-1",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-13",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-13-objective-1"
+      ],
+      "front": "How are intrinsic RO transport parameters (A_w, B_s) extracted from clean pressure-sweep bench logs?",
+      "back": "Slope A_w = ΔJ_w / Δ(ΔP), horizontal intercept ΔΠ₀ = ΔP − J_w/A_w, and salt permeability B_s = J_w·C_p / (C_f − C_p) evaluated strictly on unfouled rows."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-13-card-2",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-13",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-13-objective-2"
+      ],
+      "front": "Why must settling-column calibration exclude row SC5 (300 μm) before testing Stokes d_p² scaling?",
+      "back": "SC5 reaches Re_p = 12.1 > 1 in the transitional wake-drag regime (50% slower than Stokes), biasing any ungated log-log diameter exponent downward."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-13-card-3",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-13",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-13-objective-3"
+      ],
+      "front": "What causes the flat LRV tailing plateau in turbid unfiltered UV-C bioassay row UV5?",
+      "back": "Microbes embedded inside suspended particles are physically shaded from 254 nm photons, preventing log-linear Chick-Watson inactivation past ~3-log."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-13-card-4",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-13",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-13-objective-1"
+      ],
+      "front": "State the three non-negotiable missing-data rules applied to blank rows RO4, SC4, and UV4.",
+      "back": "Never zero-fill blank cells, never overwrite blanks with model values labeled as measured, and label any separate model prediction explicitly as unverified interpolation."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-14-card-1",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-14",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-14-objective-1"
+      ],
+      "front": "Quantify how pushing RO recovery from Y = 0.50 to Y = 0.80 trades brine volume against scaling pressure.",
+      "back": "Specific brine q_brine = (1 − Y)/Y drops 75% (1.00 to 0.25 m³/m³), while brine CF = 1/(1 − Y) jumps 2.5× (2.0 to 5.0), raising osmotic head and LSI."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-14-card-2",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-14",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-14-objective-2"
+      ],
+      "front": "Write the GUM quadrature uncertainty formula and variance share w_i for Z(x₁, ..., x_k).",
+      "back": "u_r(Z) = sqrt(Σ (s_i·u_r(x_i))²) where s_i = ∂ln Z / ∂ln x_i, and variance share w_i = (s_i·u_r(x_i))² / u_r(Z)² identifies calibration priorities."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-14-card-3",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-14",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-14-objective-2"
+      ],
+      "front": "What is the logarithmic sensitivity magnitude |s_ε| of Carman-Kozeny headloss to bed porosity ε?",
+      "back": "|s_ε| = (3 − ε)/(1 − ε), equaling 4.45 at ε = 0.42 — giving porosity nearly 20× larger variance weight than a linear flowmeter error!"
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-14-card-4",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-14",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-14-objective-3"
+      ],
+      "front": "Why does particle diameter d_p dominate Stokes settling velocity uncertainty?",
+      "back": "Because v_s ∝ d_p² carries sensitivity exponent s_dp = 2, quadrupling its variance contribution relative to equal viscosity or density uncertainties."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-15-card-1",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-15",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-15-objective-1"
+      ],
+      "front": "List the five coupled screening links in the closed-loop laboratory water utility capstone audit.",
+      "back": "(1) Pretreatment (v_c ≤ 1.20 m/h, LSI_brine ≤ +1.50); (2) Membrane (J_cap ≥ J_nom, R_obs ≥ 98.5%); (3) UV-C (F ≥ 400 J/m², LRV ≥ 4.0); (4) Closure (R_loop ≥ 0.60, q_brine ≤ 0.45); (5) Energy/Cost (SEC ≤ 2.50, LCOW ≤ 4.00)."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-15-card-2",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-15",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-15-objective-2"
+      ],
+      "front": "Why does the capstone audit forbid collapsing five screening links into a single weighted score?",
+      "back": "A composite score lets low cost or high energy efficiency mask a fatal UV disinfection shortfall, membrane stall, or calcite scaling violation."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-15-card-3",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-15",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-15-objective-2"
+      ],
+      "front": "Which evaluation candidate in `capstone-candidates.csv` passes all five screens, and why do the others fail?",
+      "back": "P_WTR_2 is the unique all-pass design; P_WTR_1 fails pretreatment & energy_cost, P_WTR_3 fails membrane & disinfection, and P_WTR_4 fails closure & energy_cost."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-15-card-4",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-15",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-15-objective-3"
+      ],
+      "front": "State the non-operational scope boundary for all capstone utility models and CSV tables.",
+      "back": "All rows are synthetic-original AI-assisted educational exercises conferring no potable certification, municipal permit approval, PE stamp, pharmaceutical WFI release, academic credit, or HR credentialing."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-16-card-1",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-16",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-16-objective-1"
+      ],
+      "front": "Write the opposing recovery elasticities of CF and q_brine as RO recovery Y increases.",
+      "back": "d ln CF / d ln Y = +Y/(1 − Y) and d ln q_brine / d ln Y = −1/(1 − Y); at Y = 0.85 they reach +5.7 and −6.7, sharpening both brine savings and scaling cliffs."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-16-card-2",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-16",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-16-objective-2"
+      ],
+      "front": "What happens to R_WTR_1 when RO recovery jumps from Y = 0.75 to Y = 0.85 at constant ΔP_f = 1.75 MPa?",
+      "back": "Brine volume drops 47%, yet wall osmotic pressure Π_m jumps +53% to 1.231 MPa, collapsing J_cap from 23.69 down to 12.99 LMH (< 20.00 LMH, membrane stall!)."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-16-card-3",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-16",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-16-objective-2"
+      ],
+      "front": "How does dropping UVT_1cm from 0.94 to 0.78 on R_WTR_1 affect optical attenuation and disinfection?",
+      "back": "Napierian absorbance α_e jumps 4.02× (0.0619 to 0.2485 cm⁻¹), cutting delivered fluence from 433.6 down to 348.6 J/m² (LRV = 3.49 < 4.00, FAIL)."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-16-card-4",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-16",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-16-objective-3"
+      ],
+      "front": "Name three engineering phenomena outside the scope of steady algebraic closed-loop water-energy synthesis.",
+      "back": "Transient pump water hammer, 2D spiral-wound feed-spacer biofouling CFD, biodosimetry-validated UV reactor RTDs, and regulated statutory permitting."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-17-card-1",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-17",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-17-objective-1"
+      ],
+      "front": "Why does a single steady RO flux reading J_w(ΔP₀) fail to distinguish permeability fouling (A_w) from concentration polarization (CP)?",
+      "back": "Its 1 × 2 logarithmic sensitivity Jacobian has rank 1 < 2, so infinitely many (A_w, CP) pairs produce identical flux; single-point replication cannot break structural degeneracy."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-17-card-2",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-17",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-17-objective-2"
+      ],
+      "front": "How is model-discrimination Signal-to-Noise Ratio SNR_disc defined and evaluated at ΔP = 1.00 MPa?",
+      "back": "SNR_disc = |J_M2 − J_M1| / σ_J; at 1.00 MPa, |6.00 − 12.00| / 0.80 = 7.50σ > 3.0σ cleanly resolves fouled M1 from polarized M2 without compaction risk."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-17-card-3",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-17",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-17-objective-2"
+      ],
+      "front": "Why does a zero-salinity DI flush probe (Π_b = 0) provide optimal structural decoupling for (A_w, CP)?",
+      "back": "Eliminating osmotic pressure collapses the Jacobian probe row to [1, 0], measuring intrinsic permeability A_w directly with zero cross-correlation (12.5σ separation)."
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-17-card-4",
+      "lesson_id": "water-resources-closed-loop-environmental-engineering-17",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-17-objective-3"
+      ],
+      "front": "How should an engineer report pumping pressure under unresolved ambiguity between Model M1 and Model M2?",
+      "back": "Report the conservative upper envelope (1.90 MPa from M1 vs. 1.80 MPa from M2 for 30 LMH), disclose the ambiguity explicitly, and schedule the orthogonal probe."
+    }
+  ]
+}

@@ -80,6 +80,10 @@ export function themeStroke(state: BadgeState): string {
   return "var(--graph-border)";
 }
 
+export function adaptiveThemeStroke(state: BadgeState): string {
+  return state === "alert" ? "var(--legend-secondary)" : themeStroke(state);
+}
+
 export function themeInk(state: BadgeState): string {
   if (state === "ok") return "var(--ok-ink)";
   if (state === "warn") return "var(--warn-ink)";

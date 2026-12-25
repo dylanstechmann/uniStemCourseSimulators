@@ -5371,6 +5371,400 @@
         "Zero-imputed raw reader files.",
         "Negative Beer-Lambert pathlength."
       ]
+    },
+    {
+      "id": "autonomous-labs-automation-6:symbolic-batch-liquid-handler-throughput",
+      "type": "symbolic",
+      "prompt": "A synthetic automated liquid-handling batch processes N wells in a single plate run with fixed deck-and-tip setup overhead t_setup plus marginal dispense time t_well per well (total batch duration T_batch = t_setup + N * t_well). Enter a rational symbolic expression for the effective batch liquid-handler throughput R_batch (wells per unit time) in terms of N, t_setup, and t_well.",
+      "points": 2,
+      "objective_ids": [
+        "autonomous-labs-automation-6-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "N / (t_setup + N * t_well)",
+        "variables": [
+          "N",
+          "t_setup",
+          "t_well"
+        ],
+        "assumptions": {
+          "N": {
+            "positive": true
+          },
+          "t_setup": {
+            "positive": true
+          },
+          "t_well": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Divide total processed wells N by total batch run time (fixed overhead t_setup plus per-well transfer time N * t_well).",
+        "solution": "Effective throughput is R_batch = N / (t_setup + N * t_well) = 1 / (t_setup / N + t_well), rising toward the steady ceiling 1 / t_well as batch size N amortizes setup overhead.",
+        "lesson_ids": [
+          "autonomous-labs-automation-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic autonomous-labs-automation symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "autonomous-labs-automation-2:symbolic-dilution-stock-volume",
+      "type": "symbolic",
+      "prompt": "To prepare a synthetic assay working solution of target concentration C2 and final well volume V2 by aspirating a single-step aliquot from a concentrated reagent stock of concentration C1 (with nonvolatile solute mass conservation C1 * V1 = C2 * V2 and negligible mixing volume change), enter a rational symbolic expression for the required stock volume V1 in terms of C1, C2, and V2.",
+      "points": 2,
+      "objective_ids": [
+        "autonomous-labs-automation-2-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "C2 * V2 / C1",
+        "variables": [
+          "C1",
+          "C2",
+          "V2"
+        ],
+        "assumptions": {
+          "C1": {
+            "positive": true
+          },
+          "C2": {
+            "positive": true
+          },
+          "V2": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Set conserved solute moles C1 * V1 equal to C2 * V2 and divide both sides by stock concentration C1.",
+        "solution": "Solute conservation C1 * V1 = C2 * V2 solves directly for required single-step stock aliquot volume V1 = C2 * V2 / C1.",
+        "lesson_ids": [
+          "autonomous-labs-automation-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic autonomous-labs-automation symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "autonomous-labs-automation-6:graph-assay-throughput-vs-batch-size",
+      "type": "graph",
+      "prompt": "Using the synthetic workcell throughput replicates below for an automated assay pipeline with 12.0 min fixed campaign setup overhead and 3.0 min/plate marginal pipeline cycle time (obeying effective throughput TP(N) = 60 * N / (12.0 + 3.0 * N) = 20 * N / (4 + N) plates/h), compute each batch size's mean throughput and plot the three (N, TP) coordinates at campaign batch sizes N = 4, 12, and 36 plates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Campaign batch size N (plates)",
+          "minimum": 0,
+          "maximum": 40
+        },
+        "y_axis": {
+          "label": "Mean effective assay throughput (plates/h)",
+          "minimum": 0,
+          "maximum": 22
+        },
+        "points": [
+          {
+            "id": "batch_4",
+            "label": "N = 4 plates"
+          },
+          {
+            "id": "batch_12",
+            "label": "N = 12 plates"
+          },
+          {
+            "id": "batch_36",
+            "label": "N = 36 plates"
+          }
+        ],
+        "observations": [
+          {
+            "id": "batch_4",
+            "x": 4,
+            "values": [
+              9.8,
+              10.0,
+              10.2
+            ]
+          },
+          {
+            "id": "batch_12",
+            "x": 12,
+            "values": [
+              14.7,
+              15.0,
+              15.3
+            ]
+          },
+          {
+            "id": "batch_36",
+            "x": 36,
+            "values": [
+              17.7,
+              18.0,
+              18.3
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "autonomous-labs-automation-6-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "batch_4",
+            "x": 4,
+            "y": 10.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.3
+          },
+          {
+            "id": "batch_12",
+            "x": 12,
+            "y": 15.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.3
+          },
+          {
+            "id": "batch_36",
+            "x": 36,
+            "y": 18.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "batch_4_x",
+            "criterion": "Small campaign batch size x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The small-batch run is plotted at N = 4 plates."
+            ]
+          },
+          {
+            "id": "batch_4_y",
+            "criterion": "Small campaign mean throughput coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [9.8, 10.0, 10.2] average to 10.0 plates/h = 20 * 4 / (4 + 4)."
+            ]
+          },
+          {
+            "id": "batch_12_x",
+            "criterion": "Medium campaign batch size x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The medium-batch run is plotted at N = 12 plates."
+            ]
+          },
+          {
+            "id": "batch_12_y",
+            "criterion": "Medium campaign mean throughput coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [14.7, 15.0, 15.3] average to 15.0 plates/h = 20 * 12 / (4 + 12)."
+            ]
+          },
+          {
+            "id": "batch_36_x",
+            "criterion": "Large campaign batch size x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The large-batch run is plotted at N = 36 plates."
+            ]
+          },
+          {
+            "id": "batch_36_y",
+            "criterion": "Large campaign mean throughput coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [17.7, 18.0, 18.3] average to 18.0 plates/h = 20 * 36 / (4 + 36)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three throughput replicates at each batch size N and note how setup amortization lifts throughput asymptotically toward 20.0 plates/h.",
+        "solution": "The sample means are (4, 10.0), (12, 15.0), and (36, 18.0), capturing hyperbolic setup amortization toward the steady 20.0 plates/h bottleneck ceiling.",
+        "lesson_ids": [
+          "autonomous-labs-automation-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic autonomous-labs-automation interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "autonomous-labs-automation-4:graph-gravimetric-dispense-linearity",
+      "type": "graph",
+      "prompt": "Using the synthetic buoyancy-corrected inline gravimetric verification replicates below across commanded target dispense volumes V_target = 25, 100, and 200 μL (exhibiting a linear pre-calibration slope of 0.98 μL/μL corresponding to a 2.0% systematic under-dispense), compute each target's mean gravimetric dispensed volume and plot the three (V_target, V_meas) coordinates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Commanded target dispense volume (μL)",
+          "minimum": 0,
+          "maximum": 220
+        },
+        "y_axis": {
+          "label": "Mean gravimetric dispensed volume (μL)",
+          "minimum": 0,
+          "maximum": 220
+        },
+        "points": [
+          {
+            "id": "vol_25",
+            "label": "V_target = 25 μL"
+          },
+          {
+            "id": "vol_100",
+            "label": "V_target = 100 μL"
+          },
+          {
+            "id": "vol_200",
+            "label": "V_target = 200 μL"
+          }
+        ],
+        "observations": [
+          {
+            "id": "vol_25",
+            "x": 25,
+            "values": [
+              24.2,
+              24.5,
+              24.8
+            ]
+          },
+          {
+            "id": "vol_100",
+            "x": 100,
+            "values": [
+              97.5,
+              98.0,
+              98.5
+            ]
+          },
+          {
+            "id": "vol_200",
+            "x": 200,
+            "values": [
+              195.2,
+              196.0,
+              196.8
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "autonomous-labs-automation-4-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "vol_25",
+            "x": 25,
+            "y": 24.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          },
+          {
+            "id": "vol_100",
+            "x": 100,
+            "y": 98.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          },
+          {
+            "id": "vol_200",
+            "x": 200,
+            "y": 196.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          }
+        ],
+        "rubric": [
+          {
+            "id": "vol_25_x",
+            "criterion": "Low commanded target volume x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The low-volume gravimetric check is plotted at V_target = 25 μL."
+            ]
+          },
+          {
+            "id": "vol_25_y",
+            "criterion": "Low target mean gravimetric volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [24.2, 24.5, 24.8] average to V_meas = 24.5 μL = 0.98 * 25."
+            ]
+          },
+          {
+            "id": "vol_100_x",
+            "criterion": "Mid commanded target volume x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The mid-volume gravimetric check is plotted at V_target = 100 μL."
+            ]
+          },
+          {
+            "id": "vol_100_y",
+            "criterion": "Mid target mean gravimetric volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [97.5, 98.0, 98.5] average to V_meas = 98.0 μL = 0.98 * 100."
+            ]
+          },
+          {
+            "id": "vol_200_x",
+            "criterion": "High commanded target volume x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The high-volume gravimetric check is plotted at V_target = 200 μL."
+            ]
+          },
+          {
+            "id": "vol_200_y",
+            "criterion": "High target mean gravimetric volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [195.2, 196.0, 196.8] average to V_meas = 196.0 μL = 0.98 * 200."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three buoyancy-corrected gravimetric replicates at each target volume and check linearity V_meas = 0.98 * V_target.",
+        "solution": "The sample means are (25, 24.5), (100, 98.0), and (200, 196.0), diagnosing a proportional 0.98 gain slope across the dispense range.",
+        "lesson_ids": [
+          "autonomous-labs-automation-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic autonomous-labs-automation interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

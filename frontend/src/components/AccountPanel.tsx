@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { api, errorMessage } from "../api";
+import { clearPinnedTrackIds } from "../pinnedTracks";
 import type { ResolvedTheme, ThemePreference } from "../theme";
 import type { Session } from "../types";
 
@@ -9,12 +10,14 @@ export function AccountPanel({
   themePreference = "system",
   systemTheme = "light",
   onThemeChange,
+  onClearPinnedTracks,
 }: {
   session: Session;
   onSession: (session: Session) => void;
   themePreference?: ThemePreference;
   systemTheme?: ResolvedTheme;
   onThemeChange?: (preference: ThemePreference) => void;
+  onClearPinnedTracks?: () => void;
 }) {
   const [mode, setMode] = useState<"login" | "register">("register");
   const [email, setEmail] = useState("");
@@ -60,6 +63,11 @@ export function AccountPanel({
     setError("");
     try {
       await api.logout();
+      if (onClearPinnedTracks) {
+        onClearPinnedTracks();
+      } else {
+        clearPinnedTrackIds();
+      }
       onSession(await api.session());
       setMessage("Signed out.");
     } catch (error) {
@@ -95,6 +103,11 @@ export function AccountPanel({
     setError("");
     try {
       await api.deleteLearner();
+      if (onClearPinnedTracks) {
+        onClearPinnedTracks();
+      } else {
+        clearPinnedTrackIds();
+      }
       onSession(await api.session());
       setDeleteConfirmation("");
       setMessage("Account and saved learner data deleted.");
@@ -215,6 +228,11 @@ export function AccountPanel({
               Download your account information, enrollments, practice attempts,
               notes, bookmarks, and reading progress as JSON.
             </p>
+            <p className="muted">
+              Browser-local preferences (display settings and pinned target
+              tracks) remain only in this browser and are excluded from
+              server-side learner exports.
+            </p>
             <button onClick={exportData} disabled={busy}>
               Export learner data
             </button>
@@ -251,7 +269,9 @@ export function AccountPanel({
         <h2 id="display-preferences-heading">Display preferences</h2>
         <p className="muted">
           Choose how the interface adapts to your operating system color scheme.
-          This preference is stored only in this browser.
+          Display preferences and pinned target tracks are stored only in this
+          browser and are excluded from server-side learner exports; pinned
+          tracks are cleared when you sign out or delete your account.
         </p>
         <fieldset className="theme-fieldset">
           <legend>Theme</legend>

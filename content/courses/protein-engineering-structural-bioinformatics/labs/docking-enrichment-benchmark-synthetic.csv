@@ -1,0 +1,9 @@
+protocol_id,data_status,n_total,n_actives,top1_selected,top1_actives,ef1_fold,roc_auc,decoy_status,notes
+VS_01,synthetic-original,10000,100,100,1,1.00,0.500,property-matched,random-ranking negative control benchmark on benign synthetic pocket SynEst-1
+VS_02,synthetic-original,10000,100,100,14,14.00,0.720,property-matched,rigid-receptor empirical scoring function on property-matched decoys
+VS_03,synthetic-original,10000,100,100,32,32.00,0.840,property-matched,ensemble flexible-pocket docking protocol achieving strong top-1% enrichment
+VS_04,synthetic-original,10000,100,100,38,38.00,0.870,property-matched,physics-rescored solvation-aware docking benchmark on property-matched decoys
+VS_05,synthetic-original,10000,100,100,4,4.00,0.830,property-matched,late-enrichment trap: strong global ROC-AUC (0.830) despite weak top-1% early recognition (EF1% = 4.0)
+VS_06,synthetic-original,10000,100,100,65,65.00,0.940,property-mismatched,decoy molecular-weight and polarity mismatch inflates apparent EF1% and ROC-AUC without true 3D pose recognition; quarantine
+VS_07,synthetic-original,10000,100,100,52,52.00,0.910,analog-biased,redundant congeneric active analogs inflate benchmark enrichment; quarantine from generalization claims
+VS_08,synthetic-original,10000,100,100,,,,missing-benchmark-split,held-out property-matched test split uncomputed; preserve blanks without imputing zero

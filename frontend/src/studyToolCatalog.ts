@@ -65,7 +65,11 @@ export type StudyToolId =
   | "electrochem-nernst-butler-volmer"
   | "manufacturing-taylor-mrr-abbe"
   | "synbio-rbs-toggle-burden"
-  | "hvac-cleanroom-ach-psychrometrics";
+  | "hvac-cleanroom-ach-psychrometrics"
+  | "semiconductor-pn-mosfet-lithography"
+  | "protein-folding-spr-library"
+  | "vision-stereo-depth-ransac"
+  | "water-ro-osmotic-uv-disinfection";
 
 export type StudyToolCategory =
   "foundational" | "regenerative" | "autonomous-labs" | "facilities-nuclear";
@@ -850,6 +854,62 @@ export const studyToolCatalog: StudyToolMeta[] = [
       "agriculture-construction-habitats",
       "lab-biosafety",
       "heat-mass-transfer",
+    ],
+  },
+  {
+    id: "semiconductor-pn-mosfet-lithography",
+    category: "autonomous-labs",
+    title: "MOSFET saturation transfer & Rayleigh lithography resolution",
+    description:
+      "Compute long-channel MOSFET saturation drain current and transconductance alongside Rayleigh photolithography minimum half-pitch and depth of focus.",
+    courseIds: [
+      "semiconductor-devices-photonics-microfabrication",
+      "analog-electronics",
+      "digital-electronics",
+      "optics-photonics-microscopy",
+      "materials-science",
+    ],
+  },
+  {
+    id: "protein-folding-spr-library",
+    category: "regenerative",
+    title: "Protein thermal folding, SPR binding affinity & library coverage",
+    description:
+      "Compute two-state thermal folding stability and folded fraction alongside SPR dissociation constant, equilibrium ligand occupancy, and Poisson directed-evolution library coverage.",
+    courseIds: [
+      "protein-engineering-structural-bioinformatics",
+      "biochemistry",
+      "biophysics",
+      "synthetic-biology-genetic-circuits",
+      "medicinal-chemistry",
+    ],
+  },
+  {
+    id: "vision-stereo-depth-ransac",
+    category: "autonomous-labs",
+    title: "Stereo vision disparity, depth uncertainty & RANSAC trials",
+    description:
+      "Compute rectified stereo pixel disparity, quadratic standoff depth uncertainty, lateral pixel footprint, and minimum RANSAC iterations for a target confidence probability.",
+    courseIds: [
+      "computer-vision-perception-autonomous-robotics",
+      "robotics-mechatronics",
+      "autonomous-labs-automation",
+      "optics-photonics-microscopy",
+      "machine-learning-autonomous-science",
+    ],
+  },
+  {
+    id: "water-ro-osmotic-uv-disinfection",
+    category: "facilities-nuclear",
+    title: "Reverse osmosis permeate flux & UV-C Chick–Watson disinfection",
+    description:
+      "Compute concentration-polarized membrane-wall osmotic pressure, net driving pressure, reverse osmosis permeate flux, and UV-C Chick–Watson log10 inactivation and percent reduction.",
+    courseIds: [
+      "water-resources-closed-loop-environmental-engineering",
+      "fluid-mechanics",
+      "chemical-engineering-foundations",
+      "hvac-cleanrooms-environmental-control",
+      "agriculture-construction-habitats",
     ],
   },
 ];

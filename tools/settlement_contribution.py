@@ -597,6 +597,26 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "secondary_zones": ("fabrication-yard", "bio-lab"),
         "rationale": "Building thermal envelopes, psychrometrics, ERV sensible heat recovery, cubic fan affinity laws, HEPA MPPS filtration, well-mixed ACH particle decay, and multi-zone differential pressure cascades anchor closed-loop environmental conditioning in life-support while interfacing with fabrication-yard enclosures and bio-lab clean spaces.",
     },
+    "semiconductor-devices-photonics-microfabrication": {
+        "primary_zone": "fabrication-yard",
+        "secondary_zones": ("robotics-bay", "bio-lab"),
+        "rationale": "PN junctions, photovoltaic fill-factor budgets, photodiode/CMOS imaging SNR, MOSFET electrostatics, Rayleigh lithography, silicon MEMS transducers, and defect-yield economics anchor open-hardware sensor and microdevice evaluation in fabrication-yard while supporting robotics-bay sensing and bio-lab optical instrumentation.",
+    },
+    "protein-engineering-structural-bioinformatics": {
+        "primary_zone": "bio-lab",
+        "secondary_zones": ("medical-research", "gene-editing-evidence"),
+        "rationale": "Benign computational protein folding thermodynamics, double-mutant epistasis, enzyme catalytic efficiency, SPR binding kinetics, directed-evolution library coverage, and docking enrichment audits anchor research-reagent and binder modeling in bio-lab alongside medical-research and gene-editing-evidence workflows.",
+    },
+    "computer-vision-perception-autonomous-robotics": {
+        "primary_zone": "robotics-bay",
+        "secondary_zones": ("bio-lab", "fabrication-yard"),
+        "rationale": "Pinhole calibration, planar homography, stereo depth uncertainty, RANSAC/PnP pose estimation, image-based visual servoing, EKF/pose-graph SLAM, and C-space/RRT* motion planning anchor vision-guided low-cost lab automation in robotics-bay while supporting bio-lab plate handling and fabrication-yard metrology.",
+    },
+    "water-resources-closed-loop-environmental-engineering": {
+        "primary_zone": "life-support",
+        "secondary_zones": ("bio-lab", "farm"),
+        "rationale": "Carbonate scaling indices, clarification, Carman-Kozeny filtration, reverse-osmosis osmotic pressure and fouling, EDI Type-I/II lab ultrapure water, UV-C Chick-Watson fluence, biological nutrient recovery, and rainwater/greywater storage reliability anchor closed-loop water utilities in life-support alongside bio-lab reagent water and farm reuse.",
+    },
 }
 
 

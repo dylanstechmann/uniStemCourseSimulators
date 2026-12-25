@@ -5219,6 +5219,396 @@
           "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "comp-arch-1:symbolic-amdahl-speedup",
+      "type": "symbolic",
+      "prompt": "In a synthetic execution workload governed by Amdahl's Law, a positive execution-time fraction f (0 < f <= 1) is accelerated by a positive speedup factor S while the remaining serial fraction (1 - f) is unchanged. Enter a rational symbolic expression for the overall speedup S_overall in terms of f and S.",
+      "points": 2,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-1-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "1 / ((1 - f) + f / S)",
+        "variables": [
+          "f",
+          "S"
+        ],
+        "assumptions": {
+          "f": {
+            "positive": true
+          },
+          "S": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Compute the normalized new execution time (1 - f) + f / S and take its reciprocal.",
+        "solution": "Because the enhanced fraction shrinks by factor S while (1 - f) remains serial, Amdahl's Law yields S_overall = 1 / ((1 - f) + f / S) = S / (S · (1 - f) + f).",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic computer architecture symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-4:symbolic-cache-amat",
+      "type": "symbolic",
+      "prompt": "For a synthetic single-level L1 cache with positive hit time t_hit, nonnegative miss rate m (0 <= m <= 1), and positive miss penalty t_miss, enter a symbolic expression for the average memory access time (AMAT) in terms of t_hit, m, and t_miss.",
+      "points": 2,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-4-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "t_hit + m * t_miss",
+        "variables": [
+          "t_hit",
+          "m",
+          "t_miss"
+        ],
+        "assumptions": {
+          "t_hit": {
+            "positive": true
+          },
+          "m": {
+            "nonnegative": true
+          },
+          "t_miss": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Every access incurs t_hit, and a fraction m of accesses additionally pays the miss penalty t_miss.",
+        "solution": "By total expectation, AMAT = (1 - m) · t_hit + m · (t_hit + t_miss) = t_hit + m · t_miss.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic computer architecture symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-1:graph-amdahl-speedup-vs-cores",
+      "type": "graph",
+      "prompt": "Using the synthetic parallel-benchmark replicates below for a workload with parallelizable fraction f = 0.80 (obeying Amdahl's Law S_overall(S) = 1 / (0.20 + 0.80 / S) with asymptotic ceiling 5.00), compute each core configuration's mean overall speedup and plot the three (S, S_overall) coordinates at S = 1, 4, and 16 cores.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Parallel core count S (cores)",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "y_axis": {
+          "label": "Mean Amdahl overall speedup (ratio)",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "points": [
+          {
+            "id": "cores_1",
+            "label": "S = 1 core (serial baseline)"
+          },
+          {
+            "id": "cores_4",
+            "label": "S = 4 cores"
+          },
+          {
+            "id": "cores_16",
+            "label": "S = 16 cores"
+          }
+        ],
+        "observations": [
+          {
+            "id": "cores_1",
+            "x": 1,
+            "values": [
+              0.98,
+              1.0,
+              1.02
+            ]
+          },
+          {
+            "id": "cores_4",
+            "x": 4,
+            "values": [
+              2.48,
+              2.5,
+              2.52
+            ]
+          },
+          {
+            "id": "cores_16",
+            "x": 16,
+            "values": [
+              3.98,
+              4.0,
+              4.02
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-1-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "cores_1",
+            "x": 1,
+            "y": 1,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "cores_4",
+            "x": 4,
+            "y": 2.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "cores_16",
+            "x": 16,
+            "y": 4,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "cores_1_x",
+            "criterion": "Single-core baseline count coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The baseline configuration is plotted at S = 1 core."
+            ]
+          },
+          {
+            "id": "cores_1_y",
+            "criterion": "Single-core mean Amdahl speedup coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.98, 1.00, 1.02] average to speedup 1.00."
+            ]
+          },
+          {
+            "id": "cores_4_x",
+            "criterion": "Quad-core count coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The quad-core configuration is plotted at S = 4 cores."
+            ]
+          },
+          {
+            "id": "cores_4_y",
+            "criterion": "Quad-core mean Amdahl speedup coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [2.48, 2.50, 2.52] average to 1 / (0.20 + 0.20) = 2.50."
+            ]
+          },
+          {
+            "id": "cores_16_x",
+            "criterion": "Sixteen-core count coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The sixteen-core configuration is plotted at S = 16 cores."
+            ]
+          },
+          {
+            "id": "cores_16_y",
+            "criterion": "Sixteen-core mean Amdahl speedup coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [3.98, 4.00, 4.02] average to 1 / (0.20 + 0.05) = 4.00."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three speedup replicates at each core count S and check S_overall = 1 / (0.20 + 0.80 / S).",
+        "solution": "The sample means are (1, 1.00), (4, 2.50), and (16, 4.00), demonstrating sublinear diminishing returns bounded above by 1 / 0.20 = 5.00.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic computer architecture interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-4:graph-cache-amat-vs-miss-rate",
+      "type": "graph",
+      "prompt": "Using the synthetic memory-hierarchy replicates below for a single-level L1 cache with hit time t_hit = 1.00 ns and miss penalty t_miss = 50.0 ns (obeying AMAT(m) = 1.00 + 50.0 · m ns), compute each workload's mean AMAT and plot the three (m, AMAT) coordinates at L1 miss rates m = 0.02, 0.06, and 0.10.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "L1 cache miss rate m (fraction)",
+          "minimum": 0,
+          "maximum": 0.12
+        },
+        "y_axis": {
+          "label": "Mean cache AMAT (ns)",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "points": [
+          {
+            "id": "miss_0p02",
+            "label": "m = 0.02 (2% L1 miss rate)"
+          },
+          {
+            "id": "miss_0p06",
+            "label": "m = 0.06 (6% L1 miss rate)"
+          },
+          {
+            "id": "miss_0p10",
+            "label": "m = 0.10 (10% L1 miss rate)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "miss_0p02",
+            "x": 0.02,
+            "values": [
+              1.95,
+              2.0,
+              2.05
+            ]
+          },
+          {
+            "id": "miss_0p06",
+            "x": 0.06,
+            "values": [
+              3.95,
+              4.0,
+              4.05
+            ]
+          },
+          {
+            "id": "miss_0p10",
+            "x": 0.1,
+            "values": [
+              5.95,
+              6.0,
+              6.05
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-4-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "miss_0p02",
+            "x": 0.02,
+            "y": 2,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          },
+          {
+            "id": "miss_0p06",
+            "x": 0.06,
+            "y": 4,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          },
+          {
+            "id": "miss_0p10",
+            "x": 0.1,
+            "y": 6,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "miss_0p02_x",
+            "criterion": "Low miss-rate horizontal coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The 2% L1 miss-rate workload is plotted at m = 0.02."
+            ]
+          },
+          {
+            "id": "miss_0p02_y",
+            "criterion": "Low miss-rate mean cache AMAT coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.95, 2.00, 2.05] average to AMAT = 2.00 ns."
+            ]
+          },
+          {
+            "id": "miss_0p06_x",
+            "criterion": "Moderate miss-rate horizontal coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The 6% L1 miss-rate workload is plotted at m = 0.06."
+            ]
+          },
+          {
+            "id": "miss_0p06_y",
+            "criterion": "Moderate miss-rate mean cache AMAT coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [3.95, 4.00, 4.05] average to AMAT = 4.00 ns."
+            ]
+          },
+          {
+            "id": "miss_0p10_x",
+            "criterion": "High miss-rate horizontal coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The 10% L1 miss-rate workload is plotted at m = 0.10."
+            ]
+          },
+          {
+            "id": "miss_0p10_y",
+            "criterion": "High miss-rate mean cache AMAT coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [5.95, 6.00, 6.05] average to AMAT = 6.00 ns."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three AMAT replicates at each L1 miss rate m and confirm linear growth AMAT = 1.00 + 50.0 · m ns.",
+        "solution": "The sample means are (0.02, 2.00), (0.06, 4.00), and (0.10, 6.00), showing slope equal to the 50.0 ns miss penalty and intercept equal to the 1.00 ns hit time.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic computer architecture interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }
