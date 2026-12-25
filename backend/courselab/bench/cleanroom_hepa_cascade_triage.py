@@ -102,10 +102,8 @@ class CleanroomHepaCascadeTriageModel(ProtocolModel):
             "filters_read": False,
             "filter_data": None,
             "hepa_scanned": False,
-            "valid_hepa_scan_done": False,
             "hepa_data": None,
             "particles_swept": False,
-            "valid_particle_sweep_done": False,
             "particle_data": None,
             "door_checked": False,
             "door_data": None,
@@ -115,12 +113,21 @@ class CleanroomHepaCascadeTriageModel(ProtocolModel):
     # Internal guard ----------------------------------------------------------
 
     def _require_manometer_ready(self, state: dict) -> None:
-        if not state["manometer_zeroed"] or state["ahu_standby_verified"]:
+        if not state["manometer_zeroed"]:
             raise ActionRejected(
                 "Zero the differential manometer and verify the non-certification scope boundary before probing cleanroom zones"
             )
+        if state["ahu_standby_verified"]:
+            raise ActionRejected(
+                "AHU is in maintenance safe standby; re-zero the differential manometer before resuming cleanroom zone probes"
+            )
 
     def visible(self, state: dict) -> list[dict]:
+        p = self.parameters
+        pre_lim = float(p["prefilter_dp_limit_pa"])
+        hepa_lim = float(p["hepa_dp_limit_pa"])
+        iso7_lim = int(p["iso7_05um_limit_per_m3"])
+
         if state["ahu_standby_verified"]:
             scope_str = "AHU SAFE STANDBY (hold tag applied, damper/blower locked for maintenance)"
         elif state["manometer_zeroed"]:
@@ -155,8 +162,8 @@ class CleanroomHepaCascadeTriageModel(ProtocolModel):
                 else "PASS"
             )
             filter_str = (
-                f"Prefilter {f['prefilter_dp_pa']:.1f} Pa (limit ≤ 250 Pa), "
-                f"HEPA {f['hepa_dp_pa']:.1f} Pa (limit ≤ 350 Pa) ({f_flag})"
+                f"Prefilter {f['prefilter_dp_pa']:.1f} Pa (limit ≤ {pre_lim:.0f} Pa), "
+                f"HEPA {f['hepa_dp_pa']:.1f} Pa (limit ≤ {hepa_lim:.0f} Pa) ({f_flag})"
             )
         else:
             filter_str = "not read"
@@ -184,7 +191,7 @@ class CleanroomHepaCascadeTriageModel(ProtocolModel):
             vol_note = "" if pt["volume_valid"] else ", UNDER-SAMPLED"
             particle_str = (
                 f"{pt['particles_05_per_m3']:,} /m³ @ 0.5 µm "
-                f"(limit ≤ 352,000 /m³, vol {pt['sample_volume_l']:.1f} L, {pt_flag}{vol_note})"
+                f"(limit ≤ {iso7_lim:,} /m³, vol {pt['sample_volume_l']:.1f} L, {pt_flag}{vol_note})"
             )
         else:
             particle_str = "not swept"
@@ -326,7 +333,7 @@ class CleanroomHepaCascadeTriageModel(ProtocolModel):
             coach(
                 state,
                 events,
-                "Severe prefilter static pressure drop (> 250 Pa) chokes supply airflow, collapsing HEPA face velocity and positive cascade pressure. Finish all checks before diagnosing prefilter-loading-drop.",
+                f"Severe prefilter static pressure drop (> {pre_lim:.0f} Pa) chokes supply airflow, collapsing HEPA face velocity and positive cascade pressure. Finish all checks before diagnosing prefilter-loading-drop.",
             )
         return events
 
@@ -355,8 +362,6 @@ class CleanroomHepaCascadeTriageModel(ProtocolModel):
         leak_alert = leak_pct > leak_lim
 
         state["hepa_scanned"] = True
-        if speed_valid:
-            state["valid_hepa_scan_done"] = True
         state["hepa_data"] = {
             "scan_speed_cm_s": round(scan_speed_cm_s, 1),
             "speed_valid": speed_valid,
@@ -402,7 +407,7 @@ class CleanroomHepaCascadeTriageModel(ProtocolModel):
             coach(
                 state,
                 events,
-                "Downstream perimeter penetration exceeds 0.01% even though cascade pressure and prefilter ΔP are normal — classic HEPA knife-edge gasket bypass.",
+                f"Downstream perimeter penetration exceeds {leak_lim:.2f}% even though cascade pressure and prefilter ΔP are normal — classic HEPA knife-edge gasket bypass.",
             )
         return events
 
@@ -427,8 +432,6 @@ class CleanroomHepaCascadeTriageModel(ProtocolModel):
         iso7_pass = measured_count <= iso7_lim
 
         state["particles_swept"] = True
-        if volume_valid:
-            state["valid_particle_sweep_done"] = True
         state["particle_data"] = {
             "sample_volume_l": round(sample_volume_l, 1),
             "volume_valid": volume_valid,
@@ -542,6 +545,18 @@ class CleanroomHepaCascadeTriageModel(ProtocolModel):
 
     def evaluate(self, state: dict) -> dict[str, tuple[bool | None, str]]:
         h = state["hidden"]
+        p = self.parameters
+        min_step_pa = float(p["cascade_step_min_pa"])
+        pre_lim = float(p["prefilter_dp_limit_pa"])
+        hepa_lim = float(p["hepa_dp_limit_pa"])
+        vel_min = float(p["hepa_face_velocity_min_m_s"])
+        vel_max = float(p["hepa_face_velocity_max_m_s"])
+        leak_lim = float(p["hepa_leak_limit_pct"])
+        max_speed = float(p["hepa_scan_speed_max_cm_s"])
+        iso7_lim = int(p["iso7_05um_limit_per_m3"])
+        min_vol_l = float(p["min_particle_sample_volume_l"])
+        gap_lim = float(p["door_gap_limit_mm"])
+
         fault = h["fault"]
         report = state["report"] or {}
         finding = report.get("finding")
@@ -560,45 +575,55 @@ class CleanroomHepaCascadeTriageModel(ProtocolModel):
             state["cascade_scanned"],
             f"Scanned 3-zone cascade (Suite→Airlock {state['cascade_data']['dp_suite_to_airlock_pa']:+.1f} Pa, Airlock→Corridor {state['cascade_data']['dp_airlock_to_corridor_pa']:+.1f} Pa)."
             if state["cascade_scanned"] and state["cascade_data"]
-            else "Scan differential pressures across ISO-7 Suite, Airlock, and Corridor.",
+            else f"Scan differential pressures across ISO-7 Suite, Airlock, and Corridor (target ≥ +{min_step_pa:.0f} Pa).",
         )
 
         results["filter-pressure-drops-read"] = (
             state["filters_read"],
             f"Read filter drops (prefilter {state['filter_data']['prefilter_dp_pa']:.1f} Pa, HEPA {state['filter_data']['hepa_dp_pa']:.1f} Pa)."
             if state["filters_read"] and state["filter_data"]
-            else "Read prefilter and terminal HEPA static pressure drops.",
+            else f"Read prefilter (≤ {pre_lim:.0f} Pa) and terminal HEPA (≤ {hepa_lim:.0f} Pa) static pressure drops.",
         )
 
-        hepa_ok = state["hepa_scanned"] and state["valid_hepa_scan_done"]
+        hepa_ok = bool(
+            state["hepa_scanned"]
+            and state["hepa_data"]
+            and state["hepa_data"]["speed_valid"]
+        )
         if hepa_ok and state["hepa_data"]:
             hepa_detail = (
                 f"Completed valid HEPA scan (vel {state['hepa_data']['face_velocity_m_s']:.2f} m/s, "
                 f"leak {state['hepa_data']['perimeter_leak_pct']:.3f}%)."
             )
         elif state["hepa_scanned"]:
-            hepa_detail = "Ran HEPA scan, but exceeded the ≤ 5 cm/s probe scan speed limit."
+            hepa_detail = f"Ran HEPA scan, but exceeded the ≤ {max_speed:.0f} cm/s probe scan speed limit."
         else:
-            hepa_detail = "Measure HEPA face velocity and downstream perimeter leak at ≤ 5 cm/s."
+            hepa_detail = (
+                f"Measure HEPA face velocity ({vel_min:.2f}–{vel_max:.2f} m/s) and downstream perimeter leak "
+                f"(≤ {leak_lim:.2f}%) at ≤ {max_speed:.0f} cm/s."
+            )
         results["hepa-integrity-and-velocity-scanned"] = (hepa_ok, hepa_detail)
 
-        particle_ok = state["particles_swept"] and state["valid_particle_sweep_done"]
+        particle_ok = bool(
+            state["particles_swept"]
+            and state["particle_data"]
+            and state["particle_data"]["volume_valid"]
+        )
         if particle_ok and state["particle_data"]:
             pt_detail = (
-                f"Completed ≥ 10 L optical particle sweep ({state['particle_data']['particles_05_per_m3']:,} /m³ @ 0.5 µm)."
+                f"Completed ≥ {min_vol_l:.0f} L optical particle sweep ({state['particle_data']['particles_05_per_m3']:,} /m³ @ 0.5 µm)."
             )
         elif state["particles_swept"]:
-            pt_detail = "Ran particle sweep, but sample volume was below the 10 L statistical minimum."
+            pt_detail = f"Ran particle sweep, but sample volume was below the {min_vol_l:.0f} L statistical minimum."
         else:
-            particle_detail = "Run a ≥ 10 L 0.5 µm optical particle-counter sweep."
-            pt_detail = particle_detail
+            pt_detail = f"Run a ≥ {min_vol_l:.0f} L 0.5 µm optical particle-counter sweep (ceiling {iso7_lim:,} /m³)."
         results["particle-counter-sweep-completed"] = (particle_ok, pt_detail)
 
         results["door-seal-and-interlock-checked"] = (
             state["door_checked"],
             "Inspected airlock door perimeter seals and interlock permissive logic."
             if state["door_checked"]
-            else "Inspect airlock door seals and interlock logic.",
+            else f"Inspect airlock door seals (≤ {gap_lim:.1f} mm) and interlock logic.",
         )
 
         standby_ok = state["ahu_standby_verified"]

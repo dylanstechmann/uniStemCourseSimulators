@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { BenchProtocolMeta } from "./benchCatalog";
-import type { StudyTool } from "./studyTools";
+import type { StudyToolMeta } from "./studyToolCatalog";
 import {
   buildTrackStudyPlanMarkdown,
   downloadTrackStudyPlanMarkdown,
@@ -95,7 +95,7 @@ const sampleTrack: DegreeTrack = {
 };
 
 const sampleStudyTools: Pick<
-  StudyTool,
+  StudyToolMeta,
   "id" | "title" | "description" | "courseIds"
 >[] = [
   {
@@ -148,7 +148,7 @@ describe("buildTrackStudyPlanMarkdown", () => {
       "- **Goal:** Connect cell biology, biomaterials, and open-source biofabrication workflows.",
     );
     expect(markdown).toContain(
-      "- **Enrollment progress:** 1 of 3 courses enrolled",
+      "- **Enrollment progress:** 1 of 3 courses enrolled (`[x]` = enrolled)",
     );
 
     expect(markdown).toContain("## Foundation");
@@ -221,7 +221,7 @@ describe("buildTrackStudyPlanMarkdown", () => {
       "> **Self-study notice:** Self-study planning track only; not an academic degree, certificate, or transferable credit.",
     );
     expect(markdown).toContain(
-      "- **Enrollment progress:** 1 of 1 courses enrolled",
+      "- **Enrollment progress:** 1 of 1 courses enrolled (`[x]` = enrolled)",
     );
     expect(markdown).toContain("- [x] unknown-course (unknown-course)");
     expect(markdown).toContain("- _No courses listed in this stage._");
@@ -233,10 +233,12 @@ describe("buildTrackStudyPlanMarkdown", () => {
 
 describe("downloadTrackStudyPlanMarkdown", () => {
   afterEach(() => {
+    vi.useRealTimers();
     vi.restoreAllMocks();
   });
 
-  it("creates a Markdown Blob, triggers anchor download for <track.id>-study-plan.md, revokes object URL, and returns true", () => {
+  it("creates a Markdown Blob, triggers anchor download, removes link, defers URL revocation, and verifies .md contents", async () => {
+    vi.useFakeTimers();
     const createObjectURL = vi.fn(() => "blob:study-plan-test");
     const revokeObjectURL = vi.fn();
     const clickSpy = vi
@@ -255,6 +257,7 @@ describe("downloadTrackStudyPlanMarkdown", () => {
     });
 
     let capturedAnchor: HTMLAnchorElement | null = null;
+    const originalAppend = document.body.append.bind(document.body);
     const appendSpy = vi
       .spyOn(document.body, "append")
       .mockImplementation((...nodes) => {
@@ -263,24 +266,44 @@ describe("downloadTrackStudyPlanMarkdown", () => {
             capturedAnchor = node;
           }
         }
+        originalAppend(...nodes);
       });
+    const removeSpy = vi.spyOn(HTMLAnchorElement.prototype, "remove");
 
     try {
       const ok = downloadTrackStudyPlanMarkdown(
         { id: "track-regen" },
-        "# Test Plan\n",
+        "# Test Plan\n- [x] Course 1\n",
       );
       expect(ok).toBe(true);
       expect(createObjectURL).toHaveBeenCalledTimes(1);
-      const blobArg = (createObjectURL.mock.calls[0] as unknown[])[0];
+      const blobArg = (createObjectURL.mock.calls[0] as unknown[])[0] as Blob;
       expect(blobArg).toBeInstanceOf(Blob);
-      expect((blobArg as Blob).type).toBe("text/markdown;charset=utf-8");
+      expect(blobArg.type).toBe("text/markdown;charset=utf-8");
       expect(appendSpy).toHaveBeenCalledTimes(1);
       expect(capturedAnchor).not.toBeNull();
       expect(capturedAnchor!.getAttribute("href")).toBe("blob:study-plan-test");
       expect(capturedAnchor!.download).toBe("track-regen-study-plan.md");
       expect(clickSpy).toHaveBeenCalledTimes(1);
+      expect(removeSpy).toHaveBeenCalledTimes(1);
+      expect(capturedAnchor!.isConnected).toBe(false);
+
+      // Deferred revocation: not revoked immediately, revoked after 10_000 ms
+      expect(revokeObjectURL).not.toHaveBeenCalled();
+      vi.advanceTimersByTime(9_999);
+      expect(revokeObjectURL).not.toHaveBeenCalled();
+      vi.advanceTimersByTime(1);
+      expect(revokeObjectURL).toHaveBeenCalledTimes(1);
       expect(revokeObjectURL).toHaveBeenCalledWith("blob:study-plan-test");
+
+      vi.useRealTimers();
+      const contentText = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsText(blobArg);
+      });
+      expect(contentText).toBe("# Test Plan\n- [x] Course 1\n");
     } finally {
       Object.defineProperty(URL, "createObjectURL", {
         configurable: true,
@@ -293,7 +316,53 @@ describe("downloadTrackStudyPlanMarkdown", () => {
     }
   });
 
-  it("returns false safely when URL.createObjectURL is unavailable or throws", () => {
+  it("revokes objectUrl immediately, removes anchor, logs console.warn, and returns false when click throws", () => {
+    const createObjectURL = vi.fn(() => "blob:study-plan-error");
+    const revokeObjectURL = vi.fn();
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const removeSpy = vi.spyOn(HTMLAnchorElement.prototype, "remove");
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {
+      throw new Error("Click blocked");
+    });
+
+    const originalCreate = URL.createObjectURL;
+    const originalRevoke = URL.revokeObjectURL;
+    Object.defineProperty(URL, "createObjectURL", {
+      configurable: true,
+      value: createObjectURL,
+    });
+    Object.defineProperty(URL, "revokeObjectURL", {
+      configurable: true,
+      value: revokeObjectURL,
+    });
+
+    try {
+      const ok = downloadTrackStudyPlanMarkdown(
+        { id: "track-regen" },
+        "# Plan\n",
+      );
+      expect(ok).toBe(false);
+      expect(warnSpy).toHaveBeenCalledTimes(1);
+      expect(warnSpy.mock.calls[0][0]).toContain(
+        "Failed to download track study plan Markdown:",
+      );
+      expect(removeSpy).toHaveBeenCalledTimes(1);
+      expect(revokeObjectURL).toHaveBeenCalledTimes(1);
+      expect(revokeObjectURL).toHaveBeenCalledWith("blob:study-plan-error");
+    } finally {
+      Object.defineProperty(URL, "createObjectURL", {
+        configurable: true,
+        value: originalCreate,
+      });
+      Object.defineProperty(URL, "revokeObjectURL", {
+        configurable: true,
+        value: originalRevoke,
+      });
+    }
+  });
+
+  it("returns false safely and logs console.warn when URL.createObjectURL is unavailable or throws", () => {
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
     const originalCreate = URL.createObjectURL;
     Object.defineProperty(URL, "createObjectURL", {
       configurable: true,
@@ -303,6 +372,7 @@ describe("downloadTrackStudyPlanMarkdown", () => {
       expect(
         downloadTrackStudyPlanMarkdown({ id: "track-regen" }, "# Plan\n"),
       ).toBe(false);
+      expect(warnSpy).not.toHaveBeenCalled();
 
       Object.defineProperty(URL, "createObjectURL", {
         configurable: true,
@@ -313,6 +383,7 @@ describe("downloadTrackStudyPlanMarkdown", () => {
       expect(
         downloadTrackStudyPlanMarkdown({ id: "track-regen" }, "# Plan\n"),
       ).toBe(false);
+      expect(warnSpy).toHaveBeenCalledTimes(1);
     } finally {
       Object.defineProperty(URL, "createObjectURL", {
         configurable: true,

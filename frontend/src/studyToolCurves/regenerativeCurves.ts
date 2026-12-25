@@ -1013,18 +1013,8 @@ export function buildRegenerativeCurve(
     }
 
     case "synbio-rbs-toggle-burden": {
-      if (
-        v.R < 0 ||
-        v.K <= 0 ||
-        v.n <= 0 ||
-        v.n > 20 ||
-        v.V_max <= 0 ||
-        v.f_leak < 0 ||
-        v.f_leak > 1 ||
-        v.b_load < 0 ||
-        v.g_0 <= 0
-      )
-        return null;
+      const yMax = v.vMax * 1.08;
+      if (!Number.isFinite(yMax) || yMax <= 0) return null;
       const evalPhi = (ratio: number) => {
         if (ratio <= 0) return 1;
         if (ratio >= 1) {
@@ -1034,10 +1024,10 @@ export function buildRegenerativeCurve(
         return 1 / (1 + ratio ** v.n);
       };
       const evalActFrac = (ratio: number) =>
-        v.f_leak + (1 - v.f_leak) * evalPhi(ratio);
+        v.fLeak + (1 - v.fLeak) * evalPhi(ratio);
       const ratioActive = v.R / v.K;
       const actActive = evalActFrac(ratioActive);
-      const burdenDenom = 1 + v.b_load;
+      const burdenDenom = 1 + v.bLoad;
       if (
         !Number.isFinite(ratioActive) ||
         !Number.isFinite(actActive) ||
@@ -1045,8 +1035,8 @@ export function buildRegenerativeCurve(
       )
         return null;
       const fcActive = 1 / actActive;
-      const gEff = v.g_0 / burdenDenom;
-      const penaltyPct = (v.b_load / burdenDenom) * 100;
+      const gEff = v.g0 / burdenDenom;
+      const penaltyPct = (v.bLoad / burdenDenom) * 100;
       const xMax = Math.max(4, ratioActive * 1.5);
       if (!Number.isFinite(fcActive) || !Number.isFinite(xMax) || xMax <= 0)
         return null;
@@ -1058,7 +1048,7 @@ export function buildRegenerativeCurve(
         const r = (i / nPts) * xMax;
         const af = evalActFrac(r);
         if (!Number.isFinite(af) || af <= 0) return null;
-        const yU = v.V_max * af;
+        const yU = v.vMax * af;
         const yE = yU / burdenDenom;
         const fc = 1 / af;
         if (
@@ -1071,24 +1061,24 @@ export function buildRegenerativeCurve(
         effPts.push({ x: r, y: yE });
         fcVals.push(fc);
       }
-      const leakFloor = v.V_max * v.f_leak;
+      const leakFloor = v.vMax * v.fLeak;
       const leakPts: CurvePoint[] = [
         { x: 0, y: leakFloor },
         { x: xMax, y: leakFloor },
       ];
-      const yUnbActive = v.V_max * actActive;
+      const yUnbActive = v.vMax * actActive;
       const yEffActive = yUnbActive / burdenDenom;
-      const yUnbHalf = v.V_max * evalActFrac(1);
+      const yUnbHalf = v.vMax * evalActFrac(1);
       const idxs = sampleIndices(unbPts.length);
       return {
         title: "Genetic circuit Hill repression & ribosomal-burden attenuation",
-        caption: `Repressor ratio R/K = ${fmtSci(ratioActive)} (n = ${fmtSci(v.n)}) yields unburdened output ${fmtSci(yUnbActive)} a.u./min (FC = ${fmtSci(fcActive)}×); ribosomal load b_load = ${fmtSci(v.b_load)} lowers circuit output to ${fmtSci(yEffActive)} a.u./min and trims growth from ${fmtSci(v.g_0)} to ${fmtSci(gEff)} h⁻¹ (${fmtSci(penaltyPct)}% penalty). Synthetic teaching model only.`,
+        caption: `Repressor ratio R/K = ${fmtSci(ratioActive)} (n = ${fmtSci(v.n)}) yields unburdened output ${fmtSci(yUnbActive)} a.u./min (FC = ${fmtSci(fcActive)}×); ribosomal load b_load = ${fmtSci(v.bLoad)} lowers circuit output to ${fmtSci(yEffActive)} a.u./min and trims growth from ${fmtSci(v.g0)} to ${fmtSci(gEff)} h⁻¹ (${fmtSci(penaltyPct)}% penalty). Synthetic teaching model only.`,
         xLabel: "Relative repressor concentration R/K",
         yLabel: "Steady-state promoter output (a.u./min)",
         xMin: 0,
         xMax,
         yMin: 0,
-        yMax: v.V_max * 1.08,
+        yMax,
         series: [
           {
             label: "Unburdened transfer output Y_unburdened(R/K)",
@@ -1097,7 +1087,7 @@ export function buildRegenerativeCurve(
             points: unbPts,
           },
           {
-            label: `Burden-adjusted output Y_eff(R/K) (b_load = ${fmtSci(v.b_load)})`,
+            label: `Burden-adjusted output Y_eff(R/K) (b_load = ${fmtSci(v.bLoad)})`,
             tone: "secondary",
             style: "dashed",
             points: effPts,

@@ -28,34 +28,58 @@ def write(path: Path, value):
     path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
 
 
-@pytest.fixture
-def repository(tmp_path: Path):
-    for name in ("courses", "schemas"):
-        shutil.copytree(ROOT / "content" / name, tmp_path / "content" / name)
-    shutil.copy2(ROOT / "content/curriculum-map.json", tmp_path / "content/curriculum-map.json")
-    source_ids = sorted(
-        {
-            source
-            for path in (tmp_path / "content/courses").glob("*/course.json")
-            for module in read(path)["modules"]
-            for source in module["source_ids"]
-        }
-    )
-    curriculum = read(tmp_path / "content/curriculum-map.json")
-    source_ids = sorted(
-        set(source_ids)
-        | {
-            source_id
-            for item in curriculum["pathways"] + curriculum["alignment_maps"]
-            for source_id in item["source_ids"]
-        }
-        | {
-            source_id
-            for path in (tmp_path / "content/courses").glob("*/source-map.json")
-            for module in read(path)["modules"]
-            for source_id in module["source_ids"]
-        }
-    )
+REQUIRED_CURRICULUM_TOPICS = {
+    "calculus-1",
+    "calculus-2",
+    "calculus-3",
+    "linear-algebra",
+    "differential-equations",
+    "statistics",
+    "numerical-methods",
+    "physics-mechanics",
+    "physics-em",
+    "statics",
+    "dynamics",
+    "mechanics-of-materials",
+    "thermodynamics",
+    "fluid-mechanics",
+    "heat-mass-transfer",
+    "materials-science",
+    "circuits-1",
+    "circuits-2",
+    "analog-electronics",
+    "digital-electronics",
+    "signals-and-systems",
+    "feedback-control",
+    "instrumentation-and-sensors",
+    "embedded-systems",
+    "mechanical-design",
+    "robotics-mechatronics",
+    "engineering-design-experimental-methods",
+}
+
+
+def _build_synthetic_registry(target: Path, curriculum: dict) -> None:
+    source_ids = {
+        source
+        for path in (target / "content/courses").glob("*/course.json")
+        for module in read(path)["modules"]
+        for source in module["source_ids"]
+    }
+    source_ids |= {
+        source_id
+        for item in curriculum["pathways"] + curriculum["alignment_maps"]
+        for source_id in item["source_ids"]
+    }
+    for track in curriculum.get("degree_tracks", []):
+        for project in track.get("hands_on_projects", []):
+            source_ids.update(project.get("source_ids", []))
+    source_ids |= {
+        source_id
+        for path in (target / "content/courses").glob("*/source-map.json")
+        for module in read(path)["modules"]
+        for source_id in module["source_ids"]
+    }
     registry = {
         "schema_version": "1.0",
         "sources": [
@@ -82,13 +106,109 @@ def repository(tmp_path: Path):
                 "checksum": None,
                 "imported_assets": [],
             }
-            for source_id in source_ids
+            for source_id in sorted(source_ids)
         ],
     }
-    registry_path = tmp_path / "content/sources/registry.json"
-    registry_path.parent.mkdir()
+    registry_path = target / "content/sources/registry.json"
+    registry_path.parent.mkdir(parents=True, exist_ok=True)
     write(registry_path, registry)
-    return tmp_path
+
+
+def minimal_repository(
+    target: Path,
+    course_ids: tuple[str, ...] = ("cell-biology", "genetics", "calculus-1"),
+) -> Path:
+    """Create an isolated 2-4 course repository with transitive prerequisite closure."""
+    shutil.copytree(ROOT / "content/schemas", target / "content/schemas")
+    courses_root = ROOT / "content/courses"
+    included: set[str] = set()
+    stack = list(course_ids)
+    while stack:
+        cid = stack.pop()
+        if cid in included:
+            continue
+        included.add(cid)
+        prereqs = read(courses_root / cid / "course.json")["prerequisites"]
+        for field in ("course_ids", "recommended_course_ids", "concurrent_course_ids"):
+            stack.extend(prereqs.get(field, []))
+
+    for cid in sorted(included):
+        shutil.copytree(courses_root / cid, target / "content/courses" / cid)
+
+    curriculum = read(ROOT / "content/curriculum-map.json")
+    referenced_nodes = set(REQUIRED_CURRICULUM_TOPICS)
+    for pathway in curriculum.get("pathways", []):
+        referenced_nodes.update(pathway.get("course_ids", []))
+    for alignment in curriculum.get("alignment_maps", []):
+        referenced_nodes.update(alignment.get("foundational_nodes", []))
+        referenced_nodes.update(alignment.get("advanced_nodes", []))
+    for track in curriculum.get("degree_tracks", []):
+        referenced_nodes.update(track.get("foundation_course_ids", []))
+        referenced_nodes.update(track.get("core_course_ids", []))
+        referenced_nodes.update(track.get("advanced_or_queued_course_ids", []))
+        for project in track.get("hands_on_projects", []):
+            referenced_nodes.update(project.get("course_ids", []))
+
+    existing_catalog = {node["id"]: node for node in curriculum.get("catalog_only", [])}
+    curriculum["catalog_only"] = [
+        existing_catalog[nid]
+        if nid in existing_catalog
+        else {
+            "id": nid,
+            "title": f"Catalog Stub {nid}",
+            "domain": "STEM",
+            "level": "Foundation",
+            "maturity": "catalog-only",
+            "description": (
+                f"Synthetic catalog stub for omitted course package {nid} used exclusively in "
+                "isolated validator mutation tests without duplicating other descriptions."
+            ),
+            "prerequisites": {
+                "course_ids": [],
+                "recommended_course_ids": [],
+                "concurrent_course_ids": [],
+                "knowledge": [],
+                "statement": f"Synthetic prerequisite statement for omitted catalog stub {nid}.",
+            },
+            "related_package_ids": [],
+            "relation_note": None,
+        }
+        for nid in sorted(referenced_nodes - included)
+    ]
+    write(target / "content/curriculum-map.json", curriculum)
+    _build_synthetic_registry(target, curriculum)
+    return target
+
+
+@pytest.fixture
+def repository(tmp_path: Path):
+    return minimal_repository(tmp_path / "repo")
+
+
+@pytest.fixture
+def statistics_repository(tmp_path: Path):
+    return minimal_repository(tmp_path / "repo", ("statistics",))
+
+
+@pytest.fixture
+def physiology_repository(tmp_path: Path):
+    return minimal_repository(tmp_path / "repo", ("physiology",))
+
+
+@pytest.fixture(scope="module")
+def full_repository(tmp_path_factory: pytest.TempPathFactory):
+    target = tmp_path_factory.mktemp("full-repo")
+    for name in ("courses", "schemas"):
+        shutil.copytree(ROOT / "content" / name, target / "content" / name)
+    shutil.copy2(ROOT / "content/curriculum-map.json", target / "content/curriculum-map.json")
+    curriculum = read(target / "content/curriculum-map.json")
+    _build_synthetic_registry(target, curriculum)
+    return target
+
+
+@pytest.fixture(scope="module")
+def full_validation_report():
+    return validate_repository(ROOT)
 
 
 @pytest.fixture
@@ -166,10 +286,10 @@ def install_private_homework(repository: Path, manifest_path: Path, private_root
     write(manifest_path, manifest)
 
 
-def test_preserved_inventory_is_honest_partial(repository):
-    result = validate_repository(repository)
+def test_preserved_inventory_is_honest_partial(full_validation_report):
+    result = full_validation_report
     assert result.ok, result.errors
-    assert result.inventory == independent_inventory(repository)
+    assert result.inventory == independent_inventory(ROOT)
     # 90 authored partial courses, with 6 cases per standard 14-week package
     # (1 integrative + 5 project milestones, 6 E&M milestones, 8 cell-culture-practice cases,
     # 7 biomaterials cases, and 7 capstone cases) totaling 545 self-assessment cases.
@@ -180,14 +300,14 @@ def test_preserved_inventory_is_honest_partial(repository):
     assert all(
         read(path)["maturity"] == "partial"
         and read(path)["review"]["status"] == "unreviewed"
-        for path in (repository / "content/courses").glob("*/course.json")
+        for path in (ROOT / "content/courses").glob("*/course.json")
     )
 
 
 def test_link_check_distinguishes_access_denial_from_missing_destination(
-    repository, monkeypatch
+    full_repository, monkeypatch
 ):
-    sources = read(repository / "content/sources/registry.json")["sources"]
+    sources = read(full_repository / "content/sources/registry.json")["sources"]
     denied_url, missing_url = (source["url"] for source in sources[:2])
 
     class Response:
@@ -208,7 +328,7 @@ def test_link_check_distinguishes_access_denial_from_missing_destination(
         return Response()
 
     monkeypatch.setattr(content_validator, "urlopen", fake_urlopen)
-    report = validate_repository(repository, check_links=True)
+    report = validate_repository(full_repository, check_links=True)
 
     broken_links = [
         error for error in report.errors if error["code"] == "broken-link"
@@ -235,19 +355,15 @@ def test_link_check_distinguishes_access_denial_from_missing_destination(
 
 
 def test_link_check_probes_and_deduplicates_public_markdown_links(
-    repository, monkeypatch
+    full_repository, monkeypatch
 ):
     markdown_path = (
-        repository
+        full_repository
         / "content/courses/cell-biology/modules/01-molecular-structure-and-noncovalent-forces.md"
     )
     assert markdown_path.is_file()
     destination = "https://markdown.example.edu/course-reading"
     original_markdown = markdown_path.read_text(encoding="utf-8")
-    markdown_path.write_text(
-        original_markdown + f"\n[Reference A]({destination})\n[Reference B]({destination})\n",
-        encoding="utf-8",
-    )
     seen = []
 
     class Response:
@@ -267,7 +383,14 @@ def test_link_check_probes_and_deduplicates_public_markdown_links(
         return Response()
 
     monkeypatch.setattr(content_validator, "urlopen", fake_urlopen)
-    report = validate_repository(repository, check_links=True)
+    try:
+        markdown_path.write_text(
+            original_markdown + f"\n[Reference A]({destination})\n[Reference B]({destination})\n",
+            encoding="utf-8",
+        )
+        report = validate_repository(full_repository, check_links=True)
+    finally:
+        markdown_path.write_text(original_markdown, encoding="utf-8")
 
     markdown_errors = [
         error
@@ -283,8 +406,8 @@ def test_link_check_probes_and_deduplicates_public_markdown_links(
     assert markdown_errors[0]["message"] == "HTTP 404: Not Found"
 
 
-def test_assessment_outcomes_are_exactly_those_their_own_items_assess(repository):
-    for manifest_path in sorted((repository / "content/courses").glob("*/course.json")):
+def test_assessment_outcomes_are_exactly_those_their_own_items_assess():
+    for manifest_path in sorted((ROOT / "content/courses").glob("*/course.json")):
         manifest = read(manifest_path)
         bank = {
             item["id"]: item
@@ -335,8 +458,8 @@ def test_syllabus_must_state_the_manifest_version(repository):
     assert "syllabus-version" in codes(validate_repository(repository))
 
 
-def test_syllabi_list_every_lesson_and_drop_the_prototype_unit_description(repository):
-    for manifest_path in sorted((repository / "content/courses").glob("*/course.json")):
+def test_syllabi_list_every_lesson_and_drop_the_prototype_unit_description():
+    for manifest_path in sorted((ROOT / "content/courses").glob("*/course.json")):
         manifest = read(manifest_path)
         if manifest["id"] == "cell-biology":  # hand-authored week table; its weeks are tested separately
             continue
@@ -350,13 +473,13 @@ def test_syllabi_list_every_lesson_and_drop_the_prototype_unit_description(repos
         assert "Each unit includes one public formative check and two retrieval cards" not in text
 
 
-def test_curriculum_map_has_ten_pathways_and_separated_engineering_subjects(repository):
-    result = validate_repository(repository)
+def test_curriculum_map_has_ten_pathways_and_separated_engineering_subjects(full_validation_report):
+    result = full_validation_report
     assert result.ok, result.errors
-    curriculum = read(repository / "content/curriculum-map.json")
+    curriculum = read(ROOT / "content/curriculum-map.json")
     assert len(curriculum["pathways"]) >= 10
     assert curriculum["catalog_only"] == []
-    authored_ids = {p.parent.name for p in (repository / "content/courses").glob("*/course.json")}
+    authored_ids = {p.parent.name for p in (ROOT / "content/courses").glob("*/course.json")}
     assert len(authored_ids) == 90
     for node_id in (
         "thermodynamics",
@@ -379,7 +502,7 @@ def test_curriculum_map_has_ten_pathways_and_separated_engineering_subjects(repo
         "engineering-design-experimental-methods",
     ):
         assert node_id in authored_ids
-        manifest = read(repository / f"content/courses/{node_id}/course.json")
+        manifest = read(ROOT / f"content/courses/{node_id}/course.json")
         assert manifest["maturity"] == "partial"
 
 
@@ -589,10 +712,10 @@ def test_learner_resource_references_must_be_safe_and_resolve(repository, course
     assert "learner-resource" in codes(validate_repository(repository))
 
 
-def test_graph_plot_item_is_counted_while_statistics_course_remains_partial(repository):
-    result = validate_repository(repository)
+def test_graph_plot_item_is_counted_while_statistics_course_remains_partial(statistics_repository):
+    result = validate_repository(statistics_repository)
     assert result.ok, result.errors
-    course_path = repository / "content/courses/statistics/course.json"
+    course_path = statistics_repository / "content/courses/statistics/course.json"
     manifest = read(course_path)
     bank = read(course_path.parent / "question-banks/practice.json")
     graph = next(item for item in bank["questions"] if item["type"] == "graph")
@@ -600,11 +723,11 @@ def test_graph_plot_item_is_counted_while_statistics_course_remains_partial(repo
     assert manifest["maturity"] == "partial"
     assert graph["id"] == "statistics-5:concentration-graph"
     assert len(graph["graph_spec"]["points"]) == 3
-    assert result.inventory["questions"] == independent_inventory(repository)["questions"]
+    assert result.inventory["questions"] == independent_inventory(statistics_repository)["questions"]
 
 
-def test_cell_biology_information_flow_items_match_their_objectives(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_cell_biology_information_flow_items_match_their_objectives():
+    course_root = ROOT / "content/courses/cell-biology"
     bank = read(course_root / "question-banks/practice.json")
     questions = {item["id"]: item for item in bank["questions"]}
     manifest = read(course_root / "course.json")
@@ -632,8 +755,8 @@ def test_cell_biology_information_flow_items_match_their_objectives(repository):
     assert cumulative["points"] == 44
 
 
-def test_cell_biology_quantitative_objectives_have_complementary_practice(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_cell_biology_quantitative_objectives_have_complementary_practice():
+    course_root = ROOT / "content/courses/cell-biology"
     bank = read(course_root / "question-banks/practice.json")
     questions = {item["id"]: item for item in bank["questions"]}
     manifest = read(course_root / "course.json")
@@ -674,8 +797,8 @@ def test_cell_biology_quantitative_objectives_have_complementary_practice(reposi
     assert cumulative["points"] == 44
 
 
-def test_cell_biology_later_week_practice_distinguishes_response_and_junctions(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_cell_biology_later_week_practice_distinguishes_response_and_junctions():
+    course_root = ROOT / "content/courses/cell-biology"
     bank = read(course_root / "question-banks/practice.json")
     questions = {item["id"]: item for item in bank["questions"]}
     manifest = read(course_root / "course.json")
@@ -721,8 +844,8 @@ def test_cell_biology_later_week_practice_distinguishes_response_and_junctions(r
     assert assessments["cell-biology-week12-practice"]["points"] == 15
 
 
-def test_cell_biology_structured_association_and_regenerative_items(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_cell_biology_structured_association_and_regenerative_items():
+    course_root = ROOT / "content/courses/cell-biology"
     bank = read(course_root / "question-banks/practice.json")
     questions = {item["id"]: item for item in bank["questions"]}
     manifest = read(course_root / "course.json")
@@ -762,8 +885,8 @@ def test_cell_biology_structured_association_and_regenerative_items(repository):
     assert cumulative["points"] == 44
 
 
-def test_cell_biology_final_single_item_objectives_have_complementary_practice(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_cell_biology_final_single_item_objectives_have_complementary_practice():
+    course_root = ROOT / "content/courses/cell-biology"
     bank = read(course_root / "question-banks/practice.json")
     questions = {item["id"]: item for item in bank["questions"]}
     manifest = read(course_root / "course.json")
@@ -809,8 +932,8 @@ def test_cell_biology_final_single_item_objectives_have_complementary_practice(r
     assert cumulative["points"] == 44
 
 
-def test_cell_biology_chromatin_rna_and_linkage_practice(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_cell_biology_chromatin_rna_and_linkage_practice():
+    course_root = ROOT / "content/courses/cell-biology"
     bank = read(course_root / "question-banks/practice.json")
     questions = {item["id"]: item for item in bank["questions"]}
     manifest = read(course_root / "course.json")
@@ -853,8 +976,8 @@ def test_cell_biology_chromatin_rna_and_linkage_practice(repository):
 
 
 
-def test_cell_biology_display_equations_have_plain_language_alternatives(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_cell_biology_display_equations_have_plain_language_alternatives():
+    course_root = ROOT / "content/courses/cell-biology"
     manifest = read(course_root / "course.json")
     expected_counts = {
         "01b-water-ph-and-interactions.md": 1,
@@ -877,8 +1000,8 @@ def test_cell_biology_display_equations_have_plain_language_alternatives(reposit
     assert any("screen-reader pronunciation" in issue for issue in manifest["accessibility"]["known_issues"])
 
 
-def test_explanation_objectives_have_structured_practice(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_explanation_objectives_have_structured_practice():
+    course_root = ROOT / "content/courses/cell-biology"
     manifest = read(course_root / "course.json")
     bank = read(course_root / "question-banks/practice.json")
     questions = {item["id"]: item for item in bank["questions"]}
@@ -914,8 +1037,8 @@ def test_explanation_objectives_have_structured_practice(repository):
     assert set(correct_positions) == {0, 1, 2, 3}
 
 
-def test_matrix_mechanics_design_practice_is_ungraded_and_self_assessed(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_matrix_mechanics_design_practice_is_ungraded_and_self_assessed():
+    course_root = ROOT / "content/courses/cell-biology"
     manifest = read(course_root / "course.json")
     exercise_path = course_root / "modules/11c-matrix-mechanics-design-practice.md"
     exercise = exercise_path.read_text(encoding="utf-8")
@@ -934,8 +1057,8 @@ def test_matrix_mechanics_design_practice_is_ungraded_and_self_assessed(reposito
     assert "No response is collected or scored" in exercise
 
 
-def test_week14_lineage_to_function_design_brief_is_ungraded(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_week14_lineage_to_function_design_brief_is_ungraded():
+    course_root = ROOT / "content/courses/cell-biology"
     manifest = read(course_root / "course.json")
     exercise_path = course_root / "modules/13c-lineage-to-function-design-practice.md"
     exercise = exercise_path.read_text(encoding="utf-8")
@@ -956,8 +1079,8 @@ def test_week14_lineage_to_function_design_brief_is_ungraded(repository):
     assert "No points or grade are assigned" in exercise
 
 
-def test_cell_biology_early_objectives_have_complementary_bounded_practice(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_cell_biology_early_objectives_have_complementary_bounded_practice():
+    course_root = ROOT / "content/courses/cell-biology"
     bank = read(course_root / "question-banks/practice.json")
     questions = {item["id"]: item for item in bank["questions"]}
     manifest = read(course_root / "course.json")
@@ -994,8 +1117,8 @@ def test_cell_biology_early_objectives_have_complementary_bounded_practice(repos
     assert cumulative["points"] == 44
 
 
-def test_cell_biology_controls_and_penetrance_practice_stay_in_topical_sets(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_cell_biology_controls_and_penetrance_practice_stay_in_topical_sets():
+    course_root = ROOT / "content/courses/cell-biology"
     bank = read(course_root / "question-banks/practice.json")
     questions = {item["id"]: item for item in bank["questions"]}
     manifest = read(course_root / "course.json")
@@ -1038,10 +1161,8 @@ def test_cell_biology_controls_and_penetrance_practice_stay_in_topical_sets(repo
     assert cumulative["points"] == 44
 
 
-def test_cell_biology_scope_does_not_claim_unwritten_weeks(repository):
-    result = validate_repository(repository)
-    assert result.ok, result.errors
-    course_root = repository / "content/courses/cell-biology"
+def test_cell_biology_scope_does_not_claim_unwritten_weeks():
+    course_root = ROOT / "content/courses/cell-biology"
     manifest = read(course_root / "course.json")
     weeks = manifest["duration"]["weeks"]
     assert manifest["version"] == manifest["history"][-1]["version"]
@@ -1216,8 +1337,8 @@ def test_cell_biology_scope_does_not_claim_unwritten_weeks(repository):
         assert len(reading.split()) >= 450
 
 
-def test_syllabus_and_crosswalk_weekly_assessment_totals_match_manifest(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_syllabus_and_crosswalk_weekly_assessment_totals_match_manifest():
+    course_root = ROOT / "content/courses/cell-biology"
     manifest = read(course_root / "course.json")
     assessments = {item["id"]: item for item in manifest["assessments"]}
     syllabus_rows = {
@@ -1240,9 +1361,9 @@ def test_syllabus_and_crosswalk_weekly_assessment_totals_match_manifest(reposito
             assert f"week {week}: {total}" in crosswalk
 
 
-def test_week4_enzyme_numeric_keys_are_independently_recalculated(repository):
+def test_week4_enzyme_numeric_keys_are_independently_recalculated():
     bank = read(
-        repository / "content/courses/cell-biology/question-banks/practice.json"
+        ROOT / "content/courses/cell-biology/question-banks/practice.json"
     )
     questions = {item["id"]: item for item in bank["questions"]}
     assert questions["cell-biology-9:coupling-energy"]["solution_spec"]["answer"] == (
@@ -1256,9 +1377,9 @@ def test_week4_enzyme_numeric_keys_are_independently_recalculated(repository):
     )
 
 
-def test_week7_chip_percent_input_is_independently_recalculated(repository):
+def test_week7_chip_percent_input_is_independently_recalculated():
     bank = read(
-        repository / "content/courses/cell-biology/question-banks/practice.json"
+        ROOT / "content/courses/cell-biology/question-banks/practice.json"
     )
     question = next(
         item for item in bank["questions"] if item["id"] == "cell-biology-16:chip-percent-input"
@@ -1270,44 +1391,44 @@ def test_week7_chip_percent_input_is_independently_recalculated(repository):
     assert question["solution_spec"]["unit"] == "%"
 
 
-def test_graph_expected_mean_is_recalculated_from_source_replicates(repository):
-    bank_path = repository / "content/courses/statistics/question-banks/practice.json"
+def test_graph_expected_mean_is_recalculated_from_source_replicates(statistics_repository):
+    bank_path = statistics_repository / "content/courses/statistics/question-banks/practice.json"
     bank = read(bank_path)
     graph = next(item for item in bank["questions"] if item["type"] == "graph")
     graph["solution_spec"]["points"][0]["y"] = 5.1
     write(bank_path, bank)
-    assert "numerical-recalculation" in codes(validate_repository(repository))
+    assert "numerical-recalculation" in codes(validate_repository(statistics_repository))
 
 
-def test_graph_coordinate_criteria_must_map_one_to_one(repository):
-    bank_path = repository / "content/courses/statistics/question-banks/practice.json"
+def test_graph_coordinate_criteria_must_map_one_to_one(statistics_repository):
+    bank_path = statistics_repository / "content/courses/statistics/question-banks/practice.json"
     bank = read(bank_path)
     graph = next(item for item in bank["questions"] if item["type"] == "graph")
     graph["solution_spec"]["rubric"][0]["id"] = "unknown-coordinate"
     write(bank_path, bank)
-    assert "answer-spec" in codes(validate_repository(repository))
+    assert "answer-spec" in codes(validate_repository(statistics_repository))
 
 
-def test_graph_coordinate_criteria_cannot_be_whitespace(repository):
-    bank_path = repository / "content/courses/statistics/question-banks/practice.json"
+def test_graph_coordinate_criteria_cannot_be_whitespace(statistics_repository):
+    bank_path = statistics_repository / "content/courses/statistics/question-banks/practice.json"
     bank = read(bank_path)
     graph = next(item for item in bank["questions"] if item["type"] == "graph")
     graph["solution_spec"]["rubric"][0]["criterion"] = "          "
     write(bank_path, bank)
-    assert "answer-spec" in codes(validate_repository(repository))
+    assert "answer-spec" in codes(validate_repository(statistics_repository))
 
 
-def test_graph_source_coordinates_must_fit_authored_axes(repository):
-    bank_path = repository / "content/courses/statistics/question-banks/practice.json"
+def test_graph_source_coordinates_must_fit_authored_axes(statistics_repository):
+    bank_path = statistics_repository / "content/courses/statistics/question-banks/practice.json"
     bank = read(bank_path)
     graph = next(item for item in bank["questions"] if item["type"] == "graph")
     graph["graph_spec"]["observations"][0]["x"] = 9
     write(bank_path, bank)
-    assert "numerical-recalculation" in codes(validate_repository(repository))
+    assert "numerical-recalculation" in codes(validate_repository(statistics_repository))
 
 
-def test_data_interpretation_field_precision_must_match_the_answer_spec(repository):
-    bank_path = repository / "content/courses/physiology/question-banks/practice.json"
+def test_data_interpretation_field_precision_must_match_the_answer_spec(physiology_repository):
+    bank_path = physiology_repository / "content/courses/physiology/question-banks/practice.json"
     bank = read(bank_path)
     question = next(
         item for item in bank["questions"] if item["id"] == "physiology-26:clamp-fidelity"
@@ -1315,11 +1436,11 @@ def test_data_interpretation_field_precision_must_match_the_answer_spec(reposito
     numeric_field = next(field for field in question["response_fields"] if field["type"] == "numeric")
     numeric_field["significant_figures"] = 2
     write(bank_path, bank)
-    assert "answer-spec" in codes(validate_repository(repository))
+    assert "answer-spec" in codes(validate_repository(physiology_repository))
 
 
-def test_data_interpretation_field_precision_may_be_omitted_or_match(repository):
-    bank_path = repository / "content/courses/physiology/question-banks/practice.json"
+def test_data_interpretation_field_precision_may_be_omitted_or_match(physiology_repository):
+    bank_path = physiology_repository / "content/courses/physiology/question-banks/practice.json"
     bank = read(bank_path)
     question = next(
         item for item in bank["questions"] if item["id"] == "physiology-26:clamp-fidelity"
@@ -1327,14 +1448,14 @@ def test_data_interpretation_field_precision_may_be_omitted_or_match(repository)
     numeric_field = next(field for field in question["response_fields"] if field["type"] == "numeric")
     numeric_field.pop("significant_figures")
     write(bank_path, bank)
-    assert "answer-spec" not in codes(validate_repository(repository))
+    assert "answer-spec" not in codes(validate_repository(physiology_repository))
     numeric_field["significant_figures"] = 3
     write(bank_path, bank)
-    assert "answer-spec" not in codes(validate_repository(repository))
+    assert "answer-spec" not in codes(validate_repository(physiology_repository))
 
 
-def test_data_interpretation_field_unit_must_match_the_answer_spec(repository):
-    bank_path = repository / "content/courses/physiology/question-banks/practice.json"
+def test_data_interpretation_field_unit_must_match_the_answer_spec(physiology_repository):
+    bank_path = physiology_repository / "content/courses/physiology/question-banks/practice.json"
     bank = read(bank_path)
     question = next(
         item for item in bank["questions"] if item["id"] == "physiology-26:clamp-fidelity"
@@ -1342,7 +1463,7 @@ def test_data_interpretation_field_unit_must_match_the_answer_spec(repository):
     numeric_field = next(field for field in question["response_fields"] if field["type"] == "numeric")
     numeric_field["unit"] = "s"
     write(bank_path, bank)
-    errors = validate_repository(repository).errors
+    errors = validate_repository(physiology_repository).errors
     assert any(
         error["code"] == "answer-spec"
         and "must declare the answer-spec unit" in error["message"]
@@ -1350,8 +1471,8 @@ def test_data_interpretation_field_unit_must_match_the_answer_spec(repository):
     )
 
 
-def test_data_interpretation_required_unit_must_be_nonempty(repository):
-    bank_path = repository / "content/courses/physiology/question-banks/practice.json"
+def test_data_interpretation_required_unit_must_be_nonempty(physiology_repository):
+    bank_path = physiology_repository / "content/courses/physiology/question-banks/practice.json"
     bank = read(bank_path)
     question = next(
         item for item in bank["questions"] if item["id"] == "physiology-26:clamp-fidelity"
@@ -1364,7 +1485,7 @@ def test_data_interpretation_required_unit_must_be_nonempty(repository):
     spec["unit"] = ""
     spec["unit_required"] = True
     write(bank_path, bank)
-    errors = validate_repository(repository).errors
+    errors = validate_repository(physiology_repository).errors
     assert any(
         error["code"] == "answer-spec" and "requires a nonempty unit" in error["message"]
         for error in errors
@@ -1372,8 +1493,8 @@ def test_data_interpretation_required_unit_must_be_nonempty(repository):
 
 
 @pytest.mark.parametrize("value", [3, None])
-def test_data_interpretation_choice_field_cannot_declare_precision(repository, value):
-    bank_path = repository / "content/courses/physiology/question-banks/practice.json"
+def test_data_interpretation_choice_field_cannot_declare_precision(physiology_repository, value):
+    bank_path = physiology_repository / "content/courses/physiology/question-banks/practice.json"
     bank = read(bank_path)
     question = next(
         item for item in bank["questions"] if item["id"] == "physiology-lab1:control-rate"
@@ -1381,7 +1502,7 @@ def test_data_interpretation_choice_field_cannot_declare_precision(repository, v
     choice_field = next(field for field in question["response_fields"] if field["type"] == "single_choice")
     choice_field["significant_figures"] = value
     write(bank_path, bank)
-    assert "answer-spec" in codes(validate_repository(repository))
+    assert "answer-spec" in codes(validate_repository(physiology_repository))
 
 
 def test_structured_rubric_ids_must_map_one_to_one_to_response_fields(repository, course):
@@ -1745,8 +1866,8 @@ def test_csv_numeric_outputs_are_independently_recalculated(repository, course):
     assert "numerical-recalculation" in codes(validate_repository(repository))
 
 
-def test_week3_open_homework_answers_match_the_synthetic_dataset(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_week3_open_homework_answers_match_the_synthetic_dataset():
+    course_root = ROOT / "content/courses/cell-biology"
     manifest = read(course_root / "course.json")
     assessment = next(
         item for item in manifest["assessments"] if item["id"] == "cell-biology-hw1-practice"
@@ -1789,8 +1910,8 @@ def test_week3_open_homework_answers_match_the_synthetic_dataset(repository):
 
 
 
-def test_week11_signaling_lab_matches_synthetic_dataset_and_remains_formative(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_week11_signaling_lab_matches_synthetic_dataset_and_remains_formative():
+    course_root = ROOT / "content/courses/cell-biology"
     manifest = read(course_root / "course.json")
     assessment = next(item for item in manifest["assessments"] if item["id"] == "cell-biology-week11-signaling-lab")
     bank = read(course_root / assessment["path"])
@@ -1847,32 +1968,32 @@ def test_duplicate_module_source_maps_fail(repository, course):
     assert "source-map" in codes(validate_repository(repository))
 
 
-def test_migration_corrections_are_recorded(repository):
-    calc = repository / "content/courses/calculus-2/course.json"
+def test_migration_corrections_are_recorded():
+    calc = ROOT / "content/courses/calculus-2/course.json"
     manifest = read(calc)
     calculus_example = manifest["modules"][1]["lessons"][0]["worked_example"]
     assert "omitted tail is 0.01" in calculus_example
     assert "Lagrange error" in calculus_example
     assert manifest["content_origin"]["modifications"]
     organic = read(
-        repository / "content/courses/organic-chemistry/question-banks/practice.json"
+        ROOT / "content/courses/organic-chemistry/question-banks/practice.json"
     )
     assert organic["questions"][2]["options"][0].startswith("Anti-periplanar")
     scaffold = read(
-        repository / "content/courses/biomaterials/question-banks/practice.json"
+        ROOT / "content/courses/biomaterials/question-banks/practice.json"
     )
     assert "remaining mass" in scaffold["questions"][1]["prompt"]
 
 
-def test_week5_imaging_and_fractionation_answers_are_independently_recalculated(repository):
-    bank = read(repository / "content/courses/cell-biology/question-banks/practice.json")
+def test_week5_imaging_and_fractionation_answers_are_independently_recalculated():
+    bank = read(ROOT / "content/courses/cell-biology/question-banks/practice.json")
     questions = {item["id"]: item for item in bank["questions"]}
     assert questions["cell-biology-11:resolution-estimate"]["solution_spec"]["answer"] == round(0.61 * 520 / 1.30, 2)
     assert questions["cell-biology-12:er-marker-recovery"]["solution_spec"]["answer"] == sum((4, 18, 68, 5))
 
 
-def test_week6_semiconservative_hybrid_fraction_is_independently_recalculated(repository):
-    bank = read(repository / "content/courses/cell-biology/question-banks/practice.json")
+def test_week6_semiconservative_hybrid_fraction_is_independently_recalculated():
+    bank = read(ROOT / "content/courses/cell-biology/question-banks/practice.json")
     questions = {item["id"]: item for item in bank["questions"]}
     # Each hybrid daughter produces one hybrid and one light molecule on the
     # second semiconservative round: 100 * (1 / 2) = 50 percent.
@@ -1883,8 +2004,8 @@ def test_week6_semiconservative_hybrid_fraction_is_independently_recalculated(re
     assert question["solution_spec"]["tolerance"] == 0.5
 
 
-def test_week9_isoform_fraction_and_protein_half_life_are_recalculated(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_week9_isoform_fraction_and_protein_half_life_are_recalculated():
+    course_root = ROOT / "content/courses/cell-biology"
     bank = read(course_root / "question-banks/practice.json")
     questions = {item["id"]: item for item in bank["questions"]}
 
@@ -1905,8 +2026,8 @@ def test_week9_isoform_fraction_and_protein_half_life_are_recalculated(repositor
     assert turnover["solution_spec"]["dimensions"] == {"time": 1}
 
 
-def test_week9_schedule_objectives_and_practice_are_mapped(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_week9_schedule_objectives_and_practice_are_mapped():
+    course_root = ROOT / "content/courses/cell-biology"
     manifest = read(course_root / "course.json")
     week9 = next(item for item in manifest["duration"]["weeks"] if item["week"] == 9)
     assessment = next(item for item in manifest["assessments"] if item["id"] == "cell-biology-week9-practice")
@@ -1936,8 +2057,8 @@ def test_week9_schedule_objectives_and_practice_are_mapped(repository):
     assert all(questions[item]["visibility"] == "public-practice-authoring" for item in assessment["question_ids"])
 
 
-def test_week10_inheritance_probability_and_isogenic_ratio_are_recalculated(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_week10_inheritance_probability_and_isogenic_ratio_are_recalculated():
+    course_root = ROOT / "content/courses/cell-biology"
     bank = read(course_root / "question-banks/practice.json")
     questions = {item["id"]: item for item in bank["questions"]}
 
@@ -1954,8 +2075,8 @@ def test_week10_inheritance_probability_and_isogenic_ratio_are_recalculated(repo
 
 
 
-def test_week11_occupancy_and_relative_response_are_recalculated(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_week11_occupancy_and_relative_response_are_recalculated():
+    course_root = ROOT / "content/courses/cell-biology"
     bank = read(course_root / "question-banks/practice.json")
     questions = {item["id"]: item for item in bank["questions"]}
 
@@ -1971,8 +2092,8 @@ def test_week11_occupancy_and_relative_response_are_recalculated(repository):
 
 
 
-def test_week12_stress_and_relative_yap_change_are_recalculated(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_week12_stress_and_relative_yap_change_are_recalculated():
+    course_root = ROOT / "content/courses/cell-biology"
     bank = read(course_root / "question-banks/practice.json")
     questions = {item["id"]: item for item in bank["questions"]}
 
@@ -1988,8 +2109,8 @@ def test_week12_stress_and_relative_yap_change_are_recalculated(repository):
     assert "0.28 ± 0.07" in lesson and "0.76 ± 0.06" in lesson
 
 
-def test_week13_phase_fraction_and_relative_edu_change_are_recalculated(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_week13_phase_fraction_and_relative_edu_change_are_recalculated():
+    course_root = ROOT / "content/courses/cell-biology"
     bank = read(course_root / "question-banks/practice.json")
     questions = {item["id"]: item for item in bank["questions"]}
 
@@ -2011,8 +2132,8 @@ def test_week13_phase_fraction_and_relative_edu_change_are_recalculated(reposito
     assert "61 ± 8" in state and "57 ± 7" in state
 
 
-def test_week14_construct_fraction_and_factorial_contrast_are_recalculated(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_week14_construct_fraction_and_factorial_contrast_are_recalculated():
+    course_root = ROOT / "content/courses/cell-biology"
     bank = read(course_root / "question-banks/practice.json")
     questions = {item["id"]: item for item in bank["questions"]}
 
@@ -2034,8 +2155,8 @@ def test_week14_construct_fraction_and_factorial_contrast_are_recalculated(repos
     assert "39 percentage points" in design and "13 percentage points" in design
 
 
-def test_virtual_imaging_lab_summary_plot_and_contrast_match_synthetic_csv(repository):
-    course_root = repository / "content/courses/cell-biology"
+def test_virtual_imaging_lab_summary_plot_and_contrast_match_synthetic_csv():
+    course_root = ROOT / "content/courses/cell-biology"
     with (course_root / "labs/image-counts.csv").open(encoding="utf-8", newline="") as source:
         observations = list(csv.DictReader(source))
     assert len(observations) == 8
@@ -2128,3 +2249,27 @@ def test_geroscience_original_lessons_are_mapped_synthetic_and_recalculated():
     for (question_id, field_id), value in expected.items():
         answer, tolerance = key(question_id, field_id)
         assert abs(answer - value) <= tolerance, (question_id, answer, value)
+
+
+def test_schema_validators_cache_by_content_and_skip_invalid_schemas(tmp_path: Path):
+    repo_a = tmp_path / "repo_a"
+    repo_b = tmp_path / "repo_b"
+    shutil.copytree(ROOT / "content/schemas", repo_a / "content/schemas")
+    shutil.copytree(ROOT / "content/schemas", repo_b / "content/schemas")
+
+    report_a = content_validator.Report()
+    report_b = content_validator.Report()
+    validators_a = content_validator.schema_validators(repo_a, report_a)
+    validators_b = content_validator.schema_validators(repo_b, report_b)
+    assert report_a.ok and report_b.ok
+    assert validators_a is validators_b
+
+    broken = repo_b / "content/schemas/course.schema.json"
+    broken.write_text('{"$id": "urn:broken", "type": "not-a-valid-type"}', encoding="utf-8")
+
+    report_broken_1 = content_validator.Report()
+    report_broken_2 = content_validator.Report()
+    content_validator.schema_validators(repo_b, report_broken_1)
+    content_validator.schema_validators(repo_b, report_broken_2)
+    assert any(err["code"] == "invalid-schema" for err in report_broken_1.errors)
+    assert any(err["code"] == "invalid-schema" for err in report_broken_2.errors)

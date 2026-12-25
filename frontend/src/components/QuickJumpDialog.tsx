@@ -7,7 +7,7 @@ import {
   type RefObject,
 } from "react";
 import { benchCatalog, benchCategories } from "../benchCatalog";
-import { studyTools } from "../studyTools";
+import { studyToolCatalog } from "../studyToolCatalog";
 import type { CourseSummary, DegreeTrack } from "../types";
 
 type QuickJumpKind =
@@ -174,7 +174,7 @@ export function QuickJumpDialog({
         .join(" ")
         .toLowerCase(),
     }));
-    const toolItems: QuickJumpItem[] = studyTools.map((tool) => ({
+    const toolItems: QuickJumpItem[] = studyToolCatalog.map((tool) => ({
       key: `tool:${tool.id}`,
       kind: "Study tool",
       title: tool.title,
@@ -255,8 +255,8 @@ export function QuickJumpDialog({
           <h2 id={titleId}>Quick jump</h2>
           <p className="muted quick-jump-scope">
             {degreeTracks.length > 0
-              ? `Search across ${degreeTracks.length} degree tracks, ${courses.length} courses, ${studyTools.length} study tools, and ${benchCatalog.length} bench simulations.`
-              : `Search across ${courses.length} courses, ${studyTools.length} study tools, and ${benchCatalog.length} bench simulations.`}
+              ? `Search across ${degreeTracks.length} degree tracks, ${courses.length} courses, ${studyToolCatalog.length} study tools, and ${benchCatalog.length} bench simulations.`
+              : `Search across ${courses.length} courses, ${studyToolCatalog.length} study tools, and ${benchCatalog.length} bench simulations.`}
           </p>
         </div>
         <button

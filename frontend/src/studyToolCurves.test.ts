@@ -523,27 +523,37 @@ describe("Wave 15C-1 new course study tool curves", () => {
 describe("Wave 16C-1 new course study tool curves", () => {
   const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
 
-  it("builds electrochemical polarization voltage and discharge power curves with active and peak markers", () => {
+  it("builds normalized electrochemical polarization voltage and discharge power curves with active/peak markers and raw table units", () => {
     const { tool, input } = defaultsFor("electrochem-nernst-butler-volmer");
     const curve = buildStudyToolCurve(tool, input);
     expect(curve).not.toBeNull();
+    expect(curve!.yMin).toBe(0);
+    expect(curve!.yMax).toBe(108);
+    expect(curve!.yLabel).toContain("%");
     expect(curve!.series).toHaveLength(2);
     expect(curve!.markers).toHaveLength(3);
     expect(curve!.markers[0].x).toBe(2.0);
+    expect(curve!.series[0].points[0].y).toBeCloseTo(100, 6);
     expect(curve!.series[0].points[0].y).toBeGreaterThan(
       curve!.series[0].points[curve!.series[0].points.length - 1].y,
     );
+    expect(
+      Math.max(...curve!.series[1].points.map((pt) => pt.y)),
+    ).toBeLessThanOrEqual(100.0001);
+    // Table preserves raw V_d (V) and P_d (W)
+    expect(Number(curve!.tableRows[0][1])).toBeCloseTo(3.682, 2);
 
     const zeroRes = buildStudyToolCurve(tool, {
       ...input,
-      R_s: "0",
-      R_ct: "0",
+      rS: "0",
+      rCt: "0",
     });
     expect(zeroRes).not.toBeNull();
     expect(zeroRes!.markers).toHaveLength(2);
 
     expect(buildStudyToolCurve(tool, { ...input, I: "25" })).toBeNull();
     expect(buildStudyToolCurve(tool, { ...input, n: "1.5" })).toBeNull();
+    expect(buildStudyToolCurve(tool, { ...input, vC: "3.2" })).toBeNull();
   });
 
   it("builds Taylor tool life power-law curve with steep drop above active cutting speed", () => {
@@ -558,18 +568,18 @@ describe("Wave 16C-1 new course study tool curves", () => {
 
     const steepExponent = buildStudyToolCurve(tool, {
       ...input,
-      n_taylor: "0.1",
+      nTaylor: "0.1",
     });
     expect(steepExponent).not.toBeNull();
     expect(steepExponent!.markers[0].x).toBe(150);
 
-    expect(buildStudyToolCurve(tool, { ...input, n_taylor: "1.5" })).toBeNull();
+    expect(buildStudyToolCurve(tool, { ...input, nTaylor: "1.5" })).toBeNull();
     expect(
       buildStudyToolCurve(tool, {
         ...input,
         V: "1",
-        C_taylor: "1000",
-        n_taylor: "0.001",
+        cTaylor: "1000",
+        nTaylor: "0.001",
       }),
     ).toBeNull();
   });
@@ -587,13 +597,14 @@ describe("Wave 16C-1 new course study tool curves", () => {
       );
     }
 
-    expect(buildStudyToolCurve(tool, { ...input, f_leak: "1.2" })).toBeNull();
+    expect(buildStudyToolCurve(tool, { ...input, vMax: "0" })).toBeNull();
+    expect(buildStudyToolCurve(tool, { ...input, fLeak: "1.2" })).toBeNull();
     expect(
       buildStudyToolCurve(tool, {
         ...input,
         R: "1e100",
         n: "20",
-        f_leak: "0",
+        fLeak: "0",
       }),
     ).toBeNull();
   });
@@ -612,8 +623,8 @@ describe("Wave 16C-1 new course study tool curves", () => {
       );
     }
 
-    expect(buildStudyToolCurve(tool, { ...input, eta_hepa: "0" })).toBeNull();
-    expect(buildStudyToolCurve(tool, { ...input, eps_erv: "120" })).toBeNull();
+    expect(buildStudyToolCurve(tool, { ...input, etaHepa: "0" })).toBeNull();
+    expect(buildStudyToolCurve(tool, { ...input, epsErv: "120" })).toBeNull();
   });
 
   it.each([

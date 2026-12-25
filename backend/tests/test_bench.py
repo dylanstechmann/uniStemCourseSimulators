@@ -4181,5 +4181,127 @@ def test_wave14d_gamma_mca_deadtime_triage_all_faults_replay_and_safety_gates(li
     assert GAMMA_MCA_TRIAGE in ids
 
 
+# Wave 16C: 34th & 35th/36th/37th check — Battery EIS & Cleanroom HEPA triage API checks
+BATTERY_EIS_TRIAGE = "battery-eis-and-capacity-fade-triage"
+CLEANROOM_HEPA_TRIAGE = "cleanroom-hepa-pressure-cascade-triage"
+
+
+def test_wave16c_battery_eis_and_cleanroom_hepa_api_checks(library, api):
+    resp = api.get("/api/v1/bench/protocols")
+    assert resp.status_code == 200
+    ids = {item["id"] for item in resp.json()}
+    assert len(ids) == 37
+    assert {BATTERY_EIS_TRIAGE, CLEANROOM_HEPA_TRIAGE}.issubset(ids)
+
+    # Battery EIS: GET detail + POST replay (in-progress and finished)
+    bat_detail_resp = api.get(f"/api/v1/bench/protocols/{BATTERY_EIS_TRIAGE}")
+    assert bat_detail_resp.status_code == 200
+    bat_detail = bat_detail_resp.json()
+    assert bat_detail["id"] == BATTERY_EIS_TRIAGE
+    assert "checkpoints" not in bat_detail and "parameters" not in bat_detail and "guided_steps" not in bat_detail
+    assert bat_detail["actions"] and bat_detail["limitations"]
+
+    bat_model = library.get(BATTERY_EIS_TRIAGE)
+    bat_seed = seed_where(bat_model, lambda h: h["fault"] == "cell-imbalance-cutoff")
+    bat_running = api.post(
+        f"/api/v1/bench/protocols/{BATTERY_EIS_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": bat_seed,
+            "mode": "guided",
+            "actions": [act("verify_enclosure_thermal_interlock")],
+        },
+    )
+    assert bat_running.status_code == 200
+    bat_running_json = bat_running.json()
+    assert bat_running_json["protocol_id"] == BATTERY_EIS_TRIAGE
+    assert bat_running_json["finished"] is False
+    assert bat_running_json["debrief"] is None
+    assert "hidden" not in json.dumps(bat_running_json)
+
+    bat_finished = api.post(
+        f"/api/v1/bench/protocols/{BATTERY_EIS_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": bat_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_enclosure_thermal_interlock"),
+                act("scan_four_cell_ocv_balance"),
+                act("check_thermocouple_continuity"),
+                act("run_eis_sweep", ac_amplitude_mv=10),
+                act("run_1c_discharge_pulse", c_rate=0.5, cutoff_voltage_v=3.0),
+                act("audit_coulombic_efficiency_retention"),
+                act("disconnect_load_and_park_safe"),
+                act(
+                    "submit_battery_triage",
+                    finding="cell-imbalance-cutoff",
+                    corrective_action="perform-controlled-top-balance-and-audit-bms-bleed",
+                ),
+            ],
+        },
+    )
+    assert bat_finished.status_code == 200
+    bat_finished_json = bat_finished.json()
+    assert bat_finished_json["finished"] is True
+    assert bat_finished_json["debrief"]["all_critical_met"] is True
+    assert all(v is True for v in checkpoint_map(bat_finished_json).values())
+
+    # Cleanroom HEPA: GET detail + POST replay (in-progress and finished)
+    cln_detail_resp = api.get(f"/api/v1/bench/protocols/{CLEANROOM_HEPA_TRIAGE}")
+    assert cln_detail_resp.status_code == 200
+    cln_detail = cln_detail_resp.json()
+    assert cln_detail["id"] == CLEANROOM_HEPA_TRIAGE
+    assert "checkpoints" not in cln_detail and "parameters" not in cln_detail and "guided_steps" not in cln_detail
+    assert cln_detail["actions"] and cln_detail["limitations"]
+
+    cln_model = library.get(CLEANROOM_HEPA_TRIAGE)
+    cln_seed = seed_where(cln_model, lambda h: h["fault"] == "hepa-gasket-bypass")
+    cln_running = api.post(
+        f"/api/v1/bench/protocols/{CLEANROOM_HEPA_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": cln_seed,
+            "mode": "guided",
+            "actions": [act("zero_manometer_and_verify_scope")],
+        },
+    )
+    assert cln_running.status_code == 200
+    cln_running_json = cln_running.json()
+    assert cln_running_json["protocol_id"] == CLEANROOM_HEPA_TRIAGE
+    assert cln_running_json["finished"] is False
+    assert cln_running_json["debrief"] is None
+    assert "hidden" not in json.dumps(cln_running_json)
+
+    cln_finished = api.post(
+        f"/api/v1/bench/protocols/{CLEANROOM_HEPA_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": cln_seed,
+            "mode": "practice",
+            "actions": [
+                act("zero_manometer_and_verify_scope"),
+                act("scan_zone_pressure_cascade"),
+                act("read_filter_static_pressure_drops"),
+                act("scan_hepa_face_and_perimeter_leak", scan_speed_cm_s=3.0),
+                act("sweep_optical_particle_counter", sample_volume_l=28.3),
+                act("inspect_door_seal_and_interlock"),
+                act("verify_damper_blower_safe_standby"),
+                act(
+                    "submit_cleanroom_triage",
+                    finding="hepa-gasket-bypass",
+                    corrective_action="reseat-hepa-knife-edge-gasket-and-retest-integrity",
+                ),
+            ],
+        },
+    )
+    assert cln_finished.status_code == 200
+    cln_finished_json = cln_finished.json()
+    assert cln_finished_json["finished"] is True
+    assert cln_finished_json["debrief"]["all_critical_met"] is True
+    assert all(v is True for v in checkpoint_map(cln_finished_json).values())
+
+
+
 
 

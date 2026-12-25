@@ -644,3 +644,75 @@ def test_original_substantive_readings_resources_cases_and_no_release_boundaries
         assert "not a grade" in case["limitations"][0]
     rehearsal = load_csv("assignments/release-gap-rehearsal.csv")
     assert "production_approved" not in {r["expected_disposition"] for r in rehearsal}
+
+
+def test_materials_engineering_fabrication_symbolic_and_graph_items_grade():
+    symbolic_cases = [
+        (
+            f"{CID}-5:symbolic-process-capability-cp",
+            "USL / (6 * sigma) - LSL / (6 * sigma)",
+            "(USL - LSL) / (3 * sigma)",
+        ),
+        (
+            f"{CID}-4:symbolic-worst-case-tolerance-stack",
+            "(t3 + t1) + t2",
+            "2 * (t1 + t2 + t3)",
+        ),
+    ]
+    for qid, equiv_expr, wrong_expr in symbolic_cases:
+        item = BANK[qid]
+        assert item["type"] == "symbolic"
+        spec = item["solution_spec"]
+        v0 = spec["variables"][0]
+
+        canonical_res = grade(item, AttemptRequest(response=spec["expression"]))
+        assert canonical_res.correct is True and canonical_res.score == pytest.approx(item["points"]), qid
+
+        equiv_res = grade(item, AttemptRequest(response=equiv_expr))
+        assert equiv_res.correct is True and equiv_res.score == pytest.approx(item["points"]), qid
+
+        wrong_res = grade(item, AttemptRequest(response=wrong_expr))
+        assert wrong_res.correct is False and wrong_res.feedback.diagnosis == "symbolic_mismatch", qid
+
+        disallowed_res = grade(item, AttemptRequest(response=f"sin({v0})"))
+        assert disallowed_res.correct is False and disallowed_res.feedback.diagnosis == "malformed_response", qid
+
+    for qid in (
+        f"{CID}-5:graph-cp-vs-sigma",
+        f"{CID}-1:graph-cantilever-stiffness-thickness",
+    ):
+        item = BANK[qid]
+        assert item["type"] == "graph"
+        pts = item["solution_spec"]["points"]
+        obs = {o["id"]: o for o in item["graph_spec"]["observations"]}
+        for p in pts:
+            assert p["x"] == pytest.approx(obs[p["id"]]["x"], abs=p["x_tolerance"]), (qid, p["id"])
+            mean_y = sum(obs[p["id"]]["values"]) / len(obs[p["id"]]["values"])
+            assert p["y"] == pytest.approx(mean_y, abs=max(p["y_tolerance"], 1e-9)), (qid, p["id"])
+
+        full_resp = {
+            **{f"{p['id']}_x": str(p["x"]) for p in pts},
+            **{f"{p['id']}_y": str(p["y"]) for p in pts},
+        }
+        full_res = grade(item, AttemptRequest(response=full_resp))
+        assert full_res.correct is True
+        assert full_res.score == pytest.approx(item["points"])
+        assert full_res.feedback.diagnosis == "graph_coordinates_complete"
+
+        first = pts[0]
+        partial_res = grade(
+            item,
+            AttemptRequest(response={f"{first['id']}_x": str(first["x"]), f"{first['id']}_y": str(first["y"])}),
+        )
+        assert partial_res.correct is False
+        assert 0 < partial_res.score < item["points"]
+        assert partial_res.feedback.diagnosis == "graph_coordinates_partial"
+
+        wrong_resp = {
+            **{f"{p['id']}_x": str(p["x"] + max(p["x_tolerance"], 1.0) * 10 + 100.0) for p in pts},
+            **{f"{p['id']}_y": str(p["y"] + max(p["y_tolerance"], 1.0) * 10 + 100.0) for p in pts},
+        }
+        wrong_res = grade(item, AttemptRequest(response=wrong_resp))
+        assert wrong_res.correct is False
+        assert wrong_res.score == 0
+        assert wrong_res.feedback.diagnosis == "graph_coordinates_incorrect"

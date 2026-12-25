@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import json
-import shutil
 from copy import deepcopy
 from pathlib import Path
 
 import jsonschema
 import pytest
 
+from tests.content.test_content_validation import minimal_repository
 from tools.validate_content import validate_repository
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -108,10 +108,7 @@ def read_json(path: Path) -> dict:
 
 @pytest.fixture
 def isolated_repo(tmp_path: Path) -> Path:
-    for name in ("courses", "schemas", "sources"):
-        shutil.copytree(ROOT / "content" / name, tmp_path / "content" / name)
-    shutil.copy2(CURRICULUM_PATH, tmp_path / "content/curriculum-map.json")
-    return tmp_path
+    return minimal_repository(tmp_path / "repo")
 
 
 def test_degree_tracks_and_new_catalog_nodes_validate_and_stay_acyclic():

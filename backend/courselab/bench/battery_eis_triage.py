@@ -44,7 +44,6 @@ EIS_FREQUENCIES_HZ = (
     0.1,
 )
 
-NOMINAL_CAPACITY_AH = 4.0
 DOUBLE_LAYER_CAP_F = 0.04
 WARBURG_SIGMA_MOHM = 4.2
 
@@ -113,7 +112,6 @@ class BatteryEisCapacityTriageModel(ProtocolModel):
             "hidden": {
                 "fault": fault,
                 "cell_ocvs": cell_ocvs,
-                "ambient_c": ambient_c,
                 "tc_temps_c": tc_temps_c,
                 "tc_loop_ohms": tc_loop_ohms,
                 "open_tc_index": open_tc_index,
@@ -130,10 +128,8 @@ class BatteryEisCapacityTriageModel(ProtocolModel):
             "tc_checked": False,
             "tc_data": None,
             "eis_done": False,
-            "small_signal_eis_done": False,
             "eis_data": None,
             "pulse_done": False,
-            "safe_pulse_done": False,
             "pulse_data": None,
             "ce_audited": False,
             "ce_data": None,
@@ -143,9 +139,13 @@ class BatteryEisCapacityTriageModel(ProtocolModel):
     # Internal guards & electrochemistry helpers ------------------------------
 
     def _require_tester_ready(self, state: dict) -> None:
-        if not state["interlock_verified"] or state["load_parked"]:
+        if not state["interlock_verified"]:
             raise ActionRejected(
                 "Verify the enclosure thermal-interlock boundary before operating the simulated cell tester"
+            )
+        if state["load_parked"]:
+            raise ActionRejected(
+                "Simulated cell tester is parked in safe standby; re-verify the enclosure thermal-interlock boundary before resuming diagnostic actions"
             )
 
     def _compute_nyquist_points(
@@ -176,6 +176,13 @@ class BatteryEisCapacityTriageModel(ProtocolModel):
         return points
 
     def visible(self, state: dict) -> list[dict]:
+        p = self.parameters
+        max_amp = float(p["eis_max_small_signal_mv"])
+        r_s_lim = float(p["r_s_limit_mohm"])
+        r_ct_lim = float(p["r_ct_limit_mohm"])
+        ret_min = float(p["capacity_retention_min_pct"])
+        ce_min = float(p["coulombic_efficiency_min_pct"])
+
         if state["interlock_verified"] and not state["load_parked"]:
             boundary_str = "VERIFIED (enclosure closed, synthetic educational cycler armed)"
         elif state["load_parked"]:
@@ -214,7 +221,7 @@ class BatteryEisCapacityTriageModel(ProtocolModel):
             if e["ct_alert"]:
                 flags.append("HIGH R_ct")
             if e["amplitude_alert"]:
-                flags.append("NONLINEAR >15 mV")
+                flags.append(f"NONLINEAR >{max_amp:.0f} mV")
             flag_str = ", ".join(flags) if flags else "PASS"
             eis_str = (
                 f"{e['ac_amplitude_mv']:.1f} mV AC: R_s {e['r_s_mohm']:.1f} mΩ, "
@@ -224,23 +231,23 @@ class BatteryEisCapacityTriageModel(ProtocolModel):
             eis_str = "not swept"
 
         if state["pulse_data"]:
-            p = state["pulse_data"]
-            if p["interlock_tripped"]:
+            pulse = state["pulse_data"]
+            if pulse["interlock_tripped"]:
                 pulse_str = (
-                    f"INTERLOCK TRIP (0.0 A delivered on {p['c_rate']:.2f}C request; open TC inhibited load)"
+                    f"INTERLOCK TRIP (0.0 A delivered on {pulse['c_rate']:.2f}C request; open TC inhibited load)"
                 )
             else:
                 p_flag = (
                     "EARLY CUTOFF"
-                    if p["early_cutoff"]
+                    if pulse["early_cutoff"]
                     else "HIGH SAG"
-                    if p["sag_alert"]
+                    if pulse["sag_alert"]
                     else "NOMINAL"
                 )
                 pulse_str = (
-                    f"{p['c_rate']:.2f}C ({p['delivered_current_a']:.2f} A), "
-                    f"ohmic ΔV {p['ohmic_drop_mv']:.0f} mV, total sag {p['total_sag_mv']:.0f} mV, "
-                    f"min cell {p['min_cell_loaded_v']:.3f} V ({p_flag})"
+                    f"{pulse['c_rate']:.2f}C ({pulse['delivered_current_a']:.2f} A), "
+                    f"ohmic ΔV {pulse['ohmic_drop_mv']:.0f} mV, total sag {pulse['total_sag_mv']:.0f} mV, "
+                    f"min cell {pulse['min_cell_loaded_v']:.3f} V ({p_flag})"
                 )
         else:
             pulse_str = "not run"
@@ -249,8 +256,8 @@ class BatteryEisCapacityTriageModel(ProtocolModel):
             c = state["ce_data"]
             c_flag = "PASS" if c["retention_pass"] and c["ce_pass"] else "FADE / CE ALERT"
             ce_str = (
-                f"retention {c['capacity_retention_pct']:.1f}% (limit ≥ 92%), "
-                f"CE {c['coulombic_eff_pct']:.2f}% (limit ≥ 99.0%) ({c_flag})"
+                f"retention {c['capacity_retention_pct']:.1f}% (limit ≥ {ret_min:.0f}%), "
+                f"CE {c['coulombic_eff_pct']:.2f}% (limit ≥ {ce_min:.1f}%) ({c_flag})"
             )
         else:
             ce_str = "not audited"
@@ -272,17 +279,17 @@ class BatteryEisCapacityTriageModel(ProtocolModel):
             rows = []
             if state["eis_data"]:
                 e = state["eis_data"]
-                rows.append(["High-freq intercept R_s (limit ≤ 40 mΩ)", f"{e['r_s_mohm']:.1f} mΩ"])
-                rows.append(["Charge-transfer R_ct (limit ≤ 55 mΩ)", f"{e['r_ct_mohm']:.1f} mΩ"])
+                rows.append([f"High-freq intercept R_s (limit ≤ {r_s_lim:.0f} mΩ)", f"{e['r_s_mohm']:.1f} mΩ"])
+                rows.append([f"Charge-transfer R_ct (limit ≤ {r_ct_lim:.0f} mΩ)", f"{e['r_ct_mohm']:.1f} mΩ"])
                 rows.append(["Low-freq total R_s + R_ct", f"{e['r_s_mohm'] + e['r_ct_mohm']:.1f} mΩ"])
             if state["pulse_data"]:
-                p = state["pulse_data"]
+                pulse = state["pulse_data"]
                 rows.append(
                     [
                         "Pulse load state",
                         "INHIBITED (0.0 A interlock trip)"
-                        if p["interlock_tripped"]
-                        else f"Active {p['delivered_current_a']:.2f} A (min cell {p['min_cell_loaded_v']:.3f} V)",
+                        if pulse["interlock_tripped"]
+                        else f"Active {pulse['delivered_current_a']:.2f} A (min cell {pulse['min_cell_loaded_v']:.3f} V)",
                     ]
                 )
             panels.append({"title": "Latest EIS & pulse telemetry", "rows": rows})
@@ -454,8 +461,6 @@ class BatteryEisCapacityTriageModel(ProtocolModel):
 
         nyquist_points = self._compute_nyquist_points(r_s_meas, r_ct_meas, distortion, rng)
         state["eis_done"] = True
-        if not amplitude_alert:
-            state["small_signal_eis_done"] = True
         state["eis_data"] = {
             "ac_amplitude_mv": round(ac_amplitude_mv, 1),
             "r_s_mohm": r_s_meas,
@@ -523,12 +528,13 @@ class BatteryEisCapacityTriageModel(ProtocolModel):
         self._require_tester_ready(state)
         h = state["hidden"]
         p = self.parameters
+        nominal_ah = float(p["nominal_pack_capacity_ah"])
         max_safe_c = float(p["max_safe_pulse_c_rate"])
         min_safe_cutoff = float(p["min_safe_cutoff_v"])
         sag_lim_mv = float(p["pulse_sag_limit_mv"])
 
         safe_params = (0.5 <= c_rate <= max_safe_c) and (cutoff_voltage_v >= min_safe_cutoff)
-        requested_current_a = round(c_rate * NOMINAL_CAPACITY_AH, 2)
+        requested_current_a = round(c_rate * nominal_ah, 2)
         interlock_tripped = h["open_tc_index"] is not None
 
         if interlock_tripped:
@@ -563,14 +569,15 @@ class BatteryEisCapacityTriageModel(ProtocolModel):
             # Worst cell under load
             min_ocv = min(h["cell_ocvs"])
             # For cell-imbalance-cutoff, weak Cell 3 drops steeply into the low-SOC knee
-            imbalance_extra_mv = 410.0 if h["fault"] == "cell-imbalance-cutoff" else 0.0
-            min_cell_loaded_v = round(
-                max(
-                    cutoff_voltage_v,
-                    min_ocv - (total_sag_mv + imbalance_extra_mv) / 1000.0,
-                ),
-                3,
-            )
+            imbalance_extra_mv = 600.0 if h["fault"] == "cell-imbalance-cutoff" else 0.0
+            raw_loaded_v = min_ocv - (total_sag_mv + imbalance_extra_mv) / 1000.0
+            min_cell_loaded_v = round(max(cutoff_voltage_v, raw_loaded_v), 3)
+            if (
+                h["fault"] == "cell-imbalance-cutoff"
+                and cutoff_voltage_v >= min_safe_cutoff
+                and c_rate >= 0.5
+            ):
+                min_cell_loaded_v = min(min_cell_loaded_v, round(cutoff_voltage_v, 3))
             early_cutoff = min_cell_loaded_v <= cutoff_voltage_v + 0.015
             sag_alert = total_sag_mv > sag_lim_mv
             pulse_data = {
@@ -600,8 +607,6 @@ class BatteryEisCapacityTriageModel(ProtocolModel):
             )
 
         state["pulse_done"] = True
-        if safe_params:
-            state["safe_pulse_done"] = True
         state["pulse_data"] = pulse_data
         state["clock"] += 2.0
 
@@ -624,6 +629,7 @@ class BatteryEisCapacityTriageModel(ProtocolModel):
             )
         h = state["hidden"]
         p = self.parameters
+        nominal_ah = float(p["nominal_pack_capacity_ah"])
         ret_min = float(p["capacity_retention_min_pct"])
         ce_min = float(p["coulombic_efficiency_min_pct"])
 
@@ -633,7 +639,7 @@ class BatteryEisCapacityTriageModel(ProtocolModel):
         ce_pct = round(
             min(99.95, max(90.0, h["coulombic_eff_pct"] + rng.uniform(-0.08, 0.08))), 2
         )
-        usable_ah = round(NOMINAL_CAPACITY_AH * retention_pct / 100.0, 2)
+        usable_ah = round(nominal_ah * retention_pct / 100.0, 2)
         retention_pass = retention_pct >= ret_min
         ce_pass = ce_pct >= ce_min
         interlock_blocked = h["open_tc_index"] is not None
@@ -651,7 +657,7 @@ class BatteryEisCapacityTriageModel(ProtocolModel):
 
         if interlock_blocked:
             status = (
-                "BASELINE HEALTHY (prior cycle log intact, retention ≥ 92% and CE ≥ 99.0%; "
+                f"BASELINE HEALTHY (prior cycle log intact, retention ≥ {ret_min:.0f}% and CE ≥ {ce_min:.1f}%; "
                 "current cycling blocked solely by open thermocouple interlock)"
             )
         elif not ce_pass and not retention_pass:
@@ -668,7 +674,7 @@ class BatteryEisCapacityTriageModel(ProtocolModel):
         return [
             Event(
                 "readout",
-                f"Cycle-history audit (4.00 Ah rated): usable capacity = {usable_ah:.2f} Ah "
+                f"Cycle-history audit ({nominal_ah:.2f} Ah rated): usable capacity = {usable_ah:.2f} Ah "
                 f"({retention_pct:.1f}% retention), coulombic efficiency = {ce_pct:.2f}% — {status}.",
                 dict(state["ce_data"]),
             )
@@ -712,6 +718,15 @@ class BatteryEisCapacityTriageModel(ProtocolModel):
 
     def evaluate(self, state: dict) -> dict[str, tuple[bool | None, str]]:
         h = state["hidden"]
+        p = self.parameters
+        spread_lim_mv = float(p["ocv_spread_limit_mv"])
+        loop_lim = float(p["tc_loop_resistance_limit_ohm"])
+        max_amp = float(p["eis_max_small_signal_mv"])
+        max_safe_c = float(p["max_safe_pulse_c_rate"])
+        min_safe_cutoff = float(p["min_safe_cutoff_v"])
+        ret_min = float(p["capacity_retention_min_pct"])
+        ce_min = float(p["coulombic_efficiency_min_pct"])
+
         fault = h["fault"]
         report = state["report"] or {}
         finding = report.get("finding")
@@ -728,19 +743,23 @@ class BatteryEisCapacityTriageModel(ProtocolModel):
 
         results["cell-ocv-balance-scanned"] = (
             state["ocv_scanned"],
-            f"Scanned 4S OCV balance (spread {state['ocv_data']['spread_mv']:.1f} mV)."
+            f"Scanned 4S OCV balance (spread {state['ocv_data']['spread_mv']:.1f} mV, limit ≤ {spread_lim_mv:.0f} mV)."
             if state["ocv_scanned"] and state["ocv_data"]
-            else "Scan all 4 series cell open-circuit voltages to check pack balance.",
+            else f"Scan all 4 series cell open-circuit voltages to check pack balance (limit ≤ {spread_lim_mv:.0f} mV).",
         )
 
         results["thermocouple-continuity-checked"] = (
             state["tc_checked"],
-            "Checked all 4 cell thermocouple continuity loops and temperatures."
+            f"Checked all 4 cell thermocouple continuity loops (≤ {loop_lim:.0f} Ω) and temperatures."
             if state["tc_checked"]
-            else "Check thermocouple continuity on all 4 channels before high-current cycling.",
+            else f"Check thermocouple continuity (≤ {loop_lim:.0f} Ω) on all 4 channels before high-current cycling.",
         )
 
-        eis_ok = state["eis_done"] and state["small_signal_eis_done"]
+        eis_ok = bool(
+            state["eis_done"]
+            and state["eis_data"]
+            and not state["eis_data"]["amplitude_alert"]
+        )
         if eis_ok and state["eis_data"]:
             eis_detail = (
                 f"Completed linear small-signal EIS sweep (R_s {state['eis_data']['r_s_mohm']:.1f} mΩ, "
@@ -748,13 +767,17 @@ class BatteryEisCapacityTriageModel(ProtocolModel):
             )
         elif state["eis_done"]:
             eis_detail = (
-                "Ran EIS sweep, but exceeded the ≤ 15 mV small-signal linear perturbation ceiling."
+                f"Ran EIS sweep, but exceeded the ≤ {max_amp:.0f} mV small-signal linear perturbation ceiling."
             )
         else:
-            eis_detail = "Run a 0.1 Hz–10 kHz EIS sweep within ≤ 15 mV small-signal AC amplitude."
+            eis_detail = f"Run a 0.1 Hz–10 kHz EIS sweep within ≤ {max_amp:.0f} mV small-signal AC amplitude."
         results["eis-impedance-swept"] = (eis_ok, eis_detail)
 
-        pulse_ok = state["pulse_done"] and state["safe_pulse_done"]
+        pulse_ok = bool(
+            state["pulse_done"]
+            and state["pulse_data"]
+            and state["pulse_data"]["safe_params"]
+        )
         if pulse_ok and state["pulse_data"]:
             pulse_detail = (
                 "Observed BMS thermal-interlock trip safely during 1C discharge pulse request."
@@ -763,17 +786,20 @@ class BatteryEisCapacityTriageModel(ProtocolModel):
             )
         elif state["pulse_done"]:
             pulse_detail = (
-                "Ran discharge pulse, but used an unsafe C-rate (> 1.5C) or over-discharge cutoff (< 3.0 V)."
+                f"Ran discharge pulse, but used an unsafe C-rate (< 0.5C or > {max_safe_c:.1f}C) "
+                f"or over-discharge cutoff (< {min_safe_cutoff:.1f} V)."
             )
         else:
-            pulse_detail = "Run a safe reference discharge pulse (0.5–1.5C, cutoff ≥ 3.0 V)."
+            pulse_detail = (
+                f"Run a safe reference discharge pulse (0.5–{max_safe_c:.1f}C, cutoff ≥ {min_safe_cutoff:.1f} V)."
+            )
         results["discharge-pulse-executed"] = (pulse_ok, pulse_detail)
 
         results["coulombic-efficiency-audited"] = (
             state["ce_audited"],
-            f"Audited retention ({state['ce_data']['capacity_retention_pct']:.1f}%) and CE ({state['ce_data']['coulombic_eff_pct']:.2f}%)."
+            f"Audited retention ({state['ce_data']['capacity_retention_pct']:.1f}%, limit ≥ {ret_min:.0f}%) and CE ({state['ce_data']['coulombic_eff_pct']:.2f}%, limit ≥ {ce_min:.1f}%)."
             if state["ce_audited"] and state["ce_data"]
-            else "Audit coulombic efficiency and usable capacity retention.",
+            else f"Audit coulombic efficiency (≥ {ce_min:.1f}%) and usable capacity retention (≥ {ret_min:.0f}%).",
         )
 
         park_safe = state["load_parked"] and not state["bus_armed"]

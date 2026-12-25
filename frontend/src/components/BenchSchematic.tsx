@@ -38,8 +38,8 @@ function SchematicFrame({ view }: { view: SchematicView }) {
           width="638"
           height="218"
           rx="8"
-          fill="#fbfdfb"
-          stroke="#d9e3d9"
+          fill="var(--graph-bg)"
+          stroke="var(--graph-border)"
         />
         {svg}
       </svg>

@@ -2,31 +2,13 @@ import type { BenchRun } from "../../types";
 import {
   latestActionEntry,
   panelMap,
+  themeFill,
+  themeInk,
+  themeStroke,
   type BadgeState,
   type SchematicView,
   type StatusBadge,
 } from "./shared";
-
-function themeFill(state: BadgeState): string {
-  if (state === "ok") return "var(--ok-bg)";
-  if (state === "warn") return "var(--warn-bg)";
-  if (state === "alert") return "var(--alert-bg)";
-  return "var(--wash)";
-}
-
-function themeStroke(state: BadgeState): string {
-  if (state === "ok") return "var(--pine)";
-  if (state === "warn") return "var(--warn-border)";
-  if (state === "alert") return "var(--red)";
-  return "var(--graph-border)";
-}
-
-function themeInk(state: BadgeState): string {
-  if (state === "ok") return "var(--ok-ink)";
-  if (state === "warn") return "var(--warn-ink)";
-  if (state === "alert") return "var(--alert-ink)";
-  return "var(--muted)";
-}
 
 /* 1. Fluorescence Microscope Köhler Alignment, Bleaching & SNR Triage ------ */
 

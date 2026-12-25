@@ -6,6 +6,9 @@ import {
   panelRows,
   parseFirstNumber,
   strokeFor,
+  themeFill,
+  themeInk,
+  themeStroke,
   type BadgeState,
   type StatusBadge,
 } from "./shared";
@@ -1567,27 +1570,6 @@ export function buildLiquidHandlerView(run: BenchRun) {
 }
 
 /* 6. Gamma-Ray MCA Calibration, Dead-Time & Currie MDA Triage --------------- */
-
-function themeFill(state: BadgeState): string {
-  if (state === "ok") return "var(--ok-bg)";
-  if (state === "warn") return "var(--warn-bg)";
-  if (state === "alert") return "var(--alert-bg)";
-  return "var(--wash)";
-}
-
-function themeStroke(state: BadgeState): string {
-  if (state === "ok") return "var(--pine)";
-  if (state === "warn") return "var(--warn-border)";
-  if (state === "alert") return "var(--red)";
-  return "var(--graph-border)";
-}
-
-function themeInk(state: BadgeState): string {
-  if (state === "ok") return "var(--ok-ink)";
-  if (state === "warn") return "var(--warn-ink)";
-  if (state === "alert") return "var(--alert-ink)";
-  return "var(--muted)";
-}
 
 export function buildGammaMcaView(run: BenchRun) {
   const mca = panelMap(run, "Synthetic gamma MCA bench");

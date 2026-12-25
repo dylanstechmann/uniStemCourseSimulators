@@ -1,81 +1,15 @@
-export type StudyToolId =
-  | "dilution"
-  | "buffer"
-  | "enzyme"
-  | "rc"
-  | "diffusion"
-  | "ohm"
-  | "habitat-ledger"
-  | "habitat-outage"
-  | "workspace-overlap"
-  | "water-storage-interval"
-  | "storage-vs-generation-dispatch"
-  | "crystal-diffraction"
-  | "stream-balance"
-  | "tolerance-stack"
-  | "process-capability"
-  | "wlc-polymer-force"
-  | "nernst-ghk-membrane"
-  | "dlvo-colloid-stability"
-  | "scaffold-porosity-modulus"
-  | "reactor-six-factor"
-  | "gamma-shielding-attenuation"
-  | "carnot-rankine-cycle"
-  | "pipe-reynolds-darcy"
-  | "beam-bending-deflection"
-  | "second-order-control-response"
-  | "adc-quantization-nyquist"
-  | "dose-response-hill-binding"
-  | "cell-population-doublings-passage"
-  | "hardy-weinberg-chi-square"
-  | "beer-lambert-lod-calibration"
-  | "arrhenius-eyring-kinetics"
-  | "rlc-impedance-resonance"
-  | "opamp-gain-gbw-margin"
-  | "digital-logic-timing-power"
-  | "projectile-harmonic-dynamics"
-  | "matrix-2x2-eigen-condition"
-  | "numerical-ode-stability-error"
-  | "sample-size-confidence-interval"
-  | "exponential-logistic-growth"
-  | "bolt-preload-shaft-torsion"
-  | "bioethics-dp-fdr-budget"
-  | "biosafety-ach-bigelow-clearance"
-  | "bateman-decay-counting"
-  | "one-group-inhour-prompt-jump"
-  | "counting-statistics-mda"
-  | "dnbr-quality-margin"
-  | "natural-circulation-margin"
-  | "qpcr-amplification-efficiency"
-  | "viral-vector-moi-poisson"
-  | "nanocarrier-two-compartment-pk"
-  | "planar-2link-kinematics-jacobian"
-  | "cache-amat-amdahl-roofline"
-  | "lumped-biot-heat-exchanger"
-  | "euler-buckling-column-capacity"
-  | "boltzmann-partition-quantum-well"
-  | "decay-heat-shutdown-budget"
-  | "activation-saturation-activity"
-  | "fuel-pin-radial-conduction"
-  | "multilayer-shield-transmission"
-  | "optics-abbe-gaussian-snr"
-  | "microfluidic-poiseuille-peclet"
-  | "bioinformatics-fba-hill-fdr"
-  | "bayes-opt-gp-acquisition"
-  | "electrochem-nernst-butler-volmer"
-  | "manufacturing-taylor-mrr-abbe"
-  | "synbio-rbs-toggle-burden"
-  | "hvac-cleanroom-ach-psychrometrics";
+import type { StudyToolMeta } from "./studyToolCatalog";
 
-export type StudyToolCategory =
-  "foundational" | "regenerative" | "autonomous-labs" | "facilities-nuclear";
-
-export const studyToolCategories: { id: StudyToolCategory; label: string }[] = [
-  { id: "foundational", label: "Foundational STEM & Core" },
-  { id: "regenerative", label: "Regenerative & Bioengineering" },
-  { id: "autonomous-labs", label: "Autonomous Labs & Robotics" },
-  { id: "facilities-nuclear", label: "Facilities, Energy & Nuclear" },
-];
+export {
+  studyToolCategories,
+  studyToolCategoryForId,
+  studyToolsForCourse,
+} from "./studyToolCatalog";
+export type {
+  StudyToolCategory,
+  StudyToolId,
+  StudyToolMeta,
+} from "./studyToolCatalog";
 
 type Field = {
   id: string;
@@ -97,17 +31,12 @@ type StudyToolControl = {
   }[];
 };
 
-export type StudyTool = {
-  id: StudyToolId;
-  category: StudyToolCategory;
-  title: string;
-  description: string;
+export type StudyTool = StudyToolMeta & {
   equation: string;
   equationTex: string;
   assumptions: string;
   fields: Field[];
   controls?: StudyToolControl[];
-  courseIds: string[];
 };
 
 export const studyTools: StudyTool[] = [
@@ -3616,7 +3545,7 @@ export const studyTools: StudyTool[] = [
         maximum: 12,
       },
       {
-        id: "Q_rxn",
+        id: "qRxn",
         label: "Reaction quotient Q_rxn",
         initial: "2.0",
         minimum: 0,
@@ -3629,26 +3558,26 @@ export const studyTools: StudyTool[] = [
         minimum: 0,
       },
       {
-        id: "R_s",
+        id: "rS",
         label: "Ohmic series resistance R_s (mΩ)",
         initial: "250",
         minimum: 0,
       },
       {
-        id: "R_ct",
+        id: "rCt",
         label: "Charge-transfer resistance R_ct (mΩ)",
         initial: "150",
         minimum: 0,
       },
       {
-        id: "eta_c",
+        id: "etaC",
         label: "Coulombic efficiency η_c (%)",
         initial: "99",
         minimum: 0,
         maximum: 100,
       },
       {
-        id: "V_c",
+        id: "vC",
         label: "Mean charge voltage V_c (V)",
         initial: "4.10",
         minimum: 0,
@@ -3684,14 +3613,14 @@ export const studyTools: StudyTool[] = [
         exclusiveMinimum: true,
       },
       {
-        id: "C_taylor",
+        id: "cTaylor",
         label: "Taylor speed constant C (m/min)",
         initial: "300",
         minimum: 0,
         exclusiveMinimum: true,
       },
       {
-        id: "n_taylor",
+        id: "nTaylor",
         label: "Taylor exponent n (0 < n ≤ 1)",
         initial: "0.25",
         minimum: 0,
@@ -3713,40 +3642,40 @@ export const studyTools: StudyTool[] = [
         exclusiveMinimum: true,
       },
       {
-        id: "v_f",
+        id: "vF",
         label: "Table feed rate v_f (mm/min)",
         initial: "400",
         minimum: 0,
         exclusiveMinimum: true,
       },
       {
-        id: "f_rev",
+        id: "fRev",
         label: "Feed per revolution f_rev (mm/rev)",
         initial: "0.12",
         minimum: 0,
         exclusiveMinimum: true,
       },
       {
-        id: "r_nose",
+        id: "rNose",
         label: "Tool nose radius r_nose (mm)",
         initial: "0.8",
         minimum: 0,
         exclusiveMinimum: true,
       },
       {
-        id: "L_abbe",
+        id: "lAbbe",
         label: "Abbe offset arm L_abbe (mm)",
         initial: "120",
         minimum: 0,
       },
       {
-        id: "theta_urad",
+        id: "thetaUrad",
         label: "Angular pitch error θ (μrad)",
         initial: "25",
         minimum: 0,
       },
       {
-        id: "alpha_ppm",
+        id: "alphaPpm",
         label: "Thermal expansion CTE α (ppm/K)",
         initial: "11.7",
         minimum: 0,
@@ -3800,27 +3729,27 @@ export const studyTools: StudyTool[] = [
         maximum: 20,
       },
       {
-        id: "V_max",
+        id: "vMax",
         label: "Max promoter rate V_max (a.u./min)",
         initial: "100",
         minimum: 0,
         exclusiveMinimum: true,
       },
       {
-        id: "f_leak",
+        id: "fLeak",
         label: "Basal leak fraction f_leak (0–1)",
         initial: "0.05",
         minimum: 0,
         maximum: 1,
       },
       {
-        id: "b_load",
+        id: "bLoad",
         label: "Ribosomal burden load b_load (≥ 0)",
         initial: "0.25",
         minimum: 0,
       },
       {
-        id: "g_0",
+        id: "g0",
         label: "Baseline host growth rate g_0 (h⁻¹)",
         initial: "1.2",
         minimum: 0,
@@ -3843,7 +3772,7 @@ export const studyTools: StudyTool[] = [
     equation:
       "k_eff = ACH·(η_hepa/100); C(t)/C₀ = 100·exp(−k_eff·t/60); t_99 = 60 ln(100)/k_eff; Q_cond = U·A_env·ΔT/1000; Q_vent_net = (1 − ε_erv/100)·ρ c_p Q_vent ΔT; Q_saved = (ε_erv/100)·ρ c_p Q_vent ΔT",
     equationTex:
-      "\\begin{gathered} k_{\\mathrm{eff}} = \\mathrm{ACH}\\,\\frac{\\eta_{\\mathrm{hepa}}}{100}, \\quad \\frac{C(t)}{C_0} = \\exp\\!\\left(-k_{\\mathrm{eff}}\\frac{t}{60}\\right), \\quad t_{99} = \\frac{60\\ln 100}{k_{\\mathrm{eff}}} \\\\ Q_{\\mathrm{cond}} = \\frac{U A_{\\mathrm{env}} \\Delta T}{1000}, \\quad Q_{\\mathrm{vent,net}} = \\left(1 - \\frac{\\varepsilon_{\\mathrm{erv}}}{100}\\right)\\rho c_p Q_{\\mathrm{vent}}\\Delta T, \\quad Q_{\\mathrm{saved}} = \\frac{\\varepsilon_{\\mathrm{erv}}}{100}\\,\\rho c_p Q_{\\mathrm{vent}}\\Delta T \\end{gathered}",
+      "\\begin{gathered} k_{\\mathrm{eff}} = \\mathrm{ACH}\\,\\frac{\\eta_{\\mathrm{hepa}}}{100}, \\quad \\frac{C(t)}{C_0} = 100\\,\\exp\\!\\left(-k_{\\mathrm{eff}}\\frac{t}{60}\\right), \\quad t_{99} = \\frac{60\\ln 100}{k_{\\mathrm{eff}}} \\\\ Q_{\\mathrm{cond}} = \\frac{U A_{\\mathrm{env}} \\Delta T}{1000}, \\quad Q_{\\mathrm{vent,net}} = \\left(1 - \\frac{\\varepsilon_{\\mathrm{erv}}}{100}\\right)\\rho c_p Q_{\\mathrm{vent}}\\Delta T, \\quad Q_{\\mathrm{saved}} = \\frac{\\varepsilon_{\\mathrm{erv}}}{100}\\,\\rho c_p Q_{\\mathrm{vent}}\\Delta T \\end{gathered}",
     assumptions:
       "Well-mixed single-zone exponential airborne particle clearance with zero internal particle generation after t = 0 and uniform HEPA single-pass efficiency η_hepa; steady-state 1D conductive envelope heat transfer and dry-air sensible ventilation load using standard sea-level volumetric heat capacity ρ c_p = 1.206 kJ/(m³·K) (ρ = 1.2 kg/m³, c_p = 1.005 kJ/(kg·K)). Limitations: omits non-uniform airflow short-circuiting, continuous occupant particle shedding, latent dehumidification/psychrometric condensation enthalpy, solar/internal equipment gains, infiltration, and fan-power reheat. Synthetic cleanroom HVAC teaching model only — non-operational, not ISO 14644 cleanroom certification, ASHRAE compliance sign-off, or hospital/biosafety ventilation commissioning.",
     fields: [
@@ -3855,7 +3784,7 @@ export const studyTools: StudyTool[] = [
         exclusiveMinimum: true,
       },
       {
-        id: "eta_hepa",
+        id: "etaHepa",
         label: "HEPA filtration efficiency η_hepa (%)",
         initial: "99.97",
         minimum: 0,
@@ -3863,13 +3792,13 @@ export const studyTools: StudyTool[] = [
         maximum: 100,
       },
       {
-        id: "t_min",
+        id: "tMin",
         label: "Elapsed recovery time t_min (min)",
         initial: "10",
         minimum: 0,
       },
       {
-        id: "A_env",
+        id: "aEnv",
         label: "Room envelope area A_env (m²)",
         initial: "120",
         minimum: 0,
@@ -3887,14 +3816,14 @@ export const studyTools: StudyTool[] = [
         minimum: 0,
       },
       {
-        id: "eps_erv",
+        id: "epsErv",
         label: "ERV effectiveness ε_erv (%)",
         initial: "75",
         minimum: 0,
         maximum: 100,
       },
       {
-        id: "Q_vent",
+        id: "qVent",
         label: "Ventilation flow Q_vent (m³/s)",
         initial: "0.5",
         minimum: 0,
@@ -3909,10 +3838,6 @@ export const studyTools: StudyTool[] = [
     ],
   },
 ];
-
-export function studyToolsForCourse(courseId: string): StudyTool[] {
-  return studyTools.filter((tool) => tool.courseIds.includes(courseId));
-}
 
 export type StudyToolResult = {
   label: string;
@@ -6114,14 +6039,19 @@ export function calculateStudyTool(
       const faraday = 96485.33212;
       const eOc =
         values.E0 -
-        ((rGas * values.T) / (values.n * faraday)) * Math.log(values.Q_rxn);
+        ((rGas * values.T) / (values.n * faraday)) * Math.log(values.qRxn);
       if (!Number.isFinite(eOc) || eOc <= 0) {
         throw new Error(
           "Nernst open-circuit potential E_oc must be positive for galvanic discharge (reduce Q_rxn or increase E°).",
         );
       }
-      const rSOhm = values.R_s * 1e-3;
-      const rCtOhm = values.R_ct * 1e-3;
+      if (values.vC < eOc) {
+        throw new Error(
+          "Mean charge voltage V_c must be at least Nernst open-circuit potential E_oc (V_c ≥ E_oc ≥ V_d).",
+        );
+      }
+      const rSOhm = values.rS * 1e-3;
+      const rCtOhm = values.rCt * 1e-3;
       const etaTot = values.I * (rSOhm + rCtOhm);
       if (!Number.isFinite(etaTot) || etaTot > eOc) {
         throw new Error(
@@ -6131,7 +6061,7 @@ export function calculateStudyTool(
       const rawVd = eOc - etaTot;
       const vD = rawVd <= 1e-12 * eOc ? 0 : rawVd;
       const pD = vD * values.I;
-      const etaE = values.eta_c * (vD / values.V_c);
+      const etaE = values.etaC * (vD / values.vC);
       const pOhm = values.I * values.I * rSOhm;
       result = [
         {
@@ -6152,16 +6082,16 @@ export function calculateStudyTool(
       break;
     }
     case "manufacturing-taylor-mrr-abbe": {
-      const tLife = (values.C_taylor / values.V) ** (1 / values.n_taylor);
+      const tLife = (values.cTaylor / values.V) ** (1 / values.nTaylor);
       if (!Number.isFinite(tLife) || tLife <= 0) {
         throw new Error(
           "Taylor tool life exceeds the calculator’s numeric range. Adjust V, C, or n.",
         );
       }
-      const mrr = (values.d * values.w * values.v_f) / 1000;
-      const rA = ((values.f_rev * values.f_rev) / (32 * values.r_nose)) * 1000;
-      const eAbbe = values.L_abbe * values.theta_urad * 1e-3;
-      const eTh = values.L_abbe * values.alpha_ppm * values.dT * 1e-3;
+      const mrr = (values.d * values.w * values.vF) / 1000;
+      const rA = ((values.fRev * values.fRev) / (32 * values.rNose)) * 1000;
+      const eAbbe = values.lAbbe * values.thetaUrad * 1e-3;
+      const eTh = values.lAbbe * values.alphaPpm * values.dT * 1e-3;
       const eTot = eAbbe + eTh;
       result = [
         { label: "Taylor tool life T_life", value: tLife, unit: "min" },
@@ -6191,18 +6121,18 @@ export function calculateStudyTool(
           phi = 1 / (1 + (values.R / values.K) ** values.n);
         }
       }
-      const activityFrac = values.f_leak + (1 - values.f_leak) * phi;
-      const yUnburdened = values.V_max * activityFrac;
+      const activityFrac = values.fLeak + (1 - values.fLeak) * phi;
+      const yUnburdened = values.vMax * activityFrac;
       if (!Number.isFinite(activityFrac) || activityFrac <= 0) {
         throw new Error(
           "Fold-repression exceeds the calculator’s numeric range when basal leak f_leak = 0 and R/K is extreme.",
         );
       }
       const fc = 1 / activityFrac;
-      const burdenDenom = 1 + values.b_load;
-      const gEff = values.g_0 / burdenDenom;
+      const burdenDenom = 1 + values.bLoad;
+      const gEff = values.g0 / burdenDenom;
       const yEff = yUnburdened / burdenDenom;
-      const growthPenaltyPct = (values.b_load / burdenDenom) * 100;
+      const growthPenaltyPct = (values.bLoad / burdenDenom) * 100;
       result = [
         {
           label: "Repressed steady-state output Y_unburdened",
@@ -6229,16 +6159,16 @@ export function calculateStudyTool(
       break;
     }
     case "hvac-cleanroom-ach-psychrometrics": {
-      const kEff = values.ACH * (values.eta_hepa / 100);
+      const kEff = values.ACH * (values.etaHepa / 100);
       if (!Number.isFinite(kEff) || kEff <= 0) {
         throw new Error("Effective decay rate k_eff must be positive.");
       }
-      const remPct = 100 * Math.exp((-kEff * values.t_min) / 60);
+      const remPct = 100 * Math.exp((-kEff * values.tMin) / 60);
       const t99 = (60 * Math.log(100)) / kEff;
-      const qCond = (values.U * values.A_env * values.dT) / 1000;
+      const qCond = (values.U * values.aEnv * values.dT) / 1000;
       const rhoCpAir = 1.2 * 1.005;
-      const qVentGross = rhoCpAir * values.Q_vent * values.dT;
-      const ervFrac = values.eps_erv / 100;
+      const qVentGross = rhoCpAir * values.qVent * values.dT;
+      const ervFrac = values.epsErv / 100;
       const qSaved = ervFrac * qVentGross;
       const qVentNet = (1 - ervFrac) * qVentGross;
       result = [

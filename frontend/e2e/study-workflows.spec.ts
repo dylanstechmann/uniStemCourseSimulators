@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { readFileSync } from "node:fs";
 
 function monitorApiWrites(page: Page) {
   const writes: string[] = [];
@@ -801,6 +802,18 @@ test("Wave 16: Course Overview track badges & prerequisite readiness, study-plan
     expect(download.suggestedFilename()).toContain(
       "track-energy-systems-electrochemistry-thermal",
     );
+    const downloadedPath = await download.path();
+    expect(downloadedPath).toBeTruthy();
+    const downloadedMarkdown = readFileSync(downloadedPath!, "utf8");
+    expect(downloadedMarkdown).toContain(
+      "# Energy Systems, Electrochemistry & Sustainable Facility Power — Self-Study Plan",
+    );
+    expect(downloadedMarkdown).toContain("## Foundation");
+    expect(downloadedMarkdown).toContain("## Core");
+    expect(downloadedMarkdown).toContain("## Advanced");
+    expect(downloadedMarkdown).toContain(
+      "Electrochemical Nernst potential, cell polarization & round-trip efficiency",
+    );
     await expectWcagAA(page);
 
     // 2. Open the new Electrochemistry Study Tool via track-scoped Study Tools link
@@ -817,12 +830,29 @@ test("Wave 16: Course Overview track badges & prerequisite readiness, study-plan
         name: "Electrochemical Nernst potential, cell polarization & round-trip efficiency",
       })
       .click();
+    await expect(
+      page.getByRole("heading", {
+        name: "Electrochemical Nernst potential, cell polarization & round-trip efficiency",
+        exact: true,
+      }),
+    ).toBeVisible({ timeout: 15_000 });
     await page.getByRole("button", { name: "Calculate", exact: true }).click();
     await expect(page.locator('svg[role="img"]').first()).toBeVisible();
-    await expect(page.locator(".katex").first()).toBeVisible();
+    await expect(page.locator(".katex").first()).toBeVisible({
+      timeout: 15_000,
+    });
     await expectWcagAA(page);
 
-    // 3. Verify both Wave 16 Bench Practice simulators + SVG schematics in Dark mode
+    // 3. Verify both Wave 16 Bench Practice simulators + SVG schematics in Light, Dark, and High-Contrast Dark modes
+    const darkModeBtn = page.getByRole("button", {
+      name: "Dark mode",
+      exact: true,
+    });
+    const higherContrastBtn = page.getByRole("button", {
+      name: "Higher contrast",
+      exact: true,
+    });
+
     await page.goto(
       "/#/bench/battery-eis-and-capacity-fade-triage?seed=11&mode=guided",
     );
@@ -834,8 +864,13 @@ test("Wave 16: Course Overview track badges & prerequisite readiness, study-plan
     ).toBeVisible({ timeout: 15_000 });
     await page.getByRole("button", { name: "Start run", exact: true }).click();
     await expect(page.locator(".bench-schematic svg")).toBeVisible();
-    await page.getByRole("button", { name: "Dark mode", exact: true }).click();
     await expectWcagAA(page);
+    await darkModeBtn.click();
+    await expectWcagAA(page);
+    await higherContrastBtn.click();
+    await expectWcagAA(page);
+    await higherContrastBtn.click();
+    await darkModeBtn.click();
 
     await page.goto(
       "/#/bench/cleanroom-hepa-pressure-cascade-triage?seed=23&mode=guided",
@@ -849,7 +884,12 @@ test("Wave 16: Course Overview track badges & prerequisite readiness, study-plan
     await page.getByRole("button", { name: "Start run", exact: true }).click();
     await expect(page.locator(".bench-schematic svg")).toBeVisible();
     await expectWcagAA(page);
-    await page.getByRole("button", { name: "Dark mode", exact: true }).click();
+    await darkModeBtn.click();
+    await expectWcagAA(page);
+    await higherContrastBtn.click();
+    await expectWcagAA(page);
+    await higherContrastBtn.click();
+    await darkModeBtn.click();
 
     // 4. Guest session: enroll in a prerequisite, verify Course Overview track badges + prerequisite readiness chips
     await page.goto("/#/account");

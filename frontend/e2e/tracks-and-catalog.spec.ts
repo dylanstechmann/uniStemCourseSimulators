@@ -132,7 +132,7 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
     regenCard.getByRole("heading", { name: "Core", exact: true }),
   ).toBeVisible();
   await expect(
-    regenCard.getByRole("heading", { name: "Advanced & Queued", exact: true }),
+    regenCard.getByRole("heading", { name: "Advanced", exact: true }),
   ).toBeVisible();
   await expect(
     regenCard.getByRole("heading", {

@@ -78,6 +78,15 @@ export function parseValues(
     const raw = input[field.id]?.trim();
     const value = Number(raw);
     if (!raw || !Number.isFinite(value)) return null;
+    if (
+      field.minimum !== undefined &&
+      (field.exclusiveMinimum ? value <= field.minimum : value < field.minimum)
+    ) {
+      return null;
+    }
+    if (field.maximum !== undefined && value > field.maximum) {
+      return null;
+    }
     values[field.id] = value;
   }
   return values;

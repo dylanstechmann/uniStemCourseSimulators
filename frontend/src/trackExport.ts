@@ -1,5 +1,5 @@
 import type { BenchProtocolMeta } from "./benchCatalog";
-import type { StudyTool } from "./studyTools";
+import type { StudyToolMeta } from "./studyToolCatalog";
 import type { CurriculumNode, DegreeTrack } from "./types";
 
 export interface TrackStudyPlanExportInput {
@@ -7,7 +7,7 @@ export interface TrackStudyPlanExportInput {
   nodesById: ReadonlyMap<string, CurriculumNode>;
   enrolledCourseIds: ReadonlySet<string> | readonly string[];
   studyTools: readonly Pick<
-    StudyTool,
+    StudyToolMeta,
     "id" | "title" | "description" | "courseIds"
   >[];
   benchProtocols: readonly Pick<
@@ -49,7 +49,7 @@ export function buildTrackStudyPlanMarkdown({
     `> **Self-study notice:** ${disclaimer}`,
     "",
     `- **Goal:** ${track.goal}`,
-    `- **Enrollment progress:** ${enrolledCount} of ${allTrackCourseIds.length} courses enrolled`,
+    `- **Enrollment progress:** ${enrolledCount} of ${allTrackCourseIds.length} courses enrolled (\`[x]\` = enrolled)`,
     "",
   ];
 
@@ -150,13 +150,15 @@ export function downloadTrackStudyPlanMarkdown(
     return false;
   }
 
+  let link: HTMLAnchorElement | null = null;
   let objectUrl = "";
+  let succeeded = false;
   try {
     const blob = new Blob([markdown], {
       type: "text/markdown;charset=utf-8",
     });
     objectUrl = URL.createObjectURL(blob);
-    const link = document.createElement("a");
+    link = document.createElement("a");
     link.href = objectUrl;
     const safeId =
       track.id.replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "") ||
@@ -164,16 +166,33 @@ export function downloadTrackStudyPlanMarkdown(
     link.download = `${safeId}-study-plan.md`;
     document.body.append(link);
     link.click();
-    link.remove();
+    succeeded = true;
     return true;
-  } catch {
-    return false;
-  } finally {
+  } catch (error) {
+    console.warn("Failed to download track study plan Markdown:", error);
     if (objectUrl && typeof URL.revokeObjectURL === "function") {
       try {
         URL.revokeObjectURL(objectUrl);
       } catch {
         // Ignore teardown error from synthetic URL implementations.
+      }
+    }
+    return false;
+  } finally {
+    link?.remove();
+    if (succeeded && objectUrl && typeof URL.revokeObjectURL === "function") {
+      const urlToRevoke = objectUrl;
+      const revoke = () => {
+        try {
+          URL.revokeObjectURL(urlToRevoke);
+        } catch {
+          // Ignore teardown error from synthetic URL implementations.
+        }
+      };
+      if (typeof setTimeout === "function") {
+        setTimeout(revoke, 10_000);
+      } else {
+        revoke();
       }
     }
   }

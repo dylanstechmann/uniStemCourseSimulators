@@ -1,5 +1,6 @@
 import katex from "katex";
 import { describe, expect, it } from "vitest";
+import { studyToolCatalog } from "./studyToolCatalog";
 import {
   calculateStudyTool,
   studyToolCategories,
@@ -1857,8 +1858,27 @@ describe("Wave 16C-1 new course study tools", () => {
     "hvac-cleanroom-ach-psychrometrics",
   ];
 
-  it("renders strict KaTeX equationTex for all 67 tools and enforces synthetic/limitations copy without raw E-notation", () => {
+  it("renders strict KaTeX equationTex for all 67 tools, matches studyToolCatalog parity, uses camelCase field IDs, and enforces synthetic/limitations copy without raw E-notation", () => {
     expect(studyTools).toHaveLength(67);
+    expect(studyToolCatalog).toHaveLength(67);
+    expect(
+      studyTools.map(({ id, category, title, description, courseIds }) => ({
+        id,
+        category,
+        title,
+        description,
+        courseIds,
+      })),
+    ).toEqual(studyToolCatalog);
+    for (const tool of studyTools) {
+      for (const field of tool.fields) {
+        expect(field.id).not.toContain("_");
+      }
+    }
+    const hvacTool = studyTools.find(
+      (item) => item.id === "hvac-cleanroom-ach-psychrometrics",
+    )!;
+    expect(hvacTool.equationTex).toContain("100\\,\\exp");
     const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
     for (const id of wave16Ids) {
       const tool = studyTools.find((item) => item.id === id)!;
@@ -1903,7 +1923,7 @@ describe("Wave 16C-1 new course study tools", () => {
 
     const openCircuit = calculate("electrochem-nernst-butler-volmer", {
       I: "0",
-      Q_rxn: "1",
+      qRxn: "1",
     });
     expect(openCircuit[0].value).toBeCloseTo(3.7, 6);
     expect(openCircuit[1].value).toBe(0);
@@ -1918,9 +1938,12 @@ describe("Wave 16C-1 new course study tools", () => {
       calculate("electrochem-nernst-butler-volmer", { I: "20" }),
     ).toThrow(/short-circuit/);
     expect(() =>
+      calculate("electrochem-nernst-butler-volmer", { vC: "3.2" }),
+    ).toThrow(/V_c must be at least/);
+    expect(() =>
       calculate("electrochem-nernst-butler-volmer", {
         E0: "0.01",
-        Q_rxn: "1000",
+        qRxn: "1000",
       }),
     ).toThrow(/must be positive/);
     expect(
@@ -1945,14 +1968,14 @@ describe("Wave 16C-1 new course study tools", () => {
     expect(doubleSpeed[0].value).toBeCloseTo(1, 6);
 
     const zeroOffset = calculate("manufacturing-taylor-mrr-abbe", {
-      L_abbe: "0",
+      lAbbe: "0",
     });
     expect(zeroOffset[3].value).toBe(0);
     expect(zeroOffset[4].value).toBe(0);
     expect(zeroOffset[5].value).toBe(0);
 
     expect(() =>
-      calculate("manufacturing-taylor-mrr-abbe", { n_taylor: "1.2" }),
+      calculate("manufacturing-taylor-mrr-abbe", { nTaylor: "1.2" }),
     ).toThrow(/at most 1/);
     expect(() =>
       calculate("manufacturing-taylor-mrr-abbe", { V: "0" }),
@@ -1960,8 +1983,8 @@ describe("Wave 16C-1 new course study tools", () => {
     expect(() =>
       calculate("manufacturing-taylor-mrr-abbe", {
         V: "1",
-        C_taylor: "1000",
-        n_taylor: "0.001",
+        cTaylor: "1000",
+        nTaylor: "0.001",
       }),
     ).toThrow(/numeric range/);
     expect(
@@ -1981,7 +2004,7 @@ describe("Wave 16C-1 new course study tools", () => {
 
     const unrepressed = calculate("synbio-rbs-toggle-burden", {
       R: "0",
-      b_load: "0",
+      bLoad: "0",
     });
     expect(unrepressed[0].value).toBeCloseTo(100, 6);
     expect(unrepressed[1].value).toBeCloseTo(1, 6);
@@ -2000,11 +2023,11 @@ describe("Wave 16C-1 new course study tools", () => {
       calculate("synbio-rbs-toggle-burden", {
         R: "1e100",
         n: "20",
-        f_leak: "0",
+        fLeak: "0",
       }),
     ).toThrow(/numeric range/);
     expect(() =>
-      calculate("synbio-rbs-toggle-burden", { f_leak: "1.1" }),
+      calculate("synbio-rbs-toggle-burden", { fLeak: "1.1" }),
     ).toThrow(/at most 1/);
     expect(
       studyToolsForCourse("synthetic-biology-genetic-circuits").map(
@@ -2033,18 +2056,18 @@ describe("Wave 16C-1 new course study tools", () => {
     expect(res[4].value + res[5].value).toBeCloseTo(qGross, 6);
 
     const zeroTimeNoErv = calculate("hvac-cleanroom-ach-psychrometrics", {
-      t_min: "0",
-      eps_erv: "0",
+      tMin: "0",
+      epsErv: "0",
     });
     expect(zeroTimeNoErv[1].value).toBeCloseTo(100, 6);
     expect(zeroTimeNoErv[4].value).toBeCloseTo(qGross, 6);
     expect(zeroTimeNoErv[5].value).toBe(0);
 
     expect(() =>
-      calculate("hvac-cleanroom-ach-psychrometrics", { eta_hepa: "0" }),
+      calculate("hvac-cleanroom-ach-psychrometrics", { etaHepa: "0" }),
     ).toThrow(/greater than 0/);
     expect(() =>
-      calculate("hvac-cleanroom-ach-psychrometrics", { eps_erv: "105" }),
+      calculate("hvac-cleanroom-ach-psychrometrics", { epsErv: "105" }),
     ).toThrow(/at most 100/);
     expect(
       studyToolsForCourse("hvac-cleanrooms-environmental-control").map(

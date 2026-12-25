@@ -16,6 +16,7 @@ from courselab.grading import grade
 from courselab.schemas import AttemptRequest
 from courselab.symbolic import SymbolicExpressionError, equivalent
 from courselab.units import parse_unit
+from courselab.variants import resolve_variant
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/hvac-cleanrooms-environmental-control"
@@ -565,10 +566,7 @@ def test_numeric_items_recompute_and_grade(qid: str, family: str, params: list):
 
 @pytest.mark.parametrize("qid,vid,family,params", VARIANT_CASES)
 def test_variant_items_recompute_and_grade(qid: str, vid: str, family: str, params: list):
-    parent = BANK[qid]
-    variant = next(v for v in parent["randomization"]["variants"] if v["id"] == vid)
-    resolved = {k: v for k, v in parent.items() if k != "randomization"}
-    resolved.update({k: v for k, v in variant.items() if k != "id"})
+    resolved = resolve_variant(BANK[qid], vid)
     spec = resolved["solution_spec"]
     expected = calc(family, params)
     assert spec["answer"] == pytest.approx(expected, abs=spec["tolerance"]), (qid, vid)

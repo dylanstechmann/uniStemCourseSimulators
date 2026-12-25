@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { useRef } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { benchCatalog } from "../benchCatalog";
-import { studyTools } from "../studyTools";
+import { studyToolCatalog } from "../studyToolCatalog";
 import type { CourseSummary, DegreeTrack } from "../types";
 import { openQuickJumpDialog, QuickJumpDialog } from "./QuickJumpDialog";
 
@@ -75,7 +75,7 @@ describe("QuickJumpDialog native modal palette", () => {
     expect(searchInput).toHaveAttribute("autofocus");
     expect(
       screen.getByText(
-        `Search across ${courses.length} courses, ${studyTools.length} study tools, and ${benchCatalog.length} bench simulations.`,
+        `Search across ${courses.length} courses, ${studyToolCatalog.length} study tools, and ${benchCatalog.length} bench simulations.`,
       ),
     ).toBeInTheDocument();
 
@@ -196,7 +196,7 @@ describe("QuickJumpDialog native modal palette", () => {
     expect(dialog.open).toBe(true);
     expect(
       screen.getByText(
-        `Search across ${degreeTracks.length} degree tracks, ${courses.length} courses, ${studyTools.length} study tools, and ${benchCatalog.length} bench simulations.`,
+        `Search across ${degreeTracks.length} degree tracks, ${courses.length} courses, ${studyToolCatalog.length} study tools, and ${benchCatalog.length} bench simulations.`,
       ),
     ).toBeInTheDocument();
 

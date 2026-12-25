@@ -1,31 +1,18 @@
 import type { BenchRun } from "../../types";
 import {
-  latestActionEntry,
+  finiteNumber,
   panelMap,
+  readoutData,
+  themeFill,
+  themeInk,
+  themeStroke,
   type BadgeState,
   type SchematicView,
   type StatusBadge,
 } from "./shared";
 
-function themeFill(state: BadgeState): string {
-  if (state === "ok") return "var(--ok-bg)";
-  if (state === "warn") return "var(--warn-bg)";
-  if (state === "alert") return "var(--alert-bg)";
-  return "var(--wash)";
-}
-
-function themeStroke(state: BadgeState): string {
-  if (state === "ok") return "var(--pine)";
-  if (state === "warn") return "var(--warn-border)";
-  if (state === "alert") return "var(--red)";
-  return "var(--graph-border)";
-}
-
-function themeInk(state: BadgeState): string {
-  if (state === "ok") return "var(--ok-ink)";
-  if (state === "warn") return "var(--warn-ink)";
-  if (state === "alert") return "var(--alert-ink)";
-  return "var(--muted)";
+function wave16Stroke(state: BadgeState): string {
+  return state === "alert" ? "var(--legend-secondary)" : themeStroke(state);
 }
 
 type NyquistPoint = {
@@ -41,51 +28,29 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
   const interlockRaw =
     bench.get("Enclosure thermal interlock") ??
     "NOT VERIFIED (enclosure thermal interlock & scope boundary pending)";
-  const ocvRaw = bench.get("4S cell OCV & balance") ?? "not scanned";
-  const tcRaw = bench.get("Thermocouple continuity") ?? "not checked";
-  const eisRaw = bench.get("EIS Nyquist sweep (0.1 Hz–10 kHz)") ?? "not swept";
-  const pulseRaw = bench.get("1C reference discharge pulse") ?? "not run";
-  const ceRaw = bench.get("Capacity retention & CE audit") ?? "not audited";
 
   const interlockVerified = interlockRaw.startsWith("VERIFIED");
   const loadParked = interlockRaw.startsWith("PARKED SAFE");
   const boundaryState: BadgeState =
     interlockVerified || loadParked ? "ok" : "warn";
 
-  const ocvEntry = latestActionEntry(run.log, "scan_four_cell_ocv_balance");
-  const tcEntry = latestActionEntry(run.log, "check_thermocouple_continuity");
-  const eisEntry = latestActionEntry(run.log, "run_eis_sweep");
-  const pulseEntry = latestActionEntry(run.log, "run_1c_discharge_pulse");
-  const ceEntry = latestActionEntry(
-    run.log,
-    "audit_coulombic_efficiency_retention",
-  );
+  const ocvData = readoutData(run.log, "scan_four_cell_ocv_balance");
+  const tcData = readoutData(run.log, "check_thermocouple_continuity");
+  const eisData = readoutData(run.log, "run_eis_sweep");
+  const pulseData = readoutData(run.log, "run_1c_discharge_pulse");
+  const ceData = readoutData(run.log, "audit_coulombic_efficiency_retention");
 
-  const ocvData = ocvEntry?.events.find((e) => e.kind === "readout")?.data;
-  const tcData = tcEntry?.events.find((e) => e.kind === "readout")?.data;
-  const eisData = eisEntry?.events.find((e) => e.kind === "readout")?.data;
-  const pulseData = pulseEntry?.events.find((e) => e.kind === "readout")?.data;
-  const ceData = ceEntry?.events.find((e) => e.kind === "readout")?.data;
-
-  // 4-cell OCV balance
-  const ocvDone = ocvRaw !== "not scanned" || ocvData !== undefined;
-  const cellVoltages: number[] | null = Array.isArray(ocvData?.cell_voltages_v)
-    ? ocvData.cell_voltages_v.map((v: unknown) => Number(v) || 0)
-    : (() => {
-        const matches = [...ocvRaw.matchAll(/C\d\s+(\d+(?:\.\d+)?)\s*V/g)];
-        return matches.length === 4 ? matches.map((m) => Number(m[1])) : null;
-      })();
-  const spreadMv =
-    typeof ocvData?.spread_mv === "number"
-      ? ocvData.spread_mv
-      : (() => {
-          const m = ocvRaw.match(/spread\s+(\d+(?:\.\d+)?)\s*mV/);
-          return m ? Number(m[1]) : null;
-        })();
-  const balancePass =
-    typeof ocvData?.balance_pass === "boolean"
-      ? ocvData.balance_pass
-      : ocvRaw.includes("PASS");
+  // 4-cell OCV balance (strictly from structured readout.data)
+  const ocvDone = ocvData !== undefined;
+  const rawCells = ocvData?.cell_voltages_v;
+  const cellVoltages: number[] | null =
+    Array.isArray(rawCells) &&
+    rawCells.length === 4 &&
+    rawCells.every((v) => typeof v === "number" && Number.isFinite(v))
+      ? (rawCells as number[])
+      : null;
+  const spreadMv = finiteNumber(ocvData?.spread_mv);
+  const balancePass = ocvData?.balance_pass === true;
   const balanceAlert = ocvDone && !balancePass;
   const balanceState: BadgeState = !ocvDone
     ? "neutral"
@@ -94,48 +59,19 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
       : "ok";
 
   // Thermocouple continuity
-  const tcDone = tcRaw !== "not checked" || tcData !== undefined;
-  const tcPass =
-    typeof tcData?.tc_pass === "boolean"
-      ? tcData.tc_pass
-      : tcRaw.includes("PASS");
+  const tcDone = tcData !== undefined;
+  const tcPass = tcData?.tc_pass === true;
   const tcOpenChannel =
-    typeof tcData?.open_channel === "string"
-      ? tcData.open_channel
-      : (() => {
-          const m = tcRaw.match(/OPEN CIRCUIT on (Cell \d)/);
-          return m ? m[1] : null;
-        })();
+    typeof tcData?.open_channel === "string" ? tcData.open_channel : null;
   const tcAlert = tcDone && !tcPass;
 
   // EIS Randles Nyquist parameters & points
-  const eisDone = eisRaw !== "not swept" || eisData !== undefined;
-  const rSMohm =
-    typeof eisData?.r_s_mohm === "number"
-      ? eisData.r_s_mohm
-      : (() => {
-          const m = eisRaw.match(/R_s\s+(\d+(?:\.\d+)?)\s*mΩ/);
-          return m ? Number(m[1]) : null;
-        })();
-  const rCtMohm =
-    typeof eisData?.r_ct_mohm === "number"
-      ? eisData.r_ct_mohm
-      : (() => {
-          const m = eisRaw.match(/R_ct\s+(\d+(?:\.\d+)?)\s*mΩ/);
-          return m ? Number(m[1]) : null;
-        })();
-  const ohmicAlert =
-    typeof eisData?.ohmic_alert === "boolean"
-      ? eisData.ohmic_alert
-      : eisRaw.includes("OHMIC RISE");
-  const ctAlert =
-    typeof eisData?.ct_alert === "boolean"
-      ? eisData.ct_alert
-      : eisRaw.includes("HIGH R_ct");
-  const ampAlert =
-    typeof eisData?.amplitude_alert === "boolean"
-      ? eisData.amplitude_alert
-      : eisRaw.includes("NONLINEAR");
+  const eisDone = eisData !== undefined;
+  const rSMohm = finiteNumber(eisData?.r_s_mohm);
+  const rCtMohm = finiteNumber(eisData?.r_ct_mohm);
+  const ohmicAlert = eisData?.ohmic_alert === true;
+  const ctAlert = eisData?.ct_alert === true;
+  const ampAlert = eisData?.amplitude_alert === true;
   const eisState: BadgeState = !eisDone
     ? "neutral"
     : ohmicAlert || ctAlert
@@ -149,58 +85,33 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
   )
     ? eisData.nyquist_points
         .map((pt: unknown) => {
-          const rec = pt as Record<string, unknown>;
+          const rec = (pt ?? {}) as Record<string, unknown>;
+          const freqHz = finiteNumber(rec.freq_hz);
+          const zReal = finiteNumber(rec.z_real_mohm);
+          const zNegImag = finiteNumber(rec.z_neg_imag_mohm);
+          if (freqHz === null || zReal === null || zNegImag === null) {
+            return null;
+          }
           return {
-            freq_hz: Number(rec.freq_hz) || 0,
-            z_real_mohm: Number(rec.z_real_mohm) || 0,
-            z_neg_imag_mohm: Number(rec.z_neg_imag_mohm) || 0,
+            freq_hz: freqHz,
+            z_real_mohm: zReal,
+            z_neg_imag_mohm: zNegImag,
           };
         })
-        .filter((pt) => pt.z_real_mohm > 0)
+        .filter((pt): pt is NyquistPoint => pt !== null && pt.z_real_mohm > 0)
     : null;
 
   // 1C discharge pulse & capacity-retention / CE
-  const pulseDone = pulseRaw !== "not run" || pulseData !== undefined;
-  const interlockTripped =
-    typeof pulseData?.interlock_tripped === "boolean"
-      ? pulseData.interlock_tripped
-      : pulseRaw.includes("INTERLOCK TRIP");
-  const earlyCutoff =
-    typeof pulseData?.early_cutoff === "boolean"
-      ? pulseData.early_cutoff
-      : pulseRaw.includes("EARLY CUTOFF");
-  const sagAlert =
-    typeof pulseData?.sag_alert === "boolean"
-      ? pulseData.sag_alert
-      : pulseRaw.includes("HIGH SAG");
+  const pulseDone = pulseData !== undefined;
+  const interlockTripped = pulseData?.interlock_tripped === true;
+  const earlyCutoff = pulseData?.early_cutoff === true;
+  const sagAlert = pulseData?.sag_alert === true;
 
-  const ceDone = ceRaw !== "not audited" || ceData !== undefined;
-  const retentionPct =
-    typeof ceData?.capacity_retention_pct === "number"
-      ? ceData.capacity_retention_pct
-      : (() => {
-          const m = ceRaw.match(/retention\s+(\d+(?:\.\d+)?)%/);
-          return m ? Number(m[1]) : null;
-        })();
-  const cePct =
-    typeof ceData?.coulombic_eff_pct === "number"
-      ? ceData.coulombic_eff_pct
-      : (() => {
-          const m = ceRaw.match(/CE\s+(\d+(?:\.\d+)?)%/);
-          return m ? Number(m[1]) : null;
-        })();
-  const retentionPass =
-    typeof ceData?.retention_pass === "boolean"
-      ? ceData.retention_pass
-      : retentionPct !== null
-        ? retentionPct >= 92.0
-        : false;
-  const cePass =
-    typeof ceData?.ce_pass === "boolean"
-      ? ceData.ce_pass
-      : cePct !== null
-        ? cePct >= 99.0
-        : false;
+  const ceDone = ceData !== undefined;
+  const retentionPct = finiteNumber(ceData?.capacity_retention_pct);
+  const cePct = finiteNumber(ceData?.coulombic_eff_pct);
+  const retentionPass = ceData?.retention_pass === true;
+  const cePass = ceData?.ce_pass === true;
 
   const thermalState: BadgeState =
     tcAlert || interlockTripped
@@ -214,7 +125,7 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
   const retentionState: BadgeState = interlockTripped
     ? "warn"
     : ceDone
-      ? retentionPass && cePass
+      ? retentionPass && cePass && !sagAlert
         ? "ok"
         : "alert"
       : pulseDone && (earlyCutoff || sagAlert)
@@ -227,12 +138,14 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
   const plotW = 280;
   const plotH = 142;
 
-  const maxPtReal = nyquistPoints
-    ? Math.max(...nyquistPoints.map((p) => p.z_real_mohm))
-    : 0;
-  const maxPtImag = nyquistPoints
-    ? Math.max(...nyquistPoints.map((p) => p.z_neg_imag_mohm))
-    : 0;
+  const maxPtReal =
+    nyquistPoints && nyquistPoints.length > 0
+      ? Math.max(...nyquistPoints.map((p) => p.z_real_mohm))
+      : 0;
+  const maxPtImag =
+    nyquistPoints && nyquistPoints.length > 0
+      ? Math.max(...nyquistPoints.map((p) => p.z_neg_imag_mohm))
+      : 0;
   const rTotal =
     rSMohm !== null && rCtMohm !== null ? rSMohm + rCtMohm : maxPtReal;
   const zRealMax = Math.max(
@@ -260,6 +173,52 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
 
   const cellMaxV = cellVoltages ? Math.max(...cellVoltages) : 3.85;
 
+  const cellsTcBadgeLabel = tcAlert
+    ? `TC: OPEN CIRCUIT (${tcOpenChannel ?? "Fault"})`
+    : balanceAlert
+      ? `4S OCV: IMBALANCED (${spreadMv !== null ? `${spreadMv.toFixed(1)} mV` : "high"})`
+      : ocvDone && tcDone && balancePass && tcPass
+        ? `Cells & TCs: PASS${spreadMv !== null ? ` (${spreadMv.toFixed(1)} mV)` : ""}`
+        : ocvDone && balancePass
+          ? "OCV: PASS · TC: pending"
+          : tcDone && tcPass
+            ? "TC: PASS · OCV: pending"
+            : "Cells & TCs: pending";
+
+  const cellsTcBadgeState: BadgeState =
+    tcAlert || balanceAlert
+      ? "alert"
+      : ocvDone && tcDone && balancePass && tcPass
+        ? "ok"
+        : "neutral";
+
+  const eisFlagLabels: string[] = [];
+  if (ohmicAlert) eisFlagLabels.push("OHMIC RISE");
+  if (ctAlert) eisFlagLabels.push("POLARIZATION");
+  if (ampAlert) eisFlagLabels.push("NONLINEAR >15 mV");
+
+  const eisBadgeLabel = !eisDone
+    ? "EIS Nyquist: pending"
+    : eisFlagLabels.length > 0
+      ? ohmicAlert
+        ? `EIS: R_s ${rSMohm !== null ? `${rSMohm.toFixed(1)} mΩ` : "HIGH"} (${eisFlagLabels.join(" · ")})`
+        : ctAlert
+          ? `EIS: R_ct ${rCtMohm !== null ? `${rCtMohm.toFixed(1)} mΩ` : "HIGH"} (${eisFlagLabels.join(" · ")})`
+          : `EIS: ${eisFlagLabels.join(" · ")}`
+      : rSMohm !== null && rCtMohm !== null
+        ? `EIS: R_s ${rSMohm.toFixed(1)} · R_ct ${rCtMohm.toFixed(1)} mΩ (PASS)`
+        : "EIS Nyquist: pending";
+
+  const pulseRetentionBadgeLabel = interlockTripped
+    ? "1C Pulse: INTERLOCK TRIP (0 A)"
+    : ceDone && retentionPct !== null
+      ? `Retention: ${retentionPct.toFixed(1)}%${cePct !== null ? ` · CE ${cePct.toFixed(2)}%` : ""}${sagAlert ? " · HIGH SAG" : ""}${earlyCutoff ? " · EARLY CUTOFF" : ""} (${retentionPass && cePass && !sagAlert && !earlyCutoff ? "PASS" : "ALERT"})`
+      : pulseDone && earlyCutoff
+        ? "1C Pulse: EARLY 3.0 V CUTOFF"
+        : pulseDone && sagAlert
+          ? "1C Pulse: HIGH SAG"
+          : "Pulse & Retention: pending";
+
   const badges: StatusBadge[] = [
     {
       label: loadParked
@@ -270,38 +229,15 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
       state: boundaryState,
     },
     {
-      label: tcAlert
-        ? `TC: OPEN CIRCUIT (${tcOpenChannel ?? "Fault"})`
-        : balanceAlert
-          ? `4S OCV: IMBALANCED (${spreadMv !== null ? `${spreadMv.toFixed(1)} mV` : "high"})`
-          : ocvDone || tcDone
-            ? `Cells & TCs: PASS${spreadMv !== null ? ` (${spreadMv.toFixed(1)} mV)` : ""}`
-            : "Cells & TCs: pending",
-      state:
-        tcAlert || balanceAlert
-          ? "alert"
-          : ocvDone || tcDone
-            ? "ok"
-            : "neutral",
+      label: cellsTcBadgeLabel,
+      state: cellsTcBadgeState,
     },
     {
-      label: ohmicAlert
-        ? `EIS: R_s ${rSMohm !== null ? `${rSMohm.toFixed(1)} mΩ` : "HIGH"} (OHMIC RISE)`
-        : ctAlert
-          ? `EIS: R_ct ${rCtMohm !== null ? `${rCtMohm.toFixed(1)} mΩ` : "HIGH"} (POLARIZATION)`
-          : eisDone && rSMohm !== null && rCtMohm !== null
-            ? `EIS: R_s ${rSMohm.toFixed(1)} · R_ct ${rCtMohm.toFixed(1)} mΩ (PASS)`
-            : "EIS Nyquist: pending",
+      label: eisBadgeLabel,
       state: eisState,
     },
     {
-      label: interlockTripped
-        ? "1C Pulse: INTERLOCK TRIP (0 A)"
-        : ceDone && retentionPct !== null
-          ? `Retention: ${retentionPct.toFixed(1)}%${cePct !== null ? ` · CE ${cePct.toFixed(2)}%` : ""} (${retentionPass && cePass ? "PASS" : "ALERT"})`
-          : pulseDone && earlyCutoff
-            ? "1C Pulse: EARLY 3.0 V CUTOFF"
-            : "Pulse & Retention: pending",
+      label: pulseRetentionBadgeLabel,
       state: retentionState,
     },
   ];
@@ -330,7 +266,7 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
         height="200"
         rx="6"
         fill="var(--paper)"
-        stroke={themeStroke(eisState)}
+        stroke={wave16Stroke(eisState)}
         strokeWidth="1.4"
       />
       <text
@@ -350,9 +286,11 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
         fontWeight="600"
         fill={themeInk(eisState)}
       >
-        {rSMohm !== null && rCtMohm !== null
-          ? `R_s ${rSMohm.toFixed(1)} · R_ct ${rCtMohm.toFixed(1)} mΩ`
-          : "0.1 Hz–10 kHz standby"}
+        {ampAlert
+          ? "NONLINEAR >15 mV"
+          : rSMohm !== null && rCtMohm !== null
+            ? `R_s ${rSMohm.toFixed(1)} · R_ct ${rCtMohm.toFixed(1)} mΩ`
+            : "0.1 Hz–10 kHz standby"}
       </text>
 
       {/* Plot area */}
@@ -495,7 +433,7 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
                 y1={plotY + 12}
                 x2={sx(rSMohm).toFixed(1)}
                 y2={plotY + plotH}
-                stroke={ohmicAlert ? "var(--red)" : "var(--pine)"}
+                stroke={ohmicAlert ? "var(--legend-secondary)" : "var(--pine)"}
                 strokeWidth="1.2"
                 strokeDasharray="3 2"
               />
@@ -503,7 +441,7 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
                 cx={sx(rSMohm).toFixed(1)}
                 cy={plotY + plotH}
                 r="3.4"
-                fill={ohmicAlert ? "var(--red)" : "var(--pine)"}
+                fill={ohmicAlert ? "var(--legend-secondary)" : "var(--pine)"}
               />
               <text
                 x={Math.min(plotX + plotW - 34, sx(rSMohm) + 4).toFixed(1)}
@@ -523,7 +461,9 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
                 y1={plotY + 24}
                 x2={sx(rSMohm + rCtMohm).toFixed(1)}
                 y2={plotY + plotH}
-                stroke={ctAlert ? "var(--red)" : "var(--legend-tertiary)"}
+                stroke={
+                  ctAlert ? "var(--legend-secondary)" : "var(--legend-tertiary)"
+                }
                 strokeWidth="1.2"
                 strokeDasharray="3 2"
               />
@@ -531,7 +471,9 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
                 cx={sx(rSMohm + rCtMohm).toFixed(1)}
                 cy={plotY + plotH}
                 r="3.4"
-                fill={ctAlert ? "var(--red)" : "var(--legend-tertiary)"}
+                fill={
+                  ctAlert ? "var(--legend-secondary)" : "var(--legend-tertiary)"
+                }
               />
               <text
                 x={Math.min(
@@ -552,7 +494,9 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
           <polyline
             points={polylinePts}
             fill="none"
-            stroke={ohmicAlert || ctAlert ? "var(--red)" : "var(--pine)"}
+            stroke={
+              ohmicAlert || ctAlert ? "var(--legend-secondary)" : "var(--pine)"
+            }
             strokeWidth="2.1"
           />
           {nyquistPoints.map((pt, idx) => (
@@ -561,7 +505,11 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
               cx={sx(pt.z_real_mohm).toFixed(1)}
               cy={sy(pt.z_neg_imag_mohm).toFixed(1)}
               r="2.6"
-              fill={ohmicAlert || ctAlert ? "var(--red)" : "var(--pine)"}
+              fill={
+                ohmicAlert || ctAlert
+                  ? "var(--legend-secondary)"
+                  : "var(--pine)"
+              }
               stroke="var(--paper)"
               strokeWidth="0.8"
             />
@@ -596,7 +544,7 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
         height="108"
         rx="6"
         fill={themeFill(balanceState)}
-        stroke={themeStroke(balanceState)}
+        stroke={wave16Stroke(balanceState)}
         strokeWidth="1.4"
       />
       <text
@@ -652,7 +600,11 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
         const hPx = v !== null ? Math.max(6, frac * 46) : 10;
         const by = 91 - hPx;
         const fill =
-          v === null ? "var(--wash)" : isLowCell ? "var(--red)" : "var(--pine)";
+          v === null
+            ? "var(--wash)"
+            : isLowCell
+              ? "var(--legend-secondary)"
+              : "var(--pine)";
         return (
           <g key={idx}>
             <rect
@@ -715,7 +667,7 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
         height="66"
         rx="5"
         fill={themeFill(thermalState)}
-        stroke={themeStroke(thermalState)}
+        stroke={wave16Stroke(thermalState)}
         strokeWidth="1.4"
       />
       <text
@@ -767,7 +719,7 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
         height="66"
         rx="5"
         fill={themeFill(retentionState)}
-        stroke={themeStroke(retentionState)}
+        stroke={wave16Stroke(retentionState)}
         strokeWidth="1.4"
       />
       <text
@@ -792,7 +744,9 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
           ? `${retentionPct.toFixed(1)}%`
           : interlockTripped
             ? "0.0 A TRIP"
-            : "Cap —"}
+            : sagAlert
+              ? "HIGH SAG"
+              : "Cap —"}
       </text>
       <text
         x="554"
@@ -802,11 +756,15 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
         fontWeight="600"
         fill={themeInk(retentionState)}
       >
-        {cePct !== null
-          ? `CE ${cePct.toFixed(2)}% (≥99%)`
-          : earlyCutoff
-            ? "Early 3.0 V Cutoff"
-            : "Target ≥ 92%"}
+        {earlyCutoff
+          ? "Early 3.0 V Cutoff"
+          : sagAlert
+            ? cePct !== null
+              ? `CE ${cePct.toFixed(2)}% · HIGH SAG`
+              : "HIGH SAG"
+            : cePct !== null
+              ? `CE ${cePct.toFixed(2)}% (≥99%)`
+              : "Target ≥ 92%"}
       </text>
     </>
   );
@@ -828,82 +786,33 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
   const scopeRaw =
     bench.get("Manometer zero & AHU boundary") ??
     "NOT ZEROED (manometer zero-check & non-certification scope pending)";
-  const cascadeRaw = bench.get("3-zone pressure cascade") ?? "not scanned";
-  const filterRaw = bench.get("Prefilter & HEPA static ΔP") ?? "not read";
-  const hepaRaw = bench.get("HEPA face vel & perimeter leak") ?? "not scanned";
-  const particleRaw = bench.get("0.5 µm optical particle sweep") ?? "not swept";
-  const doorRaw = bench.get("Airlock door seal & interlock") ?? "not inspected";
 
   const manometerZeroed = scopeRaw.startsWith("ZEROED");
   const ahuStandby = scopeRaw.startsWith("AHU SAFE STANDBY");
   const scopeState: BadgeState = manometerZeroed || ahuStandby ? "ok" : "warn";
 
-  const cascadeEntry = latestActionEntry(run.log, "scan_zone_pressure_cascade");
-  const filterEntry = latestActionEntry(
-    run.log,
-    "read_filter_static_pressure_drops",
-  );
-  const hepaEntry = latestActionEntry(
-    run.log,
-    "scan_hepa_face_and_perimeter_leak",
-  );
-  const particleEntry = latestActionEntry(
-    run.log,
-    "sweep_optical_particle_counter",
-  );
-  const doorEntry = latestActionEntry(
-    run.log,
-    "inspect_door_seal_and_interlock",
-  );
+  const cascadeData = readoutData(run.log, "scan_zone_pressure_cascade");
+  const filterData = readoutData(run.log, "read_filter_static_pressure_drops");
+  const hepaData = readoutData(run.log, "scan_hepa_face_and_perimeter_leak");
+  const particleData = readoutData(run.log, "sweep_optical_particle_counter");
+  const doorData = readoutData(run.log, "inspect_door_seal_and_interlock");
 
-  const cascadeData = cascadeEntry?.events.find(
-    (e) => e.kind === "readout",
-  )?.data;
-  const filterData = filterEntry?.events.find(
-    (e) => e.kind === "readout",
-  )?.data;
-  const hepaData = hepaEntry?.events.find((e) => e.kind === "readout")?.data;
-  const particleData = particleEntry?.events.find(
-    (e) => e.kind === "readout",
-  )?.data;
-  const doorData = doorEntry?.events.find((e) => e.kind === "readout")?.data;
-
-  // 3-zone cascade pressures
-  const cascadeDone = cascadeRaw !== "not scanned" || cascadeData !== undefined;
-  const dpSA =
-    typeof cascadeData?.dp_suite_to_airlock_pa === "number"
-      ? cascadeData.dp_suite_to_airlock_pa
-      : (() => {
-          const m = cascadeRaw.match(
-            /Suite→Airlock\s*([+-]?\d+(?:\.\d+)?)\s*Pa/,
-          );
-          return m ? Number(m[1]) : null;
-        })();
-  const dpAC =
-    typeof cascadeData?.dp_airlock_to_corridor_pa === "number"
-      ? cascadeData.dp_airlock_to_corridor_pa
-      : (() => {
-          const m = cascadeRaw.match(
-            /Airlock→Corridor\s*([+-]?\d+(?:\.\d+)?)\s*Pa/,
-          );
-          return m ? Number(m[1]) : null;
-        })();
+  // 3-zone cascade pressures (strictly from structured readout.data)
+  const cascadeDone = cascadeData !== undefined;
+  const dpSA = finiteNumber(cascadeData?.dp_suite_to_airlock_pa);
+  const dpAC = finiteNumber(cascadeData?.dp_airlock_to_corridor_pa);
+  const suiteVsCorrRaw = finiteNumber(cascadeData?.suite_vs_corridor_pa);
   const suiteVsCorr =
-    typeof cascadeData?.suite_vs_corridor_pa === "number"
-      ? cascadeData.suite_vs_corridor_pa
+    suiteVsCorrRaw !== null
+      ? suiteVsCorrRaw
       : dpSA !== null && dpAC !== null
         ? Number((dpSA + dpAC).toFixed(1))
         : null;
   const reversalAlert =
-    typeof cascadeData?.reversal_alert === "boolean"
-      ? cascadeData.reversal_alert
-      : (dpSA !== null && dpSA < 0) ||
-        (dpAC !== null && dpAC < 0) ||
-        cascadeRaw.includes("REVERSAL");
-  const cascadePass =
-    typeof cascadeData?.cascade_pass === "boolean"
-      ? cascadeData.cascade_pass
-      : cascadeRaw.includes("PASS");
+    cascadeData?.reversal_alert === true ||
+    (dpSA !== null && dpSA < 0) ||
+    (dpAC !== null && dpAC < 0);
+  const cascadePass = cascadeData?.cascade_pass === true;
   const cascadeState: BadgeState = !cascadeDone
     ? "neutral"
     : reversalAlert
@@ -913,100 +822,65 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         : "warn";
 
   // Filter static pressure drops
-  const filterDone = filterRaw !== "not read" || filterData !== undefined;
-  const prefilterDp =
-    typeof filterData?.prefilter_dp_pa === "number"
-      ? filterData.prefilter_dp_pa
-      : (() => {
-          const m = filterRaw.match(/Prefilter\s+(\d+(?:\.\d+)?)\s*Pa/);
-          return m ? Number(m[1]) : null;
-        })();
-  const hepaDp =
-    typeof filterData?.hepa_dp_pa === "number"
-      ? filterData.hepa_dp_pa
-      : (() => {
-          const m = filterRaw.match(/HEPA\s+(\d+(?:\.\d+)?)\s*Pa/);
-          return m ? Number(m[1]) : null;
-        })();
-  const prefilterAlert =
-    typeof filterData?.prefilter_alert === "boolean"
-      ? filterData.prefilter_alert
-      : (prefilterDp !== null && prefilterDp > 250) ||
-        filterRaw.includes("PREFILTER LOADED");
-  const hepaDpAlert =
-    typeof filterData?.hepa_dp_alert === "boolean"
-      ? filterData.hepa_dp_alert
-      : (hepaDp !== null && hepaDp > 350) || filterRaw.includes("HEPA LOADED");
+  const filterDone = filterData !== undefined;
+  const prefilterDp = finiteNumber(filterData?.prefilter_dp_pa);
+  const hepaDp = finiteNumber(filterData?.hepa_dp_pa);
+  const prefilterAlert = filterData?.prefilter_alert === true;
+  const hepaDpAlert = filterData?.hepa_dp_alert === true;
+  const filtersPass =
+    typeof filterData?.filters_pass === "boolean"
+      ? filterData.filters_pass
+      : filterDone && !prefilterAlert && !hepaDpAlert;
 
   // HEPA face velocity & perimeter leak
-  const hepaDone = hepaRaw !== "not scanned" || hepaData !== undefined;
-  const faceVel =
-    typeof hepaData?.face_velocity_m_s === "number"
-      ? hepaData.face_velocity_m_s
-      : (() => {
-          const m = hepaRaw.match(/face vel\s+(\d+(?:\.\d+)?)\s*m\/s/);
-          return m ? Number(m[1]) : null;
-        })();
-  const leakPct =
-    typeof hepaData?.perimeter_leak_pct === "number"
-      ? hepaData.perimeter_leak_pct
-      : (() => {
-          const m = hepaRaw.match(/perimeter leak\s+(\d+(?:\.\d+)?)%/);
-          return m ? Number(m[1]) : null;
-        })();
-  const leakAlert =
-    typeof hepaData?.leak_alert === "boolean"
-      ? hepaData.leak_alert
-      : (leakPct !== null && leakPct > 0.01) || hepaRaw.includes("GASKET LEAK");
-  const velAlert =
-    typeof hepaData?.velocity_alert === "boolean"
-      ? hepaData.velocity_alert
-      : (faceVel !== null && (faceVel < 0.36 || faceVel > 0.54)) ||
-        hepaRaw.includes("LOW FACE VEL");
+  const hepaDone = hepaData !== undefined;
+  const faceVel = finiteNumber(hepaData?.face_velocity_m_s);
+  const leakPct = finiteNumber(hepaData?.perimeter_leak_pct);
+  const scanSpeedValid =
+    typeof hepaData?.speed_valid === "boolean" ? hepaData.speed_valid : true;
+  const leakAlert = hepaData?.leak_alert === true;
+  const velAlert = hepaData?.velocity_alert === true;
+  const hepaPass =
+    typeof hepaData?.hepa_pass === "boolean"
+      ? hepaData.hepa_pass
+      : hepaDone && scanSpeedValid && !leakAlert && !velAlert;
 
   // Door seal & interlock
-  const doorDone = doorRaw !== "not inspected" || doorData !== undefined;
-  const doorPass =
-    typeof doorData?.door_pass === "boolean"
-      ? doorData.door_pass
-      : doorRaw.includes("(PASS)");
+  const doorDone = doorData !== undefined;
+  const doorPass = doorData?.door_pass === true;
   const doorFail = doorDone && !doorPass;
 
   // 0.5 um particles
-  const particleDone =
-    particleRaw !== "not swept" || particleData !== undefined;
-  const particles =
-    typeof particleData?.particles_05_per_m3 === "number"
-      ? particleData.particles_05_per_m3
-      : (() => {
-          const m = particleRaw.match(/([\d,]+)\s*\/m³/);
-          return m ? Number(m[1].replace(/,/g, "")) : null;
-        })();
-  const iso7Pass =
-    typeof particleData?.iso7_pass === "boolean"
-      ? particleData.iso7_pass
-      : particles !== null
-        ? particles <= 352000
-        : false;
+  const particleDone = particleData !== undefined;
+  const particles = finiteNumber(particleData?.particles_05_per_m3);
+  const volumeValid =
+    typeof particleData?.volume_valid === "boolean"
+      ? particleData.volume_valid
+      : true;
+  const iso7Pass = particleData?.iso7_pass === true;
   const particleState: BadgeState = !particleDone
     ? "neutral"
-    : iso7Pass
-      ? "ok"
-      : "alert";
+    : !iso7Pass
+      ? "alert"
+      : !volumeValid
+        ? "warn"
+        : "ok";
 
   const filterCardState: BadgeState =
     prefilterAlert || hepaDpAlert || leakAlert
       ? "alert"
-      : velAlert
+      : velAlert || (hepaDone && !scanSpeedValid)
         ? "warn"
-        : filterDone || hepaDone
+        : filterDone && hepaDone && filtersPass && hepaPass
           ? "ok"
           : "neutral";
 
   const suiteZoneState: BadgeState =
     reversalAlert || leakAlert
       ? "alert"
-      : velAlert || (cascadeDone && !cascadePass)
+      : velAlert ||
+          (hepaDone && !scanSpeedValid) ||
+          (cascadeDone && !cascadePass)
         ? "warn"
         : cascadeDone || hepaDone
           ? "ok"
@@ -1047,6 +921,64 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
   const formatSignedPa = (val: number | null) =>
     val === null ? "—" : `${val >= 0 ? "+" : ""}${val.toFixed(1)} Pa`;
 
+  const allFiltersHepaDoorDone = filterDone && hepaDone && doorDone;
+  const allFiltersHepaDoorPass =
+    allFiltersHepaDoorDone && filtersPass && hepaPass && doorPass;
+
+  let filtersHepaDoorBadgeLabel = "Filters & Door: pending";
+  let filtersHepaDoorBadgeState: BadgeState = "neutral";
+  if (leakAlert) {
+    filtersHepaDoorBadgeLabel = `HEPA: GASKET LEAK (${leakPct !== null ? `${leakPct.toFixed(3)}%` : ">0.01%"})`;
+    filtersHepaDoorBadgeState = "alert";
+  } else if (prefilterAlert) {
+    filtersHepaDoorBadgeLabel = `Prefilter: LOADED (${prefilterDp !== null ? `${prefilterDp.toFixed(0)} Pa` : ">250 Pa"})`;
+    filtersHepaDoorBadgeState = "alert";
+  } else if (hepaDpAlert) {
+    filtersHepaDoorBadgeLabel = `HEPA ΔP: LOADED (${hepaDp !== null ? `${hepaDp.toFixed(0)} Pa` : ">350 Pa"})`;
+    filtersHepaDoorBadgeState = "alert";
+  } else if (doorFail) {
+    filtersHepaDoorBadgeLabel = "Airlock Door: INTERLOCK FAIL";
+    filtersHepaDoorBadgeState = "alert";
+  } else if (hepaDone && !scanSpeedValid) {
+    filtersHepaDoorBadgeLabel = "HEPA: SCAN TOO FAST";
+    filtersHepaDoorBadgeState = "warn";
+  } else if (hepaDone && velAlert) {
+    filtersHepaDoorBadgeLabel = `HEPA: LOW FACE VEL (${faceVel !== null ? `${faceVel.toFixed(2)} m/s` : "low"})`;
+    filtersHepaDoorBadgeState = "warn";
+  } else if (allFiltersHepaDoorPass) {
+    filtersHepaDoorBadgeLabel = "Filters, HEPA & Door: PASS";
+    filtersHepaDoorBadgeState = "ok";
+  } else if (filterDone || hepaDone || doorDone) {
+    const doneLabels: string[] = [];
+    if (filterDone) doneLabels.push("Filters: PASS");
+    if (hepaDone) doneLabels.push("HEPA: PASS");
+    if (doorDone) doneLabels.push("Door: PASS");
+    filtersHepaDoorBadgeLabel = `${doneLabels.join(" · ")} · pending`;
+    filtersHepaDoorBadgeState = "neutral";
+  }
+
+  const particleBadgeLabel =
+    particleDone && particles !== null
+      ? `0.5 µm: ${particles.toLocaleString("en-US")} /m³ (${iso7Pass ? "ISO-7 PASS" : "ISO-7 FAIL"}${!volumeValid ? " · UNDER-SAMPLED" : ""})`
+      : particleDone && !volumeValid
+        ? "0.5 µm: UNDER-SAMPLED"
+        : "0.5 µm Particles: pending";
+
+  const hepaDiffuserFlags: string[] = [];
+  if (leakAlert) {
+    hepaDiffuserFlags.push(
+      `HEPA GASKET LEAK (${leakPct !== null ? `${leakPct.toFixed(3)}%` : ">0.01%"})`,
+    );
+  }
+  if (velAlert) {
+    hepaDiffuserFlags.push(
+      `LOW FACE VEL (${faceVel !== null ? `${faceVel.toFixed(2)} m/s` : "low"})`,
+    );
+  }
+  if (hepaDone && !scanSpeedValid) {
+    hepaDiffuserFlags.push("SCAN TOO FAST");
+  }
+
   const badges: StatusBadge[] = [
     {
       label: ahuStandby
@@ -1067,29 +999,11 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
       state: cascadeState,
     },
     {
-      label: leakAlert
-        ? `HEPA: GASKET LEAK (${leakPct !== null ? `${leakPct.toFixed(3)}%` : ">0.01%"})`
-        : prefilterAlert
-          ? `Prefilter: LOADED (${prefilterDp !== null ? `${prefilterDp.toFixed(0)} Pa` : ">250 Pa"})`
-          : doorFail
-            ? "Airlock Door: INTERLOCK FAIL"
-            : filterDone || hepaDone || doorDone
-              ? "Filters, HEPA & Door: PASS"
-              : "Filters & Door: pending",
-      state:
-        leakAlert || prefilterAlert || doorFail
-          ? "alert"
-          : velAlert
-            ? "warn"
-            : filterDone || hepaDone || doorDone
-              ? "ok"
-              : "neutral",
+      label: filtersHepaDoorBadgeLabel,
+      state: filtersHepaDoorBadgeState,
     },
     {
-      label:
-        particleDone && particles !== null
-          ? `0.5 µm: ${particles.toLocaleString("en-US")} /m³ (${iso7Pass ? "ISO-7 PASS" : "ISO-7 FAIL"})`
-          : "0.5 µm Particles: pending",
+      label: particleBadgeLabel,
       state: particleState,
     },
   ];
@@ -1153,7 +1067,7 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         height="68"
         rx="5"
         fill={themeFill(suiteZoneState)}
-        stroke={themeStroke(suiteZoneState)}
+        stroke={wave16Stroke(suiteZoneState)}
         strokeWidth="1.5"
       />
       {/* Terminal HEPA diffuser bar inside Suite */}
@@ -1166,7 +1080,7 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         fill={
           leakAlert
             ? "var(--alert-bg)"
-            : velAlert
+            : velAlert || (hepaDone && !scanSpeedValid)
               ? "var(--warn-bg)"
               : hepaDone
                 ? "var(--ok-bg)"
@@ -1174,8 +1088,8 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         }
         stroke={
           leakAlert
-            ? "var(--red)"
-            : velAlert
+            ? "var(--legend-secondary)"
+            : velAlert || (hepaDone && !scanSpeedValid)
               ? "var(--warn-border)"
               : hepaDone
                 ? "var(--pine)"
@@ -1192,20 +1106,18 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         fill={
           leakAlert
             ? "var(--alert-ink)"
-            : velAlert
+            : velAlert || (hepaDone && !scanSpeedValid)
               ? "var(--warn-ink)"
               : hepaDone
                 ? "var(--ok-ink)"
                 : "var(--muted)"
         }
       >
-        {leakAlert
-          ? `HEPA GASKET LEAK (${leakPct?.toFixed(3)}%)`
-          : velAlert
-            ? `LOW HEPA VEL (${faceVel?.toFixed(2)} m/s)`
-            : hepaDone
-              ? `H14 HEPA PASS (${faceVel?.toFixed(2)} m/s)`
-              : "Terminal H14 HEPA Diffuser"}
+        {hepaDiffuserFlags.length > 0
+          ? hepaDiffuserFlags.join(" · ")
+          : hepaDone
+            ? `H14 HEPA PASS (${faceVel !== null ? `${faceVel.toFixed(2)} m/s` : "OK"})`
+            : "Terminal H14 HEPA Diffuser"}
       </text>
       <text
         x="126"
@@ -1239,8 +1151,8 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         stroke={
           dpSA === null
             ? "var(--graph-border)"
-            : reversalAlert
-              ? "var(--red)"
+            : dpSA < 0
+              ? "var(--legend-secondary)"
               : dpSA < 12
                 ? "var(--warn-ink)"
                 : "var(--pine)"
@@ -1248,7 +1160,7 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         strokeWidth="2.2"
       />
       {dpSA !== null && dpSA < 0 ? (
-        <polygon points="232,62 241,57 241,67" fill="var(--red)" />
+        <polygon points="232,62 241,57 241,67" fill="var(--legend-secondary)" />
       ) : (
         <polygon
           points="284,62 275,57 275,67"
@@ -1268,14 +1180,14 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         fontSize="7.5"
         fontWeight="700"
         fill={
-          reversalAlert
+          dpSA !== null && dpSA < 0
             ? "var(--alert-ink)"
             : dpSA !== null && dpSA < 12
               ? "var(--warn-ink)"
               : "var(--muted)"
         }
       >
-        {reversalAlert
+        {dpSA !== null && dpSA < 0
           ? "REVERSED!"
           : dpSA !== null && dpSA < 12
             ? "LOW ΔP"
@@ -1288,7 +1200,7 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         height="18"
         rx="4"
         fill={themeFill(cascadeState)}
-        stroke={themeStroke(cascadeState)}
+        stroke={wave16Stroke(cascadeState)}
         strokeWidth="1.2"
       />
       <text
@@ -1310,7 +1222,7 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         height="68"
         rx="5"
         fill={themeFill(airlockZoneState)}
-        stroke={themeStroke(airlockZoneState)}
+        stroke={wave16Stroke(airlockZoneState)}
         strokeWidth="1.5"
       />
       <text
@@ -1350,7 +1262,7 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         }
         stroke={
           doorFail
-            ? "var(--red)"
+            ? "var(--legend-secondary)"
             : doorDone
               ? "var(--pine)"
               : "var(--graph-border)"
@@ -1388,7 +1300,7 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
           dpAC === null
             ? "var(--graph-border)"
             : dpAC < 0
-              ? "var(--red)"
+              ? "var(--legend-secondary)"
               : dpAC < 12
                 ? "var(--warn-ink)"
                 : "var(--pine)"
@@ -1396,7 +1308,7 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         strokeWidth="2.2"
       />
       {dpAC !== null && dpAC < 0 ? (
-        <polygon points="440,62 449,57 449,67" fill="var(--red)" />
+        <polygon points="440,62 449,57 449,67" fill="var(--legend-secondary)" />
       ) : (
         <polygon
           points="492,62 483,57 483,67"
@@ -1415,9 +1327,19 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="7.5"
         fontWeight="700"
-        fill={dpAC !== null && dpAC < 12 ? "var(--warn-ink)" : "var(--muted)"}
+        fill={
+          dpAC !== null && dpAC < 0
+            ? "var(--alert-ink)"
+            : dpAC !== null && dpAC < 12
+              ? "var(--warn-ink)"
+              : "var(--muted)"
+        }
       >
-        {dpAC !== null && dpAC < 12 ? "LOW ΔP" : "≥ +12 Pa"}
+        {dpAC !== null && dpAC < 0
+          ? "REVERSED!"
+          : dpAC !== null && dpAC < 12
+            ? "LOW ΔP"
+            : "≥ +12 Pa"}
       </text>
       <rect
         x="440"
@@ -1426,7 +1348,7 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         height="18"
         rx="4"
         fill={themeFill(cascadeState)}
-        stroke={themeStroke(cascadeState)}
+        stroke={wave16Stroke(cascadeState)}
         strokeWidth="1.2"
       />
       <text
@@ -1489,7 +1411,7 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         height="92"
         rx="6"
         fill={themeFill(filterCardState)}
-        stroke={themeStroke(filterCardState)}
+        stroke={wave16Stroke(filterCardState)}
         strokeWidth="1.4"
       />
       <text
@@ -1541,16 +1463,24 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
           width={Math.max(3, preFillW).toFixed(1)}
           height="10"
           rx="2"
-          fill={prefilterAlert ? "var(--red)" : "var(--pine)"}
+          fill={prefilterAlert ? "var(--legend-secondary)" : "var(--pine)"}
         />
       )}
       <line
         x1={preLimitX.toFixed(1)}
-        y1="150"
+        y1="149"
         x2={preLimitX.toFixed(1)}
-        y2="166"
+        y2="167"
+        stroke="var(--paper)"
+        strokeWidth="3.2"
+      />
+      <line
+        x1={preLimitX.toFixed(1)}
+        y1="149"
+        x2={preLimitX.toFixed(1)}
+        y2="167"
         stroke="var(--warn-ink)"
-        strokeWidth="1.4"
+        strokeWidth="1.6"
         strokeDasharray="2 2"
       />
 
@@ -1596,17 +1526,27 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
           height="10"
           rx="2"
           fill={
-            hepaDpAlert || leakAlert ? "var(--red)" : "var(--legend-tertiary)"
+            hepaDpAlert || leakAlert
+              ? "var(--legend-secondary)"
+              : "var(--legend-tertiary)"
           }
         />
       )}
       <line
         x1={hepaLimitX.toFixed(1)}
-        y1="183"
+        y1="182"
         x2={hepaLimitX.toFixed(1)}
-        y2="199"
+        y2="200"
+        stroke="var(--paper)"
+        strokeWidth="3.2"
+      />
+      <line
+        x1={hepaLimitX.toFixed(1)}
+        y1="182"
+        x2={hepaLimitX.toFixed(1)}
+        y2="200"
         stroke="var(--warn-ink)"
-        strokeWidth="1.4"
+        strokeWidth="1.6"
         strokeDasharray="2 2"
       />
 
@@ -1618,7 +1558,7 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         height="92"
         rx="6"
         fill={themeFill(particleState)}
-        stroke={themeStroke(particleState)}
+        stroke={wave16Stroke(particleState)}
         strokeWidth="1.4"
       />
       <text
@@ -1638,7 +1578,13 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
         fontWeight="700"
         fill={themeInk(particleState)}
       >
-        {!particleDone ? "pending" : iso7Pass ? "ISO-7 PASS" : "EXCEEDANCE!"}
+        {!particleDone
+          ? "pending"
+          : !volumeValid
+            ? "UNDER-SAMPLED"
+            : iso7Pass
+              ? "ISO-7 PASS"
+              : "EXCEEDANCE!"}
       </text>
 
       {/* Particle count bar */}
@@ -1659,15 +1605,23 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
           width={Math.max(4, ptFillW).toFixed(1)}
           height="16"
           rx="2"
-          fill={iso7Pass ? "var(--pine)" : "var(--red)"}
+          fill={iso7Pass ? "var(--pine)" : "var(--legend-secondary)"}
         />
       )}
-      {/* ISO-7 threshold marker (352,000 /m3) */}
+      {/* ISO-7 threshold marker (352,000 /m3) with paper halo & external ticks */}
       <line
         x1={iso7CapX.toFixed(1)}
-        y1="138"
+        y1="137"
         x2={iso7CapX.toFixed(1)}
-        y2="164"
+        y2="165"
+        stroke="var(--paper)"
+        strokeWidth="3.2"
+      />
+      <line
+        x1={iso7CapX.toFixed(1)}
+        y1="137"
+        x2={iso7CapX.toFixed(1)}
+        y2="165"
         stroke="var(--warn-ink)"
         strokeWidth="1.6"
         strokeDasharray="3 2"
@@ -1696,10 +1650,19 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
           ? `${particles.toLocaleString("en-US")} particles/m³`
           : "0.5 µm count: pending sweep"}
       </text>
-      <text x="338" y="203" fontSize="8" fill="var(--muted)">
+      <text
+        x="338"
+        y="203"
+        fontSize="8"
+        fill={particleDone && !volumeValid ? "var(--warn-ink)" : "var(--muted)"}
+      >
         {ahuStandby
           ? "AHU dampers/blower in safe standby"
-          : "Run ≥ 10 L sweep & park AHU safe before sign-off"}
+          : particleDone && volumeValid
+            ? "Particle sweep complete — park AHU safe before sign-off"
+            : particleDone && !volumeValid
+              ? "UNDER-SAMPLED (< 10 L) — re-run ≥ 10 L sweep"
+              : "Run ≥ 10 L sweep & park AHU safe before sign-off"}
       </text>
     </>
   );

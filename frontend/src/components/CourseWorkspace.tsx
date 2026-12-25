@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import { api, errorMessage } from "../api";
 import { benchProtocolsForCourse } from "../benchCatalog";
-import { studyToolsForCourse } from "../studyTools";
+import { studyToolsForCourse } from "../studyToolCatalog";
 import type {
   Attempt,
   AssessmentPlan,

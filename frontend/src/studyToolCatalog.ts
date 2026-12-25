@@ -1,0 +1,863 @@
+export type StudyToolId =
+  | "dilution"
+  | "buffer"
+  | "enzyme"
+  | "rc"
+  | "diffusion"
+  | "ohm"
+  | "crystal-diffraction"
+  | "stream-balance"
+  | "tolerance-stack"
+  | "process-capability"
+  | "habitat-ledger"
+  | "habitat-outage"
+  | "workspace-overlap"
+  | "water-storage-interval"
+  | "storage-vs-generation-dispatch"
+  | "wlc-polymer-force"
+  | "nernst-ghk-membrane"
+  | "dlvo-colloid-stability"
+  | "scaffold-porosity-modulus"
+  | "reactor-six-factor"
+  | "gamma-shielding-attenuation"
+  | "carnot-rankine-cycle"
+  | "pipe-reynolds-darcy"
+  | "beam-bending-deflection"
+  | "second-order-control-response"
+  | "adc-quantization-nyquist"
+  | "dose-response-hill-binding"
+  | "cell-population-doublings-passage"
+  | "hardy-weinberg-chi-square"
+  | "beer-lambert-lod-calibration"
+  | "arrhenius-eyring-kinetics"
+  | "rlc-impedance-resonance"
+  | "opamp-gain-gbw-margin"
+  | "digital-logic-timing-power"
+  | "projectile-harmonic-dynamics"
+  | "matrix-2x2-eigen-condition"
+  | "numerical-ode-stability-error"
+  | "sample-size-confidence-interval"
+  | "exponential-logistic-growth"
+  | "bolt-preload-shaft-torsion"
+  | "bioethics-dp-fdr-budget"
+  | "biosafety-ach-bigelow-clearance"
+  | "bateman-decay-counting"
+  | "one-group-inhour-prompt-jump"
+  | "counting-statistics-mda"
+  | "dnbr-quality-margin"
+  | "natural-circulation-margin"
+  | "decay-heat-shutdown-budget"
+  | "activation-saturation-activity"
+  | "fuel-pin-radial-conduction"
+  | "multilayer-shield-transmission"
+  | "qpcr-amplification-efficiency"
+  | "viral-vector-moi-poisson"
+  | "nanocarrier-two-compartment-pk"
+  | "planar-2link-kinematics-jacobian"
+  | "cache-amat-amdahl-roofline"
+  | "lumped-biot-heat-exchanger"
+  | "euler-buckling-column-capacity"
+  | "boltzmann-partition-quantum-well"
+  | "optics-abbe-gaussian-snr"
+  | "microfluidic-poiseuille-peclet"
+  | "bioinformatics-fba-hill-fdr"
+  | "bayes-opt-gp-acquisition"
+  | "electrochem-nernst-butler-volmer"
+  | "manufacturing-taylor-mrr-abbe"
+  | "synbio-rbs-toggle-burden"
+  | "hvac-cleanroom-ach-psychrometrics";
+
+export type StudyToolCategory =
+  "foundational" | "regenerative" | "autonomous-labs" | "facilities-nuclear";
+
+export const studyToolCategories: { id: StudyToolCategory; label: string }[] = [
+  {
+    id: "foundational",
+    label: "Foundational STEM & Core",
+  },
+  {
+    id: "regenerative",
+    label: "Regenerative & Bioengineering",
+  },
+  {
+    id: "autonomous-labs",
+    label: "Autonomous Labs & Robotics",
+  },
+  {
+    id: "facilities-nuclear",
+    label: "Facilities, Energy & Nuclear",
+  },
+];
+
+export type StudyToolMeta = {
+  id: StudyToolId;
+  category: StudyToolCategory;
+  title: string;
+  description: string;
+  courseIds: string[];
+};
+
+export const studyToolCatalog: StudyToolMeta[] = [
+  {
+    id: "dilution",
+    category: "foundational",
+    title: "Dilution",
+    description:
+      "Find the stock and diluent volumes for a target concentration.",
+    courseIds: ["cell-biology", "general-chemistry-1", "bioreactors"],
+  },
+  {
+    id: "buffer",
+    category: "foundational",
+    title: "Buffer pH",
+    description:
+      "Explore the Henderson–Hasselbalch concentration approximation.",
+    courseIds: ["general-chemistry-2", "cell-biology"],
+  },
+  {
+    id: "enzyme",
+    category: "foundational",
+    title: "Enzyme kinetics",
+    description: "Calculate a rate in the simple Michaelis–Menten model.",
+    courseIds: ["cell-biology", "biochemistry"],
+  },
+  {
+    id: "rc",
+    category: "foundational",
+    title: "RC charging and discharging",
+    description:
+      "Compare voltage during charging with voltage and stored energy during discharge through the same resistor.",
+    courseIds: ["circuits", "physics-em"],
+  },
+  {
+    id: "diffusion",
+    category: "foundational",
+    title: "Diffusion timescale",
+    description:
+      "Compare a characteristic diffusion time with the ensemble time for a cloud to spread in free space along a line or across a plane.",
+    courseIds: ["transport", "cell-biology"],
+  },
+  {
+    id: "ohm",
+    category: "foundational",
+    title: "Ohm’s law",
+    description: "Calculate current and dissipated power for a resistive load.",
+    courseIds: ["circuits", "physics-em"],
+  },
+  {
+    id: "crystal-diffraction",
+    category: "foundational",
+    title: "Cubic crystal diffraction",
+    description:
+      "Calculate cubic interplanar spacing and a first-order Bragg angle for a synthetic reflection.",
+    courseIds: ["materials-science"],
+  },
+  {
+    id: "stream-balance",
+    category: "foundational",
+    title: "Reactive stream balance",
+    description:
+      "Close a steady synthetic reactor/separator balance for generic species A and B.",
+    courseIds: ["chemical-engineering-foundations"],
+  },
+  {
+    id: "tolerance-stack",
+    category: "foundational",
+    title: "Tolerance stack",
+    description:
+      "Compare a three-term arithmetic worst-case stack with a conditional independent RSS model.",
+    courseIds: ["materials-engineering-fabrication"],
+  },
+  {
+    id: "process-capability",
+    category: "foundational",
+    title: "Process capability indices",
+    description:
+      "Calculate Cp and Cpk only for an explicitly declared stable synthetic process.",
+    courseIds: [
+      "materials-engineering-fabrication",
+      "chemical-process-design-scale-up",
+    ],
+  },
+  {
+    id: "habitat-ledger",
+    category: "facilities-nuclear",
+    title: "Habitat ledger",
+    description:
+      "Estimate daily light, equipment-energy and water accounting for a habitat model.",
+    courseIds: [
+      "agriculture-construction-habitats",
+      "biochemistry",
+      "circuits",
+    ],
+  },
+  {
+    id: "habitat-outage",
+    category: "facilities-nuclear",
+    title: "Habitat outage budget",
+    description:
+      "Check whether a backup source can supply a constant electrical load throughout a synthetic outage.",
+    courseIds: ["agriculture-construction-habitats", "circuits"],
+  },
+  {
+    id: "workspace-overlap",
+    category: "autonomous-labs",
+    title: "Shared workspace timing",
+    description:
+      "Check whether two tasks reserve the same exclusive zone at overlapping times.",
+    courseIds: ["robotics", "agriculture-construction-habitats"],
+  },
+  {
+    id: "water-storage-interval",
+    category: "facilities-nuclear",
+    title: "Water storage interval",
+    description:
+      "Account for an agricultural water withdrawal, a shortfall, and any water left for the next interval.",
+    courseIds: [
+      "agriculture-construction-habitats",
+      "chemical-engineering-foundations",
+    ],
+  },
+  {
+    id: "storage-vs-generation-dispatch",
+    category: "facilities-nuclear",
+    title: "Storage vs generation & booking custody",
+    description:
+      "Compare cyclic generation and storage capacity across two intervals, then check whether an inert task fits spilled energy, half-open zone timing and custody handoff rules.",
+    courseIds: ["agriculture-construction-habitats", "robotics"],
+  },
+  {
+    id: "wlc-polymer-force",
+    category: "regenerative",
+    title: "Worm-like chain (WLC) force",
+    description:
+      "Compute Marko–Siggia entropic stretching force, thermal energy scale, and low-force spring stiffness for a semiflexible biopolymer.",
+    courseIds: [
+      "biophysics",
+      "cellular-biomechanics",
+      "statistical-quantum-physics",
+    ],
+  },
+  {
+    id: "nernst-ghk-membrane",
+    category: "regenerative",
+    title: "Nernst & GHK membrane potential",
+    description:
+      "Compare K⁺ and Na⁺ Nernst equilibrium potentials with the two-ion Goldman–Hodgkin–Katz steady-state membrane potential.",
+    courseIds: ["biophysics", "physiology", "molecular-biology"],
+  },
+  {
+    id: "dlvo-colloid-stability",
+    category: "regenerative",
+    title: "DLVO colloidal interaction potential",
+    description:
+      "Compare electrostatic double-layer repulsion and van der Waals attraction between identical synthetic nanoparticles in aqueous 1:1 electrolyte.",
+    courseIds: ["nanomedicine", "physical-chemistry", "biomaterials"],
+  },
+  {
+    id: "scaffold-porosity-modulus",
+    category: "regenerative",
+    title: "Scaffold porosity, degradation & Darcy flow",
+    description:
+      "Estimate open-cell scaffold modulus scaling, first-order hydrolytic stiffness decay with parallel tissue sharing, and creeping-flow Darcy perfusion velocity.",
+    courseIds: ["biomaterials", "materials-science", "regenerative-medicine"],
+  },
+  {
+    id: "reactor-six-factor",
+    category: "facilities-nuclear",
+    title: "Six-factor neutron multiplication",
+    description:
+      "Evaluate infinite and effective multiplication factors, reactivity in pcm and dollars, and prompt-critical margin for a synthetic lumped core.",
+    courseIds: ["nuclear-engineering", "statistical-quantum-physics"],
+  },
+  {
+    id: "gamma-shielding-attenuation",
+    category: "facilities-nuclear",
+    title: "Gamma attenuation & buildup",
+    description:
+      "Compare narrow-beam exponential attenuation with a buildup-adjusted synthetic transmission rate, half-value layer, and tenth-value layer.",
+    courseIds: ["nuclear-engineering", "nuclear-thermal-hydraulics-materials"],
+  },
+  {
+    id: "carnot-rankine-cycle",
+    category: "facilities-nuclear",
+    title: "Carnot limit & cycle entropy balance",
+    description:
+      "Compare the reversible Carnot ceiling against an irreversible heat-engine cycle, tracking net power, rejected heat, and entropy generation.",
+    courseIds: [
+      "thermodynamics",
+      "power-systems-lab-energy",
+      "heat-mass-transfer",
+    ],
+  },
+  {
+    id: "pipe-reynolds-darcy",
+    category: "facilities-nuclear",
+    title: "Pipe Reynolds & Darcy–Weisbach drop",
+    description:
+      "Evaluate pipe Reynolds number, laminar vs declared turbulent Darcy–Weisbach pressure drop, volumetric flow, hydraulic power, and Péclet number.",
+    courseIds: ["fluid-mechanics", "heat-mass-transfer", "bioreactors"],
+  },
+  {
+    id: "beam-bending-deflection",
+    category: "facilities-nuclear",
+    title: "Beam bending stress & deflection",
+    description:
+      "Calculate second moment of area, maximum bending stress, deflection, and elastic yield margin for a rectangular beam under a point load.",
+    courseIds: [
+      "statics",
+      "mechanics-of-materials",
+      "construction-engineering",
+      "structural-design-site-systems",
+    ],
+  },
+  {
+    id: "second-order-control-response",
+    category: "autonomous-labs",
+    title: "Second-order step & frequency response",
+    description:
+      "Compute damped oscillation frequency, percent overshoot, peak time, 2% settling estimate, and resonant peak for a canonical second-order system.",
+    courseIds: [
+      "signals-and-systems",
+      "feedback-control",
+      "robotics-mechatronics",
+      "signals-control",
+    ],
+  },
+  {
+    id: "adc-quantization-nyquist",
+    category: "autonomous-labs",
+    title: "ADC quantization, Nyquist & RC settling",
+    description:
+      "Calculate ideal LSB step size, RMS quantization noise, sinusoidal SQNR, Nyquist oversampling ratio, and half-LSB sample-and-hold RC settling time.",
+    courseIds: [
+      "embedded-systems",
+      "instrumentation-and-sensors",
+      "computer-architecture-embedded-systems",
+      "autonomous-labs-automation",
+    ],
+  },
+  {
+    id: "dose-response-hill-binding",
+    category: "regenerative",
+    title: "Hill receptor–ligand binding",
+    description:
+      "Calculate equilibrium fractional occupancy, synthetic assay response, pKd affinity index, and EC90/EC10 dynamic-range span.",
+    courseIds: [
+      "pharmacology",
+      "medicinal-chemistry",
+      "drug-discovery-translation",
+      "tissue-engineered-drug-discovery",
+    ],
+  },
+  {
+    id: "cell-population-doublings-passage",
+    category: "regenerative",
+    title: "Cell population doublings & split ratio",
+    description:
+      "Compute passage population doubling increment (ΔPDL), cumulative PDL, specific growth rate, doubling time, and next-passage split ratio.",
+    courseIds: [
+      "cell-culture-practice",
+      "cell-culture-stem-cell-lab",
+      "stem-cell-biology",
+      "microbiology",
+      "geroscience",
+      "developmental-biology",
+    ],
+  },
+  {
+    id: "hardy-weinberg-chi-square",
+    category: "regenerative",
+    title: "Hardy–Weinberg & χ² equilibrium test",
+    description:
+      "Estimate biallelic allele frequencies, expected genotype counts, observed vs expected heterozygosity, and 1-df Pearson χ² statistic.",
+    courseIds: ["genetics", "gene-therapy", "immunology"],
+  },
+  {
+    id: "beer-lambert-lod-calibration",
+    category: "foundational",
+    title: "Beer–Lambert & calibration LOD/LOQ",
+    description:
+      "Convert absorbance to percent transmittance and concentration, and compute synthetic linear-calibration LOD and LOQ from blank scatter.",
+    courseIds: [
+      "analytical-chemistry",
+      "lab-measurement",
+      "organic-chemistry-2",
+      "biotherapeutic-manufacturing",
+    ],
+  },
+  {
+    id: "arrhenius-eyring-kinetics",
+    category: "foundational",
+    title: "Arrhenius kinetics & Q10 scaling",
+    description:
+      "Project a first-order rate constant and half-life to a new temperature using activation energy Ea and compute the local Q10 factor.",
+    courseIds: [
+      "organic-chemistry",
+      "organic-chemistry-2",
+      "physical-chemistry",
+      "medicinal-chemistry",
+      "biotherapeutic-manufacturing",
+    ],
+  },
+  {
+    id: "rlc-impedance-resonance",
+    category: "autonomous-labs",
+    title: "Series RLC impedance & resonance",
+    description:
+      "Compute resonant frequency, inductive/capacitive reactances, total impedance magnitude and phase, quality factor Q, and −3 dB bandwidth.",
+    courseIds: ["circuits-1", "circuits-2", "analog-electronics", "physics-em"],
+  },
+  {
+    id: "opamp-gain-gbw-margin",
+    category: "autonomous-labs",
+    title: "Op-amp gain, GBW & slew-rate limit",
+    description:
+      "Compare signal gain, noise gain, small-signal −3 dB bandwidth, and full-power slew-rate bandwidth for inverting and non-inverting op-amp stages.",
+    courseIds: [
+      "analog-electronics",
+      "circuits-2",
+      "instrumentation-and-sensors",
+      "biomedical-engineering-design",
+    ],
+  },
+  {
+    id: "digital-logic-timing-power",
+    category: "autonomous-labs",
+    title: "Digital timing slack & CMOS power",
+    description:
+      "Evaluate synchronous setup and hold timing slacks, maximum clock frequency, and dynamic CMOS switching power.",
+    courseIds: [
+      "digital-electronics",
+      "computer-architecture-embedded-systems",
+      "embedded-systems",
+    ],
+  },
+  {
+    id: "projectile-harmonic-dynamics",
+    category: "foundational",
+    title: "Damped spring–mass oscillator",
+    description:
+      "Compute natural frequency, period, critical damping, damping ratio, initial stored elastic energy, and damped frequency for a 1-DOF oscillator.",
+    courseIds: [
+      "physics-mechanics",
+      "dynamics",
+      "mechanical-design",
+      "statics-materials",
+    ],
+  },
+  {
+    id: "matrix-2x2-eigen-condition",
+    category: "foundational",
+    title: "2×2 matrix eigenvalues & condition number",
+    description:
+      "Evaluate trace, determinant, Frobenius norm, real or complex-conjugate eigenvalues, singular values, and 2-norm condition number κ₂(A).",
+    courseIds: [
+      "linear-algebra",
+      "differential-equations",
+      "numerical-methods",
+      "programming",
+      "calculus-3",
+    ],
+  },
+  {
+    id: "numerical-ode-stability-error",
+    category: "foundational",
+    title: "ODE Euler vs RK4 stability & error",
+    description:
+      "Compare Forward Euler and classical RK4 against the exact solution of Dahlquist’s test equation y' = −λy across N fixed steps.",
+    courseIds: [
+      "differential-equations",
+      "numerical-methods",
+      "programming",
+      "calculus-1",
+      "calculus-2",
+      "calculus-3",
+    ],
+  },
+  {
+    id: "sample-size-confidence-interval",
+    category: "foundational",
+    title: "Standard error, 95% CI & power sample size",
+    description:
+      "Compute standard error, large-sample 95% CI half-width, standardized effect size (Cohen’s d), and approximate two-arm sample size for 80% power.",
+    courseIds: [
+      "statistics",
+      "engineering-design-experimental-methods",
+      "biomedical-engineering-design",
+      "drug-discovery-translation",
+    ],
+  },
+  {
+    id: "exponential-logistic-growth",
+    category: "foundational",
+    title: "Exponential vs logistic growth",
+    description:
+      "Compare unconstrained exponential growth with carrying-capacity logistic saturation, initial doubling time, inflection time, and instantaneous rate.",
+    courseIds: [
+      "precalculus",
+      "calculus-1",
+      "calculus-2",
+      "differential-equations",
+      "geroscience",
+      "microbiology",
+    ],
+  },
+  {
+    id: "bolt-preload-shaft-torsion",
+    category: "facilities-nuclear",
+    title: "Shaft torsion, twist & von Mises stress",
+    description:
+      "Evaluate polar moment of area, maximum torsional shear, elastic twist angle, axial stress, von Mises equivalent stress, and yield margin for a solid circular shaft.",
+    courseIds: [
+      "mechanical-design",
+      "statics-materials",
+      "mechanics-of-materials",
+      "dynamics",
+    ],
+  },
+  {
+    id: "bioethics-dp-fdr-budget",
+    category: "foundational",
+    title: "Differential privacy & Bayesian FDR budget",
+    description:
+      "Track sequential differential-privacy composition ceilings alongside Bayesian positive predictive value (PPV) and false discovery rate (FDR).",
+    courseIds: ["bioethics", "statistics", "drug-discovery-translation"],
+  },
+  {
+    id: "biosafety-ach-bigelow-clearance",
+    category: "facilities-nuclear",
+    title: "Room ACH clearance & Bigelow thermal decay",
+    description:
+      "Estimate well-mixed room airborne clearance times from air changes per hour (ACH) alongside isothermal Bigelow D-value log-reduction.",
+    courseIds: [
+      "lab-biosafety",
+      "microbiology",
+      "biotherapeutic-manufacturing",
+    ],
+  },
+  {
+    id: "bateman-decay-counting",
+    category: "facilities-nuclear",
+    title: "Bateman two-member decay & counting",
+    description:
+      "Track parent and daughter activities through a synthetic A → B → stable chain and integrate the expected detector counts over a counting window.",
+    courseIds: [
+      "nuclear-engineering",
+      "nuclear-thermal-hydraulics-materials",
+      "radiation-detection-measurement",
+    ],
+  },
+  {
+    id: "one-group-inhour-prompt-jump",
+    category: "facilities-nuclear",
+    title: "One-group inhour & prompt jump",
+    description:
+      "Solve the one-delayed-group inhour equation for asymptotic reactor period, prompt-jump amplitude, reactivity in dollars and sub-prompt margin.",
+    courseIds: ["nuclear-engineering", "nuclear-thermal-hydraulics-materials"],
+  },
+  {
+    id: "counting-statistics-mda",
+    category: "facilities-nuclear",
+    title: "Counting statistics & Currie MDA",
+    description:
+      "Compute net count rate, Poisson uncertainty, signal-to-noise ratio, Currie decision/detection limits and efficiency-corrected MDA for a synthetic counting measurement.",
+    courseIds: [
+      "radiation-detection-measurement",
+      "lab-measurement",
+      "analytical-chemistry",
+    ],
+  },
+  {
+    id: "dnbr-quality-margin",
+    category: "facilities-nuclear",
+    title: "Quality-dependent DNBR margin",
+    description:
+      "Evaluate a local equilibrium-quality, uniform and Tong-corrected CHF proxy, local DNBR, allowable heat flux and margin to a synthetic screening bound for user-supplied cumulative power and local heat flux.",
+    courseIds: ["nuclear-thermal-hydraulics-materials"],
+  },
+  {
+    id: "natural-circulation-margin",
+    category: "facilities-nuclear",
+    title: "Closed-loop natural-circulation margin",
+    description:
+      "Estimate single-phase Boussinesq loop mass flow, core temperature rise, buoyancy head, hot-leg subcooling margin and passive decay-heat capacity.",
+    courseIds: ["nuclear-thermal-hydraulics-materials"],
+  },
+  {
+    id: "decay-heat-shutdown-budget",
+    category: "facilities-nuclear",
+    title: "Decay-heat shutdown budget",
+    description:
+      "Estimate a single-exponential decay-heat proxy after shutdown, integrated removed energy, remaining energy and time to cross a declared screening threshold.",
+    courseIds: [
+      "nuclear-systems-integration-capstone",
+      "nuclear-thermal-hydraulics-materials",
+    ],
+  },
+  {
+    id: "activation-saturation-activity",
+    category: "facilities-nuclear",
+    title: "Activation saturation & cooling activity",
+    description:
+      "Compute constant-flux activation production rate, saturation activity, build-up during irradiation and activity after a decay interval under a single-product model.",
+    courseIds: [
+      "nuclear-systems-integration-capstone",
+      "radiation-detection-measurement",
+    ],
+  },
+  {
+    id: "fuel-pin-radial-conduction",
+    category: "facilities-nuclear",
+    title: "Fuel-pin radial conduction",
+    description:
+      "Estimate cylindrical fuel-pin volumetric heat generation, centerline temperature, mid-radius temperature, surface heat flux and margin to a declared centerline screening limit.",
+    courseIds: [
+      "nuclear-systems-integration-capstone",
+      "nuclear-thermal-hydraulics-materials",
+    ],
+  },
+  {
+    id: "multilayer-shield-transmission",
+    category: "facilities-nuclear",
+    title: "Multilayer slab shield transmission",
+    description:
+      "Evaluate narrow-beam transmission through up to three slabs with layer thicknesses and linear attenuation coefficients, optional declared buildup factor, total optical depth and transmitted rate.",
+    courseIds: [
+      "nuclear-systems-integration-capstone",
+      "radiation-detection-measurement",
+    ],
+  },
+  {
+    id: "qpcr-amplification-efficiency",
+    category: "regenerative",
+    title: "qPCR efficiency & ΔΔCt fold-change",
+    description:
+      "Compute PCR amplification efficiency from a standard-curve slope, idealized exponential copy number at cycle Ct, and relative fold-change from ΔΔCt.",
+    courseIds: [
+      "molecular-biology",
+      "genetics",
+      "gene-therapy",
+      "biotherapeutic-manufacturing",
+      "cell-culture-stem-cell-lab",
+    ],
+  },
+  {
+    id: "viral-vector-moi-poisson",
+    category: "regenerative",
+    title: "Viral-vector MOI & Poisson occupancy",
+    description:
+      "Evaluate synthetic Poisson transduction occupancy (zero-copy, transduced, single-copy, multi-copy, and exact k-copy fractions) from multiplicity of infection (MOI).",
+    courseIds: [
+      "gene-therapy",
+      "immunology",
+      "biotherapeutic-manufacturing",
+      "stem-cell-biology",
+      "regenerative-medicine",
+    ],
+  },
+  {
+    id: "nanocarrier-two-compartment-pk",
+    category: "regenerative",
+    title: "Nanocarrier 2-compartment PK & PEG brush",
+    description:
+      "Evaluate a synthetic bi-exponential two-compartment mass-balance curve, total exposure AUC, terminal half-life, and Flory-scaling PEG brush regime ratio.",
+    courseIds: [
+      "nanomedicine",
+      "pharmacology",
+      "drug-discovery-translation",
+      "tissue-engineered-drug-discovery",
+      "biomaterials",
+    ],
+  },
+  {
+    id: "planar-2link-kinematics-jacobian",
+    category: "autonomous-labs",
+    title: "Planar 2-link kinematics & Jacobian",
+    description:
+      "Compute planar 2-DOF forward kinematics, Jacobian determinant (manipulability), radial reach, and static joint torques from an applied end-effector force.",
+    courseIds: [
+      "robotics",
+      "robotics-mechatronics",
+      "autonomous-labs-automation",
+      "mechanical-design",
+      "dynamics",
+    ],
+  },
+  {
+    id: "cache-amat-amdahl-roofline",
+    category: "autonomous-labs",
+    title: "Cache AMAT, Amdahl & roofline",
+    description:
+      "Combine Amdahl parallel speedup, two-level cache Average Memory Access Time (AMAT), and roofline ridge-point throughput bounds.",
+    courseIds: [
+      "computer-architecture-embedded-systems",
+      "embedded-systems",
+      "digital-electronics",
+      "programming",
+      "numerical-methods",
+    ],
+  },
+  {
+    id: "lumped-biot-heat-exchanger",
+    category: "facilities-nuclear",
+    title: "Lumped Biot transient & LMTD exchanger",
+    description:
+      "Evaluate the Biot number and lumped-capacitance thermal decay alongside counterflow log-mean temperature difference (LMTD) and heat duty.",
+    courseIds: [
+      "heat-mass-transfer",
+      "thermodynamics",
+      "transport",
+      "chemical-engineering-foundations",
+      "chemical-process-design-scale-up",
+      "nuclear-thermal-hydraulics-materials",
+    ],
+  },
+  {
+    id: "euler-buckling-column-capacity",
+    category: "facilities-nuclear",
+    title: "Euler column buckling & yield capacity",
+    description:
+      "Compute radius of gyration, slenderness ratio, ideal Euler critical buckling load and stress, and governing yield-vs-buckling capacity.",
+    courseIds: [
+      "construction-engineering",
+      "structural-design-site-systems",
+      "mechanics-of-materials",
+      "statics",
+      "statics-materials",
+    ],
+  },
+  {
+    id: "boltzmann-partition-quantum-well",
+    category: "foundational",
+    title: "Quantum well & Boltzmann 2-level system",
+    description:
+      "Calculate 1D infinite square-well electron energy levels alongside canonical 2-level Boltzmann partition function, excited population, and Schottky heat capacity.",
+    courseIds: [
+      "statistical-quantum-physics",
+      "physical-chemistry",
+      "general-chemistry-1",
+      "biophysics",
+      "materials-science",
+    ],
+  },
+  {
+    id: "optics-abbe-gaussian-snr",
+    category: "foundational",
+    title:
+      "Microscope resolution (Abbe/Rayleigh), thin lens & fluorescence SNR",
+    description:
+      "Calculate diffraction-limited Abbe and Rayleigh lateral resolution, axial resolution proxy, Gaussian thin-lens image position and magnification, and fluorescence shot- plus read-noise SNR.",
+    courseIds: [
+      "optics-photonics-microscopy",
+      "physics-em",
+      "biophysics",
+      "cell-biology",
+    ],
+  },
+  {
+    id: "microfluidic-poiseuille-peclet",
+    category: "regenerative",
+    title:
+      "Microchannel Hagen–Poiseuille resistance, shear stress & Péclet mixing",
+    description:
+      "Compute wide-slit rectangular microchannel hydraulic resistance, Hagen–Poiseuille pressure drop, mean velocity, wall shear stress, Reynolds and Péclet numbers, and diffusive mixing length.",
+    courseIds: [
+      "microfluidics-lab-on-a-chip",
+      "fluid-mechanics",
+      "bioreactors",
+      "transport",
+    ],
+  },
+  {
+    id: "bioinformatics-fba-hill-fdr",
+    category: "regenerative",
+    title:
+      "Gene-regulation Hill switch, sequence E-value & Benjamini–Hochberg FDR",
+    description:
+      "Evaluate cooperative Hill transcriptional activation, Karlin–Altschul sequence alignment E-value from bit-score and search space, and Benjamini–Hochberg false-discovery-rate p-value threshold.",
+    courseIds: [
+      "computational-biology-bioinformatics",
+      "genetics",
+      "molecular-biology",
+      "statistics",
+    ],
+  },
+  {
+    id: "bayes-opt-gp-acquisition",
+    category: "autonomous-labs",
+    title:
+      "Bayesian optimization UCB acquisition, F1/Dice metrics & ridge shrinkage",
+    description:
+      "Compute Gaussian-process Upper Confidence Bound (UCB) acquisition score and standardized improvement alongside binary F1, Dice-from-IoU equivalence, and 1D ridge shrinkage.",
+    courseIds: [
+      "machine-learning-autonomous-science",
+      "autonomous-labs-automation",
+      "numerical-methods",
+      "statistics",
+    ],
+  },
+  {
+    id: "electrochem-nernst-butler-volmer",
+    category: "facilities-nuclear",
+    title:
+      "Electrochemical Nernst potential, cell polarization & round-trip efficiency",
+    description:
+      "Evaluate Nernst open-circuit EMF, linearized ohmic plus Butler–Volmer polarization voltage drop, discharge power, ohmic heating, and coulombic-voltage round-trip energy efficiency.",
+    courseIds: [
+      "electrochemistry-batteries-energy-storage",
+      "physical-chemistry",
+      "general-chemistry-2",
+      "power-systems-lab-energy",
+    ],
+  },
+  {
+    id: "manufacturing-taylor-mrr-abbe",
+    category: "autonomous-labs",
+    title:
+      "CNC cutting speed (Taylor life), MRR, roughness & Abbe/thermal error",
+    description:
+      "Compute Taylor tool life, rectangular milling material removal rate, ideal geometric turning surface roughness, Abbe angular offset error, and linear thermal expansion drift.",
+    courseIds: [
+      "precision-manufacturing-open-hardware-fabrication",
+      "materials-engineering-fabrication",
+      "mechanical-design",
+      "engineering-design-experimental-methods",
+    ],
+  },
+  {
+    id: "synbio-rbs-toggle-burden",
+    category: "regenerative",
+    title: "Genetic circuit Hill repression, fold-change & ribosomal burden",
+    description:
+      "Model cooperative Hill transcriptional repression with basal promoter leak, fold-repression dynamic range, and host ribosomal-burden growth attenuation.",
+    courseIds: [
+      "synthetic-biology-genetic-circuits",
+      "molecular-biology",
+      "computational-biology-bioinformatics",
+      "bioreactors",
+    ],
+  },
+  {
+    id: "hvac-cleanroom-ach-psychrometrics",
+    category: "facilities-nuclear",
+    title: "Cleanroom particle decay (ACH/HEPA), envelope load & ERV recovery",
+    description:
+      "Compute HEPA-adjusted airborne particle decay rate, remaining particle fraction, 99% clean-up time, conductive envelope heat load, net sensible ventilation load, and energy-recovery ventilator (ERV) savings.",
+    courseIds: [
+      "hvac-cleanrooms-environmental-control",
+      "construction-engineering",
+      "agriculture-construction-habitats",
+      "lab-biosafety",
+      "heat-mass-transfer",
+    ],
+  },
+];
+
+export function studyToolCategoryForId(id: string): StudyToolCategory | null {
+  return studyToolCatalog.find((item) => item.id === id)?.category ?? null;
+}
+
+export function studyToolsForCourse(courseId: string): StudyToolMeta[] {
+  return studyToolCatalog.filter((tool) => tool.courseIds.includes(courseId));
+}

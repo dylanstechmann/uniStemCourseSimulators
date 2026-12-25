@@ -108,8 +108,10 @@ def test_wave16_eighteen_degree_tracks_schema_order_and_partition():
 def test_all_90_authored_courses_covered_zero_catalog_only_and_wave16_placement():
     curriculum = _read_json(CURRICULUM_PATH)
     courses = _load_courses()
+    bench_protocols = list((ROOT / "content/bench/protocols").glob("*.json"))
 
     assert len(courses) == 90
+    assert len(bench_protocols) == 37
     assert WAVE16_NEW_COURSES <= set(courses)
     assert curriculum["catalog_only"] == []
 

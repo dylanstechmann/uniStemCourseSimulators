@@ -65,6 +65,21 @@ def full_diagnostic_actions(finding: str, corrective_action: str) -> list[dict]:
     ]
 
 
+@pytest.fixture(scope="module")
+def fault_seeds(library) -> dict[str, list[int]]:
+    model = library.get(PROTOCOL_ID)
+    assert model is not None
+    collected: dict[str, list[int]] = {fault: [] for fault in FAULTS}
+    seed = 0
+    while any(len(seeds) < 20 for seeds in collected.values()):
+        fault = hidden(model, seed)["fault"]
+        if len(collected[fault]) < 20:
+            collected[fault].append(seed)
+        seed += 1
+        assert seed < 2000, "Could not collect 20 seeds per fault"
+    return collected
+
+
 def test_cleanroom_hepa_triage_all_four_fault_modes_and_determinism(library):
     model = library.get(PROTOCOL_ID)
     assert model is not None
@@ -153,6 +168,43 @@ def test_cleanroom_hepa_triage_all_four_fault_modes_and_determinism(library):
     assert all(panels == initial_panels_by_fault[0] for panels in initial_panels_by_fault)
 
 
+@pytest.mark.parametrize("seed_idx", range(20))
+@pytest.mark.parametrize("fault", FAULTS)
+def test_cleanroom_hepa_triage_multi_seed_across_faults(
+    library, fault_seeds, fault, seed_idx
+):
+    model = library.get(PROTOCOL_ID)
+    seed = fault_seeds[fault][seed_idx]
+    actions = full_diagnostic_actions(
+        EXPECTED_FINDING[fault],
+        EXPECTED_CORRECTIVE_ACTION[fault],
+    )
+    view = replay(model, seed, "practice", actions).view()
+    assert view["finished"] is True
+    assert view["debrief"]["all_critical_met"] is True
+    assert all(v is True for v in checkpoint_map(view).values())
+
+    cascade_data = view["log"][1]["events"][0]["data"]
+    filter_data = view["log"][2]["events"][0]["data"]
+    hepa_data = view["log"][3]["events"][0]["data"]
+    particle_data = view["log"][4]["events"][0]["data"]
+    door_data = view["log"][5]["events"][0]["data"]
+
+    assert particle_data["iso7_pass"] is False
+    if fault == "hepa-gasket-bypass":
+        assert hepa_data["leak_alert"] is True
+        assert cascade_data["cascade_pass"] is True
+    elif fault == "exhaust-damper-reversal":
+        assert cascade_data["reversal_alert"] is True
+        assert cascade_data["dp_suite_to_airlock_pa"] < 0.0
+    elif fault == "prefilter-loading-drop":
+        assert filter_data["prefilter_alert"] is True
+        assert hepa_data["velocity_alert"] is True
+    elif fault == "door-interlock-leak":
+        assert door_data["door_pass"] is False
+        assert door_data["door_interlock_ok"] is False
+
+
 def test_cleanroom_hepa_triage_action_rejections_and_guards(library):
     model = library.get(PROTOCOL_ID)
     seed = seed_where(model, lambda h: h["fault"] == "hepa-gasket-bypass")
@@ -165,11 +217,11 @@ def test_cleanroom_hepa_triage_action_rejections_and_guards(library):
         act("sweep_optical_particle_counter", sample_volume_l=28.3),
         act("inspect_door_seal_and_interlock"),
     ):
-        with pytest.raises(ActionRejected, match="differential manometer"):
+        with pytest.raises(ActionRejected, match="Zero the differential manometer"):
             replay(model, seed, "practice", [action_call])
 
-    # Cannot probe after placing AHU into safe standby
-    with pytest.raises(ActionRejected, match="differential manometer"):
+    # Distinct error when probing after placing AHU into safe standby
+    with pytest.raises(ActionRejected, match="maintenance safe standby"):
         replay(
             model,
             seed,
@@ -232,6 +284,121 @@ def test_cleanroom_hepa_triage_bad_sampling_no_standby_and_wrong_diagnosis(libra
         ev["kind"] == "warning" and "sample volume" in ev["text"].lower()
         for ev in bad_view["log"][4]["events"]
     )
+
+
+def test_cleanroom_hepa_triage_unparked_and_incomplete_reject_correct_diagnosis(library):
+    model = library.get(PROTOCOL_ID)
+    fault = "hepa-gasket-bypass"
+    seed = seed_where(model, lambda h: h["fault"] == fault)
+
+    # Unparked AHU (skipped standby) with exact expected diagnosis/action
+    unparked_view = replay(
+        model,
+        seed,
+        "practice",
+        [
+            act("zero_manometer_and_verify_scope"),
+            act("scan_zone_pressure_cascade"),
+            act("read_filter_static_pressure_drops"),
+            act("scan_hepa_face_and_perimeter_leak", scan_speed_cm_s=3.0),
+            act("sweep_optical_particle_counter", sample_volume_l=28.3),
+            act("inspect_door_seal_and_interlock"),
+            act(
+                "submit_cleanroom_triage",
+                finding=EXPECTED_FINDING[fault],
+                corrective_action=EXPECTED_CORRECTIVE_ACTION[fault],
+            ),
+        ],
+    ).view()
+    cm_unparked = checkpoint_map(unparked_view)
+    assert cm_unparked["cleanroom-fault-classified"] is True
+    assert cm_unparked["ahu-safe-standby-verified"] is False
+    assert cm_unparked["corrective-action-matched"] is False
+    assert unparked_view["debrief"]["all_critical_met"] is False
+
+    # Incomplete diagnostics (skipped filter ΔP read) with AHU standby and exact expected diagnosis/action
+    incomplete_view = replay(
+        model,
+        seed,
+        "practice",
+        [
+            act("zero_manometer_and_verify_scope"),
+            act("scan_zone_pressure_cascade"),
+            act("scan_hepa_face_and_perimeter_leak", scan_speed_cm_s=3.0),
+            act("sweep_optical_particle_counter", sample_volume_l=28.3),
+            act("inspect_door_seal_and_interlock"),
+            act("verify_damper_blower_safe_standby"),
+            act(
+                "submit_cleanroom_triage",
+                finding=EXPECTED_FINDING[fault],
+                corrective_action=EXPECTED_CORRECTIVE_ACTION[fault],
+            ),
+        ],
+    ).view()
+    cm_incomplete = checkpoint_map(incomplete_view)
+    assert cm_incomplete["filter-pressure-drops-read"] is False
+    assert cm_incomplete["cleanroom-fault-classified"] is True
+    assert cm_incomplete["ahu-safe-standby-verified"] is True
+    assert cm_incomplete["corrective-action-matched"] is False
+    assert incomplete_view["debrief"]["all_critical_met"] is False
+
+
+def test_cleanroom_hepa_triage_latest_run_overwrites_previous_valid_sweeps(library):
+    model = library.get(PROTOCOL_ID)
+    fault = "prefilter-loading-drop"
+    seed = seed_where(model, lambda h: h["fault"] == fault)
+
+    # Valid HEPA scan overwritten by too-fast scan
+    hepa_overwrite_view = replay(
+        model,
+        seed,
+        "practice",
+        [
+            act("zero_manometer_and_verify_scope"),
+            act("scan_zone_pressure_cascade"),
+            act("read_filter_static_pressure_drops"),
+            act("scan_hepa_face_and_perimeter_leak", scan_speed_cm_s=3.0),
+            act("scan_hepa_face_and_perimeter_leak", scan_speed_cm_s=12.0),
+            act("sweep_optical_particle_counter", sample_volume_l=28.3),
+            act("inspect_door_seal_and_interlock"),
+            act("verify_damper_blower_safe_standby"),
+            act(
+                "submit_cleanroom_triage",
+                finding=EXPECTED_FINDING[fault],
+                corrective_action=EXPECTED_CORRECTIVE_ACTION[fault],
+            ),
+        ],
+    ).view()
+    cm_hepa = checkpoint_map(hepa_overwrite_view)
+    assert cm_hepa["hepa-integrity-and-velocity-scanned"] is False
+    assert cm_hepa["corrective-action-matched"] is False
+    assert hepa_overwrite_view["debrief"]["all_critical_met"] is False
+
+    # Valid 28.3 L particle sweep overwritten by under-sampled 2.0 L sweep
+    particle_overwrite_view = replay(
+        model,
+        seed,
+        "practice",
+        [
+            act("zero_manometer_and_verify_scope"),
+            act("scan_zone_pressure_cascade"),
+            act("read_filter_static_pressure_drops"),
+            act("scan_hepa_face_and_perimeter_leak", scan_speed_cm_s=3.0),
+            act("sweep_optical_particle_counter", sample_volume_l=28.3),
+            act("sweep_optical_particle_counter", sample_volume_l=2.0),
+            act("inspect_door_seal_and_interlock"),
+            act("verify_damper_blower_safe_standby"),
+            act(
+                "submit_cleanroom_triage",
+                finding=EXPECTED_FINDING[fault],
+                corrective_action=EXPECTED_CORRECTIVE_ACTION[fault],
+            ),
+        ],
+    ).view()
+    cm_pt = checkpoint_map(particle_overwrite_view)
+    assert cm_pt["particle-counter-sweep-completed"] is False
+    assert cm_pt["corrective-action-matched"] is False
+    assert particle_overwrite_view["debrief"]["all_critical_met"] is False
 
 
 def test_cleanroom_hepa_manifest_zero_enotation_and_disclaimers():
