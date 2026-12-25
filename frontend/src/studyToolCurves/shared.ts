@@ -1,4 +1,4 @@
-import type { StudyTool } from "../studyTools";
+import type { StudyTool } from "../studyTools/shared";
 
 export type CurvePoint = { x: number; y: number };
 

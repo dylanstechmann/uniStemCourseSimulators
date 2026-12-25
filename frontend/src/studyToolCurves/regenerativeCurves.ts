@@ -1,4 +1,4 @@
-import type { StudyTool } from "../studyTools";
+import type { StudyTool } from "../studyTools/shared";
 import { fmt, fmtSci, sampleIndices } from "./shared";
 import type { CurveMarker, CurvePoint, StudyToolCurve } from "./shared";
 
@@ -1253,6 +1253,212 @@ export function buildRegenerativeCurve(
           fmtSci(foldPts[idx].x),
           fmtSci(foldPts[idx].y),
           fmtSci(dgVals[idx]),
+        ]),
+      };
+    }
+
+    case "imaging-ct-mri-ultrasound-snr": {
+      const hu = 1000 * ((v.muTissueCm - v.muWaterCm) / v.muWaterCm);
+      const muL = v.muTissueCm * v.pathCm;
+      const ratioTrT1 = v.trMs / v.t1Ms;
+      if (
+        !Number.isFinite(hu) ||
+        !Number.isFinite(muL) ||
+        !Number.isFinite(ratioTrT1) ||
+        ratioTrT1 <= 0
+      )
+        return null;
+      const oneMinusE1 = -Math.expm1(-ratioTrT1);
+      if (!Number.isFinite(oneMinusE1) || oneMinusE1 <= 0) return null;
+      const ernstRad = 2 * Math.asin(Math.sqrt(Math.min(1, oneMinusE1 / 2)));
+      const ernstDeg = (ernstRad * 180) / Math.PI;
+      const evalSpgr = (deg: number, r: number) => {
+        const om = -Math.expm1(-r);
+        const er = Math.exp(-r);
+        const rad = (deg * Math.PI) / 180;
+        const sinA = deg === 0 || deg === 180 ? 0 : Math.sin(rad);
+        const sinHalf = Math.sin(rad / 2);
+        return (om * sinA) / (om + 2 * er * sinHalf * sinHalf);
+      };
+      const activeSignal = evalSpgr(v.flipDeg, ratioTrT1);
+      const ernstSignal = evalSpgr(ernstDeg, ratioTrT1);
+      const ratio2x = ratioTrT1 * 2;
+      const oneMinusE12x = -Math.expm1(-ratio2x);
+      const ernst2xDeg =
+        (2 * Math.asin(Math.sqrt(Math.min(1, oneMinusE12x / 2))) * 180) /
+        Math.PI;
+      const ernst2xSignal = evalSpgr(ernst2xDeg, ratio2x);
+      const xrayTransPct = 100 * Math.exp(-muL);
+      const zMax = Math.max(v.z1Mrayl, v.z2Mrayl);
+      const u1 = v.z1Mrayl / zMax;
+      const u2 = v.z2Mrayl / zMax;
+      const ampRefl = (u2 - u1) / (u2 + u1);
+      const reflPct = 100 * ampRefl * ampRefl;
+      const transPct = (400 * u1 * u2) / ((u1 + u2) * (u1 + u2));
+      const xMax = Math.min(180, Math.max(90, v.flipDeg));
+      const nPts = 56;
+      const angleSet = new Set<number>([0, xMax, ernstDeg, v.flipDeg]);
+      if (ernst2xDeg >= 0 && ernst2xDeg <= xMax) angleSet.add(ernst2xDeg);
+      for (let i = 1; i < nPts; i += 1) {
+        angleSet.add((i / nPts) * xMax);
+      }
+      const angles = Array.from(angleSet).sort((a, b) => a - b);
+      const spgrPts: CurvePoint[] = [];
+      const ref2xPts: CurvePoint[] = [];
+      for (const deg of angles) {
+        const y = evalSpgr(deg, ratioTrT1);
+        const y2 = evalSpgr(deg, ratio2x);
+        if (!Number.isFinite(y) || !Number.isFinite(y2)) return null;
+        spgrPts.push({ x: deg, y });
+        ref2xPts.push({ x: deg, y: y2 });
+      }
+      const yMax =
+        Math.max(ernstSignal, ernst2xSignal, activeSignal, 0.05) * 1.12;
+      if (
+        !Number.isFinite(activeSignal) ||
+        !Number.isFinite(ernstSignal) ||
+        !Number.isFinite(yMax) ||
+        yMax <= 0
+      )
+        return null;
+      const idxs = sampleIndices(spgrPts.length);
+      return {
+        title: "MRI SPGR relative signal S(α)/M₀ vs. flip angle α",
+        caption: `At TR/T₁ = ${fmtSci(ratioTrT1)}, SPGR signal peaks at Ernst angle α_E = ${fmtSci(ernstDeg)}° (S/M₀ = ${fmtSci(ernstSignal)}); active α = ${fmtSci(v.flipDeg)}° yields S/M₀ = ${fmtSci(activeSignal)}. Paired checks: CT = ${fmtSci(hu)} HU (I/I₀ = ${fmtSci(xrayTransPct)}%) and ultrasound R = ${fmtSci(reflPct)}% / T = ${fmtSci(transPct)}%. Synthetic teaching model only.`,
+        xLabel: "RF excitation flip angle α (°)",
+        yLabel: "Relative SPGR signal S/M₀",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: `Active SPGR S(α)/M₀ (TR/T₁ = ${fmtSci(ratioTrT1)})`,
+            tone: "primary",
+            style: "solid",
+            points: spgrPts,
+          },
+          {
+            label: `Reference 2×TR/T₁ curve (TR/T₁ = ${fmtSci(ratio2x)})`,
+            tone: "secondary",
+            style: "dashed",
+            points: ref2xPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Ernst angle α_E = ${fmtSci(ernstDeg)}° (S/M₀ = ${fmtSci(ernstSignal)})`,
+            x: ernstDeg,
+            y: ernstSignal,
+            tone: "accent",
+          },
+          {
+            label: `Active α = ${fmtSci(v.flipDeg)}° (S/M₀ = ${fmtSci(activeSignal)})`,
+            x: v.flipDeg,
+            y: activeSignal,
+            tone: "secondary",
+          },
+        ],
+        tableHeaders: [
+          "Flip angle α (°)",
+          "Active SPGR S/M₀",
+          "2×TR/T₁ SPGR S/M₀",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmtSci(spgrPts[idx].x),
+          fmtSci(spgrPts[idx].y),
+          fmtSci(ref2xPts[idx].y),
+        ]),
+      };
+    }
+
+    case "epigenetics-methylation-gompertz-clock": {
+      const betaBulk =
+        v.fracCellType1 * v.betaType1 + (1 - v.fracCellType1) * v.betaType2;
+      const confoundShift = betaBulk - v.betaType1;
+      const logPm = Math.log1p(v.maintenanceFidelity - 1);
+      const driftExponent = v.divisions * logPm;
+      const mrdtYr = Math.LN2 / v.gompertzRatePerYr;
+      if (
+        !Number.isFinite(betaBulk) ||
+        !Number.isFinite(driftExponent) ||
+        !Number.isFinite(mrdtYr) ||
+        mrdtYr <= 0
+      )
+        return null;
+      const betaDrift = v.beta0 * Math.exp(driftExponent);
+      const nPts = 40;
+      const fSet = new Set<number>([0, 1, v.fracCellType1]);
+      for (let i = 1; i < nPts; i += 1) {
+        fSet.add(i / nPts);
+      }
+      const fGrid = Array.from(fSet).sort((a, b) => a - b);
+      const bulkPts: CurvePoint[] = fGrid.map((f1) => ({
+        x: f1,
+        y: f1 * v.betaType1 + (1 - f1) * v.betaType2,
+      }));
+      const pureType1Pts: CurvePoint[] = [
+        { x: 0, y: v.betaType1 },
+        { x: 1, y: v.betaType1 },
+      ];
+      const driftRefPts: CurvePoint[] = [
+        { x: 0, y: betaDrift },
+        { x: 1, y: betaDrift },
+      ];
+      const idxs = sampleIndices(bulkPts.length);
+      return {
+        title:
+          "Observed bulk CpG methylation β_bulk vs. cell-type-1 fraction f₁",
+        caption: `At f₁ = ${fmtSci(v.fracCellType1)}, bulk tissue methylation β_bulk = ${fmtSci(betaBulk)} shifts by Δβ = ${fmtSci(confoundShift)} from pure cell type 1 (β₁ = ${fmtSci(v.betaType1)}). Paired checks: post-drift β(${fmtSci(v.divisions)}) = ${fmtSci(betaDrift)} at p_m = ${fmtSci(v.maintenanceFidelity)}; Gompertz MRDT = ${fmtSci(mrdtYr)} yr. Synthetic teaching model only.`,
+        xLabel: "Cell-type-1 fraction f₁",
+        yLabel: "Observed CpG methylation β",
+        xMin: 0,
+        xMax: 1,
+        yMin: 0,
+        yMax: 1.05,
+        series: [
+          {
+            label: "Bulk mixture β_bulk(f₁) = f₁ β₁ + (1 − f₁) β₂",
+            tone: "primary",
+            style: "solid",
+            points: bulkPts,
+          },
+          {
+            label: `Pure cell-type-1 reference β₁ = ${fmtSci(v.betaType1)}`,
+            tone: "secondary",
+            style: "dashed",
+            points: pureType1Pts,
+          },
+          {
+            label: `Post-drift reference β(n) = ${fmtSci(betaDrift)}`,
+            tone: "tertiary",
+            style: "dotted",
+            points: driftRefPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active f₁ = ${fmtSci(v.fracCellType1)} (β_bulk = ${fmtSci(betaBulk)})`,
+            x: v.fracCellType1,
+            y: betaBulk,
+            tone: "accent",
+          },
+          {
+            label: `Pure cell type 1 f₁ = 1 (β₁ = ${fmtSci(v.betaType1)})`,
+            x: 1,
+            y: v.betaType1,
+            tone: "secondary",
+          },
+        ],
+        tableHeaders: [
+          "Cell-type-1 fraction f₁",
+          "Bulk β_bulk",
+          "Shift β_bulk − β₁",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmtSci(bulkPts[idx].x),
+          fmtSci(bulkPts[idx].y),
+          fmtSci(bulkPts[idx].y - v.betaType1),
         ]),
       };
     }

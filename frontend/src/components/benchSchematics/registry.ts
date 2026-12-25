@@ -7,7 +7,8 @@ export type SchematicGroup =
   | "wave10-core-science"
   | "wave15-optics-microfluidics"
   | "wave16-hardware-energy"
-  | "wave17-microsystems-water";
+  | "wave17-microsystems-water"
+  | "wave18-power-imaging";
 
 export const SCHEMATIC_GROUP_BY_PROTOCOL: Record<string, SchematicGroup> = {
   // Wave 4–5 & 14D hardware & engineering schematics (6)
@@ -59,6 +60,9 @@ export const SCHEMATIC_GROUP_BY_PROTOCOL: Record<string, SchematicGroup> = {
   // Wave 17C-2 semiconductor MOSFET/photodiode & water RO/UV triage schematics (2)
   "semiconductor-mosfet-iv-and-photodiode-triage": "wave17-microsystems-water",
   "water-ro-membrane-fouling-and-uv-triage": "wave17-microsystems-water",
+  // Wave 18C-2 synchronous buck converter & biomedical imaging phantom QA schematics (2)
+  "power-converter-buck-thermal-and-gate-drive-triage": "wave18-power-imaging",
+  "biomedical-imaging-phantom-ct-mri-snr-triage": "wave18-power-imaging",
 };
 
 export const SCHEMATIC_PROTOCOLS = new Set(

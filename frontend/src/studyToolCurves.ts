@@ -1,5 +1,6 @@
-import type { StudyTool } from "./studyTools";
-import { buildAutonomousOrFacilitiesCurve } from "./studyToolCurves/autonomousAndFacilitiesCurves";
+import type { StudyTool } from "./studyTools/shared";
+import { buildAutonomousCurve } from "./studyToolCurves/autonomousCurves";
+import { buildFacilitiesCurve } from "./studyToolCurves/facilitiesCurves";
 import { buildFoundationalCurve } from "./studyToolCurves/foundationalCurves";
 import { buildRegenerativeCurve } from "./studyToolCurves/regenerativeCurves";
 import { parseValues, type StudyToolCurve } from "./studyToolCurves/shared";
@@ -24,8 +25,9 @@ export function buildStudyToolCurve(
     case "regenerative":
       return buildRegenerativeCurve(tool, v);
     case "autonomous-labs":
+      return buildAutonomousCurve(tool, v, input);
     case "facilities-nuclear":
-      return buildAutonomousOrFacilitiesCurve(tool, v, input);
+      return buildFacilitiesCurve(tool, v, input);
     default:
       return null;
   }

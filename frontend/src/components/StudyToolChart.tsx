@@ -1,7 +1,5 @@
-import { useId } from "react";
-import { buildStudyToolCurve } from "../studyToolCurves";
-import type { CurveSeries, StudyToolCurve } from "../studyToolCurves";
-import type { StudyTool } from "../studyTools";
+import { useEffect, useId, useRef, useState } from "react";
+import type { CurveSeries, StudyToolCurve } from "../studyToolCurves/shared";
 
 const WIDTH = 640;
 const HEIGHT = 260;
@@ -16,6 +14,99 @@ const TONE_COLOR: Record<string, string> = {
   accent: "var(--warn-ink)",
 };
 
+const PLAIN_NUMERIC_CELL = /^-?(?:\d+\.?\d*|\.\d+)$/;
+
+function sanitizeCsvFormulaCell(raw: string): string {
+  const trimmedStart = raw.replace(/^[ \t\r\n]+/, "");
+  const first = raw[0];
+  const trimmedFirst = trimmedStart[0];
+  const startsWithUnsafeControl = first === "\t" || first === "\r";
+  const startsWithFormulaTrigger =
+    first === "=" ||
+    first === "+" ||
+    first === "@" ||
+    (first === "-" && !PLAIN_NUMERIC_CELL.test(raw)) ||
+    trimmedFirst === "=" ||
+    trimmedFirst === "+" ||
+    trimmedFirst === "@" ||
+    (trimmedFirst === "-" && !PLAIN_NUMERIC_CELL.test(trimmedStart));
+  if (startsWithUnsafeControl || startsWithFormulaTrigger) {
+    return `'${raw}`;
+  }
+  return raw;
+}
+
+export function serializeCurveCsv(
+  curve: Pick<StudyToolCurve, "tableHeaders" | "tableRows">,
+): string {
+  const formatCell = (value: string): string => {
+    const safe = sanitizeCsvFormulaCell(value);
+    if (/[",\r\n]/.test(safe)) {
+      return `"${safe.replace(/"/g, '""')}"`;
+    }
+    return safe;
+  };
+  const rows = [curve.tableHeaders, ...curve.tableRows];
+  return `${rows.map((row) => row.map(formatCell).join(",")).join("\r\n")}\r\n`;
+}
+
+export function downloadCurveCsv(toolId: string, csv: string): boolean {
+  if (
+    typeof document === "undefined" ||
+    typeof Blob === "undefined" ||
+    typeof URL === "undefined" ||
+    typeof URL.createObjectURL !== "function"
+  ) {
+    return false;
+  }
+
+  let link: HTMLAnchorElement | null = null;
+  let objectUrl = "";
+  let succeeded = false;
+  try {
+    const blob = new Blob([csv], {
+      type: "text/csv;charset=utf-8",
+    });
+    objectUrl = URL.createObjectURL(blob);
+    link = document.createElement("a");
+    link.href = objectUrl;
+    const safeId =
+      toolId.replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "") ||
+      "study-tool";
+    link.download = `${safeId}-curve.csv`;
+    document.body.append(link);
+    link.click();
+    succeeded = true;
+    return true;
+  } catch {
+    if (objectUrl && typeof URL.revokeObjectURL === "function") {
+      try {
+        URL.revokeObjectURL(objectUrl);
+      } catch {
+        // Ignore teardown error from synthetic URL implementations.
+      }
+    }
+    return false;
+  } finally {
+    link?.remove();
+    if (succeeded && objectUrl && typeof URL.revokeObjectURL === "function") {
+      const urlToRevoke = objectUrl;
+      const revoke = () => {
+        try {
+          URL.revokeObjectURL(urlToRevoke);
+        } catch {
+          // Ignore teardown error from synthetic URL implementations.
+        }
+      };
+      if (typeof setTimeout === "function") {
+        setTimeout(revoke, 10_000);
+      } else {
+        revoke();
+      }
+    }
+  }
+}
+
 function dashFor(style: CurveSeries["style"]): string | undefined {
   if (style === "dashed") return "7 5";
   if (style === "dotted") return "2 4";
@@ -28,15 +119,14 @@ function fmtTick(n: number): string {
 }
 
 export function StudyToolChart({
-  tool,
-  input,
+  toolId,
+  curve,
 }: {
-  tool: StudyTool;
-  input: Record<string, string>;
+  toolId: string;
+  curve: StudyToolCurve | null;
 }) {
-  const curve = buildStudyToolCurve(tool, input);
   if (!curve) return null;
-  return <CurveFigure toolId={tool.id} curve={curve} />;
+  return <CurveFigure toolId={toolId} curve={curve} />;
 }
 
 function CurveFigure({
@@ -46,6 +136,48 @@ function CurveFigure({
   toolId: string;
   curve: StudyToolCurve;
 }) {
+  const [feedback, setFeedback] = useState<{
+    state: "idle" | "downloaded" | "failed";
+    message: string;
+  }>({ state: "idle", message: "" });
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastMessageRef = useRef("");
+
+  useEffect(() => {
+    setFeedback({ state: "idle", message: "" });
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  }, [toolId, curve]);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
+  function handleDownloadCsv() {
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    const csv = serializeCurveCsv(curve);
+    const ok = downloadCurveCsv(toolId, csv);
+    let message = ok ? "Downloaded curve CSV" : "Download failed";
+    if (message === lastMessageRef.current) {
+      message += "\u00A0";
+    }
+    lastMessageRef.current = message;
+    setFeedback({ state: ok ? "downloaded" : "failed", message });
+    timerRef.current = setTimeout(() => {
+      setFeedback({ state: "idle", message: "" });
+      timerRef.current = null;
+    }, 2000);
+  }
+
   const xSpan = Math.max(curve.xMax - curve.xMin, 1e-12);
   const ySpan = Math.max(curve.yMax - curve.yMin, 1e-12);
   const mapX = (x: number) => PAD.left + ((x - curve.xMin) / xSpan) * PLOT_W;
@@ -255,6 +387,29 @@ function CurveFigure({
         </ul>
       )}
       <figcaption className="muted">{curve.caption}</figcaption>
+      <div className="actions">
+        <span className="copy-control">
+          <button
+            type="button"
+            className="copy-button"
+            onClick={handleDownloadCsv}
+            data-downloaded={feedback.state === "downloaded" ? "" : undefined}
+            data-failed={feedback.state === "failed" ? "" : undefined}
+          >
+            Download curve (.csv)
+          </button>
+          <span
+            className="copy-status"
+            aria-live="polite"
+            aria-atomic="true"
+            data-state={feedback.state}
+          >
+            {feedback.message ? (
+              <span role="status">{feedback.message}</span>
+            ) : null}
+          </span>
+        </span>
+      </div>
       <details className="chart-table-disclosure">
         <summary>View sampled curve values</summary>
         <div

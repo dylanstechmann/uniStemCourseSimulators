@@ -41,11 +41,12 @@ describe("BenchSchematic", () => {
       import("./benchSchematics/wave15OpticsMicrofluidicsViews"),
       import("./benchSchematics/wave16HardwareEnergyViews"),
       import("./benchSchematics/wave17MicrosystemsWaterViews"),
+      import("./benchSchematics/wave18PowerImagingViews"),
     ]);
   }, 30_000);
 
-  it("renders nothing for unknown protocols and registers all 39 schematic protocols", () => {
-    expect(SCHEMATIC_PROTOCOLS.size).toBe(39);
+  it("renders nothing for unknown protocols and registers all 41 schematic protocols", () => {
+    expect(SCHEMATIC_PROTOCOLS.size).toBe(41);
     const { container } = render(
       <BenchSchematic run={makeRun("nonexistent-bench-protocol", [])} />,
     );
@@ -4027,10 +4028,915 @@ describe("BenchSchematic", () => {
     partialWater.unmount();
   });
 
-  it("covers all catalog courses in benchCatalog.ts (including Wave 15, Wave 16 & Wave 17 courses) and registers schematics for all 39 protocols", () => {
+  it("renders Wave 18 buck converter schematic in neutral initial state and enforces theme/WCAG contrast", async () => {
+    const neutral = render(
+      <BenchSchematic
+        run={makeRun("power-converter-buck-thermal-and-gate-drive-triage", [])}
+      />,
+    );
+    const svg = await screen.findByRole("img", {
+      name: "Synthetic buck converter switching waveform, ripple & thermal junction schematic",
+    });
+    expect(screen.getByText("Supply: Unverified")).toBeInTheDocument();
+    expect(
+      screen.getByText("Continuity & Gate Drive: pending"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Ripple ΔI_L & Efficiency: pending"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("IR Thermal T_J: pending")).toBeInTheDocument();
+    expect(
+      screen.queryByText(/SHOOT-THROUGH|CORE SATURATION|V_GS RINGING|TIM VOID/),
+    ).toBeNull();
+    expect(svg.querySelector('rect[fill="var(--graph-bg)"]')).not.toBeNull();
+    expect(svg.querySelector('rect[fill="#ffffff"]')).toBeNull();
+    expect(
+      svg.querySelectorAll('line[stroke="var(--paper)"][stroke-width="3.2"]'),
+    ).toHaveLength(4);
+    const src = readFileSync(
+      resolve(
+        process.cwd(),
+        "src/components/benchSchematics/wave18PowerImagingViews.tsx",
+      ),
+      "utf8",
+    );
+    expect(src.includes("var(--red)")).toBe(false);
+    neutral.unmount();
+  });
+
+  it.each([
+    {
+      fault: "deadtime-shoot-through",
+      vGsPeak: 11.4,
+      deadtimeNs: 3.5,
+      shootPeakA: 8.8,
+      noLoadPowerW: 4.4,
+      shootSpikeAlert: true,
+      noLoadAlert: true,
+      vgsAlert: false,
+      deltaIL: 2.9,
+      rippleAlert: false,
+      effPct: 85.4,
+      effAlert: true,
+      tJ: 68.0,
+      rThetaCa: 2.8,
+      tjAlert: false,
+      rthAlert: false,
+      expectedTexts: [
+        "SHOOT-THROUGH",
+        "Efficiency: LOW (85.4%)",
+        "IR Thermal: PASS",
+      ],
+    },
+    {
+      fault: "inductor-core-saturation",
+      vGsPeak: 11.2,
+      deadtimeNs: 54.0,
+      shootPeakA: 0.9,
+      noLoadPowerW: 0.55,
+      shootSpikeAlert: false,
+      noLoadAlert: false,
+      vgsAlert: false,
+      deltaIL: 10.6,
+      rippleAlert: true,
+      effPct: 86.9,
+      effAlert: true,
+      tJ: 48.5,
+      rThetaCa: 2.7,
+      tjAlert: false,
+      rthAlert: false,
+      expectedTexts: [
+        "Continuity & Gate: PASS",
+        "CORE SATURATION",
+        "IR Thermal: PASS",
+      ],
+    },
+    {
+      fault: "gate-drive-ringing-overshoot",
+      vGsPeak: 18.6,
+      deadtimeNs: 52.0,
+      shootPeakA: 0.85,
+      noLoadPowerW: 0.56,
+      shootSpikeAlert: false,
+      noLoadAlert: false,
+      vgsAlert: true,
+      deltaIL: 2.85,
+      rippleAlert: false,
+      effPct: 93.8,
+      effAlert: false,
+      tJ: 43.2,
+      rThetaCa: 2.6,
+      tjAlert: false,
+      rthAlert: false,
+      expectedTexts: [
+        "V_GS RINGING (18.6 V)",
+        "Ripple & Eff: PASS",
+        "IR Thermal: PASS",
+      ],
+    },
+    {
+      fault: "heatsink-tim-void-thermal",
+      vGsPeak: 11.1,
+      deadtimeNs: 55.0,
+      shootPeakA: 0.8,
+      noLoadPowerW: 0.54,
+      shootSpikeAlert: false,
+      noLoadAlert: false,
+      vgsAlert: false,
+      deltaIL: 2.88,
+      rippleAlert: false,
+      effPct: 95.1,
+      effAlert: false,
+      tJ: 138.4,
+      rThetaCa: 37.8,
+      tjAlert: true,
+      rthAlert: true,
+      expectedTexts: [
+        "Continuity & Gate: PASS",
+        "Ripple & Eff: PASS",
+        "TIM VOID",
+      ],
+    },
+  ])(
+    "renders Wave 18 buck converter fault mode $fault accurately from readout.data",
+    async ({
+      vGsPeak,
+      deadtimeNs,
+      shootPeakA,
+      noLoadPowerW,
+      shootSpikeAlert,
+      noLoadAlert,
+      vgsAlert,
+      deltaIL,
+      rippleAlert,
+      effPct,
+      effAlert,
+      tJ,
+      rThetaCa,
+      tjAlert,
+      rthAlert,
+      expectedTexts,
+    }) => {
+      const { container, unmount } = render(
+        <BenchSchematic
+          run={makeRun(
+            "power-converter-buck-thermal-and-gate-drive-triage",
+            [
+              {
+                title:
+                  "Synthetic 24 V -> 12 V synchronous buck converter bench",
+                rows: [
+                  [
+                    "Supply isolation & current limit",
+                    "PARKED SAFE (PWM disabled, DC bus discharged to 0.0 V)",
+                  ],
+                ],
+              },
+            ],
+            [
+              {
+                index: 0,
+                name: "check_zero_power_continuity_and_bus_discharge",
+                label: "Continuity",
+                params: {},
+                clock_minutes: 1,
+                events: [
+                  {
+                    kind: "readout",
+                    text: "Continuity",
+                    data: { continuity_pass: true },
+                  },
+                ],
+              },
+              {
+                index: 1,
+                name: "capture_gate_drive_deadtime",
+                label: "Gate",
+                params: { freq_khz: 100.0 },
+                clock_minutes: 2,
+                events: [
+                  {
+                    kind: "readout",
+                    text: "Gate",
+                    data: {
+                      v_gs_peak_v: vGsPeak,
+                      deadtime_ns: deadtimeNs,
+                      shoot_through_peak_a: shootPeakA,
+                      no_load_power_w: noLoadPowerW,
+                      shoot_through_spike_alert: shootSpikeAlert,
+                      no_load_power_alert: noLoadAlert,
+                      vgs_overshoot_alert: vgsAlert,
+                      over_freq: false,
+                      under_freq: false,
+                      freq_valid: true,
+                      gate_waveform: [
+                        { t_ns: 0, v_gs_v: 0, i_sw_a: 0 },
+                        { t_ns: 20, v_gs_v: vGsPeak, i_sw_a: shootPeakA },
+                        { t_ns: 60, v_gs_v: 10.0, i_sw_a: 0.2 },
+                      ],
+                    },
+                  },
+                ],
+              },
+              {
+                index: 2,
+                name: "capture_inductor_ripple",
+                label: "Ripple",
+                params: { load_current_a: 5.0 },
+                clock_minutes: 3,
+                events: [
+                  {
+                    kind: "readout",
+                    text: "Ripple",
+                    data: {
+                      delta_i_l_a: deltaIL,
+                      l_eff_uh: rippleAlert ? 6.2 : 21.4,
+                      ripple_alert: rippleAlert,
+                      over_load: false,
+                      under_load: false,
+                      load_valid: true,
+                      inductor_waveform: [
+                        { phase_pct: 0, i_l_a: 3.5 },
+                        { phase_pct: 50, i_l_a: 3.5 + deltaIL },
+                        { phase_pct: 100, i_l_a: 3.5 },
+                      ],
+                    },
+                  },
+                ],
+              },
+              {
+                index: 3,
+                name: "measure_efficiency_loss_balance",
+                label: "Efficiency",
+                params: {},
+                clock_minutes: 4,
+                events: [
+                  {
+                    kind: "readout",
+                    text: "Efficiency",
+                    data: {
+                      efficiency_pct: effPct,
+                      efficiency_alert: effAlert,
+                    },
+                  },
+                ],
+              },
+              {
+                index: 4,
+                name: "run_ir_thermal_scan",
+                label: "Thermal",
+                params: { dwell_s: 300.0 },
+                clock_minutes: 5,
+                events: [
+                  {
+                    kind: "readout",
+                    text: "Thermal",
+                    data: {
+                      t_junction_c: tJ,
+                      r_theta_ca_c_w: rThetaCa,
+                      tj_alert: tjAlert,
+                      r_theta_ca_alert: rthAlert,
+                      over_soak: false,
+                      under_soak: false,
+                      dwell_valid: true,
+                      thermal_pass: !tjAlert && !rthAlert,
+                    },
+                  },
+                ],
+              },
+            ],
+          )}
+        />,
+      );
+
+      const svg = await screen.findByRole("img", {
+        name: "Synthetic buck converter switching waveform, ripple & thermal junction schematic",
+      });
+      expect(screen.getByText("PWM: PARKED SAFE (0 V)")).toBeInTheDocument();
+      for (const expectedText of expectedTexts) {
+        expect(container.textContent).toContain(expectedText);
+      }
+      expect(
+        svg.querySelector(
+          '[fill="var(--legend-secondary)"], [stroke="var(--legend-secondary)"]',
+        ),
+      ).not.toBeNull();
+      unmount();
+    },
+  );
+
+  it("handles Wave 18 buck partial checks and realistic out-of-window warning priority without false hardware attribution", async () => {
+    const partial = render(
+      <BenchSchematic
+        run={makeRun(
+          "power-converter-buck-thermal-and-gate-drive-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "check_zero_power_continuity_and_bus_discharge",
+              label: "Continuity",
+              params: {},
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Continuity",
+                  data: { continuity_pass: true },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "capture_inductor_ripple",
+              label: "Ripple",
+              params: { load_current_a: 5.0 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Ripple",
+                  data: {
+                    delta_i_l_a: 2.9,
+                    l_eff_uh: 21.5,
+                    ripple_alert: false,
+                    over_load: false,
+                    under_load: false,
+                    load_valid: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    await screen.findByRole("img", {
+      name: "Synthetic buck converter switching waveform, ripple & thermal junction schematic",
+    });
+    expect(
+      screen.getByText("Continuity: PASS · Gate Drive: pending"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Ripple: PASS · Efficiency: pending"),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Continuity & Gate: PASS/)).toBeNull();
+    expect(screen.queryByText(/Ripple & Eff: PASS/)).toBeNull();
+    partial.unmount();
+
+    const outOfWindow = render(
+      <BenchSchematic
+        run={makeRun(
+          "power-converter-buck-thermal-and-gate-drive-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "capture_gate_drive_deadtime",
+              label: "Gate",
+              params: { freq_khz: 320.0 },
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Gate",
+                  data: {
+                    v_gs_peak_v: 11.4,
+                    deadtime_ns: 52.0,
+                    shoot_through_peak_a: 0.9,
+                    no_load_power_w: 2.85,
+                    shoot_through_spike_alert: false,
+                    no_load_power_alert: true,
+                    vgs_overshoot_alert: false,
+                    over_freq: true,
+                    under_freq: false,
+                    freq_valid: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "capture_inductor_ripple",
+              label: "Ripple",
+              params: { load_current_a: 11.5 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Ripple",
+                  data: {
+                    delta_i_l_a: 9.8,
+                    l_eff_uh: 6.1,
+                    ripple_alert: true,
+                    over_load: true,
+                    under_load: false,
+                    load_valid: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "run_ir_thermal_scan",
+              label: "Thermal",
+              params: { dwell_s: 850.0 },
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Thermal",
+                  data: {
+                    t_junction_c: 121.0,
+                    r_theta_ca_c_w: 2.9,
+                    tj_alert: true,
+                    r_theta_ca_alert: false,
+                    over_soak: true,
+                    under_soak: false,
+                    dwell_valid: false,
+                    thermal_pass: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const oowSvg = await screen.findByRole("img", {
+      name: "Synthetic buck converter switching waveform, ripple & thermal junction schematic",
+    });
+    expect(
+      screen.getByText("Gate Drive: OVER-FREQ (>200 kHz)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Inductor Ripple: OVER-LOAD (>8 A)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("IR Thermal: OVER-SOAK (>600 s)"),
+    ).toBeInTheDocument();
+    expect(oowSvg.textContent).not.toContain("SHOOT-THROUGH!");
+    expect(oowSvg.textContent).not.toContain("SATURATED!");
+    expect(oowSvg.textContent).not.toContain("TIM VOID!");
+    outOfWindow.unmount();
+  });
+
+  it("renders Wave 18 biomedical imaging phantom schematic in neutral initial state with threshold halo underlays", async () => {
+    const neutral = render(
+      <BenchSchematic
+        run={makeRun("biomedical-imaging-phantom-ct-mri-snr-triage", [])}
+      />,
+    );
+    const svg = await screen.findByRole("img", {
+      name: "Synthetic CT, MRI B₀/RF & ultrasound phantom QA schematic",
+    });
+    expect(screen.getByText("Phantom Scope: Unverified")).toBeInTheDocument();
+    expect(screen.getByText("Align & CT HU: pending")).toBeInTheDocument();
+    expect(screen.getByText("MRI B₀ & RF Coil: pending")).toBeInTheDocument();
+    expect(screen.getByText("Ultrasound 5 MHz: pending")).toBeInTheDocument();
+    expect(
+      screen.queryByText(/CAL DRIFT|SHIM INHOMOG|LOW SNR|AIR-GAP/),
+    ).toBeNull();
+    expect(
+      svg.querySelectorAll('line[stroke="var(--paper)"][stroke-width="3.2"]'),
+    ).toHaveLength(4);
+    neutral.unmount();
+  });
+
+  it.each([
+    {
+      fault: "ct-water-hu-calibration-drift",
+      waterHu: 19.4,
+      airHu: -962.0,
+      ctAlert: true,
+      fwhmHz: 11.4,
+      distMm: 0.5,
+      b0Alert: false,
+      mriSnr: 145.0,
+      unifPct: 92.0,
+      rfAlert: false,
+      usSnr: 33.4,
+      usPen: 14.1,
+      usRefl: 7.5,
+      usAlert: false,
+      expectedTexts: [
+        "CT: HU CAL DRIFT (+19.4 HU)",
+        "MRI B₀ & RF: PASS",
+        "Ultrasound: PASS",
+      ],
+    },
+    {
+      fault: "mri-b0-shim-inhomogeneity",
+      waterHu: 0.4,
+      airHu: -1001.0,
+      ctAlert: false,
+      fwhmHz: 78.2,
+      distMm: 4.5,
+      b0Alert: true,
+      mriSnr: 140.0,
+      unifPct: 91.5,
+      rfAlert: false,
+      usSnr: 34.0,
+      usPen: 14.2,
+      usRefl: 8.0,
+      usAlert: false,
+      expectedTexts: [
+        "Align & CT HU: PASS",
+        "B₀ SHIM INHOMOG",
+        "Ultrasound: PASS",
+      ],
+    },
+    {
+      fault: "mri-rf-coil-snr-degradation",
+      waterHu: -0.6,
+      airHu: -999.0,
+      ctAlert: false,
+      fwhmHz: 12.1,
+      distMm: 0.55,
+      b0Alert: false,
+      mriSnr: 31.4,
+      unifPct: 61.5,
+      rfAlert: true,
+      usSnr: 32.8,
+      usPen: 13.9,
+      usRefl: 7.2,
+      usAlert: false,
+      expectedTexts: [
+        "Align & CT HU: PASS",
+        "RF COIL LOW SNR",
+        "Ultrasound: PASS",
+      ],
+    },
+    {
+      fault: "ultrasound-acoustic-coupling-airgap",
+      waterHu: 0.5,
+      airHu: -1002.0,
+      ctAlert: false,
+      fwhmHz: 11.8,
+      distMm: 0.48,
+      b0Alert: false,
+      mriSnr: 148.0,
+      unifPct: 93.0,
+      rfAlert: false,
+      usSnr: 11.4,
+      usPen: 4.8,
+      usRefl: 68.0,
+      usAlert: true,
+      expectedTexts: [
+        "Align & CT HU: PASS",
+        "MRI B₀ & RF: PASS",
+        "AIR-GAP COUPLING",
+      ],
+    },
+  ])(
+    "renders Wave 18 biomedical imaging fault mode $fault accurately from readout.data",
+    async ({
+      waterHu,
+      airHu,
+      ctAlert,
+      fwhmHz,
+      distMm,
+      b0Alert,
+      mriSnr,
+      unifPct,
+      rfAlert,
+      usSnr,
+      usPen,
+      usRefl,
+      usAlert,
+      expectedTexts,
+    }) => {
+      const { container, unmount } = render(
+        <BenchSchematic
+          run={makeRun(
+            "biomedical-imaging-phantom-ct-mri-snr-triage",
+            [
+              {
+                title: "Synthetic CT, 1.5 T MRI & ultrasound QA phantom bench",
+                rows: [
+                  [
+                    "Phantom-only scope & interlocks",
+                    "PARKED SAFE (X-ray/RF/US transmit inhibited, synthetic phantom standby)",
+                  ],
+                ],
+              },
+            ],
+            [
+              {
+                index: 0,
+                name: "inspect_phantom_alignment_and_temp",
+                label: "Align",
+                params: {},
+                clock_minutes: 1,
+                events: [
+                  {
+                    kind: "readout",
+                    text: "Align",
+                    data: { alignment_pass: true },
+                  },
+                ],
+              },
+              {
+                index: 1,
+                name: "acquire_ct_hu_linearity_scan",
+                label: "CT",
+                params: { tube_kv: 100.0 },
+                clock_minutes: 2,
+                events: [
+                  {
+                    kind: "readout",
+                    text: "CT",
+                    data: {
+                      water_hu: waterHu,
+                      air_hu: airHu,
+                      water_hu_alert: ctAlert,
+                      air_hu_alert: ctAlert,
+                      under_kv: false,
+                      over_kv: false,
+                      kv_valid: true,
+                      ct_pass: !ctAlert,
+                    },
+                  },
+                ],
+              },
+              {
+                index: 2,
+                name: "measure_mri_b0_shim_homogeneity",
+                label: "MRI B0",
+                params: { echo_ms: 20.0 },
+                clock_minutes: 3,
+                events: [
+                  {
+                    kind: "readout",
+                    text: "MRI B0",
+                    data: {
+                      fwhm_hz: fwhmHz,
+                      distortion_mm: distMm,
+                      fwhm_alert: b0Alert,
+                      distortion_alert: b0Alert,
+                      under_te: false,
+                      over_te: false,
+                      te_valid: true,
+                      b0_pass: !b0Alert,
+                    },
+                  },
+                ],
+              },
+              {
+                index: 3,
+                name: "measure_mri_rf_coil_snr",
+                label: "MRI RF",
+                params: { flip_deg: 60.0 },
+                clock_minutes: 4,
+                events: [
+                  {
+                    kind: "readout",
+                    text: "MRI RF",
+                    data: {
+                      mri_snr: mriSnr,
+                      uniformity_pct: unifPct,
+                      snr_alert: rfAlert,
+                      uniformity_alert: rfAlert,
+                      under_flip: false,
+                      over_flip: false,
+                      flip_valid: true,
+                      rf_pass: !rfAlert,
+                    },
+                  },
+                ],
+              },
+              {
+                index: 4,
+                name: "acquire_ultrasound_coupling_scan",
+                label: "US",
+                params: { gain_db: 35.0 },
+                clock_minutes: 5,
+                events: [
+                  {
+                    kind: "readout",
+                    text: "US",
+                    data: {
+                      echo_snr_db: usSnr,
+                      penetration_cm: usPen,
+                      interface_reflection_pct: usRefl,
+                      snr_alert: usAlert,
+                      penetration_alert: usAlert,
+                      reflection_alert: usAlert,
+                      under_gain: false,
+                      over_gain: false,
+                      gain_valid: true,
+                      us_pass: !usAlert,
+                    },
+                  },
+                ],
+              },
+            ],
+          )}
+        />,
+      );
+
+      const svg = await screen.findByRole("img", {
+        name: "Synthetic CT, MRI B₀/RF & ultrasound phantom QA schematic",
+      });
+      expect(
+        screen.getByText("Imaging Bench: PARKED SAFE"),
+      ).toBeInTheDocument();
+      for (const expectedText of expectedTexts) {
+        expect(container.textContent).toContain(expectedText);
+      }
+      expect(
+        svg.querySelector(
+          '[fill="var(--legend-secondary)"], [stroke="var(--legend-secondary)"]',
+        ),
+      ).not.toBeNull();
+      unmount();
+    },
+  );
+
+  it("handles Wave 18 biomedical imaging partial checks and realistic out-of-window warning priority without false fault attribution", async () => {
+    const partial = render(
+      <BenchSchematic
+        run={makeRun(
+          "biomedical-imaging-phantom-ct-mri-snr-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "inspect_phantom_alignment_and_temp",
+              label: "Align",
+              params: {},
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Align",
+                  data: { alignment_pass: true },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "measure_mri_b0_shim_homogeneity",
+              label: "B0",
+              params: { echo_ms: 20.0 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "B0",
+                  data: {
+                    fwhm_hz: 11.5,
+                    distortion_mm: 0.5,
+                    fwhm_alert: false,
+                    distortion_alert: false,
+                    under_te: false,
+                    over_te: false,
+                    te_valid: true,
+                    b0_pass: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    await screen.findByRole("img", {
+      name: "Synthetic CT, MRI B₀/RF & ultrasound phantom QA schematic",
+    });
+    expect(
+      screen.getByText("Align: PASS · CT HU: pending"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("MRI B₀: PASS · RF Coil: pending"),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Align & CT HU: PASS/)).toBeNull();
+    expect(screen.queryByText(/MRI B₀ & RF: PASS/)).toBeNull();
+    partial.unmount();
+
+    const outOfWindow = render(
+      <BenchSchematic
+        run={makeRun(
+          "biomedical-imaging-phantom-ct-mri-snr-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "acquire_ct_hu_linearity_scan",
+              label: "CT",
+              params: { tube_kv: 55.0 },
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "CT",
+                  data: {
+                    water_hu: 9.2,
+                    air_hu: -1001.0,
+                    water_hu_alert: true,
+                    air_hu_alert: false,
+                    under_kv: true,
+                    over_kv: false,
+                    kv_valid: false,
+                    ct_pass: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "measure_mri_b0_shim_homogeneity",
+              label: "B0",
+              params: { echo_ms: 70.0 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "B0",
+                  data: {
+                    fwhm_hz: 34.0,
+                    distortion_mm: 0.6,
+                    fwhm_alert: true,
+                    distortion_alert: false,
+                    under_te: false,
+                    over_te: true,
+                    te_valid: false,
+                    b0_pass: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "measure_mri_rf_coil_snr",
+              label: "RF",
+              params: { flip_deg: 5.0 },
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "RF",
+                  data: {
+                    mri_snr: 28.0,
+                    uniformity_pct: 91.0,
+                    snr_alert: true,
+                    uniformity_alert: false,
+                    under_flip: true,
+                    over_flip: false,
+                    flip_valid: false,
+                    rf_pass: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 3,
+              name: "acquire_ultrasound_coupling_scan",
+              label: "US",
+              params: { gain_db: 8.0 },
+              clock_minutes: 4,
+              events: [
+                {
+                  kind: "readout",
+                  text: "US",
+                  data: {
+                    echo_snr_db: 15.8,
+                    penetration_cm: 8.4,
+                    interface_reflection_pct: 7.5,
+                    snr_alert: true,
+                    penetration_alert: true,
+                    reflection_alert: false,
+                    under_gain: true,
+                    over_gain: false,
+                    gain_valid: false,
+                    us_pass: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const oowSvg = await screen.findByRole("img", {
+      name: "Synthetic CT, MRI B₀/RF & ultrasound phantom QA schematic",
+    });
+    expect(screen.getByText("CT Scan: UNDER-KV (<80 kV)")).toBeInTheDocument();
+    expect(screen.getByText("MRI B₀: HIGH TE (>40 ms)")).toBeInTheDocument();
+    expect(
+      screen.getByText("Ultrasound: UNDER-GAIN (<20 dB)"),
+    ).toBeInTheDocument();
+    expect(oowSvg.textContent).not.toContain("CT HU CAL DRIFT!");
+    expect(oowSvg.textContent).not.toContain("B₀ SHIM INHOMOG!");
+    expect(oowSvg.textContent).not.toContain("RF COIL LOW SNR!");
+    expect(oowSvg.textContent).not.toContain("AIR-GAP COUPLING!");
+    outOfWindow.unmount();
+  });
+
+  it("covers all catalog courses in benchCatalog.ts (including Wave 15, Wave 16, Wave 17 & Wave 18 courses) and registers schematics for all 41 protocols", () => {
     expect(benchCategories.map((c) => c.id)).toContain("core-science");
     expect(benchCategories).toHaveLength(5);
-    expect(benchCatalog).toHaveLength(39);
+    expect(benchCatalog).toHaveLength(41);
 
     for (const proto of benchCatalog) {
       expect(SCHEMATIC_PROTOCOLS.has(proto.id)).toBe(true);
@@ -4070,6 +4976,10 @@ describe("BenchSchematic", () => {
       "water-resources-closed-loop-environmental-engineering",
       "protein-engineering-structural-bioinformatics",
       "computer-vision-perception-autonomous-robotics",
+      "power-electronics-motor-drives-actuation",
+      "biomedical-imaging-medical-physics-diagnostics",
+      "chemical-reaction-engineering-catalysis-separations",
+      "epigenetics-multiomics-aging-biomarkers",
     ]) {
       expect(benchProtocolsForCourse(waveCourse).length).toBeGreaterThanOrEqual(
         1,

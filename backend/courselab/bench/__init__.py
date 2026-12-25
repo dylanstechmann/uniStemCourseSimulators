@@ -12,6 +12,9 @@ from .afm_mechanobiology_triage import AfmMechanobiologyTriageModel
 from .aseptic_change import AsepticMediumChange
 from .autoclave import AutoclaveValidation
 from .battery_eis_triage import BatteryEisCapacityTriageModel
+from .biomedical_imaging_phantom_triage import (
+    BiomedicalImagingPhantomTriageModel,
+)
 from .bioprinting_check import ScaffoldBioprintingCheck
 from .bioreactor_do_cascade import BioreactorDissolvedOxygenCascade
 from .bsc import BiosafetyCabinetSession
@@ -43,6 +46,7 @@ from .opamp_bench_triage import ElectronicBenchOpAmpTriage
 from .passaging import AdherentPassage
 from .pipette import PipetteVerification
 from .plate_count import AerobicPlateCount
+from .power_converter_buck_triage import PowerConverterBuckTriageModel
 from .semiconductor_mosfet_photodiode_triage import (
     SemiconductorMosfetPhotodiodeTriageModel,
 )
@@ -68,6 +72,7 @@ MODELS: dict[str, type[ProtocolModel]] = {
         FluorescenceMicroscopeTriageModel, MicrofluidicDropletTriageModel,
         BatteryEisCapacityTriageModel, CleanroomHepaCascadeTriageModel,
         SemiconductorMosfetPhotodiodeTriageModel, WaterRoUvTriageModel,
+        PowerConverterBuckTriageModel, BiomedicalImagingPhantomTriageModel,
     )
 }
 

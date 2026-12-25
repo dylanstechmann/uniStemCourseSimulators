@@ -200,6 +200,18 @@ const Wave17MicrosystemsWaterSchematic = lazy(async () => {
   };
 });
 
+const Wave18PowerImagingSchematic = lazy(async () => {
+  const mod = await import("./benchSchematics/wave18PowerImagingViews");
+  return {
+    default: makeGroupComponent({
+      "power-converter-buck-thermal-and-gate-drive-triage":
+        mod.buildPowerConverterBuckView,
+      "biomedical-imaging-phantom-ct-mri-snr-triage":
+        mod.buildBiomedicalImagingPhantomView,
+    }),
+  };
+});
+
 const GROUP_COMPONENTS: Record<
   SchematicGroup,
   ComponentType<{ run: BenchRun }>
@@ -213,6 +225,7 @@ const GROUP_COMPONENTS: Record<
   "wave15-optics-microfluidics": Wave15OpticsMicrofluidicsSchematic,
   "wave16-hardware-energy": Wave16HardwareEnergySchematic,
   "wave17-microsystems-water": Wave17MicrosystemsWaterSchematic,
+  "wave18-power-imaging": Wave18PowerImagingSchematic,
 };
 
 export default function BenchSchematic({ run }: { run: BenchRun }) {
