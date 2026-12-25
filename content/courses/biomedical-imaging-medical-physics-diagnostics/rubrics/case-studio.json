@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "course_id": "biomedical-imaging-medical-physics-diagnostics",
+  "cases": [
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 13). Build the five-link synthetic multi-modality imaging phantom calibration and screening pipeline for assignments/capstone-rehearsal.csv and assignments/capstone-candidates.csv: compute Link 1 CT acrylic HU calibration and Rose-criterion SNR, Link 2 MRI SPGR SNR and Nyquist FOV, Link 3 ultrasound axial resolution and two-way attenuation loss, Link 4 OCT axial resolution, SD-OCT Nyquist max depth, and binormal ROC AUC, and Link 5 open-hardware capital BOM and amortized per-scan cost. Document SI conversions, equations, and synthetic-original provenance.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-15-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I verified unit conversions across cm^-1, mm^2, degrees/radians, MHz, nm/μm/mm, and synthetic CU, implementing all five coupled screening equations accurately.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I separated dual-sided sub-conditions across every link (CT HU and Rose SNR; MRI SNR and Nyquist FOV; US axial resolution and attenuation; OCT dz, z_max, and ROC AUC; capital BOM and per-scan cost).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I labeled all records synthetic-original and documented every idealizing physical assumption explicitly.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 13). Reconcile rehearsal configurations R_IMG_1 and R_IMG_2 against all five synthetic screens and confirm numerical agreement with assignments/capstone-worked-example.md. Explain physically why R_IMG_2 passes CT (Rose SNR 6.97, 120 HU) and OCT/ROC (4.45 μm, 2.52 mm, 92.14%) while failing MRI Nyquist FOV (125 mm < 160 mm), ultrasound attenuation (60.0 dB > 45.0 dB despite sharp 0.231 mm resolution), and economics (24000 CU BOM, 100 CU/scan).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-15-objective-1",
+        "biomedical-imaging-medical-physics-diagnostics-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced every quantitative output for R_IMG_1 and R_IMG_2 within rounding against assignments/capstone-worked-example.md.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I reported independent per-link pass/fail flags without collapsing independent failure modes into a single composite score.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I traced R_IMG_2's failures directly to coarse Δk_y = 8.0 m^-1, excessive 10.0 MHz ultrasound frequency exceeding receiver dynamic range, and excessive capital BOM.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link screening table for evaluation candidates P_IMG_1 through P_IMG_4, confirm P_IMG_2 as the unique all-pass bench, and diagnose each failing candidate's bottlenecks (including P_IMG_4 clearing the 20000 CU capital BOM ceiling yet failing the 75.0 CU/scan amortization benchmark at 95.0 CU/scan).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-15-objective-2",
+        "biomedical-imaging-medical-physics-diagnostics-14-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed all five links accurately for P_IMG_1 through P_IMG_4 and confirmed P_IMG_2 as the unique all-pass bench.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I distinguished P_IMG_1's CT HU/Rose and BOM failures, P_IMG_3's low-frequency ultrasound axial and OCT bandwidth/spectrometer failures, and P_IMG_4's 80° MRI saturation, low d' ROC AUC, and amortization failures.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I documented key parametric sensitivities (such as exponential CT diameter scaling and inverse/linear ultrasound frequency scaling).",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 13). Run a coupled cross-modality sensitivity and identifiability audit on baseline R_IMG_1: enlarge CT phantom diameter +4.0 cm (16 to 20 cm), apply R = 2.0 SENSE acceleration (g = 1.15) to MRI, and raise ultrasound frequency +25% (5.00 to 6.25 MHz); identify which screens flip from pass to fail, and explain why a single central-chord CT reading cannot separate linear calibration drift from quadratic beam hardening.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-15-objective-2",
+        "biomedical-imaging-medical-physics-diagnostics-16-objective-2",
+        "biomedical-imaging-medical-physics-diagnostics-17-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I quantified CT Rose SNR dropping from 7.28 to 4.93 (+4 cm phantom) and MRI SNR dropping from 31.57 to 19.41 (R = 2.0, g = 1.15), flagging both threshold crossings.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I quantified the dual-sided +25% ultrasound frequency shift (−20% axial blur to 0.3696 mm vs +25% attenuation to 37.5 dB).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I diagnosed rank-1 (μ, β) CT degeneracy and specified multi-thickness water-chord plus scatter-check orthogonal probes.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Author the scope and non-clinical limitations memo: state at least two physical model idealizations (for example, monochromatic CT Rose formula omitting polychromatic hardening and scatter, uniform B_1^+ flip angle without RF shading, homogeneous agar acoustics without refractive aberration or shadowing, or ideal spectrometer roll-off), propose a concrete non-clinical analytical bound for each, and explicitly disclaim clinical diagnosis, human imaging, patient radiological exposure, FDA 510(k) device clearance, academic credit, and HR credentialing.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I documented at least two explicit physical idealizations in the five-link synthetic imaging phantom audit.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed a concrete non-clinical analytical bounding check or sensitivity test for each idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed clinical diagnosis, human imaging, patient radiological exposure, FDA 510(k) clearance, academic credit, and HR credentialing.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics:case",
+      "prompt": "A synthetic desktop CT water-phantom scan at chord length L_0 = 16.0 cm measures apparent line integral p_meas = 2.880 (σ_p = 0.015)—equally reproduced by linear calibration-drift model M1 (p_1 = 0.1800 L) and quadratic beam-hardening model M2 (p_2 = 0.1950 L − 0.0009375 L^2)—alongside a single-flip-angle MRI SPGR vial reading and a single-depth ultrasound echo. Prove via sensitivity Jacobian rank why scalar single-point measurements leave CT (μ, β), MRI (S_0, T_1), and ultrasound (R_I, α_0) degenerate; compute M1-vs-M2 separation at L = 24.0 cm (12.0 σ) and L = 14.0 cm (1.75 σ); design minimal orthogonal phantom probes (multi-thickness water chords plus scatter check, variable-flip-angle VFA or multi-TI sweep, and multi-depth/multi-frequency ultrasound sweeps); carry M1's conservative 1.197× flux bound under unresolved ambiguity; and close with an explicit non-clinical, non-diagnostic, zero human imaging / patient radiological exposure / FDA 510(k) scope audit.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-13-objective-3",
+        "biomedical-imaging-medical-physics-diagnostics-16-objective-3",
+        "biomedical-imaging-medical-physics-diagnostics-17-objective-1",
+        "biomedical-imaging-medical-physics-diagnostics-17-objective-2",
+        "biomedical-imaging-medical-physics-diagnostics-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I proved Jacobian rank-1 deficiency for single-chord CT (μ, β), single-flip MRI SPGR (S_0, T_1), and single-depth ultrasound (R_I, α_0).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I computed M1 vs M2 predictions at L = 24.0 cm (4.320 vs 4.140, gap 0.180, 12.0 σ) and L = 14.0 cm (2.520 vs 2.546, gap 0.02625, 1.75 σ) against σ_p = 0.015.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I designed minimal orthogonal phantom probes (multi-thickness CT + scatter beam-stop, VFA/IR MRI sweep, multi-depth/frequency ultrasound) and noted Compton scatter as an unmodeled confounder.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I carried conservative worst-case flux bounds (M1's 1.197× requirement at 24 cm) and explicitly disclaimed clinical diagnosis, human imaging, patient radiological exposure, FDA 510(k) device clearance, and academic credit.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

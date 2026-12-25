@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "power-electronics-motor-drives-actuation",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "power-electronics-motor-drives-actuation-1-card-1",
+      "lesson_id": "power-electronics-motor-drives-actuation-1",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-1-objective-1"
+      ],
+      "front": "State inductor volt-second balance in periodic steady-state converters.",
+      "back": "Over one full switching period T_s, the average voltage across an ideal inductor equals zero, directly setting DC conversion ratios like buck V_out / V_in = D."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-1-card-2",
+      "lesson_id": "power-electronics-motor-drives-actuation-1",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-1-objective-1"
+      ],
+      "front": "State capacitor amp-second (charge) balance in periodic steady-state converters.",
+      "back": "Over one full switching period T_s, the average current entering an ideal capacitor equals zero, fixing DC inductor current and output voltage ripple."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-1-card-3",
+      "lesson_id": "power-electronics-motor-drives-actuation-1",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-1-objective-2"
+      ],
+      "front": "What defines the CCM/DCM boundary load current I_crit in a buck converter?",
+      "back": "An asynchronous buck enters discontinuous conduction mode when average load current drops below half the peak-to-peak inductor ripple: I_crit = ΔI_L / 2."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-1-card-4",
+      "lesson_id": "power-electronics-motor-drives-actuation-1",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-1-objective-3"
+      ],
+      "front": "How does lossless capacitive buck voltage ripple ΔV_C scale with f_sw, L, and C?",
+      "back": "Because ΔV_C = ΔI_L / (8 f_sw C) and ΔI_L ∝ 1 / (L f_sw), pure capacitive ripple falls quadratically with switching frequency (1 / f_sw^2) while ESR ripple ΔI_L R_esr falls as 1 / f_sw."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-1-card-5",
+      "lesson_id": "power-electronics-motor-drives-actuation-1",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-1-objective-3"
+      ],
+      "front": "Why does a physical CCM boost converter fail to reach infinite gain as D approaches 1?",
+      "back": "Inductor DC resistance R_L creates a loss factor 1 / (1 + R_L / ((1 − D)^2 R_load)) that overwhelms voltage step-up and collapses output voltage near D = 1."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-2-card-1",
+      "lesson_id": "power-electronics-motor-drives-actuation-2",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-2-objective-1"
+      ],
+      "front": "Why is a flyback transformer really a gapped coupled inductor?",
+      "back": "Primary and secondary windings conduct during alternate intervals: energy (1/2) L_m I_pk^2 is stored in the gapped core during switch ON-time and released to the secondary during OFF-time."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-2-card-2",
+      "lesson_id": "power-electronics-motor-drives-actuation-2",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-2-objective-1"
+      ],
+      "front": "Write the ideal CCM flyback conversion ratio and primary off-state drain stress.",
+      "back": "Volt-second balance gives V_out / V_in = (1 / n) D / (1 − D) with n = N_p / N_s, while off-state primary drain voltage sits at V_in + n V_out plus any leakage overshoot spike."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-2-card-3",
+      "lesson_id": "power-electronics-motor-drives-actuation-2",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-2-objective-2"
+      ],
+      "front": "Why does a single-switch forward converter require a core demagnetizing reset path?",
+      "back": "Forward transformers excite the core unipolarly; without a tertiary reset winding, active clamp, or two-switch bridge to apply negative volt-seconds each cycle, flux walks into saturation."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-2-card-4",
+      "lesson_id": "power-electronics-motor-drives-actuation-2",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-2-objective-2"
+      ],
+      "front": "How does tertiary reset turns ratio N_r / N_p limit forward converter maximum duty ratio?",
+      "back": "Completing flux reset within (1 − D) T_s enforces D_max = 1 / (1 + N_r / N_p), trading higher maximum duty cycle against higher primary off-state voltage stress."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-2-card-5",
+      "lesson_id": "power-electronics-motor-drives-actuation-2",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-2-objective-3"
+      ],
+      "front": "What magnetic advantage does a full-bridge converter hold over single-ended forward or flyback stages?",
+      "back": "Full-bridge drives symmetric bipolar flux swings from −B_max to +B_max across both first and third B–H quadrants, doubling usable flux swing and cutting core size at higher power."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-3-card-1",
+      "lesson_id": "power-electronics-motor-drives-actuation-3",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-3-objective-1"
+      ],
+      "front": "Define the two key resonant frequencies f_r and f_m of an LLC resonant tank.",
+      "back": "Series resonance is f_r = 1 / (2π sqrt(L_r C_r)) (load-independent unity gain), while no-load lower resonance is f_m = 1 / (2π sqrt((L_r + L_m) C_r)) = f_r / sqrt(1 + L_n)."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-3-card-2",
+      "lesson_id": "power-electronics-motor-drives-actuation-3",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-3-objective-1"
+      ],
+      "front": "How is the First-Harmonic Approximation (FHA) equivalent AC load resistance R_ac computed?",
+      "back": "Fundamental Fourier projection of a full-wave rectifier square voltage and sinusoidal current gives R_ac = (8 / π^2) n^2 R_load referred to the transformer primary."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-3-card-3",
+      "lesson_id": "power-electronics-motor-drives-actuation-3",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-3-objective-2"
+      ],
+      "front": "How do tank quality factor Q and inductance ratio L_n = L_m / L_r shape LLC gain curves?",
+      "back": "Lower Q (lighter load) and smaller L_n produce higher peak boost gain below f_r, whereas smaller L_n increases circulating magnetizing current and primary conduction loss."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-3-card-4",
+      "lesson_id": "power-electronics-motor-drives-actuation-3",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-3-objective-3"
+      ],
+      "front": "What physical condition guarantees primary-side MOSFET Zero-Voltage Switching (ZVS) in an LLC converter?",
+      "back": "Operating in the inductive region (lagging tank current) with peak magnetizing current large enough to discharge 2 C_oss across V_bus within dead time: I_m,pk >= 2 C_oss V_bus / t_d."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-3-card-5",
+      "lesson_id": "power-electronics-motor-drives-actuation-3",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-3-objective-3"
+      ],
+      "front": "Why is the capacitive region (below peak gain) hazardous for silicon MOSFET LLC bridges?",
+      "back": "Leading current commutes before turn-off so the outgoing body diode is conducting when the opposite MOSFET closes, causing violent Q_rr reverse-recovery shoot-through."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-4-card-1",
+      "lesson_id": "power-electronics-motor-drives-actuation-4",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-4-objective-1"
+      ],
+      "front": "How do peak flux density B_pk and air-gap length l_g relate to inductor parameters L, N, and A_e?",
+      "back": "Flux linkage gives B_pk = L I_pk / (N A_e), and in a gap-dominated high-μ_r core, inductance is L ≈ μ_0 N^2 A_e / l_g so l_g ≈ μ_0 N^2 A_e / L."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-4-card-2",
+      "lesson_id": "power-electronics-motor-drives-actuation-4",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-4-objective-1"
+      ],
+      "front": "Why does nearly all stored magnetic energy reside inside the air gap of a gapped ferrite inductor?",
+      "back": "Flux density B is nearly uniform across core and gap, so energy density B^2 / (2 μ) is μ_r times higher in air (μ_0) than inside the high-permeability ferrite ceramic."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-4-card-3",
+      "lesson_id": "power-electronics-motor-drives-actuation-4",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-4-objective-2"
+      ],
+      "front": "Write the empirical Steinmetz core-loss density equation and its key waveform limitation.",
+      "back": "P_v = k f^α B_ac^β models sinusoidal ferrite hysteresis and eddy losses; non-sinusoidal PWM triangular flux waveforms require improved Generalized Steinmetz Equation (iGSE) corrections."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-4-card-4",
+      "lesson_id": "power-electronics-motor-drives-actuation-4",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-4-objective-3"
+      ],
+      "front": "What physical constraints combine to produce the core area-product formula A_p = W_a A_e?",
+      "back": "Combining Faraday/saturation flux limit (A_e >= L I_pk / (N B_max)) with copper window fill limit (K_u W_a >= N I_rms / J_max) yields A_p = L I_pk I_rms / (K_u J_max B_max)."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-4-card-5",
+      "lesson_id": "power-electronics-motor-drives-actuation-4",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-4-objective-3"
+      ],
+      "front": "Why must MnZn ferrite inductors be derated for hot operating temperatures near 100 °C?",
+      "back": "Ferrite saturation flux density B_sat drops sharply with temperature (often from ~480 mT at 25 °C down toward ~360–390 mT at 100 °C), risking thermal-induced inductance collapse."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-5-card-1",
+      "lesson_id": "power-electronics-motor-drives-actuation-5",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-5-objective-1"
+      ],
+      "front": "Write the copper electromagnetic skin depth δ and its value at 100 kHz and 100 °C.",
+      "back": "δ = sqrt(ρ_Cu / (π μ_0 f)); for hot copper (ρ_Cu = 2.26 × 10^-8 Ω·m) at 100 kHz, δ ≈ 0.239 mm, shrinking inversely with sqrt(f)."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-5-card-2",
+      "lesson_id": "power-electronics-motor-drives-actuation-5",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-5-objective-1"
+      ],
+      "front": "Why can multi-layer proximity effect vastly exceed isolated skin effect in high-frequency magnetics?",
+      "back": "In Dowell's model, thin-layer AC resistance scales as F_R ≈ 1 + ((5 m^2 − 1) / 45) Δ^4, growing quadratically with the number of layers m in each winding section."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-5-card-3",
+      "lesson_id": "power-electronics-motor-drives-actuation-5",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-5-objective-2"
+      ],
+      "front": "How does Litz wire suppress high-frequency winding loss, and when can it backfire?",
+      "back": "Transposed insulated fine strands (d_s < δ) cut skin and proximity eddy currents, but lower copper packing factor K_u raises R_dc and can worsen total loss when DC current dominates AC ripple."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-5-card-4",
+      "lesson_id": "power-electronics-motor-drives-actuation-5",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-5-objective-2"
+      ],
+      "front": "How does primary–secondary interleaving reduce both proximity loss and leakage inductance?",
+      "back": "Alternating opposite-polarity winding layers cuts peak interlayer MMF (H) in half, reducing both H^2 eddy-current proximity loss and ∫ H^2 dV leakage energy (at higher interwinding capacitance)."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-5-card-5",
+      "lesson_id": "power-electronics-motor-drives-actuation-5",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-5-objective-3"
+      ],
+      "front": "Write the flyback RCD clamp power dissipation formula and explain the V_clamp trade-off.",
+      "back": "P_clamp = (1/2) L_lk I_pk^2 f_sw × V_clamp / (V_clamp − n V_out); setting V_clamp too close to n V_out minimizes MOSFET voltage stress but multiplies resistor heat dramatically."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-6-card-1",
+      "lesson_id": "power-electronics-motor-drives-actuation-6",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-6-objective-1"
+      ],
+      "front": "How does power MOSFET on-resistance R_DS(on) vary with junction temperature T_J?",
+      "back": "Lattice phonon scattering lowers silicon mobility with heat, giving R_DS(on) a positive temperature coefficient (often +50% to +100% from 25 °C to 125 °C) that aids static paralleling yet fuels thermal feedback."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-6-card-2",
+      "lesson_id": "power-electronics-motor-drives-actuation-6",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-6-objective-2"
+      ],
+      "front": "Write the triangular hard-switching V–I overlap loss and gate-drive charge power formulas.",
+      "back": "Hard-switched overlap loss is P_sw = (1/2) V_bus I_sw (t_on + t_off) f_sw, while gate-driver loop power is P_gate = Q_g V_gs f_sw (plus reverse-recovery loss Q_rr V_bus f_sw in Si body diodes)."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-6-card-3",
+      "lesson_id": "power-electronics-motor-drives-actuation-6",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-6-objective-2"
+      ],
+      "front": "Why is the product R_DS(on) × Q_g used as a power-MOSFET figure of merit (FOM)?",
+      "back": "Scaling silicon die area proportionally lowers R_DS(on) while increasing Q_g equally, so the area-invariant product R_DS(on) × Q_g measures intrinsic technology efficiency."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-6-card-4",
+      "lesson_id": "power-electronics-motor-drives-actuation-6",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-6-objective-3"
+      ],
+      "front": "Why do SiC MOSFETs outperform silicon MOSFETs at 650–1700 V blocking ratings?",
+      "back": "SiC's ~10× higher critical electric field allows a much thinner, heavier-doped drift layer than silicon, slashing specific on-resistance and output/reverse-recovery charges simultaneously."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-6-card-5",
+      "lesson_id": "power-electronics-motor-drives-actuation-6",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-6-objective-3"
+      ],
+      "front": "How does a lateral enhancement-mode GaN HEMT achieve zero minority-carrier Q_rr?",
+      "back": "GaN conducts exclusively via majority electrons in a 2DEG channel with no PN body diode; reverse current flows self-commutated through the channel at drop V_th + |V_GS,off|."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-7-card-1",
+      "lesson_id": "power-electronics-motor-drives-actuation-7",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-7-objective-1"
+      ],
+      "front": "What happens physically during the MOSFET gate-charge Miller plateau?",
+      "back": "Gate current I_g = (V_drv − V_plt) / R_g,tot is diverted almost entirely into discharging C_gd (supplying charge Q_gd) while V_DS slews rapidly across the bus at nearly constant V_GS = V_plt."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-7-card-2",
+      "lesson_id": "power-electronics-motor-drives-actuation-7",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-7-objective-1"
+      ],
+      "front": "How does common-source inductance L_cs slow down high-speed MOSFET switching?",
+      "back": "Shared source inductance injects negative feedback voltage L_cs (di_D / dt) directly into the gate loop, opposing gate drive during turn-on/turn-off unless bypassed with a dedicated Kelvin source pin."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-7-card-3",
+      "lesson_id": "power-electronics-motor-drives-actuation-7",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-7-objective-2"
+      ],
+      "front": "Explain parasitic dv/dt false turn-on in a half-bridge and two ways to prevent it.",
+      "back": "Fast switch-node dv/dt drives Miller current C_gd (dv/dt) through the held-off FET's R_g,off; if ΔV_gs >= V_th, shoot-through occurs—prevented via low R_g,off, an Active Miller Clamp, or negative bias."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-7-card-4",
+      "lesson_id": "power-electronics-motor-drives-actuation-7",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-7-objective-2"
+      ],
+      "front": "What sets the lower and upper engineering bounds on half-bridge switching dead time?",
+      "back": "Dead time must exceed turn-off delay plus fall time minus turn-on delay plus margin to prevent shoot-through, yet stay short enough to minimize body-diode / GaN reverse-conduction loss 2 V_f I_load t_dead f_sw."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-7-card-5",
+      "lesson_id": "power-electronics-motor-drives-actuation-7",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-7-objective-3"
+      ],
+      "front": "Why can a diode-capacitor bootstrap high-side gate driver not hold 100% DC duty cycle?",
+      "back": "The bootstrap capacitor only recharges when the low-side switch pulls the switch node to ground; continuous high-side ON-time bleeds charge via driver quiescent current until UVLO trips."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-8-card-1",
+      "lesson_id": "power-electronics-motor-drives-actuation-8",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-8-objective-1"
+      ],
+      "front": "Write the steady-state one-dimensional thermal stack equation from silicon junction to ambient.",
+      "back": "T_J = T_A + P_D (R_θJC + R_θCS + R_θSA), where R_θJC is die-to-case, R_θCS is thermal interface material, and R_θSA is heatsink-to-ambient resistance (all in K/W)."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-8-card-2",
+      "lesson_id": "power-electronics-motor-drives-actuation-8",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-8-objective-2"
+      ],
+      "front": "Why does pulsed transient thermal impedance Z_θ(t_p) permit much higher short-pulse power than DC steady state?",
+      "back": "Thermal heat capacity of silicon die, solder, and copper leadframe absorbs millisecond heat pulses before steady-state temperature gradients form, keeping Z_θ(t_p) << R_θJC."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-8-card-3",
+      "lesson_id": "power-electronics-motor-drives-actuation-8",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-8-objective-2"
+      ],
+      "front": "Contrast a Foster RC thermal network against a physical Cauer thermal ladder network.",
+      "back": "A Foster network is a mathematical curve-fit to terminal Z_θ(t) whose internal nodes lack physical meaning, whereas a Cauer ladder ties every node directly to grounded physical layer heat capacities."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-8-card-4",
+      "lesson_id": "power-electronics-motor-drives-actuation-8",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-8-objective-3"
+      ],
+      "front": "What are the four classic boundary segments of a power MOSFET Safe Operating Area (SOA) plot?",
+      "back": "Low-V_DS R_DS(on) limit, package pulsed current ceiling I_DM, constant-power thermal / Spirito instability boundary, and high-voltage avalanche breakdown limit BV_DSS."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-8-card-5",
+      "lesson_id": "power-electronics-motor-drives-actuation-8",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-8-objective-3"
+      ],
+      "front": "Why does Spirito thermal instability curve below the ideal constant-power DC SOA line?",
+      "back": "In linear mode below the zero-temperature-coefficient bias, negative dV_th / dT causes hotter micro-cells to hog current, driving localized thermal filamentation and die destruction."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-9-card-1",
+      "lesson_id": "power-electronics-motor-drives-actuation-9",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-9-objective-1"
+      ],
+      "front": "Over what frequency range is state-space averaging valid for switched-mode power converters?",
+      "back": "State-space averaging captures small-signal modulation dynamics accurately only at frequencies well below the Nyquist switching limit (typically f << f_sw / 2, and loop crossover <= f_sw / 8 to f_sw / 10)."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-9-card-2",
+      "lesson_id": "power-electronics-motor-drives-actuation-9",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-9-objective-1"
+      ],
+      "front": "Write the LC double-pole frequency and output capacitor ESR zero frequency of a CCM buck converter.",
+      "back": "The power-stage LC double pole sits at f_0 = 1 / (2π sqrt(L C)) (adding −180° phase lag), while capacitor ESR adds a stabilizing LHP zero at f_esr = 1 / (2π R_esr C)."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-9-card-3",
+      "lesson_id": "power-electronics-motor-drives-actuation-9",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-9-objective-2"
+      ],
+      "front": "Write the CCM boost RHP zero frequency f_rhp and state its effect on closed-loop bandwidth.",
+      "back": "f_rhp = (1 − D)^2 R_load / (2π L); because an RHP zero lifts gain (+20 dB/dec) while adding −90° lag and cannot be cancelled safely, closed-loop crossover is capped near f_rhp / 5 to f_rhp / 4."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-9-card-4",
+      "lesson_id": "power-electronics-motor-drives-actuation-9",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-9-objective-2"
+      ],
+      "front": "Why does a CCM boost or flyback converter exhibit an RHP zero while a buck converter does not?",
+      "back": "In boost/flyback stages, stepping D upward immediately shortens the off-time (1 − D) energy delivery window before inductor current ramps up, causing initial output voltage undershoot."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-9-card-5",
+      "lesson_id": "power-electronics-motor-drives-actuation-9",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-9-objective-3"
+      ],
+      "front": "When is a Type-III compensator required instead of a Type-II compensator?",
+      "back": "Low-ESR ceramic-capacitor voltage-mode buck stages have a high-frequency ESR zero and sharp −180° LC phase drop, needing Type-III's double lead-lag boost (up to 180°) rather than Type-II's 90° maximum."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-10-card-1",
+      "lesson_id": "power-electronics-motor-drives-actuation-10",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-10-objective-1"
+      ],
+      "front": "Why does uncompensated peak current-mode control (CMC) exhibit subharmonic oscillation for D > 0.5?",
+      "back": "Perturbation eigenvalue α = −D / (1 − D) has magnitude > 1 whenever D > 0.5, amplifying inductor current disturbances alternately each cycle into period-doubling oscillation at f_sw / 2."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-10-card-2",
+      "lesson_id": "power-electronics-motor-drives-actuation-10",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-10-objective-1"
+      ],
+      "front": "What artificial slope compensation S_e guarantees unconditional stability vs deadbeat response in peak CMC?",
+      "back": "With eigenvalue α = −(S_f − S_e) / (S_n + S_e), setting S_e >= S_f / 2 ensures |α| < 1 for all D < 1, while S_e = S_f yields deadbeat rejection (α = 0) in one cycle."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-10-card-3",
+      "lesson_id": "power-electronics-motor-drives-actuation-10",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-10-objective-1"
+      ],
+      "front": "How does peak current-mode control simplify the outer voltage loop of a buck converter?",
+      "back": "Commanding inductor current directly turns the inductor into a controlled current source, reducing the low-frequency plant from an LC double pole to a single dominant capacitor pole with inherent pulse-by-pulse current limiting."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-10-card-4",
+      "lesson_id": "power-electronics-motor-drives-actuation-10",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-10-objective-2"
+      ],
+      "front": "Why does a tightly regulated switched-mode converter present a negative incremental input resistance?",
+      "back": "Maintaining constant output power enforces I_in = P_in / V_in, so differentiating yields dV_in / dI_in = −V_in^2 / P_in < 0 below the voltage-loop crossover frequency."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-10-card-5",
+      "lesson_id": "power-electronics-motor-drives-actuation-10",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-10-objective-3"
+      ],
+      "front": "State the Middlebrook input-filter stability criterion and how it is satisfied in practice.",
+      "back": "Keeping input-filter output impedance magnitude strictly well below converter input impedance (|Z_o(jω)| << |Z_in(jω)| across frequency) via parallel R_d–C_d damping prevents negative-resistance oscillation."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-11-card-1",
+      "lesson_id": "power-electronics-motor-drives-actuation-11",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-11-objective-1"
+      ],
+      "front": "Write the synchronous dq-frame electromagnetic torque equation for a PMSM.",
+      "back": "In amplitude-invariant scaling, T_em = (3/2) p [ψ_f i_q + (L_d − L_q) i_d i_q], simplifying to (3/2) p ψ_f i_q for surface-mounted PMSMs where L_d = L_q."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-11-card-2",
+      "lesson_id": "power-electronics-motor-drives-actuation-11",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-11-objective-2"
+      ],
+      "front": "What do the Clarke and Park transformations accomplish in Field-Oriented Control (FOC)?",
+      "back": "Clarke maps three-phase currents (i_a, i_b, i_c) to stationary orthogonal (i_α, i_β), and Park rotates (i_α, i_β) by rotor electrical angle θ_e = p θ_m to DC synchronous currents (i_d, i_q) for zero-error PI control."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-11-card-3",
+      "lesson_id": "power-electronics-motor-drives-actuation-11",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-11-objective-2"
+      ],
+      "front": "Why is negative direct-axis current i_d < 0 injected in IPMSMs and high-speed PMSM drives?",
+      "back": "When L_d < L_q, negative i_d yields positive reluctance torque for MTPA, and above base speed negative i_d opposes magnet flux ψ_f (field weakening) to stay inside the inverter voltage hexagon."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-11-card-4",
+      "lesson_id": "power-electronics-motor-drives-actuation-11",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-11-objective-3"
+      ],
+      "front": "How does Space-Vector PWM (SVPWM) gain +15.47% higher linear bus utilization than pure sinusoidal PWM?",
+      "back": "Centering active vectors injects a common-mode zero-sequence offset that cancels in line-to-line motor voltages, raising maximum peak phase voltage from V_dc / 2 to V_dc / sqrt(3)."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-11-card-5",
+      "lesson_id": "power-electronics-motor-drives-actuation-11",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-11-objective-3"
+      ],
+      "front": "Contrast trapezoidal six-step BLDC commutation against sinusoidal PMSM Field-Oriented Control.",
+      "back": "Six-step energizes two phases with simple Hall sensors but suffers 6th-harmonic commutation torque ripple; FOC energizes all three phases sinusoidally with high-resolution θ_e for smooth low-ripple torque."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-12-card-1",
+      "lesson_id": "power-electronics-motor-drives-actuation-12",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-12-objective-1"
+      ],
+      "front": "How are inner servo/PMSM PI current-loop gains K_p and K_i chosen via pole-zero cancellation?",
+      "back": "Setting K_p / K_i = L_s / R_s cancels the stator electrical pole, yielding closed-loop bandwidth f_bw directly via K_p = 2π f_bw L_s and K_i = 2π f_bw R_s (bounded well below f_sw / 8)."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-12-card-2",
+      "lesson_id": "power-electronics-motor-drives-actuation-12",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-12-objective-1"
+      ],
+      "front": "How does a microstepping stepper driver regulate motor coil current above rated DC voltage?",
+      "back": "A high-voltage bus drives fast di/dt through inductive coils while a PWM current-chopper loop regulates phase currents to sinusoidal microstep setpoints, preserving high-speed torque and damping resonance."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-12-card-3",
+      "lesson_id": "power-electronics-motor-drives-actuation-12",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-12-objective-2"
+      ],
+      "front": "Compute the DC bus voltage rise during un-clamped regenerative braking and how drives protect against it.",
+      "back": "Braking energy E_reg pumps bus voltage to V_final = sqrt(V_0^2 + 2 E_reg / C_bus); drives clamp V_bus safely using a hysteresis braking chopper and dump resistor (P_brk = V_clamp^2 / R_brk) or bidirectional supply."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-12-card-4",
+      "lesson_id": "power-electronics-motor-drives-actuation-12",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-12-objective-3"
+      ],
+      "front": "Distinguish differential-mode (DM) from common-mode (CM) conducted EMI noise and their filter elements.",
+      "back": "DM noise circulates between supply lines (filtered by X-capacitors and DM inductance); CM noise is driven by C_cm (dv/dt) into chassis/earth and returns on both lines in phase (filtered by CM chokes and Y-capacitors)."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-12-card-5",
+      "lesson_id": "power-electronics-motor-drives-actuation-12",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-12-objective-3"
+      ],
+      "front": "Why do safety standards strictly limit Y-capacitor values in AC-mains power converters?",
+      "back": "Line-to-earth Y-capacitors pass 50/60 Hz capacitive leakage current to the exposed chassis; excessive C_y creates an electrical shock hazard if protective earth disconnects."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-13-card-1",
+      "lesson_id": "power-electronics-motor-drives-actuation-13",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-13-objective-1"
+      ],
+      "front": "What two invariant data-integrity rules govern the Lesson 13 synthetic power-electronics virtual lab?",
+      "back": "Never impute or zero-fill blank rows (B4, C4, F4)—report model forecasts in a separate labeled column—and gate out-of-regime physical breakdowns (B6, C6, F6) before linear regression."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-13-card-2",
+      "lesson_id": "power-electronics-motor-drives-actuation-13",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-13-objective-1"
+      ],
+      "front": "How does row B6 in labs/buck-ripple-dcm-synthetic.csv diagnose discontinuous conduction mode?",
+      "back": "At I_load = 0.25 A < I_crit = 1.00 A, fixed D = 0.250 forces output voltage up from 12.00 V to 27.43 V per V_out = V_in / (1 + 2 L f_sw I_load / (D^2 V_in)), invalidating CCM inductance fitting."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-13-card-3",
+      "lesson_id": "power-electronics-motor-drives-actuation-13",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-13-objective-2"
+      ],
+      "front": "How is Steinmetz flux exponent β extracted cleanly from labs/ferrite-steinmetz-core-loss-synthetic.csv?",
+      "back": "Regressing ln(P_v) against ln(B_pk) across unsaturated rows C1, C2, C3, and C5 recovers β = 2.50 while excluding saturated 420 mT row C6 (+32.35 W excess hysteresis/eddy surge)."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-13-card-4",
+      "lesson_id": "power-electronics-motor-drives-actuation-13",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-13-objective-3"
+      ],
+      "front": "What coupled failure mechanisms appear simultaneously in row F6 of labs/mosfet-thermal-foc-torque-synthetic.csv?",
+      "back": "At I_q = 30 A, stator magnetic saturation trims electromagnetic torque −1.425 N·m below linear K_t while positive-TC R_DS(on)(T_J) feedback drives junction temperature +54 K above constant-R_on forecasts."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-14-card-1",
+      "lesson_id": "power-electronics-motor-drives-actuation-14",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-14-objective-1"
+      ],
+      "front": "Write the amortized unit cost and make-versus-buy break-even volume formulas for open-hardware drives.",
+      "back": "Amortized unit cost is C_unit = C_var + C_NRE / N_batch, and custom open-hardware breaks even against a COTS drive at N_BE = C_NRE / (C_COTS − C_var)."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-14-card-2",
+      "lesson_id": "power-electronics-motor-drives-actuation-14",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-14-objective-2"
+      ],
+      "front": "Why does improving converter efficiency from 88% to 96% often lower total system BOM cost?",
+      "back": "Cutting waste heat by 22.7 W at 240 W output eliminates bulky machined heatsinks and cooling fans, often saving more mechanical/thermal BOM cost than the incremental cost of better MOSFETs."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-14-card-3",
+      "lesson_id": "power-electronics-motor-drives-actuation-14",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-14-objective-2"
+      ],
+      "front": "Why does switching frequency exhibit a U-shaped total BOM cost curve?",
+      "back": "Raising f_sw initially shrinks pricey inductors and bulk capacitors, but pushing too high forces expensive GaN/Litz/high-frequency ferrite, tight multilayer PCBs, and heavier EMI filters."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-14-card-4",
+      "lesson_id": "power-electronics-motor-drives-actuation-14",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-14-objective-3"
+      ],
+      "front": "Why do hobby/learning open-hardware BOM models recommend pre-certified SELV bricks instead of bare AC mains?",
+      "back": "Using a pre-certified <= 48 V DC supply isolates learners from lethal mains voltage and separates hobby BOM arithmetic from costly accredited UL/IEC safety and CISPR/FCC EMC certification NRE."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-15-card-1",
+      "lesson_id": "power-electronics-motor-drives-actuation-15",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-15-objective-1"
+      ],
+      "front": "Name the five coupled screening links of the synthetic robotic actuator power-drive capstone audit.",
+      "back": "Link 1 magnetics (r_I <= 35%, B_pk <= 300 mT), Link 2 efficiency (η >= 96.0%), Link 3 thermal (T_J <= 383.15 K), Link 4 control/FOC (f_c / f_sw <= 0.125, PM >= 45°, T_em >= 2.40 N·m), and Link 5 economics (C_BOM <= 65 CU, ρ_P >= 2.50 W/cm^3)."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-15-card-2",
+      "lesson_id": "power-electronics-motor-drives-actuation-15",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-15-objective-2"
+      ],
+      "front": "Which capstone candidates pass all five synthetic screens, and how does P_DRV_3 fail Link 5?",
+      "back": "Rehearsal R_DRV_1 and evaluation candidate P_DRV_2 pass all five screens; P_DRV_3 passes C_BOM (54.50 CU) yet fails power density (2.00 W/cm^3 < 2.50) alongside control stability."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-15-card-3",
+      "lesson_id": "power-electronics-motor-drives-actuation-15",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-15-objective-2"
+      ],
+      "front": "In Capstone Link 3, why is inductor core loss P_core excluded from the MOSFET junction temperature equation?",
+      "back": "Inductor core heat dissipates in the separate magnetic core rather than through the MOSFET package's R_θJC/R_θSA path, so T_J depends on semiconductor loss P_semi = P_cond + P_sw + P_gate."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-15-card-4",
+      "lesson_id": "power-electronics-motor-drives-actuation-15",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-15-objective-3"
+      ],
+      "front": "State the non-operational scope boundary of the synthetic power-drive capstone audit.",
+      "back": "All CSVs are synthetic-original AI-assisted hobby/learning models; passing all five screens grants zero UL/IEC safety certification, zero grid-tie interconnection sign-off, zero HV bench authorization, and zero credit."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-16-card-1",
+      "lesson_id": "power-electronics-motor-drives-actuation-16",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-16-objective-1"
+      ],
+      "front": "How does doubling switching frequency on baseline R_DRV_1 couple across magnetics, losses, and control?",
+      "back": "At fixed L = 48 μH, doubling f_sw halves ripple and core loss and doubles allowable control crossover, yet lifts P_semi from 3.53 W to 5.04 W (raising T_J +12.1 K and trimming η from 98.07% to 97.70%)."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-16-card-2",
+      "lesson_id": "power-electronics-motor-drives-actuation-16",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-16-objective-2"
+      ],
+      "front": "Why does a +25 K enclosure ambient rise increase R_DRV_1's junction temperature by +28.2 K?",
+      "back": "Positive temperature coefficient of R_DS(on)(T_J) increases MOSFET ohmic loss +20% as the die heats, compounding self-heating on top of the ambient shift."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-16-card-3",
+      "lesson_id": "power-electronics-motor-drives-actuation-16",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-16-objective-2"
+      ],
+      "front": "What stability criterion prevents electro-thermal runaway in a positive-TC MOSFET?",
+      "back": "The incremental self-heating loop gain α_R I_rms^2 R_on,0 R_θJA must remain strictly below 1 (with ample design margin) so heatsink dissipation grows faster than ohmic heat generation."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-16-card-4",
+      "lesson_id": "power-electronics-motor-drives-actuation-16",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-16-objective-3"
+      ],
+      "front": "Name three localized or transient failure modes missed by steady-state average synthesis balances.",
+      "back": "Locked-rotor stall current pulses, un-clamped regenerative braking bus-voltage surges, and switch-node L_loop (di/dt) inductive overshoot spikes exceeding MOSFET V_DS,max."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-17-card-1",
+      "lesson_id": "power-electronics-motor-drives-actuation-17",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-17-objective-1"
+      ],
+      "front": "Why can a single total dynamic-loss measurement at (100 kHz, 10 A) not separate switching loss from core loss?",
+      "back": "With scalar observation y = P_sw + P_core and two unknowns, Jacobian J = [1  1] has rank 1 < 2, leaving switching-dominated M1 and core-dominated M2 identically degenerate regardless of replicates."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-17-card-2",
+      "lesson_id": "power-electronics-motor-drives-actuation-17",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-17-objective-2"
+      ],
+      "front": "Which two orthogonal bench probes separate switching loss from Steinmetz core loss at fixed inductance L?",
+      "back": "Stepping switching frequency (100 → 200 kHz, where P_sw doubles while core loss halves for α=1.5, β=2.5, giving 30 σ separation) and stepping forced-CCM load current (10 → 2 A, cutting P_sw 5× while P_core stays flat, 16 σ)."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-17-card-3",
+      "lesson_id": "power-electronics-motor-drives-actuation-17",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-17-objective-2"
+      ],
+      "front": "How can parasitic PCB power-loop inductance L_loop be isolated experimentally from drain-source ringing?",
+      "back": "Measure switch-node ringing frequency f_ring before and after adding a known low-inductance shunt capacitor C_add across the switch node; solving the two equations yields both L_loop and C_oss uniquely."
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-17-card-4",
+      "lesson_id": "power-electronics-motor-drives-actuation-17",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-17-objective-3"
+      ],
+      "front": "What conservative thermal-screening rule applies before orthogonal probes resolve M1 vs M2 loss attribution?",
+      "back": "Size the MOSFET heatsink for M1's worst-case 3.20 W switching load AND size the inductor core for M2's worst-case 3.20 W core load while disclosing the ambiguity band and non-operational scope."
+    }
+  ]
+}

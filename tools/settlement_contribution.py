@@ -617,6 +617,26 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "secondary_zones": ("bio-lab", "farm"),
         "rationale": "Carbonate scaling indices, clarification, Carman-Kozeny filtration, reverse-osmosis osmotic pressure and fouling, EDI Type-I/II lab ultrapure water, UV-C Chick-Watson fluence, biological nutrient recovery, and rainwater/greywater storage reliability anchor closed-loop water utilities in life-support alongside bio-lab reagent water and farm reuse.",
     },
+    "biomedical-imaging-medical-physics-diagnostics": {
+        "primary_zone": "medical-research",
+        "secondary_zones": ("bio-lab", "robotics-bay"),
+        "rationale": "Synthetic X-ray/CT Hounsfield attenuation and FBP reconstruction, MRI Bloch/SPGR Ernst-angle contrast, ultrasound acoustic-impedance B-mode/Doppler models, PET coincidence correction, and MTF/DQE/Rose detectability audits anchor quantitative imaging physics in medical-research alongside bio-lab phantom metrology and robotics-bay open-hardware Halbach/ultrasound instrumentation.",
+    },
+    "power-electronics-motor-drives-actuation": {
+        "primary_zone": "robotics-bay",
+        "secondary_zones": ("life-support", "fabrication-yard"),
+        "rationale": "Switched-mode converter volt-second/CCM-DCM design, inductor/transformer magnetics and Steinmetz core-loss budgets, MOSFET/SiC/GaN gate-drive and thermal SOA margins, averaged converter dynamics, and BLDC/PMSM Field-Oriented Control anchor electromechanical lab actuation in robotics-bay while supporting life-support DC power conditioning and fabrication-yard open-hardware drive hardware.",
+    },
+    "chemical-reaction-engineering-catalysis-separations": {
+        "primary_zone": "life-support",
+        "secondary_zones": ("bio-lab", "fabrication-yard"),
+        "rationale": "Heterogeneous Langmuir-Hinshelwood catalytic kinetics, spherical Thiele/Weisz-Prater internal transport bounds, catalyst deactivation, Ergun packed-bed hydraulics, RTD dispersion, and Bohart-Adams adsorption/chromatography separations anchor closed-loop utility processing in life-support while supporting bio-lab reagent recovery and fabrication-yard benchtop catalyst/column hardware.",
+    },
+    "epigenetics-multiomics-aging-biomarkers": {
+        "primary_zone": "medical-research",
+        "secondary_zones": ("bio-lab", "gene-editing-evidence"),
+        "rationale": "Quantitative nucleosome/chromatin kinetics, CpG methylation maintenance-drift ODEs, bulk cell-type deconvolution and Simpson-paradox clock confounding audits, Gompertz-Makeham/Cox survival calibration, and targeted amplicon QC assay economics anchor computational aging-biomarker modeling in medical-research alongside bio-lab sequencing QC and gene-editing-evidence workflows.",
+    },
 }
 
 

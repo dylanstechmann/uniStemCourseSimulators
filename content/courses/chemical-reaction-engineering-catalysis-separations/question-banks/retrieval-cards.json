@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "chemical-reaction-engineering-catalysis-separations",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-1-card-1",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-1",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-1-objective-1"
+      ],
+      "front": "Write the non-dissociative and dissociative Langmuir fractional surface coverage isotherms.",
+      "back": "Non-dissociative: θ_A = K_A P_A / (1 + K_A P_A). Dissociative (D₂ + 2* ⇌ 2D*): θ_D = sqrt(K_D P_D2) / (1 + sqrt(K_D P_D2)), scaling as P^(1/2) at low pressure."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-1-card-2",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-1",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-1-objective-1"
+      ],
+      "front": "How does a reversible inert spectator I alter reactant coverage θ_A in competitive Langmuir adsorption?",
+      "back": "It adds K_I P_I to the site-balance denominator—θ_A = K_A P_A / (1 + K_A P_A + K_I P_I)—reversibly depressing coverage without changing total active sites C_t."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-1-card-3",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-1",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-1-objective-2"
+      ],
+      "front": "How do you extract monolayer volume v_m and BET constant c from a linear BET plot of x/[v(1−x)] vs. x?",
+      "back": "With slope s = (c−1)/(v_m c) and intercept i = 1/(v_m c), adding them cancels c: v_m = 1/(s + i) and c = 1 + s/i across 0.05 ≤ P/P₀ ≤ 0.30."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-1-card-4",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-1",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-1-objective-2"
+      ],
+      "front": "What is the conversion factor from cryogenic N₂ BET monolayer uptake v_m [cm³(STP)/g] to S_BET [m²/g]?",
+      "back": "Using σ_N2 = 0.162 nm² and V_STP = 22,414 cm³/mol, S_BET = (v_m N_A σ_N2)/V_STP = 4.3526 × v_m m²/g."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-1-card-5",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-1",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-1-objective-3"
+      ],
+      "front": "Define metal dispersion D and catalytic turnover frequency (TOF) and explain why TOF outperforms mass-based rate.",
+      "back": "Dispersion D = n_surf/n_tot is the exposed metal fraction; TOF = (−r_obs)/C_sites (1/s) normalizes out loading and particle size to isolate intrinsic per-site chemistry."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-2-card-1",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-2",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-2-objective-1"
+      ],
+      "front": "Write the single-site surface-reaction-limited LHHW rate law and its low- vs. high-concentration limits.",
+      "back": "r = k_rxn K_A C_A / (1 + K_A C_A + K_B C_B). With weak product binding, it is first-order at K_A C_A ≪ 1 and zero-order (r → k_rxn) at saturation K_A C_A ≫ 1."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-2-card-2",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-2",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-2-objective-1"
+      ],
+      "front": "Why does a competitive dual-site bimolecular LHHW rate exhibit a volcanic maximum as C_A increases?",
+      "back": "In r = k₂ K_A K_B C_A C_B / (1 + K_A C_A + K_B C_B)², rate peaks at K_A C_A = 1 + K_B C_B; excess A then crowds B* off sites, turning order in A negative."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-2-card-3",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-2",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-2-objective-2"
+      ],
+      "front": "What experimental sweep cleanly distinguishes an Eley–Rideal pathway from competitive dual-site LHHW kinetics?",
+      "back": "Sweeping fluid-phase co-reactant C_B at fixed C_A: Eley–Rideal rises strictly linearly with C_B everywhere, whereas competitive dual-site LHHW peaks and bends downward."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-2-card-4",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-2",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-2-objective-3"
+      ],
+      "front": "Write the apparent activation energy E_app for single-site LHHW kinetics and explain why E_app < E_s.",
+      "back": "E_app = E_s + (1 − θ_A) ΔH_ads,A. Because chemisorption is exothermic (ΔH_ads,A < 0), higher T desorbs reactant and lowers E_app below true surface barrier E_s."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-2-card-5",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-2",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-2-objective-3"
+      ],
+      "front": "What physical bounds do Boudart–Mears–Vannice rules enforce on fitted LHHW adsorption constants?",
+      "back": "Adsorption must lose translational entropy (ΔS_ads° < 0 within physical gas-phase limits) and show realistic ΔH_ads°, rejecting unphysical curve-fit artifacts."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-3-card-1",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-3",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-3-objective-1"
+      ],
+      "front": "Write the Frössling (Ranz–Marshall) Sherwood correlation for external mass transfer around a spherical pellet.",
+      "back": "Sh = k_c d_p / D_AB = 2 + 0.6 · Re_p^(1/2) · Sc^(1/3), approaching stagnant radial diffusion Sh = 2 as Re_p → 0."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-3-card-2",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-3",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-3-objective-1"
+      ],
+      "front": "Define external Damköhler number Da_ext and external effectiveness η_ext for a first-order exterior catalyst.",
+      "back": "Da_ext = k_s / k_c compares surface reaction to film mass transfer; C_As = C_Ab / (1 + Da_ext) and η_ext = 1 / (1 + Da_ext)."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-3-card-3",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-3",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-3-objective-1"
+      ],
+      "front": "Write the isothermal steady-state first-order CSTR conversion X in terms of reactor Damköhler number Da.",
+      "back": "From Q(C_A0 − C_A) = V k C_A with Da = k τ, fractional conversion is X = Da / (1 + Da) = 1 − 1/(1 + Da)."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-3-card-4",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-3",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-3-objective-2"
+      ],
+      "front": "State the observable Mears criterion for neglecting external film mass-transfer resistance on catalyst pellets.",
+      "back": "C_M = (−r_obs) ρ_b R_p n / (k_c C_Ab) < 0.15 ensures external concentration depletion changes observed rate by under 5%."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-3-card-5",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-3",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-3-objective-3"
+      ],
+      "front": "Why does external film heat-transfer disguise usually fail before external mass-transfer resistance in gas catalysis?",
+      "back": "Because gas Lewis number is ~1 while Arrhenius factor E_a/(R_g T_b) ≈ 15–30, even a 5–10 K film ΔT boosts rate 15–40% while C_As stays near C_Ab."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-4-card-1",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-4",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-4-objective-1"
+      ],
+      "front": "Write the SI Knudsen pore diffusivity equation and state its pressure and pore-size scaling.",
+      "back": "D_K = (d_pore / 3) · sqrt(8 R_g T / (π M_A)) (with M_A in kg/mol). It is completely independent of total pressure P and scales linearly with d_pore."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-4-card-2",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-4",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-4-objective-1"
+      ],
+      "front": "How do Bosanquet resistance and porous-solid geometry combine into effective pellet diffusivity D_e?",
+      "back": "1/D_pore = 1/D_AB + 1/D_K combines molecular and Knudsen diffusion in series; then D_e = (ε_p σ_c / τ_p) · D_pore accounts for voidage, constriction, and tortuosity."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-4-card-3",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-4",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-4-objective-2"
+      ],
+      "front": "Define the spherical first-order Thiele modulus φ and interpret φ² physically.",
+      "back": "φ = R_p · sqrt(k_v / D_e). Its square φ² = (R_p² / D_e) / (1 / k_v) is the ratio of characteristic intraparticle diffusion time to intrinsic reaction time."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-4-card-4",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-4",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-4-objective-2"
+      ],
+      "front": "Write the exact spherical internal effectiveness factor η(φ) and its small- and large-φ asymptotes.",
+      "back": "η(φ) = (3 / φ²)(φ coth φ − 1). For φ ≪ 1, η ≈ 1 − φ²/15 → 1 (kinetics control); for φ ≫ 1, η → 3/φ (strong pore diffusion)."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-4-card-5",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-4",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-4-objective-3"
+      ],
+      "front": "How does Aris's generalized characteristic length L_c unify slab, cylinder, and sphere effectiveness curves?",
+      "back": "Setting L_c = V_p / S_p (R_p/3 sphere, R/2 cylinder, L slab) defines generalized modulus Φ = L_c sqrt(k_v/D_e) so every geometry shares asymptote η → 1/Φ."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-5-card-1",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-5",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-5-objective-1"
+      ],
+      "front": "Write the observable Weisz–Prater criterion C_WP and explain why it avoids needing intrinsic k_v.",
+      "back": "C_WP = η φ² = (−r_obs) ρ_p R_p² / (D_e C_As). Multiplying η by φ² cancels k_v identically; C_WP ≪ 1 indicates kinetics control, C_WP ≫ 1 strong pore diffusion."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-5-card-2",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-5",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-5-objective-1"
+      ],
+      "front": "State Prater's exact theorem for maximum intraparticle core temperature rise ΔT_max.",
+      "back": "ΔT_max = (−ΔH_rxn) D_e C_As / λ_e, independent of reaction order or shape; high exothermic γ_A β_P can push non-isothermal η above 1.0."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-5-card-3",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-5",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-5-objective-2"
+      ],
+      "front": "How does strong isothermal intraparticle diffusion falsify apparent activation energy and reaction order?",
+      "back": "Because r_obs ∝ sqrt(k_v D_e) C_As^((n+1)/2), apparent activation energy halves to E_app = (E_true + E_D)/2 and order shifts to n_app = (n + 1)/2."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-5-card-4",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-5",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-5-objective-3"
+      ],
+      "front": "Why does pore diffusion collapse intermediate B yield in consecutive A → B → C catalytic networks?",
+      "back": "Intermediate B formed inside pores cannot escape immediately and over-reacts to C while diffusing out, dropping peak yield from s^(1/(1−s)) to [√s/(1+√s)]·(√s)^(1/(1−√s))."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-5-card-5",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-5",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-5-objective-3"
+      ],
+      "front": "How do eggshell catalysts preserve high consecutive intermediate selectivity without blowing up packed-bed ΔP?",
+      "back": "Depositing active metal strictly within a thin outer rim of millimeter pellets keeps diffusion paths short (low φ) while maintaining large pellet diameter for low Ergun ΔP."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-6-card-1",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-6",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-6-objective-1"
+      ],
+      "front": "Compare first-order coking and second-order thermal sintering integrated activity decay trajectories a(t).",
+      "back": "First-order coking gives exponential a(t) = exp(−k_d t) dropping rapidly to zero; second-order sintering gives hyperbolic a(t) = 1/(1 + k_s t) with a slower late-time tail."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-6-card-2",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-6",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-6-objective-1"
+      ],
+      "front": "Distinguish reversible coking from irreversible thermal sintering in catalyst maintenance planning.",
+      "back": "Carbonaceous coking physically blocks active sites and can often be regenerated cyclically, whereas sintering above the Tammann temperature fuses metal crystallites permanently."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-6-card-3",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-6",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-6-objective-2"
+      ],
+      "front": "Write the Arrhenius constant-activity temperature-ramping equation T(t) and its runaway risk when E_d > E_a.",
+      "back": "1/T(t) = 1/T₀ + (R_g / E_a) ln a(t). When deactivation barrier E_d > E_a, raising T accelerates catalyst aging nonlinearly toward the End-of-Run temperature ceiling."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-6-card-4",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-6",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-6-objective-3"
+      ],
+      "front": "Write the cycle-average fractional activity ā_cyc including regeneration downtime t_reg under first-order decay.",
+      "back": "ā_cyc = (1 − exp(−k_d t_run)) / [k_d (t_run + t_reg)], defining an optimal run length t_run* balancing downtime against prolonged low-activity operation."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-6-card-5",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-6",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-6-objective-3"
+      ],
+      "front": "Why do pore-mouth poisoning fronts violate simple uniform separable catalyst deactivation models?",
+      "back": "Strong poisons kill outer pellet shells first, forcing reactants to diffuse through a dead outer crust and collapsing rate far faster than uniform site loss."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-7-card-1",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-7",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-7-objective-1"
+      ],
+      "front": "Write the full Ergun packed-bed pressure-drop equation and name its viscous and inertial limits.",
+      "back": "−dP/dz = 150 μ (1−ε)² u_s / (ε³ d_p²) + 1.75 ρ_f (1−ε) u_s² / (ε³ d_p), combining laminar Blake–Kozeny (∝ d_p⁻²) and turbulent Burke–Plummer (∝ d_p⁻¹) drag."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-7-card-2",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-7",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-7-objective-1"
+      ],
+      "front": "Why does halving catalyst pellet diameter create a sharp packed-bed engineering trade-off?",
+      "back": "Halving d_p halves Thiele modulus φ (raising effectiveness η), yet simultaneously quadruples viscous Ergun drag and doubles inertial drag."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-7-card-3",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-7",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-7-objective-2"
+      ],
+      "front": "Write the analytical isothermal constant-molar pressure ratio P/P₀ and explain the choke limit as α W → 1.",
+      "back": "P/P₀ = sqrt(1 − α W). Because conserved mass velocity G forces gas to expand as P falls, −dP/dz ∝ 1/y accelerates steeply and chokes flow as α W → 1."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-7-card-4",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-7",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-7-objective-2"
+      ],
+      "front": "Define gas-phase molar expansion factor ε_exp and write the general volumetric expansion ratio v / v₀.",
+      "back": "ε_exp = y_A0 δ (where δ is net molar change per mole A reacted), giving v / v₀ = (1 + ε_exp X)(P₀ / P)(T / T₀)."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-7-card-5",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-7",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-7-objective-3"
+      ],
+      "front": "What does a large packed-bed wall Biot number Bi_w = h_w R_t / λ_er diagnose thermally?",
+      "back": "Bi_w ≫ 1 signals internal radial bed conduction limits and steep centerline hot spots, requiring narrow multi-tubular reactor bundles for exothermic reactions."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-8-card-1",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-8",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-8-objective-1"
+      ],
+      "front": "Write the incipient fluidization hydrostatic pressure drop ΔP_mf and explain its plateau above u_mf.",
+      "back": "ΔP_mf = (1 − ε_mf)(ρ_p − ρ_g) g L_mf equals buoyant solid weight per area; above u_mf, the bed expands freely so ΔP stays nearly constant near ΔP_mf."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-8-card-2",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-8",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-8-objective-1"
+      ],
+      "front": "Write the viscous-regime Ergun minimum fluidization velocity u_mf and state its Reynolds bound.",
+      "back": "u_mf = (ρ_p − ρ_g) g d_p² ε_mf³ / [150 μ (1 − ε_mf)] for Re_mf ≪ 20, scaling quadratically with fine particle diameter d_p²."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-8-card-3",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-8",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-8-objective-2"
+      ],
+      "front": "Write the bubbling fluidized-bed two-phase series-resistance conversion equation and its bubble-bypass ceiling.",
+      "back": "N_eff = N_be Da_e / (N_be + Da_e) and X = 1 − exp(−N_eff); even for infinite emulsion activity (Da_e → ∞), gas bypass caps conversion at 1 − exp(−N_be)."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-8-card-4",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-8",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-8-objective-3"
+      ],
+      "front": "Write the three-phase trickle-bed series mass-transfer and reaction resistance equation incorporating wetting f_w.",
+      "back": "1/k_eff = 1/(k_L a_GL) + 1/(k_LS a_LS) + 1/(η k_v f_w), summing gas–liquid, liquid–solid, and wetted intraparticle resistances in series."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-8-card-5",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-8",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-8-objective-3"
+      ],
+      "front": "When can partial external wetting (f_w < 1) unexpectedly raise trickle-bed rate for a gas-limited reaction?",
+      "back": "When gas reactant accesses dry exterior pores directly without traversing a slow liquid film while capillary wicking supplies non-volatile liquid reactant internally."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-9-card-1",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-9",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-9-objective-1"
+      ],
+      "front": "Write the cooled CSTR energy-balance conversion line X_EB(T) and effective cooling reference temperature T_c.",
+      "back": "With κ = UA/C_p_dot and T_c = (T₀ + κ T_a)/(1 + κ), X_EB(T) = (1 + κ)(T − T_c) / ΔT_ad intersects sigmoidal X_MB(T) at one or three steady states."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-9-card-2",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-9",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-9-objective-1"
+      ],
+      "front": "State van Heerden's slope stability criterion for a non-isothermal CSTR steady state.",
+      "back": "Local thermal stability requires heat-removal slope to exceed heat-generation slope (dR/dT > dG/dT), making the middle root of a triple intersection inherently unstable."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-9-card-3",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-9",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-9-objective-2"
+      ],
+      "front": "State Semenov's exact thermal runaway criticality threshold (ΔT_crit and ψ_crit).",
+      "back": "Critical pre-runaway temperature rise is ΔT_crit = R_g T_a² / E_a (θ_crit = 1) and critical Semenov number is ψ_crit = Q_gen(T_a)/(UA ΔT_crit) = e⁻¹ ≈ 0.3679."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-9-card-4",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-9",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-9-objective-3"
+      ],
+      "front": "What is Barkelew parametric sensitivity in a cooled tubular packed-bed reactor?",
+      "back": "A regime where a unique tubular ODE trajectory becomes hypersensitive, so a 1–2 K rise in wall coolant or inlet T triggers a 50–100 K axial hot-spot runaway."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-9-card-5",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-9",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-9-objective-3"
+      ],
+      "front": "Why can single-reaction Semenov screening never replace industrial pressure-relief engineering?",
+      "back": "Algebraic bounds omit secondary thermal decompositions, two-phase venting physics, and vessel code compliance, which require ARC calorimetry and DIERS relief engineering."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-10-card-1",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-10",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-10-objective-1"
+      ],
+      "front": "How do RTD pulse-tracer moments t_m and σ² detect stagnant dead volume and map to Tanks-in-Series N?",
+      "back": "Dead volume fraction is f_dead = 1 − t_m / τ when t_m < τ = V/Q; dimensionless variance σ_θ² = σ² / t_m² maps directly to N = 1 / σ_θ²."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-10-card-2",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-10",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-10-objective-2"
+      ],
+      "front": "Write the Tanks-in-Series first-order conversion formula and verify its CSTR and PFR limits.",
+      "back": "X_TIS = 1 − (1 + Da / N)^(−N). At N = 1 it recovers CSTR Da/(1 + Da); as N → ∞ it converges to ideal PFR 1 − exp(−Da)."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-10-card-3",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-10",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-10-objective-2"
+      ],
+      "front": "Contrast closed–closed versus open–open axial dispersion dimensionless variance σ_θ²(Pe).",
+      "back": "Closed–closed: 2/Pe − (2/Pe²)(1 − e^(−Pe)); open–open: 2/Pe + 8/Pe². They converge only for Pe > 50 and differ by 56% at Pe = 10."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-10-card-4",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-10",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-10-objective-3"
+      ],
+      "front": "When does the exit-age distribution E(t) determine isothermal reactor conversion uniquely regardless of micromixing?",
+      "back": "Strictly for linear first-order kinetics (n = 1). For n > 1, segregation beats maximum mixedness (X_seg > X_MM); for 0 < n < 1, maximum mixedness wins."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-10-card-5",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-10",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-10-objective-3"
+      ],
+      "front": "How does a reversibly adsorbing tracer corrupt an experimental RTD measurement?",
+      "back": "Chromatographic retention delays tracer exit, artificially inflating apparent t_m above geometric space time τ and exaggerating variance σ²."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-11-card-1",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-11",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-11-objective-1"
+      ],
+      "front": "Explain why favorable concave-down isotherms create constant-pattern shock fronts during fixed-bed adsorption.",
+      "back": "High concentrations have smaller isotherm slope dq*/dC and travel faster via v_C = u_s/(ε + ρ_b dq*/dC), overtaking low concentrations to self-sharpen the MTZ."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-11-card-2",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-11",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-11-objective-2"
+      ],
+      "front": "Write the stoichiometric breakthrough time t_st and Length of Unused Bed (LUB) scaling law.",
+      "back": "t_st = ρ_b q₀ L / (u_s C₀) (for ρ_b q₀ ≫ ε C₀); with constant-pattern LUB = L(1 − t_b/t_st) = L_MTZ/2, breakthrough scales linearly as t_b = (ρ_b q₀ / (u_s C₀))(L − LUB)."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-11-card-3",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-11",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-11-objective-2"
+      ],
+      "front": "What operational requirement must hold to scale pilot LUB measurements cleanly to a taller adsorber bed?",
+      "back": "Superficial velocity u_s and feed composition must stay matched so film/pore mass-transfer coefficients and MTZ width remain unchanged (with L > L_MTZ)."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-11-card-4",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-11",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-11-objective-3"
+      ],
+      "front": "Write the Bohart–Adams logistic breakthrough equation and identify its value at t = t_st.",
+      "back": "C/C₀ = 1 / (1 + exp[k_BA C₀ (t_st − t)]). Exactly at t = t_st, the exponent vanishes and C/C₀ = 0.500 (inflection midpoint)."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-11-card-5",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-11",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-11-objective-3"
+      ],
+      "front": "What causes multicomponent 'roll-up' (transient effluent C / C₀ > 1) in fixed-bed adsorbers?",
+      "back": "A more strongly bound heavy solute displaces a pre-adsorbed lighter solute off solid sites, temporarily pushing lighter-solute outlet concentration above feed C₀."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-12-card-1",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-12",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-12-objective-1"
+      ],
+      "front": "Write the van Deemter plate-height equation, optimal velocity u_opt, and minimum plate height HETP_min.",
+      "back": "HETP = A + B/u + C u (eddy, longitudinal diffusion, mass-transfer lag); setting d(HETP)/du = 0 gives u_opt = sqrt(B/C) and HETP_min = A + 2 sqrt(B C)."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-12-card-2",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-12",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-12-objective-1"
+      ],
+      "front": "Write Purnell's chromatographic resolution equation R_s and explain why improving selectivity α beats lengthening L.",
+      "back": "R_s = (sqrt(N_p)/4)((α − 1)/α)(k₂'/(1 + k₂')). Because R_s ∝ sqrt(L), doubling R_s via length takes 4× column length and ΔP, whereas modest α gains scale directly."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-12-card-3",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-12",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-12-objective-2"
+      ],
+      "front": "State the four SMB Triangle Theory inequalities for complete linear binary separation (H_A < H_B).",
+      "back": "m₁ > H_B, H_A < m₂ < m₃ < H_B, and m₄ < H_A, with continuous feed throughput Q_feed = Q_s (m₃ − m₂) maximized near the zero-margin vertex (H_A, H_B)."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-12-card-4",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-12",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-12-objective-3"
+      ],
+      "front": "Define pervaporation separation factor β_PV and Pervaporation Separation Index (PSI).",
+      "back": "β_PV = [y_w/(1 − y_w)] / [x_w/(1 − x_w)] and PSI = J_tot (β_PV − 1), combining transmembrane flux and enrichment to compare dehydration membranes."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-12-card-5",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-12",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-12-objective-3"
+      ],
+      "front": "How does dense-membrane pervaporation break the benign ethanol–water azeotrope without toxic entrainers?",
+      "back": "Selective sorption and solid-state diffusion through a hydrophilic membrane govern transport rather than vapor–liquid equilibrium, bypassing the 95.6 wt% VLE pinch."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-13-card-1",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-13",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-13-objective-1"
+      ],
+      "front": "What is the mandatory missing-data governance rule for blank virtual-lab rows PE4, RT4, and AB4?",
+      "back": "Preserve blank sensor/assay dropouts strictly missing without zero-filling; report any calibrated model estimate separately as unverified interpolation."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-13-card-2",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-13",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-13-objective-1"
+      ],
+      "front": "Why did virtual-lab row PE5 (R_p = 5.0 mm) fall 44.8% below the spherical Thiele model?",
+      "back": "Stalled recycle velocity starved the external film (C_As ≪ C_Ab), violating the intraparticle-only assumption and requiring physical regime gating."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-13-card-3",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-13",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-13-objective-2"
+      ],
+      "front": "What two coupled hydrodynamic faults invalidated single-zone TIS modeling on virtual-lab row RT5?",
+      "back": "30% stagnant dead volume (t_m = 28 s vs. τ = 40 s) plus 20% direct short-circuit bypassing caused a −14.2 pp conversion deficit below single-zone TIS."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-13-card-4",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-13",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-13-objective-3"
+      ],
+      "front": "How do clean rows AB1–AB3 extract LUB and expose row AB5's failure in the breakthrough virtual lab?",
+      "back": "Linear slope m_L = 100.0 h/m yields exact LUB = 0.200 m across AB1–AB3 and AB6, isolating AB5's −35.0% early breakthrough (52 vs. 80 h) as bed channeling."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-14-card-1",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-14",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-14-objective-1"
+      ],
+      "front": "Write the Capital Recovery Factor CRF(r, N) and Levelized Cost of Recovered Solvent (LCRS).",
+      "back": "CRF = r(1+r)^N / [(1+r)^N − 1]; LCRS = (C_cap CRF + C_maint)/M_rec + c_var in synthetic CU/kg, breaking even against purchase price p_buy at M_BE = C_fix/(p_buy − c_var)."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-14-card-2",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-14",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-14-objective-2"
+      ],
+      "front": "Write the GUM quadrature relative uncertainty budget for spherical Thiele modulus φ = R_p sqrt(k_v / D_e).",
+      "back": "u_r(φ) = sqrt(u_r(R_p)² + [0.5 u_r(k_v)]² + [0.5 u_r(D_e)]²); large porosimetry/tortuosity error often makes D_e the single biggest variance share."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-14-card-3",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-14",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-14-objective-2"
+      ],
+      "front": "What is the exact bed-voidage logarithmic sensitivity elasticity of viscous Ergun pressure drop?",
+      "back": "s_ε = −(3 − ε)/(1 − ε), equaling −4.333 at ε = 0.400—amplifying a ±2% packing voidage error into ±8.67% ΔP uncertainty!"
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-14-card-4",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-14",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-14-objective-3"
+      ],
+      "front": "When does naive first-order GUM quadrature fail to capture true uncertainty in catalysis parameters?",
+      "back": "Whenever inputs share correlated experimental biases (such as k_v and D_e extracted from one run, or ε and ρ_b = (1−ε)ρ_p), adding nonzero covariance terms."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-15-card-1",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-15",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-15-objective-1"
+      ],
+      "front": "List the five coupled screening links and passing thresholds of the Week 13 catalysis–separations capstone.",
+      "back": "Transport (η_ov ≥ 0.55, Da_ext ≤ 0.15), Reactor (X ≥ 80%, ΔP ≤ 25 kPa), Thermal (ψ_th ≤ 0.300), Separation (t_b ≥ 48 h, R_solv ≥ 92%), Economics (SEC ≤ 2.00, LPRC ≤ 4.50)."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-15-card-2",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-15",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-15-objective-2"
+      ],
+      "front": "Which evaluation candidate passes all five capstone screens, and why does high-η P_CAT_3 fail?",
+      "back": "P_CAT_2 is the unique all-pass design (LPRC = 2.813 CU/kg); P_CAT_3's 0.50 mm pellets boost η_ov to 0.964 yet blow Ergun ΔP (26,958 Pa) and thermal ψ (0.696)."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-15-card-3",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-15",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-15-objective-2"
+      ],
+      "front": "Why must capstone audits report per-link pass/fail results instead of one weighted composite score?",
+      "back": "Composite scores hide fatal single-link physical failures (like P_CAT_3's thermal runaway or P_CAT_4's early breakthrough) behind strong scores in unrelated links."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-15-card-4",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-15",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-15-objective-3"
+      ],
+      "front": "State the strict non-operational scope boundary of the synthetic catalysis–separations capstone.",
+      "back": "All rows are synthetic-original benign surrogates (unreviewed, formative-only): zero hazardous synthesis procedures, ASME/plant/PSM/PE approvals, credit, or HR credentialing."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-16-card-1",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-16",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-16-objective-1"
+      ],
+      "front": "Summarize the coupled impact of a +25 K hot/coking upset (k_v: 1.2 → 2.4 1/s, k_d: 0.002 → 0.006 1/h) on R_CAT_1.",
+      "back": "Pore diffusion cuts η_ov to 0.633 and fast coking limits conversion gain to +2.45 pp (94.66%), while peak heat release pushes ψ_th to 0.3806 (> 0.3679 runaway cliff!)."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-16-card-2",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-16",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-16-objective-2"
+      ],
+      "front": "Write the solvent-makeup elasticity to recovery R_solv and evaluate it at R_CAT_1 baseline R_solv = 95%.",
+      "back": "s_loss,R = −R_solv / (100 − R_solv) = −19.0 at 95%; slipping to 80% recovery quadruples fresh solvent makeup and pushes LPRC to 4.528 CU/kg (> 4.50 FAIL)."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-16-card-3",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-16",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-16-objective-2"
+      ],
+      "front": "How does upstream adsorber breakthrough feed back into catalytic packed-bed conversion in closed-loop recycle?",
+      "back": "Leaking impurities accelerate catalyst decay k_d, cutting run-average activity ā_run and dropping X_rxn (92.2% → 85.0%), which increases downstream separation load."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-16-card-4",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-16",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-16-objective-3"
+      ],
+      "front": "What remains unverified even after a steady five-link synthesis closes cleanly?",
+      "back": "Transient startup/shutdown thermal waves, 2D radial tube hot spots (Bi_w ≫ 1), moving axial poisoning fronts, multicomponent roll-up, and statutory plant safety."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-17-card-1",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-17",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-17-objective-1"
+      ],
+      "front": "Why can even an Arrhenius temperature sweep at fixed pellet size R_p,0 fail to separate intrinsic kinetics (M1) from strong pore diffusion (M2)?",
+      "back": "Because strong pore diffusion halves apparent activation energy (E_app,2 = E_a,2 / 2), matching M1 identically in both rate and temperature slope at fixed R_p,0."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-17-card-2",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-17",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-17-objective-2"
+      ],
+      "front": "Compare the pellet-crushing and Koros–Nowak active-site dilution orthogonal probes in Module 17.",
+      "back": "Crushing R_p 2→1 mm yields 15.0σ separation (r₁=6 vs. r₂=12); 4× Koros–Nowak dilution (f_site = 0.25) yields 3.75σ (1.5 vs. 3.0) while keeping Ergun ΔP identical."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-17-card-3",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-17",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-17-objective-2"
+      ],
+      "front": "How do you lift structural rank deficiency (rank 1 < 2) in single-bed-length fixed-bed breakthrough measurements?",
+      "back": "Measure breakthrough time t_b at a second distinct bed length L₁ ≠ L₀ with matched superficial velocity u_s so det(S_ads,2) ≠ 0 separates q₀ from LUB."
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-17-card-4",
+      "lesson_id": "chemical-reaction-engineering-catalysis-separations-17",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-17-objective-3"
+      ],
+      "front": "What conservative scale-up action is required when scaling from 2.0 mm to 4.0 mm pellets before M1 vs. M2 is resolved?",
+      "back": "Report Model M2's conservative 2.0× catalyst bed volume bound (since r₂ halves to 3.0 mol/(m³·s)) alongside an explicit unresolved-identifiability flag."
+    }
+  ]
+}
