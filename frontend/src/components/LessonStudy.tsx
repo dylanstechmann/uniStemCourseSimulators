@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import { errorMessage } from "../api";
+import { benchProtocolsForCourse } from "../benchCatalog";
+import { studyToolsForCourse } from "../studyToolCatalog";
 import type {
   Appeal,
   Attempt,
@@ -110,6 +112,7 @@ export function LessonToc({ lesson }: { lesson: Lesson }) {
 }
 
 export function LessonStudy({
+  courseId,
   lesson,
   enabled,
   disabledMessage,
@@ -127,6 +130,7 @@ export function LessonStudy({
   nextLesson,
   showToc = true,
 }: {
+  courseId?: string;
   lesson: Lesson;
   enabled: boolean;
   disabledMessage?: string;
@@ -155,6 +159,15 @@ export function LessonStudy({
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+
+  const pairedTools = useMemo(
+    () => (courseId ? studyToolsForCourse(courseId) : []),
+    [courseId],
+  );
+  const pairedBench = useMemo(
+    () => (courseId ? benchProtocolsForCourse(courseId) : []),
+    [courseId],
+  );
 
   const {
     headingIdPrefix,
@@ -185,6 +198,34 @@ export function LessonStudy({
       <article className="card lesson-reader">
         <span className="eyebrow">Lesson · original content</span>
         <h2>{lesson.title}</h2>
+        {courseId && (pairedTools.length > 0 || pairedBench.length > 0) && (
+          <aside
+            className="lesson-paired-strip"
+            aria-label="Paired calculators and bench labs"
+          >
+            <span className="lesson-paired-label">
+              Paired calculators &amp; bench labs
+            </span>
+            <div className="lesson-paired-links">
+              {pairedTools.length > 0 && (
+                <a
+                  className="lesson-paired-link"
+                  href={`#/tools?course=${encodeURIComponent(courseId)}`}
+                >
+                  Study tools ({pairedTools.length})
+                </a>
+              )}
+              {pairedBench.length > 0 && (
+                <a
+                  className="lesson-paired-link"
+                  href={`#/bench?course=${encodeURIComponent(courseId)}`}
+                >
+                  Bench labs ({pairedBench.length})
+                </a>
+              )}
+            </div>
+          </aside>
+        )}
         {showToc && <LessonToc lesson={lesson} />}
         <MarkdownReader headingIdPrefix={headingIdPrefix}>
           {lesson.markdown}

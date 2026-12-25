@@ -9,6 +9,7 @@ import type {
   CurriculumMap,
   DegreeTrack,
   Enrollment,
+  LearningCourseSummary,
 } from "../types";
 import { MaturityBadge } from "./MaturityBadge";
 import {
@@ -22,6 +23,7 @@ const EMPTY_PINNED_TRACK_IDS: readonly string[] = [];
 export function MyLearningView({
   courses,
   enrollments,
+  learningSummary = {},
   bookmarks,
   hasSession,
   needsVersionReview,
@@ -31,6 +33,7 @@ export function MyLearningView({
 }: {
   courses: CourseSummary[];
   enrollments: Enrollment[];
+  learningSummary?: Record<string, LearningCourseSummary>;
   bookmarks: string[];
   hasSession: boolean;
   needsVersionReview: boolean;
@@ -433,6 +436,15 @@ export function MyLearningView({
           <div className="course-grid">
             {enrolledEntries.map(({ course, enrollment, updateAvailable }) => {
               const courseHref = `#/course/${encodeURIComponent(course.id)}`;
+              const courseSummary = learningSummary[course.id];
+              const lessonPct =
+                courseSummary && courseSummary.total_lessons > 0
+                  ? Math.round(
+                      (courseSummary.completed_lessons /
+                        courseSummary.total_lessons) *
+                        100,
+                    )
+                  : 0;
               return (
                 <article
                   className="card course-card learning-course-card"
@@ -448,6 +460,47 @@ export function MyLearningView({
                     <a href={courseHref}>{course.title}</a>
                   </h3>
                   <p>{course.description}</p>
+                  {courseSummary && (
+                    <div className="learning-course-progress">
+                      <div className="track-progress-header">
+                        <span className="track-progress-label">
+                          {courseSummary.completed_lessons} /{" "}
+                          {courseSummary.total_lessons} lessons marked read
+                        </span>
+                        {courseSummary.total_lessons > 0 && (
+                          <span
+                            className="track-progress-pct"
+                            aria-hidden="true"
+                          >
+                            {lessonPct}%
+                          </span>
+                        )}
+                      </div>
+                      <progress
+                        className="track-progress-bar"
+                        value={courseSummary.completed_lessons}
+                        max={Math.max(courseSummary.total_lessons, 1)}
+                        aria-label={`${course.title}: ${courseSummary.completed_lessons} / ${courseSummary.total_lessons} lessons marked read`}
+                      />
+                      {courseSummary.total_cards > 0 && (
+                        <div className="learning-due-row">
+                          <a
+                            className={`learning-due-badge ${
+                              courseSummary.due_cards > 0
+                                ? "is-due"
+                                : "is-caught-up"
+                            }`}
+                            href={`${courseHref}/review`}
+                          >
+                            {courseSummary.due_cards > 0
+                              ? `${courseSummary.due_cards} ${courseSummary.due_cards === 1 ? "card" : "cards"} due`
+                              : "All scheduled cards caught up"}{" "}
+                            <span className="sr-only">for {course.title}</span>
+                          </a>
+                        </div>
+                      )}
+                    </div>
+                  )}
                   <div className="course-meta">
                     <span>{course.lesson_count} available lessons</span>
                     <span className="tag">v{enrollment.content_version}</span>

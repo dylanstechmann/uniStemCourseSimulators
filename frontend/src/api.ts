@@ -20,6 +20,7 @@ import type {
   Gradebook,
   GradedAssessment,
   GradedSubmission,
+  LearningSummaryResponse,
   Lesson,
   Note,
   NotebookPage,
@@ -123,6 +124,8 @@ export const api = {
     ),
   sources: () => request<Source[]>("/sources"),
   enrollments: () => request<Enrollment[]>("/enrollments"),
+  getLearningSummary: () =>
+    request<LearningSummaryResponse>("/learning/summary"),
   enroll: (course_id: string) =>
     request<Enrollment>("/enrollments", "POST", { course_id }),
   upgradeEnrollment: (id: string) =>

@@ -1,4 +1,10 @@
 {$COURSELAB_DOMAIN} {
-	encode zstd gzip
+	# BREACH mitigation: compress only static assets and public read-only catalog JSON routes;
+	# never compress /api/v1/auth/*, /api/v1/courses/*/lessons/*, or authenticated learner endpoints.
+	@compressible_public {
+		method GET HEAD
+		path_regexp ^(?:/$|/index\.html$|/assets/.*|/[^/]+\.(?:html|js|css|svg|json)$|/api/v1/(?:courses|curriculum|sources|bench/protocols)$|/api/v1/courses/[^/]+$)
+	}
+	encode @compressible_public zstd gzip
 	reverse_proxy web:80
 }

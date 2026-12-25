@@ -378,7 +378,7 @@ test("Wave 13 Dark Mode, high-contrast dark, Quick Jump dialog, and qPCR Study T
     .getByLabel("Jump to course, tool, or bench lab")
     .fill("Cache AMAT");
   await dialog
-    .getByRole("link", { name: /Cache AMAT, Amdahl & roofline/ })
+    .getByRole("option", { name: /Cache AMAT, Amdahl & roofline/ })
     .click();
   await expect(page).toHaveURL(/#\/tools\/cache-amat-amdahl-roofline$/);
   await expect(dialog).toBeHidden();
@@ -557,7 +557,7 @@ test("Wave 14 Quick Jump Degree Track deep-link, Expand/Collapse all, and 33rd G
     .getByLabel("Jump to course, tool, or bench lab")
     .fill("Nuclear Engineering & Radiation Systems");
   await dialog
-    .getByRole("link", { name: /Nuclear Engineering & Radiation Systems/ })
+    .getByRole("option", { name: /Nuclear Engineering & Radiation Systems/ })
     .first()
     .click();
   await expect(page).toHaveURL(
@@ -1191,4 +1191,201 @@ test("Wave 17: Guest session Course Overview 'Unlocks next' renders specific pre
   } finally {
     await deleteGuestSession(page);
   }
+});
+
+test("Wave 18: My learning reading progress & due badges, LessonStudy paired strip, course-scoped tools + CSV export, and QuickJump keyboard navigation", async ({
+  page,
+}) => {
+  try {
+    await page.goto("/#/account");
+    await page
+      .getByRole("button", { name: "Start guest session", exact: true })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "Guest session", exact: true }),
+    ).toBeVisible({ timeout: 15_000 });
+
+    // Enroll in Wave 18 Biomedical Imaging course and mark lesson 1 read
+    await page.goto("/#/course/biomedical-imaging-medical-physics-diagnostics");
+    await page
+      .getByRole("button", { name: "Enroll in partial course", exact: true })
+      .click();
+    await expect(page.getByText("Enrolled", { exact: true })).toBeVisible({
+      timeout: 20_000,
+    });
+    await page.locator("a.course-resume-link").click();
+    await page
+      .getByRole("button", { name: "Mark as read", exact: true })
+      .click();
+    await expect(
+      page.getByRole("button", { name: "Marked as read — undo", exact: true }),
+    ).toBeVisible();
+
+    // Verify LessonStudy paired-simulator strip links to course-scoped Study Tools
+    const pairedToolsLink = page.locator(
+      'a[href="#/tools?course=biomedical-imaging-medical-physics-diagnostics"]',
+    );
+    await expect(pairedToolsLink.first()).toBeVisible();
+    await pairedToolsLink.first().click();
+    await expect(page).toHaveURL(
+      /#\/tools\?course=biomedical-imaging-medical-physics-diagnostics$/,
+    );
+    await expect(
+      page.getByRole("heading", {
+        name: "Biomedical imaging: CT Hounsfield, MRI Ernst angle & ultrasound reflection",
+        exact: true,
+      }),
+    ).toBeVisible({ timeout: 15_000 });
+    await page.getByRole("button", { name: "Calculate", exact: true }).click();
+    await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+
+    // Client-side curve CSV download
+    const csvDownloadPromise = page.waitForEvent("download");
+    await page
+      .getByRole("button", { name: "Download curve (.csv)", exact: true })
+      .click();
+    const csvDownload = await csvDownloadPromise;
+    expect(csvDownload.suggestedFilename()).toBe(
+      "imaging-ct-mri-ultrasound-snr-curve.csv",
+    );
+    const csvPath = await csvDownload.path();
+    expect(csvPath).toBeTruthy();
+    expect(readFileSync(csvPath!, "utf8")).toContain("Flip angle");
+    await expectWcagAA(page);
+
+    // QuickJumpDialog ArrowDown + Enter keyboard navigation to My learning workspace shortcut
+    await page.keyboard.press("Control+k");
+    const dialog = page.locator("dialog.quick-jump-dialog");
+    await expect(dialog).toBeVisible();
+    const combo = dialog.getByRole("combobox", {
+      name: "Jump to course, tool, or bench lab",
+    });
+    await combo.fill("My learning");
+    await expect(
+      dialog.getByRole("option", { name: /My learning/ }).first(),
+    ).toHaveAttribute("aria-selected", "true");
+    await combo.press("Enter");
+    await expect(dialog).toBeHidden();
+    await expect(page).toHaveURL(/#\/learning$/);
+
+    // Verify GET /api/v1/learning/summary reading progress bar & due-card badge
+    const courseCard = page.locator(".learning-course-card", {
+      hasText: "Biomedical Imaging Physics",
+    });
+    await expect(courseCard).toBeVisible({ timeout: 15_000 });
+    await expect(
+      courseCard.getByText("1 / 17 lessons marked read"),
+    ).toBeVisible();
+    await expect(courseCard.locator("progress")).toHaveAttribute("value", "1");
+    await expect(courseCard.locator("progress")).toHaveAttribute("max", "17");
+    await expect(courseCard.locator(".learning-due-badge")).toContainText(
+      "80 cards due",
+    );
+    await expectWcagAA(page);
+  } finally {
+    await deleteGuestSession(page);
+  }
+});
+
+test("Wave 18: Buck Converter & Biomedical Imaging Phantom Bench Practice live /replay schematics + Related courses pass Light, Dark, and High-Contrast Dark WCAG AA", async ({
+  page,
+}) => {
+  const darkModeBtn = page.getByRole("button", {
+    name: "Dark mode",
+    exact: true,
+  });
+  const higherContrastBtn = page.getByRole("button", {
+    name: "Higher contrast",
+    exact: true,
+  });
+
+  // Bench #40: Synchronous buck converter gate-drive, inductor-saturation & thermal triage
+  await page.goto(
+    "/#/bench/power-converter-buck-thermal-and-gate-drive-triage?seed=19&mode=guided",
+  );
+  await expect(
+    page.getByRole("heading", {
+      name: "Synchronous buck converter gate-drive, inductor-saturation & thermal triage",
+      exact: true,
+    }),
+  ).toBeVisible({ timeout: 15_000 });
+  await expect(
+    page.getByRole("link", {
+      name: /Power Electronics, Magnetics, Switched-Mode Converters & Motor Drives/,
+    }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Start run", exact: true }).click();
+  await expect(page.locator(".bench-schematic svg")).toBeVisible({
+    timeout: 15_000,
+  });
+
+  const buckActionSelect = page.getByRole("combobox", { name: "Action" });
+  const buckDoItBtn = page.getByRole("button", { name: "Do it", exact: true });
+  const buckLogEntries = page.locator(".bench-log > li");
+  await buckActionSelect.selectOption("verify_isolation_and_current_limit");
+  await buckDoItBtn.click();
+  await expect(buckLogEntries).toHaveCount(1);
+  await buckActionSelect.selectOption(
+    "check_zero_power_continuity_and_bus_discharge",
+  );
+  await buckDoItBtn.click();
+  await expect(buckLogEntries).toHaveCount(2);
+  await buckActionSelect.selectOption("capture_gate_drive_deadtime");
+  await page
+    .getByRole("spinbutton", { name: "PWM switching frequency (kHz)" })
+    .fill("100");
+  await buckDoItBtn.click();
+  await expect(buckLogEntries).toHaveCount(3);
+
+  await expectWcagAA(page);
+  await darkModeBtn.click();
+  await expectWcagAA(page);
+  await higherContrastBtn.click();
+  await expectWcagAA(page);
+  await higherContrastBtn.click();
+  await darkModeBtn.click();
+
+  // Bench #41: Biomedical imaging phantom CT HU, MRI B0/RF SNR & ultrasound coupling triage
+  await page.goto(
+    "/#/bench/biomedical-imaging-phantom-ct-mri-snr-triage?seed=23&mode=guided",
+  );
+  await expect(
+    page.getByRole("heading", {
+      name: "Biomedical imaging phantom CT HU, MRI B₀/RF SNR & ultrasound coupling triage",
+      exact: true,
+    }),
+  ).toBeVisible({ timeout: 15_000 });
+  await expect(
+    page.getByRole("link", {
+      name: /Biomedical Imaging Physics, Tomographic Reconstruction & Quantitative Diagnostics/,
+    }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Start run", exact: true }).click();
+  await expect(page.locator(".bench-schematic svg")).toBeVisible({
+    timeout: 15_000,
+  });
+
+  const imgActionSelect = page.getByRole("combobox", { name: "Action" });
+  const imgDoItBtn = page.getByRole("button", { name: "Do it", exact: true });
+  const imgLogEntries = page.locator(".bench-log > li");
+  await imgActionSelect.selectOption("verify_phantom_scope_and_interlocks");
+  await imgDoItBtn.click();
+  await expect(imgLogEntries).toHaveCount(1);
+  await imgActionSelect.selectOption("inspect_phantom_alignment_and_temp");
+  await imgDoItBtn.click();
+  await expect(imgLogEntries).toHaveCount(2);
+  await imgActionSelect.selectOption("acquire_ct_hu_linearity_scan");
+  await page
+    .getByRole("spinbutton", { name: "CT X-ray tube voltage (kV)" })
+    .fill("100");
+  await imgDoItBtn.click();
+  await expect(imgLogEntries).toHaveCount(3);
+
+  await expectWcagAA(page);
+  await darkModeBtn.click();
+  await expectWcagAA(page);
+  await higherContrastBtn.click();
+  await expectWcagAA(page);
+  await higherContrastBtn.click();
+  await darkModeBtn.click();
 });

@@ -887,4 +887,106 @@ describe("MyLearningView personal study dashboard", () => {
       screen.getByRole("link", { name: "Explore self-study degree tracks" }),
     ).toHaveFocus();
   });
+
+  it("renders native reading progress bars and due-card badges from learningSummary", () => {
+    const enrollments: Enrollment[] = [
+      {
+        course_id: "cell-biology",
+        content_version: "0.4.0",
+        created_at: "2026-01-01T00:00:00Z",
+      },
+      {
+        course_id: "biophysics",
+        content_version: "0.2.0",
+        created_at: "2026-01-02T00:00:00Z",
+      },
+      {
+        course_id: "circuits",
+        content_version: "0.3.0",
+        created_at: "2026-01-03T00:00:00Z",
+      },
+    ];
+    render(
+      <MyLearningView
+        courses={courses}
+        enrollments={enrollments}
+        learningSummary={{
+          "cell-biology": {
+            course_id: "cell-biology",
+            completed_lessons: 3,
+            total_lessons: 14,
+            due_cards: 14,
+            scheduled_cards: 6,
+            total_cards: 20,
+          },
+          biophysics: {
+            course_id: "biophysics",
+            completed_lessons: 12,
+            total_lessons: 12,
+            due_cards: 0,
+            scheduled_cards: 10,
+            total_cards: 10,
+          },
+          circuits: {
+            course_id: "circuits",
+            completed_lessons: 1,
+            total_lessons: 10,
+            due_cards: 0,
+            scheduled_cards: 0,
+            total_cards: 0,
+          },
+        }}
+        bookmarks={[]}
+        hasSession
+        needsVersionReview={false}
+      />,
+    );
+
+    const enrolledSection = screen
+      .getByRole("heading", { name: "Enrolled courses", level: 2 })
+      .closest("section")!;
+
+    // 1. Course with due cards shows native <progress>, honest copy, and due-cards link
+    const cellCard = within(enrolledSection)
+      .getByRole("link", {
+        name: "Foundations of Cell and Molecular Biology",
+      })
+      .closest("article")!;
+    expect(
+      within(cellCard).getByText("3 / 14 lessons marked read"),
+    ).toBeInTheDocument();
+    const cellBar = within(cellCard).getByRole("progressbar", {
+      name: "Foundations of Cell and Molecular Biology: 3 / 14 lessons marked read",
+    });
+    expect(cellBar.tagName).toBe("PROGRESS");
+    expect(cellBar).toHaveAttribute("value", "3");
+    expect(cellBar).toHaveAttribute("max", "14");
+    expect(
+      within(cellCard).getByRole("link", {
+        name: "14 cards due for Foundations of Cell and Molecular Biology",
+      }),
+    ).toHaveAttribute("href", "#/course/cell-biology/review");
+
+    // 2. Course with 0 due cards (all scheduled) shows caught-up badge linking to review queue
+    const bioCard = within(enrolledSection)
+      .getByRole("link", { name: "Biophysics" })
+      .closest("article")!;
+    expect(
+      within(bioCard).getByText("12 / 12 lessons marked read"),
+    ).toBeInTheDocument();
+    expect(
+      within(bioCard).getByRole("link", {
+        name: "All scheduled cards caught up for Biophysics",
+      }),
+    ).toHaveAttribute("href", "#/course/biophysics/review");
+
+    // 3. Course with 0 total cards renders progress bar without due-card badge
+    const circuitsCard = within(enrolledSection)
+      .getByRole("link", { name: "Circuits I" })
+      .closest("article")!;
+    expect(
+      within(circuitsCard).getByText("1 / 10 lessons marked read"),
+    ).toBeInTheDocument();
+    expect(within(circuitsCard).queryByText(/cards due|caught up/i)).toBeNull();
+  });
 });

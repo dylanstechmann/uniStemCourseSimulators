@@ -4,6 +4,7 @@ import type {
   CourseSummary,
   CurriculumMap,
   Enrollment,
+  LearningCourseSummary,
   Session,
   Source,
 } from "./types";
@@ -100,6 +101,10 @@ export default function App() {
   const [curriculum, setCurriculum] = useState<CurriculumMap | null>(null);
   const [sources, setSources] = useState<Source[]>([]);
   const [enrollments, setEnrollments] = useState<Enrollment[]>([]);
+  const [learningSummary, setLearningSummary] = useState<
+    Record<string, LearningCourseSummary>
+  >({});
+  const [summaryRefreshNonce, setSummaryRefreshNonce] = useState(0);
   const [bookmarks, setBookmarks] = useState<string[]>([]);
   const [pinnedTrackIds, setPinnedTrackIds] = useState<string[]>(() =>
     readPinnedTrackIds(),
@@ -277,6 +282,7 @@ export default function App() {
         segs[0] !== "bench" &&
         segs[0] !== "account" &&
         segs[0] !== "notebook" &&
+        segs[0] !== "notes" &&
         segs[0] !== "instructor" &&
         segs[0] !== "learning");
     const hasTrackParam = Boolean(
@@ -333,19 +339,58 @@ export default function App() {
         ? "bench"
         : segments[0] === "account"
           ? "account"
-          : segments[0] === "notebook"
+          : segments[0] === "notebook" || segments[0] === "notes"
             ? "notebook"
             : segments[0] === "instructor"
               ? "instructor"
               : segments[0] === "learning"
                 ? "learning"
                 : "courses";
+  const isLearningPage = page === "learning";
+  useEffect(() => {
+    let active = true;
+    if (!session.user) {
+      setLearningSummary({});
+      return;
+    }
+    api
+      .getLearningSummary()
+      .then((response) => {
+        if (!active) return;
+        setLearningSummary(
+          Object.fromEntries(
+            response.courses.map((item) => [item.course_id, item]),
+          ),
+        );
+      })
+      .catch(() => {
+        // Degrade gracefully without blocking MyLearningView or setting a global error.
+      });
+    return () => {
+      active = false;
+    };
+  }, [
+    session.user?.id,
+    session.user?.is_guest,
+    enrollments,
+    isLearningPage,
+    summaryRefreshNonce,
+  ]);
   const rawTrackParam = routeParams.get("track")?.trim() ?? "";
   const initialTrackId =
     (page === "courses" || page === "tools" || page === "bench") &&
     rawTrackParam
       ? rawTrackParam
       : undefined;
+  const rawCourseParam = routeParams.get("course")?.trim() ?? "";
+  const initialCourseId =
+    (page === "tools" || page === "bench") && rawCourseParam
+      ? rawCourseParam
+      : undefined;
+  const routeToolId =
+    decode(segments[1]) || routeParams.get("tool")?.trim() || undefined;
+  const routeProtocolId =
+    decode(segments[1]) || routeParams.get("protocol")?.trim() || undefined;
   const currentEnrollments = enrollments.filter((enrollment) =>
     courses.some(
       (course) =>
@@ -547,20 +592,23 @@ export default function App() {
           ) : page === "tools" ? (
             <Suspense fallback={<p role="status">Loading study tools…</p>}>
               <StudyTools
-                toolId={decode(segments[1])}
+                toolId={routeToolId}
                 initialQuery={routeQuery}
                 courses={courses}
                 degreeTracks={curriculum?.degree_tracks ?? []}
                 initialTrackId={initialTrackId}
+                courseFilter={initialCourseId}
               />
             </Suspense>
           ) : page === "bench" ? (
             <Suspense fallback={<p role="status">Loading bench practice…</p>}>
               <BenchPractice
-                protocolId={decode(segments[1])}
+                protocolId={routeProtocolId}
                 initialQuery={routeQuery}
+                courses={courses}
                 degreeTracks={curriculum?.degree_tracks ?? []}
                 initialTrackId={initialTrackId}
+                courseFilter={initialCourseId}
               />
             </Suspense>
           ) : page === "notebook" ? (
@@ -602,12 +650,16 @@ export default function App() {
                 onEnroll={() => enroll(courseId)}
                 onUpgrade={() => upgradeEnrollment(courseId)}
                 onBookmark={(saved) => bookmark(courseId, saved)}
+                onLearningProgressChange={() =>
+                  setSummaryRefreshNonce((count) => count + 1)
+                }
               />
             </Suspense>
           ) : page === "learning" ? (
             <MyLearningView
               courses={courses}
               enrollments={enrollments}
+              learningSummary={learningSummary}
               bookmarks={bookmarks}
               hasSession={sessionReady && !!session.user}
               needsVersionReview={needsNotebookReview}

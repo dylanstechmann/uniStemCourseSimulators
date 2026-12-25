@@ -2428,4 +2428,146 @@ describe("catalog maturity and filtering", () => {
       "Discipline One",
     );
   });
+
+  it("filters degree tracks by keyword across title, goal, and projects, and shows an always-visible Clear filters button when any catalog filter is active", async () => {
+    const user = userEvent.setup();
+    const curriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Keyword filter test map.",
+      nodes: [
+        {
+          id: "cell-biology",
+          title: "Foundations of Cell and Molecular Biology",
+          domain: "Life sciences",
+          level: "Year 1",
+          maturity: "partial",
+          description: "Cells.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "cell-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "circuits",
+          title: "Circuits I",
+          domain: "Engineering",
+          level: "Year 2",
+          maturity: "partial",
+          description: "Circuits.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "circuits",
+          related_package_ids: [],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [
+        {
+          id: "track-regen",
+          title: "Regenerative Medicine & Bioengineering",
+          track_group: "mission",
+          goal: "Stem cells and polymer scaffolds.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["cell-biology"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [
+            {
+              id: "syringe-pump",
+              title: "Open Syringe Extruder",
+              summary: "Hydrogel printability bench rig.",
+              cost_and_sourcing_focus: "Commodity stepper motors.",
+              course_ids: ["cell-biology"],
+            },
+          ],
+        },
+        {
+          id: "track-ece",
+          title: "Electrical & Computer Engineering",
+          track_group: "discipline",
+          goal: "Circuit analysis and embedded control.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["circuits"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+      ],
+    };
+
+    const { container } = render(
+      <CourseCatalog
+        courses={courses}
+        enrollments={[]}
+        bookmarks={[]}
+        curriculum={curriculum}
+      />,
+    );
+
+    // Degree track keyword filter matches project summary/title and shows counts + Clear button
+    const trackSearch = screen.getByRole("searchbox", {
+      name: "Filter degree tracks",
+    });
+    expect(
+      screen.getByText("Showing 2 of 2 degree tracks"),
+    ).toBeInTheDocument();
+
+    await user.type(trackSearch, "Hydrogel");
+    expect(
+      screen.getByText("Showing 1 of 2 degree tracks"),
+    ).toBeInTheDocument();
+    const tracksSection = screen
+      .getByRole("heading", { name: "Goal-Driven Degree Tracks" })
+      .closest("section")!;
+    expect(
+      within(tracksSection).getByText("Regenerative Medicine & Bioengineering"),
+    ).toBeInTheDocument();
+    expect(
+      within(tracksSection).queryByText("Electrical & Computer Engineering"),
+    ).toBeNull();
+
+    // Non-matching query shows empty track message
+    await user.clear(trackSearch);
+    await user.type(trackSearch, "nonexistent-track-xyz");
+    expect(
+      screen.getByText("Showing 0 of 2 degree tracks"),
+    ).toBeInTheDocument();
+    expect(
+      within(tracksSection).getByText(
+        /No degree tracks match “nonexistent-track-xyz”/,
+      ),
+    ).toBeInTheDocument();
+
+    await user.click(
+      within(tracksSection).getByRole("button", { name: "Clear track search" }),
+    );
+    expect(trackSearch).toHaveValue("");
+    expect(
+      screen.getByText("Showing 2 of 2 degree tracks"),
+    ).toBeInTheDocument();
+
+    // Course catalog shows visible Clear filters button even when results are non-empty
+    expect(screen.queryByRole("button", { name: "Clear filters" })).toBeNull();
+    await user.selectOptions(screen.getByLabelText("Domain"), "Engineering");
+    expect(
+      container.querySelector(".catalog-active-filters"),
+    ).toHaveTextContent(/Showing 1 of 2 courses \(1 filter active\)/);
+    const clearBtn = screen.getByRole("button", { name: "Clear filters" });
+    await user.click(clearBtn);
+    expect(screen.getByLabelText("Domain")).toHaveValue("all");
+    expect(screen.queryByRole("button", { name: "Clear filters" })).toBeNull();
+  });
 });

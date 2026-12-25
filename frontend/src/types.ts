@@ -213,6 +213,17 @@ export interface Enrollment {
   content_version: string;
   created_at: string;
 }
+export interface LearningCourseSummary {
+  course_id: string;
+  completed_lessons: number;
+  total_lessons: number;
+  due_cards: number;
+  scheduled_cards: number;
+  total_cards: number;
+}
+export interface LearningSummaryResponse {
+  courses: LearningCourseSummary[];
+}
 export interface AssessmentPlan {
   course_id: string;
   content_version: string;

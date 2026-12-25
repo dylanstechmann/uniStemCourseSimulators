@@ -744,12 +744,12 @@ describe("persisted accessibility reading preferences", () => {
     await user.click(screen.getByRole("button", { name: "Quick jump" }));
     const dialog = container.querySelector("dialog") as HTMLDialogElement;
     expect(dialog.open).toBe(true);
-    const jumpSearch = screen.getByRole("searchbox", {
+    const jumpSearch = screen.getByRole("combobox", {
       name: "Jump to course, tool, or bench lab",
     });
     await user.type(jumpSearch, "Circuits I");
     expect(
-      screen.getByRole("link", { name: /Circuits I.*Course/ }),
+      screen.getByRole("option", { name: /Circuits I.*Course/ }),
     ).toHaveAttribute("href", "#/course/circuits");
   });
 });
@@ -918,11 +918,11 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
       screen.getByText(/Search across 2 degree tracks/),
     ).toBeInTheDocument();
 
-    const jumpSearch = screen.getByRole("searchbox", {
+    const jumpSearch = screen.getByRole("combobox", {
       name: "Jump to course, tool, or bench lab",
     });
     await user.type(jumpSearch, "Regenerative Medicine");
-    const regenLink = screen.getByRole("link", {
+    const regenLink = screen.getByRole("option", {
       name: /Regenerative Medicine, Anti-Aging & Bioengineering.*Degree track/,
     });
     expect(regenLink).toHaveAttribute(
@@ -1640,5 +1640,132 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
     await vi.waitFor(() => {
       expect(window.localStorage.getItem(PINNED_TRACKS_STORAGE_KEY)).toBeNull();
     });
+  });
+
+  it("loads learning summary into MyLearningView and routes #/tools?course= and #/bench?course=", async () => {
+    const bioCourse: Course = {
+      id: "biophysics",
+      title: "Biophysics",
+      description: "Mechanics and transport in living systems.",
+      domain: "Life sciences",
+      level: "Year 3",
+      maturity: "partial",
+      version: "0.3.0",
+      lesson_count: 10,
+      limitations: [],
+      prerequisites: {
+        course_ids: [],
+        recommended_course_ids: [],
+        concurrent_course_ids: [],
+        knowledge: [],
+        statement: "",
+      },
+      outcomes: [],
+      lesson_objectives: [],
+      modules: [],
+      weeks: [],
+      syllabus_markdown: "Biophysics syllabus.",
+      license: "CC-BY-4.0",
+      review_status: "unreviewed",
+      assessment_policy: {},
+    };
+    const dlsProtocol = {
+      id: "dls-nanoparticle-sizing-and-dlvo-triage",
+      version: "0.1.0",
+      title:
+        "Dynamic light scattering (DLS) nanoparticle sizing & DLVO stability triage",
+      layer: 0,
+      summary: "Check nanoparticle sizing and colloidal stability.",
+      scenario: "DLS triage scenario.",
+      actions: [
+        { name: "check_cuvettes", label: "Check cuvettes", params: [] },
+      ],
+      limitations: ["Formative practice only."],
+      sources: [],
+    };
+    const otherProtocol = {
+      ...dlsProtocol,
+      id: "micropipette-gravimetric-verification",
+      title: "Gravimetric verification of a 1000 µL micropipette",
+    };
+
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: { id: "guest-summary", email: null, is_guest: true },
+      csrf_token: "token",
+    });
+    vi.spyOn(api, "courses").mockResolvedValue([bioCourse]);
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    vi.spyOn(api, "curriculum").mockResolvedValue({
+      schema_version: "1.0",
+      description: "Test map",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+    });
+    vi.spyOn(api, "enrollments").mockResolvedValue([
+      {
+        course_id: "biophysics",
+        content_version: "0.3.0",
+        created_at: "2026-01-01T00:00:00Z",
+      },
+    ]);
+    vi.spyOn(api, "bookmarks").mockResolvedValue([]);
+    vi.spyOn(api, "getLearningSummary").mockResolvedValue({
+      courses: [
+        {
+          course_id: "biophysics",
+          completed_lessons: 4,
+          total_lessons: 10,
+          due_cards: 7,
+          scheduled_cards: 5,
+          total_cards: 12,
+        },
+      ],
+    });
+    vi.spyOn(api, "benchProtocols").mockResolvedValue([
+      otherProtocol,
+      dlsProtocol,
+    ]);
+    vi.spyOn(api, "benchProtocol").mockResolvedValue(dlsProtocol);
+
+    // 1. My learning displays server learning summary progress bar & due-card badge
+    window.location.hash = "/learning";
+    const { unmount } = render(<App />);
+    expect(
+      await screen.findByText("4 / 10 lessons marked read"),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /7 cards due/ })).toHaveAttribute(
+      "href",
+      "#/course/biophysics/review",
+    );
+    unmount();
+
+    // 2. #/tools?course=biophysics filters StudyTools to biophysics
+    window.location.hash = "/tools?course=biophysics";
+    const { unmount: unmountTools } = render(<App />);
+    expect(
+      await screen.findByText(/Filtered to course:/, {}, { timeout: 5000 }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Worm-like chain (WLC) force" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Dilution" })).toBeNull();
+    unmountTools();
+
+    // 3. #/bench?course=biophysics filters BenchPractice to biophysics and shows Related courses
+    window.location.hash = "/bench?course=biophysics";
+    render(<App />);
+    expect(
+      await screen.findByText(/Filtered to course:/, {}, { timeout: 5000 }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: dlsProtocol.title }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: otherProtocol.title }),
+    ).toBeNull();
+    expect(
+      screen.getByRole("heading", { name: "Related courses" }),
+    ).toBeInTheDocument();
   });
 });

@@ -48,6 +48,7 @@ export function CourseWorkspace({
   onEnroll,
   onUpgrade,
   onBookmark,
+  onLearningProgressChange,
 }: {
   id: string;
   archivedVersion?: string;
@@ -67,6 +68,7 @@ export function CourseWorkspace({
   onEnroll: () => Promise<void>;
   onUpgrade: () => Promise<void>;
   onBookmark: (saved: boolean) => Promise<void>;
+  onLearningProgressChange?: () => void;
 }) {
   const [course, setCourse] = useState<Course | null>(null);
   const [archivedVersions, setArchivedVersions] = useState<string[]>([]);
@@ -316,6 +318,7 @@ export function CourseWorkspace({
   }
   async function rateCard(cardId: string, rating: CardRating) {
     const result = await api.reviewCard(id, cardId, rating);
+    onLearningProgressChange?.();
     try {
       setReviewQueue(await api.reviewQueue(id));
       setReviewError("");
@@ -350,6 +353,7 @@ export function CourseWorkspace({
       ...previous.filter((item) => item.lesson_id !== lessonId),
       mark,
     ]);
+    onLearningProgressChange?.();
   }
   const courseLink = archivedVersion
     ? `#/course/${encodeURIComponent(id)}/version/${encodeURIComponent(archivedVersion)}`
@@ -751,7 +755,21 @@ export function CourseWorkspace({
               ? ` (${reviewQueue.counts.due} due)`
               : ""}
           </a>
-          <a href="#/tools">Study tools</a>
+          <a
+            href={
+              relatedTools.length > 0
+                ? `#/tools?course=${encodeURIComponent(course.id)}`
+                : "#/tools"
+            }
+          >
+            Study tools
+            {relatedTools.length > 0 ? ` (${relatedTools.length})` : ""}
+          </a>
+          {relatedBench.length > 0 && (
+            <a href={`#/bench?course=${encodeURIComponent(course.id)}`}>
+              Bench labs ({relatedBench.length})
+            </a>
+          )}
           {!!course.case_studies?.length && (
             <a
               href={`${courseLink}/cases`}
@@ -821,6 +839,7 @@ export function CourseWorkspace({
               lesson ? (
                 <LessonStudy
                   key={`${archivedVersion}:${lesson.id}`}
+                  courseId={course.id}
                   lesson={lesson}
                   enabled={false}
                   disabledMessage={`Version ${archivedVersion} is archived and read-only.`}
@@ -971,6 +990,7 @@ export function CourseWorkspace({
             lesson ? (
               <LessonStudy
                 key={lesson.id}
+                courseId={course.id}
                 lesson={lesson}
                 enabled={enrolled && !needsVersionReview}
                 disabledMessage={
@@ -1087,6 +1107,12 @@ export function CourseWorkspace({
                       </li>
                     ))}
                   </ul>
+                  <p className="course-scoped-link">
+                    <a href={`#/tools?course=${encodeURIComponent(course.id)}`}>
+                      Filter study tools to {course.title} (
+                      {relatedTools.length})
+                    </a>
+                  </p>
                 </section>
               )}
               {relatedBench.length > 0 && (
@@ -1110,6 +1136,12 @@ export function CourseWorkspace({
                       </li>
                     ))}
                   </ul>
+                  <p className="course-scoped-link">
+                    <a href={`#/bench?course=${encodeURIComponent(course.id)}`}>
+                      Filter bench practice to {course.title} (
+                      {relatedBench.length})
+                    </a>
+                  </p>
                 </section>
               )}
               <section className="card">

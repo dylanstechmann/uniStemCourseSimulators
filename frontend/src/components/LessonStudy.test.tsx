@@ -248,4 +248,31 @@ describe("lesson note saving", () => {
       }),
     ).toHaveAttribute("href", "#/course/cell-biology/lesson/lesson-three");
   });
+
+  it("renders Paired calculators & bench labs strip when courseId maps to tools or bench protocols", () => {
+    const { rerender } = render(
+      <LessonStudy {...props()} courseId="biophysics" />,
+    );
+
+    const strip = screen.getByRole("complementary", {
+      name: "Paired calculators and bench labs",
+    });
+    expect(
+      within(strip).getByText("Paired calculators & bench labs"),
+    ).toBeInTheDocument();
+    expect(
+      within(strip).getByRole("link", { name: /^Study tools \(\d+\)$/ }),
+    ).toHaveAttribute("href", "#/tools?course=biophysics");
+    expect(
+      within(strip).getByRole("link", { name: /^Bench labs \(\d+\)$/ }),
+    ).toHaveAttribute("href", "#/bench?course=biophysics");
+
+    // Omitted when course has no mapped tools or bench protocols
+    rerender(<LessonStudy {...props()} courseId="unmapped-course-id" />);
+    expect(
+      screen.queryByRole("complementary", {
+        name: "Paired calculators and bench labs",
+      }),
+    ).toBeNull();
+  });
 });

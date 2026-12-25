@@ -9,12 +9,20 @@ import {
 import userEvent from "@testing-library/user-event";
 import katex from "katex";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { studyTools } from "../studyTools";
+import { studyToolCategories, studyTools } from "../studyTools";
+import {
+  clearStudyToolCategoryCache,
+  loadStudyToolCategory,
+} from "../studyTools/categoryLoader";
 import type { CourseSummary, DegreeTrack } from "../types";
+import { serializeCurveCsv } from "./StudyToolChart";
 import { StudyTools } from "./StudyTools";
 
 beforeAll(async () => {
-  await import("./MathMarkdown");
+  await Promise.all([
+    import("./MathMarkdown"),
+    ...studyToolCategories.map((cat) => loadStudyToolCategory(cat.id)),
+  ]);
 }, 60_000);
 
 describe("study tools", () => {
@@ -510,11 +518,11 @@ describe("materials and chemical engineering tools", () => {
       name: "Filter calculators by track",
     });
     expect(filterGroup).toBeInTheDocument();
-    const allBtn = screen.getByRole("button", { name: /All tools \(71\)/ });
+    const allBtn = screen.getByRole("button", { name: /All tools \(75\)/ });
     expect(allBtn).toHaveAttribute("aria-pressed", "true");
 
     const regenBtn = screen.getByRole("button", {
-      name: /Regenerative & Bioengineering \(14\)/,
+      name: /Regenerative & Bioengineering \(16\)/,
     });
     await user.click(regenBtn);
     expect(regenBtn).toHaveAttribute("aria-pressed", "true");
@@ -534,7 +542,7 @@ describe("materials and chemical engineering tools", () => {
     );
 
     const nuclearBtn = screen.getByRole("button", {
-      name: /Facilities, Energy & Nuclear \(25\)/,
+      name: /Facilities, Energy & Nuclear \(26\)/,
     });
     await user.click(nuclearBtn);
     expect(
@@ -542,7 +550,7 @@ describe("materials and chemical engineering tools", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        /Showing 25 calculators in Facilities, Energy & Nuclear/,
+        /Showing 26 calculators in Facilities, Energy & Nuclear/,
       ),
     ).toBeInTheDocument();
   });
@@ -574,8 +582,8 @@ describe("materials and chemical engineering tools", () => {
     ).toBeInTheDocument();
   });
 
-  it("provides valid KaTeX equationTex for all 71 study tools and renders KaTeX equations cleanly", async () => {
-    expect(studyTools).toHaveLength(71);
+  it("provides valid KaTeX equationTex for all 75 study tools and renders KaTeX equations cleanly", async () => {
+    expect(studyTools).toHaveLength(75);
     for (const tool of studyTools) {
       expect(tool.equationTex.trim().length).toBeGreaterThan(0);
       const html = katex.renderToString(tool.equationTex, {
@@ -993,5 +1001,210 @@ describe("materials and chemical engineering tools", () => {
     expect(trackSelect).toHaveValue(
       "track-regenerative-medicine-bioengineering",
     );
+  });
+
+  it("lazy-loads a cold category chunk without premature headings and switches synchronously within the cached category", async () => {
+    clearStudyToolCategoryCache();
+    try {
+      const { rerender } = render(
+        <StudyTools toolId="dilution" courses={[]} />,
+      );
+      // Cold category shows loading placeholder (no calculator heading yet)
+      expect(
+        screen.queryByRole("heading", { name: "Dilution" }),
+      ).not.toBeInTheDocument();
+      expect(
+        screen.getByText(/Loading Dilution calculator/),
+      ).toBeInTheDocument();
+
+      // Resolves into the full calculator
+      expect(
+        await screen.findByRole("heading", { name: "Dilution" }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: "Calculate" }),
+      ).toBeInTheDocument();
+
+      // Switching to another tool in the same cached category ("foundational") is synchronous with zero flicker
+      rerender(<StudyTools toolId="buffer" courses={[]} />);
+      expect(
+        screen.getByRole("heading", { name: "Buffer pH" }),
+      ).toBeInTheDocument();
+      expect(screen.queryByText(/Loading Buffer pH calculator/)).toBeNull();
+    } finally {
+      await Promise.all(
+        studyToolCategories.map((cat) => loadStudyToolCategory(cat.id)),
+      );
+    }
+  });
+
+  it("serializes curve CSV with RFC-4180 quoting and formula-injection guards while preserving negative numbers", () => {
+    const csv = serializeCurveCsv({
+      tableHeaders: ['Rate, "net"', "Temp (°C)", "Formula", "Note"],
+      tableRows: [
+        ["-12.5", "0.005", "=SUM(A1:A2)", "+1+1"],
+        ["-A1", "@CMD", "\t=1", "plain"],
+      ],
+    });
+    expect(csv).toBe(
+      '"Rate, ""net""",Temp (°C),Formula,Note\r\n' +
+        "-12.5,0.005,'=SUM(A1:A2),'+1+1\r\n" +
+        "'-A1,'@CMD,'\t=1,plain\r\n",
+    );
+  });
+
+  it("downloads sampled curve values as <toolId>-curve.csv with deferred URL.revokeObjectURL and accessible status feedback", async () => {
+    const user = userEvent.setup();
+    const createdBlobs: Blob[] = [];
+    const createObjectURL = vi.fn((blob: Blob) => {
+      createdBlobs.push(blob);
+      return "blob:curve-csv-test";
+    });
+    const revokeObjectURL = vi.fn();
+    const originalCreate = URL.createObjectURL;
+    const originalRevoke = URL.revokeObjectURL;
+    Object.defineProperty(URL, "createObjectURL", {
+      configurable: true,
+      value: createObjectURL,
+    });
+    Object.defineProperty(URL, "revokeObjectURL", {
+      configurable: true,
+      value: revokeObjectURL,
+    });
+
+    const clickedLinks: { download: string; href: string }[] = [];
+    const clickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(function (this: HTMLAnchorElement) {
+        clickedLinks.push({ download: this.download, href: this.href });
+      });
+
+    try {
+      render(
+        <StudyTools
+          toolId="imaging-ct-mri-ultrasound-snr"
+          courses={[
+            course(
+              "biomedical-imaging-medical-physics-diagnostics",
+              "Biomedical Imaging & Medical Physics",
+            ),
+          ]}
+        />,
+      );
+      await user.click(screen.getByRole("button", { name: "Calculate" }));
+      expect(
+        screen.getByText("CT Hounsfield Unit HU").nextElementSibling,
+      ).toHaveTextContent("52.6316 HU");
+
+      const downloadBtn = screen.getByRole("button", {
+        name: "Download curve (.csv)",
+      });
+      expect(downloadBtn).toHaveAttribute("type", "button");
+      expect(downloadBtn).toHaveClass("copy-button");
+      const copyControl = downloadBtn.closest(".copy-control") as HTMLElement;
+
+      vi.useFakeTimers();
+      act(() => {
+        fireEvent.click(downloadBtn);
+      });
+
+      expect(createObjectURL).toHaveBeenCalledTimes(1);
+      expect(createdBlobs[0].type).toBe("text/csv;charset=utf-8");
+      expect(clickedLinks).toEqual([
+        {
+          download: "imaging-ct-mri-ultrasound-snr-curve.csv",
+          href: "blob:curve-csv-test",
+        },
+      ]);
+      expect(downloadBtn).toHaveAttribute("data-downloaded", "");
+      expect(within(copyControl).getByRole("status").textContent).toBe(
+        "Downloaded curve CSV",
+      );
+
+      // Repeat click dedups screen-reader announcement with \u00A0
+      act(() => {
+        fireEvent.click(downloadBtn);
+      });
+      expect(within(copyControl).getByRole("status").textContent).toBe(
+        "Downloaded curve CSV\u00A0",
+      );
+
+      // Status clears after 2000ms, while ObjectURL revocation is deferred until 10,000ms
+      act(() => {
+        vi.advanceTimersByTime(2000);
+      });
+      expect(within(copyControl).queryByRole("status")).toBeNull();
+      expect(revokeObjectURL).not.toHaveBeenCalled();
+
+      act(() => {
+        vi.advanceTimersByTime(8000);
+      });
+      expect(revokeObjectURL).toHaveBeenCalledWith("blob:curve-csv-test");
+
+      // Failure path when URL.createObjectURL throws
+      createObjectURL.mockImplementationOnce(() => {
+        throw new Error("Blob blocked");
+      });
+      act(() => {
+        fireEvent.click(downloadBtn);
+      });
+      expect(downloadBtn).toHaveAttribute("data-failed", "");
+      expect(within(copyControl).getByRole("status").textContent).toBe(
+        "Download failed",
+      );
+      expect(clickSpy).toHaveBeenCalledTimes(2);
+    } finally {
+      Object.defineProperty(URL, "createObjectURL", {
+        configurable: true,
+        value: originalCreate,
+      });
+      Object.defineProperty(URL, "revokeObjectURL", {
+        configurable: true,
+        value: originalRevoke,
+      });
+    }
+  });
+
+  it("filters calculators by courseFilter, auto-selects first matching tool, and clears cleanly", async () => {
+    const user = userEvent.setup();
+    render(
+      <StudyTools
+        toolId="dilution"
+        courseFilter="biophysics"
+        courses={[course("biophysics", "Biophysics")]}
+      />,
+    );
+
+    const banner = screen
+      .getByText(/Filtered to course:/)
+      .closest(".course-filter-banner") as HTMLElement;
+    expect(banner).toHaveTextContent(/Filtered to course: Biophysics/);
+    expect(
+      within(banner).getByRole("link", { name: "Back to course" }),
+    ).toHaveAttribute("href", "#/course/biophysics");
+
+    // Auto-selects the first matching biophysics tool instead of unrelated "dilution"
+    expect(
+      await screen.findByRole("heading", {
+        name: "Worm-like chain (WLC) force",
+      }),
+    ).toBeInTheDocument();
+
+    const nav = screen.getByRole("navigation", {
+      name: "Scientific calculators",
+    });
+    expect(
+      within(nav).getByRole("link", { name: "Worm-like chain (WLC) force" }),
+    ).toHaveAttribute("href", "#/tools/wlc-polymer-force?course=biophysics");
+    expect(within(nav).queryByRole("link", { name: "Dilution" })).toBeNull();
+
+    // Clearing restores all tools
+    await user.click(
+      within(banner).getByRole("button", { name: "Show all study tools" }),
+    );
+    expect(screen.queryByText(/Filtered to course:/)).toBeNull();
+    expect(
+      within(nav).getByRole("link", { name: "Dilution" }),
+    ).toBeInTheDocument();
   });
 });
