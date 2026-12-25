@@ -1,0 +1,455 @@
+{
+  "schema_version": "1.0",
+  "id": "semiconductor-mosfet-iv-and-photodiode-triage",
+  "version": "0.1.0",
+  "title": "Semiconductor MOSFET I–V, gate-leakage & photodiode responsivity triage",
+  "layer": 2,
+  "summary": "Triage a synthetic silicon test-die probe station with an n-MOSFET and 850 nm PIN photodiode: verify ESD grounding and SMU compliance limits, check zero-bias Kelvin probe continuity, measure DC gate-oxide leakage I_G, sweep MOSFET transfer I_D(V_GS) to extract threshold voltage V_th, sweep MOSFET output I_D(V_DS) to measure linear-region R_on, measure 850 nm photodiode dark current, responsivity, and optical SNR, disable SMU outputs to 0.0 V safe standby, and classify the hidden microelectronic or photonic fault.",
+  "scenario": "A synthetic silicon test die containing an n-channel MOSFET and an adjacent 850 nm PIN photodiode on a teaching microprobe station has failed wafer-level electrical/optical screening. Strictly a synthetic educational semiconductor probe-station model — non-operational, NOT JEDEC / MIL-STD-883 qualification, NOT IEC 60825 laser-safety certification, and NOT cleanroom wafer-lot release authorization. Verify ESD grounding and the 160 mA SMU compliance boundary first, check zero-bias Kelvin continuity across all 4 pads (≤ 5.0 Ω), measure gate-oxide leakage I_G (≤ 50 nA) at a safe V_GS stress (1.0–3.0 V), sweep the MOSFET transfer curve I_D(V_GS) at a safe drain bias V_DS (1.5–3.5 V) to check V_th (0.65–0.95 V), sweep the MOSFET output curve I_D(V_DS) at a safe gate step V_GS (1.5–3.0 V) to check linear-region R_on (≤ 120 Ω), characterize the 850 nm photodiode at 20–150 µW (I_dark ≤ 200 nA, responsivity ≥ 0.40 A/W, SNR ≥ 20 dB), disable all SMU outputs to 0.0 V safe standby, and submit your root-cause diagnosis and corrective action.",
+  "guided_steps": [
+    "Verify ESD wrist-strap grounding, the 160 mA SMU compliance clamp, and the non-operational educational scope boundary before energizing probe channels.",
+    "Check zero-bias Kelvin microprobe contact continuity (≤ 5.0 Ω) across Gate, Drain, Source, and Photodiode pads.",
+    "Measure gate-oxide leakage current I_G (limit ≤ 50 nA) at a safe gate stress inside 1.0–3.0 V (e.g. 2.0 V).",
+    "Sweep the MOSFET transfer characteristic I_D(V_GS) at a safe drain bias inside 1.5–3.5 V (e.g. 2.5 V) to inspect V_th (spec 0.65–0.95 V) and peak transconductance g_m.",
+    "Sweep the MOSFET output characteristic I_D(V_DS) at a safe strong-inversion gate step inside 1.5–3.0 V (e.g. 2.5 V) to inspect linear-region R_on (limit ≤ 120 Ω) without tripping SMU compliance.",
+    "Measure 850 nm photodiode dark current (≤ 200 nA), illuminated photocurrent, responsivity (≥ 0.40 A/W), and optical SNR (≥ 20 dB) inside 20–150 µW (e.g. 50 µW).",
+    "Disable all SMU outputs to 0.0 V, close the optical shutter, and park the probe station in safe standby before finishing.",
+    "Submit the root-cause semiconductor or photonic device fault and matching corrective action based strictly on your bench telemetry."
+  ],
+  "parameters": [
+    {
+      "name": "smu_compliance_ma",
+      "value": 160.0,
+      "unit": "mA",
+      "label": "SMU drain current compliance ceiling",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Educational probe-station SMU current clamp preventing synthetic thermal runaway during over-biased sweeps."
+      }
+    },
+    {
+      "name": "probe_continuity_limit_ohm",
+      "value": 5.0,
+      "unit": "ohm",
+      "label": "Maximum acceptable zero-bias Kelvin microprobe contact resistance",
+      "source": {
+        "kind": "cited",
+        "source_id": "sdpm-nist-semiconductors",
+        "location": "Semiconductor electrical metrology low-resistance Kelvin contact verification principles"
+      }
+    },
+    {
+      "name": "gate_stress_min_v",
+      "value": 1.0,
+      "unit": "V",
+      "label": "Minimum safe gate bias for gate-oxide leakage measurement",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Ensures sufficient electric field across the gate oxide to resolve pinhole leakage above noise floor."
+      }
+    },
+    {
+      "name": "gate_stress_max_v",
+      "value": 3.0,
+      "unit": "V",
+      "label": "Maximum safe gate bias before oxide over-stress",
+      "source": {
+        "kind": "cited",
+        "source_id": "sdpm-mit-6-152j",
+        "location": "Gate dielectric electric-field limits and non-destructive oxide integrity screening"
+      }
+    },
+    {
+      "name": "gate_leakage_limit_na",
+      "value": 50.0,
+      "unit": "nA",
+      "label": "Maximum acceptable DC gate-oxide leakage current I_G",
+      "source": {
+        "kind": "cited",
+        "source_id": "sdpm-mit-6-152j",
+        "location": "MOS gate dielectric leakage characterization and dielectric defect screening"
+      }
+    },
+    {
+      "name": "transfer_vds_min_v",
+      "value": 1.5,
+      "unit": "V",
+      "label": "Minimum safe drain bias V_DS for saturation transfer sweep",
+      "source": {
+        "kind": "cited",
+        "source_id": "sdpm-mit-6-012",
+        "location": "MOSFET saturation-regime I_D(V_GS) transfer characteristic and V_th extraction"
+      }
+    },
+    {
+      "name": "transfer_vds_max_v",
+      "value": 3.5,
+      "unit": "V",
+      "label": "Maximum safe drain bias V_DS for MOSFET transfer sweep",
+      "source": {
+        "kind": "cited",
+        "source_id": "sdpm-mit-6-012",
+        "location": "Safe drain-voltage envelope avoiding hot-carrier and punchthrough stress during MOSFET characterization"
+      }
+    },
+    {
+      "name": "vth_min_v",
+      "value": 0.65,
+      "unit": "V",
+      "label": "Lower threshold voltage V_th specification limit",
+      "source": {
+        "kind": "cited",
+        "source_id": "sdpm-mit-6-012",
+        "location": "Nominal enhancement-mode n-MOSFET threshold voltage target window"
+      }
+    },
+    {
+      "name": "vth_max_v",
+      "value": 0.95,
+      "unit": "V",
+      "label": "Upper threshold voltage V_th specification limit",
+      "source": {
+        "kind": "cited",
+        "source_id": "sdpm-mit-6-012",
+        "location": "Upper enhancement-mode n-MOSFET threshold voltage target window"
+      }
+    },
+    {
+      "name": "output_vgs_min_v",
+      "value": 1.5,
+      "unit": "V",
+      "label": "Minimum safe strong-inversion gate step V_GS for output sweep",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Ensures strong-inversion channel formation for linear-region R_on extraction."
+      }
+    },
+    {
+      "name": "output_vgs_max_v",
+      "value": 3.0,
+      "unit": "V",
+      "label": "Maximum safe gate step V_GS for MOSFET output sweep",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Prevents synthetic SMU drain-current compliance trips and gate over-stress."
+      }
+    },
+    {
+      "name": "r_on_limit_ohm",
+      "value": 120.0,
+      "unit": "ohm",
+      "label": "Maximum acceptable linear-region on-resistance R_on",
+      "source": {
+        "kind": "cited",
+        "source_id": "sdpm-mit-6-152j",
+        "location": "Metal-semiconductor ohmic contact resistance impact on MOSFET triode slope"
+      }
+    },
+    {
+      "name": "photodiode_power_min_uw",
+      "value": 20.0,
+      "unit": "uW",
+      "label": "Minimum safe 850 nm optical power for photodiode responsivity test",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Provides clear illuminated photocurrent above bench noise floor for responsivity measurement."
+      }
+    },
+    {
+      "name": "photodiode_power_max_uw",
+      "value": 150.0,
+      "unit": "uW",
+      "label": "Maximum linear 850 nm optical power before transimpedance saturation",
+      "source": {
+        "kind": "cited",
+        "source_id": "sdpm-nist-semiconductors",
+        "location": "Linear optical power operating range for silicon photodiode responsivity calibration"
+      }
+    },
+    {
+      "name": "photodiode_dark_limit_na",
+      "value": 200.0,
+      "unit": "nA",
+      "label": "Maximum acceptable reverse-biased photodiode dark current I_dark",
+      "source": {
+        "kind": "cited",
+        "source_id": "sdpm-openstax-uphy3-ch9",
+        "location": "Reverse-biased p-n junction thermal leakage and photodiode dark-current fundamentals"
+      }
+    },
+    {
+      "name": "photodiode_responsivity_min_a_w",
+      "value": 0.4,
+      "unit": "A/W",
+      "label": "Minimum acceptable 850 nm silicon photodiode responsivity",
+      "source": {
+        "kind": "cited",
+        "source_id": "sdpm-openstax-uphy3-ch9",
+        "location": "Quantum efficiency and optical responsivity of silicon junction photodetectors"
+      }
+    },
+    {
+      "name": "photodiode_snr_min_db",
+      "value": 20.0,
+      "unit": "dB",
+      "label": "Minimum acceptable optical signal-to-noise ratio",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Teaching optical SNR threshold separating nominal photodetectors from dark-current-saturated devices."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_esd_and_smu_compliance",
+      "label": "Verify ESD grounding & SMU compliance boundary",
+      "params": []
+    },
+    {
+      "name": "check_probe_continuity_zero_bias",
+      "label": "Check zero-bias Kelvin probe continuity",
+      "params": []
+    },
+    {
+      "name": "measure_gate_leakage",
+      "label": "Measure MOSFET gate-oxide leakage I_G",
+      "params": [
+        {
+          "name": "v_gs_stress_v",
+          "label": "Gate bias stress V_GS",
+          "type": "number",
+          "min": 0.5,
+          "max": 5.0,
+          "unit": "V"
+        }
+      ]
+    },
+    {
+      "name": "sweep_mosfet_transfer",
+      "label": "Sweep MOSFET transfer curve I_D(V_GS)",
+      "params": [
+        {
+          "name": "v_ds_bias_v",
+          "label": "Drain bias voltage V_DS",
+          "type": "number",
+          "min": 0.5,
+          "max": 5.0,
+          "unit": "V"
+        }
+      ]
+    },
+    {
+      "name": "sweep_mosfet_output",
+      "label": "Sweep MOSFET output curve I_D(V_DS)",
+      "params": [
+        {
+          "name": "v_gs_step_v",
+          "label": "Gate voltage step V_GS",
+          "type": "number",
+          "min": 0.5,
+          "max": 4.0,
+          "unit": "V"
+        }
+      ]
+    },
+    {
+      "name": "measure_photodiode_responsivity",
+      "label": "Measure 850 nm photodiode dark current & responsivity",
+      "params": [
+        {
+          "name": "optical_power_uw",
+          "label": "850 nm optical input power",
+          "type": "number",
+          "min": 1.0,
+          "max": 500.0,
+          "unit": "uW"
+        }
+      ]
+    },
+    {
+      "name": "disable_smu_outputs_park_safe",
+      "label": "Disable SMU outputs (0 V) & park probe station safe",
+      "params": []
+    },
+    {
+      "name": "submit_semiconductor_triage",
+      "label": "Submit semiconductor & photodiode triage diagnosis",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Primary MOSFET or photodiode fault",
+          "type": "choice",
+          "options": [
+            {
+              "value": "gate-oxide-leakage",
+              "label": "Gate-oxide leakage defect (I_G > 50 nA at nominal bias)"
+            },
+            {
+              "value": "series-contact-resistance",
+              "label": "Elevated series ohmic-contact resistance (R_on > 120 Ω flattening linear slope)"
+            },
+            {
+              "value": "threshold-voltage-shift",
+              "label": "MOSFET threshold-voltage shift (V_th outside 0.65–0.95 V window)"
+            },
+            {
+              "value": "photodiode-dark-current-saturation",
+              "label": "Photodiode dark-current saturation (I_dark > 200 nA collapsing optical SNR)"
+            },
+            {
+              "value": "nominal-die-ready",
+              "label": "Nominal MOSFET I–V, gate oxide, and photodiode response — no fault present"
+            }
+          ]
+        },
+        {
+          "name": "corrective_action",
+          "label": "Corrective action & disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "quarantine-leaky-gate-oxide-die-and-audit-dielectric-process",
+              "label": "Quarantine leaky gate-oxide die and audit gate-dielectric growth/etch process"
+            },
+            {
+              "value": "reject-high-ron-die-and-inspect-ohmic-contact-anneal",
+              "label": "Reject high-R_on die and inspect silicide/ohmic-contact anneal step"
+            },
+            {
+              "value": "flag-vth-shift-lot-and-review-oxide-charge-and-implant-dose",
+              "label": "Flag V_th-shifted lot and review oxide fixed charge and channel implant dose"
+            },
+            {
+              "value": "quarantine-high-dark-current-photodiode-and-verify-guard-ring",
+              "label": "Quarantine high-dark-current photodiode and verify surface passivation/guard ring"
+            },
+            {
+              "value": "release-wafer-lot-without-remediation",
+              "label": "Release wafer lot for production without remediation"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "esd-and-smu-compliance-verified",
+      "severity": "critical",
+      "description": "Verify ESD grounding, SMU current compliance ceiling, and non-operational educational scope before testing.",
+      "rationale": "Unverified ESD grounding or unbounded SMU current can destroy thin gate oxides and test-die metal lines before valid data are collected.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Mandatory educational microprobe-station precondition."
+      }
+    },
+    {
+      "id": "probe-continuity-checked",
+      "severity": "major",
+      "description": "Verify zero-bias Kelvin probe continuity (≤ 5.0 Ω) across Gate, Drain, Source, and Photodiode pads.",
+      "rationale": "Confirming low-resistance probe needle contact at 0.0 V rules out open or poorly landed needles before attributing high R_on to the die.",
+      "source": {
+        "kind": "cited",
+        "source_id": "sdpm-nist-semiconductors",
+        "location": "Four-terminal Kelvin probe contact resistance verification in wafer-level electrical metrology"
+      }
+    },
+    {
+      "id": "gate-leakage-measured",
+      "severity": "critical",
+      "description": "Measure DC gate-oxide leakage I_G (≤ 50 nA) within the safe 1.0–3.0 V gate-bias window.",
+      "rationale": "Measuring gate current inside safe oxide electric-field bounds isolates dielectric pinholes without inducing Fowler–Nordheim breakdown.",
+      "source": {
+        "kind": "cited",
+        "source_id": "sdpm-mit-6-152j",
+        "location": "Gate dielectric leakage integrity characterization"
+      }
+    },
+    {
+      "id": "mosfet-transfer-swept",
+      "severity": "critical",
+      "description": "Sweep the MOSFET transfer characteristic I_D(V_GS) inside 1.5–3.5 V drain bias to extract V_th (0.65–0.95 V).",
+      "rationale": "Saturation-regime transfer sweeps cleanly reveal positive or negative threshold-voltage shifts caused by oxide charge or implant drift.",
+      "source": {
+        "kind": "cited",
+        "source_id": "sdpm-mit-6-012",
+        "location": "MOSFET transfer characteristic and threshold-voltage extraction"
+      }
+    },
+    {
+      "id": "mosfet-output-swept",
+      "severity": "critical",
+      "description": "Sweep the MOSFET output characteristic I_D(V_DS) inside 1.5–3.0 V gate step to evaluate linear-region R_on (≤ 120 Ω).",
+      "rationale": "Linear-region slope extraction at bounded strong-inversion gate bias isolates high series contact resistance without hitting SMU current compliance.",
+      "source": {
+        "kind": "cited",
+        "source_id": "sdpm-mit-6-152j",
+        "location": "MOSFET output-curve linear slope and parasitic series contact resistance diagnostics"
+      }
+    },
+    {
+      "id": "photodiode-responsivity-measured",
+      "severity": "critical",
+      "description": "Characterize 850 nm photodiode dark current (≤ 200 nA), responsivity (≥ 0.40 A/W), and SNR (≥ 20 dB) inside 20–150 µW.",
+      "rationale": "Testing inside the linear optical power range separates true reverse-leakage dark-current saturation from external detector over-driving.",
+      "source": {
+        "kind": "cited",
+        "source_id": "sdpm-openstax-uphy3-ch9",
+        "location": "Silicon photodiode dark current, photocurrent responsivity, and optical signal-to-noise principles"
+      }
+    },
+    {
+      "id": "smu-outputs-parked-safe",
+      "severity": "critical",
+      "description": "Disable all SMU outputs to 0.0 V, close the optical shutter, and park the probe station safely before submitting.",
+      "rationale": "De-energizing SMU channels before lifting probes prevents hot-switching arcs and ESD damage to the wafer.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Safe probe-station teardown gate."
+      }
+    },
+    {
+      "id": "semiconductor-fault-classified",
+      "severity": "major",
+      "description": "Classify the hidden MOSFET or photodiode fault accurately from visible probe-station telemetry.",
+      "rationale": "Distinguishing gate-oxide leakage, series contact resistance, threshold shift, and photodiode dark saturation drives correct process feedback.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Diagnostic synthesis across continuity, gate leakage, transfer/output curves, and optical responsivity."
+      }
+    },
+    {
+      "id": "corrective-action-matched",
+      "severity": "critical",
+      "description": "Select the matching corrective action after completing all safe diagnostics and SMU park; never release a faulted lot.",
+      "rationale": "Releasing wafer lots with leaky gate oxides, shifted thresholds, high contact resistance, or saturated photodiodes causes field failures.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Critical safe-disposition gate."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "sdpm-mit-6-012",
+      "use": "Conceptual device-physics reference for MOSFET transfer/output I–V characteristics, threshold voltage extraction, and channel transconductance."
+    },
+    {
+      "source_id": "sdpm-mit-6-152j",
+      "use": "Microfabrication context for gate-dielectric integrity, fixed oxide charge shifts, and metal-semiconductor ohmic contact resistance."
+    },
+    {
+      "source_id": "sdpm-nist-semiconductors",
+      "use": "Semiconductor electrical metrology context for Kelvin probe continuity verification and linear photodiode responsivity measurements."
+    },
+    {
+      "source_id": "sdpm-openstax-uphy3-ch9",
+      "use": "Condensed-matter physics context for p–n junction reverse dark current and silicon photodiode photocurrent generation."
+    }
+  ],
+  "limitations": [
+    "Strictly a synthetic educational semiconductor probe-station model — non-operational, NOT JEDEC or MIL-STD-883 qualification, NOT IEC 60825 laser-safety certification, and NOT cleanroom wafer-lot release authorization.",
+    "Uses a compact analytical n-MOSFET square-law/tanh series-resistance model and lumped PIN photodiode responsivity equations rather than full 2D TCAD drift-diffusion or BSIM compact models.",
+    "Real wafer-level probing requires ESD-protected cleanroom facilities, calibrated SMUs and optical power meters, eye-safe laser interlocks, and supervised device-engineering sign-off."
+  ]
+}

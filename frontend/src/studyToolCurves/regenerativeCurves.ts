@@ -1128,6 +1128,135 @@ export function buildRegenerativeCurve(
       };
     }
 
+    case "protein-folding-spr-library": {
+      const rKjPerMolK = 8.314462618e-3;
+      const tKActive = v.tempC + 273.15;
+      const tMeltK = v.tMeltC + 273.15;
+      const kDNm = (v.kOff / v.kOn) * 1e9;
+      if (
+        !Number.isFinite(tKActive) ||
+        tKActive <= 0 ||
+        !Number.isFinite(tMeltK) ||
+        tMeltK <= 0 ||
+        !Number.isFinite(kDNm) ||
+        kDNm <= 0
+      )
+        return null;
+      const evalDeltaG = (tempCelsius: number, tmK: number) =>
+        -v.dH * (1 - (tempCelsius + 273.15) / tmK);
+      const evalFoldPct = (tempCelsius: number, tmK: number) => {
+        const tk = tempCelsius + 273.15;
+        const dG = evalDeltaG(tempCelsius, tmK);
+        const arg = dG / (rKjPerMolK * tk);
+        if (arg > 700) return 0;
+        if (arg < -700) return 100;
+        return 100 / (1 + Math.exp(arg));
+      };
+      const dGActive = evalDeltaG(v.tempC, tMeltK);
+      const fFoldActive = evalFoldPct(v.tempC, tMeltK);
+      let thetaPct = 0;
+      if (v.ligandNm > 0) {
+        if (v.ligandNm >= kDNm) {
+          thetaPct = 100 / (1 + kDNm / v.ligandNm);
+        } else {
+          const ratio = v.ligandNm / kDNm;
+          thetaPct = (100 * ratio) / (1 + ratio);
+        }
+      }
+      const pCovPct = -Math.expm1(-v.screenedN / v.libraryL) * 100;
+      const xMin = Math.min(v.tMeltC - 25, v.tempC);
+      const xMax = Math.max(v.tMeltC + 25, v.tempC);
+      if (
+        !Number.isFinite(dGActive) ||
+        !Number.isFinite(fFoldActive) ||
+        !Number.isFinite(thetaPct) ||
+        !Number.isFinite(pCovPct) ||
+        !Number.isFinite(xMin) ||
+        !Number.isFinite(xMax) ||
+        xMax <= xMin ||
+        xMin <= -273.15
+      )
+        return null;
+      const nPts = 56;
+      const foldPts: CurvePoint[] = [];
+      const stabPts: CurvePoint[] = [];
+      const midPts: CurvePoint[] = [
+        { x: xMin, y: 50 },
+        { x: xMax, y: 50 },
+      ];
+      const dgVals: number[] = [];
+      for (let i = 0; i <= nPts; i += 1) {
+        const tc = xMin + (i / nPts) * (xMax - xMin);
+        const fVal = evalFoldPct(tc, tMeltK);
+        const fStab = evalFoldPct(tc, tMeltK + 5);
+        const dG = evalDeltaG(tc, tMeltK);
+        if (
+          !Number.isFinite(fVal) ||
+          !Number.isFinite(fStab) ||
+          !Number.isFinite(dG)
+        )
+          return null;
+        foldPts.push({ x: tc, y: fVal });
+        stabPts.push({ x: tc, y: fStab });
+        dgVals.push(dG);
+      }
+      const idxs = sampleIndices(foldPts.length);
+      return {
+        title: "Two-state thermal denaturation melting curve f_fold(T)",
+        caption: `At T = ${fmtSci(v.tempC)} °C (T_m = ${fmtSci(v.tMeltC)} °C, ΔH_m = ${fmtSci(v.dH)} kJ/mol), ΔG_fold = ${fmtSci(dGActive)} kJ/mol gives f_fold = ${fmtSci(fFoldActive)}%. Paired checks: SPR K_D = ${fmtSci(kDNm)} nM (θ = ${fmtSci(thetaPct)}%) and Poisson library coverage P_cov = ${fmtSci(pCovPct)}%. Synthetic teaching model only.`,
+        xLabel: "Temperature T (°C)",
+        yLabel: "Folded protein fraction f_fold (%)",
+        xMin,
+        xMax,
+        yMin: 0,
+        yMax: 105,
+        series: [
+          {
+            label: `Active two-state f_fold(T) (T_m = ${fmtSci(v.tMeltC)} °C)`,
+            tone: "primary",
+            style: "solid",
+            points: foldPts,
+          },
+          {
+            label: `Stabilized +5 °C mutant (T_m = ${fmtSci(v.tMeltC + 5)} °C)`,
+            tone: "secondary",
+            style: "dashed",
+            points: stabPts,
+          },
+          {
+            label: "50% melting midpoint (f_fold = 50%)",
+            tone: "tertiary",
+            style: "dotted",
+            points: midPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active T = ${fmtSci(v.tempC)} °C (f_fold = ${fmtSci(fFoldActive)}%)`,
+            x: v.tempC,
+            y: fFoldActive,
+            tone: "accent",
+          },
+          {
+            label: `Melting midpoint T_m = ${fmtSci(v.tMeltC)} °C (50%)`,
+            x: v.tMeltC,
+            y: 50,
+            tone: "secondary",
+          },
+        ],
+        tableHeaders: [
+          "Temperature T (°C)",
+          "Folded f_fold (%)",
+          "ΔG_fold (kJ/mol)",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmtSci(foldPts[idx].x),
+          fmtSci(foldPts[idx].y),
+          fmtSci(dgVals[idx]),
+        ]),
+      };
+    }
+
     default:
       return null;
   }

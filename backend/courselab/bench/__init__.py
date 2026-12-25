@@ -43,9 +43,13 @@ from .opamp_bench_triage import ElectronicBenchOpAmpTriage
 from .passaging import AdherentPassage
 from .pipette import PipetteVerification
 from .plate_count import AerobicPlateCount
+from .semiconductor_mosfet_photodiode_triage import (
+    SemiconductorMosfetPhotodiodeTriageModel,
+)
 from .shielding_interlock_audit import SyntheticShieldingInterlockAudit
 from .tensile_rosette_triage import TensileRosetteTriage
 from .thermal_hydraulics_triage import ThermalHydraulicsLoopTriage
+from .water_ro_uv_triage import WaterRoUvTriageModel
 
 MODELS: dict[str, type[ProtocolModel]] = {
     model.protocol_id: model for model in (
@@ -63,6 +67,7 @@ MODELS: dict[str, type[ProtocolModel]] = {
         GammaMcaDeadtimeTriageModel,
         FluorescenceMicroscopeTriageModel, MicrofluidicDropletTriageModel,
         BatteryEisCapacityTriageModel, CleanroomHepaCascadeTriageModel,
+        SemiconductorMosfetPhotodiodeTriageModel, WaterRoUvTriageModel,
     )
 }
 

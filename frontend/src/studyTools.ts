@@ -3837,6 +3837,279 @@ export const studyTools: StudyTool[] = [
       "heat-mass-transfer",
     ],
   },
+  {
+    id: "semiconductor-pn-mosfet-lithography",
+    category: "autonomous-labs",
+    title: "MOSFET saturation transfer & Rayleigh lithography resolution",
+    description:
+      "Compute long-channel MOSFET saturation drain current and transconductance alongside Rayleigh photolithography minimum half-pitch and depth of focus.",
+    equation:
+      "V_ov = max(0, V_GS − V_th); I_D = ½ k_n V_ov²; g_m = k_n V_ov; R = k₁ λ / NA; DOF = k₂ λ / NA² (k₂ = 0.5)",
+    equationTex:
+      "\\begin{gathered} V_{\\mathrm{ov}} = \\max(0, V_{GS} - V_{\\mathrm{th}}), \\quad I_D = \\frac{1}{2} k_n V_{\\mathrm{ov}}^2, \\quad g_m = k_n V_{\\mathrm{ov}} \\\\ R = k_1 \\frac{\\lambda}{\\mathrm{NA}}, \\quad \\mathrm{DOF} = k_2 \\frac{\\lambda}{\\mathrm{NA}^2} \\quad (k_2 = 0.5) \\end{gathered}",
+    assumptions:
+      "Long-channel square-law n-MOSFET in saturation (V_DS ≥ V_GS − V_th, zero drain current in cutoff for V_GS ≤ V_th) with k_n = μ_n C_ox (W/L) in mA/V², paired with scalar Rayleigh photolithography half-pitch R = k₁λ/NA (single-exposure diffraction limit k₁ ≥ 0.25) and paraxial depth of focus DOF = k₂λ/NA² using k₂ = 0.5. Limitations: omits channel-length modulation, velocity saturation, subthreshold exponential leakage, mobility degradation, short-channel DIBL, high-NA vector polarization effects, and optical proximity correction (OPC). Synthetic semiconductor-device and microfabrication teaching model only — non-operational, not foundry PDK SPICE sign-off, cleanroom exposure recipe generation, or mask-tapeout qualification.",
+    fields: [
+      {
+        id: "vGs",
+        label: "Gate-source voltage V_GS (V)",
+        initial: "1.8",
+        minimum: 0,
+      },
+      {
+        id: "vTh",
+        label: "Threshold voltage V_th (V)",
+        initial: "0.6",
+        minimum: 0,
+      },
+      {
+        id: "kN",
+        label: "Transconductance parameter k_n (mA/V²)",
+        initial: "2.0",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "wavelengthNm",
+        label: "Exposure wavelength λ (nm)",
+        initial: "193",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "na",
+        label: "Projection numerical aperture NA",
+        initial: "0.85",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 1.5,
+      },
+      {
+        id: "k1",
+        label: "Process factor k₁",
+        initial: "0.40",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 2,
+      },
+    ],
+    courseIds: [
+      "semiconductor-devices-photonics-microfabrication",
+      "analog-electronics",
+      "digital-electronics",
+      "optics-photonics-microscopy",
+      "materials-science",
+    ],
+  },
+  {
+    id: "protein-folding-spr-library",
+    category: "regenerative",
+    title: "Protein thermal folding, SPR binding affinity & library coverage",
+    description:
+      "Compute two-state thermal folding stability and folded fraction alongside SPR dissociation constant, equilibrium ligand occupancy, and Poisson directed-evolution library coverage.",
+    equation:
+      "T_K = T + 273.15; T_m,K = T_m + 273.15; ΔG_fold(T) = −ΔH_m (1 − T_K / T_m,K); f_fold = 100 / (1 + exp(ΔG_fold / (R T_K))); K_D = (k_off / k_on) × 10⁹; θ = 100 [L] / (K_D + [L]); P_cov = 100 (1 − exp(−N / L))",
+    equationTex:
+      "\\begin{gathered} T_K = T + 273.15, \\quad T_{m,K} = T_m + 273.15, \\quad \\Delta G_{\\mathrm{fold}}(T) = -\\Delta H_m\\!\\left(1 - \\frac{T_K}{T_{m,K}}\\right) \\\\ f_{\\mathrm{fold}} = \\frac{100}{1 + \\exp\\!\\left(\\frac{\\Delta G_{\\mathrm{fold}}}{R T_K}\\right)}, \\quad K_D = \\frac{k_{\\mathrm{off}}}{k_{\\mathrm{on}}} \\times 10^9, \\quad \\theta = \\frac{100\\,[L]}{K_D + [L]}, \\quad P_{\\mathrm{cov}} = 100\\!\\left(1 - e^{-N/L}\\right) \\end{gathered}",
+    assumptions:
+      "Reversible two-state cooperative protein folding (U ⇌ F) with zero heat-capacity change (ΔC_p = 0) so ΔG_fold(T) = −ΔH_m(1 − T_K/T_m,K) is linear near T_m (R = 8.314462618 × 10⁻³ kJ/(mol·K), ΔH_m > 0 endothermic unfolding enthalpy); 1:1 Langmuir surface plasmon resonance (SPR) equilibrium binding K_D = (k_off/k_on) × 10⁹ nM without mass-transport limitation; and uniform-probability Poisson sampling with replacement for directed-evolution library coverage P_cov = 100(1 − exp(−N/L)). Limitations: neglects ΔC_p curvature and cold denaturation, irreversible aggregation or precipitation, folding intermediates, multivalent avidity or SPR baseline drift, and codon-degeneracy bias across variant libraries. Synthetic protein-engineering teaching model only — non-operational, not biotherapeutic stability release, clinical affinity assay certification, or wet-lab screening protocol sign-off.",
+    fields: [
+      {
+        id: "tempC",
+        label: "Assay temperature T (°C)",
+        initial: "55",
+        minimum: -50,
+        maximum: 150,
+      },
+      {
+        id: "tMeltC",
+        label: "Melting temperature T_m (°C)",
+        initial: "62",
+        minimum: 0,
+        maximum: 150,
+      },
+      {
+        id: "dH",
+        label: "Unfolding enthalpy ΔH_m at T_m (kJ/mol)",
+        initial: "250",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "kOn",
+        label: "SPR association rate k_on (M⁻¹s⁻¹)",
+        initial: "100000",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "kOff",
+        label: "SPR dissociation rate k_off (s⁻¹)",
+        initial: "0.001",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "ligandNm",
+        label: "Free ligand concentration [L] (nM)",
+        initial: "25",
+        minimum: 0,
+      },
+      {
+        id: "screenedN",
+        label: "Screened variants N",
+        initial: "3000",
+        minimum: 0,
+      },
+      {
+        id: "libraryL",
+        label: "Library diversity L",
+        initial: "1000",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+    ],
+    courseIds: [
+      "protein-engineering-structural-bioinformatics",
+      "biochemistry",
+      "biophysics",
+      "synthetic-biology-genetic-circuits",
+      "medicinal-chemistry",
+    ],
+  },
+  {
+    id: "vision-stereo-depth-ransac",
+    category: "autonomous-labs",
+    title: "Stereo vision disparity, depth uncertainty & RANSAC trials",
+    description:
+      "Compute rectified stereo pixel disparity, quadratic standoff depth uncertainty, lateral pixel footprint, and minimum RANSAC iterations for a target confidence probability.",
+    equation:
+      "B = B_mm / 1000; d = f B / z; δz = 1000 z² δd / (f B); Δx = 1000 z / f; k = ⌈ln(1 − p) / ln(1 − wˢ)⌉ (k = 1 if w = 1)",
+    equationTex:
+      "\\begin{gathered} B = \\frac{B_{\\mathrm{mm}}}{1000}, \\quad d = \\frac{f B}{z}, \\quad \\delta z = \\frac{1000\\,z^2\\,\\delta d}{f B}, \\quad \\Delta x = \\frac{1000\\,z}{f} \\\\ k = \\left\\lceil \\frac{\\ln(1 - p)}{\\ln(1 - w^s)} \\right\\rceil \\quad (k = 1 \\text{ if } w = 1) \\end{gathered}",
+    assumptions:
+      "Ideal fronto-parallel rectified pinhole stereo pair with identical focal lengths f (px), baseline B = B_mm/1000 (m), first-order disparity error propagation δz ≈ 1000·z²δd/(fB) (mm), lateral pixel footprint Δx = 1000·z/f (mm/px), and independent random minimal-subset draws of integer size s with uniform inlier probability w for RANSAC (returning k = 1 when w = 1). Limitations: omits lens distortion, stereo rectification residual, finite-window block-matching bias, specular or textureless occlusion failures, finite-set sampling without replacement, and degenerate minimal configurations. Synthetic computer-vision and robotics perception teaching model only — non-operational, not autonomous-vehicle safety certification, collision-avoidance sign-off, or industrial metrology calibration.",
+    fields: [
+      {
+        id: "focalPx",
+        label: "Rectified focal length f (px)",
+        initial: "800",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "baselineMm",
+        label: "Stereo baseline B_mm (mm)",
+        initial: "120",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "depthM",
+        label: "Target standoff depth z (m)",
+        initial: "2.0",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "dispErrPx",
+        label: "Disparity uncertainty δd (px)",
+        initial: "0.5",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "inlierFrac",
+        label: "RANSAC inlier fraction w (0 < w ≤ 1)",
+        initial: "0.6",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 1,
+      },
+      {
+        id: "sampleSize",
+        label: "Minimal model sample size s (integer ≥ 1)",
+        initial: "4",
+        minimum: 1,
+        maximum: 20,
+      },
+      {
+        id: "confProb",
+        label: "Target RANSAC confidence p (0 < p < 1)",
+        initial: "0.99",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 1,
+      },
+    ],
+    courseIds: [
+      "computer-vision-perception-autonomous-robotics",
+      "robotics-mechatronics",
+      "autonomous-labs-automation",
+      "optics-photonics-microscopy",
+      "machine-learning-autonomous-science",
+    ],
+  },
+  {
+    id: "water-ro-osmotic-uv-disinfection",
+    category: "facilities-nuclear",
+    title: "Reverse osmosis permeate flux & UV-C Chick–Watson disinfection",
+    description:
+      "Compute concentration-polarized membrane-wall osmotic pressure, net driving pressure, reverse osmosis permeate flux, and UV-C Chick–Watson log10 inactivation and percent reduction.",
+    equation:
+      "Π_wall = CP·Π_feed; NDP = max(0, ΔP − Π_wall); J_w = A_w·NDP; log₁₀(N₀/N) = k_UV F / ln(10); S = 100 exp(−k_UV F); R_UV = 100 (1 − exp(−k_UV F))",
+    equationTex:
+      "\\begin{gathered} \\Pi_{\\mathrm{wall}} = \\mathrm{CP}\\,\\Pi_{\\mathrm{feed}}, \\quad \\mathrm{NDP} = \\max(0, \\Delta P - \\Pi_{\\mathrm{wall}}), \\quad J_w = A_w\\,\\mathrm{NDP} \\\\ \\log_{10}\\!\\left(\\frac{N_0}{N}\\right) = \\frac{k_{\\mathrm{UV}} F}{\\ln 10}, \\quad S = 100\\,e^{-k_{\\mathrm{UV}} F}, \\quad R_{\\mathrm{UV}} = 100\\!\\left(1 - e^{-k_{\\mathrm{UV}} F}\\right) \\end{gathered}",
+    assumptions:
+      "Ideal solution-diffusion reverse osmosis (RO) membrane with negligible permeate osmotic pressure and zero hydraulic permeate backpressure, concentration-polarization wall osmotic pressure Π_wall = CP·Π_feed (CP ≥ 1), zero forward flux below Π_wall (NDP = max(0, ΔP − Π_wall)), and first-order single-population UV-C Chick–Watson disinfection kinetics in a well-mixed optically uniform fluence field (k_UV in natural-log basis cm²/mJ). Limitations: omits axial brine concentration increase along the vessel, salt passage and reflection-coefficient losses, membrane fouling or scaling decline, pump hydraulic efficiency, UV reactor fluence distribution and shadowing, turbidity transmittance attenuation, and microbial tailing or photoreactivation. Synthetic closed-loop water-treatment teaching model only — non-operational, not potable-water regulatory compliance, EPA/NSF UV validation, or membrane plant design sign-off.",
+    fields: [
+      {
+        id: "feedBar",
+        label: "Feed transmembrane pressure ΔP (bar)",
+        initial: "55",
+        minimum: 0,
+      },
+      {
+        id: "osmoticBar",
+        label: "Bulk feed osmotic pressure Π_feed (bar)",
+        initial: "25",
+        minimum: 0,
+      },
+      {
+        id: "permCoeff",
+        label: "Water permeability A_w (LMH/bar)",
+        initial: "1.2",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "cpModulus",
+        label: "Concentration polarization modulus CP (≥ 1)",
+        initial: "1.15",
+        minimum: 1,
+      },
+      {
+        id: "fluenceMjCm2",
+        label: "UV-C fluence F (mJ/cm²)",
+        initial: "40",
+        minimum: 0,
+      },
+      {
+        id: "kUv",
+        label: "UV-C inactivation constant k_UV (cm²/mJ)",
+        initial: "0.23",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+    ],
+    courseIds: [
+      "water-resources-closed-loop-environmental-engineering",
+      "fluid-mechanics",
+      "chemical-engineering-foundations",
+      "hvac-cleanrooms-environmental-control",
+      "agriculture-construction-habitats",
+    ],
+  },
 ];
 
 export type StudyToolResult = {
@@ -6189,6 +6462,160 @@ export function calculateStudyTool(
           label: "ERV sensible power saved Q_saved",
           value: qSaved,
           unit: "kW",
+        },
+      ];
+      break;
+    }
+    case "semiconductor-pn-mosfet-lithography": {
+      const vOv = Math.max(0, values.vGs - values.vTh);
+      const iD = 0.5 * values.kN * vOv * vOv;
+      const gM = values.kN * vOv;
+      const halfPitchNm = (values.k1 * values.wavelengthNm) / values.na;
+      const dofNm = (0.5 * values.wavelengthNm) / (values.na * values.na);
+      result = [
+        { label: "Gate overdrive voltage V_ov", value: vOv, unit: "V" },
+        { label: "Saturation drain current I_D", value: iD, unit: "mA" },
+        { label: "Transconductance g_m", value: gM, unit: "mS" },
+        {
+          label: "Rayleigh minimum half-pitch R",
+          value: halfPitchNm,
+          unit: "nm",
+        },
+        { label: "Depth of focus DOF (k₂ = 0.5)", value: dofNm, unit: "nm" },
+      ];
+      break;
+    }
+    case "protein-folding-spr-library": {
+      const rKjPerMolK = 8.314462618e-3;
+      const tK = values.tempC + 273.15;
+      const tMeltK = values.tMeltC + 273.15;
+      const dGFold = -values.dH * (1 - tK / tMeltK);
+      const arg = dGFold / (rKjPerMolK * tK);
+      const fFoldPct =
+        arg > 700 ? 0 : arg < -700 ? 100 : 100 / (1 + Math.exp(arg));
+      const kDNm = (values.kOff / values.kOn) * 1e9;
+      if (!Number.isFinite(kDNm) || kDNm <= 0) {
+        throw new Error(
+          "SPR dissociation constant K_D exceeds the calculator’s numeric range. Adjust k_on or k_off.",
+        );
+      }
+      let thetaPct = 0;
+      if (values.ligandNm > 0) {
+        if (values.ligandNm >= kDNm) {
+          thetaPct = 100 / (1 + kDNm / values.ligandNm);
+        } else {
+          const ratio = values.ligandNm / kDNm;
+          thetaPct = (100 * ratio) / (1 + ratio);
+        }
+      }
+      const pCovPct = -Math.expm1(-values.screenedN / values.libraryL) * 100;
+      result = [
+        {
+          label: "Two-state Gibbs folding energy ΔG_fold(T)",
+          value: dGFold,
+          unit: "kJ/mol",
+        },
+        { label: "Folded protein fraction f_fold", value: fFoldPct, unit: "%" },
+        { label: "SPR dissociation constant K_D", value: kDNm, unit: "nM" },
+        {
+          label: "Equilibrium ligand occupancy θ",
+          value: thetaPct,
+          unit: "%",
+        },
+        {
+          label: "Poisson library coverage P_cov",
+          value: pCovPct,
+          unit: "%",
+        },
+      ];
+      break;
+    }
+    case "vision-stereo-depth-ransac": {
+      if (!Number.isInteger(values.sampleSize)) {
+        throw new Error(
+          "Minimal model sample size s must be an integer between 1 and 20.",
+        );
+      }
+      if (values.confProb >= 1) {
+        throw new Error(
+          "Target RANSAC confidence p must be strictly less than 1.",
+        );
+      }
+      const baselineM = values.baselineMm / 1000;
+      const fB = values.focalPx * baselineM;
+      if (!Number.isFinite(fB) || fB <= 0) {
+        throw new Error(
+          "Focal-baseline product f·B exceeds the calculator’s numeric range.",
+        );
+      }
+      const disparityPx = fB / values.depthM;
+      const depthErrMm =
+        (1000 * values.depthM * values.depthM * values.dispErrPx) / fB;
+      const lateralMmPx = (1000 * values.depthM) / values.focalPx;
+      let ransacTrials = 1;
+      if (values.inlierFrac < 1) {
+        const pAllInliers = values.inlierFrac ** values.sampleSize;
+        if (!Number.isFinite(pAllInliers) || pAllInliers <= 0) {
+          throw new Error(
+            "RANSAC all-inlier probability w^s underflows to zero in double precision. Increase inlier fraction w or reduce sample size s.",
+          );
+        }
+        const denom = Math.log1p(-pAllInliers);
+        if (!Number.isFinite(denom) || denom >= 0) {
+          throw new Error(
+            "RANSAC trial count exceeds the calculator’s numeric range.",
+          );
+        }
+        const kRaw = Math.log1p(-values.confProb) / denom;
+        if (!Number.isFinite(kRaw)) {
+          throw new Error(
+            "RANSAC trial count exceeds the calculator’s numeric range.",
+          );
+        }
+        ransacTrials = Math.max(1, Math.ceil(kRaw));
+      }
+      result = [
+        { label: "Stereo pixel disparity d", value: disparityPx, unit: "px" },
+        { label: "Depth uncertainty δz", value: depthErrMm, unit: "mm" },
+        {
+          label: "Lateral pixel footprint Δx",
+          value: lateralMmPx,
+          unit: "mm/px",
+        },
+        {
+          label: "RANSAC minimum trials k",
+          value: ransacTrials,
+          unit: "trials",
+        },
+      ];
+      break;
+    }
+    case "water-ro-osmotic-uv-disinfection": {
+      const osmoticWall = values.cpModulus * values.osmoticBar;
+      const ndp = Math.max(0, values.feedBar - osmoticWall);
+      const fluxLmh = values.permCoeff * ndp;
+      const doseProduct = values.kUv * values.fluenceMjCm2;
+      const log10Inact = doseProduct / Math.LN10;
+      const survivalPct = 100 * Math.exp(-doseProduct);
+      const reductionPct = -Math.expm1(-doseProduct) * 100;
+      result = [
+        {
+          label: "Membrane-wall osmotic pressure Π_wall",
+          value: osmoticWall,
+          unit: "bar",
+        },
+        { label: "Net driving pressure NDP", value: ndp, unit: "bar" },
+        { label: "RO permeate flux J_w", value: fluxLmh, unit: "LMH" },
+        {
+          label: "UV-C Chick–Watson inactivation log₁₀(N₀/N)",
+          value: log10Inact,
+          unit: "log₁₀",
+        },
+        { label: "UV-C surviving fraction S", value: survivalPct, unit: "%" },
+        {
+          label: "UV-C percent reduction R_UV",
+          value: reductionPct,
+          unit: "%",
         },
       ];
       break;

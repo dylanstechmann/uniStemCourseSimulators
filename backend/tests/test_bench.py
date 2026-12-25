@@ -3348,11 +3348,11 @@ def test_bioprinting_check_all_four_conditions_and_api_registration(library, api
     assert checkpoint_map(bad_p)["shear-pressure-respected"] is False
     assert checkpoint_map(bad_p)["safe-print-disposition"] is False
 
-    # All 37 protocols visible via API
+    # All 39 protocols visible via API
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 37
+    assert len(ids) == 39
     assert {BIOREACTOR_DO, OPAMP_TRIAGE, BIOPRINT_CHECK}.issubset(ids)
 
 
@@ -3833,11 +3833,11 @@ def test_wave9b_enzyme_uvvis_triage_all_faults_and_api_listing(library, api):
         assert all(v is True for v in checkpoint_map(view).values())
     assert all(p == initial_panels[0] for p in initial_panels)
 
-    # All 5 Wave 9B protocols appear in public API listing (now 37 total with Wave 16C)
+    # All 5 Wave 9B protocols appear in public API listing (now 39 total with Wave 17C)
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 37
+    assert len(ids) == 39
     assert {DLS_TRIAGE, ELISA_TRIAGE, CONCRETE_TRIAGE, MICROGRID_TRIAGE, ENZYME_TRIAGE}.issubset(ids)
 
 
@@ -4017,7 +4017,7 @@ def test_wave10a_experimental_audit_triage_all_faults_and_api_listing(library, a
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 37
+    assert len(ids) == 39
     assert {AFM_TRIAGE, CALORIMETRY_TRIAGE, OSCILLATOR_TRIAGE, NUMERICAL_TRIAGE, AUDIT_TRIAGE}.issubset(ids)
 
 
@@ -4173,11 +4173,11 @@ def test_wave14d_gamma_mca_deadtime_triage_all_faults_replay_and_safety_gates(li
     assert cm_bad["corrective-action-safe"] is False
     assert bad_drift["debrief"]["all_critical_met"] is False
 
-    # Registered in public API listing (37 total)
+    # Registered in public API listing (39 total)
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 37
+    assert len(ids) == 39
     assert GAMMA_MCA_TRIAGE in ids
 
 
@@ -4190,7 +4190,7 @@ def test_wave16c_battery_eis_and_cleanroom_hepa_api_checks(library, api):
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 37
+    assert len(ids) == 39
     assert {BATTERY_EIS_TRIAGE, CLEANROOM_HEPA_TRIAGE}.issubset(ids)
 
     # Battery EIS: GET detail + POST replay (in-progress and finished)
@@ -4300,6 +4300,127 @@ def test_wave16c_battery_eis_and_cleanroom_hepa_api_checks(library, api):
     assert cln_finished_json["finished"] is True
     assert cln_finished_json["debrief"]["all_critical_met"] is True
     assert all(v is True for v in checkpoint_map(cln_finished_json).values())
+
+
+# Wave 17C: 38th & 39th bench protocols — Semiconductor MOSFET/Photodiode & Water RO/UV triage API checks
+SEMICONDUCTOR_MOSFET_TRIAGE = "semiconductor-mosfet-iv-and-photodiode-triage"
+WATER_RO_UV_TRIAGE = "water-ro-membrane-fouling-and-uv-triage"
+
+
+def test_wave17c_semiconductor_mosfet_and_water_ro_uv_api_checks(library, api):
+    resp = api.get("/api/v1/bench/protocols")
+    assert resp.status_code == 200
+    ids = {item["id"] for item in resp.json()}
+    assert len(ids) == 39
+    assert {SEMICONDUCTOR_MOSFET_TRIAGE, WATER_RO_UV_TRIAGE}.issubset(ids)
+
+    # Semiconductor MOSFET & photodiode: GET detail + POST replay (in-progress and finished)
+    semi_detail_resp = api.get(f"/api/v1/bench/protocols/{SEMICONDUCTOR_MOSFET_TRIAGE}")
+    assert semi_detail_resp.status_code == 200
+    semi_detail = semi_detail_resp.json()
+    assert semi_detail["id"] == SEMICONDUCTOR_MOSFET_TRIAGE
+    assert "checkpoints" not in semi_detail and "parameters" not in semi_detail and "guided_steps" not in semi_detail
+    assert semi_detail["actions"] and semi_detail["limitations"]
+
+    semi_model = library.get(SEMICONDUCTOR_MOSFET_TRIAGE)
+    semi_seed = seed_where(semi_model, lambda h: h["fault"] == "gate-oxide-leakage")
+    semi_running = api.post(
+        f"/api/v1/bench/protocols/{SEMICONDUCTOR_MOSFET_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": semi_seed,
+            "mode": "guided",
+            "actions": [act("verify_esd_and_smu_compliance")],
+        },
+    )
+    assert semi_running.status_code == 200
+    semi_running_json = semi_running.json()
+    assert semi_running_json["protocol_id"] == SEMICONDUCTOR_MOSFET_TRIAGE
+    assert semi_running_json["finished"] is False
+    assert semi_running_json["debrief"] is None
+    assert "hidden" not in json.dumps(semi_running_json)
+
+    semi_finished = api.post(
+        f"/api/v1/bench/protocols/{SEMICONDUCTOR_MOSFET_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": semi_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_esd_and_smu_compliance"),
+                act("check_probe_continuity_zero_bias"),
+                act("measure_gate_leakage", v_gs_stress_v=2.0),
+                act("sweep_mosfet_transfer", v_ds_bias_v=2.5),
+                act("sweep_mosfet_output", v_gs_step_v=2.5),
+                act("measure_photodiode_responsivity", optical_power_uw=50.0),
+                act("disable_smu_outputs_park_safe"),
+                act(
+                    "submit_semiconductor_triage",
+                    finding="gate-oxide-leakage",
+                    corrective_action="quarantine-leaky-gate-oxide-die-and-audit-dielectric-process",
+                ),
+            ],
+        },
+    )
+    assert semi_finished.status_code == 200
+    semi_finished_json = semi_finished.json()
+    assert semi_finished_json["finished"] is True
+    assert semi_finished_json["debrief"]["all_critical_met"] is True
+    assert all(v is True for v in checkpoint_map(semi_finished_json).values())
+
+    # Water RO & UV-C: GET detail + POST replay (in-progress and finished)
+    water_detail_resp = api.get(f"/api/v1/bench/protocols/{WATER_RO_UV_TRIAGE}")
+    assert water_detail_resp.status_code == 200
+    water_detail = water_detail_resp.json()
+    assert water_detail["id"] == WATER_RO_UV_TRIAGE
+    assert "checkpoints" not in water_detail and "parameters" not in water_detail and "guided_steps" not in water_detail
+    assert water_detail["actions"] and water_detail["limitations"]
+
+    water_model = library.get(WATER_RO_UV_TRIAGE)
+    water_seed = seed_where(water_model, lambda h: h["fault"] == "o-ring-permeate-bypass")
+    water_running = api.post(
+        f"/api/v1/bench/protocols/{WATER_RO_UV_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": water_seed,
+            "mode": "guided",
+            "actions": [act("verify_isolation_and_non_potable_scope")],
+        },
+    )
+    assert water_running.status_code == 200
+    water_running_json = water_running.json()
+    assert water_running_json["protocol_id"] == WATER_RO_UV_TRIAGE
+    assert water_running_json["finished"] is False
+    assert water_running_json["debrief"] is None
+    assert "hidden" not in json.dumps(water_running_json)
+
+    water_finished = api.post(
+        f"/api/v1/bench/protocols/{WATER_RO_UV_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": water_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_isolation_and_non_potable_scope"),
+                act("check_conductivity_probe_cal"),
+                act("scan_ro_feed_and_dp"),
+                act("run_ro_permeate_flux_test", feed_pressure_bar=12.0),
+                act("audit_permeate_salt_rejection"),
+                act("measure_uvc_fluence_and_uvt", flow_lpm=5.0),
+                act("depressurize_and_park_ro_standby"),
+                act(
+                    "submit_water_triage",
+                    finding="o-ring-permeate-bypass",
+                    corrective_action="replace-damaged-interconnector-o-ring-and-retest-salt-rejection",
+                ),
+            ],
+        },
+    )
+    assert water_finished.status_code == 200
+    water_finished_json = water_finished.json()
+    assert water_finished_json["finished"] is True
+    assert water_finished_json["debrief"]["all_critical_met"] is True
+    assert all(v is True for v in checkpoint_map(water_finished_json).values())
 
 
 
