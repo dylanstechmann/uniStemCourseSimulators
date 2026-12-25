@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "course_id": "protein-engineering-structural-bioinformatics",
+  "cases": [
+    {
+      "id": "protein-engineering-structural-bioinformatics:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 13). Build the deterministic five-link synthetic binder and enzyme audit script for `assignments/capstone-rehearsal.csv` and `assignments/capstone-candidates.csv`: compute Gibbs-Helmholtz unfolding free energy dGu(310 K), SPR dissociation constant Kd and half-life t1/2, structure-confidence pLDDT and interface PAE hinge check, soluble active yield Ysol with aggregation-collapse check (f_sol < 0.25), and top-1% virtual-screening enrichment EF1% with decoy-status hygiene. Preserve all blank CSV cells without zero-filling.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-15-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed all five biophysical links with verified formulas, exact Gibbs-Helmholtz curvature terms, and consistent units.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I separated aggregation collapse (f_sol < 0.25) from ordinary solubility failure and preserved blank PAE and enrichment cells without imputation.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I documented synthetic-original provenance and explicit non-clinical, non-GMP, non-wet-lab boundaries.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 13). Reconcile rehearsal designs R_ENG_1 and R_ENG_2 against all five synthetic engineering screens and verify every intermediate calculation against `assignments/capstone-worked-example.md`. Explain why R_ENG_2 fails the PAE hinge trap, solubility yield, and property-mismatched decoy audit even while passing thermal stability and SPR affinity.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-15-objective-1",
+        "protein-engineering-structural-bioinformatics-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced all five quantitative metrics for R_ENG_1 and R_ENG_2 matching the worked example within rounding.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I reported explicit per-link pass/fail flags rather than collapsing into a weighted composite score.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I diagnosed why high core pLDDT (92.0) fails to rule out R_ENG_2's 19.5 A interface PAE hinge trap and why its 58-fold property-mismatched enrichment is invalid.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link audit table for candidates P_ENG_1 through P_ENG_4 in `assignments/capstone-candidates.csv`, verifying that P_ENG_1 is the sole all-pass candidate and diagnosing P_ENG_2's short SPR residence half-life and PAE hinge trap, P_ENG_3's sub-threshold thermal stability and decoy bias, and P_ENG_4's aggregation collapse and missing PAE and enrichment fields.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I verified P_ENG_1 passes all five screens and reproduced exact failure sets for P_ENG_2, P_ENG_3, and P_ENG_4.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I explained why P_ENG_2 passes the Kd <= 25 nM criterion (15.0 nM) while still failing Link 2 on residence half-life (46.21 s < 100 s).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I documented all five screening boundaries as authored pedagogical inequalities rather than clinical or GMP specifications.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 13). Conduct a multi-parameter sensitivity and uncertainty-budget audit across the capstone candidates: perturb Tm, dCp, koff, interface PAE, and f_sol near their screening boundaries, propagate first-order RSS uncertainties into Kd and dG_bind, and illustrate how coupled stability-affinity-solubility trade-offs shift net functional yield F_eff.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-15-objective-2",
+        "protein-engineering-structural-bioinformatics-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I perturbed at least four biophysical parameters and identified exact pass/fail guard-band flip boundaries.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I propagated RSS uncertainties for Kd and dG_bind and identified dominant variance shares.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I diagnosed structural parameter degeneracies ((kon, koff), (dH, T*dS), midpoint Tm) and proposed orthogonal probes.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Author the biophysical idealizations and non-clinical/biosafety scope audit statement: document at least two structural modeling idealizations per link, specify non-operational computational checks, and explicitly disclaim clinical translation, human dosing, therapeutic efficacy, GMP biomanufacturing, wet-lab synthesis protocols, and pathogen/toxin/gain-of-function protein design.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I listed concrete biophysical idealizations per link (irreversible thermal aggregation, SPR mass transport, single-state pLDDT mutation blindness, concentration-dependent aggregation, decoy bias).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed computational or analytical validation checks for each idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed clinical translation, human dosing, GMP manufacture, wet-lab protocols, and any pathogen/toxin/gain-of-function design.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics:case",
+      "prompt": "A structural bioinformatics audit memo presents three confounded observations on benign synthetic scaffold models: (a) equilibrium binding curves for binders K1 (kon = 1,000,000 1/(M*s), koff = 0.020 1/s) and K2 (kon = 100,000 1/(M*s), koff = 0.0020 1/s) are identical (Kd = 20.0 nM); (b) melting curves for two-state Model M1 (dH = 280 kJ/mol) and intermediate-populated Model M2 (apparent dH = 140 kJ/mol) both cross fN = 0.500 at Tm = 340.0 K; and (c) a virtual-screening pipeline reports AUC = 0.94 on property-mismatched decoys. Compute the SPR washout separation between K2 and K1 at t = 100.0 s from R0 = 100.0 RU, compute the off-midpoint melting separation and SNR between M1 and M2 at T1 = 334.0 K (sigma_f = 0.030, linear van 't Hoff window), and specify the orthogonal probe and non-clinical/biosafety scope audit suite required without claiming literal physical proof or clinical translation.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-14-objective-3",
+        "protein-engineering-structural-bioinformatics-16-objective-3",
+        "protein-engineering-structural-bioinformatics-17-objective-1",
+        "protein-engineering-structural-bioinformatics-17-objective-2",
+        "protein-engineering-structural-bioinformatics-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I proved the equilibrium log-Kd Jacobian null space (1, 1) and computed the 68.34 RU SPR washout separation at t = 100 s (81.87 vs 13.53 RU).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I computed the off-midpoint T1 = 334 K melting separation (0.1468 between 0.8556 and 0.7088) and discrimination SNR = 4.89 sigma while proving extra replicates at Tm yield 0.0 sigma.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I specified property-matched decoy controls, 3D pose-perturbation tests, and DSC calorimetry (dHvH/dHcal) to resolve confounding.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I separated relative model discrimination from literal proof and enforced strict benign, non-clinical, non-GMP, zero-pathogen/toxin scope boundaries.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1780 @@
+{
+  "schema_version": "1.0",
+  "id": "water-resources-closed-loop-environmental-engineering",
+  "title": "Water Treatment, Membrane Desalination, Nutrient Recovery & Closed-Loop Lab Utilities",
+  "description": "First-principles water treatment, membrane desalination, nutrient recovery, and closed-loop laboratory utilities linking aqueous carbonate alkalinity, hardness partitioning, and Langelier Saturation Index (LSI) calcite scaling risk, coagulation-flocculation velocity gradient G, Camp number Gt, and rapid mixing, Stokes discrete settling and ideal clarifier surface overflow rate (v_c = Q/A), Carman-Kozeny granular-media filtration headloss and backwash balances, reverse osmosis osmotic pressure (Π = i M R T), net driving pressure, and salt rejection, concentration polarization and cake-filtration fouling flux decline, ion-exchange resin capacity, breakthrough, and continuous electrodeionization (EDI) for Type-I/II lab water, UV-C germicidal fluence, Beer-Lambert transmittance, and Chick-Watson log-inactivation kinetics, activated-sludge Monod BOD/COD removal and solids retention time (SRT), anaerobic digestion methane biogas stoichiometry and struvite nutrient recovery mass balances, rainwater harvesting, greywater reuse, and closed-loop storage reliability budgets, Type-I/II lab ultrapure water make-versus-buy lifecycle cost and cartridge amortization, synthetic RO/settling/UV-C virtual-lab calibration, closed-loop water-energy-brine trade-offs and GUM uncertainty budgets, cumulative coupled facility synthesis, and membrane/probe identifiability case analysis. Original, unreviewed, and formative-only.",
+  "domain": "Civil and construction engineering",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.2.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-25 (0.2.0): Initial AI-assisted original personal hobby/learning STEM course package for Water Treatment, Membrane Desalination, Nutrient Recovery & Closed-Loop Lab Utilities across 14 proposed weeks (17 modules/lessons, 51 lesson objectives mapped to 6 course outcomes, 118 practice items including 17 seeded authored-variants-v1 numeric items, 2 AST-allowlisted SymPy symbolic items, and 2 interactive SVG coordinate-graph items, 80 retrieval cards, 3 synthetic virtual-lab CSVs, optional synthetic closed-loop lab water utility capstone audit with rehearsal/candidate CSVs and separate worked example, and 6 Case studio self-assessments). Strictly educational synthetic models conferring no potable-water regulatory certification, municipal permit approval, PE stamp, clinical/pharmaceutical WFI release, academic credit, or HR credentialing; link-only third-party references with zero imported external prose, figures, problems, or datasets."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "fluid-mechanics",
+      "general-chemistry-2",
+      "thermodynamics"
+    ],
+    "recommended_course_ids": [
+      "heat-mass-transfer",
+      "chemical-engineering-foundations",
+      "hvac-cleanrooms-environmental-control"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Incompressible internal viscous flow, Stokes drag, porous-media headloss, and pumping power (or completion of fluid-mechanics)",
+      "Aqueous acid-base equilibria, carbonate speciation, solubility products, and redox stoichiometry (or completion of general-chemistry-2)",
+      "Chemical potential, osmotic equilibrium, ideal-gas mixtures, and reversible minimum work of separation (or completion of thermodynamics)"
+    ],
+    "statement": "Recommended sequence: Fluid Mechanics, General Chemistry 2, and Thermodynamics; recommended Heat and Mass Transfer, Chemical Engineering Foundations, and Building Thermal Envelopes, HVAC, Cleanrooms & Lab Environmental Control. These project-planned dependencies do not establish university admission, credit transfer, professional licensure, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-outcome-1",
+      "description": "Model aqueous carbonate speciation, alkalinity, hardness partitioning, Langelier Saturation Index (LSI) calcite scaling risk, coagulation-flocculation shear (G, Gt), Stokes discrete settling (v_c = Q/A), and Carman-Kozeny granular-media filtration headloss and backwash balances.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-outcome-2",
+      "description": "Compute reverse-osmosis van 't Hoff osmotic pressure (Π = i M R T), net driving pressure, solution-diffusion permeate flux and salt rejection, film-theory concentration polarization and cake fouling flux decline, and ion-exchange/EDI polishing capacity and DC power.",
+      "bloom": "apply"
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-outcome-3",
+      "description": "Quantify Beer-Lambert UV-C fluence attenuation, Chick-Watson log-inactivation and reactor short-circuiting penalties, activated-sludge Monod BOD/COD removal and solids retention time (SRT), and anaerobic methane biogas stoichiometry with struvite nutrient recovery mass balances.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-outcome-4",
+      "description": "Design rooftop rainwater harvesting, greywater reuse closure, closed-loop dissolved-solids Cycles of Concentration, and YAS storage reliability budgets, and evaluate Type-I/II laboratory ultrapure water make-versus-buy lifecycle cost and cartridge amortization.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-outcome-5",
+      "description": "Reconcile synthetic RO flux-rejection, settling-column, and UV-C fluence virtual-lab datasets with explicit regime gating and missing-data governance, and construct GUM quadrature uncertainty budgets across closed-loop water-energy-brine trade-offs.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-outcome-6",
+      "description": "Synthesize and audit a synthetic closed-loop laboratory water utility concept, diagnosing coupled recovery/optical sensitivities and membrane/probe identifiability while strictly separating educational screening from potable-water certification, municipal permitting, PE stamping, clinical/pharmaceutical WFI release, academic credit, and HR credentialing.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-1-objective-1",
+      "description": "Compute carbonate ionization fractions, total alkalinity, and carbonate versus non-carbonate hardness in mg/L as CaCO₃.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-1"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-1-objective-2",
+      "description": "Derive and evaluate the Debye-Hückel activity-corrected Langelier Saturation Index (LSI) and saturation pH_s.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-1"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-1-objective-3",
+      "description": "Quantify reverse-osmosis concentrate calcite scaling shifts and separate thermodynamic LSI from corrosion compliance.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-1"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-2-objective-1",
+      "description": "Compute Camp-Stein velocity gradient G, hydraulic detention time, and dimensionless Camp number Gt across viscosity shifts.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-1"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-2-objective-2",
+      "description": "Evaluate paddle-drag and turbine shaft power scaling, tapered flocculation stages, and orthokinetic collision kinetics.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-1"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-2-objective-3",
+      "description": "Calculate alum coagulation alkalinity consumption and diagnose sweep-floc requirements in low-turbidity waters.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-1"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-3-objective-1",
+      "description": "Apply Stokes' law for discrete terminal settling velocity and verify the creeping-flow particle Reynolds bound (Re_p < 1).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-1"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-3-objective-2",
+      "description": "Derive ideal horizontal-flow clarifier surface overflow rate (v_c = Q / A_surf) and compute multi-bin discrete mass removal.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-1"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-3-objective-3",
+      "description": "Size inclined-plate (lamella) settler projected areas and identify scour, density-current, and transitional-drag limits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-1"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-4-objective-1",
+      "description": "Compute laminar Carman-Kozeny clean-bed headloss and evaluate steep porosity-loss headloss escalation during clogging.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-1"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-4-objective-2",
+      "description": "Calculate minimum fluidization headloss h_L,mf and expanded bed height L_e during upward hydraulic backwash.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-1"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-4-objective-3",
+      "description": "Evaluate filter cycle backwash water fractions, net production yield, and coarse-over-fine dual-media stratification.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-1"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-5-objective-1",
+      "description": "Calculate ideal van 't Hoff osmotic pressure Π = i M R T across brackish and seawater salinities.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-2"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-5-objective-2",
+      "description": "Apply solution-diffusion water flux J_w = A_w(ΔP − ΔΠ), salt rejection R = J_w/(J_w + B_s), and brine concentration factor CF.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-2"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-5-objective-3",
+      "description": "Compute reversible thermodynamic minimum desalination energy SEC_min and practical pumping SEC with energy-recovery devices.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-2"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-6-objective-1",
+      "description": "Derive and evaluate film-theory concentration polarization modulus CP = exp(J_w / k_m) and wall osmotic backpressure.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-2"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-6-objective-2",
+      "description": "Distinguish intrinsic versus observed polarized salt rejection R_obs = J_w / (J_w + CP·B_s) and evaluate crossflow mitigation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-2"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-6-objective-3",
+      "description": "Apply resistance-in-series constant-pressure cake-filtration flux decline and Silt Density Index (SDI_15) fouling screens.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-2"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-7-objective-1",
+      "description": "Compute ion-exchange EBCT, Bohart-Adams MTZ bed utilization, operating capacity, and breakthrough volume.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-2"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-7-objective-2",
+      "description": "Calculate continuous electrodeionization (EDI) Faraday DC stack current, electrical power, and specific energy consumption.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-2"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-7-objective-3",
+      "description": "Evaluate the 18.18 MΩ·cm ultrapure water resistivity ceiling, atmospheric CO₂ degradation, and hardness scaling limits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-2"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-8-objective-1",
+      "description": "Convert UVT_1cm to Beer-Lambert attenuation coefficients and compute depth-averaged irradiance and delivered UV-C fluence.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-8-objective-2",
+      "description": "Apply Chick-Watson log-inactivation kinetics (LRV = k_UV·F) and percentage inactivation across microbial surrogates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-8-objective-3",
+      "description": "Quantify PFR versus CSTR short-circuiting penalties, hydraulic bypass ceilings, and UVT upset degradation.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-9-objective-1",
+      "description": "Derive CMAS Monod effluent soluble substrate S_e(θ_c) and minimum washout solids retention time θ_c,min.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-9-objective-2",
+      "description": "Calculate observed biomass yield Y_obs, steady reactor MLVSS concentration X, and daily sludge wasting mass P_X.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-9-objective-3",
+      "description": "Evaluate stoichiometric carbonaceous oxygen demand and SRT trade-offs between sludge production and aeration energy.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-10-objective-1",
+      "description": "Derive COD-to-methane gas stoichiometry at STP and adjust for anaerobic biomass synthesis yield.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-10-objective-2",
+      "description": "Compute continuous biogas thermal power and combined-heat-and-power (CHP) electrical output.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-10-objective-3",
+      "description": "Solve 1:1:1 molar struvite precipitation mass balances for phosphorus, co-captured nitrogen, and magnesium chemical dosing.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-11-objective-1",
+      "description": "Compute rooftop single-storm harvested rainwater volume incorporating runoff coefficient C_r and first-flush diversion h_ff.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-11-objective-2",
+      "description": "Evaluate closed-loop greywater reuse closure R_loop, cooling-tower Cycles of Concentration, and rinse-loop bleed salinity.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-11-objective-3",
+      "description": "Construct discrete Yield-After-Spillage (YAS) cistern reliability budgets and Rippl critical dry-spell storage bounds.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-12-objective-1",
+      "description": "Apply the Capital Recovery Factor CRF(r, N) to annualize laboratory ultrapure water capital expenditures in synthetic CU.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-12-objective-2",
+      "description": "Quantify ionic-exhaustion versus calendar-capped DI cartridge demand and compute Levelized Cost of Ultrapure Water (LCOW).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-12-objective-3",
+      "description": "Evaluate make-versus-buy breakeven demand, RO pre-stage payback, and strict boundaries separating Type-I resistivity from WFI release.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-13-objective-1",
+      "description": "Extract RO transport parameters (A_w, B_s) from clean virtual-lab sweeps while isolating polarization/scaling breakdowns and preserving blanks.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-5"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-13-objective-2",
+      "description": "Verify Stokes d_p² settling calibration across Re_p < 1 rows while gating out transitional-drag breakdowns and missing frames.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-5"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-13-objective-3",
+      "description": "Reconcile pre-filtered UV-C Chick-Watson bioassays and isolate suspended-solids particle shielding tailing quantitatively.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-5"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-14-objective-1",
+      "description": "Select multi-constraint water treatment trains and evaluate closed-loop water-energy-brine recovery Pareto trade-offs.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-5",
+        "water-resources-closed-loop-environmental-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-14-objective-2",
+      "description": "Construct GUM quadrature uncertainty budgets for Stokes settling, Carman-Kozeny headloss, and RO specific energy.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-5",
+        "water-resources-closed-loop-environmental-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-14-objective-3",
+      "description": "Compute fractional variance shares to prioritize sensor calibration and recognize correlated-bias limits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-5",
+        "water-resources-closed-loop-environmental-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-15-objective-1",
+      "description": "Implement the five-link closed-loop laboratory water utility audit chain with verified SI bookkeeping and synthetic-original provenance.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-15-objective-2",
+      "description": "Screen rehearsal and evaluation utility candidates against declared teaching thresholds and diagnose per-link physical bottlenecks.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-15-objective-3",
+      "description": "Separate educational synthetic screening strictly from potable certification, municipal permitting, PE stamping, clinical/pharmaceutical WFI release, academic credit, and HR credentialing.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-16-objective-1",
+      "description": "Chain pretreatment scaling, RO polarization, UV-C optics, water closure, and energy/cost equations into one coupled facility balance.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-5",
+        "water-resources-closed-loop-environmental-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-16-objective-2",
+      "description": "Quantify recovery-cliff and UVT-upset screen flips alongside opposing CF and brine-volume elasticities.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-5",
+        "water-resources-closed-loop-environmental-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-16-objective-3",
+      "description": "Distinguish conservation conclusions verified by algebraic synthesis from unverified transient, 2D CFD, biodosimetry, and regulatory domains.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-17-objective-1",
+      "description": "Prove sensitivity Jacobian rank deficiency in single-point RO flux-decline and single-dose UV-C monitoring.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-5",
+        "water-resources-closed-loop-environmental-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-17-objective-2",
+      "description": "Design minimal orthogonal diagnostic probes and compute model-discrimination SNR against sensor noise floors.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-17-objective-3",
+      "description": "Report conservative operating bounds under unresolved model ambiguity and execute a complete non-operational scope audit.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "water-resources-closed-loop-environmental-engineering-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Aqueous carbonate alkalinity, hardness & Langelier Saturation Index (LSI)",
+        "lesson_ids": [
+          "water-resources-closed-loop-environmental-engineering-1"
+        ],
+        "assessment_ids": [
+          "water-resources-closed-loop-environmental-engineering-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Coagulation-flocculation velocity gradient G, Camp number Gt & rapid mixing",
+        "lesson_ids": [
+          "water-resources-closed-loop-environmental-engineering-2"
+        ],
+        "assessment_ids": [
+          "water-resources-closed-loop-environmental-engineering-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Stokes discrete settling & ideal clarifier surface overflow rate",
+        "lesson_ids": [
+          "water-resources-closed-loop-environmental-engineering-3"
+        ],
+        "assessment_ids": [
+          "water-resources-closed-loop-environmental-engineering-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Granular-media filtration Carman-Kozeny headloss & backwash water balance",
+        "lesson_ids": [
+          "water-resources-closed-loop-environmental-engineering-4"
+        ],
+        "assessment_ids": [
+          "water-resources-closed-loop-environmental-engineering-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Reverse osmosis osmotic pressure, net driving pressure & salt rejection",
+        "lesson_ids": [
+          "water-resources-closed-loop-environmental-engineering-5"
+        ],
+        "assessment_ids": [
+          "water-resources-closed-loop-environmental-engineering-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Concentration polarization, osmotic backpressure & membrane fouling flux decline",
+        "lesson_ids": [
+          "water-resources-closed-loop-environmental-engineering-6"
+        ],
+        "assessment_ids": [
+          "water-resources-closed-loop-environmental-engineering-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Ion-exchange resin capacity, breakthrough & continuous electrodeionization (EDI)",
+        "lesson_ids": [
+          "water-resources-closed-loop-environmental-engineering-7"
+        ],
+        "assessment_ids": [
+          "water-resources-closed-loop-environmental-engineering-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "UV-C germicidal fluence, reactor transmittance & Chick-Watson log inactivation",
+        "lesson_ids": [
+          "water-resources-closed-loop-environmental-engineering-8"
+        ],
+        "assessment_ids": [
+          "water-resources-closed-loop-environmental-engineering-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Activated-sludge Monod BOD/COD removal & solids retention time (SRT)",
+        "lesson_ids": [
+          "water-resources-closed-loop-environmental-engineering-9"
+        ],
+        "assessment_ids": [
+          "water-resources-closed-loop-environmental-engineering-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Anaerobic digestion biogas stoichiometry & struvite nutrient recovery",
+        "lesson_ids": [
+          "water-resources-closed-loop-environmental-engineering-10"
+        ],
+        "assessment_ids": [
+          "water-resources-closed-loop-environmental-engineering-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Rainwater harvesting, greywater reuse & closed-loop storage reliability budgets",
+        "lesson_ids": [
+          "water-resources-closed-loop-environmental-engineering-11"
+        ],
+        "assessment_ids": [
+          "water-resources-closed-loop-environmental-engineering-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Type-I/II lab ultrapure water lifecycle cost plus synthetic virtual lab",
+        "lesson_ids": [
+          "water-resources-closed-loop-environmental-engineering-12",
+          "water-resources-closed-loop-environmental-engineering-13"
+        ],
+        "assessment_ids": [
+          "water-resources-closed-loop-environmental-engineering-12-practice",
+          "water-resources-closed-loop-environmental-engineering-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Closed-loop water-energy-brine trade-offs, uncertainty budgets & capstone guide",
+        "lesson_ids": [
+          "water-resources-closed-loop-environmental-engineering-14",
+          "water-resources-closed-loop-environmental-engineering-15"
+        ],
+        "assessment_ids": [
+          "water-resources-closed-loop-environmental-engineering-14-practice",
+          "water-resources-closed-loop-environmental-engineering-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative closed-loop facility synthesis, membrane/probe identifiability & capstone case",
+        "lesson_ids": [
+          "water-resources-closed-loop-environmental-engineering-16",
+          "water-resources-closed-loop-environmental-engineering-17"
+        ],
+        "assessment_ids": [
+          "water-resources-closed-loop-environmental-engineering-16-practice",
+          "water-resources-closed-loop-environmental-engineering-17-practice",
+          "water-resources-closed-loop-environmental-engineering-integrative-project",
+          "water-resources-closed-loop-environmental-engineering-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, synthetic virtual lab, and optional capstone durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-module-1",
+      "title": "Aqueous Carbonate Chemistry, Alkalinity, Hardness & Langelier Saturation Index (LSI)",
+      "source_ids": [
+        "wcee-mit-1-85",
+        "wcee-mit-1-85-syllabus",
+        "wcee-nist-water"
+      ],
+      "lessons": [
+        {
+          "id": "water-resources-closed-loop-environmental-engineering-1",
+          "title": "Aqueous Carbonate Chemistry, Alkalinity, Hardness & Langelier Saturation Index (LSI)",
+          "reading": "modules/01-aqueous-carbonate-alkalinity-hardness-and-lsi.md",
+          "worked_example": "A synthetic 25 °C groundwater feed (80.16 mg/L Ca²⁺, 24.305 mg/L Mg²⁺, 3.00 mmol/L HCO₃⁻, pH 7.85, I = 0.010 M) has Total Hardness 300.27 mg/L as CaCO₃, Alkalinity 150.14 mg/L (50% carbonate / 50% non-carbonate hardness), bicarbonate fraction α₁ = 0.9662, and feed LSI = +0.547; 75% RO recovery (CF = 4.0) drops brine pH_s to 6.292 and drives LSI_brine to +1.558 unless acidified.",
+          "objectives": [
+            "water-resources-closed-loop-environmental-engineering-1-objective-1",
+            "water-resources-closed-loop-environmental-engineering-1-objective-2",
+            "water-resources-closed-loop-environmental-engineering-1-objective-3"
+          ],
+          "question_ids": [
+            "water-resources-closed-loop-environmental-engineering-1:total-hardness-caco3",
+            "water-resources-closed-loop-environmental-engineering-1:non-carbonate-hardness",
+            "water-resources-closed-loop-environmental-engineering-1:carbonate-alpha1-fraction",
+            "water-resources-closed-loop-environmental-engineering-1:feed-lsi-index",
+            "water-resources-closed-loop-environmental-engineering-1:brine-lsi-scaling-audit",
+            "water-resources-closed-loop-environmental-engineering-1:carbonate-lsi-select",
+            "water-resources-closed-loop-environmental-engineering-1:retrograde-calcite-choice"
+          ],
+          "card_ids": [
+            "water-resources-closed-loop-environmental-engineering-1-card-1",
+            "water-resources-closed-loop-environmental-engineering-1-card-2",
+            "water-resources-closed-loop-environmental-engineering-1-card-3",
+            "water-resources-closed-loop-environmental-engineering-1-card-4",
+            "water-resources-closed-loop-environmental-engineering-1-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-module-2",
+      "title": "Coagulation-Flocculation Velocity Gradient G, Camp Number Gt & Rapid Mixing",
+      "source_ids": [
+        "wcee-mit-1-85",
+        "wcee-mit-1-85-syllabus",
+        "wcee-mit-1-061"
+      ],
+      "lessons": [
+        {
+          "id": "water-resources-closed-loop-environmental-engineering-2",
+          "title": "Coagulation-Flocculation Velocity Gradient G, Camp Number Gt & Rapid Mixing",
+          "reading": "modules/02-coagulation-flocculation-velocity-gradient-and-camp-number.md",
+          "worked_example": "A synthetic rapid-mix tank (V = 1.20 m³, Q = 0.040 m³/s, P = 864 W at 20 °C) operates at G = 848.5 1/s and Gt = 25,456; downstream paddle flocculation (V = 72.0 m³, A_p = 4.50 m², C_D = 1.80, v_r = 0.45 m/s) transfers 368.3 W giving G = 71.52 1/s and Gt = 128,741, while 45.0 mg/L alum consumes 22.73 mg/L CaCO₃ alkalinity and winter 5 °C viscosity requires 559.8 W (+52%).",
+          "objectives": [
+            "water-resources-closed-loop-environmental-engineering-2-objective-1",
+            "water-resources-closed-loop-environmental-engineering-2-objective-2",
+            "water-resources-closed-loop-environmental-engineering-2-objective-3"
+          ],
+          "question_ids": [
+            "water-resources-closed-loop-environmental-engineering-2:rapid-mix-velocity-gradient",
+            "water-resources-closed-loop-environmental-engineering-2:paddle-drag-power",
+            "water-resources-closed-loop-environmental-engineering-2:flocculation-camp-number",
+            "water-resources-closed-loop-environmental-engineering-2:alum-alkalinity-consumed",
+            "water-resources-closed-loop-environmental-engineering-2:cold-water-viscosity-audit",
+            "water-resources-closed-loop-environmental-engineering-2:coagulation-flocculation-select",
+            "water-resources-closed-loop-environmental-engineering-2:sweep-floc-low-turbidity-choice"
+          ],
+          "card_ids": [
+            "water-resources-closed-loop-environmental-engineering-2-card-1",
+            "water-resources-closed-loop-environmental-engineering-2-card-2",
+            "water-resources-closed-loop-environmental-engineering-2-card-3",
+            "water-resources-closed-loop-environmental-engineering-2-card-4",
+            "water-resources-closed-loop-environmental-engineering-2-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-module-3",
+      "title": "Stokes Discrete Settling, Reynolds Regime Bounds & Ideal Clarifier Surface Overflow Rate",
+      "source_ids": [
+        "wcee-mit-1-061",
+        "wcee-mit-1-061-syllabus",
+        "wcee-mit-1-85"
+      ],
+      "lessons": [
+        {
+          "id": "water-resources-closed-loop-environmental-engineering-3",
+          "title": "Stokes Discrete Settling, Reynolds Regime Bounds & Ideal Clarifier Surface Overflow Rate",
+          "reading": "modules/03-stokes-discrete-settling-and-ideal-clarifiers.md",
+          "worked_example": "A 40.0 μm silica silt particle (ρ_p = 2650 kg/m³) in 20 °C water settles at Stokes velocity v_s = 1.4405 mm/s (5.186 m/h, Re_p = 0.0575 ≪ 1); in a 20 m × 6 m clarifier treating 360 m³/h (v_c = 3.000 m/h independent of depth), a three-bin silt distribution achieves 69.71% removal, while 40 inclined lamella plates at 60° provide 60.0 m² effective projected area.",
+          "objectives": [
+            "water-resources-closed-loop-environmental-engineering-3-objective-1",
+            "water-resources-closed-loop-environmental-engineering-3-objective-2",
+            "water-resources-closed-loop-environmental-engineering-3-objective-3"
+          ],
+          "question_ids": [
+            "water-resources-closed-loop-environmental-engineering-3:stokes-settling-velocity",
+            "water-resources-closed-loop-environmental-engineering-3:clarifier-surface-overflow-rate",
+            "water-resources-closed-loop-environmental-engineering-3:discrete-bin-overall-removal",
+            "water-resources-closed-loop-environmental-engineering-3:inclined-plate-effective-area",
+            "water-resources-closed-loop-environmental-engineering-3:reynolds-regime-settling-audit",
+            "water-resources-closed-loop-environmental-engineering-3:settling-clarifier-select",
+            "water-resources-closed-loop-environmental-engineering-3:coarse-sand-stokes-error-choice",
+            "water-resources-closed-loop-environmental-engineering-3:symbolic-clarifier-overflow-velocity"
+          ],
+          "card_ids": [
+            "water-resources-closed-loop-environmental-engineering-3-card-1",
+            "water-resources-closed-loop-environmental-engineering-3-card-2",
+            "water-resources-closed-loop-environmental-engineering-3-card-3",
+            "water-resources-closed-loop-environmental-engineering-3-card-4",
+            "water-resources-closed-loop-environmental-engineering-3-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-module-4",
+      "title": "Granular-Media Filtration: Carman-Kozeny Clean-Bed Headloss, Cake Buildup & Backwash Balance",
+      "source_ids": [
+        "wcee-mit-1-85",
+        "wcee-mit-1-061",
+        "wcee-epa-water"
+      ],
+      "lessons": [
+        {
+          "id": "water-resources-closed-loop-environmental-engineering-4",
+          "title": "Granular-Media Filtration: Carman-Kozeny Clean-Bed Headloss, Cake Buildup & Backwash Balance",
+          "reading": "modules/04-granular-media-filtration-carman-kozeny-and-backwash.md",
+          "worked_example": "A 0.75 m quartz-sand filter (d_g = 0.60 mm, ψ = 0.85, ε = 0.42) operating at v_f = 9.00 m/h (Re_bed = 2.58 < 10) develops Carman-Kozeny clean-bed headloss 0.6018 m, rising to 1.164 m if porosity clogs to 0.36; upward backwash fluidizes at h_L,mf = 0.7201 m, expands to 1.036 m at ε_e = 0.58, and consumes 4.17% backwash water over a 24 h cycle.",
+          "objectives": [
+            "water-resources-closed-loop-environmental-engineering-4-objective-1",
+            "water-resources-closed-loop-environmental-engineering-4-objective-2",
+            "water-resources-closed-loop-environmental-engineering-4-objective-3"
+          ],
+          "question_ids": [
+            "water-resources-closed-loop-environmental-engineering-4:carman-kozeny-clean-headloss",
+            "water-resources-closed-loop-environmental-engineering-4:minimum-fluidization-headloss",
+            "water-resources-closed-loop-environmental-engineering-4:backwash-expanded-height",
+            "water-resources-closed-loop-environmental-engineering-4:backwash-water-fraction",
+            "water-resources-closed-loop-environmental-engineering-4:porosity-clogging-headloss-audit",
+            "water-resources-closed-loop-environmental-engineering-4:granular-filtration-select",
+            "water-resources-closed-loop-environmental-engineering-4:fluidization-independence-choice"
+          ],
+          "card_ids": [
+            "water-resources-closed-loop-environmental-engineering-4-card-1",
+            "water-resources-closed-loop-environmental-engineering-4-card-2",
+            "water-resources-closed-loop-environmental-engineering-4-card-3",
+            "water-resources-closed-loop-environmental-engineering-4-card-4",
+            "water-resources-closed-loop-environmental-engineering-4-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-module-5",
+      "title": "Reverse Osmosis: Osmotic Pressure, Net Driving Pressure, Permeate Flux & Salt Rejection",
+      "source_ids": [
+        "wcee-mit-1-85",
+        "wcee-nist-water",
+        "wcee-epa-water"
+      ],
+      "lessons": [
+        {
+          "id": "water-resources-closed-loop-environmental-engineering-5",
+          "title": "Reverse Osmosis: Osmotic Pressure, Net Driving Pressure, Permeate Flux & Salt Rejection",
+          "reading": "modules/05-reverse-osmosis-osmotic-pressure-and-salt-rejection.md",
+          "worked_example": "Synthetic 3000 mg/L NaCl brackish feed at 25 °C exerts van 't Hoff osmotic pressure Π_f = 0.2545 MPa; an RO membrane (A_w = 25.0 LMH/MPa, B_s = 0.150 LMH) at ΔP = 1.40 MPa and ΔΠ = 0.40 MPa produces J_w = 25.00 LMH with 99.40% salt rejection (C_p = 17.89 mg/L), reversible minimum energy 0.1307 kW·h/m³ at Y = 0.75, and practical ERD pump energy 0.5318 kW·h/m³.",
+          "objectives": [
+            "water-resources-closed-loop-environmental-engineering-5-objective-1",
+            "water-resources-closed-loop-environmental-engineering-5-objective-2",
+            "water-resources-closed-loop-environmental-engineering-5-objective-3"
+          ],
+          "question_ids": [
+            "water-resources-closed-loop-environmental-engineering-5:vant-hoff-osmotic-pressure",
+            "water-resources-closed-loop-environmental-engineering-5:ro-permeate-flux",
+            "water-resources-closed-loop-environmental-engineering-5:ro-salt-rejection-pct",
+            "water-resources-closed-loop-environmental-engineering-5:ro-thermodynamic-min-sec",
+            "water-resources-closed-loop-environmental-engineering-5:erd-pumping-sec-audit",
+            "water-resources-closed-loop-environmental-engineering-5:reverse-osmosis-select",
+            "water-resources-closed-loop-environmental-engineering-5:polyamide-chlorine-choice",
+            "water-resources-closed-loop-environmental-engineering-5:symbolic-ro-net-permeate-flux",
+            "water-resources-closed-loop-environmental-engineering-5:graph-ro-permeate-flux-vs-tmp"
+          ],
+          "card_ids": [
+            "water-resources-closed-loop-environmental-engineering-5-card-1",
+            "water-resources-closed-loop-environmental-engineering-5-card-2",
+            "water-resources-closed-loop-environmental-engineering-5-card-3",
+            "water-resources-closed-loop-environmental-engineering-5-card-4",
+            "water-resources-closed-loop-environmental-engineering-5-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-module-6",
+      "title": "Concentration Polarization, Osmotic Backpressure & Membrane Fouling Flux Decline",
+      "source_ids": [
+        "wcee-mit-1-061",
+        "wcee-mit-1-85",
+        "wcee-nist-water"
+      ],
+      "lessons": [
+        {
+          "id": "water-resources-closed-loop-environmental-engineering-6",
+          "title": "Concentration Polarization, Osmotic Backpressure & Membrane Fouling Flux Decline",
+          "reading": "modules/06-concentration-polarization-and-membrane-fouling.md",
+          "worked_example": "An RO channel at J_w = 24.0 LMH and k_m = 60.0 LMH develops film-theory concentration polarization CP = 1.4918, elevating wall osmotic pressure from 0.500 to 0.7459 MPa (cutting NDP 18.9% to 1.0541 MPa) and lowering observed bulk rejection from 99.38% to 99.08%; constant-pressure cake fouling (K_c = 0.0001302) reduces 24 h flux to 14.34 LMH, while a test filter gives SDI_15 = 3.33.",
+          "objectives": [
+            "water-resources-closed-loop-environmental-engineering-6-objective-1",
+            "water-resources-closed-loop-environmental-engineering-6-objective-2",
+            "water-resources-closed-loop-environmental-engineering-6-objective-3"
+          ],
+          "question_ids": [
+            "water-resources-closed-loop-environmental-engineering-6:concentration-polarization-modulus",
+            "water-resources-closed-loop-environmental-engineering-6:polarized-effective-ndp",
+            "water-resources-closed-loop-environmental-engineering-6:polarized-observed-rejection-pct",
+            "water-resources-closed-loop-environmental-engineering-6:cake-fouling-flux-decline",
+            "water-resources-closed-loop-environmental-engineering-6:sdi15-fouling-screen-audit",
+            "water-resources-closed-loop-environmental-engineering-6:cp-fouling-select",
+            "water-resources-closed-loop-environmental-engineering-6:cecp-mechanism-choice"
+          ],
+          "card_ids": [
+            "water-resources-closed-loop-environmental-engineering-6-card-1",
+            "water-resources-closed-loop-environmental-engineering-6-card-2",
+            "water-resources-closed-loop-environmental-engineering-6-card-3",
+            "water-resources-closed-loop-environmental-engineering-6-card-4",
+            "water-resources-closed-loop-environmental-engineering-6-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-module-7",
+      "title": "Ion-Exchange Resin Capacity, Breakthrough & Continuous Electrodeionization (EDI) for Type-I/II Lab Water",
+      "source_ids": [
+        "wcee-mit-1-85",
+        "wcee-nist-water",
+        "wcee-epa-water"
+      ],
+      "lessons": [
+        {
+          "id": "water-resources-closed-loop-environmental-engineering-7",
+          "title": "Ion-Exchange Resin Capacity, Breakthrough & Continuous Electrodeionization (EDI) for Type-I/II Lab Water",
+          "reading": "modules/07-ion-exchange-breakthrough-and-continuous-edi.md",
+          "worked_example": "A 50.0 L mixed-bed resin column (L_bed = 1.20 m, L_MTZ = 0.24 m, q_tot = 1.80 eq/L → q_op = 1.62 eq/L) polishing 1.00 m³/h RO permeate at 0.30 meq/L treats 5400 BV (270 m³, 11.25 d); a 20-cell-pair EDI stack removing 0.25 meq/L at η_curr = 0.35 and 60 V draws only 0.957 A (57.4 W, SEC = 0.0574 kW·h/m³), while 0.50 mg/L NaCl drops pure 18.18 MΩ·cm resistivity to 0.880 MΩ·cm.",
+          "objectives": [
+            "water-resources-closed-loop-environmental-engineering-7-objective-1",
+            "water-resources-closed-loop-environmental-engineering-7-objective-2",
+            "water-resources-closed-loop-environmental-engineering-7-objective-3"
+          ],
+          "question_ids": [
+            "water-resources-closed-loop-environmental-engineering-7:ix-operating-capacity",
+            "water-resources-closed-loop-environmental-engineering-7:ix-breakthrough-volume",
+            "water-resources-closed-loop-environmental-engineering-7:edi-faraday-current",
+            "water-resources-closed-loop-environmental-engineering-7:edi-specific-energy",
+            "water-resources-closed-loop-environmental-engineering-7:pure-water-resistivity-audit",
+            "water-resources-closed-loop-environmental-engineering-7:ix-edi-select",
+            "water-resources-closed-loop-environmental-engineering-7:edi-hardness-scaling-choice"
+          ],
+          "card_ids": [
+            "water-resources-closed-loop-environmental-engineering-7-card-1",
+            "water-resources-closed-loop-environmental-engineering-7-card-2",
+            "water-resources-closed-loop-environmental-engineering-7-card-3",
+            "water-resources-closed-loop-environmental-engineering-7-card-4",
+            "water-resources-closed-loop-environmental-engineering-7-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-module-8",
+      "title": "UV-C Germicidal Fluence, Reactor Transmittance & Chick-Watson Log-Inactivation Kinetics",
+      "source_ids": [
+        "wcee-mit-1-85",
+        "wcee-epa-water",
+        "wcee-mit-1-061"
+      ],
+      "lessons": [
+        {
+          "id": "water-resources-closed-loop-environmental-engineering-8",
+          "title": "UV-C Germicidal Fluence, Reactor Transmittance & Chick-Watson Log-Inactivation Kinetics",
+          "reading": "modules/08-uvc-germicidal-fluence-and-chick-watson-kinetics.md",
+          "worked_example": "A synthetic 3.00 cm annular UV-C reactor (E₀ = 120.0 W/m², τ = 4.00 s, UVT_1cm = 0.90) delivers Beer-Lambert mean irradiance 102.88 W/m², fluence 411.5 J/m² (41.15 mJ/cm²), and 4.12-log Chick-Watson inactivation (k_UV = 0.010 m²/J); dropping UVT to 0.70 slashes fluence to 294.8 J/m² (2.95-log), while CSTR back-mixing collapses 4.00-log PFR disinfection down to 1.01-log.",
+          "objectives": [
+            "water-resources-closed-loop-environmental-engineering-8-objective-1",
+            "water-resources-closed-loop-environmental-engineering-8-objective-2",
+            "water-resources-closed-loop-environmental-engineering-8-objective-3"
+          ],
+          "question_ids": [
+            "water-resources-closed-loop-environmental-engineering-8:uvc-mean-irradiance",
+            "water-resources-closed-loop-environmental-engineering-8:uvc-delivered-fluence",
+            "water-resources-closed-loop-environmental-engineering-8:chick-watson-inactivation-pct",
+            "water-resources-closed-loop-environmental-engineering-8:cstr-short-circuit-lrv",
+            "water-resources-closed-loop-environmental-engineering-8:uvt-upset-lrv-audit",
+            "water-resources-closed-loop-environmental-engineering-8:uvc-disinfection-select",
+            "water-resources-closed-loop-environmental-engineering-8:cryptosporidium-uv-choice",
+            "water-resources-closed-loop-environmental-engineering-8:graph-uvc-log-inactivation-vs-fluence"
+          ],
+          "card_ids": [
+            "water-resources-closed-loop-environmental-engineering-8-card-1",
+            "water-resources-closed-loop-environmental-engineering-8-card-2",
+            "water-resources-closed-loop-environmental-engineering-8-card-3",
+            "water-resources-closed-loop-environmental-engineering-8-card-4",
+            "water-resources-closed-loop-environmental-engineering-8-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-module-9",
+      "title": "Activated-Sludge Monod BOD/COD Removal, Biomass Yield & Solids Retention Time (SRT)",
+      "source_ids": [
+        "wcee-mit-1-85",
+        "wcee-mit-1-85-syllabus",
+        "wcee-mit-1-020"
+      ],
+      "lessons": [
+        {
+          "id": "water-resources-closed-loop-environmental-engineering-9",
+          "title": "Activated-Sludge Monod BOD/COD Removal, Biomass Yield & Solids Retention Time (SRT)",
+          "reading": "modules/09-activated-sludge-monod-kinetics-and-srt.md",
+          "worked_example": "A 250 m³ CMAS bioreactor treating 1000 m³/d (S₀ = 250 mg/L COD, HRT = 6.0 h, SRT = 8.0 d, μ_max = 3.0 d⁻¹, K_s = 60 mg/L, k_d = 0.06 d⁻¹, Y = 0.50) maintains safety factor 18.9 above washout θ_c,min = 0.424 d, lowers effluent COD to 3.943 mg/L (98.4%), holds MLVSS at 2660 mg/L (Y_obs = 0.3378), wastes 83.13 kg VSS/d, and requires 128.02 kg O₂/d aeration.",
+          "objectives": [
+            "water-resources-closed-loop-environmental-engineering-9-objective-1",
+            "water-resources-closed-loop-environmental-engineering-9-objective-2",
+            "water-resources-closed-loop-environmental-engineering-9-objective-3"
+          ],
+          "question_ids": [
+            "water-resources-closed-loop-environmental-engineering-9:cmas-effluent-substrate",
+            "water-resources-closed-loop-environmental-engineering-9:washout-minimum-srt",
+            "water-resources-closed-loop-environmental-engineering-9:cmas-mlvss-concentration",
+            "water-resources-closed-loop-environmental-engineering-9:aeration-oxygen-demand",
+            "water-resources-closed-loop-environmental-engineering-9:srt-sludge-oxygen-audit",
+            "water-resources-closed-loop-environmental-engineering-9:activated-sludge-select",
+            "water-resources-closed-loop-environmental-engineering-9:effluent-srt-independence-choice"
+          ],
+          "card_ids": [
+            "water-resources-closed-loop-environmental-engineering-9-card-1",
+            "water-resources-closed-loop-environmental-engineering-9-card-2",
+            "water-resources-closed-loop-environmental-engineering-9-card-3",
+            "water-resources-closed-loop-environmental-engineering-9-card-4",
+            "water-resources-closed-loop-environmental-engineering-9-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-module-10",
+      "title": "Anaerobic Digestion, Methane Biogas Stoichiometry & Struvite Nutrient Recovery Mass Balances",
+      "source_ids": [
+        "wcee-mit-1-020",
+        "wcee-mit-1-85",
+        "wcee-epa-water"
+      ],
+      "lessons": [
+        {
+          "id": "water-resources-closed-loop-environmental-engineering-10",
+          "title": "Anaerobic Digestion, Methane Biogas Stoichiometry & Struvite Nutrient Recovery Mass Balances",
+          "reading": "modules/10-anaerobic-digestion-biogas-and-struvite-recovery.md",
+          "worked_example": "A mesophilic anaerobic digester processing 50 m³/d at 8000 mg/L COD (80% removal, Y_an = 0.08) routes 283.65 kg COD/d to methane, yielding 99.34 Nm³ CH₄/d at STP and 14.82 kW continuous CHP electricity (η_CHP = 0.36); side-stream struvite recovery (90% of 180 mg P/L across 20 m³/d centrate with 13.28 kg/d MgCl₂) yields 25.67 kg/d struvite crystals and co-captures 1.465 kg N/d.",
+          "objectives": [
+            "water-resources-closed-loop-environmental-engineering-10-objective-1",
+            "water-resources-closed-loop-environmental-engineering-10-objective-2",
+            "water-resources-closed-loop-environmental-engineering-10-objective-3"
+          ],
+          "question_ids": [
+            "water-resources-closed-loop-environmental-engineering-10:anaerobic-methane-yield-stp",
+            "water-resources-closed-loop-environmental-engineering-10:biogas-chp-electric-power",
+            "water-resources-closed-loop-environmental-engineering-10:struvite-crystal-yield",
+            "water-resources-closed-loop-environmental-engineering-10:struvite-nitrogen-captured",
+            "water-resources-closed-loop-environmental-engineering-10:magnesium-dosing-nutrient-audit",
+            "water-resources-closed-loop-environmental-engineering-10:anaerobic-struvite-select",
+            "water-resources-closed-loop-environmental-engineering-10:methanogen-souring-choice"
+          ],
+          "card_ids": [
+            "water-resources-closed-loop-environmental-engineering-10-card-1",
+            "water-resources-closed-loop-environmental-engineering-10-card-2",
+            "water-resources-closed-loop-environmental-engineering-10-card-3",
+            "water-resources-closed-loop-environmental-engineering-10-card-4",
+            "water-resources-closed-loop-environmental-engineering-10-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-module-11",
+      "title": "Rainwater Harvesting, Greywater Reuse & Closed-Loop Storage Reliability Budgets",
+      "source_ids": [
+        "wcee-mit-1-020",
+        "wcee-mit-1-061",
+        "wcee-epa-water"
+      ],
+      "lessons": [
+        {
+          "id": "water-resources-closed-loop-environmental-engineering-11",
+          "title": "Rainwater Harvesting, Greywater Reuse & Closed-Loop Storage Reliability Budgets",
+          "reading": "modules/11-rainwater-harvesting-greywater-reuse-and-storage-budgets.md",
+          "worked_example": "A 600 m² roof (C_r = 0.85, h_ff = 2.0 mm) harvests 13.26 m³ from a 28.0 mm storm; greywater reclamation (r_gw = 0.80, Y_tr = 0.75) achieves 60.0% closure cutting 40 m³/d makeup to 16.0 m³/d, a cooling tower at CoC = 4.0 holds 600 mg/L sump TDS, and a 60 m³ cistern across a 4-month dry-to-wet sequence achieves 95.83% volumetric reliability (Rippl S_crit = 45.0 m³).",
+          "objectives": [
+            "water-resources-closed-loop-environmental-engineering-11-objective-1",
+            "water-resources-closed-loop-environmental-engineering-11-objective-2",
+            "water-resources-closed-loop-environmental-engineering-11-objective-3"
+          ],
+          "question_ids": [
+            "water-resources-closed-loop-environmental-engineering-11:rainwater-storm-yield",
+            "water-resources-closed-loop-environmental-engineering-11:greywater-makeup-flow",
+            "water-resources-closed-loop-environmental-engineering-11:cooling-tower-coc-salinity",
+            "water-resources-closed-loop-environmental-engineering-11:storage-volumetric-reliability",
+            "water-resources-closed-loop-environmental-engineering-11:rinse-loop-bleed-audit",
+            "water-resources-closed-loop-environmental-engineering-11:rainwater-reuse-select",
+            "water-resources-closed-loop-environmental-engineering-11:first-flush-bias-choice"
+          ],
+          "card_ids": [
+            "water-resources-closed-loop-environmental-engineering-11-card-1",
+            "water-resources-closed-loop-environmental-engineering-11-card-2",
+            "water-resources-closed-loop-environmental-engineering-11-card-3",
+            "water-resources-closed-loop-environmental-engineering-11-card-4",
+            "water-resources-closed-loop-environmental-engineering-11-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-module-12",
+      "title": "Type-I/II Lab Ultrapure Water Make-vs.-Buy Lifecycle Cost & Cartridge Amortization",
+      "source_ids": [
+        "wcee-mit-1-020",
+        "wcee-epa-water",
+        "wcee-nist-water"
+      ],
+      "lessons": [
+        {
+          "id": "water-resources-closed-loop-environmental-engineering-12",
+          "title": "Type-I/II Lab Ultrapure Water Make-vs.-Buy Lifecycle Cost & Cartridge Amortization",
+          "reading": "modules/12-lab-ultrapure-water-make-vs-buy-and-cartridge-cost.md",
+          "worked_example": "An on-site Type-I RO + DI lab skid (18,000 CU CAPEX, r = 6%, N = 8 yr → CRF = 0.16104, 2898.65 CU/yr capital) delivering 12,000 L/yr with 3.0 cartridges (1350 CU/yr) and 900 CU/yr utilities/service achieves LCOW = 0.4291 CU/L vs. 2.50 CU/L bottled water (calendar-constrained breakeven 1777 L/yr), while adding a 6000 CU RO pre-stage pays back in 1.50 years.",
+          "objectives": [
+            "water-resources-closed-loop-environmental-engineering-12-objective-1",
+            "water-resources-closed-loop-environmental-engineering-12-objective-2",
+            "water-resources-closed-loop-environmental-engineering-12-objective-3"
+          ],
+          "question_ids": [
+            "water-resources-closed-loop-environmental-engineering-12:capital-recovery-annualized",
+            "water-resources-closed-loop-environmental-engineering-12:lcow-ultrapure-cu-per-l",
+            "water-resources-closed-loop-environmental-engineering-12:make-vs-buy-breakeven-vol",
+            "water-resources-closed-loop-environmental-engineering-12:ro-prestage-simple-payback",
+            "water-resources-closed-loop-environmental-engineering-12:calendar-cap-breakeven-audit",
+            "water-resources-closed-loop-environmental-engineering-12:ultrapure-cost-select",
+            "water-resources-closed-loop-environmental-engineering-12:wfi-scope-boundary-choice"
+          ],
+          "card_ids": [
+            "water-resources-closed-loop-environmental-engineering-12-card-1",
+            "water-resources-closed-loop-environmental-engineering-12-card-2",
+            "water-resources-closed-loop-environmental-engineering-12-card-3",
+            "water-resources-closed-loop-environmental-engineering-12-card-4",
+            "water-resources-closed-loop-environmental-engineering-12-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-module-13",
+      "title": "Virtual Lab: Synthetic RO Flux-Rejection, Settling-Column & UV-C Fluence Calibration",
+      "source_ids": [
+        "wcee-nist-water",
+        "wcee-mit-1-85",
+        "wcee-epa-water"
+      ],
+      "lessons": [
+        {
+          "id": "water-resources-closed-loop-environmental-engineering-13",
+          "title": "Virtual Lab: Synthetic RO Flux-Rejection, Settling-Column & UV-C Fluence Calibration",
+          "reading": "modules/13-virtual-lab-ro-settling-and-uvc-calibration.md",
+          "worked_example": "Reconciling all three synthetic virtual-lab CSVs confirms A_w = 25.0 LMH/MPa and B_s = 0.150 LMH across RO1–RO3 and RO6 while isolating polarization/scaling anomaly RO5 (−33.8% flux, 3.76× salt passage), verifies Stokes d_p² scaling across SC1–SC3 and SC6 while gating out transitional-drag SC5 (Re_p = 12.1, −50% slowdown), confirms k_UV = 0.010 m²/J while flagging particle-shielded UV5 (3.15 vs. 5.00-log), and keeps RO4/SC4/UV4 blank.",
+          "objectives": [
+            "water-resources-closed-loop-environmental-engineering-13-objective-1",
+            "water-resources-closed-loop-environmental-engineering-13-objective-2",
+            "water-resources-closed-loop-environmental-engineering-13-objective-3"
+          ],
+          "question_ids": [
+            "water-resources-closed-loop-environmental-engineering-13:lab-ro-permeability-aw",
+            "water-resources-closed-loop-environmental-engineering-13:lab-sc6-stokes-velocity",
+            "water-resources-closed-loop-environmental-engineering-13:lab-ro5-flux-deficit-audit",
+            "water-resources-closed-loop-environmental-engineering-13:lab-reconciliation-structured",
+            "water-resources-closed-loop-environmental-engineering-13:lab-diagnostics-select",
+            "water-resources-closed-loop-environmental-engineering-13:lab-sc5-reynolds-choice"
+          ],
+          "card_ids": [
+            "water-resources-closed-loop-environmental-engineering-13-card-1",
+            "water-resources-closed-loop-environmental-engineering-13-card-2",
+            "water-resources-closed-loop-environmental-engineering-13-card-3",
+            "water-resources-closed-loop-environmental-engineering-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-module-14",
+      "title": "Closed-Loop Water-Energy-Brine Trade-Offs, Treatment Train Selection & Uncertainty Budgets",
+      "source_ids": [
+        "wcee-mit-1-020",
+        "wcee-epa-water",
+        "wcee-nist-water"
+      ],
+      "lessons": [
+        {
+          "id": "water-resources-closed-loop-environmental-engineering-14",
+          "title": "Closed-Loop Water-Energy-Brine Trade-Offs, Treatment Train Selection & Uncertainty Budgets",
+          "reading": "modules/14-closed-loop-water-energy-brine-tradeoffs-and-uncertainty.md",
+          "worked_example": "Raising RO recovery from 50% to 80% cuts brine 75% (1.00 to 0.25 m³/m³) while boosting CF 2.5× (2.0 to 5.0); GUM quadrature yields u_r(v_s) = 8.62% (diameter d_p driving 86.2% of variance), u_r(h_L,0) = 14.39% at ε = 0.42 (porosity |s_ε| = 4.45 driving 86.0% of variance), and u_r(SEC_RO) = 4.39% (pump efficiency driving 46.8% of variance).",
+          "objectives": [
+            "water-resources-closed-loop-environmental-engineering-14-objective-1",
+            "water-resources-closed-loop-environmental-engineering-14-objective-2",
+            "water-resources-closed-loop-environmental-engineering-14-objective-3"
+          ],
+          "question_ids": [
+            "water-resources-closed-loop-environmental-engineering-14:stokes-quadrature-uncertainty",
+            "water-resources-closed-loop-environmental-engineering-14:ck-headloss-uncertainty",
+            "water-resources-closed-loop-environmental-engineering-14:variance-share-porosity-audit",
+            "water-resources-closed-loop-environmental-engineering-14:train-selection-structured",
+            "water-resources-closed-loop-environmental-engineering-14:uncertainty-tradeoff-select",
+            "water-resources-closed-loop-environmental-engineering-14:ro-sec-dominant-var-choice"
+          ],
+          "card_ids": [
+            "water-resources-closed-loop-environmental-engineering-14-card-1",
+            "water-resources-closed-loop-environmental-engineering-14-card-2",
+            "water-resources-closed-loop-environmental-engineering-14-card-3",
+            "water-resources-closed-loop-environmental-engineering-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-module-15",
+      "title": "Capstone Project Guide: Synthetic Closed-Loop Lab Water Treatment, Desalination, Disinfection & Reuse Utility Audit",
+      "source_ids": [
+        "wcee-mit-1-85",
+        "wcee-mit-1-020",
+        "wcee-epa-water"
+      ],
+      "lessons": [
+        {
+          "id": "water-resources-closed-loop-environmental-engineering-15",
+          "title": "Capstone Project Guide: Synthetic Closed-Loop Lab Water Treatment, Desalination, Disinfection & Reuse Utility Audit",
+          "reading": "assignments/capstone-water-utility-audit-guide.md",
+          "worked_example": "Rehearsal utility R_WTR_1 passes all five synthetic screens (v_c = 0.889 m/h, LSI_brine = +0.804, J_cap = 23.69 ≥ 20.00 LMH, R_obs = 99.05%, F_UV = 433.6 J/m², R_loop = 0.675, q_brine = 0.333, SEC = 1.315 kW·h/m³, LCOW = 3.297 CU/m³), whereas R_WTR_2 fails membrane, disinfection, and energy-cost; across P_WTR_1–P_WTR_4, P_WTR_2 is the unique all-pass design.",
+          "objectives": [
+            "water-resources-closed-loop-environmental-engineering-15-objective-1",
+            "water-resources-closed-loop-environmental-engineering-15-objective-2",
+            "water-resources-closed-loop-environmental-engineering-15-objective-3"
+          ],
+          "question_ids": [
+            "water-resources-closed-loop-environmental-engineering-15:capstone-rwtr1-lsi-brine",
+            "water-resources-closed-loop-environmental-engineering-15:capstone-rwtr1-obs-rejection",
+            "water-resources-closed-loop-environmental-engineering-15:capstone-pwtr4-lcow-audit",
+            "water-resources-closed-loop-environmental-engineering-15:capstone-audit-structured",
+            "water-resources-closed-loop-environmental-engineering-15:capstone-select",
+            "water-resources-closed-loop-environmental-engineering-15:capstone-rwtr2-uv-failure-choice"
+          ],
+          "card_ids": [
+            "water-resources-closed-loop-environmental-engineering-15-card-1",
+            "water-resources-closed-loop-environmental-engineering-15-card-2",
+            "water-resources-closed-loop-environmental-engineering-15-card-3",
+            "water-resources-closed-loop-environmental-engineering-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-module-16",
+      "title": "Cumulative Synthesis: Coupled Closed-Loop Facility Water-Energy-Brine Balance",
+      "source_ids": [
+        "wcee-mit-1-020",
+        "wcee-mit-1-85",
+        "wcee-mit-1-061"
+      ],
+      "lessons": [
+        {
+          "id": "water-resources-closed-loop-environmental-engineering-16",
+          "title": "Cumulative Synthesis: Coupled Closed-Loop Facility Water-Energy-Brine Balance",
+          "reading": "modules/15-cumulative-synthesis-closed-loop-facility-water-energy-balance.md",
+          "worked_example": "Perturbing nominal R_WTR_1 from Y = 0.75 to Y = 0.85 cuts specific brine 47.1% (0.333 to 0.176 m³/m³), yet jumps wall osmotic pressure +53.3% to 1.2305 MPa and stalls fixed-pressure flux at 12.99 LMH (< 20.00 LMH, requiring 2.031 MPa to restore flux, while Y = 0.90 breaches LSI_brine = +1.60); a coagulation upset dropping UVT from 0.94 to 0.78 quadruples α_e and cuts fluence to 348.6 J/m².",
+          "objectives": [
+            "water-resources-closed-loop-environmental-engineering-16-objective-1",
+            "water-resources-closed-loop-environmental-engineering-16-objective-2",
+            "water-resources-closed-loop-environmental-engineering-16-objective-3"
+          ],
+          "question_ids": [
+            "water-resources-closed-loop-environmental-engineering-16:synthesis-high-y-flux-cap",
+            "water-resources-closed-loop-environmental-engineering-16:synthesis-uvt-upset-fluence",
+            "water-resources-closed-loop-environmental-engineering-16:synthesis-min-tmp-restore-audit",
+            "water-resources-closed-loop-environmental-engineering-16:synthesis-pareto-structured",
+            "water-resources-closed-loop-environmental-engineering-16:synthesis-select",
+            "water-resources-closed-loop-environmental-engineering-16:synthesis-y90-lsi-cliff-choice"
+          ],
+          "card_ids": [
+            "water-resources-closed-loop-environmental-engineering-16-card-1",
+            "water-resources-closed-loop-environmental-engineering-16-card-2",
+            "water-resources-closed-loop-environmental-engineering-16-card-3",
+            "water-resources-closed-loop-environmental-engineering-16-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-module-17",
+      "title": "Case Analysis: Membrane & Probe Parameter Identifiability and Non-Operational Scope Audit",
+      "source_ids": [
+        "wcee-nist-water",
+        "wcee-mit-1-061",
+        "wcee-epa-water"
+      ],
+      "lessons": [
+        {
+          "id": "water-resources-closed-loop-environmental-engineering-17",
+          "title": "Case Analysis: Membrane & Probe Parameter Identifiability and Non-Operational Scope Audit",
+          "reading": "modules/16-case-analysis-membrane-probe-identifiability-and-scope.md",
+          "worked_example": "Fouled permeability Model M1 (A_w = 20.0 LMH/MPa, Π_m = 0.40 MPa) and severe polarization Model M2 (A_w = 30.0 LMH/MPa, Π_m = 0.80 MPa) both match J_w(1.60 MPa) = 24.00 LMH identically (rank-1 Jacobian degeneracy), yet separate cleanly at the safe 1.00 MPa low-pressure probe (12.00 vs. 6.00 LMH; 7.50σ at σ_J = 0.80 LMH) and DI flush probe (12.50σ), while conservative sizing reports 1.90 MPa for 30 LMH.",
+          "objectives": [
+            "water-resources-closed-loop-environmental-engineering-17-objective-1",
+            "water-resources-closed-loop-environmental-engineering-17-objective-2",
+            "water-resources-closed-loop-environmental-engineering-17-objective-3"
+          ],
+          "question_ids": [
+            "water-resources-closed-loop-environmental-engineering-17:case-m1-low-tmp-flux",
+            "water-resources-closed-loop-environmental-engineering-17:case-m2-low-tmp-flux",
+            "water-resources-closed-loop-environmental-engineering-17:case-probe-snr-audit",
+            "water-resources-closed-loop-environmental-engineering-17:case-identifiability-structured",
+            "water-resources-closed-loop-environmental-engineering-17:case-identifiability-select",
+            "water-resources-closed-loop-environmental-engineering-17:case-conservative-pump-bound-choice"
+          ],
+          "card_ids": [
+            "water-resources-closed-loop-environmental-engineering-17-card-1",
+            "water-resources-closed-loop-environmental-engineering-17-card-2",
+            "water-resources-closed-loop-environmental-engineering-17-card-3",
+            "water-resources-closed-loop-environmental-engineering-17-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Aqueous Carbonate Chemistry, Alkalinity, Hardness & Langelier Saturation Index (LSI) practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-1-objective-1",
+        "water-resources-closed-loop-environmental-engineering-1-objective-2",
+        "water-resources-closed-loop-environmental-engineering-1-objective-3",
+        "water-resources-closed-loop-environmental-engineering-outcome-1"
+      ],
+      "question_ids": [
+        "water-resources-closed-loop-environmental-engineering-1:total-hardness-caco3",
+        "water-resources-closed-loop-environmental-engineering-1:non-carbonate-hardness",
+        "water-resources-closed-loop-environmental-engineering-1:carbonate-alpha1-fraction",
+        "water-resources-closed-loop-environmental-engineering-1:feed-lsi-index",
+        "water-resources-closed-loop-environmental-engineering-1:brine-lsi-scaling-audit",
+        "water-resources-closed-loop-environmental-engineering-1:carbonate-lsi-select",
+        "water-resources-closed-loop-environmental-engineering-1:retrograde-calcite-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Coagulation-Flocculation Velocity Gradient G, Camp Number Gt & Rapid Mixing practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-2-objective-1",
+        "water-resources-closed-loop-environmental-engineering-2-objective-2",
+        "water-resources-closed-loop-environmental-engineering-2-objective-3",
+        "water-resources-closed-loop-environmental-engineering-outcome-1"
+      ],
+      "question_ids": [
+        "water-resources-closed-loop-environmental-engineering-2:rapid-mix-velocity-gradient",
+        "water-resources-closed-loop-environmental-engineering-2:paddle-drag-power",
+        "water-resources-closed-loop-environmental-engineering-2:flocculation-camp-number",
+        "water-resources-closed-loop-environmental-engineering-2:alum-alkalinity-consumed",
+        "water-resources-closed-loop-environmental-engineering-2:cold-water-viscosity-audit",
+        "water-resources-closed-loop-environmental-engineering-2:coagulation-flocculation-select",
+        "water-resources-closed-loop-environmental-engineering-2:sweep-floc-low-turbidity-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Stokes Discrete Settling, Reynolds Regime Bounds & Ideal Clarifier Surface Overflow Rate practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-3-objective-1",
+        "water-resources-closed-loop-environmental-engineering-3-objective-2",
+        "water-resources-closed-loop-environmental-engineering-3-objective-3",
+        "water-resources-closed-loop-environmental-engineering-outcome-1"
+      ],
+      "question_ids": [
+        "water-resources-closed-loop-environmental-engineering-3:stokes-settling-velocity",
+        "water-resources-closed-loop-environmental-engineering-3:clarifier-surface-overflow-rate",
+        "water-resources-closed-loop-environmental-engineering-3:discrete-bin-overall-removal",
+        "water-resources-closed-loop-environmental-engineering-3:inclined-plate-effective-area",
+        "water-resources-closed-loop-environmental-engineering-3:reynolds-regime-settling-audit",
+        "water-resources-closed-loop-environmental-engineering-3:settling-clarifier-select",
+        "water-resources-closed-loop-environmental-engineering-3:coarse-sand-stokes-error-choice",
+        "water-resources-closed-loop-environmental-engineering-3:symbolic-clarifier-overflow-velocity"
+      ],
+      "points": 10
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Granular-Media Filtration: Carman-Kozeny Clean-Bed Headloss, Cake Buildup & Backwash Balance practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-4-objective-1",
+        "water-resources-closed-loop-environmental-engineering-4-objective-2",
+        "water-resources-closed-loop-environmental-engineering-4-objective-3",
+        "water-resources-closed-loop-environmental-engineering-outcome-1"
+      ],
+      "question_ids": [
+        "water-resources-closed-loop-environmental-engineering-4:carman-kozeny-clean-headloss",
+        "water-resources-closed-loop-environmental-engineering-4:minimum-fluidization-headloss",
+        "water-resources-closed-loop-environmental-engineering-4:backwash-expanded-height",
+        "water-resources-closed-loop-environmental-engineering-4:backwash-water-fraction",
+        "water-resources-closed-loop-environmental-engineering-4:porosity-clogging-headloss-audit",
+        "water-resources-closed-loop-environmental-engineering-4:granular-filtration-select",
+        "water-resources-closed-loop-environmental-engineering-4:fluidization-independence-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Reverse Osmosis: Osmotic Pressure, Net Driving Pressure, Permeate Flux & Salt Rejection practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-5-objective-1",
+        "water-resources-closed-loop-environmental-engineering-5-objective-2",
+        "water-resources-closed-loop-environmental-engineering-5-objective-3",
+        "water-resources-closed-loop-environmental-engineering-outcome-2"
+      ],
+      "question_ids": [
+        "water-resources-closed-loop-environmental-engineering-5:vant-hoff-osmotic-pressure",
+        "water-resources-closed-loop-environmental-engineering-5:ro-permeate-flux",
+        "water-resources-closed-loop-environmental-engineering-5:ro-salt-rejection-pct",
+        "water-resources-closed-loop-environmental-engineering-5:ro-thermodynamic-min-sec",
+        "water-resources-closed-loop-environmental-engineering-5:erd-pumping-sec-audit",
+        "water-resources-closed-loop-environmental-engineering-5:reverse-osmosis-select",
+        "water-resources-closed-loop-environmental-engineering-5:polyamide-chlorine-choice",
+        "water-resources-closed-loop-environmental-engineering-5:symbolic-ro-net-permeate-flux",
+        "water-resources-closed-loop-environmental-engineering-5:graph-ro-permeate-flux-vs-tmp"
+      ],
+      "points": 13
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Concentration Polarization, Osmotic Backpressure & Membrane Fouling Flux Decline practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-6-objective-1",
+        "water-resources-closed-loop-environmental-engineering-6-objective-2",
+        "water-resources-closed-loop-environmental-engineering-6-objective-3",
+        "water-resources-closed-loop-environmental-engineering-outcome-2"
+      ],
+      "question_ids": [
+        "water-resources-closed-loop-environmental-engineering-6:concentration-polarization-modulus",
+        "water-resources-closed-loop-environmental-engineering-6:polarized-effective-ndp",
+        "water-resources-closed-loop-environmental-engineering-6:polarized-observed-rejection-pct",
+        "water-resources-closed-loop-environmental-engineering-6:cake-fouling-flux-decline",
+        "water-resources-closed-loop-environmental-engineering-6:sdi15-fouling-screen-audit",
+        "water-resources-closed-loop-environmental-engineering-6:cp-fouling-select",
+        "water-resources-closed-loop-environmental-engineering-6:cecp-mechanism-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Ion-Exchange Resin Capacity, Breakthrough & Continuous Electrodeionization (EDI) for Type-I/II Lab Water practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-7-objective-1",
+        "water-resources-closed-loop-environmental-engineering-7-objective-2",
+        "water-resources-closed-loop-environmental-engineering-7-objective-3",
+        "water-resources-closed-loop-environmental-engineering-outcome-2"
+      ],
+      "question_ids": [
+        "water-resources-closed-loop-environmental-engineering-7:ix-operating-capacity",
+        "water-resources-closed-loop-environmental-engineering-7:ix-breakthrough-volume",
+        "water-resources-closed-loop-environmental-engineering-7:edi-faraday-current",
+        "water-resources-closed-loop-environmental-engineering-7:edi-specific-energy",
+        "water-resources-closed-loop-environmental-engineering-7:pure-water-resistivity-audit",
+        "water-resources-closed-loop-environmental-engineering-7:ix-edi-select",
+        "water-resources-closed-loop-environmental-engineering-7:edi-hardness-scaling-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "UV-C Germicidal Fluence, Reactor Transmittance & Chick-Watson Log-Inactivation Kinetics practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-8-objective-1",
+        "water-resources-closed-loop-environmental-engineering-8-objective-2",
+        "water-resources-closed-loop-environmental-engineering-8-objective-3",
+        "water-resources-closed-loop-environmental-engineering-outcome-3"
+      ],
+      "question_ids": [
+        "water-resources-closed-loop-environmental-engineering-8:uvc-mean-irradiance",
+        "water-resources-closed-loop-environmental-engineering-8:uvc-delivered-fluence",
+        "water-resources-closed-loop-environmental-engineering-8:chick-watson-inactivation-pct",
+        "water-resources-closed-loop-environmental-engineering-8:cstr-short-circuit-lrv",
+        "water-resources-closed-loop-environmental-engineering-8:uvt-upset-lrv-audit",
+        "water-resources-closed-loop-environmental-engineering-8:uvc-disinfection-select",
+        "water-resources-closed-loop-environmental-engineering-8:cryptosporidium-uv-choice",
+        "water-resources-closed-loop-environmental-engineering-8:graph-uvc-log-inactivation-vs-fluence"
+      ],
+      "points": 12
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Activated-Sludge Monod BOD/COD Removal, Biomass Yield & Solids Retention Time (SRT) practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-9-objective-1",
+        "water-resources-closed-loop-environmental-engineering-9-objective-2",
+        "water-resources-closed-loop-environmental-engineering-9-objective-3",
+        "water-resources-closed-loop-environmental-engineering-outcome-3"
+      ],
+      "question_ids": [
+        "water-resources-closed-loop-environmental-engineering-9:cmas-effluent-substrate",
+        "water-resources-closed-loop-environmental-engineering-9:washout-minimum-srt",
+        "water-resources-closed-loop-environmental-engineering-9:cmas-mlvss-concentration",
+        "water-resources-closed-loop-environmental-engineering-9:aeration-oxygen-demand",
+        "water-resources-closed-loop-environmental-engineering-9:srt-sludge-oxygen-audit",
+        "water-resources-closed-loop-environmental-engineering-9:activated-sludge-select",
+        "water-resources-closed-loop-environmental-engineering-9:effluent-srt-independence-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Anaerobic Digestion, Methane Biogas Stoichiometry & Struvite Nutrient Recovery Mass Balances practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-10-objective-1",
+        "water-resources-closed-loop-environmental-engineering-10-objective-2",
+        "water-resources-closed-loop-environmental-engineering-10-objective-3",
+        "water-resources-closed-loop-environmental-engineering-outcome-3"
+      ],
+      "question_ids": [
+        "water-resources-closed-loop-environmental-engineering-10:anaerobic-methane-yield-stp",
+        "water-resources-closed-loop-environmental-engineering-10:biogas-chp-electric-power",
+        "water-resources-closed-loop-environmental-engineering-10:struvite-crystal-yield",
+        "water-resources-closed-loop-environmental-engineering-10:struvite-nitrogen-captured",
+        "water-resources-closed-loop-environmental-engineering-10:magnesium-dosing-nutrient-audit",
+        "water-resources-closed-loop-environmental-engineering-10:anaerobic-struvite-select",
+        "water-resources-closed-loop-environmental-engineering-10:methanogen-souring-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Rainwater Harvesting, Greywater Reuse & Closed-Loop Storage Reliability Budgets practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-11-objective-1",
+        "water-resources-closed-loop-environmental-engineering-11-objective-2",
+        "water-resources-closed-loop-environmental-engineering-11-objective-3",
+        "water-resources-closed-loop-environmental-engineering-outcome-4"
+      ],
+      "question_ids": [
+        "water-resources-closed-loop-environmental-engineering-11:rainwater-storm-yield",
+        "water-resources-closed-loop-environmental-engineering-11:greywater-makeup-flow",
+        "water-resources-closed-loop-environmental-engineering-11:cooling-tower-coc-salinity",
+        "water-resources-closed-loop-environmental-engineering-11:storage-volumetric-reliability",
+        "water-resources-closed-loop-environmental-engineering-11:rinse-loop-bleed-audit",
+        "water-resources-closed-loop-environmental-engineering-11:rainwater-reuse-select",
+        "water-resources-closed-loop-environmental-engineering-11:first-flush-bias-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Type-I/II Lab Ultrapure Water Make-vs.-Buy Lifecycle Cost & Cartridge Amortization practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-12-objective-1",
+        "water-resources-closed-loop-environmental-engineering-12-objective-2",
+        "water-resources-closed-loop-environmental-engineering-12-objective-3",
+        "water-resources-closed-loop-environmental-engineering-outcome-4"
+      ],
+      "question_ids": [
+        "water-resources-closed-loop-environmental-engineering-12:capital-recovery-annualized",
+        "water-resources-closed-loop-environmental-engineering-12:lcow-ultrapure-cu-per-l",
+        "water-resources-closed-loop-environmental-engineering-12:make-vs-buy-breakeven-vol",
+        "water-resources-closed-loop-environmental-engineering-12:ro-prestage-simple-payback",
+        "water-resources-closed-loop-environmental-engineering-12:calendar-cap-breakeven-audit",
+        "water-resources-closed-loop-environmental-engineering-12:ultrapure-cost-select",
+        "water-resources-closed-loop-environmental-engineering-12:wfi-scope-boundary-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-13-lab",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Virtual Lab: Synthetic RO Flux-Rejection, Settling-Column & UV-C Fluence Calibration (open practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-13-objective-1",
+        "water-resources-closed-loop-environmental-engineering-13-objective-2",
+        "water-resources-closed-loop-environmental-engineering-13-objective-3",
+        "water-resources-closed-loop-environmental-engineering-outcome-5"
+      ],
+      "question_ids": [
+        "water-resources-closed-loop-environmental-engineering-13:lab-ro-permeability-aw",
+        "water-resources-closed-loop-environmental-engineering-13:lab-sc6-stokes-velocity",
+        "water-resources-closed-loop-environmental-engineering-13:lab-ro5-flux-deficit-audit",
+        "water-resources-closed-loop-environmental-engineering-13:lab-reconciliation-structured",
+        "water-resources-closed-loop-environmental-engineering-13:lab-diagnostics-select",
+        "water-resources-closed-loop-environmental-engineering-13:lab-sc5-reynolds-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Closed-Loop Water-Energy-Brine Trade-Offs, Treatment Train Selection & Uncertainty Budgets practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-14-objective-1",
+        "water-resources-closed-loop-environmental-engineering-14-objective-2",
+        "water-resources-closed-loop-environmental-engineering-14-objective-3",
+        "water-resources-closed-loop-environmental-engineering-outcome-5",
+        "water-resources-closed-loop-environmental-engineering-outcome-6"
+      ],
+      "question_ids": [
+        "water-resources-closed-loop-environmental-engineering-14:stokes-quadrature-uncertainty",
+        "water-resources-closed-loop-environmental-engineering-14:ck-headloss-uncertainty",
+        "water-resources-closed-loop-environmental-engineering-14:variance-share-porosity-audit",
+        "water-resources-closed-loop-environmental-engineering-14:train-selection-structured",
+        "water-resources-closed-loop-environmental-engineering-14:uncertainty-tradeoff-select",
+        "water-resources-closed-loop-environmental-engineering-14:ro-sec-dominant-var-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone rehearsal: synthetic closed-loop lab water treatment, desalination, disinfection & reuse utility audit (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-15-objective-1",
+        "water-resources-closed-loop-environmental-engineering-15-objective-2",
+        "water-resources-closed-loop-environmental-engineering-15-objective-3",
+        "water-resources-closed-loop-environmental-engineering-outcome-6"
+      ],
+      "question_ids": [
+        "water-resources-closed-loop-environmental-engineering-15:capstone-rwtr1-lsi-brine",
+        "water-resources-closed-loop-environmental-engineering-15:capstone-rwtr1-obs-rejection",
+        "water-resources-closed-loop-environmental-engineering-15:capstone-pwtr4-lcow-audit",
+        "water-resources-closed-loop-environmental-engineering-15:capstone-audit-structured",
+        "water-resources-closed-loop-environmental-engineering-15:capstone-select",
+        "water-resources-closed-loop-environmental-engineering-15:capstone-rwtr2-uv-failure-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Synthesis: Coupled Closed-Loop Facility Water-Energy-Brine Balance practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-16-objective-1",
+        "water-resources-closed-loop-environmental-engineering-16-objective-2",
+        "water-resources-closed-loop-environmental-engineering-16-objective-3",
+        "water-resources-closed-loop-environmental-engineering-outcome-5",
+        "water-resources-closed-loop-environmental-engineering-outcome-6"
+      ],
+      "question_ids": [
+        "water-resources-closed-loop-environmental-engineering-16:synthesis-high-y-flux-cap",
+        "water-resources-closed-loop-environmental-engineering-16:synthesis-uvt-upset-fluence",
+        "water-resources-closed-loop-environmental-engineering-16:synthesis-min-tmp-restore-audit",
+        "water-resources-closed-loop-environmental-engineering-16:synthesis-pareto-structured",
+        "water-resources-closed-loop-environmental-engineering-16:synthesis-select",
+        "water-resources-closed-loop-environmental-engineering-16:synthesis-y90-lsi-cliff-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Membrane & Probe Parameter Identifiability and Non-Operational Scope Audit practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-17-objective-1",
+        "water-resources-closed-loop-environmental-engineering-17-objective-2",
+        "water-resources-closed-loop-environmental-engineering-17-objective-3",
+        "water-resources-closed-loop-environmental-engineering-outcome-5",
+        "water-resources-closed-loop-environmental-engineering-outcome-6"
+      ],
+      "question_ids": [
+        "water-resources-closed-loop-environmental-engineering-17:case-m1-low-tmp-flux",
+        "water-resources-closed-loop-environmental-engineering-17:case-m2-low-tmp-flux",
+        "water-resources-closed-loop-environmental-engineering-17:case-probe-snr-audit",
+        "water-resources-closed-loop-environmental-engineering-17:case-identifiability-structured",
+        "water-resources-closed-loop-environmental-engineering-17:case-identifiability-select",
+        "water-resources-closed-loop-environmental-engineering-17:case-conservative-pump-bound-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Synthetic closed-loop lab water utility audit milestones M1–M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Membrane and UV-C probe parameter-identifiability and non-operational scope audit case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/ro-flux-rejection-synthetic.csv",
+    "labs/settling-column-synthetic.csv",
+    "labs/uvc-fluence-inactivation-synthetic.csv",
+    "assignments/capstone-rehearsal.csv",
+    "assignments/capstone-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-25",
+      "summary": "Initial AI-assisted original Water Treatment, Membrane Desalination, Nutrient Recovery & Closed-Loop Lab Utilities course package across 14 proposed weeks (17 modules/lessons, 118 practice items with 17 seeded variants, 2 symbolic items, 2 interactive graph items, 80 retrieval cards, 5 synthetic CSV tables, optional closed-loop lab water utility capstone audit with separate worked example, and 6 Case studio self-checks). Remains partial, unreviewed, formative-only, and strictly educational with no potable-water certification, municipal permit approval, PE stamp, clinical/pharmaceutical WFI release, academic credit, or HR credentialing."
+    }
+  ],
+  "limitations": [
+    "This personal hobby and learning open-source STEM package is an AI-assisted, unreviewed, formative-only educational simulation (version 0.2.0); it provides no university academic credit, degree equivalency, or HR credentialing.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All water chemistries, flocculation basins, settling columns, RO membranes, EDI stacks, UV-C bioassays, bioreactors, storage budgets, and capstone utilities are strictly synthetic-original educational models rather than measured plant compliance data.",
+    "Confers no potable-water regulatory certification (EPA SDWA / NSF / WHO), no municipal water/wastewater/reuse permit approval, no Professional Engineer (PE) design stamp, and no clinical or pharmaceutical Water for Injection (WFI) release authorization.",
+    "Full Pitzer high-salinity geochemical speciation, multi-element 2D CFD spacer modeling, biodosimetry-validated UV-C reactor RTDs, biogas explosion safety engineering, and thermal ZLD crystallizer design are not implemented.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances (with tight complement-scaled tolerances on near-100% rejection and inactivation percentages).",
+    "Lifecycle cost and payback audits use arbitrary synthetic unitless currency (CU) rather than live municipal tariffs or equipment quotes."
+  ],
+  "intentionally_omitted": [
+    "Potable drinking-water regulatory certification (EPA SDWA, NSF/ANSI, WHO) and municipal water-operator licensure.",
+    "Municipal wastewater discharge or water-reuse permitting (NPDES) and Professional Engineer (PE) design stamps.",
+    "Clinical or pharmaceutical Water for Injection (WFI) and USP/EP compendial purified-water validation, endotoxin release, and GMP aseptic qualification.",
+    "Summative graded examinations, protected assessment keys, academic credit, HR credentialing, and qualified human subject-matter review."
+  ]
+}

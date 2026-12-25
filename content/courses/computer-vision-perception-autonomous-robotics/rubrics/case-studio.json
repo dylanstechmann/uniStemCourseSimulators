@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "course_id": "computer-vision-perception-autonomous-robotics",
+  "cases": [
+    {
+      "id": "computer-vision-perception-autonomous-robotics:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 13). Build the five-link synthetic autonomous lab-deck perception-to-grasp audit pipeline for the rehearsal and candidate CSVs: compute combined quadrature 3D grasp positioning error (lateral reprojection, stereo depth uncertainty, fiducial angular lever-arm error, and arm repeatability), continuous 99% P4P RANSAC compute latency, discrete IBVS stability margin under depth bias, C-space corridor clearance and trapezoidal motion time, and yield-adjusted open-hardware BOM cost-reduction factor. Document SI unit conversions, formulas, and synthetic-original provenance.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-15-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I converted all optical, stereo, control, clearance, motion, and economic inputs consistently and implemented all five coupled screening links (ε_grasp, t_RANSAC, η_IBVS, c_margin/T_move, F_cost).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified millimeter scaling in ε_lat, δz, and ε_reg, continuous P4P RANSAC trials N_req = ln(0.01)/ln(1 - w^4), and the trapezoidal cruise feasibility check Δs >= v_max^2/a_max.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I labeled all rows synthetic-original and documented every idealizing assumption explicitly.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 13). Reconcile rehearsal candidates R_CELL_1 and R_CELL_2 against all five synthetic screens and verify agreement with assignments/capstone-worked-example.md. Explain physically why R_CELL_2 passes C-space clearance and open-hardware BOM cost screens while failing 3D grasp error budget, RANSAC pose latency, and discrete IBVS stability.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-15-objective-1",
+        "computer-vision-perception-autonomous-robotics-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced all five quantitative outputs for R_CELL_1 and R_CELL_2 within rounding against the separate worked example.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I reported the exact per-link pass/fail pattern rather than collapsing distinct perception, compute, and control failures into one composite score.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I traced R_CELL_2 failures to physical geometry and parameter causes (narrow 80 mm baseline at 1.30 m standoff, 0.35 inlier ratio under clutter, and aggressive λ = 22 s^-1 amplified by 1.50x depth bias).",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link screening table for candidates P_CELL_1 through P_CELL_4, compute variance shares inside ε_grasp, identify P_CELL_2 as the unique all-pass evaluation candidate, and diagnose each failing candidate's dominant engineering bottleneck.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-15-objective-2",
+        "computer-vision-perception-autonomous-robotics-14-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed all five outputs accurately for P_CELL_1 through P_CELL_4 and identified P_CELL_2 as the unique all-pass evaluation candidate.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I quantified variance shares inside ε_grasp and demonstrated that quadratic stereo depth error δz dominates P_CELL_1 (97.6% of variance at Z = 1.60 m).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I separated P_CELL_1's single-knob standoff failure from P_CELL_3's RANSAC/IBVS/cost failures and P_CELL_4's C-space clearance, cycle-time, and cost failures.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 13). Perform a coupled sensitivity and identifiability audit: perturb standoff distance Z (+25%), inlier ratio w (halved from 0.50 to 0.25), and depth bias ρ_Z across candidates; verify what single gantry-height adjustment rescues P_CELL_1; and explain why a single planar calibration ring at one fixed standoff leaves focal-length error, standoff bias, and radial distortion degenerate.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-15-objective-2",
+        "computer-vision-perception-autonomous-robotics-16-objective-2",
+        "computer-vision-perception-autonomous-robotics-17-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I quantified quadratic Z^2 stereo scaling, exponential w^-4 RANSAC compute growth, and linear ρ_Z IBVS stability erosion across candidate configurations.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I verified that lowering P_CELL_1 standoff from 1.60 m to 0.80 m drops δz fourfold to 0.889 mm and ε_grasp to 0.991 mm with zero BOM cost penalty.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I diagnosed planar focal-vs-standoff-vs-k1 Jacobian rank deficiency and proposed multi-radius and multi-depth calibration probes to restore full rank.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Author the scope and non-operational safety boundary memo: state at least two idealizing assumptions (for example, static 2D corridor inflation without full 3D link swept volumes, Gaussian independent localization errors without occlusion outliers, rigid point-mass torque scaling without joint backlash, or synthetic unitless CU pricing), propose an analytical bounding check for each, and explicitly disclaim physical robot ISO-10218 safety certification, live actuator authorization, clinical lab automation approval, academic credit, and HR credentialing.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I stated at least two explicit physical or statistical idealizations in the five-link synthetic perception-to-grasp audit.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed a concrete non-operational analytical check or conservative margin calculation for each idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed physical robot ISO-10218 safety certification, live actuator authorization, clinical laboratory automation claims, academic credit, and HR credentialing.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics:case",
+      "prompt": "A synthetic overhead lab-deck camera (nominal f_0 = 1000 px) shows +16.00 px radial image displacement on a calibration target at X_0 = 0.40 m and standoff Z_0 = 1.00 m (r_0 = 0.40)—consistent with both pure focal-length error model M1 (δf = +40.0 px) and coupled standoff-bias plus pincushion-distortion model M2 (δZ = -0.020 m, k_1 = +0.125). Show via sensitivity Jacobian rank why single-ring planar observations leave (δf, δZ, k_1) non-identifiable, compute M1 vs M2 separation across inner-radius and multi-depth probes against a 0.40 px pixel noise floor, diagnose occlusion-induced RANSAC starvation and PnP flip failures, and report conservative localization bounds without claiming ISO-10218 safety certification, live actuator authorization, or clinical automation validation.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-13-objective-3",
+        "computer-vision-perception-autonomous-robotics-16-objective-3",
+        "computer-vision-perception-autonomous-robotics-17-objective-1",
+        "computer-vision-perception-autonomous-robotics-17-objective-2",
+        "computer-vision-perception-autonomous-robotics-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I proved Jacobian rank deficiency (rank 1 < 3) for single-ring planar observations and showed that adding inner-radius and multi-depth probes yields nonzero determinant +1920 and full rank 3.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I computed exact M1 versus M2 separations for Probe A (X = 0.20, Z = 1.00: 8.00 vs 5.00 px, 7.50σ), Probe B (X = 0.80, Z = 2.00: 16.00 vs 12.00 px, 10.00σ), and Probe C (X = 0.20, Z = 0.50: 16.00 vs 24.00 px, 20.00σ).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I analyzed occlusion failure modes (inlier ratio drop starving RANSAC budgets and planar PnP flip ambiguity) alongside residual unmodeled confounders such as tangential distortion and rolling-shutter skew.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I reported conservative bounds at the extended workspace envelope (46.14 px plus 2σ = 46.94 px) and explicitly disclaimed ISO-10218 safety certification, live actuator authorization, clinical automation claims, academic credit, and HR credentialing.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

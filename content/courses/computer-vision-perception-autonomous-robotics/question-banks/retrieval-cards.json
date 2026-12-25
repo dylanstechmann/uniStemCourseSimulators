@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "computer-vision-perception-autonomous-robotics",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "computer-vision-perception-autonomous-robotics-1-card-1",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-1",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-1-objective-1"
+      ],
+      "front": "Write the homogeneous pinhole projection equation linking camera-frame 3D point P_C to pixel coordinates (u, v).",
+      "back": "Z [u, v, 1]^T = K P_C, where K = [[f_x, s, c_x], [0, f_y, c_y], [0, 0, 1]] with f_x = f / p_x and f_y = f / p_y."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-1-card-2",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-1",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-1-objective-1"
+      ],
+      "front": "Why can a single monocular pinhole camera not recover absolute metric depth Z from one pixel (u, v) alone?",
+      "back": "Scaling (X, Y, Z) by any α > 0 leaves normalized image coordinates (X/Z, Y/Z) unchanged, collapsing an entire 3D ray to one pixel."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-1-card-3",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-1",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-1-objective-2"
+      ],
+      "front": "State the formulas for ground sampling distance (GSD) Δs and horizontal field of view FOV_x.",
+      "back": "Δs = Z / f_x (metric width per pixel at standoff Z) and FOV_x = 2 arctan(W / (2 f_x)) for sensor width W pixels."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-1-card-4",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-1",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-1-objective-3"
+      ],
+      "front": "How does Brown-Conrady radial distortion modify normalized radius r, and how does corner shift scale with r?",
+      "back": "r_d = r (1 + k_1 r^2 + k_2 r^4); the dominant radial pixel shift f k_1 r^3 scales cubically with r (8× larger when r doubles)."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-1-card-5",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-1",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-1-objective-3"
+      ],
+      "front": "Distinguish barrel distortion from pincushion distortion by the sign of k_1.",
+      "back": "Negative k_1 < 0 pulls outer rays inward (barrel distortion), whereas positive k_1 > 0 pushes outer rays outward (pincushion distortion)."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-2-card-1",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-2",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-2-objective-1"
+      ],
+      "front": "What two algebraic conditions define a valid 3D rotation matrix R in SO(3)?",
+      "back": "Orthonormality R^T R = I_3 and right-handed proper rotation determinant det(R) = +1 (excluding mirror reflections with det = -1)."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-2-card-2",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-2",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-2-objective-1"
+      ],
+      "front": "Write the exact analytical inverse of a 4 × 4 homogeneous rigid transformation T_BA in SE(3).",
+      "back": "T_AB = T_BA^{-1} has top-left rotation R_BA^T and top-right translation -R_BA^T t_BA (never simply -t_BA)."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-2-card-3",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-2",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-2-objective-1"
+      ],
+      "front": "State the hand-eye calibration equation A X = X B and the geometric motion condition required to solve it uniquely.",
+      "back": "Relative flange motion A and camera motion B satisfy A X = X B; at least two motions with non-parallel rotation axes are needed for unique X."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-2-card-4",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-2",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-2-objective-2"
+      ],
+      "front": "How many degrees of freedom does a planar homography H have, and how many correspondences are needed for DLT?",
+      "back": "A 3 × 3 homography defined up to nonzero scale has 8 DoF, requiring at least 4 non-collinear 2D-to-2D point correspondences."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-2-card-5",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-2",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-2-objective-3"
+      ],
+      "front": "Why should ArUco fiducials be placed around a lab deck's outer perimeter rather than using one small corner tag?",
+      "back": "Marker yaw noise σ_ψ = σ_c / (sqrt(2) s_m) amplifies by L_ext / (sqrt(2) s_m) when extrapolated; perimeter tags keep targets inside the convex hull."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-3-card-1",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-3",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-3-objective-1"
+      ],
+      "front": "Write the calibrated Essential matrix constraint, its factorization E = [t]_x R, and its singular-value signature.",
+      "back": "x_2^T E x_1 = 0 with E = [t]_x R; E has 5 DoF, rank 2, and singular values (σ, σ, 0) where σ = ||t||_2."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-3-card-2",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-3",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-3-objective-1"
+      ],
+      "front": "How does the uncalibrated Fundamental matrix F relate to E, and how many degrees of freedom does F have?",
+      "back": "F = K_2^{-T} E K_1^{-1} maps pixel coordinates via u_2^T F u_1 = 0, satisfies det(F) = 0 (rank 2), and has 7 DoF."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-3-card-3",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-3",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-3-objective-2"
+      ],
+      "front": "State the exact geometric point-to-epipolar-line distance in pixels for pixel u_2 and line l_2 = (a, b, c)^T.",
+      "back": "d_perp(u_2, l_2) = |a u_2 + b v_2 + c| / sqrt(a^2 + b^2), normalizing the scale-dependent algebraic residual by the line normal."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-3-card-4",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-3",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-3-objective-2"
+      ],
+      "front": "Why is Hartley isotropic point normalization mandatory before running the linear 8-point algorithm?",
+      "back": "Raw pixel products u_1 u_2 ~ 10^6 make A^T A severely ill-conditioned; centering and scaling mean radius to sqrt(2) stabilizes SVD estimation."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-3-card-5",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-3",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-3-objective-3"
+      ],
+      "front": "What geometric simplification does horizontal stereo rectification achieve, and when does it break down?",
+      "back": "Rectification rotates both virtual cameras so matching epipolar lines align on identical rows (v_L = v_R); it fails under forward motion when epipoles enter the image."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-4-card-1",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-4",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-4-objective-1"
+      ],
+      "front": "Write the rectified stereo triangulation equations for depth z and lateral coordinates (X, Y) from disparity d.",
+      "back": "z = f B / d, X = (u_L - c_x) B / d, and Y = (v_L - c_y) B / d, where d = u_L - u_R > 0."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-4-card-2",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-4",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-4-objective-2"
+      ],
+      "front": "Derive and state the first-order quadratic stereo depth-uncertainty equation δz.",
+      "back": "Differentiating z = f B / d yields |∂z/∂d| = z^2 / (f B), so δz = z^2 δd / (f B), quadrupling whenever standoff z doubles."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-4-card-3",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-4",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-4-objective-2"
+      ],
+      "front": "How do you solve for the minimum stereo baseline B_min required to meet depth tolerance δz_max at standoff z?",
+      "back": "Rearrange δz = z^2 δd / (f B) to obtain B_min = z^2 δd / (f δz_max)."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-4-card-4",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-4",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-4-objective-3"
+      ],
+      "front": "Explain the physical trade-off in widening stereo baseline B on a robotic lab bench.",
+      "back": "Wider baseline halves depth error δz at fixed z, yet increases near-field blind range z_min = f B / d_max and worsens tall-labware occlusion."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-4-card-5",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-4",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-4-objective-3"
+      ],
+      "front": "Why do passive stereo cameras fail on uniform transparent flasks and periodic 96-well microplates?",
+      "back": "Textureless glass yields flat matching-cost curves while identical repeating wells create periodic aliasing disparity jumps along scanlines."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-5-card-1",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-5",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-5-objective-1"
+      ],
+      "front": "What computational speedup results from factoring a 2D k × k separable Gaussian filter into two 1D passes?",
+      "back": "Direct convolution takes k^2 MACs/px versus 2k MACs/px for sequential 1D passes, giving speedup S_sep = k / 2 (4.5× for 9 × 9)."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-5-card-2",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-5",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-5-objective-1"
+      ],
+      "front": "Why do Sobel gradient kernels combine 1D finite differences with an orthogonal [1, 2, 1] smoothing filter?",
+      "back": "Orthogonal smoothing attenuates high-frequency CMOS pixel readout noise that raw unsmoothed finite differences otherwise amplify severely."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-5-card-3",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-5",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-5-objective-1"
+      ],
+      "front": "Summarize the roles of non-maximum suppression (NMS) and dual-threshold hysteresis inside Canny edge detection.",
+      "back": "NMS thins gradient ramps to 1 px ridges along gradient direction θ; hysteresis retains weak edges between T_low and T_high only when linked to strong edges."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-5-card-4",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-5",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-5-objective-2"
+      ],
+      "front": "Write the closed-form 1D parabolic sub-pixel peak offset Δu from sampled neighbors (I_{-1}, I_0, I_{+1}).",
+      "back": "Δu = (I_{-1} - I_{+1}) / (2 (I_{-1} - 2 I_0 + I_{+1})), bounded inside [-0.5, +0.5] px around a valid discrete maximum."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-5-card-5",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-5",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-5-objective-3"
+      ],
+      "front": "How do pixel clipping (saturation) and asymmetric specular glare corrupt intensity-weighted centroids?",
+      "back": "Clipped highlights flatten peaks and off-center reflections break brightness symmetry, pulling centroids systematically away from true geometric centers."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-6-card-1",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-6",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-6-objective-1"
+      ],
+      "front": "State the Harris corner response score R and explain its sign for flat patches, straight edges, and corners.",
+      "back": "R = det(M) - κ (tr M)^2; R ≈ 0 on flat regions, R < 0 along straight edges (λ_1 >> λ_2 ≈ 0), and R >> 0 at strong 2D corners."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-6-card-2",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-6",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-6-objective-1"
+      ],
+      "front": "How does Lowe's descriptor ratio test (d_1 / d_2 < τ) filter false matches on repetitive labware?",
+      "back": "Ambiguous identical wells or caps have nearly equal first and second nearest descriptor distances (d_1 / d_2 ≈ 1) and are cleanly rejected."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-6-card-3",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-6",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-6-objective-2"
+      ],
+      "front": "Write the exact probabilistic RANSAC iteration bound N for confidence p, inlier ratio w, and minimal subset size s.",
+      "back": "N = ceil(ln(1 - p) / ln(1 - w^s)); for small w^s, N scales exponentially as w^{-s}."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-6-card-4",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-6",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-6-objective-2"
+      ],
+      "front": "Why does halving inlier ratio w from 0.50 to 0.25 multiply P4P RANSAC (s = 4) iterations more than sixteenfold?",
+      "back": "Because pure-inlier subset probability w^4 drops by 2^4 = 16× (from 1/16 to 1/256), pushing 99% trials from 72 to 1177."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-6-card-5",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-6",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-6-objective-3"
+      ],
+      "front": "Define the Perspective-n-Point (PnP) problem and name a key geometric failure mode for planar targets.",
+      "back": "PnP estimates 6-DoF pose (R, t) minimizing 2D reprojection error from 3D-to-2D matches; planar patches viewed nearly head-on suffer mirrored tilt pose-flip ambiguity."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-7-card-1",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-7",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-7-objective-1"
+      ],
+      "front": "How does depth Z enter the translational versus rotational columns of the 2 × 6 IBVS interaction matrix L_s?",
+      "back": "Translational columns 1–3 scale inversely with depth as 1 / Z, whereas rotational columns 4–6 depend solely on normalized (x, y) and are independent of Z."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-7-card-2",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-7",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-7-objective-1"
+      ],
+      "front": "Why does Image-Based Visual Servoing (IBVS) eliminate steady-state hand-eye calibration bias compared with open-loop grasping?",
+      "back": "Driving image feature error e = s - s* directly to zero in sensor space absorbs moderate static extrinsic and kinematic calibration errors."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-7-card-3",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-7",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-7-objective-2"
+      ],
+      "front": "Write the continuous IBVS settling time t_s and the discrete sampled stability bounds for η = λ T_s.",
+      "back": "t_s = ln(e_0 / e_tol) / λ; discrete updates e_{k+1} = (1 - λ T_s) e_k converge monotonically for 0 < λ T_s <= 1, oscillate for 1 < λ T_s < 2, and diverge for >= 2."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-7-card-4",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-7",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-7-objective-3"
+      ],
+      "front": "Explain the asymmetric stability impact of overestimating versus underestimating depth Z_hat in IBVS.",
+      "back": "Effective gain scales as λ_eff = λ (Z_hat / Z); underestimating depth slows motion safely, whereas overestimating depth inflates gain and can destabilize the loop."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-7-card-5",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-7",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-7-objective-3"
+      ],
+      "front": "What is Chaumette's camera-retreat singularity in point-based IBVS?",
+      "back": "Commanding a pure 180° optical-axis roll pulls opposite point features straight through the image center, driving pure backward translation v_z -> -infinity."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-8-card-1",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-8",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-8-objective-1"
+      ],
+      "front": "State the two recursive steps of the Extended Kalman Filter (EKF) covariance update.",
+      "back": "Prediction propagates Σ_bar = G Σ G^T + R (widening uncertainty); correction computes S = H Σ_bar H^T + Q, K = Σ_bar H^T S^{-1}, and Σ = (I - K H) Σ_bar."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-8-card-2",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-8",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-8-objective-1"
+      ],
+      "front": "Write the 1D Kalman precision-addition law and state what it implies about posterior standard deviation σ_post.",
+      "back": "1 / σ_post^2 = 1 / σ_bar^2 + 1 / σ_z^2, guaranteeing σ_post is strictly smaller than both the prior σ_bar and the sensor noise σ_z."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-8-card-3",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-8",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-8-objective-2"
+      ],
+      "front": "How does position standard deviation grow over N blind open-loop odometry steps with independent variance σ_w^2?",
+      "back": "Variance grows linearly (σ_N^2 = σ_0^2 + N σ_w^2), so open-loop standard deviation drifts as sqrt(N)."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-8-card-4",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-8",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-8-objective-3"
+      ],
+      "front": "Define the squared Mahalanobis innovation distance d_M^2 and its purpose in EKF localization.",
+      "back": "d_M^2 = ν^T S^{-1} ν follows χ_m^2 under valid inliers; gating against a threshold (e.g., 9.0 for 1D 3σ) blocks reflection outliers before they corrupt state."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-8-card-5",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-8",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-8-objective-3"
+      ],
+      "front": "Why does a standard EKF become overconfident under large heading uncertainty and fail on kidnapped-robot ambiguity?",
+      "back": "First-order Jacobians miss curved cos/sin banana spread (underestimating covariance), and unimodal Gaussians cannot track two disjoint hypotheses simultaneously."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-9-card-1",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-9",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-9-objective-1"
+      ],
+      "front": "Formulate the MAP pose-graph SLAM objective and the Gauss-Newton sparse normal equations.",
+      "back": "Minimize Σ e_ij^T Ω_ij e_ij via iterative linear solves H Δx = -b, where H = Σ J_ij^T Ω_ij J_ij is the sparse global information matrix."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-9-card-2",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-9",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-9-objective-1"
+      ],
+      "front": "Why must at least one pose node be anchored (or given a global prior) before solving pose-graph normal equations?",
+      "back": "Relative edge factors are invariant to global rigid shifts/rotations (gauge freedom), leaving an unanchored information matrix H strictly singular."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-9-card-3",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-9",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-9-objective-2"
+      ],
+      "front": "Contrast the sparsity of the pose-graph information matrix H against the joint covariance matrix Σ = H^{-1}.",
+      "back": "H retains nonzero off-diagonal blocks only along directly observed graph edges (enabling O(N) sparse Cholesky solves), whereas Σ = H^{-1} turns completely dense."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-9-card-4",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-9",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-9-objective-2"
+      ],
+      "front": "How does closing a loop back to the anchor affect both end-node variance and Hessian condition number κ(H)?",
+      "back": "Precision adds in parallel with the chain (slashing variance), and lifting λ_min sharply cuts κ(H) (from 6.854 to 3.000 in the 2-node model)."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-9-card-5",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-9",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-9-objective-3"
+      ],
+      "front": "How does the Huber robust kernel modify IRLS edge weights w_H(r) for outlier residuals |r| > δ?",
+      "back": "Huber sets w_H(r) = 1 for |r| <= δ and w_H(r) = δ / |r| for |r| > δ, capping single-outlier leverage linearly instead of quadratically."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-10-card-1",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-10",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-10-objective-1"
+      ],
+      "front": "Write the log-odds transformation l = logit(p) and its logistic-sigmoid inverse p = σ(l).",
+      "back": "l = ln(p / (1 - p)) and p = 1 / (1 + exp(-l)), mapping p = 0.50 to l = 0 cleanly."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-10-card-2",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-10",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-10-objective-1"
+      ],
+      "front": "State the recursive binary Bayes occupancy-grid update equation in log-odds form.",
+      "back": "l_t(m_i) = l_{t-1}(m_i) + l_sens - l_0, turning multiplicative Bayesian fusion into fast additive updates without floating-point underflow."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-10-card-3",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-10",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-10-objective-1"
+      ],
+      "front": "Why is log-odds clamping [l_min, l_max] essential on dynamic laboratory benches?",
+      "back": "Clamping caps occupancy saturation so relocated reagent bottles or removed trays clear within a few free-space scans rather than thousands."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-10-card-4",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-10",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-10-objective-2"
+      ],
+      "front": "Define C-space obstacle inflation via the Minkowski sum and state R_eff for circular bodies.",
+      "back": "O_C = O (+) (-R(0)) transfers robot geometry onto obstacles so the robot becomes a point; circular disks inflate to R_eff = r_obs + r_rob + c_safe."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-10-card-5",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-10",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-10-objective-3"
+      ],
+      "front": "State the free C-space channel condition between two obstacles spaced D_c apart and the discrete grid padding term.",
+      "back": "Free channel W_C = D_c - 2 R_eff >= 0 must hold for passability; rasterizing onto cells of width Δg introduces up to (sqrt(2)/2) Δg diagonal padding."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-11-card-1",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-11",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-11-objective-1"
+      ],
+      "front": "Define A* evaluation function f(n) and distinguish admissibility from consistency (monotonicity).",
+      "back": "f(n) = g(n) + h(n); admissible means 0 <= h(n) <= h*(n), while consistent means h(n) <= c(n, n') + h(n') (guaranteeing no closed-node reopenings)."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-11-card-2",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-11",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-11-objective-1"
+      ],
+      "front": "Why is Manhattan distance inadmissible on an 8-connected grid, and what tighter admissible heuristic replaces it?",
+      "back": "Diagonal moves cost sqrt(2) < 2 so Manhattan overestimates true cost; octile distance h_oct = sqrt(2) min(Δx, Δy) + |Δx - Δy| is exact and admissible."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-11-card-3",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-11",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-11-objective-2"
+      ],
+      "front": "What exact suboptimality guarantee does Weighted A* (f = g + w h, w > 1) provide when h is admissible?",
+      "back": "The first goal popped by Weighted A* satisfies C_found <= w C*, trading bounded path detour for faster search expansion."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-11-card-4",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-11",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-11-objective-3"
+      ],
+      "front": "State the reachable workspace annulus and inverse-kinematics cos(θ_2) equation for a 2-link planar arm.",
+      "back": "Reachability requires |L_1 - L_2| <= r <= L_1 + L_2, with cos(θ_2) = (r^2 - L_1^2 - L_2^2) / (2 L_1 L_2)."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-11-card-5",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-11",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-11-objective-3"
+      ],
+      "front": "Write the Jacobian determinant det(J) of a 2-link planar arm and identify its kinematic singularities.",
+      "back": "det(J) = L_1 L_2 sin(θ_2); manipulability peaks at θ_2 = ±90° and vanishes at outstretched (0°) and folded (180°) singularities where joint speeds explode."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-12-card-1",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-12",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-12-objective-1"
+      ],
+      "front": "Why do grid-based planners like A* fail on 6-DoF articulated manipulators?",
+      "back": "Discretizing d joints into K bins spawns K^d cells (20^6 = 64 million for 6 DoF), hitting the exponential curse of dimensionality."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-12-card-2",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-12",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-12-objective-1"
+      ],
+      "front": "Contrast PRM, standard RRT, and RRT* in terms of query mode and asymptotic optimality.",
+      "back": "PRM builds a reusable multi-query roadmap; RRT is single-query and probabilistically complete yet almost surely suboptimal; RRT* rewires inside r_n for asymptotic optimality."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-12-card-3",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-12",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-12-objective-2"
+      ],
+      "front": "Write the uniform narrow-passage hit probability bound N for passage volume fraction p_pass and confidence p_hit.",
+      "back": "N = ceil(ln(1 - p_hit) / ln(1 - p_pass)), with expected samples to first hit E[N] = 1 / p_pass."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-12-card-4",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-12",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-12-objective-2"
+      ],
+      "front": "State the RRT* rewiring radius scaling law r_n in d-dimensional configuration space.",
+      "back": "r_n = min(γ (ln(n) / n)^(1/d), η), maintaining logarithmic O(ln n) neighbor degree while converging asymptotically to optimal paths."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-12-card-5",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-12",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-12-objective-3"
+      ],
+      "front": "How does discrete edge-check step size prevent obstacle tunneling in sampling-based planners?",
+      "back": "Subdividing every segment at spacing δ_check <= 0.5 c_min (or exact chord limit) prevents adjacent sample points from straddling and tunneling through thin vials."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-13-card-1",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-13",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-13-objective-1"
+      ],
+      "front": "What strict rule governs blank cells K4, S4, and B4 across the three virtual-lab synthetic CSVs?",
+      "back": "Leave blank telemetry cells un-imputed as missing in the CSV, never zero-fill, and clearly label any model-based estimate separately from observations."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-13-card-2",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-13",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-13-objective-1"
+      ],
+      "front": "Why must calibration row K5 (reproj_rmse_px = 3.45 px) be excluded from baseline radial-distortion k_1 fitting?",
+      "back": "K5 breaches the 1.0 px RMSE gate with +61.5% corner-shift excess from focus blur and higher-order/tangential distortion, biasing baseline k_1 if included."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-13-card-3",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-13",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-13-objective-2"
+      ],
+      "front": "How does stereo row S5 (rect_row_err_px = 2.35 px) diagnose mechanical rectification tilt rather than normal noise?",
+      "back": "Vertical epipolar row error exceeds the 0.50 px gate, causing shifted-row correlation mismatch and 4.7× depth error blow-up (9.40 mm vs 2.00 mm)."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-13-card-4",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-13",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-13-objective-3"
+      ],
+      "front": "What two simultaneous failures appear in virtual-lab row B5 (w = 0.20, s = 4, capped at 500 trials, clearance 3.2 mm)?",
+      "back": "Heavy occlusion requires 2876 RANSAC trials (500-trial cap slashes success to 55.1%) while under-sampled RRT violates the 10 mm clearance gate."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-14-card-1",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-14",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-14-objective-1"
+      ],
+      "front": "State the cruise feasibility condition and total time formulas for trapezoidal versus triangular velocity profiles.",
+      "back": "If Δs >= v_max^2 / a_max, T_trap = Δs / v_max + v_max / a_max; for short hops Δs < v_max^2 / a_max, cruise vanishes and T_tri = 2 sqrt(Δs / a_max)."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-14-card-2",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-14",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-14-objective-1"
+      ],
+      "front": "State peak velocity and peak acceleration magnitudes for a rest-to-rest cubic polynomial joint spline over duration T.",
+      "back": "Peak speed is 1.50 |Δq| / T at t = T / 2 and peak acceleration is 6 |Δq| / T^2 at endpoints t = 0 and t = T."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-14-card-3",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-14",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-14-objective-2"
+      ],
+      "front": "Write the joint peak torque requirement τ_req and explain why open-loop stepper arms require SF_τ >= 1.5–2.0.",
+      "back": "τ_req = I_eff α_max + m g L_cm + τ_f; dropping SF_τ < 1 causes silent step loss that desynchronizes forward kinematics until re-homed."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-14-card-4",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-14",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-14-objective-3"
+      ],
+      "front": "Write the yield-adjusted open-hardware unit cost c_unit and cost-reduction factor F_cost equations.",
+      "back": "c_unit = C_fix / N_batch + c_var / Y and F_cost = P_buy / c_unit (all in synthetic unitless CU, never live commercial quotes)."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-15-card-1",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-15",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-15-objective-1"
+      ],
+      "front": "List the five coupled screening links and synthetic teaching thresholds of the autonomous lab-deck capstone audit.",
+      "back": "Link 1: ε_grasp <= 2.50 mm; Link 2: t_RANSAC <= 20.0 ms; Link 3: η_IBVS <= 1.00; Link 4: c_margin >= 10.0 mm & T_move <= 2.20 s; Link 5: F_cost >= 3.00 fold."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-15-card-2",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-15",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-15-objective-2"
+      ],
+      "front": "Compare rehearsal cells R_CELL_1 and R_CELL_2 in assignments/capstone-rehearsal.csv.",
+      "back": "R_CELL_1 passes all five screens (0.991 mm, 8.56 ms, 0.400, 20.0 mm/1.70 s, 4.00 fold); R_CELL_2 passes Links 4–5 but fails Links 1, 2, and 3."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-15-card-3",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-15",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-15-objective-2"
+      ],
+      "front": "Which evaluation candidate uniquely passes all five capstone screens, and why does P_CELL_1 fail?",
+      "back": "P_CELL_2 uniquely passes all five screens; P_CELL_1 fails solely on Link 1 (3.599 mm) because Z = 1.60 m inflates δz to 3.556 mm."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-15-card-4",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-15",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-15-objective-3"
+      ],
+      "front": "What operational and regulatory claims are explicitly disclaimed by the synthetic capstone audit?",
+      "back": "Zero physical robot ISO-10218 safety certification, zero live actuator authorization, zero clinical lab automation validation, zero academic credit, and zero HR credentialing."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-16-card-1",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-16",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-16-objective-1"
+      ],
+      "front": "Prove the local variance-share elasticity law for a quadrature 3D grasp positioning error budget.",
+      "back": "Differentiating ε_grasp^2 = Σ u_i^2 gives (dε_grasp / ε_grasp) / (du_k / u_k) = u_k^2 / ε_grasp^2 = S_k, the exact variance share of component k."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-16-card-2",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-16",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-16-objective-2"
+      ],
+      "front": "Why does replacing a 0.25 mm desktop arm with a 0.02 mm industrial arm barely improve P_CELL_1 at Z = 1.60 m?",
+      "back": "Stereo depth δz drives 97.6% of P_CELL_1 grasp variance while arm repeatability drives under 0.5%, so upgrading the arm cuts total error by less than 0.3%."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-16-card-3",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-16",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-16-objective-2"
+      ],
+      "front": "How does a single zero-BOM setup edit rescue evaluation candidate P_CELL_1 cleanly?",
+      "back": "Lowering the stereo gantry from Z = 1.60 m to 0.80 m slashes δz fourfold to 0.889 mm and halves ε_lat, dropping ε_grasp from 3.599 mm to 0.991 mm."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-16-card-4",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-16",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-16-objective-3"
+      ],
+      "front": "Write the minimum monotonic discrete IBVS settling time t_{s,min} coupling perception depth bias ρ_Z and frame period T_s.",
+      "back": "Enforcing λ ρ_Z T_s <= 1 yields t_{s,min} = ρ_Z T_s ln(e_0 / e_tol), linking stereo bias and RANSAC frame latency directly to closed-loop speed."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-17-card-1",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-17",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-17-objective-1"
+      ],
+      "front": "Write the linearized radial pixel error model Δu(X, Z) showing why single-ring planar observations leave (δf, δZ, k_1) degenerate.",
+      "back": "Δu = (X/Z) δf - (f_0 X / Z^2) δZ + f_0 (X/Z)^3 k_1; repeating one (X_0, Z_0) gives identical Jacobian rows with rank 1 < 3."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-17-card-2",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-17",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-17-objective-1"
+      ],
+      "front": "Why does sampling ten different radii on a single constant-depth plane Z = Z_0 still leave (δf, δZ, k_1) non-identifiable?",
+      "back": "On a flat constant-Z plane, column 2 (-f_0 X / Z_0^2) remains strictly proportional to column 1 (X / Z_0), capping Jacobian rank at 2 < 3."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-17-card-3",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-17",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-17-objective-2"
+      ],
+      "front": "How do orthogonal Probes A (inner radius) and B (elevated Z lift) achieve full rank and separate M1 from M2?",
+      "back": "Baseline + Probe A + Probe B yield det(J) = +1920 != 0 (rank 3), separating M1 vs M2 at 7.50σ (Probe A: 8 vs 5 px) and 10.0σ (Probe B: 16 vs 12 px)."
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-17-card-4",
+      "lesson_id": "computer-vision-perception-autonomous-robotics-17",
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-17-objective-3"
+      ],
+      "front": "What conservative reporting rule applies before orthogonal probes settle competing calibration models M1 and M2?",
+      "back": "Report the worst-case upper envelope across consistent models plus 2σ measurement uncertainty (46.14 + 0.80 = 46.94 px) and list residual confounders explicitly."
+    }
+  ]
+}

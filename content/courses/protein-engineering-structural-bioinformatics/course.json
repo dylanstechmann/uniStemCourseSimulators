@@ -1,0 +1,1770 @@
+{
+  "schema_version": "1.0",
+  "id": "protein-engineering-structural-bioinformatics",
+  "title": "Protein Engineering, Structural Biology & Computational Drug Design",
+  "description": "University-level bioengineering and structural bioinformatics course covering polypeptide backbone geometry, peptide-bond planarity, and Ramachandran energetics; two-state protein folding thermodynamics (dGu, Tm, dCp, cold denaturation, van 't Hoff analysis); mutational stability ddG and thermodynamic double-mutant epistasis cycles; enzyme catalytic efficiency (k_cat/K_M) and transition-state stabilization; receptor-binder affinity thermodynamics and SPR 1:1 Langmuir kinetics (K_D = k_off/k_on); directed-evolution combinatorial libraries, codon degeneracy, and Poisson screening coverage; sequence conservation, PSSMs, and residue coevolution/Potts couplings; Class I molecular mechanics force fields (bonded terms, Lennard-Jones, screened electrostatics); implicit/explicit solvation, the hydrophobic effect, and MM-PBSA/GBSA pitfalls; rigid/flexible docking scoring functions and virtual-screening enrichment (ROC-AUC, EF1%, decoy bias); structure-prediction confidence audits (pLDDT, PAE, TM-score, RMSD, domain-hinge traps); thermostability, solubility, and benign open-source lab reagent enzyme cost-reduction trade-offs; multi-objective Pareto selection and uncertainty budgets; a three-table synthetic virtual lab; a five-link synthetic binder/enzyme audit capstone; cumulative stability-affinity-enrichment synthesis; and structural model identifiability and non-clinical/biosafety scope audit. Personal hobby/learning open-source STEM project developed with substantial AI assistance; original, unreviewed, formative-only, strictly benign synthetic teaching models only, and strictly non-clinical and non-GMP.",
+  "domain": "Bioengineering",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.2.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-25 (0.2.0): Initial AI-assisted original Protein Engineering, Structural Biology & Computational Drug Design course package across 14 proposed weeks (17 modules/lessons, 51 lesson objectives mapped to 6 course outcomes, 118 formative practice items including 17 deterministic authored-variants-v1 numeric variants, 2 AST-allowlisted SymPy symbolic rational-expression checks, and 2 fixed-axis interactive SVG graph coordinate checks, 80 retrieval cards, 5 synthetic-original CSV lab and capstone tables, separate capstone worked example, and 6 Case Studio self-assessment prompts). All third-party comparators and references are strictly link-only; zero external prose, figures, problems, or datasets imported. Strictly benign synthetic teaching models only; zero wet-lab, clinical, human-dosing, therapeutic, GMP, or pathogen/toxin/gain-of-function protocols."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "biochemistry",
+      "molecular-biology",
+      "physical-chemistry"
+    ],
+    "recommended_course_ids": [
+      "biophysics",
+      "computational-biology-bioinformatics",
+      "synthetic-biology-genetic-circuits"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Amino-acid chemistry, protein structure hierarchy, and enzyme kinetics (or completion of biochemistry)",
+      "Genetic code degeneracy, codon tables, and gene expression (or completion of molecular-biology)",
+      "Gibbs free energy, Boltzmann statistical mechanics, electrostatics, and chemical kinetics (or completion of physical-chemistry)"
+    ],
+    "statement": "Recommended sequence: Biochemistry, Molecular Biology, and Physical Chemistry; recommend Biophysics, Computational Biology, Bioinformatics & Systems Modeling, and Synthetic Biology, Genetic Circuits & Genome Engineering. These project-planned dependencies do not establish university admission, credentialing, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "protein-engineering-structural-bioinformatics-outcome-1",
+      "description": "Quantify polypeptide backbone geometry, peptide-bond planarity, Ramachandran conformational entropy, two-state Gibbs-Helmholtz folding stability (dGu, Tm, dCp, van 't Hoff cooperativity), mutational ddG, and thermodynamic double-mutant epistasis cycles.",
+      "bloom": "apply"
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-outcome-2",
+      "description": "Analyze enzyme catalytic efficiency (k_cat/K_M) and transition-state stabilization energetics, receptor-binder affinity thermodynamics and SPR 1:1 Langmuir kinetics (K_D = k_off/k_on), and directed-evolution combinatorial library codon degeneracy and Poisson screening coverage.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-outcome-3",
+      "description": "Compute sequence conservation entropies, pseudocount-regularized PSSMs, APC-corrected coevolution and Potts direct couplings, Class I molecular mechanics force-field energies, and continuum/explicit solvation and MM-PBSA/GBSA energy decompositions while diagnosing their core failure modes.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-outcome-4",
+      "description": "Audit rigid/flexible docking scoring functions, virtual-screening early enrichment (EF1%, ROC-AUC, decoy-bias controls), and macromolecular structure-prediction confidence metrics (pLDDT, PAE, TM-score, RMSD, and domain-hinge traps).",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-outcome-5",
+      "description": "Evaluate benign open-source lab reagent enzyme thermostability, solubility, and unit-cost trade-offs, apply Pareto constraint-first selection and first-order RSS uncertainty budgets, and reconcile synthetic thermal-melting, SPR, and virtual-screening virtual-lab tables with strict data hygiene.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-outcome-6",
+      "description": "Synthesize stability, affinity, structure-confidence, solubility, and enrichment constraints into an auditable five-link engineering memo, analyze coupled stability-affinity-solubility elasticities, diagnose structural model non-identifiability, and enforce non-clinical, non-GMP, and defensive biosafety boundaries.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "protein-engineering-structural-bioinformatics-1-objective-1",
+      "description": "Compute canonical alpha-helix and beta-strand axial lengths, intra-helical H-bond counts, and Boltzmann cis/trans peptide-bond isomer fractions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-1"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-1-objective-2",
+      "description": "Quantify peptide-bond non-planarity torsional strain E(delta_omega) and backbone conformational entropy penalties (-T*dS_conf) during folding.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-1"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-1-objective-3",
+      "description": "Explain steric C_beta exclusion on the Ramachandran map, the unique roles of glycine and proline, and the limits of isolated dipeptide models.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-1"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-2-objective-1",
+      "description": "Compute two-state Boltzmann folded fractions f_N(T) and modified Gibbs-Helmholtz unfolding free energies dGu(T) incorporating dCp > 0.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-1"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-2-objective-2",
+      "description": "Determine maximal-stability temperature T_S, chemical denaturant midpoints C_m, and van 't Hoff unfolding enthalpies from thermal melting slopes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-1"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-2-objective-3",
+      "description": "Diagnose cold denaturation, equilibrium intermediates via dH_vH / dH_cal cooperativity ratios, and irreversible thermal aggregation breakdown.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-1"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-3-objective-1",
+      "description": "Derive and evaluate thermodynamic double-mutant cycle coupling energies ddG_int = dG_wt + dG_ab - dG_a - dG_b and additive double-mutant predictions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-1"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-3-objective-2",
+      "description": "Compute Becktel-Schellman linear dTm estimates and exponential unfolded-population shifts induced by destabilizing core mutations.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-1"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-3-objective-3",
+      "description": "Distinguish buried cavity versus surface mutational effects, reciprocal sign-epistasis evolutionary valleys, and unfolded-state or allosteric cycle artifacts.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-1"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-4-objective-1",
+      "description": "Compute Michaelis-Menten velocities, specificity constants k_cat/K_M, and competing-substrate selectivity ratios across unsaturated and saturated regimes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-2"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-4-objective-2",
+      "description": "Quantify catalytic transition-state stabilization ddG_cat and active-site mutational barrier shifts ddG_TS via Eyring transition-state theory.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-2"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-4-objective-3",
+      "description": "Diagnose uniform ground-state binding traps, diffusion-limited encounter ceilings, and multi-step rate-limiting switches.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-2"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-5-objective-1",
+      "description": "Derive and apply two-state fractional binding occupancy theta = L / (K_d + L), K_D = k_off/k_on, standard binding free energy dG_bind, and isotherm plotting.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-2"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-5-objective-2",
+      "description": "Compute SPR 1:1 Langmuir association rates k_obs, equilibrium plateaus R_eq, residence times tau_res, and dissociation half-lives t_1/2.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-2"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-5-objective-3",
+      "description": "Diagnose tight-binding solution ligand depletion, SPR surface mass-transport limitation, and bivalent avidity artifacts.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-2"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-6-objective-1",
+      "description": "Compute k-site combinatorial variant spaces C(L, k)*19^k, degenerate codon DNA library sizes (NNN, NNK, NDT, 22c-trick), and full-length stop-free fractions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-2"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-6-objective-2",
+      "description": "Apply Patrick-Firth Poisson screening coverage 1 - exp(-N/M) and rare-variant oversampling bounds under codon redundancy skew.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-2"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-6-objective-3",
+      "description": "Evaluate semi-rational focused mutagenesis trade-offs and experimental diversity losses from template carryover and outgrowth competition.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-2"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-7-objective-1",
+      "description": "Compute Shannon site entropy H_i, sequence-logo information content I_i, pseudocount-regularized frequencies, and PSSM log-odds scores.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-3"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-7-objective-2",
+      "description": "Compute pairwise Mutual Information MI_ij and Average Product Correction (APC) scores while contrasting local MI with global Potts/DCA direct couplings.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-3"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-7-objective-3",
+      "description": "Evaluate effective alignment depth N_eff, paralogous subfamily mixing, and the divergence between natural evolutionary fitness and engineering goals.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-3"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-8-objective-1",
+      "description": "Compute harmonic bond-stretch strain, Lennard-Jones 12-6 potentials across attractive and steric-clash regimes, and Lorentz-Berthelot contact radii r_min.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-3"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-8-objective-2",
+      "description": "Compare buried low-dielectric Coulomb energies against aqueous Debye-Huckel screened salt-bridge interactions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-3"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-8-objective-3",
+      "description": "Diagnose fundamental limits of fixed-charge Class I force fields including non-reactivity, omitted electronic polarizability, fixed protonation, and cutoff artifacts.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-3"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-9-objective-1",
+      "description": "Compute continuum Born ion hydration energies and nonpolar SASA hydrophobic burial contributions to folding and binding.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-3"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-9-objective-2",
+      "description": "Evaluate buried salt-bridge desolvation energy balances and MM-PBSA/GBSA end-state binding free-energy decompositions.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-3"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-9-objective-3",
+      "description": "Diagnose MM-PBSA large-number cancellation amplification, omitted receptor reorganization strain, conformational entropy truncation, and missing bridging waters.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-3"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-10-objective-1",
+      "description": "Evaluate empirical docking scoring terms including rotatable-bond entropy penalties and compute Ligand Efficiency (LE) to audit size inflation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-4"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-10-objective-2",
+      "description": "Compute virtual-screening top-1% enrichment factors EF1%, prevalence ceilings EF1%_max, and exact trapezoidal ROC-AUC curves including plotted operating points.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-4"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-10-objective-3",
+      "description": "Diagnose rigid-receptor induced-fit failures, early-versus-global ranking dissociation, property-mismatched/analog-biased decoys, and strict non-clinical scope.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-4"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-11-objective-1",
+      "description": "Compute block-weighted C_alpha RMSD, TM-score length scale d_0(L), and bounded Lorentzian TM-scores comparing outlier sensitivity.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-4"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-11-objective-2",
+      "description": "Compute superposition-free local lDDT scores and pair local pLDDT with pairwise PAE matrices to detect inter-domain hinge traps.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-4"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-11-objective-3",
+      "description": "Audit low-pLDDT disorder regions, mutant-stability blindness of MSA-conditioned predictors, and missing cofactor/oligomer context.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-4"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-12-objective-1",
+      "description": "Compute first-order thermal inactivation retention f_ret(t), half-lives, and kinetic inactivation barrier shifts ddG_inact for benign research enzymes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-5"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-12-objective-2",
+      "description": "Quantify soluble mass yields Y_sol, delivered catalytic units U_eff, and multiplicative reagent cost-reduction folds across ambient shipping gains.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-5"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-12-objective-3",
+      "description": "Evaluate stability-activity-solubility trade-offs, hydrophobic-patch aggregation mechanisms, downstream cost floors, and non-GMP/non-wet-lab boundaries.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-5"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-13-objective-1",
+      "description": "Apply Pareto dominance and constraint-first screening while diagnosing composite-score masking and non-convex frontier blindness of linear weights.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-5"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-13-objective-2",
+      "description": "Propagate first-order Taylor RSS uncertainties and variance shares across K_D = k_off/k_on and dG_bind = RT*ln(K_D/C0).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-5"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-13-objective-3",
+      "description": "Contrast Type A replicate repeatability against Type B systematic calibration floors and enforce k = 2 guard-band decision margins.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-5"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-14-objective-1",
+      "description": "Reconcile synthetic thermal-melting triplicates and Gibbs-Helmholtz stability while preserving blank replicates (TM_09) and quarantining aggregation (TM_10).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-5"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-14-objective-2",
+      "description": "Reconcile synthetic SPR Langmuir kinetics while flagging mass-transport depression (SPR_07) and preserving missing injection channels (SPR_08).",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-5"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-14-objective-3",
+      "description": "Reconcile synthetic virtual-screening enrichment tables to separate property-matched ranking from late-enrichment traps (VS_05) and decoy bias (VS_06/VS_07).",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-5"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-15-objective-1",
+      "description": "Build a reproducible five-link synthetic binder and enzyme audit pipeline spanning Gibbs-Helmholtz stability, SPR kinetics, pLDDT/PAE, soluble yield, and EF1%.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-6"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-15-objective-2",
+      "description": "Reconcile rehearsal and evaluation CSV candidates per link without composite-score masking or silent missing-value imputation.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-6"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-15-objective-3",
+      "description": "Separate synthetic pedagogical screening inequalities from wet-lab synthesis, clinical translation, human dosing, GMP qualification, and dual-use scope.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-6"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-16-objective-1",
+      "description": "Compute end-to-end coupled functional yield F_eff = f_N * f_sol * theta across wild-type, greedy affinity-only, and rescued binder variants.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-6"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-16-objective-2",
+      "description": "Derive multi-scale logarithmic elasticities for K_D, f_sol, and dGu and diagnose nonlinear Boltzmann stability-cliff collapse.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-6"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-16-objective-3",
+      "description": "Evaluate distal consensus stabilization rescue, linked-function ligand stabilization caveats, and strict benign synthetic teaching scope.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-6"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-17-objective-1",
+      "description": "Distinguish structural Jacobian rank deficiency from practical noise-limited conditioning across (k_on, k_off), midpoint Tm, and (dH, T*dS) degeneracies.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-6"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-17-objective-2",
+      "description": "Compute competing-model discrimination SNR and specify orthogonal probes (SPR washout, off-midpoint melting/DSC, ITC, property-matched 3D controls) lifting rank.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-6"
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-17-objective-3",
+      "description": "Report model-consistent parameter envelopes, separate relative discrimination from literal proof, and enforce strict non-clinical and biosafety governance.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "protein-engineering-structural-bioinformatics-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Polypeptide backbone geometry, peptide-bond planarity & Ramachandran energetics",
+        "lesson_ids": [
+          "protein-engineering-structural-bioinformatics-1"
+        ],
+        "assessment_ids": [
+          "protein-engineering-structural-bioinformatics-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Two-state protein folding thermodynamics: Gibbs-Helmholtz stability, T_m & van 't Hoff analysis",
+        "lesson_ids": [
+          "protein-engineering-structural-bioinformatics-2"
+        ],
+        "assessment_ids": [
+          "protein-engineering-structural-bioinformatics-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Mutational stability (Delta-Delta-G) & thermodynamic double-mutant epistasis cycles",
+        "lesson_ids": [
+          "protein-engineering-structural-bioinformatics-3"
+        ],
+        "assessment_ids": [
+          "protein-engineering-structural-bioinformatics-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Enzyme catalytic efficiency (k_cat/K_M) & transition-state stabilization energetics",
+        "lesson_ids": [
+          "protein-engineering-structural-bioinformatics-4"
+        ],
+        "assessment_ids": [
+          "protein-engineering-structural-bioinformatics-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Receptor-binder affinity thermodynamics & SPR 1:1 Langmuir kinetics",
+        "lesson_ids": [
+          "protein-engineering-structural-bioinformatics-5"
+        ],
+        "assessment_ids": [
+          "protein-engineering-structural-bioinformatics-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Directed-evolution combinatorial libraries, codon degeneracy & Poisson screening coverage",
+        "lesson_ids": [
+          "protein-engineering-structural-bioinformatics-6"
+        ],
+        "assessment_ids": [
+          "protein-engineering-structural-bioinformatics-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Sequence conservation, PSSMs & residue coevolution/coupling models",
+        "lesson_ids": [
+          "protein-engineering-structural-bioinformatics-7"
+        ],
+        "assessment_ids": [
+          "protein-engineering-structural-bioinformatics-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Molecular mechanics force fields: bonded terms, Lennard-Jones & screened electrostatics",
+        "lesson_ids": [
+          "protein-engineering-structural-bioinformatics-8"
+        ],
+        "assessment_ids": [
+          "protein-engineering-structural-bioinformatics-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Implicit/explicit solvation, hydrophobic effect & MM-PBSA/GBSA energy pitfalls",
+        "lesson_ids": [
+          "protein-engineering-structural-bioinformatics-9"
+        ],
+        "assessment_ids": [
+          "protein-engineering-structural-bioinformatics-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Rigid/flexible docking scoring functions & virtual-screening enrichment audits",
+        "lesson_ids": [
+          "protein-engineering-structural-bioinformatics-10"
+        ],
+        "assessment_ids": [
+          "protein-engineering-structural-bioinformatics-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Structure-prediction confidence audits: pLDDT, PAE, TM-score, RMSD & domain-hinge traps",
+        "lesson_ids": [
+          "protein-engineering-structural-bioinformatics-11"
+        ],
+        "assessment_ids": [
+          "protein-engineering-structural-bioinformatics-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Open-source reagent enzyme thermostability/economics & multi-objective Pareto uncertainty budgets",
+        "lesson_ids": [
+          "protein-engineering-structural-bioinformatics-12",
+          "protein-engineering-structural-bioinformatics-13"
+        ],
+        "assessment_ids": [
+          "protein-engineering-structural-bioinformatics-12-practice",
+          "protein-engineering-structural-bioinformatics-13-practice"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Synthetic thermal-melting, SPR & docking enrichment virtual lab plus Capstone Project Guide",
+        "lesson_ids": [
+          "protein-engineering-structural-bioinformatics-14",
+          "protein-engineering-structural-bioinformatics-15"
+        ],
+        "assessment_ids": [
+          "protein-engineering-structural-bioinformatics-14-lab",
+          "protein-engineering-structural-bioinformatics-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative stability-affinity-enrichment synthesis, structural identifiability case analysis & capstone self-check",
+        "lesson_ids": [
+          "protein-engineering-structural-bioinformatics-16",
+          "protein-engineering-structural-bioinformatics-17"
+        ],
+        "assessment_ids": [
+          "protein-engineering-structural-bioinformatics-16-practice",
+          "protein-engineering-structural-bioinformatics-17-practice",
+          "protein-engineering-structural-bioinformatics-integrative-project",
+          "protein-engineering-structural-bioinformatics-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, formative practice, virtual lab, and optional capstone durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "protein-engineering-structural-bioinformatics-module-1",
+      "title": "Polypeptide Backbone Geometry, Peptide-Bond Planarity & Ramachandran Energetics",
+      "source_ids": [
+        "pesb-rcsb-101",
+        "pesb-rcsb-pdb",
+        "pesb-mit-7-88j"
+      ],
+      "lessons": [
+        {
+          "id": "protein-engineering-structural-bioinformatics-1",
+          "title": "Polypeptide Backbone Geometry, Peptide-Bond Planarity & Ramachandran Energetics",
+          "reading": "modules/01-backbone-geometry-ramachandran.md",
+          "worked_example": "A 24-residue alpha-helix spans 3.60 nm with 20 H-bonds (beta/alpha ratio 2.267); a model X-Pro bond (dG = 2.00 kJ/mol at 298.15 K) is 30.86% cis, a 15-degree omega twist costs 5.359 kJ/mol, and fixing 10 loop residues (Omega = 8) imposes 51.55 kJ/mol conformational entropy penalty.",
+          "objectives": [
+            "protein-engineering-structural-bioinformatics-1-objective-1",
+            "protein-engineering-structural-bioinformatics-1-objective-2",
+            "protein-engineering-structural-bioinformatics-1-objective-3"
+          ],
+          "question_ids": [
+            "protein-engineering-structural-bioinformatics-1:backbone-helix-length",
+            "protein-engineering-structural-bioinformatics-1:peptide-cis-fraction",
+            "protein-engineering-structural-bioinformatics-1:peptide-omega-twist-energy",
+            "protein-engineering-structural-bioinformatics-1:backbone-entropy-penalty",
+            "protein-engineering-structural-bioinformatics-1:ramachandran-gly-pro-trace",
+            "protein-engineering-structural-bioinformatics-1:ramachandran-steric-choice",
+            "protein-engineering-structural-bioinformatics-1:backbone-geometry-select"
+          ],
+          "card_ids": [
+            "protein-engineering-structural-bioinformatics-1-card-1",
+            "protein-engineering-structural-bioinformatics-1-card-2",
+            "protein-engineering-structural-bioinformatics-1-card-3",
+            "protein-engineering-structural-bioinformatics-1-card-4",
+            "protein-engineering-structural-bioinformatics-1-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-module-2",
+      "title": "Two-State Protein Folding Thermodynamics: Gibbs-Helmholtz Stability, T_m & van 't Hoff Analysis",
+      "source_ids": [
+        "pesb-mit-7-88j",
+        "pesb-mit-7-88j-syllabus",
+        "pesb-mit-20-320"
+      ],
+      "lessons": [
+        {
+          "id": "protein-engineering-structural-bioinformatics-2",
+          "title": "Two-State Protein Folding Thermodynamics: Gibbs-Helmholtz Stability, T_m & van 't Hoff Analysis",
+          "reading": "modules/02-two-state-folding-thermodynamics.md",
+          "worked_example": "SynGFP-WT (Tm = 340 K, dHm = 280 kJ/mol, dCp = 4.50 kJ/(mol*K)) has dGu(298.15 K) = 22.37 kJ/mol and peak stability at T_S = 283.14 K; dGu = 6.20 kJ/mol gives 92.42% folded, urea Cm = 3.75 M, and optical slope -0.0650 1/K at 330 K yields dH_vH = 235.4 kJ/mol (0.65 of dH_cal).",
+          "objectives": [
+            "protein-engineering-structural-bioinformatics-2-objective-1",
+            "protein-engineering-structural-bioinformatics-2-objective-2",
+            "protein-engineering-structural-bioinformatics-2-objective-3"
+          ],
+          "question_ids": [
+            "protein-engineering-structural-bioinformatics-2:folding-gibbs-helmholtz-dgu",
+            "protein-engineering-structural-bioinformatics-2:folding-native-fraction-pct",
+            "protein-engineering-structural-bioinformatics-2:folding-denaturant-cm",
+            "protein-engineering-structural-bioinformatics-2:folding-ts-max-stability",
+            "protein-engineering-structural-bioinformatics-2:vanthoff-cooperativity-trace",
+            "protein-engineering-structural-bioinformatics-2:cold-denaturation-choice",
+            "protein-engineering-structural-bioinformatics-2:folding-thermodynamics-select"
+          ],
+          "card_ids": [
+            "protein-engineering-structural-bioinformatics-2-card-1",
+            "protein-engineering-structural-bioinformatics-2-card-2",
+            "protein-engineering-structural-bioinformatics-2-card-3",
+            "protein-engineering-structural-bioinformatics-2-card-4",
+            "protein-engineering-structural-bioinformatics-2-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-module-3",
+      "title": "Mutational Stability (Delta-Delta-G) & Thermodynamic Double-Mutant Epistasis Cycles",
+      "source_ids": [
+        "pesb-mit-7-88j",
+        "pesb-mit-20-320",
+        "pesb-rcsb-101"
+      ],
+      "lessons": [
+        {
+          "id": "protein-engineering-structural-bioinformatics-3",
+          "title": "Mutational Stability (Delta-Delta-G) & Thermodynamic Double-Mutant Epistasis Cycles",
+          "reading": "modules/03-mutational-ddg-epistasis-cycles.md",
+          "worked_example": "On SynScaf-3 (dG_wt = -28.0, dG_a = -21.0, dG_b = -23.0, dG_ab = -20.5 kJ/mol), double-mutant coupling is ddG_int = -4.50 kJ/mol; a reciprocal sign-epistasis swap gives -7.00 kJ/mol, +5.60 kJ/mol adds +6.70 K via Becktel-Schellman, and 7.44 kJ/mol loss raises K_u 20.11-fold.",
+          "objectives": [
+            "protein-engineering-structural-bioinformatics-3-objective-1",
+            "protein-engineering-structural-bioinformatics-3-objective-2",
+            "protein-engineering-structural-bioinformatics-3-objective-3"
+          ],
+          "question_ids": [
+            "protein-engineering-structural-bioinformatics-3:ddg-double-mutant-coupling",
+            "protein-engineering-structural-bioinformatics-3:ddg-becktel-schellman-tm",
+            "protein-engineering-structural-bioinformatics-3:ddg-unfolded-ratio",
+            "protein-engineering-structural-bioinformatics-3:ddg-additive-prediction",
+            "protein-engineering-structural-bioinformatics-3:epistasis-sign-cycle-trace",
+            "protein-engineering-structural-bioinformatics-3:cavity-vs-surface-choice",
+            "protein-engineering-structural-bioinformatics-3:epistasis-cycles-select",
+            "protein-engineering-structural-bioinformatics-3:symbolic-double-mutant-coupling"
+          ],
+          "card_ids": [
+            "protein-engineering-structural-bioinformatics-3-card-1",
+            "protein-engineering-structural-bioinformatics-3-card-2",
+            "protein-engineering-structural-bioinformatics-3-card-3",
+            "protein-engineering-structural-bioinformatics-3-card-4",
+            "protein-engineering-structural-bioinformatics-3-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-module-4",
+      "title": "Enzyme Catalytic Efficiency (k_cat/K_M) & Transition-State Stabilization Energetics",
+      "source_ids": [
+        "pesb-mit-20-320",
+        "pesb-rcsb-101",
+        "pesb-ncbi-structure"
+      ],
+      "lessons": [
+        {
+          "id": "protein-engineering-structural-bioinformatics-4",
+          "title": "Enzyme Catalytic Efficiency (k_cat/K_M) & Transition-State Stabilization Energetics",
+          "reading": "modules/04-enzyme-catalytic-efficiency-transition-state.md",
+          "worked_example": "Benign synthetic esterase SynEst-1 (k_cat = 120 1/s, K_M = 40 uM) delivers k_cat/K_M = 3,000,000 1/(M*s) and v_0/[E]_T = 90.0 1/s at 120 uM; a 50-fold drop costs +9.70 kJ/mol in transition-state energy, competing selectivity is 4.00, and ten-million-fold acceleration corresponds to 39.96 kJ/mol.",
+          "objectives": [
+            "protein-engineering-structural-bioinformatics-4-objective-1",
+            "protein-engineering-structural-bioinformatics-4-objective-2",
+            "protein-engineering-structural-bioinformatics-4-objective-3"
+          ],
+          "question_ids": [
+            "protein-engineering-structural-bioinformatics-4:enzyme-specificity-constant",
+            "protein-engineering-structural-bioinformatics-4:enzyme-ddg-transition-state",
+            "protein-engineering-structural-bioinformatics-4:enzyme-selectivity-ratio",
+            "protein-engineering-structural-bioinformatics-4:enzyme-ts-binding-enhancement",
+            "protein-engineering-structural-bioinformatics-4:enzyme-uniform-binding-trace",
+            "protein-engineering-structural-bioinformatics-4:enzyme-diffusion-limit-choice",
+            "protein-engineering-structural-bioinformatics-4:enzyme-catalysis-select"
+          ],
+          "card_ids": [
+            "protein-engineering-structural-bioinformatics-4-card-1",
+            "protein-engineering-structural-bioinformatics-4-card-2",
+            "protein-engineering-structural-bioinformatics-4-card-3",
+            "protein-engineering-structural-bioinformatics-4-card-4",
+            "protein-engineering-structural-bioinformatics-4-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-module-5",
+      "title": "Receptor-Binder Affinity Thermodynamics & Surface Plasmon Resonance (SPR) Kinetics",
+      "source_ids": [
+        "pesb-mit-20-320",
+        "pesb-mit-20-320-syllabus",
+        "pesb-rcsb-pdb"
+      ],
+      "lessons": [
+        {
+          "id": "protein-engineering-structural-bioinformatics-5",
+          "title": "Receptor-Binder Affinity Thermodynamics & Surface Plasmon Resonance (SPR) Kinetics",
+          "reading": "modules/05-binder-affinity-spr-kinetics.md",
+          "worked_example": "SynBind-1 (k_on = 250,000 1/(M*s), k_off = 0.0050 1/s) yields K_D = 20.0 nM (dG_bind = -43.95 kJ/mol), dissociation half-life t_1/2 = 138.6 s, k_obs = 0.0200 1/s at 60 nM, and equilibrium occupancies 20%, 50%, and 80% at 5, 20, and 80 nM.",
+          "objectives": [
+            "protein-engineering-structural-bioinformatics-5-objective-1",
+            "protein-engineering-structural-bioinformatics-5-objective-2",
+            "protein-engineering-structural-bioinformatics-5-objective-3"
+          ],
+          "question_ids": [
+            "protein-engineering-structural-bioinformatics-5:spr-kd-from-rates",
+            "protein-engineering-structural-bioinformatics-5:binder-dg-standard",
+            "protein-engineering-structural-bioinformatics-5:spr-kobs-rate",
+            "protein-engineering-structural-bioinformatics-5:spr-dissociation-halftime",
+            "protein-engineering-structural-bioinformatics-5:spr-residence-depletion-trace",
+            "protein-engineering-structural-bioinformatics-5:spr-mass-transport-choice",
+            "protein-engineering-structural-bioinformatics-5:binder-kinetics-select",
+            "protein-engineering-structural-bioinformatics-5:symbolic-binding-occupancy",
+            "protein-engineering-structural-bioinformatics-5:graph-binding-isotherm"
+          ],
+          "card_ids": [
+            "protein-engineering-structural-bioinformatics-5-card-1",
+            "protein-engineering-structural-bioinformatics-5-card-2",
+            "protein-engineering-structural-bioinformatics-5-card-3",
+            "protein-engineering-structural-bioinformatics-5-card-4",
+            "protein-engineering-structural-bioinformatics-5-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-module-6",
+      "title": "Directed-Evolution Combinatorial Libraries, Codon Degeneracy & Poisson Screening Coverage",
+      "source_ids": [
+        "pesb-mit-20-320",
+        "pesb-mit-20-320-syllabus",
+        "pesb-ncbi-structure"
+      ],
+      "lessons": [
+        {
+          "id": "protein-engineering-structural-bioinformatics-6",
+          "title": "Directed-Evolution Combinatorial Libraries, Codon Degeneracy & Poisson Screening Coverage",
+          "reading": "modules/06-directed-evolution-libraries-screening.md",
+          "worked_example": "A 100-residue domain spans 1,786,950 double mutants; 3x and 5x Poisson oversampling cover 95.02% and 99.33% of a 1,000-member uniform library; 4-site NNK retains 88.07% stop-free clones, capturing the rarest 2-site NNK pair at 95% probability requires 3,068 clones, and 3-site NNN inflates DNA size 8.0-fold over NNK.",
+          "objectives": [
+            "protein-engineering-structural-bioinformatics-6-objective-1",
+            "protein-engineering-structural-bioinformatics-6-objective-2",
+            "protein-engineering-structural-bioinformatics-6-objective-3"
+          ],
+          "question_ids": [
+            "protein-engineering-structural-bioinformatics-6:library-poisson-coverage-pct",
+            "protein-engineering-structural-bioinformatics-6:library-stop-free-fraction-pct",
+            "protein-engineering-structural-bioinformatics-6:library-double-mutant-space",
+            "protein-engineering-structural-bioinformatics-6:library-rarest-variant-screen",
+            "protein-engineering-structural-bioinformatics-6:codon-scheme-comparison-trace",
+            "protein-engineering-structural-bioinformatics-6:library-oversampling-choice",
+            "protein-engineering-structural-bioinformatics-6:directed-evolution-select"
+          ],
+          "card_ids": [
+            "protein-engineering-structural-bioinformatics-6-card-1",
+            "protein-engineering-structural-bioinformatics-6-card-2",
+            "protein-engineering-structural-bioinformatics-6-card-3",
+            "protein-engineering-structural-bioinformatics-6-card-4",
+            "protein-engineering-structural-bioinformatics-6-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-module-7",
+      "title": "Sequence Conservation, Position-Specific Scoring Matrices (PSSMs) & Residue Coevolution",
+      "source_ids": [
+        "pesb-ncbi-structure",
+        "pesb-rcsb-pdb",
+        "pesb-mit-20-320"
+      ],
+      "lessons": [
+        {
+          "id": "protein-engineering-structural-bioinformatics-7",
+          "title": "Sequence Conservation, Position-Specific Scoring Matrices (PSSMs) & Residue Coevolution",
+          "reading": "modules/07-sequence-conservation-pssm-coevolution.md",
+          "worked_example": "Column frequency 0.40 over background 0.05 gives PSSM score +3.00 bits; a 4-residue uniform hydrophobic column has 2.322 bits information content; pseudocount smoothing (n = 15, N = 20, alpha = 5) yields 0.610; a binary charge-swap pair has MI = 0.5310 bits, and APC reduces 0.420 raw MI to 0.150 bits.",
+          "objectives": [
+            "protein-engineering-structural-bioinformatics-7-objective-1",
+            "protein-engineering-structural-bioinformatics-7-objective-2",
+            "protein-engineering-structural-bioinformatics-7-objective-3"
+          ],
+          "question_ids": [
+            "protein-engineering-structural-bioinformatics-7:pssm-log-odds-bits",
+            "protein-engineering-structural-bioinformatics-7:shannon-info-content-bits",
+            "protein-engineering-structural-bioinformatics-7:coevolution-mi-binary",
+            "protein-engineering-structural-bioinformatics-7:coevolution-apc-corrected",
+            "protein-engineering-structural-bioinformatics-7:pssm-pseudocount-trace",
+            "protein-engineering-structural-bioinformatics-7:msa-neff-phylogeny-choice",
+            "protein-engineering-structural-bioinformatics-7:sequence-coevolution-select"
+          ],
+          "card_ids": [
+            "protein-engineering-structural-bioinformatics-7-card-1",
+            "protein-engineering-structural-bioinformatics-7-card-2",
+            "protein-engineering-structural-bioinformatics-7-card-3",
+            "protein-engineering-structural-bioinformatics-7-card-4",
+            "protein-engineering-structural-bioinformatics-7-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-module-8",
+      "title": "Molecular Mechanics Force Fields: Bonded Terms, Lennard-Jones & Screened Electrostatics",
+      "source_ids": [
+        "pesb-mit-20-320",
+        "pesb-rcsb-101",
+        "pesb-rcsb-pdb"
+      ],
+      "lessons": [
+        {
+          "id": "protein-engineering-structural-bioinformatics-8",
+          "title": "Molecular Mechanics Force Fields: Bonded Terms, Lennard-Jones & Screened Electrostatics",
+          "reading": "modules/08-molecular-mechanics-force-fields.md",
+          "worked_example": "Lennard-Jones evaluation yields -0.7916 kJ/mol at r = 0.40 nm (sigma = 0.35 nm, eps = 0.80) versus +8.330 kJ/mol clash at 0.32 nm; Lorentz-Berthelot r_min = 0.4041 nm; 0.012 nm bond stretch costs 18.0 kJ/mol; buried Coulomb attraction (-115.8 kJ/mol at eps_r = 4) drops to -2.687 kJ/mol under aqueous Debye-Huckel screening.",
+          "objectives": [
+            "protein-engineering-structural-bioinformatics-8-objective-1",
+            "protein-engineering-structural-bioinformatics-8-objective-2",
+            "protein-engineering-structural-bioinformatics-8-objective-3"
+          ],
+          "question_ids": [
+            "protein-engineering-structural-bioinformatics-8:ff-lj-potential",
+            "protein-engineering-structural-bioinformatics-8:ff-harmonic-bond-strain",
+            "protein-engineering-structural-bioinformatics-8:ff-coulomb-buried-vs-water",
+            "protein-engineering-structural-bioinformatics-8:ff-debye-huckel-screened",
+            "protein-engineering-structural-bioinformatics-8:ff-lorentz-berthelot-trace",
+            "protein-engineering-structural-bioinformatics-8:ff-polarizability-choice",
+            "protein-engineering-structural-bioinformatics-8:force-field-select"
+          ],
+          "card_ids": [
+            "protein-engineering-structural-bioinformatics-8-card-1",
+            "protein-engineering-structural-bioinformatics-8-card-2",
+            "protein-engineering-structural-bioinformatics-8-card-3",
+            "protein-engineering-structural-bioinformatics-8-card-4",
+            "protein-engineering-structural-bioinformatics-8-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-module-9",
+      "title": "Implicit & Explicit Solvation, the Hydrophobic Effect & MM-PBSA/GBSA Energy Pitfalls",
+      "source_ids": [
+        "pesb-mit-7-88j",
+        "pesb-mit-20-320",
+        "pesb-rcsb-101"
+      ],
+      "lessons": [
+        {
+          "id": "protein-engineering-structural-bioinformatics-9",
+          "title": "Implicit & Explicit Solvation, the Hydrophobic Effect & MM-PBSA/GBSA Energy Pitfalls",
+          "reading": "modules/09-solvation-hydrophobic-mmpbsa-pitfalls.md",
+          "worked_example": "Born hydration of a monovalent ion (a = 0.20 nm in water) is -342.9 kJ/mol; burying 6.40 nm^2 nonpolar SASA yields -16.0 kJ/mol; a buried salt bridge (-92 + 108 - 12) is net +4.0 kJ/mol destabilizing; MM-PBSA terms sum to -36.0 kJ/mol while a 5% error on +240 kJ/mol dG_PB shifts dG_bind by 12.0 kJ/mol.",
+          "objectives": [
+            "protein-engineering-structural-bioinformatics-9-objective-1",
+            "protein-engineering-structural-bioinformatics-9-objective-2",
+            "protein-engineering-structural-bioinformatics-9-objective-3"
+          ],
+          "question_ids": [
+            "protein-engineering-structural-bioinformatics-9:solvation-born-energy",
+            "protein-engineering-structural-bioinformatics-9:solvation-sasa-burial",
+            "protein-engineering-structural-bioinformatics-9:mmpbsa-net-dgbind",
+            "protein-engineering-structural-bioinformatics-9:solvation-saltbridge-desolv",
+            "protein-engineering-structural-bioinformatics-9:mmpbsa-cancellation-trace",
+            "protein-engineering-structural-bioinformatics-9:bridging-water-choice",
+            "protein-engineering-structural-bioinformatics-9:solvation-mmpbsa-select"
+          ],
+          "card_ids": [
+            "protein-engineering-structural-bioinformatics-9-card-1",
+            "protein-engineering-structural-bioinformatics-9-card-2",
+            "protein-engineering-structural-bioinformatics-9-card-3",
+            "protein-engineering-structural-bioinformatics-9-card-4",
+            "protein-engineering-structural-bioinformatics-9-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-module-10",
+      "title": "Rigid & Flexible Docking Scoring Functions & Virtual-Screening Enrichment Audits",
+      "source_ids": [
+        "pesb-rcsb-pdb",
+        "pesb-ncbi-structure",
+        "pesb-mit-20-320"
+      ],
+      "lessons": [
+        {
+          "id": "protein-engineering-structural-bioinformatics-10",
+          "title": "Rigid & Flexible Docking Scoring Functions & Virtual-Screening Enrichment Audits",
+          "reading": "modules/10-docking-scoring-virtual-screening-enrichment.md",
+          "worked_example": "Empirical docking sums to -21.8 kJ/mol with Ligand Efficiency 1.65 kJ/mol per heavy atom (-39.6 / 24); capturing 32 actives in top 1% of 10,000 yields EF1% = 32.0 fold (ceiling 50.0 fold at 2% prevalence), and piecewise-linear ROC points (0.10, 0.60), (0.30, 0.85), (0.60, 0.95) yield AUC = 0.835.",
+          "objectives": [
+            "protein-engineering-structural-bioinformatics-10-objective-1",
+            "protein-engineering-structural-bioinformatics-10-objective-2",
+            "protein-engineering-structural-bioinformatics-10-objective-3"
+          ],
+          "question_ids": [
+            "protein-engineering-structural-bioinformatics-10:vs-ef1-enrichment",
+            "protein-engineering-structural-bioinformatics-10:docking-empirical-score",
+            "protein-engineering-structural-bioinformatics-10:docking-ligand-efficiency",
+            "protein-engineering-structural-bioinformatics-10:vs-trapezoid-roc-auc",
+            "protein-engineering-structural-bioinformatics-10:vs-decoy-bias-trace",
+            "protein-engineering-structural-bioinformatics-10:docking-rigid-receptor-choice",
+            "protein-engineering-structural-bioinformatics-10:docking-enrichment-select",
+            "protein-engineering-structural-bioinformatics-10:graph-roc-enrichment-curve"
+          ],
+          "card_ids": [
+            "protein-engineering-structural-bioinformatics-10-card-1",
+            "protein-engineering-structural-bioinformatics-10-card-2",
+            "protein-engineering-structural-bioinformatics-10-card-3",
+            "protein-engineering-structural-bioinformatics-10-card-4",
+            "protein-engineering-structural-bioinformatics-10-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-module-11",
+      "title": "Structure-Prediction Confidence Audits: pLDDT, PAE, TM-Score, RMSD & Domain-Hinge Traps",
+      "source_ids": [
+        "pesb-rcsb-pdb",
+        "pesb-ncbi-structure",
+        "pesb-rcsb-101"
+      ],
+      "lessons": [
+        {
+          "id": "protein-engineering-structural-bioinformatics-11",
+          "title": "Structure-Prediction Confidence Audits: pLDDT, PAE, TM-Score, RMSD & Domain-Hinge Traps",
+          "reading": "modules/11-structure-prediction-confidence-audits.md",
+          "worked_example": "A 10% disordered tail at 15.0 A inflates a 1.00 A core to global RMSD 4.837 A; for L = 140 residues, d_0 = 4.40 A and TM-score = 0.7929 cleanly confirms fold identity; neighbor counts [10, 9, 8, 5]/10 yield lDDT = 80.0%, and pLDDT 93 with inter-domain PAE 22 A exposes a hinge trap.",
+          "objectives": [
+            "protein-engineering-structural-bioinformatics-11-objective-1",
+            "protein-engineering-structural-bioinformatics-11-objective-2",
+            "protein-engineering-structural-bioinformatics-11-objective-3"
+          ],
+          "question_ids": [
+            "protein-engineering-structural-bioinformatics-11:struct-rmsd-weighted-tail",
+            "protein-engineering-structural-bioinformatics-11:struct-tm-d0-scale",
+            "protein-engineering-structural-bioinformatics-11:struct-tm-score-block",
+            "protein-engineering-structural-bioinformatics-11:struct-lddt-fraction",
+            "protein-engineering-structural-bioinformatics-11:pae-hinge-trap-trace",
+            "protein-engineering-structural-bioinformatics-11:plddt-disorder-choice",
+            "protein-engineering-structural-bioinformatics-11:structure-audit-select"
+          ],
+          "card_ids": [
+            "protein-engineering-structural-bioinformatics-11-card-1",
+            "protein-engineering-structural-bioinformatics-11-card-2",
+            "protein-engineering-structural-bioinformatics-11-card-3",
+            "protein-engineering-structural-bioinformatics-11-card-4",
+            "protein-engineering-structural-bioinformatics-11-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-module-12",
+      "title": "Thermostability, Solubility & Open-Source Lab Reagent Enzyme Economics",
+      "source_ids": [
+        "pesb-mit-7-88j",
+        "pesb-mit-20-320",
+        "pesb-rcsb-101"
+      ],
+      "lessons": [
+        {
+          "id": "protein-engineering-structural-bioinformatics-12",
+          "title": "Thermostability, Solubility & Open-Source Lab Reagent Enzyme Economics",
+          "reading": "modules/12-thermostability-solubility-reagent-enzymes.md",
+          "worked_example": "Synthetic research polymerase SynPol-A retains 61.88% activity after 60 min at 345 K (k_inact = 0.0080 1/min), and a 12-fold half-life extension requires +7.025 kJ/mol barrier gain; SynLig-B yields 156.0 mg/L soluble (51,000 U/L at 120 mg/L, 500 U/mg, 0.85 shipping) and achieves 5.40-fold unit-cost reduction.",
+          "objectives": [
+            "protein-engineering-structural-bioinformatics-12-objective-1",
+            "protein-engineering-structural-bioinformatics-12-objective-2",
+            "protein-engineering-structural-bioinformatics-12-objective-3"
+          ],
+          "question_ids": [
+            "protein-engineering-structural-bioinformatics-12:reagent-thermal-retention-pct",
+            "protein-engineering-structural-bioinformatics-12:reagent-soluble-active-yield",
+            "protein-engineering-structural-bioinformatics-12:reagent-cost-reduction-fold",
+            "protein-engineering-structural-bioinformatics-12:reagent-inactivation-barrier",
+            "protein-engineering-structural-bioinformatics-12:reagent-tradeoff-trace",
+            "protein-engineering-structural-bioinformatics-12:surface-hydrophobicity-choice",
+            "protein-engineering-structural-bioinformatics-12:reagent-engineering-select"
+          ],
+          "card_ids": [
+            "protein-engineering-structural-bioinformatics-12-card-1",
+            "protein-engineering-structural-bioinformatics-12-card-2",
+            "protein-engineering-structural-bioinformatics-12-card-3",
+            "protein-engineering-structural-bioinformatics-12-card-4",
+            "protein-engineering-structural-bioinformatics-12-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-module-13",
+      "title": "Multi-Objective Pareto Binder & Enzyme Selection & Uncertainty Budgets",
+      "source_ids": [
+        "pesb-mit-20-320",
+        "pesb-mit-20-320-syllabus",
+        "pesb-rcsb-pdb"
+      ],
+      "lessons": [
+        {
+          "id": "protein-engineering-structural-bioinformatics-13",
+          "title": "Multi-Objective Pareto Binder & Enzyme Selection & Uncertainty Budgets",
+          "reading": "modules/13-multi-objective-pareto-uncertainty-budgets.md",
+          "worked_example": "Independent SPR rate uncertainties r_on = 6.0% and r_off = 8.0% combine in RSS quadrature to r_KD = 10.0% with k_off driving 64.0% of variance; a 20% K_D error propagates to u(dG_bind) = 0.4958 kJ/mol at 298.15 K, and k = 2 guard bands catch borderline Tm = 335.4 +/- 0.8 K failures.",
+          "objectives": [
+            "protein-engineering-structural-bioinformatics-13-objective-1",
+            "protein-engineering-structural-bioinformatics-13-objective-2",
+            "protein-engineering-structural-bioinformatics-13-objective-3"
+          ],
+          "question_ids": [
+            "protein-engineering-structural-bioinformatics-13:pareto-kd-rss-rel-pct",
+            "protein-engineering-structural-bioinformatics-13:pareto-dg-uncertainty",
+            "protein-engineering-structural-bioinformatics-13:pareto-variance-share-trace",
+            "protein-engineering-structural-bioinformatics-13:pareto-budget-structured",
+            "protein-engineering-structural-bioinformatics-13:pareto-nonconvex-choice",
+            "protein-engineering-structural-bioinformatics-13:pareto-uncertainty-select"
+          ],
+          "card_ids": [
+            "protein-engineering-structural-bioinformatics-13-card-1",
+            "protein-engineering-structural-bioinformatics-13-card-2",
+            "protein-engineering-structural-bioinformatics-13-card-3",
+            "protein-engineering-structural-bioinformatics-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-module-14",
+      "title": "Virtual Lab: Synthetic Thermal-Melting, SPR Sensorgram & Docking Enrichment Calibration",
+      "source_ids": [
+        "pesb-rcsb-pdb",
+        "pesb-mit-20-320",
+        "pesb-mit-7-88j"
+      ],
+      "lessons": [
+        {
+          "id": "protein-engineering-structural-bioinformatics-14",
+          "title": "Virtual Lab: Synthetic Thermal-Melting, SPR Sensorgram & Docking Enrichment Calibration",
+          "reading": "modules/14-virtual-lab-thermal-spr-docking.md",
+          "worked_example": "Reconciling `labs/thermal-melting-stability-synthetic.csv` verifies TM_02 (10.84 kJ/mol) and TM_03 (6.16 kJ/mol) while preserving TM_09 blanks and quarantining aggregated TM_10; `labs/spr-binding-kinetics-synthetic.csv` verifies SPR_04 (0.0150 1/s) and quarantines mass-transport SPR_07; `labs/docking-enrichment-benchmark-synthetic.csv` verifies VS_03 (32.0 fold) and quarantines decoy-biased VS_06/VS_07.",
+          "objectives": [
+            "protein-engineering-structural-bioinformatics-14-objective-1",
+            "protein-engineering-structural-bioinformatics-14-objective-2",
+            "protein-engineering-structural-bioinformatics-14-objective-3"
+          ],
+          "question_ids": [
+            "protein-engineering-structural-bioinformatics-14:lab-tm02-dgu",
+            "protein-engineering-structural-bioinformatics-14:lab-spr04-kobs",
+            "protein-engineering-structural-bioinformatics-14:lab-vs03-reconciliation",
+            "protein-engineering-structural-bioinformatics-14:lab-hygiene-structured",
+            "protein-engineering-structural-bioinformatics-14:lab-auc-vs-ef1-choice",
+            "protein-engineering-structural-bioinformatics-14:lab-reconciliation-select"
+          ],
+          "card_ids": [
+            "protein-engineering-structural-bioinformatics-14-card-1",
+            "protein-engineering-structural-bioinformatics-14-card-2",
+            "protein-engineering-structural-bioinformatics-14-card-3",
+            "protein-engineering-structural-bioinformatics-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-module-15",
+      "title": "Capstone Project Guide: Five-Link Synthetic Binder & Enzyme Engineering Audit",
+      "source_ids": [
+        "pesb-mit-20-320",
+        "pesb-mit-7-88j",
+        "pesb-rcsb-pdb"
+      ],
+      "lessons": [
+        {
+          "id": "protein-engineering-structural-bioinformatics-15",
+          "title": "Capstone Project Guide: Five-Link Synthetic Binder & Enzyme Engineering Audit",
+          "reading": "assignments/capstone-binder-audit-guide.md",
+          "worked_example": "Rehearsal design R_ENG_1 passes all five links (dGu 22.16 kJ/mol, Kd 16.0 nM, t1/2 173.3 s, pLDDT 91.5 / PAE 4.2 A, Ysol 150 mg/L, matched EF1% 30.0); R_ENG_2 fails hinge-pae-trap, solubility (72 mg/L), and decoy-biased; P_ENG_1 is the sole all-pass evaluation candidate while P_ENG_2 fails t1/2 (46.21 s) and PAE.",
+          "objectives": [
+            "protein-engineering-structural-bioinformatics-15-objective-1",
+            "protein-engineering-structural-bioinformatics-15-objective-2",
+            "protein-engineering-structural-bioinformatics-15-objective-3"
+          ],
+          "question_ids": [
+            "protein-engineering-structural-bioinformatics-15:capstone-reng1-kd",
+            "protein-engineering-structural-bioinformatics-15:capstone-peng2-thalf",
+            "protein-engineering-structural-bioinformatics-15:capstone-rehearsal-trace",
+            "protein-engineering-structural-bioinformatics-15:capstone-audit-structured",
+            "protein-engineering-structural-bioinformatics-15:capstone-perlink-choice",
+            "protein-engineering-structural-bioinformatics-15:capstone-screens-select"
+          ],
+          "card_ids": [
+            "protein-engineering-structural-bioinformatics-15-card-1",
+            "protein-engineering-structural-bioinformatics-15-card-2",
+            "protein-engineering-structural-bioinformatics-15-card-3",
+            "protein-engineering-structural-bioinformatics-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-module-16",
+      "title": "Cumulative Synthesis: Coupled Stability, Affinity, Soluble Yield & Screening Enrichment",
+      "source_ids": [
+        "pesb-mit-20-320",
+        "pesb-mit-7-88j",
+        "pesb-ncbi-structure"
+      ],
+      "lessons": [
+        {
+          "id": "protein-engineering-structural-bioinformatics-16",
+          "title": "Cumulative Synthesis: Coupled Stability, Affinity, Soluble Yield & Screening Enrichment",
+          "reading": "modules/15-cumulative-stability-affinity-enrichment-synthesis.md",
+          "worked_example": "At [L] = 25 nM, greedy affinity maturation tightens K_D 10-fold (50 -> 5 nM, theta 33.3% -> 83.3%, elasticity -0.1667) yet collapses F_eff from 0.2657 down to 0.2345 via stability and solubility loss; distal stabilizing rescue restores f_N = 99.2% and f_sol = 0.72 at K_D = 6.25 nM, lifting F_eff to 0.5715 (2.15x WT).",
+          "objectives": [
+            "protein-engineering-structural-bioinformatics-16-objective-1",
+            "protein-engineering-structural-bioinformatics-16-objective-2",
+            "protein-engineering-structural-bioinformatics-16-objective-3"
+          ],
+          "question_ids": [
+            "protein-engineering-structural-bioinformatics-16:synthesis-mutant-occupancy-pct",
+            "protein-engineering-structural-bioinformatics-16:synthesis-coupled-effective-yield",
+            "protein-engineering-structural-bioinformatics-16:synthesis-elasticity-trace",
+            "protein-engineering-structural-bioinformatics-16:synthesis-coupling-structured",
+            "protein-engineering-structural-bioinformatics-16:synthesis-cliff-choice",
+            "protein-engineering-structural-bioinformatics-16:synthesis-coupling-select"
+          ],
+          "card_ids": [
+            "protein-engineering-structural-bioinformatics-16-card-1",
+            "protein-engineering-structural-bioinformatics-16-card-2",
+            "protein-engineering-structural-bioinformatics-16-card-3",
+            "protein-engineering-structural-bioinformatics-16-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-module-17",
+      "title": "Case Analysis: Structural Model Identifiability, Decoy Confounding & Non-Clinical Biosafety Scope Audit",
+      "source_ids": [
+        "pesb-rcsb-pdb",
+        "pesb-mit-20-320",
+        "pesb-mit-7-88j"
+      ],
+      "lessons": [
+        {
+          "id": "protein-engineering-structural-bioinformatics-17",
+          "title": "Case Analysis: Structural Model Identifiability, Decoy Confounding & Non-Clinical Biosafety Scope Audit",
+          "reading": "modules/16-case-analysis-identifiability-biosafety-audit.md",
+          "worked_example": "Equilibrium-degenerate binders K1 and K2 (both K_D = 20 nM) separate by 68.34 RU at t = 100 s SPR washout (81.87 vs 13.53 RU); midpoint-degenerate melting models M1 (280 kJ/mol) and M2 (140 kJ/mol) separate by 0.1468 (4.89 sigma at sigma_f = 0.030) at T_1 = 334 K, paired with mandatory non-clinical/biosafety scope governance.",
+          "objectives": [
+            "protein-engineering-structural-bioinformatics-17-objective-1",
+            "protein-engineering-structural-bioinformatics-17-objective-2",
+            "protein-engineering-structural-bioinformatics-17-objective-3"
+          ],
+          "question_ids": [
+            "protein-engineering-structural-bioinformatics-17:case-spr-washout-separation",
+            "protein-engineering-structural-bioinformatics-17:case-melting-offmidpoint-sep",
+            "protein-engineering-structural-bioinformatics-17:case-snr-discrimination-trace",
+            "protein-engineering-structural-bioinformatics-17:case-identifiability-structured",
+            "protein-engineering-structural-bioinformatics-17:case-jacobian-nullspace-choice",
+            "protein-engineering-structural-bioinformatics-17:case-probes-biosafety-select"
+          ],
+          "card_ids": [
+            "protein-engineering-structural-bioinformatics-17-card-1",
+            "protein-engineering-structural-bioinformatics-17-card-2",
+            "protein-engineering-structural-bioinformatics-17-card-3",
+            "protein-engineering-structural-bioinformatics-17-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "protein-engineering-structural-bioinformatics-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Polypeptide Backbone Geometry, Peptide-Bond Planarity & Ramachandran Energetics practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-1-objective-1",
+        "protein-engineering-structural-bioinformatics-1-objective-2",
+        "protein-engineering-structural-bioinformatics-1-objective-3",
+        "protein-engineering-structural-bioinformatics-outcome-1"
+      ],
+      "question_ids": [
+        "protein-engineering-structural-bioinformatics-1:backbone-helix-length",
+        "protein-engineering-structural-bioinformatics-1:peptide-cis-fraction",
+        "protein-engineering-structural-bioinformatics-1:peptide-omega-twist-energy",
+        "protein-engineering-structural-bioinformatics-1:backbone-entropy-penalty",
+        "protein-engineering-structural-bioinformatics-1:ramachandran-gly-pro-trace",
+        "protein-engineering-structural-bioinformatics-1:ramachandran-steric-choice",
+        "protein-engineering-structural-bioinformatics-1:backbone-geometry-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Two-State Protein Folding Thermodynamics: Gibbs-Helmholtz Stability, T_m & van 't Hoff Analysis practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-2-objective-1",
+        "protein-engineering-structural-bioinformatics-2-objective-2",
+        "protein-engineering-structural-bioinformatics-2-objective-3",
+        "protein-engineering-structural-bioinformatics-outcome-1"
+      ],
+      "question_ids": [
+        "protein-engineering-structural-bioinformatics-2:folding-gibbs-helmholtz-dgu",
+        "protein-engineering-structural-bioinformatics-2:folding-native-fraction-pct",
+        "protein-engineering-structural-bioinformatics-2:folding-denaturant-cm",
+        "protein-engineering-structural-bioinformatics-2:folding-ts-max-stability",
+        "protein-engineering-structural-bioinformatics-2:vanthoff-cooperativity-trace",
+        "protein-engineering-structural-bioinformatics-2:cold-denaturation-choice",
+        "protein-engineering-structural-bioinformatics-2:folding-thermodynamics-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Mutational Stability (Delta-Delta-G) & Thermodynamic Double-Mutant Epistasis Cycles practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-3-objective-1",
+        "protein-engineering-structural-bioinformatics-3-objective-2",
+        "protein-engineering-structural-bioinformatics-3-objective-3",
+        "protein-engineering-structural-bioinformatics-outcome-1"
+      ],
+      "question_ids": [
+        "protein-engineering-structural-bioinformatics-3:ddg-double-mutant-coupling",
+        "protein-engineering-structural-bioinformatics-3:ddg-becktel-schellman-tm",
+        "protein-engineering-structural-bioinformatics-3:ddg-unfolded-ratio",
+        "protein-engineering-structural-bioinformatics-3:ddg-additive-prediction",
+        "protein-engineering-structural-bioinformatics-3:epistasis-sign-cycle-trace",
+        "protein-engineering-structural-bioinformatics-3:cavity-vs-surface-choice",
+        "protein-engineering-structural-bioinformatics-3:epistasis-cycles-select",
+        "protein-engineering-structural-bioinformatics-3:symbolic-double-mutant-coupling"
+      ],
+      "points": 10
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Enzyme Catalytic Efficiency (k_cat/K_M) & Transition-State Stabilization Energetics practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-4-objective-1",
+        "protein-engineering-structural-bioinformatics-4-objective-2",
+        "protein-engineering-structural-bioinformatics-4-objective-3",
+        "protein-engineering-structural-bioinformatics-outcome-2"
+      ],
+      "question_ids": [
+        "protein-engineering-structural-bioinformatics-4:enzyme-specificity-constant",
+        "protein-engineering-structural-bioinformatics-4:enzyme-ddg-transition-state",
+        "protein-engineering-structural-bioinformatics-4:enzyme-selectivity-ratio",
+        "protein-engineering-structural-bioinformatics-4:enzyme-ts-binding-enhancement",
+        "protein-engineering-structural-bioinformatics-4:enzyme-uniform-binding-trace",
+        "protein-engineering-structural-bioinformatics-4:enzyme-diffusion-limit-choice",
+        "protein-engineering-structural-bioinformatics-4:enzyme-catalysis-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Receptor-Binder Affinity Thermodynamics & Surface Plasmon Resonance (SPR) Kinetics practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-5-objective-1",
+        "protein-engineering-structural-bioinformatics-5-objective-2",
+        "protein-engineering-structural-bioinformatics-5-objective-3",
+        "protein-engineering-structural-bioinformatics-outcome-2"
+      ],
+      "question_ids": [
+        "protein-engineering-structural-bioinformatics-5:spr-kd-from-rates",
+        "protein-engineering-structural-bioinformatics-5:binder-dg-standard",
+        "protein-engineering-structural-bioinformatics-5:spr-kobs-rate",
+        "protein-engineering-structural-bioinformatics-5:spr-dissociation-halftime",
+        "protein-engineering-structural-bioinformatics-5:spr-residence-depletion-trace",
+        "protein-engineering-structural-bioinformatics-5:spr-mass-transport-choice",
+        "protein-engineering-structural-bioinformatics-5:binder-kinetics-select",
+        "protein-engineering-structural-bioinformatics-5:symbolic-binding-occupancy",
+        "protein-engineering-structural-bioinformatics-5:graph-binding-isotherm"
+      ],
+      "points": 13
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Directed-Evolution Combinatorial Libraries, Codon Degeneracy & Poisson Screening Coverage practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-6-objective-1",
+        "protein-engineering-structural-bioinformatics-6-objective-2",
+        "protein-engineering-structural-bioinformatics-6-objective-3",
+        "protein-engineering-structural-bioinformatics-outcome-2"
+      ],
+      "question_ids": [
+        "protein-engineering-structural-bioinformatics-6:library-poisson-coverage-pct",
+        "protein-engineering-structural-bioinformatics-6:library-stop-free-fraction-pct",
+        "protein-engineering-structural-bioinformatics-6:library-double-mutant-space",
+        "protein-engineering-structural-bioinformatics-6:library-rarest-variant-screen",
+        "protein-engineering-structural-bioinformatics-6:codon-scheme-comparison-trace",
+        "protein-engineering-structural-bioinformatics-6:library-oversampling-choice",
+        "protein-engineering-structural-bioinformatics-6:directed-evolution-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Sequence Conservation, Position-Specific Scoring Matrices (PSSMs) & Residue Coevolution practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-7-objective-1",
+        "protein-engineering-structural-bioinformatics-7-objective-2",
+        "protein-engineering-structural-bioinformatics-7-objective-3",
+        "protein-engineering-structural-bioinformatics-outcome-3"
+      ],
+      "question_ids": [
+        "protein-engineering-structural-bioinformatics-7:pssm-log-odds-bits",
+        "protein-engineering-structural-bioinformatics-7:shannon-info-content-bits",
+        "protein-engineering-structural-bioinformatics-7:coevolution-mi-binary",
+        "protein-engineering-structural-bioinformatics-7:coevolution-apc-corrected",
+        "protein-engineering-structural-bioinformatics-7:pssm-pseudocount-trace",
+        "protein-engineering-structural-bioinformatics-7:msa-neff-phylogeny-choice",
+        "protein-engineering-structural-bioinformatics-7:sequence-coevolution-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Molecular Mechanics Force Fields: Bonded Terms, Lennard-Jones & Screened Electrostatics practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-8-objective-1",
+        "protein-engineering-structural-bioinformatics-8-objective-2",
+        "protein-engineering-structural-bioinformatics-8-objective-3",
+        "protein-engineering-structural-bioinformatics-outcome-3"
+      ],
+      "question_ids": [
+        "protein-engineering-structural-bioinformatics-8:ff-lj-potential",
+        "protein-engineering-structural-bioinformatics-8:ff-harmonic-bond-strain",
+        "protein-engineering-structural-bioinformatics-8:ff-coulomb-buried-vs-water",
+        "protein-engineering-structural-bioinformatics-8:ff-debye-huckel-screened",
+        "protein-engineering-structural-bioinformatics-8:ff-lorentz-berthelot-trace",
+        "protein-engineering-structural-bioinformatics-8:ff-polarizability-choice",
+        "protein-engineering-structural-bioinformatics-8:force-field-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Implicit & Explicit Solvation, the Hydrophobic Effect & MM-PBSA/GBSA Energy Pitfalls practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-9-objective-1",
+        "protein-engineering-structural-bioinformatics-9-objective-2",
+        "protein-engineering-structural-bioinformatics-9-objective-3",
+        "protein-engineering-structural-bioinformatics-outcome-3"
+      ],
+      "question_ids": [
+        "protein-engineering-structural-bioinformatics-9:solvation-born-energy",
+        "protein-engineering-structural-bioinformatics-9:solvation-sasa-burial",
+        "protein-engineering-structural-bioinformatics-9:mmpbsa-net-dgbind",
+        "protein-engineering-structural-bioinformatics-9:solvation-saltbridge-desolv",
+        "protein-engineering-structural-bioinformatics-9:mmpbsa-cancellation-trace",
+        "protein-engineering-structural-bioinformatics-9:bridging-water-choice",
+        "protein-engineering-structural-bioinformatics-9:solvation-mmpbsa-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Rigid & Flexible Docking Scoring Functions & Virtual-Screening Enrichment Audits practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-10-objective-1",
+        "protein-engineering-structural-bioinformatics-10-objective-2",
+        "protein-engineering-structural-bioinformatics-10-objective-3",
+        "protein-engineering-structural-bioinformatics-outcome-4"
+      ],
+      "question_ids": [
+        "protein-engineering-structural-bioinformatics-10:vs-ef1-enrichment",
+        "protein-engineering-structural-bioinformatics-10:docking-empirical-score",
+        "protein-engineering-structural-bioinformatics-10:docking-ligand-efficiency",
+        "protein-engineering-structural-bioinformatics-10:vs-trapezoid-roc-auc",
+        "protein-engineering-structural-bioinformatics-10:vs-decoy-bias-trace",
+        "protein-engineering-structural-bioinformatics-10:docking-rigid-receptor-choice",
+        "protein-engineering-structural-bioinformatics-10:docking-enrichment-select",
+        "protein-engineering-structural-bioinformatics-10:graph-roc-enrichment-curve"
+      ],
+      "points": 12
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Structure-Prediction Confidence Audits: pLDDT, PAE, TM-Score, RMSD & Domain-Hinge Traps practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-11-objective-1",
+        "protein-engineering-structural-bioinformatics-11-objective-2",
+        "protein-engineering-structural-bioinformatics-11-objective-3",
+        "protein-engineering-structural-bioinformatics-outcome-4"
+      ],
+      "question_ids": [
+        "protein-engineering-structural-bioinformatics-11:struct-rmsd-weighted-tail",
+        "protein-engineering-structural-bioinformatics-11:struct-tm-d0-scale",
+        "protein-engineering-structural-bioinformatics-11:struct-tm-score-block",
+        "protein-engineering-structural-bioinformatics-11:struct-lddt-fraction",
+        "protein-engineering-structural-bioinformatics-11:pae-hinge-trap-trace",
+        "protein-engineering-structural-bioinformatics-11:plddt-disorder-choice",
+        "protein-engineering-structural-bioinformatics-11:structure-audit-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Thermostability, Solubility & Open-Source Lab Reagent Enzyme Economics practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-12-objective-1",
+        "protein-engineering-structural-bioinformatics-12-objective-2",
+        "protein-engineering-structural-bioinformatics-12-objective-3",
+        "protein-engineering-structural-bioinformatics-outcome-5"
+      ],
+      "question_ids": [
+        "protein-engineering-structural-bioinformatics-12:reagent-thermal-retention-pct",
+        "protein-engineering-structural-bioinformatics-12:reagent-soluble-active-yield",
+        "protein-engineering-structural-bioinformatics-12:reagent-cost-reduction-fold",
+        "protein-engineering-structural-bioinformatics-12:reagent-inactivation-barrier",
+        "protein-engineering-structural-bioinformatics-12:reagent-tradeoff-trace",
+        "protein-engineering-structural-bioinformatics-12:surface-hydrophobicity-choice",
+        "protein-engineering-structural-bioinformatics-12:reagent-engineering-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-13-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Multi-Objective Pareto Binder & Enzyme Selection & Uncertainty Budgets practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-13-objective-1",
+        "protein-engineering-structural-bioinformatics-13-objective-2",
+        "protein-engineering-structural-bioinformatics-13-objective-3",
+        "protein-engineering-structural-bioinformatics-outcome-5"
+      ],
+      "question_ids": [
+        "protein-engineering-structural-bioinformatics-13:pareto-kd-rss-rel-pct",
+        "protein-engineering-structural-bioinformatics-13:pareto-dg-uncertainty",
+        "protein-engineering-structural-bioinformatics-13:pareto-variance-share-trace",
+        "protein-engineering-structural-bioinformatics-13:pareto-budget-structured",
+        "protein-engineering-structural-bioinformatics-13:pareto-nonconvex-choice",
+        "protein-engineering-structural-bioinformatics-13:pareto-uncertainty-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-14-lab",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Virtual Lab: Synthetic Thermal-Melting, SPR Sensorgram & Docking Enrichment Calibration (open practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-14-objective-1",
+        "protein-engineering-structural-bioinformatics-14-objective-2",
+        "protein-engineering-structural-bioinformatics-14-objective-3",
+        "protein-engineering-structural-bioinformatics-outcome-5"
+      ],
+      "question_ids": [
+        "protein-engineering-structural-bioinformatics-14:lab-tm02-dgu",
+        "protein-engineering-structural-bioinformatics-14:lab-spr04-kobs",
+        "protein-engineering-structural-bioinformatics-14:lab-vs03-reconciliation",
+        "protein-engineering-structural-bioinformatics-14:lab-hygiene-structured",
+        "protein-engineering-structural-bioinformatics-14:lab-auc-vs-ef1-choice",
+        "protein-engineering-structural-bioinformatics-14:lab-reconciliation-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone rehearsal: five-link synthetic binder & enzyme engineering audit (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-15-objective-1",
+        "protein-engineering-structural-bioinformatics-15-objective-2",
+        "protein-engineering-structural-bioinformatics-15-objective-3",
+        "protein-engineering-structural-bioinformatics-outcome-6"
+      ],
+      "question_ids": [
+        "protein-engineering-structural-bioinformatics-15:capstone-reng1-kd",
+        "protein-engineering-structural-bioinformatics-15:capstone-peng2-thalf",
+        "protein-engineering-structural-bioinformatics-15:capstone-rehearsal-trace",
+        "protein-engineering-structural-bioinformatics-15:capstone-audit-structured",
+        "protein-engineering-structural-bioinformatics-15:capstone-perlink-choice",
+        "protein-engineering-structural-bioinformatics-15:capstone-screens-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Synthesis: Coupled Stability, Affinity, Soluble Yield & Screening Enrichment practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-16-objective-1",
+        "protein-engineering-structural-bioinformatics-16-objective-2",
+        "protein-engineering-structural-bioinformatics-16-objective-3",
+        "protein-engineering-structural-bioinformatics-outcome-6"
+      ],
+      "question_ids": [
+        "protein-engineering-structural-bioinformatics-16:synthesis-mutant-occupancy-pct",
+        "protein-engineering-structural-bioinformatics-16:synthesis-coupled-effective-yield",
+        "protein-engineering-structural-bioinformatics-16:synthesis-elasticity-trace",
+        "protein-engineering-structural-bioinformatics-16:synthesis-coupling-structured",
+        "protein-engineering-structural-bioinformatics-16:synthesis-cliff-choice",
+        "protein-engineering-structural-bioinformatics-16:synthesis-coupling-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Structural Model Identifiability, Decoy Confounding & Non-Clinical Biosafety Scope Audit practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "protein-engineering-structural-bioinformatics-17-objective-1",
+        "protein-engineering-structural-bioinformatics-17-objective-2",
+        "protein-engineering-structural-bioinformatics-17-objective-3",
+        "protein-engineering-structural-bioinformatics-outcome-6"
+      ],
+      "question_ids": [
+        "protein-engineering-structural-bioinformatics-17:case-spr-washout-separation",
+        "protein-engineering-structural-bioinformatics-17:case-melting-offmidpoint-sep",
+        "protein-engineering-structural-bioinformatics-17:case-snr-discrimination-trace",
+        "protein-engineering-structural-bioinformatics-17:case-identifiability-structured",
+        "protein-engineering-structural-bioinformatics-17:case-jacobian-nullspace-choice",
+        "protein-engineering-structural-bioinformatics-17:case-probes-biosafety-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Five-link synthetic binder & enzyme engineering audit project milestones M1-M5 in Case Studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "protein-engineering-structural-bioinformatics-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Structural model identifiability, decoy confounding & non-clinical biosafety scope audit case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/thermal-melting-stability-synthetic.csv",
+    "labs/spr-binding-kinetics-synthetic.csv",
+    "labs/docking-enrichment-benchmark-synthetic.csv",
+    "assignments/capstone-rehearsal.csv",
+    "assignments/capstone-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-25",
+      "summary": "Initial AI-assisted original Protein Engineering, Structural Biology & Computational Drug Design course package across 14 proposed weeks (17 modules/lessons, 51 lesson objectives mapped to 6 outcomes, 118 practice items including 17 seeded variants, 2 symbolic items, and 2 interactive graph items, 80 retrieval cards, 5 synthetic CSV datasets, capstone guide and worked example, and 6 Case Studio self-checks). Strictly benign computational teaching models only; non-clinical, non-GMP, partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational course package (version 0.2.0) developed as a personal hobby and learning STEM project with substantial AI assistance; it provides no university credit, credential, certificate, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All polypeptide scaffolds, fluorescent reporters (SynGFP-1), model esterases (SynEst-1), benign open-source lab reagent enzymes (SynPol-A, SynLig-B), scaffold binders (SynBind-1), thermal-melting tables, SPR sensorgrams, and docking enrichment benchmarks are strictly benign synthetic-original teaching abstractions rather than real experimental measurements, clinical datasets, or GMP batch records.",
+    "Clinical translation, human dosing, pharmacokinetics/ADMET prediction, therapeutic efficacy claims, FDA/EMA regulatory submissions, GMP biomanufacturing qualification, actionable wet-lab synthesis/cloning/purification protocols, and any pathogen, toxin, virulence-factor, or gain-of-function protein design are strictly out of scope.",
+    "Full atomistic explicit-solvent molecular dynamics engines, alchemical FEP solvers, and deep-learning structure-prediction weights are not bundled.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances (with tight complement-scaled tolerances on near-100% coverage/occupancy items)."
+  ],
+  "intentionally_omitted": [
+    "Clinical drug translation, human dosing regimens, therapeutic efficacy claims, clinical trial design, and regulatory approval workflows.",
+    "Actionable wet-lab molecular biology protocols, DNA cloning, mutagenesis primer recipes, protein expression, chromatography purification, or lyophilization procedures.",
+    "Any pathogen, toxin, venom, virulence factor, viral-entry, immune-evasion, or gain-of-function protein design, optimization, or hazardous wet-lab workflow.",
+    "Good Manufacturing Practice (GMP) bioprocess qualification, summative graded exams, protected answer keys, academic credit, and formal human subject-matter review."
+  ]
+}

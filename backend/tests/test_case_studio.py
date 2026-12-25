@@ -218,6 +218,10 @@ def test_all_authored_courses_expose_their_existing_case_studies():
     milestone_cases["precision-manufacturing-open-hardware-fabrication"] = 5
     milestone_cases["synthetic-biology-genetic-circuits"] = 5
     milestone_cases["hvac-cleanrooms-environmental-control"] = 5
+    milestone_cases["semiconductor-devices-photonics-microfabrication"] = 5
+    milestone_cases["protein-engineering-structural-bioinformatics"] = 5
+    milestone_cases["computer-vision-perception-autonomous-robotics"] = 5
+    milestone_cases["water-resources-closed-loop-environmental-engineering"] = 5
     # Physics E&M authored six milestones for its six project tasks.
     milestone_cases["physics-em"] = 6
     additional_cases = {"biomaterials": 1, "cell-culture-practice": 7, "agriculture-construction-habitats": 5, "materials-science": 5, "chemical-engineering-foundations": 5, "materials-engineering-fabrication": 5,

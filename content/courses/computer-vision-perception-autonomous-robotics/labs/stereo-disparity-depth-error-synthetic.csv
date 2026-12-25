@@ -1,0 +1,7 @@
+run_id,data_status,focal_px,baseline_m,standoff_m,disp_noise_px,measured_disp_px,measured_dz_mm,rect_row_err_px,notes
+S1,synthetic-original,1000.0,0.100,0.50,0.20,200.00,0.50,0.12,short-range stereo baseline verifying sub-millimeter depth uncertainty
+S2,synthetic-original,1000.0,0.100,1.00,0.20,100.00,2.00,0.15,nominal 1 m standoff verifying 4x quadratic uncertainty growth over S1
+S3,synthetic-original,1000.0,0.100,1.50,0.20,66.67,4.50,0.18,extended 1.5 m standoff verifying 9x quadratic uncertainty growth over S1
+S4,synthetic-original,1000.0,0.100,1.20,0.20,,,,specular glare dropout on glossy microplate lid; keep missing and do not impute
+S5,synthetic-original,1000.0,0.100,1.00,0.20,96.50,9.40,2.35,epipolar rectification vertical tilt and textureless mismatch breakdown (4.7x depth error excess); exclude from quadratic calibration fit
+S6,synthetic-original,1000.0,0.200,1.00,0.20,200.00,1.00,0.14,doubled 200 mm stereo baseline halving depth uncertainty cleanly at 1 m

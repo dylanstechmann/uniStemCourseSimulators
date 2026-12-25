@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "course_id": "water-resources-closed-loop-environmental-engineering",
+  "cases": [
+    {
+      "id": "water-resources-closed-loop-environmental-engineering:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 13). Implement the five-link closed-loop laboratory water utility audit pipeline for the rehearsal and candidate CSVs: compute clarifier v_c and concentrate LSI_brine, RO concentration polarization CP with hydraulic flux capacity J_cap and observed rejection R_obs, Beer-Lambert UV-C fluence F_UV and Chick-Watson LRV, water closure R_loop and brine ratio q_brine, and total specific electrical energy SEC_tot with synthetic LCOW. Document SI bookkeeping, exact formulas, and synthetic-original provenance.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-15-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I converted all inputs consistently to SI units (including Q_feed = Q_p / Y, J_nom = 1000·Q_p / A_mem, and τ_UV = 3600·V_UV / Q_p) and implemented all five coupled screening equations.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified exact film-theory polarization CP = exp(J_nom / k_m) and exact polarized rejection R_obs = J_nom / (J_nom + CP·B_s).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I preserved synthetic-original provenance labels and stated every idealizing assumption explicitly.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 13). Reconcile rehearsal utilities R_WTR_1 and R_WTR_2 against all five synthetic screens and verify agreement with assignments/capstone-worked-example.md. Explain physically why R_WTR_2 passes pretreatment and closure screens while failing membrane, disinfection, and energy-cost screens.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-15-objective-1",
+        "water-resources-closed-loop-environmental-engineering-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced every quantitative output for R_WTR_1 and R_WTR_2 within rounding against assignments/capstone-worked-example.md.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I reported explicit per-link pass/fail patterns rather than collapsing distinct failures into one opaque composite score.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I traced R_WTR_2's failures directly to undersized polarized membrane area (60 m²), turbid UVT = 0.72 across 3.5 cm, and zero ERD plus high auxiliary/cartridge costs.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link screening table for evaluation candidates P_WTR_1 through P_WTR_4, confirm P_WTR_2 as the unique all-pass design, propagate independent measurement uncertainties into Stokes settling, Carman-Kozeny headloss, and RO SEC, and diagnose each failing candidate's root bottleneck.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-15-objective-2",
+        "water-resources-closed-loop-environmental-engineering-14-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I calculated all five links accurately for P_WTR_1 through P_WTR_4 and confirmed P_WTR_2 as the sole all-pass candidate.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I propagated GUM quadrature uncertainties and identified dominant variance drivers (diameter d_p in Stokes, porosity ε in Carman-Kozeny, efficiency η_p in RO SEC).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I distinguished P_WTR_1's pretreatment/energy failures from P_WTR_3's membrane/disinfection failures and P_WTR_4's closure/energy failures.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 13). Conduct a coupled sensitivity and identifiability audit around R_WTR_1 and P_WTR_2: perturb RO recovery (Y: 0.75 → 0.85 and 0.90) and optical clarity (UVT_1cm: 0.94 → 0.78), locate screen-flip cliffs, and explain why a single steady RO flux reading leaves permeability fouling (A_w) and concentration polarization (CP) structurally non-identifiable.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-15-objective-2",
+        "water-resources-closed-loop-environmental-engineering-16-objective-2",
+        "water-resources-closed-loop-environmental-engineering-17-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I quantified R_WTR_1 screen flips at Y = 0.85 (J_cap stalling at 12.99 LMH < 20.00), Y = 0.90 (LSI_brine = +1.60 > +1.50), and UVT = 0.78 (F_UV = 348.6 J/m² < 400).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I computed the minimum feed pressure required to restore flux at Y = 0.85 (2.031 MPa) and evaluated opposing recovery elasticities for CF and q_brine.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I proved Jacobian rank deficiency for scalar RO and UV-C measurements and designed minimal orthogonal probes.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Write a concise scope-and-limitations memo: state at least two physical idealizations in the five-link synthetic water-utility model (such as ideal van 't Hoff osmotic pressure without Pitzer coefficients, plug-flow UV hydraulics without particle shielding, or omitted gypsum/silica scaling), propose a non-operational bounding check for each, and explicitly disclaim potable-water certification, municipal permitting, PE stamping, clinical/pharmaceutical WFI release, academic credit, and HR credentialing.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I documented at least two explicit physical idealizations in the five-link algebraic water-utility model.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed a concrete non-operational analytical check or bounding calculation for each idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed potable-water regulatory certification, municipal permit approval, PE stamping, clinical/pharmaceutical WFI release, academic credit, and HR credentialing.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "water-resources-closed-loop-environmental-engineering:case",
+      "prompt": "A synthetic brackish RO element (Π_b = 0.400 MPa) logs depressed flux J_w(1.60 MPa) = 24.00 L/(m²·h), consistent identically with Model M1 (fouled permeability A_w = 20.0 LMH/MPa, CP = 1.00) and Model M2 (clean permeability A_w = 30.0 LMH/MPa, severe polarization CP = 2.00 giving Π_m = 0.800 MPa), while an adjacent UV-C reactor logs a single depressed bioassay LRV. Prove via logarithmic sensitivity Jacobian rank why scalar observations leave (A_w, CP) and (k_UV, f_lamp, E_avg) structurally degenerate, compute M1 versus M2 predictions and discrimination SNR at the safe 1.00 MPa probe (σ_J = 0.80 LMH) and pure-water DI flush probe, report conservative pumping pressure for 30.0 LMH under unresolved ambiguity, and execute a strict non-operational scope audit.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "water-resources-closed-loop-environmental-engineering-13-objective-1",
+        "water-resources-closed-loop-environmental-engineering-16-objective-3",
+        "water-resources-closed-loop-environmental-engineering-17-objective-1",
+        "water-resources-closed-loop-environmental-engineering-17-objective-2",
+        "water-resources-closed-loop-environmental-engineering-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I proved Jacobian rank deficiency for single-point RO flux (rank 1 < 2) and single-dose UV-C LRV (rank 1 < 3) and showed why replication at one setpoint cannot resolve degeneracy.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I calculated M1 vs. M2 separation at ΔP = 1.00 MPa (12.00 vs. 6.00 LMH; SNR = 7.50σ) and pure-water DI flush (20.00 vs. 30.00 LMH; SNR = 12.50σ) versus high-pressure compaction risk at 2.40 MPa.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I designed minimal orthogonal probes (1.00 MPa / DI flush for RO; UVT spectrophotometer + calibrated UV photodiode for UV-C) and flagged hybrid CECP and temperature-drift confounders.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I reported the conservative upper-bound pumping pressure (1.90 MPa from M1) prior to probe resolution and explicitly disclaimed potable certification, municipal permits, PE stamping, clinical/pharmaceutical WFI release, academic credit, and HR credentialing.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

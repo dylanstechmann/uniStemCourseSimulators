@@ -1,0 +1,1782 @@
+{
+  "schema_version": "1.0",
+  "id": "computer-vision-perception-autonomous-robotics",
+  "title": "Computer Vision, 3D Perception, SLAM & Motion Planning for Autonomous Labs & Robotics",
+  "description": "First-principles computer vision, 3D perception, SLAM, and motion planning for autonomous laboratories and robotics linking pinhole camera projection, intrinsics K and radial distortion, SE(3) rigid transforms, planar homography and ArUco lab-deck registration, epipolar geometry, essential/fundamental matrices and stereo rectification, stereo disparity triangulation and quadratic depth uncertainty, spatial filtering, gradients and sub-pixel labware localization, feature descriptors, RANSAC outlier bounds and PnP 6-DoF pose estimation, image-based visual servoing (IBVS) interaction matrices and discrete stability, Bayes and Extended Kalman Filtering (EKF), pose-graph SLAM loop closure and information conditioning, log-odds occupancy grids and C-space obstacle inflation, Dijkstra/A* graph search and manipulator reachability, PRM/RRT/RRT* sampling-based motion planning, synthetic virtual labs, trapezoidal trajectory time-scaling and open-hardware lab-arm BOM economics, cumulative perception-to-grasp synthesis, and calibration identifiability and occlusion case analysis. Personal hobby/learning open-source STEM project; original, unreviewed, and formative-only.",
+  "domain": "Autonomous labs and robotics",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.2.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-25 (0.2.0): Initial AI-assisted original Computer Vision, 3D Perception, SLAM & Motion Planning for Autonomous Labs & Robotics course package across 14 proposed weeks (17 modules/lessons, 51 lesson objectives mapped to 6 course outcomes, 118 practice items including 17 seeded authored-variants-v1 numeric items, 2 AST-allowlisted SymPy symbolic items, and 2 interactive SVG coordinate-graph items, 80 retrieval cards, 3 synthetic virtual-lab CSVs, optional synthetic autonomous lab-deck perception-to-grasp capstone audit with rehearsal/candidate CSVs and separate worked example, and 6 Case studio self-assessments). Strictly non-operational personal hobby/learning STEM project; no physical robot ISO-10218 safety certification, live actuator authorization, clinical automation claims, academic credit, or HR credentialing; link-only third-party references; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "linear-algebra",
+      "programming",
+      "robotics-mechatronics"
+    ],
+    "recommended_course_ids": [
+      "machine-learning-autonomous-science",
+      "optics-photonics-microscopy",
+      "feedback-control"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Matrix algebra, eigenvalues, singular value decomposition, and orthogonal transformations (or completion of linear-algebra)",
+      "Python scientific scripting, numerical arrays, and algorithmic complexity (or completion of programming)",
+      "Rigid-body kinematics, manipulator Jacobians, actuators, and sensors (or completion of robotics-mechatronics)"
+    ],
+    "statement": "Recommended sequence: Linear Algebra, Programming, and Robotics & Mechatronics; recommend Machine Learning for Autonomous Science, Optics, Photonics & Microscopy, and Feedback Control. These project-planned dependencies do not establish university admission, credit transfer, robot-safety authorization, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "computer-vision-perception-autonomous-robotics-outcome-1",
+      "description": "Formulate pinhole camera projection, intrinsic/extrinsic SE(3) transformations, radial lens distortion models, planar homographies, epipolar constraints, and stereo disparity triangulation with quadratic depth-uncertainty bounds.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-outcome-2",
+      "description": "Apply spatial filtering, Sobel gradients, sub-pixel centroid/edge localization, feature descriptors, RANSAC outlier bounds, PnP 6-DoF pose estimation, and image-based visual servoing (IBVS) interaction matrices with discrete closed-loop stability checks.",
+      "bloom": "apply"
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-outcome-3",
+      "description": "Evaluate recursive Bayes and Extended Kalman Filters (EKF), pose-graph SLAM loop-closure information conditioning, log-odds occupancy grids, and configuration-space (C-space) obstacle inflation for autonomous robotic workcells.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-outcome-4",
+      "description": "Analyze admissible graph search (Dijkstra, A*), manipulator kinematic reachability and manipulability, sampling-based planners (PRM, RRT/RRT*) with clearance margins, trapezoidal trajectory time-scaling under velocity/torque bounds, and open-hardware lab-arm BOM economics.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-outcome-5",
+      "description": "Reconcile synthetic camera-calibration, stereo depth-error, and RANSAC/RRT benchmark datasets against first-principles geometric models while preserving missing records and excluding physical regime breakdowns.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-outcome-6",
+      "description": "Design and audit a synthetic autonomous lab-deck perception-to-grasp pipeline, diagnosing coupled sensitivity bottlenecks, calibration parameter identifiability, and occlusion failure modes while strictly separating teaching calculations from ISO-10218 safety certification, live actuator authorization, or clinical automation claims.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "computer-vision-perception-autonomous-robotics-1-objective-1",
+      "description": "Compute pinhole camera pixel projections and intrinsic matrix entries K from focal length, sensor pixel pitch, and principal point.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-1"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-1-objective-2",
+      "description": "Calculate ground sampling distance (GSD) and angular field of view to bound benchtop deck coverage and spatial resolution.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-1"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-1-objective-3",
+      "description": "Evaluate Brown-Conrady radial lens distortion pixel and deck shifts and diagnose rolling-shutter and corner-calibration limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-1"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-2-objective-1",
+      "description": "Compose and invert SE(3) rigid coordinate transforms accurately and state the non-parallel axis requirement for hand-eye calibration A X = X B.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-1"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-2-objective-2",
+      "description": "Formulate 8-DoF planar homographies, compute corner reprojection RMSE, and identify off-plane parallax breakdown.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-1"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-2-objective-3",
+      "description": "Quantify ArUco fiducial angular yaw uncertainty and lever-arm lateral extrapolation error across robotic laboratory decks.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-1"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-3-objective-1",
+      "description": "Derive the Essential matrix E = [t]_x R and Fundamental matrix F = K_2^{-T} E K_1^{-1} along with their rank-2 singular-value and DoF properties.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-1"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-3-objective-2",
+      "description": "Compute geometric point-to-epipolar-line distance, Hartley isotropic normalization scaling, and cheirality pose disambiguation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-1"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-3-objective-3",
+      "description": "Quantify horizontal stereo rectification scanline speedup and diagnose planar, pure-rotation, and forward-motion degeneracies.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-1"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-4-objective-1",
+      "description": "Triangulate 3D metric coordinates (X, Y, z) from rectified stereo disparity d = u_L - u_R.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-1"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-4-objective-2",
+      "description": "Derive and evaluate quadratic stereo depth uncertainty δz = z^2 δd / (f B) and plot depth error across working standoff distances.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-1"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-4-objective-3",
+      "description": "Size stereo baseline B against depth tolerance, minimum working range z_min, tall-labware occlusion, and periodic-well aliasing.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-1"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-5-objective-1",
+      "description": "Compute separable 2D Gaussian convolution speedups, Sobel gradient magnitude/orientation, and Canny NMS/hysteresis behavior.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-2"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-5-objective-2",
+      "description": "Compute sub-pixel parabolic peak offsets and intensity-weighted centroids for microplate wells and pipette tips.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-2"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-5-objective-3",
+      "description": "Diagnose pixel saturation, asymmetric specular glare, and aliasing biases in sub-pixel labware localization.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-2"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-6-objective-1",
+      "description": "Evaluate Harris corner structure-tensor responses and Lowe's descriptor ratio test on cluttered and repetitive labware.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-2"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-6-objective-2",
+      "description": "Derive and apply the probabilistic RANSAC iteration bound N = ceil(ln(1 - p) / ln(1 - w^s)) and finite-trial success probability.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-2"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-6-objective-3",
+      "description": "Formulate PnP 6-DoF pose estimation and diagnose planar pose-flip ambiguity and coherent structured-outlier failures.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-2"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-7-objective-1",
+      "description": "Derive and evaluate the 2 × 6 IBVS point-feature interaction matrix L_s distinguishing 1/Z translational scaling from depth-free rotations.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-2"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-7-objective-2",
+      "description": "Compute continuous IBVS settling times and discrete sampled stability margins (0 < λ T_s < 2) for digital camera frame rates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-2"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-7-objective-3",
+      "description": "Analyze closed-loop destabilization from depth overestimation (Z_hat > Z) and diagnose Chaumette camera-retreat singularities.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-2"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-8-objective-1",
+      "description": "Execute recursive Bayes and scalar/matrix EKF prediction-update steps and apply precision addition to verify posterior variance reduction.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-3"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-8-objective-2",
+      "description": "Quantify open-loop sqrt(N) odometry covariance drift and identify nonlinear heading-curvature inconsistency in EKF updates.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-3"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-8-objective-3",
+      "description": "Evaluate Mahalanobis χ^2 innovation distances to reject reflection outliers and distinguish EKF from multimodal Particle Filters.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-3"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-9-objective-1",
+      "description": "Formulate MAP pose-graph SLAM normal equations H Δx = -b, enforce gauge anchoring, and distribute loop-closure residuals across chains.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-3"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-9-objective-2",
+      "description": "Quantify loop-closure variance reduction and information-matrix condition-number improvement while exploiting H sparsity.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-3"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-9-objective-3",
+      "description": "Apply Huber robust M-estimator weights to attenuate false loop closures and diagnose perceptual-aliasing failure limits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-3"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-10-objective-1",
+      "description": "Update binary occupancy-grid cells in additive log-odds form, recover sigmoid probabilities, and apply dynamic-scene clamping.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-3"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-10-objective-2",
+      "description": "Construct Minkowski-sum C-space inflated obstacle radii R_eff = r_obs + r_rob + c_safe for translating robot bodies.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-3"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-10-objective-3",
+      "description": "Evaluate narrow-corridor C-space passability margins, discrete grid diagonal padding, and 2D-slice overhang limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-3"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-11-objective-1",
+      "description": "Compare Dijkstra and A* search using Manhattan, Euclidean, and octile heuristics while verifying admissibility and consistency.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-4"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-11-objective-2",
+      "description": "Apply Weighted A* bounded-suboptimality guarantees (C_found <= w C*) to trade optimality against search speed.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-4"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-11-objective-3",
+      "description": "Compute 2-link planar arm reachability annuli, elbow angles, and Jacobian manipulability |det J| away from kinematic singularities.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-4"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-12-objective-1",
+      "description": "Quantify the high-dimensional K^d grid explosion and compare PRM, RRT Voronoi bias, and RRT* rewiring radius scaling.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-4"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-12-objective-2",
+      "description": "Compute narrow-passage uniform sampling bounds for expected hits and target confidence levels.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-4"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-12-objective-3",
+      "description": "Determine conservative swept-edge collision-checking subdivisions to prevent thin-obstacle tunneling and note infeasibility-proof limits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-4"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-13-objective-1",
+      "description": "Reconcile synthetic single-camera GSD and cubic radial-shift records while preserving missing row K4 and excluding blur breakdown K5.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-5"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-13-objective-2",
+      "description": "Reconcile synthetic stereo disparity and quadratic depth-error records while keeping S4 missing and flagging rectification-tilt breakdown S5.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-5"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-13-objective-3",
+      "description": "Audit synthetic RANSAC/RRT benchmark logs to verify P3P speedups, keep B4 missing, and diagnose B5 starvation and clearance failures.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-5"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-14-objective-1",
+      "description": "Generate symmetric trapezoidal and triangular velocity profiles and evaluate cubic spline peak velocity and acceleration bounds.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-4"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-14-objective-2",
+      "description": "Compute manipulator joint dynamic torque demands and safety factors against inertia, gravity, and friction.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-4"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-14-objective-3",
+      "description": "Evaluate yield-adjusted open-hardware lab-arm BOM amortization and cost-reduction factors while honoring synthetic CU boundaries.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-4",
+        "computer-vision-perception-autonomous-robotics-outcome-6"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-15-objective-1",
+      "description": "Implement the five-link synthetic autonomous lab-deck perception-to-grasp audit pipeline with consistent SI units and synthetic-original provenance.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-6"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-15-objective-2",
+      "description": "Screen rehearsal and evaluation lab-cell candidates against declared teaching thresholds and report per-link bottlenecks transparently.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-6"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-15-objective-3",
+      "description": "Separate synthetic algebraic screening strictly from ISO-10218 physical safety certification, live actuator authorization, clinical automation, and academic credit.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-6"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-16-objective-1",
+      "description": "Chain camera reprojection, stereo depth, fiducial registration, RANSAC latency, IBVS stability, clearance, timing, and BOM into one balance.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-5",
+        "computer-vision-perception-autonomous-robotics-outcome-6"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-16-objective-2",
+      "description": "Compute quadrature variance-share elasticities, standoff/occlusion perturbation responses, and single-knob candidate rescue margins.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-5",
+        "computer-vision-perception-autonomous-robotics-outcome-6"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-16-objective-3",
+      "description": "Identify cross-link perception-control coupling and document physical hazards left unverified by algebraic synthesis.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-6"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-17-objective-1",
+      "description": "Diagnose structural non-identifiability and sensitivity-Jacobian rank deficiency among focal error δf, standoff bias δZ, and distortion k_1.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-5",
+        "computer-vision-perception-autonomous-robotics-outcome-6"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-17-objective-2",
+      "description": "Design minimal orthogonal radius and multi-depth calibration probes achieving full rank 3 and high practical discrimination SNR.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-6"
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-17-objective-3",
+      "description": "Audit occlusion-driven RANSAC/PnP failures, compute conservative error bounds across rival models, and document non-operational boundaries.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computer-vision-perception-autonomous-robotics-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Pinhole camera projection, intrinsics K & radial lens distortion",
+        "lesson_ids": [
+          "computer-vision-perception-autonomous-robotics-1"
+        ],
+        "assessment_ids": [
+          "computer-vision-perception-autonomous-robotics-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Extrinsic rigid transforms SE(3), planar homography & ArUco fiducials",
+        "lesson_ids": [
+          "computer-vision-perception-autonomous-robotics-2"
+        ],
+        "assessment_ids": [
+          "computer-vision-perception-autonomous-robotics-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Epipolar geometry, essential/fundamental matrices & stereo rectification",
+        "lesson_ids": [
+          "computer-vision-perception-autonomous-robotics-3"
+        ],
+        "assessment_ids": [
+          "computer-vision-perception-autonomous-robotics-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Stereo disparity triangulation & quadratic depth uncertainty",
+        "lesson_ids": [
+          "computer-vision-perception-autonomous-robotics-4"
+        ],
+        "assessment_ids": [
+          "computer-vision-perception-autonomous-robotics-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Image filtering, gradients & sub-pixel labware localization",
+        "lesson_ids": [
+          "computer-vision-perception-autonomous-robotics-5"
+        ],
+        "assessment_ids": [
+          "computer-vision-perception-autonomous-robotics-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Feature descriptors, RANSAC outlier bounds & PnP 6-DoF pose",
+        "lesson_ids": [
+          "computer-vision-perception-autonomous-robotics-6"
+        ],
+        "assessment_ids": [
+          "computer-vision-perception-autonomous-robotics-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Image-based visual servoing (IBVS) interaction matrix & gain stability",
+        "lesson_ids": [
+          "computer-vision-perception-autonomous-robotics-7"
+        ],
+        "assessment_ids": [
+          "computer-vision-perception-autonomous-robotics-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Bayes filtering, Extended Kalman Filter (EKF) & covariance drift",
+        "lesson_ids": [
+          "computer-vision-perception-autonomous-robotics-8"
+        ],
+        "assessment_ids": [
+          "computer-vision-perception-autonomous-robotics-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Pose-graph SLAM, loop closure & information-matrix conditioning",
+        "lesson_ids": [
+          "computer-vision-perception-autonomous-robotics-9"
+        ],
+        "assessment_ids": [
+          "computer-vision-perception-autonomous-robotics-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Occupancy grids, log-odds fusion & C-space obstacle inflation",
+        "lesson_ids": [
+          "computer-vision-perception-autonomous-robotics-10"
+        ],
+        "assessment_ids": [
+          "computer-vision-perception-autonomous-robotics-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Graph search (Dijkstra, A*, heuristics) & kinematic reachability",
+        "lesson_ids": [
+          "computer-vision-perception-autonomous-robotics-11"
+        ],
+        "assessment_ids": [
+          "computer-vision-perception-autonomous-robotics-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Sampling-based motion planning (PRM, RRT/RRT*) & synthetic perception virtual lab",
+        "lesson_ids": [
+          "computer-vision-perception-autonomous-robotics-12",
+          "computer-vision-perception-autonomous-robotics-13"
+        ],
+        "assessment_ids": [
+          "computer-vision-perception-autonomous-robotics-12-practice",
+          "computer-vision-perception-autonomous-robotics-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Trajectory time-scaling & lab-arm BOM economics plus capstone project guide",
+        "lesson_ids": [
+          "computer-vision-perception-autonomous-robotics-14",
+          "computer-vision-perception-autonomous-robotics-15"
+        ],
+        "assessment_ids": [
+          "computer-vision-perception-autonomous-robotics-14-practice",
+          "computer-vision-perception-autonomous-robotics-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative perception-to-grasp synthesis, calibration identifiability & capstone case",
+        "lesson_ids": [
+          "computer-vision-perception-autonomous-robotics-16",
+          "computer-vision-perception-autonomous-robotics-17"
+        ],
+        "assessment_ids": [
+          "computer-vision-perception-autonomous-robotics-16-practice",
+          "computer-vision-perception-autonomous-robotics-17-practice",
+          "computer-vision-perception-autonomous-robotics-integrative-project",
+          "computer-vision-perception-autonomous-robotics-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, synthetic virtual lab, and optional capstone durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "computer-vision-perception-autonomous-robotics-module-1",
+      "title": "Pinhole Camera Projection, Intrinsic Matrix K & Radial Lens Distortion",
+      "source_ids": [
+        "cvpr-mit-6-801",
+        "cvpr-mit-6-801-syllabus",
+        "cvpr-opencv-docs"
+      ],
+      "lessons": [
+        {
+          "id": "computer-vision-perception-autonomous-robotics-1",
+          "title": "Pinhole Camera Projection, Intrinsic Matrix K & Radial Lens Distortion",
+          "reading": "modules/01-pinhole-camera-intrinsics-and-radial-distortion.md",
+          "worked_example": "For a synthetic overhead lab-deck camera (f = 8.0 mm, 5.0 μm square pixels, 1280 × 960 sensor, k_1 = -0.150, k_2 = +0.020), f_x = 1600 px projects a vial at (0.120, -0.060, 0.800) m to (880.0, 360.0) px with Δs = 0.500 mm/px, FOV_x = 43.60°, and corner barrel distortion -15.03 px (7.52 mm lateral deck error at r = 0.40).",
+          "objectives": [
+            "computer-vision-perception-autonomous-robotics-1-objective-1",
+            "computer-vision-perception-autonomous-robotics-1-objective-2",
+            "computer-vision-perception-autonomous-robotics-1-objective-3"
+          ],
+          "question_ids": [
+            "computer-vision-perception-autonomous-robotics-1:pinhole-u-pixel",
+            "computer-vision-perception-autonomous-robotics-1:ground-sampling-distance",
+            "computer-vision-perception-autonomous-robotics-1:horizontal-fov-deg",
+            "computer-vision-perception-autonomous-robotics-1:radial-distortion-shift-px",
+            "computer-vision-perception-autonomous-robotics-1:corner-distortion-deck-audit",
+            "computer-vision-perception-autonomous-robotics-1:pinhole-distortion-select",
+            "computer-vision-perception-autonomous-robotics-1:rolling-shutter-breakdown"
+          ],
+          "card_ids": [
+            "computer-vision-perception-autonomous-robotics-1-card-1",
+            "computer-vision-perception-autonomous-robotics-1-card-2",
+            "computer-vision-perception-autonomous-robotics-1-card-3",
+            "computer-vision-perception-autonomous-robotics-1-card-4",
+            "computer-vision-perception-autonomous-robotics-1-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-module-2",
+      "title": "Extrinsic Rigid Transforms SE(3), Planar Homography & ArUco Fiducial Lab-Deck Registration",
+      "source_ids": [
+        "cvpr-mit-6-801",
+        "cvpr-opencv-docs",
+        "cvpr-mit-2-12"
+      ],
+      "lessons": [
+        {
+          "id": "computer-vision-perception-autonomous-robotics-2",
+          "title": "Extrinsic Rigid Transforms SE(3), Planar Homography & ArUco Fiducial Lab-Deck Registration",
+          "reading": "modules/02-extrinsic-se3-transforms-homography-and-fiducials.md",
+          "worked_example": "Mapping camera-frame tube coordinates (0.100, -0.050, 0.800) m through a proper right-handed overhead transform (det R = +1, t_BC = (0.400, 0.250, 1.000) m) yields base position (0.350, 0.350, 0.200) m and inverse translation norm 1.106 m, while a 40 mm ArUco tag with 0.100 mm corner noise has σ_ψ = 1.768 mrad, 0.530 mm lever-arm error at 300 mm, and 0.464 px RMSE.",
+          "objectives": [
+            "computer-vision-perception-autonomous-robotics-2-objective-1",
+            "computer-vision-perception-autonomous-robotics-2-objective-2",
+            "computer-vision-perception-autonomous-robotics-2-objective-3"
+          ],
+          "question_ids": [
+            "computer-vision-perception-autonomous-robotics-2:se3-base-x-coord",
+            "computer-vision-perception-autonomous-robotics-2:se3-inverse-translation-norm",
+            "computer-vision-perception-autonomous-robotics-2:fiducial-lever-arm-extrap",
+            "computer-vision-perception-autonomous-robotics-2:homography-reproj-rmse",
+            "computer-vision-perception-autonomous-robotics-2:homography-dof-and-deck-layout",
+            "computer-vision-perception-autonomous-robotics-2:se3-homography-select",
+            "computer-vision-perception-autonomous-robotics-2:inverse-translation-bug"
+          ],
+          "card_ids": [
+            "computer-vision-perception-autonomous-robotics-2-card-1",
+            "computer-vision-perception-autonomous-robotics-2-card-2",
+            "computer-vision-perception-autonomous-robotics-2-card-3",
+            "computer-vision-perception-autonomous-robotics-2-card-4",
+            "computer-vision-perception-autonomous-robotics-2-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-module-3",
+      "title": "Epipolar Geometry, Essential & Fundamental Matrices & Stereo Rectification",
+      "source_ids": [
+        "cvpr-mit-6-801",
+        "cvpr-mit-6-801-syllabus",
+        "cvpr-opencv-docs"
+      ],
+      "lessons": [
+        {
+          "id": "computer-vision-perception-autonomous-robotics-3",
+          "title": "Epipolar Geometry, Essential & Fundamental Matrices & Stereo Rectification",
+          "reading": "modules/03-epipolar-geometry-essential-fundamental-and-rectification.md",
+          "worked_example": "A 0.120 m horizontal baseline rig yields Essential singular values (0.120, 0.120, 0) m; checking candidate match (100, 128) against epipolar line (3, -4, 200)^T gives geometric distance 2.40 px (> 1.0 px gate), Hartley normalization scales r_bar = 350 px by 4.041 × 10⁻³ px⁻¹, and rectification cuts 1280 × 960 matching space 7680-fold over a 160 px window.",
+          "objectives": [
+            "computer-vision-perception-autonomous-robotics-3-objective-1",
+            "computer-vision-perception-autonomous-robotics-3-objective-2",
+            "computer-vision-perception-autonomous-robotics-3-objective-3"
+          ],
+          "question_ids": [
+            "computer-vision-perception-autonomous-robotics-3:epipolar-point-line-dist",
+            "computer-vision-perception-autonomous-robotics-3:essential-singular-value",
+            "computer-vision-perception-autonomous-robotics-3:hartley-scale-factor",
+            "computer-vision-perception-autonomous-robotics-3:rectified-search-speedup",
+            "computer-vision-perception-autonomous-robotics-3:epipolar-gate-and-cheirality",
+            "computer-vision-perception-autonomous-robotics-3:epipolar-rectification-select",
+            "computer-vision-perception-autonomous-robotics-3:forward-motion-rectification"
+          ],
+          "card_ids": [
+            "computer-vision-perception-autonomous-robotics-3-card-1",
+            "computer-vision-perception-autonomous-robotics-3-card-2",
+            "computer-vision-perception-autonomous-robotics-3-card-3",
+            "computer-vision-perception-autonomous-robotics-3-card-4",
+            "computer-vision-perception-autonomous-robotics-3-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-module-4",
+      "title": "Stereo Disparity Triangulation & Quadratic Depth Uncertainty Scaling",
+      "source_ids": [
+        "cvpr-mit-6-801",
+        "cvpr-opencv-docs",
+        "cvpr-nist-robotics"
+      ],
+      "lessons": [
+        {
+          "id": "computer-vision-perception-autonomous-robotics-4",
+          "title": "Stereo Disparity Triangulation & Quadratic Depth Uncertainty Scaling",
+          "reading": "modules/04-stereo-disparity-triangulation-and-depth-uncertainty.md",
+          "worked_example": "For a rectified stereo head (f = 1000 px, B = 0.100 m, δd = 0.20 px, d_max = 250 px), disparity d = 125 px triangulates z = 0.800 m with z_min = 0.400 m; quadratic depth uncertainty δz = 2.0 z^2 mm climbs from 0.50 mm at 0.50 m to 2.00 mm at 1.00 m, 4.50 mm at 1.50 m, and 8.00 mm at 2.00 m, requiring B = 200 mm to hold 1.00 mm at 1.00 m.",
+          "objectives": [
+            "computer-vision-perception-autonomous-robotics-4-objective-1",
+            "computer-vision-perception-autonomous-robotics-4-objective-2",
+            "computer-vision-perception-autonomous-robotics-4-objective-3"
+          ],
+          "question_ids": [
+            "computer-vision-perception-autonomous-robotics-4:stereo-triangulated-depth",
+            "computer-vision-perception-autonomous-robotics-4:stereo-quadratic-dz",
+            "computer-vision-perception-autonomous-robotics-4:stereo-min-range",
+            "computer-vision-perception-autonomous-robotics-4:stereo-required-baseline",
+            "computer-vision-perception-autonomous-robotics-4:stereo-standoff-doubling-audit",
+            "computer-vision-perception-autonomous-robotics-4:stereo-tradeoffs-select",
+            "computer-vision-perception-autonomous-robotics-4:stereo-repetitive-aliasing",
+            "computer-vision-perception-autonomous-robotics-4:symbolic-stereo-depth",
+            "computer-vision-perception-autonomous-robotics-4:symbolic-stereo-depth-uncertainty",
+            "computer-vision-perception-autonomous-robotics-4:graph-stereo-depth-uncertainty"
+          ],
+          "card_ids": [
+            "computer-vision-perception-autonomous-robotics-4-card-1",
+            "computer-vision-perception-autonomous-robotics-4-card-2",
+            "computer-vision-perception-autonomous-robotics-4-card-3",
+            "computer-vision-perception-autonomous-robotics-4-card-4",
+            "computer-vision-perception-autonomous-robotics-4-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-module-5",
+      "title": "Image Filtering, Spatial Gradients & Sub-Pixel Edge/Centroid Localization for Labware",
+      "source_ids": [
+        "cvpr-mit-6-801",
+        "cvpr-opencv-docs",
+        "cvpr-nist-robotics"
+      ],
+      "lessons": [
+        {
+          "id": "computer-vision-perception-autonomous-robotics-5",
+          "title": "Image Filtering, Spatial Gradients & Sub-Pixel Edge/Centroid Localization for Labware",
+          "reading": "modules/05-image-filtering-gradients-and-subpixel-localization.md",
+          "worked_example": "Factoring a 9 × 9 Gaussian smoothing kernel into two 1D passes cuts per-pixel MACs from 81 to 18 (4.50× speedup), Sobel gradients (120, -160) give magnitude 200.0 at -53.13°, parabolic refinement on intensities (180, 240, 210) around pixel 412 locates u* = 412.167 px (+0.083 mm correction), and weights (25, 100, 75) on columns (10, 11, 12) yield centroid 11.250 px.",
+          "objectives": [
+            "computer-vision-perception-autonomous-robotics-5-objective-1",
+            "computer-vision-perception-autonomous-robotics-5-objective-2",
+            "computer-vision-perception-autonomous-robotics-5-objective-3"
+          ],
+          "question_ids": [
+            "computer-vision-perception-autonomous-robotics-5:separable-gaussian-speedup",
+            "computer-vision-perception-autonomous-robotics-5:sobel-gradient-mag",
+            "computer-vision-perception-autonomous-robotics-5:parabolic-subpixel-offset",
+            "computer-vision-perception-autonomous-robotics-5:intensity-weighted-centroid",
+            "computer-vision-perception-autonomous-robotics-5:pipette-subpixel-and-glare",
+            "computer-vision-perception-autonomous-robotics-5:filtering-canny-select",
+            "computer-vision-perception-autonomous-robotics-5:canny-hysteresis-purpose"
+          ],
+          "card_ids": [
+            "computer-vision-perception-autonomous-robotics-5-card-1",
+            "computer-vision-perception-autonomous-robotics-5-card-2",
+            "computer-vision-perception-autonomous-robotics-5-card-3",
+            "computer-vision-perception-autonomous-robotics-5-card-4",
+            "computer-vision-perception-autonomous-robotics-5-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-module-6",
+      "title": "Feature Descriptors, RANSAC Outlier Iteration Bounds & PnP 6-DoF Pose Estimation",
+      "source_ids": [
+        "cvpr-mit-6-801",
+        "cvpr-opencv-docs",
+        "cvpr-nist-robotics"
+      ],
+      "lessons": [
+        {
+          "id": "computer-vision-perception-autonomous-robotics-6",
+          "title": "Feature Descriptors, RANSAC Outlier Iteration Bounds & PnP 6-DoF Pose Estimation",
+          "reading": "modules/06-feature-descriptors-ransac-bounds-and-pnp-pose.md",
+          "worked_example": "A fixture corner with structure-tensor eigenvalues (800, 500) at κ = 0.04 scores Harris R = +332,400 and passes Lowe's ratio test at 42/70 = 0.600; P4P RANSAC (s = 4, w = 0.50, p = 0.99) demands 72 trials (50 trials achieve 96.03%), while dropping w to 0.25 or raising s to 8 explodes required trials 16.5-fold to 1177.",
+          "objectives": [
+            "computer-vision-perception-autonomous-robotics-6-objective-1",
+            "computer-vision-perception-autonomous-robotics-6-objective-2",
+            "computer-vision-perception-autonomous-robotics-6-objective-3"
+          ],
+          "question_ids": [
+            "computer-vision-perception-autonomous-robotics-6:ransac-p4p-iterations",
+            "computer-vision-perception-autonomous-robotics-6:harris-corner-response",
+            "computer-vision-perception-autonomous-robotics-6:ransac-success-prob-50",
+            "computer-vision-perception-autonomous-robotics-6:lowe-descriptor-ratio",
+            "computer-vision-perception-autonomous-robotics-6:ransac-subset-explosion-audit",
+            "computer-vision-perception-autonomous-robotics-6:features-pnp-select",
+            "computer-vision-perception-autonomous-robotics-6:structured-outlier-ransac-trap"
+          ],
+          "card_ids": [
+            "computer-vision-perception-autonomous-robotics-6-card-1",
+            "computer-vision-perception-autonomous-robotics-6-card-2",
+            "computer-vision-perception-autonomous-robotics-6-card-3",
+            "computer-vision-perception-autonomous-robotics-6-card-4",
+            "computer-vision-perception-autonomous-robotics-6-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-module-7",
+      "title": "Image-Based Visual Servoing (IBVS), Interaction Matrix & Closed-Loop Gain Stability",
+      "source_ids": [
+        "cvpr-mit-2-12",
+        "cvpr-mit-6-801",
+        "cvpr-opencv-docs"
+      ],
+      "lessons": [
+        {
+          "id": "computer-vision-perception-autonomous-robotics-7",
+          "title": "Image-Based Visual Servoing (IBVS), Interaction Matrix & Closed-Loop Gain Stability",
+          "reading": "modules/07-image-based-visual-servoing-interaction-matrix.md",
+          "worked_example": "An eye-in-hand camera at Z = 0.400 m (25 Hz, T_s = 0.040 s) exhibits translational interaction entry L_11 = -2.50 m⁻¹ and pitch entry L_15 = -1.010; gain λ = 5.0 s⁻¹ settles 40 px to 0.50 px in 0.876 s below discrete ceiling λ_max = 50 s⁻¹, whereas λ = 20 s⁻¹ with 3× depth overestimation drives η_IBVS = 2.40 into unstable growing oscillation.",
+          "objectives": [
+            "computer-vision-perception-autonomous-robotics-7-objective-1",
+            "computer-vision-perception-autonomous-robotics-7-objective-2",
+            "computer-vision-perception-autonomous-robotics-7-objective-3"
+          ],
+          "question_ids": [
+            "computer-vision-perception-autonomous-robotics-7:ibvs-settling-time",
+            "computer-vision-perception-autonomous-robotics-7:interaction-matrix-l11",
+            "computer-vision-perception-autonomous-robotics-7:ibvs-discrete-stability-limit",
+            "computer-vision-perception-autonomous-robotics-7:ibvs-depth-bias-eta",
+            "computer-vision-perception-autonomous-robotics-7:ibvs-oscillation-and-retreat",
+            "computer-vision-perception-autonomous-robotics-7:ibvs-properties-select",
+            "computer-vision-perception-autonomous-robotics-7:ibvs-min-points"
+          ],
+          "card_ids": [
+            "computer-vision-perception-autonomous-robotics-7-card-1",
+            "computer-vision-perception-autonomous-robotics-7-card-2",
+            "computer-vision-perception-autonomous-robotics-7-card-3",
+            "computer-vision-perception-autonomous-robotics-7-card-4",
+            "computer-vision-perception-autonomous-robotics-7-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-module-8",
+      "title": "Bayes Filtering, Extended Kalman Filter (EKF) Localization & Covariance Drift",
+      "source_ids": [
+        "cvpr-mit-16-410",
+        "cvpr-mit-16-410-syllabus",
+        "cvpr-nist-robotics"
+      ],
+      "lessons": [
+        {
+          "id": "computer-vision-perception-autonomous-robotics-8",
+          "title": "Bayes Filtering, Extended Kalman Filter (EKF) Localization & Covariance Drift",
+          "reading": "modules/08-bayes-filtering-ekf-localization-and-covariance-drift.md",
+          "worked_example": "Starting from σ_0^2 = 4.0 mm^2 with 9.0 mm^2 step variance, 16 blind odometry steps drift to σ_16 = 12.17 mm; fusing predicted mean 100.0 mm (σ_bar^2 = 16.0 mm^2) with beacon z = 106.0 mm (Q = 9.0 mm^2) gives d_M^2 = 1.44 (accepted), gain K = 0.640, posterior mean 103.84 mm, and σ_post = 2.40 mm, while a 125 mm spike (d_M^2 = 25.0) is gated out.",
+          "objectives": [
+            "computer-vision-perception-autonomous-robotics-8-objective-1",
+            "computer-vision-perception-autonomous-robotics-8-objective-2",
+            "computer-vision-perception-autonomous-robotics-8-objective-3"
+          ],
+          "question_ids": [
+            "computer-vision-perception-autonomous-robotics-8:ekf-scalar-kalman-gain",
+            "computer-vision-perception-autonomous-robotics-8:ekf-posterior-sigma",
+            "computer-vision-perception-autonomous-robotics-8:ekf-open-loop-drift",
+            "computer-vision-perception-autonomous-robotics-8:ekf-mahalanobis-d2",
+            "computer-vision-perception-autonomous-robotics-8:ekf-update-and-gating-audit",
+            "computer-vision-perception-autonomous-robotics-8:ekf-bayes-select",
+            "computer-vision-perception-autonomous-robotics-8:ekf-heading-inconsistency"
+          ],
+          "card_ids": [
+            "computer-vision-perception-autonomous-robotics-8-card-1",
+            "computer-vision-perception-autonomous-robotics-8-card-2",
+            "computer-vision-perception-autonomous-robotics-8-card-3",
+            "computer-vision-perception-autonomous-robotics-8-card-4",
+            "computer-vision-perception-autonomous-robotics-8-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-module-9",
+      "title": "Pose-Graph SLAM, Loop Closure & Information-Matrix Conditioning",
+      "source_ids": [
+        "cvpr-mit-16-410",
+        "cvpr-mit-16-410-syllabus",
+        "cvpr-nist-robotics"
+      ],
+      "lessons": [
+        {
+          "id": "computer-vision-perception-autonomous-robotics-9",
+          "title": "Pose-Graph SLAM, Loop Closure & Information-Matrix Conditioning",
+          "reading": "modules/09-pose-graph-slam-loop-closure-and-information-matrix.md",
+          "worked_example": "Closing a 3-edge anchored 1D odometry chain (open x_3 = 3.00 m, variance 3.00 m^2) with loop observation z_03 = 2.60 m (ω_L = 1.0 m⁻²) cuts end variance fourfold to 0.750 m^2 and distributes the -0.300 m shift smoothly to (0.900, 1.800, 2.700) m; in the 2-node model, loop closure cuts κ(H) from 6.854 to 3.000, and Huber δ = 1 m weights an 8 m outlier at 0.125.",
+          "objectives": [
+            "computer-vision-perception-autonomous-robotics-9-objective-1",
+            "computer-vision-perception-autonomous-robotics-9-objective-2",
+            "computer-vision-perception-autonomous-robotics-9-objective-3"
+          ],
+          "question_ids": [
+            "computer-vision-perception-autonomous-robotics-9:slam-loop-closed-x3",
+            "computer-vision-perception-autonomous-robotics-9:slam-loop-closed-variance",
+            "computer-vision-perception-autonomous-robotics-9:slam-open-condition-number",
+            "computer-vision-perception-autonomous-robotics-9:slam-huber-weight",
+            "computer-vision-perception-autonomous-robotics-9:slam-residual-distribution-audit",
+            "computer-vision-perception-autonomous-robotics-9:slam-information-select",
+            "computer-vision-perception-autonomous-robotics-9:slam-nonconvex-alias-limit"
+          ],
+          "card_ids": [
+            "computer-vision-perception-autonomous-robotics-9-card-1",
+            "computer-vision-perception-autonomous-robotics-9-card-2",
+            "computer-vision-perception-autonomous-robotics-9-card-3",
+            "computer-vision-perception-autonomous-robotics-9-card-4",
+            "computer-vision-perception-autonomous-robotics-9-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-module-10",
+      "title": "Occupancy Grids, Log-Odds Sensor Fusion & Configuration-Space (C-Space) Obstacle Inflation",
+      "source_ids": [
+        "cvpr-mit-16-410",
+        "cvpr-mit-2-12",
+        "cvpr-nist-robotics"
+      ],
+      "lessons": [
+        {
+          "id": "computer-vision-perception-autonomous-robotics-10",
+          "title": "Occupancy Grids, Log-Odds Sensor Fusion & Configuration-Space (C-Space) Obstacle Inflation",
+          "reading": "modules/10-occupancy-grids-log-odds-fusion-and-cspace-inflation.md",
+          "worked_example": "From uniform prior l_0 = 0, three occupied hits at p_hit = 0.80 (l_occ = +1.3863) reach p_3 = 64/65 = 98.46%, while two hits plus one miss (p_miss = 0.25) give 16/19 = 84.21%; inflating 35 mm reagent bottles by 45 mm wrist radius and 10 mm clearance yields R_eff = 90.0 mm and a 20.0 mm free C-space channel across 200 mm center spacing.",
+          "objectives": [
+            "computer-vision-perception-autonomous-robotics-10-objective-1",
+            "computer-vision-perception-autonomous-robotics-10-objective-2",
+            "computer-vision-perception-autonomous-robotics-10-objective-3"
+          ],
+          "question_ids": [
+            "computer-vision-perception-autonomous-robotics-10:occupancy-three-hits-pct",
+            "computer-vision-perception-autonomous-robotics-10:log-odds-hit-increment",
+            "computer-vision-perception-autonomous-robotics-10:cspace-inflated-radius",
+            "computer-vision-perception-autonomous-robotics-10:cspace-free-channel-width",
+            "computer-vision-perception-autonomous-robotics-10:occupancy-mixed-and-clamping",
+            "computer-vision-perception-autonomous-robotics-10:occupancy-cspace-select",
+            "computer-vision-perception-autonomous-robotics-10:2d-grid-overhang-limit"
+          ],
+          "card_ids": [
+            "computer-vision-perception-autonomous-robotics-10-card-1",
+            "computer-vision-perception-autonomous-robotics-10-card-2",
+            "computer-vision-perception-autonomous-robotics-10-card-3",
+            "computer-vision-perception-autonomous-robotics-10-card-4",
+            "computer-vision-perception-autonomous-robotics-10-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-module-11",
+      "title": "Graph Search (Dijkstra, A*, Admissible Heuristics) & Manipulator Kinematic Reachability",
+      "source_ids": [
+        "cvpr-mit-16-410",
+        "cvpr-mit-16-410-syllabus",
+        "cvpr-mit-2-12"
+      ],
+      "lessons": [
+        {
+          "id": "computer-vision-perception-autonomous-robotics-11",
+          "title": "Graph Search (Dijkstra, A*, Admissible Heuristics) & Manipulator Kinematic Reachability",
+          "reading": "modules/11-graph-search-dijkstra-astar-and-kinematic-reachability.md",
+          "worked_example": "On an 8-connected grid from (0, 0) to (6, 8), exact octile distance h_oct = 10.485 dominates Euclidean 10.00 while exposing Manhattan 14.00 as inadmissible, and Weighted A* (w = 1.50) bounds C* = 12 m at 18.0 m; a 2-link arm (L_1 = 0.30, L_2 = 0.25 m) reaches annulus [0.05, 0.55] m with θ_2 = 87.13° and near-peak manipulability 0.0749 m² at r = 0.40 m.",
+          "objectives": [
+            "computer-vision-perception-autonomous-robotics-11-objective-1",
+            "computer-vision-perception-autonomous-robotics-11-objective-2",
+            "computer-vision-perception-autonomous-robotics-11-objective-3"
+          ],
+          "question_ids": [
+            "computer-vision-perception-autonomous-robotics-11:astar-octile-heuristic",
+            "computer-vision-perception-autonomous-robotics-11:scara-elbow-angle",
+            "computer-vision-perception-autonomous-robotics-11:scara-manipulability",
+            "computer-vision-perception-autonomous-robotics-11:weighted-astar-bound",
+            "computer-vision-perception-autonomous-robotics-11:heuristic-admissibility-and-singularity",
+            "computer-vision-perception-autonomous-robotics-11:graph-search-kinematics-select",
+            "computer-vision-perception-autonomous-robotics-11:octile-vs-euclidean-efficiency"
+          ],
+          "card_ids": [
+            "computer-vision-perception-autonomous-robotics-11-card-1",
+            "computer-vision-perception-autonomous-robotics-11-card-2",
+            "computer-vision-perception-autonomous-robotics-11-card-3",
+            "computer-vision-perception-autonomous-robotics-11-card-4",
+            "computer-vision-perception-autonomous-robotics-11-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-module-12",
+      "title": "Sampling-Based Motion Planning (PRM, RRT/RRT*) & Collision-Clearance Margins",
+      "source_ids": [
+        "cvpr-mit-16-410",
+        "cvpr-mit-2-12",
+        "cvpr-nist-robotics"
+      ],
+      "lessons": [
+        {
+          "id": "computer-vision-perception-autonomous-robotics-12",
+          "title": "Sampling-Based Motion Planning (PRM, RRT/RRT*) & Collision-Clearance Margins",
+          "reading": "modules/12-sampling-based-motion-planning-prm-rrt-and-clearance.md",
+          "worked_example": "A 6-DoF 20-bin grid explodes to 64.0 million cells; hitting a p_pass = 0.005 narrow passage averages 200 uniform samples and needs 598 samples for 95% confidence, 3D RRT* (γ = 0.80 m) shrinks rewiring radius to 0.1524 m at n = 1000 nodes, and checking a 180 mm segment at 6.0 mm spacing demands 30 collision subdivisions to stop thin-vial tunneling.",
+          "objectives": [
+            "computer-vision-perception-autonomous-robotics-12-objective-1",
+            "computer-vision-perception-autonomous-robotics-12-objective-2",
+            "computer-vision-perception-autonomous-robotics-12-objective-3"
+          ],
+          "question_ids": [
+            "computer-vision-perception-autonomous-robotics-12:narrow-passage-samples-95",
+            "computer-vision-perception-autonomous-robotics-12:rrtstar-rewiring-radius",
+            "computer-vision-perception-autonomous-robotics-12:edge-collision-subdivisions",
+            "computer-vision-perception-autonomous-robotics-12:six-dof-grid-millions",
+            "computer-vision-perception-autonomous-robotics-12:rrt-passage-and-tunneling",
+            "computer-vision-perception-autonomous-robotics-12:sampling-planners-select",
+            "computer-vision-perception-autonomous-robotics-12:rrt-voronoi-bias-mechanism"
+          ],
+          "card_ids": [
+            "computer-vision-perception-autonomous-robotics-12-card-1",
+            "computer-vision-perception-autonomous-robotics-12-card-2",
+            "computer-vision-perception-autonomous-robotics-12-card-3",
+            "computer-vision-perception-autonomous-robotics-12-card-4",
+            "computer-vision-perception-autonomous-robotics-12-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-module-13",
+      "title": "Virtual Lab: Synthetic Camera Calibration, Stereo Error & RANSAC/RRT Benchmark Reconciliation",
+      "source_ids": [
+        "cvpr-opencv-docs",
+        "cvpr-nist-robotics",
+        "cvpr-mit-6-801",
+        "cvpr-mit-16-410"
+      ],
+      "lessons": [
+        {
+          "id": "computer-vision-perception-autonomous-robotics-13",
+          "title": "Virtual Lab: Synthetic Camera Calibration, Stereo Error & RANSAC/RRT Benchmark Reconciliation",
+          "reading": "modules/13-virtual-lab-camera-calibration-stereo-and-ransac-rrt.md",
+          "worked_example": "Reconciling all three synthetic lab CSVs verifies clean runs K1–K3/K6, S1–S3/S6 (confirming 1:4:9 z^2 scaling and S6 baseline halving), and B1–B3/B6 (verifying P3P s = 3 halves trials to 35 vs 72), preserves blank rows K4, S4, and B4 un-imputed, and flags blur breakdown K5 (3.45 px RMSE), tilt S5 (2.35 px row error, 9.40 mm δz), and starvation B5 (500 vs 2876 trials, 3.2 mm clearance).",
+          "objectives": [
+            "computer-vision-perception-autonomous-robotics-13-objective-1",
+            "computer-vision-perception-autonomous-robotics-13-objective-2",
+            "computer-vision-perception-autonomous-robotics-13-objective-3"
+          ],
+          "question_ids": [
+            "computer-vision-perception-autonomous-robotics-13:lab-k4-shift-predict",
+            "computer-vision-perception-autonomous-robotics-13:lab-s4-dz-predict",
+            "computer-vision-perception-autonomous-robotics-13:lab-b5-starvation-reconcile",
+            "computer-vision-perception-autonomous-robotics-13:lab-audit-structured",
+            "computer-vision-perception-autonomous-robotics-13:lab-reconcile-select",
+            "computer-vision-perception-autonomous-robotics-13:lab-ratio-identifiability"
+          ],
+          "card_ids": [
+            "computer-vision-perception-autonomous-robotics-13-card-1",
+            "computer-vision-perception-autonomous-robotics-13-card-2",
+            "computer-vision-perception-autonomous-robotics-13-card-3",
+            "computer-vision-perception-autonomous-robotics-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-module-14",
+      "title": "Trajectory Time-Scaling Under Velocity/Torque Bounds & Open-Hardware Lab-Arm Error/BOM Economics",
+      "source_ids": [
+        "cvpr-mit-2-12",
+        "cvpr-nist-robotics",
+        "cvpr-mit-16-410"
+      ],
+      "lessons": [
+        {
+          "id": "computer-vision-perception-autonomous-robotics-14",
+          "title": "Trajectory Time-Scaling Under Velocity/Torque Bounds & Open-Hardware Lab-Arm Error/BOM Economics",
+          "reading": "modules/14-trajectory-time-scaling-and-open-hardware-arm-economics.md",
+          "worked_example": "A 0.48 m microplate transfer (v_max = 0.40 m/s, a_max = 0.80 m/s²) satisfies the 0.20 m cruise threshold with t_a = 0.50 s, t_c = 0.70 s, and T = 1.70 s (speeds 0.20, 0.40, 0.40, 0.20 m/s at 0.25, 0.50, 1.20, 1.45 s), shoulder torque demands 2.12 N·m (SF_τ = 2.123), and building 10 open-hardware cells at 90% yield cuts cost 4.00-fold to 650 CU.",
+          "objectives": [
+            "computer-vision-perception-autonomous-robotics-14-objective-1",
+            "computer-vision-perception-autonomous-robotics-14-objective-2",
+            "computer-vision-perception-autonomous-robotics-14-objective-3"
+          ],
+          "question_ids": [
+            "computer-vision-perception-autonomous-robotics-14:trapezoidal-move-time",
+            "computer-vision-perception-autonomous-robotics-14:shoulder-required-torque",
+            "computer-vision-perception-autonomous-robotics-14:oh-arm-bom-cost-reduction",
+            "computer-vision-perception-autonomous-robotics-14:trajectory-bom-structured",
+            "computer-vision-perception-autonomous-robotics-14:trajectory-economics-select",
+            "computer-vision-perception-autonomous-robotics-14:jerk-sloshing-reason",
+            "computer-vision-perception-autonomous-robotics-14:graph-trapezoidal-velocity-profile"
+          ],
+          "card_ids": [
+            "computer-vision-perception-autonomous-robotics-14-card-1",
+            "computer-vision-perception-autonomous-robotics-14-card-2",
+            "computer-vision-perception-autonomous-robotics-14-card-3",
+            "computer-vision-perception-autonomous-robotics-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-module-15",
+      "title": "Capstone Project Guide: Synthetic Autonomous Lab-Deck Vision, Stereo & Motion-Planning Audit",
+      "source_ids": [
+        "cvpr-mit-6-801",
+        "cvpr-mit-16-410",
+        "cvpr-mit-2-12",
+        "cvpr-opencv-docs",
+        "cvpr-nist-robotics"
+      ],
+      "lessons": [
+        {
+          "id": "computer-vision-perception-autonomous-robotics-15",
+          "title": "Capstone Project Guide: Synthetic Autonomous Lab-Deck Vision, Stereo & Motion-Planning Audit",
+          "reading": "assignments/capstone-perception-audit-guide.md",
+          "worked_example": "Rehearsal cell R_CELL_1 passes all five synthetic perception-to-grasp screens (ε_grasp = 0.991 mm, t_RANSAC = 8.56 ms, η_IBVS = 0.400, c_margin = 20.0 mm, T_move = 1.70 s, F_cost = 4.00 fold), whereas R_CELL_2 passes clearance and cost while failing Links 1–3 (4.581 mm, 36.55 ms, 1.320), and evaluation cell P_CELL_2 uniquely passes among P_CELL_1–4.",
+          "objectives": [
+            "computer-vision-perception-autonomous-robotics-15-objective-1",
+            "computer-vision-perception-autonomous-robotics-15-objective-2",
+            "computer-vision-perception-autonomous-robotics-15-objective-3"
+          ],
+          "question_ids": [
+            "computer-vision-perception-autonomous-robotics-15:capstone-rcell1-grasp-err",
+            "computer-vision-perception-autonomous-robotics-15:capstone-rcell2-ransac-ms",
+            "computer-vision-perception-autonomous-robotics-15:capstone-pcell1-audit",
+            "computer-vision-perception-autonomous-robotics-15:capstone-memo-structured",
+            "computer-vision-perception-autonomous-robotics-15:capstone-select",
+            "computer-vision-perception-autonomous-robotics-15:capstone-single-fix-pcell1"
+          ],
+          "card_ids": [
+            "computer-vision-perception-autonomous-robotics-15-card-1",
+            "computer-vision-perception-autonomous-robotics-15-card-2",
+            "computer-vision-perception-autonomous-robotics-15-card-3",
+            "computer-vision-perception-autonomous-robotics-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-module-16",
+      "title": "Cumulative Synthesis: Coupled Perception-to-Grasp Error Budget & Motion-Timing Balance",
+      "source_ids": [
+        "cvpr-mit-6-801",
+        "cvpr-mit-2-12",
+        "cvpr-nist-robotics"
+      ],
+      "lessons": [
+        {
+          "id": "computer-vision-perception-autonomous-robotics-16",
+          "title": "Cumulative Synthesis: Coupled Perception-to-Grasp Error Budget & Motion-Timing Balance",
+          "reading": "modules/15-cumulative-perception-to-grasp-error-budget-synthesis.md",
+          "worked_example": "Raising R_CELL_1 standoff +25% (0.80 to 1.00 m) increases δz +56.3% to 1.389 mm and ε_grasp +47.7% to 1.464 mm; halving inlier ratio w to 0.25 explodes RANSAC latency 16.5× to 141.19 ms (coupling into IBVS frame rate); and lowering P_CELL_1 standoff from 1.60 to 0.80 m slashes δz (97.6% variance share) fourfold to rescue ε_grasp to 0.991 mm.",
+          "objectives": [
+            "computer-vision-perception-autonomous-robotics-16-objective-1",
+            "computer-vision-perception-autonomous-robotics-16-objective-2",
+            "computer-vision-perception-autonomous-robotics-16-objective-3"
+          ],
+          "question_ids": [
+            "computer-vision-perception-autonomous-robotics-16:synthesis-standoff-perturb",
+            "computer-vision-perception-autonomous-robotics-16:synthesis-occlusion-ransac-ms",
+            "computer-vision-perception-autonomous-robotics-16:synthesis-dz-variance-share",
+            "computer-vision-perception-autonomous-robotics-16:synthesis-audit-structured",
+            "computer-vision-perception-autonomous-robotics-16:synthesis-select",
+            "computer-vision-perception-autonomous-robotics-16:synthesis-identifiability-bridge"
+          ],
+          "card_ids": [
+            "computer-vision-perception-autonomous-robotics-16-card-1",
+            "computer-vision-perception-autonomous-robotics-16-card-2",
+            "computer-vision-perception-autonomous-robotics-16-card-3",
+            "computer-vision-perception-autonomous-robotics-16-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-module-17",
+      "title": "Case Analysis: Calibration Identifiability, Occlusion Failure Modes & Non-Operational Scope Audit",
+      "source_ids": [
+        "cvpr-opencv-docs",
+        "cvpr-nist-robotics",
+        "cvpr-mit-6-801",
+        "cvpr-mit-16-410"
+      ],
+      "lessons": [
+        {
+          "id": "computer-vision-perception-autonomous-robotics-17",
+          "title": "Case Analysis: Calibration Identifiability, Occlusion Failure Modes & Non-Operational Scope Audit",
+          "reading": "modules/16-case-analysis-calibration-identifiability-and-occlusion-audit.md",
+          "worked_example": "Pure focal model M1 (40 X/Z) and coupled height-plus-distortion model M2 (20 X/Z^2 + 125 (X/Z)^3) both predict +16.00 px at (0.40 m, 1.00 m) with rank-1 Jacobian; orthogonal Probes A (8 vs 5 px, 7.50σ), B (16 vs 12 px, 10.0σ), and C (16 vs 24 px, 20.0σ) lift rank to 3 (det J = +1920), while unresolved outer-envelope error bounds conservatively at 46.94 px.",
+          "objectives": [
+            "computer-vision-perception-autonomous-robotics-17-objective-1",
+            "computer-vision-perception-autonomous-robotics-17-objective-2",
+            "computer-vision-perception-autonomous-robotics-17-objective-3"
+          ],
+          "question_ids": [
+            "computer-vision-perception-autonomous-robotics-17:case-m2-probe-a",
+            "computer-vision-perception-autonomous-robotics-17:case-m2-probe-b",
+            "computer-vision-perception-autonomous-robotics-17:case-probe-snr-and-rank",
+            "computer-vision-perception-autonomous-robotics-17:case-identifiability-structured",
+            "computer-vision-perception-autonomous-robotics-17:case-select",
+            "computer-vision-perception-autonomous-robotics-17:case-conservative-envelope"
+          ],
+          "card_ids": [
+            "computer-vision-perception-autonomous-robotics-17-card-1",
+            "computer-vision-perception-autonomous-robotics-17-card-2",
+            "computer-vision-perception-autonomous-robotics-17-card-3",
+            "computer-vision-perception-autonomous-robotics-17-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "computer-vision-perception-autonomous-robotics-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Pinhole Camera Projection, Intrinsic Matrix K & Radial Lens Distortion practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-1-objective-1",
+        "computer-vision-perception-autonomous-robotics-1-objective-2",
+        "computer-vision-perception-autonomous-robotics-1-objective-3",
+        "computer-vision-perception-autonomous-robotics-outcome-1"
+      ],
+      "question_ids": [
+        "computer-vision-perception-autonomous-robotics-1:pinhole-u-pixel",
+        "computer-vision-perception-autonomous-robotics-1:ground-sampling-distance",
+        "computer-vision-perception-autonomous-robotics-1:horizontal-fov-deg",
+        "computer-vision-perception-autonomous-robotics-1:radial-distortion-shift-px",
+        "computer-vision-perception-autonomous-robotics-1:corner-distortion-deck-audit",
+        "computer-vision-perception-autonomous-robotics-1:pinhole-distortion-select",
+        "computer-vision-perception-autonomous-robotics-1:rolling-shutter-breakdown"
+      ],
+      "points": 9
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Extrinsic Rigid Transforms SE(3), Planar Homography & ArUco Fiducial Lab-Deck Registration practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-2-objective-1",
+        "computer-vision-perception-autonomous-robotics-2-objective-2",
+        "computer-vision-perception-autonomous-robotics-2-objective-3",
+        "computer-vision-perception-autonomous-robotics-outcome-1"
+      ],
+      "question_ids": [
+        "computer-vision-perception-autonomous-robotics-2:se3-base-x-coord",
+        "computer-vision-perception-autonomous-robotics-2:se3-inverse-translation-norm",
+        "computer-vision-perception-autonomous-robotics-2:fiducial-lever-arm-extrap",
+        "computer-vision-perception-autonomous-robotics-2:homography-reproj-rmse",
+        "computer-vision-perception-autonomous-robotics-2:homography-dof-and-deck-layout",
+        "computer-vision-perception-autonomous-robotics-2:se3-homography-select",
+        "computer-vision-perception-autonomous-robotics-2:inverse-translation-bug"
+      ],
+      "points": 9
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Epipolar Geometry, Essential & Fundamental Matrices & Stereo Rectification practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-3-objective-1",
+        "computer-vision-perception-autonomous-robotics-3-objective-2",
+        "computer-vision-perception-autonomous-robotics-3-objective-3",
+        "computer-vision-perception-autonomous-robotics-outcome-1"
+      ],
+      "question_ids": [
+        "computer-vision-perception-autonomous-robotics-3:epipolar-point-line-dist",
+        "computer-vision-perception-autonomous-robotics-3:essential-singular-value",
+        "computer-vision-perception-autonomous-robotics-3:hartley-scale-factor",
+        "computer-vision-perception-autonomous-robotics-3:rectified-search-speedup",
+        "computer-vision-perception-autonomous-robotics-3:epipolar-gate-and-cheirality",
+        "computer-vision-perception-autonomous-robotics-3:epipolar-rectification-select",
+        "computer-vision-perception-autonomous-robotics-3:forward-motion-rectification"
+      ],
+      "points": 9
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Stereo Disparity Triangulation & Quadratic Depth Uncertainty Scaling practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-4-objective-1",
+        "computer-vision-perception-autonomous-robotics-4-objective-2",
+        "computer-vision-perception-autonomous-robotics-4-objective-3",
+        "computer-vision-perception-autonomous-robotics-outcome-1"
+      ],
+      "question_ids": [
+        "computer-vision-perception-autonomous-robotics-4:stereo-triangulated-depth",
+        "computer-vision-perception-autonomous-robotics-4:stereo-quadratic-dz",
+        "computer-vision-perception-autonomous-robotics-4:stereo-min-range",
+        "computer-vision-perception-autonomous-robotics-4:stereo-required-baseline",
+        "computer-vision-perception-autonomous-robotics-4:stereo-standoff-doubling-audit",
+        "computer-vision-perception-autonomous-robotics-4:stereo-tradeoffs-select",
+        "computer-vision-perception-autonomous-robotics-4:stereo-repetitive-aliasing",
+        "computer-vision-perception-autonomous-robotics-4:symbolic-stereo-depth",
+        "computer-vision-perception-autonomous-robotics-4:symbolic-stereo-depth-uncertainty",
+        "computer-vision-perception-autonomous-robotics-4:graph-stereo-depth-uncertainty"
+      ],
+      "points": 14
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Image Filtering, Spatial Gradients & Sub-Pixel Edge/Centroid Localization for Labware practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-5-objective-1",
+        "computer-vision-perception-autonomous-robotics-5-objective-2",
+        "computer-vision-perception-autonomous-robotics-5-objective-3",
+        "computer-vision-perception-autonomous-robotics-outcome-2"
+      ],
+      "question_ids": [
+        "computer-vision-perception-autonomous-robotics-5:separable-gaussian-speedup",
+        "computer-vision-perception-autonomous-robotics-5:sobel-gradient-mag",
+        "computer-vision-perception-autonomous-robotics-5:parabolic-subpixel-offset",
+        "computer-vision-perception-autonomous-robotics-5:intensity-weighted-centroid",
+        "computer-vision-perception-autonomous-robotics-5:pipette-subpixel-and-glare",
+        "computer-vision-perception-autonomous-robotics-5:filtering-canny-select",
+        "computer-vision-perception-autonomous-robotics-5:canny-hysteresis-purpose"
+      ],
+      "points": 9
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Feature Descriptors, RANSAC Outlier Iteration Bounds & PnP 6-DoF Pose Estimation practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-6-objective-1",
+        "computer-vision-perception-autonomous-robotics-6-objective-2",
+        "computer-vision-perception-autonomous-robotics-6-objective-3",
+        "computer-vision-perception-autonomous-robotics-outcome-2"
+      ],
+      "question_ids": [
+        "computer-vision-perception-autonomous-robotics-6:ransac-p4p-iterations",
+        "computer-vision-perception-autonomous-robotics-6:harris-corner-response",
+        "computer-vision-perception-autonomous-robotics-6:ransac-success-prob-50",
+        "computer-vision-perception-autonomous-robotics-6:lowe-descriptor-ratio",
+        "computer-vision-perception-autonomous-robotics-6:ransac-subset-explosion-audit",
+        "computer-vision-perception-autonomous-robotics-6:features-pnp-select",
+        "computer-vision-perception-autonomous-robotics-6:structured-outlier-ransac-trap"
+      ],
+      "points": 9
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Image-Based Visual Servoing (IBVS), Interaction Matrix & Closed-Loop Gain Stability practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-7-objective-1",
+        "computer-vision-perception-autonomous-robotics-7-objective-2",
+        "computer-vision-perception-autonomous-robotics-7-objective-3",
+        "computer-vision-perception-autonomous-robotics-outcome-2"
+      ],
+      "question_ids": [
+        "computer-vision-perception-autonomous-robotics-7:ibvs-settling-time",
+        "computer-vision-perception-autonomous-robotics-7:interaction-matrix-l11",
+        "computer-vision-perception-autonomous-robotics-7:ibvs-discrete-stability-limit",
+        "computer-vision-perception-autonomous-robotics-7:ibvs-depth-bias-eta",
+        "computer-vision-perception-autonomous-robotics-7:ibvs-oscillation-and-retreat",
+        "computer-vision-perception-autonomous-robotics-7:ibvs-properties-select",
+        "computer-vision-perception-autonomous-robotics-7:ibvs-min-points"
+      ],
+      "points": 9
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Bayes Filtering, Extended Kalman Filter (EKF) Localization & Covariance Drift practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-8-objective-1",
+        "computer-vision-perception-autonomous-robotics-8-objective-2",
+        "computer-vision-perception-autonomous-robotics-8-objective-3",
+        "computer-vision-perception-autonomous-robotics-outcome-3"
+      ],
+      "question_ids": [
+        "computer-vision-perception-autonomous-robotics-8:ekf-scalar-kalman-gain",
+        "computer-vision-perception-autonomous-robotics-8:ekf-posterior-sigma",
+        "computer-vision-perception-autonomous-robotics-8:ekf-open-loop-drift",
+        "computer-vision-perception-autonomous-robotics-8:ekf-mahalanobis-d2",
+        "computer-vision-perception-autonomous-robotics-8:ekf-update-and-gating-audit",
+        "computer-vision-perception-autonomous-robotics-8:ekf-bayes-select",
+        "computer-vision-perception-autonomous-robotics-8:ekf-heading-inconsistency"
+      ],
+      "points": 9
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Pose-Graph SLAM, Loop Closure & Information-Matrix Conditioning practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-9-objective-1",
+        "computer-vision-perception-autonomous-robotics-9-objective-2",
+        "computer-vision-perception-autonomous-robotics-9-objective-3",
+        "computer-vision-perception-autonomous-robotics-outcome-3"
+      ],
+      "question_ids": [
+        "computer-vision-perception-autonomous-robotics-9:slam-loop-closed-x3",
+        "computer-vision-perception-autonomous-robotics-9:slam-loop-closed-variance",
+        "computer-vision-perception-autonomous-robotics-9:slam-open-condition-number",
+        "computer-vision-perception-autonomous-robotics-9:slam-huber-weight",
+        "computer-vision-perception-autonomous-robotics-9:slam-residual-distribution-audit",
+        "computer-vision-perception-autonomous-robotics-9:slam-information-select",
+        "computer-vision-perception-autonomous-robotics-9:slam-nonconvex-alias-limit"
+      ],
+      "points": 9
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Occupancy Grids, Log-Odds Sensor Fusion & Configuration-Space (C-Space) Obstacle Inflation practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-10-objective-1",
+        "computer-vision-perception-autonomous-robotics-10-objective-2",
+        "computer-vision-perception-autonomous-robotics-10-objective-3",
+        "computer-vision-perception-autonomous-robotics-outcome-3"
+      ],
+      "question_ids": [
+        "computer-vision-perception-autonomous-robotics-10:occupancy-three-hits-pct",
+        "computer-vision-perception-autonomous-robotics-10:log-odds-hit-increment",
+        "computer-vision-perception-autonomous-robotics-10:cspace-inflated-radius",
+        "computer-vision-perception-autonomous-robotics-10:cspace-free-channel-width",
+        "computer-vision-perception-autonomous-robotics-10:occupancy-mixed-and-clamping",
+        "computer-vision-perception-autonomous-robotics-10:occupancy-cspace-select",
+        "computer-vision-perception-autonomous-robotics-10:2d-grid-overhang-limit"
+      ],
+      "points": 9
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Graph Search (Dijkstra, A*, Admissible Heuristics) & Manipulator Kinematic Reachability practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-11-objective-1",
+        "computer-vision-perception-autonomous-robotics-11-objective-2",
+        "computer-vision-perception-autonomous-robotics-11-objective-3",
+        "computer-vision-perception-autonomous-robotics-outcome-4"
+      ],
+      "question_ids": [
+        "computer-vision-perception-autonomous-robotics-11:astar-octile-heuristic",
+        "computer-vision-perception-autonomous-robotics-11:scara-elbow-angle",
+        "computer-vision-perception-autonomous-robotics-11:scara-manipulability",
+        "computer-vision-perception-autonomous-robotics-11:weighted-astar-bound",
+        "computer-vision-perception-autonomous-robotics-11:heuristic-admissibility-and-singularity",
+        "computer-vision-perception-autonomous-robotics-11:graph-search-kinematics-select",
+        "computer-vision-perception-autonomous-robotics-11:octile-vs-euclidean-efficiency"
+      ],
+      "points": 9
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Sampling-Based Motion Planning (PRM, RRT/RRT*) & Collision-Clearance Margins practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-12-objective-1",
+        "computer-vision-perception-autonomous-robotics-12-objective-2",
+        "computer-vision-perception-autonomous-robotics-12-objective-3",
+        "computer-vision-perception-autonomous-robotics-outcome-4"
+      ],
+      "question_ids": [
+        "computer-vision-perception-autonomous-robotics-12:narrow-passage-samples-95",
+        "computer-vision-perception-autonomous-robotics-12:rrtstar-rewiring-radius",
+        "computer-vision-perception-autonomous-robotics-12:edge-collision-subdivisions",
+        "computer-vision-perception-autonomous-robotics-12:six-dof-grid-millions",
+        "computer-vision-perception-autonomous-robotics-12:rrt-passage-and-tunneling",
+        "computer-vision-perception-autonomous-robotics-12:sampling-planners-select",
+        "computer-vision-perception-autonomous-robotics-12:rrt-voronoi-bias-mechanism"
+      ],
+      "points": 9
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-13-lab",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Virtual Lab: Synthetic Camera Calibration, Stereo Error & RANSAC/RRT Benchmark Reconciliation (open practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-13-objective-1",
+        "computer-vision-perception-autonomous-robotics-13-objective-2",
+        "computer-vision-perception-autonomous-robotics-13-objective-3",
+        "computer-vision-perception-autonomous-robotics-outcome-5"
+      ],
+      "question_ids": [
+        "computer-vision-perception-autonomous-robotics-13:lab-k4-shift-predict",
+        "computer-vision-perception-autonomous-robotics-13:lab-s4-dz-predict",
+        "computer-vision-perception-autonomous-robotics-13:lab-b5-starvation-reconcile",
+        "computer-vision-perception-autonomous-robotics-13:lab-audit-structured",
+        "computer-vision-perception-autonomous-robotics-13:lab-reconcile-select",
+        "computer-vision-perception-autonomous-robotics-13:lab-ratio-identifiability"
+      ],
+      "points": 10
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Trajectory Time-Scaling Under Velocity/Torque Bounds & Open-Hardware Lab-Arm Error/BOM Economics practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-14-objective-1",
+        "computer-vision-perception-autonomous-robotics-14-objective-2",
+        "computer-vision-perception-autonomous-robotics-14-objective-3",
+        "computer-vision-perception-autonomous-robotics-outcome-4",
+        "computer-vision-perception-autonomous-robotics-outcome-6"
+      ],
+      "question_ids": [
+        "computer-vision-perception-autonomous-robotics-14:trapezoidal-move-time",
+        "computer-vision-perception-autonomous-robotics-14:shoulder-required-torque",
+        "computer-vision-perception-autonomous-robotics-14:oh-arm-bom-cost-reduction",
+        "computer-vision-perception-autonomous-robotics-14:trajectory-bom-structured",
+        "computer-vision-perception-autonomous-robotics-14:trajectory-economics-select",
+        "computer-vision-perception-autonomous-robotics-14:jerk-sloshing-reason",
+        "computer-vision-perception-autonomous-robotics-14:graph-trapezoidal-velocity-profile"
+      ],
+      "points": 13
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone rehearsal: synthetic autonomous lab-deck vision, stereo & motion-planning audit (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-15-objective-1",
+        "computer-vision-perception-autonomous-robotics-15-objective-2",
+        "computer-vision-perception-autonomous-robotics-15-objective-3",
+        "computer-vision-perception-autonomous-robotics-outcome-6"
+      ],
+      "question_ids": [
+        "computer-vision-perception-autonomous-robotics-15:capstone-rcell1-grasp-err",
+        "computer-vision-perception-autonomous-robotics-15:capstone-rcell2-ransac-ms",
+        "computer-vision-perception-autonomous-robotics-15:capstone-pcell1-audit",
+        "computer-vision-perception-autonomous-robotics-15:capstone-memo-structured",
+        "computer-vision-perception-autonomous-robotics-15:capstone-select",
+        "computer-vision-perception-autonomous-robotics-15:capstone-single-fix-pcell1"
+      ],
+      "points": 10
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Synthesis: Coupled Perception-to-Grasp Error Budget & Motion-Timing Balance practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-16-objective-1",
+        "computer-vision-perception-autonomous-robotics-16-objective-2",
+        "computer-vision-perception-autonomous-robotics-16-objective-3",
+        "computer-vision-perception-autonomous-robotics-outcome-5",
+        "computer-vision-perception-autonomous-robotics-outcome-6"
+      ],
+      "question_ids": [
+        "computer-vision-perception-autonomous-robotics-16:synthesis-standoff-perturb",
+        "computer-vision-perception-autonomous-robotics-16:synthesis-occlusion-ransac-ms",
+        "computer-vision-perception-autonomous-robotics-16:synthesis-dz-variance-share",
+        "computer-vision-perception-autonomous-robotics-16:synthesis-audit-structured",
+        "computer-vision-perception-autonomous-robotics-16:synthesis-select",
+        "computer-vision-perception-autonomous-robotics-16:synthesis-identifiability-bridge"
+      ],
+      "points": 10
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Calibration Identifiability, Occlusion Failure Modes & Non-Operational Scope Audit practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "computer-vision-perception-autonomous-robotics-17-objective-1",
+        "computer-vision-perception-autonomous-robotics-17-objective-2",
+        "computer-vision-perception-autonomous-robotics-17-objective-3",
+        "computer-vision-perception-autonomous-robotics-outcome-5",
+        "computer-vision-perception-autonomous-robotics-outcome-6"
+      ],
+      "question_ids": [
+        "computer-vision-perception-autonomous-robotics-17:case-m2-probe-a",
+        "computer-vision-perception-autonomous-robotics-17:case-m2-probe-b",
+        "computer-vision-perception-autonomous-robotics-17:case-probe-snr-and-rank",
+        "computer-vision-perception-autonomous-robotics-17:case-identifiability-structured",
+        "computer-vision-perception-autonomous-robotics-17:case-select",
+        "computer-vision-perception-autonomous-robotics-17:case-conservative-envelope"
+      ],
+      "points": 10
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Synthetic autonomous lab-deck perception-to-grasp audit milestones M1–M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "computer-vision-perception-autonomous-robotics-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Synthetic camera calibration identifiability, occlusion failure modes & non-operational scope case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade, academic credit, or HR credential is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/camera-calibration-reprojection-synthetic.csv",
+    "labs/stereo-disparity-depth-error-synthetic.csv",
+    "labs/ransac-rrt-benchmark-synthetic.csv",
+    "assignments/capstone-rehearsal.csv",
+    "assignments/capstone-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-25",
+      "summary": "Initial AI-assisted original Computer Vision, 3D Perception, SLAM & Motion Planning for Autonomous Labs & Robotics course package across 14 proposed weeks (17 modules/lessons, 118 practice items with 17 seeded variants, 2 symbolic items, 2 interactive graph items, 80 retrieval cards, 5 synthetic CSV tables, optional synthetic autonomous lab-deck capstone audit with separate worked example, and 6 Case studio self-checks). Remains partial, unreviewed, formative-only, and strictly non-operational."
+    }
+  ],
+  "limitations": [
+    "This package is a personal hobby and learning open-source STEM project developed with substantial AI assistance (version 0.2.0, unreviewed, formative-only); it provides no university credit, academic credential, HR credentialing, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All camera calibration logs, stereo disparity tables, RANSAC/RRT benchmarks, IBVS stability budgets, and BOM cost comparisons are original synthetic teaching models rather than measurements from commercial sensors or physical robots.",
+    "Strictly non-operational: this package provides no physical robot ISO-10218 or ISO/TS 15066 safety certification, live actuator authorization, clinical laboratory automation approval (CLIA/CAP/FDA), or regulatory validation.",
+    "Full 3D multi-link swept-volume collision checkers, GPU deep-learning detectors, dense neural 3D reconstruction, and live robot firmware loops are not implemented.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances (with tight complement-scaled tolerances on near-100% percentage items).",
+    "Open-hardware lab-arm cost-reduction audits use arbitrary synthetic unitless currency (CU) rather than live commercial hardware quotes."
+  ],
+  "intentionally_omitted": [
+    "Physical robot ISO-10218 and ISO/TS 15066 safety certification, safety-rated force-limiting validation, hardware E-stop engineering, and live actuator authorization.",
+    "Clinical laboratory automation approval, diagnostic liquid-handling regulatory qualification, and pharmaceutical GMP release.",
+    "Live commercial camera/robot vendor procurement quotes, production firmware deployment, and full 3D continuous swept-volume collision solvers.",
+    "Summative graded examinations, protected assessment keys, academic credit, HR credentialing, and qualified human subject-matter review."
+  ]
+}
