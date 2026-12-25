@@ -11,7 +11,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | agriculture-construction-habitats | 0.16.0 | partial | unreviewed | formative-only | 0 |
 | analog-electronics | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | analytical-chemistry | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| autonomous-labs-automation | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| autonomous-labs-automation | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | biochemistry | 0.9.0 | partial | unreviewed | formative-only | 11 |
 | bioethics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | biomaterials | 0.7.1 | partial | unreviewed | formative-only | 0 |
@@ -32,15 +32,16 @@ No course or candidate is activated by this command. `--check` detects report dr
 | circuits-1 | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | circuits-2 | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | computational-biology-bioinformatics | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| computer-architecture-embedded-systems | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| construction-engineering | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| computer-architecture-embedded-systems | 0.3.0 | partial | unreviewed | formative-only | 0 |
+| computer-vision-perception-autonomous-robotics | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| construction-engineering | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | developmental-biology | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | differential-equations | 0.8.0 | partial | unreviewed | formative-only | 0 |
 | digital-electronics | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | drug-discovery-translation | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | dynamics | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | electrochemistry-batteries-energy-storage | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| embedded-systems | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| embedded-systems | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | engineering-design-experimental-methods | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | feedback-control | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | fluid-mechanics | 0.3.0 | partial | unreviewed | formative-only | 0 |
@@ -61,7 +62,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | materials-science | 0.4.0 | partial | unreviewed | formative-only | 0 |
 | mechanical-design | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | mechanics-of-materials | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| medicinal-chemistry | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| medicinal-chemistry | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | microbiology | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | microfluidics-lab-on-a-chip | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | molecular-biology | 0.2.0 | partial | unreviewed | formative-only | 0 |
@@ -79,16 +80,18 @@ No course or candidate is activated by this command. `--check` detects report dr
 | physics-mechanics | 0.8.0 | partial | unreviewed | formative-only | 0 |
 | physiology | 0.9.0 | partial | unreviewed | formative-only | 0 |
 | power-systems-lab-energy | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| precalculus | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| precalculus | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | precision-manufacturing-open-hardware-fabrication | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | programming | 0.8.0 | partial | unreviewed | formative-only | 0 |
+| protein-engineering-structural-bioinformatics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | radiation-detection-measurement | 0.4.0 | partial | unreviewed | formative-only | 0 |
-| regenerative-medicine | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| regenerative-medicine | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | robotics | 0.9.1 | partial | unreviewed | formative-only | 0 |
 | robotics-mechatronics | 0.3.0 | partial | unreviewed | formative-only | 0 |
+| semiconductor-devices-photonics-microfabrication | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | signals-and-systems | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | signals-control | 0.7.0 | partial | unreviewed | formative-only | 0 |
-| statics | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| statics | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | statics-materials | 0.10.0 | partial | unreviewed | formative-only | 0 |
 | statistical-quantum-physics | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | statistics | 0.10.0 | partial | unreviewed | formative-only | 0 |
@@ -98,6 +101,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | thermodynamics | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | tissue-engineered-drug-discovery | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | transport | 0.8.0 | partial | unreviewed | formative-only | 0 |
+| water-resources-closed-loop-environmental-engineering | 0.2.0 | partial | unreviewed | formative-only | 0 |
 
 ## Candidate inventory
 

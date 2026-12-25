@@ -2047,4 +2047,176 @@ describe("catalog maturity and filtering", () => {
     expect(summaries[1]).toHaveFocus();
     expect(scrollIntoView).toHaveBeenCalled();
   });
+
+  it("supports pinning target tracks with summary badges, Pinned targets filter pill, and graceful fallback when unpinning the last track", async () => {
+    const user = userEvent.setup();
+    const pinnedCurriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Pinned tracks test map.",
+      nodes: [
+        {
+          id: "cell-biology",
+          title: "Foundations of Cell and Molecular Biology",
+          domain: "Life sciences",
+          level: "Year 1",
+          maturity: "partial",
+          description: "Cells.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "cell-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "circuits",
+          title: "Circuits I",
+          domain: "Engineering",
+          level: "Year 2",
+          maturity: "partial",
+          description: "Circuits.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "circuits",
+          related_package_ids: [],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [
+        {
+          id: "track-custom-mission",
+          title: "Custom Mission Track",
+          track_group: "mission",
+          goal: "Mission goal.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["cell-biology"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+        {
+          id: "track-electrical-computer-engineering",
+          title: "Electrical & Computer Engineering",
+          track_group: "discipline",
+          goal: "Circuits and embedded systems.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: [],
+          core_course_ids: ["circuits"],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+      ],
+    };
+
+    const onTogglePinTrack = vi.fn();
+    const { rerender } = render(
+      <CourseCatalog
+        courses={courses}
+        enrollments={[]}
+        bookmarks={[]}
+        curriculum={pinnedCurriculum}
+        pinnedTrackIds={[]}
+        onTogglePinTrack={onTogglePinTrack}
+      />,
+    );
+
+    const tracksSection = screen
+      .getByRole("heading", { name: "Goal-Driven Degree Tracks" })
+      .closest("section")!;
+    const groupBar = within(tracksSection).getByRole("group", {
+      name: "Filter degree tracks by type",
+    });
+
+    // Explicit track_group drives group counts even for custom mission IDs
+    expect(
+      within(groupBar).getByRole("button", {
+        name: "Interdisciplinary missions (1)",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(groupBar).getByRole("button", { name: "Discipline degrees (1)" }),
+    ).toBeInTheDocument();
+    expect(
+      within(groupBar).queryByRole("button", { name: /Pinned targets/ }),
+    ).toBeNull();
+
+    // Expand ECE track and click Pin target track
+    await user.click(
+      within(tracksSection).getByText("Electrical & Computer Engineering"),
+    );
+    const pinBtn = within(tracksSection).getByRole("button", {
+      name: "Pin target track for Electrical & Computer Engineering",
+    });
+    expect(pinBtn).toHaveAttribute("type", "button");
+    expect(pinBtn).toHaveAttribute("aria-pressed", "false");
+    await user.click(pinBtn);
+    expect(onTogglePinTrack).toHaveBeenCalledWith(
+      "track-electrical-computer-engineering",
+    );
+
+    // Rerender with ECE pinned -> summary shows non-interactive badge, filter pill appears
+    rerender(
+      <CourseCatalog
+        courses={courses}
+        enrollments={[]}
+        bookmarks={[]}
+        curriculum={pinnedCurriculum}
+        pinnedTrackIds={["track-electrical-computer-engineering"]}
+        onTogglePinTrack={onTogglePinTrack}
+      />,
+    );
+
+    const trackCards = Array.from(
+      tracksSection.querySelectorAll("details.track-card"),
+    ) as HTMLDetailsElement[];
+    const eceSummary = trackCards[1].querySelector("summary") as HTMLElement;
+    expect(within(eceSummary).getByText("Pinned target")).toBeInTheDocument();
+    expect(eceSummary.querySelector("button, a")).toBeNull();
+
+    const pinnedBtn = within(tracksSection).getByRole("button", {
+      name: "Pinned target for Electrical & Computer Engineering",
+    });
+    expect(pinnedBtn).toHaveAttribute("aria-pressed", "true");
+
+    const pinnedFilterBtn = within(groupBar).getByRole("button", {
+      name: "Pinned targets (1)",
+    });
+    await user.click(pinnedFilterBtn);
+    expect(pinnedFilterBtn).toHaveAttribute("aria-pressed", "true");
+    expect(tracksSection.querySelectorAll("details.track-card")).toHaveLength(
+      1,
+    );
+    expect(
+      within(tracksSection).queryByText("Custom Mission Track"),
+    ).toBeNull();
+
+    // Unpinning the last pinned track gracefully resets back to "All tracks (2)"
+    rerender(
+      <CourseCatalog
+        courses={courses}
+        enrollments={[]}
+        bookmarks={[]}
+        curriculum={pinnedCurriculum}
+        pinnedTrackIds={[]}
+        onTogglePinTrack={onTogglePinTrack}
+      />,
+    );
+    expect(
+      within(groupBar).getByRole("button", { name: "All tracks (2)" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(tracksSection.querySelectorAll("details.track-card")).toHaveLength(
+      2,
+    );
+  });
 });

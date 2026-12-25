@@ -932,3 +932,165 @@ test("Wave 16: Course Overview track badges & prerequisite readiness, study-plan
     await deleteGuestSession(page);
   }
 });
+
+test("Wave 17: Pinned target tracks in Catalog & My learning (0 enrollments + .md export), Course Overview 'Unlocks next', MOSFET study tool, and Semiconductor + Water RO/UV bench schematics pass WCAG AA", async ({
+  page,
+}) => {
+  try {
+    // 1. Pin a new Wave 17 discipline track in Catalog -> verify in My learning at 0 enrollments -> Download study plan (.md) directly from My learning
+    await page.goto(
+      "/#/courses?track=track-semiconductors-photonics-microsystems",
+    );
+    const semiCard = page.locator("details.track-card", {
+      hasText: "Semiconductors, Photonics, Sensors & Microsystems",
+    });
+    await expect(semiCard).toHaveAttribute("open", "", { timeout: 15_000 });
+    await semiCard
+      .getByRole("button", {
+        name: "Pin target track for Semiconductors, Photonics, Sensors & Microsystems",
+      })
+      .click();
+    await expect(
+      page.getByRole("button", { name: "Pinned targets (1)", exact: true }),
+    ).toBeVisible();
+    await expectWcagAA(page);
+
+    await page.goto("/#/learning");
+    await expect(
+      page.getByRole("heading", { name: "Degree track progress", exact: true }),
+    ).toBeVisible({ timeout: 15_000 });
+    const pinnedLearningCard = page.locator(".learning-track-card", {
+      hasText: "Semiconductors, Photonics, Sensors & Microsystems",
+    });
+    await expect(pinnedLearningCard).toBeVisible();
+    await expect(
+      pinnedLearningCard.locator(".tag-pinned", { hasText: "Pinned target" }),
+    ).toBeVisible();
+    await expect(
+      pinnedLearningCard.locator(".learning-next-course-link").first(),
+    ).toBeVisible();
+    const downloadPromise = page.waitForEvent("download");
+    await pinnedLearningCard
+      .getByRole("button", {
+        name: "Download study plan (.md) for Semiconductors, Photonics, Sensors & Microsystems",
+      })
+      .click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toContain(
+      "track-semiconductors-photonics-microsystems",
+    );
+    const downloadedPath = await download.path();
+    expect(downloadedPath).toBeTruthy();
+    const downloadedMarkdown = readFileSync(downloadedPath!, "utf8");
+    expect(downloadedMarkdown).toContain(
+      "# Semiconductors, Photonics, Sensors & Microsystems — Self-Study Plan",
+    );
+    expect(downloadedMarkdown).toContain("## Foundation");
+    expect(downloadedMarkdown).toContain("## Core");
+    expect(downloadedMarkdown).toContain("## Advanced");
+    expect(downloadedMarkdown).toContain(
+      "MOSFET saturation transfer & Rayleigh lithography resolution",
+    );
+    await expectWcagAA(page);
+
+    // 2. Open the new Semiconductor Study Tool, calculate, verify SVG curve + KaTeX + WCAG AA
+    await page.goto("/#/tools/semiconductor-pn-mosfet-lithography");
+    await expect(
+      page.getByRole("heading", {
+        name: "MOSFET saturation transfer & Rayleigh lithography resolution",
+        exact: true,
+      }),
+    ).toBeVisible({ timeout: 15_000 });
+    await page.getByRole("button", { name: "Calculate", exact: true }).click();
+    await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+    await expect(page.locator(".katex").first()).toBeVisible({
+      timeout: 15_000,
+    });
+    await expectWcagAA(page);
+
+    // 3. Verify both Wave 17 Bench Practice simulators + SVG schematics in Light, Dark, and High-Contrast Dark modes
+    const darkModeBtn = page.getByRole("button", {
+      name: "Dark mode",
+      exact: true,
+    });
+    const higherContrastBtn = page.getByRole("button", {
+      name: "Higher contrast",
+      exact: true,
+    });
+
+    await page.goto(
+      "/#/bench/semiconductor-mosfet-iv-and-photodiode-triage?seed=13&mode=guided",
+    );
+    await expect(
+      page.getByRole("heading", {
+        name: "Semiconductor MOSFET I–V, gate-leakage & photodiode responsivity triage",
+        exact: true,
+      }),
+    ).toBeVisible({ timeout: 15_000 });
+    await page.getByRole("button", { name: "Start run", exact: true }).click();
+    await expect(page.locator(".bench-schematic svg")).toBeVisible();
+    await expectWcagAA(page);
+    await darkModeBtn.click();
+    await expectWcagAA(page);
+    await higherContrastBtn.click();
+    await expectWcagAA(page);
+    await higherContrastBtn.click();
+    await darkModeBtn.click();
+
+    await page.goto(
+      "/#/bench/water-ro-membrane-fouling-and-uv-triage?seed=17&mode=guided",
+    );
+    await expect(
+      page.getByRole("heading", {
+        name: "Reverse-osmosis membrane fouling, salt-rejection & UV-C fluence triage",
+        exact: true,
+      }),
+    ).toBeVisible({ timeout: 15_000 });
+    await page.getByRole("button", { name: "Start run", exact: true }).click();
+    await expect(page.locator(".bench-schematic svg")).toBeVisible();
+    await expectWcagAA(page);
+    await darkModeBtn.click();
+    await expectWcagAA(page);
+    await higherContrastBtn.click();
+    await expectWcagAA(page);
+    await higherContrastBtn.click();
+    await darkModeBtn.click();
+
+    // 4. Guest session: enroll in physics-em and verify Course Overview "Unlocks next" downstream courses + status chips
+    await page.goto("/#/account");
+    await page
+      .getByRole("button", { name: "Start guest session", exact: true })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "Guest session", exact: true }),
+    ).toBeVisible({ timeout: 15_000 });
+
+    await page.goto("/#/course/physics-em");
+    await page
+      .getByRole("button", { name: "Enroll in partial course", exact: true })
+      .click();
+    await expect(page.getByText("Enrolled", { exact: true })).toBeVisible({
+      timeout: 20_000,
+    });
+    await expect(
+      page.getByRole("heading", { name: "Unlocks next", exact: true }),
+    ).toBeVisible({ timeout: 15_000 });
+    await expect(
+      page.locator(".course-unlocks-list a", {
+        hasText:
+          "Semiconductor Devices, Photodetectors, MEMS & Cleanroom Microfabrication",
+      }),
+    ).toBeVisible();
+    await expect(
+      page.locator(".course-unlocks-item .course-prereq-status-chip").first(),
+    ).toBeVisible();
+    await expectWcagAA(page);
+  } finally {
+    await page
+      .evaluate(() => {
+        window.localStorage.removeItem("unistem.pinnedTracks.v1");
+      })
+      .catch(() => {});
+    await deleteGuestSession(page);
+  }
+});

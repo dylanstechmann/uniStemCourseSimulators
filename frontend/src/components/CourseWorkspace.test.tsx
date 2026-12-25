@@ -883,4 +883,222 @@ describe("course schedule activity deep links", () => {
     );
     expect(within(reqList).queryByText(/Enrolled|Not yet enrolled/)).toBeNull();
   });
+
+  it("renders Unlocks next with required downstream readiness chips and recommended follow-on courses", async () => {
+    const curriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Downstream unlock fixture.",
+      nodes: [
+        {
+          id: "cell-biology",
+          title: "Foundations of Cell and Molecular Biology",
+          domain: "Life sciences",
+          level: "Year 1",
+          maturity: "partial",
+          description: "Base course.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "cell-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "molecular-biology",
+          title: "Molecular Biology",
+          domain: "Life sciences",
+          level: "Year 2",
+          maturity: "partial",
+          description: "Ready once cell-biology is enrolled.",
+          prerequisites: {
+            course_ids: ["cell-biology"],
+            recommended_course_ids: ["cell-biology"],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "molecular-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "immunology",
+          title: "Immunology",
+          domain: "Life sciences",
+          level: "Year 3",
+          maturity: "partial",
+          description: "Already enrolled downstream course.",
+          prerequisites: {
+            course_ids: ["cell-biology"],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "immunology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "biomaterials",
+          title: "Biomaterials & Polymer Scaffolds",
+          domain: "Bioengineering",
+          level: "Year 3",
+          maturity: "partial",
+          description: "Needs organic chemistry too.",
+          prerequisites: {
+            course_ids: ["cell-biology", "organic-chemistry"],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "biomaterials",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "biophysics",
+          title: "Biophysics",
+          domain: "Life sciences",
+          level: "Year 3",
+          maturity: "partial",
+          description: "Recommended follow-on.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: ["cell-biology"],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "biophysics",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "queued-bioprinting",
+          title: "Queued Bioprinting",
+          domain: "Bioengineering",
+          level: "Year 4",
+          maturity: "catalog-only",
+          description: "Catalog-only node must be excluded.",
+          prerequisites: {
+            course_ids: ["cell-biology"],
+            recommended_course_ids: ["cell-biology"],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: null,
+          related_package_ids: [],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [],
+    };
+    vi.spyOn(api, "course").mockResolvedValue(course);
+
+    const { rerender } = render(
+      <CourseWorkspace
+        id={course.id}
+        showGradebook={false}
+        catalog={[course]}
+        curriculum={curriculum}
+        enrolledCourseIds={["cell-biology", "immunology"]}
+        enrolled={false}
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    const heading = await screen.findByRole("heading", {
+      name: "Unlocks next",
+    });
+    const section = heading.closest("section") as HTMLElement;
+    expect(section).toHaveAttribute(
+      "aria-labelledby",
+      "course-unlocks-next-heading",
+    );
+    expect(
+      within(section).getByRole("heading", {
+        name: "Required prerequisite for",
+      }),
+    ).toBeInTheDocument();
+
+    const requiredList = within(section).getAllByRole("list")[0];
+    const items = within(requiredList).getAllByRole("listitem");
+    expect(items).toHaveLength(3);
+
+    // Sorted alphabetically: Biomaterials -> Immunology -> Molecular Biology
+    expect(
+      within(items[0]).getByRole("link", {
+        name: "Biomaterials & Polymer Scaffolds",
+      }),
+    ).toHaveAttribute("href", "#/course/biomaterials");
+    const pendingChip = within(items[0]).getByText("More prerequisites needed");
+    expect(pendingChip).toHaveAttribute("data-unlock-status", "pending");
+
+    expect(
+      within(items[1]).getByRole("link", { name: "Immunology" }),
+    ).toHaveAttribute("href", "#/course/immunology");
+    const enrolledChip = within(items[1]).getByText("Enrolled");
+    expect(enrolledChip).toHaveAttribute("data-unlock-status", "enrolled");
+
+    expect(
+      within(items[2]).getByRole("link", { name: "Molecular Biology" }),
+    ).toHaveAttribute("href", "#/course/molecular-biology");
+    const readyChip = within(items[2]).getByText("Ready to enroll");
+    expect(readyChip).toHaveAttribute("data-unlock-status", "ready");
+
+    // Catalog-only node excluded
+    expect(within(section).queryByText("Queued Bioprinting")).toBeNull();
+
+    // Recommended follow-on disclosure lists Biophysics (and does not duplicate Molecular Biology)
+    const recommendedDetails = section.querySelector(
+      "details.course-unlocks-recommended",
+    ) as HTMLDetailsElement;
+    expect(recommendedDetails).not.toBeNull();
+    expect(
+      within(recommendedDetails).getByText("Recommended follow-on courses (1)"),
+    ).toBeInTheDocument();
+    expect(
+      within(recommendedDetails).getByRole("link", { name: "Biophysics" }),
+    ).toHaveAttribute("href", "#/course/biophysics");
+
+    // Signed-out reader omits readiness chips while keeping downstream links
+    rerender(
+      <CourseWorkspace
+        id={course.id}
+        showGradebook={false}
+        catalog={[course]}
+        curriculum={curriculum}
+        enrolledCourseIds={[]}
+        enrolled={false}
+        hasSession={false}
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    expect(
+      within(section).queryByText(
+        /Enrolled|Ready to enroll|More prerequisites needed/,
+      ),
+    ).toBeNull();
+    expect(
+      within(section).getByRole("link", { name: "Molecular Biology" }),
+    ).toBeInTheDocument();
+  });
 });

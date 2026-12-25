@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import App from "./App";
@@ -1316,5 +1316,144 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
     const pendingChip = within(reqList).getByText("Not yet enrolled");
     expect(pendingChip).toHaveTextContent("○ Not yet enrolled");
     expect(pendingChip).toHaveAttribute("data-satisfied", "false");
+  });
+
+  it("persists pinned target tracks across CourseCatalog and MyLearningView and syncs cross-tab storage events", async () => {
+    const user = userEvent.setup();
+    const cellCourse: Course = {
+      id: "cell-biology",
+      title: "Foundations of Cell and Molecular Biology",
+      description: "Cell experiments.",
+      domain: "Life sciences",
+      level: "Year 1",
+      maturity: "partial",
+      version: "0.2.0",
+      lesson_count: 6,
+      limitations: [],
+      prerequisites: {
+        course_ids: [],
+        recommended_course_ids: [],
+        concurrent_course_ids: [],
+        knowledge: [],
+        statement: "",
+      },
+      outcomes: [],
+      lesson_objectives: [],
+      modules: [],
+      weeks: [],
+      syllabus_markdown: "Cell bio syllabus.",
+      license: "CC-BY-4.0",
+      review_status: "unreviewed",
+      assessment_policy: {},
+    };
+    const curriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Pinned track flow test map.",
+      nodes: [
+        {
+          id: "cell-biology",
+          title: cellCourse.title,
+          domain: cellCourse.domain,
+          level: cellCourse.level,
+          maturity: "partial",
+          description: cellCourse.description,
+          prerequisites: cellCourse.prerequisites,
+          package_id: "cell-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [
+        {
+          id: "track-regenerative-medicine-bioengineering",
+          title: "Regenerative Medicine & Bioengineering",
+          track_group: "mission",
+          goal: "Cell biology and biofabrication.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["cell-biology"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+      ],
+    };
+
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: { id: "guest-pin", email: null, is_guest: true },
+      csrf_token: "token",
+    });
+    vi.spyOn(api, "courses").mockResolvedValue([cellCourse]);
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    vi.spyOn(api, "curriculum").mockResolvedValue(curriculum);
+    vi.spyOn(api, "enrollments").mockResolvedValue([]);
+    vi.spyOn(api, "bookmarks").mockResolvedValue([]);
+
+    window.location.hash = "/courses";
+    render(<App />);
+
+    // Pin the track inside CourseCatalog
+    const tracksHeading = await screen.findByRole("heading", {
+      name: "Goal-Driven Degree Tracks",
+    });
+    const tracksSection = tracksHeading.closest("section") as HTMLElement;
+    const trackSummary = within(tracksSection).getByText(
+      "Regenerative Medicine & Bioengineering",
+    );
+    await user.click(trackSummary);
+    const pinButton = screen.getByRole("button", {
+      name: "Pin target track for Regenerative Medicine & Bioengineering",
+    });
+    await user.click(pinButton);
+    expect(window.localStorage.getItem("unistem.pinnedTracks.v1")).toBe(
+      JSON.stringify(["track-regenerative-medicine-bioengineering"]),
+    );
+
+    // Navigate to My learning: pinned track appears at 0 enrollments with starter course
+    await user.click(screen.getByRole("link", { name: /My learning/ }));
+    expect(
+      await screen.findByRole("heading", { name: "Degree track progress" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        name: "Regenerative Medicine & Bioengineering",
+        level: 3,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", {
+        name: "Foundations of Cell and Molecular Biology",
+      }),
+    ).toHaveAttribute("href", "#/course/cell-biology");
+
+    // Unpin from My learning updates localStorage and removes the 0-enrollment track card
+    await user.click(
+      screen.getByRole("button", {
+        name: "Pinned target for Regenerative Medicine & Bioengineering",
+      }),
+    );
+    expect(window.localStorage.getItem("unistem.pinnedTracks.v1")).toBe("[]");
+    expect(
+      screen.getByText(/No active or pinned degree tracks yet\./),
+    ).toBeInTheDocument();
+
+    // Cross-tab storage event restores pinned track live in MyLearningView
+    act(() => {
+      window.dispatchEvent(
+        new StorageEvent("storage", {
+          key: "unistem.pinnedTracks.v1",
+          newValue: JSON.stringify([
+            "track-regenerative-medicine-bioengineering",
+          ]),
+        }),
+      );
+    });
+    expect(
+      await screen.findByRole("heading", {
+        name: "Regenerative Medicine & Bioengineering",
+        level: 3,
+      }),
+    ).toBeInTheDocument();
   });
 });

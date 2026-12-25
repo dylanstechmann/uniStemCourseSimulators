@@ -1,5 +1,6 @@
-import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { CourseSummary, CurriculumMap, Enrollment } from "../types";
 import { MyLearningView } from "./MyLearningView";
 
@@ -40,6 +41,11 @@ const courses: CourseSummary[] = [
 ];
 
 describe("MyLearningView personal study dashboard", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
   it("renders summary metrics, version-update alert, enrolled quick-actions, and bookmarked-for-later section", () => {
     const enrollments: Enrollment[] = [
       {
@@ -505,5 +511,200 @@ describe("MyLearningView personal study dashboard", () => {
         name: "Explore self-study degree tracks",
       }),
     ).toHaveAttribute("href", "#/courses");
+  });
+
+  it("shows pinned target tracks at 0 enrollments sorted first, supports unpinning, and downloads track study plan (.md) with live status feedback", async () => {
+    const user = userEvent.setup();
+    const createObjectURL = vi.fn(() => "blob:learning-track-plan");
+    const revokeObjectURL = vi.fn();
+    const clickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(() => {});
+    const originalCreate = URL.createObjectURL;
+    const originalRevoke = URL.revokeObjectURL;
+    Object.defineProperty(URL, "createObjectURL", {
+      configurable: true,
+      value: createObjectURL,
+    });
+    Object.defineProperty(URL, "revokeObjectURL", {
+      configurable: true,
+      value: revokeObjectURL,
+    });
+
+    const curriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Pinned tracks dashboard test.",
+      nodes: [
+        {
+          id: "cell-biology",
+          title: "Foundations of Cell and Molecular Biology",
+          domain: "Life sciences",
+          level: "Year 1",
+          maturity: "partial",
+          description: "Starter course.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "cell-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "circuits",
+          title: "Circuits I",
+          domain: "Engineering",
+          level: "Year 2",
+          maturity: "partial",
+          description: "Circuits.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "circuits",
+          related_package_ids: [],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [
+        {
+          id: "track-regen",
+          title: "Regenerative Medicine & Bioengineering",
+          goal: "Cell biology to biofabrication.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["cell-biology"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+        {
+          id: "track-ece",
+          title: "Electrical & Computer Engineering",
+          goal: "Circuits and embedded systems.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["circuits"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+      ],
+    };
+
+    const onTogglePinTrack = vi.fn();
+    try {
+      render(
+        <MyLearningView
+          courses={courses}
+          enrollments={[
+            {
+              course_id: "circuits",
+              content_version: "0.3.0",
+              created_at: "2026-01-01T00:00:00Z",
+            },
+          ]}
+          bookmarks={[]}
+          hasSession
+          needsVersionReview={false}
+          curriculum={curriculum}
+          pinnedTrackIds={["track-regen"]}
+          onTogglePinTrack={onTogglePinTrack}
+        />,
+      );
+
+      // Summary shows Pinned tracks count alongside Enrolled & Bookmarked
+      const summary = screen.getByLabelText("Learning summary");
+      expect(
+        within(summary).getByText("Pinned tracks").nextElementSibling,
+      ).toHaveTextContent("1");
+
+      const tracksSection = screen
+        .getByRole("heading", { name: "Degree track progress", level: 2 })
+        .closest("section")!;
+      const cards = Array.from(
+        tracksSection.querySelectorAll("article.learning-track-card"),
+      ) as HTMLElement[];
+
+      // Pinned track (0% enrolled) sorts ahead of unpinned track (100% enrolled)
+      expect(cards).toHaveLength(2);
+      expect(
+        within(cards[0]).getByRole("heading", {
+          name: "Regenerative Medicine & Bioengineering",
+          level: 3,
+        }),
+      ).toBeInTheDocument();
+      const trackHeader = cards[0].querySelector(
+        ".learning-track-header",
+      ) as HTMLElement;
+      expect(
+        within(trackHeader).getByText("Pinned target"),
+      ).toBeInTheDocument();
+      // Starter course is immediately recommended at 0 enrollments
+      expect(
+        within(cards[0]).getByRole("link", {
+          name: "Foundations of Cell and Molecular Biology",
+        }),
+      ).toHaveAttribute("href", "#/course/cell-biology");
+
+      // Toggle pin button calls callback with track id
+      const pinBtn = within(cards[0]).getByRole("button", {
+        name: "Pinned target for Regenerative Medicine & Bioengineering",
+      });
+      expect(pinBtn).toHaveAttribute("aria-pressed", "true");
+      await user.click(pinBtn);
+      expect(onTogglePinTrack).toHaveBeenCalledWith("track-regen");
+
+      // Single persistent live region for Download study plan (.md)
+      const statusRegions = within(tracksSection).getAllByRole("status");
+      expect(statusRegions).toHaveLength(1);
+      expect(
+        statusRegions[0].querySelector('[aria-live], [role="status"]'),
+      ).toBeNull();
+
+      const downloadBtn = within(cards[0]).getByRole("button", {
+        name: "Download study plan (.md) for Regenerative Medicine & Bioengineering",
+      });
+      vi.useFakeTimers();
+      act(() => {
+        fireEvent.click(downloadBtn);
+      });
+      expect(createObjectURL).toHaveBeenCalledTimes(1);
+      expect(clickSpy).toHaveBeenCalledTimes(1);
+      expect(downloadBtn).toHaveAttribute("data-downloaded", "");
+      expect(statusRegions[0]).toHaveTextContent(
+        "Downloaded study plan for Regenerative Medicine & Bioengineering",
+      );
+
+      const blobArg = (createObjectURL.mock.calls[0] as unknown[])[0] as Blob;
+      vi.useRealTimers();
+      const mdText = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsText(blobArg);
+      });
+      expect(mdText).toContain(
+        "# Regenerative Medicine & Bioengineering — Self-Study Plan",
+      );
+      expect(mdText).toContain(
+        "- [ ] Foundations of Cell and Molecular Biology",
+      );
+    } finally {
+      Object.defineProperty(URL, "createObjectURL", {
+        configurable: true,
+        value: originalCreate,
+      });
+      Object.defineProperty(URL, "revokeObjectURL", {
+        configurable: true,
+        value: originalRevoke,
+      });
+    }
   });
 });

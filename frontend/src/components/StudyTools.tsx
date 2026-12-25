@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { getTrackCourseIds } from "../curriculumGraph";
 import {
   calculateStudyTool,
   studyToolCategories,
@@ -323,11 +324,7 @@ export function StudyTools({
       new Map(
         degreeTracks.map((track) => [
           track.id,
-          new Set([
-            ...track.foundation_course_ids,
-            ...track.core_course_ids,
-            ...track.advanced_or_queued_course_ids,
-          ]),
+          new Set(getTrackCourseIds(track)),
         ]),
       ),
     [degreeTracks],

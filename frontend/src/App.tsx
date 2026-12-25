@@ -16,6 +16,12 @@ import {
   QuickJumpDialog,
 } from "./components/QuickJumpDialog";
 import {
+  readPinnedTrackIds,
+  subscribePinnedTrackChanges,
+  togglePinnedTrackId,
+  writePinnedTrackIds,
+} from "./curriculumGraph";
+import {
   applyThemeMeta,
   computeComfortToggleTarget,
   getSystemTheme,
@@ -90,6 +96,9 @@ export default function App() {
   const [sources, setSources] = useState<Source[]>([]);
   const [enrollments, setEnrollments] = useState<Enrollment[]>([]);
   const [bookmarks, setBookmarks] = useState<string[]>([]);
+  const [pinnedTrackIds, setPinnedTrackIds] = useState<string[]>(() =>
+    readPinnedTrackIds(),
+  );
   const [error, setError] = useState("");
   const [startupError, setStartupError] = useState("");
   const [startupAttempt, setStartupAttempt] = useState(0);
@@ -133,6 +142,13 @@ export default function App() {
       return next;
     });
   }
+  function handleTogglePinTrack(trackId: string) {
+    setPinnedTrackIds((previous) => {
+      const next = togglePinnedTrackId(previous, trackId);
+      writePinnedTrackIds(next);
+      return next;
+    });
+  }
   useEffect(() => {
     applyThemeMeta(themePreference);
   }, [themePreference]);
@@ -144,6 +160,7 @@ export default function App() {
       }),
     [],
   );
+  useEffect(() => subscribePinnedTrackChanges(setPinnedTrackIds), []);
   useEffect(() => {
     const update = () => setRoute(currentRoute());
     window.addEventListener("hashchange", update);
@@ -536,6 +553,8 @@ export default function App() {
               hasSession={sessionReady && !!session.user}
               needsVersionReview={needsNotebookReview}
               curriculum={curriculum}
+              pinnedTrackIds={pinnedTrackIds}
+              onTogglePinTrack={handleTogglePinTrack}
             />
           ) : (
             <CourseCatalog
@@ -546,6 +565,8 @@ export default function App() {
               curriculum={curriculum}
               sources={sources}
               initialTrackId={initialTrackId}
+              pinnedTrackIds={pinnedTrackIds}
+              onTogglePinTrack={handleTogglePinTrack}
             />
           )}
         </main>

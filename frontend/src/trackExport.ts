@@ -1,4 +1,5 @@
 import type { BenchProtocolMeta } from "./benchCatalog";
+import { getTrackCourseIds, getTrackStages } from "./curriculumGraph";
 import type { StudyToolMeta } from "./studyToolCatalog";
 import type { CurriculumNode, DegreeTrack } from "./types";
 
@@ -31,11 +32,7 @@ export function buildTrackStudyPlanMarkdown({
       ? enrolledCourseIds
       : new Set(enrolledCourseIds);
 
-  const allTrackCourseIds = [
-    ...track.foundation_course_ids,
-    ...track.core_course_ids,
-    ...track.advanced_or_queued_course_ids,
-  ];
+  const allTrackCourseIds = getTrackCourseIds(track);
   const trackCourseIdSet = new Set(allTrackCourseIds);
   const enrolledCount = allTrackCourseIds.filter((id) =>
     enrolledSet.has(id),
@@ -53,19 +50,13 @@ export function buildTrackStudyPlanMarkdown({
     "",
   ];
 
-  const stages: { heading: string; ids: string[] }[] = [
-    { heading: "Foundation", ids: track.foundation_course_ids },
-    { heading: "Core", ids: track.core_course_ids },
-    { heading: "Advanced", ids: track.advanced_or_queued_course_ids },
-  ];
-
-  for (const stage of stages) {
-    lines.push(`## ${stage.heading}`, "");
-    if (stage.ids.length === 0) {
+  for (const { stage, ids } of getTrackStages(track)) {
+    lines.push(`## ${stage}`, "");
+    if (ids.length === 0) {
       lines.push("- _No courses listed in this stage._", "");
       continue;
     }
-    for (const courseId of stage.ids) {
+    for (const courseId of ids) {
       const node = nodesById.get(courseId);
       const check = enrolledSet.has(courseId) ? "x" : " ";
       const title = node?.title ?? courseId;

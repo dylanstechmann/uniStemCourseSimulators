@@ -63,6 +63,7 @@ export interface TrackProject {
 export interface DegreeTrack {
   id: string;
   title: string;
+  track_group?: "mission" | "discipline";
   goal: string;
   non_credential_disclaimer: string;
   foundation_course_ids: string[];
