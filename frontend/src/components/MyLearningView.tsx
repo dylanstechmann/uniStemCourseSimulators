@@ -9,6 +9,7 @@ import type {
   CurriculumMap,
   DegreeTrack,
   Enrollment,
+  LearningCourseSummary,
 } from "../types";
 import { MaturityBadge } from "./MaturityBadge";
 import {
@@ -22,6 +23,8 @@ const EMPTY_PINNED_TRACK_IDS: readonly string[] = [];
 export function MyLearningView({
   courses,
   enrollments,
+  learningSummary = {},
+  summaryUnavailable = false,
   bookmarks,
   hasSession,
   needsVersionReview,
@@ -31,6 +34,8 @@ export function MyLearningView({
 }: {
   courses: CourseSummary[];
   enrollments: Enrollment[];
+  learningSummary?: Record<string, LearningCourseSummary>;
+  summaryUnavailable?: boolean;
   bookmarks: string[];
   hasSession: boolean;
   needsVersionReview: boolean;
@@ -429,10 +434,24 @@ export function MyLearningView({
         aria-labelledby="enrolled-courses-heading"
       >
         <h2 id="enrolled-courses-heading">Enrolled courses</h2>
+        {summaryUnavailable && enrolledEntries.length > 0 && (
+          <p className="muted" role="status">
+            Per-course reading and review counts are temporarily unavailable.
+          </p>
+        )}
         {enrolledEntries.length > 0 ? (
           <div className="course-grid">
             {enrolledEntries.map(({ course, enrollment, updateAvailable }) => {
               const courseHref = `#/course/${encodeURIComponent(course.id)}`;
+              const courseSummary = learningSummary[course.id];
+              const lessonPct =
+                courseSummary && courseSummary.total_lessons > 0
+                  ? Math.round(
+                      (courseSummary.completed_lessons /
+                        courseSummary.total_lessons) *
+                        100,
+                    )
+                  : 0;
               return (
                 <article
                   className="card course-card learning-course-card"
@@ -448,6 +467,58 @@ export function MyLearningView({
                     <a href={courseHref}>{course.title}</a>
                   </h3>
                   <p>{course.description}</p>
+                  {courseSummary && (
+                    <div className="learning-course-progress">
+                      <div className="track-progress-header">
+                        <span className="track-progress-label">
+                          {courseSummary.completed_lessons} /{" "}
+                          {courseSummary.total_lessons} lessons marked read
+                        </span>
+                        {courseSummary.total_lessons > 0 && (
+                          <span
+                            className="track-progress-pct"
+                            aria-hidden="true"
+                          >
+                            {lessonPct}%
+                          </span>
+                        )}
+                      </div>
+                      <progress
+                        className="track-progress-bar"
+                        value={courseSummary.completed_lessons}
+                        max={Math.max(courseSummary.total_lessons, 1)}
+                        aria-label={`${course.title}: ${courseSummary.completed_lessons} / ${courseSummary.total_lessons} lessons marked read`}
+                      />
+                      {courseSummary.total_cards > 0 &&
+                        (() => {
+                          const dueCards = courseSummary.due_cards;
+                          const newCards = courseSummary.new_cards;
+                          const badgeClass =
+                            dueCards > 0
+                              ? "is-due"
+                              : newCards > 0
+                                ? "is-new"
+                                : "is-caught-up";
+                          const badgeText =
+                            dueCards > 0 && newCards > 0
+                              ? `${dueCards} ${dueCards === 1 ? "card" : "cards"} due · ${newCards} new`
+                              : dueCards > 0
+                                ? `${dueCards} ${dueCards === 1 ? "card" : "cards"} due`
+                                : newCards > 0
+                                  ? `${newCards} new ${newCards === 1 ? "card" : "cards"}`
+                                  : "All scheduled cards caught up";
+                          return (
+                            <div className="learning-due-row">
+                              <span
+                                className={`learning-due-badge ${badgeClass}`}
+                              >
+                                {badgeText}
+                              </span>
+                            </div>
+                          );
+                        })()}
+                    </div>
+                  )}
                   <div className="course-meta">
                     <span>{course.lesson_count} available lessons</span>
                     <span className="tag">v{enrollment.content_version}</span>

@@ -1,0 +1,642 @@
+"""Tests for GET /api/v1/learning/summary and course summary metadata caching."""
+
+import json
+import logging
+import os
+import threading
+from datetime import timedelta
+from pathlib import Path
+
+from fastapi.testclient import TestClient
+from sqlalchemy import event, select
+
+from courselab import content as content_module
+from courselab import enrollments as enrollments_module
+from courselab import retrieval_routes as retrieval_module
+from courselab.content import ContentRepository
+from courselab.db import CardReview, Enrollment, Progress, now
+from courselab.retrieval import card_digest, current_card_reviews
+
+ORIGIN = "http://localhost:8080"
+
+
+def _bump_mtime(path: Path, delta_ns: int = 1_000_000) -> None:
+    stat = path.stat()
+    os.utime(path, ns=(stat.st_atime_ns, stat.st_mtime_ns + delta_ns))
+
+
+def _add_second_lesson_and_cards(content_root: Path) -> None:
+    """Extend fixture test-course to 3 lessons and 3 retrieval cards."""
+    course_dir = content_root / "courses" / "test-course"
+    (course_dir / "modules" / "two.md").write_text("# Replicates\n\nSeparate technical and biological replicates.")
+    (course_dir / "modules" / "three.md").write_text("# Controls\n\nCheck positive standards.")
+
+    manifest_path = course_dir / "course.json"
+    manifest = json.loads(manifest_path.read_text())
+    manifest["modules"][0]["lessons"].extend(
+        [
+            {
+                "id": "lesson-two",
+                "title": "Replicates",
+                "reading": "modules/two.md",
+                "objectives": ["objective"],
+                "question_ids": [],
+                "card_ids": ["replicate-card"],
+                "worked_example": "Track independent cultures.",
+            },
+            {
+                "id": "lesson-three",
+                "title": "Standards",
+                "reading": "modules/three.md",
+                "objectives": ["objective"],
+                "question_ids": [],
+                "card_ids": ["standard-card"],
+                "worked_example": "Verify assay dynamic range.",
+            },
+        ]
+    )
+    manifest_path.write_text(json.dumps(manifest))
+    _bump_mtime(manifest_path)
+
+    cards_path = course_dir / "question-banks" / "retrieval-cards.json"
+    cards = json.loads(cards_path.read_text())
+    cards["cards"].extend(
+        [
+            {
+                "id": "replicate-card",
+                "lesson_id": "lesson-two",
+                "front": "What separates biological from technical replicates?",
+                "back": "Independent samples versus repeated measurements of one sample.",
+                "objective_ids": ["objective"],
+                "license": "CC-BY-4.0",
+            },
+            {
+                "id": "standard-card",
+                "lesson_id": "lesson-three",
+                "front": "Why include a positive control?",
+                "back": "To verify the assay can detect an effect when one is present.",
+                "objective_ids": ["objective"],
+                "license": "CC-BY-4.0",
+            },
+        ]
+    )
+    cards_path.write_text(json.dumps(cards))
+    _bump_mtime(cards_path)
+
+
+def _clone_fixture_course(content_root: Path, extra_id: str) -> None:
+    src_dir = content_root / "courses" / "test-course"
+    dst = content_root / "courses" / extra_id
+    (dst / "modules").mkdir(parents=True)
+    (dst / "question-banks").mkdir()
+    (dst / "modules" / "one.md").write_text("# Intro\n\nContent.")
+    (dst / "syllabus.md").write_text("# Syllabus\n\nFixture.")
+    manifest = json.loads((src_dir / "course.json").read_text())
+    manifest["id"] = extra_id
+    manifest["title"] = extra_id
+    (dst / "course.json").write_text(json.dumps(manifest))
+    cards = json.loads((src_dir / "question-banks" / "retrieval-cards.json").read_text())
+    cards["course_id"] = extra_id
+    (dst / "question-banks" / "retrieval-cards.json").write_text(json.dumps(cards))
+    questions = json.loads((src_dir / "question-banks" / "practice.json").read_text())
+    questions["course_id"] = extra_id
+    (dst / "question-banks" / "practice.json").write_text(json.dumps(questions))
+
+
+def _assert_queue_parity(client: TestClient, course_id: str) -> dict:
+    queue = client.get(f"/api/v1/reviews/{course_id}").json()
+    summary_courses = client.get("/api/v1/learning/summary").json()["courses"]
+    entry = next(item for item in summary_courses if item["course_id"] == course_id)
+    assert entry["due_cards"] == queue["counts"]["due"]
+    assert entry["new_cards"] == queue["counts"]["new"]
+    assert entry["scheduled_cards"] == queue["counts"]["upcoming"]
+    assert entry["due_cards"] + entry["new_cards"] + entry["scheduled_cards"] == entry["total_cards"]
+    return entry
+
+
+def test_learning_summary_requires_authentication(client):
+    response = client.get("/api/v1/learning/summary")
+    assert response.status_code == 401
+
+
+def test_learning_summary_empty_enrollments(guest):
+    response = guest.get("/api/v1/learning/summary")
+    assert response.status_code == 200
+    assert response.json() == {"courses": []}
+
+
+def test_learning_summary_enrolled_zero_progress(enrolled):
+    response = enrolled.get("/api/v1/learning/summary")
+    assert response.status_code == 200
+    assert response.json() == {
+        "courses": [
+            {
+                "course_id": "test-course",
+                "completed_lessons": 0,
+                "total_lessons": 1,
+                "due_cards": 0,
+                "new_cards": 1,
+                "scheduled_cards": 0,
+                "total_cards": 1,
+            }
+        ]
+    }
+    _assert_queue_parity(enrolled, "test-course")
+
+
+def test_learning_summary_progress_and_review_queue_parity(enrolled, content_root, monkeypatch):
+    _add_second_lesson_and_cards(content_root)
+
+    # Mark 2 of 3 lessons completed and toggle the 3rd on then off.
+    assert enrolled.patch("/api/v1/progress/test-course/lesson-one", json={"completed": True}).status_code == 200
+    assert enrolled.patch("/api/v1/progress/test-course/lesson-two", json={"completed": True}).status_code == 200
+    assert enrolled.patch("/api/v1/progress/test-course/lesson-three", json={"completed": True}).status_code == 200
+    assert enrolled.patch("/api/v1/progress/test-course/lesson-three", json={"completed": False}).status_code == 200
+
+    # Rate 2 cards "good" (scheduled 1 day later); leave 3rd unreviewed.
+    assert (
+        enrolled.post("/api/v1/courses/test-course/cards/control-card/reviews", json={"rating": "good"}).status_code
+        == 201
+    )
+    assert (
+        enrolled.post("/api/v1/courses/test-course/cards/replicate-card/reviews", json={"rating": "good"}).status_code
+        == 201
+    )
+
+    entry = _assert_queue_parity(enrolled, "test-course")
+    assert entry["completed_lessons"] == 2
+    assert entry["total_lessons"] == 3
+    assert entry["total_cards"] == 3
+    assert entry["due_cards"] == 0
+    assert entry["new_cards"] == 1
+    assert entry["scheduled_cards"] == 2
+
+    # Advance clock past the 1-day interval and re-check exact 1:1 parity with review queue.
+    later = now() + timedelta(days=2)
+    monkeypatch.setattr(enrollments_module, "now", lambda: later)
+    monkeypatch.setattr(retrieval_module, "now", lambda: later)
+
+    entry_later = _assert_queue_parity(enrolled, "test-course")
+    assert entry_later["due_cards"] == 2
+    assert entry_later["new_cards"] == 1
+    assert entry_later["scheduled_cards"] == 0
+
+
+def test_learning_summary_multi_review_sequences_parity(app, enrolled, content_root, monkeypatch):
+    """Multi-review sequences ('good' -> 'again' and 'again' -> 'good') on the same card
+    must track the latest review by (reviewed_at DESC, id DESC), not MIN/MAX(due_at).
+    """
+    _add_second_lesson_and_cards(content_root)
+
+    clock = [now()]
+    monkeypatch.setattr(enrollments_module, "now", lambda: clock[0])
+    monkeypatch.setattr(retrieval_module, "now", lambda: clock[0])
+
+    # Sequence 1 on control-card: "good" (due +1d) -> "again" (due +10m).
+    assert (
+        enrolled.post("/api/v1/courses/test-course/cards/control-card/reviews", json={"rating": "good"}).status_code
+        == 201
+    )
+    entry = _assert_queue_parity(enrolled, "test-course")
+    assert (entry["due_cards"], entry["new_cards"], entry["scheduled_cards"]) == (0, 2, 1)
+
+    clock[0] = clock[0] + timedelta(minutes=1)
+    assert (
+        enrolled.post("/api/v1/courses/test-course/cards/control-card/reviews", json={"rating": "again"}).status_code
+        == 201
+    )
+    entry = _assert_queue_parity(enrolled, "test-course")
+    assert (entry["due_cards"], entry["new_cards"], entry["scheduled_cards"]) == (0, 2, 1)
+
+    # After 15 min: past the "again" 10m relearn delay, still well before the earlier "good" +1d due_at.
+    clock[0] = clock[0] + timedelta(minutes=15)
+    entry = _assert_queue_parity(enrolled, "test-course")
+    assert (entry["due_cards"], entry["new_cards"], entry["scheduled_cards"]) == (1, 2, 0)
+
+    # Sequence 2 on replicate-card: "again" (due +10m) -> wait 15m (due) -> "good" (due +1d).
+    assert (
+        enrolled.post("/api/v1/courses/test-course/cards/replicate-card/reviews", json={"rating": "again"}).status_code
+        == 201
+    )
+    clock[0] = clock[0] + timedelta(minutes=15)
+    entry = _assert_queue_parity(enrolled, "test-course")
+    assert (entry["due_cards"], entry["new_cards"], entry["scheduled_cards"]) == (2, 1, 0)
+
+    assert (
+        enrolled.post("/api/v1/courses/test-course/cards/replicate-card/reviews", json={"rating": "good"}).status_code
+        == 201
+    )
+    entry = _assert_queue_parity(enrolled, "test-course")
+    assert (entry["due_cards"], entry["new_cards"], entry["scheduled_cards"]) == (1, 1, 1)
+
+    # Advance 2 days: both reviewed cards are due, standard-card remains new.
+    clock[0] = clock[0] + timedelta(days=2)
+    entry = _assert_queue_parity(enrolled, "test-course")
+    assert (entry["due_cards"], entry["new_cards"], entry["scheduled_cards"]) == (2, 1, 0)
+
+    # Equal-timestamp tie-break on standard-card: larger id wins in both endpoints.
+    user_id = enrolled.get("/api/v1/auth/session").json()["user"]["id"]
+    standard_card = next(
+        card
+        for card in app.state.content.course_retrieval_cards("test-course")
+        if card["id"] == "standard-card"
+    )
+    digest = card_digest("test-course", standard_card)
+    tied_time = clock[0]
+    with app.state.sessions() as db:
+        db.add_all(
+            [
+                CardReview(
+                    id="00000000-0000-0000-0000-000000000001",
+                    user_id=user_id,
+                    course_id="test-course",
+                    lesson_id="lesson-three",
+                    card_id="standard-card",
+                    content_version="0.1.0",
+                    card_sha256=digest,
+                    policy_version="retrieval-schedule-v1",
+                    rating="again",
+                    repetitions=0,
+                    ease=2.3,
+                    interval_days=0.0,
+                    due_at=tied_time - timedelta(minutes=5),
+                    reviewed_at=tied_time,
+                ),
+                CardReview(
+                    id="ffffffff-ffff-ffff-ffff-ffffffffffff",
+                    user_id=user_id,
+                    course_id="test-course",
+                    lesson_id="lesson-three",
+                    card_id="standard-card",
+                    content_version="0.1.0",
+                    card_sha256=digest,
+                    policy_version="retrieval-schedule-v1",
+                    rating="good",
+                    repetitions=1,
+                    ease=2.5,
+                    interval_days=1.0,
+                    due_at=tied_time + timedelta(days=1),
+                    reviewed_at=tied_time,
+                ),
+            ]
+        )
+        db.commit()
+
+    entry = _assert_queue_parity(enrolled, "test-course")
+    assert (entry["due_cards"], entry["new_cards"], entry["scheduled_cards"]) == (2, 0, 1)
+
+
+def test_learning_summary_stale_card_digest_counts_as_new(enrolled, content_root):
+    assert (
+        enrolled.post("/api/v1/courses/test-course/cards/control-card/reviews", json={"rating": "easy"}).status_code
+        == 201
+    )
+    before = _assert_queue_parity(enrolled, "test-course")
+    assert before["due_cards"] == 0
+    assert before["new_cards"] == 0
+    assert before["scheduled_cards"] == 1
+
+    # Edit card text so the persisted CardReview.card_sha256 becomes stale.
+    cards_path = content_root / "courses" / "test-course" / "question-banks" / "retrieval-cards.json"
+    package = json.loads(cards_path.read_text())
+    package["cards"][0]["back"] = "Updated wording invalidating previous card digest."
+    cards_path.write_text(json.dumps(package))
+    _bump_mtime(cards_path)
+
+    after = _assert_queue_parity(enrolled, "test-course")
+    assert after["due_cards"] == 0
+    assert after["new_cards"] == 1
+    assert after["scheduled_cards"] == 0
+
+
+def test_learning_summary_ignores_deleted_lessons_and_missing_courses(app, enrolled):
+    user_id = enrolled.get("/api/v1/auth/session").json()["user"]["id"]
+    with app.state.sessions() as db:
+        # Stale progress row for a removed/renamed lesson ID must not inflate completed_lessons.
+        db.add(Progress(user_id=user_id, course_id="test-course", lesson_id="deleted-lesson", completed=True))
+        # Enrollment for a removed course ID must be skipped cleanly without 500.
+        db.add(Enrollment(user_id=user_id, course_id="removed-course", content_version="0.1.0"))
+        # Stale review row with mismatched digest on test-course must not crash or hide new count.
+        db.add(
+            CardReview(
+                user_id=user_id,
+                course_id="test-course",
+                lesson_id="lesson-one",
+                card_id="control-card",
+                content_version="0.1.0",
+                card_sha256="0" * 64,
+                policy_version="retrieval-schedule-v1",
+                rating="easy",
+                repetitions=1,
+                ease=2.65,
+                interval_days=4.0,
+                due_at=now() + timedelta(days=4),
+                reviewed_at=now(),
+            )
+        )
+        db.commit()
+
+    response = enrolled.get("/api/v1/learning/summary")
+    assert response.status_code == 200
+    assert response.json() == {
+        "courses": [
+            {
+                "course_id": "test-course",
+                "completed_lessons": 0,
+                "total_lessons": 1,
+                "due_cards": 0,
+                "new_cards": 1,
+                "scheduled_cards": 0,
+                "total_cards": 1,
+            }
+        ]
+    }
+
+
+def test_learning_summary_skips_outdated_content_version_until_upgraded(app, enrolled, content_root):
+    assert len(enrolled.get("/api/v1/learning/summary").json()["courses"]) == 1
+
+    # Bump authored course version on disk so the learner's enrollment is pinned to an older version.
+    manifest_path = content_root / "courses" / "test-course" / "course.json"
+    manifest = json.loads(manifest_path.read_text())
+    manifest["version"] = "0.2.0"
+    manifest_path.write_text(json.dumps(manifest))
+    _bump_mtime(manifest_path)
+
+    # With zero eligible courses, Progress and CardReview queries are not even issued.
+    statements: list[str] = []
+
+    def count_sql(_conn, _cursor, statement, *_args):
+        statements.append(statement)
+
+    event.listen(app.state.engine, "before_cursor_execute", count_sql)
+    try:
+        outdated_response = enrolled.get("/api/v1/learning/summary")
+    finally:
+        event.remove(app.state.engine, "before_cursor_execute", count_sql)
+
+    assert outdated_response.status_code == 200
+    assert outdated_response.json() == {"courses": []}
+    assert all("card_reviews" not in stmt and "progress" not in stmt for stmt in statements)
+
+    # Explicitly upgrading the enrollment version restores the course to the summary.
+    upgrade = enrolled.put("/api/v1/enrollments/test-course/version")
+    assert upgrade.status_code == 200
+    assert upgrade.json()["content_version"] == "0.2.0"
+
+    restored = enrolled.get("/api/v1/learning/summary")
+    assert restored.status_code == 200
+    assert [item["course_id"] for item in restored.json()["courses"]] == ["test-course"]
+
+
+def test_enrollments_and_learning_summary_ordering(app, enrolled, content_root):
+    for extra_id in ("course-b", "course-a", "course-c"):
+        _clone_fixture_course(content_root, extra_id)
+        assert enrolled.post("/api/v1/enrollments", json={"course_id": extra_id}).status_code == 201
+
+    base_time = now()
+    timestamps = {
+        "course-c": base_time + timedelta(seconds=20),
+        "course-b": base_time + timedelta(seconds=10),
+        "course-a": base_time + timedelta(seconds=10),
+        "test-course": base_time,
+    }
+    user_id = enrolled.get("/api/v1/auth/session").json()["user"]["id"]
+    with app.state.sessions() as db:
+        for item in db.scalars(select(Enrollment).where(Enrollment.user_id == user_id)):
+            item.created_at = timestamps[item.course_id]
+        db.commit()
+
+    expected_order = ["course-c", "course-a", "course-b", "test-course"]
+
+    enrollments_order = [item["course_id"] for item in enrolled.get("/api/v1/enrollments").json()]
+    summary_order = [item["course_id"] for item in enrolled.get("/api/v1/learning/summary").json()["courses"]]
+    assert enrollments_order == expected_order
+    assert summary_order == expected_order
+
+
+def test_learning_summary_isolates_multiple_users(app, content_root):
+    _add_second_lesson_and_cards(content_root)
+    with (
+        TestClient(app, headers={"Origin": ORIGIN}) as user_a,
+        TestClient(app, headers={"Origin": ORIGIN}) as user_b,
+    ):
+        a_session = user_a.post("/api/v1/auth/guest", json={}).json()
+        user_a.headers["X-CSRF-Token"] = a_session["csrf_token"]
+        b_session = user_b.post("/api/v1/auth/guest", json={}).json()
+        user_b.headers["X-CSRF-Token"] = b_session["csrf_token"]
+
+        assert user_a.post("/api/v1/enrollments", json={"course_id": "test-course"}).status_code == 201
+        assert user_b.post("/api/v1/enrollments", json={"course_id": "test-course"}).status_code == 201
+
+        # User B marks 2 lessons completed and schedules 2 cards.
+        assert user_b.patch("/api/v1/progress/test-course/lesson-one", json={"completed": True}).status_code == 200
+        assert user_b.patch("/api/v1/progress/test-course/lesson-two", json={"completed": True}).status_code == 200
+        assert (
+            user_b.post("/api/v1/courses/test-course/cards/control-card/reviews", json={"rating": "good"}).status_code
+            == 201
+        )
+        assert (
+            user_b.post(
+                "/api/v1/courses/test-course/cards/replicate-card/reviews", json={"rating": "easy"}
+            ).status_code
+            == 201
+        )
+
+        # User A's summary remains completely unaffected by User B.
+        summary_a = user_a.get("/api/v1/learning/summary").json()["courses"][0]
+        assert summary_a == {
+            "course_id": "test-course",
+            "completed_lessons": 0,
+            "total_lessons": 3,
+            "due_cards": 0,
+            "new_cards": 3,
+            "scheduled_cards": 0,
+            "total_cards": 3,
+        }
+
+        summary_b = user_b.get("/api/v1/learning/summary").json()["courses"][0]
+        assert summary_b == {
+            "course_id": "test-course",
+            "completed_lessons": 2,
+            "total_lessons": 3,
+            "due_cards": 0,
+            "new_cards": 1,
+            "scheduled_cards": 2,
+            "total_cards": 3,
+        }
+
+
+def test_learning_summary_avoids_n_plus_one_queries(app, enrolled, content_root):
+    for extra_id in ("extra-course-a", "extra-course-b"):
+        _clone_fixture_course(content_root, extra_id)
+        assert enrolled.post("/api/v1/enrollments", json={"course_id": extra_id}).status_code == 201
+
+    statements: list[str] = []
+
+    def count_sql(_conn, _cursor, statement, *_args):
+        statements.append(statement)
+
+    event.listen(app.state.engine, "before_cursor_execute", count_sql)
+    try:
+        response = enrolled.get("/api/v1/learning/summary")
+    finally:
+        event.remove(app.state.engine, "before_cursor_execute", count_sql)
+
+    assert response.status_code == 200
+    assert len(response.json()["courses"]) == 3
+    # 2 auth lookups (session + user) + 1 Enrollment + 1 Progress + 1 CardReview window query = 5.
+    assert len(statements) <= 5
+
+
+def test_learning_summary_logs_missing_and_invalid_content_without_pii(app, client, content_root, caplog):
+    secret_email = "pii-sentinel-learner@example.com"
+    reg = client.post(
+        "/api/v1/auth/register",
+        json={"email": secret_email, "password": "correct-horse-battery-staple"},
+    )
+    assert reg.status_code == 201
+    csrf_token = reg.json()["csrf_token"]
+    user_id = reg.json()["user"]["id"]
+    session_cookie = client.cookies.get("courselab_session", "")
+    client.headers["X-CSRF-Token"] = csrf_token
+    assert client.post("/api/v1/enrollments", json={"course_id": "test-course"}).status_code == 201
+
+    # Create a broken course directory with invalid JSON to trigger ContentInvalid.
+    broken_dir = content_root / "courses" / "broken-course"
+    broken_dir.mkdir(parents=True)
+    (broken_dir / "course.json").write_text("{not valid json", encoding="utf-8")
+
+    with app.state.sessions() as db:
+        db.add(Enrollment(user_id=user_id, course_id="missing-course", content_version="0.1.0"))
+        db.add(Enrollment(user_id=user_id, course_id="broken-course", content_version="0.1.0"))
+        db.commit()
+
+    with caplog.at_level(logging.WARNING, logger="courselab.enrollments"):
+        response = client.get("/api/v1/learning/summary")
+
+    assert response.status_code == 200
+    assert [item["course_id"] for item in response.json()["courses"]] == ["test-course"]
+
+    warning_messages = [
+        record.getMessage() for record in caplog.records if record.levelno == logging.WARNING
+    ]
+    error_messages = [
+        record.getMessage() for record in caplog.records if record.levelno == logging.ERROR
+    ]
+    assert any("missing-course" in message for message in warning_messages)
+    assert any("broken-course" in message for message in error_messages)
+
+    all_logs = "\n".join(record.getMessage() for record in caplog.records)
+    for pii_value in (user_id, secret_email, csrf_token, session_cookie):
+        if pii_value:
+            assert pii_value not in all_logs
+
+
+def test_course_summary_metadata_cache_hit_invalidation_and_lock_free_manifest(content_root, monkeypatch):
+    repository = ContentRepository(content_root)
+
+    # Verify manifest() never holds _cache_lock during copy.deepcopy (both store and hit paths).
+    real_deepcopy = content_module.copy.deepcopy
+    lock_free_observations: list[bool] = []
+
+    def check_lock_free_deepcopy(obj):
+        acquired_by_other_thread: list[bool] = []
+
+        def probe():
+            got_lock = repository._cache_lock.acquire(blocking=False)
+            acquired_by_other_thread.append(got_lock)
+            if got_lock:
+                repository._cache_lock.release()
+
+        thread = threading.Thread(target=probe)
+        thread.start()
+        thread.join()
+        lock_free_observations.append(acquired_by_other_thread[0])
+        return real_deepcopy(obj)
+
+    monkeypatch.setattr(content_module.copy, "deepcopy", check_lock_free_deepcopy)
+    m1 = repository.manifest("test-course")
+    m2 = repository.manifest("test-course")
+    assert m1 == m2 and m1 is not m2
+    assert lock_free_observations == [True, True]
+    monkeypatch.setattr(content_module.copy, "deepcopy", real_deepcopy)
+
+    # Track file reads and SHA-256 digest calls for course_summary_metadata().
+    fresh_repo = ContentRepository(content_root)
+    reads: list[str] = []
+    digest_calls: list[str] = []
+    original_read = fresh_repo._read
+    original_digest = content_module.card_digest
+
+    def counting_read(course_id, relative):
+        reads.append(relative)
+        return original_read(course_id, relative)
+
+    def counting_digest(course_id, card):
+        digest_calls.append(card["id"])
+        return original_digest(course_id, card)
+
+    monkeypatch.setattr(fresh_repo, "_read", counting_read)
+    monkeypatch.setattr(content_module, "card_digest", counting_digest)
+
+    meta1 = fresh_repo.course_summary_metadata("test-course")
+    assert meta1.version == "0.1.0"
+    assert meta1.authored_lesson_ids == frozenset({"lesson-one"})
+    assert len(meta1.card_digests) == 1
+    assert reads == ["course.json", "question-banks/retrieval-cards.json"]
+    assert digest_calls == ["control-card"]
+
+    # Cache hit returns the exact same immutable object with zero reads and zero SHA-256 work.
+    meta2 = fresh_repo.course_summary_metadata("test-course")
+    assert meta2 is meta1
+    assert reads == ["course.json", "question-banks/retrieval-cards.json"]
+    assert digest_calls == ["control-card"]
+
+    # Editing retrieval-cards.json invalidates the cache immediately.
+    cards_path = content_root / "courses" / "test-course" / "question-banks" / "retrieval-cards.json"
+    cards = json.loads(cards_path.read_text(encoding="utf-8"))
+    cards["cards"][0]["back"] = "Edited card back text."
+    cards_path.write_text(json.dumps(cards), encoding="utf-8")
+    _bump_mtime(cards_path)
+
+    meta3 = fresh_repo.course_summary_metadata("test-course")
+    assert meta3 is not meta1
+    assert meta3.card_digests != meta1.card_digests
+    assert len(digest_calls) == 2
+
+    # Subsequent call hits cache again without re-reading or re-hashing.
+    meta4 = fresh_repo.course_summary_metadata("test-course")
+    assert meta4 is meta3
+    assert len(digest_calls) == 2
+
+    # Editing course.json invalidates the cache immediately.
+    manifest_path = content_root / "courses" / "test-course" / "course.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["version"] = "0.2.0"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    _bump_mtime(manifest_path)
+
+    meta5 = fresh_repo.course_summary_metadata("test-course")
+    assert meta5.version == "0.2.0"
+    assert meta5 is not meta3
+
+    # package_snapshot mode computes directly without touching _summary_cache.
+    archived_repo = ContentRepository(
+        content_root,
+        package_snapshot=("test-course", fresh_repo.package_files("test-course")),
+        archived_version="0.2.0",
+    )
+    archived_meta = archived_repo.course_summary_metadata("test-course")
+    assert archived_meta == meta5
+    assert archived_repo._summary_cache == {}
+
+
+def test_current_card_reviews_lives_in_retrieval_domain_module():
+    class _StubReview:
+        def __init__(self, card_sha256: str):
+            self.card_sha256 = card_sha256
+
+    reviews = [_StubReview("aaa"), _StubReview("bbb"), _StubReview("aaa")]
+    assert len(current_card_reviews(reviews, "aaa")) == 2
+    assert not hasattr(enrollments_module, "current_card_reviews")

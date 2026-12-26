@@ -1,4 +1,4 @@
-"""Biomedical Engineering Design 0.2.0 package validation, provenance, CSV & independent recalculations."""
+"""Biomedical Engineering Design 0.3.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/biomedical-engineering-design"
@@ -410,7 +411,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_biomedical_engineering_design_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -427,8 +428,15 @@ def test_biomedical_engineering_design_package_structure_provenance_and_exclusio
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
+    for assessment in MANIFEST["assessments"]:
+        if assessment["question_ids"]:
+            assert assessment["points"] == sum(
+                BANK[qid]["points"] for qid in assessment["question_ids"]
+            ), assessment["id"]
 
     assert set(expected_numeric_map()) == {
         qid for qid, q in BANK.items() if q["type"] == "numeric"
@@ -662,3 +670,25 @@ def test_biomedical_engineering_design_csv_traces_rehearsal_and_project_candidat
     for cid in ("P_B1", "P_B2", "P_B3", "P_B4"):
         assert cid in guide
     assert "1.867" in guide
+
+
+def test_biomedical_engineering_design_symbolic_and_graph_items_grade():
+    assert_symbolic_and_graph_items(
+        BANK,
+        [
+            (
+                f"{CID}-5:symbolic-goodman-safety-factor",
+                "(sigma_e * sigma_u) / (K_f * sigma_a * sigma_u + sigma_m * sigma_e)",
+                "1 / (K_f * (sigma_a / sigma_e + sigma_m / sigma_u))",
+            ),
+            (
+                f"{CID}-9:symbolic-pennes-steady-temp-rise",
+                "SAR * (rho / rho_b) / (omega_b * c_b)",
+                "(omega_b * rho_b * c_b) / (rho * SAR)",
+            ),
+        ],
+        (
+            f"{CID}-4:graph-dialyzer-clearance-vs-nt",
+            f"{CID}-7:graph-drl-common-mode-attenuation",
+        ),
+    )

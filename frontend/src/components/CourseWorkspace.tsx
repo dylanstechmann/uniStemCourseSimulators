@@ -751,7 +751,21 @@ export function CourseWorkspace({
               ? ` (${reviewQueue.counts.due} due)`
               : ""}
           </a>
-          <a href="#/tools">Study tools</a>
+          <a
+            href={
+              relatedTools.length > 0
+                ? `#/tools?course=${encodeURIComponent(course.id)}`
+                : "#/tools"
+            }
+          >
+            Study tools
+            {relatedTools.length > 0 ? ` (${relatedTools.length})` : ""}
+          </a>
+          {relatedBench.length > 0 && (
+            <a href={`#/bench?course=${encodeURIComponent(course.id)}`}>
+              Bench labs ({relatedBench.length})
+            </a>
+          )}
           {!!course.case_studies?.length && (
             <a
               href={`${courseLink}/cases`}
@@ -821,6 +835,7 @@ export function CourseWorkspace({
               lesson ? (
                 <LessonStudy
                   key={`${archivedVersion}:${lesson.id}`}
+                  courseId={course.id}
                   lesson={lesson}
                   enabled={false}
                   disabledMessage={`Version ${archivedVersion} is archived and read-only.`}
@@ -971,6 +986,7 @@ export function CourseWorkspace({
             lesson ? (
               <LessonStudy
                 key={lesson.id}
+                courseId={course.id}
                 lesson={lesson}
                 enabled={enrolled && !needsVersionReview}
                 disabledMessage={
@@ -1087,6 +1103,12 @@ export function CourseWorkspace({
                       </li>
                     ))}
                   </ul>
+                  <p className="course-scoped-link">
+                    <a href={`#/tools?course=${encodeURIComponent(course.id)}`}>
+                      Filter study tools to {course.title} (
+                      {relatedTools.length})
+                    </a>
+                  </p>
                 </section>
               )}
               {relatedBench.length > 0 && (
@@ -1110,6 +1132,12 @@ export function CourseWorkspace({
                       </li>
                     ))}
                   </ul>
+                  <p className="course-scoped-link">
+                    <a href={`#/bench?course=${encodeURIComponent(course.id)}`}>
+                      Filter bench practice to {course.title} (
+                      {relatedBench.length})
+                    </a>
+                  </p>
                 </section>
               )}
               <section className="card">

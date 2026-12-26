@@ -1,0 +1,1780 @@
+{
+  "schema_version": "1.0",
+  "id": "chemical-reaction-engineering-catalysis-separations",
+  "title": "Heterogeneous Catalysis, Non-Ideal Reactors & Advanced Separation Processes",
+  "description": "Upper-division and introductory graduate heterogeneous catalysis, non-ideal multiphase reactor engineering, and advanced affinity/membrane separation processes positioned strictly above chemical-engineering-foundations and chemical-process-design-scale-up: surface adsorption thermodynamics (Langmuir, dissociative, competitive, BET surface area, dispersion, and TOF), LHHW and Eley–Rideal catalytic microkinetics, external film mass and heat transfer with Mears criteria and Damköhler regime maps, intraparticle Knudsen/molecular pore diffusion, Thiele modulus and spherical effectiveness factor, observable Weisz–Prater diagnostics, Prater internal heating, falsified activation energies, and Wheeler consecutive selectivity erosion, separable catalyst deactivation (sintering, coking, poisoning) and regeneration cycles, packed-bed Ergun pressure drop, variable-molar expansion, and thermal profiles, multiphase fluidized-bed minimum fluidization, bubbling two-phase gas bypass, and trickle-bed wetting, non-isothermal multiplicity, ignition–extinction S-curves, Semenov runaway criticality, and Barkelew parametric sensitivity, non-ideal RTD moments, Tanks-in-Series, and closed–closed axial dispersion Peclet models, fixed-bed adsorption equilibrium, LUB mass-transfer zones, and Bohart–Adams breakthrough, preparative and Simulated Moving-Bed (SMB) chromatography, ion exchange, and pervaporation solvent recovery, synthetic virtual-lab calibration, open-source modular catalyst-screening and solvent-recovery lifecycle cost-reduction economics with GUM uncertainty budgets, optional five-link synthetic capstone audit, cumulative coupled upset synthesis, and transport-disguised kinetics identifiability case analysis. Original, unreviewed, and formative-only.",
+  "domain": "Chemical engineering",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.2.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-25 (0.2.0): Initial AI-assisted original personal hobby/learning open-source STEM course package for Heterogeneous Catalysis, Non-Ideal Reactors & Advanced Separation Processes across 14 proposed weeks (17 modules/lessons, 51 lesson objectives mapped to 6 course outcomes, 118 practice items including 17 seeded authored-variants-v1 numeric items, 2 AST-allowlisted SymPy symbolic items, and 2 interactive SVG coordinate-graph items, 80 retrieval cards, 3 synthetic virtual-lab CSVs, optional synthetic five-link catalytic reactor and solvent-recovery capstone audit with rehearsal/candidate CSVs and separate worked example, and 6 Case studio self-assessments). Strictly benign aqueous/inert/gas-adsorption educational models containing no hazardous, energetic, toxic, or regulated chemical synthesis procedures and conferring no industrial plant/pressure-vessel ASME operating approval, emergency relief sizing, PE stamp, academic credit, or HR credentialing; link-only third-party references with zero imported external prose, figures, problems, or datasets."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "chemical-engineering-foundations",
+      "thermodynamics",
+      "heat-mass-transfer"
+    ],
+    "recommended_course_ids": [
+      "physical-chemistry",
+      "chemical-process-design-scale-up",
+      "fluid-mechanics"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Ideal CSTR/PFR molar balances, reaction stoichiometry, and introductory separation concepts (or completion of chemical-engineering-foundations)",
+      "Chemical potential, phase/reaction equilibrium constants, and van 't Hoff enthalpy relations (or completion of thermodynamics)",
+      "Fickian diffusion, convective boundary-layer heat/mass analogies, and steady conduction (or completion of heat-mass-transfer)"
+    ],
+    "statement": "Recommended sequence: Chemical Engineering Foundations, Thermodynamics, and Heat and Mass Transfer; recommended Physical Chemistry, Chemical Process Design & Scale-Up, and Fluid Mechanics. These project-planned dependencies do not establish university admission, credit transfer, professional licensure, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-outcome-1",
+      "description": "Quantify surface adsorption thermodynamics (Langmuir, dissociative, competitive, BET specific surface area, dispersion, and TOF), derive LHHW and Eley–Rideal catalytic microkinetic rate laws, and evaluate external film mass/heat transfer limits via Frössling correlations, Damköhler regime maps, and Mears criteria.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-outcome-2",
+      "description": "Compute Knudsen and Bosanquet effective pore diffusivities, spherical Thiele moduli (φ) and effectiveness factors (η), observable Weisz–Prater indices (C_WP), Prater internal pellet heating, falsified activation energies and Wheeler consecutive selectivity losses, and separable catalyst deactivation and regeneration cycle schedules.",
+      "bloom": "apply"
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-outcome-3",
+      "description": "Model packed-bed Ergun pressure drops, variable-molar flow expansion, and adiabatic/radial thermal gradients, analyze multiphase fluidized-bed minimum fluidization (u_mf), bubbling two-phase gas bypass, and trickle-bed wetting resistances, evaluate non-isothermal reactor multiplicity and Semenov/Barkelew runaway bounds, and characterize non-ideal RTD moments, Tanks-in-Series, and closed–closed axial dispersion Peclet models.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-outcome-4",
+      "description": "Design fixed-bed adsorption dynamics via Langmuir/Freundlich isotherms, constant-pattern LUB scaling, and Bohart–Adams breakthrough curves, size preparative/SMB chromatography, ion-exchange, and pervaporation solvent-recovery stages, and evaluate open-source modular catalyst-screening and solvent-recovery lifecycle economics in synthetic unitless currency (CU).",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-outcome-5",
+      "description": "Reconcile synthetic catalytic pellet effectiveness, RTD pulse-tracer, and fixed-bed adsorption breakthrough virtual-lab CSV datasets under physical regime gating and strict missing-data governance, and construct GUM quadrature uncertainty budgets and variance-share rankings for reaction–transport parameters.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-outcome-6",
+      "description": "Synthesize and audit a synthetic five-link catalytic packed-bed reactor and adsorption/pervaporation solvent-recovery unit, diagnosing coupled thermal/recovery screen flips and transport-disguised kinetic identifiability while strictly separating educational screening from hazardous synthesis protocols, industrial plant/pressure-vessel ASME approval, relief sizing, PE stamping, academic credit, and HR credentialing.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-1-objective-1",
+      "description": "Derive and evaluate non-dissociative, dissociative, and competitive Langmuir fractional surface coverage isotherms.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-1"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-1-objective-2",
+      "description": "Linearize cryogenic N₂ BET physisorption data to calculate monolayer capacity v_m, constant c, and specific surface area S_BET.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-1"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-1-objective-3",
+      "description": "Combine selective chemisorption metal dispersion D with differential reaction rates to compute intrinsic active-site turnover frequency (TOF).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-1"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-2-objective-1",
+      "description": "Derive single-site unimolecular and dual-site bimolecular LHHW catalytic rate laws from QEA/PSSA site balances.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-1"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-2-objective-2",
+      "description": "Contrast Eley–Rideal fluid-to-surface pathways against competitive dual-site LHHW self-inhibition maxima.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-1"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-2-objective-3",
+      "description": "Compute apparent reaction orders and apparent activation energies E_app = E_s + (1 − θ_A) ΔH_ads,A and enforce thermodynamic consistency bounds.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-1"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-3-objective-1",
+      "description": "Apply Frössling Sherwood correlations, external Damköhler numbers (Da_ext), and isothermal CSTR Damköhler conversion scaling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-1"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-3-objective-2",
+      "description": "Evaluate observable Mears external mass- and heat-transfer criteria (C_M, ΔT_ext, χ_H) around spherical catalyst pellets.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-1"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-3-objective-3",
+      "description": "Explain why external film heat-transfer disguise commonly violates kinetic-regime limits before external mass-transfer resistance.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-1"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-4-objective-1",
+      "description": "Calculate SI Knudsen pore diffusivity D_K, Bosanquet combined diffusivity, and effective porous diffusivity D_e.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-2"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-4-objective-2",
+      "description": "Solve the spherical reaction–diffusion boundary-value problem for Thiele modulus φ and exact spherical effectiveness factor η(φ).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-2"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-4-objective-3",
+      "description": "Diagnose intraparticle pore-diffusion limits via pellet crushing tests and Aris generalized geometry scaling.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-2"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-5-objective-1",
+      "description": "Compute observable Weisz–Prater moduli (C_WP = η φ²) and Prater maximum intraparticle temperature rises (ΔT_max).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-2"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-5-objective-2",
+      "description": "Quantify strong-diffusion apparent activation energy halving E_app = (E_true + E_D)/2 and falsified order n_app = (n + 1)/2.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-2"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-5-objective-3",
+      "description": "Evaluate Wheeler consecutive A → B → C intermediate yield loss under pore diffusion and eggshell catalyst mitigation.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-2"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-6-objective-1",
+      "description": "Model separable first-order coking and second-order thermal sintering catalyst activity decay trajectories a(t).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-2"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-6-objective-2",
+      "description": "Calculate Arrhenius constant-conversion temperature-ramping trajectories T(t) and time-on-stream PFR conversion decline.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-2"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-6-objective-3",
+      "description": "Compute cycle-average fractional activity ā_cyc across active run lengths and regeneration downtime to evaluate optimal run schedules.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-2"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-7-objective-1",
+      "description": "Compute full Ergun packed-bed pressure drops and quantify the pellet-size effectiveness versus hydraulic drag trade-off.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-3"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-7-objective-2",
+      "description": "Integrate analytical isothermal compressible pressure profiles P/P₀ = sqrt(1 − α W) and variable-molar volumetric expansion.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-3"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-7-objective-3",
+      "description": "Calculate dilute adiabatic temperature rises ΔT_ad and diagnose radial conduction hot spots via wall Biot number Bi_w.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-3"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-8-objective-1",
+      "description": "Compute fluidized-bed hydrostatic pressure drop ΔP_mf and viscous-regime Ergun minimum fluidization velocity u_mf.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-3"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-8-objective-2",
+      "description": "Quantify bubbling fluidized-bed two-phase gas-bypass conversion caps via interphase transfer units N_be.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-3"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-8-objective-3",
+      "description": "Evaluate three-phase trickle-bed series mass-transfer and wetted intraparticle reaction resistances (f_w).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-3"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-9-objective-1",
+      "description": "Construct cooled CSTR energy-balance lines (T_c, X_EB) and apply van Heerden slope stability to ignition–extinction multiplicity.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-3"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-9-objective-2",
+      "description": "Compute Semenov critical pre-runaway temperature scale ΔT_crit and dimensionless runaway index ψ against e⁻¹ = 0.3679.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-3"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-9-objective-3",
+      "description": "Diagnose Barkelew cooled-PFR parametric sensitivity and separate educational thermal bounds strictly from DIERS relief sizing.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-3"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-10-objective-1",
+      "description": "Extract pulse-tracer RTD moments (t_m, σ², σ_θ²), stagnant dead-volume fractions, and Tanks-in-Series counts N.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-3"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-10-objective-2",
+      "description": "Compute non-ideal TIS first-order conversion shortfalls and closed–closed versus open–open axial dispersion Peclet variances.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-3"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-10-objective-3",
+      "description": "Distinguish segregation versus maximum mixedness bounds across reaction orders and diagnose bimodal bypass failures.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-3"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-11-objective-1",
+      "description": "Evaluate Langmuir and Freundlich solid loadings and link favorable isotherm curvature to constant-pattern shock waves.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-4"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-11-objective-2",
+      "description": "Compute fixed-bed stoichiometric breakthrough time t_st, Length of Unused Bed (LUB) utilization, and constant-velocity scale-up.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-4"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-11-objective-3",
+      "description": "Analyze Bohart–Adams logistic breakthrough curves across Bed Volumes and identify multicomponent roll-up limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-4"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-12-objective-1",
+      "description": "Optimize van Deemter plate height (u_opt, HETP_min) and compute Purnell preparative chromatographic resolution R_s.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-4"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-12-objective-2",
+      "description": "Apply SMB Triangle Theory bounds (H_A < m₂ < m₃ < H_B) to size continuous binary chromatographic feed throughput.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-4"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-12-objective-3",
+      "description": "Compute dense-membrane pervaporation dehydration separation factors β_PV and Pervaporation Separation Index (PSI) across azeotropes.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-4"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-13-objective-1",
+      "description": "Reconcile synthetic catalytic pellet effectiveness CSV runs under spherical Thiele theory while isolating external film starvation (PE5) and preserving blanks.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-5"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-13-objective-2",
+      "description": "Verify synthetic RTD tracer TIS conversion closure while gating out dead-volume bypass anomalies (RT5) and missing dropouts.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-5"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-13-objective-3",
+      "description": "Extract constant-pattern LUB and stoichiometric slope from clean breakthrough CSV rows while isolating wall channeling (AB5).",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-5"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-14-objective-1",
+      "description": "Apply Capital Recovery Factor CRF(r, N), Levelized Cost of Recovered Solvent (LCRS), and breakeven throughput in synthetic CU.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-4"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-14-objective-2",
+      "description": "Construct first-order GUM quadrature uncertainty budgets for Thiele modulus φ and viscous Ergun pressure drop ΔP_visc.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-5",
+        "chemical-reaction-engineering-catalysis-separations-outcome-6"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-14-objective-3",
+      "description": "Rank fractional variance shares to prioritize laboratory calibration and state synthetic CU non-commercial boundaries.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-4",
+        "chemical-reaction-engineering-catalysis-separations-outcome-5",
+        "chemical-reaction-engineering-catalysis-separations-outcome-6"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-15-objective-1",
+      "description": "Implement the five-link catalytic packed-bed reactor and adsorption/pervaporation solvent-recovery audit pipeline with exact SI bookkeeping.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-6"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-15-objective-2",
+      "description": "Screen rehearsal and evaluation candidates against declared synthetic teaching thresholds and diagnose per-link physical bottlenecks.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-6"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-15-objective-3",
+      "description": "Separate synthetic educational screening strictly from hazardous synthesis recipes, industrial plant/ASME approval, relief sizing, PE stamping, credit, and HR credentialing.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-6"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-16-objective-1",
+      "description": "Chain pellet transport, deactivation, non-ideal conversion, thermal sensitivity, breakthrough, and solvent-recovery cost into one coupled balance.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-5",
+        "chemical-reaction-engineering-catalysis-separations-outcome-6"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-16-objective-2",
+      "description": "Quantify hot thermal/coking upset screen flips, minimum cooling restoration UA_min, and hyperbolic solvent-makeup recovery elasticity.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-5",
+        "chemical-reaction-engineering-catalysis-separations-outcome-6"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-16-objective-3",
+      "description": "Distinguish steady algebraic conservation conclusions from unverified transient startup waves, 2D radial CFD, and regulatory compliance.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-6"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-17-objective-1",
+      "description": "Prove logarithmic sensitivity Jacobian rank deficiency in fixed-pellet catalytic kinetics and single-bed-length breakthrough logs.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-5",
+        "chemical-reaction-engineering-catalysis-separations-outcome-6"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-17-objective-2",
+      "description": "Design minimal orthogonal probes (pellet crushing, Koros–Nowak active-site dilution, two-length breakthrough) and compute discrimination SNR.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-6"
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-17-objective-3",
+      "description": "Report conservative scale-up volume bounds under unresolved ambiguity and execute a complete non-operational safety and scope audit.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-reaction-engineering-catalysis-separations-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Surface adsorption thermodynamics: Langmuir/dissociative isotherms, BET & active sites",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-1"
+        ],
+        "assessment_ids": [
+          "chemical-reaction-engineering-catalysis-separations-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Heterogeneous catalytic microkinetics: LHHW & Eley–Rideal rate-determining steps",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-2"
+        ],
+        "assessment_ids": [
+          "chemical-reaction-engineering-catalysis-separations-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "External film mass/heat transfer, Mears criteria & Damköhler regime maps",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-3"
+        ],
+        "assessment_ids": [
+          "chemical-reaction-engineering-catalysis-separations-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Intraparticle pore diffusion (Knudsen vs. molecular), Thiele modulus & effectiveness",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-4"
+        ],
+        "assessment_ids": [
+          "chemical-reaction-engineering-catalysis-separations-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Observable Weisz–Prater criterion, apparent activation energy halving & falsified selectivity",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-5"
+        ],
+        "assessment_ids": [
+          "chemical-reaction-engineering-catalysis-separations-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Catalyst deactivation kinetics (sintering, coking, poisoning) & regeneration cycles",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-6"
+        ],
+        "assessment_ids": [
+          "chemical-reaction-engineering-catalysis-separations-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Packed-bed reactors: Ergun pressure drop, variable-molar flow & thermal profiles",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-7"
+        ],
+        "assessment_ids": [
+          "chemical-reaction-engineering-catalysis-separations-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Multiphase reactors: fluidized-bed minimum fluidization, bubbling transfer & trickle-bed wetting",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-8"
+        ],
+        "assessment_ids": [
+          "chemical-reaction-engineering-catalysis-separations-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Non-isothermal multiplicity, ignition–extinction S-curves & Barkelew/Semenov runaway bounds",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-9"
+        ],
+        "assessment_ids": [
+          "chemical-reaction-engineering-catalysis-separations-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Non-ideal RTD moments, Tanks-in-Series & axial dispersion Peclet models",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-10"
+        ],
+        "assessment_ids": [
+          "chemical-reaction-engineering-catalysis-separations-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Fixed-bed adsorption dynamics: equilibrium isotherms, MTZ & Bohart–Adams breakthrough",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-11"
+        ],
+        "assessment_ids": [
+          "chemical-reaction-engineering-catalysis-separations-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Preparative & SMB chromatography, ion-exchange & pervaporation plus synthetic virtual lab",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-12",
+          "chemical-reaction-engineering-catalysis-separations-13"
+        ],
+        "assessment_ids": [
+          "chemical-reaction-engineering-catalysis-separations-12-practice",
+          "chemical-reaction-engineering-catalysis-separations-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Modular catalyst-screening & solvent-recovery economics plus capstone guide",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-14",
+          "chemical-reaction-engineering-catalysis-separations-15"
+        ],
+        "assessment_ids": [
+          "chemical-reaction-engineering-catalysis-separations-14-practice",
+          "chemical-reaction-engineering-catalysis-separations-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative coupled kinetics–transport–separation synthesis, identifiability case & capstone",
+        "lesson_ids": [
+          "chemical-reaction-engineering-catalysis-separations-16",
+          "chemical-reaction-engineering-catalysis-separations-17"
+        ],
+        "assessment_ids": [
+          "chemical-reaction-engineering-catalysis-separations-16-practice",
+          "chemical-reaction-engineering-catalysis-separations-17-practice",
+          "chemical-reaction-engineering-catalysis-separations-integrative-project",
+          "chemical-reaction-engineering-catalysis-separations-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, synthetic virtual lab, and optional capstone durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-module-1",
+      "title": "Surface Adsorption Thermodynamics: Langmuir & Dissociative Isotherms, BET Surface Area & Active-Site Counting",
+      "source_ids": [
+        "crec-mit-10-37",
+        "crec-nist-webbook",
+        "crec-openstax-kinetics"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-reaction-engineering-catalysis-separations-1",
+          "title": "Surface Adsorption Thermodynamics: Langmuir & Dissociative Isotherms, BET Surface Area & Active-Site Counting",
+          "reading": "modules/01-surface-adsorption-langmuir-bet-active-sites.md",
+          "worked_example": "A benign 2.0 wt% supported catalyst (M = 100 g/mol, D = 0.250, C_sites = 0.050 mol/kg) shows θ_A = 0.6667 at K_A P_A = 2.00 (halving to 0.3333 with K_I P_I = 3.00), dissociative θ_D = 0.6667 at K_D P_D2 = 4.00, BET S_BET = 217.6 m²/g from v_m = 50.0 cm³(STP)/g, and TOF = 0.300 1/s at r_obs = 0.0150 mol/(kg·s).",
+          "objectives": [
+            "chemical-reaction-engineering-catalysis-separations-1-objective-1",
+            "chemical-reaction-engineering-catalysis-separations-1-objective-2",
+            "chemical-reaction-engineering-catalysis-separations-1-objective-3"
+          ],
+          "question_ids": [
+            "chemical-reaction-engineering-catalysis-separations-1:langmuir-fractional-coverage",
+            "chemical-reaction-engineering-catalysis-separations-1:dissociative-langmuir-coverage",
+            "chemical-reaction-engineering-catalysis-separations-1:bet-specific-surface-area",
+            "chemical-reaction-engineering-catalysis-separations-1:active-site-turnover-frequency",
+            "chemical-reaction-engineering-catalysis-separations-1:competitive-spectator-coverage-audit",
+            "chemical-reaction-engineering-catalysis-separations-1:adsorption-bet-select",
+            "chemical-reaction-engineering-catalysis-separations-1:tof-dispersion-normalization-choice"
+          ],
+          "card_ids": [
+            "chemical-reaction-engineering-catalysis-separations-1-card-1",
+            "chemical-reaction-engineering-catalysis-separations-1-card-2",
+            "chemical-reaction-engineering-catalysis-separations-1-card-3",
+            "chemical-reaction-engineering-catalysis-separations-1-card-4",
+            "chemical-reaction-engineering-catalysis-separations-1-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-module-2",
+      "title": "Heterogeneous Catalytic Microkinetics: LHHW & Eley–Rideal Rate-Determining Steps",
+      "source_ids": [
+        "crec-mit-10-37",
+        "crec-nist-kinetics",
+        "crec-openstax-kinetics"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-reaction-engineering-catalysis-separations-2",
+          "title": "Heterogeneous Catalytic Microkinetics: LHHW & Eley–Rideal Rate-Determining Steps",
+          "reading": "modules/02-catalytic-microkinetics-lhhw-eley-rideal.md",
+          "worked_example": "Single-site LHHW kinetics (k_rxn = 0.080 mol/(kg·s), K_A = 2.50 m³/mol) yields r = 0.0533 mol/(kg·s) at C_A = 0.80 mol/m³ (falling 66.7% to 0.0133 under K_B C_B = 4.0); dual-site LHHW peaks at 0.0500 mol/(kg·s) when K_A C_A = 1 + K_B C_B, Eley–Rideal scales linearly with C_B (0.0450), and exothermic ΔH_ads = −38 kJ/mol lowers low-coverage E_app from 92 to 54 kJ/mol.",
+          "objectives": [
+            "chemical-reaction-engineering-catalysis-separations-2-objective-1",
+            "chemical-reaction-engineering-catalysis-separations-2-objective-2",
+            "chemical-reaction-engineering-catalysis-separations-2-objective-3"
+          ],
+          "question_ids": [
+            "chemical-reaction-engineering-catalysis-separations-2:lhhw-single-site-rate",
+            "chemical-reaction-engineering-catalysis-separations-2:lhhw-dual-site-rate",
+            "chemical-reaction-engineering-catalysis-separations-2:eley-rideal-rate",
+            "chemical-reaction-engineering-catalysis-separations-2:apparent-activation-energy-ads",
+            "chemical-reaction-engineering-catalysis-separations-2:symbolic-lhhw-single-site-rate",
+            "chemical-reaction-engineering-catalysis-separations-2:product-inhibition-lhhw-audit",
+            "chemical-reaction-engineering-catalysis-separations-2:lhhw-microkinetics-select",
+            "chemical-reaction-engineering-catalysis-separations-2:boudart-thermodynamic-consistency-choice"
+          ],
+          "card_ids": [
+            "chemical-reaction-engineering-catalysis-separations-2-card-1",
+            "chemical-reaction-engineering-catalysis-separations-2-card-2",
+            "chemical-reaction-engineering-catalysis-separations-2-card-3",
+            "chemical-reaction-engineering-catalysis-separations-2-card-4",
+            "chemical-reaction-engineering-catalysis-separations-2-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-module-3",
+      "title": "External Film Mass & Heat Transfer Around Catalyst Pellets, Mears Criterion & Damköhler Regime Maps",
+      "source_ids": [
+        "crec-mit-10-37",
+        "crec-mit-2-51",
+        "crec-nist-kinetics"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-reaction-engineering-catalysis-separations-3",
+          "title": "External Film Mass & Heat Transfer Around Catalyst Pellets, Mears Criterion & Damköhler Regime Maps",
+          "reading": "modules/03-external-film-transfer-mears-damkohler.md",
+          "worked_example": "On 4.0 mm pellets (Re_p = 64, Sc = 1.0, D_AB = 2.0 × 10⁻⁵ m²/s), Frössling gives Sh = 6.80 and k_c = 0.0340 m/s; at (−r_obs) = 0.0120 mol/(kg·s), Mears mass transfer passes cleanly (C_M = 0.060 < 0.15) while external film heating ΔT_ext = 6.00 K fails Mears heat transfer badly (χ_H = 0.231 > 0.05, +26% rate distortion).",
+          "objectives": [
+            "chemical-reaction-engineering-catalysis-separations-3-objective-1",
+            "chemical-reaction-engineering-catalysis-separations-3-objective-2",
+            "chemical-reaction-engineering-catalysis-separations-3-objective-3"
+          ],
+          "question_ids": [
+            "chemical-reaction-engineering-catalysis-separations-3:frossling-film-kc",
+            "chemical-reaction-engineering-catalysis-separations-3:external-damkohler-surface-conc",
+            "chemical-reaction-engineering-catalysis-separations-3:mears-mass-transfer-index",
+            "chemical-reaction-engineering-catalysis-separations-3:external-film-temp-rise",
+            "chemical-reaction-engineering-catalysis-separations-3:symbolic-cstr-damkohler-conversion",
+            "chemical-reaction-engineering-catalysis-separations-3:mears-heat-transfer-audit",
+            "chemical-reaction-engineering-catalysis-separations-3:external-film-mears-select",
+            "chemical-reaction-engineering-catalysis-separations-3:external-heat-before-mass-choice"
+          ],
+          "card_ids": [
+            "chemical-reaction-engineering-catalysis-separations-3-card-1",
+            "chemical-reaction-engineering-catalysis-separations-3-card-2",
+            "chemical-reaction-engineering-catalysis-separations-3-card-3",
+            "chemical-reaction-engineering-catalysis-separations-3-card-4",
+            "chemical-reaction-engineering-catalysis-separations-3-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-module-4",
+      "title": "Intraparticle Pore Diffusion (Knudsen vs. Molecular), Thiele Modulus & Spherical Effectiveness Factor",
+      "source_ids": [
+        "crec-mit-10-37",
+        "crec-mit-2-51",
+        "crec-mit-10-34"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-reaction-engineering-catalysis-separations-4",
+          "title": "Intraparticle Pore Diffusion (Knudsen vs. Molecular), Thiele Modulus & Spherical Effectiveness Factor",
+          "reading": "modules/04-intraparticle-pore-diffusion-thiele-effectiveness.md",
+          "worked_example": "Inside 20 nm mesopores at 500 K (M_A = 0.04401 kg/mol), Knudsen D_K = 0.0327 cm²/s; Bosanquet combination with ε_p = 0.45 and τ_p = 3.0 gives D_e = 0.00600 cm²/s, spherical φ = 3.000 at R_p = 2.0 mm, and exact η = 0.6716 (rising +30.5% to 0.8763 upon crushing pellets in half to φ = 1.500).",
+          "objectives": [
+            "chemical-reaction-engineering-catalysis-separations-4-objective-1",
+            "chemical-reaction-engineering-catalysis-separations-4-objective-2",
+            "chemical-reaction-engineering-catalysis-separations-4-objective-3"
+          ],
+          "question_ids": [
+            "chemical-reaction-engineering-catalysis-separations-4:bosanquet-effective-diffusivity",
+            "chemical-reaction-engineering-catalysis-separations-4:knudsen-pore-diffusivity",
+            "chemical-reaction-engineering-catalysis-separations-4:spherical-thiele-modulus",
+            "chemical-reaction-engineering-catalysis-separations-4:spherical-effectiveness-factor",
+            "chemical-reaction-engineering-catalysis-separations-4:graph-spherical-effectiveness-vs-thiele",
+            "chemical-reaction-engineering-catalysis-separations-4:pellet-crushing-effectiveness-audit",
+            "chemical-reaction-engineering-catalysis-separations-4:pore-diffusion-thiele-select",
+            "chemical-reaction-engineering-catalysis-separations-4:asymptote-error-moderate-phi-choice"
+          ],
+          "card_ids": [
+            "chemical-reaction-engineering-catalysis-separations-4-card-1",
+            "chemical-reaction-engineering-catalysis-separations-4-card-2",
+            "chemical-reaction-engineering-catalysis-separations-4-card-3",
+            "chemical-reaction-engineering-catalysis-separations-4-card-4",
+            "chemical-reaction-engineering-catalysis-separations-4-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-module-5",
+      "title": "Observable Weisz–Prater Criterion, Apparent Activation Energy Halving & Falsified Selectivity",
+      "source_ids": [
+        "crec-mit-10-37",
+        "crec-mit-10-34",
+        "crec-nist-kinetics"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-reaction-engineering-catalysis-separations-5",
+          "title": "Observable Weisz–Prater Criterion, Apparent Activation Energy Halving & Falsified Selectivity",
+          "reading": "modules/05-weisz-prater-falsified-activation-selectivity.md",
+          "worked_example": "Whole 2.0 mm pellets log observable C_WP = 28.0 ≫ 1 (dropping 64× to 0.438 when ground to 0.25 mm), halving apparent activation energy from E_true = 110 kJ/mol to E_app = 58.0 kJ/mol, limiting Prater core heating to ΔT_max = 3.00 K, and collapsing Wheeler consecutive A → B → C peak yield from 83.12% down to 50.40%.",
+          "objectives": [
+            "chemical-reaction-engineering-catalysis-separations-5-objective-1",
+            "chemical-reaction-engineering-catalysis-separations-5-objective-2",
+            "chemical-reaction-engineering-catalysis-separations-5-objective-3"
+          ],
+          "question_ids": [
+            "chemical-reaction-engineering-catalysis-separations-5:weisz-prater-modulus",
+            "chemical-reaction-engineering-catalysis-separations-5:falsified-activation-energy",
+            "chemical-reaction-engineering-catalysis-separations-5:prater-max-core-temp-rise",
+            "chemical-reaction-engineering-catalysis-separations-5:wheeler-diffusive-peak-yield",
+            "chemical-reaction-engineering-catalysis-separations-5:arrhenius-bend-order-audit",
+            "chemical-reaction-engineering-catalysis-separations-5:weisz-prater-selectivity-select",
+            "chemical-reaction-engineering-catalysis-separations-5:prater-vs-film-heating-choice"
+          ],
+          "card_ids": [
+            "chemical-reaction-engineering-catalysis-separations-5-card-1",
+            "chemical-reaction-engineering-catalysis-separations-5-card-2",
+            "chemical-reaction-engineering-catalysis-separations-5-card-3",
+            "chemical-reaction-engineering-catalysis-separations-5-card-4",
+            "chemical-reaction-engineering-catalysis-separations-5-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-module-6",
+      "title": "Catalyst Deactivation Kinetics (Sintering, Coking, Poisoning), Time-on-Stream Decay & Regeneration Cycles",
+      "source_ids": [
+        "crec-mit-10-37",
+        "crec-nist-kinetics",
+        "crec-openstax-kinetics"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-reaction-engineering-catalysis-separations-6",
+          "title": "Catalyst Deactivation Kinetics (Sintering, Coking, Poisoning), Time-on-Stream Decay & Regeneration Cycles",
+          "reading": "modules/06-catalyst-deactivation-sintering-coking-regeneration.md",
+          "worked_example": "First-order coking (k_d = 0.0040 1/h) cuts activity to a(200 h) = 0.4493 (dropping Da₀ = 2.50 PFR conversion from 91.79% to 67.48%), second-order sintering leaves a(400 h) = 0.3333, compensating a = 0.400 requires ramping T from 500 to 525.0 K, and a 200 h run / 20 h regen cycle yields calendar mean ā_cyc = 0.5747.",
+          "objectives": [
+            "chemical-reaction-engineering-catalysis-separations-6-objective-1",
+            "chemical-reaction-engineering-catalysis-separations-6-objective-2",
+            "chemical-reaction-engineering-catalysis-separations-6-objective-3"
+          ],
+          "question_ids": [
+            "chemical-reaction-engineering-catalysis-separations-6:first-order-coking-activity",
+            "chemical-reaction-engineering-catalysis-separations-6:second-order-sintering-activity",
+            "chemical-reaction-engineering-catalysis-separations-6:constant-activity-temp-ramp",
+            "chemical-reaction-engineering-catalysis-separations-6:cycle-average-activity-regen",
+            "chemical-reaction-engineering-catalysis-separations-6:tos-pfr-conversion-decay-audit",
+            "chemical-reaction-engineering-catalysis-separations-6:deactivation-kinetics-select",
+            "chemical-reaction-engineering-catalysis-separations-6:tammann-sintering-temp-choice"
+          ],
+          "card_ids": [
+            "chemical-reaction-engineering-catalysis-separations-6-card-1",
+            "chemical-reaction-engineering-catalysis-separations-6-card-2",
+            "chemical-reaction-engineering-catalysis-separations-6-card-3",
+            "chemical-reaction-engineering-catalysis-separations-6-card-4",
+            "chemical-reaction-engineering-catalysis-separations-6-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-module-7",
+      "title": "Packed-Bed Reactors: Ergun Pressure Drop, Variable-Molar Flow & Radial/Axial Temperature Profiles",
+      "source_ids": [
+        "crec-mit-10-37",
+        "crec-mit-2-51",
+        "crec-nist-webbook"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-reaction-engineering-catalysis-separations-7",
+          "title": "Packed-Bed Reactors: Ergun Pressure Drop, Variable-Molar Flow & Radial/Axial Temperature Profiles",
+          "reading": "modules/07-packed-bed-reactors-ergun-variable-molar-thermal.md",
+          "worked_example": "A 2.0 m bed of 4.0 mm pellets (ε = 0.40, u_s = 0.40 m/s) incurs Ergun ΔP = 2629.7 Pa (surging 2.80× to 7368.8 Pa when d_p is halved to 2.0 mm); analytical P/P₀ = sqrt(1 − αW) = 0.800 at αW = 0.36, A → 3B expansion doubles v/v₀ = 2.00, and dilute y_A0 = 0.08 gives ΔT_ad = 100.0 K.",
+          "objectives": [
+            "chemical-reaction-engineering-catalysis-separations-7-objective-1",
+            "chemical-reaction-engineering-catalysis-separations-7-objective-2",
+            "chemical-reaction-engineering-catalysis-separations-7-objective-3"
+          ],
+          "question_ids": [
+            "chemical-reaction-engineering-catalysis-separations-7:ergun-packed-bed-dp",
+            "chemical-reaction-engineering-catalysis-separations-7:isothermal-pbr-pressure-ratio",
+            "chemical-reaction-engineering-catalysis-separations-7:variable-molar-volumetric-expansion",
+            "chemical-reaction-engineering-catalysis-separations-7:adiabatic-temperature-rise-dilute",
+            "chemical-reaction-engineering-catalysis-separations-7:pellet-halving-ergun-audit",
+            "chemical-reaction-engineering-catalysis-separations-7:packed-bed-ergun-select",
+            "chemical-reaction-engineering-catalysis-separations-7:ergun-choke-limit-choice"
+          ],
+          "card_ids": [
+            "chemical-reaction-engineering-catalysis-separations-7-card-1",
+            "chemical-reaction-engineering-catalysis-separations-7-card-2",
+            "chemical-reaction-engineering-catalysis-separations-7-card-3",
+            "chemical-reaction-engineering-catalysis-separations-7-card-4",
+            "chemical-reaction-engineering-catalysis-separations-7-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-module-8",
+      "title": "Multiphase Reactors: Fluidized-Bed Minimum Fluidization, Bubbling Two-Phase Transfer & Trickle-Bed Wetting",
+      "source_ids": [
+        "crec-mit-10-37",
+        "crec-mit-2-51",
+        "crec-mit-10-490"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-reaction-engineering-catalysis-separations-8",
+          "title": "Multiphase Reactors: Fluidized-Bed Minimum Fluidization, Bubbling Two-Phase Transfer & Trickle-Bed Wetting",
+          "reading": "modules/08-multiphase-fluidized-and-trickle-bed-reactors.md",
+          "worked_example": "Fine 100 μm catalyst powder (L_mf = 1.50 m, ε_mf = 0.45) fluidizes at ΔP_mf = 14,558 Pa and u_mf = 9.75 mm/s (Re_mf = 0.059); bubbling gas bypass cuts conversion from 79.81% (N_be = 2.0) to 51.68% (N_be = 0.80), while trickle-bed series resistances yield k_eff = 0.0816 1/s at f_w = 0.80.",
+          "objectives": [
+            "chemical-reaction-engineering-catalysis-separations-8-objective-1",
+            "chemical-reaction-engineering-catalysis-separations-8-objective-2",
+            "chemical-reaction-engineering-catalysis-separations-8-objective-3"
+          ],
+          "question_ids": [
+            "chemical-reaction-engineering-catalysis-separations-8:fluidized-bed-mf-dp",
+            "chemical-reaction-engineering-catalysis-separations-8:viscous-minimum-fluidization-vel",
+            "chemical-reaction-engineering-catalysis-separations-8:bubbling-two-phase-conversion",
+            "chemical-reaction-engineering-catalysis-separations-8:trickle-bed-effective-rate",
+            "chemical-reaction-engineering-catalysis-separations-8:bubble-bypass-coalescence-audit",
+            "chemical-reaction-engineering-catalysis-separations-8:multiphase-reactors-select",
+            "chemical-reaction-engineering-catalysis-separations-8:trickle-bed-dry-patch-choice"
+          ],
+          "card_ids": [
+            "chemical-reaction-engineering-catalysis-separations-8-card-1",
+            "chemical-reaction-engineering-catalysis-separations-8-card-2",
+            "chemical-reaction-engineering-catalysis-separations-8-card-3",
+            "chemical-reaction-engineering-catalysis-separations-8-card-4",
+            "chemical-reaction-engineering-catalysis-separations-8-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-module-9",
+      "title": "Non-Isothermal Reactor Multiplicity, Ignition–Extinction S-Curves, Barkelew Sensitivity & Runaway Bounds",
+      "source_ids": [
+        "crec-mit-10-37",
+        "crec-mit-10-34",
+        "crec-nist-kinetics"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-reaction-engineering-catalysis-separations-9",
+          "title": "Non-Isothermal Reactor Multiplicity, Ignition–Extinction S-Curves, Barkelew Sensitivity & Runaway Bounds",
+          "reading": "modules/09-non-isothermal-multiplicity-barkelew-runaway-bounds.md",
+          "worked_example": "A cooled CSTR (κ = 3.0, T₀ = 320 K, T_a = 300 K) sets T_c = 305.0 K and X_EB(365 K) = 80.0%; at T_a = 400 K (E_a = 80 kJ/mol), Semenov ΔT_crit = 16.63 K gives safe ψ = 0.2405 < 0.3679 until 50% jacket fouling doubles ψ to 0.4811 > e⁻¹, triggering a saddle-node runaway bifurcation.",
+          "objectives": [
+            "chemical-reaction-engineering-catalysis-separations-9-objective-1",
+            "chemical-reaction-engineering-catalysis-separations-9-objective-2",
+            "chemical-reaction-engineering-catalysis-separations-9-objective-3"
+          ],
+          "question_ids": [
+            "chemical-reaction-engineering-catalysis-separations-9:cstr-effective-coolant-temp",
+            "chemical-reaction-engineering-catalysis-separations-9:cstr-energy-balance-conversion",
+            "chemical-reaction-engineering-catalysis-separations-9:semenov-critical-temp-scale",
+            "chemical-reaction-engineering-catalysis-separations-9:semenov-runaway-number",
+            "chemical-reaction-engineering-catalysis-separations-9:jacket-fouling-runaway-audit",
+            "chemical-reaction-engineering-catalysis-separations-9:thermal-multiplicity-select",
+            "chemical-reaction-engineering-catalysis-separations-9:barkelew-parametric-sensitivity-choice"
+          ],
+          "card_ids": [
+            "chemical-reaction-engineering-catalysis-separations-9-card-1",
+            "chemical-reaction-engineering-catalysis-separations-9-card-2",
+            "chemical-reaction-engineering-catalysis-separations-9-card-3",
+            "chemical-reaction-engineering-catalysis-separations-9-card-4",
+            "chemical-reaction-engineering-catalysis-separations-9-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-module-10",
+      "title": "Non-Ideal Residence Time Distributions (RTD): Moments, Tanks-in-Series & Axial Dispersion Peclet Models",
+      "source_ids": [
+        "crec-mit-10-37",
+        "crec-mit-10-34",
+        "crec-openstax-kinetics"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-reaction-engineering-catalysis-separations-10",
+          "title": "Non-Ideal Residence Time Distributions (RTD): Moments, Tanks-in-Series & Axial Dispersion Peclet Models",
+          "reading": "modules/10-non-ideal-rtd-moments-tanks-axial-dispersion.md",
+          "worked_example": "A tracer pulse (τ = 50 s, t_m = 40 s, σ² = 320 s²) diagnoses 20.0% stagnant dead volume and N = 5.00 effective tanks, dropping Da = 2.50 first-order conversion from ideal PFR 91.79% down to X_TIS = 86.83% (−4.96 pp), while closed–closed axial dispersion at Pe = 10 gives σ_θ² = 0.1800 vs. open–open 0.2800.",
+          "objectives": [
+            "chemical-reaction-engineering-catalysis-separations-10-objective-1",
+            "chemical-reaction-engineering-catalysis-separations-10-objective-2",
+            "chemical-reaction-engineering-catalysis-separations-10-objective-3"
+          ],
+          "question_ids": [
+            "chemical-reaction-engineering-catalysis-separations-10:tis-effective-tank-count",
+            "chemical-reaction-engineering-catalysis-separations-10:tis-first-order-conversion",
+            "chemical-reaction-engineering-catalysis-separations-10:closed-closed-axial-dispersion-var",
+            "chemical-reaction-engineering-catalysis-separations-10:rtd-dead-volume-fraction",
+            "chemical-reaction-engineering-catalysis-separations-10:pfr-vs-tis-shortfall-audit",
+            "chemical-reaction-engineering-catalysis-separations-10:rtd-nonideal-select",
+            "chemical-reaction-engineering-catalysis-separations-10:bimodal-bypass-failure-choice"
+          ],
+          "card_ids": [
+            "chemical-reaction-engineering-catalysis-separations-10-card-1",
+            "chemical-reaction-engineering-catalysis-separations-10-card-2",
+            "chemical-reaction-engineering-catalysis-separations-10-card-3",
+            "chemical-reaction-engineering-catalysis-separations-10-card-4",
+            "chemical-reaction-engineering-catalysis-separations-10-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-module-11",
+      "title": "Fixed-Bed Adsorption Dynamics: Equilibrium Isotherms, Mass-Transfer Zone & Bohart–Adams Breakthrough",
+      "source_ids": [
+        "crec-mit-10-490",
+        "crec-mit-2-51",
+        "crec-nist-webbook"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-reaction-engineering-catalysis-separations-11",
+          "title": "Fixed-Bed Adsorption Dynamics: Equilibrium Isotherms, Mass-Transfer Zone & Bohart–Adams Breakthrough",
+          "reading": "modules/11-fixed-bed-adsorption-mtz-bohart-adams-breakthrough.md",
+          "worked_example": "Activated carbon (q_m = 120 mg/g, K_L = 0.040 L/mg) reaches q₀ = 80.0 mg/g at C₀ = 50 mg/L (Freundlich 96.0 mg/g at 64 mg/L); a 1.20 m bed (u_s = 7.20 m/h) gives t_st = 133.33 h (800 BV), t_b = 116.67 h at LUB = 0.15 m, and Bohart–Adams effluent C/C₀ = 0.1192 at 120 h.",
+          "objectives": [
+            "chemical-reaction-engineering-catalysis-separations-11-objective-1",
+            "chemical-reaction-engineering-catalysis-separations-11-objective-2",
+            "chemical-reaction-engineering-catalysis-separations-11-objective-3"
+          ],
+          "question_ids": [
+            "chemical-reaction-engineering-catalysis-separations-11:langmuir-adsorber-loading",
+            "chemical-reaction-engineering-catalysis-separations-11:freundlich-adsorber-loading",
+            "chemical-reaction-engineering-catalysis-separations-11:stoichiometric-breakthrough-time",
+            "chemical-reaction-engineering-catalysis-separations-11:lub-breakthrough-time",
+            "chemical-reaction-engineering-catalysis-separations-11:graph-breakthrough-vs-bed-volumes",
+            "chemical-reaction-engineering-catalysis-separations-11:bohart-adams-effluent-audit",
+            "chemical-reaction-engineering-catalysis-separations-11:fixed-bed-adsorption-select",
+            "chemical-reaction-engineering-catalysis-separations-11:bohart-adams-midpoint-choice"
+          ],
+          "card_ids": [
+            "chemical-reaction-engineering-catalysis-separations-11-card-1",
+            "chemical-reaction-engineering-catalysis-separations-11-card-2",
+            "chemical-reaction-engineering-catalysis-separations-11-card-3",
+            "chemical-reaction-engineering-catalysis-separations-11-card-4",
+            "chemical-reaction-engineering-catalysis-separations-11-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-module-12",
+      "title": "Preparative & Simulated Moving-Bed (SMB) Chromatography, Ion-Exchange & Pervaporation Solvent Recovery",
+      "source_ids": [
+        "crec-mit-10-490",
+        "crec-mit-2-51",
+        "crec-nist-webbook"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-reaction-engineering-catalysis-separations-12",
+          "title": "Preparative & Simulated Moving-Bed (SMB) Chromatography, Ion-Exchange & Pervaporation Solvent Recovery",
+          "reading": "modules/12-chromatography-smb-ion-exchange-pervaporation.md",
+          "worked_example": "A preparative column (A = 0.20 mm, B = 0.090 mm²/s, C = 0.040 s) reaches HETP_min = 0.320 mm at u_opt = 1.50 mm/s and baseline R_s = 1.500 (N_p = 1600, α = 1.25); an SMB unit (H_A = 1.2, H_B = 2.8, Q_s = 0.50 L/min) feeds 0.450 L/min, and hydrophilic pervaporation yields β_PV = 216.0 and PSI = 322.5 kg/(m²·h).",
+          "objectives": [
+            "chemical-reaction-engineering-catalysis-separations-12-objective-1",
+            "chemical-reaction-engineering-catalysis-separations-12-objective-2",
+            "chemical-reaction-engineering-catalysis-separations-12-objective-3"
+          ],
+          "question_ids": [
+            "chemical-reaction-engineering-catalysis-separations-12:van-deemter-min-hetp",
+            "chemical-reaction-engineering-catalysis-separations-12:purnell-chromatographic-resolution",
+            "chemical-reaction-engineering-catalysis-separations-12:smb-triangle-feed-flow",
+            "chemical-reaction-engineering-catalysis-separations-12:pervaporation-separation-factor",
+            "chemical-reaction-engineering-catalysis-separations-12:pervaporation-psi-azeotrope-audit",
+            "chemical-reaction-engineering-catalysis-separations-12:chromatography-smb-pv-select",
+            "chemical-reaction-engineering-catalysis-separations-12:van-deemter-high-velocity-choice"
+          ],
+          "card_ids": [
+            "chemical-reaction-engineering-catalysis-separations-12-card-1",
+            "chemical-reaction-engineering-catalysis-separations-12-card-2",
+            "chemical-reaction-engineering-catalysis-separations-12-card-3",
+            "chemical-reaction-engineering-catalysis-separations-12-card-4",
+            "chemical-reaction-engineering-catalysis-separations-12-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-module-13",
+      "title": "Virtual Lab: Synthetic Catalytic Pellet Effectiveness, RTD Tracer & Breakthrough Calibration",
+      "source_ids": [
+        "crec-mit-10-34",
+        "crec-mit-10-37",
+        "crec-nist-webbook"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-reaction-engineering-catalysis-separations-13",
+          "title": "Virtual Lab: Synthetic Catalytic Pellet Effectiveness, RTD Tracer & Breakthrough Calibration",
+          "reading": "modules/13-virtual-lab-pellet-rtd-breakthrough-calibration.md",
+          "worked_example": "Reconciling all three synthetic CSVs confirms spherical η(φ) on PE1–PE3/PE6 while isolating film-starved PE5 (−44.8% deficit), verifies TIS on RT1–RT3/RT6 while gating dead-zone/bypass RT5 (−14.2 pp deficit), extracts LUB = 0.200 m across AB1–AB3/AB6 while flagging channeled AB5 (−35.0%), and keeps PE4/RT4/AB4 strictly blank.",
+          "objectives": [
+            "chemical-reaction-engineering-catalysis-separations-13-objective-1",
+            "chemical-reaction-engineering-catalysis-separations-13-objective-2",
+            "chemical-reaction-engineering-catalysis-separations-13-objective-3"
+          ],
+          "question_ids": [
+            "chemical-reaction-engineering-catalysis-separations-13:lab-adsorption-lub-extract",
+            "chemical-reaction-engineering-catalysis-separations-13:lab-pe6-isothermal-rate",
+            "chemical-reaction-engineering-catalysis-separations-13:lab-pe5-film-starvation-audit",
+            "chemical-reaction-engineering-catalysis-separations-13:lab-reconciliation-structured",
+            "chemical-reaction-engineering-catalysis-separations-13:lab-diagnostics-select",
+            "chemical-reaction-engineering-catalysis-separations-13:lab-rt5-dead-volume-choice"
+          ],
+          "card_ids": [
+            "chemical-reaction-engineering-catalysis-separations-13-card-1",
+            "chemical-reaction-engineering-catalysis-separations-13-card-2",
+            "chemical-reaction-engineering-catalysis-separations-13-card-3",
+            "chemical-reaction-engineering-catalysis-separations-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-module-14",
+      "title": "Open-Source Modular Catalyst-Screening Rig & Solvent-Recovery Lifecycle Cost-Reduction Economics",
+      "source_ids": [
+        "crec-mit-10-490",
+        "crec-mit-10-34",
+        "crec-nist-webbook"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-reaction-engineering-catalysis-separations-14",
+          "title": "Open-Source Modular Catalyst-Screening Rig & Solvent-Recovery Lifecycle Cost-Reduction Economics",
+          "reading": "modules/14-modular-catalyst-screening-rig-and-solvent-recovery-economics.md",
+          "worked_example": "Amortizing a 24,000 CU open-hardware rig (r = 6%, N = 8 yr, CRF = 0.16104) gives 3864.86 CU/yr capital and LCRS = 1.70 CU/kg vs. 3.20 CU/kg buy price (M_BE = 1818 kg/yr); GUM quadrature gives u_r(φ) = 5.831% (D_e driving 47.06% of variance) and viscous Ergun |s_ε| = 4.333 at ε = 0.40 (72.1% voidage variance share).",
+          "objectives": [
+            "chemical-reaction-engineering-catalysis-separations-14-objective-1",
+            "chemical-reaction-engineering-catalysis-separations-14-objective-2",
+            "chemical-reaction-engineering-catalysis-separations-14-objective-3"
+          ],
+          "question_ids": [
+            "chemical-reaction-engineering-catalysis-separations-14:crf-annualized-rig-capex",
+            "chemical-reaction-engineering-catalysis-separations-14:gum-thiele-quadrature-uncertainty",
+            "chemical-reaction-engineering-catalysis-separations-14:gum-variance-share-de-audit",
+            "chemical-reaction-engineering-catalysis-separations-14:rig-economics-tradeoff-structured",
+            "chemical-reaction-engineering-catalysis-separations-14:econ-uncertainty-select",
+            "chemical-reaction-engineering-catalysis-separations-14:ergun-voidage-elasticity-choice"
+          ],
+          "card_ids": [
+            "chemical-reaction-engineering-catalysis-separations-14-card-1",
+            "chemical-reaction-engineering-catalysis-separations-14-card-2",
+            "chemical-reaction-engineering-catalysis-separations-14-card-3",
+            "chemical-reaction-engineering-catalysis-separations-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-module-15",
+      "title": "Capstone Project Guide: Synthetic Catalytic Packed-Bed Reactor & Adsorption/Pervaporation Solvent-Recovery Audit",
+      "source_ids": [
+        "crec-mit-10-37",
+        "crec-mit-10-490",
+        "crec-mit-2-51"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-reaction-engineering-catalysis-separations-15",
+          "title": "Capstone Project Guide: Synthetic Catalytic Packed-Bed Reactor & Adsorption/Pervaporation Solvent-Recovery Audit",
+          "reading": "assignments/capstone-catalysis-separations-audit-guide.md",
+          "worked_example": "Rehearsal design R_CAT_1 passes all five synthetic screens (η_ov = 0.7600, X_rxn = 92.21%, ΔP = 1677 Pa, ψ_th = 0.2285, t_b = 62.50 h, R_solv = 95.0%, SEC = 1.300, LPRC = 3.028 CU/kg), whereas R_CAT_2 fails transport, reactor, and economics; across P_CAT_1–P_CAT_4, P_CAT_2 is the unique all-pass design.",
+          "objectives": [
+            "chemical-reaction-engineering-catalysis-separations-15-objective-1",
+            "chemical-reaction-engineering-catalysis-separations-15-objective-2",
+            "chemical-reaction-engineering-catalysis-separations-15-objective-3"
+          ],
+          "question_ids": [
+            "chemical-reaction-engineering-catalysis-separations-15:capstone-rcat1-overall-eta",
+            "chemical-reaction-engineering-catalysis-separations-15:capstone-rcat1-conversion-pct",
+            "chemical-reaction-engineering-catalysis-separations-15:capstone-pcat4-lprc-audit",
+            "chemical-reaction-engineering-catalysis-separations-15:capstone-audit-structured",
+            "chemical-reaction-engineering-catalysis-separations-15:capstone-select",
+            "chemical-reaction-engineering-catalysis-separations-15:capstone-rcat2-failure-choice"
+          ],
+          "card_ids": [
+            "chemical-reaction-engineering-catalysis-separations-15-card-1",
+            "chemical-reaction-engineering-catalysis-separations-15-card-2",
+            "chemical-reaction-engineering-catalysis-separations-15-card-3",
+            "chemical-reaction-engineering-catalysis-separations-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-module-16",
+      "title": "Cumulative Synthesis: Coupled Kinetics, Pellet Transport, Deactivation & Separation-Recovery Balance",
+      "source_ids": [
+        "crec-mit-10-37",
+        "crec-mit-10-490",
+        "crec-mit-10-34"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-reaction-engineering-catalysis-separations-16",
+          "title": "Cumulative Synthesis: Coupled Kinetics, Pellet Transport, Deactivation & Separation-Recovery Balance",
+          "reading": "modules/15-cumulative-synthesis-kinetics-transport-deactivation-separations.md",
+          "worked_example": "Perturbing R_CAT_1 with a +25 K hot/coking upset (k_v = 2.40 1/s, k_d = 0.0060 1/h) drops η_ov to 0.6330, adds only +2.45 pp conversion (94.66%), and drives ψ_th to 0.3806 (> 0.3679 runaway cliff, demanding UA_min = 11,419 W/K to restore 0.300); dropping R_solv to 80% quadruples makeup and flips LPRC to 4.528 CU/kg.",
+          "objectives": [
+            "chemical-reaction-engineering-catalysis-separations-16-objective-1",
+            "chemical-reaction-engineering-catalysis-separations-16-objective-2",
+            "chemical-reaction-engineering-catalysis-separations-16-objective-3"
+          ],
+          "question_ids": [
+            "chemical-reaction-engineering-catalysis-separations-16:synthesis-hot-upset-psi",
+            "chemical-reaction-engineering-catalysis-separations-16:synthesis-hot-upset-conversion-pct",
+            "chemical-reaction-engineering-catalysis-separations-16:synthesis-cooling-restore-audit",
+            "chemical-reaction-engineering-catalysis-separations-16:synthesis-pareto-structured",
+            "chemical-reaction-engineering-catalysis-separations-16:synthesis-select",
+            "chemical-reaction-engineering-catalysis-separations-16:synthesis-recovery-cliff-choice"
+          ],
+          "card_ids": [
+            "chemical-reaction-engineering-catalysis-separations-16-card-1",
+            "chemical-reaction-engineering-catalysis-separations-16-card-2",
+            "chemical-reaction-engineering-catalysis-separations-16-card-3",
+            "chemical-reaction-engineering-catalysis-separations-16-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-module-17",
+      "title": "Case Analysis: Transport-Disguised Kinetics Identifiability, Breakthrough Scaling & Non-Operational Safety Audit",
+      "source_ids": [
+        "crec-mit-10-34",
+        "crec-nist-kinetics",
+        "crec-mit-10-37"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-reaction-engineering-catalysis-separations-17",
+          "title": "Case Analysis: Transport-Disguised Kinetics Identifiability, Breakthrough Scaling & Non-Operational Safety Audit",
+          "reading": "modules/16-case-analysis-transport-disguised-kinetics-identifiability-audit.md",
+          "worked_example": "Intrinsic kinetics Model M1 (r₁ = 6.00 f_site, E_a = 60 kJ/mol) and strong pore-diffusion Model M2 (r₂ = 12.00 sqrt(f_site)/R_p[mm], E_a = 120 kJ/mol) match identically in both rate (6.00) and E_app (60.0) at 2.00 mm, yet separate at 15.0σ on the 1.00 mm crushing probe and 3.75σ on the 4× Koros–Nowak dilution probe, requiring a conservative 2.0× volume bound at 4.00 mm.",
+          "objectives": [
+            "chemical-reaction-engineering-catalysis-separations-17-objective-1",
+            "chemical-reaction-engineering-catalysis-separations-17-objective-2",
+            "chemical-reaction-engineering-catalysis-separations-17-objective-3"
+          ],
+          "question_ids": [
+            "chemical-reaction-engineering-catalysis-separations-17:case-m2-crushed-rate",
+            "chemical-reaction-engineering-catalysis-separations-17:case-koros-nowak-snr",
+            "chemical-reaction-engineering-catalysis-separations-17:case-crush-probe-snr-audit",
+            "chemical-reaction-engineering-catalysis-separations-17:case-identifiability-structured",
+            "chemical-reaction-engineering-catalysis-separations-17:case-identifiability-select",
+            "chemical-reaction-engineering-catalysis-separations-17:case-conservative-volume-bound-choice"
+          ],
+          "card_ids": [
+            "chemical-reaction-engineering-catalysis-separations-17-card-1",
+            "chemical-reaction-engineering-catalysis-separations-17-card-2",
+            "chemical-reaction-engineering-catalysis-separations-17-card-3",
+            "chemical-reaction-engineering-catalysis-separations-17-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Surface Adsorption Thermodynamics: Langmuir & Dissociative Isotherms, BET Surface Area & Active-Site Counting practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-1-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-1-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-1-objective-3",
+        "chemical-reaction-engineering-catalysis-separations-outcome-1"
+      ],
+      "question_ids": [
+        "chemical-reaction-engineering-catalysis-separations-1:langmuir-fractional-coverage",
+        "chemical-reaction-engineering-catalysis-separations-1:dissociative-langmuir-coverage",
+        "chemical-reaction-engineering-catalysis-separations-1:bet-specific-surface-area",
+        "chemical-reaction-engineering-catalysis-separations-1:active-site-turnover-frequency",
+        "chemical-reaction-engineering-catalysis-separations-1:competitive-spectator-coverage-audit",
+        "chemical-reaction-engineering-catalysis-separations-1:adsorption-bet-select",
+        "chemical-reaction-engineering-catalysis-separations-1:tof-dispersion-normalization-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Heterogeneous Catalytic Microkinetics: LHHW & Eley–Rideal Rate-Determining Steps practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-2-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-2-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-2-objective-3",
+        "chemical-reaction-engineering-catalysis-separations-outcome-1"
+      ],
+      "question_ids": [
+        "chemical-reaction-engineering-catalysis-separations-2:lhhw-single-site-rate",
+        "chemical-reaction-engineering-catalysis-separations-2:lhhw-dual-site-rate",
+        "chemical-reaction-engineering-catalysis-separations-2:eley-rideal-rate",
+        "chemical-reaction-engineering-catalysis-separations-2:apparent-activation-energy-ads",
+        "chemical-reaction-engineering-catalysis-separations-2:symbolic-lhhw-single-site-rate",
+        "chemical-reaction-engineering-catalysis-separations-2:product-inhibition-lhhw-audit",
+        "chemical-reaction-engineering-catalysis-separations-2:lhhw-microkinetics-select",
+        "chemical-reaction-engineering-catalysis-separations-2:boudart-thermodynamic-consistency-choice"
+      ],
+      "points": 11
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "External Film Mass & Heat Transfer Around Catalyst Pellets, Mears Criterion & Damköhler Regime Maps practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-3-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-3-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-3-objective-3",
+        "chemical-reaction-engineering-catalysis-separations-outcome-1"
+      ],
+      "question_ids": [
+        "chemical-reaction-engineering-catalysis-separations-3:frossling-film-kc",
+        "chemical-reaction-engineering-catalysis-separations-3:external-damkohler-surface-conc",
+        "chemical-reaction-engineering-catalysis-separations-3:mears-mass-transfer-index",
+        "chemical-reaction-engineering-catalysis-separations-3:external-film-temp-rise",
+        "chemical-reaction-engineering-catalysis-separations-3:symbolic-cstr-damkohler-conversion",
+        "chemical-reaction-engineering-catalysis-separations-3:mears-heat-transfer-audit",
+        "chemical-reaction-engineering-catalysis-separations-3:external-film-mears-select",
+        "chemical-reaction-engineering-catalysis-separations-3:external-heat-before-mass-choice"
+      ],
+      "points": 11
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Intraparticle Pore Diffusion (Knudsen vs. Molecular), Thiele Modulus & Spherical Effectiveness Factor practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-4-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-4-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-4-objective-3",
+        "chemical-reaction-engineering-catalysis-separations-outcome-2"
+      ],
+      "question_ids": [
+        "chemical-reaction-engineering-catalysis-separations-4:bosanquet-effective-diffusivity",
+        "chemical-reaction-engineering-catalysis-separations-4:knudsen-pore-diffusivity",
+        "chemical-reaction-engineering-catalysis-separations-4:spherical-thiele-modulus",
+        "chemical-reaction-engineering-catalysis-separations-4:spherical-effectiveness-factor",
+        "chemical-reaction-engineering-catalysis-separations-4:graph-spherical-effectiveness-vs-thiele",
+        "chemical-reaction-engineering-catalysis-separations-4:pellet-crushing-effectiveness-audit",
+        "chemical-reaction-engineering-catalysis-separations-4:pore-diffusion-thiele-select",
+        "chemical-reaction-engineering-catalysis-separations-4:asymptote-error-moderate-phi-choice"
+      ],
+      "points": 12
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Observable Weisz–Prater Criterion, Apparent Activation Energy Halving & Falsified Selectivity practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-5-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-5-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-5-objective-3",
+        "chemical-reaction-engineering-catalysis-separations-outcome-2"
+      ],
+      "question_ids": [
+        "chemical-reaction-engineering-catalysis-separations-5:weisz-prater-modulus",
+        "chemical-reaction-engineering-catalysis-separations-5:falsified-activation-energy",
+        "chemical-reaction-engineering-catalysis-separations-5:prater-max-core-temp-rise",
+        "chemical-reaction-engineering-catalysis-separations-5:wheeler-diffusive-peak-yield",
+        "chemical-reaction-engineering-catalysis-separations-5:arrhenius-bend-order-audit",
+        "chemical-reaction-engineering-catalysis-separations-5:weisz-prater-selectivity-select",
+        "chemical-reaction-engineering-catalysis-separations-5:prater-vs-film-heating-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Catalyst Deactivation Kinetics (Sintering, Coking, Poisoning), Time-on-Stream Decay & Regeneration Cycles practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-6-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-6-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-6-objective-3",
+        "chemical-reaction-engineering-catalysis-separations-outcome-2"
+      ],
+      "question_ids": [
+        "chemical-reaction-engineering-catalysis-separations-6:first-order-coking-activity",
+        "chemical-reaction-engineering-catalysis-separations-6:second-order-sintering-activity",
+        "chemical-reaction-engineering-catalysis-separations-6:constant-activity-temp-ramp",
+        "chemical-reaction-engineering-catalysis-separations-6:cycle-average-activity-regen",
+        "chemical-reaction-engineering-catalysis-separations-6:tos-pfr-conversion-decay-audit",
+        "chemical-reaction-engineering-catalysis-separations-6:deactivation-kinetics-select",
+        "chemical-reaction-engineering-catalysis-separations-6:tammann-sintering-temp-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Packed-Bed Reactors: Ergun Pressure Drop, Variable-Molar Flow & Radial/Axial Temperature Profiles practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-7-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-7-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-7-objective-3",
+        "chemical-reaction-engineering-catalysis-separations-outcome-3"
+      ],
+      "question_ids": [
+        "chemical-reaction-engineering-catalysis-separations-7:ergun-packed-bed-dp",
+        "chemical-reaction-engineering-catalysis-separations-7:isothermal-pbr-pressure-ratio",
+        "chemical-reaction-engineering-catalysis-separations-7:variable-molar-volumetric-expansion",
+        "chemical-reaction-engineering-catalysis-separations-7:adiabatic-temperature-rise-dilute",
+        "chemical-reaction-engineering-catalysis-separations-7:pellet-halving-ergun-audit",
+        "chemical-reaction-engineering-catalysis-separations-7:packed-bed-ergun-select",
+        "chemical-reaction-engineering-catalysis-separations-7:ergun-choke-limit-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Multiphase Reactors: Fluidized-Bed Minimum Fluidization, Bubbling Two-Phase Transfer & Trickle-Bed Wetting practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-8-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-8-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-8-objective-3",
+        "chemical-reaction-engineering-catalysis-separations-outcome-3"
+      ],
+      "question_ids": [
+        "chemical-reaction-engineering-catalysis-separations-8:fluidized-bed-mf-dp",
+        "chemical-reaction-engineering-catalysis-separations-8:viscous-minimum-fluidization-vel",
+        "chemical-reaction-engineering-catalysis-separations-8:bubbling-two-phase-conversion",
+        "chemical-reaction-engineering-catalysis-separations-8:trickle-bed-effective-rate",
+        "chemical-reaction-engineering-catalysis-separations-8:bubble-bypass-coalescence-audit",
+        "chemical-reaction-engineering-catalysis-separations-8:multiphase-reactors-select",
+        "chemical-reaction-engineering-catalysis-separations-8:trickle-bed-dry-patch-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Non-Isothermal Reactor Multiplicity, Ignition–Extinction S-Curves, Barkelew Sensitivity & Runaway Bounds practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-9-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-9-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-9-objective-3",
+        "chemical-reaction-engineering-catalysis-separations-outcome-3"
+      ],
+      "question_ids": [
+        "chemical-reaction-engineering-catalysis-separations-9:cstr-effective-coolant-temp",
+        "chemical-reaction-engineering-catalysis-separations-9:cstr-energy-balance-conversion",
+        "chemical-reaction-engineering-catalysis-separations-9:semenov-critical-temp-scale",
+        "chemical-reaction-engineering-catalysis-separations-9:semenov-runaway-number",
+        "chemical-reaction-engineering-catalysis-separations-9:jacket-fouling-runaway-audit",
+        "chemical-reaction-engineering-catalysis-separations-9:thermal-multiplicity-select",
+        "chemical-reaction-engineering-catalysis-separations-9:barkelew-parametric-sensitivity-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Non-Ideal Residence Time Distributions (RTD): Moments, Tanks-in-Series & Axial Dispersion Peclet Models practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-10-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-10-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-10-objective-3",
+        "chemical-reaction-engineering-catalysis-separations-outcome-3"
+      ],
+      "question_ids": [
+        "chemical-reaction-engineering-catalysis-separations-10:tis-effective-tank-count",
+        "chemical-reaction-engineering-catalysis-separations-10:tis-first-order-conversion",
+        "chemical-reaction-engineering-catalysis-separations-10:closed-closed-axial-dispersion-var",
+        "chemical-reaction-engineering-catalysis-separations-10:rtd-dead-volume-fraction",
+        "chemical-reaction-engineering-catalysis-separations-10:pfr-vs-tis-shortfall-audit",
+        "chemical-reaction-engineering-catalysis-separations-10:rtd-nonideal-select",
+        "chemical-reaction-engineering-catalysis-separations-10:bimodal-bypass-failure-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Fixed-Bed Adsorption Dynamics: Equilibrium Isotherms, Mass-Transfer Zone & Bohart–Adams Breakthrough practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-11-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-11-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-11-objective-3",
+        "chemical-reaction-engineering-catalysis-separations-outcome-4"
+      ],
+      "question_ids": [
+        "chemical-reaction-engineering-catalysis-separations-11:langmuir-adsorber-loading",
+        "chemical-reaction-engineering-catalysis-separations-11:freundlich-adsorber-loading",
+        "chemical-reaction-engineering-catalysis-separations-11:stoichiometric-breakthrough-time",
+        "chemical-reaction-engineering-catalysis-separations-11:lub-breakthrough-time",
+        "chemical-reaction-engineering-catalysis-separations-11:graph-breakthrough-vs-bed-volumes",
+        "chemical-reaction-engineering-catalysis-separations-11:bohart-adams-effluent-audit",
+        "chemical-reaction-engineering-catalysis-separations-11:fixed-bed-adsorption-select",
+        "chemical-reaction-engineering-catalysis-separations-11:bohart-adams-midpoint-choice"
+      ],
+      "points": 12
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Preparative & Simulated Moving-Bed (SMB) Chromatography, Ion-Exchange & Pervaporation Solvent Recovery practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-12-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-12-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-12-objective-3",
+        "chemical-reaction-engineering-catalysis-separations-outcome-4"
+      ],
+      "question_ids": [
+        "chemical-reaction-engineering-catalysis-separations-12:van-deemter-min-hetp",
+        "chemical-reaction-engineering-catalysis-separations-12:purnell-chromatographic-resolution",
+        "chemical-reaction-engineering-catalysis-separations-12:smb-triangle-feed-flow",
+        "chemical-reaction-engineering-catalysis-separations-12:pervaporation-separation-factor",
+        "chemical-reaction-engineering-catalysis-separations-12:pervaporation-psi-azeotrope-audit",
+        "chemical-reaction-engineering-catalysis-separations-12:chromatography-smb-pv-select",
+        "chemical-reaction-engineering-catalysis-separations-12:van-deemter-high-velocity-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-13-lab",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Virtual Lab: Synthetic Catalytic Pellet Effectiveness, RTD Tracer & Breakthrough Calibration (open practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-13-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-13-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-13-objective-3",
+        "chemical-reaction-engineering-catalysis-separations-outcome-5"
+      ],
+      "question_ids": [
+        "chemical-reaction-engineering-catalysis-separations-13:lab-adsorption-lub-extract",
+        "chemical-reaction-engineering-catalysis-separations-13:lab-pe6-isothermal-rate",
+        "chemical-reaction-engineering-catalysis-separations-13:lab-pe5-film-starvation-audit",
+        "chemical-reaction-engineering-catalysis-separations-13:lab-reconciliation-structured",
+        "chemical-reaction-engineering-catalysis-separations-13:lab-diagnostics-select",
+        "chemical-reaction-engineering-catalysis-separations-13:lab-rt5-dead-volume-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Open-Source Modular Catalyst-Screening Rig & Solvent-Recovery Lifecycle Cost-Reduction Economics practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-14-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-14-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-14-objective-3",
+        "chemical-reaction-engineering-catalysis-separations-outcome-4",
+        "chemical-reaction-engineering-catalysis-separations-outcome-5",
+        "chemical-reaction-engineering-catalysis-separations-outcome-6"
+      ],
+      "question_ids": [
+        "chemical-reaction-engineering-catalysis-separations-14:crf-annualized-rig-capex",
+        "chemical-reaction-engineering-catalysis-separations-14:gum-thiele-quadrature-uncertainty",
+        "chemical-reaction-engineering-catalysis-separations-14:gum-variance-share-de-audit",
+        "chemical-reaction-engineering-catalysis-separations-14:rig-economics-tradeoff-structured",
+        "chemical-reaction-engineering-catalysis-separations-14:econ-uncertainty-select",
+        "chemical-reaction-engineering-catalysis-separations-14:ergun-voidage-elasticity-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone rehearsal: synthetic catalytic packed-bed reactor & adsorption/pervaporation solvent-recovery audit (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-15-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-15-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-15-objective-3",
+        "chemical-reaction-engineering-catalysis-separations-outcome-6"
+      ],
+      "question_ids": [
+        "chemical-reaction-engineering-catalysis-separations-15:capstone-rcat1-overall-eta",
+        "chemical-reaction-engineering-catalysis-separations-15:capstone-rcat1-conversion-pct",
+        "chemical-reaction-engineering-catalysis-separations-15:capstone-pcat4-lprc-audit",
+        "chemical-reaction-engineering-catalysis-separations-15:capstone-audit-structured",
+        "chemical-reaction-engineering-catalysis-separations-15:capstone-select",
+        "chemical-reaction-engineering-catalysis-separations-15:capstone-rcat2-failure-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Synthesis: Coupled Kinetics, Pellet Transport, Deactivation & Separation-Recovery Balance practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-16-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-16-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-16-objective-3",
+        "chemical-reaction-engineering-catalysis-separations-outcome-5",
+        "chemical-reaction-engineering-catalysis-separations-outcome-6"
+      ],
+      "question_ids": [
+        "chemical-reaction-engineering-catalysis-separations-16:synthesis-hot-upset-psi",
+        "chemical-reaction-engineering-catalysis-separations-16:synthesis-hot-upset-conversion-pct",
+        "chemical-reaction-engineering-catalysis-separations-16:synthesis-cooling-restore-audit",
+        "chemical-reaction-engineering-catalysis-separations-16:synthesis-pareto-structured",
+        "chemical-reaction-engineering-catalysis-separations-16:synthesis-select",
+        "chemical-reaction-engineering-catalysis-separations-16:synthesis-recovery-cliff-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Transport-Disguised Kinetics Identifiability, Breakthrough Scaling & Non-Operational Safety Audit practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-17-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-17-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-17-objective-3",
+        "chemical-reaction-engineering-catalysis-separations-outcome-5",
+        "chemical-reaction-engineering-catalysis-separations-outcome-6"
+      ],
+      "question_ids": [
+        "chemical-reaction-engineering-catalysis-separations-17:case-m2-crushed-rate",
+        "chemical-reaction-engineering-catalysis-separations-17:case-koros-nowak-snr",
+        "chemical-reaction-engineering-catalysis-separations-17:case-crush-probe-snr-audit",
+        "chemical-reaction-engineering-catalysis-separations-17:case-identifiability-structured",
+        "chemical-reaction-engineering-catalysis-separations-17:case-identifiability-select",
+        "chemical-reaction-engineering-catalysis-separations-17:case-conservative-volume-bound-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Synthetic catalytic packed-bed reactor & solvent-recovery audit milestones M1–M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Transport-disguised kinetics identifiability, breakthrough scaling & non-operational safety audit case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/pellet-effectiveness-synthetic.csv",
+    "labs/rtd-tracer-synthetic.csv",
+    "labs/adsorption-breakthrough-synthetic.csv",
+    "assignments/capstone-rehearsal.csv",
+    "assignments/capstone-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-25",
+      "summary": "Initial AI-assisted original Heterogeneous Catalysis, Non-Ideal Reactors & Advanced Separation Processes course package across 14 proposed weeks (17 modules/lessons, 118 practice items with 17 seeded variants, 2 symbolic items, 2 interactive graph items, 80 retrieval cards, 5 synthetic CSV tables, optional five-link catalysis and solvent-recovery capstone audit with separate worked example, and 6 Case studio self-checks). Remains partial, unreviewed, formative-only, strictly benign educational modeling with no hazardous chemical synthesis procedures, industrial plant/pressure-vessel ASME operating approval, PE stamp, academic credit, or HR credentialing."
+    }
+  ],
+  "limitations": [
+    "This personal hobby and learning open-source STEM package is an AI-assisted, unreviewed, formative-only educational simulation (version 0.2.0); it provides no university academic credit, degree equivalency, or HR credentialing.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All catalysts, porous pellets, RTD traces, fixed-bed breakthrough curves, SMB columns, pervaporation membranes, and capstone candidates are strictly benign synthetic-original educational models rather than measured plant data.",
+    "Contains no hazardous, energetic, toxic, or regulated chemical synthesis procedures and confers no industrial plant or pressure-vessel ASME operating approval, emergency relief-valve/DIERS sizing, Process Safety Management (PSM) clearance, or Professional Engineer (PE) design stamp.",
+    "Full 3D multiphase Euler–Euler CFD, ab-initio DFT microkinetics, nonlinear competitive multicomponent SMB shock-wave solvers, adiabatic ARC calorimetry, and live commercial plant capital estimates are not implemented.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances (with complement-scaled tight tolerances on near-100% conversion percentages).",
+    "Modular rig and solvent-recovery lifecycle budgets use arbitrary synthetic unitless currency (CU) rather than live commercial vendor quotes or regional utility tariffs."
+  ],
+  "intentionally_omitted": [
+    "Hazardous, energetic, toxic, pyrophoric, explosive, or regulated chemical synthesis procedures.",
+    "Industrial plant or pressure-vessel ASME Section VIII operating approval, emergency relief-valve/DIERS sizing, OSHA PSM/HAZOP/LOPA sign-off, and Professional Engineer (PE) design stamps.",
+    "Summative graded examinations, protected assessment keys, academic credit, HR credentialing, and qualified human subject-matter review."
+  ]
+}

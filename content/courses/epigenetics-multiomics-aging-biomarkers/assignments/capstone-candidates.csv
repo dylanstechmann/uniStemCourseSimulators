@@ -1,0 +1,5 @@
+candidate_id,data_status,obs_beta_low,conv_eff_pct,read_depth_n,nnls_residual,delta_f_imm,beta_imm_diff,sigma_bio_yr,sigma_tech_yr,cox_beta_per_sd,gompertz_alpha_yr,c_index,identity_score,pulse_age_reset_pct,notes
+P_BIO_1,synthetic-original,0.1045,99.5,900,0.018,0.04,0.55,4.5,0.50,0.36,0.080,0.79,0.86,36.0,sole synthetic evaluation biomarker candidate passing all five multi-layer audit screens
+P_BIO_2,synthetic-original,0.1090,99.0,625,0.028,0.20,0.65,3.6,1.80,0.28,0.080,0.75,0.81,26.0,"passes bisulfite QC, survival C-index and identity; fails composition confounding (delta_beta=0.130) and low ICC (0.800)"
+P_BIO_3,synthetic-original,0.1090,99.0,100,0.022,0.05,0.50,4.0,0.60,0.16,0.080,0.63,0.85,30.0,"fails shallow read depth (N=100, SE_max=0.050) and weak Cox/Gompertz survival calibration (HR=1.174, C=0.63)"
+P_BIO_4,synthetic-original,0.1090,99.0,625,0.095,0.04,0.50,4.0,,0.30,0.080,,0.48,68.0,"high nominal 68% age reset masks somatic identity collapse (0.48 < 0.60), unmodeled NNLS residual (0.095) and blank reliability/survival fields"

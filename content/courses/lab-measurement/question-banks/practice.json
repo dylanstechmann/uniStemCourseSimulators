@@ -2940,6 +2940,408 @@
           }
         ]
       }
+    },
+    {
+      "id": "lab-measurement-1:symbolic-purity-corrected-solid-mass",
+      "type": "symbolic",
+      "prompt": "To prepare a synthetic laboratory solution of positive target molar concentration C and positive final volume V from a solid reagent with positive molar mass M and positive fractional purity assay p (0 < p <= 1), enter a rational symbolic expression for the purity-corrected mass m of solid reagent to weigh in terms of C, V, M, and p.",
+      "points": 2,
+      "objective_ids": [
+        "lab-measurement-1-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "C * V * M / p",
+        "variables": [
+          "C",
+          "V",
+          "M",
+          "p"
+        ],
+        "assumptions": {
+          "C": {
+            "positive": true
+          },
+          "V": {
+            "positive": true
+          },
+          "M": {
+            "positive": true
+          },
+          "p": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Only a fraction p of the weighed solid is active reagent, so p * m must equal the pure mass C * V * M.",
+        "solution": "Because the active solute mass is p * m = C * V * M, dividing by the fractional purity p gives the larger required weighed mass m = C * V * M / p.",
+        "lesson_ids": [
+          "lab-measurement-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic laboratory measurement symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "lab-measurement-4:symbolic-buoyancy-corrected-mass",
+      "type": "symbolic",
+      "prompt": "An analytical balance calibrated with reference weights of positive density rho_w displays a positive apparent mass m_app when weighing a sample of positive density rho_s in air of positive density rho_a (rho_a < rho_s, rho_w). Enter a rational symbolic expression for the air-buoyancy-corrected true mass m_true in terms of m_app, rho_a, rho_w, and rho_s.",
+      "points": 2,
+      "objective_ids": [
+        "lab-measurement-4-objective-4"
+      ],
+      "solution_spec": {
+        "expression": "m_app * (1 - rho_a / rho_w) / (1 - rho_a / rho_s)",
+        "variables": [
+          "m_app",
+          "rho_a",
+          "rho_w",
+          "rho_s"
+        ],
+        "assumptions": {
+          "m_app": {
+            "positive": true
+          },
+          "rho_a": {
+            "positive": true
+          },
+          "rho_w": {
+            "positive": true
+          },
+          "rho_s": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Equate the net gravitational minus buoyant force on the sample m_true * (1 - rho_a / rho_s) to that on the calibration weight m_app * (1 - rho_a / rho_w).",
+        "solution": "Force balance in air gives m_true * (1 - rho_a / rho_s) = m_app * (1 - rho_a / rho_w), so m_true = m_app * (1 - rho_a / rho_w) / (1 - rho_a / rho_s).",
+        "lesson_ids": [
+          "lab-measurement-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic laboratory measurement symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "lab-measurement-3:graph-pipette-gravimetric-linearity",
+      "type": "graph",
+      "prompt": "Using the synthetic Z-corrected gravimetric micropipette verification replicates below for a 1000 uL air-displacement pipette tested across three nominal volume settings (200, 500, and 1000 uL), compute each setting's mean delivered volume and plot the three (V_nom, V_del) coordinates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Nominal pipette volume setting V_nom (uL)",
+          "minimum": 0,
+          "maximum": 1200
+        },
+        "y_axis": {
+          "label": "Mean Z-corrected delivered volume V_del (uL)",
+          "minimum": 0,
+          "maximum": 1200
+        },
+        "points": [
+          {
+            "id": "set_200",
+            "label": "V_nom = 200 uL (low-end setting)"
+          },
+          {
+            "id": "set_500",
+            "label": "V_nom = 500 uL (mid-range setting)"
+          },
+          {
+            "id": "set_1000",
+            "label": "V_nom = 1000 uL (full-capacity setting)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "set_200",
+            "x": 200,
+            "values": [
+              198.2,
+              199.0,
+              199.8
+            ]
+          },
+          {
+            "id": "set_500",
+            "x": 500,
+            "values": [
+              497.5,
+              498.5,
+              499.5
+            ]
+          },
+          {
+            "id": "set_1000",
+            "x": 1000,
+            "values": [
+              995.0,
+              997.0,
+              999.0
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "lab-measurement-3-objective-4"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "set_200",
+            "x": 200,
+            "y": 199.0,
+            "x_tolerance": 0,
+            "y_tolerance": 1.5
+          },
+          {
+            "id": "set_500",
+            "x": 500,
+            "y": 498.5,
+            "x_tolerance": 0,
+            "y_tolerance": 1.5
+          },
+          {
+            "id": "set_1000",
+            "x": 1000,
+            "y": 997.0,
+            "x_tolerance": 0,
+            "y_tolerance": 1.5
+          }
+        ],
+        "rubric": [
+          {
+            "id": "set_200_x",
+            "criterion": "200 uL nominal volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The low-end pipette test is plotted at V_nom = 200 uL."
+            ]
+          },
+          {
+            "id": "set_200_y",
+            "criterion": "200 uL setting mean delivered volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [198.2, 199.0, 199.8] average to V_del = 199.0 uL."
+            ]
+          },
+          {
+            "id": "set_500_x",
+            "criterion": "500 uL nominal volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The mid-range pipette test is plotted at V_nom = 500 uL."
+            ]
+          },
+          {
+            "id": "set_500_y",
+            "criterion": "500 uL setting mean delivered volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [497.5, 498.5, 499.5] average to V_del = 498.5 uL."
+            ]
+          },
+          {
+            "id": "set_1000_x",
+            "criterion": "1000 uL nominal volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The full-capacity pipette test is plotted at V_nom = 1000 uL."
+            ]
+          },
+          {
+            "id": "set_1000_y",
+            "criterion": "1000 uL setting mean delivered volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [995.0, 997.0, 999.0] average to V_del = 997.0 uL."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three Z-corrected volume replicates at each nominal pipette setting.",
+        "solution": "The sample means are (200, 199.0), (500, 498.5), and (1000, 997.0), showing a small negative systematic bias (-0.5% to -0.3%) that remains tightly linear across the working range.",
+        "lesson_ids": [
+          "lab-measurement-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic laboratory measurement interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "lab-measurement-6:graph-beer-lambert-standard-curve",
+      "type": "graph",
+      "prompt": "Using the synthetic blank-corrected spectrophotometer replicates below for a 595 nm protein standard curve in a 1.00 cm cuvette obeying linear Beer-Lambert response A(c) = 0.650 · c across concentrations c = 0.20, 0.50, and 0.80 mg/mL, compute each standard's mean absorbance and plot the three (c, A) coordinates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Standard protein concentration c (mg/mL)",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y_axis": {
+          "label": "Mean blank-corrected absorbance A (AU)",
+          "minimum": 0,
+          "maximum": 0.6
+        },
+        "points": [
+          {
+            "id": "std_0p20",
+            "label": "c = 0.20 mg/mL low standard"
+          },
+          {
+            "id": "std_0p50",
+            "label": "c = 0.50 mg/mL mid standard"
+          },
+          {
+            "id": "std_0p80",
+            "label": "c = 0.80 mg/mL high standard"
+          }
+        ],
+        "observations": [
+          {
+            "id": "std_0p20",
+            "x": 0.2,
+            "values": [
+              0.126,
+              0.13,
+              0.134
+            ]
+          },
+          {
+            "id": "std_0p50",
+            "x": 0.5,
+            "values": [
+              0.32,
+              0.325,
+              0.33
+            ]
+          },
+          {
+            "id": "std_0p80",
+            "x": 0.8,
+            "values": [
+              0.514,
+              0.52,
+              0.526
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "lab-measurement-6-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "std_0p20",
+            "x": 0.2,
+            "y": 0.13,
+            "x_tolerance": 0,
+            "y_tolerance": 0.008
+          },
+          {
+            "id": "std_0p50",
+            "x": 0.5,
+            "y": 0.325,
+            "x_tolerance": 0,
+            "y_tolerance": 0.008
+          },
+          {
+            "id": "std_0p80",
+            "x": 0.8,
+            "y": 0.52,
+            "x_tolerance": 0,
+            "y_tolerance": 0.008
+          }
+        ],
+        "rubric": [
+          {
+            "id": "std_0p20_x",
+            "criterion": "0.20 mg/mL standard concentration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The low standard is plotted at c = 0.20 mg/mL."
+            ]
+          },
+          {
+            "id": "std_0p20_y",
+            "criterion": "0.20 mg/mL standard mean absorbance coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.126, 0.130, 0.134] average to A = 0.130 AU."
+            ]
+          },
+          {
+            "id": "std_0p50_x",
+            "criterion": "0.50 mg/mL standard concentration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The mid standard is plotted at c = 0.50 mg/mL."
+            ]
+          },
+          {
+            "id": "std_0p50_y",
+            "criterion": "0.50 mg/mL standard mean absorbance coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.320, 0.325, 0.330] average to A = 0.325 AU."
+            ]
+          },
+          {
+            "id": "std_0p80_x",
+            "criterion": "0.80 mg/mL standard concentration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The high standard is plotted at c = 0.80 mg/mL."
+            ]
+          },
+          {
+            "id": "std_0p80_y",
+            "criterion": "0.80 mg/mL standard mean absorbance coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.514, 0.520, 0.526] average to A = 0.520 AU."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three absorbance replicates at each standard concentration and check linear Beer-Lambert slope A = 0.650 · c.",
+        "solution": "The sample means are (0.20, 0.130), (0.50, 0.325), and (0.80, 0.520), lying directly along the zero-intercept calibration line A = 0.650 · c.",
+        "lesson_ids": [
+          "lab-measurement-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic laboratory measurement interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

@@ -17,8 +17,8 @@ function defaultsFor(id: StudyToolId) {
 const ALL_TOOL_IDS: StudyToolId[] = studyTools.map((tool) => tool.id);
 
 describe("interactive Study Tool SVG curves", () => {
-  it("covers all 71 Study Tools with finite curve series and accessible tables", () => {
-    expect(ALL_TOOL_IDS).toHaveLength(71);
+  it("covers all 75 Study Tools with finite curve series and accessible tables", () => {
+    expect(ALL_TOOL_IDS).toHaveLength(75);
   });
 
   it.each(ALL_TOOL_IDS)(
@@ -798,6 +798,164 @@ describe("Wave 17C-1 new course study tool curves", () => {
     "protein-folding-spr-library",
     "vision-stereo-depth-ransac",
     "water-ro-osmotic-uv-disinfection",
+  ] as StudyToolId[])(
+    "emits zero raw E-notation across captions, labels, markers, and tables for %s",
+    (id) => {
+      const { tool, input } = defaultsFor(id);
+      const curve = buildStudyToolCurve(tool, input)!;
+      const texts = [
+        curve.title,
+        curve.caption,
+        curve.xLabel,
+        curve.yLabel,
+        ...curve.series.map((s) => s.label),
+        ...curve.markers.map((m) => m.label),
+        ...curve.tableHeaders,
+        ...curve.tableRows.flat(),
+      ];
+      for (const text of texts) {
+        expect(text).not.toMatch(rawENotation);
+      }
+    },
+  );
+});
+
+describe("Wave 18C-1 new course study tool curves", () => {
+  const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
+
+  it("builds MRI SPGR signal curve vs. flip angle marking the Ernst angle peak and active flip angle", () => {
+    const { tool, input } = defaultsFor("imaging-ct-mri-ultrasound-snr");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBe(0);
+    expect(curve!.xMax).toBe(90);
+    expect(curve!.series).toHaveLength(2);
+    expect(curve!.markers).toHaveLength(2);
+    const e1 = Math.exp(-0.02);
+    const ernstDeg = (Math.acos(e1) * 180) / Math.PI;
+    expect(curve!.markers[0].x).toBeCloseTo(ernstDeg, 5);
+    expect(curve!.markers[0].y).toBeCloseTo(Math.sqrt((1 - e1) / (1 + e1)), 5);
+    expect(curve!.markers[1].x).toBe(15);
+    expect(curve!.markers[0].y!).toBeGreaterThan(curve!.markers[1].y!);
+
+    // Wide flip angle (> 90°) expands xMax to include active marker
+    const wide = buildStudyToolCurve(tool, { ...input, flipDeg: "135" });
+    expect(wide).not.toBeNull();
+    expect(wide!.xMax).toBe(135);
+
+    // Invalid/underflowing inputs return null
+    expect(
+      buildStudyToolCurve(tool, { ...input, trMs: "1e-320", t1Ms: "1e10" }),
+    ).toBeNull();
+    expect(buildStudyToolCurve(tool, { ...input, muWaterCm: "0" })).toBeNull();
+  });
+
+  it("builds MOSFET junction temperature curve vs. load current marking T_J,max limit", () => {
+    const { tool, input } = defaultsFor("power-buck-mosfet-bldc-drive");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBe(0);
+    expect(curve!.yLabel).toContain("°C");
+    expect(curve!.series).toHaveLength(2);
+    expect(curve!.markers).toHaveLength(2);
+    expect(curve!.markers[0].x).toBe(5);
+    expect(curve!.markers[0].y).toBeCloseTo(47.1, 5);
+    expect(curve!.markers[1].y).toBe(125);
+    expect(curve!.markers[1].x).toBeGreaterThan(12);
+    expect(curve!.markers[1].x).toBeLessThan(13);
+
+    // Lossless MOSFET keeps flat junction temperature at ambient
+    const lossless = buildStudyToolCurve(tool, {
+      ...input,
+      rdsOnMohm: "0",
+      tSwitchNs: "0",
+    });
+    expect(lossless).not.toBeNull();
+    expect(lossless!.markers).toHaveLength(1);
+    expect(lossless!.markers[0].y).toBe(25);
+
+    // Out-of-domain inputs return null
+    expect(buildStudyToolCurve(tool, { ...input, voutV: "30" })).toBeNull();
+    expect(
+      buildStudyToolCurve(tool, { ...input, ambientC: "130", tJMaxC: "125" }),
+    ).toBeNull();
+    expect(
+      buildStudyToolCurve(tool, {
+        ...input,
+        tSwitchNs: "12000",
+        freqKhz: "100",
+      }),
+    ).toBeNull();
+  });
+
+  it("builds spherical catalyst effectiveness factor η vs. Thiele modulus φ with asymptote reference", () => {
+    const { tool, input } = defaultsFor(
+      "catalysis-thiele-effectiveness-breakthrough",
+    );
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBe(0);
+    expect(curve!.yMin).toBe(0);
+    expect(curve!.yMax).toBe(1.08);
+    expect(curve!.series).toHaveLength(2);
+    expect(curve!.markers).toHaveLength(2);
+    expect(curve!.markers[0].x).toBeCloseTo(Math.SQRT2, 6);
+    expect(curve!.markers[1].x).toBe(3);
+    expect(curve!.series[0].points[0].y).toBeCloseTo(1, 8);
+    expect(
+      curve!.series[0].points[curve!.series[0].points.length - 1].y,
+    ).toBeLessThan(0.5);
+
+    // Large Thiele modulus (phi > 30) stays finite and monotonic
+    const largePhi = buildStudyToolCurve(tool, {
+      ...input,
+      radiusMm: "100",
+      kFirstS: "100",
+    });
+    expect(largePhi).not.toBeNull();
+    expect(largePhi!.markers[0].x).toBeCloseTo(1000, 6);
+
+    // Overflow guard returns null
+    expect(
+      buildStudyToolCurve(tool, {
+        ...input,
+        kFirstS: "1e305",
+        dEffCm2S: "1e-10",
+      }),
+    ).toBeNull();
+  });
+
+  it("builds observed bulk CpG methylation β vs. cell-type-1 fraction f₁ showing confounding shift", () => {
+    const { tool, input } = defaultsFor(
+      "epigenetics-methylation-gompertz-clock",
+    );
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBe(0);
+    expect(curve!.xMax).toBe(1);
+    expect(curve!.yMin).toBe(0);
+    expect(curve!.yMax).toBe(1.05);
+    expect(curve!.series).toHaveLength(3);
+    expect(curve!.markers).toHaveLength(2);
+    expect(curve!.markers[0].x).toBeCloseTo(0.6, 6);
+    expect(curve!.markers[0].y).toBeCloseTo(0.61, 6);
+    expect(curve!.markers[1].x).toBe(1);
+    expect(curve!.markers[1].y).toBeCloseTo(0.85, 6);
+
+    // Overflow/out-of-domain guards return null
+    expect(
+      buildStudyToolCurve(tool, { ...input, gompertzRatePerYr: "1e-320" }),
+    ).toBeNull();
+    expect(
+      buildStudyToolCurve(tool, { ...input, fracCellType1: "1.5" }),
+    ).toBeNull();
+  });
+
+  it.each([
+    "imaging-ct-mri-ultrasound-snr",
+    "power-buck-mosfet-bldc-drive",
+    "catalysis-thiele-effectiveness-breakthrough",
+    "epigenetics-methylation-gompertz-clock",
   ] as StudyToolId[])(
     "emits zero raw E-notation across captions, labels, markers, and tables for %s",
     (id) => {

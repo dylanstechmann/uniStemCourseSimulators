@@ -4965,6 +4965,404 @@
           "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "organic-chemistry-2-5:symbolic-dbe-formula",
+      "type": "symbolic",
+      "prompt": "For a neutral organic molecule with formula C_c H_h N_n O_o X_x containing positive carbon count c and nonnegative hydrogen (h), nitrogen (n), and halogen (x) atom counts (divalent oxygen atoms do not alter unsaturation), enter a rational symbolic expression for the Double Bond Equivalents (DBE) in terms of c, h, n, and x.",
+      "points": 2,
+      "objective_ids": [
+        "organic-chemistry-2-5-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "c + 1 - h / 2 - x / 2 + n / 2",
+        "variables": [
+          "c",
+          "h",
+          "n",
+          "x"
+        ],
+        "assumptions": {
+          "c": {
+            "positive": true
+          },
+          "h": {
+            "nonnegative": true
+          },
+          "n": {
+            "nonnegative": true
+          },
+          "x": {
+            "nonnegative": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Compare the molecular formula to a saturated acyclic alkane baseline (2*c + 2 monovalent atoms), where each halogen replaces one H and each trivalent nitrogen adds one monovalent valence.",
+        "solution": "Each ring or pi bond removes two monovalent atoms from the saturated baseline, yielding DBE = c + 1 - h / 2 - x / 2 + n / 2 = (2*c + 2 - h - x + n) / 2.",
+        "lesson_ids": [
+          "organic-chemistry-2-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic organic chemistry symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-8:symbolic-acyl-kobs",
+      "type": "symbolic",
+      "prompt": "In a synthetic two-step nucleophilic acyl substitution passing through a steady-state tetrahedral intermediate with positive nucleophilic addition rate constant k_1, reverse nucleophile-expulsion rate constant k_m1, and forward leaving-group collapse rate constant k_2, enter a rational symbolic expression for the observed second-order rate constant k_obs in terms of k_1, k_m1, and k_2.",
+      "points": 2,
+      "objective_ids": [
+        "organic-chemistry-2-8-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "k_1 * k_2 / (k_m1 + k_2)",
+        "variables": [
+          "k_1",
+          "k_m1",
+          "k_2"
+        ],
+        "assumptions": {
+          "k_1": {
+            "positive": true
+          },
+          "k_m1": {
+            "positive": true
+          },
+          "k_2": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Apply the steady-state approximation to the tetrahedral intermediate so k_obs equals the entry rate constant k_1 times the forward collapse partitioning fraction k_2 / (k_m1 + k_2).",
+        "solution": "Setting the net formation rate of the tetrahedral intermediate to zero gives k_obs = k_1 * k_2 / (k_m1 + k_2) = k_1 / (1 + k_m1 / k_2).",
+        "lesson_ids": [
+          "organic-chemistry-2-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic organic chemistry symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-4:graph-hammett-lfer-plot",
+      "type": "graph",
+      "prompt": "Using the synthetic kinetic replicates below for para-substituted aryl ester hydrolysis obeying the Hammett linear free-energy relation log10(k_X / k_H) = rho · sigma with reaction constant rho = 2.00, compute each substituent's mean log10(k_X / k_H) and plot the three (sigma, log10(k_X / k_H)) coordinates at sigma = -0.25, 0.00, and 0.75.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Hammett substituent constant sigma (dimensionless)",
+          "minimum": -0.5,
+          "maximum": 1.0
+        },
+        "y_axis": {
+          "label": "Mean relative log rate log10(k_X / k_H) (dimensionless)",
+          "minimum": -1.0,
+          "maximum": 2.0
+        },
+        "points": [
+          {
+            "id": "sigma_m0p25",
+            "label": "sigma = -0.25 (electron-donating group)"
+          },
+          {
+            "id": "sigma_0p00",
+            "label": "sigma = 0.00 (unsubstituted H reference)"
+          },
+          {
+            "id": "sigma_0p75",
+            "label": "sigma = 0.75 (electron-withdrawing group)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "sigma_m0p25",
+            "x": -0.25,
+            "values": [
+              -0.54,
+              -0.5,
+              -0.46
+            ]
+          },
+          {
+            "id": "sigma_0p00",
+            "x": 0.0,
+            "values": [
+              -0.03,
+              0.0,
+              0.03
+            ]
+          },
+          {
+            "id": "sigma_0p75",
+            "x": 0.75,
+            "values": [
+              1.46,
+              1.5,
+              1.54
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "organic-chemistry-2-4-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "sigma_m0p25",
+            "x": -0.25,
+            "y": -0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "sigma_0p00",
+            "x": 0.0,
+            "y": 0.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "sigma_0p75",
+            "x": 0.75,
+            "y": 1.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "sigma_m0p25_x",
+            "criterion": "Electron-donating substituent sigma coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The electron-donating substituent is plotted at sigma = -0.25."
+            ]
+          },
+          {
+            "id": "sigma_m0p25_y",
+            "criterion": "Electron-donating substituent mean log10(k_X / k_H) coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [-0.54, -0.50, -0.46] average to -0.50."
+            ]
+          },
+          {
+            "id": "sigma_0p00_x",
+            "criterion": "Unsubstituted reference sigma coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The unsubstituted reference is plotted at sigma = 0.00."
+            ]
+          },
+          {
+            "id": "sigma_0p00_y",
+            "criterion": "Unsubstituted reference mean log10(k_X / k_H) coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [-0.03, 0.00, 0.03] average to 0.00."
+            ]
+          },
+          {
+            "id": "sigma_0p75_x",
+            "criterion": "Electron-withdrawing substituent sigma coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The electron-withdrawing substituent is plotted at sigma = 0.75."
+            ]
+          },
+          {
+            "id": "sigma_0p75_y",
+            "criterion": "Electron-withdrawing substituent mean log10(k_X / k_H) coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.46, 1.50, 1.54] average to 1.50."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three log10(k_X / k_H) replicates at each sigma value and verify the linear slope rho = 2.00.",
+        "solution": "The sample means are (-0.25, -0.50), (0.00, 0.00), and (0.75, 1.50), confirming a positive Hammett slope rho = +2.00 indicating negative charge buildup in the transition state.",
+        "lesson_ids": [
+          "organic-chemistry-2-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic organic chemistry interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-10:graph-catalytic-ton-vs-loading",
+      "type": "graph",
+      "prompt": "Using the synthetic cross-coupling turnover replicates below held at constant 80.0% product yield across catalyst loadings c_cat = 0.50, 1.00, and 2.00 mol% (obeying TON = 80.0 / c_cat), compute each loading's mean Turnover Number (TON) and plot the three (c_cat, TON) coordinates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Catalyst loading c_cat (mol%)",
+          "minimum": 0,
+          "maximum": 2.5
+        },
+        "y_axis": {
+          "label": "Mean catalytic turnover number TON (dimensionless)",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "points": [
+          {
+            "id": "load_0p5",
+            "label": "c_cat = 0.50 mol% loading"
+          },
+          {
+            "id": "load_1p0",
+            "label": "c_cat = 1.00 mol% loading"
+          },
+          {
+            "id": "load_2p0",
+            "label": "c_cat = 2.00 mol% loading"
+          }
+        ],
+        "observations": [
+          {
+            "id": "load_0p5",
+            "x": 0.5,
+            "values": [
+              157.0,
+              160.0,
+              163.0
+            ]
+          },
+          {
+            "id": "load_1p0",
+            "x": 1.0,
+            "values": [
+              78.0,
+              80.0,
+              82.0
+            ]
+          },
+          {
+            "id": "load_2p0",
+            "x": 2.0,
+            "values": [
+              38.5,
+              40.0,
+              41.5
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "organic-chemistry-2-10-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "load_0p5",
+            "x": 0.5,
+            "y": 160,
+            "x_tolerance": 0,
+            "y_tolerance": 2.0
+          },
+          {
+            "id": "load_1p0",
+            "x": 1.0,
+            "y": 80,
+            "x_tolerance": 0,
+            "y_tolerance": 2.0
+          },
+          {
+            "id": "load_2p0",
+            "x": 2.0,
+            "y": 40,
+            "x_tolerance": 0,
+            "y_tolerance": 2.0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "load_0p5_x",
+            "criterion": "0.50 mol% catalyst loading coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The low-loading run is plotted at c_cat = 0.50 mol%."
+            ]
+          },
+          {
+            "id": "load_0p5_y",
+            "criterion": "0.50 mol% catalyst loading mean TON coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [157.0, 160.0, 163.0] average to TON = 160."
+            ]
+          },
+          {
+            "id": "load_1p0_x",
+            "criterion": "1.00 mol% catalyst loading coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The mid-loading run is plotted at c_cat = 1.00 mol%."
+            ]
+          },
+          {
+            "id": "load_1p0_y",
+            "criterion": "1.00 mol% catalyst loading mean TON coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [78.0, 80.0, 82.0] average to TON = 80."
+            ]
+          },
+          {
+            "id": "load_2p0_x",
+            "criterion": "2.00 mol% catalyst loading coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The high-loading run is plotted at c_cat = 2.00 mol%."
+            ]
+          },
+          {
+            "id": "load_2p0_y",
+            "criterion": "2.00 mol% catalyst loading mean TON coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [38.5, 40.0, 41.5] average to TON = 40."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three TON replicates at each catalyst loading and check inverse scaling TON = 80.0 / c_cat.",
+        "solution": "The sample means are (0.50, 160), (1.00, 80), and (2.00, 40), showing hyperbolic 1 / c_cat growth in turnover number at fixed 80.0% product yield.",
+        "lesson_ids": [
+          "organic-chemistry-2-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic organic chemistry interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

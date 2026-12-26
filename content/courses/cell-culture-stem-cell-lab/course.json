@@ -6,7 +6,7 @@
   "domain": "Life sciences laboratory",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Cell-Culture and Stem-Cell Laboratory Concepts course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV culture-QC virtual lab, 1 optional coupled hPSC lab-QC audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-21 (0.2.0): Wave 6M quantitative deepening across core Modules 1–12 (~1,500–2,000 words each with first-principles KaTeX derivations, quantitative scaling tables, experimental-confounder sections, and v0.1.0 LaTeX/tab typo fixes in Modules 11, 13, and 14), +12 derivation-level numeric practice items (102 -> 114, preserving exact 17 seeded variants), +12 retrieval cards (68 -> 80), and expanded hPSC QC identifiability probes in Case studio (cell-culture-stem-cell-lab:case)."
+      "2026-12-21 (0.2.0): Wave 6M quantitative deepening across core Modules 1–12 (~1,500–2,000 words each with first-principles KaTeX derivations, quantitative scaling tables, experimental-confounder sections, and v0.1.0 LaTeX/tab typo fixes in Modules 11, 13, and 14), +12 derivation-level numeric practice items (102 -> 114, preserving exact 17 seeded variants), +12 retrieval cards (68 -> 80), and expanded hPSC QC identifiability probes in Case studio (cell-culture-stem-cell-lab:case).",
+      "2026-12-25 (0.3.0): Wave 18D added 4 original formative items (2 AST-allowlisted symbolic rational-expression checks on split seeding density C_stock*V_seed/A_flask and cumulative two-passage fold expansion r_1*r_2; 2 fixed-axis interactive SVG graph checks on hemocytometer count vs. dilution factor D and parallel-plate wall shear stress vs. perfusion flow rate Q; 114 -> 118 items) across Lessons 2, 3, 5, and 9 while preserving partial, unreviewed, formative-only status and null workload."
     ]
   },
   "prerequisites": {
@@ -701,7 +702,8 @@
             "cell-culture-stem-cell-lab-2:counting-stats-select",
             "cell-culture-stem-cell-lab-2:quadrupling-count",
             "cell-culture-stem-cell-lab-2:over-incubation-trypan",
-            "cell-culture-stem-cell-lab-2:quadrature-total-cv-pct"
+            "cell-culture-stem-cell-lab-2:quadrature-total-cv-pct",
+            "cell-culture-stem-cell-lab-2:graph-hemocytometer-count-vs-dilution"
           ],
           "card_ids": [
             "cell-culture-stem-cell-lab-2-card-1",
@@ -737,7 +739,8 @@
             "cell-culture-stem-cell-lab-3:growth-balance-select",
             "cell-culture-stem-cell-lab-3:passage-vs-pdl",
             "cell-culture-stem-cell-lab-3:confluence-artifact",
-            "cell-culture-stem-cell-lab-3:plating-corrected-doubling-time"
+            "cell-culture-stem-cell-lab-3:plating-corrected-doubling-time",
+            "cell-culture-stem-cell-lab-3:symbolic-split-seeding-density"
           ],
           "card_ids": [
             "cell-culture-stem-cell-lab-3-card-1",
@@ -811,7 +814,8 @@
             "cell-culture-stem-cell-lab-5:attachment-o2-select",
             "cell-culture-stem-cell-lab-5:o2-doubling-effect",
             "cell-culture-stem-cell-lab-5:clump-size-tradeoff",
-            "cell-culture-stem-cell-lab-5:hypoxic-core-radius-um"
+            "cell-culture-stem-cell-lab-5:hypoxic-core-radius-um",
+            "cell-culture-stem-cell-lab-5:graph-parallel-plate-shear-vs-flow"
           ],
           "card_ids": [
             "cell-culture-stem-cell-lab-5-card-1",
@@ -962,7 +966,8 @@
             "cell-culture-stem-cell-lab-9:traceability-select",
             "cell-culture-stem-cell-lab-9:confounding-lot-join",
             "cell-culture-stem-cell-lab-9:mcb-wcb-redesignation",
-            "cell-culture-stem-cell-lab-9:woolf-or-lower-ci"
+            "cell-culture-stem-cell-lab-9:woolf-or-lower-ci",
+            "cell-culture-stem-cell-lab-9:symbolic-cumulative-passage-fold-expansion"
           ],
           "card_ids": [
             "cell-culture-stem-cell-lab-9-card-1",
@@ -1310,9 +1315,10 @@
         "cell-culture-stem-cell-lab-2:counting-stats-select",
         "cell-culture-stem-cell-lab-2:quadrupling-count",
         "cell-culture-stem-cell-lab-2:over-incubation-trypan",
-        "cell-culture-stem-cell-lab-2:quadrature-total-cv-pct"
+        "cell-culture-stem-cell-lab-2:quadrature-total-cv-pct",
+        "cell-culture-stem-cell-lab-2:graph-hemocytometer-count-vs-dilution"
       ],
-      "points": 11
+      "points": 14
     },
     {
       "id": "cell-culture-stem-cell-lab-3-practice",
@@ -1334,9 +1340,10 @@
         "cell-culture-stem-cell-lab-3:growth-balance-select",
         "cell-culture-stem-cell-lab-3:passage-vs-pdl",
         "cell-culture-stem-cell-lab-3:confluence-artifact",
-        "cell-culture-stem-cell-lab-3:plating-corrected-doubling-time"
+        "cell-culture-stem-cell-lab-3:plating-corrected-doubling-time",
+        "cell-culture-stem-cell-lab-3:symbolic-split-seeding-density"
       ],
-      "points": 11
+      "points": 13
     },
     {
       "id": "cell-culture-stem-cell-lab-4-practice",
@@ -1382,9 +1389,10 @@
         "cell-culture-stem-cell-lab-5:attachment-o2-select",
         "cell-culture-stem-cell-lab-5:o2-doubling-effect",
         "cell-culture-stem-cell-lab-5:clump-size-tradeoff",
-        "cell-culture-stem-cell-lab-5:hypoxic-core-radius-um"
+        "cell-culture-stem-cell-lab-5:hypoxic-core-radius-um",
+        "cell-culture-stem-cell-lab-5:graph-parallel-plate-shear-vs-flow"
       ],
-      "points": 11
+      "points": 14
     },
     {
       "id": "cell-culture-stem-cell-lab-6-practice",
@@ -1478,9 +1486,10 @@
         "cell-culture-stem-cell-lab-9:traceability-select",
         "cell-culture-stem-cell-lab-9:confounding-lot-join",
         "cell-culture-stem-cell-lab-9:mcb-wcb-redesignation",
-        "cell-culture-stem-cell-lab-9:woolf-or-lower-ci"
+        "cell-culture-stem-cell-lab-9:woolf-or-lower-ci",
+        "cell-culture-stem-cell-lab-9:symbolic-cumulative-passage-fold-expansion"
       ],
-      "points": 11
+      "points": 13
     },
     {
       "id": "cell-culture-stem-cell-lab-10-practice",
@@ -1735,10 +1744,15 @@
       "version": "0.2.0",
       "date": "2026-12-21",
       "summary": "Wave 6M quantitative deepening across core Modules 1–12 with first-principles derivations, scaling tables, and experimental-confounder sections, +12 derivation-level numeric practice items (102 -> 114, preserving 17 variants), +12 retrieval cards (68 -> 80), v0.1.0 LaTeX/tab typo fixes, and deepened hPSC QC identifiability probes in Case studio. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-25",
+      "summary": "Wave 18D added 2 symbolic rational-expression items (2 points each) and 2 fixed-axis interactive graph items (3 points each) to the public practice bank (114 -> 118 items) across Lessons 2, 3, 5, and 9. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All cell lines, counts, growth traces, buffering equilibria, oxygen diffusion rates, STR profiles, mycoplasma priors, and cooling curves are synthetic teaching models rather than experimental measurements.",
     "Clinical cell-therapy translation, clinical trials, FDA or EMA CBER biologics approval, GMP commercial cell-bank release or distribution, human patient dosing, institutional biosafety approval, and wet-lab protocol recipes are explicitly out of scope.",

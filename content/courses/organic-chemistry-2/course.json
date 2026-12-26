@@ -6,7 +6,7 @@
   "domain": "Chemistry",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Organic Chemistry II course package across 14 proposed weeks (16 modules/lessons, 96 practice items, 64 retrieval cards, 1 synthetic CSV spectroscopy/catalysis virtual lab, 1 optional integrative retrosynthetic audit project guide with rehearsal CSV and candidate CSV, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-21 (0.2.0): Wave 6L quantitative deepening across all 12 core reading modules (first-principles KaTeX derivations, quantitative scaling and regime tables, model-breakdown and experimental-confounder analyses, and v0.1.0 worked-example rounding reconciliations), +12 derivation-level numeric practice items (96 -> 108 total, preserving 5 types and 19 variants across 14 randomized items), +12 retrieval cards (64 -> 76 total), and quantitative spectroscopic/mechanistic/retrosynthetic identifiability probes in the integrative Case studio entry. Remains partial, unreviewed, and formative-only."
+      "2026-12-21 (0.2.0): Wave 6L quantitative deepening across all 12 core reading modules (first-principles KaTeX derivations, quantitative scaling and regime tables, model-breakdown and experimental-confounder analyses, and v0.1.0 worked-example rounding reconciliations), +12 derivation-level numeric practice items (96 -> 108 total, preserving 5 types and 19 variants across 14 randomized items), +12 retrieval cards (64 -> 76 total), and quantitative spectroscopic/mechanistic/retrosynthetic identifiability probes in the integrative Case studio entry. Remains partial, unreviewed, and formative-only.",
+      "2026-12-25 (0.3.0): Wave 18D added 4 original formative items (2 AST-allowlisted symbolic rational-expression checks on heteroatom Double Bond Equivalents c + 1 - h/2 - x/2 + n/2 and steady-state nucleophilic acyl substitution rate constant k_1*k_2/(k_m1 + k_2); 2 fixed-axis interactive SVG graph checks on a Hammett LFER plot log10(k_X/k_H) vs. sigma and catalytic turnover number TON vs. catalyst loading c_cat; 108 -> 112 items, 5 -> 7 item types) across Lessons 4, 5, 8, and 10 while preserving partial, unreviewed, formative-only status and null workload."
     ]
   },
   "prerequisites": {
@@ -743,7 +744,8 @@
             "organic-chemistry-2-4:eas-frost-select",
             "organic-chemistry-2-4:nonlinear-hammett",
             "organic-chemistry-2-4:sigma-plus-reason",
-            "organic-chemistry-2-4:yukawa-tsuno-ratio"
+            "organic-chemistry-2-4:yukawa-tsuno-ratio",
+            "organic-chemistry-2-4:graph-hammett-lfer-plot"
           ],
           "card_ids": [
             "organic-chemistry-2-4-card-1",
@@ -780,7 +782,8 @@
             "organic-chemistry-2-5:2d-nmr-select",
             "organic-chemistry-2-5:multiplet-tree-struct",
             "organic-chemistry-2-5:carbonyl-ir-order",
-            "organic-chemistry-2-5:primary-kie-zpe"
+            "organic-chemistry-2-5:primary-kie-zpe",
+            "organic-chemistry-2-5:symbolic-dbe-formula"
           ],
           "card_ids": [
             "organic-chemistry-2-5-card-1",
@@ -893,7 +896,8 @@
             "organic-chemistry-2-8:acyl-transfer-select",
             "organic-chemistry-2-8:saponification-irreversible",
             "organic-chemistry-2-8:direct-acid-amine",
-            "organic-chemistry-2-8:steady-state-acyl-fprod"
+            "organic-chemistry-2-8:steady-state-acyl-fprod",
+            "organic-chemistry-2-8:symbolic-acyl-kobs"
           ],
           "card_ids": [
             "organic-chemistry-2-8-card-1",
@@ -969,7 +973,8 @@
             "organic-chemistry-2-10:organometallic-steps-select",
             "organic-chemistry-2-10:aryl-halide-rate",
             "organic-chemistry-2-10:heck-stereochem",
-            "organic-chemistry-2-10:deactivating-catalyst-ton"
+            "organic-chemistry-2-10:deactivating-catalyst-ton",
+            "organic-chemistry-2-10:graph-catalytic-ton-vs-loading"
           ],
           "card_ids": [
             "organic-chemistry-2-10-card-1",
@@ -1291,9 +1296,10 @@
         "organic-chemistry-2-4:eas-frost-select",
         "organic-chemistry-2-4:nonlinear-hammett",
         "organic-chemistry-2-4:sigma-plus-reason",
-        "organic-chemistry-2-4:yukawa-tsuno-ratio"
+        "organic-chemistry-2-4:yukawa-tsuno-ratio",
+        "organic-chemistry-2-4:graph-hammett-lfer-plot"
       ],
-      "points": 10
+      "points": 13
     },
     {
       "id": "organic-chemistry-2-5-practice",
@@ -1315,9 +1321,10 @@
         "organic-chemistry-2-5:2d-nmr-select",
         "organic-chemistry-2-5:multiplet-tree-struct",
         "organic-chemistry-2-5:carbonyl-ir-order",
-        "organic-chemistry-2-5:primary-kie-zpe"
+        "organic-chemistry-2-5:primary-kie-zpe",
+        "organic-chemistry-2-5:symbolic-dbe-formula"
       ],
-      "points": 11
+      "points": 13
     },
     {
       "id": "organic-chemistry-2-6-practice",
@@ -1387,9 +1394,10 @@
         "organic-chemistry-2-8:acyl-transfer-select",
         "organic-chemistry-2-8:saponification-irreversible",
         "organic-chemistry-2-8:direct-acid-amine",
-        "organic-chemistry-2-8:steady-state-acyl-fprod"
+        "organic-chemistry-2-8:steady-state-acyl-fprod",
+        "organic-chemistry-2-8:symbolic-acyl-kobs"
       ],
-      "points": 10
+      "points": 12
     },
     {
       "id": "organic-chemistry-2-9-practice",
@@ -1435,9 +1443,10 @@
         "organic-chemistry-2-10:organometallic-steps-select",
         "organic-chemistry-2-10:aryl-halide-rate",
         "organic-chemistry-2-10:heck-stereochem",
-        "organic-chemistry-2-10:deactivating-catalyst-ton"
+        "organic-chemistry-2-10:deactivating-catalyst-ton",
+        "organic-chemistry-2-10:graph-catalytic-ton-vs-loading"
       ],
-      "points": 10
+      "points": 13
     },
     {
       "id": "organic-chemistry-2-11-practice",
@@ -1648,7 +1657,7 @@
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All molecules, spectroscopic signals, catalytic turnover records, route metrics, and candidate parameters are synthetic teaching models rather than experimental laboratory measurements.",
     "Human dosing, clinical therapeutics, clinical translation, regulatory approval pathways (FDA/EMA), commercialization, distribution, and wet-lab operational procedures or solvent safety recipes are explicitly out of scope.",

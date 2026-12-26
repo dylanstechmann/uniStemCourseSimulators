@@ -5480,6 +5480,412 @@
           "Original synthetic molecular biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "molecular-biology-5:symbolic-pause-elongation-speed",
+      "type": "symbolic",
+      "prompt": "In a synthetic RNA polymerase elongation model along a transcript of length L with intrinsic pause-free speed v_0, n_p discrete pause sites are entered independently with probability p_pause and mean pause dwell time tau_p, giving mean total transit time T_el = L / v_0 + n_p * p_pause * tau_p. Enter a rational symbolic expression for the effective elongation speed v_eff = L / T_el in terms of L, v_0, n_p, p_pause, and tau_p.",
+      "points": 2,
+      "objective_ids": [
+        "molecular-biology-5-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "L * v_0 / (L + n_p * p_pause * tau_p * v_0)",
+        "variables": [
+          "L",
+          "v_0",
+          "n_p",
+          "p_pause",
+          "tau_p"
+        ],
+        "assumptions": {
+          "L": {
+            "positive": true
+          },
+          "v_0": {
+            "positive": true
+          },
+          "n_p": {
+            "positive": true
+          },
+          "p_pause": {
+            "positive": true
+          },
+          "tau_p": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Divide transcript length L by total mean elongation time L / v_0 + n_p * p_pause * tau_p and simplify the compound fraction.",
+        "solution": "Writing v_eff = L / (L / v_0 + n_p * p_pause * tau_p) and multiplying numerator and denominator by v_0 gives v_eff = L * v_0 / (L + n_p * p_pause * tau_p * v_0).",
+        "lesson_ids": [
+          "molecular-biology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic molecular biology symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-biology-11:symbolic-telegraph-fano-factor",
+      "type": "symbolic",
+      "prompt": "In a synthetic two-state Peccoud-Ycart telegraph transcription model with promoter activation rate k_on, inactivation rate k_off, active-state transcription rate k_tx, and first-order mRNA decay rate gamma_m, the steady-state transcript Fano factor F_m = sigma_m^2 / mu_m equals the Poisson baseline 1 plus the super-Poissonian bursting excess derived from the chemical master equation. Enter a rational symbolic expression for F_m in terms of k_on, k_off, k_tx, and gamma_m.",
+      "points": 2,
+      "objective_ids": [
+        "molecular-biology-11-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "1 + k_off * k_tx / ((k_on + k_off) * (k_on + k_off + gamma_m))",
+        "variables": [
+          "k_on",
+          "k_off",
+          "k_tx",
+          "gamma_m"
+        ],
+        "assumptions": {
+          "k_on": {
+            "positive": true
+          },
+          "k_off": {
+            "positive": true
+          },
+          "k_tx": {
+            "positive": true
+          },
+          "gamma_m": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Add the Poisson baseline 1 to the bursting excess k_off * k_tx divided by the product of switching sum (k_on + k_off) and total relaxation rate (k_on + k_off + gamma_m).",
+        "solution": "Solving the exact first and second moment equations of the two-state telegraph CME gives F_m = 1 + k_off * k_tx / ((k_on + k_off) * (k_on + k_off + gamma_m)).",
+        "lesson_ids": [
+          "molecular-biology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic molecular biology symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-biology-5:graph-elongation-speed-vs-pauses",
+      "type": "graph",
+      "prompt": "Using the synthetic single-molecule RNAP elongation replicates below for a transcript of length L = 2400 nt with intrinsic pause-free speed v_0 = 80 nt/s (pause-free transit 30 s), pause entry probability p_pause = 0.50, and mean dwell tau_p = 10 s (obeying v_eff(n_p) = 2400 / (30 + 5 * n_p) nt/s), compute each condition's mean effective elongation speed and plot the three (n_p, v_eff) coordinates at n_p = 0, 2, and 6 pause sites.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Number of sequence-induced pause sites n_p (sites)",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "y_axis": {
+          "label": "Mean effective RNAP elongation speed v_eff (nt/s)",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "points": [
+          {
+            "id": "pauses_0",
+            "label": "n_p = 0 pause sites"
+          },
+          {
+            "id": "pauses_2",
+            "label": "n_p = 2 pause sites"
+          },
+          {
+            "id": "pauses_6",
+            "label": "n_p = 6 pause sites"
+          }
+        ],
+        "observations": [
+          {
+            "id": "pauses_0",
+            "x": 0,
+            "values": [
+              78.5,
+              80.0,
+              81.5
+            ]
+          },
+          {
+            "id": "pauses_2",
+            "x": 2,
+            "values": [
+              58.8,
+              60.0,
+              61.2
+            ]
+          },
+          {
+            "id": "pauses_6",
+            "x": 6,
+            "values": [
+              39.0,
+              40.0,
+              41.0
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "molecular-biology-5-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "pauses_0",
+            "x": 0,
+            "y": 80.0,
+            "x_tolerance": 0,
+            "y_tolerance": 1.5
+          },
+          {
+            "id": "pauses_2",
+            "x": 2,
+            "y": 60.0,
+            "x_tolerance": 0,
+            "y_tolerance": 1.5
+          },
+          {
+            "id": "pauses_6",
+            "x": 6,
+            "y": 40.0,
+            "x_tolerance": 0,
+            "y_tolerance": 1.5
+          }
+        ],
+        "rubric": [
+          {
+            "id": "pauses_0_x",
+            "criterion": "Pause-free transcript site count x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition n_p = 0 pause sites is plotted at x = 0."
+            ]
+          },
+          {
+            "id": "pauses_0_y",
+            "criterion": "Pause-free mean effective elongation speed coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [78.5, 80.0, 81.5] average to mean y = 80.0."
+            ]
+          },
+          {
+            "id": "pauses_2_x",
+            "criterion": "Two-pause transcript site count x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition n_p = 2 pause sites is plotted at x = 2."
+            ]
+          },
+          {
+            "id": "pauses_2_y",
+            "criterion": "Two-pause mean effective elongation speed coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [58.8, 60.0, 61.2] average to mean y = 60.0."
+            ]
+          },
+          {
+            "id": "pauses_6_x",
+            "criterion": "Six-pause transcript site count x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition n_p = 6 pause sites is plotted at x = 6."
+            ]
+          },
+          {
+            "id": "pauses_6_y",
+            "criterion": "Six-pause mean effective elongation speed coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [39.0, 40.0, 41.0] average to mean y = 40.0."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three speed replicates at each pause count n_p; adding 6 pause sites doubles total transit time from 30 s to 60 s and halves v_eff.",
+        "solution": "The sample means are (0, 80.0), (2, 60.0), and (6, 40.0) nt/s, illustrating hyperbolic slowdown of effective elongation velocity as pause overhead accumulates.",
+        "lesson_ids": [
+          "molecular-biology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic molecular biology interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-biology-11:graph-telegraph-fano-vs-kon",
+      "type": "graph",
+      "prompt": "Using the synthetic two-state telegraph transcription replicates below for a promoter with fixed inactivation rate k_off = 1.5 min^-1, active transcription rate k_tx = 16.0 min^-1, and mRNA decay rate gamma_m = 1.0 min^-1 (obeying F_m(k_on) = 1 + 24.0 / ((k_on + 1.5) * (k_on + 2.5))), compute each activation condition's mean transcript Fano factor and plot the three (k_on, F_m) coordinates at k_on = 0.5, 1.5, and 2.5 min^-1.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Promoter activation switching rate k_on (min^-1)",
+          "minimum": 0,
+          "maximum": 3.0
+        },
+        "y_axis": {
+          "label": "Mean transcript Fano factor F_m (dimensionless)",
+          "minimum": 0,
+          "maximum": 6.0
+        },
+        "points": [
+          {
+            "id": "kon_0_5",
+            "label": "k_on = 0.5 min^-1"
+          },
+          {
+            "id": "kon_1_5",
+            "label": "k_on = 1.5 min^-1"
+          },
+          {
+            "id": "kon_2_5",
+            "label": "k_on = 2.5 min^-1"
+          }
+        ],
+        "observations": [
+          {
+            "id": "kon_0_5",
+            "x": 0.5,
+            "values": [
+              4.85,
+              5.0,
+              5.15
+            ]
+          },
+          {
+            "id": "kon_1_5",
+            "x": 1.5,
+            "values": [
+              2.9,
+              3.0,
+              3.1
+            ]
+          },
+          {
+            "id": "kon_2_5",
+            "x": 2.5,
+            "values": [
+              2.12,
+              2.2,
+              2.28
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "molecular-biology-11-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "kon_0_5",
+            "x": 0.5,
+            "y": 5.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.15
+          },
+          {
+            "id": "kon_1_5",
+            "x": 1.5,
+            "y": 3.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          },
+          {
+            "id": "kon_2_5",
+            "x": 2.5,
+            "y": 2.2,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "kon_0_5_x",
+            "criterion": "Low activation rate k_on x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition k_on = 0.5 min^-1 is plotted at x = 0.5."
+            ]
+          },
+          {
+            "id": "kon_0_5_y",
+            "criterion": "Low activation rate mean Fano factor coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [4.85, 5.0, 5.15] average to mean y = 5.0."
+            ]
+          },
+          {
+            "id": "kon_1_5_x",
+            "criterion": "Intermediate activation rate k_on x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition k_on = 1.5 min^-1 is plotted at x = 1.5."
+            ]
+          },
+          {
+            "id": "kon_1_5_y",
+            "criterion": "Intermediate activation rate mean Fano factor coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [2.9, 3.0, 3.1] average to mean y = 3.0."
+            ]
+          },
+          {
+            "id": "kon_2_5_x",
+            "criterion": "High activation rate k_on x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition k_on = 2.5 min^-1 is plotted at x = 2.5."
+            ]
+          },
+          {
+            "id": "kon_2_5_y",
+            "criterion": "High activation rate mean Fano factor coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [2.12, 2.2, 2.28] average to mean y = 2.2."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three Fano factor replicates at each k_on value and observe how faster promoter activation damps super-Poissonian bursting toward F_m = 1.",
+        "solution": "The sample means are (0.5, 5.00), (1.5, 3.00), and (2.5, 2.20), matching 1 + 24 / (2*3) = 5.00, 1 + 24 / (3*4) = 3.00, and 1 + 24 / (4*5) = 2.20.",
+        "lesson_ids": [
+          "molecular-biology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic molecular biology interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "course_id": "chemical-reaction-engineering-catalysis-separations",
+  "cases": [
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 13). Implement the five-link catalytic packed-bed reactor and adsorption/pervaporation solvent-recovery audit pipeline for assignments/capstone-rehearsal.csv and assignments/capstone-candidates.csv: compute spherical Thiele modulus φ, effectiveness η, external Da_ext and η_ov, run-averaged activity a_bar with Tanks-in-Series conversion X_rxn and full Ergun ΔP_bed, Semenov thermal sensitivity ψ_th, fixed-bed breakthrough time t_b and solvent recovery R_solv, and total specific energy SEC_tot with synthetic LPRC. Document exact SI unit bookkeeping and synthetic-original provenance.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-15-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I converted all inputs consistently to SI units (including d_p = 2·R_p, τ_bed = L_bed / u_s, and solid fraction 1 − ε) and implemented all five coupled screening equations.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified exact spherical effectiveness η(φ) = (3/φ²)(φ·coth(φ) − 1), overall effectiveness η_ov = η/(1 + Da_ext), and run-averaged activity a_bar = (1 − exp(−k_d·t_run))/(k_d·t_run).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I preserved synthetic-original provenance labels and stated every physical idealization explicitly.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 13). Reconcile rehearsal designs R_CAT_1 and R_CAT_2 against all five synthetic screens and confirm numerical agreement with assignments/capstone-worked-example.md. Explain physically why R_CAT_2 passes thermal and separation screens while failing transport, reactor, and economics screens.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-15-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced every intermediate output for R_CAT_1 and R_CAT_2 within rounding against assignments/capstone-worked-example.md.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I reported explicit per-link pass/fail results rather than collapsing distinct failures into a single opaque weighted score.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I traced R_CAT_2's failures directly to oversized 5.0 mm pellets (η_ov = 0.4109), rapid coking and N_TIS = 4 backmixing (X_rxn = 58.51%), and excessive energy and fixed charges (SEC_tot = 2.300, LPRC = 4.878 CU/kg).",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link screening table for evaluation candidates P_CAT_1 through P_CAT_4, verify P_CAT_2 as the unique all-pass design, propagate independent GUM quadrature uncertainties into Thiele modulus φ and viscous Ergun pressure drop ΔP_visc, and diagnose each failing candidate's physical bottleneck.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-15-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-14-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I calculated all five links accurately for P_CAT_1 through P_CAT_4 and confirmed P_CAT_2 as the sole all-pass candidate.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I propagated GUM quadrature uncertainties and identified dominant variance drivers (effective pore diffusivity D_e in φ and bed voidage ε in viscous Ergun ΔP).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I distinguished P_CAT_1's diffusion/coking failures from P_CAT_3's crushed-pellet Ergun/thermal runaway failures and P_CAT_4's early breakthrough and solvent-makeup cost failures.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 13). Execute a coupled sensitivity and identifiability audit around R_CAT_1 and P_CAT_2: perturb R_CAT_1 under a +25 K hot excursion (k_v: 1.20 → 2.40 1/s, k_d: 0.0020 → 0.0060 1/h) and a solvent-recovery drop (R_solv: 95.0% → 80.0%), compute the cooling conductance UA_min required to restore ψ_th ≤ 0.300, and explain why fixed-pellet-size rate and Arrhenius measurements leave intrinsic kinetics and strong pore diffusion structurally non-identifiable.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-15-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-16-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-17-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I quantified R_CAT_1's hot upset (η_ov dropping to 0.6330 while ψ_th jumps to 0.3806 > 0.3679, demanding UA_min = 11,419 W/K to restore ψ_th = 0.300) and R_solv = 80% upset (LPRC jumping to 4.528 CU/kg > 4.50).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I evaluated the hyperbolic solvent-makeup elasticity s = −R_solv/(100 − R_solv) = −19.0 at 95% recovery and traced guard-bed breakthrough coupling into accelerated downstream poisoning.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I proved Jacobian rank deficiency for single-pellet-size catalysis and single-bed-length breakthrough logs and designed minimal orthogonal probes.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Write a concise non-operational safety and scope memo: state at least two physical idealizations in the five-link algebraic catalysis–separation model (such as 1D isothermal Ergun without radial tube Biot hot-spot gradients, constant-LUB single-solute adsorption without multicomponent roll-up, or uniform-time deactivation without axial poisoning fronts), propose a non-operational bounding check for each, and explicitly disclaim hazardous/energetic/toxic chemical synthesis protocols, industrial plant or pressure-vessel ASME approval, emergency relief sizing, PE stamping, academic credit, and HR credentialing.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I documented at least two explicit physical idealizations in the five-link algebraic reactor–separator model.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed a concrete non-operational analytical check or bounding calculation for each idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed hazardous, energetic, toxic, or regulated synthesis instructions, industrial plant/pressure-vessel ASME operating approval, emergency relief sizing, PE stamping, academic credit, and HR credentialing.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "chemical-reaction-engineering-catalysis-separations:case",
+      "prompt": "A benchtop differential catalytic reactor packed with R_p,0 = 2.00 mm porous pellets logs steady volumetric rate r_obs = 6.00 mol/(m³·s) and apparent activation energy E_app = 60.0 kJ/mol for benign first-order reaction A → B at 500 K, consistent identically with Model M1 (intrinsic kinetics-limited, r_1 = 6.00·f_site, true E_a,1 = 60.0 kJ/mol) and Model M2 (strong intraparticle pore diffusion, r_2 = 12.00·sqrt(f_site)/R_p[mm], true E_a,2 = 120.0 kJ/mol with E_D = 0), while an adjacent fixed-bed adsorber logs a single breakthrough time t_b(L_0). Prove via logarithmic sensitivity Jacobian rank why fixed-pellet rate/Arrhenius sweeps and single-bed breakthrough logs are structurally degenerate, compute M1 vs. M2 predictions and discrimination SNR at the R_p = 1.00 mm crushing probe and 4× Koros–Nowak active-site dilution probe (σ_r = 0.40 mol/(m³·s)), report the conservative catalyst bed volume multiplier for R_p = 4.00 mm scale-up under unresolved ambiguity, and execute a strict non-operational safety and scope audit.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "chemical-reaction-engineering-catalysis-separations-13-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-16-objective-3",
+        "chemical-reaction-engineering-catalysis-separations-17-objective-1",
+        "chemical-reaction-engineering-catalysis-separations-17-objective-2",
+        "chemical-reaction-engineering-catalysis-separations-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I proved Jacobian rank deficiency for single-pellet strong-diffusion kinetics (rank 1 < 2) and single-bed breakthrough (q_0 vs. LUB, rank 1 < 2), explaining why even Arrhenius temperature sweeps at fixed R_p,0 cannot distinguish M1 from M2.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I calculated M1 vs. M2 separation at the R_p = 1.00 mm pellet-crushing probe (6.00 vs. 12.00 mol/(m³·s); SNR = 15.0σ) and 4× Koros–Nowak dilution probe (1.50 vs. 3.00 mol/(m³·s); SNR = 3.75σ) against the 3σ bar.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I designed minimal orthogonal probes (pellet crushing / Koros–Nowak dilution for catalysis; second bed length L_1 ≠ L_0 at matched u_s for adsorption) and flagged intermediate-φ and external-heating confounders.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I reported the conservative 2.0× catalyst volume multiplier for R_p = 4.00 mm scale-up prior to probe resolution and explicitly disclaimed hazardous chemical synthesis procedures, industrial plant/pressure-vessel ASME approval, emergency relief sizing, PE stamping, academic credit, and HR credentialing.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# Scope Crosswalk
+
+## Included quantitative scope
+
+- X-ray tube Duane–Hunt minimum wavelength cutoff, monochromatic Beer–Lambert exponential attenuation, half-value layer (HVL), mass attenuation coefficients, photoelectric ($Z^3 / E^3$) versus Compton regimes, two-bin polychromatic hardening, and CT Hounsfield Unit (HU) water/air calibration on synthetic water, polyethylene, acrylic, Delrin, and PTFE phantoms.
+- Analytical 2D Radon transform line integrals for circular phantom inserts, off-center sinusoidal sinogram loci, the 2D Fourier slice theorem, polar Jacobian $|\omega|$ ramp filtering in filtered back-projection (FBP), detector Nyquist spatial frequency, peripheral angular view sampling, and Ram-Lak versus Hann apodization.
+- Polychromatic beam-hardening cupping drop quantification, second-order water polynomial linearization, Compton scatter-to-primary ratio (SPR) attenuation bias, linear and Jensen nonlinear partial-volume artifacts, and Kaczmarz ART / simultaneous SART discrete tomographic updates.
+- Proton nuclear spin precession ($\nu_0 = (\gamma / 2\pi) B_0$), high-temperature Boltzmann spin-excess polarization and Curie magnetization scaling ($M_0 \propto B_0 / T$), rotating-frame Bloch equations, on-resonance RF nutation flip angles, and off-resonance field-inhomogeneity precession.
+- Longitudinal $T_1$ recovery, transverse $T_2$ spin-spin and composite $T_2^*$ dephasing, spin-echo $180^\circ$ static refocusing, inversion-recovery nulling time $\mathrm{TI}_{\mathrm{null}} = T_1 \ln 2$, and spoiled gradient-echo (SPGR) steady-state signal with Ernst optimal flip angle $\alpha_E = \arccos(e^{-\mathrm{TR}/T_1})$.
+- 2D Cartesian MRI slice-selection thickness $\Delta z = \Delta f_{\mathrm{RF}} / ((\gamma/2\pi) G_z)$, k-space trajectory integrals, Fourier duality ($\mathrm{FOV} = 1 / \Delta k$, $\Delta x = 1 / W_k$), phase-encoding Nyquist wrap-around aliasing, chemical-shift readout pixel displacement, and scan-time budgeting.
+- Sample-noise-dominated ($\propto B_0$) versus low-field coil-noise-dominated ($\propto B_0^{7/4}$) MRI SNR scaling, cubic isotropic voxel-volume averaging penalties ($64\times$ for $2\times$ isotropic refinement), bandwidth trade-offs, and SENSE/GRAPPA parallel-imaging $\mathrm{SNR}_R = \mathrm{SNR}_1 / (g \sqrt{R})$ g-factor amplification.
+- Ultrasound wave speed, specific acoustic impedance $Z = \rho c$ (in $\mathrm{MPa\cdot s/m} = \mathrm{MRayl}$), normal-incidence reflection/transmission coefficients, aqueous coupling gel air-gap elimination, quarter-wavelength matching layer $Z_m = \sqrt{Z_1 Z_2}$, linear-in-frequency two-way attenuation, and Snell critical-angle total internal reflection.
+- Pulse-echo B-mode axial resolution $\Delta z_{\mathrm{ax}} = N_{\mathrm{cyc}} c / (2 f_0)$, depth-limited $\mathrm{PRF}_{\max}$, focused lateral beamwidth $\lambda F_\#$, phased-array electronic steering delays and $p \le \lambda / 2$ grating-lobe bounds, and round-trip Doppler shift $f_D = 2 f_0 v \cos\theta / c$ with pulsed-Doppler Nyquist range–velocity ceilings.
+- PET $511\ \mathrm{keV}$ antiparallel coincidence lines of response, depth-independent total-chord attenuation correction $e^{-\mu D}$, accidental randoms $R_{\mathrm{rand}} = 2\tau S_1 S_2$, noise-equivalent count rate (NECR), time-of-flight (TOF) localization $\Delta x_{\mathrm{TOF}} = c_0 \Delta t / 2$, and ring-diameter photon non-collinearity blur.
+- Optical coherence tomography (OCT) broadband axial coherence resolution $\Delta z_{\mathrm{OCT}} = (2\ln 2 / \pi)\lambda_0^2 / (n \Delta\lambda)$, optical versus physical path thickness, SD-OCT Nyquist max depth $z_{\max} = \lambda_0^2 / (4 n \delta\lambda)$, $k$-linear resampling, $\mathrm{sinc}^2$ spectrometer sensitivity roll-off, and $M/2$ Fourier-domain SNR gain.
+- Linear-systems image quality: PSF/LSF, Gaussian $\mathrm{MTF}_{50}$ and cascaded stage multiplication, 2D noise power spectrum (NPS) variance, detective quantum efficiency $\mathrm{DQE}(f)$, contrast-to-noise ratio (CNR), Rose-criterion detectability $\mathrm{SNR}_{\mathrm{Rose}} = C \sqrt{\Phi A}$, and binormal ROC area under the curve $\mathrm{AUC} = \Phi(d'/\sqrt{2})$.
+- Synthetic CT Hounsfield, MRI variable-flip-angle SPGR/$T_1$, and ultrasound two-way attenuation phantom virtual-lab reconciliation, open-hardware Halbach MRI, desktop micro-CT, and open ultrasound synthetic CU BOM break-even economics, five-link multi-modality phantom capstone audit, cumulative SNR–resolution–CNR sensitivity synthesis, and rank-1 reconstruction-identifiability case analysis.
+
+## Non-overlap with sibling courses
+
+- **Optics, Photonics & Scientific Microscopy (`optics-photonics-microscopy`):** Covers thin/thick lenses, fluorescence Stokes shift, dichroic filter cubes, confocal/SPIM/two-photon microscopy, and optical tweezers. This course omits fluorescence microscopy entirely and focuses exclusively on tomographic low-coherence OCT depth interferometry and medical-physics imaging modalities.
+- **Radiation Detection, Spectroscopy & Measurement (`radiation-detection-measurement`):** Covers Geiger–Müller/HPGe/neutron detectors, pulse shaping, MCA photopeak fitting, and Currie MDA counting. This course omits nuclear spectroscopy and counting electronics, focusing exclusively on CT Radon/FBP tomography and PET $511\ \mathrm{keV}$ electronic coincidence LOR geometry, NECR, and TOF localization.
+- **Biomedical Engineering Design (`biomedical-engineering-design`):** Covers Pennes bioheat, electrical isolation barriers, dialyzers, fatigue, and Gage R&R verification. This course omits thermal bioheat and patient electrical safety, focusing exclusively on quantitative synthetic-phantom imaging physics and tomographic reconstruction.
+
+## Explicitly excluded or deferred scope
+
+- Clinical medical diagnosis, radiological image interpretation, human imaging acquisition protocols, and patient radiological exposure or ALARA clinical dosimetry workflows.
+- FDA 510(k) / PMA medical device regulatory clearance, CE-MDR conformity assessment, IEC 60601 / NEMA clinical scanner acceptance sign-off, radiation-safety room shielding licensure, and MRI Zone IV clinical cryogen/magnet safety certification.
+- Live ionizing-radiation source handling, unshielded X-ray tube operation, sealed or unsealed positron-emitter radiochemistry, and human-subjects research approval.
+- Full Monte Carlo photon/positron transport, GPU 3D model-based iterative reconstruction (MBIR), full electromagnetic $B_1^+$ RF coil solvers, and nonlinear acoustic wave-propagation solvers.
+- Summative graded examinations, protected assessment keys, academic university credit, HR credentialing, and qualified human subject-matter review.
+
+## Comparator read-status honesty
+
+All seven link-only comparators and references in `content/sources/registry.json` (`bimp-mit-hst582j`, `bimp-mit-22-51`, `bimp-mit-20-309`, `bimp-nibib-mri`, `bimp-nibib-ct`, `bimp-nibib-ultrasound`, and `bimp-nist-xray`) were URL-checked on 2026-12-25 (`url-checked-not-imported`). No external prose, syllabus excerpts, problem sets, figures, or clinical/patient datasets were imported or treated as course-equivalent.
+
+## Prerequisite alignment
+
+Builds directly on Physics: Electricity & Magnetism (`physics-em`), Signals and Systems (`signals-and-systems`), and Differential Equations (`differential-equations`), with Optics, Photonics & Scientific Microscopy (`optics-photonics-microscopy`), Radiation Detection, Spectroscopy & Measurement (`radiation-detection-measurement`), and Biophysics (`biophysics`) recommended for complementary optical, nuclear-detector, and biophysical foundations. This package belongs to a personal hobby and learning open-source STEM project developed with substantial AI assistance; all materials remain strictly original, unreviewed, formative-only, non-clinical, and non-diagnostic.

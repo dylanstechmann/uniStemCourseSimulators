@@ -10,7 +10,12 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { api, ApiError } from "../api";
 import { benchCatalog, benchProtocolsForCourse } from "../benchCatalog";
-import type { BenchProtocol, BenchRun, DegreeTrack } from "../types";
+import type {
+  BenchProtocol,
+  BenchRun,
+  CourseSummary,
+  DegreeTrack,
+} from "../types";
 import { BenchPractice } from "./BenchPractice";
 
 const sceneMocks = vi.hoisted(() => ({ asepticError: false }));
@@ -654,12 +659,13 @@ describe("bench practice", () => {
       const startBtn = await screen.findByRole("button", { name: "Start run" });
       fireEvent.click(startBtn);
       const copyBtn = await screen.findByRole("button", { name: "Copy seed" });
+      const copyControl = copyBtn.closest(".copy-control") as HTMLElement;
 
       vi.useFakeTimers();
       await act(async () => {
         fireEvent.click(copyBtn);
       });
-      const status = screen.getByRole("status");
+      const status = within(copyControl).getByRole("status");
       expect(status.textContent).toBe("Copy failed");
 
       act(() => {
@@ -994,5 +1000,228 @@ describe("bench practice", () => {
     expect(
       within(nav).queryByRole("link", { name: opAmpProtocol.title }),
     ).toBeNull();
+  });
+
+  it("filters bench protocols by courseFilter, searches by course title, and links Related courses", async () => {
+    const user = userEvent.setup();
+    const hplcProtocol: BenchProtocol = {
+      ...protocol,
+      id: "hplc-van-deemter-and-column-triage",
+      title: "RP-HPLC Van Deemter efficiency & column/detector triage",
+      summary: "Diagnose peak tailing and column anomalies.",
+    };
+    const sampleCourses: CourseSummary[] = [
+      {
+        id: "analytical-chemistry",
+        title: "Analytical Chemistry & Instrumental Methods",
+        description: "Quantitative chemical analysis.",
+        domain: "Chemistry",
+        level: "Year 2",
+        maturity: "partial",
+        version: "0.1.0",
+        lesson_count: 10,
+        limitations: [],
+      },
+      {
+        id: "cell-culture-practice",
+        title: "Aseptic Cell Culture Practice",
+        description: "Core cell culture workflows.",
+        domain: "Life sciences",
+        level: "Year 2",
+        maturity: "partial",
+        version: "0.1.0",
+        lesson_count: 8,
+        limitations: [],
+      },
+    ];
+
+    vi.spyOn(api, "benchProtocols").mockResolvedValue([
+      protocol,
+      asepticProtocol,
+      hplcProtocol,
+    ]);
+    vi.spyOn(api, "benchProtocol").mockImplementation(async (id) => {
+      if (id === hplcProtocol.id) return hplcProtocol;
+      if (id === asepticProtocol.id) return asepticProtocol;
+      return protocol;
+    });
+
+    render(
+      <BenchPractice
+        protocolId={asepticProtocol.id}
+        courseFilter="analytical-chemistry"
+        courses={sampleCourses}
+      />,
+    );
+
+    const banner = (await screen.findByText(/Filtered to course:/)).closest(
+      ".course-filter-banner",
+    ) as HTMLElement;
+    expect(banner).toHaveTextContent(
+      "Filtered to course: Analytical Chemistry & Instrumental Methods (2 bench labs)",
+    );
+    expect(
+      within(banner).getByRole("link", { name: "Back to course" }),
+    ).toHaveAttribute("href", "#/course/analytical-chemistry");
+
+    // Auto-selects first matching protocol (protocol) and shows Related courses links
+    expect(
+      await screen.findByRole("heading", { name: protocol.title }),
+    ).toBeInTheDocument();
+    const relatedSection = screen
+      .getByRole("heading", { name: "Related courses" })
+      .closest("section")!;
+    expect(
+      within(relatedSection).getByRole("link", {
+        name: "Analytical Chemistry & Instrumental Methods",
+      }),
+    ).toHaveAttribute("href", "#/course/analytical-chemistry");
+
+    const nav = screen.getByRole("navigation", { name: "Bench protocols" });
+    expect(
+      within(nav).getByRole("link", { name: protocol.title }),
+    ).toHaveAttribute(
+      "href",
+      `#/bench/${encodeURIComponent(protocol.id)}?course=analytical-chemistry`,
+    );
+    expect(
+      within(nav).queryByRole("link", { name: asepticProtocol.title }),
+    ).toBeNull();
+
+    // Clear course filter and search by related course title ("Aseptic Cell Culture")
+    await user.click(
+      within(banner).getByRole("button", { name: "Show all bench labs" }),
+    );
+    expect(screen.queryByText(/Filtered to course:/)).toBeNull();
+
+    const searchInput = screen.getByRole("searchbox", {
+      name: "Search bench protocols",
+    });
+    await user.type(searchInput, "Aseptic Cell Culture");
+    expect(
+      within(nav).getByRole("link", { name: asepticProtocol.title }),
+    ).toBeInTheDocument();
+    expect(
+      within(nav).queryByRole("link", { name: hplcProtocol.title }),
+    ).toBeNull();
+  });
+
+  it("ignores unknown courseFilter values, keeps an active ProtocolRunner mounted during search/category filtering, and preserves protocol ID and replay params when clearing filters", async () => {
+    const user = userEvent.setup();
+    const hplcProtocol: BenchProtocol = {
+      ...protocol,
+      id: "hplc-van-deemter-and-column-triage",
+      title: "RP-HPLC Van Deemter efficiency & column/detector triage",
+      summary: "Diagnose peak tailing and column anomalies.",
+    };
+    const degreeTracks: DegreeTrack[] = [
+      {
+        id: "track-analytical",
+        title: "Analytical Instrumentation",
+        goal: "Quantitative separations.",
+        non_credential_disclaimer: "Self-study planning track only.",
+        foundation_course_ids: ["analytical-chemistry"],
+        core_course_ids: [],
+        advanced_or_queued_course_ids: [],
+        hands_on_projects: [],
+      },
+    ];
+    const sampleCourses: CourseSummary[] = [
+      {
+        id: "analytical-chemistry",
+        title: "Analytical Chemistry",
+        description: "Quantitative chemical analysis.",
+        domain: "Chemistry",
+        level: "Year 2",
+        maturity: "partial",
+        version: "0.1.0",
+        lesson_count: 10,
+        limitations: [],
+      },
+    ];
+
+    vi.spyOn(api, "benchProtocols").mockResolvedValue([
+      protocol,
+      asepticProtocol,
+      hplcProtocol,
+    ]);
+    vi.spyOn(api, "benchProtocol").mockImplementation(async (id) => {
+      if (id === hplcProtocol.id) return hplcProtocol;
+      if (id === asepticProtocol.id) return asepticProtocol;
+      return protocol;
+    });
+    vi.spyOn(api, "benchReplay").mockResolvedValue(
+      run({
+        seed: 4242,
+        mode: "practice",
+        clock_minutes: 1.5,
+      }),
+    );
+
+    // 1. Unknown courseFilter is silently ignored (never reflected in banner or bogus link)
+    const { rerender } = render(
+      <BenchPractice
+        protocolId={protocol.id}
+        courseFilter="injected-banner"
+        courses={sampleCourses}
+      />,
+    );
+    await screen.findByRole("heading", { name: protocol.title });
+    expect(screen.queryByText(/Filtered to course:/)).toBeNull();
+    expect(screen.queryByText(/injected-banner/)).toBeNull();
+    expect(screen.queryByRole("link", { name: "Back to course" })).toBeNull();
+
+    // 2. Active run stays mounted while typing search or switching category under courseFilter
+    window.location.hash = `#/bench/${protocol.id}?course=analytical-chemistry&track=track-analytical&seed=4242&mode=practice`;
+    rerender(
+      <BenchPractice
+        protocolId={protocol.id}
+        initialQuery="seed=4242&mode=practice&course=analytical-chemistry&track=track-analytical"
+        courseFilter="analytical-chemistry"
+        initialTrackId="track-analytical"
+        degreeTracks={degreeTracks}
+        courses={sampleCourses}
+      />,
+    );
+    await user.click(await screen.findByRole("button", { name: "Start run" }));
+    expect(await screen.findByText("(clock 1.5 min)")).toBeInTheDocument();
+
+    const searchInput = screen.getByRole("searchbox", {
+      name: "Search bench protocols",
+    });
+    await user.type(searchInput, "peak tailing");
+    // Active run is NOT unmounted and !selectedInVisible notice is shown
+    expect(screen.getByText("(clock 1.5 min)")).toBeInTheDocument();
+    expect(
+      screen.getByText(/Select a protocol above to switch from/),
+    ).toBeInTheDocument();
+
+    await user.clear(searchInput);
+    await user.click(
+      screen.getByRole("button", { name: /Bioprocess, Facilities & Nuclear/ }),
+    );
+    expect(screen.getByText("(clock 1.5 min)")).toBeInTheDocument();
+    expect(
+      screen.getByText(/Select a protocol above to switch from/),
+    ).toBeInTheDocument();
+
+    // 3. Clearing courseFilter deletes ONLY `course` while preserving protocol ID, track, seed, and mode
+    await user.click(
+      screen.getByRole("button", { name: "Show all bench labs" }),
+    );
+    expect(window.location.hash).toBe(
+      `#/bench/${protocol.id}?track=track-analytical&seed=4242&mode=practice`,
+    );
+    expect(screen.getByText("(clock 1.5 min)")).toBeInTheDocument();
+
+    // 4. Clearing track filter deletes ONLY `track` while preserving protocol ID, seed, and mode
+    await user.click(
+      screen.getByRole("button", { name: "Clear track filter" }),
+    );
+    expect(window.location.hash).toBe(
+      `#/bench/${protocol.id}?seed=4242&mode=practice`,
+    );
+    expect(screen.getByText("(clock 1.5 min)")).toBeInTheDocument();
+    window.location.hash = "";
   });
 });

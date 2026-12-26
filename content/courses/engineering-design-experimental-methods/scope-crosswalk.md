@@ -1,6 +1,6 @@
 # Engineering Design and Experimental Methods Scope Crosswalk
 
-This crosswalk covers `engineering-design-experimental-methods` version `0.2.0` (14 proposed weeks, 17 modules/lessons; Wave 6M quantitative deepening completed on 2026-12-21 across modules 01–12, practice bank 102 → 114, retrieval cards 68 → 80, and V&V identifiability Case studio rubrics). It is an AI-assisted comparison against official public MIT OpenCourseWare, NIST, and Engineering LibreTexts comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, PE licensure/certification, accreditation, or regulatory/safety qualification.
+This crosswalk covers `engineering-design-experimental-methods` version `0.3.0` (14 proposed weeks, 17 modules/lessons; 118 formative practice items including +2 AST-allowlisted `symbolic` and +2 fixed-axis `graph` items added in Wave 18D on 2026-12-25; Wave 6M quantitative deepening completed on 2026-12-21 across modules 01–12, practice bank 102 → 114 → 118, retrieval cards 68 → 80, and V&V identifiability Case studio rubrics). It is an AI-assisted comparison against official public MIT OpenCourseWare, NIST, and Engineering LibreTexts comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, PE licensure/certification, accreditation, or regulatory/safety qualification.
 
 ## Comparator boundaries
 

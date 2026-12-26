@@ -2,11 +2,11 @@
 
 Drafted with AI assistance on 2026-10-30 as a planning record for the [wet-lab practice plan](WET_LAB_PRACTICE_PLAN.md). These are outlines, not instruction: no lesson below exists yet unless marked as drafted or built, and nothing here has been reviewed by a laboratory professional, a biosafety officer or a certifying body. Scope sources are named for each layer; public-domain US federal works may be adapted with attribution, and everything else is link-only.
 
-## Layer 0: `lab-measurement` (built, 0.1.0)
+## Layer 0: `lab-measurement` (built, 0.3.0)
 
 Six lessons: concentration and solution preparation; dilutions and dilution series; measuring volume and checking pipettes; balances and weighing; pH measurement and buffer preparation; spectrophotometry and standard curves. Bench protocols: micropipette gravimetric verification; decimal dilutions and the aerobic plate count.
 
-## Layer 1: `lab-biosafety` (built, 0.1.0)
+## Layer 1: `lab-biosafety` (built, 0.3.0)
 
 Scope: BMBL 6th edition (Sections II–IV, Appendices A, B, C, H), OSHA 29 CFR 1910.1030, 1910.1450 and 1910.1200; all US federal works.
 
@@ -19,9 +19,9 @@ Scope: BMBL 6th edition (Sections II–IV, Appendices A, B, C, H), OSHA 29 CFR 1
 | 5. Human cells and tissues, bloodborne pathogens and exposure response | BMBL Appendix H; OSHA 1910.1030 | Exposure incident first response (built) |
 | 6. Chemical hygiene, hazard communication and transport of infectious substances | OSHA 1910.1450 and 1910.1200; BMBL Appendix C | Planned: read an SDS and a label under time pressure |
 
-Built with 64 practice items, 26 cards, a case, an optional iPSC biosafety plan project and a crosswalk against the ABSA CBSP examination outline. Still planned: an SDS and label protocol.
+Currently `0.3.0` with 74 practice items (including Wave 6M numeric and Wave 18D symbolic/graph additions), 32 cards, a self-check case, an optional iPSC biosafety plan project and a crosswalk against the ABSA CBSP examination outline. Still planned: an SDS and label protocol.
 
-## Layer 2: `cell-culture-practice` (eight-lesson partial, 0.5.0; all outlined lessons written)
+## Layer 2: `cell-culture-practice` (eight-lesson partial, 0.6.0; all outlined lessons written)
 
 Scope: BMBL Appendix H (human and primate cells); FDA aseptic-processing guidance; Geraghty et al. cell-line guidelines (link only); ISSCR *Standards for Human Stem Cell Use in Research* (2023, link only, used in lesson 7); manufacturer-neutral practice. Candidate open protocols are to be checked one by one for license and parameters.
 
@@ -44,7 +44,7 @@ The adherent-passage protocol is built with 15 actions and 16 checkpoints for in
 
 The hemocytometer protocol is built with synthetic non-human fields, interactive top/left versus bottom/right boundary decisions, stain classification, two-chamber tallies and calculations for viable-cell concentration, viability and Poisson counting uncertainty. Its geometry, dilution and acceptance ranges are declared simulation values, not a reproduced manufacturer protocol. Lesson 4 cites Marienfeld counting-chamber documents for geometry, Student (1907) for Poisson counting error, Strober (2015) for trypan blue and BMBL Appendix H pp. 466–468. Protocol 0.1.1 narrows the generated concentration to 0.5–1.5 × 10⁶ cells/mL so that a correctly mixed twofold field stays inside the 20–80-cell range; under 0.1.0 most runs exceeded it, and the density checkpoint could not be met without failing the dilution checkpoint.
 
-The package `cell-culture-practice` 0.5.0 now contains all eight outlined lessons, 96 practice items and 122 points, 32 cards, eight zero-point self-check cases and a source crosswalk; it has no project. Lesson 5 adds a 13-action/15-checkpoint synthetic freeze/thaw model with presentation-only number formatting and quarantine pending QC. Lesson 6 adds a nine-action/13-checkpoint contamination model requiring all five linked flasks to be inspected and quarantined before interventions and a learner-recorded STR match for reviewed clear release. Lesson 7 adds a 12-action/17-checkpoint synthetic hPSC maintenance model with public pre-score evidence, current-day completion locks, independent QC request gates and terminal missed-feed accounting. Lesson 8 adds synthetic three-table lot genealogy, PDL repair and ALCOA handoff with no bench protocol, model, simulator link or checkpoint count. All seven protocols and every lesson remain synthetic and physically unvalidated. No protocol or lesson here establishes human-cell handling competency.
+The package `cell-culture-practice` 0.6.0 now contains all eight outlined lessons, 100 practice items and 132 points (including Wave 18D symbolic and fixed-axis graph additions), 32 cards, eight zero-point self-check cases and a source crosswalk; it has no project. Lesson 5 adds a 13-action/15-checkpoint synthetic freeze/thaw model with presentation-only number formatting and quarantine pending QC. Lesson 6 adds a nine-action/13-checkpoint contamination model requiring all five linked flasks to be inspected and quarantined before interventions and a learner-recorded STR match for reviewed clear release. Lesson 7 adds a 12-action/17-checkpoint synthetic hPSC maintenance model with public pre-score evidence, current-day completion locks, independent QC request gates and terminal missed-feed accounting. Lesson 8 adds synthetic three-table lot genealogy, PDL repair and ALCOA handoff with no bench protocol, model, simulator link or checkpoint count. All seven protocols and every lesson remain synthetic and physically unvalidated. No protocol or lesson here establishes human-cell handling competency.
 
 ## Layer 3: `molecular-lab-practice` (outline only)
 

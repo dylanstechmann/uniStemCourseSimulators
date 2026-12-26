@@ -1690,14 +1690,21 @@ def test_phase_b_models_are_registered_with_their_canonical_protocols(library):
 
 
 def test_default_presenter_is_identity_for_every_other_model(library):
-    for protocol_id in set(MODELS) - {CRYO, "semiconductor-mosfet-iv-and-photodiode-triage"}:
+    custom_presenters = {
+        CRYO,
+        "semiconductor-mosfet-iv-and-photodiode-triage",
+        "power-converter-buck-thermal-and-gate-drive-triage",
+        "biomedical-imaging-phantom-ct-mri-snr-triage",
+    }
+    for protocol_id in set(MODELS) - custom_presenters:
         model = library.get(protocol_id)
         view = replay(model, 0, "practice", []).view()
         assert model.present_view(view) is view, protocol_id
 
-    semi_model = library.get("semiconductor-mosfet-iv-and-photodiode-triage")
-    semi_view = replay(semi_model, 0, "practice", []).view()
-    assert semi_model.present_view(semi_view) is not semi_view
+    for pid in sorted(custom_presenters - {CRYO}):
+        custom_model = library.get(pid)
+        custom_view = replay(custom_model, 0, "practice", []).view()
+        assert custom_model.present_view(custom_view) is not custom_view
 
 
 def test_run_view_invokes_presenter_exactly_once_per_view(library, monkeypatch):
@@ -3352,11 +3359,11 @@ def test_bioprinting_check_all_four_conditions_and_api_registration(library, api
     assert checkpoint_map(bad_p)["shear-pressure-respected"] is False
     assert checkpoint_map(bad_p)["safe-print-disposition"] is False
 
-    # All 39 protocols visible via API
+    # All 41 protocols visible via API
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 39
+    assert len(ids) == 41
     assert {BIOREACTOR_DO, OPAMP_TRIAGE, BIOPRINT_CHECK}.issubset(ids)
 
 
@@ -3837,11 +3844,11 @@ def test_wave9b_enzyme_uvvis_triage_all_faults_and_api_listing(library, api):
         assert all(v is True for v in checkpoint_map(view).values())
     assert all(p == initial_panels[0] for p in initial_panels)
 
-    # All 5 Wave 9B protocols appear in public API listing (now 39 total with Wave 17C)
+    # All 5 Wave 9B protocols appear in public API listing (now 41 total with Wave 18C)
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 39
+    assert len(ids) == 41
     assert {DLS_TRIAGE, ELISA_TRIAGE, CONCRETE_TRIAGE, MICROGRID_TRIAGE, ENZYME_TRIAGE}.issubset(ids)
 
 
@@ -4021,7 +4028,7 @@ def test_wave10a_experimental_audit_triage_all_faults_and_api_listing(library, a
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 39
+    assert len(ids) == 41
     assert {AFM_TRIAGE, CALORIMETRY_TRIAGE, OSCILLATOR_TRIAGE, NUMERICAL_TRIAGE, AUDIT_TRIAGE}.issubset(ids)
 
 
@@ -4177,11 +4184,11 @@ def test_wave14d_gamma_mca_deadtime_triage_all_faults_replay_and_safety_gates(li
     assert cm_bad["corrective-action-safe"] is False
     assert bad_drift["debrief"]["all_critical_met"] is False
 
-    # Registered in public API listing (39 total)
+    # Registered in public API listing (41 total)
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 39
+    assert len(ids) == 41
     assert GAMMA_MCA_TRIAGE in ids
 
 
@@ -4194,7 +4201,7 @@ def test_wave16c_battery_eis_and_cleanroom_hepa_api_checks(library, api):
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 39
+    assert len(ids) == 41
     assert {BATTERY_EIS_TRIAGE, CLEANROOM_HEPA_TRIAGE}.issubset(ids)
 
     # Battery EIS: GET detail + POST replay (in-progress and finished)
@@ -4315,7 +4322,7 @@ def test_wave17c_semiconductor_mosfet_and_water_ro_uv_api_checks(library, api):
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 39
+    assert len(ids) == 41
     assert {SEMICONDUCTOR_MOSFET_TRIAGE, WATER_RO_UV_TRIAGE}.issubset(ids)
 
     # Semiconductor MOSFET & photodiode: GET detail + POST replay (in-progress and finished)
@@ -4457,6 +4464,162 @@ def test_wave17c_semiconductor_mosfet_and_water_ro_uv_api_checks(library, api):
     water_422_json = water_422.json()
     assert "detail" in water_422_json
     assert water_422_json["rejected_index"] == 0
+
+
+# Wave 18C: 40th & 41st bench protocols — Buck Converter Thermal/Gate-Drive & Biomedical Imaging Phantom QA triage API checks
+BUCK_CONVERTER_TRIAGE = "power-converter-buck-thermal-and-gate-drive-triage"
+IMAGING_PHANTOM_TRIAGE = "biomedical-imaging-phantom-ct-mri-snr-triage"
+
+
+def test_wave18c_power_buck_and_biomedical_imaging_api_checks(library, api):
+    resp = api.get("/api/v1/bench/protocols")
+    assert resp.status_code == 200
+    ids = {item["id"] for item in resp.json()}
+    assert len(ids) == 41
+    assert {BUCK_CONVERTER_TRIAGE, IMAGING_PHANTOM_TRIAGE}.issubset(ids)
+
+    # Buck converter: GET detail + POST replay (in-progress and finished)
+    buck_detail_resp = api.get(f"/api/v1/bench/protocols/{BUCK_CONVERTER_TRIAGE}")
+    assert buck_detail_resp.status_code == 200
+    buck_detail = buck_detail_resp.json()
+    assert buck_detail["id"] == BUCK_CONVERTER_TRIAGE
+    assert "checkpoints" not in buck_detail and "parameters" not in buck_detail and "guided_steps" not in buck_detail
+    assert buck_detail["actions"] and buck_detail["limitations"]
+
+    buck_model = library.get(BUCK_CONVERTER_TRIAGE)
+    buck_seed = seed_where(buck_model, lambda h: h["fault"] == "inductor-core-saturation")
+    buck_running = api.post(
+        f"/api/v1/bench/protocols/{BUCK_CONVERTER_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": buck_seed,
+            "mode": "guided",
+            "actions": [act("verify_isolation_and_current_limit")],
+        },
+    )
+    assert buck_running.status_code == 200
+    buck_running_json = buck_running.json()
+    assert buck_running_json["protocol_id"] == BUCK_CONVERTER_TRIAGE
+    assert buck_running_json["finished"] is False
+    assert buck_running_json["debrief"] is None
+    assert "hidden" not in json.dumps(buck_running_json)
+
+    buck_finished = api.post(
+        f"/api/v1/bench/protocols/{BUCK_CONVERTER_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": buck_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_isolation_and_current_limit"),
+                act("check_zero_power_continuity_and_bus_discharge"),
+                act("capture_gate_drive_deadtime", freq_khz=100.0),
+                act("capture_inductor_ripple", load_current_a=5.0),
+                act("measure_efficiency_loss_balance"),
+                act("run_ir_thermal_scan", dwell_s=300.0),
+                act("disable_pwm_and_discharge_bus_safe"),
+                act(
+                    "submit_buck_triage",
+                    finding="inductor-core-saturation",
+                    corrective_action="replace-saturated-inductor-with-higher-isat-core-and-retest-ripple",
+                ),
+            ],
+        },
+    )
+    assert buck_finished.status_code == 200
+    buck_finished_json = buck_finished.json()
+    assert buck_finished_json["finished"] is True
+    assert buck_finished_json["debrief"]["all_critical_met"] is True
+    assert all(v is True for v in checkpoint_map(buck_finished_json).values())
+
+    # Biomedical imaging phantom: GET detail + POST replay (in-progress and finished)
+    img_detail_resp = api.get(f"/api/v1/bench/protocols/{IMAGING_PHANTOM_TRIAGE}")
+    assert img_detail_resp.status_code == 200
+    img_detail = img_detail_resp.json()
+    assert img_detail["id"] == IMAGING_PHANTOM_TRIAGE
+    assert "checkpoints" not in img_detail and "parameters" not in img_detail and "guided_steps" not in img_detail
+    assert img_detail["actions"] and img_detail["limitations"]
+
+    img_model = library.get(IMAGING_PHANTOM_TRIAGE)
+    img_seed = seed_where(img_model, lambda h: h["fault"] == "mri-rf-coil-snr-degradation")
+    img_running = api.post(
+        f"/api/v1/bench/protocols/{IMAGING_PHANTOM_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": img_seed,
+            "mode": "guided",
+            "actions": [act("verify_phantom_scope_and_interlocks")],
+        },
+    )
+    assert img_running.status_code == 200
+    img_running_json = img_running.json()
+    assert img_running_json["protocol_id"] == IMAGING_PHANTOM_TRIAGE
+    assert img_running_json["finished"] is False
+    assert img_running_json["debrief"] is None
+    assert "hidden" not in json.dumps(img_running_json)
+
+    img_finished = api.post(
+        f"/api/v1/bench/protocols/{IMAGING_PHANTOM_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": img_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_phantom_scope_and_interlocks"),
+                act("inspect_phantom_alignment_and_temp"),
+                act("acquire_ct_hu_linearity_scan", tube_kv=100.0),
+                act("measure_mri_b0_shim_homogeneity", echo_ms=20.0),
+                act("measure_mri_rf_coil_snr", flip_deg=60.0),
+                act("acquire_ultrasound_coupling_scan", gain_db=35.0),
+                act("park_imaging_bench_standby"),
+                act(
+                    "submit_imaging_triage",
+                    finding="mri-rf-coil-snr-degradation",
+                    corrective_action="quarantine-degraded-rf-receive-coil-and-audit-preamp-chain",
+                ),
+            ],
+        },
+    )
+    assert img_finished.status_code == 200
+    img_finished_json = img_finished.json()
+    assert img_finished_json["finished"] is True
+    assert img_finished_json["debrief"]["all_critical_met"] is True
+    assert all(v is True for v in checkpoint_map(img_finished_json).values())
+
+    # HTTP 422 action rejections with detail and rejected_index
+    buck_422 = api.post(
+        f"/api/v1/bench/protocols/{BUCK_CONVERTER_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": buck_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_isolation_and_current_limit"),
+                act("capture_inductor_ripple", load_current_a=5.0),
+            ],
+        },
+    )
+    assert buck_422.status_code == 422
+    buck_422_json = buck_422.json()
+    assert "detail" in buck_422_json
+    assert buck_422_json["rejected_index"] == 1
+
+    img_422 = api.post(
+        f"/api/v1/bench/protocols/{IMAGING_PHANTOM_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": img_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_phantom_scope_and_interlocks"),
+                act("measure_mri_rf_coil_snr", flip_deg=60.0),
+            ],
+        },
+    )
+    assert img_422.status_code == 422
+    img_422_json = img_422.json()
+    assert "detail" in img_422_json
+    assert img_422_json["rejected_index"] == 1
 
 
 

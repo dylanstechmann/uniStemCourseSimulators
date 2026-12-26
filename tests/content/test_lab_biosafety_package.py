@@ -1,4 +1,4 @@
-"""Laboratory Safety and Biosafety 0.2.0: recomputed keys, stated source facts, schedule, project route and grading.
+"""Laboratory Safety and Biosafety 0.3.0: recomputed keys, stated source facts, schedule, project route and grading.
 
 Numeric keys are recomputed here (probability × consequence, fault-tree common-cause floor, well-mixed ACH room
 clearance, Q = v × A, two-stage HEPA LRV, C₁V₁ = C₂V₂, N = N₀ × 10^(−t/D) with heating lag and Bigelow z-scaling,
@@ -17,6 +17,7 @@ import pytest
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
 from courselab.variants import resolve_variant
+from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/lab-biosafety"
@@ -166,9 +167,11 @@ def test_sources_and_comparator():
 
 
 def test_wave_6m_deepening_inventory_and_derivations():
-    assert MANIFEST["version"] == "0.2.0"
+    assert MANIFEST["version"] == "0.3.0"
     assert f"Version: {MANIFEST['version']}." in SYLLABUS
-    assert len(BANK) == 70
+    assert len(BANK) == 74
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
     numeric = [q for q in BANK.values() if q["type"] == "numeric"]
     sig = sum(1 for q in numeric if q["solution_spec"]["significant_figures"])
     assert len(numeric) == 29 and sig == 11
@@ -187,4 +190,26 @@ def test_wave_6m_deepening_inventory_and_derivations():
     for assessment in MANIFEST["assessments"]:
         if assessment["question_ids"]:
             assert assessment["points"] == sum(BANK[qid]["points"] for qid in assessment["question_ids"])
+
+
+def test_lab_biosafety_symbolic_and_graph_items_grade():
+    assert_symbolic_and_graph_items(
+        BANK,
+        [
+            (
+                "lab-biosafety-2:symbolic-room-air-changes-per-hour",
+                "Q_m3h * (1 / V_room)",
+                "V_room / Q_m3h",
+            ),
+            (
+                "lab-biosafety-3:symbolic-hepa-penetration-fraction",
+                "-eta_hepa + 1",
+                "1 / eta_hepa",
+            ),
+        ],
+        (
+            "lab-biosafety-3:graph-bsc-face-velocity-vs-sash-height",
+            "lab-biosafety-4:graph-bleach-stock-volume-vs-target-ppm",
+        ),
+    )
 

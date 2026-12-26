@@ -9,13 +9,59 @@ import {
 import userEvent from "@testing-library/user-event";
 import katex from "katex";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { studyTools } from "../studyTools";
+import { studyToolCategories, studyTools } from "../studyTools";
+import type { StudyToolCategory } from "../studyToolCatalog";
+import {
+  clearStudyToolCategoryCache,
+  loadStudyToolCategory,
+} from "../studyTools/categoryLoader";
+import type { StudyToolCategoryModule } from "../studyTools/shared";
 import type { CourseSummary, DegreeTrack } from "../types";
+import { serializeCurveCsv } from "./StudyToolChart";
 import { StudyTools } from "./StudyTools";
 
+const categoryLoaderOverrides = vi.hoisted(() => ({
+  nextLoad: null as
+    | ((
+        category: StudyToolCategory,
+        actual: (
+          category: StudyToolCategory,
+        ) => Promise<StudyToolCategoryModule>,
+      ) => Promise<StudyToolCategoryModule>)
+    | null,
+}));
+
+vi.mock("../studyTools/categoryLoader", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("../studyTools/categoryLoader")>();
+  return {
+    ...actual,
+    loadStudyToolCategory: (category: StudyToolCategory) => {
+      if (categoryLoaderOverrides.nextLoad) {
+        return categoryLoaderOverrides.nextLoad(
+          category,
+          actual.loadStudyToolCategory,
+        );
+      }
+      return actual.loadStudyToolCategory(category);
+    },
+  };
+});
+
 beforeAll(async () => {
-  await import("./MathMarkdown");
+  await Promise.all([
+    import("./MathMarkdown"),
+    ...studyToolCategories.map((cat) => loadStudyToolCategory(cat.id)),
+  ]);
 }, 60_000);
+
+function getResultStatus(): HTMLElement {
+  const match = screen
+    .getAllByRole("status")
+    .find((el) => !el.classList.contains("copy-status"));
+  if (!match) throw new Error("Result status region not found");
+  return match;
+}
 
 describe("study tools", () => {
   it("shows the shortfall when recovered water arrives after a withdrawal", async () => {
@@ -55,7 +101,7 @@ describe("study tools", () => {
       screen.getByText("Bookkeeping release admissible (1=yes, 0=no)")
         .nextElementSibling,
     ).toHaveTextContent("0");
-    expect(screen.getByRole("status")).toHaveTextContent(
+    expect(getResultStatus()).toHaveTextContent(
       "human review has not been recorded",
     );
 
@@ -77,7 +123,7 @@ describe("study tools", () => {
       screen.getByText("Bookkeeping release admissible (1=yes, 0=no)")
         .nextElementSibling,
     ).toHaveTextContent("1");
-    expect(screen.getByRole("status")).toHaveTextContent(
+    expect(getResultStatus()).toHaveTextContent(
       "never constitutes physical actuation or safety certification",
     );
   }, 15_000);
@@ -403,7 +449,7 @@ describe("materials and chemical engineering tools", () => {
     expect(screen.getByText("60 mm", { exact: true })).toBeInTheDocument();
     expect(screen.getByText("0.6 mm", { exact: true })).toBeInTheDocument();
     expect(screen.queryByText(/Conditional independent RSS/)).toBeNull();
-    expect(screen.getByRole("status")).toHaveTextContent(
+    expect(getResultStatus()).toHaveTextContent(
       "RSS is omitted because independent variation has not been declared",
     );
 
@@ -413,7 +459,7 @@ describe("materials and chemical engineering tools", () => {
     expect(
       screen.getByText("0.374166 mm", { exact: true }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent(
+    expect(getResultStatus()).toHaveTextContent(
       "conditional on the declared independent-variation model",
     );
     expect(
@@ -457,14 +503,14 @@ describe("materials and chemical engineering tools", () => {
     expect(state).toHaveValue("unknown");
     await user.click(screen.getByRole("button", { name: "Calculate" }));
     expect(screen.queryByText("Cp (declared stable process)")).toBeNull();
-    expect(screen.getByRole("status")).toHaveTextContent(
+    expect(getResultStatus()).toHaveTextContent(
       "omitted because process stability is unknown",
     );
 
     await user.selectOptions(state, "unstable");
     await user.click(screen.getByRole("button", { name: "Calculate" }));
     expect(screen.queryByText("Cpk (declared stable process)")).toBeNull();
-    expect(screen.getByRole("status")).toHaveTextContent(
+    expect(getResultStatus()).toHaveTextContent(
       "omitted because the process is declared unstable",
     );
 
@@ -477,9 +523,7 @@ describe("materials and chemical engineering tools", () => {
       screen.getByText("Cpk (declared stable process)"),
     ).toBeInTheDocument();
     expect(screen.getAllByText("1.66667", { exact: true })).toHaveLength(2);
-    expect(screen.getByRole("status")).not.toHaveTextContent(
-      "release-approved",
-    );
+    expect(getResultStatus()).not.toHaveTextContent("release-approved");
     for (const title of [
       "Materials Engineering for Fabrication",
       "Chemical Process Design & Scale-Up",
@@ -510,11 +554,11 @@ describe("materials and chemical engineering tools", () => {
       name: "Filter calculators by track",
     });
     expect(filterGroup).toBeInTheDocument();
-    const allBtn = screen.getByRole("button", { name: /All tools \(71\)/ });
+    const allBtn = screen.getByRole("button", { name: /All tools \(75\)/ });
     expect(allBtn).toHaveAttribute("aria-pressed", "true");
 
     const regenBtn = screen.getByRole("button", {
-      name: /Regenerative & Bioengineering \(14\)/,
+      name: /Regenerative & Bioengineering \(16\)/,
     });
     await user.click(regenBtn);
     expect(regenBtn).toHaveAttribute("aria-pressed", "true");
@@ -534,7 +578,7 @@ describe("materials and chemical engineering tools", () => {
     );
 
     const nuclearBtn = screen.getByRole("button", {
-      name: /Facilities, Energy & Nuclear \(25\)/,
+      name: /Facilities, Energy & Nuclear \(26\)/,
     });
     await user.click(nuclearBtn);
     expect(
@@ -542,7 +586,7 @@ describe("materials and chemical engineering tools", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        /Showing 25 calculators in Facilities, Energy & Nuclear/,
+        /Showing 26 calculators in Facilities, Energy & Nuclear/,
       ),
     ).toBeInTheDocument();
   });
@@ -574,8 +618,8 @@ describe("materials and chemical engineering tools", () => {
     ).toBeInTheDocument();
   });
 
-  it("provides valid KaTeX equationTex for all 71 study tools and renders KaTeX equations cleanly", async () => {
-    expect(studyTools).toHaveLength(71);
+  it("provides valid KaTeX equationTex for all 75 study tools and renders KaTeX equations cleanly", async () => {
+    expect(studyTools).toHaveLength(75);
     for (const tool of studyTools) {
       expect(tool.equationTex.trim().length).toBeGreaterThan(0);
       const html = katex.renderToString(tool.equationTex, {
@@ -616,6 +660,8 @@ describe("materials and chemical engineering tools", () => {
   });
 
   afterEach(() => {
+    categoryLoaderOverrides.nextLoad = null;
+    window.location.hash = "";
     vi.useRealTimers();
     vi.restoreAllMocks();
   });
@@ -993,5 +1039,408 @@ describe("materials and chemical engineering tools", () => {
     expect(trackSelect).toHaveValue(
       "track-regenerative-medicine-bioengineering",
     );
+  });
+
+  it("lazy-loads a cold category chunk with heading hierarchy + status role and switches synchronously within the cached category", async () => {
+    clearStudyToolCategoryCache();
+    try {
+      const { rerender } = render(
+        <StudyTools toolId="dilution" courses={[]} />,
+      );
+      // Cold category preserves heading hierarchy and announces loading status before Calculate renders
+      expect(
+        screen.getByRole("heading", { name: "Dilution", level: 2 }),
+      ).toBeInTheDocument();
+      expect(screen.getByRole("status")).toHaveTextContent(
+        /Loading Dilution calculator/,
+      );
+      expect(screen.queryByRole("button", { name: "Calculate" })).toBeNull();
+
+      // Resolves into the full calculator
+      expect(
+        await screen.findByRole("button", { name: "Calculate" }),
+      ).toBeInTheDocument();
+
+      // Switching to another tool in the same cached category ("foundational") is synchronous with zero flicker
+      rerender(<StudyTools toolId="buffer" courses={[]} />);
+      expect(
+        screen.getByRole("heading", { name: "Buffer pH", level: 2 }),
+      ).toBeInTheDocument();
+      expect(screen.queryByText(/Loading Buffer pH calculator/)).toBeNull();
+    } finally {
+      await Promise.all(
+        studyToolCategories.map((cat) => loadStudyToolCategory(cat.id)),
+      );
+    }
+  });
+
+  it("recovers from chunk load failure with clean alert copy, Reload page + Retry buttons, handles mid-load category switch, and handles missing tool defs", async () => {
+    const user = userEvent.setup();
+    const consoleError = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => {});
+    clearStudyToolCategoryCache();
+    try {
+      // 1. Chunk load rejection -> clean user-facing alert + Reload page + Retry recovery
+      let attempts = 0;
+      categoryLoaderOverrides.nextLoad = (cat, actual) => {
+        attempts += 1;
+        if (attempts === 1) {
+          return Promise.reject(
+            new Error("TypeError: Failed to fetch dynamically imported module"),
+          );
+        }
+        return actual(cat);
+      };
+
+      const firstRender = render(<StudyTools toolId="dilution" courses={[]} />);
+      expect(await screen.findByRole("alert")).toHaveTextContent(
+        /Could not load the calculator bundle for this category/,
+      );
+      expect(screen.getByRole("alert")).not.toHaveTextContent(
+        "Failed to fetch dynamically imported module",
+      );
+      expect(
+        screen.getByRole("heading", { name: "Dilution", level: 2 }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: "Reload page" }),
+      ).toBeInTheDocument();
+
+      // Clicking Retry invokes loader again and recovers cleanly
+      await user.click(screen.getByRole("button", { name: "Retry" }));
+      expect(
+        await screen.findByRole("button", { name: "Calculate" }),
+      ).toBeInTheDocument();
+      expect(attempts).toBe(2);
+      expect(screen.queryByRole("alert")).toBeNull();
+      firstRender.unmount();
+
+      // 2. Mid-load category switch ignores stale rejection from previous category
+      clearStudyToolCategoryCache();
+      let rejectFoundational!: (err: Error) => void;
+      const foundationalPromise = new Promise<StudyToolCategoryModule>(
+        (_resolve, reject) => {
+          rejectFoundational = reject;
+        },
+      );
+      categoryLoaderOverrides.nextLoad = (cat, actual) => {
+        if (cat === "foundational") return foundationalPromise;
+        return actual(cat);
+      };
+
+      const { rerender, unmount } = render(
+        <StudyTools toolId="dilution" courses={[]} />,
+      );
+      expect(screen.getByRole("status")).toHaveTextContent(
+        /Loading Dilution calculator/,
+      );
+      rerender(<StudyTools toolId="wlc-polymer-force" courses={[]} />);
+      await act(async () => {
+        rejectFoundational(new Error("Stale network timeout"));
+        await Promise.resolve();
+      });
+      expect(
+        await screen.findByRole("button", { name: "Calculate" }),
+      ).toBeInTheDocument();
+      expect(screen.queryByRole("alert")).toBeNull();
+      unmount();
+
+      // 3. activeCategoryModule loaded without selectedTool -> role="alert" + console.error (not stuck aria-busy)
+      clearStudyToolCategoryCache();
+      categoryLoaderOverrides.nextLoad = async (cat) => ({
+        category: cat,
+        specs: [],
+        calculate: () => [],
+        buildCurve: () => null,
+      });
+      render(<StudyTools toolId="dilution" courses={[]} />);
+      const missingAlert = await screen.findByRole("alert");
+      expect(missingAlert).toHaveTextContent(/currently unavailable/i);
+      expect(
+        missingAlert.closest("section.study-calculator"),
+      ).not.toHaveAttribute("aria-busy", "true");
+      expect(consoleError).toHaveBeenCalledWith(
+        expect.stringContaining('Study tool "dilution" was not found'),
+      );
+    } finally {
+      categoryLoaderOverrides.nextLoad = null;
+      clearStudyToolCategoryCache();
+      await Promise.all(
+        studyToolCategories.map((cat) => loadStudyToolCategory(cat.id)),
+      );
+    }
+  });
+
+  it("serializes curve CSV with RFC-4180 quoting and formula-injection guards while preserving negative numbers", () => {
+    const csv = serializeCurveCsv({
+      tableHeaders: ['Rate, "net"', "Temp (°C)", "Formula", "Note"],
+      tableRows: [
+        ["-12.5", "0.005", "=SUM(A1:A2)", "+1+1"],
+        ["-A1", "@CMD", "\t=1", "plain"],
+      ],
+    });
+    expect(csv).toBe(
+      '"Rate, ""net""",Temp (°C),Formula,Note\r\n' +
+        "-12.5,0.005,'=SUM(A1:A2),'+1+1\r\n" +
+        "'-A1,'@CMD,'\t=1,plain\r\n",
+    );
+  });
+
+  it("downloads sampled curve values as <toolId>-curve.csv with deferred URL.revokeObjectURL and accessible status feedback", async () => {
+    const user = userEvent.setup();
+    const createdBlobs: Blob[] = [];
+    const createObjectURL = vi.fn((blob: Blob) => {
+      createdBlobs.push(blob);
+      return "blob:curve-csv-test";
+    });
+    const revokeObjectURL = vi.fn();
+    const originalCreate = URL.createObjectURL;
+    const originalRevoke = URL.revokeObjectURL;
+    Object.defineProperty(URL, "createObjectURL", {
+      configurable: true,
+      value: createObjectURL,
+    });
+    Object.defineProperty(URL, "revokeObjectURL", {
+      configurable: true,
+      value: revokeObjectURL,
+    });
+
+    const clickedLinks: { download: string; href: string }[] = [];
+    const clickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(function (this: HTMLAnchorElement) {
+        clickedLinks.push({ download: this.download, href: this.href });
+      });
+
+    try {
+      render(
+        <StudyTools
+          toolId="imaging-ct-mri-ultrasound-snr"
+          courses={[
+            course(
+              "biomedical-imaging-medical-physics-diagnostics",
+              "Biomedical Imaging & Medical Physics",
+            ),
+          ]}
+        />,
+      );
+      await user.click(screen.getByRole("button", { name: "Calculate" }));
+      expect(
+        screen.getByText("CT Hounsfield Unit HU").nextElementSibling,
+      ).toHaveTextContent("52.6316 HU");
+
+      const downloadBtn = screen.getByRole("button", {
+        name: "Download curve (.csv)",
+      });
+      expect(downloadBtn).toHaveAttribute("type", "button");
+      expect(downloadBtn).toHaveClass("copy-button");
+      const copyControl = downloadBtn.closest(".copy-control") as HTMLElement;
+
+      vi.useFakeTimers();
+      act(() => {
+        fireEvent.click(downloadBtn);
+      });
+
+      expect(createObjectURL).toHaveBeenCalledTimes(1);
+      expect(createdBlobs[0].type).toBe("text/csv;charset=utf-8");
+      expect(clickedLinks).toEqual([
+        {
+          download: "imaging-ct-mri-ultrasound-snr-curve.csv",
+          href: "blob:curve-csv-test",
+        },
+      ]);
+      expect(downloadBtn).toHaveAttribute("data-downloaded", "");
+      const csvStatus = copyControl.querySelector(
+        ".copy-status",
+      ) as HTMLElement;
+      expect(csvStatus).toHaveAttribute("aria-live", "polite");
+      expect(csvStatus.textContent).toBe("Downloaded curve CSV");
+
+      // Repeat click dedups screen-reader announcement with \u00A0
+      act(() => {
+        fireEvent.click(downloadBtn);
+      });
+      expect(csvStatus.textContent).toBe("Downloaded curve CSV\u00A0");
+
+      // Status clears after 2000ms (persistent live region returns to empty/idle), while ObjectURL revocation is deferred until 10,000ms
+      act(() => {
+        vi.advanceTimersByTime(2000);
+      });
+      expect(csvStatus.textContent).toBe("");
+      expect(csvStatus).toHaveAttribute("data-state", "idle");
+      expect(revokeObjectURL).not.toHaveBeenCalled();
+
+      act(() => {
+        vi.advanceTimersByTime(8000);
+      });
+      expect(revokeObjectURL).toHaveBeenCalledWith("blob:curve-csv-test");
+
+      // Failure path when URL.createObjectURL throws
+      createObjectURL.mockImplementationOnce(() => {
+        throw new Error("Blob blocked");
+      });
+      act(() => {
+        fireEvent.click(downloadBtn);
+      });
+      expect(downloadBtn).toHaveAttribute("data-failed", "");
+      expect(csvStatus.textContent).toBe("Download failed");
+      expect(clickSpy).toHaveBeenCalledTimes(2);
+    } finally {
+      Object.defineProperty(URL, "createObjectURL", {
+        configurable: true,
+        value: originalCreate,
+      });
+      Object.defineProperty(URL, "revokeObjectURL", {
+        configurable: true,
+        value: originalRevoke,
+      });
+    }
+  });
+
+  it("filters calculators by courseFilter, auto-selects first matching tool, and clears cleanly", async () => {
+    const user = userEvent.setup();
+    render(
+      <StudyTools
+        toolId="dilution"
+        courseFilter="biophysics"
+        courses={[course("biophysics", "Biophysics")]}
+      />,
+    );
+
+    const banner = screen
+      .getByText(/Filtered to course:/)
+      .closest(".course-filter-banner") as HTMLElement;
+    expect(banner).toHaveTextContent(/Filtered to course: Biophysics/);
+    expect(
+      within(banner).getByRole("link", { name: "Back to course" }),
+    ).toHaveAttribute("href", "#/course/biophysics");
+
+    // Auto-selects the first matching biophysics tool instead of unrelated "dilution"
+    expect(
+      await screen.findByRole("heading", {
+        name: "Worm-like chain (WLC) force",
+      }),
+    ).toBeInTheDocument();
+
+    const nav = screen.getByRole("navigation", {
+      name: "Scientific calculators",
+    });
+    expect(
+      within(nav).getByRole("link", { name: "Worm-like chain (WLC) force" }),
+    ).toHaveAttribute("href", "#/tools/wlc-polymer-force?course=biophysics");
+    expect(within(nav).queryByRole("link", { name: "Dilution" })).toBeNull();
+
+    // Clearing restores all tools
+    await user.click(
+      within(banner).getByRole("button", { name: "Show all study tools" }),
+    );
+    expect(screen.queryByText(/Filtered to course:/)).toBeNull();
+    expect(
+      within(nav).getByRole("link", { name: "Dilution" }),
+    ).toBeInTheDocument();
+  });
+
+  it("ignores unrecognized courseFilter values, preserves active calculator during search/category changes, and preserves tool ID and presets when clearing filters", async () => {
+    const user = userEvent.setup();
+    const degreeTracks: DegreeTrack[] = [
+      {
+        id: "track-biophysics",
+        title: "Biophysics Track",
+        goal: "Quantitative biology.",
+        non_credential_disclaimer: "Self-study planning track only.",
+        foundation_course_ids: ["biophysics"],
+        core_course_ids: [],
+        advanced_or_queued_course_ids: [],
+        hands_on_projects: [],
+      },
+    ];
+
+    // 1. Unrecognized courseFilter is ignored (no reflected banner or bogus link)
+    const { rerender } = render(
+      <StudyTools
+        toolId="dilution"
+        courseFilter="injected-banner"
+        courses={[course("biophysics", "Biophysics")]}
+      />,
+    );
+    expect(screen.queryByText(/Filtered to course:/)).toBeNull();
+    expect(screen.queryByText(/injected-banner/)).toBeNull();
+    expect(screen.queryByRole("link", { name: "Back to course" })).toBeNull();
+
+    // 2. Typing in search or switching category while courseFilter is active keeps active calculator mounted
+    window.location.hash =
+      "#/tools/wlc-polymer-force?course=biophysics&track=track-biophysics&persistenceLength=25&contourLength=1000";
+    rerender(
+      <StudyTools
+        toolId="wlc-polymer-force"
+        initialQuery="course=biophysics&track=track-biophysics&persistenceLength=25&contourLength=1000"
+        courseFilter="biophysics"
+        initialTrackId="track-biophysics"
+        degreeTracks={degreeTracks}
+        courses={[course("biophysics", "Biophysics")]}
+      />,
+    );
+    const lpInput = screen.getByRole("spinbutton", {
+      name: "Persistence length Lp (nm)",
+    });
+    expect(lpInput).toHaveValue(25);
+    await user.clear(lpInput);
+    await user.type(lpInput, "33");
+    await user.click(screen.getByRole("button", { name: "Calculate" }));
+    expect(
+      screen.getByText("Kuhn length b").nextElementSibling,
+    ).toHaveTextContent("66 nm");
+
+    const searchInput = screen.getByRole("searchbox", {
+      name: "Search study tools",
+    });
+    await user.type(searchInput, "Nernst");
+    // Calculator stays mounted with custom inputs & result, and !selectedInVisible notice renders
+    expect(
+      screen.getByRole("heading", {
+        name: "Worm-like chain (WLC) force",
+        level: 2,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("spinbutton", { name: "Persistence length Lp (nm)" }),
+    ).toHaveValue(33);
+    expect(
+      screen.getByText(/Select a calculator above to switch from/),
+    ).toBeInTheDocument();
+
+    await user.clear(searchInput);
+    await user.click(
+      screen.getByRole("button", { name: /Foundational STEM & Core/ }),
+    );
+    expect(
+      screen.getByRole("spinbutton", { name: "Persistence length Lp (nm)" }),
+    ).toHaveValue(33);
+    expect(
+      screen.getByText(/Select a calculator above to switch from/),
+    ).toBeInTheDocument();
+
+    // 3. Clearing ?course= deletes ONLY course while preserving tool ID, track, and preset params
+    await user.click(
+      screen.getByRole("button", { name: "Show all study tools" }),
+    );
+    expect(window.location.hash).toBe(
+      "#/tools/wlc-polymer-force?track=track-biophysics&persistenceLength=25&contourLength=1000",
+    );
+    expect(
+      screen.getByRole("spinbutton", { name: "Persistence length Lp (nm)" }),
+    ).toHaveValue(33);
+
+    // 4. Clearing ?track= deletes ONLY track while preserving tool ID and preset params
+    await user.click(
+      screen.getByRole("button", { name: "Clear track filter" }),
+    );
+    expect(window.location.hash).toBe(
+      "#/tools/wlc-polymer-force?persistenceLength=25&contourLength=1000",
+    );
+    expect(
+      screen.getByRole("spinbutton", { name: "Persistence length Lp (nm)" }),
+    ).toHaveValue(33);
   });
 });

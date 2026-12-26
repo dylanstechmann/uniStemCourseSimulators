@@ -1,6 +1,6 @@
 # Microbiology
 
-**Maturity: partial. Version: 0.2.0.**
+**Maturity: partial. Version: 0.3.0.**
 
 Quantitative mechanistic microbiology linking prokaryotic, archaeal, and viral cell architecture, diffusive supply ceilings and turgor Laplace wall stress, redox bioenergetics and proton-motive force, fermentation and degree-of-reduction electron balances, exponential and logistic growth with viable enumeration, Monod, Pirt maintenance, and chemostat optimal-productivity/washout kinetics, Arrhenius-Bigelow thermal $D$-$Z$ and Chick-Watson inactivation, operon statistical-mechanics thermodynamics and step-response dynamics, horizontal gene transfer, Luria-Delbrück fluctuation, and competitive selection rates, bacteriophage adsorption kinetics, Poisson MOI, and one-step growth, *in vitro* antimicrobial Hill $E_{\max}$, FICI, and $\beta$-lactamase kinetics, quorum sensing, biofilm Thiele reaction-diffusion, and Tilman $R^*$ crossover competition, biogeochemical syntrophic $\Delta G'$ windows and Hill diversity metrics, and multi-constraint synthetic bioprocess trade-offs.
 
@@ -27,20 +27,20 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 2 | [Microbial Bioenergetics, Redox Thermodynamics, and Proton-Motive Force](modules/02-bioenergetics-redox-pmf.md) | 7 | 5 |
 | 3 | [Central Catabolism, Fermentation Stoichiometry, and Redox Electron Balances](modules/03-catabolism-fermentation-stoichiometry.md) | 7 | 5 |
 | 4 | [Exponential Growth Kinetics, Generation Times, and Viable Enumeration](modules/04-exponential-growth-enumeration.md) | 7 | 5 |
-| 5 | [Monod Substrate-Limited Growth, Maintenance Energy, and Chemostat Washout](modules/05-monod-chemostat-washout.md) | 7 | 5 |
+| 5 | [Monod Substrate-Limited Growth, Maintenance Energy, and Chemostat Washout](modules/05-monod-chemostat-washout.md) | 9 | 5 |
 | 6 | [Thermal and Chemical Microbial Inactivation: D-Value, Z-Value, and Chick-Watson Kinetics](modules/06-thermal-chemical-inactivation.md) | 7 | 5 |
 | 7 | [Prokaryotic Gene Regulation, Operon Thermodynamics, and Two-Component Signaling](modules/07-gene-regulation-operons.md) | 7 | 5 |
 | 8 | [Horizontal Gene Transfer, Luria-Delbrück Fluctuation, and CRISPR-Cas Immunity](modules/08-gene-transfer-fluctuation-crispr.md) | 7 | 5 |
 | 9 | [Viral and Bacteriophage Replication, Poisson MOI, and One-Step Growth](modules/09-virology-poisson-moi-burst.md) | 7 | 5 |
 | 10 | [Mechanistic Antimicrobial Targets, In Vitro Susceptibility, and Resistance Kinetics](modules/10-antimicrobial-targets-resistance.md) | 7 | 5 |
-| 11 | [Quorum Sensing, Biofilm Reaction-Diffusion, and Resource Competition](modules/11-quorum-biofilms-ecology.md) | 7 | 5 |
+| 11 | [Quorum Sensing, Biofilm Reaction-Diffusion, and Resource Competition](modules/11-quorum-biofilms-ecology.md) | 9 | 5 |
 | 12 | [Biogeochemical Cycles, Nitrogen Fixation Energetics, and Microbial Community Diversity](modules/12-biogeochemical-cycles-diversity.md); [Virtual Lab: Synthetic Chemostat Growth, Thermal Inactivation, and Phage Trace Reconciliation](labs/microbial-kinetics-phage-traces.md) | 13 | 9 |
 | 13 | [Coupled Bioprocess, Containment, and Biofilm Multi-Constraint Trade-Offs](modules/13-coupled-bioprocess-containment-tradeoffs.md); [Coupled Bioprocess & Non-Pathogenic Containment Audit Project Guide (Optional, Ungraded)](assignments/bioprocess-containment-audit-project-guide.md) | 12 | 8 |
 | 14 | [Cumulative Quantitative Synthesis: Multi-Scale Physical Limits in Microbial Systems](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Model Discrimination and Parameter Identifiability in Microbial Systems](modules/15-model-identifiability-case-analysis.md) | 12 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory: 17 modules/lessons, 114 public practice items (with 17 seeded `authored-variants-v1` variants), 80 retrieval cards, 1 synthetic CSV chemostat/inactivation/phage virtual lab (`labs/microbial-kinetics-phage-traces.md`), 1 optional bioprocess containment audit project guide (`assignments/bioprocess-containment-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons, 118 public practice items (numeric, AST-allowlisted symbolic, fixed-axis interactive graph, data interpretation, multiple-select, and single-choice, with 17 seeded `authored-variants-v1` variants), 80 retrieval cards, 1 synthetic CSV chemostat/inactivation/phage virtual lab (`labs/microbial-kinetics-phage-traces.md`), 1 optional bioprocess containment audit project guide (`assignments/bioprocess-containment-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

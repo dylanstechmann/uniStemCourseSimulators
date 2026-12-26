@@ -1,0 +1,11 @@
+sample_id,data_status,locus_id,divisions_n,rep_1_beta,rep_2_beta,rep_3_beta,model_beta,shannon_H_bits,qc_status,notes
+CPG_01,synthetic-original,SynMeth-L1,0,0.8970,0.9000,0.9030,0.9000,0.4690,ok,initial high-methylation somatic baseline m0 = 0.9000 before mitotic drift
+CPG_02,synthetic-original,SynMeth-L1,10,0.7404,0.7434,0.7464,0.7434,0.8215,ok,early post-mitotic relaxation matching m* + (m0 - m*)*0.975^10
+CPG_03,synthetic-original,SynMeth-L1,20,0.6189,0.6219,0.6249,0.6219,0.9567,ok,intermediate CpG epimutation drift matching exact Markov recurrence
+CPG_04,synthetic-original,SynMeth-L1,30,0.5245,0.5275,0.5305,0.5275,0.9978,ok,approaching half-decay interval with rising site Shannon methylation entropy
+CPG_05,synthetic-original,SynMeth-L1,40,0.4513,0.4543,0.4573,0.4543,0.9940,ok,checkpoint row at n=40 divisions matching m40 = 0.4543 and H = 0.9940 bits
+CPG_06,synthetic-original,SynMeth-L1,60,0.3502,0.3532,0.3562,0.3532,0.9369,ok,late-passage relaxation past 0.50 entropy peak matching m60 = 0.3532
+CPG_07,synthetic-original,SynMeth-L1,80,0.2894,0.2924,0.2954,0.2924,0.8717,ok,approaching maintenance-de-novo equilibrium m* = 0.2000
+CPG_08,synthetic-original,SynMeth-L1,120,0.2305,0.2335,0.2365,0.2335,0.7841,ok,near-asymptotic epimutation drift plateau matching m120 = 0.2335
+CPG_09,synthetic-original,SynMeth-L1,50,0.3974,,,0.3974,0.9694,missing-replicates,missing rep_2_beta and rep_3_beta entries; preserve blanks and never zero-fill
+CPG_10,synthetic-original,SynMeth-L1,100,0.3430,0.3450,0.3470,,,incomplete-bisulfite-conversion,88% bisulfite conversion inflates apparent beta upward via unconverted unmethylated cytosines; quarantine from drift fits

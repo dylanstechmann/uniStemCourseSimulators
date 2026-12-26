@@ -887,4 +887,230 @@ describe("MyLearningView personal study dashboard", () => {
       screen.getByRole("link", { name: "Explore self-study degree tracks" }),
     ).toHaveFocus();
   });
+
+  it("renders native reading progress bars and non-interactive card-state badges from learningSummary", () => {
+    const extendedCourses: CourseSummary[] = [
+      ...courses,
+      {
+        id: "thermodynamics",
+        title: "Thermodynamics",
+        description: "Heat, work, and entropy.",
+        domain: "Physics",
+        level: "Year 2",
+        maturity: "partial",
+        version: "0.2.0",
+        lesson_count: 8,
+        limitations: ["Partial package."],
+      },
+      {
+        id: "optics",
+        title: "Optics",
+        description: "Wave and geometric optics.",
+        domain: "Physics",
+        level: "Year 3",
+        maturity: "partial",
+        version: "0.2.0",
+        lesson_count: 6,
+        limitations: ["Partial package."],
+      },
+    ];
+    const enrollments: Enrollment[] = [
+      {
+        course_id: "cell-biology",
+        content_version: "0.4.0",
+        created_at: "2026-01-01T00:00:00Z",
+      },
+      {
+        course_id: "biophysics",
+        content_version: "0.2.0",
+        created_at: "2026-01-02T00:00:00Z",
+      },
+      {
+        course_id: "circuits",
+        content_version: "0.3.0",
+        created_at: "2026-01-03T00:00:00Z",
+      },
+      {
+        course_id: "thermodynamics",
+        content_version: "0.2.0",
+        created_at: "2026-01-04T00:00:00Z",
+      },
+      {
+        course_id: "optics",
+        content_version: "0.2.0",
+        created_at: "2026-01-05T00:00:00Z",
+      },
+    ];
+    render(
+      <MyLearningView
+        courses={extendedCourses}
+        enrollments={enrollments}
+        learningSummary={{
+          "cell-biology": {
+            course_id: "cell-biology",
+            completed_lessons: 3,
+            total_lessons: 14,
+            due_cards: 14,
+            new_cards: 0,
+            scheduled_cards: 6,
+            total_cards: 20,
+          },
+          biophysics: {
+            course_id: "biophysics",
+            completed_lessons: 12,
+            total_lessons: 12,
+            due_cards: 0,
+            new_cards: 0,
+            scheduled_cards: 10,
+            total_cards: 10,
+          },
+          circuits: {
+            course_id: "circuits",
+            completed_lessons: 1,
+            total_lessons: 10,
+            due_cards: 0,
+            new_cards: 0,
+            scheduled_cards: 0,
+            total_cards: 0,
+          },
+          thermodynamics: {
+            course_id: "thermodynamics",
+            completed_lessons: 2,
+            total_lessons: 8,
+            due_cards: 0,
+            new_cards: 12,
+            scheduled_cards: 0,
+            total_cards: 12,
+          },
+          optics: {
+            course_id: "optics",
+            completed_lessons: 1,
+            total_lessons: 6,
+            due_cards: 1,
+            new_cards: 4,
+            scheduled_cards: 2,
+            total_cards: 7,
+          },
+        }}
+        bookmarks={[]}
+        hasSession
+        needsVersionReview={false}
+      />,
+    );
+
+    const enrolledSection = screen
+      .getByRole("heading", { name: "Enrolled courses", level: 2 })
+      .closest("section")!;
+
+    // Strictly one link matches the course title (badge is a non-interactive <span>, no collision)
+    const cellLinks = within(enrolledSection).getAllByRole("link", {
+      name: /Foundations of Cell/,
+    });
+    expect(cellLinks).toHaveLength(1);
+
+    // 1. Course with due cards only shows native <progress>, is-due <span>, and Review queue link
+    const cellCard = cellLinks[0].closest("article")!;
+    expect(
+      within(cellCard).getByText("3 / 14 lessons marked read"),
+    ).toBeInTheDocument();
+    const cellBar = within(cellCard).getByRole("progressbar", {
+      name: "Foundations of Cell and Molecular Biology: 3 / 14 lessons marked read",
+    });
+    expect(cellBar.tagName).toBe("PROGRESS");
+    expect(cellBar).toHaveAttribute("value", "3");
+    expect(cellBar).toHaveAttribute("max", "14");
+    const cellBadge = within(cellCard).getByText("14 cards due");
+    expect(cellBadge.tagName).toBe("SPAN");
+    expect(cellBadge).toHaveClass("learning-due-badge", "is-due");
+    expect(
+      within(cellCard).getByRole("link", { name: "Review queue" }),
+    ).toHaveAttribute("href", "#/course/cell-biology/review");
+
+    // 2. Course with 0 due and 0 new cards (all scheduled) shows caught-up <span>
+    const bioCard = within(enrolledSection)
+      .getByRole("link", { name: "Biophysics" })
+      .closest("article")!;
+    expect(
+      within(bioCard).getByText("12 / 12 lessons marked read"),
+    ).toBeInTheDocument();
+    const bioBadge = within(bioCard).getByText("All scheduled cards caught up");
+    expect(bioBadge.tagName).toBe("SPAN");
+    expect(bioBadge).toHaveClass("learning-due-badge", "is-caught-up");
+
+    // 3. Course with 0 total cards renders progress bar without due-card badge
+    const circuitsCard = within(enrolledSection)
+      .getByRole("link", { name: "Circuits I" })
+      .closest("article")!;
+    expect(
+      within(circuitsCard).getByText("1 / 10 lessons marked read"),
+    ).toBeInTheDocument();
+    expect(
+      within(circuitsCard).queryByText(/cards due|new card|caught up/i),
+    ).toBeNull();
+
+    // 4. Course with only new unreviewed cards renders is-new <span>
+    const thermoCard = within(enrolledSection)
+      .getByRole("link", { name: "Thermodynamics" })
+      .closest("article")!;
+    const thermoBadge = within(thermoCard).getByText("12 new cards");
+    expect(thermoBadge.tagName).toBe("SPAN");
+    expect(thermoBadge).toHaveClass("learning-due-badge", "is-new");
+
+    // 5. Course with both due and new cards renders combined is-due <span>
+    const opticsCard = within(enrolledSection)
+      .getByRole("link", { name: "Optics" })
+      .closest("article")!;
+    const opticsBadge = within(opticsCard).getByText("1 card due · 4 new");
+    expect(opticsBadge.tagName).toBe("SPAN");
+    expect(opticsBadge).toHaveClass("learning-due-badge", "is-due");
+  });
+
+  it("shows a non-blocking status notice when summaryUnavailable is true while still rendering enrolled cards", () => {
+    const enrollments: Enrollment[] = [
+      {
+        course_id: "cell-biology",
+        content_version: "0.4.0",
+        created_at: "2026-01-01T00:00:00Z",
+      },
+    ];
+    const { rerender } = render(
+      <MyLearningView
+        courses={courses}
+        enrollments={enrollments}
+        summaryUnavailable
+        bookmarks={[]}
+        hasSession
+        needsVersionReview={false}
+      />,
+    );
+
+    const enrolledSection = screen
+      .getByRole("heading", { name: "Enrolled courses", level: 2 })
+      .closest("section")!;
+    expect(within(enrolledSection).getByRole("status")).toHaveTextContent(
+      "Per-course reading and review counts are temporarily unavailable.",
+    );
+    expect(
+      within(enrolledSection).getByRole("link", {
+        name: "Foundations of Cell and Molecular Biology",
+      }),
+    ).toBeInTheDocument();
+
+    // Omitted when there are no enrolled courses
+    rerender(
+      <MyLearningView
+        courses={courses}
+        enrollments={[]}
+        summaryUnavailable
+        bookmarks={[]}
+        hasSession
+        needsVersionReview={false}
+      />,
+    );
+    expect(
+      screen.queryByText(
+        "Per-course reading and review counts are temporarily unavailable.",
+      ),
+    ).toBeNull();
+  });
 });

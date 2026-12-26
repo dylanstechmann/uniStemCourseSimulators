@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import { errorMessage } from "../api";
+import { benchProtocolsForCourse } from "../benchCatalog";
+import { studyToolsForCourse } from "../studyToolCatalog";
 import type {
   Appeal,
   Attempt,
@@ -110,6 +112,7 @@ export function LessonToc({ lesson }: { lesson: Lesson }) {
 }
 
 export function LessonStudy({
+  courseId,
   lesson,
   enabled,
   disabledMessage,
@@ -127,6 +130,7 @@ export function LessonStudy({
   nextLesson,
   showToc = true,
 }: {
+  courseId?: string;
   lesson: Lesson;
   enabled: boolean;
   disabledMessage?: string;
@@ -155,6 +159,29 @@ export function LessonStudy({
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+
+  const pairedTools = useMemo(
+    () => (courseId ? studyToolsForCourse(courseId) : []),
+    [courseId],
+  );
+  const pairedBench = useMemo(
+    () => (courseId ? benchProtocolsForCourse(courseId) : []),
+    [courseId],
+  );
+  const hasPairedTools = pairedTools.length > 0;
+  const hasPairedBench = pairedBench.length > 0;
+  const pairedStripLabel =
+    hasPairedTools && hasPairedBench
+      ? "Paired calculators & bench labs"
+      : hasPairedTools
+        ? "Paired calculators"
+        : "Paired bench labs";
+  const pairedStripAriaLabel =
+    hasPairedTools && hasPairedBench
+      ? "Paired calculators and bench labs"
+      : hasPairedTools
+        ? "Paired calculators"
+        : "Paired bench labs";
 
   const {
     headingIdPrefix,
@@ -258,6 +285,32 @@ export function LessonStudy({
             content depth or institutional endorsement.
           </p>
         </section>
+        {courseId && (hasPairedTools || hasPairedBench) && (
+          <aside
+            className="lesson-paired-strip"
+            aria-label={pairedStripAriaLabel}
+          >
+            <span className="lesson-paired-label">{pairedStripLabel}</span>
+            <div className="lesson-paired-links">
+              {hasPairedTools && (
+                <a
+                  className="lesson-paired-link"
+                  href={`#/tools?course=${encodeURIComponent(courseId)}`}
+                >
+                  Study tools ({pairedTools.length})
+                </a>
+              )}
+              {hasPairedBench && (
+                <a
+                  className="lesson-paired-link"
+                  href={`#/bench?course=${encodeURIComponent(courseId)}`}
+                >
+                  Bench labs ({pairedBench.length})
+                </a>
+              )}
+            </div>
+          </aside>
+        )}
         <button
           onClick={markRead}
           disabled={!enabled || busy}

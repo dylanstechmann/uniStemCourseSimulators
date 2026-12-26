@@ -1,0 +1,507 @@
+{
+  "schema_version": "1.0",
+  "id": "biomedical-imaging-phantom-ct-mri-snr-triage",
+  "version": "0.1.0",
+  "title": "Biomedical imaging phantom CT HU, MRI B₀/RF SNR & ultrasound coupling triage",
+  "layer": 2,
+  "summary": "Triage a synthetic multi-modality CT, 1.5 T MRI, and 5 MHz ultrasound tissue-mimicking QA phantom bench: verify phantom-only non-clinical scope and interlocks, inspect laser alignment and water/agar temperature stability, acquire a synthetic CT water/air HU linearity scan, measure 1.5 T MRI B0 shim linewidth and geometric distortion, measure MRI RF-coil phantom SNR and uniformity, acquire an ultrasound echo penetration and acoustic-coupling scan, park the synthetic imaging bench safely, and classify the hidden modality QA fault.",
+  "scenario": "A synthetic multi-modality biomedical imaging QA phantom (water/air CT insert, 1.5 T MRI uniformity/shim sphere, and tissue-mimicking ultrasound agar block) has flagged an image-quality failure during routine educational QA. Strictly a synthetic phantom educational model — non-operational, NOT clinical diagnosis, NOT human imaging, NOT FDA 510(k) clearance, and NOT ACR accreditation. Verify phantom-only non-clinical scope and safety interlocks first, inspect laser alignment (≤ 1.5 mm) and phantom temperature (19–23 °C), acquire a synthetic CT water/air HU linearity scan inside 80–120 kV (water ±5 HU, air -1015 to -985 HU), measure MRI B0 field homogeneity inside 10–40 ms TE (FWHM ≤ 25 Hz, distortion ≤ 1.5 mm), measure MRI RF-coil phantom SNR (≥ 60) and uniformity (≥ 82%) inside 15–90° flip angle, acquire a 5 MHz ultrasound coupling scan inside 20–50 dB gain (SNR ≥ 22 dB, depth ≥ 10 cm, interface reflection ≤ 25%), park the synthetic imaging bench in safe standby, and submit your root-cause diagnosis and corrective action.",
+  "guided_steps": [
+    "Verify phantom-only non-clinical scope, bay radiation/RF interlocks, and ferrous-exclusion boundaries before acquiring any synthetic imaging QA scans.",
+    "Inspect phantom laser-crosshair alignment (≤ 1.5 mm) and water/agar thermal equilibrium (19–23 °C) to rule out setup drift.",
+    "Acquire a synthetic CT water/air Hounsfield Unit (HU) linearity scan inside the rated 80–120 kV tube-voltage window (e.g. 100 kV; water ±5 HU, air -1015 to -985 HU).",
+    "Measure 1.5 T MRI B0 shim linewidth (≤ 25 Hz FWHM) and geometric distortion (≤ 1.5 mm) inside the rated 10–40 ms gradient-echo TE window (e.g. 20 ms).",
+    "Measure MRI RF-coil phantom SNR (≥ 60) and integral uniformity (≥ 82%) inside the rated 15–90° excitation flip-angle window (e.g. 60°).",
+    "Acquire a 5 MHz ultrasound phantom echo penetration (≥ 10 cm), SNR (≥ 22 dB), and interface reflection (≤ 25%) scan inside the linear 20–50 dB gain window (e.g. 35 dB).",
+    "Inhibit synthetic CT, MRI RF, and ultrasound transmit channels and park the phantom QA bench in safe standby before finishing.",
+    "Submit the root-cause CT, MRI, or ultrasound phantom QA fault and matching corrective action based strictly on your bench telemetry."
+  ],
+  "parameters": [
+    {
+      "name": "phantom_temp_min_c",
+      "value": 19.0,
+      "unit": "C",
+      "label": "Minimum stabilized water/agar QA phantom temperature",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Stabilizes water density, MRI T1 relaxation, and acoustic sound speed inside the synthetic teaching phantom."
+      }
+    },
+    {
+      "name": "phantom_temp_max_c",
+      "value": 23.0,
+      "unit": "C",
+      "label": "Maximum stabilized water/agar QA phantom temperature",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Upper ambient equilibration bound for repeatable synthetic QA phantom scans."
+      }
+    },
+    {
+      "name": "alignment_offset_limit_mm",
+      "value": 1.5,
+      "unit": "mm",
+      "label": "Maximum acceptable phantom isocenter laser-alignment offset",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-mit-20-309",
+        "location": "Quantitative biomedical imaging alignment tolerances and measurement uncertainty budgets"
+      }
+    },
+    {
+      "name": "ct_kv_min",
+      "value": 80.0,
+      "unit": "kV",
+      "label": "Minimum rated synthetic CT tube voltage for HU linearity verification",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-nibib-ct",
+        "location": "X-ray tube kilovoltage energy spectrum and beam attenuation in computed tomography"
+      }
+    },
+    {
+      "name": "ct_kv_max",
+      "value": 120.0,
+      "unit": "kV",
+      "label": "Maximum rated synthetic CT tube voltage for phantom HU calibration QA",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-nibib-ct",
+        "location": "Standard phantom CT acquisition kilovoltage range for tomographic attenuation reconstruction"
+      }
+    },
+    {
+      "name": "ct_water_hu_limit",
+      "value": 5.0,
+      "unit": "HU",
+      "label": "Maximum acceptable absolute water ROI mean Hounsfield Unit error",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-mit-hst582j",
+        "location": "CT linear attenuation normalization to water (0 HU) and tomographic calibration accuracy"
+      }
+    },
+    {
+      "name": "ct_air_hu_min",
+      "value": -1015.0,
+      "unit": "HU",
+      "label": "Lower acceptable CT air ROI mean Hounsfield Unit bound",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-mit-hst582j",
+        "location": "Hounsfield scale two-point anchoring of air (-1000 HU) and water (0 HU)"
+      }
+    },
+    {
+      "name": "ct_air_hu_max",
+      "value": -985.0,
+      "unit": "HU",
+      "label": "Upper acceptable CT air ROI mean Hounsfield Unit bound",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-mit-hst582j",
+        "location": "Upper tolerance bound around nominal -1000 HU air calibration anchor"
+      }
+    },
+    {
+      "name": "mri_echo_min_ms",
+      "value": 10.0,
+      "unit": "ms",
+      "label": "Minimum rated MRI gradient-echo time TE for B0 field-map sensitivity",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-nibib-mri",
+        "location": "Proton precession phase evolution and magnetic-field homogeneity measurement concepts"
+      }
+    },
+    {
+      "name": "mri_echo_max_ms",
+      "value": 40.0,
+      "unit": "ms",
+      "label": "Maximum rated MRI gradient-echo time TE before T2* phase-wrap broadening",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-nibib-mri",
+        "location": "Transverse dephasing T2* limits in gradient-echo MRI acquisitions"
+      }
+    },
+    {
+      "name": "mri_fwhm_limit_hz",
+      "value": 25.0,
+      "unit": "Hz",
+      "label": "Maximum acceptable 1.5 T MRI water-peak linewidth FWHM",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-mit-hst582j",
+        "location": "MRI B0 magnetic-field homogeneity linewidth and spatial-encoding frequency fidelity"
+      }
+    },
+    {
+      "name": "mri_distortion_limit_mm",
+      "value": 1.5,
+      "unit": "mm",
+      "label": "Maximum acceptable MRI phantom geometric grid distortion",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-mit-hst582j",
+        "location": "Frequency-encoding spatial displacement from off-resonance B0 inhomogeneity"
+      }
+    },
+    {
+      "name": "mri_flip_min_deg",
+      "value": 15.0,
+      "unit": "deg",
+      "label": "Minimum rated MRI RF excitation flip angle for phantom SNR testing",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-nibib-mri",
+        "location": "RF pulse tip angle and transverse magnetization generation in MRI"
+      }
+    },
+    {
+      "name": "mri_flip_max_deg",
+      "value": 90.0,
+      "unit": "deg",
+      "label": "Maximum rated MRI RF excitation flip angle within Ernst/SAR envelope",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-nibib-mri",
+        "location": "90-degree transverse excitation envelope and RF energy bounds"
+      }
+    },
+    {
+      "name": "mri_snr_min",
+      "value": 60.0,
+      "unit": "ratio",
+      "label": "Minimum acceptable MRI phantom signal-to-noise ratio (SNR)",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-mit-20-309",
+        "location": "Biomedical imaging detector signal-to-noise ratio quantification and noise-floor budgets"
+      }
+    },
+    {
+      "name": "mri_uniformity_min_pct",
+      "value": 82.0,
+      "unit": "%",
+      "label": "Minimum acceptable MRI phantom percent integral uniformity (PIU)",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-mit-20-309",
+        "location": "Spatial sensitivity uniformity assessment across receive-coil imaging fields"
+      }
+    },
+    {
+      "name": "us_gain_min_db",
+      "value": 20.0,
+      "unit": "dB",
+      "label": "Minimum linear ultrasound receiver TGC gain for phantom echo QA",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-nibib-ultrasound",
+        "location": "Pulse-echo ultrasound time-gain compensation for depth-dependent tissue attenuation"
+      }
+    },
+    {
+      "name": "us_gain_max_db",
+      "value": 50.0,
+      "unit": "dB",
+      "label": "Maximum linear ultrasound receiver TGC gain before amplifier saturation",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-nibib-ultrasound",
+        "location": "Dynamic-range limits and saturation clipping in diagnostic ultrasound receivers"
+      }
+    },
+    {
+      "name": "us_snr_min_db",
+      "value": 22.0,
+      "unit": "dB",
+      "label": "Minimum acceptable 5 MHz ultrasound phantom target echo SNR",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-mit-20-309",
+        "location": "Quantitative echo signal-to-noise ratio thresholds in biomedical instrumentation"
+      }
+    },
+    {
+      "name": "us_penetration_min_cm",
+      "value": 10.0,
+      "unit": "cm",
+      "label": "Minimum acceptable ultrasound penetration depth in agar phantom",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-nibib-ultrasound",
+        "location": "Acoustic attenuation and maximum resolvable depth in tissue-mimicking phantoms"
+      }
+    },
+    {
+      "name": "us_reflection_limit_pct",
+      "value": 25.0,
+      "unit": "%",
+      "label": "Maximum acceptable transducer-face acoustic interface reflection",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-nibib-ultrasound",
+        "location": "Acoustic impedance mismatch and air-gap reflection loss requiring coupling gel"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_phantom_scope_and_interlocks",
+      "label": "Verify phantom-only non-clinical scope & safety interlocks",
+      "params": []
+    },
+    {
+      "name": "inspect_phantom_alignment_and_temp",
+      "label": "Inspect phantom alignment & water/agar temperature",
+      "params": []
+    },
+    {
+      "name": "acquire_ct_hu_linearity_scan",
+      "label": "Acquire synthetic CT water/air HU linearity scan",
+      "params": [
+        {
+          "name": "tube_kv",
+          "label": "CT X-ray tube voltage",
+          "type": "number",
+          "min": 50.0,
+          "max": 150.0,
+          "unit": "kV"
+        }
+      ]
+    },
+    {
+      "name": "measure_mri_b0_shim_homogeneity",
+      "label": "Measure MRI B0 field homogeneity & shim linewidth",
+      "params": [
+        {
+          "name": "echo_ms",
+          "label": "MRI gradient-echo time TE",
+          "type": "number",
+          "min": 2.0,
+          "max": 80.0,
+          "unit": "ms"
+        }
+      ]
+    },
+    {
+      "name": "measure_mri_rf_coil_snr",
+      "label": "Measure MRI RF-coil phantom SNR & uniformity",
+      "params": [
+        {
+          "name": "flip_deg",
+          "label": "MRI RF excitation flip angle",
+          "type": "number",
+          "min": 5.0,
+          "max": 140.0,
+          "unit": "deg"
+        }
+      ]
+    },
+    {
+      "name": "acquire_ultrasound_coupling_scan",
+      "label": "Acquire ultrasound phantom echo penetration & coupling scan",
+      "params": [
+        {
+          "name": "gain_db",
+          "label": "Ultrasound receiver TGC gain",
+          "type": "number",
+          "min": 5.0,
+          "max": 75.0,
+          "unit": "dB"
+        }
+      ]
+    },
+    {
+      "name": "park_imaging_bench_standby",
+      "label": "Park synthetic imaging bench in safe standby",
+      "params": []
+    },
+    {
+      "name": "submit_imaging_triage",
+      "label": "Submit phantom QA fault diagnosis & disposition",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Primary CT, MRI, or ultrasound phantom QA fault",
+          "type": "choice",
+          "options": [
+            {
+              "value": "ct-water-hu-calibration-drift",
+              "label": "CT water/air HU calibration drift (water ROI outside ±5 HU & air ROI shifted)"
+            },
+            {
+              "value": "mri-b0-shim-inhomogeneity",
+              "label": "MRI B0 shim inhomogeneity (water FWHM > 25 Hz & geometric distortion > 1.5 mm)"
+            },
+            {
+              "value": "mri-rf-coil-snr-degradation",
+              "label": "MRI RF-coil SNR degradation (SNR < 60 & uniformity < 82% with normal B0 shim)"
+            },
+            {
+              "value": "ultrasound-acoustic-coupling-airgap",
+              "label": "Ultrasound acoustic-coupling air gap (reflection > 25%, low echo SNR & depth < 10 cm)"
+            },
+            {
+              "value": "nominal-phantom-qa-ready",
+              "label": "Nominal CT HU, MRI B0/RF SNR, and ultrasound coupling — no fault present"
+            }
+          ]
+        },
+        {
+          "name": "corrective_action",
+          "label": "Corrective action & disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "run-ct-air-water-calibration-and-reverify-hu-linearity",
+              "label": "Run CT air/water calibration procedure and re-verify HU linearity"
+            },
+            {
+              "value": "re-run-mri-b0-active-shimming-and-verify-fwhm-and-geometry",
+              "label": "Re-run MRI B0 active shimming and re-verify linewidth FWHM and geometric grid"
+            },
+            {
+              "value": "quarantine-degraded-rf-receive-coil-and-audit-preamp-chain",
+              "label": "Quarantine degraded MRI RF receive coil and audit preamplifier/cable chain"
+            },
+            {
+              "value": "degas-and-reapply-acoustic-coupling-gel-and-retest-penetration",
+              "label": "Degas and reapply ultrasound acoustic coupling gel and re-test echo penetration"
+            },
+            {
+              "value": "release-imaging-bench-without-remediation",
+              "label": "Release imaging phantom bench without remediation"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "phantom-scope-and-interlocks-verified",
+      "severity": "critical",
+      "description": "Verify phantom-only non-clinical scope, radiation/RF interlocks, and MRI ferrous-exclusion boundary before scanning.",
+      "rationale": "Explicit non-clinical phantom gating and interlock verification protect operators and enforce educational scope boundaries.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Mandatory educational imaging-bench safety precondition."
+      }
+    },
+    {
+      "id": "phantom-alignment-and-temp-checked",
+      "severity": "major",
+      "description": "Inspect phantom laser-crosshair alignment (≤ 1.5 mm) and water/agar temperature stability (19–23 °C).",
+      "rationale": "Confirming physical isocenter alignment and thermal stability rules out phantom placement errors before attributing failures to scanner hardware.",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-mit-20-309",
+        "location": "Phantom positioning and ambient stability controls in quantitative imaging measurements"
+      }
+    },
+    {
+      "id": "ct-water-air-hu-scanned",
+      "severity": "critical",
+      "description": "Acquire a synthetic CT water/air HU linearity scan inside the rated 80–120 kV window (water ±5 HU, air -1015 to -985 HU).",
+      "rationale": "Scanning inside the rated kilovoltage band isolates true CT Hounsfield calibration drift from low-kV beam-hardening artifacts.",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-nibib-ct",
+        "location": "CT attenuation linearity calibration across water and air reference media"
+      }
+    },
+    {
+      "id": "mri-b0-shim-measured",
+      "severity": "critical",
+      "description": "Measure 1.5 T MRI B0 shim linewidth (≤ 25 Hz) and geometric distortion (≤ 1.5 mm) inside the rated 10–40 ms TE window.",
+      "rationale": "Choosing TE within the phase-unwrapped window separates genuine static-field B0 shim inhomogeneity from T2* dephasing artifacts.",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-nibib-mri",
+        "location": "Magnetic-field homogeneity shimming and geometric fidelity verification in MRI"
+      }
+    },
+    {
+      "id": "mri-rf-coil-snr-measured",
+      "severity": "critical",
+      "description": "Measure MRI RF-coil phantom SNR (≥ 60) and uniformity (≥ 82%) inside the rated 15–90° flip-angle window.",
+      "rationale": "Testing near the Ernst excitation band cleanly isolates receive-coil/preamp SNR degradation from under-flipped excitation.",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-mit-20-309",
+        "location": "Imaging receiver SNR and spatial uniformity quality-assurance metrics"
+      }
+    },
+    {
+      "id": "ultrasound-coupling-scanned",
+      "severity": "critical",
+      "description": "Acquire a 5 MHz ultrasound phantom scan inside the linear 20–50 dB gain window (SNR ≥ 22 dB, depth ≥ 10 cm, reflection ≤ 25%).",
+      "rationale": "Operating within linear receiver gain distinguishes transducer-face air-gap impedance mismatch from misadjusted TGC gain.",
+      "source": {
+        "kind": "cited",
+        "source_id": "bimp-nibib-ultrasound",
+        "location": "Ultrasound acoustic coupling, impedance reflection, and depth-of-penetration QA"
+      }
+    },
+    {
+      "id": "imaging-bench-parked-safe",
+      "severity": "critical",
+      "description": "Inhibit CT, MRI RF, and ultrasound transmit channels and park the synthetic imaging bench in safe standby before submitting.",
+      "rationale": "Returning active radiation and RF transmit chains to safe standby prevents unintended exposure or coil heating.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Safe imaging-bench teardown gate."
+      }
+    },
+    {
+      "id": "imaging-fault-classified",
+      "severity": "major",
+      "description": "Classify the hidden CT HU, MRI B0 shim, MRI RF-coil SNR, or ultrasound air-gap fault accurately from visible QA telemetry.",
+      "rationale": "Pinpointing the exact failing modality subsystem prevents unnecessary recalibrations or misdirected hardware service.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Diagnostic synthesis across CT HU, MRI B0 linewidth, MRI RF SNR, and ultrasound echo coupling."
+      }
+    },
+    {
+      "id": "corrective-action-matched",
+      "severity": "critical",
+      "description": "Select the matching corrective action after completing all safe phantom QA scans and standby park; never release a faulted system.",
+      "rationale": "Releasing an imaging QA system with drifted HU calibration, poor shimming, degraded RF SNR, or air-gap coupling invalidates quantitative studies.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Critical safe-disposition gate."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "bimp-mit-hst582j",
+      "use": "Biomedical image-processing reference for CT Hounsfield attenuation scaling, MRI B0 off-resonance distortion, and Fourier spatial encoding."
+    },
+    {
+      "source_id": "bimp-mit-20-309",
+      "use": "Biomedical instrumentation reference for quantitative imaging SNR, uniformity, alignment tolerances, and noise-floor budgets."
+    },
+    {
+      "source_id": "bimp-nibib-mri",
+      "use": "Public federal educational reference for MRI proton precession, flip angles, B0 homogeneity shimming, and T1/T2* relaxation."
+    },
+    {
+      "source_id": "bimp-nibib-ct",
+      "use": "Public federal educational reference for CT X-ray kilovoltage attenuation and tomographic water/air calibration."
+    },
+    {
+      "source_id": "bimp-nibib-ultrasound",
+      "use": "Public federal educational reference for ultrasound pulse-echo penetration, time-gain compensation, and acoustic coupling gel impedance matching."
+    }
+  ],
+  "limitations": [
+    "Strictly a synthetic phantom educational model — non-operational, NOT clinical diagnosis, NOT human imaging, NOT FDA 510(k) clearance, and NOT ACR accreditation.",
+    "Uses compact analytical Hounsfield attenuation, Lorentzian B0 linewidth, Ernst-angle SNR, and 1D acoustic A-line decay models rather than full 3D filtered-backprojection, Bloch-equation k-space simulators, or clinical DICOM reconstructions.",
+    "Real clinical CT, MRI, and diagnostic ultrasound systems require licensed medical physicists, ACR/IEC phantom protocols, institutional radiation and Zone IV MRI safety controls, and regulatory compliance."
+  ]
+}

@@ -1,9 +1,10 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { api, errorMessage } from "./api";
+import { api, ApiError, errorMessage } from "./api";
 import type {
   CourseSummary,
   CurriculumMap,
   Enrollment,
+  LearningCourseSummary,
   Session,
   Source,
 } from "./types";
@@ -100,6 +101,10 @@ export default function App() {
   const [curriculum, setCurriculum] = useState<CurriculumMap | null>(null);
   const [sources, setSources] = useState<Source[]>([]);
   const [enrollments, setEnrollments] = useState<Enrollment[]>([]);
+  const [learningSummary, setLearningSummary] = useState<
+    Record<string, LearningCourseSummary>
+  >({});
+  const [summaryUnavailable, setSummaryUnavailable] = useState(false);
   const [bookmarks, setBookmarks] = useState<string[]>([]);
   const [pinnedTrackIds, setPinnedTrackIds] = useState<string[]>(() =>
     readPinnedTrackIds(),
@@ -245,6 +250,12 @@ export default function App() {
     };
   }, [startupAttempt]);
   useEffect(() => {
+    setEnrollments([]);
+    setBookmarks([]);
+    setLearningSummary({});
+    setSummaryUnavailable(false);
+  }, [session.user?.id]);
+  useEffect(() => {
     let active = true;
     if (!session.user) {
       setEnrollments([]);
@@ -340,12 +351,76 @@ export default function App() {
               : segments[0] === "learning"
                 ? "learning"
                 : "courses";
+  const isLearningPage = page === "learning";
+  const hasUser = Boolean(session.user);
+  const enrollmentCount = enrollments.length;
+  useEffect(() => {
+    if (!hasUser || enrollmentCount === 0) {
+      setLearningSummary({});
+      setSummaryUnavailable(false);
+      return;
+    }
+    if (!isLearningPage) {
+      return;
+    }
+    const controller = new AbortController();
+    setSummaryUnavailable(false);
+    api
+      .getLearningSummary({ signal: controller.signal })
+      .then((response) => {
+        if (controller.signal.aborted) return;
+        setLearningSummary(
+          Object.fromEntries(
+            response.courses.map((item) => [item.course_id, item]),
+          ),
+        );
+        setSummaryUnavailable(false);
+      })
+      .catch((reason: unknown) => {
+        if (
+          controller.signal.aborted ||
+          (reason instanceof Error && reason.name === "AbortError")
+        ) {
+          return;
+        }
+        console.warn(
+          "Unable to load learning summary",
+          reason instanceof ApiError
+            ? reason.status
+            : reason instanceof Error
+              ? reason.name
+              : "error",
+        );
+        setSummaryUnavailable(true);
+      });
+    return () => {
+      controller.abort();
+    };
+  }, [
+    hasUser,
+    session.user?.id,
+    session.user?.is_guest,
+    enrollmentCount,
+    enrollments,
+    isLearningPage,
+  ]);
   const rawTrackParam = routeParams.get("track")?.trim() ?? "";
   const initialTrackId =
     (page === "courses" || page === "tools" || page === "bench") &&
     rawTrackParam
       ? rawTrackParam
       : undefined;
+  const rawCourseParam = routeParams.get("course")?.trim() ?? "";
+  const initialCourseId =
+    (page === "tools" || page === "bench") && rawCourseParam
+      ? rawCourseParam
+      : undefined;
+  const routeToolId = page === "tools" ? decode(segments[1]) : undefined;
+  const routeProtocolId = page === "bench" ? decode(segments[1]) : undefined;
+  const simulatorParams = new URLSearchParams(routeQuery);
+  simulatorParams.delete("course");
+  simulatorParams.delete("track");
+  const simulatorQuery = simulatorParams.toString();
   const currentEnrollments = enrollments.filter((enrollment) =>
     courses.some(
       (course) =>
@@ -547,20 +622,23 @@ export default function App() {
           ) : page === "tools" ? (
             <Suspense fallback={<p role="status">Loading study tools…</p>}>
               <StudyTools
-                toolId={decode(segments[1])}
-                initialQuery={routeQuery}
+                toolId={routeToolId}
+                initialQuery={simulatorQuery}
                 courses={courses}
                 degreeTracks={curriculum?.degree_tracks ?? []}
                 initialTrackId={initialTrackId}
+                courseFilter={initialCourseId}
               />
             </Suspense>
           ) : page === "bench" ? (
             <Suspense fallback={<p role="status">Loading bench practice…</p>}>
               <BenchPractice
-                protocolId={decode(segments[1])}
-                initialQuery={routeQuery}
+                protocolId={routeProtocolId}
+                initialQuery={simulatorQuery}
+                courses={courses}
                 degreeTracks={curriculum?.degree_tracks ?? []}
                 initialTrackId={initialTrackId}
+                courseFilter={initialCourseId}
               />
             </Suspense>
           ) : page === "notebook" ? (
@@ -608,6 +686,8 @@ export default function App() {
             <MyLearningView
               courses={courses}
               enrollments={enrollments}
+              learningSummary={learningSummary}
+              summaryUnavailable={summaryUnavailable}
               bookmarks={bookmarks}
               hasSession={sessionReady && !!session.user}
               needsVersionReview={needsNotebookReview}

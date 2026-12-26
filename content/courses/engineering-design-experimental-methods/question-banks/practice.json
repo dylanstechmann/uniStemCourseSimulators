@@ -5327,6 +5327,408 @@
           "Original synthetic engineering design & experimental methods practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "engineering-design-experimental-methods-10:symbolic-taguchi-expected-loss",
+      "type": "symbolic",
+      "prompt": "A synthetic manufactured feature has target value m, process mean mu, positive process standard deviation sigma, positive functional half-tolerance d_0, and positive failure cost A_0 at deviation d_0. Under Taguchi's quadratic quality loss function L(y) = (A_0 / d_0^2) · (y - m)^2, enter a rational symbolic expression for the expected quality loss E[L(y)] in terms of A_0, d_0, mu, m, and sigma.",
+      "points": 2,
+      "objective_ids": [
+        "engineering-design-experimental-methods-10-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "(A_0 / d_0**2) * ((mu - m)**2 + sigma**2)",
+        "variables": [
+          "A_0",
+          "d_0",
+          "mu",
+          "m",
+          "sigma"
+        ],
+        "assumptions": {
+          "A_0": {
+            "positive": true
+          },
+          "d_0": {
+            "positive": true
+          },
+          "mu": {
+            "real": true
+          },
+          "m": {
+            "real": true
+          },
+          "sigma": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Expand E[(y - m)^2] = E[(y - mu)^2] + (mu - m)^2 = sigma^2 + (mu - m)^2, then multiply by the loss coefficient k = A_0 / d_0^2.",
+        "solution": "Because E[(y - m)^2] decomposes into variance plus squared mean offset, E[L(y)] = (A_0 / d_0^2) * ((mu - m)^2 + sigma^2).",
+        "lesson_ids": [
+          "engineering-design-experimental-methods-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic engineering design symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "engineering-design-experimental-methods-11:symbolic-process-capability-cp",
+      "type": "symbolic",
+      "prompt": "For a statistically controlled synthetic manufacturing process with upper specification limit USL, lower specification limit LSL (USL > LSL), and positive short-term process standard deviation sigma, enter a rational symbolic expression for the bilateral potential process capability index C_p in terms of USL, LSL, and sigma.",
+      "points": 2,
+      "objective_ids": [
+        "engineering-design-experimental-methods-11-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "(USL - LSL) / (6 * sigma)",
+        "variables": [
+          "USL",
+          "LSL",
+          "sigma"
+        ],
+        "assumptions": {
+          "USL": {
+            "real": true
+          },
+          "LSL": {
+            "real": true
+          },
+          "sigma": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Compare the total bilateral tolerance width (USL - LSL) to the natural six-sigma process spread (6 * sigma).",
+        "solution": "Potential process capability compares allowable tolerance width to six-sigma spread: C_p = (USL - LSL) / (6 * sigma).",
+        "lesson_ids": [
+          "engineering-design-experimental-methods-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic engineering design symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "engineering-design-experimental-methods-6:graph-grr-pct-tolerance-vs-sigma",
+      "type": "graph",
+      "prompt": "Using the synthetic crossed Gage R&R audit replicates below evaluated against a bilateral print tolerance width USL - LSL = 1.20 mm (obeying %Tol_GRR = 100 · 6 · sigma_GRR / 1.20 = 500 · sigma_GRR), compute each candidate gage's mean %Tolerance and plot the three (sigma_GRR, %Tol_GRR) coordinates at sigma_GRR = 0.010, 0.020, and 0.040 mm.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Gage R&R standard deviation sigma_GRR (mm)",
+          "minimum": 0,
+          "maximum": 0.05
+        },
+        "y_axis": {
+          "label": "Mean Gage R&R %Tolerance (%)",
+          "minimum": 0,
+          "maximum": 25
+        },
+        "points": [
+          {
+            "id": "gage_0p010",
+            "label": "sigma_GRR = 0.010 mm (acceptable gage)"
+          },
+          {
+            "id": "gage_0p020",
+            "label": "sigma_GRR = 0.020 mm (10% benchmark)"
+          },
+          {
+            "id": "gage_0p040",
+            "label": "sigma_GRR = 0.040 mm (marginal gage)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "gage_0p010",
+            "x": 0.01,
+            "values": [
+              4.8,
+              5.0,
+              5.2
+            ]
+          },
+          {
+            "id": "gage_0p020",
+            "x": 0.02,
+            "values": [
+              9.7,
+              10.0,
+              10.3
+            ]
+          },
+          {
+            "id": "gage_0p040",
+            "x": 0.04,
+            "values": [
+              19.6,
+              20.0,
+              20.4
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "engineering-design-experimental-methods-6-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "gage_0p010",
+            "x": 0.01,
+            "y": 5.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.3
+          },
+          {
+            "id": "gage_0p020",
+            "x": 0.02,
+            "y": 10.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.3
+          },
+          {
+            "id": "gage_0p040",
+            "x": 0.04,
+            "y": 20.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "gage_0p010_x",
+            "criterion": "Acceptable gage sigma_GRR coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first candidate gage is plotted at sigma_GRR = 0.010 mm."
+            ]
+          },
+          {
+            "id": "gage_0p010_y",
+            "criterion": "Acceptable gage mean %Tolerance coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [4.8, 5.0, 5.2] average to 5.0%."
+            ]
+          },
+          {
+            "id": "gage_0p020_x",
+            "criterion": "Benchmark gage sigma_GRR coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The second candidate gage is plotted at sigma_GRR = 0.020 mm."
+            ]
+          },
+          {
+            "id": "gage_0p020_y",
+            "criterion": "Benchmark gage mean %Tolerance coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [9.7, 10.0, 10.3] average to 10.0%."
+            ]
+          },
+          {
+            "id": "gage_0p040_x",
+            "criterion": "Marginal gage sigma_GRR coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The third candidate gage is plotted at sigma_GRR = 0.040 mm."
+            ]
+          },
+          {
+            "id": "gage_0p040_y",
+            "criterion": "Marginal gage mean %Tolerance coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [19.6, 20.0, 20.4] average to 20.0%."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three %Tolerance replicates at each gage spread and check linear scaling %Tol_GRR = 500 · sigma_GRR.",
+        "solution": "The sample means are (0.01, 5.0), (0.02, 10.0), and (0.04, 20.0), showing linear proportionality between %Tolerance and gage standard deviation sigma_GRR.",
+        "lesson_ids": [
+          "engineering-design-experimental-methods-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic engineering design interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "engineering-design-experimental-methods-5:graph-nonlinear-taylor-bias",
+      "type": "graph",
+      "prompt": "Using the synthetic Monte Carlo validation replicates below for a quadratic sensor response with second derivative f''(mu) = 4.0 mV/mm^2 (obeying second-order mean bias Bias(sigma_x) = 0.5 · f''(mu) · sigma_x^2 = 2.0 · sigma_x^2 mV), compute each spread level's mean nonlinear bias and plot the three (sigma_x, Bias) coordinates at sigma_x = 0.50, 1.00, and 1.50 mm.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Input standard deviation sigma_x (mm)",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "y_axis": {
+          "label": "Mean second-order nonlinear bias (mV)",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "points": [
+          {
+            "id": "sd_0p5",
+            "label": "sigma_x = 0.50 mm (low spread)"
+          },
+          {
+            "id": "sd_1p0",
+            "label": "sigma_x = 1.00 mm (moderate spread)"
+          },
+          {
+            "id": "sd_1p5",
+            "label": "sigma_x = 1.50 mm (wide spread)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "sd_0p5",
+            "x": 0.5,
+            "values": [
+              0.47,
+              0.5,
+              0.53
+            ]
+          },
+          {
+            "id": "sd_1p0",
+            "x": 1.0,
+            "values": [
+              1.95,
+              2.0,
+              2.05
+            ]
+          },
+          {
+            "id": "sd_1p5",
+            "x": 1.5,
+            "values": [
+              4.42,
+              4.5,
+              4.58
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "engineering-design-experimental-methods-5-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "sd_0p5",
+            "x": 0.5,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.08
+          },
+          {
+            "id": "sd_1p0",
+            "x": 1.0,
+            "y": 2.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.08
+          },
+          {
+            "id": "sd_1p5",
+            "x": 1.5,
+            "y": 4.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.08
+          }
+        ],
+        "rubric": [
+          {
+            "id": "sd_0p5_x",
+            "criterion": "Low input spread sigma_x coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The low-spread level is plotted at sigma_x = 0.50 mm."
+            ]
+          },
+          {
+            "id": "sd_0p5_y",
+            "criterion": "Low input spread mean nonlinear bias coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.47, 0.50, 0.53] average to 0.50 mV."
+            ]
+          },
+          {
+            "id": "sd_1p0_x",
+            "criterion": "Moderate input spread sigma_x coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The moderate-spread level is plotted at sigma_x = 1.00 mm."
+            ]
+          },
+          {
+            "id": "sd_1p0_y",
+            "criterion": "Moderate input spread mean nonlinear bias coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.95, 2.00, 2.05] average to 2.00 mV."
+            ]
+          },
+          {
+            "id": "sd_1p5_x",
+            "criterion": "Wide input spread sigma_x coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The wide-spread level is plotted at sigma_x = 1.50 mm."
+            ]
+          },
+          {
+            "id": "sd_1p5_y",
+            "criterion": "Wide input spread mean nonlinear bias coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [4.42, 4.50, 4.58] average to 4.50 mV."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three bias replicates at each sigma_x level and verify quadratic scaling Bias(sigma_x) = 2.0 · sigma_x^2 mV.",
+        "solution": "The sample means are (0.50, 0.50), (1.00, 2.00), and (1.50, 4.50), demonstrating quadratic growth of second-order Taylor mean bias with input standard deviation.",
+        "lesson_ids": [
+          "engineering-design-experimental-methods-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic engineering design interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

@@ -4,6 +4,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type KeyboardEvent as ReactKeyboardEvent,
   type RefObject,
 } from "react";
 import { benchCatalog, benchCategories } from "../benchCatalog";
@@ -12,7 +13,7 @@ import { studyToolCatalog } from "../studyToolCatalog";
 import type { CourseSummary, DegreeTrack } from "../types";
 
 type QuickJumpKind =
-  "Degree track" | "Course" | "Study tool" | "Bench practice";
+  "Workspace" | "Degree track" | "Course" | "Study tool" | "Bench practice";
 
 type QuickJumpItem = {
   key: string;
@@ -27,14 +28,84 @@ type QuickJumpItem = {
 const MAX_INITIAL_PER_KIND = 4;
 const MAX_FILTERED_RESULTS = 24;
 
+const WORKSPACE_SHORTCUTS: QuickJumpItem[] = [
+  {
+    key: "workspace:learning",
+    kind: "Workspace",
+    title: "My learning",
+    subtitle: "Enrolled courses, reading progress, and degree track progress",
+    href: "#/learning",
+    titleLower: "my learning",
+    haystack:
+      "my learning dashboard enrolled progress due cards bookmarks workspace",
+  },
+  {
+    key: "workspace:notes",
+    kind: "Workspace",
+    title: "My notes",
+    subtitle: "Search and review your saved lesson notes",
+    href: "#/notebook",
+    titleLower: "my notes",
+    haystack: "my notes notebook saved lesson notes export workspace",
+  },
+  {
+    key: "workspace:tools",
+    kind: "Workspace",
+    title: "Study tools",
+    subtitle: "Interactive scientific calculators and curve plots",
+    href: "#/tools",
+    titleLower: "study tools",
+    haystack: "study tools calculators equations simulators workspace",
+  },
+  {
+    key: "workspace:bench",
+    kind: "Workspace",
+    title: "Bench practice",
+    subtitle: "Formative lab procedure simulations and debriefs",
+    href: "#/bench",
+    titleLower: "bench practice",
+    haystack: "bench practice labs protocols simulations debrief workspace",
+  },
+  {
+    key: "workspace:account",
+    kind: "Workspace",
+    title: "Account",
+    subtitle: "Session controls, display preferences, export, and deletion",
+    href: "#/account",
+    titleLower: "account",
+    haystack:
+      "account and data guest sign in register theme dark mode export delete workspace",
+  },
+  {
+    key: "workspace:catalog",
+    kind: "Workspace",
+    title: "Catalog",
+    subtitle: "Browse all courses, degree tracks, and curriculum pathways",
+    href: "#/courses",
+    titleLower: "catalog",
+    haystack: "catalog course catalog home degree tracks pathways workspace",
+  },
+];
+
+const fallbackInvokers = new WeakMap<HTMLDialogElement, HTMLElement | null>();
+
 export function openQuickJumpDialog(dialog: HTMLDialogElement | null): void {
   if (!dialog || dialog.open) return;
+  const list = dialog.querySelector<HTMLElement>(".quick-jump-results");
+  if (list) list.scrollTop = 0;
   if (typeof dialog.showModal === "function") {
     dialog.showModal();
   } else {
+    fallbackInvokers.set(
+      dialog,
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null,
+    );
     dialog.setAttribute("open", "");
     dialog.querySelector<HTMLElement>("[autofocus]")?.focus();
   }
+  if (list) list.scrollTop = 0;
 }
 
 export function closeQuickJumpDialog(dialog: HTMLDialogElement | null): void {
@@ -44,6 +115,11 @@ export function closeQuickJumpDialog(dialog: HTMLDialogElement | null): void {
   } else {
     dialog.removeAttribute("open");
     dialog.dispatchEvent(new Event("close"));
+    const invoker = fallbackInvokers.get(dialog);
+    fallbackInvokers.delete(dialog);
+    if (invoker && invoker.isConnected) {
+      invoker.focus();
+    }
   }
 }
 
@@ -57,9 +133,14 @@ export function QuickJumpDialog({
   dialogRef: RefObject<HTMLDialogElement | null>;
 }) {
   const [query, setQuery] = useState("");
+  const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const optionRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const titleId = useId();
   const searchInputId = useId();
+  const listboxId = useId();
+  const optionIdPrefix = useId();
 
   useEffect(() => {
     inputRef.current?.setAttribute("autofocus", "");
@@ -71,6 +152,10 @@ export function QuickJumpDialog({
     const handleClose = () => {
       dialog.returnValue = "";
       setQuery("");
+      setActiveIndex(0);
+      if (listRef.current) {
+        listRef.current.scrollTop = 0;
+      }
     };
     dialog.addEventListener("close", handleClose);
     return () => dialog.removeEventListener("close", handleClose);
@@ -197,7 +282,13 @@ export function QuickJumpDialog({
           .toLowerCase(),
       };
     });
-    return [...trackItems, ...courseItems, ...toolItems, ...benchItems];
+    return [
+      ...WORKSPACE_SHORTCUTS,
+      ...trackItems,
+      ...courseItems,
+      ...toolItems,
+      ...benchItems,
+    ];
   }, [courses, degreeTracks]);
 
   const normalizedQuery = query.trim().toLowerCase();
@@ -205,6 +296,7 @@ export function QuickJumpDialog({
   const { visibleItems, totalMatches } = useMemo(() => {
     if (!normalizedQuery) {
       const counts: Record<QuickJumpKind, number> = {
+        Workspace: 0,
         "Degree track": 0,
         Course: 0,
         "Study tool": 0,
@@ -212,7 +304,11 @@ export function QuickJumpDialog({
       };
       const initial: QuickJumpItem[] = [];
       for (const item of allItems) {
-        if (counts[item.kind] < MAX_INITIAL_PER_KIND) {
+        const limit =
+          item.kind === "Workspace"
+            ? WORKSPACE_SHORTCUTS.length
+            : MAX_INITIAL_PER_KIND;
+        if (counts[item.kind] < limit) {
           counts[item.kind] += 1;
           initial.push(item);
         }
@@ -237,6 +333,54 @@ export function QuickJumpDialog({
       totalMatches: matched.length,
     };
   }, [allItems, normalizedQuery]);
+
+  const effectiveActiveIndex =
+    visibleItems.length > 0
+      ? Math.min(Math.max(activeIndex, 0), visibleItems.length - 1)
+      : -1;
+  const activeOptionId =
+    effectiveActiveIndex >= 0
+      ? `${optionIdPrefix}-opt-${effectiveActiveIndex}`
+      : undefined;
+
+  useEffect(() => {
+    if (!dialogRef.current?.open || effectiveActiveIndex < 0) return;
+    optionRefs.current[effectiveActiveIndex]?.scrollIntoView?.({
+      block: "nearest",
+    });
+  }, [dialogRef, effectiveActiveIndex]);
+
+  function handleInputKeyDown(event: ReactKeyboardEvent<HTMLInputElement>) {
+    if (event.nativeEvent.isComposing) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+      return;
+    }
+    if (visibleItems.length === 0) return;
+
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActiveIndex((prev) => (prev + 1) % visibleItems.length);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActiveIndex(
+        (prev) => (prev - 1 + visibleItems.length) % visibleItems.length,
+      );
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      const activeEl = optionRefs.current[effectiveActiveIndex];
+      if (activeEl) {
+        activeEl.click();
+      } else {
+        const selected = visibleItems[effectiveActiveIndex];
+        if (selected) {
+          closeQuickJumpDialog(dialogRef.current);
+          window.location.hash = selected.href.startsWith("#")
+            ? selected.href.slice(1)
+            : selected.href;
+        }
+      }
+    }
+  }
 
   const dialogAttrs = { closedby: "any" } as Record<string, string>;
 
@@ -272,12 +416,20 @@ export function QuickJumpDialog({
           ref={inputRef}
           id={searchInputId}
           type="text"
-          role="searchbox"
+          role="combobox"
+          aria-expanded={visibleItems.length > 0}
+          aria-controls={listboxId}
+          aria-activedescendant={activeOptionId}
+          aria-autocomplete="list"
           inputMode="search"
-          enterKeyHint="search"
+          enterKeyHint="go"
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Type a degree track, course, calculator, or bench simulation…"
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setActiveIndex(0);
+          }}
+          onKeyDown={handleInputKeyDown}
+          placeholder="Type a workspace page, degree track, course, calculator, or bench simulation…"
           autoComplete="off"
         />
       </div>
@@ -290,13 +442,29 @@ export function QuickJumpDialog({
             }`
           : `Showing ${visibleItems.length} quick picks out of ${totalMatches} total items`}
       </p>
-      {visibleItems.length > 0 ? (
-        <ul className="quick-jump-results">
-          {visibleItems.map((item) => (
-            <li key={item.key}>
+      <ul
+        ref={listRef}
+        id={listboxId}
+        role="listbox"
+        aria-label="Quick jump results"
+        className="quick-jump-results"
+        hidden={visibleItems.length === 0}
+      >
+        {visibleItems.map((item, index) => {
+          const isActive = index === effectiveActiveIndex;
+          return (
+            <li key={item.key} role="none">
               <a
-                className="quick-jump-result"
+                ref={(el) => {
+                  optionRefs.current[index] = el;
+                }}
+                id={`${optionIdPrefix}-opt-${index}`}
+                role="option"
+                aria-selected={isActive}
+                tabIndex={-1}
+                className={`quick-jump-result${isActive ? " is-active" : ""}`}
                 href={item.href}
+                onMouseEnter={() => setActiveIndex(index)}
                 onClick={() => closeQuickJumpDialog(dialogRef.current)}
               >
                 <span className="quick-jump-result-head">
@@ -306,12 +474,13 @@ export function QuickJumpDialog({
                 <span className="quick-jump-result-sub">{item.subtitle}</span>
               </a>
             </li>
-          ))}
-        </ul>
-      ) : (
+          );
+        })}
+      </ul>
+      {visibleItems.length === 0 && (
         <p className="empty quick-jump-empty">
-          No degree tracks, courses, study tools, or bench simulations match “
-          {query.trim()}”.
+          No workspace pages, degree tracks, courses, study tools, or bench
+          simulations match “{query.trim()}”.
         </p>
       )}
     </dialog>

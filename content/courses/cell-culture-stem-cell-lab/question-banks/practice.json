@@ -5386,6 +5386,396 @@
           "Original synthetic cell-culture and stem-cell laboratory concepts practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-3:symbolic-split-seeding-density",
+      "type": "symbolic",
+      "prompt": "In a synthetic adherent stem-cell passage, an inoculum volume V_seed (in mL) drawn from a well-mixed suspension of viable-cell concentration C_stock (in cells/mL) is seeded onto a coated culture vessel of growth surface area A_flask (in cm²). Enter a rational symbolic expression for the initial surface seeding density rho_seed (in cells/cm²) in terms of C_stock, V_seed, and A_flask.",
+      "points": 2,
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-3-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "C_stock * V_seed / A_flask",
+        "variables": [
+          "C_stock",
+          "V_seed",
+          "A_flask"
+        ],
+        "assumptions": {
+          "C_stock": {
+            "positive": true
+          },
+          "V_seed": {
+            "positive": true
+          },
+          "A_flask": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Multiply stock concentration C_stock by inoculum volume V_seed to obtain total seeded viable cells, then divide by the vessel surface area A_flask.",
+        "solution": "Total viable cells transferred equal C_stock · V_seed; distributing them over surface area A_flask gives the initial seeding density rho_seed = C_stock · V_seed / A_flask.",
+        "lesson_ids": [
+          "cell-culture-stem-cell-lab-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic cell-culture and stem-cell lab concepts symbolic formative item authored with AI assistance; no external problem imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-9:symbolic-cumulative-passage-fold-expansion",
+      "type": "symbolic",
+      "prompt": "In a synthetic two-passage stem-cell lineage ledger with no unrecorded cell loss between splits, passage 1 multiplies viable cell number by positive fold-expansion factor r_1 and passage 2 multiplies viable cell number by positive fold-expansion factor r_2. Enter a rational symbolic expression for the net cumulative fold expansion F_cum across both passages in terms of r_1 and r_2.",
+      "points": 2,
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-9-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "r_1 * r_2",
+        "variables": [
+          "r_1",
+          "r_2"
+        ],
+        "assumptions": {
+          "r_1": {
+            "positive": true
+          },
+          "r_2": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Consecutive passage fold expansions compound multiplicatively (so their base-2 logarithms add in cumulative PDL).",
+        "solution": "After passage 1 the population scales by r_1, and passage 2 scales that yield by r_2, producing net cumulative fold expansion F_cum = r_1 · r_2 rather than the sum r_1 + r_2.",
+        "lesson_ids": [
+          "cell-culture-stem-cell-lab-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic cell-culture and stem-cell lab concepts symbolic formative item authored with AI assistance; no external problem imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-2:graph-hemocytometer-count-vs-dilution",
+      "type": "graph",
+      "prompt": "Using the synthetic Improved-Neubauer counting replicates below for a stem-cell suspension at C_v = 1.20 million viable cells/mL (where each 0.0001 mL corner square obeys expected count N_sq(D) = 120 / D cells/square), compute each dilution factor's mean viable count per square N_sq and plot the three (D, N_sq) coordinates at dilution factors D = 2, 4, and 6.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Dilution factor D (dimensionless)",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "y_axis": {
+          "label": "Mean viable count per square N_sq (cells/square)",
+          "minimum": 0,
+          "maximum": 80
+        },
+        "points": [
+          {
+            "id": "dil_2x",
+            "label": "D = 2 (twofold dilution)"
+          },
+          {
+            "id": "dil_4x",
+            "label": "D = 4 (fourfold dilution)"
+          },
+          {
+            "id": "dil_6x",
+            "label": "D = 6 (sixfold dilution)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "dil_2x",
+            "x": 2,
+            "values": [
+              58.0,
+              60.0,
+              62.0
+            ]
+          },
+          {
+            "id": "dil_4x",
+            "x": 4,
+            "values": [
+              28.5,
+              30.0,
+              31.5
+            ]
+          },
+          {
+            "id": "dil_6x",
+            "x": 6,
+            "values": [
+              19.0,
+              20.0,
+              21.0
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-2-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "dil_2x",
+            "x": 2,
+            "y": 60.0,
+            "x_tolerance": 0,
+            "y_tolerance": 1.0
+          },
+          {
+            "id": "dil_4x",
+            "x": 4,
+            "y": 30.0,
+            "x_tolerance": 0,
+            "y_tolerance": 1.0
+          },
+          {
+            "id": "dil_6x",
+            "x": 6,
+            "y": 20.0,
+            "x_tolerance": 0,
+            "y_tolerance": 1.0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "dil_2x_x",
+            "criterion": "Twofold dilution factor coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The twofold dilution condition is plotted at D = 2."
+            ]
+          },
+          {
+            "id": "dil_2x_y",
+            "criterion": "Twofold-dilution mean count per square coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [58.0, 60.0, 62.0] average to N_sq(2) = 60.0 cells/square."
+            ]
+          },
+          {
+            "id": "dil_4x_x",
+            "criterion": "Fourfold dilution factor coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The fourfold dilution condition is plotted at D = 4."
+            ]
+          },
+          {
+            "id": "dil_4x_y",
+            "criterion": "Fourfold-dilution mean count per square coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [28.5, 30.0, 31.5] average to N_sq(4) = 30.0 cells/square."
+            ]
+          },
+          {
+            "id": "dil_6x_x",
+            "criterion": "Sixfold dilution factor coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The sixfold dilution condition is plotted at D = 6."
+            ]
+          },
+          {
+            "id": "dil_6x_y",
+            "criterion": "Sixfold-dilution mean count per square coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [19.0, 20.0, 21.0] average to N_sq(6) = 20.0 cells/square."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three count-per-square replicates at each dilution factor D and verify inverse dilution scaling N_sq(D) = 120 / D cells/square.",
+        "solution": "The sample means are (2, 60), (4, 30), and (6, 20), illustrating hyperbolic inverse scaling of chamber cell density across the 20-80 cells/square counting window.",
+        "lesson_ids": [
+          "cell-culture-stem-cell-lab-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic cell-culture and stem-cell lab concepts interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-5:graph-parallel-plate-shear-vs-flow",
+      "type": "graph",
+      "prompt": "Using the synthetic perfusion-channel replicates below for culture medium (viscosity 0.80 mPa·s) flowing through a parallel-plate chamber of width w = 10.0 mm and gap height h = 0.40 mm (obeying wall shear stress tau_w(Q) = 0.050 · Q Pa for Q in mL/min), compute each flow rate's mean wall shear stress tau_w and plot the three (Q, tau_w) coordinates at Q = 10, 20, and 30 mL/min.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Medium perfusion flow rate Q (mL/min)",
+          "minimum": 0,
+          "maximum": 40
+        },
+        "y_axis": {
+          "label": "Mean parallel-plate wall shear stress tau_w (Pa)",
+          "minimum": 0,
+          "maximum": 2.0
+        },
+        "points": [
+          {
+            "id": "q_10mlmin",
+            "label": "Q = 10 mL/min (low perfusion)"
+          },
+          {
+            "id": "q_20mlmin",
+            "label": "Q = 20 mL/min (moderate perfusion)"
+          },
+          {
+            "id": "q_30mlmin",
+            "label": "Q = 30 mL/min (high perfusion)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "q_10mlmin",
+            "x": 10,
+            "values": [
+              0.48,
+              0.5,
+              0.52
+            ]
+          },
+          {
+            "id": "q_20mlmin",
+            "x": 20,
+            "values": [
+              0.97,
+              1.0,
+              1.03
+            ]
+          },
+          {
+            "id": "q_30mlmin",
+            "x": 30,
+            "values": [
+              1.46,
+              1.5,
+              1.54
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-5-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "q_10mlmin",
+            "x": 10,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.04
+          },
+          {
+            "id": "q_20mlmin",
+            "x": 20,
+            "y": 1.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.04
+          },
+          {
+            "id": "q_30mlmin",
+            "x": 30,
+            "y": 1.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.04
+          }
+        ],
+        "rubric": [
+          {
+            "id": "q_10mlmin_x",
+            "criterion": "Low perfusion flow-rate coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The low perfusion condition is plotted at Q = 10 mL/min."
+            ]
+          },
+          {
+            "id": "q_10mlmin_y",
+            "criterion": "Low-perfusion mean wall shear stress coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.48, 0.50, 0.52] average to tau_w(10) = 0.50 Pa."
+            ]
+          },
+          {
+            "id": "q_20mlmin_x",
+            "criterion": "Moderate perfusion flow-rate coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The moderate perfusion condition is plotted at Q = 20 mL/min."
+            ]
+          },
+          {
+            "id": "q_20mlmin_y",
+            "criterion": "Moderate-perfusion mean wall shear stress coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.97, 1.00, 1.03] average to tau_w(20) = 1.00 Pa."
+            ]
+          },
+          {
+            "id": "q_30mlmin_x",
+            "criterion": "High perfusion flow-rate coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The high perfusion condition is plotted at Q = 30 mL/min."
+            ]
+          },
+          {
+            "id": "q_30mlmin_y",
+            "criterion": "High-perfusion mean wall shear stress coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.46, 1.50, 1.54] average to tau_w(30) = 1.50 Pa."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three shear-stress replicates at each flow rate Q and verify linear laminar Poiseuille scaling tau_w = 6 · mu · Q / (w · h²) = 0.050 · Q Pa.",
+        "solution": "The sample means are (10, 0.5), (20, 1.0), and (30, 1.5), showing direct linear growth of laminar wall shear stress with volumetric perfusion rate.",
+        "lesson_ids": [
+          "cell-culture-stem-cell-lab-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic cell-culture and stem-cell lab concepts interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

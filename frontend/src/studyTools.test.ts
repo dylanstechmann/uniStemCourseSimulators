@@ -1,6 +1,9 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { dirname, relative, resolve } from "node:path";
 import katex from "katex";
 import { describe, expect, it } from "vitest";
 import { studyToolCatalog } from "./studyToolCatalog";
+import { STUDY_TOOL_EQUATIONS } from "./studyToolSearchIndex";
 import {
   calculateStudyTool,
   studyToolCategories,
@@ -332,7 +335,7 @@ describe("scientific study calculations", () => {
 
 describe("materials and chemical engineering study tools", () => {
   it("registers the study tools and their engineering course relationships", () => {
-    expect(studyTools).toHaveLength(71);
+    expect(studyTools).toHaveLength(75);
     expect(
       studyTools.find((tool) => tool.id === "water-storage-interval")
         ?.courseIds,
@@ -769,8 +772,8 @@ describe("storage vs generation dispatch and booking custody tool", () => {
 
 describe("Wave 4 cross-track study tools", () => {
   it("categorizes every tool across the 4 track groups and resolves course-linked tools", () => {
-    expect(studyTools).toHaveLength(71);
-    expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(94);
+    expect(studyTools).toHaveLength(75);
+    expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(98);
     const validCategories = new Set(studyToolCategories.map((item) => item.id));
     for (const tool of studyTools) {
       expect(validCategories.has(tool.category)).toBe(true);
@@ -782,6 +785,7 @@ describe("Wave 4 cross-track study tools", () => {
       "boltzmann-partition-quantum-well",
       "optics-abbe-gaussian-snr",
       "protein-folding-spr-library",
+      "imaging-ct-mri-ultrasound-snr",
     ]);
     expect(
       studyToolsForCourse("nuclear-engineering").map((tool) => tool.id),
@@ -1237,8 +1241,8 @@ describe("radiation detection and measurement study tools", () => {
 });
 
 describe("Wave 13 domain-native study tools", () => {
-  it("reaches 71 tools with expected category counts", () => {
-    expect(studyTools).toHaveLength(71);
+  it("reaches 75 tools with expected category counts", () => {
+    expect(studyTools).toHaveLength(75);
     const counts = Object.fromEntries(
       studyToolCategories.map((cat) => [
         cat.id,
@@ -1247,9 +1251,9 @@ describe("Wave 13 domain-native study tools", () => {
     );
     expect(counts).toEqual({
       foundational: 20,
-      regenerative: 14,
-      "autonomous-labs": 12,
-      "facilities-nuclear": 25,
+      regenerative: 16,
+      "autonomous-labs": 13,
+      "facilities-nuclear": 26,
     });
   });
 
@@ -1639,8 +1643,8 @@ describe("Wave 15C-1 new course study tools", () => {
     "bayes-opt-gp-acquisition",
   ];
 
-  it("renders valid strict KaTeX equationTex for all 71 tools and avoids raw E-notation in Wave 15C-1 copy", () => {
-    expect(studyTools).toHaveLength(71);
+  it("renders valid strict KaTeX equationTex for all 75 tools and avoids raw E-notation in Wave 15C-1 copy", () => {
+    expect(studyTools).toHaveLength(75);
     for (const tool of studyTools) {
       expect(tool.equationTex.trim().length).toBeGreaterThan(0);
       const html = katex.renderToString(tool.equationTex, {
@@ -1719,6 +1723,7 @@ describe("Wave 15C-1 new course study tools", () => {
       "optics-abbe-gaussian-snr",
       "semiconductor-pn-mosfet-lithography",
       "vision-stereo-depth-ransac",
+      "imaging-ct-mri-ultrasound-snr",
     ]);
   });
 
@@ -1863,9 +1868,9 @@ describe("Wave 16C-1 new course study tools", () => {
     "hvac-cleanroom-ach-psychrometrics",
   ];
 
-  it("renders strict KaTeX equationTex for all 71 tools, matches studyToolCatalog parity, uses camelCase field IDs, and enforces synthetic/limitations copy without raw E-notation", () => {
-    expect(studyTools).toHaveLength(71);
-    expect(studyToolCatalog).toHaveLength(71);
+  it("renders strict KaTeX equationTex for all 75 tools, matches studyToolCatalog parity, uses camelCase field IDs, and enforces synthetic/limitations copy without raw E-notation", () => {
+    expect(studyTools).toHaveLength(75);
+    expect(studyToolCatalog).toHaveLength(75);
     expect(
       studyTools.map(({ id, category, title, description, courseIds }) => ({
         id,
@@ -2043,7 +2048,11 @@ describe("Wave 16C-1 new course study tools", () => {
       studyToolsForCourse("computational-biology-bioinformatics").map(
         (t) => t.id,
       ),
-    ).toEqual(["bioinformatics-fba-hill-fdr", "synbio-rbs-toggle-burden"]);
+    ).toEqual([
+      "bioinformatics-fba-hill-fdr",
+      "synbio-rbs-toggle-burden",
+      "epigenetics-methylation-gompertz-clock",
+    ]);
   });
 
   it("computes cleanroom HEPA decay rate, remaining particle fraction, t_99, envelope load, and ERV sensible savings", () => {
@@ -2096,10 +2105,10 @@ describe("Wave 17C-1 new course study tools", () => {
     "water-ro-osmotic-uv-disinfection",
   ];
 
-  it("reaches 71 tools covering 94 courses with strict camelCase field IDs, strict KaTeX, catalog parity, and clean synthetic/limitations copy", () => {
-    expect(studyTools).toHaveLength(71);
-    expect(studyToolCatalog).toHaveLength(71);
-    expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(94);
+  it("reaches 75 tools covering 98 courses with strict camelCase field IDs, strict KaTeX, catalog parity, and clean synthetic/limitations copy", () => {
+    expect(studyTools).toHaveLength(75);
+    expect(studyToolCatalog).toHaveLength(75);
+    expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(98);
     expect(
       studyTools.map(({ id, category, title, description, courseIds }) => ({
         id,
@@ -2328,5 +2337,353 @@ describe("Wave 17C-1 new course study tools", () => {
         "water-resources-closed-loop-environmental-engineering",
       ).map((t) => t.id),
     ).toEqual(["water-ro-osmotic-uv-disinfection"]);
+  });
+});
+
+describe("Wave 18C-1 new course study tools & equation search index", () => {
+  const wave18Ids: StudyToolId[] = [
+    "imaging-ct-mri-ultrasound-snr",
+    "power-buck-mosfet-bldc-drive",
+    "catalysis-thiele-effectiveness-breakthrough",
+    "epigenetics-methylation-gompertz-clock",
+  ];
+
+  it("keeps studyToolCatalog (75 tools, 98 courses) and STUDY_TOOL_EQUATIONS in exact sync with strict KaTeX and camelCase fields", () => {
+    expect(studyToolCatalog).toHaveLength(75);
+    expect(studyTools).toHaveLength(75);
+    expect(
+      new Set(studyToolCatalog.flatMap((tool) => tool.courseIds)).size,
+    ).toBe(98);
+    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(75);
+    for (const tool of studyTools) {
+      expect(STUDY_TOOL_EQUATIONS[tool.id]).toBe(tool.equation);
+    }
+
+    const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
+    const strictCamelCase = /^[a-z][a-zA-Z0-9]*$/;
+    for (const id of wave18Ids) {
+      const tool = studyTools.find((item) => item.id === id)!;
+      for (const field of tool.fields) {
+        expect(field.id).toMatch(strictCamelCase);
+      }
+      const html = katex.renderToString(tool.equationTex, {
+        displayMode: true,
+        throwOnError: true,
+        strict: "error",
+      });
+      expect(html).toContain("katex");
+      expect(html).not.toContain("katex-error");
+      expect(tool.assumptions.toLowerCase()).toContain("synthetic");
+      expect(tool.assumptions.toLowerCase()).toContain("non-operational");
+      expect(tool.assumptions.toLowerCase()).toContain("limitations");
+      for (const text of [
+        tool.title,
+        tool.description,
+        tool.equation,
+        tool.assumptions,
+        ...tool.fields.map((field) => field.label),
+      ]) {
+        expect(text).not.toMatch(rawENotation);
+      }
+      for (const row of calculate(id)) {
+        expect(row.label).not.toMatch(rawENotation);
+        expect(row.unit).not.toMatch(rawENotation);
+      }
+    }
+  });
+
+  it("computes CT HU, Beer–Lambert transmission, MRI SPGR Ernst angle, and ultrasound reflection with overflow/underflow guards", () => {
+    const res = calculate("imaging-ct-mri-ultrasound-snr");
+    const e1 = Math.exp(-20 / 1000);
+    const ernstDeg = (Math.acos(e1) * 180) / Math.PI;
+    const rad15 = (15 * Math.PI) / 180;
+    const spgr15 = ((1 - e1) * Math.sin(rad15)) / (1 - e1 * Math.cos(rad15));
+    const refl = ((7.8 - 1.63) / (7.8 + 1.63)) ** 2 * 100;
+
+    expect(res[0].value).toBeCloseTo((1000 * (0.2 - 0.19)) / 0.19, 6);
+    expect(res[1].value).toBeCloseTo(100 * Math.exp(-2), 6);
+    expect(res[2].value).toBeCloseTo(ernstDeg, 6);
+    expect(res[3].value).toBeCloseTo(spgr15, 6);
+    expect(res[4].value).toBeCloseTo(refl, 6);
+    expect(res[5].value).toBeCloseTo(100 - refl, 6);
+    expect(res[4].value + res[5].value).toBeCloseTo(100, 8);
+
+    // At Ernst angle, SPGR signal equals sqrt((1 - E1)/(1 + E1))
+    const atErnst = calculate("imaging-ct-mri-ultrasound-snr", {
+      flipDeg: String(ernstDeg),
+    });
+    expect(atErnst[3].value).toBeCloseTo(Math.sqrt((1 - e1) / (1 + e1)), 6);
+
+    // Boundary flip angles 0° and 180° give exact zero SPGR signal
+    expect(
+      calculate("imaging-ct-mri-ultrasound-snr", { flipDeg: "0" })[3].value,
+    ).toBe(0);
+    expect(
+      calculate("imaging-ct-mri-ultrasound-snr", { flipDeg: "180" })[3].value,
+    ).toBe(0);
+
+    // Matched acoustic impedances -> 0% reflection, 100% transmission, even at 1e300 MRayl
+    const matched = calculate("imaging-ct-mri-ultrasound-snr", {
+      z1Mrayl: "1e300",
+      z2Mrayl: "1e300",
+    });
+    expect(matched[4].value).toBe(0);
+    expect(matched[5].value).toBe(100);
+
+    // Overflow / underflow guards
+    expect(() =>
+      calculate("imaging-ct-mri-ultrasound-snr", {
+        trMs: "1e-320",
+        t1Ms: "1e10",
+      }),
+    ).toThrow(/underflows|numeric range/);
+    expect(() =>
+      calculate("imaging-ct-mri-ultrasound-snr", {
+        muTissueCm: "1e200",
+        pathCm: "1e200",
+      }),
+    ).toThrow(/numeric range/);
+    expect(() =>
+      calculate("imaging-ct-mri-ultrasound-snr", { muWaterCm: "0" }),
+    ).toThrow(/greater than 0/);
+    expect(
+      studyToolsForCourse("biomedical-imaging-medical-physics-diagnostics").map(
+        (t) => t.id,
+      ),
+    ).toEqual(["imaging-ct-mri-ultrasound-snr"]);
+  });
+
+  it("computes buck converter duty, ripple, CCM/DCM margin, MOSFET losses, and thermal margin with domain/overflow guards", () => {
+    const res = calculate("power-buck-mosfet-bldc-drive");
+    expect(res[0].value).toBeCloseTo(0.5, 6);
+    expect(res[1].value).toBeCloseTo(6 / 4.7, 6);
+    expect(res[2].value).toBeCloseTo(5 - 3 / 4.7, 6);
+    expect(res[3].value).toBeCloseTo(0.3125, 6);
+    expect(res[4].value).toBeCloseTo(0.24, 6);
+    expect(res[5].value).toBeCloseTo(0.5525, 6);
+    expect(res[6].value).toBeCloseTo(47.1, 6);
+    expect(res[7].value).toBeCloseTo(77.9, 6);
+
+    // Zero load current -> zero loss, junction at ambient, negative CCM margin
+    const noLoad = calculate("power-buck-mosfet-bldc-drive", { ioutA: "0" });
+    expect(noLoad[2].value).toBeLessThan(0);
+    expect(noLoad[5].value).toBe(0);
+    expect(noLoad[6].value).toBe(25);
+
+    // V_out = V_in -> duty = 1, ripple = 0
+    const fullDuty = calculate("power-buck-mosfet-bldc-drive", { voutV: "24" });
+    expect(fullDuty[0].value).toBe(1);
+    expect(fullDuty[1].value).toBe(0);
+
+    // Domain and numeric range guards
+    expect(() =>
+      calculate("power-buck-mosfet-bldc-drive", { voutV: "30" }),
+    ).toThrow(/cannot exceed input bus voltage/);
+    expect(() =>
+      calculate("power-buck-mosfet-bldc-drive", {
+        ambientC: "125",
+        tJMaxC: "125",
+      }),
+    ).toThrow(/must exceed ambient/);
+    expect(() =>
+      calculate("power-buck-mosfet-bldc-drive", {
+        tSwitchNs: "12000",
+        freqKhz: "100",
+      }),
+    ).toThrow(/switching period/);
+    expect(() =>
+      calculate("power-buck-mosfet-bldc-drive", {
+        inductanceUh: "1e200",
+        freqKhz: "1e200",
+      }),
+    ).toThrow(/numeric range/);
+    expect(
+      studyToolsForCourse("power-electronics-motor-drives-actuation").map(
+        (t) => t.id,
+      ),
+    ).toEqual(["power-buck-mosfet-bldc-drive"]);
+  });
+
+  it("computes spherical Thiele modulus, smooth effectiveness factor, Weisz–Prater, and breakthrough time across all regimes", () => {
+    const res = calculate("catalysis-thiele-effectiveness-breakthrough");
+    const phi = Math.SQRT2;
+    const eta = (3 / (phi * phi)) * (phi / Math.tanh(phi) - 1);
+    expect(res[0].value).toBeCloseTo(phi, 6);
+    expect(res[1].value).toBeCloseTo(eta, 6);
+    expect(res[2].value).toBeCloseTo(1.0, 6);
+    expect(res[3].value).toBeCloseTo(30, 6);
+    expect(res[4].value).toBeCloseTo(630, 6);
+    expect(res[5].value).toBeCloseTo(10.5, 6);
+
+    // Small-phi Taylor branch (phi = 1e-4) smoothly approaches 1 without cancellation
+    const smallPhi = calculate("catalysis-thiele-effectiveness-breakthrough", {
+      radiusMm: "0.001",
+      kFirstS: "0.01",
+      dEffCm2S: "0.01",
+    });
+    expect(smallPhi[0].value).toBeCloseTo(1e-4, 8);
+    expect(smallPhi[1].value).toBeCloseTo(1 - 1e-8 / 15, 10);
+
+    // Large-phi asymptotic branch (phi = 1000) avoids cosh/sinh overflow and equals 3*(phi-1)/phi^2
+    const largePhi = calculate("catalysis-thiele-effectiveness-breakthrough", {
+      radiusMm: "100",
+      kFirstS: "100",
+      dEffCm2S: "0.01",
+    });
+    expect(largePhi[0].value).toBeCloseTo(1000, 6);
+    expect(largePhi[1].value).toBeCloseTo((3 * 999) / 1e6, 8);
+
+    // Non-adsorbing tracer (capacityRatio = 0) -> t_st === t_void
+    const nonAdsorbing = calculate(
+      "catalysis-thiele-effectiveness-breakthrough",
+      { capacityRatio: "0" },
+    );
+    expect(nonAdsorbing[4].value).toBeCloseTo(nonAdsorbing[3].value, 8);
+
+    // Overflow guard on extreme k / D_eff
+    expect(() =>
+      calculate("catalysis-thiele-effectiveness-breakthrough", {
+        kFirstS: "1e305",
+        dEffCm2S: "1e-10",
+      }),
+    ).toThrow(/numeric range/);
+    expect(
+      studyToolsForCourse(
+        "chemical-reaction-engineering-catalysis-separations",
+      ).map((t) => t.id),
+    ).toEqual(["catalysis-thiele-effectiveness-breakthrough"]);
+  });
+
+  it("computes bulk CpG methylation confounding, maintenance drift, and Gompertz MRDT with range guards", () => {
+    const res = calculate("epigenetics-methylation-gompertz-clock");
+    const expectedDrift = 0.9 * 0.995 ** 50;
+    expect(res[0].value).toBeCloseTo(0.61, 6);
+    expect(res[1].value).toBeCloseTo(-0.24, 6);
+    expect(res[2].value).toBeCloseTo(expectedDrift, 6);
+    expect(res[3].value).toBeCloseTo(0.9 - expectedDrift, 6);
+    expect(res[4].value).toBeCloseTo(Math.LN2 / 0.085, 6);
+
+    // Pure cell type 1 (f1 = 1) -> zero confounding shift; zero divisions -> zero maintenance loss
+    const pure = calculate("epigenetics-methylation-gompertz-clock", {
+      fracCellType1: "1",
+      divisions: "0",
+    });
+    expect(pure[0].value).toBeCloseTo(0.85, 8);
+    expect(pure[1].value).toBeCloseTo(0, 8);
+    expect(pure[2].value).toBeCloseTo(0.9, 8);
+    expect(pure[3].value).toBeCloseTo(0, 8);
+
+    // Perfect fidelity (p_m = 1) retains beta0 even across many divisions
+    const perfect = calculate("epigenetics-methylation-gompertz-clock", {
+      maintenanceFidelity: "1",
+      divisions: "1000",
+    });
+    expect(perfect[2].value).toBeCloseTo(0.9, 8);
+    expect(perfect[3].value).toBeCloseTo(0, 8);
+
+    // Overflow / underflow & domain guards
+    expect(() =>
+      calculate("epigenetics-methylation-gompertz-clock", {
+        gompertzRatePerYr: "1e-320",
+      }),
+    ).toThrow(/numeric range/);
+    expect(() =>
+      calculate("epigenetics-methylation-gompertz-clock", {
+        divisions: "1e308",
+        maintenanceFidelity: "0.01",
+      }),
+    ).toThrow(/numeric range/);
+    expect(() =>
+      calculate("epigenetics-methylation-gompertz-clock", {
+        fracCellType1: "1.2",
+      }),
+    ).toThrow(/at most 1/);
+    expect(
+      studyToolsForCourse("epigenetics-multiomics-aging-biomarkers").map(
+        (t) => t.id,
+      ),
+    ).toEqual(["epigenetics-methylation-gompertz-clock"]);
+  });
+
+  it("references only existing disk course directories and covers every authored course across 75 tools", () => {
+    const coursesDir = resolve(process.cwd(), "../content/courses");
+    const diskCourses = new Set(
+      readdirSync(coursesDir, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => entry.name),
+    );
+    expect(diskCourses.size).toBe(98);
+    expect(studyToolCatalog).toHaveLength(75);
+
+    const coveredCourses = new Set<string>();
+    for (const item of studyToolCatalog) {
+      for (const courseId of item.courseIds) {
+        expect(diskCourses.has(courseId)).toBe(true);
+        coveredCourses.add(courseId);
+      }
+    }
+    expect(coveredCourses.size).toBe(diskCourses.size);
+  });
+
+  it("forbids production source files from importing eager studyTools or studyToolCurves barrels", () => {
+    const srcDir = resolve(process.cwd(), "src");
+    const forbiddenBarrels = new Set([
+      resolve(srcDir, "studyTools"),
+      resolve(srcDir, "studyToolCurves"),
+    ]);
+    const excludedFiles = new Set([
+      resolve(srcDir, "studyTools.ts"),
+      resolve(srcDir, "studyToolCurves.ts"),
+    ]);
+    const directBarrelPattern =
+      /^(?:\.\.?\/)+(?:studyTools|studyToolCurves)(?:\.[cm]?[jt]sx?)?$/;
+    const importSpecifierPattern =
+      /(?:from\s+|import\s*\(\s*|import\s+)(["'])([^"']+)\1/g;
+
+    const productionFiles: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const fullPath = resolve(dir, entry.name);
+        if (entry.isDirectory()) {
+          walk(fullPath);
+          continue;
+        }
+        if (
+          !entry.isFile() ||
+          !/\.tsx?$/.test(entry.name) ||
+          /\.test\.tsx?$/.test(entry.name) ||
+          excludedFiles.has(fullPath)
+        ) {
+          continue;
+        }
+        productionFiles.push(fullPath);
+      }
+    };
+    walk(srcDir);
+
+    expect(productionFiles.length).toBeGreaterThan(20);
+
+    const offenders: string[] = [];
+    for (const filePath of productionFiles) {
+      const source = readFileSync(filePath, "utf8")
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .replace(/^\s*\/\/.*$/gm, "");
+      for (const match of source.matchAll(importSpecifierPattern)) {
+        const specifier = match[2];
+        if (!specifier.startsWith(".")) continue;
+        const resolved = resolve(
+          dirname(filePath),
+          specifier.replace(/\.[cm]?[jt]sx?$/, ""),
+        );
+        if (
+          forbiddenBarrels.has(resolved) ||
+          directBarrelPattern.test(specifier)
+        ) {
+          offenders.push(`${relative(srcDir, filePath)} -> ${specifier}`);
+        }
+      }
+    }
+
+    expect(offenders).toEqual([]);
   });
 });

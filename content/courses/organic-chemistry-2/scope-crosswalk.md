@@ -1,6 +1,6 @@
 # Organic Chemistry II Scope Crosswalk
 
-This crosswalk covers `organic-chemistry-2` version `0.2.0` (14 proposed weeks, 16 modules/lessons, deepened on 2026-12-21 across core modules 1–12 with first-principles KaTeX derivations, quantitative scaling/regime tables, model-breakdown analyses, 108 practice items, and 76 retrieval cards). It is an AI-assisted comparison against official public MIT OpenCourseWare, UCI OpenCourseWare, and OpenStax Organic Chemistry pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or clinical validation.
+This crosswalk covers `organic-chemistry-2` version `0.3.0` (14 proposed weeks, 16 modules/lessons; 112 formative practice items across 7 item types including +2 AST-allowlisted `symbolic` and +2 fixed-axis `graph` items added in Wave 18D on 2026-12-25; deepened on 2026-12-21 across core modules 1–12 with first-principles KaTeX derivations, quantitative scaling/regime tables, model-breakdown analyses, and 76 retrieval cards). It is an AI-assisted comparison against official public MIT OpenCourseWare, UCI OpenCourseWare, and OpenStax Organic Chemistry pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or clinical validation.
 
 ## Comparator boundaries
 

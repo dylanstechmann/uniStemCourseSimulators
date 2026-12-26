@@ -1,6 +1,6 @@
 # Laboratory Safety and Biosafety
 
-**Maturity: partial. Version: 0.2.0.**
+**Maturity: partial. Version: 0.3.0.**
 
 Assess biological risk, apply Biosafety Level 1 and 2 practices, select and use biological safety cabinets, decontaminate and sterilize with verification, work safely with human materials and hazardous chemicals, and respond to exposures. This is layer 1 of the wet-lab practice track: the safety foundation the cell-culture and molecular layers assume.
 
@@ -36,7 +36,7 @@ The [project guide](assignments/ipsc-project-biosafety-plan-guide.md) asks for a
 
 ## Assessment and study policy
 
-Every lesson has public formative items (numeric, single-choice and multiple-select) mapped to its objectives, plus retrieval cards. One zero-point case-studio prompt asks for a risk assessment and control plan. Nothing is graded.
+Every lesson has public formative items (numeric, symbolic, interactive graph, single-choice and multiple-select, including 2 AST-allowlisted symbolic items and 2 fixed-axis interactive graph items added in version 0.3.0 across Lessons 2, 3, and 4; 74 items total) mapped to its objectives, plus retrieval cards. One zero-point case-studio prompt asks for a risk assessment and control plan. Nothing is graded.
 
 ## Current limitations
 
