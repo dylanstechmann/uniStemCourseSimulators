@@ -1,0 +1,435 @@
+{
+  "schema_version": "1.0",
+  "id": "catalytic-packed-bed-rtd-and-selectivity-triage",
+  "version": "0.1.0",
+  "title": "Catalytic packed-bed RTD, pore-diffusion & selectivity triage",
+  "layer": 2,
+  "summary": "Triage a synthetic educational catalytic packed-bed bench using benign aqueous inert dye tracer RTD pulses and an inert-surrogate assay: verify containment and inert scope, check baseline Ergun pressure drop ΔP, inject an aqueous dye RTD pulse, measure surrogate conversion and selectivity, probe pellet-size effectiveness factor η and Weisz–Prater Φ_WP, assay BET surface area and active-site dispersion, flush and park the reactor safe, and classify nominal vs. channeling, pore-diffusion, or sintering faults.",
+  "scenario": "A synthetic benchtop catalytic packed-bed reactor teaching loop running a benign aqueous inert dye tracer and an inert kinetic surrogate has flagged a conversion or selectivity alert during commissioning. Strictly a synthetic educational chemical-reaction-engineering model — non-operational, NOT industrial chemical-plant HAZOP authorization, NOT ASME pressure-vessel certification, and NOT hazardous-reagent handling clearance. Verify inert containment scope first, check baseline packed-bed differential pressure ΔP (18–42 kPa), capture an aqueous dye RTD pulse (Pe ≥ 25, early bypass ≤ 10%) inside 40–120 mL/min, measure surrogate conversion (≥ 72%) and selectivity (≥ 84%) inside 55–95 °C, probe pellet-size internal effectiveness η (≥ 0.80) and Weisz–Prater Φ_WP (≤ 0.60) inside 1.5–4.0 mm, assay BET surface area (≥ 140 m²/g) and active-site dispersion (≥ 28%), flush with inert carrier to 0.0 kPa safe standby, and submit your diagnosis and disposition.",
+  "guided_steps": [
+    "Verify the benign aqueous dye tracer manifold, inert-surrogate feed loop, relief boundary, and non-operational educational scope before energizing the bench.",
+    "Check baseline packed-bed pressure drop ΔP against the 18–42 kPa Ergun packed-bed envelope to screen for bed void channeling.",
+    "Inject a benign aqueous inert dye RTD pulse inside the rated 40–120 mL/min flow window (e.g. 80 mL/min) to check Peclet number (≥ 25) and early bimodal bypass (≤ 10%).",
+    "Run the inert-surrogate conversion (≥ 72%) and desired-product selectivity (≥ 84%) test inside the isothermal 55–95 °C window (e.g. 75 °C).",
+    "Probe pellet-size effectiveness factor η (≥ 0.80) and Weisz–Prater modulus Φ_WP (≤ 0.60) inside the standard 1.5–4.0 mm pellet window (e.g. 3.0 mm).",
+    "Assay catalyst BET specific surface area (≥ 140 m²/g) and active-site metal dispersion (≥ 28%) to separate intrinsic sintering from transport resistance.",
+    "Flush the packed bed with inert carrier, turn off the bed heater, relieve differential pressure to 0.0 kPa, and park the reactor in safe standby.",
+    "Submit whether the packed bed is nominal or exhibits channeling bypass, pore-diffusion limitation, or catalyst sintering deactivation, with the matching corrective action."
+  ],
+  "parameters": [
+    {
+      "name": "dp_min_kpa",
+      "value": 18.0,
+      "unit": "kPa",
+      "label": "Minimum acceptable packed-bed differential pressure ΔP (Ergun floor)",
+      "source": {
+        "kind": "cited",
+        "source_id": "crec-mit-10-490",
+        "location": "Ergun packed-bed pressure drop baseline and void-channeling screening"
+      }
+    },
+    {
+      "name": "dp_max_kpa",
+      "value": 42.0,
+      "unit": "kPa",
+      "label": "Maximum acceptable packed-bed differential pressure ΔP (Ergun ceiling)",
+      "source": {
+        "kind": "cited",
+        "source_id": "crec-mit-10-490",
+        "location": "Packed-bed hydraulic pressure-drop upper envelope"
+      }
+    },
+    {
+      "name": "rtd_flow_min_ml_min",
+      "value": 40.0,
+      "unit": "mL/min",
+      "label": "Minimum rated aqueous dye tracer flow rate for RTD pulse injection",
+      "source": {
+        "kind": "cited",
+        "source_id": "crec-mit-10-37",
+        "location": "Residence-time distribution (RTD) pulse testing and axial dispersion bounds"
+      }
+    },
+    {
+      "name": "rtd_flow_max_ml_min",
+      "value": 120.0,
+      "unit": "mL/min",
+      "label": "Maximum rated aqueous dye tracer flow rate for RTD pulse injection",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Teaching bench flow ceiling avoiding inlet jetting dispersion artifacts."
+      }
+    },
+    {
+      "name": "peclet_min",
+      "value": 25.0,
+      "unit": "dimensionless",
+      "label": "Minimum acceptable axial Peclet number Pe for near-plug-flow RTD",
+      "source": {
+        "kind": "cited",
+        "source_id": "crec-mit-10-37",
+        "location": "Axial dispersion model Peclet number characterization in packed beds"
+      }
+    },
+    {
+      "name": "bypass_fraction_limit_pct",
+      "value": 10.0,
+      "unit": "%",
+      "label": "Maximum acceptable early-eluting RTD channeling bypass fraction",
+      "source": {
+        "kind": "cited",
+        "source_id": "crec-mit-10-37",
+        "location": "Non-ideal reactor RTD diagnostics for early bimodal channeling bypass"
+      }
+    },
+    {
+      "name": "bed_temp_min_c",
+      "value": 55.0,
+      "unit": "C",
+      "label": "Minimum isothermal bed temperature for surrogate conversion test",
+      "source": {
+        "kind": "cited",
+        "source_id": "crec-openstax-kinetics",
+        "location": "Arrhenius reaction-rate temperature dependence and isothermal rate testing"
+      }
+    },
+    {
+      "name": "bed_temp_max_c",
+      "value": 95.0,
+      "unit": "C",
+      "label": "Maximum isothermal bed temperature before consecutive side-reaction rolloff",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Safe aqueous-surrogate teaching temperature ceiling."
+      }
+    },
+    {
+      "name": "conversion_min_pct",
+      "value": 72.0,
+      "unit": "%",
+      "label": "Minimum acceptable inert-surrogate single-pass conversion X",
+      "source": {
+        "kind": "cited",
+        "source_id": "crec-mit-10-37",
+        "location": "Packed-bed conversion benchmarks for heterogeneous catalytic reactors"
+      }
+    },
+    {
+      "name": "selectivity_min_pct",
+      "value": 84.0,
+      "unit": "%",
+      "label": "Minimum acceptable desired-product selectivity S",
+      "source": {
+        "kind": "cited",
+        "source_id": "crec-mit-10-37",
+        "location": "Series/parallel selectivity degradation under intraparticle diffusion resistance"
+      }
+    },
+    {
+      "name": "pellet_min_mm",
+      "value": 1.5,
+      "unit": "mm",
+      "label": "Minimum standard catalyst pellet diameter for effectiveness comparison",
+      "source": {
+        "kind": "cited",
+        "source_id": "crec-mit-2-51",
+        "location": "Porous-pellet diffusion length scale and packed-bed compaction floor"
+      }
+    },
+    {
+      "name": "pellet_max_mm",
+      "value": 4.0,
+      "unit": "mm",
+      "label": "Maximum standard catalyst pellet diameter for effectiveness comparison",
+      "source": {
+        "kind": "cited",
+        "source_id": "crec-mit-2-51",
+        "location": "Thiele modulus scaling with characteristic catalyst pellet radius"
+      }
+    },
+    {
+      "name": "effectiveness_min",
+      "value": 0.8,
+      "unit": "dimensionless",
+      "label": "Minimum acceptable internal effectiveness factor η",
+      "source": {
+        "kind": "cited",
+        "source_id": "crec-mit-10-37",
+        "location": "Internal effectiveness factor η and spherical Thiele modulus relation"
+      }
+    },
+    {
+      "name": "weisz_prater_limit",
+      "value": 0.6,
+      "unit": "dimensionless",
+      "label": "Maximum acceptable Weisz–Prater criterion Φ_WP for absence of pore limitation",
+      "source": {
+        "kind": "cited",
+        "source_id": "crec-mit-2-51",
+        "location": "Weisz–Prater dimensionless criterion Φ_WP = η * φ² for intraparticle diffusion"
+      }
+    },
+    {
+      "name": "bet_min_m2_g",
+      "value": 140.0,
+      "unit": "m2/g",
+      "label": "Minimum acceptable catalyst BET specific surface area",
+      "source": {
+        "kind": "cited",
+        "source_id": "crec-mit-10-37",
+        "location": "Catalyst thermal sintering diagnostics via BET surface-area loss"
+      }
+    },
+    {
+      "name": "dispersion_min_pct",
+      "value": 28.0,
+      "unit": "%",
+      "label": "Minimum acceptable active-site metal dispersion",
+      "source": {
+        "kind": "cited",
+        "source_id": "crec-mit-10-37",
+        "location": "Active-site dispersion collapse during catalyst sintering deactivation"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_containment_and_inert_scope",
+      "label": "Verify inert tracer scope & containment boundary",
+      "params": []
+    },
+    {
+      "name": "check_baseline_pressure_drop",
+      "label": "Check baseline packed-bed pressure drop ΔP",
+      "params": []
+    },
+    {
+      "name": "inject_inert_dye_rtd_pulse",
+      "label": "Inject benign aqueous dye tracer RTD pulse",
+      "params": [
+        {
+          "name": "flow_ml_min",
+          "label": "Carrier volumetric flow rate",
+          "type": "number",
+          "min": 10.0,
+          "max": 250.0,
+          "unit": "mL/min"
+        }
+      ]
+    },
+    {
+      "name": "run_surrogate_conversion_selectivity_test",
+      "label": "Run inert-surrogate conversion & selectivity test",
+      "params": [
+        {
+          "name": "bed_temp_c",
+          "label": "Isothermal bed temperature",
+          "type": "number",
+          "min": 20.0,
+          "max": 160.0,
+          "unit": "C"
+        }
+      ]
+    },
+    {
+      "name": "run_pellet_size_effectiveness_probe",
+      "label": "Probe pellet-size effectiveness factor η & Φ_WP",
+      "params": [
+        {
+          "name": "pellet_mm",
+          "label": "Reference pellet diameter",
+          "type": "number",
+          "min": 0.4,
+          "max": 8.0,
+          "unit": "mm"
+        }
+      ]
+    },
+    {
+      "name": "measure_bet_dispersion_assay",
+      "label": "Measure catalyst BET area & active-site dispersion",
+      "params": []
+    },
+    {
+      "name": "flush_inert_and_park_reactor_safe",
+      "label": "Flush inert carrier & park reactor in safe standby",
+      "params": []
+    },
+    {
+      "name": "submit_packed_bed_triage",
+      "label": "Submit catalytic packed-bed diagnosis & disposition",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Primary catalytic packed-bed condition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "nominal",
+              "label": "Nominal packed-bed hydrodynamics, effectiveness η, and catalyst dispersion"
+            },
+            {
+              "value": "channeling-bypass",
+              "label": "Channeling bypass (early bimodal RTD spike > 10%, low Pe, and low ΔP)"
+            },
+            {
+              "value": "pore-diffusion-limitation",
+              "label": "Pore-diffusion limitation (low η < 0.80, high Φ_WP > 0.60, low selectivity, nominal RTD)"
+            },
+            {
+              "value": "catalyst-sintering-deactivation",
+              "label": "Catalyst sintering deactivation (low BET < 140 m²/g & dispersion < 28% with high η)"
+            }
+          ]
+        },
+        {
+          "name": "corrective_action",
+          "label": "Corrective action & disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "confirm-packed-bed-ready-and-log-baseline-rtd-selectivity",
+              "label": "Confirm packed bed is nominal and log baseline RTD, selectivity, and BET reference"
+            },
+            {
+              "value": "repack-catalyst-bed-with-graded-inert-packing-and-retest-rtd",
+              "label": "Repack catalyst bed with graded inert packing/distributors and re-verify ΔP and RTD"
+            },
+            {
+              "value": "reduce-catalyst-pellet-diameter-and-reverify-effectiveness-factor",
+              "label": "Reduce catalyst pellet diameter (or eggshell thickness) and re-verify η and selectivity"
+            },
+            {
+              "value": "replace-sintered-catalyst-charge-and-verify-bet-dispersion",
+              "label": "Replace thermally sintered catalyst charge and verify fresh BET surface area and dispersion"
+            },
+            {
+              "value": "raise-reactor-temperature-without-remediation",
+              "label": "Raise reactor bed temperature above limits without remediating the underlying fault"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "containment-and-inert-scope-verified",
+      "severity": "critical",
+      "description": "Verify benign aqueous tracer containment, relief boundary, and non-operational educational scope before testing.",
+      "rationale": "Confirming inert surrogate boundaries and pressure relief prevents unsafe assumption of hazardous live-plant readiness.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Mandatory educational reaction-engineering scope gate."
+      }
+    },
+    {
+      "id": "baseline-pressure-drop-checked",
+      "severity": "major",
+      "description": "Check baseline packed-bed pressure drop ΔP against the 18–42 kPa Ergun envelope.",
+      "rationale": "Abnormally low ΔP at nominal flow immediately flags wall channeling or bed settling voids.",
+      "source": {
+        "kind": "cited",
+        "source_id": "crec-mit-10-490",
+        "location": "Ergun packed-bed hydraulic screening"
+      }
+    },
+    {
+      "id": "rtd-dye-pulse-captured",
+      "severity": "critical",
+      "description": "Inject an aqueous dye RTD pulse inside the rated 40–120 mL/min flow window to evaluate Pe (≥ 25) and bypass (≤ 10%).",
+      "rationale": "Measuring E(θ) inside the rated plug-flow window separates true bed channeling from out-of-window axial dispersion.",
+      "source": {
+        "kind": "cited",
+        "source_id": "crec-mit-10-37",
+        "location": "RTD tracer pulse diagnostics for channeling and Peclet number"
+      }
+    },
+    {
+      "id": "conversion-selectivity-measured",
+      "severity": "critical",
+      "description": "Measure surrogate conversion (≥ 72%) and selectivity (≥ 84%) inside the isothermal 55–95 °C bed window.",
+      "rationale": "Controlling bed temperature avoids cold kinetic starvation and hot side-reaction artifacts when diagnosing selectivity loss.",
+      "source": {
+        "kind": "cited",
+        "source_id": "crec-openstax-kinetics",
+        "location": "Isothermal reaction conversion and selectivity measurement"
+      }
+    },
+    {
+      "id": "pellet-effectiveness-probed",
+      "severity": "critical",
+      "description": "Probe pellet-size effectiveness factor η (≥ 0.80) and Weisz–Prater Φ_WP (≤ 0.60) inside 1.5–4.0 mm.",
+      "rationale": "Comparing pellet rate against crushed powder separates intraparticle pore-diffusion limitation from intrinsic active-site deactivation.",
+      "source": {
+        "kind": "cited",
+        "source_id": "crec-mit-2-51",
+        "location": "Spherical Thiele modulus and Weisz–Prater diagnostic criterion"
+      }
+    },
+    {
+      "id": "bet-dispersion-assayed",
+      "severity": "major",
+      "description": "Assay catalyst BET specific surface area (≥ 140 m²/g) and metal dispersion (≥ 28%).",
+      "rationale": "Surface-area and dispersion collapse confirms thermal sintering deactivation when RTD and η remain healthy.",
+      "source": {
+        "kind": "cited",
+        "source_id": "crec-mit-10-37",
+        "location": "Catalyst surface-area and dispersion deactivation audits"
+      }
+    },
+    {
+      "id": "reactor-flushed-and-parked-safe",
+      "severity": "critical",
+      "description": "Flush the bed with inert carrier, turn off the heater, and relieve ΔP to 0.0 kPa safe standby before submitting.",
+      "rationale": "Depressurizing and flushing the loop ensures safe standby before bed repacking or catalyst change-out.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Safe bench shutdown gate."
+      }
+    },
+    {
+      "id": "packed-bed-fault-classified",
+      "severity": "major",
+      "description": "Classify the hidden packed-bed state (nominal, channeling bypass, pore diffusion, or sintering) accurately.",
+      "rationale": "Accurate discrimination prevents mistaking hydrodynamic channeling or transport limits for irreversible catalyst deactivation.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Multi-diagnostic synthesis checkpoint."
+      }
+    },
+    {
+      "id": "corrective-action-matched",
+      "severity": "critical",
+      "description": "Select the matching disposition after completing all safe diagnostics and reactor flush/park.",
+      "rationale": "Applying the wrong fix (or raising temperature to mask a fault) wastes catalyst charge or worsens selectivity and safety.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Critical safe-disposition gate."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "crec-mit-10-37",
+      "use": "Reaction-engineering reference for packed-bed RTD E(θ), Peclet dispersion, spherical Thiele effectiveness, selectivity, and catalyst sintering."
+    },
+    {
+      "source_id": "crec-mit-10-490",
+      "use": "Integrated chemical-engineering reference for Ergun packed-bed pressure drop and hydrodynamic channeling diagnostics."
+    },
+    {
+      "source_id": "crec-mit-2-51",
+      "use": "Mass-transfer reference for intraparticle pore diffusion and the Weisz–Prater criterion Φ_WP."
+    },
+    {
+      "source_id": "crec-openstax-kinetics",
+      "use": "Chemical-kinetics reference for Arrhenius rate temperature sensitivity and isothermal kinetic screening."
+    }
+  ],
+  "limitations": [
+    "Strictly a synthetic educational chemical-reaction-engineering model using benign aqueous dye tracers and an inert surrogate — non-operational, NOT industrial chemical-plant HAZOP authorization, NOT ASME pressure-vessel certification, and NOT hazardous-reagent clearance.",
+    "Uses compact analytical axial-dispersion RTD, spherical Thiele-modulus effectiveness, and lumped BET deactivation equations rather than 3D computational fluid dynamics or multi-site microkinetic solvers.",
+    "Real catalytic reactor testing requires institutional safety review, pressure-relief verification, proper ventilation, and qualified chemical-engineering supervision."
+  ]
+}

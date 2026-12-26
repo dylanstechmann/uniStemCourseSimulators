@@ -8,7 +8,8 @@ export type SchematicGroup =
   | "wave15-optics-microfluidics"
   | "wave16-hardware-energy"
   | "wave17-microsystems-water"
-  | "wave18-power-imaging";
+  | "wave18-power-imaging"
+  | "wave19-analytical-control";
 
 export const SCHEMATIC_GROUP_BY_PROTOCOL: Record<string, SchematicGroup> = {
   // Wave 4–5 & 14D hardware & engineering schematics (6)
@@ -63,6 +64,12 @@ export const SCHEMATIC_GROUP_BY_PROTOCOL: Record<string, SchematicGroup> = {
   // Wave 18C-2 synchronous buck converter & biomedical imaging phantom QA schematics (2)
   "power-converter-buck-thermal-and-gate-drive-triage": "wave18-power-imaging",
   "biomedical-imaging-phantom-ct-mri-snr-triage": "wave18-power-imaging",
+  // Wave 19C-2 catalytic packed-bed, mass-spec ESI-TOF & robotics Kalman/compliance schematics (3)
+  "catalytic-packed-bed-rtd-and-selectivity-triage":
+    "wave19-analytical-control",
+  "mass-spec-esi-tuning-and-mass-calibration-triage":
+    "wave19-analytical-control",
+  "robotics-kalman-imu-and-compliance-triage": "wave19-analytical-control",
 };
 
 export const SCHEMATIC_PROTOCOLS = new Set(

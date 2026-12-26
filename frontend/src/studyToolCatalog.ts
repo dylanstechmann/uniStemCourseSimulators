@@ -73,7 +73,11 @@ export type StudyToolId =
   | "imaging-ct-mri-ultrasound-snr"
   | "power-buck-mosfet-bldc-drive"
   | "catalysis-thiele-effectiveness-breakthrough"
-  | "epigenetics-methylation-gompertz-clock";
+  | "epigenetics-methylation-gompertz-clock"
+  | "cryo-vitrification-warming-osmotic"
+  | "mass-spec-quadrupole-tof-resolution"
+  | "control-lqr-kalman-mpc-horizon"
+  | "plasma-lawson-vacuum-conductance";
 
 export type StudyToolCategory =
   "foundational" | "regenerative" | "autonomous-labs" | "facilities-nuclear";
@@ -973,6 +977,63 @@ export const studyToolCatalog: StudyToolMeta[] = [
       "computational-biology-bioinformatics",
       "molecular-biology",
       "genetics",
+    ],
+  },
+  {
+    id: "cryo-vitrification-warming-osmotic",
+    category: "regenerative",
+    title:
+      "Cryobiology: Boyle–van ’t Hoff osmosis, vitrification margin & nanowarming",
+    description:
+      "Compute Boyle–van ’t Hoff equilibrium cell volume, vitrification critical cooling and warming rate margins, and spherical volumetric nanowarming thermal gradients.",
+    courseIds: [
+      "cryobiology-biopreservation-low-temperature-biophysics",
+      "cell-culture-practice",
+      "biophysics",
+      "regenerative-medicine",
+    ],
+  },
+  {
+    id: "mass-spec-quadrupole-tof-resolution",
+    category: "foundational",
+    title:
+      "Mass spectrometry: TOF flight time, quadrupole Mathieu q & resolving power",
+    description:
+      "Compute linear TOF drift time, quadrupole RF stability parameter Mathieu q and low-mass cutoff, FWHM resolving power, and ppm mass accuracy.",
+    courseIds: [
+      "mass-spectrometry-proteomics-bioanalytical-instrumentation",
+      "analytical-chemistry",
+      "biochemistry",
+      "physics-em",
+      "organic-chemistry",
+    ],
+  },
+  {
+    id: "control-lqr-kalman-mpc-horizon",
+    category: "autonomous-labs",
+    title:
+      "Optimal control: scalar DARE LQR, steady-state Kalman gain & decay horizon",
+    description:
+      "Solve the discrete-time scalar algebraic Riccati equation (DARE) for steady-state LQR gain and closed-loop pole, compute steady-state Kalman gain and posterior variance, and compare Q/R decay horizons.",
+    courseIds: [
+      "optimal-control-state-estimation-robot-manipulation",
+      "feedback-control",
+      "robotics-mechatronics",
+      "computer-vision-perception-autonomous-robotics",
+    ],
+  },
+  {
+    id: "plasma-lawson-vacuum-conductance",
+    category: "facilities-nuclear",
+    title:
+      "Plasma physics: Debye length, Lawson triple product & UHV pump-down",
+    description:
+      "Compute electron Debye length, D–T Lawson triple-product ignition ratio, series effective pumping speed, outgassing base pressure, and UHV exponential pump-down pressure.",
+    courseIds: [
+      "plasma-physics-fusion-vacuum-cryogenic-systems",
+      "nuclear-engineering",
+      "nuclear-thermal-hydraulics-materials",
+      "thermodynamics",
     ],
   },
 ];

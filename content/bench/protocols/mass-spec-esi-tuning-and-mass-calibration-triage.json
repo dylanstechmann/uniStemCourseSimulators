@@ -1,0 +1,421 @@
+{
+  "schema_version": "1.0",
+  "id": "mass-spec-esi-tuning-and-mass-calibration-triage",
+  "version": "0.1.0",
+  "title": "ESI-TOF mass-spec tuning, mass calibration & vacuum triage",
+  "layer": 2,
+  "summary": "Triage a synthetic educational ESI-TOF mass spectrometer using a benign synthetic calibrant mix: verify ESI HV interlocks and non-operational scope, inspect foreline (mTorr) and TOF analyzer (µTorr) vacuum gauges, infuse neat calibrant for ppm mass-axis accuracy, run matrix-spiked vs. neat TIC suppression checks, measure TOF resolving power and peak tailing, verify MCP detector linearity, ramp HV to 0.0 kV safe standby, and classify nominal vs. mass-axis drift, ESI ion suppression, or vacuum leak faults.",
+  "scenario": "A synthetic benchtop ESI-TOF mass spectrometer running a benign synthetic peptide/calibrant tuning mix (reference m/z 556.2771) has triggered a mass-accuracy, sensitivity, or resolution QA flag before a teaching lab. Strictly a synthetic educational bioanalytical model — non-operational, NOT clinical diagnostic LC-MS validation, NOT forensic toxicology testing, and NOT GMP/CLIA qualification. Verify ESI enclosure HV interlocks and scope first, read foreline (≤ 60 mTorr) and TOF analyzer (≤ 10 µTorr) vacuum gauges, infuse neat calibrant inside 2.8–4.2 kV (|Δm/z| ≤ 5 ppm, neat TIC ≥ 400 kcps), run the matrix-spiked suppression check inside 10–40 µL/min (TIC drop ≤ 60%), measure TOF resolving power (R ≥ 18000) and tailing (≤ 1.35) inside 220–360 °C desolvation, verify detector linearity (R² ≥ 0.995), park ESI HV at 0.0 kV safe standby, and submit your diagnosis and corrective action.",
+  "guided_steps": [
+    "Verify the enclosed ESI HV door interlock, source exhaust vent, benign synthetic calibrant mix, and non-operational educational scope before enabling spray voltage.",
+    "Read foreline Pirani (≤ 60 mTorr) and TOF analyzer ion-gauge (≤ 10 µTorr) vacuum telemetry to screen for manifold leaks.",
+    "Infuse neat synthetic calibrant (m/z 556.2771) inside the stable 2.8–4.2 kV Taylor-cone window (e.g. 3.5 kV) to check mass error (±5 ppm) and neat TIC (≥ 400 kcps).",
+    "Run the matrix-spiked vs. neat ESI comparison inside the rated 10–40 µL/min microflow window (e.g. 20 µL/min) to detect matrix ion suppression (> 60% TIC drop).",
+    "Measure TOF resolving power (≥ 18000) and 10%-height peak asymmetry (≤ 1.35) inside the rated 220–360 °C desolvation window (e.g. 300 °C).",
+    "Verify MCP/TOF detector dark baseline noise (≤ 120 cps) and 3-decade response linearity (R² ≥ 0.995) to rule out detector faults.",
+    "Ramp ESI capillary HV to 0.0 kV, stop syringe infusion, and park the mass spectrometer in safe standby before concluding.",
+    "Submit whether the ESI-TOF system is nominal or exhibits mass-axis drift, ESI ion suppression, or a vacuum manifold leak, with the matching corrective action."
+  ],
+  "parameters": [
+    {
+      "name": "foreline_limit_mtorr",
+      "value": 60.0,
+      "unit": "mTorr",
+      "label": "Maximum acceptable roughing foreline pressure",
+      "source": {
+        "kind": "cited",
+        "source_id": "ppfv-nist-vacuum",
+        "location": "Foreline Pirani vacuum gauge operating bounds for turbomolecular backing"
+      }
+    },
+    {
+      "name": "analyzer_limit_utorr",
+      "value": 10.0,
+      "unit": "uTorr",
+      "label": "Maximum acceptable TOF flight-tube analyzer pressure",
+      "source": {
+        "kind": "cited",
+        "source_id": "ppfv-nist-vacuum",
+        "location": "High-vacuum analyzer mean-free-path requirements and manifold leak thresholds"
+      }
+    },
+    {
+      "name": "spray_kv_min",
+      "value": 2.8,
+      "unit": "kV",
+      "label": "Minimum stable ESI Taylor-cone spray voltage",
+      "source": {
+        "kind": "cited",
+        "source_id": "mspb-ncbi-proteins",
+        "location": "Electrospray ionization (ESI) capillary voltage onset for stable ion generation"
+      }
+    },
+    {
+      "name": "spray_kv_max",
+      "value": 4.2,
+      "unit": "kV",
+      "label": "Maximum safe ESI spray voltage before corona discharge onset",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Teaching ESI source ceiling preventing corona discharge instability."
+      }
+    },
+    {
+      "name": "mass_error_limit_ppm",
+      "value": 5.0,
+      "unit": "ppm",
+      "label": "Maximum acceptable calibrant mass-accuracy error |Δm/z|",
+      "source": {
+        "kind": "cited",
+        "source_id": "mspb-nist-msdc",
+        "location": "High-resolution TOF m/z peak centroiding and ppm mass-calibration tolerance"
+      }
+    },
+    {
+      "name": "neat_tic_min_kcps",
+      "value": 400.0,
+      "unit": "kcps",
+      "label": "Minimum acceptable neat calibrant total ion current (TIC)",
+      "source": {
+        "kind": "cited",
+        "source_id": "mspb-mit-5-310",
+        "location": "Analytical instrument baseline sensitivity verification using neat standards"
+      }
+    },
+    {
+      "name": "esi_flow_min_ul_min",
+      "value": 10.0,
+      "unit": "uL/min",
+      "label": "Minimum rated syringe infusion flow rate for ESI suppression testing",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Lower stability floor for synthetic microflow syringe infusion."
+      }
+    },
+    {
+      "name": "esi_flow_max_ul_min",
+      "value": 40.0,
+      "unit": "uL/min",
+      "label": "Maximum rated syringe infusion flow rate before ESI desolvation flooding",
+      "source": {
+        "kind": "cited",
+        "source_id": "mspb-ncbi-proteins",
+        "location": "ESI droplet desolvation limits and flow-dependent ionization efficiency"
+      }
+    },
+    {
+      "name": "suppression_drop_limit_pct",
+      "value": 60.0,
+      "unit": "%",
+      "label": "Maximum acceptable matrix-spiked TIC suppression drop relative to neat standard",
+      "source": {
+        "kind": "cited",
+        "source_id": "mspb-mit-5-310",
+        "location": "Post-extraction matrix-spike response ratio and ESI ion-suppression screening"
+      }
+    },
+    {
+      "name": "desolv_temp_min_c",
+      "value": 220.0,
+      "unit": "C",
+      "label": "Minimum ESI desolvation gas temperature avoiding solvent-cluster adducts",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic ESI source desolvation floor."
+      }
+    },
+    {
+      "name": "desolv_temp_max_c",
+      "value": 360.0,
+      "unit": "C",
+      "label": "Maximum ESI desolvation gas temperature avoiding thermal fragmentation",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic ESI source thermal-stability ceiling."
+      }
+    },
+    {
+      "name": "resolving_power_min",
+      "value": 18000.0,
+      "unit": "m/dm",
+      "label": "Minimum acceptable TOF resolving power R = m / Δm_FWHM",
+      "source": {
+        "kind": "cited",
+        "source_id": "mspb-nist-msdc",
+        "location": "TOF mass-spectrometer resolving power definition and collisional broadening"
+      }
+    },
+    {
+      "name": "tailing_limit",
+      "value": 1.35,
+      "unit": "ratio",
+      "label": "Maximum acceptable 10%-height m/z peak tailing asymmetry factor",
+      "source": {
+        "kind": "cited",
+        "source_id": "mspb-nist-msdc",
+        "location": "Peak shape asymmetry and residual-gas scattering tailing diagnostics"
+      }
+    },
+    {
+      "name": "baseline_limit_cps",
+      "value": 120.0,
+      "unit": "cps",
+      "label": "Maximum acceptable MCP detector dark baseline count rate",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic TOF detector dark-count verification bound."
+      }
+    },
+    {
+      "name": "linearity_r2_min",
+      "value": 0.995,
+      "unit": "R2",
+      "label": "Minimum acceptable 3-decade detector calibration linearity R²",
+      "source": {
+        "kind": "cited",
+        "source_id": "mspb-mit-5-310",
+        "location": "Analytical detector calibration linearity audit"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_esi_interlocks_and_calibrant_scope",
+      "label": "Verify ESI HV interlock & calibrant scope",
+      "params": []
+    },
+    {
+      "name": "read_vacuum_manifold_gauges",
+      "label": "Read foreline & TOF analyzer vacuum gauges",
+      "params": []
+    },
+    {
+      "name": "infuse_neat_calibrant_mass_axis",
+      "label": "Infuse neat calibrant for mass-axis ppm scan",
+      "params": [
+        {
+          "name": "spray_kv",
+          "label": "ESI capillary spray voltage",
+          "type": "number",
+          "min": 1.0,
+          "max": 6.5,
+          "unit": "kV"
+        }
+      ]
+    },
+    {
+      "name": "run_matrix_spike_suppression_test",
+      "label": "Run matrix-spiked vs. neat ESI suppression test",
+      "params": [
+        {
+          "name": "flow_ul_min",
+          "label": "Syringe infusion flow rate",
+          "type": "number",
+          "min": 2.0,
+          "max": 120.0,
+          "unit": "uL/min"
+        }
+      ]
+    },
+    {
+      "name": "measure_tof_resolving_power_and_tailing",
+      "label": "Measure TOF resolving power & peak tailing",
+      "params": [
+        {
+          "name": "desolv_temp_c",
+          "label": "Desolvation gas temperature",
+          "type": "number",
+          "min": 100.0,
+          "max": 500.0,
+          "unit": "C"
+        }
+      ]
+    },
+    {
+      "name": "verify_detector_linearity_and_baseline",
+      "label": "Verify MCP detector baseline & linearity",
+      "params": []
+    },
+    {
+      "name": "vent_source_and_park_ms_standby",
+      "label": "Disable ESI HV (0 kV) & park MS in standby",
+      "params": []
+    },
+    {
+      "name": "submit_ms_triage",
+      "label": "Submit ESI-TOF mass-spec diagnosis & disposition",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Primary ESI-TOF instrument condition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "nominal",
+              "label": "Nominal vacuum, mass-axis calibration, matrix recovery, and TOF resolving power"
+            },
+            {
+              "value": "mass-axis-drift",
+              "label": "Mass-axis drift (systematic |Δm/z| > 5 ppm while TIC, matrix recovery, and vacuum nominal)"
+            },
+            {
+              "value": "esi-ion-suppression",
+              "label": "ESI ion suppression (matrix-spiked TIC drop > 60% while neat standard and mass axis nominal)"
+            },
+            {
+              "value": "vacuum-manifold-leak",
+              "label": "Vacuum manifold leak (analyzer > 10 µTorr, foreline > 60 mTorr, peak tailing & low R)"
+            }
+          ]
+        },
+        {
+          "name": "corrective_action",
+          "label": "Corrective action & disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "confirm-esi-tof-calibrated-and-release-for-teaching-acquisition",
+              "label": "Confirm ESI-TOF tuning and calibration pass QA and release for teaching acquisition"
+            },
+            {
+              "value": "recalibrate-tof-mass-axis-with-lock-mass-standard-and-reverify-ppm",
+              "label": "Recalibrate TOF flight-tube mass axis with lock-mass standard and re-verify ±5 ppm"
+            },
+            {
+              "value": "dilute-and-desalt-matrix-sample-and-reverify-post-column-tic-ratio",
+              "label": "Dilute/desalt matrix sample (SPE cleanup) and re-verify matrix-to-neat TIC recovery"
+            },
+            {
+              "value": "isolate-vacuum-manifold-replace-leaking-seal-and-reverify-base-pressure",
+              "label": "Isolate vacuum manifold, replace leaking seal/gasket, and re-verify base pressure and R"
+            },
+            {
+              "value": "raise-spray-voltage-above-limit-and-skip-calibration",
+              "label": "Raise ESI voltage above corona limits and acquire spectra without remediation"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "esi-interlocks-and-scope-verified",
+      "severity": "critical",
+      "description": "Verify ESI HV door interlock, source exhaust, benign calibrant mix, and non-operational educational scope.",
+      "rationale": "High-voltage electrospray needles and volatile mobile-phase vapors require verified interlocks and clear educational boundaries.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Mandatory ESI-MS bench safety gate."
+      }
+    },
+    {
+      "id": "vacuum-manifold-gauges-checked",
+      "severity": "critical",
+      "description": "Check foreline (≤ 60 mTorr) and TOF analyzer (≤ 10 µTorr) vacuum gauges before interpreting spectral resolution.",
+      "rationale": "Residual-gas scattering from a vacuum leak degrades TOF resolving power and creates peak tailing.",
+      "source": {
+        "kind": "cited",
+        "source_id": "ppfv-nist-vacuum",
+        "location": "Foreline and high-vacuum analyzer pressure diagnostics"
+      }
+    },
+    {
+      "id": "neat-calibrant-mass-axis-scanned",
+      "severity": "critical",
+      "description": "Infuse neat calibrant inside the stable 2.8–4.2 kV window to measure Δm/z (±5 ppm) and neat TIC (≥ 400 kcps).",
+      "rationale": "Operating inside the Taylor-cone stability band separates true mass-axis drift from spray dropout or corona discharge.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mspb-nist-msdc",
+        "location": "Neat calibrant centroiding and ppm mass-accuracy audit"
+      }
+    },
+    {
+      "id": "matrix-suppression-ratio-measured",
+      "severity": "critical",
+      "description": "Run matrix-spiked vs. neat ESI comparison inside 10–40 µL/min to screen for > 60% TIC suppression.",
+      "rationale": "Comparing matrix-spiked against neat standard at controlled microflow isolates charge-competition ion suppression from source flooding.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mspb-mit-5-310",
+        "location": "Matrix-spike recovery and ESI ion-suppression evaluation"
+      }
+    },
+    {
+      "id": "tof-resolving-power-checked",
+      "severity": "major",
+      "description": "Measure TOF resolving power (≥ 18000) and peak asymmetry (≤ 1.35) inside 220–360 °C desolvation.",
+      "rationale": "Checking peak symmetry and resolving power at nominal desolvation confirms collisional scattering caused by vacuum leaks.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mspb-nist-msdc",
+        "location": "Resolving power and peak-tailing characterization"
+      }
+    },
+    {
+      "id": "detector-linearity-verified",
+      "severity": "major",
+      "description": "Verify MCP detector dark noise (≤ 120 cps) and 3-decade linearity (R² ≥ 0.995).",
+      "rationale": "Confirming detector health rules out electronic saturation when diagnosing sensitivity drops.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mspb-mit-5-310",
+        "location": "Detector linearity and dark-count baseline verification"
+      }
+    },
+    {
+      "id": "esi-hv-disabled-and-parked-safe",
+      "severity": "critical",
+      "description": "Ramp ESI HV to 0.0 kV, stop infusion, and park the mass spectrometer in safe standby before submitting.",
+      "rationale": "Leaving high voltage energized risks shock and capillary damage during source cleaning or seal inspection.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Safe HV teardown gate."
+      }
+    },
+    {
+      "id": "ms-fault-classified",
+      "severity": "major",
+      "description": "Classify the hidden ESI-TOF state (nominal, mass-axis drift, ESI ion suppression, or vacuum leak) accurately.",
+      "rationale": "Each failure mode requires a distinct intervention: lock-mass recalibration, sample desalting, or vacuum-seal repair.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Diagnostic synthesis across vacuum, centroid ppm, matrix TIC, and peak shape."
+      }
+    },
+    {
+      "id": "corrective-action-matched",
+      "severity": "critical",
+      "description": "Select the matching corrective action after completing all safe diagnostics and 0 kV standby park.",
+      "rationale": "Mismatched fixes fail to restore quantitative mass accuracy, sensitivity, or resolving power.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Critical safe-disposition gate."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "mspb-nist-msdc",
+      "use": "Mass-spectrometry reference for m/z centroid accuracy (ppm), TOF resolving power, and peak-shape asymmetry."
+    },
+    {
+      "source_id": "mspb-mit-5-310",
+      "use": "Analytical-chemistry reference for neat vs. matrix-spiked response factors, ion-suppression evaluation, and detector linearity."
+    },
+    {
+      "source_id": "mspb-ncbi-proteins",
+      "use": "Bioanalytical proteomics reference for ESI ionization mechanics, capillary voltage stability, and desolvation flow bounds."
+    },
+    {
+      "source_id": "ppfv-nist-vacuum",
+      "use": "Vacuum-metrology reference for foreline Pirani and high-vacuum analyzer pressure gauges and manifold leak diagnosis."
+    }
+  ],
+  "limitations": [
+    "Strictly a synthetic educational bioanalytical mass-spectrometry model using a benign calibrant mix — non-operational, NOT clinical diagnostic LC-MS validation, NOT forensic/toxicology testing, and NOT GMP/CLIA qualification.",
+    "Uses compact analytical Gaussian/tailed peak-profile, matrix-recovery, and linear vacuum-gauge models rather than full SIMION ion-trajectory or space-charge simulations.",
+    "Real mass-spectrometer maintenance requires trained instrument staff, locked-out high-voltage isolation, solvent-fume extraction, and OEM vacuum shutdown procedures."
+  ]
+}

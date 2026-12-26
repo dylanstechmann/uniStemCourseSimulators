@@ -2,6 +2,10 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import katex from "katex";
 import { describe, expect, it } from "vitest";
+import {
+  clearStudyToolCategoryCache,
+  loadStudyToolCategory,
+} from "./studyTools/categoryLoader";
 import { studyToolCatalog } from "./studyToolCatalog";
 import { STUDY_TOOL_EQUATIONS } from "./studyToolSearchIndex";
 import {
@@ -335,7 +339,7 @@ describe("scientific study calculations", () => {
 
 describe("materials and chemical engineering study tools", () => {
   it("registers the study tools and their engineering course relationships", () => {
-    expect(studyTools).toHaveLength(75);
+    expect(studyTools).toHaveLength(79);
     expect(
       studyTools.find((tool) => tool.id === "water-storage-interval")
         ?.courseIds,
@@ -772,8 +776,10 @@ describe("storage vs generation dispatch and booking custody tool", () => {
 
 describe("Wave 4 cross-track study tools", () => {
   it("categorizes every tool across the 4 track groups and resolves course-linked tools", () => {
-    expect(studyTools).toHaveLength(75);
-    expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(98);
+    expect(studyTools).toHaveLength(79);
+    expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(
+      102,
+    );
     const validCategories = new Set(studyToolCategories.map((item) => item.id));
     for (const tool of studyTools) {
       expect(validCategories.has(tool.category)).toBe(true);
@@ -786,6 +792,7 @@ describe("Wave 4 cross-track study tools", () => {
       "optics-abbe-gaussian-snr",
       "protein-folding-spr-library",
       "imaging-ct-mri-ultrasound-snr",
+      "cryo-vitrification-warming-osmotic",
     ]);
     expect(
       studyToolsForCourse("nuclear-engineering").map((tool) => tool.id),
@@ -794,6 +801,7 @@ describe("Wave 4 cross-track study tools", () => {
       "gamma-shielding-attenuation",
       "bateman-decay-counting",
       "one-group-inhour-prompt-jump",
+      "plasma-lawson-vacuum-conductance",
     ]);
     expect(studyToolsForCourse("nonexistent-course")).toEqual([]);
   });
@@ -1241,8 +1249,8 @@ describe("radiation detection and measurement study tools", () => {
 });
 
 describe("Wave 13 domain-native study tools", () => {
-  it("reaches 75 tools with expected category counts", () => {
-    expect(studyTools).toHaveLength(75);
+  it("reaches 79 tools with expected category counts", () => {
+    expect(studyTools).toHaveLength(79);
     const counts = Object.fromEntries(
       studyToolCategories.map((cat) => [
         cat.id,
@@ -1250,10 +1258,10 @@ describe("Wave 13 domain-native study tools", () => {
       ]),
     );
     expect(counts).toEqual({
-      foundational: 20,
-      regenerative: 16,
-      "autonomous-labs": 13,
-      "facilities-nuclear": 26,
+      foundational: 21,
+      regenerative: 17,
+      "autonomous-labs": 14,
+      "facilities-nuclear": 27,
     });
   });
 
@@ -1643,8 +1651,8 @@ describe("Wave 15C-1 new course study tools", () => {
     "bayes-opt-gp-acquisition",
   ];
 
-  it("renders valid strict KaTeX equationTex for all 75 tools and avoids raw E-notation in Wave 15C-1 copy", () => {
-    expect(studyTools).toHaveLength(75);
+  it("renders valid strict KaTeX equationTex for all 79 tools and avoids raw E-notation in Wave 15C-1 copy", () => {
+    expect(studyTools).toHaveLength(79);
     for (const tool of studyTools) {
       expect(tool.equationTex.trim().length).toBeGreaterThan(0);
       const html = katex.renderToString(tool.equationTex, {
@@ -1868,9 +1876,9 @@ describe("Wave 16C-1 new course study tools", () => {
     "hvac-cleanroom-ach-psychrometrics",
   ];
 
-  it("renders strict KaTeX equationTex for all 75 tools, matches studyToolCatalog parity, uses camelCase field IDs, and enforces synthetic/limitations copy without raw E-notation", () => {
-    expect(studyTools).toHaveLength(75);
-    expect(studyToolCatalog).toHaveLength(75);
+  it("renders strict KaTeX equationTex for all 79 tools, matches studyToolCatalog parity, uses camelCase field IDs, and enforces synthetic/limitations copy without raw E-notation", () => {
+    expect(studyTools).toHaveLength(79);
+    expect(studyToolCatalog).toHaveLength(79);
     expect(
       studyTools.map(({ id, category, title, description, courseIds }) => ({
         id,
@@ -2105,10 +2113,12 @@ describe("Wave 17C-1 new course study tools", () => {
     "water-ro-osmotic-uv-disinfection",
   ];
 
-  it("reaches 75 tools covering 98 courses with strict camelCase field IDs, strict KaTeX, catalog parity, and clean synthetic/limitations copy", () => {
-    expect(studyTools).toHaveLength(75);
-    expect(studyToolCatalog).toHaveLength(75);
-    expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(98);
+  it("reaches 79 tools covering 102 courses with strict camelCase field IDs, strict KaTeX, catalog parity, and clean synthetic/limitations copy", () => {
+    expect(studyTools).toHaveLength(79);
+    expect(studyToolCatalog).toHaveLength(79);
+    expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(
+      102,
+    );
     expect(
       studyTools.map(({ id, category, title, description, courseIds }) => ({
         id,
@@ -2300,7 +2310,7 @@ describe("Wave 17C-1 new course study tools", () => {
       studyToolsForCourse("computer-vision-perception-autonomous-robotics").map(
         (t) => t.id,
       ),
-    ).toEqual(["vision-stereo-depth-ransac"]);
+    ).toEqual(["vision-stereo-depth-ransac", "control-lqr-kalman-mpc-horizon"]);
   });
 
   it("computes concentration-polarized RO permeate flux and UV-C Chick–Watson disinfection", () => {
@@ -2348,13 +2358,13 @@ describe("Wave 18C-1 new course study tools & equation search index", () => {
     "epigenetics-methylation-gompertz-clock",
   ];
 
-  it("keeps studyToolCatalog (75 tools, 98 courses) and STUDY_TOOL_EQUATIONS in exact sync with strict KaTeX and camelCase fields", () => {
-    expect(studyToolCatalog).toHaveLength(75);
-    expect(studyTools).toHaveLength(75);
+  it("keeps studyToolCatalog (79 tools, 102 courses) and STUDY_TOOL_EQUATIONS in exact sync with strict KaTeX and camelCase fields", () => {
+    expect(studyToolCatalog).toHaveLength(79);
+    expect(studyTools).toHaveLength(79);
     expect(
       new Set(studyToolCatalog.flatMap((tool) => tool.courseIds)).size,
-    ).toBe(98);
-    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(75);
+    ).toBe(102);
+    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(79);
     for (const tool of studyTools) {
       expect(STUDY_TOOL_EQUATIONS[tool.id]).toBe(tool.equation);
     }
@@ -2605,15 +2615,15 @@ describe("Wave 18C-1 new course study tools & equation search index", () => {
     ).toEqual(["epigenetics-methylation-gompertz-clock"]);
   });
 
-  it("references only existing disk course directories and covers every authored course across 75 tools", () => {
+  it("references only existing disk course directories and covers every authored course across 79 tools", () => {
     const coursesDir = resolve(process.cwd(), "../content/courses");
     const diskCourses = new Set(
       readdirSync(coursesDir, { withFileTypes: true })
         .filter((entry) => entry.isDirectory())
         .map((entry) => entry.name),
     );
-    expect(diskCourses.size).toBe(98);
-    expect(studyToolCatalog).toHaveLength(75);
+    expect(diskCourses.size).toBe(102);
+    expect(studyToolCatalog).toHaveLength(79);
 
     const coveredCourses = new Set<string>();
     for (const item of studyToolCatalog) {
@@ -2625,15 +2635,19 @@ describe("Wave 18C-1 new course study tools & equation search index", () => {
     expect(coveredCourses.size).toBe(diskCourses.size);
   });
 
-  it("forbids production source files from importing eager studyTools or studyToolCurves barrels", () => {
+  it("forbids production source files from importing eager studyTools, studyToolCurves, or unsplit facilities barrels", () => {
     const srcDir = resolve(process.cwd(), "src");
     const forbiddenBarrels = new Set([
       resolve(srcDir, "studyTools"),
       resolve(srcDir, "studyToolCurves"),
+      resolve(srcDir, "studyTools/facilitiesTools"),
+      resolve(srcDir, "studyToolCurves/facilitiesCurves"),
     ]);
     const excludedFiles = new Set([
       resolve(srcDir, "studyTools.ts"),
       resolve(srcDir, "studyToolCurves.ts"),
+      resolve(srcDir, "studyTools/facilitiesTools.ts"),
+      resolve(srcDir, "studyToolCurves/facilitiesCurves.ts"),
     ]);
     const directBarrelPattern =
       /^(?:\.\.?\/)+(?:studyTools|studyToolCurves)(?:\.[cm]?[jt]sx?)?$/;
@@ -2685,5 +2699,282 @@ describe("Wave 18C-1 new course study tools & equation search index", () => {
     }
 
     expect(offenders).toEqual([]);
+  });
+});
+
+describe("Wave 19C-1 new course study tools & internal facilities split", () => {
+  const wave19Ids: StudyToolId[] = [
+    "cryo-vitrification-warming-osmotic",
+    "mass-spec-quadrupole-tof-resolution",
+    "control-lqr-kalman-mpc-horizon",
+    "plasma-lawson-vacuum-conductance",
+  ];
+
+  it("validates strict camelCase fields, strict KaTeX, catalog parity, and clean synthetic/limitations copy for all 4 Wave 19 tools", () => {
+    expect(studyToolCatalog).toHaveLength(79);
+    expect(studyTools).toHaveLength(79);
+    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(79);
+
+    const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
+    const strictCamelCase = /^[a-z][a-zA-Z0-9]*$/;
+    for (const id of wave19Ids) {
+      const tool = studyTools.find((item) => item.id === id)!;
+      expect(STUDY_TOOL_EQUATIONS[id]).toBe(tool.equation);
+      for (const field of tool.fields) {
+        expect(field.id).toMatch(strictCamelCase);
+      }
+      const html = katex.renderToString(tool.equationTex, {
+        displayMode: true,
+        throwOnError: true,
+        strict: "error",
+      });
+      expect(html).toContain("katex");
+      expect(html).not.toContain("katex-error");
+      expect(tool.assumptions.toLowerCase()).toContain("synthetic");
+      expect(tool.assumptions.toLowerCase()).toContain("non-operational");
+      expect(tool.assumptions.toLowerCase()).toContain("limitations");
+      for (const text of [
+        tool.title,
+        tool.description,
+        tool.equation,
+        tool.assumptions,
+        ...tool.fields.map((field) => field.label),
+      ]) {
+        expect(text).not.toMatch(rawENotation);
+      }
+      for (const row of calculate(id)) {
+        expect(row.label).not.toMatch(rawENotation);
+        expect(row.unit).not.toMatch(rawENotation);
+      }
+    }
+  });
+
+  it("computes Boyle–van ’t Hoff equilibrium volume, vitrification rate margins, and spherical nanowarming gradient", () => {
+    const res = calculate("cryo-vitrification-warming-osmotic");
+    expect(res[0].value).toBeCloseTo(0.5, 8);
+    expect(res[1].value).toBeCloseTo(-50, 8);
+    expect(res[2].value).toBeCloseTo(4.8, 8);
+    expect(res[3].value).toBeCloseTo(96, 8);
+    expect(res[4].value).toBeCloseTo(1.6, 8);
+    expect(res[5].value).toBeCloseTo(100 / 3, 6);
+    expect(res[6].value).toBeCloseTo(Math.sqrt(30), 6);
+
+    const isotonic = calculate("cryo-vitrification-warming-osmotic", {
+      mExtOsm: "300",
+      vB: "0",
+    });
+    expect(isotonic[0].value).toBeCloseTo(1, 8);
+    expect(isotonic[1].value).toBeCloseTo(0, 8);
+
+    expect(() =>
+      calculate("cryo-vitrification-warming-osmotic", { vB: "1" }),
+    ).toThrow(/strictly less than 1/);
+    expect(() =>
+      calculate("cryo-vitrification-warming-osmotic", { mExtOsm: "0" }),
+    ).toThrow(/greater than 0/);
+    expect(() =>
+      calculate("cryo-vitrification-warming-osmotic", { radiusMm: "1e200" }),
+    ).toThrow(/numeric range/);
+    expect(
+      studyToolsForCourse(
+        "cryobiology-biopreservation-low-temperature-biophysics",
+      ).map((t) => t.id),
+    ).toEqual(["cryo-vitrification-warming-osmotic"]);
+    expect(
+      studyToolsForCourse("cell-culture-practice").map((t) => t.id),
+    ).toContain("cryo-vitrification-warming-osmotic");
+  });
+
+  it("computes linear TOF drift time, quadrupole Mathieu q & cutoff, resolving power, and signed ppm error", () => {
+    const res = calculate("mass-spec-quadrupole-tof-resolution");
+    const uKg = 1.6605390666e-27;
+    const elemCharge = 1.602176634e-19;
+    const mzKgPerC = (500 * uKg) / elemCharge;
+    const expectedTofUs = 1.5 * Math.sqrt(mzKgPerC / 40000) * 1e6;
+    const r0Omega = 4e-3 * 2 * Math.PI * 1e6;
+    const expectedQ = (4 * 400) / (mzKgPerC * r0Omega * r0Omega);
+    expect(res[0].value).toBeCloseTo(500, 8);
+    expect(res[1].value).toBeCloseTo(expectedTofUs, 6);
+    expect(res[2].value).toBeCloseTo(expectedQ, 6);
+    expect(res[3].value).toBe(1);
+    expect(res[4].value).toBeCloseTo((500 * expectedQ) / 0.908, 6);
+    expect(res[5].value).toBeCloseTo(20000, 8);
+    expect(res[6].value).toBeCloseTo(2.0, 8);
+
+    // Unstable RF-only regime when RF voltage drives q >= 0.908; negative mass error -> negative ppm
+    const unstable = calculate("mass-spec-quadrupole-tof-resolution", {
+      rfVoltV: "900",
+      massErrorMda: "-1.5",
+    });
+    expect(unstable[2].value).toBeGreaterThan(0.908);
+    expect(unstable[3].value).toBe(0);
+    expect(unstable[6].value).toBeCloseTo(-1.5, 8);
+
+    expect(() =>
+      calculate("mass-spec-quadrupole-tof-resolution", { chargeZ: "1.5" }),
+    ).toThrow(/integer/);
+    expect(() =>
+      calculate("mass-spec-quadrupole-tof-resolution", {
+        rodRadiusMm: "1e200",
+        rfFreqMhz: "1e200",
+      }),
+    ).toThrow(/numeric range/);
+    expect(
+      studyToolsForCourse(
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation",
+      ).map((t) => t.id),
+    ).toEqual(["mass-spec-quadrupole-tof-resolution"]);
+    expect(studyToolsForCourse("organic-chemistry").map((t) => t.id)).toContain(
+      "mass-spec-quadrupole-tof-resolution",
+    );
+  });
+
+  it("solves scalar DARE LQR and steady-state Kalman duality across unstable, golden-ratio, and zero-noise limits", () => {
+    const res = calculate("control-lqr-kalman-mpc-horizon");
+    const [sDare, kLqr, aCl, jStar, lKal, pPost, xN] = res.map((r) => r.value);
+    // Exact DARE residual check: S = Q + a^2 S - a^2 b^2 S^2 / (R + b^2 S)
+    const dareRhs =
+      4 +
+      1.05 ** 2 * sDare -
+      (1.05 ** 2 * 0.25 * sDare * sDare) / (1 + 0.25 * sDare);
+    expect(sDare).toBeCloseTo(dareRhs, 10);
+    expect(Math.abs(aCl)).toBeLessThan(1);
+    expect(aCl).toBeCloseTo(1.05 - 0.5 * kLqr, 10);
+    expect(jStar).toBeCloseTo(sDare * 4, 8);
+    expect(xN).toBeCloseTo(2 * aCl ** 12, 10);
+    // Exact Kalman steady-state recursion: P^- = W + a^2 P^+, L = c P^- / (c^2 P^- + V)
+    const pPrior = 0.2 + 1.05 ** 2 * pPost;
+    expect(lKal).toBeCloseTo(pPrior / (pPrior + 0.5), 10);
+    expect(pPost).toBeCloseTo((1 - lKal) * pPrior, 10);
+
+    // Classic unit integrator golden-ratio check (a=1, b=1, Q=1, R=1)
+    const golden = calculate("control-lqr-kalman-mpc-horizon", {
+      plantA: "1",
+      inputB: "1",
+      qWeight: "1",
+      rWeight: "1",
+    });
+    const phi = (1 + Math.sqrt(5)) / 2;
+    expect(golden[0].value).toBeCloseTo(phi, 10);
+    expect(golden[1].value).toBeCloseTo(1 / phi, 10);
+    expect(golden[2].value).toBeCloseTo(2 - phi, 10);
+
+    // Zero process noise: stable plant converges to zero variance, unstable plant retains positive P+
+    const zeroWStable = calculate("control-lqr-kalman-mpc-horizon", {
+      plantA: "0.7",
+      procVarW: "0",
+    });
+    expect(zeroWStable[4].value).toBe(0);
+    expect(zeroWStable[5].value).toBe(0);
+
+    const zeroWUnstable = calculate("control-lqr-kalman-mpc-horizon", {
+      plantA: "1.2",
+      procVarW: "0",
+    });
+    expect(zeroWUnstable[4].value).toBeGreaterThan(0);
+    expect(zeroWUnstable[5].value).toBeGreaterThan(0);
+
+    expect(() =>
+      calculate("control-lqr-kalman-mpc-horizon", { inputB: "0" }),
+    ).toThrow(/controllable/);
+    expect(() =>
+      calculate("control-lqr-kalman-mpc-horizon", { measC: "0" }),
+    ).toThrow(/observable/);
+    expect(() =>
+      calculate("control-lqr-kalman-mpc-horizon", { horizonN: "10.5" }),
+    ).toThrow(/integer/);
+    expect(() =>
+      calculate("control-lqr-kalman-mpc-horizon", {
+        qWeight: "1e200",
+        rWeight: "1e200",
+      }),
+    ).toThrow(/numeric range/);
+    expect(
+      studyToolsForCourse(
+        "optimal-control-state-estimation-robot-manipulation",
+      ).map((t) => t.id),
+    ).toEqual(["control-lqr-kalman-mpc-horizon"]);
+    expect(studyToolsForCourse("feedback-control").map((t) => t.id)).toContain(
+      "control-lqr-kalman-mpc-horizon",
+    );
+  });
+
+  it("computes electron Debye length, Lawson D–T triple-product ratio, series conductance, and UHV pump-down", () => {
+    const res = calculate("plasma-lawson-vacuum-conductance");
+    const eps0 = 8.8541878128e-12;
+    const elemCharge = 1.602176634e-19;
+    const expectedDebyeUm =
+      Math.sqrt((eps0 * 15000) / (1e20 * elemCharge)) * 1e6;
+    const expectedSEff = (500 * 250) / 750;
+    const expectedTau = 200 / expectedSEff;
+    const expectedPInf = 0.0001 / expectedSEff;
+    const expectedP10 =
+      expectedPInf + (1 - expectedPInf) * Math.exp(-10 / expectedTau);
+
+    expect(res[0].value).toBeCloseTo(expectedDebyeUm, 6);
+    expect(res[1].value).toBeCloseTo(4.5, 8);
+    expect(res[2].value).toBeCloseTo(1.5, 8);
+    expect(res[3].value).toBeCloseTo(expectedSEff, 8);
+    expect(res[4].value).toBeCloseTo(expectedTau, 8);
+    expect(res[5].value).toBeCloseTo(expectedPInf, 12);
+    expect(res[6].value).toBeCloseTo(expectedP10, 10);
+
+    // Zero time returns exact initial pressure; zero outgassing yields exact zero base pressure
+    const zeroOutgas = calculate("plasma-lawson-vacuum-conductance", {
+      outgasPaLs: "0",
+      pumpTimeS: "0",
+    });
+    expect(zeroOutgas[5].value).toBe(0);
+    expect(zeroOutgas[6].value).toBeCloseTo(1.0, 10);
+
+    // Large symmetric pumpSpeedLs and conductanceLs stay finite via overflow-safe series formula
+    const hugeVacuum = calculate("plasma-lawson-vacuum-conductance", {
+      pumpSpeedLs: "1e200",
+      conductanceLs: "1e200",
+      volumeL: "1e200",
+    });
+    expect(hugeVacuum[3].value).toBeCloseTo(0.5e200, -190);
+    expect(hugeVacuum[4].value).toBeCloseTo(2, 8);
+
+    expect(() =>
+      calculate("plasma-lawson-vacuum-conductance", { densityE20: "1e308" }),
+    ).toThrow(/numeric range/);
+    expect(
+      studyToolsForCourse("plasma-physics-fusion-vacuum-cryogenic-systems").map(
+        (t) => t.id,
+      ),
+    ).toEqual(["plasma-lawson-vacuum-conductance"]);
+  });
+
+  it("loads both split facilities-nuclear submodules in parallel via categoryLoader while preserving catalog order and API", async () => {
+    clearStudyToolCategoryCache();
+    const mod = await loadStudyToolCategory("facilities-nuclear");
+    const expectedIds = studyToolCatalog
+      .filter((meta) => meta.category === "facilities-nuclear")
+      .map((meta) => meta.id);
+    expect(mod.category).toBe("facilities-nuclear");
+    expect(mod.specs).toHaveLength(27);
+    expect(mod.specs.map((s) => s.id)).toEqual(expectedIds);
+
+    // Exercises both facilitiesCoreTools (habitat-ledger) and facilitiesEnergyNuclearTools (plasma)
+    for (const id of [
+      "habitat-ledger",
+      "plasma-lawson-vacuum-conductance",
+    ] as StudyToolId[]) {
+      const tool = mod.specs.find((s) => s.id === id)!;
+      const input = Object.fromEntries(
+        [...tool.fields, ...(tool.controls ?? [])].map((f) => [
+          f.id,
+          f.initial,
+        ]),
+      );
+      expect(mod.calculate(tool, input).length).toBeGreaterThan(0);
+      expect(mod.buildCurve(tool, input)).not.toBeNull();
+    }
+    const unknownTool = studyTools.find((t) => t.id === "dilution")!;
+    expect(() => mod.calculate(unknownTool, {})).toThrow(
+      /Unknown facilities-nuclear study tool/,
+    );
+    expect(mod.buildCurve(unknownTool, {})).toBeNull();
   });
 });

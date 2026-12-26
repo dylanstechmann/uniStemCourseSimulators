@@ -1615,6 +1615,132 @@ export function buildFoundationalCurve(
       };
     }
 
+    case "mass-spec-quadrupole-tof-resolution": {
+      if (!Number.isInteger(v.chargeZ)) return null;
+      const uKg = 1.6605390666e-27;
+      const elemCharge = 1.602176634e-19;
+      const qLimit = 0.908;
+      const mzActive = v.massDa / v.chargeZ;
+      const kgPerCPerTh = uKg / elemCharge;
+      const tofCoeff =
+        v.flightLenM * Math.sqrt(kgPerCPerTh / (2 * v.accelVoltV)) * 1e6;
+      const r0Omega = v.rodRadiusMm * 1e-3 * (2 * Math.PI * v.rfFreqMhz * 1e6);
+      const r0OmegaSq = r0Omega * r0Omega;
+      const qDenom = mzActive * kgPerCPerTh * r0OmegaSq;
+      if (
+        !Number.isFinite(r0OmegaSq) ||
+        r0OmegaSq <= 0 ||
+        !Number.isFinite(qDenom) ||
+        qDenom <= 0
+      )
+        return null;
+      const qNum = (4 * v.rfVoltV) / (kgPerCPerTh * r0OmegaSq);
+      const qActive = (4 * v.rfVoltV) / qDenom;
+      const mzCutoff = qNum / qLimit;
+      const tofActive = tofCoeff * Math.sqrt(mzActive);
+      const resolvingPower = v.massDa / v.peakWidthDa;
+      const ppmError = (1000 * v.massErrorMda) / v.massDa;
+      if (
+        !Number.isFinite(tofCoeff) ||
+        tofCoeff <= 0 ||
+        !Number.isFinite(qActive) ||
+        !Number.isFinite(mzCutoff) ||
+        !Number.isFinite(tofActive) ||
+        !Number.isFinite(resolvingPower) ||
+        !Number.isFinite(ppmError)
+      )
+        return null;
+
+      const xMax = Math.max(
+        mzActive * 2.2,
+        Math.min(mzCutoff * 1.5, mzActive * 4),
+        200,
+      );
+      if (!Number.isFinite(xMax) || xMax <= 0) return null;
+
+      const nPts = 52;
+      const gridSet = new Set<number>([0, xMax, mzActive]);
+      if (mzCutoff > 0 && mzCutoff <= xMax) gridSet.add(mzCutoff);
+      for (let i = 1; i < nPts; i += 1) {
+        gridSet.add((i / nPts) * xMax);
+      }
+      const grid = Array.from(gridSet).sort((a, b) => a - b);
+      const activePts: CurvePoint[] = [];
+      const halfVPts: CurvePoint[] = [];
+      for (const mz of grid) {
+        const tVal = tofCoeff * Math.sqrt(mz);
+        const tHalf = tVal * Math.SQRT2;
+        if (!Number.isFinite(tVal) || !Number.isFinite(tHalf)) return null;
+        activePts.push({ x: mz, y: tVal });
+        halfVPts.push({ x: mz, y: tHalf });
+      }
+      const yMax =
+        Math.max(halfVPts[halfVPts.length - 1].y, tofActive, 1) * 1.08;
+      if (!Number.isFinite(yMax) || yMax <= 0) return null;
+
+      const markers: CurveMarker[] = [
+        {
+          label: `Active m/z = ${fmtSci(mzActive)} Th (t = ${fmtSci(tofActive)} μs)`,
+          x: mzActive,
+          y: tofActive,
+          tone: "accent",
+        },
+      ];
+      if (mzCutoff > 0 && mzCutoff <= xMax) {
+        markers.push({
+          label: `Quadrupole RF cutoff (m/z)_min = ${fmtSci(mzCutoff)} Th (q = 0.908)`,
+          x: mzCutoff,
+          y: tofCoeff * Math.sqrt(mzCutoff),
+          tone: "secondary",
+        });
+      }
+      const stabNote =
+        qActive < qLimit
+          ? `RF-only stable (q = ${fmtSci(qActive)} < 0.908)`
+          : `unstable in RF-only mode (q = ${fmtSci(qActive)} ≥ 0.908)`;
+      const idxs = sampleIndices(activePts.length);
+      return {
+        title: "Linear TOF drift time t vs. mass-to-charge ratio m/z",
+        caption: `Flight time grows as √(m/z): active m/z = ${fmtSci(mzActive)} Th arrives at t = ${fmtSci(tofActive)} μs and is ${stabNote} with cutoff ${fmtSci(mzCutoff)} Th. Paired resolution R = ${fmtSci(resolvingPower)} and mass error = ${fmtSci(ppmError)} ppm. Synthetic teaching model only.`,
+        xLabel: "Mass-to-charge ratio m/z (Th)",
+        yLabel: "TOF drift time t (μs)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: `Active TOF drift t(m/z) (V = ${fmtSci(v.accelVoltV)} V)`,
+            tone: "primary",
+            style: "solid",
+            points: activePts,
+          },
+          {
+            label: `Half-voltage reference (V/2 = ${fmtSci(0.5 * v.accelVoltV)} V)`,
+            tone: "secondary",
+            style: "dashed",
+            points: halfVPts,
+          },
+        ],
+        markers,
+        tableHeaders: [
+          "m/z (Th)",
+          "Active t (μs)",
+          "Half-V t (μs)",
+          "Mathieu q",
+        ],
+        tableRows: idxs.map((idx) => {
+          const mz = activePts[idx].x;
+          return [
+            fmtSci(mz),
+            fmtSci(activePts[idx].y),
+            fmtSci(halfVPts[idx].y),
+            mz > 0 ? fmtSci(qNum / mz) : "—",
+          ];
+        }),
+      };
+    }
+
     default:
       return null;
   }

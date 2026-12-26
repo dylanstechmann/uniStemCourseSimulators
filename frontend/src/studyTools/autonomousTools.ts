@@ -731,6 +731,71 @@ const categorySpecs: StudyToolSpec[] = [
       },
     ],
   },
+  {
+    id: "control-lqr-kalman-mpc-horizon",
+    equationTex:
+      "\\begin{gathered} S = Q + a^2 S - \\frac{a^2 b^2 S^2}{R + b^2 S}, \\quad K = \\frac{a b S}{R + b^2 S}, \\quad a_{\\mathrm{cl}} = a - b K \\\\ L = \\frac{c P^-}{c^2 P^- + V}, \\quad P^+ = (1 - L c) P^-, \\quad x_k = x_0 a_{\\mathrm{cl}}^k \\end{gathered}",
+    assumptions:
+      "Exact closed-form scalar discrete-time algebraic Riccati equation (DARE) for controllable (b ≠ 0) LQR state feedback and observable (c ≠ 0) steady-state Kalman filtering with independent white Gaussian process noise W ≥ 0 and measurement noise V > 0. Closed-loop horizon trajectory compares active Q/R tuning against 10× and 0.1× Q/R reference weights without actuator saturation. Limitations: excludes multi-input MIMO coupling, input/state constraints in constrained MPC, model mismatch, and time-delay phase loss. Synthetic optimal-control teaching model only — non-operational, not real-time safety-critical flight, medical, or robotic actuation certification.",
+    fields: [
+      {
+        id: "plantA",
+        label: "Discrete plant pole a",
+        initial: "1.05",
+        minimum: -10,
+        maximum: 10,
+      },
+      {
+        id: "inputB",
+        label: "Input gain b (b ≠ 0)",
+        initial: "0.5",
+      },
+      {
+        id: "qWeight",
+        label: "State cost weight Q",
+        initial: "4",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "rWeight",
+        label: "Control effort weight R",
+        initial: "1",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "measC",
+        label: "Measurement gain c (c ≠ 0)",
+        initial: "1",
+      },
+      {
+        id: "procVarW",
+        label: "Process noise variance W",
+        initial: "0.2",
+        minimum: 0,
+      },
+      {
+        id: "measVarV",
+        label: "Measurement noise variance V",
+        initial: "0.5",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "x0",
+        label: "Initial state error x₀",
+        initial: "2.0",
+      },
+      {
+        id: "horizonN",
+        label: "Preview horizon steps N (integer 4–60)",
+        initial: "12",
+        minimum: 4,
+        maximum: 60,
+      },
+    ],
+  },
 ];
 
 export const specs: StudyTool[] = hydrateCategoryTools(
@@ -1196,6 +1261,93 @@ export function calculate(
           value: thermalMargin,
           unit: "°C",
         },
+      ];
+      break;
+    }
+    case "control-lqr-kalman-mpc-horizon": {
+      if (values.inputB === 0) {
+        throw new Error(
+          "Input gain b must be non-zero so the scalar plant is controllable.",
+        );
+      }
+      if (values.measC === 0) {
+        throw new Error(
+          "Measurement gain c must be non-zero so the scalar plant is observable.",
+        );
+      }
+      if (!Number.isInteger(values.horizonN)) {
+        throw new Error(
+          "Preview horizon steps N must be an integer between 4 and 60.",
+        );
+      }
+      const solveDare = (a: number, g: number, q: number, r: number) => {
+        const g2 = g * g;
+        const beta = r * (1 - a * a) - q * g2;
+        if (!Number.isFinite(g2) || g2 <= 0 || !Number.isFinite(beta)) {
+          return Number.NaN;
+        }
+        if (q === 0) {
+          return beta < 0 ? -beta / g2 : 0;
+        }
+        const disc = beta * beta + 4 * g2 * q * r;
+        if (!Number.isFinite(disc) || disc < 0) return Number.NaN;
+        const root = Math.sqrt(disc);
+        return beta <= 0
+          ? (-beta + root) / (2 * g2)
+          : (2 * q * r) / (beta + root);
+      };
+      const sDare = solveDare(
+        values.plantA,
+        values.inputB,
+        values.qWeight,
+        values.rWeight,
+      );
+      const denomLqr = values.rWeight + values.inputB * values.inputB * sDare;
+      if (
+        !Number.isFinite(sDare) ||
+        !Number.isFinite(denomLqr) ||
+        denomLqr <= 0
+      ) {
+        throw new Error(
+          "Scalar DARE LQR solution exceeds the calculator’s numeric range. Adjust a, b, Q, or R.",
+        );
+      }
+      const kLqr = (values.plantA * values.inputB * sDare) / denomLqr;
+      const aCl = (values.plantA * values.rWeight) / denomLqr;
+      const jStar = sDare * values.x0 * values.x0;
+      const xN = values.x0 * aCl ** values.horizonN;
+
+      const pPrior = solveDare(
+        values.plantA,
+        values.measC,
+        values.procVarW,
+        values.measVarV,
+      );
+      const denomKal = values.measVarV + values.measC * values.measC * pPrior;
+      if (
+        !Number.isFinite(pPrior) ||
+        !Number.isFinite(denomKal) ||
+        denomKal <= 0
+      ) {
+        throw new Error(
+          "Steady-state Kalman DARE solution exceeds the calculator’s numeric range. Adjust a, c, W, or V.",
+        );
+      }
+      const lKal = (values.measC * pPrior) / denomKal;
+      const pPost = (values.measVarV * pPrior) / denomKal;
+
+      result = [
+        { label: "DARE Riccati solution S", value: sDare, unit: "" },
+        { label: "Steady-state LQR gain K", value: kLqr, unit: "" },
+        { label: "Closed-loop LQR pole a − bK", value: aCl, unit: "" },
+        {
+          label: "Infinite-horizon LQR cost J* = S x₀²",
+          value: jStar,
+          unit: "",
+        },
+        { label: "Steady-state Kalman gain L", value: lKal, unit: "" },
+        { label: "Posterior error variance P⁺", value: pPost, unit: "" },
+        { label: "State error at horizon x_N", value: xN, unit: "" },
       ];
       break;
     }

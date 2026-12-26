@@ -212,6 +212,20 @@ const Wave18PowerImagingSchematic = lazy(async () => {
   };
 });
 
+const Wave19AnalyticalControlSchematic = lazy(async () => {
+  const mod = await import("./benchSchematics/wave19AnalyticalControlViews");
+  return {
+    default: makeGroupComponent({
+      "catalytic-packed-bed-rtd-and-selectivity-triage":
+        mod.buildCatalyticPackedBedView,
+      "mass-spec-esi-tuning-and-mass-calibration-triage":
+        mod.buildMassSpecEsiView,
+      "robotics-kalman-imu-and-compliance-triage":
+        mod.buildRoboticsKalmanComplianceView,
+    }),
+  };
+});
+
 const GROUP_COMPONENTS: Record<
   SchematicGroup,
   ComponentType<{ run: BenchRun }>
@@ -226,6 +240,7 @@ const GROUP_COMPONENTS: Record<
   "wave16-hardware-energy": Wave16HardwareEnergySchematic,
   "wave17-microsystems-water": Wave17MicrosystemsWaterSchematic,
   "wave18-power-imaging": Wave18PowerImagingSchematic,
+  "wave19-analytical-control": Wave19AnalyticalControlSchematic,
 };
 
 export default function BenchSchematic({ run }: { run: BenchRun }) {

@@ -1,4 +1,5 @@
 import type { StudyToolCategory } from "../studyToolCatalog";
+import { mergeFacilitiesSubmodules } from "./facilitiesMerge";
 import type { StudyToolCategoryModule } from "./shared";
 
 const categoryCache = new Map<StudyToolCategory, StudyToolCategoryModule>();
@@ -34,9 +35,17 @@ export function loadStudyToolCategory(
       case "autonomous-labs":
         mod = (await import("./autonomousTools")).autonomousCategoryModule;
         break;
-      case "facilities-nuclear":
-        mod = (await import("./facilitiesTools")).facilitiesCategoryModule;
+      case "facilities-nuclear": {
+        const [core, energyNuclear] = await Promise.all([
+          import("./facilitiesCoreTools"),
+          import("./facilitiesEnergyNuclearTools"),
+        ]);
+        mod = mergeFacilitiesSubmodules([
+          core.facilitiesCoreSubmodule,
+          energyNuclear.facilitiesEnergyNuclearSubmodule,
+        ]);
         break;
+      }
     }
     categoryCache.set(category, mod);
     return mod;
