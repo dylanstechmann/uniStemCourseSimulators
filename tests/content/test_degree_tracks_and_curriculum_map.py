@@ -1,8 +1,8 @@
 """Validation and structural tests for promoted Wave 2/3 catalog nodes, parallel plan docs, and validator error codes.
 
-Canonical live totals (20 tracks / 94 courses / 71 tools / 39 benches), JSON Schema validation,
+Canonical live totals (22 tracks / 98 courses / 75 tools / 41 benches), JSON Schema validation,
 track_group partitioning, disjoint stages, global DAG acyclicity, and non-credential disclaimers
-live in tests/content/test_wave17_degree_tracks.py.
+live in tests/content/test_wave18_degree_tracks.py.
 """
 
 from __future__ import annotations
@@ -40,6 +40,8 @@ EXPECTED_TRACK_IDS = {
     "track-synthetic-biology-biomanufacturing",
     "track-semiconductors-photonics-microsystems",
     "track-water-environmental-regenerative-infrastructure",
+    "track-biomedical-imaging-quantitative-diagnostics",
+    "track-geroscience-epigenetics-longevity-systems",
 }
 
 WAVE3_PROMOTED_AND_NEW_IDS = {
@@ -166,6 +168,7 @@ def test_all_16_disciplines_and_parallel_plan_docs_are_documented():
         ("duplicate-track-id", "duplicate-id"),
         ("missing-track-group", "degree-track-group"),
         ("duplicate-course-in-track", "duplicate-track-course"),
+        ("stage-inversion-in-track", "degree-track-stage-inversion"),
         ("missing-disclaimer-negation", "degree-track-disclaimer"),
         ("unknown-track-node", "reference"),
         ("unknown-project-source", "reference"),
@@ -181,6 +184,12 @@ def test_degree_track_validator_rejects_invalid_track_mutations(isolated_repo: P
         tracks[0].pop("track_group", None)
     elif mutation == "duplicate-course-in-track":
         tracks[0]["core_course_ids"].append(tracks[0]["foundation_course_ids"][0])
+    elif mutation == "stage-inversion-in-track":
+        # genetics requires cell-biology; placing genetics in foundation and cell-biology in core inverts stages.
+        for key in ("foundation_course_ids", "core_course_ids", "advanced_or_queued_course_ids"):
+            tracks[0][key] = [cid for cid in tracks[0][key] if cid not in {"cell-biology", "genetics"}]
+        tracks[0]["foundation_course_ids"].append("genetics")
+        tracks[0]["core_course_ids"].append("cell-biology")
     elif mutation == "missing-disclaimer-negation":
         tracks[0]["non_credential_disclaimer"] = (
             "Designed for genuine self-study, practical execution, and open-source hardware building across engineering tracks."

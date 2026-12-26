@@ -6,7 +6,7 @@
   "domain": "Life sciences laboratory",
   "level": "Year 1",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "Original readings, worked examples, practice and cards developed with substantial AI assistance on 2026-10-30 and 2026-10-31 as layer 1 of the wet-lab practice track, adapting guidance from BMBL 6th edition and OSHA standards (US federal works) with attribution.",
-      "2026-12-21 (0.2.0): Wave 6M quantitative deepening of core modules 01–06 with synthetic first-principles KaTeX derivations (multiplicative likelihood-consequence scoring, fault-tree independent barriers vs. common-cause failure floor & aerosol source-term mass balance; well-mixed ACH room airborne clearance & negative-pressure orifice airflow; BSC sash-height continuity, Type A2 recirculation mass balance & two-stage HEPA MPPS penetration/gasket bypass; Chick–Watson kinetics, HOCl/OCl⁻ speciation & Bigelow D/z/F₀ cold-spot lethality; occupational TWA & repeated-exposure cumulative probability 1 − (1 − p)^n; chemical vapor steady-state box model vs. PEL/STEL & exothermic acid/base dilution calorimetry), quantitative regime-scaling tables, and operational confounders; added 6 derivation-level numeric practice items (64 -> 70; 23 -> 29 numeric; 5 -> 11 sigfig), 6 retrieval cards (26 -> 32), and deepened lab-biosafety:case self-check rubric. Remains partial, unreviewed, formative-only, and strictly separate from employer training, regulatory certification, medical advice, or operational pathogen protocols."
+      "2026-12-21 (0.2.0): Wave 6M quantitative deepening of core modules 01–06 with synthetic first-principles KaTeX derivations (multiplicative likelihood-consequence scoring, fault-tree independent barriers vs. common-cause failure floor & aerosol source-term mass balance; well-mixed ACH room airborne clearance & negative-pressure orifice airflow; BSC sash-height continuity, Type A2 recirculation mass balance & two-stage HEPA MPPS penetration/gasket bypass; Chick–Watson kinetics, HOCl/OCl⁻ speciation & Bigelow D/z/F₀ cold-spot lethality; occupational TWA & repeated-exposure cumulative probability 1 − (1 − p)^n; chemical vapor steady-state box model vs. PEL/STEL & exothermic acid/base dilution calorimetry), quantitative regime-scaling tables, and operational confounders; added 6 derivation-level numeric practice items (64 -> 70; 23 -> 29 numeric; 5 -> 11 sigfig), 6 retrieval cards (26 -> 32), and deepened lab-biosafety:case self-check rubric. Remains partial, unreviewed, formative-only, and strictly separate from employer training, regulatory certification, medical advice, or operational pathogen protocols.",
+      "2026-12-25 (0.3.0): Wave 18D added 4 original formative items (2 AST-allowlisted symbolic rational-expression checks on room air changes per hour Q_m3h/V_room and single-stage HEPA penetration fraction 1 - eta_hepa; 2 fixed-axis interactive SVG graph checks on BSC inflow face velocity vs. sash opening height H and 6.0% bleach stock volume vs. target free-chlorine concentration C_2; 70 -> 74 items, preserving all 29 existing numeric keys) across Lessons 2, 3, and 4 while remaining partial, unreviewed, and formative-only."
     ]
   },
   "prerequisites": {
@@ -393,7 +394,8 @@
             "lab-biosafety-2:centrifuge",
             "lab-biosafety-2:lab-coats",
             "lab-biosafety-2:incident",
-            "lab-biosafety-2:room-ach-clearance"
+            "lab-biosafety-2:room-ach-clearance",
+            "lab-biosafety-2:symbolic-room-air-changes-per-hour"
           ],
           "card_ids": [
             "lab-biosafety-2-card-1",
@@ -435,7 +437,9 @@
             "lab-biosafety-3:hard-duct",
             "lab-biosafety-3:certification",
             "lab-biosafety-3:b2-failure",
-            "lab-biosafety-3:hepa-two-stage-lrv"
+            "lab-biosafety-3:hepa-two-stage-lrv",
+            "lab-biosafety-3:symbolic-hepa-penetration-fraction",
+            "lab-biosafety-3:graph-bsc-face-velocity-vs-sash-height"
           ],
           "card_ids": [
             "lab-biosafety-3-card-1",
@@ -477,7 +481,8 @@
             "lab-biosafety-4:factors",
             "lab-biosafety-4:tape",
             "lab-biosafety-4:ethanol",
-            "lab-biosafety-4:bigelow-z-cold-spot"
+            "lab-biosafety-4:bigelow-z-cold-spot",
+            "lab-biosafety-4:graph-bleach-stock-volume-vs-target-ppm"
           ],
           "card_ids": [
             "lab-biosafety-4-card-1",
@@ -664,9 +669,10 @@
         "lab-biosafety-2:centrifuge",
         "lab-biosafety-2:lab-coats",
         "lab-biosafety-2:incident",
-        "lab-biosafety-2:room-ach-clearance"
+        "lab-biosafety-2:room-ach-clearance",
+        "lab-biosafety-2:symbolic-room-air-changes-per-hour"
       ],
-      "points": 14
+      "points": 16
     },
     {
       "id": "lab-biosafety-3-practice",
@@ -692,9 +698,11 @@
         "lab-biosafety-3:hard-duct",
         "lab-biosafety-3:certification",
         "lab-biosafety-3:b2-failure",
-        "lab-biosafety-3:hepa-two-stage-lrv"
+        "lab-biosafety-3:hepa-two-stage-lrv",
+        "lab-biosafety-3:symbolic-hepa-penetration-fraction",
+        "lab-biosafety-3:graph-bsc-face-velocity-vs-sash-height"
       ],
-      "points": 12
+      "points": 17
     },
     {
       "id": "lab-biosafety-4-practice",
@@ -720,9 +728,10 @@
         "lab-biosafety-4:factors",
         "lab-biosafety-4:tape",
         "lab-biosafety-4:ethanol",
-        "lab-biosafety-4:bigelow-z-cold-spot"
+        "lab-biosafety-4:bigelow-z-cold-spot",
+        "lab-biosafety-4:graph-bleach-stock-volume-vs-target-ppm"
       ],
-      "points": 13
+      "points": 16
     },
     {
       "id": "lab-biosafety-5-practice",
@@ -851,6 +860,11 @@
       "version": "0.2.0",
       "date": "2026-12-21",
       "summary": "Wave 6M quantitative deepening of core modules 01–06 with synthetic first-principles KaTeX derivations, quantitative regime-scaling tables, and operational confounders; added 6 derivation-level numeric practice items (64 -> 70; 23 -> 29 numeric; 5 -> 11 significant-figure checks), 6 retrieval cards (26 -> 32), and deepened lab-biosafety:case self-check rubric. Partial, unreviewed and formative-only; replaces no employer training, regulatory certification, medical advice, or operational protocol."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-25",
+      "summary": "Wave 18D added 2 symbolic rational-expression items (2 points each) and 2 fixed-axis interactive graph items (3 points each) across Lessons 2, 3, and 4 (70 -> 74 items, preserving all 29 numeric keys and 11 significant-figure checks). Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [

@@ -1,5 +1,14 @@
-import type { StudyTool } from "./studyTools";
-import { buildAutonomousOrFacilitiesCurve } from "./studyToolCurves/autonomousAndFacilitiesCurves";
+/**
+ * Eager test and verification barrel for all study-tool curve generators.
+ *
+ * WARNING: MUST NOT be imported by production UI modules. Importing this barrel
+ * eagerly bundles every curve generator into the initial chunk. Production code
+ * must use `studyToolCatalog.ts` + `studyTools/categoryLoader.ts` to load curve
+ * builders lazily per category.
+ */
+import type { StudyTool } from "./studyTools/shared";
+import { buildAutonomousCurve } from "./studyToolCurves/autonomousCurves";
+import { buildFacilitiesCurve } from "./studyToolCurves/facilitiesCurves";
 import { buildFoundationalCurve } from "./studyToolCurves/foundationalCurves";
 import { buildRegenerativeCurve } from "./studyToolCurves/regenerativeCurves";
 import { parseValues, type StudyToolCurve } from "./studyToolCurves/shared";
@@ -24,8 +33,9 @@ export function buildStudyToolCurve(
     case "regenerative":
       return buildRegenerativeCurve(tool, v);
     case "autonomous-labs":
+      return buildAutonomousCurve(tool, v, input);
     case "facilities-nuclear":
-      return buildAutonomousOrFacilitiesCurve(tool, v, input);
+      return buildFacilitiesCurve(tool, v, input);
     default:
       return null;
   }

@@ -6,7 +6,7 @@
   "domain": "Biomedical science",
   "level": "Year 4",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-15 (0.1.0): Initial AI-assisted original Drug Discovery and Translational Science course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV HTS/SPR/hepatocyte trace virtual lab, 1 optional coupled preclinical discovery-triage project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-21 (0.2.0): Quantitative deepening across all 12 core reading modules (01-12) with step-by-step first-principles derivations, quantitative scaling and regime comparison tables, model breakdown and experimental confounder subsections, and v0.1.0 arithmetic/notation reconciliations (including Module 03 C_80/C_20 span ratio fix); added 12 derivation-level numeric practice items (102 -> 114, preserving exact 17 authored-variants-v1 variants), 12 retrieval cards (68 -> 80), and expanded quantitative triage identifiability probes in drug-discovery-translation:case (preserving 6 cases, formative-only zero-point rubrics, unreviewed status, partial maturity, null workload, and strict non-clinical/non-dosing exclusions)."
+      "2026-12-21 (0.2.0): Quantitative deepening across all 12 core reading modules (01-12) with step-by-step first-principles derivations, quantitative scaling and regime comparison tables, model breakdown and experimental confounder subsections, and v0.1.0 arithmetic/notation reconciliations (including Module 03 C_80/C_20 span ratio fix); added 12 derivation-level numeric practice items (102 -> 114, preserving exact 17 authored-variants-v1 variants), 12 retrieval cards (68 -> 80), and expanded quantitative triage identifiability probes in drug-discovery-translation:case (preserving 6 cases, formative-only zero-point rubrics, unreviewed status, partial maturity, null workload, and strict non-clinical/non-dosing exclusions).",
+      "2026-12-25 (0.3.0): Added 4 original non-clinical preclinical formative items (2 AST-allowlisted symbolic rational-expression checks on tight-binding Morrison competitive IC50 and cluster-adjusted effective sample size N_eff; 2 fixed-axis interactive SVG graph checks on HTS Z'-factor vs. signal-to-background ratio and UWL series-resistance apparent permeability vs. intrinsic membrane permeability; 114 -> 118 items) across Lessons 2, 6, 8, and 12 while preserving partial, unreviewed, formative-only status and strict non-clinical/non-dosing scope exclusions."
     ]
   },
   "prerequisites": {
@@ -699,7 +700,8 @@
             "drug-discovery-translation-2:hts-qc-select",
             "drug-discovery-translation-2:z-vs-zprime-drop",
             "drug-discovery-translation-2:bscore-assumption-fail",
-            "drug-discovery-translation-2:zprime-from-sb-cv"
+            "drug-discovery-translation-2:zprime-from-sb-cv",
+            "drug-discovery-translation-2:graph-hts-zprime-vs-signal-to-background"
           ],
           "card_ids": [
             "drug-discovery-translation-2-card-1",
@@ -849,7 +851,8 @@
             "drug-discovery-translation-6:cheng-morrison-select",
             "drug-discovery-translation-6:assay-enzyme-floor",
             "drug-discovery-translation-6:active-site-titration",
-            "drug-discovery-translation-6:mixed-inhibition-ic50"
+            "drug-discovery-translation-6:mixed-inhibition-ic50",
+            "drug-discovery-translation-6:symbolic-morrison-competitive-ic50"
           ],
           "card_ids": [
             "drug-discovery-translation-6-card-1",
@@ -923,7 +926,8 @@
             "drug-discovery-translation-8:permeability-select",
             "drug-discovery-translation-8:sink-condition-violation",
             "drug-discovery-translation-8:low-recovery-bias",
-            "drug-discovery-translation-8:nonsink-papp-inversion"
+            "drug-discovery-translation-8:nonsink-papp-inversion",
+            "drug-discovery-translation-8:graph-uwl-series-permeability-vs-membrane-pm"
           ],
           "card_ids": [
             "drug-discovery-translation-8-card-1",
@@ -1071,7 +1075,8 @@
             "drug-discovery-translation-12:design-rigor-select",
             "drug-discovery-translation-12:power-halving-effect",
             "drug-discovery-translation-12:experimental-unit-id",
-            "drug-discovery-translation-12:optimal-cluster-allocation"
+            "drug-discovery-translation-12:optimal-cluster-allocation",
+            "drug-discovery-translation-12:symbolic-cluster-effective-sample-size"
           ],
           "card_ids": [
             "drug-discovery-translation-12-card-1",
@@ -1304,9 +1309,10 @@
         "drug-discovery-translation-2:hts-qc-select",
         "drug-discovery-translation-2:z-vs-zprime-drop",
         "drug-discovery-translation-2:bscore-assumption-fail",
-        "drug-discovery-translation-2:zprime-from-sb-cv"
+        "drug-discovery-translation-2:zprime-from-sb-cv",
+        "drug-discovery-translation-2:graph-hts-zprime-vs-signal-to-background"
       ],
-      "points": 11
+      "points": 14
     },
     {
       "id": "drug-discovery-translation-3-practice",
@@ -1400,9 +1406,10 @@
         "drug-discovery-translation-6:cheng-morrison-select",
         "drug-discovery-translation-6:assay-enzyme-floor",
         "drug-discovery-translation-6:active-site-titration",
-        "drug-discovery-translation-6:mixed-inhibition-ic50"
+        "drug-discovery-translation-6:mixed-inhibition-ic50",
+        "drug-discovery-translation-6:symbolic-morrison-competitive-ic50"
       ],
-      "points": 11
+      "points": 13
     },
     {
       "id": "drug-discovery-translation-7-practice",
@@ -1448,9 +1455,10 @@
         "drug-discovery-translation-8:permeability-select",
         "drug-discovery-translation-8:sink-condition-violation",
         "drug-discovery-translation-8:low-recovery-bias",
-        "drug-discovery-translation-8:nonsink-papp-inversion"
+        "drug-discovery-translation-8:nonsink-papp-inversion",
+        "drug-discovery-translation-8:graph-uwl-series-permeability-vs-membrane-pm"
       ],
-      "points": 10
+      "points": 13
     },
     {
       "id": "drug-discovery-translation-9-practice",
@@ -1544,9 +1552,10 @@
         "drug-discovery-translation-12:design-rigor-select",
         "drug-discovery-translation-12:power-halving-effect",
         "drug-discovery-translation-12:experimental-unit-id",
-        "drug-discovery-translation-12:optimal-cluster-allocation"
+        "drug-discovery-translation-12:optimal-cluster-allocation",
+        "drug-discovery-translation-12:symbolic-cluster-effective-sample-size"
       ],
-      "points": 11
+      "points": 13
     },
     {
       "id": "drug-discovery-translation-13-lab",
@@ -1729,10 +1738,15 @@
       "version": "0.2.0",
       "date": "2026-12-21",
       "summary": "Deepened all 12 core preclinical reading modules with first-principles KaTeX derivations, quantitative regime tables, and experimental confounder analyses; reconciled v0.1.0 worked-example typos; added 12 derivation-level numeric practice items (102 -> 114, keeping 17 variants), 12 retrieval cards (68 -> 80), and quantitative identifiability criteria in the Case studio entry. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-25",
+      "summary": "Added 2 AST-allowlisted symbolic rational-expression items and 2 fixed-axis interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 2, 6, 8, and 12. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All assay windows, SPR rate constants, calorimetric heats, permeability fluxes, hepatocyte depletion slopes, and candidate parameters are synthetic teaching models rather than empirical laboratory measurements.",
     "Human clinical trial design or execution (Phase I-III), FDA/EMA regulatory approval pathways (IND, NDA, BLA), drug distribution or commercialization, and theoretical or practical in-vivo regimen calculations are strictly out of scope.",

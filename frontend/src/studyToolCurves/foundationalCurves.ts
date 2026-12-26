@@ -1,4 +1,4 @@
-import type { StudyTool } from "../studyTools";
+import type { StudyTool } from "../studyTools/shared";
 import { fmt, fmtSci, sampleIndices } from "./shared";
 import type {
   CurveMarker,

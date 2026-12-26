@@ -5708,6 +5708,404 @@
           "Original synthetic bioethics single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "bioethics-7:symbolic-subgroup-ppv",
+      "type": "symbolic",
+      "prompt": "In a synthetic biomedical risk-screening audit for a subgroup with positive prevalence p, positive assay sensitivity sens, and positive specificity spec (all strictly between 0 and 1), apply Bayes' theorem to enter a rational symbolic expression for the subgroup positive predictive value (PPV) in terms of p, sens, and spec.",
+      "points": 2,
+      "objective_ids": [
+        "bioethics-7-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "p * sens / (p * sens + (1 - p) * (1 - spec))",
+        "variables": [
+          "p",
+          "sens",
+          "spec"
+        ],
+        "assumptions": {
+          "p": {
+            "positive": true
+          },
+          "sens": {
+            "positive": true
+          },
+          "spec": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Divide true positives (p · sens) by all positive calls, which combine true positives (p · sens) and false positives ((1 - p) · (1 - spec)).",
+        "solution": "By Bayes' theorem, true-positive probability mass is p · sens and false-positive probability mass is (1 - p) · (1 - spec), yielding PPV = p · sens / (p · sens + (1 - p) · (1 - spec)).",
+        "lesson_ids": [
+          "bioethics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic bioethics symbolic formative item authored with AI assistance; no external problem or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "bioethics-11:symbolic-incremental-cost-effectiveness",
+      "type": "symbolic",
+      "prompt": "In a synthetic non-commercial resource-allocation audit comparing a candidate program (abstract resource cost C_new and effectiveness score E_new) against a standard baseline (abstract resource cost C_std and effectiveness score E_std, with E_new > E_std), enter a rational symbolic expression for the incremental cost-effectiveness ratio (ICER) in terms of C_new, C_std, E_new, and E_std.",
+      "points": 2,
+      "objective_ids": [
+        "bioethics-11-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "(C_new - C_std) / (E_new - E_std)",
+        "variables": [
+          "C_new",
+          "C_std",
+          "E_new",
+          "E_std"
+        ],
+        "assumptions": {
+          "C_new": {
+            "positive": true
+          },
+          "C_std": {
+            "positive": true
+          },
+          "E_new": {
+            "positive": true
+          },
+          "E_std": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Take the ratio of incremental abstract resource cost (C_new - C_std) to incremental effectiveness gain (E_new - E_std).",
+        "solution": "On an abstract efficiency frontier, the incremental cost-effectiveness ratio equals the marginal slope of cost with respect to benefit: ICER = (C_new - C_std) / (E_new - E_std).",
+        "lesson_ids": [
+          "bioethics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic bioethics symbolic formative item authored with AI assistance; no external problem or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "bioethics-4:graph-ioannidis-ppv-vs-bias",
+      "type": "graph",
+      "prompt": "Using the synthetic study-portfolio audit replicates below for pre-study odds R = 0.25, significance threshold alpha = 0.05, and statistical power 1 - beta = 0.80 (obeying Ioannidis PPV(u) = 100 · (0.20 + 0.05 · u) / (0.25 + u)%), compute each condition's mean positive predictive value PPV(u) and plot the three (u, PPV(u)) coordinates at analytical bias fractions u = 0.00, 0.25, and 0.50.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Analytical bias fraction u (dimensionless)",
+          "minimum": 0,
+          "maximum": 0.6
+        },
+        "y_axis": {
+          "label": "Mean positive predictive value PPV(u) (%)",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "points": [
+          {
+            "id": "u_0p00",
+            "label": "u = 0.00 (unbiased baseline)"
+          },
+          {
+            "id": "u_0p25",
+            "label": "u = 0.25 (moderate analytical bias)"
+          },
+          {
+            "id": "u_0p50",
+            "label": "u = 0.50 (high analytical bias)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "u_0p00",
+            "x": 0.0,
+            "values": [
+              79.4,
+              80.0,
+              80.6
+            ]
+          },
+          {
+            "id": "u_0p25",
+            "x": 0.25,
+            "values": [
+              41.9,
+              42.5,
+              43.1
+            ]
+          },
+          {
+            "id": "u_0p50",
+            "x": 0.5,
+            "values": [
+              29.4,
+              30.0,
+              30.6
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "bioethics-4-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "u_0p00",
+            "x": 0.0,
+            "y": 80.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.4
+          },
+          {
+            "id": "u_0p25",
+            "x": 0.25,
+            "y": 42.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.4
+          },
+          {
+            "id": "u_0p50",
+            "x": 0.5,
+            "y": 30.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.4
+          }
+        ],
+        "rubric": [
+          {
+            "id": "u_0p00_x",
+            "criterion": "Unbiased analytical-bias x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The unbiased condition is plotted at u = 0.00."
+            ]
+          },
+          {
+            "id": "u_0p00_y",
+            "criterion": "Unbiased mean positive predictive value coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [79.4, 80.0, 80.6] average to PPV(0.00) = 80.0%."
+            ]
+          },
+          {
+            "id": "u_0p25_x",
+            "criterion": "Moderate analytical-bias x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The moderate-bias condition is plotted at u = 0.25."
+            ]
+          },
+          {
+            "id": "u_0p25_y",
+            "criterion": "Moderate-bias mean positive predictive value coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [41.9, 42.5, 43.1] average to PPV(0.25) = 42.5%."
+            ]
+          },
+          {
+            "id": "u_0p50_x",
+            "criterion": "High analytical-bias x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The high-bias condition is plotted at u = 0.50."
+            ]
+          },
+          {
+            "id": "u_0p50_y",
+            "criterion": "High-bias mean positive predictive value coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [29.4, 30.0, 30.6] average to PPV(0.50) = 30.0%."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three PPV replicates at each analytical bias fraction u and verify PPV(u) = 100 · (0.20 + 0.05 · u) / (0.25 + u)%.",
+        "solution": "The sample means are (0.00, 80.0), (0.25, 42.5), and (0.50, 30.0), showing steep nonlinear erosion of positive predictive value even under moderate analytical bias u.",
+        "lesson_ids": [
+          "bioethics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic bioethics interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "bioethics-6:graph-dp-laplace-scale-vs-epsilon",
+      "type": "graph",
+      "prompt": "Using the synthetic differential-privacy audit replicates below for a biobank proportion query over n = 200 records (global sensitivity 0.50 percentage points, obeying Laplace scale b(epsilon) = 0.50 / epsilon percentage points), compute each budget level's mean Laplace noise scale b and plot the three (epsilon, b) coordinates at privacy budgets epsilon = 0.25, 0.50, and 1.00.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Privacy budget epsilon (dimensionless)",
+          "minimum": 0,
+          "maximum": 1.2
+        },
+        "y_axis": {
+          "label": "Mean Laplace scale b (percentage points)",
+          "minimum": 0,
+          "maximum": 2.5
+        },
+        "points": [
+          {
+            "id": "eps_0p25",
+            "label": "epsilon = 0.25 (strict privacy budget)"
+          },
+          {
+            "id": "eps_0p50",
+            "label": "epsilon = 0.50 (moderate privacy budget)"
+          },
+          {
+            "id": "eps_1p00",
+            "label": "epsilon = 1.00 (relaxed privacy budget)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "eps_0p25",
+            "x": 0.25,
+            "values": [
+              1.95,
+              2.0,
+              2.05
+            ]
+          },
+          {
+            "id": "eps_0p50",
+            "x": 0.5,
+            "values": [
+              0.95,
+              1.0,
+              1.05
+            ]
+          },
+          {
+            "id": "eps_1p00",
+            "x": 1.0,
+            "values": [
+              0.45,
+              0.5,
+              0.55
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "bioethics-6-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "eps_0p25",
+            "x": 0.25,
+            "y": 2.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.04
+          },
+          {
+            "id": "eps_0p50",
+            "x": 0.5,
+            "y": 1.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.04
+          },
+          {
+            "id": "eps_1p00",
+            "x": 1.0,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.04
+          }
+        ],
+        "rubric": [
+          {
+            "id": "eps_0p25_x",
+            "criterion": "Strict privacy-budget x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The strict privacy budget condition is plotted at epsilon = 0.25."
+            ]
+          },
+          {
+            "id": "eps_0p25_y",
+            "criterion": "Strict-budget mean Laplace scale coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.95, 2.00, 2.05] average to b(0.25) = 2.00 percentage points."
+            ]
+          },
+          {
+            "id": "eps_0p50_x",
+            "criterion": "Moderate privacy-budget x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The moderate privacy budget condition is plotted at epsilon = 0.50."
+            ]
+          },
+          {
+            "id": "eps_0p50_y",
+            "criterion": "Moderate-budget mean Laplace scale coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.95, 1.00, 1.05] average to b(0.50) = 1.00 percentage points."
+            ]
+          },
+          {
+            "id": "eps_1p00_x",
+            "criterion": "Relaxed privacy-budget x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The relaxed privacy budget condition is plotted at epsilon = 1.00."
+            ]
+          },
+          {
+            "id": "eps_1p00_y",
+            "criterion": "Relaxed-budget mean Laplace scale coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.45, 0.50, 0.55] average to b(1.00) = 0.50 percentage points."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three Laplace-scale replicates at each privacy budget epsilon and verify inverse scaling b(epsilon) = 0.50 / epsilon percentage points.",
+        "solution": "The sample means are (0.25, 2.0), (0.50, 1.0), and (1.00, 0.5), illustrating the inverse privacy-utility trade-off where halving epsilon doubles the required Laplace scale.",
+        "lesson_ids": [
+          "bioethics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic bioethics interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

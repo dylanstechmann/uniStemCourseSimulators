@@ -1,6 +1,6 @@
 # Immunology
 
-**Maturity: partial. Version: 0.2.0.**
+**Maturity: partial. Version: 0.3.0.**
 
 Quantitative cellular and molecular immunology connecting innate pattern-recognition kinetics, complement cascade amplification, MHC peptide-binding thermodynamics, V(D)J recombination combinatorics, germinal-center affinity maturation, immunoglobulin affinity versus multivalent avidity, TCR kinetic proofreading, T-helper toggle switches, cytotoxic effector dynamics, mucosal sIgA transport, bistable tolerance thresholds, host-pathogen ODEs, and quantitative ELISA/flow immunometrics across synthetic models.
 
@@ -28,19 +28,19 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 3 | [Antigen Processing, MHC Class I vs. II Pathways, and Peptide-MHC Binding Thermodynamics](modules/03-antigen-processing-mhc-thermodynamics.md) | 7 | 5 |
 | 4 | [V(D)J Recombination Combinatorics, the 12/23 Rule, and Repertoire Bounds](modules/04-vdj-recombination-combinatorics.md) | 7 | 5 |
 | 5 | [B-Cell Activation, Germinal-Center Somatic Hypermutation, and Clonal Selection](modules/05-bcell-germinal-center-affinity-maturation.md) | 7 | 5 |
-| 6 | [Immunoglobulin Structure, Monovalent Affinity vs. Multivalent Avidity, and Fc Effector Kinetics](modules/06-immunoglobulin-affinity-avidity-fc.md) | 7 | 5 |
-| 7 | [TCR Signaling, McKeithan Kinetic Proofreading, Thymic Selection, and Co-Stimulation Logic](modules/07-tcr-kinetic-proofreading-thymic-selection.md) | 7 | 5 |
+| 6 | [Immunoglobulin Structure, Monovalent Affinity vs. Multivalent Avidity, and Fc Effector Kinetics](modules/06-immunoglobulin-affinity-avidity-fc.md) | 8 | 5 |
+| 7 | [TCR Signaling, McKeithan Kinetic Proofreading, Thymic Selection, and Co-Stimulation Logic](modules/07-tcr-kinetic-proofreading-thymic-selection.md) | 8 | 5 |
 | 8 | [CD4+ T-Helper Lineage Polarization: Toggle Switches and Cytokine Cross-Inhibition](modules/08-cd4-helper-polarization-toggle-switches.md) | 7 | 5 |
 | 9 | [CD8+ Cytotoxic T-Cell and NK-Cell Effector Killing Dynamics](modules/09-cd8-nk-cytotoxic-killing-dynamics.md) | 7 | 5 |
 | 10 | [Mucosal and Tissue-Resident Immunity: sIgA Transcytosis and Stromal Compartmentalization](modules/10-mucosal-tissue-resident-immunity.md) | 7 | 5 |
 | 11 | [Central and Peripheral Tolerance, Regulatory Checkpoints, and Bistable Thresholds](modules/11-immune-tolerance-bistable-thresholds.md) | 7 | 5 |
-| 12 | [Quantitative Host-Pathogen ODE Dynamics: Clearance Thresholds and Within-Host R0](modules/12-host-pathogen-ode-dynamics.md); [Quantitative Immunometrics: ELISA 4-PL Standard Curves, Flow Compensation, and Detection Bounds](modules/13-quantitative-immunometrics-elisa-flow.md) | 13 | 9 |
+| 12 | [Quantitative Host-Pathogen ODE Dynamics: Clearance Thresholds and Within-Host R0](modules/12-host-pathogen-ode-dynamics.md); [Quantitative Immunometrics: ELISA 4-PL Standard Curves, Flow Compensation, and Detection Bounds](modules/13-quantitative-immunometrics-elisa-flow.md) | 15 | 9 |
 | 13 | [Virtual Lab: Synthetic ELISA 4-PL, SPR Affinity, and Flow-Cytometry Spillover Reconciliation](labs/immunology-binding-flow-lab.md); [Integrative Immune Receptor and Assay Kinetic Screening Project Guide (Optional, Ungraded)](assignments/immune-assay-design-project-guide.md) | 12 | 8 |
 | 14 | [Cumulative Synthesis and Case Analysis: Mechanistic Parameters vs. Empirical Correlates](modules/14-mechanistic-vs-correlate-case-analysis.md) | 6 | 4 |
 
 ## Assessment and study policy
 
-Current formative inventory: 16 modules/lessons (modules 01–12 deepened to university first-principles KaTeX derivation rigor with quantitative scaling tables and model-breakdown confounders), 108 public practice items (`numeric`, `data_interpretation`, `single_choice`, `multiple_select`, `structured`, and `file_upload`, preserving 36 seeded variants across 18 randomized items), 76 retrieval cards, 1 synthetic ELISA/SPR/flow CSV lab (`labs/immunology-binding-flow-lab.md`), 1 optional integrative screening project guide (`assignments/immune-assay-design-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative-only practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.0, formative-only): 16 modules/lessons (modules 01–12 deepened to university first-principles KaTeX derivation rigor with quantitative scaling tables and model-breakdown confounders), 112 public practice items (`numeric`, `symbolic`, interactive `graph`, `data_interpretation`, `single_choice`, `multiple_select`, `structured`, and `file_upload`, preserving 36 seeded variants across 18 randomized items), 76 retrieval cards, 1 synthetic ELISA/SPR/flow CSV lab (`labs/immunology-binding-flow-lab.md`), 1 optional integrative screening project guide (`assignments/immune-assay-design-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative-only practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

@@ -75,25 +75,25 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
     ),
   ).toBeVisible();
 
-  expect(curriculum.degree_tracks).toHaveLength(20);
+  expect(curriculum.degree_tracks).toHaveLength(22);
   for (const track of curriculum.degree_tracks) {
     await expect(
       tracksSection.locator("summary", { hasText: track.title }),
     ).toBeVisible();
   }
 
-  // Verify Wave 14–17 group filters ("All tracks", "Interdisciplinary missions", "Discipline degrees") and Expand/Collapse all.
+  // Verify Wave 14–18 group filters ("All tracks", "Interdisciplinary missions", "Discipline degrees") and Degree Track keyword search.
   const trackFilterGroup = tracksSection.getByRole("group", {
     name: "Filter degree tracks by type",
   });
   await expect(trackFilterGroup).toBeVisible();
   await expect(
-    trackFilterGroup.getByRole("button", { name: "All tracks (20)" }),
+    trackFilterGroup.getByRole("button", { name: "All tracks (22)" }),
   ).toHaveAttribute("aria-pressed", "true");
   await trackFilterGroup
-    .getByRole("button", { name: "Discipline degrees (16)" })
+    .getByRole("button", { name: "Discipline degrees (18)" })
     .click();
-  await expect(tracksSection.locator("details.track-card")).toHaveCount(16);
+  await expect(tracksSection.locator("details.track-card")).toHaveCount(18);
   await expect(
     tracksSection.locator("summary", {
       hasText: "Biomedical Engineering (BME)",
@@ -101,18 +101,34 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
   ).toBeVisible();
   await expect(
     tracksSection.locator("summary", {
-      hasText: "Semiconductors, Photonics, Sensors & Microsystems",
+      hasText: "Biomedical Imaging, Medical Physics & Quantitative Microscopy",
     }),
   ).toBeVisible();
   await expect(
     tracksSection.locator("summary", {
-      hasText: "Environmental, Water & Closed-Loop Facility Systems",
+      hasText: "Geroscience, Epigenetics & Quantitative Aging Biology",
     }),
   ).toBeVisible();
   await trackFilterGroup
-    .getByRole("button", { name: "All tracks (20)" })
+    .getByRole("button", { name: "All tracks (22)" })
     .click();
-  await expect(tracksSection.locator("details.track-card")).toHaveCount(20);
+  await expect(tracksSection.locator("details.track-card")).toHaveCount(22);
+
+  // Wave 18: Degree Track keyword filter narrows tracks and clears cleanly.
+  const trackSearchInput = tracksSection.getByRole("searchbox", {
+    name: "Filter degree tracks",
+  });
+  await trackSearchInput.fill("Halbach");
+  await expect(tracksSection.locator("details.track-card")).toHaveCount(1);
+  await expect(
+    tracksSection.locator("summary", {
+      hasText: "Biomedical Imaging, Medical Physics & Quantitative Microscopy",
+    }),
+  ).toBeVisible();
+  await tracksSection
+    .getByRole("button", { name: "Clear track search" })
+    .click();
+  await expect(tracksSection.locator("details.track-card")).toHaveCount(22);
 
   // Expand the Regenerative Medicine & Bioengineering track via keyboard.
   const regenTrack = curriculum.degree_tracks.find(
@@ -169,7 +185,7 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
   await pinButton.click();
   await expect(pinButton).toHaveAttribute("aria-pressed", "false");
   await expect(pinnedFilterBtn).toBeHidden();
-  await expect(tracksSection.locator("details.track-card")).toHaveCount(20);
+  await expect(tracksSection.locator("details.track-card")).toHaveCount(22);
 
   await expectBasicAccessibility(page);
 
@@ -254,7 +270,14 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
   await expect(
     page.locator(".course-grid").getByRole("link", { name: "Biophysics" }),
   ).toBeHidden();
-  await levelSelect.selectOption("all");
+  const clearFiltersBtn = page
+    .locator(".catalog-active-filters")
+    .getByRole("button", {
+      name: "Clear filters",
+    });
+  await expect(clearFiltersBtn).toBeVisible();
+  await clearFiltersBtn.click();
+  await expect(levelSelect).toHaveValue("all");
 
   // Navigate to a Wave 4 course overview and jump to a linked Study Tool.
   await page

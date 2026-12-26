@@ -1,5 +1,6 @@
 import type { BenchProtocolMeta } from "./benchCatalog";
 import { getTrackCourseIds, getTrackStages } from "./curriculumGraph";
+import { downloadTextFile } from "./downloadFile";
 import type { StudyToolMeta } from "./studyToolCatalog";
 import type { CurriculumNode, DegreeTrack } from "./types";
 
@@ -132,59 +133,13 @@ export function downloadTrackStudyPlanMarkdown(
   track: Pick<DegreeTrack, "id">,
   markdown: string,
 ): boolean {
-  if (
-    typeof document === "undefined" ||
-    typeof Blob === "undefined" ||
-    typeof URL === "undefined" ||
-    typeof URL.createObjectURL !== "function"
-  ) {
-    return false;
-  }
-
-  let link: HTMLAnchorElement | null = null;
-  let objectUrl = "";
-  let succeeded = false;
-  try {
-    const blob = new Blob([markdown], {
-      type: "text/markdown;charset=utf-8",
-    });
-    objectUrl = URL.createObjectURL(blob);
-    link = document.createElement("a");
-    link.href = objectUrl;
-    const safeId =
-      track.id.replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "") ||
-      "degree-track";
-    link.download = `${safeId}-study-plan.md`;
-    document.body.append(link);
-    link.click();
-    succeeded = true;
-    return true;
-  } catch (error) {
-    console.warn("Failed to download track study plan Markdown:", error);
-    if (objectUrl && typeof URL.revokeObjectURL === "function") {
-      try {
-        URL.revokeObjectURL(objectUrl);
-      } catch {
-        // Ignore teardown error from synthetic URL implementations.
-      }
-    }
-    return false;
-  } finally {
-    link?.remove();
-    if (succeeded && objectUrl && typeof URL.revokeObjectURL === "function") {
-      const urlToRevoke = objectUrl;
-      const revoke = () => {
-        try {
-          URL.revokeObjectURL(urlToRevoke);
-        } catch {
-          // Ignore teardown error from synthetic URL implementations.
-        }
-      };
-      if (typeof setTimeout === "function") {
-        setTimeout(revoke, 10_000);
-      } else {
-        revoke();
-      }
-    }
-  }
+  const safeId =
+    track.id.replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "") ||
+    "degree-track";
+  return downloadTextFile(
+    `${safeId}-study-plan.md`,
+    markdown,
+    "text/markdown;charset=utf-8",
+    "Failed to download track study plan Markdown:",
+  );
 }

@@ -1,4 +1,4 @@
-"""Molecular Biology 0.2.0 package validation, link-only provenance, CSV & independent recalculations."""
+"""Molecular Biology 0.3.0 package validation, link-only provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/molecular-biology"
@@ -369,7 +370,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 def test_molecular_biology_package_structure_provenance_and_exclusions():
     assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (
         "molecular-biology",
-        "0.2.0",
+        "0.3.0",
         "partial",
     )
     assert MANIFEST["review"]["status"] == "unreviewed"
@@ -379,7 +380,14 @@ def test_molecular_biology_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == []
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    for assessment in MANIFEST["assessments"]:
+        if assessment["question_ids"]:
+            assert assessment["points"] == sum(
+                BANK[qid]["points"] for qid in assessment["question_ids"]
+            ), assessment["id"]
     assert len({q["type"] for q in BANK.values()}) >= 4
     variant_questions = [q for q in BANK.values() if "randomization" in q]
     assert len(variant_questions) == 30
@@ -534,3 +542,25 @@ def test_molecular_biology_csv_traces_rehearsal_and_project_candidates():
     guide = (COURSE / "assignments/gene-circuit-audit-project-guide.md").read_text(encoding="utf-8")
     assert "G_A" in guide and "G_D" in guide
     assert "G_B" in guide and "319.95" in guide
+
+
+def test_molecular_biology_symbolic_and_graph_items_grade():
+    assert_symbolic_and_graph_items(
+        BANK,
+        [
+            (
+                f"{CID}-5:symbolic-pause-elongation-speed",
+                "L / (L / v_0 + n_p * p_pause * tau_p)",
+                "v_0 + n_p * p_pause * tau_p",
+            ),
+            (
+                f"{CID}-11:symbolic-telegraph-fano-factor",
+                "((k_on + k_off) * (k_on + k_off + gamma_m) + k_off * k_tx) / ((k_on + k_off) * (k_on + k_off + gamma_m))",
+                "1 + k_on * k_tx / ((k_on + k_off) * (k_on + k_off + gamma_m))",
+            ),
+        ],
+        (
+            f"{CID}-5:graph-elongation-speed-vs-pauses",
+            f"{CID}-11:graph-telegraph-fano-vs-kon",
+        ),
+    )

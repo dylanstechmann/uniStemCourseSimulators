@@ -5638,6 +5638,408 @@
           "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "immunology-6:symbolic-bivalent-avidity-kd-eff",
+      "type": "symbolic",
+      "prompt": "In a strictly synthetic non-clinical bivalent IgG surface-binding model, a single Fab arm binds with intrinsic monovalent dissociation constant K_d1 and the tethered second Fab arm experiences effective local epitope concentration C_eff. Enter a rational symbolic expression for the effective bivalent dissociation constant K_d,eff in terms of K_d1 and C_eff.",
+      "points": 2,
+      "objective_ids": [
+        "immunology-6-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "K_d1**2 / (K_d1 + C_eff)",
+        "variables": [
+          "K_d1",
+          "C_eff"
+        ],
+        "assumptions": {
+          "K_d1": {
+            "positive": true
+          },
+          "C_eff": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Divide the intrinsic monovalent dissociation constant K_d1 by the avidity enhancement factor (1 + C_eff / K_d1).",
+        "solution": "Effective bivalent avidity follows K_d,eff = K_d1 / (1 + C_eff / K_d1) = K_d1^2 / (K_d1 + C_eff), reducing to K_d1 on sparse surfaces and K_d1^2 / C_eff on dense epitope arrays.",
+        "lesson_ids": [
+          "immunology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic non-clinical immunology symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "immunology-12:symbolic-host-pathogen-critical-effectors",
+      "type": "symbolic",
+      "prompt": "In a strictly synthetic non-clinical Perelson-Nowak within-host target-cell ODE model with infectivity rate beta, baseline susceptible target density T_0, virion production rate p, free-pathogen clearance rate c, basal infected-cell death rate delta, and per-effector killing constant k_E (assuming R_0 > 1), enter a rational symbolic expression for the critical immune effector density E_crit where R_eff(E_crit) = 1 in terms of beta, T_0, p, c, delta, and k_E.",
+      "points": 2,
+      "objective_ids": [
+        "immunology-12-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "(beta * T_0 * p / c - delta) / k_E",
+        "variables": [
+          "beta",
+          "T_0",
+          "p",
+          "c",
+          "delta",
+          "k_E"
+        ],
+        "assumptions": {
+          "beta": {
+            "positive": true
+          },
+          "T_0": {
+            "positive": true
+          },
+          "p": {
+            "positive": true
+          },
+          "c": {
+            "positive": true
+          },
+          "delta": {
+            "positive": true
+          },
+          "k_E": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Set R_eff(E_crit) = (beta * T_0 * p) / (c * (delta + k_E * E_crit)) = 1 and solve algebraically for E_crit.",
+        "solution": "Setting beta * T_0 * p / (c * (delta + k_E * E_crit)) = 1 yields delta + k_E * E_crit = beta * T_0 * p / c, hence E_crit = (beta * T_0 * p / c - delta) / k_E = (beta * T_0 * p - c * delta) / (c * k_E).",
+        "lesson_ids": [
+          "immunology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic non-clinical immunology symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "immunology-7:graph-tcr-proofreading-completion-vs-off-rate",
+      "type": "graph",
+      "prompt": "Using the synthetic 3-step McKeithan TCR kinetic proofreading replicates below (with forward phosphorylation rate k_p = 1.00 1/s so completion probability obeys Phi_3 = (k_p / (k_p + k_off))^3 across agonist-to-self pMHC off-rates k_off = 0.25, 1.00, and 1.50 1/s), compute each off-rate condition's mean completion probability Phi_3 and plot the three (k_off, Phi_3) coordinates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "pMHC dissociation off-rate k_off (1/s)",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "y_axis": {
+          "label": "Mean 3-step proofreading completion Phi_3",
+          "minimum": 0,
+          "maximum": 0.6
+        },
+        "points": [
+          {
+            "id": "koff_025",
+            "label": "k_off = 0.25 1/s (strong agonist)"
+          },
+          {
+            "id": "koff_100",
+            "label": "k_off = 1.00 1/s (weak agonist)"
+          },
+          {
+            "id": "koff_150",
+            "label": "k_off = 1.50 1/s (self-pMHC)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "koff_025",
+            "x": 0.25,
+            "values": [
+              0.502,
+              0.512,
+              0.522
+            ]
+          },
+          {
+            "id": "koff_100",
+            "x": 1.0,
+            "values": [
+              0.115,
+              0.125,
+              0.135
+            ]
+          },
+          {
+            "id": "koff_150",
+            "x": 1.5,
+            "values": [
+              0.054,
+              0.064,
+              0.074
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "immunology-7-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "koff_025",
+            "x": 0.25,
+            "y": 0.512,
+            "x_tolerance": 0,
+            "y_tolerance": 0.015
+          },
+          {
+            "id": "koff_100",
+            "x": 1.0,
+            "y": 0.125,
+            "x_tolerance": 0,
+            "y_tolerance": 0.015
+          },
+          {
+            "id": "koff_150",
+            "x": 1.5,
+            "y": 0.064,
+            "x_tolerance": 0,
+            "y_tolerance": 0.015
+          }
+        ],
+        "rubric": [
+          {
+            "id": "koff_025_x",
+            "criterion": "Strong-agonist off-rate x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The strong-agonist condition is located at k_off = 0.25 1/s."
+            ]
+          },
+          {
+            "id": "koff_025_y",
+            "criterion": "Strong-agonist mean completion probability y-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.502, 0.512, 0.522] average to Phi_3 = 0.512 = (1 / 1.25)^3."
+            ]
+          },
+          {
+            "id": "koff_100_x",
+            "criterion": "Weak-agonist off-rate x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The weak-agonist condition is located at k_off = 1.00 1/s."
+            ]
+          },
+          {
+            "id": "koff_100_y",
+            "criterion": "Weak-agonist mean completion probability y-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.115, 0.125, 0.135] average to Phi_3 = 0.125 = (1 / 2.00)^3."
+            ]
+          },
+          {
+            "id": "koff_150_x",
+            "criterion": "Self-pMHC off-rate x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The self-pMHC condition is located at k_off = 1.50 1/s."
+            ]
+          },
+          {
+            "id": "koff_150_y",
+            "criterion": "Self-pMHC mean completion probability y-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.054, 0.064, 0.074] average to Phi_3 = 0.064 = (1 / 2.50)^3."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three replicates at each k_off condition and check Phi_3 = (1 / (1 + k_off))^3.",
+        "solution": "The sample means are (0.25, 0.512), (1.0, 0.125), and (1.5, 0.064), demonstrating how a 6-fold off-rate increase produces an 8-fold drop in 3-step proofreading completion probability.",
+        "lesson_ids": [
+          "immunology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic non-clinical immunology interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "immunology-12:graph-within-host-reff-vs-effector-density",
+      "type": "graph",
+      "prompt": "Using the synthetic non-clinical within-host ODE replicates below (with beta * T_0 * p / c = 3.20 1/d, basal death delta = 0.40 1/d, and killing rate k_E = 0.040 (cell*d)^-1 so R_eff(E) = 3.20 / (0.40 + 0.040 * E) = 80 / (10 + E)), compute each effector density's mean effective reproduction number R_eff at E = 10, 30, and 70 cells and plot the three (E, R_eff) coordinates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Immune effector density E (cells)",
+          "minimum": 0,
+          "maximum": 80
+        },
+        "y_axis": {
+          "label": "Mean within-host reproduction number R_eff",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "points": [
+          {
+            "id": "eff_10",
+            "label": "E = 10 cells (sub-threshold)"
+          },
+          {
+            "id": "eff_30",
+            "label": "E = 30 cells (intermediate)"
+          },
+          {
+            "id": "eff_70",
+            "label": "E = 70 cells (critical E_crit)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "eff_10",
+            "x": 10,
+            "values": [
+              3.85,
+              4.0,
+              4.15
+            ]
+          },
+          {
+            "id": "eff_30",
+            "x": 30,
+            "values": [
+              1.9,
+              2.0,
+              2.1
+            ]
+          },
+          {
+            "id": "eff_70",
+            "x": 70,
+            "values": [
+              0.95,
+              1.0,
+              1.05
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "immunology-12-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "eff_10",
+            "x": 10,
+            "y": 4.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          },
+          {
+            "id": "eff_30",
+            "x": 30,
+            "y": 2.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          },
+          {
+            "id": "eff_70",
+            "x": 70,
+            "y": 1.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "eff_10_x",
+            "criterion": "Sub-threshold effector density x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The low-effector regime is plotted at E = 10 cells."
+            ]
+          },
+          {
+            "id": "eff_10_y",
+            "criterion": "Sub-threshold mean R_eff y-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [3.85, 4.0, 4.15] average to R_eff = 4.0 = 80 / (10 + 10)."
+            ]
+          },
+          {
+            "id": "eff_30_x",
+            "criterion": "Intermediate effector density x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The intermediate-effector regime is plotted at E = 30 cells."
+            ]
+          },
+          {
+            "id": "eff_30_y",
+            "criterion": "Intermediate mean R_eff y-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.9, 2.0, 2.1] average to R_eff = 2.0 = 80 / (10 + 30)."
+            ]
+          },
+          {
+            "id": "eff_70_x",
+            "criterion": "Critical effector density x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The clearance threshold occurs at E_crit = 70 cells."
+            ]
+          },
+          {
+            "id": "eff_70_y",
+            "criterion": "Critical-threshold mean R_eff y-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.95, 1.0, 1.05] average to R_eff = 1.0 = 80 / (10 + 70)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three replicates at each effector density and check hyperbolic suppression R_eff = 80 / (10 + E).",
+        "solution": "The sample means are (10, 4.0), (30, 2.0), and (70, 1.0), illustrating hyperbolic pathogen suppression reaching R_eff = 1.0 exactly at E_crit = 70 cells.",
+        "lesson_ids": [
+          "immunology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic non-clinical immunology interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

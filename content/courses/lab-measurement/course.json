@@ -6,7 +6,7 @@
   "domain": "Life sciences laboratory",
   "level": "Year 1",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "Original readings, worked examples, practice and cards developed with substantial AI assistance on 2026-10-30 as layer 0 of the wet-lab practice track (docs/WET_LAB_PRACTICE_PLAN.md).",
-      "2026-12-21 (0.2.0): Wave 6M quantitative deepening of core modules 01–06 with first-principles KaTeX derivations (molarity/molality/mass-fraction conversions, hydrate stoichiometry & partial molar volume; geometric serial dilution quadrature & carryover; ISO 8655 Z(T) force balance & thermal expansion; differential air buoyancy, USP-style minimum weight & √2 tare-difference variance; Henderson–Hasselbalch activity shift, Van Slyke buffer capacity β & Nernst/van 't Hoff temperature drift; Beer–Lambert photon attenuation, stray-light ceiling, Ringbom optimum & OLS inverse uncertainty s_(x0)), quantitative regime-scaling tables, and bench confounders; added 6 derivation-level numeric practice items (64 -> 70; 38 -> 44 numeric; 35 -> 41 sigfig), 6 retrieval cards (26 -> 32), and deepened lab-measurement:case self-check rubric. Remains partial, unreviewed, and formative-only."
+      "2026-12-21 (0.2.0): Wave 6M quantitative deepening of core modules 01–06 with first-principles KaTeX derivations (molarity/molality/mass-fraction conversions, hydrate stoichiometry & partial molar volume; geometric serial dilution quadrature & carryover; ISO 8655 Z(T) force balance & thermal expansion; differential air buoyancy, USP-style minimum weight & √2 tare-difference variance; Henderson–Hasselbalch activity shift, Van Slyke buffer capacity β & Nernst/van 't Hoff temperature drift; Beer–Lambert photon attenuation, stray-light ceiling, Ringbom optimum & OLS inverse uncertainty s_(x0)), quantitative regime-scaling tables, and bench confounders; added 6 derivation-level numeric practice items (64 -> 70; 38 -> 44 numeric; 35 -> 41 sigfig), 6 retrieval cards (26 -> 32), and deepened lab-measurement:case self-check rubric. Remains partial, unreviewed, and formative-only.",
+      "2026-12-25 (0.3.0): Wave 18D added 4 original formative items (2 AST-allowlisted symbolic rational-expression checks on purity-corrected reagent mass C*V*M/p and air-buoyancy-corrected true mass m_app*(1 - rho_a/rho_w)/(1 - rho_a/rho_s); 2 fixed-axis interactive SVG graph checks on Z-corrected micropipette gravimetric linearity V_del vs. V_nom and a Beer-Lambert protein standard curve A(c) vs. c; 70 -> 74 items, preserving exactly 44 numeric items) across Lessons 1, 3, 4, and 6 while preserving partial, unreviewed, formative-only status and null workload."
     ]
   },
   "prerequisites": {
@@ -357,7 +358,8 @@
             "lab-measurement-1:ph-before-volume",
             "lab-measurement-1:stock-reason",
             "lab-measurement-1:unit-statements",
-            "lab-measurement-1:molality-conversion"
+            "lab-measurement-1:molality-conversion",
+            "lab-measurement-1:symbolic-purity-corrected-solid-mass"
           ],
           "card_ids": [
             "lab-measurement-1-card-1",
@@ -441,7 +443,8 @@
             "lab-measurement-3:reverse",
             "lab-measurement-3:technique-errors",
             "lab-measurement-3:verdict",
-            "lab-measurement-3:z-factor-custom-air"
+            "lab-measurement-3:z-factor-custom-air",
+            "lab-measurement-3:graph-pipette-gravimetric-linearity"
           ],
           "card_ids": [
             "lab-measurement-3-card-1",
@@ -482,7 +485,8 @@
             "lab-measurement-4:warm-object",
             "lab-measurement-4:difference-when",
             "lab-measurement-4:setup-statements",
-            "lab-measurement-4:tare-difference-min-weight"
+            "lab-measurement-4:tare-difference-min-weight",
+            "lab-measurement-4:symbolic-buoyancy-corrected-mass"
           ],
           "card_ids": [
             "lab-measurement-4-card-1",
@@ -564,7 +568,8 @@
             "lab-measurement-6:residuals",
             "lab-measurement-6:new-curve",
             "lab-measurement-6:spectro-statements",
-            "lab-measurement-6:stray-light-apparent-absorbance"
+            "lab-measurement-6:stray-light-apparent-absorbance",
+            "lab-measurement-6:graph-beer-lambert-standard-curve"
           ],
           "card_ids": [
             "lab-measurement-6-card-1",
@@ -635,9 +640,10 @@
         "lab-measurement-1:ph-before-volume",
         "lab-measurement-1:stock-reason",
         "lab-measurement-1:unit-statements",
-        "lab-measurement-1:molality-conversion"
+        "lab-measurement-1:molality-conversion",
+        "lab-measurement-1:symbolic-purity-corrected-solid-mass"
       ],
-      "points": 13
+      "points": 15
     },
     {
       "id": "lab-measurement-2-practice",
@@ -694,9 +700,10 @@
         "lab-measurement-3:reverse",
         "lab-measurement-3:technique-errors",
         "lab-measurement-3:verdict",
-        "lab-measurement-3:z-factor-custom-air"
+        "lab-measurement-3:z-factor-custom-air",
+        "lab-measurement-3:graph-pipette-gravimetric-linearity"
       ],
-      "points": 12
+      "points": 15
     },
     {
       "id": "lab-measurement-4-practice",
@@ -721,9 +728,10 @@
         "lab-measurement-4:warm-object",
         "lab-measurement-4:difference-when",
         "lab-measurement-4:setup-statements",
-        "lab-measurement-4:tare-difference-min-weight"
+        "lab-measurement-4:tare-difference-min-weight",
+        "lab-measurement-4:symbolic-buoyancy-corrected-mass"
       ],
-      "points": 12
+      "points": 14
     },
     {
       "id": "lab-measurement-5-practice",
@@ -778,9 +786,10 @@
         "lab-measurement-6:residuals",
         "lab-measurement-6:new-curve",
         "lab-measurement-6:spectro-statements",
-        "lab-measurement-6:stray-light-apparent-absorbance"
+        "lab-measurement-6:stray-light-apparent-absorbance",
+        "lab-measurement-6:graph-beer-lambert-standard-curve"
       ],
-      "points": 12
+      "points": 15
     },
     {
       "id": "lab-measurement-project-rehearsal-practice",

@@ -1,6 +1,6 @@
 # Biomedical Engineering Design Scope Crosswalk
 
-This crosswalk covers `biomedical-engineering-design` version `0.2.0` (14 proposed weeks, 17 modules/lessons; Wave 6H quantitative deepening of core reading modules 01–12, 114 practice items, 80 retrieval cards, and expanded Case studio criteria). It is an AI-assisted comparison against official public MIT OpenCourseWare, NIST/SEMATECH, and Engineering LibreTexts comparator/reference pages checked on 2026-12-14 (updated 2026-12-20 for 0.2.0). It does not constitute scientific review, university equivalency, accreditation, or medical device regulatory qualification.
+This crosswalk covers `biomedical-engineering-design` version `0.3.0` (14 proposed weeks, 17 modules/lessons; 118 formative practice items including +2 AST-allowlisted `symbolic` and +2 fixed-axis `graph` items added in Wave 18D on 2026-12-25; Wave 6H quantitative deepening of core reading modules 01–12, 80 retrieval cards, and expanded Case studio criteria). It is an AI-assisted comparison against official public MIT OpenCourseWare, NIST/SEMATECH, and Engineering LibreTexts comparator/reference pages checked on 2026-12-14 (updated 2026-12-20 for 0.2.0 and 2026-12-25 for 0.3.0). It does not constitute scientific review, university equivalency, accreditation, or medical device regulatory qualification.
 
 ## Comparator boundaries
 

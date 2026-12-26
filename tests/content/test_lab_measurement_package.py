@@ -1,4 +1,4 @@
-"""Laboratory Measurement 0.2.0: recomputed keys, stated numbers, schedule, project route, comparator and grading.
+"""Laboratory Measurement 0.3.0: recomputed keys, stated numbers, schedule, project route, comparator and grading.
 
 Each numeric key is recomputed here from its formula (C × V × M, molarity-to-molality conversion, C₁V₁ = C₂V₂,
 serial-dilution quadrature propagation, the Tanaka water-density formula and the buoyancy factor Z, tare-difference
@@ -19,6 +19,7 @@ import pytest
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
 from courselab.variants import resolve_variant
+from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/lab-measurement"
@@ -293,9 +294,11 @@ def test_bench_links_and_comparator():
 
 
 def test_wave_6m_deepening_inventory_and_derivations():
-    assert MANIFEST["version"] == "0.2.0"
-    assert len(BANK) == 70
+    assert MANIFEST["version"] == "0.3.0"
+    assert len(BANK) == 74
     assert len([q for q in BANK.values() if q["type"] == "numeric"]) == 44
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
     assert len(CARDS) == 32
     assert len(CASES) == 6
     for i in range(1, 7):
@@ -308,4 +311,26 @@ def test_wave_6m_deepening_inventory_and_derivations():
     for assessment in MANIFEST["assessments"]:
         if assessment["question_ids"]:
             assert assessment["points"] == sum(BANK[qid]["points"] for qid in assessment["question_ids"])
+
+
+def test_lab_measurement_symbolic_and_graph_items_grade():
+    assert_symbolic_and_graph_items(
+        BANK,
+        [
+            (
+                "lab-measurement-1:symbolic-purity-corrected-solid-mass",
+                "(C * V) * (M / p)",
+                "C * V * M * p",
+            ),
+            (
+                "lab-measurement-4:symbolic-buoyancy-corrected-mass",
+                "m_app * (rho_s * (rho_w - rho_a)) / (rho_w * (rho_s - rho_a))",
+                "m_app * (1 - rho_a / rho_s) / (1 - rho_a / rho_w)",
+            ),
+        ],
+        (
+            "lab-measurement-3:graph-pipette-gravimetric-linearity",
+            "lab-measurement-6:graph-beer-lambert-standard-curve",
+        ),
+    )
 

@@ -5314,6 +5314,404 @@
           "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "microbiology-5:symbolic-pirt-observed-yield",
+      "type": "symbolic",
+      "prompt": "In Pirt's synthetic microbial maintenance-energy balance, specific substrate uptake rate partitions as q_S = mu / Y_true + m_s, where mu is specific growth rate, Y_true is the true biosynthetic biomass yield, and m_s is the specific maintenance coefficient. Using Y_obs = mu / q_S, enter a rational symbolic expression for the observed biomass yield Y_obs in terms of mu, Y_true, and m_s.",
+      "points": 2,
+      "objective_ids": [
+        "microbiology-5-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "mu * Y_true / (mu + m_s * Y_true)",
+        "variables": [
+          "mu",
+          "Y_true",
+          "m_s"
+        ],
+        "assumptions": {
+          "mu": {
+            "positive": true
+          },
+          "Y_true": {
+            "positive": true
+          },
+          "m_s": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Substitute q_S = mu / Y_true + m_s into Y_obs = mu / q_S, or invert 1 / Y_obs = 1 / Y_true + m_s / mu.",
+        "solution": "Simplifying Y_obs = mu / (mu / Y_true + m_s) by multiplying numerator and denominator by Y_true gives Y_obs = mu * Y_true / (mu + m_s * Y_true).",
+        "lesson_ids": [
+          "microbiology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic microbiology symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-11:symbolic-tilman-rstar-crossover-dilution",
+      "type": "symbolic",
+      "prompt": "In a synthetic single-substrate well-mixed chemostat, two competing non-pathogenic strains follow Monod kinetics with break-even concentrations R_1*(D) = K_s1 * D / (mu_m1 - D) and R_2*(D) = K_s2 * D / (mu_m2 - D) (with K_s1 != K_s2). Equating R_1*(D_cross) = R_2*(D_cross) for D_cross > 0 defines the Tilman competitive-exclusion crossover dilution rate D_cross. Enter a rational symbolic expression for D_cross in terms of K_s1, K_s2, mu_m1, and mu_m2.",
+      "points": 2,
+      "objective_ids": [
+        "microbiology-11-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "(K_s1 * mu_m2 - K_s2 * mu_m1) / (K_s1 - K_s2)",
+        "variables": [
+          "K_s1",
+          "K_s2",
+          "mu_m1",
+          "mu_m2"
+        ],
+        "assumptions": {
+          "K_s1": {
+            "positive": true
+          },
+          "K_s2": {
+            "positive": true
+          },
+          "mu_m1": {
+            "positive": true
+          },
+          "mu_m2": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Cancel the common nonzero factor D from K_s1 * D / (mu_m1 - D) = K_s2 * D / (mu_m2 - D), cross-multiply, and isolate D.",
+        "solution": "Cross-multiplying K_s1 / (mu_m1 - D) = K_s2 / (mu_m2 - D) yields K_s1 * (mu_m2 - D) = K_s2 * (mu_m1 - D), giving D_cross = (K_s1 * mu_m2 - K_s2 * mu_m1) / (K_s1 - K_s2).",
+        "lesson_ids": [
+          "microbiology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic microbiology symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-5:graph-chemostat-effluent-substrate-vs-dilution",
+      "type": "graph",
+      "prompt": "Using the synthetic well-mixed chemostat steady-state replicates below for a non-pathogenic model strain with Monod parameters mu_max = 0.80 h^-1 and K_s = 0.12 g/L below washout (obeying S*(D) = 0.12 * D / (0.80 - D) g/L), compute each dilution rate's mean effluent substrate concentration S* and plot the three (D, S*) coordinates at D = 0.20, 0.40, and 0.60 h^-1.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Chemostat dilution rate D (h^-1)",
+          "minimum": 0,
+          "maximum": 0.8
+        },
+        "y_axis": {
+          "label": "Mean steady-state effluent substrate S* (g/L)",
+          "minimum": 0,
+          "maximum": 0.5
+        },
+        "points": [
+          {
+            "id": "d_0_20",
+            "label": "D = 0.20 h^-1"
+          },
+          {
+            "id": "d_0_40",
+            "label": "D = 0.40 h^-1 (half-max)"
+          },
+          {
+            "id": "d_0_60",
+            "label": "D = 0.60 h^-1"
+          }
+        ],
+        "observations": [
+          {
+            "id": "d_0_20",
+            "x": 0.2,
+            "values": [
+              0.038,
+              0.04,
+              0.042
+            ]
+          },
+          {
+            "id": "d_0_40",
+            "x": 0.4,
+            "values": [
+              0.115,
+              0.12,
+              0.125
+            ]
+          },
+          {
+            "id": "d_0_60",
+            "x": 0.6,
+            "values": [
+              0.35,
+              0.36,
+              0.37
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "microbiology-5-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "d_0_20",
+            "x": 0.2,
+            "y": 0.04,
+            "x_tolerance": 0,
+            "y_tolerance": 0.003
+          },
+          {
+            "id": "d_0_40",
+            "x": 0.4,
+            "y": 0.12,
+            "x_tolerance": 0,
+            "y_tolerance": 0.005
+          },
+          {
+            "id": "d_0_60",
+            "x": 0.6,
+            "y": 0.36,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          }
+        ],
+        "rubric": [
+          {
+            "id": "d_0_20_x",
+            "criterion": "Low dilution rate D x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition D = 0.20 h^-1 is plotted at x = 0.2."
+            ]
+          },
+          {
+            "id": "d_0_20_y",
+            "criterion": "Low dilution rate mean effluent substrate coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.038, 0.04, 0.042] average to mean y = 0.04."
+            ]
+          },
+          {
+            "id": "d_0_40_x",
+            "criterion": "Half-maximal dilution rate D x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition D = 0.40 h^-1 (half-max) is plotted at x = 0.4."
+            ]
+          },
+          {
+            "id": "d_0_40_y",
+            "criterion": "Half-maximal dilution mean effluent substrate coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.115, 0.12, 0.125] average to mean y = 0.12."
+            ]
+          },
+          {
+            "id": "d_0_60_x",
+            "criterion": "High dilution rate D x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition D = 0.60 h^-1 is plotted at x = 0.6."
+            ]
+          },
+          {
+            "id": "d_0_60_y",
+            "criterion": "High dilution rate mean effluent substrate coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.35, 0.36, 0.37] average to mean y = 0.36."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three substrate replicates at each dilution rate D; note that S* equals K_s = 0.12 g/L at D = mu_max / 2 = 0.40 h^-1 and rises sharply toward washout.",
+        "solution": "The sample means are (0.20, 0.040), (0.40, 0.120), and (0.60, 0.360) g/L, capturing the hyperbolic acceleration of effluent substrate as D approaches mu_max.",
+        "lesson_ids": [
+          "microbiology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic microbiology interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-11:graph-biofilm-effectiveness-vs-thickness",
+      "type": "graph",
+      "prompt": "Using the synthetic aerobic planar biofilm replicates below for a non-pathogenic matrix with zero-order critical oxygen penetration depth L_crit = 60.0 μm in the partially penetrated diffusion-limited regime (obeying eta(L_b) = L_crit / L_b = 60.0 / L_b for L_b > 60.0 μm), compute each slab thickness's mean biofilm effectiveness factor eta and plot the three (L_b, eta) coordinates at L_b = 80, 120, and 240 μm.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Biofilm slab thickness L_b (μm)",
+          "minimum": 0,
+          "maximum": 260
+        },
+        "y_axis": {
+          "label": "Mean zero-order biofilm effectiveness factor eta (dimensionless)",
+          "minimum": 0,
+          "maximum": 1.0
+        },
+        "points": [
+          {
+            "id": "lb_80",
+            "label": "L_b = 80 μm"
+          },
+          {
+            "id": "lb_120",
+            "label": "L_b = 120 μm (phi_0 = 2.0)"
+          },
+          {
+            "id": "lb_240",
+            "label": "L_b = 240 μm (phi_0 = 4.0)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "lb_80",
+            "x": 80,
+            "values": [
+              0.73,
+              0.75,
+              0.77
+            ]
+          },
+          {
+            "id": "lb_120",
+            "x": 120,
+            "values": [
+              0.48,
+              0.5,
+              0.52
+            ]
+          },
+          {
+            "id": "lb_240",
+            "x": 240,
+            "values": [
+              0.23,
+              0.25,
+              0.27
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "microbiology-11-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "lb_80",
+            "x": 80,
+            "y": 0.75,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "lb_120",
+            "x": 120,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "lb_240",
+            "x": 240,
+            "y": 0.25,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          }
+        ],
+        "rubric": [
+          {
+            "id": "lb_80_x",
+            "criterion": "Thin partially penetrated biofilm thickness x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition L_b = 80 μm is plotted at x = 80."
+            ]
+          },
+          {
+            "id": "lb_80_y",
+            "criterion": "Thin partially penetrated biofilm mean effectiveness coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.73, 0.75, 0.77] average to mean y = 0.75."
+            ]
+          },
+          {
+            "id": "lb_120_x",
+            "criterion": "Intermediate biofilm thickness x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition L_b = 120 μm (phi_0 = 2.0) is plotted at x = 120."
+            ]
+          },
+          {
+            "id": "lb_120_y",
+            "criterion": "Intermediate biofilm mean effectiveness coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.48, 0.5, 0.52] average to mean y = 0.5."
+            ]
+          },
+          {
+            "id": "lb_240_x",
+            "criterion": "Thick diffusion-limited biofilm thickness x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition L_b = 240 μm (phi_0 = 4.0) is plotted at x = 240."
+            ]
+          },
+          {
+            "id": "lb_240_y",
+            "criterion": "Thick diffusion-limited biofilm mean effectiveness coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.23, 0.25, 0.27] average to mean y = 0.25."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three effectiveness replicates at each thickness L_b and verify inverse scaling eta = L_crit / L_b = 1 / phi_0.",
+        "solution": "The sample means are (80, 0.75), (120, 0.50), and (240, 0.25), demonstrating how doubling biofilm thickness from 120 to 240 μm halves the active oxic fraction.",
+        "lesson_ids": [
+          "microbiology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic microbiology interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

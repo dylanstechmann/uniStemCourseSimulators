@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "course_id": "power-electronics-motor-drives-actuation",
+  "cases": [
+    {
+      "id": "power-electronics-motor-drives-actuation:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 13). Build the five-link synthetic robotic BLDC/PMSM actuator power-stage and magnetics audit pipeline for assignments/capstone-rehearsal.csv and assignments/capstone-candidates.csv: compute inductor ripple ratio and peak flux density B_pk, power-stage conduction/switching/gate/core losses and efficiency η, steady-state MOSFET junction temperature T_J, control crossover ratio/phase margin/FOC torque T_em, and synthetic BOM cost C_BOM with volumetric power density ρ_P. Document all unit conversions and synthetic-original provenance.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-15-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I converted inductance (μH), area (mm^2), switching time (ns), gate charge (nC), frequency (kHz), and temperature (K) accurately across all five screening equations.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified dual-sided constraints independently in Link 1 (r_I and B_pk), Link 4 (f_c/f_sw, PM, and T_em), and Link 5 (C_BOM and ρ_P), and attributed only P_semi to MOSFET junction temperature T_J.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I tagged all records synthetic-original and documented idealizing assumptions (CCM linearity, constant hot R_on, and zero PCB parasitics).",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 13). Reconcile rehearsal drives R_DRV_1 and R_DRV_2 against all five synthetic screens and verify numerical agreement with assignments/capstone-worked-example.md. Explain physically why R_DRV_2 passes control/FOC torque and ripple ratio yet fails peak flux density B_pk saturation, efficiency, thermal T_J, and BOM cost.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-15-objective-1",
+        "power-electronics-motor-drives-actuation-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced all five-link outputs for R_DRV_1 (η = 98.07%, T_J = 341.39 K, B_pk = 225.0 mT) and R_DRV_2 (B_pk = 410.7 mT, η = 95.40%, T_J = 404.75 K, C_BOM = 69.50 CU) against the separate worked example.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I reported separate per-link pass/fail flags without collapsing independent physical failures into a single composite score.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I linked R_DRV_2's failures directly to low winding turns N = 10, high R_DS(on) = 0.055 Ω and slow t_sw = 180 ns, weak 7.7 K/W heatsink, and expensive BOM.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link screening ledger for evaluation candidates P_DRV_1 through P_DRV_4, confirm P_DRV_2 as the unique all-pass drive, and diagnose each failing candidate's bottlenecks (including P_DRV_3 passing C_BOM yet failing volumetric power density ρ_P and control stability).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-15-objective-2",
+        "power-electronics-motor-drives-actuation-14-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I evaluated all five links for P_DRV_1 through P_DRV_4 and confirmed P_DRV_2 as the unique all-pass candidate.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I distinguished P_DRV_1's magnetics/thermal failures, P_DRV_3's control and power-density failures, and P_DRV_4's efficiency/thermal/BOM failures.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I propagated quadrature uncertainty on critical power-stage inputs (such as L tolerance, hot R_DS(on) spread, and heatsink R_θSA airflow variation).",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 13). Perform a coupled magnetics, efficiency, control-margin, and thermal sensitivity audit on baseline R_DRV_1: perturb switching frequency (100 → 200 kHz and 100 → 50 kHz) and ambient temperature (+25 K with +20% hot R_DS(on)), identify which margins widen or tighten, and explain why a single calorimetric loss measurement cannot separate switching loss from core loss.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-15-objective-2",
+        "power-electronics-motor-drives-actuation-16-objective-2",
+        "power-electronics-motor-drives-actuation-17-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I quantified how doubling f_sw cuts ripple/core loss in half yet raises P_semi to 5.043 W (T_J = 353.49 K, η = 97.70%), while halving f_sw pushes ripple to 50% (failing Link 1).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I quantified +28.2 K coupled junction temperature rise (to 369.61 K) under +25 K ambient rise and +20% hot R_DS(on).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I diagnosed rank-1 (P_sw, P_core) degeneracy and specified orthogonal frequency and forced-CCM light-load sweeps.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Write the scope and non-operational safety limitations memo: state at least two physical or modeling idealizations (for example, steady-state thermal stack omitting locked-rotor stall transients, zero PCB power-loop inductance L_loop overshoot, ideal sinusoidal Steinmetz core loss omitting PWM iGSE, or synthetic CU BOM omitting compliance testing NRE), propose an analytical bounding check for each, and explicitly disclaim UL/IEC safety certification, grid-tie/utility interconnection sign-off, high-voltage bench authorization, academic credit, and HR credentialing.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I documented at least two explicit physical or economic idealizations in the five-link synthetic power-drive audit.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I formulated a concrete analytical bounding check for each idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed UL/IEC safety certification, grid-tie/utility interconnection sign-off, high-voltage bench authorization, academic credit, and HR credentialing.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation:case",
+      "prompt": "A synthetic 48 V to 12 V, 10 A synchronous buck prototype at f_sw = 100 kHz measures total AC dynamic loss P_dyn,0 = 4.00 W (calorimetric uncertainty σ_P = 0.12 W)—identically matched by switching-dominated Model M1 (P_sw,0 = 3.20 W, P_core,0 = 0.80 W) and core-loss-dominated Model M2 (P_sw,0 = 0.80 W, P_core,0 = 3.20 W)—alongside an observed 20.0 V drain-source overshoot spike at di/dt = 800 A/μs. Prove via Jacobian rank why repeated readings at (100 kHz, 10 A) leave (P_sw, P_core) unidentifiable; compute M1-versus-M2 separation SNR at f_sw = 200 kHz (30.0 σ) and forced-CCM light load I = 2.0 A (16.0 σ); specify the two-capacitor ringing frequency test to isolate PCB loop inductance L_loop = 25 nH; apply conservative thermal bounding before probe completion; and uphold strict non-operational disclaimers (no UL/IEC certification, no grid-tie sign-off, no high-voltage bench authorization).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-13-objective-3",
+        "power-electronics-motor-drives-actuation-16-objective-3",
+        "power-electronics-motor-drives-actuation-17-objective-1",
+        "power-electronics-motor-drives-actuation-17-objective-2",
+        "power-electronics-motor-drives-actuation-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I proved rank-1 Jacobian degeneracy for scalar loss measurement y = P_sw + P_core and single-slew overshoot ΔV_os = L_loop di/dt.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I computed exact M1 vs M2 loss separation at 200 kHz (6.80 vs 3.20 W, 30.0 σ) and 2.0 A forced-CCM (1.44 vs 3.36 W, 16.0 σ) against σ_P = 0.12 W.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I designed orthogonal frequency, light-load CCM, and two-capacitor ringing probes while flagging Dowell AC winding proximity loss as a residual confounder.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I applied conservative worst-case 3.20 W thermal bounds to both the MOSFET heatsink and ferrite core and explicitly disclaimed UL/IEC safety certification, grid-tie interconnection sign-off, high-voltage bench authorization, and academic credit.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

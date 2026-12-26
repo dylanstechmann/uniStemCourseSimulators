@@ -6,7 +6,7 @@
   "domain": "Life sciences",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Microbiology course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV chemostat/inactivation/phage virtual lab, 1 optional coupled bioprocess-containment project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-21 (0.2.0): Wave 6L quantitative deepening of core modules 1-12 (~1,650-1,950 words each with step-by-step first-principles KaTeX derivations, quantitative scaling and regime tables, and model-breakdown/experimental-confounder subsections; reconciled M01 turgor sign, M03 worked-example ethanol yield 26.083 g/L, and M12 Shannon H' full-precision 1.0627), +12 derivation-level numeric practice items (102 -> 114 total; preserving exact 17 authored-variants-v1 variants), +12 retrieval cards (68 -> 80 total), and deepened quantitative bioprocess/containment identifiability probes in microbiology:case (6 cases total, formative-only)."
+      "2026-12-21 (0.2.0): Wave 6L quantitative deepening of core modules 1-12 (~1,650-1,950 words each with step-by-step first-principles KaTeX derivations, quantitative scaling and regime tables, and model-breakdown/experimental-confounder subsections; reconciled M01 turgor sign, M03 worked-example ethanol yield 26.083 g/L, and M12 Shannon H' full-precision 1.0627), +12 derivation-level numeric practice items (102 -> 114 total; preserving exact 17 authored-variants-v1 variants), +12 retrieval cards (68 -> 80 total), and deepened quantitative bioprocess/containment identifiability probes in microbiology:case (6 cases total, formative-only).",
+      "2026-12-25 (0.3.0): Added 4 original non-clinical formative items (2 AST-allowlisted symbolic rational-expression checks on Pirt maintenance-corrected observed biomass yield and Tilman R* competitive-exclusion crossover dilution rate; 2 fixed-axis interactive SVG graph checks on Monod chemostat effluent substrate vs. dilution rate and zero-order biofilm effectiveness factor vs. slab thickness; 114 -> 118 items) across Lessons 5 and 11 while preserving partial, unreviewed, formative-only status and strict non-clinical/non-dosing/non-pathogen scope exclusions."
     ]
   },
   "prerequisites": {
@@ -811,7 +812,9 @@
             "microbiology-5:chemostat-pirt-select",
             "microbiology-5:pirt-maintenance-intercept",
             "microbiology-5:monod-ks-meaning",
-            "microbiology-5:optimal-productivity-dilution"
+            "microbiology-5:optimal-productivity-dilution",
+            "microbiology-5:symbolic-pirt-observed-yield",
+            "microbiology-5:graph-chemostat-effluent-substrate-vs-dilution"
           ],
           "card_ids": [
             "microbiology-5-card-1",
@@ -1034,7 +1037,9 @@
             "microbiology-11:quorum-biofilm-select",
             "microbiology-11:biofilm-dormancy-tolerance",
             "microbiology-11:rstar-crossover-shift",
-            "microbiology-11:rstar-crossover-dilution"
+            "microbiology-11:rstar-crossover-dilution",
+            "microbiology-11:symbolic-tilman-rstar-crossover-dilution",
+            "microbiology-11:graph-biofilm-effectiveness-vs-thickness"
           ],
           "card_ids": [
             "microbiology-11-card-1",
@@ -1377,9 +1382,11 @@
         "microbiology-5:chemostat-pirt-select",
         "microbiology-5:pirt-maintenance-intercept",
         "microbiology-5:monod-ks-meaning",
-        "microbiology-5:optimal-productivity-dilution"
+        "microbiology-5:optimal-productivity-dilution",
+        "microbiology-5:symbolic-pirt-observed-yield",
+        "microbiology-5:graph-chemostat-effluent-substrate-vs-dilution"
       ],
-      "points": 10
+      "points": 15
     },
     {
       "id": "microbiology-6-practice",
@@ -1521,9 +1528,11 @@
         "microbiology-11:quorum-biofilm-select",
         "microbiology-11:biofilm-dormancy-tolerance",
         "microbiology-11:rstar-crossover-shift",
-        "microbiology-11:rstar-crossover-dilution"
+        "microbiology-11:rstar-crossover-dilution",
+        "microbiology-11:symbolic-tilman-rstar-crossover-dilution",
+        "microbiology-11:graph-biofilm-effectiveness-vs-thickness"
       ],
-      "points": 10
+      "points": 15
     },
     {
       "id": "microbiology-12-practice",
@@ -1730,10 +1739,15 @@
       "version": "0.2.0",
       "date": "2026-12-21",
       "summary": "Wave 6L quantitative deepening across core modules 1-12 with first-principles derivations, scaling tables, model breakdowns, +12 derivation numeric practice items (114 total, preserving 17 variants), +12 retrieval cards (80 total), reconciled worked examples, and deepened identifiability probes in microbiology:case. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-25",
+      "summary": "Added 2 AST-allowlisted symbolic rational-expression items and 2 fixed-axis interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 5 and 11. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All strains, chemostat runs, thermal inactivation parameters, phage multiplicities, antimicrobial assay constants, and biofilm profiles are synthetic teaching models rather than experimental or clinical measurements.",
     "Clinical translation protocols, clinical trials, FDA/EMA regulatory approvals, drug distribution or commercialization, human or patient antibiotic dosing calculations, and wet-lab pathogen culturing or gain-of-function experimental recipes are explicitly out of scope.",

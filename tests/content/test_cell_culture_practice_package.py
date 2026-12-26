@@ -1,4 +1,4 @@
-"""Cell Culture Practice 0.5.0: independent keys, sourced statements, simulator agreement and partial scope.
+"""Cell Culture Practice 0.6.0: independent keys, sourced statements, simulator agreement and partial scope.
 
 Lesson 1 keys are exact source-based integers; lesson 4 numeric keys are recomputed from dilution, chamber
 geometry and Poisson counting. Phases A/B preserve exact medium, passage, cryopreservation and contamination keys.
@@ -24,6 +24,7 @@ from courselab.bench.cell_count import HemocytometerCount
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
 from courselab.variants import resolve_variant
+from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/cell-culture-practice"
@@ -198,19 +199,19 @@ def test_choice_items_accept_only_the_key():
             assert grade(item, AttemptRequest(response=[*key, wrong])).score < 2.0, qid
 
 
-@pytest.mark.parametrize("lesson_id,bank", [
-    ("cell-culture-practice-1", ASEPTIC_BANK),
-    ("cell-culture-practice-2", MEDIA_BANK),
-    ("cell-culture-practice-3", PASSAGE_BANK),
-    ("cell-culture-practice-4", COUNT_BANK),
-    ("cell-culture-practice-5", CRYOPRESERVATION_BANK),
-    ("cell-culture-practice-6", CONTAMINATION_BANK),
-    ("cell-culture-practice-7", HPSC_BANK),
-    ("cell-culture-practice-8", RECORDS_BANK),
+@pytest.mark.parametrize("lesson_id,bank,expected_count", [
+    ("cell-culture-practice-1", ASEPTIC_BANK, 12),
+    ("cell-culture-practice-2", MEDIA_BANK, 13),
+    ("cell-culture-practice-3", PASSAGE_BANK, 13),
+    ("cell-culture-practice-4", COUNT_BANK, 14),
+    ("cell-culture-practice-5", CRYOPRESERVATION_BANK, 12),
+    ("cell-culture-practice-6", CONTAMINATION_BANK, 12),
+    ("cell-culture-practice-7", HPSC_BANK, 12),
+    ("cell-culture-practice-8", RECORDS_BANK, 12),
 ])
-def test_items_map_to_objectives_and_link_the_lesson(lesson_id, bank):
+def test_items_map_to_objectives_and_link_the_lesson(lesson_id, bank, expected_count):
     lesson = LESSONS[lesson_id]
-    assert set(lesson["question_ids"]) == set(bank) and len(bank) == 12
+    assert set(lesson["question_ids"]) == set(bank) and len(bank) == expected_count
     assert {o for q in bank.values() for o in q["objective_ids"]} == set(lesson["objectives"])
     assert all(q["feedback"]["hint"] and q["feedback"]["solution"] and q["feedback"]["lesson_ids"] == [lesson_id]
                for q in bank.values())
@@ -301,7 +302,7 @@ def test_honest_partial_scope_and_policy():
         "cell-culture-practice-1", "cell-culture-practice-4", "cell-culture-practice-2", "cell-culture-practice-3",
         "cell-culture-practice-5", "cell-culture-practice-6", "cell-culture-practice-7", "cell-culture-practice-8"]
     assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]) == (
-        "0.5.0", "partial", {"status": "unreviewed", "reviewed_version": None, "reviewers": []})
+        "0.6.0", "partial", {"status": "unreviewed", "reviewed_version": None, "reviewers": []})
     assert MANIFEST["grading_policy"]["mode"] == "formative-only" and not MANIFEST["grading_policy"]["categories"]
     assert [a["mode"] for a in MANIFEST["assessments"]] == ["practice"] * 8
     assert MANIFEST["duration"]["instructional_weeks"] == 8
@@ -537,7 +538,7 @@ def test_phase_b_history_is_preserved_in_the_joint_release():
     assert len(history) == 1
     stated(history[0]["summary"], "lessons 5 and 6 jointly in Phase B", "72 items and 92 practice points",
            "24 cards and six cases", "Partial, unreviewed and formative-only")
-    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0"]
+    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.6.0"]
 
 
 @pytest.mark.parametrize("bank", [CRYOPRESERVATION_BANK, CONTAMINATION_BANK])
@@ -790,12 +791,14 @@ def merge_existing_source_with_deduplicated_appends(source, patch):
 def test_phase_c_inventory_schema_single_joint_history_and_final_scope():
     jsonschema.validate(MANIFEST, COURSE_SCHEMA)
     assert MANIFEST["title"] == CANONICAL_TITLE
-    assert (len(BANK), len(CARDS), len(CASES)) == (96, 32, 8)
+    assert (len(BANK), len(CARDS), len(CASES)) == (100, 32, 8)
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
     assert len(MANIFEST["modules"]) == len(MANIFEST["assessments"]) == len(SOURCE_MAP) == 8
     assert len(LESSONS) == len(MANIFEST["duration"]["weeks"]) == 8
     assert len(MANIFEST["outcomes"]) == 10 and len(MANIFEST["lesson_objectives"]) == 40
-    assert [assessment["points"] for assessment in MANIFEST["assessments"]] == [17, 14, 16, 14, 14, 17, 14, 16]
-    assert sum(assessment["points"] for assessment in MANIFEST["assessments"]) == 122
+    assert [assessment["points"] for assessment in MANIFEST["assessments"]] == [17, 18, 19, 17, 14, 17, 14, 16]
+    assert sum(assessment["points"] for assessment in MANIFEST["assessments"]) == 132
     assert all(assessment["type"] == assessment["mode"] == "practice" for assessment in MANIFEST["assessments"])
     assert [week["week"] for week in MANIFEST["duration"]["weeks"]] == list(range(1, 9))
     assert [lesson["id"] for lesson in LESSONS.values()] == [
@@ -928,7 +931,7 @@ def test_records_reading_case_sources_and_no_simulator_boundary():
     assert "#/bench/" not in json.dumps(module)
     stated(RECORDS_READING, "no bench protocol and no simulator model")
     protocol_files = list((ROOT / "content/bench/protocols").glob("*.json"))
-    assert len(protocol_files) == 39
+    assert len(protocol_files) == 41
     assert all("records" not in path.name and "traceability" not in path.name for path in protocol_files)
     case = next(case for case in CASES if case["id"] == "cell-culture-practice-8:case")
     stated(case["rubric"][0]["criterion"], "log₂(2.40/0.60) = 2", "12.0")
@@ -1009,3 +1012,25 @@ def test_phase_c_curriculum_relation_note_preserves_catalog_and_pathways():
     assert stem_lab["maturity"] == "partial"
     assert "cell-culture-practice" in stem_lab["prerequisites"]["recommended_course_ids"] or "stem-cell-biology" in stem_lab["prerequisites"]["course_ids"]
     assert len(CURRICULUM["pathways"]) >= 10
+
+
+def test_cell_culture_practice_symbolic_and_graph_items_grade():
+    assert_symbolic_and_graph_items(
+        BANK,
+        [
+            (
+                "cell-culture-practice-4:symbolic-hemocytometer-viable-conc",
+                "(N_live / n_sq) * D_f * 10000",
+                "N_live * n_sq * 10000 / D_f",
+            ),
+            (
+                "cell-culture-practice-4:symbolic-percent-viability",
+                "(N_live / (N_dead + N_live)) * 100",
+                "100 * N_live / N_dead",
+            ),
+        ],
+        (
+            "cell-culture-practice-2:graph-serum-supplement-volume-vs-batch-size",
+            "cell-culture-practice-3:graph-seed-inoculum-vs-target-cells",
+        ),
+    )

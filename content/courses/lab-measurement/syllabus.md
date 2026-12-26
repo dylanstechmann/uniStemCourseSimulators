@@ -1,6 +1,6 @@
 # Laboratory Measurement and Solution Preparation
 
-**Maturity: partial. Version: 0.2.0.**
+**Maturity: partial. Version: 0.3.0.**
 
 Prepare solutions and dilution series, measure volume and mass with checked instruments, calibrate and use pH meters and spectrophotometers, and rehearse real bench procedures before doing them in a laboratory. This is layer 0 of the wet-lab practice track described in the repository's wet-lab practice plan: the measurement skills every later laboratory package assumes.
 
@@ -40,7 +40,7 @@ The [project guide](assignments/reagent-and-assay-qualification-project-guide.md
 
 ## Assessment and study policy
 
-Every lesson has public formative items (numeric, single-choice and multiple-select) mapped to its objectives, plus retrieval cards for the review queue. One zero-point case-studio prompt asks for a preparation and verification plan. Nothing is graded.
+Current formative inventory (version `0.3.0`): 74 public formative items (44 numeric, 2 AST-allowlisted symbolic, 2 fixed-axis interactive graph, single-choice, and multiple-select, including 2 symbolic and 2 interactive graph items added in 0.3.0) mapped to lesson objectives, plus 32 retrieval cards for the review queue. One zero-point case-studio prompt asks for a preparation and verification plan. Nothing is graded.
 
 ## Current limitations
 

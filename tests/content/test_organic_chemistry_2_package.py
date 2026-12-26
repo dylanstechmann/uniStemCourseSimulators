@@ -1,4 +1,4 @@
-"""Organic Chemistry II 0.2.0 package validation, link-only provenance, CSV & independent recalculations."""
+"""Organic Chemistry II 0.3.0 package validation, link-only provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ from referencing import Registry, Resource
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
 from courselab.variants import resolve_variant, variant_ids
+from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/organic-chemistry-2"
@@ -346,15 +347,17 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_organic_chemistry_2_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
     assert MANIFEST["prerequisites"]["course_ids"] == ["organic-chemistry"]
     assert len(MANIFEST["modules"]) == 16 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 48
-    assert len(BANK) == 108 and len(CARDS) == 76 and len(CASES) == 6
-    assert len({q["type"] for q in BANK.values()}) == 5
+    assert len(BANK) == 112 and len(CARDS) == 76 and len(CASES) == 6
+    assert len({q["type"] for q in BANK.values()}) == 7
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
     randomized_items = [q for q in BANK.values() if q.get("randomization", {}).get("variants")]
     assert len(randomized_items) == 14
     assert sum(len(q["randomization"]["variants"]) for q in randomized_items) == 19
@@ -548,3 +551,25 @@ def test_organic_chemistry_2_csv_traces_rehearsal_and_project_candidates():
     guide = (COURSE / "assignments/retrosynthesis-audit-project-guide.md").read_text(encoding="utf-8")
     for token in ("P_A", "P_B", "P_C", "P_D", "21.5"):
         assert token in guide
+
+
+def test_organic_chemistry_2_symbolic_and_graph_items_grade():
+    assert_symbolic_and_graph_items(
+        BANK,
+        [
+            (
+                f"{CID}-5:symbolic-dbe-formula",
+                "(2 * c + 2 - h - x + n) / 2",
+                "c + 1 - h / 2 - x / 2 - n / 2",
+            ),
+            (
+                f"{CID}-8:symbolic-acyl-kobs",
+                "k_1 / (1 + k_m1 / k_2)",
+                "k_1 * k_m1 / (k_m1 + k_2)",
+            ),
+        ],
+        (
+            f"{CID}-4:graph-hammett-lfer-plot",
+            f"{CID}-10:graph-catalytic-ton-vs-loading",
+        ),
+    )

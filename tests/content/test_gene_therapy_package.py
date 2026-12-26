@@ -1,4 +1,4 @@
-"""Gene Therapy 0.2.0 package validation, provenance, CSV & independent recalculations."""
+"""Gene Therapy 0.3.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/gene-therapy"
@@ -404,7 +405,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_gene_therapy_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -412,7 +413,14 @@ def test_gene_therapy_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == []
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    for assessment in MANIFEST["assessments"]:
+        if assessment["question_ids"]:
+            assert assessment["points"] == sum(
+                BANK[qid]["points"] for qid in assessment["question_ids"]
+            ), assessment["id"]
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 34
 
     expected_num_ids = set(expected_numeric_map())
@@ -639,3 +647,25 @@ def test_gene_therapy_csv_traces_rehearsal_and_project_candidates():
     for cid in ("P_G1", "P_G2", "P_G3", "P_G4"):
         assert cid in guide
     assert "0.5455" in guide
+
+
+def test_gene_therapy_symbolic_and_graph_items_grade():
+    assert_symbolic_and_graph_items(
+        BANK,
+        [
+            (
+                f"{CID}-2:symbolic-entry-chain-pi-ratio",
+                "(1 + k_off / k_int) * (1 + k_deg / k_esc) / (p_bind * p_nuc)",
+                "(p_bind * k_int * k_esc * p_nuc) / ((k_off + k_int) * (k_esc + k_deg))",
+            ),
+            (
+                f"{CID}-10:symbolic-uv-full-capsid-fraction",
+                "(R_obs - R_E) / ((1 - alpha) * R_obs + alpha * R_F - R_E)",
+                "(R_obs - R_E) / (R_F - R_E)",
+            ),
+        ],
+        (
+            f"{CID}-2:graph-langmuir-receptor-occupancy-vs-vector",
+            f"{CID}-10:graph-uv-full-capsid-vs-a260-a280",
+        ),
+    )

@@ -5264,6 +5264,404 @@
           "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-4:symbolic-poiseuille-wall-shear",
+      "type": "symbolic",
+      "prompt": "In a synthetic shallow rectangular microfluidic tissue-chip channel of width w and height h (h << w) perfused by incompressible Newtonian culture medium of dynamic viscosity mu at steady laminar volumetric flow rate Q, parallel-plate Stokes flow gives a parabolic velocity profile u(y) = (3 * Q / (2 * w * h)) * (1 - 4 * y^2 / h^2). Enter a rational symbolic expression for the mid-width floor wall shear stress tau_w in terms of mu, Q, w, and h.",
+      "points": 2,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-4-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "6 * mu * Q / (w * h^2)",
+        "variables": [
+          "mu",
+          "Q",
+          "w",
+          "h"
+        ],
+        "assumptions": {
+          "mu": {
+            "positive": true
+          },
+          "Q": {
+            "positive": true
+          },
+          "w": {
+            "positive": true
+          },
+          "h": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Differentiate u(y) with respect to y, evaluate the magnitude at y = -h / 2, and multiply by dynamic viscosity mu.",
+        "solution": "Evaluating tau_w = mu * |du/dy| at y = -h / 2 gives tau_w = 6 * mu * U / h = 6 * mu * Q / (w * h^2).",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic tissue-engineered drug discovery symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-7:symbolic-pdms-sorption-free-fraction",
+      "type": "symbolic",
+      "prompt": "In a synthetic microfluidic chamber at partitioning equilibrium, a test compound with unbound media fraction f_u distributes between liquid medium and accessible PDMS elastomer of volume ratio r_V = V_PDMS / V_med with polymer-to-medium partition coefficient K_pdms, giving total mass balance C_nom = C_free * (1 / f_u + K_pdms * r_V). Enter a rational symbolic expression for the apparent unbound free fraction f_free_app = C_free / C_nom in terms of f_u, K_pdms, and r_V.",
+      "points": 2,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-7-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "f_u / (1 + f_u * K_pdms * r_V)",
+        "variables": [
+          "f_u",
+          "K_pdms",
+          "r_V"
+        ],
+        "assumptions": {
+          "f_u": {
+            "positive": true
+          },
+          "K_pdms": {
+            "positive": true
+          },
+          "r_V": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Invert (1 / f_u + K_pdms * r_V) and multiply numerator and denominator by f_u.",
+        "solution": "Solving C_free / C_nom = 1 / (1 / f_u + K_pdms * r_V) yields the equivalent rational form f_free_app = f_u / (1 + f_u * K_pdms * r_V).",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic tissue-engineered drug discovery symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-4:graph-wall-shear-vs-channel-height",
+      "type": "graph",
+      "prompt": "Using the synthetic microfluidic shear-calibration replicates below for a wide-slit endothelial channel of width w = 500 μm perfused at fixed flow Q = 15.0 μL/min with medium viscosity mu = 0.80 mPa*s (obeying inverse-square height scaling tau_w(h) = 2400 / h^2 Pa when h is expressed in μm), compute each channel height's mean wall shear stress tau_w and plot the three (h, tau_w) coordinates at h = 50, 100, and 200 μm.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Microchannel height h (μm)",
+          "minimum": 0,
+          "maximum": 240
+        },
+        "y_axis": {
+          "label": "Mean Poiseuille wall shear stress tau_w (Pa)",
+          "minimum": 0,
+          "maximum": 1.2
+        },
+        "points": [
+          {
+            "id": "h_50",
+            "label": "h = 50 μm"
+          },
+          {
+            "id": "h_100",
+            "label": "h = 100 μm"
+          },
+          {
+            "id": "h_200",
+            "label": "h = 200 μm"
+          }
+        ],
+        "observations": [
+          {
+            "id": "h_50",
+            "x": 50,
+            "values": [
+              0.94,
+              0.96,
+              0.98
+            ]
+          },
+          {
+            "id": "h_100",
+            "x": 100,
+            "values": [
+              0.23,
+              0.24,
+              0.25
+            ]
+          },
+          {
+            "id": "h_200",
+            "x": 200,
+            "values": [
+              0.055,
+              0.06,
+              0.065
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-4-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "h_50",
+            "x": 50,
+            "y": 0.96,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "h_100",
+            "x": 100,
+            "y": 0.24,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "h_200",
+            "x": 200,
+            "y": 0.06,
+            "x_tolerance": 0,
+            "y_tolerance": 0.005
+          }
+        ],
+        "rubric": [
+          {
+            "id": "h_50_x",
+            "criterion": "Shallow microchannel height x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition h = 50 μm is plotted at x = 50."
+            ]
+          },
+          {
+            "id": "h_50_y",
+            "criterion": "Shallow microchannel mean wall shear stress coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.94, 0.96, 0.98] average to mean y = 0.96."
+            ]
+          },
+          {
+            "id": "h_100_x",
+            "criterion": "Baseline microchannel height x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition h = 100 μm is plotted at x = 100."
+            ]
+          },
+          {
+            "id": "h_100_y",
+            "criterion": "Baseline microchannel mean wall shear stress coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.23, 0.24, 0.25] average to mean y = 0.24."
+            ]
+          },
+          {
+            "id": "h_200_x",
+            "criterion": "Deep microchannel height x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition h = 200 μm is plotted at x = 200."
+            ]
+          },
+          {
+            "id": "h_200_y",
+            "criterion": "Deep microchannel mean wall shear stress coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.055, 0.06, 0.065] average to mean y = 0.06."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three shear stress replicates at each height h; note that each doubling of channel height quarters wall shear stress via h^(-2) scaling.",
+        "solution": "The sample means are (50, 0.960), (100, 0.240), and (200, 0.060) Pa, directly illustrating the fourfold shear drop per height doubling.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic tissue-engineered drug discovery interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-7:graph-pdms-free-fraction-vs-partition-coeff",
+      "type": "graph",
+      "prompt": "Using the synthetic protein-free PDMS chip sorption replicates below (f_u = 1.0, accessible polymer-to-medium volume ratio r_V = 2.0, obeying equilibrium free-fraction collapse f_free_app(K_pdms) = 1 / (1 + 2.0 * K_pdms)), compute each compound class's mean apparent unbound free fraction and plot the three (K_pdms, f_free_app) coordinates at K_pdms = 0.5, 2.0, and 4.5.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "PDMS-to-medium partition coefficient K_pdms (dimensionless)",
+          "minimum": 0,
+          "maximum": 5.0
+        },
+        "y_axis": {
+          "label": "Mean apparent unbound free fraction f_free_app (dimensionless)",
+          "minimum": 0,
+          "maximum": 0.7
+        },
+        "points": [
+          {
+            "id": "k_0_5",
+            "label": "K_pdms = 0.5"
+          },
+          {
+            "id": "k_2_0",
+            "label": "K_pdms = 2.0"
+          },
+          {
+            "id": "k_4_5",
+            "label": "K_pdms = 4.5"
+          }
+        ],
+        "observations": [
+          {
+            "id": "k_0_5",
+            "x": 0.5,
+            "values": [
+              0.485,
+              0.5,
+              0.515
+            ]
+          },
+          {
+            "id": "k_2_0",
+            "x": 2.0,
+            "values": [
+              0.19,
+              0.2,
+              0.21
+            ]
+          },
+          {
+            "id": "k_4_5",
+            "x": 4.5,
+            "values": [
+              0.092,
+              0.1,
+              0.108
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-7-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "k_0_5",
+            "x": 0.5,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.015
+          },
+          {
+            "id": "k_2_0",
+            "x": 2.0,
+            "y": 0.2,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "k_4_5",
+            "x": 4.5,
+            "y": 0.1,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          }
+        ],
+        "rubric": [
+          {
+            "id": "k_0_5_x",
+            "criterion": "Low partition coefficient K_pdms x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition K_pdms = 0.5 is plotted at x = 0.5."
+            ]
+          },
+          {
+            "id": "k_0_5_y",
+            "criterion": "Low partition coefficient mean free fraction coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.485, 0.5, 0.515] average to mean y = 0.5."
+            ]
+          },
+          {
+            "id": "k_2_0_x",
+            "criterion": "Moderate partition coefficient K_pdms x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition K_pdms = 2.0 is plotted at x = 2.0."
+            ]
+          },
+          {
+            "id": "k_2_0_y",
+            "criterion": "Moderate partition coefficient mean free fraction coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.19, 0.2, 0.21] average to mean y = 0.2."
+            ]
+          },
+          {
+            "id": "k_4_5_x",
+            "criterion": "High partition coefficient K_pdms x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Condition K_pdms = 4.5 is plotted at x = 4.5."
+            ]
+          },
+          {
+            "id": "k_4_5_y",
+            "criterion": "High partition coefficient mean free fraction coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.092, 0.1, 0.108] average to mean y = 0.1."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three free-fraction replicates at each K_pdms value and compare against 1 / (1 + 2.0 * K_pdms).",
+        "solution": "The sample means are (0.5, 0.500), (2.0, 0.200), and (4.5, 0.100), showing 90% free-drug loss into PDMS at K_pdms = 4.5 and r_V = 2.0.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic tissue-engineered drug discovery interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

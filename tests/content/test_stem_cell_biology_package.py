@@ -1,4 +1,4 @@
-"""Stem Cell Biology 0.2.0 package validation, link-only provenance, CSV & independent recalculations."""
+"""Stem Cell Biology 0.3.0 package validation, link-only provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/stem-cell-biology"
@@ -389,13 +390,20 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_stem_cell_biology_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
     assert len(MANIFEST["modules"]) == 16 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 48
-    assert len(BANK) == 108 and len(CARDS) == 76 and len(CASES) == 6
+    assert len(BANK) == 112 and len(CARDS) == 76 and len(CASES) == 6
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    for assessment in MANIFEST["assessments"]:
+        if assessment["question_ids"]:
+            assert assessment["points"] == sum(
+                BANK[qid]["points"] for qid in assessment["question_ids"]
+            ), assessment["id"]
 
     # Check 100% objective coverage in retrieval cards
     card_objs = {oid for c in CARDS for oid in c["objective_ids"]}
@@ -545,3 +553,25 @@ def test_stem_cell_biology_csv_traces_rehearsal_and_project_candidates():
     guide = (COURSE / "assignments/lineage-potency-audit-project-guide.md").read_text(encoding="utf-8")
     assert "P_A" in guide and "P_D" in guide
     assert "P_B" in guide and "0.2342" in guide
+
+
+def test_stem_cell_biology_symbolic_and_graph_items_grade():
+    assert_symbolic_and_graph_items(
+        BANK,
+        [
+            (
+                f"{CID}-4:symbolic-cpg-methylation-steady-state",
+                "1 / (1 + (1 - f_m) / f_d)",
+                "f_d / (f_m + f_d)",
+            ),
+            (
+                f"{CID}-8:symbolic-crypt-neutral-fixation-time",
+                "((N_eff - 1) * (N_eff + 1)) / (6 * lam_rep)",
+                "(N_eff - 1) / (6 * lam_rep)",
+            ),
+        ],
+        (
+            f"{CID}-2:graph-critical-clone-survival-vs-time",
+            f"{CID}-9:graph-yap-nc-ratio-vs-matrix-stiffness",
+        ),
+    )

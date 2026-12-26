@@ -3681,6 +3681,396 @@
         "Conclude that the negative comparison proves the shared lot can never be investigated.",
         "Use the shared lot as evidence that the records satisfy every GLP and CLIA requirement."
       ]
+    },
+    {
+      "id": "cell-culture-practice-4:symbolic-hemocytometer-viable-conc",
+      "type": "symbolic",
+      "prompt": "In a synthetic Improved-Neubauer hemocytometer count where each large corner square holds 0.0001 mL (corresponding to a 10,000 per mL chamber factor), N_live unstained viable cells are tallied across n_sq large squares after applying dilution factor D_f. Enter a rational symbolic expression for the viable-cell concentration C_viable (in cells/mL) in terms of N_live, D_f, and n_sq.",
+      "points": 2,
+      "objective_ids": [
+        "cell-culture-practice-4-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "N_live * D_f * 10000 / n_sq",
+        "variables": [
+          "N_live",
+          "D_f",
+          "n_sq"
+        ],
+        "assumptions": {
+          "N_live": {
+            "positive": true
+          },
+          "D_f": {
+            "positive": true
+          },
+          "n_sq": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Compute the mean viable cells per large square (N_live / n_sq), then multiply by the dilution factor D_f and the 10,000 per mL Improved-Neubauer chamber factor.",
+        "solution": "Each large corner square has volume 0.0001 mL, so dividing total viable cells N_live by n_sq squares and multiplying by D_f and 10,000 mL⁻¹ gives C_viable = N_live · D_f · 10000 / n_sq.",
+        "lesson_ids": [
+          "cell-culture-practice-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.6.0): Original synthetic cell-culture counting symbolic formative item authored with AI assistance; no external problem or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-4:symbolic-percent-viability",
+      "type": "symbolic",
+      "prompt": "In a synthetic trypan-blue exclusion tally across two Improved-Neubauer chambers yielding N_live unstained viable cells and N_dead blue-stained non-viable cells, enter a rational symbolic expression for percent viability (% viable cells) in terms of N_live and N_dead.",
+      "points": 2,
+      "objective_ids": [
+        "cell-culture-practice-4-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "100 * N_live / (N_live + N_dead)",
+        "variables": [
+          "N_live",
+          "N_dead"
+        ],
+        "assumptions": {
+          "N_live": {
+            "positive": true
+          },
+          "N_dead": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Divide viable cells N_live by total tallied cells (N_live + N_dead), then multiply by 100 to convert the fraction to percent.",
+        "solution": "Percent viability expresses viable cells as a percentage of all tallied cells: % viability = 100 · N_live / (N_live + N_dead). Dividing by N_dead alone computes a live-to-dead ratio instead of percent viability.",
+        "lesson_ids": [
+          "cell-culture-practice-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.6.0): Original synthetic cell-culture counting symbolic formative item authored with AI assistance; no external problem or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-2:graph-serum-supplement-volume-vs-batch-size",
+      "type": "graph",
+      "prompt": "Using the synthetic batch-preparation replicates below for a 10% v/v serum-supplemented medium formulation (obeying V_serum = 0.10 · V_final based on the finished batch volume), compute each batch size's mean serum stock volume V_serum and plot the three (V_final, V_serum) coordinates at finished batch volumes V_final = 200, 500, and 800 mL.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Finished batch volume V_final (mL)",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "y_axis": {
+          "label": "Mean serum stock volume V_serum (mL)",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "points": [
+          {
+            "id": "batch_200ml",
+            "label": "V_final = 200 mL (small batch)"
+          },
+          {
+            "id": "batch_500ml",
+            "label": "V_final = 500 mL (standard bottle)"
+          },
+          {
+            "id": "batch_800ml",
+            "label": "V_final = 800 mL (large batch)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "batch_200ml",
+            "x": 200,
+            "values": [
+              19.7,
+              20.0,
+              20.3
+            ]
+          },
+          {
+            "id": "batch_500ml",
+            "x": 500,
+            "values": [
+              49.6,
+              50.0,
+              50.4
+            ]
+          },
+          {
+            "id": "batch_800ml",
+            "x": 800,
+            "values": [
+              79.5,
+              80.0,
+              80.5
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "cell-culture-practice-2-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "batch_200ml",
+            "x": 200,
+            "y": 20.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          },
+          {
+            "id": "batch_500ml",
+            "x": 500,
+            "y": 50.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          },
+          {
+            "id": "batch_800ml",
+            "x": 800,
+            "y": 80.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          }
+        ],
+        "rubric": [
+          {
+            "id": "batch_200ml_x",
+            "criterion": "Small-batch finished volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The small batch condition is plotted at V_final = 200 mL."
+            ]
+          },
+          {
+            "id": "batch_200ml_y",
+            "criterion": "Small-batch mean serum stock volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [19.7, 20.0, 20.3] average to V_serum(200) = 20.0 mL."
+            ]
+          },
+          {
+            "id": "batch_500ml_x",
+            "criterion": "Standard-bottle finished volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The standard bottle condition is plotted at V_final = 500 mL."
+            ]
+          },
+          {
+            "id": "batch_500ml_y",
+            "criterion": "Standard-bottle mean serum stock volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [49.6, 50.0, 50.4] average to V_serum(500) = 50.0 mL."
+            ]
+          },
+          {
+            "id": "batch_800ml_x",
+            "criterion": "Large-batch finished volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The large batch condition is plotted at V_final = 800 mL."
+            ]
+          },
+          {
+            "id": "batch_800ml_y",
+            "criterion": "Large-batch mean serum stock volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [79.5, 80.0, 80.5] average to V_serum(800) = 80.0 mL."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three serum-volume replicates at each finished batch size V_final and verify linear proportionality V_serum = 0.10 · V_final.",
+        "solution": "The sample means are (200, 20), (500, 50), and (800, 80), demonstrating that serum volume scales linearly at 10% of the finished batch volume.",
+        "lesson_ids": [
+          "cell-culture-practice-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.6.0): Original synthetic cell-culture media interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-3:graph-seed-inoculum-vs-target-cells",
+      "type": "graph",
+      "prompt": "Using the synthetic adherent-passage pipetting replicates below for a resuspended cell stock at C_stock = 2.00 million viable cells/mL (obeying V_seed = N_target / 2.00 mL), compute each target condition's mean seed inoculum volume V_seed and plot the three (N_target, V_seed) coordinates at target viable-cell allocations N_target = 0.50, 1.00, and 1.50 million cells per flask.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Target viable cells per flask N_target (millions)",
+          "minimum": 0,
+          "maximum": 2.0
+        },
+        "y_axis": {
+          "label": "Mean seed inoculum volume V_seed (mL)",
+          "minimum": 0,
+          "maximum": 1.0
+        },
+        "points": [
+          {
+            "id": "seed_0p5m",
+            "label": "N_target = 0.50 million cells/flask"
+          },
+          {
+            "id": "seed_1p0m",
+            "label": "N_target = 1.00 million cells/flask"
+          },
+          {
+            "id": "seed_1p5m",
+            "label": "N_target = 1.50 million cells/flask"
+          }
+        ],
+        "observations": [
+          {
+            "id": "seed_0p5m",
+            "x": 0.5,
+            "values": [
+              0.24,
+              0.25,
+              0.26
+            ]
+          },
+          {
+            "id": "seed_1p0m",
+            "x": 1.0,
+            "values": [
+              0.49,
+              0.5,
+              0.51
+            ]
+          },
+          {
+            "id": "seed_1p5m",
+            "x": 1.5,
+            "values": [
+              0.73,
+              0.75,
+              0.77
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "cell-culture-practice-3-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "seed_0p5m",
+            "x": 0.5,
+            "y": 0.25,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "seed_1p0m",
+            "x": 1.0,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "seed_1p5m",
+            "x": 1.5,
+            "y": 0.75,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          }
+        ],
+        "rubric": [
+          {
+            "id": "seed_0p5m_x",
+            "criterion": "Low-target viable-cell x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The low seeding target is plotted at N_target = 0.50 million cells."
+            ]
+          },
+          {
+            "id": "seed_0p5m_y",
+            "criterion": "Low-target mean inoculum volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.24, 0.25, 0.26] average to V_seed = 0.25 mL."
+            ]
+          },
+          {
+            "id": "seed_1p0m_x",
+            "criterion": "Mid-target viable-cell x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The mid seeding target is plotted at N_target = 1.00 million cells."
+            ]
+          },
+          {
+            "id": "seed_1p0m_y",
+            "criterion": "Mid-target mean inoculum volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.49, 0.50, 0.51] average to V_seed = 0.50 mL."
+            ]
+          },
+          {
+            "id": "seed_1p5m_x",
+            "criterion": "High-target viable-cell x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The high seeding target is plotted at N_target = 1.50 million cells."
+            ]
+          },
+          {
+            "id": "seed_1p5m_y",
+            "criterion": "High-target mean inoculum volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.73, 0.75, 0.77] average to V_seed = 0.75 mL."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three inoculum-volume replicates at each target cell number N_target and check V_seed = N_target / (2.00 million cells/mL).",
+        "solution": "The sample means are (0.5, 0.25), (1.0, 0.5), and (1.5, 0.75), showing linear scaling of required inoculum volume with target viable cell number at fixed stock concentration.",
+        "lesson_ids": [
+          "cell-culture-practice-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.6.0): Original synthetic cell-culture passaging interactive graph formative item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

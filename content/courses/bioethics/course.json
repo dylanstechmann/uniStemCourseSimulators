@@ -6,7 +6,7 @@
   "domain": "Biomedical science",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Bioethics in Regenerative and Translational Science course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 34 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV privacy/fairness/PPV virtual lab, 1 optional translational governance audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-21 (0.2.0): Wave 6M quantitative deepening of core modules 1-12 (~1,560-1,950 words each with step-by-step first-principles KaTeX derivations, quantitative scaling and regime comparison tables, and model-breakdown/governance-confounder subsections; reconciled M01 competing-states wording and M06/M11 worked-example precision), +12 derivation-level numeric practice items (102 -> 114 total; preserving exact 34 authored-variants-v1 variants), +12 retrieval cards (68 -> 80 total), and deepened quantitative governance identifiability probes in bioethics:case (6 cases total, formative-only)."
+      "2026-12-21 (0.2.0): Wave 6M quantitative deepening of core modules 1-12 (~1,560-1,950 words each with step-by-step first-principles KaTeX derivations, quantitative scaling and regime comparison tables, and model-breakdown/governance-confounder subsections; reconciled M01 competing-states wording and M06/M11 worked-example precision), +12 derivation-level numeric practice items (102 -> 114 total; preserving exact 34 authored-variants-v1 variants), +12 retrieval cards (68 -> 80 total), and deepened quantitative governance identifiability probes in bioethics:case (6 cases total, formative-only).",
+      "2026-12-25 (0.3.0): Wave 18D added 4 original formative items (2 AST-allowlisted symbolic rational-expression checks on subgroup Bayes PPV and abstract ICER; 2 fixed-axis interactive SVG graph checks on Ioannidis PPV vs. analytical bias u and Laplace differential-privacy scale b vs. privacy budget epsilon; 114 -> 118 items) across Lessons 4, 6, 7, and 11 while preserving partial, unreviewed, formative-only status and null workload."
     ]
   },
   "prerequisites": {
@@ -769,7 +770,8 @@
             "bioethics-4:qrp-integrity-select",
             "bioethics-4:bonferroni-rule",
             "bioethics-4:file-drawer-effect",
-            "bioethics-4:competing-teams-ppv"
+            "bioethics-4:competing-teams-ppv",
+            "bioethics-4:graph-ioannidis-ppv-vs-bias"
           ],
           "card_ids": [
             "bioethics-4-card-1",
@@ -843,7 +845,8 @@
             "bioethics-6:dp-properties-select",
             "bioethics-6:homer-attack-intuition",
             "bioethics-6:equity-dp-impact",
-            "bioethics-6:dp-posterior-membership-bound"
+            "bioethics-6:dp-posterior-membership-bound",
+            "bioethics-6:graph-dp-laplace-scale-vs-epsilon"
           ],
           "card_ids": [
             "bioethics-6-card-1",
@@ -880,7 +883,8 @@
             "bioethics-7:fairness-audit-select",
             "bioethics-7:equal-opportunity-def",
             "bioethics-7:label-bias-remediation",
-            "bioethics-7:equalized-odds-ppv-divergence"
+            "bioethics-7:equalized-odds-ppv-divergence",
+            "bioethics-7:symbolic-subgroup-ppv"
           ],
           "card_ids": [
             "bioethics-7-card-1",
@@ -1032,7 +1036,8 @@
             "bioethics-11:justice-models-select",
             "bioethics-11:atkinson-eta-zero",
             "bioethics-11:epistemic-justice-biobanks",
-            "bioethics-11:atkinson-geometric-inequality"
+            "bioethics-11:atkinson-geometric-inequality",
+            "bioethics-11:symbolic-incremental-cost-effectiveness"
           ],
           "card_ids": [
             "bioethics-11-card-1",
@@ -1365,9 +1370,10 @@
         "bioethics-4:qrp-integrity-select",
         "bioethics-4:bonferroni-rule",
         "bioethics-4:file-drawer-effect",
-        "bioethics-4:competing-teams-ppv"
+        "bioethics-4:competing-teams-ppv",
+        "bioethics-4:graph-ioannidis-ppv-vs-bias"
       ],
-      "points": 11
+      "points": 14
     },
     {
       "id": "bioethics-5-practice",
@@ -1413,9 +1419,10 @@
         "bioethics-6:dp-properties-select",
         "bioethics-6:homer-attack-intuition",
         "bioethics-6:equity-dp-impact",
-        "bioethics-6:dp-posterior-membership-bound"
+        "bioethics-6:dp-posterior-membership-bound",
+        "bioethics-6:graph-dp-laplace-scale-vs-epsilon"
       ],
-      "points": 11
+      "points": 14
     },
     {
       "id": "bioethics-7-practice",
@@ -1437,9 +1444,10 @@
         "bioethics-7:fairness-audit-select",
         "bioethics-7:equal-opportunity-def",
         "bioethics-7:label-bias-remediation",
-        "bioethics-7:equalized-odds-ppv-divergence"
+        "bioethics-7:equalized-odds-ppv-divergence",
+        "bioethics-7:symbolic-subgroup-ppv"
       ],
-      "points": 10
+      "points": 12
     },
     {
       "id": "bioethics-8-practice",
@@ -1533,9 +1541,10 @@
         "bioethics-11:justice-models-select",
         "bioethics-11:atkinson-eta-zero",
         "bioethics-11:epistemic-justice-biobanks",
-        "bioethics-11:atkinson-geometric-inequality"
+        "bioethics-11:atkinson-geometric-inequality",
+        "bioethics-11:symbolic-incremental-cost-effectiveness"
       ],
-      "points": 10
+      "points": 12
     },
     {
       "id": "bioethics-12-practice",
@@ -1742,10 +1751,15 @@
       "version": "0.2.0",
       "date": "2026-12-21",
       "summary": "Wave 6M quantitative deepening of core modules 1-12 with first-principles formal derivations (EVPI/harm-aversion switching, iterative teach-back & Frechet-Hoeffding bounds, covariance blocking & O'Brien-Fleming sequential reduction, Bayesian FPRP/competing-teams PPV & multiplicity bounds, Hardy-Weinberg SNP entropy & t-closeness, Laplace DP proof/posterior membership & advanced composition, Chouldechova/Kleinberg fairness impossibility & cost thresholds, chimera attenuation inversion & non-compensatory triggers, Wright-Fisher/Kimura drift & selection-discounted germline harm, beta-factor DURC floor & tail dispersion, Atkinson isoelastic limits & ICER Pareto frontiers, and inverse-ARR propagation & sequential Bayesian replication), +12 derivation-level numeric practice items (102 -> 114; preserving 34 variants), +12 retrieval cards (68 -> 80), and deepened quantitative identifiability probes in bioethics:case. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-25",
+      "summary": "Wave 18D added 2 symbolic rational-expression items (2 points each) and 2 fixed-axis interactive graph items (3 points each) to the public practice bank (114 -> 118 items) across Lessons 4, 6, 7, and 11. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All cohorts, error rates, privacy budgets, DURC probabilities, and equity utilities are synthetic teaching models rather than empirical institutional audits.",
     "Clinical trial execution protocols, FDA or EMA regulatory approval pathways, pharmaceutical commercialization and pricing, human or patient dosing calculations, institutional IRB/IACUC/IBC legal authorization, and wet-lab pathogen or gene-editing operational recipes are explicitly out of scope.",

@@ -6,7 +6,7 @@
   "domain": "Biomedical engineering",
   "level": "Year 4",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Tissue-Engineered Systems for Drug Discovery course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic MPS-trace CSV virtual lab, 1 optional MPS assay-qualification project guide with rehearsal and candidate CSVs, and 6 zero-point self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-20 (0.2.0): Deepened all 12 core quantitative readings (modules 01-12) to upper-division MIT 20.410 / 20.441J / Griffith-Shuler microphysiological systems derivation depth with step-by-step first-principles KaTeX proofs, quantitative scaling/regime comparison tables, and model-breakdown/confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114 total, preserving 17 seeded variants), 12 retrieval cards (68 -> 80 total), and an expanded quantitative tissue-engineered-drug-discovery:case identifiability & IVIVE log-variance rubric while preserving partial, unreviewed, formative-only, non-clinical status."
+      "2026-12-20 (0.2.0): Deepened all 12 core quantitative readings (modules 01-12) to upper-division MIT 20.410 / 20.441J / Griffith-Shuler microphysiological systems derivation depth with step-by-step first-principles KaTeX proofs, quantitative scaling/regime comparison tables, and model-breakdown/confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114 total, preserving 17 seeded variants), 12 retrieval cards (68 -> 80 total), and an expanded quantitative tissue-engineered-drug-discovery:case identifiability & IVIVE log-variance rubric while preserving partial, unreviewed, formative-only, non-clinical status.",
+      "2026-12-25 (0.3.0): Added 4 original non-clinical formative items (2 AST-allowlisted symbolic rational-expression checks on parallel-plate microfluidic Poiseuille wall shear stress and equilibrium PDMS sorption free fraction; 2 fixed-axis interactive SVG graph checks on microchannel wall shear stress vs. channel height and apparent unbound free fraction vs. PDMS partition coefficient; 114 -> 118 items) across Lessons 4 and 7 while preserving partial, unreviewed, formative-only status and strict non-clinical/non-dosing/non-regulatory scope exclusions."
     ]
   },
   "prerequisites": {
@@ -776,7 +777,9 @@
             "tissue-engineered-drug-discovery-4:shear-peclet-select",
             "tissue-engineered-drug-discovery-4:decouple-shear-flow",
             "tissue-engineered-drug-discovery-4:laminar-entry",
-            "tissue-engineered-drug-discovery-4:peclet-mixing-length-mm"
+            "tissue-engineered-drug-discovery-4:peclet-mixing-length-mm",
+            "tissue-engineered-drug-discovery-4:symbolic-poiseuille-wall-shear",
+            "tissue-engineered-drug-discovery-4:graph-wall-shear-vs-channel-height"
           ],
           "card_ids": [
             "tissue-engineered-drug-discovery-4-card-1",
@@ -887,7 +890,9 @@
             "tissue-engineered-drug-discovery-7:pdms-select",
             "tissue-engineered-drug-discovery-7:sorption-logp",
             "tissue-engineered-drug-discovery-7:time-dependence-sorption",
-            "tissue-engineered-drug-discovery-7:crank-sorp-ec50-shift"
+            "tissue-engineered-drug-discovery-7:crank-sorp-ec50-shift",
+            "tissue-engineered-drug-discovery-7:symbolic-pdms-sorption-free-fraction",
+            "tissue-engineered-drug-discovery-7:graph-pdms-free-fraction-vs-partition-coeff"
           ],
           "card_ids": [
             "tissue-engineered-drug-discovery-7-card-1",
@@ -1353,9 +1358,11 @@
         "tissue-engineered-drug-discovery-4:shear-peclet-select",
         "tissue-engineered-drug-discovery-4:decouple-shear-flow",
         "tissue-engineered-drug-discovery-4:laminar-entry",
-        "tissue-engineered-drug-discovery-4:peclet-mixing-length-mm"
+        "tissue-engineered-drug-discovery-4:peclet-mixing-length-mm",
+        "tissue-engineered-drug-discovery-4:symbolic-poiseuille-wall-shear",
+        "tissue-engineered-drug-discovery-4:graph-wall-shear-vs-channel-height"
       ],
-      "points": 11
+      "points": 16
     },
     {
       "id": "tissue-engineered-drug-discovery-5-practice",
@@ -1425,9 +1432,11 @@
         "tissue-engineered-drug-discovery-7:pdms-select",
         "tissue-engineered-drug-discovery-7:sorption-logp",
         "tissue-engineered-drug-discovery-7:time-dependence-sorption",
-        "tissue-engineered-drug-discovery-7:crank-sorp-ec50-shift"
+        "tissue-engineered-drug-discovery-7:crank-sorp-ec50-shift",
+        "tissue-engineered-drug-discovery-7:symbolic-pdms-sorption-free-fraction",
+        "tissue-engineered-drug-discovery-7:graph-pdms-free-fraction-vs-partition-coeff"
       ],
-      "points": 11
+      "points": 16
     },
     {
       "id": "tissue-engineered-drug-discovery-8-practice",
@@ -1730,10 +1739,15 @@
       "version": "0.2.0",
       "date": "2026-12-20",
       "summary": "Deepened all 12 core quantitative readings (modules 01-12) with first-principles KaTeX derivations, scaling/regime tables, and experimental confounders; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 variants), 12 retrieval cards (68 -> 80), and an expanded quantitative tissue-engineered-drug-discovery:case identifiability and IVIVE log-variance rubric. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-25",
+      "summary": "Added 2 AST-allowlisted symbolic rational-expression items and 2 fixed-axis interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 4 and 7. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All chip geometries, partition coefficients, clearance constants, TEER readings, and HTS plate statistics are synthetic teaching models rather than experimental measurements.",
     "Clinical translation protocols, clinical trial execution, theoretical or practical human dosing calculations, regulatory approval pathways (FDA, EMA, IND, NDA), and drug distribution or commercialization are explicitly out of scope.",

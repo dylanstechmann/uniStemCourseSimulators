@@ -1,6 +1,6 @@
 # Bioethics Scope Crosswalk
 
-This crosswalk covers `bioethics` version `0.2.0` (14 proposed weeks, 17 modules/lessons; deepened in Wave 6M on 2026-12-21 with first-principles derivations across core modules 1–12, +12 numeric items, +12 retrieval cards, and expanded quantitative identifiability probes in `bioethics:case`). It is an AI-assisted comparison against official public MIT OpenCourseWare, Stanford Encyclopedia of Philosophy, WMA, NIH NHGRI, NIH OSP, WHO, and ISSCR comparator/reference pages checked on 2026-12-14. It does not constitute academic or ethical review, university equivalency, accreditation, clinical ethics consultation, or institutional IRB/IACUC/IBC certification.
+This crosswalk covers `bioethics` version `0.3.0` (14 proposed weeks, 17 modules/lessons; 118 formative practice items including +2 AST-allowlisted `symbolic` and +2 fixed-axis `graph` items added in Wave 18D on 2026-12-25 across Modules 4, 6, 7, and 11; deepened in Wave 6M on 2026-12-21 with first-principles derivations across core modules 1–12, +12 numeric items, +12 retrieval cards, and expanded quantitative identifiability probes in `bioethics:case`). It is an AI-assisted comparison against official public MIT OpenCourseWare, Stanford Encyclopedia of Philosophy, WMA, NIH NHGRI, NIH OSP, WHO, and ISSCR comparator/reference pages checked on 2026-12-14. It does not constitute academic or ethical review, university equivalency, accreditation, clinical ethics consultation, or institutional IRB/IACUC/IBC certification.
 
 ## Comparator boundaries
 

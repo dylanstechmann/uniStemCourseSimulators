@@ -1,4 +1,4 @@
-"""Engineering Design & Experimental Methods 0.2.0 package validation, provenance, CSV & independent recalculations."""
+"""Engineering Design & Experimental Methods 0.3.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/engineering-design-experimental-methods"
@@ -384,7 +385,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_engineering_design_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -392,7 +393,9 @@ def test_engineering_design_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["physics-mechanics"]
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
     assert all(c["points"] == 0 for case in CASES for c in case["rubric"])
 
@@ -604,3 +607,25 @@ def test_engineering_design_csv_traces_rehearsal_and_project_candidates():
     for cid in ("P_D1", "P_D2", "P_D3", "P_D4"):
         assert cid in guide
     assert "18.00" in guide
+
+
+def test_engineering_design_experimental_methods_symbolic_and_graph_items_grade():
+    assert_symbolic_and_graph_items(
+        BANK,
+        [
+            (
+                f"{CID}-10:symbolic-taguchi-expected-loss",
+                "A_0 * (mu**2 - 2 * mu * m + m**2 + sigma**2) / d_0**2",
+                "(A_0 / d_0**2) * (mu - m)**2",
+            ),
+            (
+                f"{CID}-11:symbolic-process-capability-cp",
+                "USL / (6 * sigma) - LSL / (6 * sigma)",
+                "(USL - LSL) / (3 * sigma)",
+            ),
+        ],
+        (
+            f"{CID}-6:graph-grr-pct-tolerance-vs-sigma",
+            f"{CID}-5:graph-nonlinear-taylor-bias",
+        ),
+    )

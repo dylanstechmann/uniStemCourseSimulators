@@ -5052,6 +5052,392 @@
           "Original synthetic stem-cell biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "stem-cell-biology-4:symbolic-cpg-methylation-steady-state",
+      "type": "symbolic",
+      "prompt": "In a strictly synthetic mitotic CpG methylation Markov model, a methylated site retains methylation across each division with maintenance fidelity f_m while an unmethylated site acquires de novo methylation with per-division probability f_d, satisfying M_{n+1} = f_m * M_n + f_d * (1 - M_n). Enter a rational symbolic expression for the steady-state methylation fraction M_inf in terms of f_m and f_d.",
+      "points": 2,
+      "objective_ids": [
+        "stem-cell-biology-4-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "f_d / (1 - f_m + f_d)",
+        "variables": [
+          "f_m",
+          "f_d"
+        ],
+        "assumptions": {
+          "f_m": {
+            "positive": true
+          },
+          "f_d": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Set M_{n+1} = M_n = M_inf in M_{n+1} = f_d + (f_m - f_d) * M_n and collect all M_inf terms on one side.",
+        "solution": "Solving M_inf = f_d + (f_m - f_d) * M_inf gives M_inf * (1 - f_m + f_d) = f_d, hence M_inf = f_d / (1 - f_m + f_d).",
+        "lesson_ids": [
+          "stem-cell-biology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic stem-cell biology symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-8:symbolic-crypt-neutral-fixation-time",
+      "type": "symbolic",
+      "prompt": "In a strictly synthetic 1D circular intestinal-crypt neutral-drift voter ring containing N_eff equipotent stem cells that execute symmetric neighbor replacements at per-cell rate lam_rep, enter a rational symbolic expression for the conditional mean time to monoclonal crypt fixation tau_fix starting from a single labeled founder stem cell (k = 1) in terms of N_eff and lam_rep.",
+      "points": 2,
+      "objective_ids": [
+        "stem-cell-biology-8-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "(N_eff**2 - 1) / (6 * lam_rep)",
+        "variables": [
+          "N_eff",
+          "lam_rep"
+        ],
+        "assumptions": {
+          "N_eff": {
+            "positive": true
+          },
+          "lam_rep": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Recall the quadratic niche-size scaling derived from the discrete backward Kolmogorov equation on a 1D ring with k = 1.",
+        "solution": "Solving the conditional fixation recurrence on the 1D circular voter ring gives tau_k = (N_eff^2 - k^2) / (6 * lam_rep); setting k = 1 yields tau_fix = (N_eff^2 - 1) / (6 * lam_rep).",
+        "lesson_ids": [
+          "stem-cell-biology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic stem-cell biology symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-2:graph-critical-clone-survival-vs-time",
+      "type": "graph",
+      "prompt": "Using the synthetic balanced homeostatic Galton-Watson stem-cell branching replicates below (symmetric self-renewal p = 0.25, symmetric differentiation q = 0.25, asymmetric division r = 0.50, and asynchronous division rate lambda = 0.40 1/d so lambda * p = 0.10 1/d and algebraic clone survival obeys P_surv(t) = 1 / (1 + 0.10 * t)), compute each time point's mean surviving clone fraction at t = 10, 30, and 90 days and plot the three (t, P_surv) coordinates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Elapsed time t (days)",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "y_axis": {
+          "label": "Mean surviving clone fraction P_surv(t)",
+          "minimum": 0,
+          "maximum": 0.7
+        },
+        "points": [
+          {
+            "id": "day_10",
+            "label": "t = 10 days (early drift)"
+          },
+          {
+            "id": "day_30",
+            "label": "t = 30 days (mid-drift)"
+          },
+          {
+            "id": "day_90",
+            "label": "t = 90 days (late drift)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "day_10",
+            "x": 10,
+            "values": [
+              0.48,
+              0.5,
+              0.52
+            ]
+          },
+          {
+            "id": "day_30",
+            "x": 30,
+            "values": [
+              0.23,
+              0.25,
+              0.27
+            ]
+          },
+          {
+            "id": "day_90",
+            "x": 90,
+            "values": [
+              0.09,
+              0.1,
+              0.11
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "stem-cell-biology-2-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "day_10",
+            "x": 10,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "day_30",
+            "x": 30,
+            "y": 0.25,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "day_90",
+            "x": 90,
+            "y": 0.1,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          }
+        ],
+        "rubric": [
+          {
+            "id": "day_10_x",
+            "criterion": "Day-10 elapsed time x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The early critical-drift measurement is at t = 10 days."
+            ]
+          },
+          {
+            "id": "day_10_y",
+            "criterion": "Day-10 mean surviving clone fraction y-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.48, 0.50, 0.52] average to P_surv = 0.50 = 1 / (1 + 1)."
+            ]
+          },
+          {
+            "id": "day_30_x",
+            "criterion": "Day-30 elapsed time x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The intermediate critical-drift measurement is at t = 30 days."
+            ]
+          },
+          {
+            "id": "day_30_y",
+            "criterion": "Day-30 mean surviving clone fraction y-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.23, 0.25, 0.27] average to P_surv = 0.25 = 1 / (1 + 3)."
+            ]
+          },
+          {
+            "id": "day_90_x",
+            "criterion": "Day-90 elapsed time x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The late critical-drift measurement is at t = 90 days."
+            ]
+          },
+          {
+            "id": "day_90_y",
+            "criterion": "Day-90 mean surviving clone fraction y-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.09, 0.10, 0.11] average to P_surv = 0.10 = 1 / (1 + 9)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three replicates at each time point and verify algebraic critical survival P_surv(t) = 1 / (1 + 0.10 * t).",
+        "solution": "The sample means are (10, 0.50), (30, 0.25), and (90, 0.10), illustrating slow 1 / (1 + lambda * p * t) critical clone-survival decay despite mu = 1.",
+        "lesson_ids": [
+          "stem-cell-biology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic stem-cell biology interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-9:graph-yap-nc-ratio-vs-matrix-stiffness",
+      "type": "graph",
+      "prompt": "Using the synthetic elastic-matrix mechanosensing replicates below (obeying Hill YAP/TAZ nuclear-to-cytoplasmic partitioning R_N/C(E) = 0.50 + 3.50 * E^2 / (10^2 + E^2) with baseline R_0 = 0.50, increment Delta R = 3.50, and half-activation modulus E_c = 10 kPa), compute each stiffness condition's mean ratio R_N/C at E = 5, 10, and 20 kPa and plot the three (E, R_N/C) coordinates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Matrix Young's modulus E (kPa)",
+          "minimum": 0,
+          "maximum": 25
+        },
+        "y_axis": {
+          "label": "Mean YAP/TAZ nuclear-to-cytoplasmic ratio R_N/C",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "points": [
+          {
+            "id": "stiff_5",
+            "label": "E = 5 kPa (compliant matrix)"
+          },
+          {
+            "id": "stiff_10",
+            "label": "E = 10 kPa (midpoint E_c)"
+          },
+          {
+            "id": "stiff_20",
+            "label": "E = 20 kPa (stiff matrix)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "stiff_5",
+            "x": 5,
+            "values": [
+              1.14,
+              1.2,
+              1.26
+            ]
+          },
+          {
+            "id": "stiff_10",
+            "x": 10,
+            "values": [
+              2.18,
+              2.25,
+              2.32
+            ]
+          },
+          {
+            "id": "stiff_20",
+            "x": 20,
+            "values": [
+              3.22,
+              3.3,
+              3.38
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "stem-cell-biology-9-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "stiff_5",
+            "x": 5,
+            "y": 1.2,
+            "x_tolerance": 0,
+            "y_tolerance": 0.08
+          },
+          {
+            "id": "stiff_10",
+            "x": 10,
+            "y": 2.25,
+            "x_tolerance": 0,
+            "y_tolerance": 0.08
+          },
+          {
+            "id": "stiff_20",
+            "x": 20,
+            "y": 3.3,
+            "x_tolerance": 0,
+            "y_tolerance": 0.08
+          }
+        ],
+        "rubric": [
+          {
+            "id": "stiff_5_x",
+            "criterion": "Compliant substrate modulus x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The compliant elastic substrate is plotted at E = 5 kPa."
+            ]
+          },
+          {
+            "id": "stiff_5_y",
+            "criterion": "Compliant substrate mean YAP/TAZ ratio y-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.14, 1.20, 1.26] average to R_N/C = 1.20 = 0.50 + 3.50 * 0.20."
+            ]
+          },
+          {
+            "id": "stiff_10_x",
+            "criterion": "Half-activation modulus x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The half-activation elastic substrate is plotted at E = 10 kPa."
+            ]
+          },
+          {
+            "id": "stiff_10_y",
+            "criterion": "Half-activation mean YAP/TAZ ratio y-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [2.18, 2.25, 2.32] average to R_N/C = 2.25 = 0.50 + 3.50 * 0.50."
+            ]
+          },
+          {
+            "id": "stiff_20_x",
+            "criterion": "Stiff substrate modulus x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The stiff elastic substrate is plotted at E = 20 kPa."
+            ]
+          },
+          {
+            "id": "stiff_20_y",
+            "criterion": "Stiff substrate mean YAP/TAZ ratio y-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [3.22, 3.30, 3.38] average to R_N/C = 3.30 = 0.50 + 3.50 * 0.80."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three replicates at each elastic modulus and check R_N/C(E) = 0.50 + 3.50 * E^2 / (100 + E^2).",
+        "solution": "The sample means are (5, 1.20), (10, 2.25), and (20, 3.30), showing sigmoidal YAP/TAZ nuclear enrichment across the 5 to 20 kPa transition.",
+        "lesson_ids": [
+          "stem-cell-biology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-25 (0.3.0): Original synthetic stem-cell biology interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

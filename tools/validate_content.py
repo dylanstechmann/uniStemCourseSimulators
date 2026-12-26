@@ -586,6 +586,14 @@ def validate_curriculum_map(
 
     degree_tracks = document.get("degree_tracks")
     if degree_tracks:
+        required_prereqs_by_id: dict[str, list[str]] = {
+            course_id: list(course["prerequisites"]["course_ids"])
+            for course_id, course in courses.items()
+        }
+        for node in catalog_nodes:
+            required_prereqs_by_id.setdefault(
+                node["id"], list(node["prerequisites"]["course_ids"])
+            )
         unique_ids(degree_tracks, "degree track", path, report)
         for track in degree_tracks:
             track_id = track["id"]
@@ -611,6 +619,26 @@ def validate_curriculum_map(
                     path,
                     f"Degree track {track_id} repeats course ID(s) across foundation, core, and advanced stages: {', '.join(sorted(repeated_courses))}.",
                 )
+            stage_names = ("foundation", "core", "advanced")
+            stage_lists = (foundation, core, advanced)
+            stage_index_by_course: dict[str, int] = {}
+            for stage_idx, stage_courses in enumerate(stage_lists):
+                for course_id in stage_courses:
+                    stage_index_by_course.setdefault(course_id, stage_idx)
+            for stage_idx, stage_courses in enumerate(stage_lists):
+                for course_id in stage_courses:
+                    for prereq_id in required_prereqs_by_id.get(course_id, ()):
+                        prereq_stage = stage_index_by_course.get(prereq_id)
+                        if prereq_stage is not None and prereq_stage > stage_idx:
+                            report.error(
+                                "degree-track-stage-inversion",
+                                path,
+                                (
+                                    f"Degree track {track_id} places {course_id} in stage {stage_idx} "
+                                    f"({stage_names[stage_idx]}) before required prerequisite {prereq_id} "
+                                    f"in stage {prereq_stage} ({stage_names[prereq_stage]})."
+                                ),
+                            )
             disclaimer = track["non_credential_disclaimer"].casefold()
             if not any(
                 term in disclaimer

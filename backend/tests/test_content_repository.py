@@ -722,9 +722,12 @@ def test_real_repository_exposes_degree_tracks_and_expanded_course_routes():
         "track-synthetic-biology-biomanufacturing",
         "track-semiconductors-photonics-microsystems",
         "track-water-environmental-regenerative-infrastructure",
+        "track-biomedical-imaging-quantitative-diagnostics",
+        "track-geroscience-epigenetics-longevity-systems",
     ]
     assert [track.track_group for track in curriculum.degree_tracks[:4]] == ["mission"] * 4
-    assert [track.track_group for track in curriculum.degree_tracks[4:]] == ["discipline"] * 16
+    assert [track.track_group for track in curriculum.degree_tracks[4:]] == ["discipline"] * 18
+    assert len(repository.catalog()) == 98
     for track in curriculum.degree_tracks:
         assert track.track_group in ("mission", "discipline")
         disclaimer = track.non_credential_disclaimer.lower()

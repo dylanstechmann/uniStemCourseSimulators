@@ -1,4 +1,4 @@
-"""Immunology 0.2.0 package validation, link-only provenance, CSV & independent recalculations."""
+"""Immunology 0.3.0 package validation, link-only provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/immunology"
@@ -359,7 +360,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_immunology_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == ("immunology", "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == ("immunology", "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["grading_policy"]["categories"] == []
@@ -370,8 +371,15 @@ def test_immunology_package_structure_provenance_and_exclusions():
 
     assert len(MANIFEST["modules"]) == 16 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 48
-    assert len(BANK) == 108 and len(CARDS) == 76 and len(CASES) == 6
-    assert len({q["type"] for q in BANK.values()}) == 6
+    assert len(BANK) == 112 and len(CARDS) == 76 and len(CASES) == 6
+    assert len({q["type"] for q in BANK.values()}) == 8
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    for assessment in MANIFEST["assessments"]:
+        if assessment["question_ids"]:
+            assert assessment["points"] == sum(
+                BANK[qid]["points"] for qid in assessment["question_ids"]
+            ), assessment["id"]
 
     all_card_objs = {oid for c in CARDS for oid in c["objective_ids"]}
     all_lesson_objs = {o["id"] for o in MANIFEST["lesson_objectives"]}
@@ -563,3 +571,25 @@ def test_immunology_csv_traces_rehearsal_and_project_candidates():
     guide = (COURSE / "assignments/immune-assay-design-project-guide.md").read_text(encoding="utf-8")
     assert "P_A" in guide and "P_D" in guide
     assert "P_B" in guide and "59.07" in guide
+
+
+def test_immunology_symbolic_and_graph_items_grade():
+    assert_symbolic_and_graph_items(
+        BANK,
+        [
+            (
+                f"{CID}-6:symbolic-bivalent-avidity-kd-eff",
+                "K_d1 / (1 + C_eff / K_d1)",
+                "K_d1 / (1 + K_d1 / C_eff)",
+            ),
+            (
+                f"{CID}-12:symbolic-host-pathogen-critical-effectors",
+                "(beta * T_0 * p - c * delta) / (c * k_E)",
+                "(beta * T_0 * p / c + delta) / k_E",
+            ),
+        ],
+        (
+            f"{CID}-7:graph-tcr-proofreading-completion-vs-off-rate",
+            f"{CID}-12:graph-within-host-reff-vs-effector-density",
+        ),
+    )

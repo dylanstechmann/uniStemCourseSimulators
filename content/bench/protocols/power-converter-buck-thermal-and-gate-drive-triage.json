@@ -1,0 +1,456 @@
+{
+  "schema_version": "1.0",
+  "id": "power-converter-buck-thermal-and-gate-drive-triage",
+  "version": "0.1.0",
+  "title": "Synchronous buck converter gate-drive, inductor-saturation & thermal triage",
+  "layer": 2,
+  "summary": "Triage a synthetic 24 V to 12 V synchronous buck converter bench: verify isolated DC supply and current-limit scope, check zero-power bus discharge and return continuity, capture no-load gate-drive ringing and dead-time shoot-through waveforms, capture nominal-load inductor current ripple ΔI_L, measure steady-state efficiency and power-loss balance, run an IR thermal junction and R_θCA scan, disable PWM and discharge the bus to 0.0 V safe standby, and classify the hidden power-stage fault.",
+  "scenario": "A synthetic 24 V to 12 V synchronous buck DC-DC converter on an educational power-electronics test bench has tripped an efficiency, ripple, or over-temperature flag during bring-up. Strictly a synthetic educational power-electronics model — non-operational, NOT UL or IEC safety certification, NOT high-voltage live-work authorization, and NOT production power-stage qualification. Verify isolated supply boundaries and the 12 A current-limit clamp first, confirm zero-power bus discharge (≤ 1.0 V) and return continuity (≤ 1.0 Ω), capture no-load gate-drive ringing (V_GS,pk ≤ 15 V) and dead-time shoot-through (I_sw,pk ≤ 3.5 A, P_no-load ≤ 1.5 W) inside 50–200 kHz, capture nominal-load inductor ripple ΔI_L (≤ 4.2 A) inside 2–8 A, measure steady-state efficiency (≥ 90%) and loss balance, run an IR thermal junction scan (T_J ≤ 105 °C, R_θCA ≤ 6.0 °C/W) inside 180–600 s soak, disable PWM and discharge the DC bus to 0.0 V safe standby, and submit your root-cause diagnosis and corrective action.",
+  "guided_steps": [
+    "Verify the isolated 24 V DC bench supply, 12 A current-limit clamp, differential probe rating, and non-operational educational scope boundary before energizing the power stage.",
+    "Check zero-power DC bus capacitance discharge (≤ 1.0 V), Kelvin return continuity (≤ 1.0 Ω), and MOSFET off-state isolation before enabling PWM.",
+    "Capture no-load gate-drive V_GS ringing (≤ 15 V) and dead-time shoot-through current/power (I_sw,pk ≤ 3.5 A, P_no-load ≤ 1.5 W) inside the safe 50–200 kHz window (e.g. 100 kHz).",
+    "Capture nominal-load inductor current ripple ΔI_L (≤ 4.2 A) and effective inductance L_eff inside the safe 2–8 A load window (e.g. 5.0 A).",
+    "Measure steady-state 60 W converter efficiency (≥ 90%) and switching vs. conduction power-loss balance.",
+    "Run an IR thermal camera MOSFET junction-temperature (≤ 105 °C) and case-to-ambient R_θCA (≤ 6.0 °C/W) scan inside the safe 180–600 s soak window (e.g. 300 s).",
+    "Disable buck PWM, turn off the isolated DC supply, and discharge the bus capacitors to 0.0 V safe standby before concluding.",
+    "Submit the root-cause buck converter fault and matching corrective action based strictly on your bench telemetry."
+  ],
+  "parameters": [
+    {
+      "name": "bus_voltage_v",
+      "value": 24.0,
+      "unit": "V",
+      "label": "Nominal isolated DC input bus voltage",
+      "source": {
+        "kind": "cited",
+        "source_id": "pemd-mit-6-334",
+        "location": "DC-DC synchronous buck converter nominal bus and step-down conversion ratio"
+      }
+    },
+    {
+      "name": "v_out_nominal_v",
+      "value": 12.0,
+      "unit": "V",
+      "label": "Regulated synchronous buck output voltage",
+      "source": {
+        "kind": "cited",
+        "source_id": "pemd-mit-6-334",
+        "location": "Continuous-conduction buck converter duty-ratio voltage conversion V_out = D * V_in"
+      }
+    },
+    {
+      "name": "current_limit_a",
+      "value": 12.0,
+      "unit": "A",
+      "label": "Bench DC power supply current-limit clamp",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Educational bench current-limit ceiling preventing synthetic semiconductor destruction during fault bring-up."
+      }
+    },
+    {
+      "name": "bus_discharge_limit_v",
+      "value": 1.0,
+      "unit": "V",
+      "label": "Maximum acceptable residual DC bus voltage for zero-power inspection",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Confirms DC link capacitors are safely bled before probing continuity."
+      }
+    },
+    {
+      "name": "continuity_limit_ohm",
+      "value": 1.0,
+      "unit": "ohm",
+      "label": "Maximum acceptable zero-power Kelvin return-path continuity resistance",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Rules out high-resistance power-ground straps prior to switching tests."
+      }
+    },
+    {
+      "name": "freq_min_khz",
+      "value": 50.0,
+      "unit": "kHz",
+      "label": "Minimum safe switching frequency for gate-drive & dead-time capture",
+      "source": {
+        "kind": "cited",
+        "source_id": "pemd-mit-6-334",
+        "location": "Switching-frequency selection balancing magnetic ripple against switching transitions"
+      }
+    },
+    {
+      "name": "freq_max_khz",
+      "value": 200.0,
+      "unit": "kHz",
+      "label": "Maximum safe switching frequency before excessive switching-loss stress",
+      "source": {
+        "kind": "cited",
+        "source_id": "pemd-mit-6-334",
+        "location": "High-frequency switching loss scaling and gate-drive dissipation limits"
+      }
+    },
+    {
+      "name": "no_load_power_limit_w",
+      "value": 1.5,
+      "unit": "W",
+      "label": "Maximum acceptable no-load input power dissipation",
+      "source": {
+        "kind": "cited",
+        "source_id": "pemd-mit-6-334",
+        "location": "Half-bridge dead-time cross-conduction shoot-through power-loss diagnostics"
+      }
+    },
+    {
+      "name": "shoot_through_peak_limit_a",
+      "value": 3.5,
+      "unit": "A",
+      "label": "Maximum acceptable no-load switching-node current spike",
+      "source": {
+        "kind": "cited",
+        "source_id": "pemd-mit-6-334",
+        "location": "Synchronous half-bridge dead-time shoot-through current transient screening"
+      }
+    },
+    {
+      "name": "vgs_overshoot_limit_v",
+      "value": 15.0,
+      "unit": "V",
+      "label": "Maximum acceptable MOSFET gate-source peak overshoot voltage",
+      "source": {
+        "kind": "cited",
+        "source_id": "pemd-mit-2-004",
+        "location": "Second-order underdamped RLC step-response overshoot and damping-ratio stability margins"
+      }
+    },
+    {
+      "name": "load_current_min_a",
+      "value": 2.0,
+      "unit": "A",
+      "label": "Minimum safe DC load current for continuous-conduction ripple capture",
+      "source": {
+        "kind": "cited",
+        "source_id": "pemd-mit-6-334",
+        "location": "Continuous-conduction mode (CCM) boundary current in buck converters"
+      }
+    },
+    {
+      "name": "load_current_max_a",
+      "value": 8.0,
+      "unit": "A",
+      "label": "Maximum safe rated DC load current for bench ripple characterization",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Teaching load ceiling keeping healthy ferrite inductor operation below saturation knee."
+      }
+    },
+    {
+      "name": "inductor_ripple_limit_a",
+      "value": 4.2,
+      "unit": "A",
+      "label": "Maximum acceptable peak-to-peak inductor current ripple ΔI_L at 100 kHz",
+      "source": {
+        "kind": "cited",
+        "source_id": "pemd-openstax-inductance",
+        "location": "Inductor voltage-current slope v = L di/dt and magnetic flux saturation rolloff"
+      }
+    },
+    {
+      "name": "efficiency_min_pct",
+      "value": 90.0,
+      "unit": "%",
+      "label": "Minimum acceptable steady-state buck converter efficiency at 60 W load",
+      "source": {
+        "kind": "cited",
+        "source_id": "pemd-mit-6-007",
+        "location": "Electromagnetic and power-electronic energy conversion efficiency and loss accounting"
+      }
+    },
+    {
+      "name": "thermal_dwell_min_s",
+      "value": 180.0,
+      "unit": "s",
+      "label": "Minimum thermal soak duration for steady-state IR junction measurement",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Covers at least three synthetic MOSFET-heatsink thermal time constants (tau = 60 s) for equilibrium readings."
+      }
+    },
+    {
+      "name": "thermal_dwell_max_s",
+      "value": 600.0,
+      "unit": "s",
+      "label": "Maximum safe thermal soak duration before enclosure ambient drift",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Caps unattended thermal soak in the synthetic teaching enclosure."
+      }
+    },
+    {
+      "name": "tj_limit_c",
+      "value": 105.0,
+      "unit": "C",
+      "label": "Maximum acceptable MOSFET steady-state junction temperature T_J",
+      "source": {
+        "kind": "cited",
+        "source_id": "pemd-mit-6-334",
+        "location": "Power semiconductor thermal resistance network and junction-temperature derating margins"
+      }
+    },
+    {
+      "name": "r_theta_ca_limit_c_w",
+      "value": 6.0,
+      "unit": "C/W",
+      "label": "Maximum acceptable MOSFET case-to-ambient thermal resistance R_θCA",
+      "source": {
+        "kind": "cited",
+        "source_id": "pemd-mit-6-334",
+        "location": "Thermal interface impedance and heatsink mounting verification for switching MOSFETs"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_isolation_and_current_limit",
+      "label": "Verify supply isolation, current limit & scope",
+      "params": []
+    },
+    {
+      "name": "check_zero_power_continuity_and_bus_discharge",
+      "label": "Check zero-power continuity & DC bus discharge",
+      "params": []
+    },
+    {
+      "name": "capture_gate_drive_deadtime",
+      "label": "Capture no-load gate-drive waveform & dead-time",
+      "params": [
+        {
+          "name": "freq_khz",
+          "label": "PWM switching frequency",
+          "type": "number",
+          "min": 20.0,
+          "max": 350.0,
+          "unit": "kHz"
+        }
+      ]
+    },
+    {
+      "name": "capture_inductor_ripple",
+      "label": "Capture nominal-load inductor current ripple ΔI_L",
+      "params": [
+        {
+          "name": "load_current_a",
+          "label": "DC load current",
+          "type": "number",
+          "min": 0.5,
+          "max": 12.0,
+          "unit": "A"
+        }
+      ]
+    },
+    {
+      "name": "measure_efficiency_loss_balance",
+      "label": "Measure steady-state efficiency & power-loss balance",
+      "params": []
+    },
+    {
+      "name": "run_ir_thermal_scan",
+      "label": "Run IR thermal camera junction & R_θCA scan",
+      "params": [
+        {
+          "name": "dwell_s",
+          "label": "Thermal soak duration",
+          "type": "number",
+          "min": 30.0,
+          "max": 900.0,
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "name": "disable_pwm_and_discharge_bus_safe",
+      "label": "Disable buck PWM & discharge DC bus to 0 V safe standby",
+      "params": []
+    },
+    {
+      "name": "submit_buck_triage",
+      "label": "Submit buck converter fault diagnosis & disposition",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Primary buck converter power-stage fault",
+          "type": "choice",
+          "options": [
+            {
+              "value": "deadtime-shoot-through",
+              "label": "Dead-time shoot-through (I_sw,pk > 3.5 A, P_no-load > 1.5 W, high switching loss)"
+            },
+            {
+              "value": "inductor-core-saturation",
+              "label": "Inductor core saturation (nonlinear ΔI_L > 4.2 A cusp spike & L_eff collapse)"
+            },
+            {
+              "value": "gate-drive-ringing-overshoot",
+              "label": "Gate-drive ringing overshoot (V_GS,pk > 15 V exceeding gate-oxide margin)"
+            },
+            {
+              "value": "heatsink-tim-void-thermal",
+              "label": "Heatsink TIM void / thermal-path fault (T_J > 105 °C & R_θCA > 6.0 °C/W at normal efficiency)"
+            },
+            {
+              "value": "nominal-buck-converter-ready",
+              "label": "Nominal gate drive, inductor ripple, efficiency, and thermal resistance — no fault present"
+            }
+          ]
+        },
+        {
+          "name": "corrective_action",
+          "label": "Corrective action & disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "restore-gate-driver-deadtime-margin-and-reverify-no-load-loss",
+              "label": "Restore gate-driver dead-time margin and re-verify no-load switching current and loss"
+            },
+            {
+              "value": "replace-saturated-inductor-with-higher-isat-core-and-retest-ripple",
+              "label": "Replace saturated inductor with higher-I_sat core and re-test load ripple"
+            },
+            {
+              "value": "install-damped-gate-resistor-and-minimize-gate-loop-inductance",
+              "label": "Install damped series gate resistor R_G and minimize gate-drive loop inductance"
+            },
+            {
+              "value": "reapply-thermal-interface-pad-and-reverify-mosfet-rtheta-ca",
+              "label": "Reapply heatsink thermal interface pad/torque and re-verify MOSFET R_θCA and T_J"
+            },
+            {
+              "value": "release-converter-without-remediation",
+              "label": "Release buck converter hardware for operation without remediation"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "isolation-and-scope-verified",
+      "severity": "critical",
+      "description": "Verify isolated 24 V supply, 12 A current-limit clamp, differential probe, and non-operational educational scope before energizing.",
+      "rationale": "Power-electronics bring-up without galvanic isolation and current limiting risks ground-loop shorts and destructive fault currents.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Mandatory educational power-bench safety precondition."
+      }
+    },
+    {
+      "id": "zero-power-continuity-checked",
+      "severity": "major",
+      "description": "Confirm DC bus capacitance discharge (≤ 1.0 V), Kelvin return continuity (≤ 1.0 Ω), and MOSFET off-state isolation at zero power.",
+      "rationale": "Verifying zero-energy bus discharge and absence of dead shorts prevents violent turn-on transients before enabling PWM.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Pre-energization power-stage continuity check."
+      }
+    },
+    {
+      "id": "gate-drive-deadtime-captured",
+      "severity": "critical",
+      "description": "Capture no-load gate-drive ringing (V_GS,pk ≤ 15 V) and dead-time shoot-through (I_sw,pk ≤ 3.5 A, P_no-load ≤ 1.5 W) inside 50–200 kHz.",
+      "rationale": "No-load switching captures inside the rated frequency band cleanly isolate dead-time shoot-through and underdamped gate ringing before loading.",
+      "source": {
+        "kind": "cited",
+        "source_id": "pemd-mit-6-334",
+        "location": "No-load synchronous half-bridge switching waveform and dead-time inspection"
+      }
+    },
+    {
+      "id": "inductor-ripple-captured",
+      "severity": "critical",
+      "description": "Capture inductor current ripple ΔI_L (≤ 4.2 A) and L_eff inside the safe 2–8 A continuous-conduction load window.",
+      "rationale": "Measuring inductor ripple within rated load distinguishes nonlinear core saturation from external bench overload.",
+      "source": {
+        "kind": "cited",
+        "source_id": "pemd-openstax-inductance",
+        "location": "Inductor flux linearity and saturation-induced di/dt spike diagnostics"
+      }
+    },
+    {
+      "id": "efficiency-loss-balance-measured",
+      "severity": "major",
+      "description": "Measure steady-state 60 W converter efficiency (≥ 90%) and switching vs. conduction loss balance.",
+      "rationale": "Separating switching loss, conduction/core loss, and normal efficiency distinguishes electrical faults from purely thermal TIM voids.",
+      "source": {
+        "kind": "cited",
+        "source_id": "pemd-mit-6-007",
+        "location": "Power-stage loss separation between switching, magnetic, and conduction mechanisms"
+      }
+    },
+    {
+      "id": "ir-thermal-junction-scanned",
+      "severity": "critical",
+      "description": "Run an IR thermal camera scan for MOSFET T_J (≤ 105 °C) and R_θCA (≤ 6.0 °C/W) inside the safe 180–600 s soak window.",
+      "rationale": "Equilibrium thermal imaging separates true heatsink TIM voids from premature under-soak or excessive enclosure heat buildup.",
+      "source": {
+        "kind": "cited",
+        "source_id": "pemd-mit-6-334",
+        "location": "Steady-state power MOSFET thermal resistance and junction-temperature verification"
+      }
+    },
+    {
+      "id": "pwm-disabled-and-bus-parked-safe",
+      "severity": "critical",
+      "description": "Disable buck PWM, turn off the DC supply, and discharge the bus capacitors to 0.0 V safe standby before submitting.",
+      "rationale": "Leaving PWM armed or bus capacitors charged creates shock and short-circuit hazards during physical rework.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Safe power-stage teardown gate."
+      }
+    },
+    {
+      "id": "buck-fault-classified",
+      "severity": "major",
+      "description": "Classify the hidden shoot-through, core-saturation, gate-ringing, or TIM-void fault accurately from visible bench telemetry.",
+      "rationale": "Correct fault localization directs rework to the gate driver, magnetic core, gate loop damping, or heatsink thermal interface.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Diagnostic synthesis across gate capture, inductor ripple, efficiency balance, and thermal resistance."
+      }
+    },
+    {
+      "id": "corrective-action-matched",
+      "severity": "critical",
+      "description": "Select the matching corrective action after completing all safe diagnostics and 0 V bus park; never release a faulted power stage.",
+      "rationale": "Releasing a converter with shoot-through, core saturation, gate-oxide overshoot, or a heatsink TIM void risks catastrophic thermal failure.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Critical safe-disposition gate."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "pemd-mit-6-334",
+      "use": "Power-electronics reference for synchronous buck conversion, dead-time shoot-through loss, switching frequency trade-offs, and semiconductor thermal networks."
+    },
+    {
+      "source_id": "pemd-mit-6-007",
+      "use": "Electromagnetic energy conversion reference for magnetic flux storage, core losses, and converter power-balance efficiency."
+    },
+    {
+      "source_id": "pemd-mit-2-004",
+      "use": "Dynamics and damping reference for second-order underdamped RLC gate-drive ringing overshoot and stability margins."
+    },
+    {
+      "source_id": "pemd-openstax-inductance",
+      "use": "Foundational inductance reference for v = L di/dt ripple waveforms and nonlinear magnetic core saturation."
+    }
+  ],
+  "limitations": [
+    "Strictly a synthetic educational power-electronics model — non-operational, NOT UL or IEC safety certification, NOT high-voltage live-work authorization, and NOT production power-stage qualification.",
+    "Uses compact analytical second-order RLC gate-ringing, soft-knee magnetic rolloff, and single-time-constant thermal network equations rather than full SPICE parasitic extraction or 3D electro-thermal FEA.",
+    "Real power-converter testing requires isolated power supplies, differential high-voltage probes, fuse/current-limit protection, verified bus discharge, and qualified electrical engineering supervision."
+  ]
+}

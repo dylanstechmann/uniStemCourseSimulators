@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "biomedical-imaging-medical-physics-diagnostics",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-1-card-1",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-1",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-1-objective-1"
+      ],
+      "front": "State the monochromatic Beer-Lambert attenuation law and half-value layer (HVL) formula.",
+      "back": "Transmitted X-ray intensity obeys I = I_0 exp(−μ L), and half-value layer satisfies HVL = ln(2) / μ ≈ 0.693 / μ."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-1-card-2",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-1",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-1-objective-1"
+      ],
+      "front": "What sets the Duane-Hunt minimum bremsstrahlung wavelength λ_min of an X-ray tube?",
+      "back": "Peak accelerating voltage V_p sets maximum photon energy q V_p, so λ_min = h c_0 / (q V_p) = 1239.842 eV·nm / V_p(V)."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-1-card-3",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-1",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-1-objective-2"
+      ],
+      "front": "Define CT Hounsfield Units (HU) and state the exact water and air anchor values.",
+      "back": "HU = 1000 (μ_t − μ_w) / μ_w; distilled water is anchored at 0 HU and dry air (μ ≈ 0) at −1000 HU."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-1-card-4",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-1",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-1-objective-3"
+      ],
+      "front": "How do photoelectric absorption and Compton scattering scale with atomic number Z and photon energy E?",
+      "back": "Photoelectric cross-section scales steeply as roughly Z^3 / E^3 (with sharp K-edges), whereas Compton scattering scales mainly with electron density and varies slowly with E."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-1-card-5",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-1",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-1-objective-3"
+      ],
+      "front": "Why is the second HVL thicker than the first HVL in a polychromatic X-ray beam?",
+      "back": "Low-energy photons are preferentially absorbed in the first layer, hardening the transmitted spectrum so its effective attenuation coefficient μ_eff decreases."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-2-card-1",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-2",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-2-objective-1"
+      ],
+      "front": "What geometric curve does an off-center point scatterer at (x_0, y_0) trace in a parallel-beam sinogram?",
+      "back": "It traces a pure sinusoid s(θ) = x_0 cos θ + y_0 sin θ = r_0 cos(θ − φ_0) across projection angle θ."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-2-card-2",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-2",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-2-objective-1"
+      ],
+      "front": "Give the analytical Radon projection p_θ(s) of a centered uniform disk of radius R and attenuation μ.",
+      "back": "For |s| <= R, p_θ(s) = 2 μ sqrt(R^2 − s^2), forming a semi-elliptical profile independent of projection angle θ."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-2-card-3",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-2",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-2-objective-2"
+      ],
+      "front": "State the 2D Fourier Slice Theorem for parallel-beam CT.",
+      "back": "The 1D Fourier transform of projection p_θ(s) equals the central slice of the 2D object Fourier transform M(ω cos θ, ω sin θ) at angle θ."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-2-card-4",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-2",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-2-objective-2"
+      ],
+      "front": "Why is the |ω| ramp filter mandatory in filtered back-projection (FBP)?",
+      "back": "Polar Fourier spokes oversample low spatial frequencies as 1 / |ω|; multiplying by the polar Jacobian |ω| cancels the 1 / r simple back-projection blur."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-2-card-5",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-2",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-2-objective-3"
+      ],
+      "front": "What trade-off does apodizing the FBP ramp filter (e.g., Hann or Shepp-Logan window) introduce?",
+      "back": "Attenuating high spatial frequencies lowers quantum noise variance at the cost of slightly broader edge PSF and lower high-frequency MTF."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-3-card-1",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-3",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-3-objective-1"
+      ],
+      "front": "What causes central cupping artifacts in uncorrected polychromatic CT scans of uniform water phantoms?",
+      "back": "Central rays traverse longer water paths and harden more strongly than edge rays, depressing reconstructed central attenuation below true μ_w."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-3-card-2",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-3",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-3-objective-2"
+      ],
+      "front": "How does unrejected Compton scatter bias reconstructed CT line integrals and HU?",
+      "back": "Scatter adds extra detector flux I_s, raising apparent transmission (I_p + I_s)/I_0 and biasing p_meas = −ln(T) downward by ln(1 + SPR)."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-3-card-3",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-3",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-3-objective-2"
+      ],
+      "front": "Contrast linear partial-volume averaging against the nonlinear partial-volume streak artifact.",
+      "back": "Linear averaging blends voxel HUs by volume fraction, whereas averaging exp(−p) across an inhomogeneous beam before −ln underestimates attenuation via Jensen's inequality and creates streaks."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-3-card-4",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-3",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-3-objective-3"
+      ],
+      "front": "Write the single-row Kaczmarz ART update step for linear system a_i · x = b_i.",
+      "back": "x^(k+1) = x^(k) + λ [(b_i − a_i · x^(k)) / ||a_i||^2] a_i, projecting the iterate toward hyperplane i with relaxation λ."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-3-card-5",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-3",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-3-objective-3"
+      ],
+      "front": "How does SART improve numerical stability over sequential row-by-row ART?",
+      "back": "Simultaneous ART averages updates across all rays in a projection view before updating the image, suppressing high-frequency salt-and-pepper noise."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-4-card-1",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-4",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-4-objective-1"
+      ],
+      "front": "State the Larmor precession equation and the proton gyromagnetic ratio γ / (2π).",
+      "back": "ν_0 = (γ / 2π) B_0, where proton γ / (2π) = 42.5775 MHz/T (42577.5 kHz/T), yielding 2.13 MHz at 50 mT and 63.87 MHz at 1.5 T."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-4-card-2",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-4",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-4-objective-2"
+      ],
+      "front": "Give the high-temperature Boltzmann spin-excess polarization formula and its order of magnitude at 1.5 T, 300 K.",
+      "back": "P ≈ h ν_0 / (2 k_B T); at 1.5 T and 300 K, P ≈ 5.11 ppm, explaining why MRI relies on enormous water proton density."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-4-card-3",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-4",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-4-objective-1"
+      ],
+      "front": "How does a rectangular on-resonance RF pulse determine nutation flip angle α?",
+      "back": "In the Larmor rotating frame, α = γ B_1 τ = 2π (γ / 2π) B_1 τ, so a 90° flip requires τ_90 = 1 / (4 (γ/2π) B_1)."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-4-card-4",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-4",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-4-objective-3"
+      ],
+      "front": "Why do MRI pulse analyses transform the Bloch equations into the Larmor rotating frame?",
+      "back": "The fictitious field −ω_0 / γ cancels static B_0, freezing the RF B_1 vector so excitation reduces to slow nutation plus T_1/T_2 relaxation."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-4-card-5",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-4",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-4-objective-2"
+      ],
+      "front": "How does equilibrium proton magnetization M_0 scale with field B_0 and temperature T?",
+      "back": "In the Curie regime (h ν_0 << k_B T), M_0 ∝ B_0 / T, scaling linearly with static field and inversely with absolute temperature."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-5-card-1",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-5",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-5-objective-1"
+      ],
+      "front": "Relate effective transverse decay T_2* to intrinsic T_2 and static field inhomogeneity T_2'.",
+      "back": "Relaxation rates add linearly: 1 / T_2* = 1 / T_2 + 1 / T_2', ensuring T_2* <= T_2 <= T_1."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-5-card-2",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-5",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-5-objective-2"
+      ],
+      "front": "Write the standard spin-echo signal equation as a function of TR, TE, T_1, and T_2.",
+      "back": "S_SE = S_0 (1 − exp(−TR / T_1)) exp(−TE / T_2), where the 180° RF pulse refocuses static T_2' dephasing at t = TE."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-5-card-3",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-5",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-5-objective-2"
+      ],
+      "front": "What inversion time TI_null nulls a phantom compartment of relaxation time T_1 when TR >> T_1?",
+      "back": "Setting 1 − 2 exp(−TI / T_1) = 0 yields TI_null = T_1 ln(2) ≈ 0.693 T_1."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-5-card-4",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-5",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-5-objective-3"
+      ],
+      "front": "State the spoiled gradient-echo (SPGR) steady-state signal equation and Ernst optimal flip angle α_E.",
+      "back": "S(α) = S_0 (1 − E_1) sin(α) / (1 − E_1 cos α) with E_1 = exp(−TR / T_1); peak signal occurs at α_E = arccos(E_1)."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-5-card-5",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-5",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-5-objective-2"
+      ],
+      "front": "How do TR and TE choices select T_1-weighted versus T_2-weighted spin-echo contrast?",
+      "back": "Short TR and short TE yield T_1 weighting; long TR and long TE minimize T_1 saturation and isolate intrinsic T_2 contrast."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-6-card-1",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-6",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-6-objective-1"
+      ],
+      "front": "How does slice thickness Δz depend on RF pulse bandwidth Δf_RF and slice-selection gradient G_z?",
+      "back": "Δz = Δf_RF / ((γ / 2π) G_z); steeper G_z or narrower Δf_RF excites a thinner phantom slice."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-6-card-2",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-6",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-6-objective-2"
+      ],
+      "front": "Connect k-space trajectory k(t) to linear magnetic field gradient G(t).",
+      "back": "k(t) = (γ / 2π) ∫_0^t G(τ) dτ in m^-1, so gradient area directly steers the sampled spatial frequency."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-6-card-3",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-6",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-6-objective-2"
+      ],
+      "front": "State the Fourier duality relations linking Δk to FOV and k_max to spatial resolution Δx.",
+      "back": "Alias-free field of view is FOV = 1 / Δk, and nominal spatial resolution across total span W_k = 2 k_max is Δx = 1 / W_k."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-6-card-4",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-6",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-6-objective-3"
+      ],
+      "front": "Why does undersampling FOV below phantom diameter wrap along phase encoding rather than frequency encoding?",
+      "back": "Readout frequency encoding uses continuous-time anti-aliasing receiver filters before ADC sampling, whereas discrete phase-encode steps cannot be pre-filtered."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-6-card-5",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-6",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-6-objective-3"
+      ],
+      "front": "How does readout receiver bandwidth per pixel BW_px control chemical-shift displacement?",
+      "back": "Pixel shift equals Δx_px = Δf_cs / BW_px; raising receiver bandwidth shrinks chemical-shift displacement at the expense of lower SNR."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-7-card-1",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-7",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-7-objective-1"
+      ],
+      "front": "State the sample-noise-dominated MRI voxel SNR scaling law.",
+      "back": "SNR ∝ B_0 (Δx Δy Δz) sqrt(N_x N_y N_avg / BW), combining linear B_0 polarization/induction scaling with cubic voxel volume and Fourier averaging."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-7-card-2",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-7",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-7-objective-2"
+      ],
+      "front": "Why does halving isotropic 3D MRI voxel size exact a 64× scan-time penalty to preserve SNR?",
+      "back": "Halving Δx, Δy, and Δz cuts voxel volume and SNR by 2^3 = 8×; restoring SNR via sqrt(N_avg) demands 8^2 = 64 signal averages."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-7-card-3",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-7",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-7-objective-3"
+      ],
+      "front": "Write the parallel-imaging (SENSE/GRAPPA) accelerated SNR relation and define g-factor.",
+      "back": "SNR_R = SNR_1 / (g sqrt(R)); sqrt(R) reflects reduced k-space sampling time, while g >= 1 quantifies noise amplification from overlapping coil sensitivities."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-7-card-4",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-7",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-7-objective-1"
+      ],
+      "front": "Why does ultra-low-field Halbach MRI SNR scale as B_0^(7/4) instead of linear B_0?",
+      "back": "Below ~0.1 T, copper-coil skin-effect thermal noise (∝ ω_0^(1/4)) dominates over phantom eddy-current noise (∝ ω_0), yielding B_0^2 / B_0^(1/4) = B_0^(7/4)."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-7-card-5",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-7",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-7-objective-2"
+      ],
+      "front": "What trade-off accompanies halving receiver bandwidth BW at fixed matrix size?",
+      "back": "Halving BW boosts voxel SNR by sqrt(2) (+41%) while doubling readout duration, chemical-shift pixel offset, and susceptibility T_2* distortion."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-8-card-1",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-8",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-8-objective-1"
+      ],
+      "front": "Define specific acoustic impedance Z and state its SI equivalence to MRayl.",
+      "back": "Z = ρ c in kg/(m^2·s) = Pa·s/m; 1 MRayl equals exactly 10^6 kg/(m^2·s) = 1 MPa·s/m (water ≈ 1.48, agar ≈ 1.60 MPa·s/m)."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-8-card-2",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-8",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-8-objective-2"
+      ],
+      "front": "State the normal-incidence ultrasound intensity reflection and transmission coefficients R_I and T_I.",
+      "back": "R_I = ((Z_2 − Z_1) / (Z_2 + Z_1))^2 and T_I = 1 − R_I = 4 Z_1 Z_2 / (Z_1 + Z_2)^2."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-8-card-3",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-8",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-8-objective-2"
+      ],
+      "front": "What acoustic impedance maximizes transmission through a single quarter-wavelength matching layer?",
+      "back": "The geometric mean Z_m = sqrt(Z_1 Z_2) eliminates reflections ideally at the design center frequency f_0."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-8-card-4",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-8",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-8-objective-3"
+      ],
+      "front": "How is two-way pulse-echo acoustic attenuation loss calculated in dB for a uniform phantom?",
+      "back": "Loss_dB = α_0 f_0 (2 d), doubling one-way target depth d to account for both transmit and echo return paths."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-8-card-5",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-8",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-8-objective-3"
+      ],
+      "front": "Why does an uncoupled air gap block ultrasound phantom imaging?",
+      "back": "Because air has Z ≈ 0.0004 MPa·s/m versus agar 1.60 MPa·s/m, > 99.9% of acoustic power reflects at the boundary unless displaced by aqueous gel."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-9-card-1",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-9",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-9-objective-1"
+      ],
+      "front": "Give the pulse-echo axial spatial resolution formula Δz_ax.",
+      "back": "Δz_ax = SPL / 2 = N_cyc λ / 2 = N_cyc c / (2 f_0); shorter damped pulses and higher frequency sharpen axial resolution."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-9-card-2",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-9",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-9-objective-1"
+      ],
+      "front": "How does maximum unambiguous imaging depth d_max limit pulse repetition frequency PRF_max?",
+      "back": "Waiting for the deepest round-trip echo 2 d_max / c caps PRF_max = c / (2 d_max) to prevent range-ambiguity overlap."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-9-card-3",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-9",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-9-objective-2"
+      ],
+      "front": "State the focused lateral ultrasound beamwidth formula and phased-array grating-lobe pitch limit.",
+      "back": "Focal lateral beamwidth scales as Δx_lat ≈ λ (F / D) = λ F_#, and element pitch p <= λ / 2 suppresses off-axis grating lobes."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-9-card-4",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-9",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-9-objective-2"
+      ],
+      "front": "Give the inter-element linear phased-array steering delay Δτ for steering angle θ.",
+      "back": "Δτ = (p sin θ) / c tilts the constructive acoustic wavefront to angle θ away from the probe normal."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-9-card-5",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-9",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-9-objective-3"
+      ],
+      "front": "Write the pulse-echo Doppler shift formula and pulsed-Doppler Nyquist ceiling.",
+      "back": "f_D = (2 f_0 v cos θ) / c; unaliased velocity requires |f_D| <= PRF / 2, bounding d_max v_max <= c^2 / (8 f_0 cos θ)."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-10-card-1",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-10",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-10-objective-1"
+      ],
+      "front": "Why is PET attenuation correction along a line of response independent of positron emission depth?",
+      "back": "Both opposing 511 keV photons must escape, so joint survival exp(−μ x_1) exp(−μ x_2) = exp(−μ D) depends only on total phantom chord D."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-10-card-2",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-10",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-10-objective-2"
+      ],
+      "front": "State the PET random coincidence rate equation R_rand.",
+      "back": "R_rand = 2 τ S_1 S_2, where τ is coincidence timing half-window and S_1, S_2 are detector singles rates; R_rand grows quadratically with activity."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-10-card-3",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-10",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-10-objective-2"
+      ],
+      "front": "Define PET noise-equivalent count rate (NECR) and explain its peak behavior.",
+      "back": "NECR = T^2 / (T + S + k R); because randoms R scale as A^2 while trues T scale as A, excessive activity eventually degrades NECR."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-10-card-4",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-10",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-10-objective-3"
+      ],
+      "front": "Give the time-of-flight (TOF) PET along-LOR localization uncertainty Δx_TOF.",
+      "back": "Δx_TOF = c_0 Δt_FWHM / 2 (e.g., 300 ps timing localizes annihilation within 45.0 mm along the LOR, boosting effective SNR)."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-10-card-5",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-10",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-10-objective-3"
+      ],
+      "front": "How does photon non-collinearity limit spatial resolution in a PET ring of diameter D_ring?",
+      "back": "Residual positron-electron momentum causes ±0.25° angular spread around 180°, adding blur FWHM_nc ≈ 0.0022 D_ring."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-11-card-1",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-11",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-11-objective-1"
+      ],
+      "front": "State the Gaussian-source OCT axial coherence resolution formula Δz_OCT.",
+      "back": "Δz_OCT = (2 ln 2 / π) λ_0^2 / (n Δλ) ≈ 0.441 λ_0^2 / (n Δλ); broader bandwidth Δλ sharpens axial resolution inversely."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-11-card-2",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-11",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-11-objective-1"
+      ],
+      "front": "Why are axial and lateral resolutions decoupled in OCT?",
+      "back": "Axial resolution is controlled by the source's temporal coherence length, while lateral beam waist is controlled independently by objective focusing NA."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-11-card-3",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-11",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-11-objective-2"
+      ],
+      "front": "Give the spectral-domain OCT (SD-OCT) Nyquist maximum imaging depth z_max.",
+      "back": "z_max = λ_0^2 / (4 n δλ), where δλ is per-pixel spectrometer wavelength spacing and n is phantom refractive index."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-11-card-4",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-11",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-11-objective-2"
+      ],
+      "front": "What causes depth-dependent sensitivity roll-off in SD-OCT?",
+      "back": "Finite spectrometer pixel width integrates high-frequency k-space fringes from deep reflectors, multiplying intensity sensitivity by sinc^2(z / (2 z_max))."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-11-card-5",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-11",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-11-objective-3"
+      ],
+      "front": "Why does Fourier-domain OCT achieve a ~20–30 dB sensitivity advantage over time-domain OCT?",
+      "back": "Measuring all M spectral channels simultaneously integrates scattered light throughout the entire A-scan exposure, yielding shot-noise SNR power gain ~M / 2."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-12-card-1",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-12",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-12-objective-1"
+      ],
+      "front": "How are spatial point-spread function (PSF), line-spread function (LSF), and MTF(f) related?",
+      "back": "MTF(f) = |F{LSF}| / |F{LSF}|_0 measures fractional contrast transfer versus spatial frequency f; for cascaded linear blur stages, MTFs multiply."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-12-card-2",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-12",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-12-objective-2"
+      ],
+      "front": "Define detective quantum efficiency DQE(f) and state its upper bound.",
+      "back": "DQE(f) = SNR_out^2(f) / SNR_in^2(f) <= 100%, quantifying how efficiently a detector preserves incident Poisson signal-to-noise ratio across spatial frequency."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-12-card-3",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-12",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-12-objective-2"
+      ],
+      "front": "State the Rose-criterion SNR formula for a uniform low-contrast insert of area A and contrast C.",
+      "back": "SNR_Rose = C sqrt(Φ A), where Φ is detected background photon fluence; reliable visual detection across an image field typically demands SNR_Rose >= 5."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-12-card-4",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-12",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-12-objective-3"
+      ],
+      "front": "Relate equal-variance binormal ROC area under the curve (AUC) to detectability index d'.",
+      "back": "AUC = Φ(d' / sqrt(2)) = 0.5 [1 + erf(d' / 2)], ranging from 50% (chance diagonal, d' = 0) toward 100% as d' grows."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-12-card-5",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-12",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-12-objective-2"
+      ],
+      "front": "Distinguish uniform-background SNR from contrast-to-noise ratio (CNR).",
+      "back": "SNR = S_bg / σ_bg ignores the target, whereas CNR = |S_target − S_bg| / σ_bg directly governs target-background separability."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-13-card-1",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-13",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-13-objective-1"
+      ],
+      "front": "How should blank missing cells (C4, R4, U4) be handled during synthetic virtual-lab reconciliation?",
+      "back": "Keep measured CSV cells strictly blank without zero-filling or silent imputation, and present model predictions in a clearly labeled separate column."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-13-card-2",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-13",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-13-objective-2"
+      ],
+      "front": "Write the linearized variable-flip-angle SPGR equation used to extract T_1 from labs/mri-spgr-t1-phantom-synthetic.csv.",
+      "back": "S(α) / sin(α) = E_1 [S(α) / tan(α)] + S_0 (1 − E_1), where slope E_1 = exp(−TR / T_1) recovers T_1 = −TR / ln(E_1)."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-13-card-3",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-13",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-13-objective-1"
+      ],
+      "front": "Why must dense aluminum row C6 be excluded from the monochromatic linear CT calibration fit?",
+      "back": "Polychromatic beam hardening and scatter depress C6 by −420 HU below its ideal 2200 HU value, biasing any pooled linear regression."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-13-card-4",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-13",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-13-objective-3"
+      ],
+      "front": "Why does ultrasound row U6 (14 MHz) flatten at 54.0 dB instead of reaching 70.0 dB?",
+      "back": "High-frequency attenuation pushes the echo below the receiver's 54 dB electronic noise floor, saturating apparent loss outside the linear attenuation regime."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-14-card-1",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-14",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-14-objective-1"
+      ],
+      "front": "State the ideal finite-corrected Halbach dipole central field formula and its mass-scaling trade-off.",
+      "back": "B_0 = η_L B_r ln(R_o / R_i); B_0 grows only logarithmically with outer radius R_o while magnet mass grows quadratically as R_o^2 − R_i^2."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-14-card-2",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-14",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-14-objective-2"
+      ],
+      "front": "Give the cone-beam micro-CT object-plane focal-spot penumbra formula at magnification M = SDD / SOD.",
+      "back": "u_obj = d_f (M − 1) / M, which grows toward d_f as M increases and trades off against shrinking effective pixel pitch Δx_det / M."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-14-card-3",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-14",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-14-objective-3"
+      ],
+      "front": "How is open-hardware bench break-even scan volume N_BE calculated against a shared core bench?",
+      "back": "N_BE = C_cap / (p_core − c_var), dividing fixed capital BOM by per-scan savings over external core fees (in synthetic CU)."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-14-card-4",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-14",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-14-objective-3"
+      ],
+      "front": "What non-clinical regulatory boundary governs open-hardware educational phantom scanners?",
+      "back": "They are strictly non-clinical, non-diagnostic educational phantom tools conferring zero human imaging approval, patient radiation authorization, or FDA 510(k) clearance."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-15-card-1",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-15",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-15-objective-1"
+      ],
+      "front": "List the five coupled links screened in the synthetic multi-modality imaging phantom capstone.",
+      "back": "(1) CT HU + Rose SNR, (2) MRI SPGR SNR + Nyquist FOV, (3) Ultrasound axial resolution + two-way attenuation, (4) OCT dz + z_max + ROC AUC, and (5) BOM + amortized scan cost."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-15-card-2",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-15",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-15-objective-2"
+      ],
+      "front": "Why did rehearsal bench R_IMG_2 fail Links 2, 3, and 5 despite clearing CT and OCT?",
+      "back": "Coarse Δk_y = 8 m^-1 shrank MRI FOV to 125 mm (< 160 mm aliasing), 10 MHz ultrasound blew attenuation to 60 dB (> 45 dB), and 24000 CU BOM raised cost to 100 CU/scan."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-15-card-3",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-15",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-15-objective-2"
+      ],
+      "front": "Which evaluation candidate uniquely passes all five capstone screens, and why did P_IMG_4 fail Link 5?",
+      "back": "P_IMG_2 uniquely passes all five links; P_IMG_4 passed the 20000 CU capital cap (16000 CU) yet failed 75 CU/scan amortization (95 CU/scan over 200 scans)."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-15-card-4",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-15",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-15-objective-3"
+      ],
+      "front": "Why must each capstone link report separate pass/fail flags instead of one weighted average?",
+      "back": "Strong performance in CT or OCT cannot compensate for an aliased MRI FOV or an ultrasound echo lost below receiver dynamic range."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-16-card-1",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-16",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-16-objective-1"
+      ],
+      "front": "How does enlarging a water phantom by +4 cm impact CT Rose SNR at fixed incident fluence?",
+      "back": "Extra water attenuates transmission by exp(−0.195 × 4) = 0.458 and cuts Rose SNR by sqrt(0.458) = 0.677× (dropping R_IMG_1 from 7.28 to 4.93)."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-16-card-2",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-16",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-16-objective-1"
+      ],
+      "front": "What power law links isotropic 3D CT voxel resolution Δ to required photon fluence at fixed SNR?",
+      "back": "3D FBP variance scales as σ^2 ∝ 1 / (Φ Δ^4), so halving isotropic voxel size demands 16× higher photon fluence to hold SNR fixed."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-16-card-3",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-16",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-16-objective-2"
+      ],
+      "front": "Explain the dual-sided frequency elasticity trade-off when raising ultrasound probe frequency +25%.",
+      "back": "Axial resolution improves −20% (elasticity −1) while two-way attenuation climbs +25% (elasticity +1), narrowing penetration margin."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-16-card-4",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-16",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-16-objective-3"
+      ],
+      "front": "Why can volume-averaged compliance still fail on localized phantom sub-regions?",
+      "back": "Regional B_1^+ RF shading, focal beam-hardening streaks, or acoustic shadows behind dense rods can push local CNR below detection even when mean SNR passes."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-17-card-1",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-17",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-17-objective-1"
+      ],
+      "front": "Why does a single central-chord CT reading leave linear drift (M1) and quadratic beam hardening (M2) unidentifiable?",
+      "back": "One scalar reading yields a 1 × 2 sensitivity Jacobian of rank 1 < 2 and singular Fisher information; replicating at the same L_0 never increases rank."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-17-card-2",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-17",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-17-objective-2"
+      ],
+      "front": "Compare M1-versus-M2 CT discrimination SNR at L = 24.0 cm versus L = 14.0 cm (σ_p = 0.015).",
+      "back": "At L = 24.0 cm, |4.320 − 4.140| / 0.015 = 12.0 σ separates M1 and M2 decisively, whereas L = 14.0 cm gives only 1.75 σ near the 16 cm crossover."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-17-card-3",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-17",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-17-objective-2"
+      ],
+      "front": "What minimal orthogonal probes break single-point degeneracies in CT, MRI SPGR, and ultrasound?",
+      "back": "Multi-thickness water chords (plus scatter beam-stop) for CT, multi-flip-angle VFA or multi-TI sweeps for MRI, and multi-depth/multi-frequency echoes for ultrasound."
+    },
+    {
+      "id": "biomedical-imaging-medical-physics-diagnostics-17-card-4",
+      "lesson_id": "biomedical-imaging-medical-physics-diagnostics-17",
+      "objective_ids": [
+        "biomedical-imaging-medical-physics-diagnostics-17-objective-3"
+      ],
+      "front": "How should unresolved model degeneracy be bounded prior to orthogonal probing, and what scope disclaimer closes the audit?",
+      "back": "Carry the conservative worst-case flux bound (M1's 1.197× requirement) with explicit ambiguity bounds, and disclaim all clinical, human imaging, patient exposure, and FDA 510(k) claims."
+    }
+  ]
+}

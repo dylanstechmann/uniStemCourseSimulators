@@ -1,0 +1,1780 @@
+{
+  "schema_version": "1.0",
+  "id": "power-electronics-motor-drives-actuation",
+  "title": "Power Electronics, Magnetics, Switched-Mode Converters & Motor Drives",
+  "description": "Deep circuit-, magnetics-, and drive-level power electronics engineering scoped explicitly above introductory DC–DC/3-phase PWM (power-systems-lab-energy M6–7) and introductory DC/BLDC inertia (robotics-mechatronics M7): switched-mode volt-second/charge balance and CCM/DCM boundaries, isolated flyback/forward/phase-shifted full-bridge converters, LLC resonant FHA and ZVS/ZCS margins, magnetic core design (Faraday's law, B_max saturation, air-gap reluctance, Steinmetz core loss, area product A_p), high-frequency winding losses (skin depth, Dowell proximity, Litz wire, leakage snubbers), Si/SiC/GaN power semiconductor losses, gate-drive Miller plateau/dead-time/dv/dt/bootstrap engineering, steady-state and pulsed thermal SOA stacks, state-space averaging, boost/flyback RHP zero and Type-II/III compensation, peak current-mode slope compensation and Middlebrook input-filter stability, BLDC/PMSM Clarke–Park Field-Oriented Control and SVPWM, stepper/servo current loops, regenerative bus clamping and conducted EMI filtering, synthetic virtual-lab calibration, open-hardware PSU and robotic actuator drive BOM economics, five-link drive audit capstone, cumulative synthesis, and loss-identifiability / EMI loop-inductance case analysis. Personal hobby/learning open-source STEM project developed with substantial AI assistance; original, unreviewed, formative-only, and strictly non-operational.",
+  "domain": "Electrical engineering",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.2.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-25 (0.2.0): Initial AI-assisted original Power Electronics, Magnetics, Switched-Mode Converters & Motor Drives course package across 14 proposed weeks (17 modules/lessons, 51 lesson objectives mapped to 6 course outcomes, 118 practice items including 17 seeded authored-variants-v1 numeric items, 2 AST-allowlisted SymPy symbolic items, and 2 fixed-axis coordinate-graph items, 80 retrieval cards, 3 synthetic virtual-lab CSVs, optional synthetic power-drive integration capstone audit with rehearsal/candidate CSVs and separate worked example, and 6 Case studio self-assessments). Personal hobby/learning STEM project; strictly non-operational with NO UL/IEC safety certification, NO grid-tie/utility interconnection sign-off, NO high-voltage bench authorization, no academic credit, and no HR credentialing; link-only third-party references with zero external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "circuits-2",
+      "analog-electronics",
+      "feedback-control"
+    ],
+    "recommended_course_ids": [
+      "power-systems-lab-energy",
+      "semiconductor-devices-photonics-microfabrication",
+      "robotics-mechatronics"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "AC phasors, coupled inductors, transformers, RLC transients, and Laplace/Bode analysis (or completion of circuits-2)",
+      "Power-level diode and MOSFET switching behavior, small-signal amplifiers, and thermal dissipation limits (or completion of analog-electronics)",
+      "Transfer functions, Bode phase/gain margins, lead-lag compensation, and state-space stability (or completion of feedback-control)"
+    ],
+    "statement": "Recommended sequence: Electrical Circuits II, Analog Electronics, and Feedback Control Systems; recommend Electrical Power, Microgrids & Facility Energy Systems, Semiconductor Devices, Photodetectors, MEMS & Cleanroom Microfabrication, and Robotics and Mechatronics. Explicitly scoped above intro DC–DC/3-phase PWM (power-systems-lab-energy M6–7) and intro DC/BLDC inertia (robotics-mechatronics M7). These project-planned dependencies do not establish university admission, credit transfer, professional engineering licensure, high-voltage bench authorization, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "power-electronics-motor-drives-actuation-outcome-1",
+      "description": "Apply volt-second balance, capacitor charge balance, CCM/DCM boundary analysis, isolated coupled-inductor/transformer power stages (flyback, forward, phase-shifted full-bridge), and LLC resonant first-harmonic approximation (FHA) to size converter operating points, ripple budgets, and soft-switching ZVS/ZCS margins.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-outcome-2",
+      "description": "Design high-frequency power magnetics using Faraday's law, core flux saturation and air-gap reluctance, Steinmetz core-loss equations, core area product A_p, copper skin depth, Dowell proximity loss, Litz wire stranding, and leakage-inductance snubbers.",
+      "bloom": "apply"
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-outcome-3",
+      "description": "Evaluate Si MOSFET, SiC, and GaN power-semiconductor conduction (R_DS(on)(T_J)), overlap switching and gate-charge losses, Miller-plateau gate-drive timing, dead-time shoot-through and dv/dt immunity, bootstrap margins, and steady-state/pulsed thermal SOA stacks (R_θJC/R_θCS/R_θSA, Z_θ(t)).",
+      "bloom": "analyze"
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-outcome-4",
+      "description": "Derive averaged small-signal converter transfer functions, boost/flyback right-half-plane (RHP) zero bandwidth limits, Type-II/III compensation, peak current-mode slope compensation, Middlebrook input-filter impedance stability, Clarke–Park PMSM Field-Oriented Control (FOC) with SVPWM, regenerative bus clamping, and conducted EMI filter attenuation.",
+      "bloom": "apply"
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-outcome-5",
+      "description": "Reconcile synthetic buck/DCM ripple, Steinmetz ferrite core-loss, and MOSFET thermal/FOC virtual-lab CSV datasets while preserving missing observations and regime boundaries, and evaluate open-hardware lab DC power-supply and robotic BLDC/PMSM actuator drive BOM cost-reduction economics.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-outcome-6",
+      "description": "Integrate converter magnetics, power-stage efficiency, thermal SOA, control/FOC drive headroom, BOM economics, coupled sensitivity analysis, and switching-versus-core-loss / EMI loop-inductance parameter identifiability in a synthetic drive audit capstone and diagnostic case study while strictly separating synthetic algebraic screening from UL/IEC safety certification, grid-tie utility interconnection sign-off, high-voltage bench authorization, and academic credentialing.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "power-electronics-motor-drives-actuation-1-objective-1",
+      "description": "Apply inductor volt-second balance and capacitor charge balance to derive steady-state conversion ratios and inductor ripple currents in CCM buck, boost, and buck-boost stages.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-1"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-1-objective-2",
+      "description": "Compute CCM/DCM boundary load currents I_crit and diagnose asynchronous discontinuous-mode voltage rise above D V_in.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-1"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-1-objective-3",
+      "description": "Quantify capacitive versus ESR output voltage ripple scaling and inductor-DCR gain collapse in high-duty-ratio boost converters.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-1"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-2-objective-1",
+      "description": "Analyze isolated flyback coupled-inductor energy storage, CCM duty ratios, DCM power transfer, and primary MOSFET off-state voltage stress.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-1"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-2-objective-2",
+      "description": "Evaluate single-switch forward converter core demagnetizing reset windings and maximum duty-cycle limits D_max.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-1"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-2-objective-3",
+      "description": "Calculate phase-shifted full-bridge (PSFB) output voltages and contrast bipolar core utilization and ZVS energy against single-ended isolated stages.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-1"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-3-objective-1",
+      "description": "Compute LLC series and magnetizing resonant frequencies (f_r, f_m) and First-Harmonic Approximation (FHA) equivalent AC load resistance R_ac.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-1"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-3-objective-2",
+      "description": "Calculate resonant tank characteristic impedance Z_r and loaded quality factor Q and evaluate L_n gain-versus-circulating-current trade-offs.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-1"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-3-objective-3",
+      "description": "Size LLC dead-time magnetizing current for primary ZVS, verify secondary ZCS, and diagnose capacitive-region reverse-recovery hazards.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-1"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-4-objective-1",
+      "description": "Apply Faraday's law and magnetic reluctance to compute inductor peak flux density B_pk, bipolar transformer turns N_p, and air-gap length l_g.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-2"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-4-objective-2",
+      "description": "Compute high-frequency ferrite core losses using the Steinmetz power law and identify non-sinusoidal iGSE and hot-B_sat derating limits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-2"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-4-objective-3",
+      "description": "Size magnetic cores using the area-product equation A_p = W_a A_e and account for air-gap energy storage and fringing flux.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-2"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-5-objective-1",
+      "description": "Compute hot copper skin depth δ and thin-layer Dowell proximity-effect AC winding resistance F_R R_dc.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-2"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-5-objective-2",
+      "description": "Size Litz wire strand counts against DC packing-factor penalties and quantify primary–secondary interleaving reductions in proximity loss and leakage inductance.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-2"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-5-objective-3",
+      "description": "Calculate flyback RCD leakage-clamp snubber power dissipation and evaluate the V_clamp voltage-stress versus heat trade-off.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-2"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-6-objective-1",
+      "description": "Compute temperature-dependent MOSFET conduction loss using R_DS(on)(T_J) and evaluate high-efficiency synchronous stage loss budgets.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-3"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-6-objective-2",
+      "description": "Calculate hard-switched triangular overlap power loss P_sw, body-diode reverse-recovery loss P_rr, and R_DS(on) × Q_g figure of merit.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-3"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-6-objective-3",
+      "description": "Compute gate-drive power P_gate = Q_g V_gs f_sw and contrast Si MOSFET, SiC MOSFET, and lateral GaN HEMT reverse conduction and drive requirements.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-3"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-7-objective-1",
+      "description": "Compute MOSFET Miller-plateau transition duration t_Miller and diagnose common-source inductance L_cs di/dt switching slowdown.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-3"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-7-objective-2",
+      "description": "Evaluate dv/dt-induced false turn-on gate voltage spikes, dead-time shoot-through margins, and dead-time body-diode conduction loss.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-3"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-7-objective-3",
+      "description": "Size high-side bootstrap capacitor voltage droop ΔV_boot and explain bootstrap refresh constraints against 100% DC duty operation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-3"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-8-objective-1",
+      "description": "Compute steady-state junction temperature T_J and maximum heatsink thermal resistance R_θSA,max across series R_θJC/R_θCS/R_θSA thermal stacks.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-3"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-8-objective-2",
+      "description": "Evaluate single-pulse transient thermal impedance Z_θ(t_p) temperature rise and distinguish Foster curve-fit models from physical Cauer ladders.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-3"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-8-objective-3",
+      "description": "Compute DC Safe Operating Area (SOA) thermal-limit current and power derating while diagnosing Spirito linear-mode hot-spot instability.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-3"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-9-objective-1",
+      "description": "Compute averaged buck LC double-pole corner frequency f_0 and capacitor ESR zero frequency f_esr within state-space averaging validity limits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-4"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-9-objective-2",
+      "description": "Derive and evaluate CCM boost/flyback right-half-plane (RHP) zero frequency f_rhp and its non-minimum-phase closed-loop bandwidth ceiling.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-4"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-9-objective-3",
+      "description": "Select Type-II versus Type-III voltage-loop compensation and place lead-lag geometric-mean crossover frequencies for phase boost.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-4"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-10-objective-1",
+      "description": "Compute peak current-mode control (CMC) perturbation eigenvalues |α| and minimum artificial ramp slope S_e to eliminate D > 0.5 subharmonic oscillation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-4"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-10-objective-2",
+      "description": "Derive the low-frequency negative incremental input resistance −V_in^2 / P_in of tightly regulated constant-power converters.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-4"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-10-objective-3",
+      "description": "Evaluate damped input LC filter peak output impedance |Z_o,pk| and verify Middlebrook |Z_o| << |Z_in| interaction stability margins.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-4"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-11-objective-1",
+      "description": "Compute surface-mounted and interior PMSM electromagnetic torque T_em (magnet plus reluctance terms) and no-load base speed limits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-4"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-11-objective-2",
+      "description": "Apply amplitude-invariant Clarke (abc → αβ) and Park (αβ → dq) transformations for synchronous-frame Field-Oriented Control and MTPA/field weakening.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-4"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-11-objective-3",
+      "description": "Compute Space-Vector PWM (SVPWM) maximum linear phase voltage V_dc / sqrt(3) and contrast sinusoidal FOC against trapezoidal six-step BLDC commutation.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-4"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-12-objective-1",
+      "description": "Tune servo/PMSM inner PI current-loop proportional gains K_p = 2π f_bw L_s via pole-zero cancellation and analyze microstepping chopper regulation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-4"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-12-objective-2",
+      "description": "Compute un-clamped regenerative braking DC-bus voltage surges and braking-chopper dump resistor peak power P_brk.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-4"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-12-objective-3",
+      "description": "Quantify common-mode displacement current C_cm (dv/dt) and conducted EMI LC filter corner frequencies while respecting Y-capacitor touch-current limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-4"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-13-objective-1",
+      "description": "Reconcile synthetic buck ripple/DCM data (labs/buck-ripple-dcm-synthetic.csv) to extract L = 45.0 μH while preserving blank row B4 and gating DCM row B6.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-5"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-13-objective-2",
+      "description": "Reconcile synthetic ferrite core-loss data (labs/ferrite-steinmetz-core-loss-synthetic.csv) to extract Steinmetz β = 2.50 while preserving blank row C4 and excluding saturated row C6.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-5"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-13-objective-3",
+      "description": "Reconcile synthetic MOSFET thermal and PMSM FOC data (labs/mosfet-thermal-foc-torque-synthetic.csv) while preserving blank row F4 and diagnosing coupled saturation/thermal runaway at F6.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-5"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-14-objective-1",
+      "description": "Compute amortized unit drive cost C_unit and custom-versus-COTS actuator drive break-even volume N_BE for open-hardware labs.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-5"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-14-objective-2",
+      "description": "Quantify waste-heat power savings from efficiency upgrades and analyze the U-shaped switching-frequency BOM cost optimum.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-5"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-14-objective-3",
+      "description": "Evaluate open-hardware SELV front-end sourcing trade-offs while separating synthetic hobby BOM totals from commercial UL/IEC and EMC certification NRE.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-5",
+        "power-electronics-motor-drives-actuation-outcome-6"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-15-objective-1",
+      "description": "Implement the five-link synthetic robotic BLDC/PMSM power-stage, magnetics, thermal, control, and BOM audit pipeline with verified unit conversions and synthetic-original provenance.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-6"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-15-objective-2",
+      "description": "Screen rehearsal (R_DRV_1, R_DRV_2) and evaluation candidates (P_DRV_1–P_DRV_4) across all five dual-sided screens and diagnose per-link bottlenecks.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-6"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-15-objective-3",
+      "description": "Separate synthetic algebraic screening strictly from UL/IEC safety certification, grid-tie utility interconnection sign-off, high-voltage bench authorization, and academic credit.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-6"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-16-objective-1",
+      "description": "Chain switching-frequency magnetics scaling, semiconductor loss, Steinmetz core loss, control crossover, and MOSFET thermal balance into one coupled drive synthesis.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-5",
+        "power-electronics-motor-drives-actuation-outcome-6"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-16-objective-2",
+      "description": "Quantify coupled perturbations for switching-frequency doubling/halving and +25 K ambient plus +20% hot R_DS(on) electro-thermal feedback.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-5",
+        "power-electronics-motor-drives-actuation-outcome-6"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-16-objective-3",
+      "description": "Distinguish steady-state average compliance from localized transient stall, regenerative bus surge, and inductive overshoot failures.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-6"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-17-objective-1",
+      "description": "Prove Jacobian rank-1 degeneracy for single-setpoint switching-versus-core-loss attribution and single-slew EMI overshoot measurements.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-5",
+        "power-electronics-motor-drives-actuation-outcome-6"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-17-objective-2",
+      "description": "Design minimal orthogonal frequency, forced-CCM light-load, and two-capacitor ringing probes and compute model-discrimination SNR and PCB loop overshoot ΔV_os.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-6"
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-17-objective-3",
+      "description": "Enforce conservative worst-case MOSFET and core thermal bounds under unresolved attribution ambiguity while upholding strict non-operational safety disclaimers.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "power-electronics-motor-drives-actuation-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Switched-mode volt-second & charge balance, CCM/DCM boundaries & ripple scaling",
+        "lesson_ids": [
+          "power-electronics-motor-drives-actuation-1"
+        ],
+        "assessment_ids": [
+          "power-electronics-motor-drives-actuation-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Isolated DC–DC topologies: flyback coupled inductors, forward reset & full-bridge phase shift",
+        "lesson_ids": [
+          "power-electronics-motor-drives-actuation-2"
+        ],
+        "assessment_ids": [
+          "power-electronics-motor-drives-actuation-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Soft-switching resonant converters: LLC FHA, ZVS/ZCS margins & tank Q",
+        "lesson_ids": [
+          "power-electronics-motor-drives-actuation-3"
+        ],
+        "assessment_ids": [
+          "power-electronics-motor-drives-actuation-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Magnetic core design: Faraday's law, B_max saturation, air-gap reluctance, Steinmetz & A_p",
+        "lesson_ids": [
+          "power-electronics-motor-drives-actuation-4"
+        ],
+        "assessment_ids": [
+          "power-electronics-motor-drives-actuation-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "High-frequency winding loss: skin depth, Dowell proximity, Litz wire & leakage snubbing",
+        "lesson_ids": [
+          "power-electronics-motor-drives-actuation-5"
+        ],
+        "assessment_ids": [
+          "power-electronics-motor-drives-actuation-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Power semiconductors (Si MOSFET, SiC, GaN): R_DS(on)(T_J), overlap loss & gate charge Q_g",
+        "lesson_ids": [
+          "power-electronics-motor-drives-actuation-6"
+        ],
+        "assessment_ids": [
+          "power-electronics-motor-drives-actuation-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Gate-drive design: Miller plateau, dead-time shoot-through, dv/dt false turn-on & bootstrap",
+        "lesson_ids": [
+          "power-electronics-motor-drives-actuation-7"
+        ],
+        "assessment_ids": [
+          "power-electronics-motor-drives-actuation-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Thermal circuits & SOA: R_θJC/R_θCS/R_θSA stacks, pulsed Z_θ(t) & derating",
+        "lesson_ids": [
+          "power-electronics-motor-drives-actuation-8"
+        ],
+        "assessment_ids": [
+          "power-electronics-motor-drives-actuation-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "State-space averaging, small-signal transfer functions, boost/flyback RHP zero & Type-II/III",
+        "lesson_ids": [
+          "power-electronics-motor-drives-actuation-9"
+        ],
+        "assessment_ids": [
+          "power-electronics-motor-drives-actuation-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Current-mode control, subharmonic slope compensation & Middlebrook input-filter stability",
+        "lesson_ids": [
+          "power-electronics-motor-drives-actuation-10"
+        ],
+        "assessment_ids": [
+          "power-electronics-motor-drives-actuation-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "BLDC/PMSM electromechanical modeling, Clarke–Park Field-Oriented Control & SVPWM",
+        "lesson_ids": [
+          "power-electronics-motor-drives-actuation-11"
+        ],
+        "assessment_ids": [
+          "power-electronics-motor-drives-actuation-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Stepper/servo current loops, regeneration clamping & conducted EMI plus synthetic virtual lab",
+        "lesson_ids": [
+          "power-electronics-motor-drives-actuation-12",
+          "power-electronics-motor-drives-actuation-13"
+        ],
+        "assessment_ids": [
+          "power-electronics-motor-drives-actuation-12-practice",
+          "power-electronics-motor-drives-actuation-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Open-hardware PSU & robotic BLDC/PMSM drive BOM economics plus capstone audit guide",
+        "lesson_ids": [
+          "power-electronics-motor-drives-actuation-14",
+          "power-electronics-motor-drives-actuation-15"
+        ],
+        "assessment_ids": [
+          "power-electronics-motor-drives-actuation-14-practice",
+          "power-electronics-motor-drives-actuation-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative magnetics-efficiency-control-thermal synthesis, identifiability case & capstone self-check",
+        "lesson_ids": [
+          "power-electronics-motor-drives-actuation-16",
+          "power-electronics-motor-drives-actuation-17"
+        ],
+        "assessment_ids": [
+          "power-electronics-motor-drives-actuation-16-practice",
+          "power-electronics-motor-drives-actuation-17-practice",
+          "power-electronics-motor-drives-actuation-integrative-project",
+          "power-electronics-motor-drives-actuation-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, synthetic virtual lab, and optional capstone durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "power-electronics-motor-drives-actuation-module-1",
+      "title": "Switched-Mode Volt-Second & Charge Balance, CCM/DCM Boundaries & Ripple Scaling",
+      "source_ids": [
+        "pemd-mit-6-334",
+        "pemd-mit-6-334-cal",
+        "pemd-openstax-inductance"
+      ],
+      "lessons": [
+        {
+          "id": "power-electronics-motor-drives-actuation-1",
+          "title": "Switched-Mode Volt-Second & Charge Balance, CCM/DCM Boundaries & Ripple Scaling",
+          "reading": "modules/01-switched-mode-volt-second-ccm-dcm-and-ripple.md",
+          "worked_example": "A 48.0 V to 12.0 V CCM buck stage at 100 kHz with L = 45.0 μH produces 2.000 A inductor ripple and 50.0 mV capacitive ripple on 50.0 μF; a 12 V to 48 V boost needs 75.0% duty, an 18 V / 125 kHz / 36 μH buck crosses into DCM at I_crit = 1.250 A, and a 24 V / D = 0.60 buck-boost generates 36.0 V magnitude.",
+          "objectives": [
+            "power-electronics-motor-drives-actuation-1-objective-1",
+            "power-electronics-motor-drives-actuation-1-objective-2",
+            "power-electronics-motor-drives-actuation-1-objective-3"
+          ],
+          "question_ids": [
+            "power-electronics-motor-drives-actuation-1:buck-inductor-ripple",
+            "power-electronics-motor-drives-actuation-1:boost-ccm-duty-ratio",
+            "power-electronics-motor-drives-actuation-1:buck-dcm-boundary-current",
+            "power-electronics-motor-drives-actuation-1:buck-capacitor-voltage-ripple",
+            "power-electronics-motor-drives-actuation-1:buck-boost-inversion-audit",
+            "power-electronics-motor-drives-actuation-1:symbolic-buck-ideal-duty-ratio",
+            "power-electronics-motor-drives-actuation-1:graph-buck-ripple-vs-frequency",
+            "power-electronics-motor-drives-actuation-1:switched-mode-balance-select",
+            "power-electronics-motor-drives-actuation-1:boost-parasitic-gain-collapse"
+          ],
+          "card_ids": [
+            "power-electronics-motor-drives-actuation-1-card-1",
+            "power-electronics-motor-drives-actuation-1-card-2",
+            "power-electronics-motor-drives-actuation-1-card-3",
+            "power-electronics-motor-drives-actuation-1-card-4",
+            "power-electronics-motor-drives-actuation-1-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-module-2",
+      "title": "Isolated DC–DC Topologies: Flyback Coupled Inductors, Forward Reset & Full-Bridge Phase Shift",
+      "source_ids": [
+        "pemd-mit-6-334",
+        "pemd-mit-6-334-cal",
+        "pemd-openstax-inductance"
+      ],
+      "lessons": [
+        {
+          "id": "power-electronics-motor-drives-actuation-2",
+          "title": "Isolated DC–DC Topologies: Flyback Coupled Inductors, Forward Reset & Full-Bridge Phase Shift",
+          "reading": "modules/02-isolated-dcdc-flyback-forward-and-full-bridge.md",
+          "worked_example": "An isolated CCM flyback (48 V to 12 V, n = 4.0) runs at D = 50.0% (40.0% at 16 V, n = 2.0) with 93.0 V ideal off-state drain stress at 15 V, n = 3.0; a 60 μH / 4 A / 100 kHz DCM flyback transfers 48.0 W, a tertiary-reset forward stage (N_r/N_p = 0.60) caps D_max at 62.5%, and a 400 V / n = 10 / D_eff = 0.70 PSFB outputs 28.0 V.",
+          "objectives": [
+            "power-electronics-motor-drives-actuation-2-objective-1",
+            "power-electronics-motor-drives-actuation-2-objective-2",
+            "power-electronics-motor-drives-actuation-2-objective-3"
+          ],
+          "question_ids": [
+            "power-electronics-motor-drives-actuation-2:flyback-ccm-duty-ratio",
+            "power-electronics-motor-drives-actuation-2:flyback-mosfet-peak-voltage",
+            "power-electronics-motor-drives-actuation-2:forward-max-duty-reset",
+            "power-electronics-motor-drives-actuation-2:full-bridge-phase-shift-output",
+            "power-electronics-motor-drives-actuation-2:flyback-dcm-power-audit",
+            "power-electronics-motor-drives-actuation-2:isolated-topologies-select",
+            "power-electronics-motor-drives-actuation-2:flyback-leakage-spike-cause"
+          ],
+          "card_ids": [
+            "power-electronics-motor-drives-actuation-2-card-1",
+            "power-electronics-motor-drives-actuation-2-card-2",
+            "power-electronics-motor-drives-actuation-2-card-3",
+            "power-electronics-motor-drives-actuation-2-card-4",
+            "power-electronics-motor-drives-actuation-2-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-module-3",
+      "title": "Soft-Switching Resonant Converters: LLC First-Harmonic Approximation, ZVS/ZCS Margins & Tank Q",
+      "source_ids": [
+        "pemd-mit-6-334",
+        "pemd-mit-6-334-cal",
+        "pemd-nist-electromag"
+      ],
+      "lessons": [
+        {
+          "id": "power-electronics-motor-drives-actuation-3",
+          "title": "Soft-Switching Resonant Converters: LLC First-Harmonic Approximation, ZVS/ZCS Margins & Tank Q",
+          "reading": "modules/03-soft-switching-llc-resonant-fha-and-zvs-margins.md",
+          "worked_example": "An LLC tank (L_r = 25 μH, C_r = 100 nF) resonates at f_r = 100.66 kHz while n = 5.0 and R_load = 2.0 Ω reflect R_ac = 40.53 Ω; a 36 μH / 100 nF tank at 40 Ω has Q = 0.4743, discharging C_hb = 1.20 nF across 400 V in 0.200 μs needs I_m,pk >= 2.40 A for ZVS, and L_n = 5.0 shifts f_m to 48.99 kHz at f_r = 120 kHz.",
+          "objectives": [
+            "power-electronics-motor-drives-actuation-3-objective-1",
+            "power-electronics-motor-drives-actuation-3-objective-2",
+            "power-electronics-motor-drives-actuation-3-objective-3"
+          ],
+          "question_ids": [
+            "power-electronics-motor-drives-actuation-3:llc-series-resonant-frequency",
+            "power-electronics-motor-drives-actuation-3:llc-equivalent-ac-resistance",
+            "power-electronics-motor-drives-actuation-3:llc-loaded-quality-factor",
+            "power-electronics-motor-drives-actuation-3:llc-zvs-dead-time-energy",
+            "power-electronics-motor-drives-actuation-3:llc-fha-gain-inductive-audit",
+            "power-electronics-motor-drives-actuation-3:llc-resonant-select",
+            "power-electronics-motor-drives-actuation-3:llc-capacitive-region-hazard"
+          ],
+          "card_ids": [
+            "power-electronics-motor-drives-actuation-3-card-1",
+            "power-electronics-motor-drives-actuation-3-card-2",
+            "power-electronics-motor-drives-actuation-3-card-3",
+            "power-electronics-motor-drives-actuation-3-card-4",
+            "power-electronics-motor-drives-actuation-3-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-module-4",
+      "title": "Magnetic Core Design: Faraday's Law, Saturation, Air-Gap Reluctance, Steinmetz Core Loss & Area Product",
+      "source_ids": [
+        "pemd-mit-6-334",
+        "pemd-mit-6-007",
+        "pemd-openstax-inductance"
+      ],
+      "lessons": [
+        {
+          "id": "power-electronics-motor-drives-actuation-4",
+          "title": "Magnetic Core Design: Faraday's Law, Saturation, Air-Gap Reluctance, Steinmetz Core Loss & Area Product",
+          "reading": "modules/04-magnetic-core-design-air-gap-steinmetz-and-area-product.md",
+          "worked_example": "A 60 μH, 16-turn inductor on A_e = 150 mm^2 reaches B_pk = 300.0 mT at 12.0 A, while 20 turns on 150 mm^2 require a 1.257 mm air gap; a 12.0 cm^3 ferrite core dissipates 1.390 W Steinmetz loss at 160 kHz / 80 mT, an 80 μH / 15 A_pk / 12 A_rms choke needs A_p = 0.300 cm^4, and a 400 V / 100 kHz bipolar transformer needs 20.0 primary turns.",
+          "objectives": [
+            "power-electronics-motor-drives-actuation-4-objective-1",
+            "power-electronics-motor-drives-actuation-4-objective-2",
+            "power-electronics-motor-drives-actuation-4-objective-3"
+          ],
+          "question_ids": [
+            "power-electronics-motor-drives-actuation-4:inductor-peak-flux-density",
+            "power-electronics-motor-drives-actuation-4:air-gap-length-inductance",
+            "power-electronics-motor-drives-actuation-4:steinmetz-core-loss",
+            "power-electronics-motor-drives-actuation-4:core-area-product-ap",
+            "power-electronics-motor-drives-actuation-4:faraday-transformer-turns-audit",
+            "power-electronics-motor-drives-actuation-4:magnetic-core-select",
+            "power-electronics-motor-drives-actuation-4:air-gap-saturation-effect"
+          ],
+          "card_ids": [
+            "power-electronics-motor-drives-actuation-4-card-1",
+            "power-electronics-motor-drives-actuation-4-card-2",
+            "power-electronics-motor-drives-actuation-4-card-3",
+            "power-electronics-motor-drives-actuation-4-card-4",
+            "power-electronics-motor-drives-actuation-4-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-module-5",
+      "title": "High-Frequency Winding Loss: Skin Depth, Dowell Proximity Effect, Litz Wire & Leakage Snubbing",
+      "source_ids": [
+        "pemd-mit-6-334",
+        "pemd-mit-6-007",
+        "pemd-nist-electromag"
+      ],
+      "lessons": [
+        {
+          "id": "power-electronics-motor-drives-actuation-5",
+          "title": "High-Frequency Winding Loss: Skin Depth, Dowell Proximity Effect, Litz Wire & Leakage Snubbing",
+          "reading": "modules/05-high-frequency-winding-loss-skin-dowell-litz-and-snubbers.md",
+          "worked_example": "Hot 100 °C copper exhibits skin depth 0.2393 mm at 100 kHz (0.1196 mm at 400 kHz); a 6-layer Δ = 0.80 winding raises 0.050 Ω R_dc to R_ac = 0.1315 Ω via Dowell proximity (dropping AC loss 47% to 2.521 W when interleaved to m = 3), 2.00 mm^2 Litz uses 255 strands of 0.10 mm wire, and a 3 μH / 6 A / 100 kHz RCD flyback clamp at 90 V vs 60 V reflected dissipates 16.20 W.",
+          "objectives": [
+            "power-electronics-motor-drives-actuation-5-objective-1",
+            "power-electronics-motor-drives-actuation-5-objective-2",
+            "power-electronics-motor-drives-actuation-5-objective-3"
+          ],
+          "question_ids": [
+            "power-electronics-motor-drives-actuation-5:copper-skin-depth",
+            "power-electronics-motor-drives-actuation-5:dowell-proximity-ac-resistance",
+            "power-electronics-motor-drives-actuation-5:litz-strand-count-sizing",
+            "power-electronics-motor-drives-actuation-5:rcd-clamp-snubber-dissipation",
+            "power-electronics-motor-drives-actuation-5:interleaved-winding-mmf-audit",
+            "power-electronics-motor-drives-actuation-5:hf-winding-snubber-select",
+            "power-electronics-motor-drives-actuation-5:litz-wire-dc-penalty"
+          ],
+          "card_ids": [
+            "power-electronics-motor-drives-actuation-5-card-1",
+            "power-electronics-motor-drives-actuation-5-card-2",
+            "power-electronics-motor-drives-actuation-5-card-3",
+            "power-electronics-motor-drives-actuation-5-card-4",
+            "power-electronics-motor-drives-actuation-5-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-module-6",
+      "title": "Power Semiconductors (Si MOSFET, SiC, GaN): Conduction R_DS(on)(T_J), Overlap Switching Loss & Gate Charge",
+      "source_ids": [
+        "pemd-mit-6-334",
+        "pemd-mit-6-334-cal",
+        "pemd-nist-electromag"
+      ],
+      "lessons": [
+        {
+          "id": "power-electronics-motor-drives-actuation-6",
+          "title": "Power Semiconductors (Si MOSFET, SiC, GaN): Conduction R_DS(on)(T_J), Overlap Switching Loss & Gate Charge",
+          "reading": "modules/06-power-semiconductors-si-sic-gan-conduction-switching-and-qg.md",
+          "worked_example": "Heating a 0.020 Ω MOSFET +100 K (α_R = 0.0060 K^-1) lifts 10 A conduction loss to 3.20 W; a 400 V / 8 A / 50 ns / 100 kHz SiC switch incurs 8.00 W overlap loss, driving Q_g = 120 nC at 12 V / 250 kHz uses 0.360 W gate power, 200 nC Si Q_rr adds 8.00 W at 400 V / 100 kHz, and a 240 W GaN buck with 4.80 W total loss hits 98.04% efficiency.",
+          "objectives": [
+            "power-electronics-motor-drives-actuation-6-objective-1",
+            "power-electronics-motor-drives-actuation-6-objective-2",
+            "power-electronics-motor-drives-actuation-6-objective-3"
+          ],
+          "question_ids": [
+            "power-electronics-motor-drives-actuation-6:mosfet-hot-rdson-conduction",
+            "power-electronics-motor-drives-actuation-6:hard-switch-overlap-loss",
+            "power-electronics-motor-drives-actuation-6:gate-drive-charge-power",
+            "power-electronics-motor-drives-actuation-6:synchronous-stage-near-unity-efficiency",
+            "power-electronics-motor-drives-actuation-6:qrr-body-diode-loss-audit",
+            "power-electronics-motor-drives-actuation-6:symbolic-mosfet-total-loss",
+            "power-electronics-motor-drives-actuation-6:power-semiconductor-select",
+            "power-electronics-motor-drives-actuation-6:gan-reverse-conduction-behavior"
+          ],
+          "card_ids": [
+            "power-electronics-motor-drives-actuation-6-card-1",
+            "power-electronics-motor-drives-actuation-6-card-2",
+            "power-electronics-motor-drives-actuation-6-card-3",
+            "power-electronics-motor-drives-actuation-6-card-4",
+            "power-electronics-motor-drives-actuation-6-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-module-7",
+      "title": "Gate-Drive Design: Miller Plateau, Dead-Time Shoot-Through Prevention, dv/dt False Turn-On & Bootstrap Margins",
+      "source_ids": [
+        "pemd-mit-6-334",
+        "pemd-mit-6-334-cal",
+        "pemd-nist-electromag"
+      ],
+      "lessons": [
+        {
+          "id": "power-electronics-motor-drives-actuation-7",
+          "title": "Gate-Drive Design: Miller Plateau, Dead-Time Shoot-Through Prevention, dv/dt False Turn-On & Bootstrap Margins",
+          "reading": "modules/07-gate-drive-miller-plateau-dead-time-dvdt-and-bootstrap.md",
+          "worked_example": "Driving Q_gd = 40 nC at V_drv = 12 V, V_plt = 4 V through R_g = 10 Ω spans a 0.0500 μs Miller plateau; 20 V/ns across C_gd = 50 pF and R_g,off = 2.50 Ω induces a 2.50 V false turn-on spike, 0.250 μs dead time at 15 A / 100 kHz / 1.2 V costs 0.900 W, minimum safe dead time reaches 0.200 μs, and 100 nC pulse draw droops a 1.0 μF bootstrap cap by 100.0 mV.",
+          "objectives": [
+            "power-electronics-motor-drives-actuation-7-objective-1",
+            "power-electronics-motor-drives-actuation-7-objective-2",
+            "power-electronics-motor-drives-actuation-7-objective-3"
+          ],
+          "question_ids": [
+            "power-electronics-motor-drives-actuation-7:miller-plateau-switching-time",
+            "power-electronics-motor-drives-actuation-7:dvdt-false-turnon-gate-spike",
+            "power-electronics-motor-drives-actuation-7:dead-time-body-diode-loss",
+            "power-electronics-motor-drives-actuation-7:bootstrap-capacitor-voltage-droop",
+            "power-electronics-motor-drives-actuation-7:shoot-through-dead-time-audit",
+            "power-electronics-motor-drives-actuation-7:gate-drive-select",
+            "power-electronics-motor-drives-actuation-7:common-source-inductance-feedback"
+          ],
+          "card_ids": [
+            "power-electronics-motor-drives-actuation-7-card-1",
+            "power-electronics-motor-drives-actuation-7-card-2",
+            "power-electronics-motor-drives-actuation-7-card-3",
+            "power-electronics-motor-drives-actuation-7-card-4",
+            "power-electronics-motor-drives-actuation-7-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-module-8",
+      "title": "Thermal Circuits & Safe Operating Area (SOA): R_θJC/R_θCS/R_θSA Stacks, Pulsed Z_θ(t) & Derating",
+      "source_ids": [
+        "pemd-mit-6-334",
+        "pemd-nist-electromag",
+        "pemd-mit-6-061"
+      ],
+      "lessons": [
+        {
+          "id": "power-electronics-motor-drives-actuation-8",
+          "title": "Thermal Circuits & Safe Operating Area (SOA): R_θJC/R_θCS/R_θSA Stacks, Pulsed Z_θ(t) & Derating",
+          "reading": "modules/08-thermal-circuits-pulsed-impedance-soa-and-derating.md",
+          "worked_example": "Dissipating 12.0 W across a 5.00 K/W series stack into 313.15 K air yields T_J = 373.15 K (and holding 20 W below 398.15 K in 318.15 K air caps R_θSA <= 3.00 K/W); a 5.0 ms / 100 W pulse through τ_th = 10 ms Foster Z_θ(t) adds 47.22 K, 100 W thermal SOA at 40 V caps DC current at 2.50 A, and 373.15 K case derates a 200 W FET to 80.0 W.",
+          "objectives": [
+            "power-electronics-motor-drives-actuation-8-objective-1",
+            "power-electronics-motor-drives-actuation-8-objective-2",
+            "power-electronics-motor-drives-actuation-8-objective-3"
+          ],
+          "question_ids": [
+            "power-electronics-motor-drives-actuation-8:thermal-stack-junction-temp",
+            "power-electronics-motor-drives-actuation-8:max-allowable-heatsink-rth",
+            "power-electronics-motor-drives-actuation-8:pulsed-thermal-impedance-rise",
+            "power-electronics-motor-drives-actuation-8:soa-thermal-current-limit",
+            "power-electronics-motor-drives-actuation-8:thermal-derating-audit",
+            "power-electronics-motor-drives-actuation-8:graph-mosfet-junction-temp-vs-current",
+            "power-electronics-motor-drives-actuation-8:thermal-soa-select",
+            "power-electronics-motor-drives-actuation-8:spirito-hotspot-mechanism"
+          ],
+          "card_ids": [
+            "power-electronics-motor-drives-actuation-8-card-1",
+            "power-electronics-motor-drives-actuation-8-card-2",
+            "power-electronics-motor-drives-actuation-8-card-3",
+            "power-electronics-motor-drives-actuation-8-card-4",
+            "power-electronics-motor-drives-actuation-8-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-module-9",
+      "title": "State-Space Averaging, Small-Signal Converter Transfer Functions, Boost/Flyback RHP Zero & Type-II/III Compensation",
+      "source_ids": [
+        "pemd-mit-6-334",
+        "pemd-mit-6-334-cal",
+        "pemd-mit-2-004"
+      ],
+      "lessons": [
+        {
+          "id": "power-electronics-motor-drives-actuation-9",
+          "title": "State-Space Averaging, Small-Signal Converter Transfer Functions, Boost/Flyback RHP Zero & Type-II/III Compensation",
+          "reading": "modules/09-state-space-averaging-rhp-zero-and-type-ii-iii-compensation.md",
+          "worked_example": "A 40 μH / 100 μF buck stage places its LC double pole at f_0 = 2.516 kHz and 0.050 Ω ESR zero at 31.83 kHz; a Type-III compensator (f_z = 2 kHz, f_p = 32 kHz) peaks boost at f_c = 8.00 kHz, while a CCM boost (D = 0.50, 24 Ω, 60 μH) exhibits f_rhp = 15.92 kHz (dropping to 7.96 kHz at D = 0.60, 80 μH, capping crossover at 1.592 kHz).",
+          "objectives": [
+            "power-electronics-motor-drives-actuation-9-objective-1",
+            "power-electronics-motor-drives-actuation-9-objective-2",
+            "power-electronics-motor-drives-actuation-9-objective-3"
+          ],
+          "question_ids": [
+            "power-electronics-motor-drives-actuation-9:buck-lc-resonant-pole",
+            "power-electronics-motor-drives-actuation-9:esr-zero-frequency",
+            "power-electronics-motor-drives-actuation-9:boost-rhp-zero-frequency",
+            "power-electronics-motor-drives-actuation-9:type-iii-crossover-geom-mean",
+            "power-electronics-motor-drives-actuation-9:rhp-zero-bandwidth-audit",
+            "power-electronics-motor-drives-actuation-9:small-signal-compensation-select",
+            "power-electronics-motor-drives-actuation-9:rhp-zero-physical-origin"
+          ],
+          "card_ids": [
+            "power-electronics-motor-drives-actuation-9-card-1",
+            "power-electronics-motor-drives-actuation-9-card-2",
+            "power-electronics-motor-drives-actuation-9-card-3",
+            "power-electronics-motor-drives-actuation-9-card-4",
+            "power-electronics-motor-drives-actuation-9-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-module-10",
+      "title": "Current-Mode Control, Subharmonic Oscillation Slope Compensation & Input-Filter Middlebrook Impedance Criterion",
+      "source_ids": [
+        "pemd-mit-6-334",
+        "pemd-mit-6-334-cal",
+        "pemd-mit-2-004"
+      ],
+      "lessons": [
+        {
+          "id": "power-electronics-motor-drives-actuation-10",
+          "title": "Current-Mode Control, Subharmonic Oscillation Slope Compensation & Input-Filter Middlebrook Impedance Criterion",
+          "reading": "modules/10-current-mode-control-slope-compensation-and-middlebrook-criterion.md",
+          "worked_example": "A 24 V / 30 μH peak CMC buck (S_f = 0.800 A/μs) needs S_e >= 0.400 A/μs for unconditional D < 1 stability (and S_e = 0.60 A/μs shrinks D = 0.75 perturbation gain |α| from 3.00 to 0.600); a 240 W / 96% / 48 V regulated stage presents |R_in| = 9.216 Ω against a 3.162 Ω damped LC peak, while 144 W / 24 V vs 0.80 Ω secures 5.00× Middlebrook margin.",
+          "objectives": [
+            "power-electronics-motor-drives-actuation-10-objective-1",
+            "power-electronics-motor-drives-actuation-10-objective-2",
+            "power-electronics-motor-drives-actuation-10-objective-3"
+          ],
+          "question_ids": [
+            "power-electronics-motor-drives-actuation-10:slope-compensation-minimum",
+            "power-electronics-motor-drives-actuation-10:cmc-perturbation-eigenvalue",
+            "power-electronics-motor-drives-actuation-10:negative-incremental-input-impedance",
+            "power-electronics-motor-drives-actuation-10:middlebrook-damped-filter-peak",
+            "power-electronics-motor-drives-actuation-10:middlebrook-stability-margin-audit",
+            "power-electronics-motor-drives-actuation-10:cmc-middlebrook-select",
+            "power-electronics-motor-drives-actuation-10:cmc-inner-loop-advantage"
+          ],
+          "card_ids": [
+            "power-electronics-motor-drives-actuation-10-card-1",
+            "power-electronics-motor-drives-actuation-10-card-2",
+            "power-electronics-motor-drives-actuation-10-card-3",
+            "power-electronics-motor-drives-actuation-10-card-4",
+            "power-electronics-motor-drives-actuation-10-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-module-11",
+      "title": "Brushless DC / PMSM Electromechanical Modeling, Clarke–Park Field-Oriented Control & SVPWM Utilization",
+      "source_ids": [
+        "pemd-mit-6-061",
+        "pemd-mit-6-007",
+        "pemd-mit-2-004"
+      ],
+      "lessons": [
+        {
+          "id": "power-electronics-motor-drives-actuation-11",
+          "title": "Brushless DC / PMSM Electromechanical Modeling, Clarke–Park Field-Oriented Control & SVPWM Utilization",
+          "reading": "modules/11-bldc-pmsm-electromechanical-clarke-park-foc-and-svpwm.md",
+          "worked_example": "A 7-pole-pair robotic PMSM (ψ_f = 0.025 V·s) develops 3.150 N·m at i_q = 12.0 A; balanced phase currents (10, −2, −8 A) transform to i_β = 3.464 A, SVPWM extracts 27.71 V peak phase voltage from a 48 V bus (158.36 rad/s no-load base speed), and injecting i_d = −10 A into an IPMSM harvests reluctance torque to reach 5.100 N·m.",
+          "objectives": [
+            "power-electronics-motor-drives-actuation-11-objective-1",
+            "power-electronics-motor-drives-actuation-11-objective-2",
+            "power-electronics-motor-drives-actuation-11-objective-3"
+          ],
+          "question_ids": [
+            "power-electronics-motor-drives-actuation-11:pmsm-foc-electromagnetic-torque",
+            "power-electronics-motor-drives-actuation-11:clarke-alpha-beta-current",
+            "power-electronics-motor-drives-actuation-11:svpwm-max-phase-voltage",
+            "power-electronics-motor-drives-actuation-11:pmsm-base-speed-voltage-limit",
+            "power-electronics-motor-drives-actuation-11:ipmsm-reluctance-torque-audit",
+            "power-electronics-motor-drives-actuation-11:foc-svpwm-select",
+            "power-electronics-motor-drives-actuation-11:park-transform-dc-advantage"
+          ],
+          "card_ids": [
+            "power-electronics-motor-drives-actuation-11-card-1",
+            "power-electronics-motor-drives-actuation-11-card-2",
+            "power-electronics-motor-drives-actuation-11-card-3",
+            "power-electronics-motor-drives-actuation-11-card-4",
+            "power-electronics-motor-drives-actuation-11-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-module-12",
+      "title": "Stepper & Servo Drive Current Loops, Bus-Voltage Regeneration Clamping, Common-Mode EMI & Conducted Filtering",
+      "source_ids": [
+        "pemd-mit-6-061",
+        "pemd-mit-2-004",
+        "pemd-nist-electromag"
+      ],
+      "lessons": [
+        {
+          "id": "power-electronics-motor-drives-actuation-12",
+          "title": "Stepper & Servo Drive Current Loops, Bus-Voltage Regeneration Clamping, Common-Mode EMI & Conducted Filtering",
+          "reading": "modules/12-stepper-servo-current-loops-regeneration-and-conducted-emi.md",
+          "worked_example": "Pole-zero-cancelled PI tuning on L_s = 0.25 mH sets K_p = 2.356 Ω for 1.50 kHz current bandwidth; 1.80 J un-clamped braking pumps a 48 V / 2000 μF bus to 64.06 V while a 56 V / 4 Ω brake chopper absorbs 784 W peak, 15 V/ns across C_cm = 120 pF injects 1.80 A CM noise, and a 2.5 mH / 10 nF CM filter places its corner at 31.83 kHz.",
+          "objectives": [
+            "power-electronics-motor-drives-actuation-12-objective-1",
+            "power-electronics-motor-drives-actuation-12-objective-2",
+            "power-electronics-motor-drives-actuation-12-objective-3"
+          ],
+          "question_ids": [
+            "power-electronics-motor-drives-actuation-12:pi-current-loop-kp",
+            "power-electronics-motor-drives-actuation-12:regen-bus-capacitor-rise",
+            "power-electronics-motor-drives-actuation-12:brake-chopper-resistor-power",
+            "power-electronics-motor-drives-actuation-12:cm-emi-displacement-current",
+            "power-electronics-motor-drives-actuation-12:emi-lc-filter-attenuation-audit",
+            "power-electronics-motor-drives-actuation-12:servo-regen-emi-select",
+            "power-electronics-motor-drives-actuation-12:cm-choke-differential-flux"
+          ],
+          "card_ids": [
+            "power-electronics-motor-drives-actuation-12-card-1",
+            "power-electronics-motor-drives-actuation-12-card-2",
+            "power-electronics-motor-drives-actuation-12-card-3",
+            "power-electronics-motor-drives-actuation-12-card-4",
+            "power-electronics-motor-drives-actuation-12-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-module-13",
+      "title": "Virtual Lab: Synthetic Buck/DCM Ripple, Ferrite Core Loss & MOSFET Thermal/FOC Calibration",
+      "source_ids": [
+        "pemd-nist-electromag",
+        "pemd-mit-6-334",
+        "pemd-mit-6-061"
+      ],
+      "lessons": [
+        {
+          "id": "power-electronics-motor-drives-actuation-13",
+          "title": "Virtual Lab: Synthetic Buck/DCM Ripple, Ferrite Core Loss & MOSFET Thermal/FOC Calibration",
+          "reading": "modules/13-virtual-lab-buck-core-loss-and-mosfet-thermal-foc-calibration.md",
+          "worked_example": "Reconciling three synthetic CSV tables extracts L = 45.0 μH (flagging 27.43 V DCM jump at B6), MnZn Steinmetz β = 2.50 (flagging +32.35 W saturation surge at C6), and linear FOC K_t = 0.2625 N·m/A plus thermal slope 0.200 K/A^2 (flagging −1.425 N·m saturation and +54 K thermal runaway at F6) while preserving blank rows B4, C4, and F4 strictly un-imputed.",
+          "objectives": [
+            "power-electronics-motor-drives-actuation-13-objective-1",
+            "power-electronics-motor-drives-actuation-13-objective-2",
+            "power-electronics-motor-drives-actuation-13-objective-3"
+          ],
+          "question_ids": [
+            "power-electronics-motor-drives-actuation-13:lab-buck-b4-ripple-pred",
+            "power-electronics-motor-drives-actuation-13:lab-core-c4-loss-pred",
+            "power-electronics-motor-drives-actuation-13:lab-foc-f4-f6-audit",
+            "power-electronics-motor-drives-actuation-13:lab-reconciliation-structured",
+            "power-electronics-motor-drives-actuation-13:virtual-lab-audit-select",
+            "power-electronics-motor-drives-actuation-13:lab-dcm-voltage-jump"
+          ],
+          "card_ids": [
+            "power-electronics-motor-drives-actuation-13-card-1",
+            "power-electronics-motor-drives-actuation-13-card-2",
+            "power-electronics-motor-drives-actuation-13-card-3",
+            "power-electronics-motor-drives-actuation-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-module-14",
+      "title": "Low-Cost Open-Hardware Lab DC Power Supply & Robotic BLDC/PMSM Actuator Drive BOM Cost-Reduction Economics",
+      "source_ids": [
+        "pemd-mit-6-334",
+        "pemd-mit-6-061",
+        "pemd-nist-electromag"
+      ],
+      "lessons": [
+        {
+          "id": "power-electronics-motor-drives-actuation-14",
+          "title": "Low-Cost Open-Hardware Lab DC Power Supply & Robotic BLDC/PMSM Actuator Drive BOM Cost-Reduction Economics",
+          "reading": "modules/14-open-hardware-psu-and-robotic-actuator-drive-bom-economics.md",
+          "worked_example": "Amortizing 1200 CU NRE plus 42 CU variable BOM yields 72.0 CU/drive at 40 units (52.0 CU at 120 units); lifting 240 W PSU efficiency from 88% to 96% saves 22.73 W of heatsink load, custom 3600 CU NRE / 55 CU BOM breaks even against a 175 CU COTS servo drive at N_BE = 30.0 drives, and SELV brick front-ends isolate hobby BOMs from commercial UL/IEC NRE.",
+          "objectives": [
+            "power-electronics-motor-drives-actuation-14-objective-1",
+            "power-electronics-motor-drives-actuation-14-objective-2",
+            "power-electronics-motor-drives-actuation-14-objective-3"
+          ],
+          "question_ids": [
+            "power-electronics-motor-drives-actuation-14:open-drive-bom-unit-cost",
+            "power-electronics-motor-drives-actuation-14:psu-efficiency-loss-savings",
+            "power-electronics-motor-drives-actuation-14:custom-vs-cots-drive-breakeven-audit",
+            "power-electronics-motor-drives-actuation-14:bom-cost-reduction-structured",
+            "power-electronics-motor-drives-actuation-14:open-hardware-drive-economics-select",
+            "power-electronics-motor-drives-actuation-14:switching-freq-bom-tradeoff"
+          ],
+          "card_ids": [
+            "power-electronics-motor-drives-actuation-14-card-1",
+            "power-electronics-motor-drives-actuation-14-card-2",
+            "power-electronics-motor-drives-actuation-14-card-3",
+            "power-electronics-motor-drives-actuation-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-module-15",
+      "title": "Capstone Project Guide: Synthetic Power-Stage, Magnetics, Control & Motor-Drive Integration Audit",
+      "source_ids": [
+        "pemd-mit-6-334",
+        "pemd-mit-6-061",
+        "pemd-mit-6-007",
+        "pemd-mit-2-004",
+        "pemd-nist-electromag"
+      ],
+      "lessons": [
+        {
+          "id": "power-electronics-motor-drives-actuation-15",
+          "title": "Capstone Project Guide: Synthetic Power-Stage, Magnetics, Control & Motor-Drive Integration Audit",
+          "reading": "assignments/capstone-power-drive-audit-guide.md",
+          "worked_example": "Rehearsal drive R_DRV_1 passes all five synthetic links (25.0% ripple, B_pk = 225.0 mT, η = 98.07%, T_J = 341.39 K, PM = 56°, T_em = 3.150 N·m, C_BOM = 53.0 CU, ρ_P = 3.20 W/cm^3), whereas R_DRV_2 fails core saturation (410.7 mT), efficiency (95.40%), thermal T_J (404.75 K), and BOM (69.50 CU); P_DRV_2 is the unique all-pass evaluation candidate.",
+          "objectives": [
+            "power-electronics-motor-drives-actuation-15-objective-1",
+            "power-electronics-motor-drives-actuation-15-objective-2",
+            "power-electronics-motor-drives-actuation-15-objective-3"
+          ],
+          "question_ids": [
+            "power-electronics-motor-drives-actuation-15:capstone-rdrv1-efficiency",
+            "power-electronics-motor-drives-actuation-15:capstone-rdrv2-junction-temp",
+            "power-electronics-motor-drives-actuation-15:capstone-pdrv1-bpk-audit",
+            "power-electronics-motor-drives-actuation-15:capstone-audit-structured",
+            "power-electronics-motor-drives-actuation-15:capstone-audit-select",
+            "power-electronics-motor-drives-actuation-15:capstone-rdrv2-remediation"
+          ],
+          "card_ids": [
+            "power-electronics-motor-drives-actuation-15-card-1",
+            "power-electronics-motor-drives-actuation-15-card-2",
+            "power-electronics-motor-drives-actuation-15-card-3",
+            "power-electronics-motor-drives-actuation-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-module-16",
+      "title": "Cumulative Synthesis: Coupled Magnetics, Efficiency, Control-Margin & Thermal Balance",
+      "source_ids": [
+        "pemd-mit-6-334",
+        "pemd-mit-6-007",
+        "pemd-mit-2-004"
+      ],
+      "lessons": [
+        {
+          "id": "power-electronics-motor-drives-actuation-16",
+          "title": "Cumulative Synthesis: Coupled Magnetics, Efficiency, Control-Margin & Thermal Balance",
+          "reading": "modules/15-cumulative-synthesis-magnetics-efficiency-control-and-thermal-balance.md",
+          "worked_example": "Doubling switching frequency on baseline R_DRV_1 (100 → 200 kHz) halves ripple (1.25 A) and core loss (0.60 W) yet lifts P_semi from 3.53 to 5.043 W (T_J = 353.49 K, η = 97.70%); halving to 50 kHz cuts P_semi to 2.802 W yet fails 35% ripple at 50%, and +25 K ambient plus +20% hot R_on compounds to +28.2 K rise (T_J = 369.61 K).",
+          "objectives": [
+            "power-electronics-motor-drives-actuation-16-objective-1",
+            "power-electronics-motor-drives-actuation-16-objective-2",
+            "power-electronics-motor-drives-actuation-16-objective-3"
+          ],
+          "question_ids": [
+            "power-electronics-motor-drives-actuation-16:synthesis-fsw-double-psemi",
+            "power-electronics-motor-drives-actuation-16:synthesis-hot-ambient-tj",
+            "power-electronics-motor-drives-actuation-16:synthesis-fsw-core-loss-efficiency-audit",
+            "power-electronics-motor-drives-actuation-16:synthesis-coupling-structured",
+            "power-electronics-motor-drives-actuation-16:synthesis-coupling-select",
+            "power-electronics-motor-drives-actuation-16:synthesis-to-case-bridge"
+          ],
+          "card_ids": [
+            "power-electronics-motor-drives-actuation-16-card-1",
+            "power-electronics-motor-drives-actuation-16-card-2",
+            "power-electronics-motor-drives-actuation-16-card-3",
+            "power-electronics-motor-drives-actuation-16-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-module-17",
+      "title": "Case Analysis: Switching-Loss vs. Core-Loss Identifiability, EMI Loop Inductance & Non-Operational Safety Audit",
+      "source_ids": [
+        "pemd-nist-electromag",
+        "pemd-mit-6-334",
+        "pemd-openstax-inductance"
+      ],
+      "lessons": [
+        {
+          "id": "power-electronics-motor-drives-actuation-17",
+          "title": "Case Analysis: Switching-Loss vs. Core-Loss Identifiability, EMI Loop Inductance & Non-Operational Safety Audit",
+          "reading": "modules/16-case-analysis-loss-identifiability-emi-loop-and-safety-audit.md",
+          "worked_example": "Switching-dominated M1 (3.20 W sw, 0.80 W core) and core-dominated M2 (0.80 W sw, 3.20 W core) identically match 4.00 W at (100 kHz, 10 A); doubling f_sw to 200 kHz separates them by 3.60 W (6.80 vs 3.20 W, 30.0 σ at 0.12 W noise), forced-CCM 2 A yields 16.0 σ, L_loop = 25 nH at 800 A/μs creates 20.0 V overshoot, and conservative screening carries 3.20 W bounds for both subsystems.",
+          "objectives": [
+            "power-electronics-motor-drives-actuation-17-objective-1",
+            "power-electronics-motor-drives-actuation-17-objective-2",
+            "power-electronics-motor-drives-actuation-17-objective-3"
+          ],
+          "question_ids": [
+            "power-electronics-motor-drives-actuation-17:case-m1-double-freq-loss",
+            "power-electronics-motor-drives-actuation-17:case-emi-loop-overshoot",
+            "power-electronics-motor-drives-actuation-17:case-probe-discrimination-snr",
+            "power-electronics-motor-drives-actuation-17:case-identifiability-structured",
+            "power-electronics-motor-drives-actuation-17:case-identifiability-select",
+            "power-electronics-motor-drives-actuation-17:case-conservative-thermal-bound"
+          ],
+          "card_ids": [
+            "power-electronics-motor-drives-actuation-17-card-1",
+            "power-electronics-motor-drives-actuation-17-card-2",
+            "power-electronics-motor-drives-actuation-17-card-3",
+            "power-electronics-motor-drives-actuation-17-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "power-electronics-motor-drives-actuation-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Switched-Mode Volt-Second & Charge Balance, CCM/DCM Boundaries & Ripple Scaling practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-1-objective-1",
+        "power-electronics-motor-drives-actuation-1-objective-2",
+        "power-electronics-motor-drives-actuation-1-objective-3",
+        "power-electronics-motor-drives-actuation-outcome-1"
+      ],
+      "question_ids": [
+        "power-electronics-motor-drives-actuation-1:buck-inductor-ripple",
+        "power-electronics-motor-drives-actuation-1:boost-ccm-duty-ratio",
+        "power-electronics-motor-drives-actuation-1:buck-dcm-boundary-current",
+        "power-electronics-motor-drives-actuation-1:buck-capacitor-voltage-ripple",
+        "power-electronics-motor-drives-actuation-1:buck-boost-inversion-audit",
+        "power-electronics-motor-drives-actuation-1:symbolic-buck-ideal-duty-ratio",
+        "power-electronics-motor-drives-actuation-1:graph-buck-ripple-vs-frequency",
+        "power-electronics-motor-drives-actuation-1:switched-mode-balance-select",
+        "power-electronics-motor-drives-actuation-1:boost-parasitic-gain-collapse"
+      ],
+      "points": 14
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Isolated DC–DC Topologies: Flyback Coupled Inductors, Forward Reset & Full-Bridge Phase Shift practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-2-objective-1",
+        "power-electronics-motor-drives-actuation-2-objective-2",
+        "power-electronics-motor-drives-actuation-2-objective-3",
+        "power-electronics-motor-drives-actuation-outcome-1"
+      ],
+      "question_ids": [
+        "power-electronics-motor-drives-actuation-2:flyback-ccm-duty-ratio",
+        "power-electronics-motor-drives-actuation-2:flyback-mosfet-peak-voltage",
+        "power-electronics-motor-drives-actuation-2:forward-max-duty-reset",
+        "power-electronics-motor-drives-actuation-2:full-bridge-phase-shift-output",
+        "power-electronics-motor-drives-actuation-2:flyback-dcm-power-audit",
+        "power-electronics-motor-drives-actuation-2:isolated-topologies-select",
+        "power-electronics-motor-drives-actuation-2:flyback-leakage-spike-cause"
+      ],
+      "points": 9
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Soft-Switching Resonant Converters: LLC First-Harmonic Approximation, ZVS/ZCS Margins & Tank Q practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-3-objective-1",
+        "power-electronics-motor-drives-actuation-3-objective-2",
+        "power-electronics-motor-drives-actuation-3-objective-3",
+        "power-electronics-motor-drives-actuation-outcome-1"
+      ],
+      "question_ids": [
+        "power-electronics-motor-drives-actuation-3:llc-series-resonant-frequency",
+        "power-electronics-motor-drives-actuation-3:llc-equivalent-ac-resistance",
+        "power-electronics-motor-drives-actuation-3:llc-loaded-quality-factor",
+        "power-electronics-motor-drives-actuation-3:llc-zvs-dead-time-energy",
+        "power-electronics-motor-drives-actuation-3:llc-fha-gain-inductive-audit",
+        "power-electronics-motor-drives-actuation-3:llc-resonant-select",
+        "power-electronics-motor-drives-actuation-3:llc-capacitive-region-hazard"
+      ],
+      "points": 9
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Magnetic Core Design: Faraday's Law, Saturation, Air-Gap Reluctance, Steinmetz Core Loss & Area Product practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-4-objective-1",
+        "power-electronics-motor-drives-actuation-4-objective-2",
+        "power-electronics-motor-drives-actuation-4-objective-3",
+        "power-electronics-motor-drives-actuation-outcome-2"
+      ],
+      "question_ids": [
+        "power-electronics-motor-drives-actuation-4:inductor-peak-flux-density",
+        "power-electronics-motor-drives-actuation-4:air-gap-length-inductance",
+        "power-electronics-motor-drives-actuation-4:steinmetz-core-loss",
+        "power-electronics-motor-drives-actuation-4:core-area-product-ap",
+        "power-electronics-motor-drives-actuation-4:faraday-transformer-turns-audit",
+        "power-electronics-motor-drives-actuation-4:magnetic-core-select",
+        "power-electronics-motor-drives-actuation-4:air-gap-saturation-effect"
+      ],
+      "points": 9
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "High-Frequency Winding Loss: Skin Depth, Dowell Proximity Effect, Litz Wire & Leakage Snubbing practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-5-objective-1",
+        "power-electronics-motor-drives-actuation-5-objective-2",
+        "power-electronics-motor-drives-actuation-5-objective-3",
+        "power-electronics-motor-drives-actuation-outcome-2"
+      ],
+      "question_ids": [
+        "power-electronics-motor-drives-actuation-5:copper-skin-depth",
+        "power-electronics-motor-drives-actuation-5:dowell-proximity-ac-resistance",
+        "power-electronics-motor-drives-actuation-5:litz-strand-count-sizing",
+        "power-electronics-motor-drives-actuation-5:rcd-clamp-snubber-dissipation",
+        "power-electronics-motor-drives-actuation-5:interleaved-winding-mmf-audit",
+        "power-electronics-motor-drives-actuation-5:hf-winding-snubber-select",
+        "power-electronics-motor-drives-actuation-5:litz-wire-dc-penalty"
+      ],
+      "points": 9
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Power Semiconductors (Si MOSFET, SiC, GaN): Conduction R_DS(on)(T_J), Overlap Switching Loss & Gate Charge practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-6-objective-1",
+        "power-electronics-motor-drives-actuation-6-objective-2",
+        "power-electronics-motor-drives-actuation-6-objective-3",
+        "power-electronics-motor-drives-actuation-outcome-3"
+      ],
+      "question_ids": [
+        "power-electronics-motor-drives-actuation-6:mosfet-hot-rdson-conduction",
+        "power-electronics-motor-drives-actuation-6:hard-switch-overlap-loss",
+        "power-electronics-motor-drives-actuation-6:gate-drive-charge-power",
+        "power-electronics-motor-drives-actuation-6:synchronous-stage-near-unity-efficiency",
+        "power-electronics-motor-drives-actuation-6:qrr-body-diode-loss-audit",
+        "power-electronics-motor-drives-actuation-6:symbolic-mosfet-total-loss",
+        "power-electronics-motor-drives-actuation-6:power-semiconductor-select",
+        "power-electronics-motor-drives-actuation-6:gan-reverse-conduction-behavior"
+      ],
+      "points": 11
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Gate-Drive Design: Miller Plateau, Dead-Time Shoot-Through Prevention, dv/dt False Turn-On & Bootstrap Margins practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-7-objective-1",
+        "power-electronics-motor-drives-actuation-7-objective-2",
+        "power-electronics-motor-drives-actuation-7-objective-3",
+        "power-electronics-motor-drives-actuation-outcome-3"
+      ],
+      "question_ids": [
+        "power-electronics-motor-drives-actuation-7:miller-plateau-switching-time",
+        "power-electronics-motor-drives-actuation-7:dvdt-false-turnon-gate-spike",
+        "power-electronics-motor-drives-actuation-7:dead-time-body-diode-loss",
+        "power-electronics-motor-drives-actuation-7:bootstrap-capacitor-voltage-droop",
+        "power-electronics-motor-drives-actuation-7:shoot-through-dead-time-audit",
+        "power-electronics-motor-drives-actuation-7:gate-drive-select",
+        "power-electronics-motor-drives-actuation-7:common-source-inductance-feedback"
+      ],
+      "points": 9
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Thermal Circuits & Safe Operating Area (SOA): R_θJC/R_θCS/R_θSA Stacks, Pulsed Z_θ(t) & Derating practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-8-objective-1",
+        "power-electronics-motor-drives-actuation-8-objective-2",
+        "power-electronics-motor-drives-actuation-8-objective-3",
+        "power-electronics-motor-drives-actuation-outcome-3"
+      ],
+      "question_ids": [
+        "power-electronics-motor-drives-actuation-8:thermal-stack-junction-temp",
+        "power-electronics-motor-drives-actuation-8:max-allowable-heatsink-rth",
+        "power-electronics-motor-drives-actuation-8:pulsed-thermal-impedance-rise",
+        "power-electronics-motor-drives-actuation-8:soa-thermal-current-limit",
+        "power-electronics-motor-drives-actuation-8:thermal-derating-audit",
+        "power-electronics-motor-drives-actuation-8:graph-mosfet-junction-temp-vs-current",
+        "power-electronics-motor-drives-actuation-8:thermal-soa-select",
+        "power-electronics-motor-drives-actuation-8:spirito-hotspot-mechanism"
+      ],
+      "points": 12
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "State-Space Averaging, Small-Signal Converter Transfer Functions, Boost/Flyback RHP Zero & Type-II/III Compensation practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-9-objective-1",
+        "power-electronics-motor-drives-actuation-9-objective-2",
+        "power-electronics-motor-drives-actuation-9-objective-3",
+        "power-electronics-motor-drives-actuation-outcome-4"
+      ],
+      "question_ids": [
+        "power-electronics-motor-drives-actuation-9:buck-lc-resonant-pole",
+        "power-electronics-motor-drives-actuation-9:esr-zero-frequency",
+        "power-electronics-motor-drives-actuation-9:boost-rhp-zero-frequency",
+        "power-electronics-motor-drives-actuation-9:type-iii-crossover-geom-mean",
+        "power-electronics-motor-drives-actuation-9:rhp-zero-bandwidth-audit",
+        "power-electronics-motor-drives-actuation-9:small-signal-compensation-select",
+        "power-electronics-motor-drives-actuation-9:rhp-zero-physical-origin"
+      ],
+      "points": 9
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Current-Mode Control, Subharmonic Oscillation Slope Compensation & Input-Filter Middlebrook Impedance Criterion practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-10-objective-1",
+        "power-electronics-motor-drives-actuation-10-objective-2",
+        "power-electronics-motor-drives-actuation-10-objective-3",
+        "power-electronics-motor-drives-actuation-outcome-4"
+      ],
+      "question_ids": [
+        "power-electronics-motor-drives-actuation-10:slope-compensation-minimum",
+        "power-electronics-motor-drives-actuation-10:cmc-perturbation-eigenvalue",
+        "power-electronics-motor-drives-actuation-10:negative-incremental-input-impedance",
+        "power-electronics-motor-drives-actuation-10:middlebrook-damped-filter-peak",
+        "power-electronics-motor-drives-actuation-10:middlebrook-stability-margin-audit",
+        "power-electronics-motor-drives-actuation-10:cmc-middlebrook-select",
+        "power-electronics-motor-drives-actuation-10:cmc-inner-loop-advantage"
+      ],
+      "points": 9
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Brushless DC / PMSM Electromechanical Modeling, Clarke–Park Field-Oriented Control & SVPWM Utilization practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-11-objective-1",
+        "power-electronics-motor-drives-actuation-11-objective-2",
+        "power-electronics-motor-drives-actuation-11-objective-3",
+        "power-electronics-motor-drives-actuation-outcome-4"
+      ],
+      "question_ids": [
+        "power-electronics-motor-drives-actuation-11:pmsm-foc-electromagnetic-torque",
+        "power-electronics-motor-drives-actuation-11:clarke-alpha-beta-current",
+        "power-electronics-motor-drives-actuation-11:svpwm-max-phase-voltage",
+        "power-electronics-motor-drives-actuation-11:pmsm-base-speed-voltage-limit",
+        "power-electronics-motor-drives-actuation-11:ipmsm-reluctance-torque-audit",
+        "power-electronics-motor-drives-actuation-11:foc-svpwm-select",
+        "power-electronics-motor-drives-actuation-11:park-transform-dc-advantage"
+      ],
+      "points": 9
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Stepper & Servo Drive Current Loops, Bus-Voltage Regeneration Clamping, Common-Mode EMI & Conducted Filtering practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-12-objective-1",
+        "power-electronics-motor-drives-actuation-12-objective-2",
+        "power-electronics-motor-drives-actuation-12-objective-3",
+        "power-electronics-motor-drives-actuation-outcome-4"
+      ],
+      "question_ids": [
+        "power-electronics-motor-drives-actuation-12:pi-current-loop-kp",
+        "power-electronics-motor-drives-actuation-12:regen-bus-capacitor-rise",
+        "power-electronics-motor-drives-actuation-12:brake-chopper-resistor-power",
+        "power-electronics-motor-drives-actuation-12:cm-emi-displacement-current",
+        "power-electronics-motor-drives-actuation-12:emi-lc-filter-attenuation-audit",
+        "power-electronics-motor-drives-actuation-12:servo-regen-emi-select",
+        "power-electronics-motor-drives-actuation-12:cm-choke-differential-flux"
+      ],
+      "points": 9
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-13-lab",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Virtual Lab: Synthetic Buck/DCM Ripple, Ferrite Core Loss & MOSFET Thermal/FOC Calibration data reconciliation",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-13-objective-1",
+        "power-electronics-motor-drives-actuation-13-objective-2",
+        "power-electronics-motor-drives-actuation-13-objective-3",
+        "power-electronics-motor-drives-actuation-outcome-5"
+      ],
+      "question_ids": [
+        "power-electronics-motor-drives-actuation-13:lab-buck-b4-ripple-pred",
+        "power-electronics-motor-drives-actuation-13:lab-core-c4-loss-pred",
+        "power-electronics-motor-drives-actuation-13:lab-foc-f4-f6-audit",
+        "power-electronics-motor-drives-actuation-13:lab-reconciliation-structured",
+        "power-electronics-motor-drives-actuation-13:virtual-lab-audit-select",
+        "power-electronics-motor-drives-actuation-13:lab-dcm-voltage-jump"
+      ],
+      "points": 10
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Low-Cost Open-Hardware Lab DC Power Supply & Robotic BLDC/PMSM Actuator Drive BOM Cost-Reduction Economics practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-14-objective-1",
+        "power-electronics-motor-drives-actuation-14-objective-2",
+        "power-electronics-motor-drives-actuation-14-objective-3",
+        "power-electronics-motor-drives-actuation-outcome-5",
+        "power-electronics-motor-drives-actuation-outcome-6"
+      ],
+      "question_ids": [
+        "power-electronics-motor-drives-actuation-14:open-drive-bom-unit-cost",
+        "power-electronics-motor-drives-actuation-14:psu-efficiency-loss-savings",
+        "power-electronics-motor-drives-actuation-14:custom-vs-cots-drive-breakeven-audit",
+        "power-electronics-motor-drives-actuation-14:bom-cost-reduction-structured",
+        "power-electronics-motor-drives-actuation-14:open-hardware-drive-economics-select",
+        "power-electronics-motor-drives-actuation-14:switching-freq-bom-tradeoff"
+      ],
+      "points": 10
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone rehearsal: synthetic robotic BLDC/PMSM power-stage, magnetics & control audit (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-15-objective-1",
+        "power-electronics-motor-drives-actuation-15-objective-2",
+        "power-electronics-motor-drives-actuation-15-objective-3",
+        "power-electronics-motor-drives-actuation-outcome-6"
+      ],
+      "question_ids": [
+        "power-electronics-motor-drives-actuation-15:capstone-rdrv1-efficiency",
+        "power-electronics-motor-drives-actuation-15:capstone-rdrv2-junction-temp",
+        "power-electronics-motor-drives-actuation-15:capstone-pdrv1-bpk-audit",
+        "power-electronics-motor-drives-actuation-15:capstone-audit-structured",
+        "power-electronics-motor-drives-actuation-15:capstone-audit-select",
+        "power-electronics-motor-drives-actuation-15:capstone-rdrv2-remediation"
+      ],
+      "points": 10
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Synthesis: Coupled Magnetics, Efficiency, Control-Margin & Thermal Balance practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-16-objective-1",
+        "power-electronics-motor-drives-actuation-16-objective-2",
+        "power-electronics-motor-drives-actuation-16-objective-3",
+        "power-electronics-motor-drives-actuation-outcome-5",
+        "power-electronics-motor-drives-actuation-outcome-6"
+      ],
+      "question_ids": [
+        "power-electronics-motor-drives-actuation-16:synthesis-fsw-double-psemi",
+        "power-electronics-motor-drives-actuation-16:synthesis-hot-ambient-tj",
+        "power-electronics-motor-drives-actuation-16:synthesis-fsw-core-loss-efficiency-audit",
+        "power-electronics-motor-drives-actuation-16:synthesis-coupling-structured",
+        "power-electronics-motor-drives-actuation-16:synthesis-coupling-select",
+        "power-electronics-motor-drives-actuation-16:synthesis-to-case-bridge"
+      ],
+      "points": 10
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Switching-Loss vs. Core-Loss Identifiability, EMI Loop Inductance & Non-Operational Safety Audit practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "power-electronics-motor-drives-actuation-17-objective-1",
+        "power-electronics-motor-drives-actuation-17-objective-2",
+        "power-electronics-motor-drives-actuation-17-objective-3",
+        "power-electronics-motor-drives-actuation-outcome-5",
+        "power-electronics-motor-drives-actuation-outcome-6"
+      ],
+      "question_ids": [
+        "power-electronics-motor-drives-actuation-17:case-m1-double-freq-loss",
+        "power-electronics-motor-drives-actuation-17:case-emi-loop-overshoot",
+        "power-electronics-motor-drives-actuation-17:case-probe-discrimination-snr",
+        "power-electronics-motor-drives-actuation-17:case-identifiability-structured",
+        "power-electronics-motor-drives-actuation-17:case-identifiability-select",
+        "power-electronics-motor-drives-actuation-17:case-conservative-thermal-bound"
+      ],
+      "points": 10
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Synthetic power-stage, magnetics, control & motor-drive audit milestones M1–M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "power-electronics-motor-drives-actuation-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Switching-loss vs. core-loss identifiability, EMI loop inductance & non-operational safety audit case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade, academic credit, or HR credential is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/buck-ripple-dcm-synthetic.csv",
+    "labs/ferrite-steinmetz-core-loss-synthetic.csv",
+    "labs/mosfet-thermal-foc-torque-synthetic.csv",
+    "assignments/capstone-rehearsal.csv",
+    "assignments/capstone-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-25",
+      "summary": "Initial AI-assisted original Power Electronics, Magnetics, Switched-Mode Converters & Motor Drives course package across 14 proposed weeks (17 modules/lessons, 118 practice items with 17 seeded variants, 2 symbolic items, 2 interactive graph items, 80 retrieval cards, 5 synthetic CSV tables, optional synthetic power-drive integration capstone audit with separate worked example, and 6 Case studio self-checks). Remains partial, unreviewed, formative-only, and strictly non-operational (NO UL/IEC safety certification, NO grid-tie/utility interconnection sign-off, NO high-voltage bench authorization, no academic credit, and no HR credentialing)."
+    }
+  ],
+  "limitations": [
+    "This package is a personal hobby/learning open-source STEM project developed with substantial AI assistance; it is an unreviewed, formative-only educational simulation (version 0.2.0) and provides no academic credit, university equivalency, or HR credentialing.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All converter stages, ferrite cores, MOSFET/SiC/GaN switches, thermal stacks, PMSM drives, EMI filters, and BOM tables are original synthetic teaching models (synthetic-original) rather than vendor datasheet test reports or live hardware measurements.",
+    "Strictly non-operational: this package provides NO UL/IEC safety certification (such as UL 62368-1 or IEC 61800-5-1), NO grid-tie or utility interconnection sign-off (such as IEEE 1547 or UL 1741), NO high-voltage bench authorization, and NO CISPR/FCC EMC compliance approval.",
+    "Full 3D electromagnetic FEA core/winding solvers, SPICE parasitic layout extraction, non-ideal multi-mode LLC time-domain solvers, and real-time hardware-in-the-loop (HIL) motor testbeds are not implemented.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances (with tight complement-scaled tolerances keeping answer + tolerance < 100.0 on near-100% efficiency items).",
+    "Make-versus-buy and open-hardware actuator BOM comparisons use arbitrary synthetic unitless currency (CU) rather than live distributor quotes or commercial certification budgets."
+  ],
+  "intentionally_omitted": [
+    "UL/IEC electrical safety certification procedures, reinforced mains isolation creepage/clearance sign-off, and NRTL product safety testing.",
+    "Grid-tie and utility interconnection sign-off (IEEE 1547, UL 1741, anti-islanding protection qualification) and live AC-mains commissioning.",
+    "High-voltage bench authorization, arc-flash/lockout-tagout procedures, and live energized power-converter or spinning-machinery laboratory operation.",
+    "Summative graded examinations, protected assessment keys, academic credit, HR credentialing, and qualified human subject-matter review."
+  ]
+}

@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "epigenetics-multiomics-aging-biomarkers",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-1-card-1",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-1",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-1-objective-1"
+      ],
+      "front": "Write the worm-like chain DNA bending energy for wrapping contour length L_wrap around nucleosome radius R_w.",
+      "back": "E_bend = (l_p * L_wrap / (2 * R_w^2)) * RT, roughly 168 kJ/mol for 50 nm of canonical B-DNA (l_p = 50 nm, R_w = 4.3 nm)."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-1-card-2",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-1",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-1-objective-1"
+      ],
+      "front": "Why do 10.4 bp periodic AA/TT/TA dinucleotides favor rotational nucleosome positioning?",
+      "back": "Their intrinsic minor-groove narrowing aligns inward toward the histone octamer once per helical turn, minimizing elastic DNA bending strain."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-1-card-3",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-1",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-1-objective-1"
+      ],
+      "front": "Write the Polach-Widom Boltzmann equilibrium open-site probability for a nucleosomal motif.",
+      "back": "f_open = 1 / (1 + exp(dG_unwrap / RT)), dropping exponentially as motifs move inward from the DNA entry site toward the dyad."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-1-card-4",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-1",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-1-objective-2"
+      ],
+      "front": "How does histone-tail lysine acetylation alter nucleosome accessibility thermodynamically?",
+      "back": "Neutralizing positive lysine charges weakens tail-DNA electrostatic attraction (boosting K_eq by exp(n_Ac*|dg_Ac|/RT)) and creates bromodomain docking sites."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-1-card-5",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-1",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-1-objective-3"
+      ],
+      "front": "Why do in vivo nucleosome-depleted promoter regions differ from in vitro salt-dialyzed DNA maps?",
+      "back": "Living nuclei spend ATP via SWI/SNF, ISWI, and CHD remodelers plus pioneer factors to slide and evict nucleosomes away from purely thermodynamic sequence minima."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-2-card-1",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-2",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-2-objective-1"
+      ],
+      "front": "Write the autonomous quadratic writer-reader-eraser chromatin ODE and its saddle-node bistability condition.",
+      "back": "dm/dt = k_f * m^2 * (1 - m) - k_e * m; bistability with coexisting unmarked and silenced attractors requires k_f / k_e > 4 (k_f,c = 4*k_e)."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-2-card-2",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-2",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-2-objective-1"
+      ],
+      "front": "State the silenced steady state m_+ and unstable separatrix m_- of the autonomous cooperative chromatin ODE.",
+      "back": "m_+ = (1 + sqrt(1 - 4*k_e/k_f)) / 2 is the stable silenced attractor and m_- = (1 - sqrt(1 - 4*k_e/k_f)) / 2 is the tipping separatrix."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-2-card-3",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-2",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-2-objective-2"
+      ],
+      "front": "How does mitotic replication enter total effective histone-mark erasure rate k_e,eff?",
+      "back": "Parental histones split 50:50 at S phase, adding continuous dilution rate ln(2)/T_div to active demethylation: k_e,eff = k_enz + ln(2)/T_div."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-2-card-4",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-2",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-2-objective-2"
+      ],
+      "front": "How does Kramers noise-driven epigenetic domain dwell time scale with nucleosome count N?",
+      "back": "Mean residence time grows exponentially with domain size as tau_dwell(N) = tau_0 * exp(N * delta_phi), explaining multi-kilobase silenced domains."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-2-card-5",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-2",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-2-objective-3"
+      ],
+      "front": "When can a discrete S-phase replication event collapse silencing despite continuous-ODE bistability?",
+      "back": "If the instantaneous 50% S-phase drop pushes 0.5 * m_+ below separatrix m_-, the domain collapses to the unmarked state before writing recovers."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-3-card-1",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-3",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-3-objective-1"
+      ],
+      "front": "Write the discrete mitotic CpG methylation recurrence combining maintenance fidelity E_m and de novo rate E_d.",
+      "back": "m_{n+1} = E_m * m_n + E_d * (1 - m_n) = E_d + (E_m - E_d) * m_n, relaxing geometrically with contraction factor r = E_m - E_d."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-3-card-2",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-3",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-3-objective-1"
+      ],
+      "front": "Write the equilibrium CpG methylation fraction m* and closed-form trajectory after n divisions.",
+      "back": "m* = E_d / (1 - E_m + E_d) and m_n = m* + (m_0 - m*) * (E_m - E_d)^n."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-3-card-3",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-3",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-3-objective-2"
+      ],
+      "front": "Write the exact CpG epimutation relaxation half-life n_{1/2} in cell divisions.",
+      "back": "n_{1/2} = -ln(2) / ln(E_m - E_d), approximately ln(2) / (1 - E_m + E_d) when per-division error rates are small."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-3-card-4",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-3",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-3-objective-2"
+      ],
+      "front": "Write binary site Shannon methylation entropy H(m) and state where it maximizes.",
+      "back": "H(m) = -m*log2(m) - (1 - m)*log2(1 - m), peaking at 1.0 bit when epimutation drift moves m toward 0.50."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-3-card-5",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-3",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-3-objective-3"
+      ],
+      "front": "Distinguish passive mitotic methylation dilution from active post-mitotic demethylation.",
+      "back": "Passive dilution requires DNA replication with impaired DNMT1/UHRF1, whereas active demethylation uses TET oxidation (5mC -> 5hmC -> 5fC -> 5caC) plus TDG/BER without division."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-4-card-1",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-4",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-4-objective-1"
+      ],
+      "front": "Write the offset-stabilized methylation array beta value and logit M-value transformation.",
+      "back": "beta = M / (M + U + alpha) and M_val = log2(beta / (1 - beta)), mapping (0, 1) symmetrically onto (-inf, +inf)."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-4-card-2",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-4",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-4-objective-1"
+      ],
+      "front": "Write the binomial read-depth standard error SE(beta_hat) and worst-case minimum depth N_min.",
+      "back": "SE(beta_hat) = sqrt(p*(1 - p)/N); worst case p = 0.50 requires N_min = 0.25 / sigma_max^2, so halving SE quadruples depth."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-4-card-3",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-4",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-4-objective-2"
+      ],
+      "front": "Write the exact conversion-error de-biasing formula given spike-in non-conversion rate eps_nc = 1 - c.",
+      "back": "Observed beta_obs = p + (1 - p)*eps_nc inverts to p_corr = (beta_obs - eps_nc) / (1 - eps_nc), correcting upward promoter inflation."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-4-card-4",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-4",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-4-objective-3"
+      ],
+      "front": "Why do differential methylation pipelines test on M-values while reporting effect sizes in beta-values?",
+      "back": "Raw beta values exhibit >5-fold heteroscedasticity between p = 0.50 and p = 0.05; M-values stabilize variance for linear models while beta remains intuitive."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-4-card-5",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-4",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-4-objective-3"
+      ],
+      "front": "Why can standard sodium bisulfite sequencing not separate 5mC from 5hmC?",
+      "back": "Both 5mC and 5hmC resist bisulfite deamination and read as C; resolving them requires oxidative bisulfite (oxBS) or enzymatic ACE-seq/EM-seq."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-5-card-1",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-5",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-5-objective-1"
+      ],
+      "front": "Why do ATAC-seq pipelines apply a +4 bp forward-strand and -5 bp reverse-strand shift?",
+      "back": "Dimeric Tn5 transposase inserts adapters with a 9 bp staggered cut across strands; +4/-5 bp centers both reads on the exact cleavage midpoint."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-5-card-2",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-5",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-5-objective-1"
+      ],
+      "front": "What characteristic peaks appear in a high-quality paired-end ATAC-seq fragment-length histogram?",
+      "back": "A strong nucleosome-free (<100 bp) peak followed by periodic mononucleosomal (180-247 bp) and dinucleosomal peaks spaced by NRL (~190 bp)."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-5-card-3",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-5",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-5-objective-2"
+      ],
+      "front": "Define MACS-style dynamic local Poisson background lambda_bg and standardized peak z-score.",
+      "back": "lambda_bg = max(lambda_genome, lambda_1kb, lambda_5kb, lambda_10kb) guards against copy-number artifacts, giving z = (k - lambda_bg)/sqrt(lambda_bg)."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-5-card-4",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-5",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-5-objective-2"
+      ],
+      "front": "Write the Benjamini-Hochberg adjusted FDR q-value at sorted rank k among m candidate peaks.",
+      "back": "q_(k) = min(1, min_{j >= k} [(m / j) * p_(j)]), controlling expected false-discovery proportion without Bonferroni's extreme power loss."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-5-card-5",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-5",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-5-objective-3"
+      ],
+      "front": "Why must chrM reads and ENCODE blacklist repeats be filtered before FRiP and peak calling?",
+      "back": "Un-nucleosomed chrM absorbs huge Tn5 read fractions biasing denominators, while collapsed blacklist repeats create spurious ultra-high coverage peaks."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-6-card-1",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-6",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-6-objective-1"
+      ],
+      "front": "Why are scATAC-seq peak matrices typically 95% to 99% sparse compared with scRNA-seq?",
+      "back": "Each diploid nucleus has at most two homologous DNA copies per autosomal locus, yielding 0, 1, or 2 fragments and high Poisson dropout exp(-mu)."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-6-card-2",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-6",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-6-objective-1"
+      ],
+      "front": "Write the TF-IDF inverse document frequency IDF_i used in scATAC Latent Semantic Indexing (LSI).",
+      "back": "IDF_i = ln(1 + N_cells / n_i), up-weighting rare lineage-specific enhancers over constitutively open housekeeping promoters; LSI_1 is dropped for depth correlation."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-6-card-3",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-6",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-6-objective-2"
+      ],
+      "front": "Write the Weighted Nearest Neighbor (WNN) per-cell softmax modality weight for RNA versus ATAC.",
+      "back": "w_RNA = 1 / (1 + exp(-(s_RNA - s_ATAC))) and w_ATAC = 1 - w_RNA, letting each nucleus weight the locally more predictive assay."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-6-card-4",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-6",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-6-objective-3"
+      ],
+      "front": "What is asynchronous chromatin-priming lag in paired single-cell RNA+ATAC data?",
+      "back": "Distal enhancers often open in scATAC hours to days before mRNA transcription begins in scRNA, weakening naive instantaneous peak-gene correlation."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-6-card-5",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-6",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-6-objective-3"
+      ],
+      "front": "How does aggressive CCA integration distort unpaired RNA and ATAC cohorts with unequal compositions?",
+      "back": "Forcing full overlap maps cell states absent in one modality onto unrelated lineages, destroying compositional shifts and fabricating regulatory links."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-7-card-1",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-7",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-7-objective-1"
+      ],
+      "front": "Write Global Moran's I spatial autocorrelation and its exact finite-sample null expectation E[I_0].",
+      "back": "I = (N/W) * sum(w_ij*(x_i - x_bar)*(x_j - x_bar)) / sum((x_i - x_bar)^2), with exact random-permutation mean E[I_0] = -1 / (N - 1)."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-7-card-2",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-7",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-7-objective-2"
+      ],
+      "front": "Write the reaction-diffusion paracrine decay length lambda_s and distance-weighted ligand-receptor score.",
+      "back": "lambda_s = sqrt(D_eff / k_up) (typically 50-150 um for cytokines) and S_ij = L_i * R_j * exp(-r_ij / lambda_s)."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-7-card-3",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-7",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-7-objective-2"
+      ],
+      "front": "Compute expected cells per circular spatial capture spot and spatial Nyquist resolution limit.",
+      "back": "N_cells/spot = pi*(d_spot/2)^2 / A_cell (about 10 cells for 55 um spots) and minimum resolvable wavelength Lambda_min = 2 * p_spot."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-7-card-4",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-7",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-7-objective-3"
+      ],
+      "front": "How do nuclear-expanded cell-segmentation errors bias spatial imaging ligand-receptor inference?",
+      "back": "Assigning neighboring membrane transcripts into the wrong cell polygon creates false autocrine co-expression of sender ligands and receiver receptors."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-7-card-5",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-7",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-7-objective-3"
+      ],
+      "front": "Why can a 2D histological spatial section show apparent orphan receptor activation?",
+      "back": "A 5-10 um tissue slice truncates 3D spherical niches, hiding sender cells located 15 um above or below the imaging plane."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-8-card-1",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-8",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-8-objective-1"
+      ],
+      "front": "Write the two-cell-type bulk methylation mixing model and its exact algebraic inversion.",
+      "back": "beta_bulk = f_1*b_1 + (1 - f_1)*b_2 inverts to f_1 = (beta_bulk - b_2) / (b_1 - b_2)."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-8-card-2",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-8",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-8-objective-1"
+      ],
+      "front": "Formulate Houseman-style constrained NNLS bulk methylation deconvolution.",
+      "back": "Minimize ||y - B*w||_2^2 subject to w_k >= 0 and sum(w_k) = 1, exploiting diploid autosomal DNA copy linearity."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-8-card-3",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-8",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-8-objective-2"
+      ],
+      "front": "Write the Simpson's-paradox spurious clock shift caused by immune shift delta_f_1 at zero intrinsic change.",
+      "back": "delta_beta_bulk = delta_f_1 * (b_1 - b_2) and delta_E_spurious = c_i * delta_f_1 * (b_1 - b_2)."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-8-card-4",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-8",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-8-objective-2"
+      ],
+      "front": "How does weak marker contrast |b_1 - b_2| amplify measurement noise in deconvolution?",
+      "back": "Propagated composition SE equals sigma_f = sigma_beta / |b_1 - b_2|, inflating uncertainty 10-fold when subtypes differ by only 0.10."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-8-card-5",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-8",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-8-objective-3"
+      ],
+      "front": "What alarm exposes an unmodeled infiltrating cell type absent from reference matrix B?",
+      "back": "The sum-to-one constraint forces unmodeled DNA onto existing columns, sharply elevating the Euclidean NNLS reconstruction residual ||y - B*w||_2."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-9-card-1",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-9",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-9-objective-1"
+      ],
+      "front": "Write the Intraclass Correlation Coefficient (ICC) and its attenuation effect on OLS regression slopes.",
+      "back": "ICC = sigma_bio^2 / (sigma_bio^2 + sigma_tech^2), attenuating observed slopes downward to beta_hat_OLS = beta_true * ICC_X."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-9-card-2",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-9",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-9-objective-2"
+      ],
+      "front": "Write the technical standard deviation of a two-point longitudinal pace estimate over interval delta_t.",
+      "back": "SD_tech(p_hat) = sqrt(2) * sigma_tech / delta_t, showing why raw 1-year level-clock deltas are buried under single-probe noise."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-9-card-3",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-9",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-9-objective-2"
+      ],
+      "front": "Write the closed-form elastic-net coefficient for an orthonormal standardized predictor.",
+      "back": "w_EN = sign(w_OLS) * max(0, |w_OLS| - lambda*alpha) / (1 + lambda*(1 - alpha)), blending L1 soft-thresholding and L2 ridge shrinkage."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-9-card-4",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-9",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-9-objective-3"
+      ],
+      "front": "State Zhang's chronological-age paradox for first-generation epigenetic clocks.",
+      "back": "Pushing chronological-age RMSE toward zero in huge cohorts selects pure ticking CpGs insensitive to morbidity, stripping mortality signal from residuals."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-9-card-5",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-9",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-9-objective-3"
+      ],
+      "front": "How do PC clocks dramatically improve longitudinal test-retest ICC?",
+      "back": "Projecting methylation arrays onto top Principal Components averages out uncorrelated single-probe noise across thousands of CpGs, cutting sigma_tech 4-to-6-fold."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-10-card-1",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-10",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-10-objective-1"
+      ],
+      "front": "Write the Gompertz-Makeham mortality hazard function and pure-Gompertz MRDT.",
+      "back": "h(t) = c + h_0 * exp(alpha * t), where c is the age-independent Makeham floor and MRDT = ln(2) / alpha."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-10-card-2",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-10",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-10-objective-1"
+      ],
+      "front": "Write exact conditional survival probability S(t_2 | t_1) under pure Gompertz hazard.",
+      "back": "S(t_2 | t_1) = exp(-(h_0 / alpha) * (exp(alpha*t_2) - exp(alpha*t_1))), avoiding the upward bias of constant-rate approximation."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-10-card-3",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-10",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-10-objective-2"
+      ],
+      "front": "Link a Cox Hazard Ratio HR(delta_x) = exp(beta*delta_x) to equivalent chronological-age hazard shift.",
+      "back": "delta_t_eq = beta * delta_x / alpha = ln(HR) / alpha, measuring years of Gompertz aging giving the same hazard multiplier."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-10-card-4",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-10",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-10-objective-2"
+      ],
+      "front": "Write Harrell's concordance index C and explain why high C does not guarantee calibration.",
+      "back": "C = (N_conc + 0.5*N_tied) / N_comp is invariant to monotonic rescaling of predicted risks, so calibration slopes and Brier scores are also required."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-10-card-5",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-10",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-10-objective-3"
+      ],
+      "front": "How does Vaupel's frailty heterogeneity produce apparent late-life mortality deceleration?",
+      "back": "Early depletion of high-frailty individuals leaves lower-frailty survivors at advanced ages, bending population hazard curves below exponential even if individual alpha stays constant."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-11-card-1",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-11",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-11-objective-1"
+      ],
+      "front": "Write the Karin-Alon saturating-removal + paracrine cellular senescence ODE.",
+      "back": "dX/dt = eta + gamma*X - beta*X / (kappa + X), coupling damage production eta, SASP bystander rate gamma, and saturating clearance beta."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-11-card-2",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-11",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-11-objective-1"
+      ],
+      "front": "Write the pure saturating-removal steady state X* (gamma = 0) and explain runaway near eta -> beta.",
+      "back": "X* = kappa * eta / (beta - eta), diverging hyperbolically as intrinsic damage production approaches maximal immune-clearance capacity beta."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-11-card-3",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-11",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-11-objective-2"
+      ],
+      "front": "Write the low-burden senescence clearance half-life including SASP paracrine drag.",
+      "back": "For beta/kappa > gamma, low-burden homeostasis clears transient spikes with t_{1/2} = ln(2) / (beta/kappa - gamma)."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-11-card-4",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-11",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-11-objective-2"
+      ],
+      "front": "Write the exact paracrine saddle-node critical burden X_crit and tipping production eta_crit.",
+      "back": "X_crit = sqrt(beta*kappa / gamma) - kappa and eta_crit = (sqrt(beta) - sqrt(gamma*kappa))^2, strictly below beta whenever gamma > 0."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-11-card-5",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-11",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-11-objective-3"
+      ],
+      "front": "Why does approaching the senescence saturation threshold generate broad inter-individual variance?",
+      "back": "Critical slowing down flattens the restoring potential near eta_crit, letting stochastic fluctuations persist and widen into right-skewed burden tails."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-12-card-1",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-12",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-12-objective-1"
+      ],
+      "front": "Write the maximum identity-preserving pulse duration tau_max in two-timescale partial reprogramming.",
+      "back": "tau_max = ln(I_0 / I_crit) / k_I, capping pulse exposure before somatic identity stability crosses the Waddington basin separatrix I_crit."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-12-card-2",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-12",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-12-objective-2"
+      ],
+      "front": "Write the kinetic selectivity ratio S and exact Pareto single-pulse epigenetic reset ceiling.",
+      "back": "S = k_a / k_I and delta_a_max = 1 - (I_crit / I_0)^S; wide safe rejuvenation windows require S >> 1."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-12-card-3",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-12",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-12-objective-2"
+      ],
+      "front": "Write the tissue-wide Poisson dedifferentiation escape probability across N_cells exposed cells.",
+      "back": "P(>= 1 escape) = 1 - exp(-N_cells * p_esc), demonstrating how tiny per-cell error rates amplify across large organs."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-12-card-4",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-12",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-12-objective-3"
+      ],
+      "front": "Why can bulk epigenetic clock reduction mask hazardous dedifferentiation during reprogramming?",
+      "back": "Loss of somatic enhancers shifts cells toward fetal methylation profiles, pushing bulk clock ages downward precisely as cell identity collapses."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-12-card-5",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-12",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-12-objective-3"
+      ],
+      "front": "Why does repeated cyclic reprogramming create clonal-drift confounding even above I_crit?",
+      "back": "Slight proliferative advantages g > 1 among partially dedifferentiated variants amplify exponentially as g^m across cycles, replacing mature cells."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-13-card-1",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-13",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-13-objective-1"
+      ],
+      "front": "How do blanks in CPG_09, DEC_08, and SURV_08 differ operationally from zero measurements?",
+      "back": "Blanks record missing assays or sparse right censoring; zero-filling injects fake 0% methylation or zero mortality and corrupts means and regressions."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-13-card-2",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-13",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-13-objective-1"
+      ],
+      "front": "Why is CPG_10 quarantined in `labs/cpg-epimutation-drift-synthetic.csv`?",
+      "back": "88% bisulfite conversion inflates observed beta upward to 0.3450 vs true drift 0.2557 via unconverted unmethylated cytosines."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-13-card-3",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-13",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-13-objective-2"
+      ],
+      "front": "Why is DEC_07 quarantined in `labs/bulk-deconvolution-panel-synthetic.csv`?",
+      "back": "Its 0.1850 NNLS residual (>10x ok rows) diagnoses an unmodeled third stromal population absent from the two-lineage reference matrix."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-13-card-4",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-13",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-13-objective-3"
+      ],
+      "front": "Why is SURV_07 quarantined before pure-Gompertz slope regression in `labs/gompertz-hazard-cohort-synthetic.csv`?",
+      "back": "Age-20 Makeham extrinsic floor c = 0.0012 lifts ln_hazard to -6.38 above the pure Gompertz line (-7.61), flattening fitted alpha and inflating MRDT."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-14-card-1",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-14",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-14-objective-1"
+      ],
+      "front": "Write the maximum sample multiplexing capacity N_mux,max for a targeted amplicon methylation flowcell.",
+      "back": "N_mux,max = floor((R_flowcell * f_on_target) / (L_panel * D_target)), scaling inversely with panel size and target depth."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-14-card-2",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-14",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-14-objective-1"
+      ],
+      "front": "Write per-sample BOM cost C_sample and effective QC-passing cost C_eff.",
+      "back": "C_sample = C_prep + C_flowcell / N_mux + C_compute and C_eff = C_sample / q_pass; C_prep sets the asymptotic cost floor."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-14-card-3",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-14",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-14-objective-2"
+      ],
+      "front": "How does amplicon uniformity skew U_90/10 impact targeted panel economics?",
+      "back": "Rescuing bottom-decile amplicons to D_min requires inflating mean depth by U_90/10, cutting sample multiplexing capacity by 1 / U_90/10."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-14-card-4",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-14",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-14-objective-3"
+      ],
+      "front": "What discovery limitation pairs with >10-fold cost reduction in 200-CpG targeted amplicon panels?",
+      "back": "Fixed panels yield deep 500x precision on curated CpGs but cannot discover novel genome-wide DMRs or retroactively query unamplified loci."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-15-card-1",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-15",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-15-objective-1"
+      ],
+      "front": "List all five per-link thresholds in the synthetic epigenetic biomarker capstone audit.",
+      "back": "L1: conv >= 98.5% & N >= 400; L2: NNLS <= 0.050 & delta_beta_comp <= 0.040; L3: ICC >= 0.90 & sigma_tech <= 0.80; L4: HR >= 1.25 & C >= 0.70; L5: identity >= 0.75 (<0.60 collapsed) & reset >= 20%."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-15-card-2",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-15",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-15-objective-2"
+      ],
+      "front": "Why does P_BIO_2 fail the capstone audit despite 99.0% conversion, C = 0.75, and identity = 0.81?",
+      "back": "P_BIO_2 suffers composition confounding (delta_beta_comp = 0.130 > 0.040) and high technical noise (sigma_tech = 1.80 yr, ICC = 80.0%)."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-15-card-3",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-15",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-15-objective-2"
+      ],
+      "front": "Why is P_BIO_4 rejected despite the highest nominal age reset (68.0%) in `capstone-candidates.csv`?",
+      "back": "P_BIO_4 triggers identity-collapsed (0.48 < 0.60), unmodeled-celltype-residual (0.095), missing-reliability-audit, and missing-survival-audit."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-15-card-4",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-15",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-15-objective-3"
+      ],
+      "front": "What non-clinical scope boundary governs passing all five screens on P_BIO_1?",
+      "back": "Screens are strictly authored pedagogical inequalities on synthetic data; passing confers zero clinical diagnostic, human dosing, or longevity claims."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-16-card-1",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-16",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-16-objective-1"
+      ],
+      "front": "Write the unified three-component longitudinal pace reliability ICC_pace(delta_t).",
+      "back": "ICC_pace(delta_t) = sigma_p,bio^2 / (sigma_p,bio^2 + sigma_p,comp^2 + 2*sigma_tech^2 / delta_t^2)."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-16-card-2",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-16",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-16-objective-1"
+      ],
+      "front": "How does biomarker reliability ICC_X propagate into observed Cox 1-SD Hazard Ratios?",
+      "back": "Observed log-hazard attenuates to beta_true * ICC_X, shrinking HR_obs = exp(beta_true * ICC_X) = (HR_true)^(ICC_X) toward 1.0."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-16-card-3",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-16",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-16-objective-2"
+      ],
+      "front": "State the logarithmic elasticity of longitudinal pace reliability with respect to follow-up interval delta_t.",
+      "back": "d(ln ICC_pace)/d(ln delta_t) = +2 * s_tech(delta_t), yielding highest leverage when technical noise dominates variance."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-16-card-4",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-16",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-16-objective-3"
+      ],
+      "front": "Why does high technical ICC (0.99) NOT guarantee freedom from composition confounding?",
+      "back": "Technical repeatability measures assay consistency on the same DNA aliquot; a repeatable bulk clock can still faithfully track transient immune shifts."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-17-card-1",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-17",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-17-objective-1"
+      ],
+      "front": "Why can replicating a single confounded bulk CpG never resolve cell-intrinsic drift (M1) vs composition shift (M2)?",
+      "back": "The 1 x 2 Jacobian has structural rank 1 < 2 with a non-trivial null space; lifting rank to 2 requires an orthogonal lineage-specific marker probe."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-17-card-2",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-17",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-17-objective-1"
+      ],
+      "front": "Write the plate-confounding apparent bias formula and explain why 100% plate-age collinearity defeats ComBat.",
+      "back": "delta_obs = delta_bio + delta_p_B * delta_B; when delta_p_B = 1, plate and age are 100% collinear so removing plate means erases biology."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-17-card-3",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-17",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-17-objective-2"
+      ],
+      "front": "Define the Prentice surrogate-endpoint criterion and how epigenetic clocks can violate it.",
+      "back": "A valid surrogate must capture causal intervention effects on survival; inflammatory or compositional shifts can lower a clock without changing HR_true."
+    },
+    {
+      "id": "epigenetics-multiomics-aging-biomarkers-17-card-4",
+      "lesson_id": "epigenetics-multiomics-aging-biomarkers-17",
+      "objective_ids": [
+        "epigenetics-multiomics-aging-biomarkers-17-objective-3"
+      ],
+      "front": "Distinguish relative model discrimination from literal proof in non-clinical epigenomic audits.",
+      "back": "High orthogonal SNR separates tested models (M1 vs M2) relatively inside an assumed model class, never proving absence of unmodeled confounders or clinical efficacy."
+    }
+  ]
+}

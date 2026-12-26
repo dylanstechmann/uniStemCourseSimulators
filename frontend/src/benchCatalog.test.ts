@@ -27,6 +27,7 @@ describe("benchCatalog parity with content/bench/protocols", () => {
       return { id: parsed.id, title: parsed.title };
     });
 
+    expect(benchCatalog).toHaveLength(41);
     expect(benchCatalog).toHaveLength(diskProtocols.length);
 
     const diskById = new Map(
@@ -60,5 +61,65 @@ describe("benchCatalog parity with content/bench/protocols", () => {
         "semiconductor-devices-photonics-microfabrication",
       ).map((item) => item.id),
     ).toContain("semiconductor-mosfet-iv-and-photodiode-triage");
+
+    expect(
+      benchCategoryForProtocol(
+        "power-converter-buck-thermal-and-gate-drive-triage",
+      ),
+    ).toBe("automation-electronics-biofab");
+    expect(
+      benchProtocolsForCourse("power-electronics-motor-drives-actuation").map(
+        (item) => item.id,
+      ),
+    ).toContain("power-converter-buck-thermal-and-gate-drive-triage");
+
+    expect(
+      benchCategoryForProtocol("biomedical-imaging-phantom-ct-mri-snr-triage"),
+    ).toBe("core-science");
+    expect(
+      benchProtocolsForCourse(
+        "biomedical-imaging-medical-physics-diagnostics",
+      ).map((item) => item.id),
+    ).toContain("biomedical-imaging-phantom-ct-mri-snr-triage");
+
+    expect(
+      benchProtocolsForCourse(
+        "chemical-reaction-engineering-catalysis-separations",
+      ).map((item) => item.id),
+    ).toEqual(
+      expect.arrayContaining([
+        "hplc-van-deemter-and-column-triage",
+        "bioreactor-dissolved-oxygen-cascade",
+      ]),
+    );
+    expect(
+      benchProtocolsForCourse("epigenetics-multiomics-aging-biomarkers").map(
+        (item) => item.id,
+      ),
+    ).toEqual(
+      expect.arrayContaining([
+        "ddpcr-vector-titer-and-contamination-triage",
+        "experimental-design-and-governance-audit-triage",
+      ]),
+    );
+  });
+
+  it("references only existing disk course directories and covers every authored course", () => {
+    const coursesDir = resolve(process.cwd(), "../content/courses");
+    const diskCourses = new Set(
+      readdirSync(coursesDir, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => entry.name),
+    );
+    expect(diskCourses.size).toBe(98);
+
+    const coveredCourses = new Set<string>();
+    for (const item of benchCatalog) {
+      for (const courseId of item.courseIds) {
+        expect(diskCourses.has(courseId)).toBe(true);
+        coveredCourses.add(courseId);
+      }
+    }
+    expect(coveredCourses.size).toBe(diskCourses.size);
   });
 });

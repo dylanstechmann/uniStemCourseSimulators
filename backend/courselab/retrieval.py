@@ -8,8 +8,10 @@ evidence, a practice score, or a mastery signal.
 
 import hashlib
 import json
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime, timedelta
+from typing import Protocol, TypeVar
 
 POLICY_VERSION = "retrieval-schedule-v1"
 RATINGS = ("again", "hard", "good", "easy")
@@ -50,6 +52,18 @@ def card_digest(course_id: str, card: dict) -> str:
         ensure_ascii=False,
     )
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+class HasCardDigest(Protocol):
+    card_sha256: str
+
+
+_ReviewT = TypeVar("_ReviewT", bound=HasCardDigest)
+
+
+def current_card_reviews(reviews: Iterable[_ReviewT], digest: str) -> list[_ReviewT]:
+    """Only reviews of the exact card text carry a schedule forward."""
+    return [item for item in reviews if item.card_sha256 == digest]
 
 
 def next_state(previous: ScheduleState | None, rating: str, reviewed_at: datetime) -> ScheduleState:

@@ -1,6 +1,6 @@
 # Gene Therapy Scope Crosswalk
 
-This crosswalk covers `gene-therapy` version `0.2.0` (14 proposed weeks, 17 modules/lessons; modules 01–12 deepened to university first-principles KaTeX derivation depth with scaling tables and experimental confounders in Wave 6H on 2026-12-20). It is an AI-assisted comparison against official public MIT OpenCourseWare, NIH NHGRI, OpenStax, and Biology LibreTexts comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or clinical/regulatory qualification.
+This crosswalk covers `gene-therapy` version `0.3.0` (14 proposed weeks, 17 modules/lessons, 118 public practice items including +2 AST-allowlisted `symbolic` and +2 fixed-axis `graph` items added on 2026-12-25 across Modules 2 and 10, preserving 34 seeded variants, 80 retrieval cards, and 6 Case studio self-checks; modules 01–12 deepened to university first-principles KaTeX derivation depth with scaling tables and experimental confounders in Wave 6H on 2026-12-20). It is an AI-assisted comparison against official public MIT OpenCourseWare, NIH NHGRI, OpenStax, and Biology LibreTexts comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or clinical/regulatory qualification.
 
 ## Comparator boundaries
 

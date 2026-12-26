@@ -69,7 +69,11 @@ export type StudyToolId =
   | "semiconductor-pn-mosfet-lithography"
   | "protein-folding-spr-library"
   | "vision-stereo-depth-ransac"
-  | "water-ro-osmotic-uv-disinfection";
+  | "water-ro-osmotic-uv-disinfection"
+  | "imaging-ct-mri-ultrasound-snr"
+  | "power-buck-mosfet-bldc-drive"
+  | "catalysis-thiele-effectiveness-breakthrough"
+  | "epigenetics-methylation-gompertz-clock";
 
 export type StudyToolCategory =
   "foundational" | "regenerative" | "autonomous-labs" | "facilities-nuclear";
@@ -910,6 +914,65 @@ export const studyToolCatalog: StudyToolMeta[] = [
       "chemical-engineering-foundations",
       "hvac-cleanrooms-environmental-control",
       "agriculture-construction-habitats",
+    ],
+  },
+  {
+    id: "imaging-ct-mri-ultrasound-snr",
+    category: "regenerative",
+    title:
+      "Biomedical imaging: CT Hounsfield, MRI Ernst angle & ultrasound reflection",
+    description:
+      "Compute CT Hounsfield Units and Beer–Lambert X-ray transmission, spoiled gradient-echo (SPGR) MRI Ernst angle and relative steady-state signal, and normal-incidence ultrasound intensity reflection and transmission.",
+    courseIds: [
+      "biomedical-imaging-medical-physics-diagnostics",
+      "optics-photonics-microscopy",
+      "radiation-detection-measurement",
+      "biophysics",
+      "signals-and-systems",
+    ],
+  },
+  {
+    id: "power-buck-mosfet-bldc-drive",
+    category: "autonomous-labs",
+    title: "Buck converter ripple, MOSFET switching loss & thermal margin",
+    description:
+      "Compute ideal buck duty cycle, inductor peak-to-peak current ripple and CCM/DCM margin, high-side MOSFET conduction and switching power losses, and steady-state junction temperature margin.",
+    courseIds: [
+      "power-electronics-motor-drives-actuation",
+      "power-systems-lab-energy",
+      "analog-electronics",
+      "robotics-mechatronics",
+      "circuits-2",
+    ],
+  },
+  {
+    id: "catalysis-thiele-effectiveness-breakthrough",
+    category: "facilities-nuclear",
+    title:
+      "Catalyst Thiele modulus, Weisz–Prater criterion & packed-bed breakthrough",
+    description:
+      "Compute spherical catalyst pellet Thiele modulus, internal effectiveness factor, observable Weisz–Prater diffusion parameter, and ideal stoichiometric fixed-bed adsorption breakthrough time.",
+    courseIds: [
+      "chemical-reaction-engineering-catalysis-separations",
+      "chemical-engineering-foundations",
+      "chemical-process-design-scale-up",
+      "heat-mass-transfer",
+      "physical-chemistry",
+    ],
+  },
+  {
+    id: "epigenetics-methylation-gompertz-clock",
+    category: "regenerative",
+    title:
+      "Epigenetic methylation confounding, maintenance drift & Gompertz MRDT",
+    description:
+      "Compute bulk tissue CpG methylation beta-value and cell-composition confounding shift, uncompensated maintenance-fidelity drift across cell divisions, and Gompertz Mortality Rate Doubling Time (MRDT).",
+    courseIds: [
+      "epigenetics-multiomics-aging-biomarkers",
+      "geroscience",
+      "computational-biology-bioinformatics",
+      "molecular-biology",
+      "genetics",
     ],
   },
 ];

@@ -1138,4 +1138,51 @@ describe("course schedule activity deep links", () => {
       within(section).getByRole("link", { name: "Molecular Biology" }),
     ).toBeInTheDocument();
   });
+
+  it("links course view tabs and overview sections to course-scoped Study tools and Bench labs", async () => {
+    vi.spyOn(api, "course").mockResolvedValue({
+      ...course,
+      id: "biophysics",
+      title: "Biophysics",
+    });
+
+    render(
+      <CourseWorkspace
+        id="biophysics"
+        showGradebook={false}
+        catalog={[course]}
+        enrolled={false}
+        hasSession={false}
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    const tabs = await screen.findByRole("navigation", {
+      name: "Course views",
+    });
+    const toolsTab = within(tabs).getByRole("link", {
+      name: /^Study tools \(\d+\)$/,
+    });
+    expect(toolsTab).toHaveAttribute("href", "#/tools?course=biophysics");
+
+    const benchTab = within(tabs).getByRole("link", {
+      name: /^Bench labs \(\d+\)$/,
+    });
+    expect(benchTab).toHaveAttribute("href", "#/bench?course=biophysics");
+
+    expect(
+      screen.getByRole("link", {
+        name: /Filter study tools to Biophysics/,
+      }),
+    ).toHaveAttribute("href", "#/tools?course=biophysics");
+    expect(
+      screen.getByRole("link", {
+        name: /Filter bench practice to Biophysics/,
+      }),
+    ).toHaveAttribute("href", "#/bench?course=biophysics");
+  });
 });

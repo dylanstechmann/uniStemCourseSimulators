@@ -5,8 +5,19 @@ the FastAPI API. Course packages and private answer specifications are never
 imported into the frontend. Raw HTML in Markdown is disabled; unsafe URL
 schemes are rejected by the Markdown renderer. Learner notes render as text.
 
-The production image uses nginx and proxies `/api/` to `api:8000`. Its build
-context is this directory only. The historical local reader is not included
+The production image uses nginx (`frontend/nginx.conf`) and proxies `/api/` to `api:8000`. Its build
+context is this directory only. For BREACH mitigation, both `frontend/nginx.conf`
+and `deploy/Caddyfile` restrict HTTP compression (`gzip`/`zstd`) to static assets
+and the exact 5-route unauthenticated public `GET`/`HEAD` JSON allowlist
+(`/api/v1/courses`, `/api/v1/curriculum`, `/api/v1/sources`,
+`/api/v1/bench/protocols`, and `/api/v1/courses/<slug>` matching
+`^/api/v1/courses/[^/]+$`), with `gzip off;` on fallback `location /api/`. Never
+enable `gzip`, `zstd`, or `br` on authenticated `/api/*` responses,
+`/api/v1/auth/*` (session/CSRF tokens), or `/api/v1/courses/*/lessons/*`
+(`variant_token`). In production, `deploy/Caddyfile` strips `Accept-Encoding`
+upstream (`header_up -Accept-Encoding`) so Caddy performs single-pass compression
+on `@compressible_public`, while nginx serves missing hashed `/assets/*` chunks
+with `404` instead of SPA `index.html`. The historical local reader is not included
 in the image. The link to `http://localhost:4173/` is a separate local tool;
 its browser scores are explicitly unverified and do not feed this gradebook.
 
@@ -27,6 +38,13 @@ dependencies in the test container using `npx playwright install --with-deps
 chromium` before running end-to-end tests. Do not use the frontend's nginx
 runtime container to run tests. Pin the Playwright container/browser version
 to the version in `package-lock.json` if using a prebuilt test image.
+`PLAYWRIGHT_WORKERS` defaults to `1` locally so runs stay safely within the
+default `compose.yaml` mutation rate limits (`RATE_LIMIT=120` ordinary writes
+and `AUTH_RATE_LIMIT=30` authentication writes per rolling minute), and defaults
+to `2` in CI (`CI=true`, where the disposable test stack raises those limits).
+Developers can opt into `PLAYWRIGHT_WORKERS=2` locally when running against a
+Compose stack configured with raised `COURSELAB_RATE_LIMIT` and
+`COURSELAB_AUTH_RATE_LIMIT`.
 
 ## Current behavior and limits
 

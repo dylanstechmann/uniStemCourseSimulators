@@ -14,6 +14,7 @@ from .retrieval import (
     POLICY_VERSION,
     ScheduleState,
     card_digest,
+    current_card_reviews,
     next_state,
 )
 from .schemas import CardReviewRequest, CardReviewResponse, ReviewQueueResponse
@@ -33,11 +34,6 @@ def card_review_history(
     ):
         history[item.card_id].append(item)
     return history
-
-
-def current_card_reviews(reviews: list[CardReview], digest: str) -> list[CardReview]:
-    """Only reviews of the exact card text carry a schedule forward."""
-    return [item for item in reviews if item.card_sha256 == digest]
 
 
 def card_schedule_view(reviews: list[CardReview], reference_time) -> dict:

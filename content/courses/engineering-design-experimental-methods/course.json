@@ -6,7 +6,7 @@
   "domain": "Engineering",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Engineering Design and Experimental Methods course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV DOE/MSA/Weibull virtual lab, 1 optional coupled prototype V&V project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-21 (0.2.0): Wave 6M quantitative deepening of all 12 core reading modules (~1,650-2,000 words each with first-principles KaTeX derivations, quantitative scaling/regime tables, model-breakdown/confounder audits, and v0.1.0 typo/foldover-parity reconciliations); added +12 derivation-level numeric practice items (102 -> 114, preserving exact 17 seeded variants), +12 retrieval cards (68 -> 80), and deepened the main V&V identifiability Case studio prompt/rubric (6 cases, points: 0). Remains partial, unreviewed, and formative-only."
+      "2026-12-21 (0.2.0): Wave 6M quantitative deepening of all 12 core reading modules (~1,650-2,000 words each with first-principles KaTeX derivations, quantitative scaling/regime tables, model-breakdown/confounder audits, and v0.1.0 typo/foldover-parity reconciliations); added +12 derivation-level numeric practice items (102 -> 114, preserving exact 17 seeded variants), +12 retrieval cards (68 -> 80), and deepened the main V&V identifiability Case studio prompt/rubric (6 cases, points: 0). Remains partial, unreviewed, and formative-only.",
+      "2026-12-25 (0.3.0): Wave 18D added 4 original formative items (2 AST-allowlisted symbolic rational-expression checks on Taguchi expected quadratic quality loss (A_0/d_0^2)*((mu - m)^2 + sigma^2) and potential process capability index C_p = (USL - LSL)/(6*sigma); 2 fixed-axis interactive SVG graph checks on Gage R&R %Tolerance vs. sigma_GRR and second-order nonlinear Taylor bias vs. input spread sigma_x; 114 -> 118 items) across Lessons 5, 6, 10, and 11 while preserving partial, unreviewed, formative-only status and null workload."
     ]
   },
   "prerequisites": {
@@ -811,7 +812,8 @@
             "engineering-design-experimental-methods-5:mcm-properties-select",
             "engineering-design-experimental-methods-5:budget-leverage",
             "engineering-design-experimental-methods-5:mcm-correlation-trap",
-            "engineering-design-experimental-methods-5:rss-vs-worstcase-stack"
+            "engineering-design-experimental-methods-5:rss-vs-worstcase-stack",
+            "engineering-design-experimental-methods-5:graph-nonlinear-taylor-bias"
           ],
           "card_ids": [
             "engineering-design-experimental-methods-5-card-1",
@@ -848,7 +850,8 @@
             "engineering-design-experimental-methods-6:msa-select",
             "engineering-design-experimental-methods-6:ndc-threshold",
             "engineering-design-experimental-methods-6:dominant-repeat-fix",
-            "engineering-design-experimental-methods-6:anova-reproducibility-sigma"
+            "engineering-design-experimental-methods-6:anova-reproducibility-sigma",
+            "engineering-design-experimental-methods-6:graph-grr-pct-tolerance-vs-sigma"
           ],
           "card_ids": [
             "engineering-design-experimental-methods-6-card-1",
@@ -996,7 +999,8 @@
             "engineering-design-experimental-methods-10:taguchi-select",
             "engineering-design-experimental-methods-10:goalpost-vs-loss",
             "engineering-design-experimental-methods-10:confirmation-run-rule",
-            "engineering-design-experimental-methods-10:two-step-recentered-loss"
+            "engineering-design-experimental-methods-10:two-step-recentered-loss",
+            "engineering-design-experimental-methods-10:symbolic-taguchi-expected-loss"
           ],
           "card_ids": [
             "engineering-design-experimental-methods-10-card-1",
@@ -1034,7 +1038,8 @@
             "engineering-design-experimental-methods-11:spc-select",
             "engineering-design-experimental-methods-11:cp-vs-cpk-meaning",
             "engineering-design-experimental-methods-11:subgroup-rationality",
-            "engineering-design-experimental-methods-11:taguchi-cpm-capability"
+            "engineering-design-experimental-methods-11:taguchi-cpm-capability",
+            "engineering-design-experimental-methods-11:symbolic-process-capability-cp"
           ],
           "card_ids": [
             "engineering-design-experimental-methods-11-card-1",
@@ -1379,9 +1384,10 @@
         "engineering-design-experimental-methods-5:mcm-properties-select",
         "engineering-design-experimental-methods-5:budget-leverage",
         "engineering-design-experimental-methods-5:mcm-correlation-trap",
-        "engineering-design-experimental-methods-5:rss-vs-worstcase-stack"
+        "engineering-design-experimental-methods-5:rss-vs-worstcase-stack",
+        "engineering-design-experimental-methods-5:graph-nonlinear-taylor-bias"
       ],
-      "points": 11
+      "points": 14
     },
     {
       "id": "engineering-design-experimental-methods-6-practice",
@@ -1403,9 +1409,10 @@
         "engineering-design-experimental-methods-6:msa-select",
         "engineering-design-experimental-methods-6:ndc-threshold",
         "engineering-design-experimental-methods-6:dominant-repeat-fix",
-        "engineering-design-experimental-methods-6:anova-reproducibility-sigma"
+        "engineering-design-experimental-methods-6:anova-reproducibility-sigma",
+        "engineering-design-experimental-methods-6:graph-grr-pct-tolerance-vs-sigma"
       ],
-      "points": 11
+      "points": 14
     },
     {
       "id": "engineering-design-experimental-methods-7-practice",
@@ -1499,9 +1506,10 @@
         "engineering-design-experimental-methods-10:taguchi-select",
         "engineering-design-experimental-methods-10:goalpost-vs-loss",
         "engineering-design-experimental-methods-10:confirmation-run-rule",
-        "engineering-design-experimental-methods-10:two-step-recentered-loss"
+        "engineering-design-experimental-methods-10:two-step-recentered-loss",
+        "engineering-design-experimental-methods-10:symbolic-taguchi-expected-loss"
       ],
-      "points": 11
+      "points": 13
     },
     {
       "id": "engineering-design-experimental-methods-11-practice",
@@ -1523,9 +1531,10 @@
         "engineering-design-experimental-methods-11:spc-select",
         "engineering-design-experimental-methods-11:cp-vs-cpk-meaning",
         "engineering-design-experimental-methods-11:subgroup-rationality",
-        "engineering-design-experimental-methods-11:taguchi-cpm-capability"
+        "engineering-design-experimental-methods-11:taguchi-cpm-capability",
+        "engineering-design-experimental-methods-11:symbolic-process-capability-cp"
       ],
-      "points": 11
+      "points": 13
     },
     {
       "id": "engineering-design-experimental-methods-12-practice",
@@ -1735,7 +1744,7 @@
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, PE licensure/certification, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, PE licensure/certification, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All QFD weights, variance components, factorial responses, capability indices, and Weibull parameters are synthetic teaching models rather than physical laboratory measurements.",
     "Clinical trials, human-subject protocols, FDA/EMA/510(k) regulatory approval pathways, human dosing calculations, and commercial product launch or pricing decisions are explicitly out of scope.",

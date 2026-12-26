@@ -6,7 +6,7 @@
   "domain": "Biomedical engineering",
   "level": "Year 4",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Biomedical Engineering Design course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV verification-trace virtual lab, 1 optional coupled biomedical instrument verification project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-20 (0.2.0): Wave 6H quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 2.75 / 2.77 / 20.380 / Slocum / Webster rigor), quantitative scaling and regime comparison tables, and model-breakdown/engineering-confounder subsections; corrected v0.1.0 worked-example arithmetic in M02/M05 and manifest summaries for L2/L3/L4/L5/L8; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 seeded variants), 12 retrieval cards (68 -> 80), and expanded Case studio rubric covering electrode-imbalance CMRR vs. AFE noise identifiability, Pennes perfusion-length/Arrhenius sensitivity, and Gage R&R vs. binomial n-sample verification power. Remains partial, unreviewed, and formative-only."
+      "2026-12-20 (0.2.0): Wave 6H quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 2.75 / 2.77 / 20.380 / Slocum / Webster rigor), quantitative scaling and regime comparison tables, and model-breakdown/engineering-confounder subsections; corrected v0.1.0 worked-example arithmetic in M02/M05 and manifest summaries for L2/L3/L4/L5/L8; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 seeded variants), 12 retrieval cards (68 -> 80), and expanded Case studio rubric covering electrode-imbalance CMRR vs. AFE noise identifiability, Pennes perfusion-length/Arrhenius sensitivity, and Gage R&R vs. binomial n-sample verification power. Remains partial, unreviewed, and formative-only.",
+      "2026-12-25 (0.3.0): Wave 18D added 4 original formative items (2 AST-allowlisted symbolic rational-expression checks on modified Goodman cyclic fatigue safety factor 1/(K_f*sigma_a/sigma_e + sigma_m/sigma_u) and uniform Pennes bioheat steady-state temperature rise (rho*SAR)/(omega_b*rho_b*c_b); 2 fixed-axis interactive SVG graph checks on balanced countercurrent membrane clearance K(N_T) and driven-right-leg active common-mode attenuation V_cm,DRL(G_DRL); 114 -> 118 items) across Lessons 4, 5, 7, and 9 while preserving partial, unreviewed, formative-only status and null workload."
     ]
   },
   "prerequisites": {
@@ -774,7 +775,8 @@
             "biomedical-engineering-design-4:membrane-transport-select",
             "biomedical-engineering-design-4:poiseuille-radius-fourth",
             "biomedical-engineering-design-4:ultrafiltration-sieving",
-            "biomedical-engineering-design-4:uf-coupled-clearance"
+            "biomedical-engineering-design-4:uf-coupled-clearance",
+            "biomedical-engineering-design-4:graph-dialyzer-clearance-vs-nt"
           ],
           "card_ids": [
             "biomedical-engineering-design-4-card-1",
@@ -812,7 +814,8 @@
             "biomedical-engineering-design-5:fatigue-design-select",
             "biomedical-engineering-design-5:goodman-vs-soderberg",
             "biomedical-engineering-design-5:mean-stress-compression",
-            "biomedical-engineering-design-5:paris-crack-life"
+            "biomedical-engineering-design-5:paris-crack-life",
+            "biomedical-engineering-design-5:symbolic-goodman-safety-factor"
           ],
           "card_ids": [
             "biomedical-engineering-design-5-card-1",
@@ -886,7 +889,8 @@
             "biomedical-engineering-design-7:isolation-cmrr-select",
             "biomedical-engineering-design-7:drl-loop-purpose",
             "biomedical-engineering-design-7:mains-capacitive-coupling",
-            "biomedical-engineering-design-7:drl-residual-diff-uv"
+            "biomedical-engineering-design-7:drl-residual-diff-uv",
+            "biomedical-engineering-design-7:graph-drl-common-mode-attenuation"
           ],
           "card_ids": [
             "biomedical-engineering-design-7-card-1",
@@ -959,7 +963,8 @@
             "biomedical-engineering-design-9:bioheat-select",
             "biomedical-engineering-design-9:skin-depth-freq",
             "biomedical-engineering-design-9:perfusion-sink-term",
-            "biomedical-engineering-design-9:pennes-transient-temp-rise"
+            "biomedical-engineering-design-9:pennes-transient-temp-rise",
+            "biomedical-engineering-design-9:symbolic-pennes-steady-temp-rise"
           ],
           "card_ids": [
             "biomedical-engineering-design-9-card-1",
@@ -1358,9 +1363,10 @@
         "biomedical-engineering-design-4:membrane-transport-select",
         "biomedical-engineering-design-4:poiseuille-radius-fourth",
         "biomedical-engineering-design-4:ultrafiltration-sieving",
-        "biomedical-engineering-design-4:uf-coupled-clearance"
+        "biomedical-engineering-design-4:uf-coupled-clearance",
+        "biomedical-engineering-design-4:graph-dialyzer-clearance-vs-nt"
       ],
-      "points": 11
+      "points": 14
     },
     {
       "id": "biomedical-engineering-design-5-practice",
@@ -1382,9 +1388,10 @@
         "biomedical-engineering-design-5:fatigue-design-select",
         "biomedical-engineering-design-5:goodman-vs-soderberg",
         "biomedical-engineering-design-5:mean-stress-compression",
-        "biomedical-engineering-design-5:paris-crack-life"
+        "biomedical-engineering-design-5:paris-crack-life",
+        "biomedical-engineering-design-5:symbolic-goodman-safety-factor"
       ],
-      "points": 11
+      "points": 13
     },
     {
       "id": "biomedical-engineering-design-6-practice",
@@ -1430,9 +1437,10 @@
         "biomedical-engineering-design-7:isolation-cmrr-select",
         "biomedical-engineering-design-7:drl-loop-purpose",
         "biomedical-engineering-design-7:mains-capacitive-coupling",
-        "biomedical-engineering-design-7:drl-residual-diff-uv"
+        "biomedical-engineering-design-7:drl-residual-diff-uv",
+        "biomedical-engineering-design-7:graph-drl-common-mode-attenuation"
       ],
-      "points": 10
+      "points": 13
     },
     {
       "id": "biomedical-engineering-design-8-practice",
@@ -1478,9 +1486,10 @@
         "biomedical-engineering-design-9:bioheat-select",
         "biomedical-engineering-design-9:skin-depth-freq",
         "biomedical-engineering-design-9:perfusion-sink-term",
-        "biomedical-engineering-design-9:pennes-transient-temp-rise"
+        "biomedical-engineering-design-9:pennes-transient-temp-rise",
+        "biomedical-engineering-design-9:symbolic-pennes-steady-temp-rise"
       ],
-      "points": 11
+      "points": 13
     },
     {
       "id": "biomedical-engineering-design-10-practice",
@@ -1738,7 +1747,7 @@
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All geometries, transport coefficients, fatigue parameters, isolation specs, SAR levels, and verification traces are synthetic teaching models rather than experimental bench measurements.",
     "Clinical translation, clinical trial execution, FDA 510(k)/PMA/De Novo or EMA regulatory approval pathways, medical device commercialization/distribution, and human patient dosing or therapeutic delivery protocols are explicitly out of scope.",

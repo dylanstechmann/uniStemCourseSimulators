@@ -31,6 +31,20 @@ class EnrollmentRequest(StrictModel):
     course_id: str = Field(min_length=1, max_length=100)
 
 
+class LearningCourseSummary(BaseModel):
+    course_id: str
+    completed_lessons: int = Field(ge=0)
+    total_lessons: int = Field(ge=0)
+    due_cards: int = Field(ge=0)
+    new_cards: int = Field(ge=0)
+    scheduled_cards: int = Field(ge=0)
+    total_cards: int = Field(ge=0)
+
+
+class LearningSummaryResponse(BaseModel):
+    courses: list[LearningCourseSummary]
+
+
 class ProgressRequest(StrictModel):
     completed: bool
 

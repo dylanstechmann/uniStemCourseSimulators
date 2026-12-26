@@ -1,4 +1,4 @@
-"""Microbiology 0.2.0 package validation, provenance, CSV & independent recalculations."""
+"""Microbiology 0.3.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/microbiology"
@@ -362,7 +363,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_microbiology_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -371,7 +372,9 @@ def test_microbiology_package_structure_provenance_and_exclusions():
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
 
     # Completeness checks on numeric and DI maps
@@ -613,3 +616,25 @@ def test_microbiology_csv_traces_rehearsal_and_project_candidates():
     for cid in ("P_M1", "P_M2", "P_M3", "P_M4"):
         assert cid in guide
     assert "7.778" in guide
+
+
+def test_microbiology_symbolic_and_graph_items_grade():
+    assert_symbolic_and_graph_items(
+        BANK,
+        [
+            (
+                f"{CID}-5:symbolic-pirt-observed-yield",
+                "1 / (1 / Y_true + m_s / mu)",
+                "Y_true / (1 + m_s * mu)",
+            ),
+            (
+                f"{CID}-11:symbolic-tilman-rstar-crossover-dilution",
+                "(K_s2 * mu_m1 - K_s1 * mu_m2) / (K_s2 - K_s1)",
+                "(K_s1 * mu_m1 - K_s2 * mu_m2) / (K_s1 - K_s2)",
+            ),
+        ],
+        (
+            f"{CID}-5:graph-chemostat-effluent-substrate-vs-dilution",
+            f"{CID}-11:graph-biofilm-effectiveness-vs-thickness",
+        ),
+    )

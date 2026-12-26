@@ -1,14 +1,20 @@
 """Enrollment lifecycle and the learner-facing assessment-plan view."""
 
+import logging
+from collections import defaultdict
+from datetime import datetime
+
 from fastapi import APIRouter, HTTPException, Request
 from sqlalchemy import func, select
 
 from .assessment import effective_protection
-from .db import AssessmentInstance, Enrollment, GradedSubmission, now
+from .content import ContentInvalid, ContentMissing, CourseSummaryMetadata
+from .db import AssessmentInstance, CardReview, Enrollment, GradedSubmission, Progress, now
 from .dependencies import DB, require_csrf, require_enrollment, require_identity
-from .schemas import AssessmentPlanResponse, EnrollmentRequest
+from .schemas import AssessmentPlanResponse, EnrollmentRequest, LearningSummaryResponse
 from .serialization import timestamp
 
+logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
@@ -82,8 +88,149 @@ def enrollments(request: Request, db: DB):
             "content_version": item.content_version,
             "created_at": timestamp(item.created_at),
         }
-        for item in db.scalars(select(Enrollment).where(Enrollment.user_id == user.id))
+        for item in db.scalars(
+            select(Enrollment)
+            .where(Enrollment.user_id == user.id)
+            .order_by(Enrollment.created_at.desc(), Enrollment.course_id)
+        )
     ]
+
+
+@router.get("/api/v1/learning/summary", response_model=LearningSummaryResponse)
+def learning_summary(request: Request, db: DB):
+    """Read-only per-course reading and spaced-retrieval summary across enrolled courses.
+
+    Enrollments pinned to an outdated ``content_version`` are omitted until upgraded
+    via ``PUT /api/v1/enrollments/{course_id}/version``, matching ``GET /api/v1/notes``
+    and ``require_enrollment()``.
+
+    Retrieval cards are partitioned to match ``GET /api/v1/reviews/{course_id}`` 1:1
+    (``due_cards + new_cards + scheduled_cards == total_cards``), where ``due_cards``
+    matches ``counts["due"]``, ``new_cards`` matches ``counts["new"]``, and
+    ``scheduled_cards`` matches ``counts["upcoming"]``.
+
+    Courses are ordered deterministically by ``created_at DESC, course_id ASC``,
+    matching ``GET /api/v1/enrollments``.
+    """
+    user, _ = require_identity(request, db)
+    content = request.app.state.content
+    user_enrollments = list(
+        db.scalars(
+            select(Enrollment)
+            .where(Enrollment.user_id == user.id)
+            .order_by(Enrollment.created_at.desc(), Enrollment.course_id.asc())
+        )
+    )
+    if not user_enrollments:
+        return {"courses": []}
+
+    eligible: list[tuple[str, CourseSummaryMetadata]] = []
+    for enrollment in user_enrollments:
+        course_id = enrollment.course_id
+        try:
+            metadata = content.course_summary_metadata(course_id)
+        except ContentMissing:
+            logger.warning(
+                "Skipping enrolled course with missing content package: course_id=%s",
+                course_id,
+            )
+            continue
+        except ContentInvalid as exc:
+            logger.error(
+                "Skipping enrolled course with invalid content package: course_id=%s (%s)",
+                course_id,
+                exc,
+            )
+            continue
+        if enrollment.content_version != metadata.version:
+            continue
+        eligible.append((course_id, metadata))
+
+    if not eligible:
+        return {"courses": []}
+
+    eligible_ids = [course_id for course_id, _ in eligible]
+
+    # Single batched query for completed lessons across eligible courses (no N+1).
+    completed_by_course: dict[str, set[str]] = defaultdict(set)
+    for course_id, lesson_id in db.execute(
+        select(Progress.course_id, Progress.lesson_id).where(
+            Progress.user_id == user.id,
+            Progress.course_id.in_(eligible_ids),
+            Progress.completed.is_(True),
+        )
+    ):
+        completed_by_course[course_id].add(lesson_id)
+
+    # Single scalar window query fetching only the latest due_at per
+    # (course_id, card_id, card_sha256) ordered by (reviewed_at DESC, id DESC),
+    # matching retrieval_routes.card_review_history + current_card_reviews[-1].
+    ranked_reviews = (
+        select(
+            CardReview.course_id,
+            CardReview.card_id,
+            CardReview.card_sha256,
+            CardReview.due_at,
+            func.row_number()
+            .over(
+                partition_by=(
+                    CardReview.course_id,
+                    CardReview.card_id,
+                    CardReview.card_sha256,
+                ),
+                order_by=(CardReview.reviewed_at.desc(), CardReview.id.desc()),
+            )
+            .label("rn"),
+        )
+        .where(
+            CardReview.user_id == user.id,
+            CardReview.course_id.in_(eligible_ids),
+        )
+        .subquery()
+    )
+    latest_due_by_key: dict[tuple[str, str, str], datetime] = {}
+    for course_id, card_id, card_sha256, due_at in db.execute(
+        select(
+            ranked_reviews.c.course_id,
+            ranked_reviews.c.card_id,
+            ranked_reviews.c.card_sha256,
+            ranked_reviews.c.due_at,
+        ).where(ranked_reviews.c.rn == 1)
+    ):
+        latest_due_by_key[(course_id, card_id, card_sha256)] = due_at
+
+    reference_time = now()
+    summaries = []
+    for course_id, metadata in eligible:
+        total_lessons = len(metadata.authored_lesson_ids)
+        completed_lessons = len(
+            completed_by_course.get(course_id, set()) & metadata.authored_lesson_ids
+        )
+
+        due_cards = 0
+        new_cards = 0
+        scheduled_cards = 0
+        for card_id, digest in metadata.card_digests:
+            latest_due = latest_due_by_key.get((course_id, card_id, digest))
+            if latest_due is None:
+                new_cards += 1
+            elif latest_due <= reference_time:
+                due_cards += 1
+            else:
+                scheduled_cards += 1
+
+        summaries.append(
+            {
+                "course_id": course_id,
+                "completed_lessons": completed_lessons,
+                "total_lessons": total_lessons,
+                "due_cards": due_cards,
+                "new_cards": new_cards,
+                "scheduled_cards": scheduled_cards,
+                "total_cards": len(metadata.card_digests),
+            }
+        )
+    return {"courses": summaries}
 
 
 @router.get("/api/v1/assessments/{course_id}", response_model=AssessmentPlanResponse)

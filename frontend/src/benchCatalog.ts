@@ -168,6 +168,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "chemical-engineering-foundations",
       "chemical-process-design-scale-up",
       "synthetic-biology-genetic-circuits",
+      "chemical-reaction-engineering-catalysis-separations",
     ],
   },
   {
@@ -205,6 +206,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "biochemistry",
       "drug-discovery-translation",
       "protein-engineering-structural-bioinformatics",
+      "chemical-reaction-engineering-catalysis-separations",
     ],
   },
   {
@@ -218,6 +220,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "biotherapeutic-manufacturing",
       "drug-discovery-translation",
       "synthetic-biology-genetic-circuits",
+      "epigenetics-multiomics-aging-biomarkers",
     ],
   },
   {
@@ -407,6 +410,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "genetics",
       "computational-biology-bioinformatics",
       "machine-learning-autonomous-science",
+      "epigenetics-multiomics-aging-biomarkers",
     ],
   },
   {
@@ -480,6 +484,32 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "chemical-engineering-foundations",
       "hvac-cleanrooms-environmental-control",
       "agriculture-construction-habitats",
+    ],
+  },
+  {
+    id: "power-converter-buck-thermal-and-gate-drive-triage",
+    title:
+      "Synchronous buck converter gate-drive, inductor-saturation & thermal triage",
+    category: "automation-electronics-biofab",
+    courseIds: [
+      "power-electronics-motor-drives-actuation",
+      "power-systems-lab-energy",
+      "analog-electronics",
+      "robotics-mechatronics",
+      "circuits-2",
+    ],
+  },
+  {
+    id: "biomedical-imaging-phantom-ct-mri-snr-triage",
+    title:
+      "Biomedical imaging phantom CT HU, MRI B₀/RF SNR & ultrasound coupling triage",
+    category: "core-science",
+    courseIds: [
+      "biomedical-imaging-medical-physics-diagnostics",
+      "optics-photonics-microscopy",
+      "radiation-detection-measurement",
+      "biophysics",
+      "biomedical-engineering-design",
     ],
   },
 ];

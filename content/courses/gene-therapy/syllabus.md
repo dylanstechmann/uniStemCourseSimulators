@@ -1,6 +1,6 @@
 # Gene Therapy
 
-**Maturity: partial. Version: 0.2.0.**
+**Maturity: partial. Version: 0.3.0.**
 
 Quantitative gene-therapy engineering and vector biology linking expression-cassette packaging capacity limits, Langmuir receptor entry and Poisson multiplicity of infection (MOI), Poisson versus Negative Binomial vector copy-number (VCN) statistics, episomal mitotic dilution versus integrative persistence, RNAi/RISC catalysis, ionizable LNP endosomal escape bottlenecks, CRISPR-Cas9 R-loop specificity and NHEJ/HDR competition, base and prime editing yields, ddPCR/qPCR Poisson quantification, Beer–Lambert UV empty/full capsid deconvolution, innate/adaptive vector immunity concepts, off-target NGS binomial power, synthetic assay-trace reconciliation, and coupled vector-QC screening across synthetic models.
 
@@ -24,7 +24,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
 | 1 | [Expression Cassette Architecture, Packaging Capacity Limits & Promoter-Payload Stoichiometry](modules/01-cassette-architecture-packaging-limits.md) | 7 | 5 |
-| 2 | [Viral Vector Entry Kinetics, Receptor Binding & Multiplicity of Infection (MOI)](modules/02-viral-entry-kinetics-moi.md) | 7 | 5 |
+| 2 | [Viral Vector Entry Kinetics, Receptor Binding & Multiplicity of Infection (MOI)](modules/02-viral-entry-kinetics-moi.md) | 9 | 5 |
 | 3 | [Poisson Vector Copy Number (VCN) Statistics, Clonal Integration & Copy-Number Dispersion](modules/03-poisson-vcn-clonal-integration.md) | 7 | 5 |
 | 4 | [Episomal Dilution Kinetics vs. Integrative Persistence in Dividing Cells](modules/04-episomal-dilution-vs-integration.md) | 7 | 5 |
 | 5 | [RNA Therapeutics, Antisense Oligonucleotides & RNAi / RISC Catalytic Turnover](modules/05-rna-therapeutics-risc-kinetics.md) | 7 | 5 |
@@ -32,7 +32,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 7 | [CRISPR-Cas9 R-Loop Energetics, PAM Search & Double-Strand Break Repair Competition (NHEJ vs. HDR)](modules/07-crispr-rloop-nhej-hdr-kinetics.md) | 7 | 5 |
 | 8 | [Base Editing, Prime Editing & Synthetic Transcriptional / Epigenetic Circuits](modules/08-base-prime-editing-synthetic-circuits.md) | 7 | 5 |
 | 9 | [ddPCR & qPCR Titer Quantification: Poisson Partitioning, Amplification Efficiency & Dynamic Range](modules/09-ddpcr-qpcr-poisson-titer.md) | 7 | 5 |
-| 10 | [Capsid Stoichiometry, Empty/Full Mass Balances & UV A_260/A_280 Deconvolution](modules/10-capsid-stoichiometry-empty-full-mass-balance.md) | 7 | 5 |
+| 10 | [Capsid Stoichiometry, Empty/Full Mass Balances & UV A_260/A_280 Deconvolution](modules/10-capsid-stoichiometry-empty-full-mass-balance.md) | 9 | 5 |
 | 11 | [Innate & Adaptive Vector Immunity Concepts: TLR Sensing, Neutralizing Antibodies & Clearance Coupling](modules/11-innate-adaptive-vector-immunity-models.md) | 7 | 5 |
 | 12 | [Off-Target Editing Detection: Binomial Sequencing Sensitivity, UMI Collapsing & Statistical Power](modules/12-off-target-ngs-binomial-power.md); [Virtual Lab: Synthetic ddPCR Titer, Empty/Full Capsid & Off-Target NGS Reconciliation](labs/vector-assay-traces-lab.md) | 13 | 9 |
 | 13 | [Coupled Vector Design Trade-Offs: Packaging, MOI/VCN Window, Capsid Purity & Off-Target Constraints](modules/13-coupled-vector-design-tradeoffs.md); [Coupled Vector-QC & Synthetic Cassette Screening Project Guide (Optional, Ungraded)](assignments/vector-qc-audit-project-guide.md) | 12 | 8 |
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory: 17 modules/lessons (modules 01–12 deepened to MIT 20.320/20.410 first-principles KaTeX derivation rigor with quantitative scaling tables and experimental confounders), 114 public practice items (including 12 derivation-level numeric items and 34 preserved seeded `authored-variants-v1` variants, plus data interpretation, multiple-select, and single-choice items), 80 retrieval cards, 1 synthetic CSV ddPCR/qPCR/UV/NGS virtual lab (`labs/vector-assay-traces-lab.md`), 1 optional vector-QC audit project guide (`assignments/vector-qc-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative-only practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (modules 01–12 deepened to MIT 20.320/20.410 first-principles KaTeX derivation rigor with quantitative scaling tables and experimental confounders), 118 public practice items (numeric, AST-allowlisted symbolic, fixed-axis interactive graph, data interpretation, multiple-select, and single-choice items, including 12 derivation-level numeric items and 34 preserved seeded `authored-variants-v1` variants), 80 retrieval cards, 1 synthetic CSV ddPCR/qPCR/UV/NGS virtual lab (`labs/vector-assay-traces-lab.md`), 1 optional vector-QC audit project guide (`assignments/vector-qc-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative-only practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

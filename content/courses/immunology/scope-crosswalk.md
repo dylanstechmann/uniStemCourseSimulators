@@ -1,6 +1,6 @@
 # Immunology Scope Crosswalk
 
-This crosswalk covers `immunology` version `0.2.0` (14 proposed weeks, 16 modules/lessons; modules 01–12 deepened on 2026-12-19 with first-principles KaTeX derivations, quantitative scaling tables, experimental confounders, 12 additional derivation numeric items [96 → 108], and 12 retrieval cards [64 → 76]). It is an AI-assisted comparison against official public MIT OpenCourseWare and OpenStax comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or clinical validation.
+This crosswalk covers `immunology` version `0.3.0` (14 proposed weeks, 16 modules/lessons, 112 public practice items across 8 item types including +2 AST-allowlisted `symbolic` and +2 fixed-axis `graph` items added on 2026-12-25, preserving 36 seeded variants across 18 randomized items, 76 retrieval cards, and 6 Case studio self-checks; modules 01–12 deepened on 2026-12-19 with first-principles KaTeX derivations, quantitative scaling tables, and experimental confounders). It is an AI-assisted comparison against official public MIT OpenCourseWare and OpenStax comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or clinical validation.
 
 ## Comparator boundaries
 
