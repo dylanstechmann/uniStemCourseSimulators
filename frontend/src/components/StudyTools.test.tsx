@@ -999,11 +999,12 @@ describe("materials and chemical engineering tools", () => {
     );
     expect(within(nav).queryByRole("link", { name: "Dilution" })).toBeNull();
 
-    // Clear track filter restores all tools
+    // Clear track filter restores all tools and moves focus to track select
     await user.click(
       within(banner).getByRole("button", { name: "Clear track filter" }),
     );
     expect(trackSelect).toHaveValue("all");
+    expect(trackSelect).toHaveFocus();
     expect(screen.queryByText(/Filtered to degree track:/)).toBeNull();
     expect(
       within(nav).getByRole("link", { name: "Dilution" }),
@@ -1331,11 +1332,14 @@ describe("materials and chemical engineering tools", () => {
     ).toHaveAttribute("href", "#/tools/wlc-polymer-force?course=biophysics");
     expect(within(nav).queryByRole("link", { name: "Dilution" })).toBeNull();
 
-    // Clearing restores all tools
+    // Clearing restores all tools and moves focus to search input
     await user.click(
       within(banner).getByRole("button", { name: "Show all study tools" }),
     );
     expect(screen.queryByText(/Filtered to course:/)).toBeNull();
+    expect(
+      screen.getByRole("searchbox", { name: "Search study tools" }),
+    ).toHaveFocus();
     expect(
       within(nav).getByRole("link", { name: "Dilution" }),
     ).toBeInTheDocument();

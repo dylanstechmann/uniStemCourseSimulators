@@ -70,7 +70,7 @@ describe("serializeCurveCsv", () => {
 });
 
 describe("StudyToolChart CSV download feedback and live region", () => {
-  it("uses a single persistent role=status live region, auto-clears success after 2s, and keeps failure visible", () => {
+  it("uses a single persistent polite live region without duplicate role=status, auto-clears success after 2s, and keeps failure visible", () => {
     vi.useFakeTimers();
     const createObjectURL = vi.fn(() => "blob:study-chart-csv");
     const revokeObjectURL = vi.fn();

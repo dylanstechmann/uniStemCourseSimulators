@@ -10,6 +10,11 @@ import {
 } from "react";
 import { getTrackCourseIds } from "../curriculumGraph";
 import {
+  removeHashQueryParam,
+  resolveValidCourseFilter,
+  stripFilterQueryParams,
+} from "../filterQuery";
+import {
   studyToolCatalog,
   studyToolCategories,
   studyToolsForCourse,
@@ -283,49 +288,8 @@ function CopyPresetLinkButton({
 const CATEGORY_LOAD_ERROR_MESSAGE =
   "Could not load the calculator bundle for this category. Check your connection or reload the page.";
 
-function stripFilterQueryParams(query?: string): string {
-  if (!query) return "";
-  const params = new URLSearchParams(query);
-  params.delete("course");
-  params.delete("track");
-  return params.toString();
-}
-
-function removeHashQueryParam(
-  paramName: "course" | "track",
-  basePath: string,
-  activeId?: string,
-) {
-  const hash = window.location.hash;
-  if (!hash) return;
-  const raw = hash.startsWith("#") ? hash.slice(1) : hash;
-  const qIdx = raw.indexOf("?");
-  if (qIdx === -1) return;
-  const pathPart = raw.slice(0, qIdx);
-  const params = new URLSearchParams(raw.slice(qIdx + 1));
-  if (!params.has(paramName)) return;
-  params.delete(paramName);
-  const segments = pathPart.split("/").filter(Boolean);
-  const nextPath =
-    segments.length >= 2
-      ? pathPart
-      : activeId
-        ? `${basePath}/${encodeURIComponent(activeId)}`
-        : basePath;
-  const nextQuery = params.toString();
-  window.location.hash = nextQuery ? `${nextPath}?${nextQuery}` : nextPath;
-}
-
-function resolveValidCourseFilter(
-  rawCourseFilter: string | null | undefined,
-  courses: CourseSummary[],
-): string | null {
-  const trimmed = rawCourseFilter?.trim();
-  if (!trimmed) return null;
-  const isKnown =
-    courses.some((course) => course.id === trimmed) ||
-    studyToolsForCourse(trimmed).length > 0;
-  return isKnown ? trimmed : null;
+function hasLinkedStudyTools(courseId: string): boolean {
+  return studyToolsForCourse(courseId).length > 0;
 }
 
 export function StudyTools({
@@ -347,7 +311,7 @@ export function StudyTools({
     ? degreeTracks.find((track) => track.id === initialTrackId)
     : undefined;
   const validCourseFilterProp = useMemo(
-    () => resolveValidCourseFilter(courseFilter, courses),
+    () => resolveValidCourseFilter(courseFilter, courses, hasLinkedStudyTools),
     [courseFilter, courses],
   );
   const [category, setCategory] = useState<StudyToolCategory | "all">("all");
@@ -366,6 +330,8 @@ export function StudyTools({
   );
   const searchId = useId();
   const trackSelectId = useId();
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const trackSelectRef = useRef<HTMLSelectElement>(null);
   const statusHeadingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -504,15 +470,7 @@ export function StudyTools({
     : undefined;
   const [selectedToolId, setSelectedToolId] = useState<StudyToolId>(() => {
     if (
-      activeCourseFilter &&
-      courseToolIdSet &&
-      scopedTools.length > 0 &&
-      (!requestedMeta || !courseToolIdSet.has(requestedMeta.id))
-    ) {
-      return scopedTools[0].id;
-    }
-    if (
-      selectedTrackCourseIds &&
+      (activeCourseFilter || selectedTrackCourseIds) &&
       scopedTools.length > 0 &&
       (!requestedMeta || !scopedToolIdSet.has(requestedMeta.id))
     ) {
@@ -644,6 +602,7 @@ export function StudyTools({
         <div className="filter-field">
           <label htmlFor={searchId}>Search study tools</label>
           <input
+            ref={searchInputRef}
             id={searchId}
             type="search"
             value={query}
@@ -655,6 +614,7 @@ export function StudyTools({
           <div className="track-select-filter">
             <label htmlFor={trackSelectId}>Degree track</label>
             <select
+              ref={trackSelectRef}
               id={trackSelectId}
               value={selectedTrackId}
               onChange={(event) => setSelectedTrackId(event.target.value)}
@@ -719,6 +679,7 @@ export function StudyTools({
               onClick={() => {
                 setActiveCourseFilter(null);
                 removeHashQueryParam("course", "/tools", selectedMeta.id);
+                searchInputRef.current?.focus();
               }}
             >
               Show all study tools
@@ -742,6 +703,7 @@ export function StudyTools({
               onClick={() => {
                 setSelectedTrackId("all");
                 removeHashQueryParam("track", "/tools", selectedMeta.id);
+                (trackSelectRef.current ?? searchInputRef.current)?.focus();
               }}
             >
               Clear track filter

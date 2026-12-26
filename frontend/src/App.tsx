@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { api, ApiError, errorMessage } from "./api";
+import { stripFilterQueryParams } from "./filterQuery";
 import type {
   CourseSummary,
   CurriculumMap,
@@ -366,7 +367,7 @@ export default function App() {
     const controller = new AbortController();
     setSummaryUnavailable(false);
     api
-      .getLearningSummary({ signal: controller.signal })
+      .learningSummary({ signal: controller.signal })
       .then((response) => {
         if (controller.signal.aborted) return;
         setLearningSummary(
@@ -417,10 +418,10 @@ export default function App() {
       : undefined;
   const routeToolId = page === "tools" ? decode(segments[1]) : undefined;
   const routeProtocolId = page === "bench" ? decode(segments[1]) : undefined;
-  const simulatorParams = new URLSearchParams(routeQuery);
-  simulatorParams.delete("course");
-  simulatorParams.delete("track");
-  const simulatorQuery = simulatorParams.toString();
+  const simulatorQuery =
+    page === "tools" || page === "bench"
+      ? stripFilterQueryParams(routeQuery)
+      : "";
   const currentEnrollments = enrollments.filter((enrollment) =>
     courses.some(
       (course) =>

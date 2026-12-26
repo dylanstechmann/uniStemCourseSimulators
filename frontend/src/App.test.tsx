@@ -1711,7 +1711,7 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
       },
     ]);
     vi.spyOn(api, "bookmarks").mockResolvedValue([]);
-    vi.spyOn(api, "getLearningSummary").mockResolvedValue({
+    vi.spyOn(api, "learningSummary").mockResolvedValue({
       courses: [
         {
           course_id: "biophysics",
@@ -1774,7 +1774,7 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
     ).toBeInTheDocument();
   });
 
-  it("degrades gracefully with a non-blocking notice when getLearningSummary rejects while still rendering enrolled cards", async () => {
+  it("degrades gracefully with a non-blocking notice when learningSummary rejects while still rendering enrolled cards", async () => {
     const bioCourse: Course = {
       id: "biophysics",
       title: "Biophysics",
@@ -1824,7 +1824,7 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
     ]);
     vi.spyOn(api, "bookmarks").mockResolvedValue([]);
     const summarySpy = vi
-      .spyOn(api, "getLearningSummary")
+      .spyOn(api, "learningSummary")
       .mockRejectedValue(new ApiError("Service unavailable", 503));
 
     window.location.hash = "/learning";
@@ -1848,7 +1848,7 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
     );
   });
 
-  it("gates getLearningSummary strictly on #/learning with enrollments and clears prior user counts on direct account switch", async () => {
+  it("gates learningSummary strictly on #/learning with enrollments and clears prior user counts on direct account switch", async () => {
     const user = userEvent.setup();
     const bioCourse: Course = {
       id: "biophysics",
@@ -1977,7 +1977,7 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
     });
 
     const summarySpy = vi
-      .spyOn(api, "getLearningSummary")
+      .spyOn(api, "learningSummary")
       .mockResolvedValueOnce({
         courses: [
           {
@@ -1993,13 +1993,13 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
       })
       .mockReturnValueOnce(userBSummaryPromise);
 
-    // 1. Visiting #/courses does NOT call getLearningSummary
+    // 1. Visiting #/courses does NOT call learningSummary
     window.location.hash = "/courses";
     render(<App />);
     await screen.findByRole("heading", { name: "Course catalog" });
     expect(summarySpy).not.toHaveBeenCalled();
 
-    // 2. Visiting #/course/biophysics does NOT call getLearningSummary
+    // 2. Visiting #/course/biophysics does NOT call learningSummary
     act(() => {
       window.location.hash = "/course/biophysics";
       window.dispatchEvent(new HashChangeEvent("hashchange"));
@@ -2007,7 +2007,7 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
     await screen.findByRole("heading", { name: "Biophysics", level: 1 });
     expect(summarySpy).not.toHaveBeenCalled();
 
-    // 3. Visiting #/learning calls getLearningSummary once for guest-a
+    // 3. Visiting #/learning calls learningSummary once for guest-a
     await user.click(screen.getByRole("link", { name: /My learning/ }));
     expect(
       await screen.findByText("9 / 10 lessons marked read"),
@@ -2121,5 +2121,106 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
     expect(
       screen.getByText("Kuhn length b").nextElementSibling,
     ).toHaveTextContent("84 nm");
+  });
+
+  it("keeps active BenchPractice ProtocolRunner mounted when clearing ?course= because App strips filter query params", async () => {
+    const user = userEvent.setup();
+    const bioCourse: Course = {
+      id: "biophysics",
+      title: "Biophysics",
+      description: "Mechanics and transport.",
+      domain: "Life sciences",
+      level: "Year 3",
+      maturity: "partial",
+      version: "0.3.0",
+      lesson_count: 10,
+      limitations: [],
+      prerequisites: {
+        course_ids: [],
+        recommended_course_ids: [],
+        concurrent_course_ids: [],
+        knowledge: [],
+        statement: "",
+      },
+      outcomes: [],
+      lesson_objectives: [],
+      modules: [],
+      weeks: [],
+      syllabus_markdown: "Biophysics syllabus.",
+      license: "CC-BY-4.0",
+      review_status: "unreviewed",
+      assessment_policy: {},
+    };
+    const dlsProtocol = {
+      id: "dls-nanoparticle-sizing-and-dlvo-triage",
+      version: "0.1.0",
+      title:
+        "Dynamic light scattering (DLS) nanoparticle sizing & DLVO stability triage",
+      layer: 0,
+      summary: "Check nanoparticle sizing and colloidal stability.",
+      scenario: "DLS triage scenario.",
+      actions: [
+        { name: "check_cuvettes", label: "Check cuvettes", params: [] },
+      ],
+      limitations: ["Formative practice only."],
+      sources: [],
+    };
+    const otherProtocol = {
+      ...dlsProtocol,
+      id: "micropipette-gravimetric-verification",
+      title: "Gravimetric verification of a 1000 µL micropipette",
+    };
+
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: null,
+      csrf_token: null,
+    });
+    vi.spyOn(api, "courses").mockResolvedValue([bioCourse]);
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    vi.spyOn(api, "curriculum").mockResolvedValue({
+      schema_version: "1.0",
+      description: "Test map",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+    });
+    vi.spyOn(api, "benchProtocols").mockResolvedValue([
+      otherProtocol,
+      dlsProtocol,
+    ]);
+    vi.spyOn(api, "benchProtocol").mockResolvedValue(dlsProtocol);
+    vi.spyOn(api, "benchReplay").mockResolvedValue({
+      protocol_id: dlsProtocol.id,
+      protocol_version: "0.1.0",
+      seed: 4242,
+      mode: "guided",
+      finished: false,
+      clock_minutes: 1.5,
+      guidance: ["Inspect the cuvette."],
+      panels: [{ title: "Instrument", rows: [["Status", "Ready"]] }],
+      log: [],
+      debrief: null,
+    });
+
+    window.location.hash = "/bench?course=biophysics";
+    render(<App />);
+    await user.click(
+      await screen.findByRole(
+        "button",
+        { name: "Start run" },
+        { timeout: 5000 },
+      ),
+    );
+    expect(await screen.findByText("(clock 1.5 min)")).toBeInTheDocument();
+
+    // Clicking "Show all bench labs" transitions to #/bench/<protocolId> without remounting ProtocolRunner
+    await user.click(
+      screen.getByRole("button", { name: "Show all bench labs" }),
+    );
+    expect(window.location.hash).toBe(`#/bench/${dlsProtocol.id}`);
+    expect(screen.getByText("(clock 1.5 min)")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: dlsProtocol.title }),
+    ).toBeInTheDocument();
   });
 });

@@ -22,10 +22,10 @@ Manifest fields support workload/duration, prerequisites, outcomes, lessons, ass
 
 After the 4-category lazy split (`foundational`, `regenerative`, `autonomous-labs`, `facilities-nuclear`), adding a calculator touches four files:
 
-1. `frontend/src/studyToolCatalog.ts` — add lightweight catalog metadata (`id`, `category`, `title`, `description`, `courseIds`).
+1. `frontend/src/studyToolCatalog.ts` — add the new ID to the `StudyToolId` union type and add lightweight catalog metadata (`id`, `category`, `title`, `description`, `courseIds`).
 2. `frontend/src/studyToolSearchIndex.ts` — add the plain-text equation to `STUDY_TOOL_EQUATIONS` (the single source of truth hydrated at runtime by `hydrateCategoryTools()`, **not** duplicated in `*Tools.ts`).
-3. `frontend/src/studyTools/<category>Tools.ts` — add the calculator specification (`id`, `equationTex`, `assumptions`, `fields`, optional `controls`, omitting any duplicate `equation`) and solver logic.
-4. `frontend/src/studyToolCurves/<category>Curves.ts` — add the interactive response-curve generator.
+3. `frontend/src/studyTools/<prefix>Tools.ts` — add the calculator specification (`id`, `equationTex`, `assumptions`, `fields`, optional `controls`, omitting any duplicate `equation`) and solver logic using exact file prefixes `foundational`, `regenerative`, `autonomous`, `facilities` corresponding to the 4 category IDs (`foundational`, `regenerative`, `autonomous-labs`, `facilities-nuclear`).
+4. `frontend/src/studyToolCurves/<prefix>Curves.ts` — add the interactive response-curve generator using the matching `<prefix>` (`foundational`, `regenerative`, `autonomous`, `facilities`).
 
 Do **not** import the eager test-only barrels `frontend/src/studyTools.ts` or `frontend/src/studyToolCurves.ts` in production UI modules; import metadata from `frontend/src/studyToolCatalog.ts` and load runtime category chunks via `loadStudyToolCategory()` in `frontend/src/studyTools/categoryLoader.ts`.
 

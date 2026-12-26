@@ -581,7 +581,8 @@ describe("bench practice", () => {
       vi.spyOn(api, "benchProtocol").mockResolvedValue(protocol);
       const replay = vi
         .spyOn(api, "benchReplay")
-        .mockResolvedValueOnce(run({ seed: 4242 }));
+        .mockResolvedValueOnce(run({ seed: 4242 }))
+        .mockResolvedValueOnce(run({ seed: 5150 }));
 
       render(<BenchPractice protocolId={protocol.id} />);
       const seedField = await screen.findByLabelText("Replay seed (optional)");
@@ -636,6 +637,18 @@ describe("bench practice", () => {
       await user.click(copyBtn);
       expect(copyBtn).toBeEnabled();
       expect(status.textContent).toBe("Copy failed");
+
+      // Starting a second run with a different seed while "Copied seed" is visible clears status immediately
+      await user.click(copyBtn);
+      expect(status.textContent).toBe("Copied seed");
+      await user.clear(seedField);
+      await user.type(seedField, "5150");
+      await user.click(screen.getByRole("button", { name: "Start a new run" }));
+      await waitFor(() =>
+        expect(replay).toHaveBeenCalledWith(protocol.id, 5150, "guided", []),
+      );
+      expect(screen.getByText("5150")).toBeInTheDocument();
+      expect(status.textContent).toBe("");
     } finally {
       Object.defineProperty(navigator, "clipboard", {
         configurable: true,
@@ -979,11 +992,12 @@ describe("bench practice", () => {
       within(nav).queryByRole("link", { name: asepticProtocol.title }),
     ).toBeNull();
 
-    // Clear track filter restores all protocols
+    // Clear track filter restores all protocols and moves focus to track select
     await user.click(
       within(banner).getByRole("button", { name: "Clear track filter" }),
     );
     expect(trackSelect).toHaveValue("all");
+    expect(trackSelect).toHaveFocus();
     expect(screen.queryByText(/Filtered to degree track:/)).toBeNull();
     expect(
       within(nav).getByRole("link", { name: asepticProtocol.title }),
@@ -1088,7 +1102,7 @@ describe("bench practice", () => {
       within(nav).queryByRole("link", { name: asepticProtocol.title }),
     ).toBeNull();
 
-    // Clear course filter and search by related course title ("Aseptic Cell Culture")
+    // Clear course filter, restore focus to search input, and search by related course title ("Aseptic Cell Culture")
     await user.click(
       within(banner).getByRole("button", { name: "Show all bench labs" }),
     );
@@ -1097,6 +1111,7 @@ describe("bench practice", () => {
     const searchInput = screen.getByRole("searchbox", {
       name: "Search bench protocols",
     });
+    expect(searchInput).toHaveFocus();
     await user.type(searchInput, "Aseptic Cell Culture");
     expect(
       within(nav).getByRole("link", { name: asepticProtocol.title }),

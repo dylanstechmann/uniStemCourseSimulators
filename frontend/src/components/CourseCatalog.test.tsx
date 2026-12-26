@@ -1217,6 +1217,13 @@ describe("catalog maturity and filtering", () => {
         name: "Foundations of Cell and Molecular Biology",
       }),
     ).toBeInTheDocument();
+
+    // Clicking "Show all tracks" in .track-filter-status clears the track filter and moves focus to the catalog heading
+    await user.click(screen.getByRole("button", { name: "Show all tracks" }));
+    expect(container.querySelector(".track-filter-status")).toBeNull();
+    expect(
+      screen.getByRole("heading", { name: "Course catalog", level: 2 }),
+    ).toHaveFocus();
   });
 
   afterEach(() => {

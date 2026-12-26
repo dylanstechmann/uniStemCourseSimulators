@@ -354,16 +354,80 @@ def test_learning_summary_ignores_deleted_lessons_and_missing_courses(app, enrol
 
 
 def test_learning_summary_skips_outdated_content_version_until_upgraded(app, enrolled, content_root):
-    assert len(enrolled.get("/api/v1/learning/summary").json()["courses"]) == 1
+    # Clone and enroll a second current course alongside test-course, with progress and a scheduled card.
+    _clone_fixture_course(content_root, "current-course")
+    assert enrolled.post("/api/v1/enrollments", json={"course_id": "current-course"}).status_code == 201
+    assert enrolled.patch("/api/v1/progress/current-course/lesson-one", json={"completed": True}).status_code == 200
+    assert (
+        enrolled.post("/api/v1/courses/current-course/cards/control-card/reviews", json={"rating": "good"}).status_code
+        == 201
+    )
 
-    # Bump authored course version on disk so the learner's enrollment is pinned to an older version.
+    initial = enrolled.get("/api/v1/learning/summary")
+    assert initial.status_code == 200
+    assert {item["course_id"] for item in initial.json()["courses"]} == {"test-course", "current-course"}
+
+    # Bump authored version of test-course on disk so its enrollment is pinned to an older version.
     manifest_path = content_root / "courses" / "test-course" / "course.json"
     manifest = json.loads(manifest_path.read_text())
     manifest["version"] = "0.2.0"
     manifest_path.write_text(json.dumps(manifest))
     _bump_mtime(manifest_path)
 
-    # With zero eligible courses, Progress and CardReview queries are not even issued.
+    # Current course still appears with accurate counts; only outdated test-course is omitted.
+    outdated_response = enrolled.get("/api/v1/learning/summary")
+    assert outdated_response.status_code == 200
+    assert outdated_response.json() == {
+        "courses": [
+            {
+                "course_id": "current-course",
+                "completed_lessons": 1,
+                "total_lessons": 1,
+                "due_cards": 0,
+                "new_cards": 0,
+                "scheduled_cards": 1,
+                "total_cards": 1,
+            }
+        ]
+    }
+    _assert_queue_parity(enrolled, "current-course")
+
+    # Explicitly upgrading the test-course enrollment version restores it alongside current-course.
+    upgrade = enrolled.put("/api/v1/enrollments/test-course/version")
+    assert upgrade.status_code == 200
+    assert upgrade.json()["content_version"] == "0.2.0"
+
+    restored = enrolled.get("/api/v1/learning/summary")
+    assert restored.status_code == 200
+    by_id = {item["course_id"]: item for item in restored.json()["courses"]}
+    assert set(by_id) == {"test-course", "current-course"}
+    assert by_id["current-course"] == {
+        "course_id": "current-course",
+        "completed_lessons": 1,
+        "total_lessons": 1,
+        "due_cards": 0,
+        "new_cards": 0,
+        "scheduled_cards": 1,
+        "total_cards": 1,
+    }
+    assert by_id["test-course"] == {
+        "course_id": "test-course",
+        "completed_lessons": 0,
+        "total_lessons": 1,
+        "due_cards": 0,
+        "new_cards": 1,
+        "scheduled_cards": 0,
+        "total_cards": 1,
+    }
+
+
+def test_learning_summary_all_outdated_skips_progress_and_review_queries(app, enrolled, content_root):
+    manifest_path = content_root / "courses" / "test-course" / "course.json"
+    manifest = json.loads(manifest_path.read_text())
+    manifest["version"] = "0.2.0"
+    manifest_path.write_text(json.dumps(manifest))
+    _bump_mtime(manifest_path)
+
     statements: list[str] = []
 
     def count_sql(_conn, _cursor, statement, *_args):
@@ -378,15 +442,6 @@ def test_learning_summary_skips_outdated_content_version_until_upgraded(app, enr
     assert outdated_response.status_code == 200
     assert outdated_response.json() == {"courses": []}
     assert all("card_reviews" not in stmt and "progress" not in stmt for stmt in statements)
-
-    # Explicitly upgrading the enrollment version restores the course to the summary.
-    upgrade = enrolled.put("/api/v1/enrollments/test-course/version")
-    assert upgrade.status_code == 200
-    assert upgrade.json()["content_version"] == "0.2.0"
-
-    restored = enrolled.get("/api/v1/learning/summary")
-    assert restored.status_code == 200
-    assert [item["course_id"] for item in restored.json()["courses"]] == ["test-course"]
 
 
 def test_enrollments_and_learning_summary_ordering(app, enrolled, content_root):

@@ -1461,7 +1461,13 @@ export function CourseCatalog({
               </>
             )}
           </p>
-          <button type="button" onClick={() => setTrackId("all")}>
+          <button
+            type="button"
+            onClick={() => {
+              setTrackId("all");
+              catalogHeadingRef.current?.focus();
+            }}
+          >
             Show all tracks
           </button>
         </div>

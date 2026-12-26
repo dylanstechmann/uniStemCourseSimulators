@@ -126,7 +126,7 @@ export const api = {
     ),
   sources: () => request<Source[]>("/sources"),
   enrollments: () => request<Enrollment[]>("/enrollments"),
-  getLearningSummary: (options?: { signal?: AbortSignal }) =>
+  learningSummary: (options?: { signal?: AbortSignal }) =>
     request<LearningSummaryResponse>(
       "/learning/summary",
       "GET",

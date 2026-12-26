@@ -18,6 +18,11 @@ import {
   type BenchCategory,
 } from "../benchCatalog";
 import { getTrackCourseIds } from "../curriculumGraph";
+import {
+  removeHashQueryParam,
+  resolveValidCourseFilter,
+  stripFilterQueryParams,
+} from "../filterQuery";
 import HemocytometerField from "./HemocytometerField";
 import { SCHEMATIC_PROTOCOLS } from "./benchSchematics/registry";
 import type {
@@ -370,49 +375,8 @@ function initialValue(param: BenchParam): BenchParamValue {
   return "";
 }
 
-function stripFilterQueryParams(query?: string): string {
-  if (!query) return "";
-  const params = new URLSearchParams(query);
-  params.delete("course");
-  params.delete("track");
-  return params.toString();
-}
-
-function removeHashQueryParam(
-  paramName: "course" | "track",
-  basePath: string,
-  activeId?: string,
-) {
-  const hash = window.location.hash;
-  if (!hash) return;
-  const raw = hash.startsWith("#") ? hash.slice(1) : hash;
-  const qIdx = raw.indexOf("?");
-  if (qIdx === -1) return;
-  const pathPart = raw.slice(0, qIdx);
-  const params = new URLSearchParams(raw.slice(qIdx + 1));
-  if (!params.has(paramName)) return;
-  params.delete(paramName);
-  const segments = pathPart.split("/").filter(Boolean);
-  const nextPath =
-    segments.length >= 2
-      ? pathPart
-      : activeId
-        ? `${basePath}/${encodeURIComponent(activeId)}`
-        : basePath;
-  const nextQuery = params.toString();
-  window.location.hash = nextQuery ? `${nextPath}?${nextQuery}` : nextPath;
-}
-
-function resolveValidCourseFilter(
-  rawCourseFilter: string | null | undefined,
-  courses: CourseSummary[],
-): string | null {
-  const trimmed = rawCourseFilter?.trim();
-  if (!trimmed) return null;
-  const isKnown =
-    courses.some((course) => course.id === trimmed) ||
-    benchProtocolsForCourse(trimmed).length > 0;
-  return isKnown ? trimmed : null;
+function hasLinkedBenchProtocols(courseId: string): boolean {
+  return benchProtocolsForCourse(courseId).length > 0;
 }
 
 export function BenchPractice({
@@ -434,7 +398,8 @@ export function BenchPractice({
     ? degreeTracks.find((track) => track.id === initialTrackId)
     : undefined;
   const validCourseFilterProp = useMemo(
-    () => resolveValidCourseFilter(courseFilter, courses),
+    () =>
+      resolveValidCourseFilter(courseFilter, courses, hasLinkedBenchProtocols),
     [courseFilter, courses],
   );
   const [protocols, setProtocols] = useState<BenchProtocolSummary[]>([]);
@@ -459,6 +424,8 @@ export function BenchPractice({
   const [error, setError] = useState("");
   const searchId = useId();
   const trackSelectId = useId();
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const trackSelectRef = useRef<HTMLSelectElement>(null);
 
   useEffect(() => {
     if (lastAppliedCourseFilterRef.current === validCourseFilterProp) {
@@ -653,17 +620,12 @@ export function BenchPractice({
   ]);
 
   const selected =
-    (activeCourseFilter &&
-    courseProtocolIdSet &&
+    ((activeCourseFilter || selectedTrackCourseIds) &&
     scopedProtocols.length > 0 &&
-    (!selectedProtocolId || !courseProtocolIdSet.has(selectedProtocolId))
+    (!selectedProtocolId || !scopedProtocolIdSet.has(selectedProtocolId))
       ? scopedProtocols[0]
-      : selectedTrackCourseIds &&
-          scopedProtocols.length > 0 &&
-          (!selectedProtocolId || !scopedProtocolIdSet.has(selectedProtocolId))
-        ? scopedProtocols[0]
-        : protocols.find((item) => item.id === selectedProtocolId) ||
-          scopedProtocols[0]) || protocols[0];
+      : protocols.find((item) => item.id === selectedProtocolId) ||
+        scopedProtocols[0]) || protocols[0];
   const runnerQuery = useMemo(
     () => stripFilterQueryParams(initialQuery),
     [initialQuery],
@@ -712,6 +674,7 @@ export function BenchPractice({
           <div className="filter-field">
             <label htmlFor={searchId}>Search bench protocols</label>
             <input
+              ref={searchInputRef}
               id={searchId}
               type="search"
               value={query}
@@ -723,6 +686,7 @@ export function BenchPractice({
             <div className="track-select-filter">
               <label htmlFor={trackSelectId}>Degree track</label>
               <select
+                ref={trackSelectRef}
                 id={trackSelectId}
                 value={selectedTrackId}
                 onChange={(event) => setSelectedTrackId(event.target.value)}
@@ -791,6 +755,7 @@ export function BenchPractice({
               onClick={() => {
                 setActiveCourseFilter(null);
                 removeHashQueryParam("course", "/bench", selected?.id);
+                searchInputRef.current?.focus();
               }}
             >
               Show all bench labs
@@ -814,6 +779,7 @@ export function BenchPractice({
               onClick={() => {
                 setSelectedTrackId("all");
                 removeHashQueryParam("track", "/bench", selected?.id);
+                (trackSelectRef.current ?? searchInputRef.current)?.focus();
               }}
             >
               Clear track filter
