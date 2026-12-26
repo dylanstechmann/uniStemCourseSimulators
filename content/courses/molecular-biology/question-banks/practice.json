@@ -5886,6 +5886,230 @@
           "2026-12-25 (0.3.0): Original synthetic molecular biology interactive graph item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "molecular-biology-14:perturbation-trace-audit-structured",
+      "type": "structured",
+      "prompt": "Complete the three-criterion quantitative reconciliation audit across labs/transcription-perturbation-traces.csv (records MB01–MB06, RT = 0.616 kcal/mol).",
+      "response_fields": [
+        {
+          "id": "mb04_pfaffl_vs_livak",
+          "type": "single_choice",
+          "prompt": "In record MB04 (E_target = 0.68, ΔCq_target = +7.00, E_ref = 1.00, ΔCq_ref = 0.00, RNA-seq 13.0/500.0 = 0.0260, CRISPRi f_tx = 0.0244), how do naive Livak 2^(−ΔΔCq) and efficiency-corrected Pfaffl fold-changes reconcile?",
+          "options": [
+            "Naive Livak gives 0.0265 and Pfaffl gives 0.00781, showing CRISPRi over-predicted repression 3.4×",
+            "Naive 2^(−7.00) = 0.00781 underestimates residual expression 3.39× due to E_target = 0.68, whereas Pfaffl 1.68^(−7.00) = 0.0265 reconciles cleanly with RNA-seq (0.0260) and CRISPRi (0.0244)",
+            "Because E_target < 0.90, qPCR and RNA-seq both agree on 0.00781 while CRISPRi is off by 3.39×",
+            "Efficiency correction increases apparent repression, driving Pfaffl below 0.0020"
+          ],
+          "points": 1
+        },
+        {
+          "id": "mb03_mismatch_thermodynamics",
+          "type": "single_choice",
+          "prompt": "In record MB03 (m = 2 mismatches, ΔΔG_mm = 2.40 kcal/mol, K_d0 = 0.50 nM, C = 20.0 nM), how do mismatch-penalized K_d(2) and predicted residual transcription f_tx = 1 / (1 + C / K_d(2)) compare against RNA-seq ratio 130.0 / 250.0 = 0.520?",
+          "options": [
+            "K_d(2) = 1.95 nM and f_tx = 0.0888, proving two mismatches leave near-complete repression",
+            "K_d(2) = 24.61 nM and f_tx = 0.0244 because C = 20.0 nM fully saturates all mismatched sites",
+            "K_d(2) = 24.61 nM and f_tx = 0.5516, quantitatively matching the weakened knockdown seen in RNA-seq (0.520) and Pfaffl qPCR (0.520)",
+            "K_d(2) = 49.21 nM and f_tx = 0.980 because ΔΔG_mm multiplies K_d0 by 100"
+          ],
+          "points": 1
+        },
+        {
+          "id": "batch_correlation_and_mb05_blank",
+          "type": "single_choice",
+          "prompt": "Across MB01–MB06, MB01 and MB02 share replicate_group = G1-batch-A while MB05 leaves rnaseq_tpm_pert blank (evidence_status = rnaseq-channel-unrecorded). What audit rule governs both?",
+          "options": [
+            "Count at most 5 distinct batch groups rather than 6 independent replicates, and keep MB05's RNA-seq ratio explicitly unrecorded rather than imputing 0 TPM",
+            "Fill MB05's blank rnaseq_tpm_pert with 0.0 TPM (implying 100% knockdown) and treat all 6 rows as independent biological replicates",
+            "Average MB01 and MB02 into a single mismatch count m = 0.5 and overwrite MB05 with its Pfaffl qPCR ratio",
+            "Exclude MB01, MB02, and MB05 completely because batch tags invalidate thermodynamic K_d calculations"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "molecular-biology-14-objective-1",
+        "molecular-biology-14-objective-2",
+        "molecular-biology-14-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mb04_pfaffl_vs_livak",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "mb03_mismatch_thermodynamics",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "batch_correlation_and_mb05_blank",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "mb04_pfaffl_vs_livak",
+            "criterion": "Diagnoses the 3.39× naive Livak underestimation in MB04 and reconciles Pfaffl (0.0265) with RNA-seq and CRISPRi.",
+            "points": 1,
+            "evidence": [
+              "Livak 2^(−7) = 0.00781 vs Pfaffl 1.68^(−7) = 0.0265",
+              "reconciles with RNA-seq 0.0260 and CRISPRi 0.0244"
+            ]
+          },
+          {
+            "id": "mb03_mismatch_thermodynamics",
+            "criterion": "Computes MB03 K_d(2) = 24.61 nM and f_tx = 0.5516 matching weakened RNA-seq and Pfaffl repression.",
+            "points": 1,
+            "evidence": [
+              "K_d(2) = 0.50 × exp(2.40/0.616) = 24.61 nM",
+              "f_tx = 0.5516 tracks RNA-seq 0.520 and Pfaffl 0.520"
+            ]
+          },
+          {
+            "id": "batch_correlation_and_mb05_blank",
+            "criterion": "Flags correlated G1-batch-A rows (≤5 batch groups) and preserves blank MB05 RNA-seq cells without zero-filling.",
+            "points": 1,
+            "evidence": [
+              "MB01/MB02 correlated in G1-batch-A",
+              "MB05 rnaseq_tpm_pert preserved as unrecorded"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare 1.68^(−7) vs 2^(−7) in MB04, evaluate K_d(2) = K_d0 exp(ΔΔG_mm/RT) in MB03, and audit G1-batch-A plus blank MB05.",
+        "solution": "In MB04, low efficiency (0.68) causes naive 2^(−7) = 0.00781 to understate residual expression 3.39× relative to Pfaffl 0.0265, RNA-seq 0.0260, and CRISPRi 0.0244. In MB03, K_d(2) = 24.61 nM gives f_tx = 0.5516 matching RNA-seq 0.520. MB01/MB02 share batch G1-batch-A (≤5 groups) and MB05's blank RNA-seq channel stays unrecorded.",
+        "lesson_ids": [
+          "molecular-biology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-26 (0.4.0): Original synthetic molecular biology multi-criterion structured analytic-rubric item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-biology-16:causal-vs-associative-audit-structured",
+      "type": "structured",
+      "prompt": "Complete the three-criterion causal-versus-associative perturbation audit for synthetic study SynthAudit-15A (Locus-Z and Locus-W).",
+      "response_fields": [
+        {
+          "id": "locus_z_compositional_artifact",
+          "type": "single_choice",
+          "prompt": "At Locus-Z, RNA-seq TPM drops 5-fold (250 to 50 TPM) when an induced stress gene expands total library RPK 5-fold, while DESeq2 median-of-ratios normalized counts stay 1000 vs. 1020 (ratio 1.02). What mechanism does this diagnose?",
+          "options": [
+            "Direct 5-fold transcriptional repression of Locus-Z masked by DESeq2 over-normalization",
+            "A 5-fold acceleration in Locus-Z exon skipping driven by NMD",
+            "A pure TPM compositional library-depth artifact from the expanded ∑RPK denominator, refuting direct transcriptional repression of Locus-Z",
+            "Off-target dCas9 binding at Locus-Z that lowers TPM without changing raw molecule counts"
+          ],
+          "points": 1
+        },
+        {
+          "id": "locus_w_decay_vs_synthesis",
+          "type": "single_choice",
+          "prompt": "At Locus-W, steady-state mRNA falls 4-fold (80.0 to 20.0 molecules) while nascent transcription rate stays constant at α_m = 8.0 min⁻¹. Using m_ss = α_m / γ_m, what shift in γ_m and half-life t_1/2 = ln(2) / γ_m is proven, and which orthogonal control tests on-target causality?",
+          "options": [
+            "Decay rate accelerated 4-fold from γ_m = 0.100 to 0.400 min⁻¹ (t_1/2 dropping from 6.93 to 1.73 min), diagnosing post-transcriptional destabilization; synonymous guide-resistant rescue tests on-target causality",
+            "Initiation rate α_m fell 4-fold to 2.0 min⁻¹ at constant γ_m = 0.100 min⁻¹, proving direct promoter repression",
+            "Decay rate slowed 4-fold from 0.400 to 0.100 min⁻¹ (t_1/2 rising to 6.93 min), proving transcriptional pausing",
+            "Steady-state mRNA alone proves promoter occupancy without needing nascent RNA or rescue controls"
+          ],
+          "points": 1
+        },
+        {
+          "id": "nonclinical_perturbation_boundary",
+          "type": "single_choice",
+          "prompt": "When reporting findings from synthetic causal perturbation audits in this course, which boundary strictly governs interpretation?",
+          "options": [
+            "Resolving a post-transcriptional decay shift validates a human therapeutic oligonucleotide target and dosing schedule",
+            "All loci, thermodynamic constants, and sequencing tables are unreviewed, formative-only synthetic abstractions excluding human dosing, clinical gene-therapy trials, FDA/EMA review, and wet-lab protocols",
+            "Passing the causal-audit rubric authorizes wet-lab CRISPR transfection and clinical diagnostic cutoff calibration",
+            "Reconciling DESeq2 counts and nascent RNA eliminates the need for independent human subject-matter review"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "molecular-biology-16-objective-1",
+        "molecular-biology-16-objective-2",
+        "molecular-biology-16-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "locus_z_compositional_artifact",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "locus_w_decay_vs_synthesis",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "nonclinical_perturbation_boundary",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "locus_z_compositional_artifact",
+            "criterion": "Separates TPM compositional denominator inflation from true transcriptional repression via DESeq2 size-factor ratio 1.02.",
+            "points": 1,
+            "evidence": [
+              "DESeq2 ratio 1020/1000 = 1.02 refutes repression",
+              "5× TPM drop reflects ∑RPK expansion"
+            ]
+          },
+          {
+            "id": "locus_w_decay_vs_synthesis",
+            "criterion": "Derives 4× decay acceleration (γ_m: 0.100 -> 0.400 min⁻¹, t_1/2: 6.93 -> 1.73 min) and selects synonymous rescue control.",
+            "points": 1,
+            "evidence": [
+              "constant α_m = 8.0 min⁻¹ proves γ_m rose 4×",
+              "synonymous guide-resistant allele tests on-target causality"
+            ]
+          },
+          {
+            "id": "nonclinical_perturbation_boundary",
+            "criterion": "Enforces unreviewed, formative-only, non-clinical, non-dosing, and non-operational boundaries.",
+            "points": 1,
+            "evidence": [
+              "synthetic abstractions only",
+              "excludes human dosing, clinical trials, FDA/EMA, and wet-lab protocols"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check DESeq2 ratio 1020/1000 at Locus-Z, solve γ_m = α_m / m_ss and t_1/2 = ln(2)/γ_m at Locus-W, and verify non-clinical boundaries.",
+        "solution": "Locus-Z's stable DESeq2 ratio (1.02) shows its 5× TPM drop is a compositional library artifact. Locus-W's constant α_m = 8.0 min⁻¹ proves γ_m quadrupled from 0.100 to 0.400 min⁻¹ (t_1/2 from 6.93 to 1.73 min), requiring synonymous rescue to verify on-target causality. All audits stay strictly synthetic, unreviewed, formative-only, and non-clinical.",
+        "lesson_ids": [
+          "molecular-biology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-26 (0.4.0): Original synthetic molecular biology multi-criterion structured analytic-rubric item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

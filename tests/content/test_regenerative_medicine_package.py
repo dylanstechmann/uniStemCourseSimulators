@@ -1,4 +1,4 @@
-"""Regenerative Medicine 0.3.0 package validation, link-only provenance, CSV & independent recalculations."""
+"""Regenerative Medicine 0.4.0 package validation, link-only provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -343,7 +343,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_regenerative_medicine_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.4.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -352,9 +352,10 @@ def test_regenerative_medicine_package_structure_provenance_and_exclusions():
 
     assert len(MANIFEST["modules"]) == 16 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 48
-    assert len(BANK) == 112 and len(CARDS) == 76 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 76 and len(CASES) == 6
     assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
     assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 2
     assert len(SOURCE_MAP["modules"]) == 16
     for assessment in MANIFEST["assessments"]:
         if assessment["question_ids"]:
@@ -541,3 +542,42 @@ def test_regenerative_medicine_symbolic_and_graph_items_grade():
             f"{CID}-3:graph-max-slab-thickness-vs-o2-consumption",
         ),
     )
+
+
+def test_regenerative_medicine_structured_items_grade_full_partial_and_wrong():
+    expected_ids = (
+        f"{CID}-12:construct-trace-audit-structured",
+        f"{CID}-15:multiscale-identifiability-audit-structured",
+    )
+    for qid in expected_ids:
+        item = BANK[qid]
+        assert item["type"] == "structured"
+        specs = item["solution_spec"]["field_specs"]
+        fields = {f["id"]: f for f in item["response_fields"]}
+        good = {s["id"]: str(s["answer"]) for s in specs}
+        bad = {
+            s["id"]: str((s["answer"] + 1) % len(fields[s["id"]]["options"]))
+            for s in specs
+        }
+        partial_one = {**bad, specs[0]["id"]: good[specs[0]["id"]]}
+        partial_two = {**good, specs[-1]["id"]: bad[specs[-1]["id"]]}
+
+        res_full = grade(item, AttemptRequest(response=good))
+        assert res_full.correct and res_full.score == pytest.approx(float(item["points"])), qid
+        assert res_full.feedback.diagnosis == "structured_rubric_complete", qid
+
+        res_p1 = grade(item, AttemptRequest(response=partial_one))
+        assert not res_p1.correct and res_p1.score == pytest.approx(1.0), qid
+        assert res_p1.feedback.diagnosis == "structured_rubric_partial", qid
+
+        res_p2 = grade(item, AttemptRequest(response=partial_two))
+        assert not res_p2.correct and res_p2.score == pytest.approx(2.0), qid
+        assert res_p2.feedback.diagnosis == "structured_rubric_partial", qid
+
+        res_bad = grade(item, AttemptRequest(response=bad))
+        assert not res_bad.correct and res_bad.score == pytest.approx(0.0), qid
+        assert res_bad.feedback.diagnosis == "structured_rubric_incorrect", qid
+
+        res_malformed = grade(item, AttemptRequest(response="not-a-dict"))
+        assert not res_malformed.correct and res_malformed.score == pytest.approx(0.0), qid
+        assert res_malformed.feedback.diagnosis == "malformed_response", qid

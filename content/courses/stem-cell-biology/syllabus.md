@@ -1,6 +1,6 @@
 # Stem Cell Biology
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.4.0.**
 
 Quantitative stem-cell biology connecting developmental potency and Shannon lineage-state entropy, Markov self-renewal branching, bistable pluripotency gene-regulatory ODEs, epigenetic chromatin memory, naive/primed signaling flux, reprogramming kinetics, hematopoietic and intestinal crypt niche drift, YAP/TAZ mechanosensing, organoid reaction-diffusion patterning, single-cell RNA velocity, CRISPR barcoding, aneuploid selective sweeps, and functional identity verification across synthetic models.
 
@@ -34,13 +34,13 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 9 | [Neural and Mesenchymal Stem-Cell Mechanosensing: Stiffness Scaling and YAP/TAZ Partitioning](modules/09-neural-msc-mechanosensing-yap-taz.md) | 8 | 5 |
 | 10 | [Directed Differentiation and Organoid Self-Organization: Morphogen Scaling and Turing Patterning](modules/10-directed-differentiation-organoid-patterning.md) | 7 | 5 |
 | 11 | [Single-Cell Transcriptomics, RNA Velocity ODEs, and CRISPR Lineage Barcoding](modules/11-scrnaseq-rna-velocity-crispr-barcoding.md) | 7 | 5 |
-| 12 | [Virtual Lab: Stem-Cell Branching Probability, Neutral-Drift Fixation, and RNA Velocity Reconciliation](labs/stem-cell-lineage-kinetics-lab.md) | 6 | 4 |
+| 12 | [Virtual Lab: Stem-Cell Branching Probability, Neutral-Drift Fixation, and RNA Velocity Reconciliation](labs/stem-cell-lineage-kinetics-lab.md) | 7 | 4 |
 | 13 | [Genomic Stability, Passage-Dependent Mutation Accumulation, and Selective Sweeps](modules/12-genomic-stability-mutation-sweeps.md); [Lineage & Potency Audit Project Guide (Optional, Ungraded)](assignments/lineage-potency-audit-project-guide.md) | 13 | 9 |
-| 14 | [Functional Identity Verification: Quantitative Assays vs. Marker-Only Fallacies](modules/13-functional-identity-verification.md); [Case Synthesis: Separating Genuine Pluripotency from Clonal and Transcriptional Artifacts](modules/14-potency-vs-artifact-case-synthesis.md) | 12 | 8 |
+| 14 | [Functional Identity Verification: Quantitative Assays vs. Marker-Only Fallacies](modules/13-functional-identity-verification.md); [Case Synthesis: Separating Genuine Pluripotency from Clonal and Transcriptional Artifacts](modules/14-potency-vs-artifact-case-synthesis.md) | 13 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 16 modules/lessons, 112 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, including 16 `authored-variants-v1` variants), 76 retrieval cards, 1 synthetic clonal-kinetics CSV virtual lab (`labs/stem-cell-lineage-kinetics-lab.md`), 1 optional lineage and potency audit project guide (`assignments/lineage-potency-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative-only practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.0, formative-only): 16 modules/lessons, 114 public practice items (numeric, symbolic, interactive graph, structured analytic-rubric, data interpretation, multiple-select, and single-choice, including 16 `authored-variants-v1` variants), 76 retrieval cards, 1 synthetic clonal-kinetics CSV virtual lab (`labs/stem-cell-lineage-kinetics-lab.md`), 1 optional lineage and potency audit project guide (`assignments/lineage-potency-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative-only practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

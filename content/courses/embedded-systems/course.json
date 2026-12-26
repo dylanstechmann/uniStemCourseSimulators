@@ -6,7 +6,7 @@
   "domain": "Electrical and computer engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -16,7 +16,8 @@
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Embedded Systems course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV timing/bus/ADC virtual lab, 1 optional coupled embedded-node audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
       "2026-12-19 (0.2.0): Wave 6G quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 6.115 / Lee-Seshia / Buttazzo real-time embedded systems rigor), quantitative scaling/regime tables, and hardware/timing confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 seeded variants), 12 retrieval cards (68 -> 80), and expanded Case studio rubric covering RMS-vs-EDF deadline-miss identifiability, priority-inversion vs. DMA/cache jitter separation, and ADC/fixed-point noise-budget diagnostics. Remains partial, unreviewed, and formative-only.",
-      "2026-12-25 (0.3.0): Wave 17D added 4 original formative items (2 AST-allowlisted symbolic rational-expression checks on PWM average output voltage V_cc*t_on/T_pwm and UART baud-rate divisor f_clk/(16*baud); 2 fixed-axis interactive SVG graph checks on PWM average output voltage vs. duty cycle and DMA ring-buffer occupancy vs. burst packet count; 114 -> 118 items) across Lessons 2, 4, and 5 while preserving partial, unreviewed, formative-only status and null workload."
+      "2026-12-25 (0.3.0): Wave 17D added 4 original formative items (2 AST-allowlisted symbolic rational-expression checks on PWM average output voltage V_cc*t_on/T_pwm and UART baud-rate divisor f_clk/(16*baud); 2 fixed-axis interactive SVG graph checks on PWM average output voltage vs. duty cycle and DMA ring-buffer occupancy vs. burst packet count; 114 -> 118 items) across Lessons 2, 4, and 5 while preserving partial, unreviewed, formative-only status and null workload.",
+      "2026-12-26 (0.4.0): Wave 19D-2 added 2 original multi-criterion structured analytic-rubric items (4 points each; 118 -> 120 total public practice items, 17 variants preserved) on ADC Nyquist anti-aliasing, S/H RC settling, and DMA/ISR worst-case sampling-jitter budgeting (Lesson 8) and windowed watchdog fail-safe timing margin, SECDED ECC, and 1oo2 CCF bounds (Lesson 12) while preserving partial, unreviewed, formative-only status and null workload."
     ]
   },
   "prerequisites": {
@@ -924,7 +925,8 @@
             "embedded-systems-8:adc-mixed-select",
             "embedded-systems-8:antialias-nyquist",
             "embedded-systems-8:zoh-sinc-null",
-            "embedded-systems-8:adc-combined-enob"
+            "embedded-systems-8:adc-combined-enob",
+            "embedded-systems-8:adc-nyquist-dma-isr-jitter-budget-structured"
           ],
           "card_ids": [
             "embedded-systems-8-card-1",
@@ -1072,7 +1074,8 @@
             "embedded-systems-12:fault-select",
             "embedded-systems-12:wwdg-kick-margin",
             "embedded-systems-12:crc-length-limit",
-            "embedded-systems-12:wwdg-min-window-ratio"
+            "embedded-systems-12:wwdg-min-window-ratio",
+            "embedded-systems-12:watchdog-failsafe-margin-audit-structured"
           ],
           "card_ids": [
             "embedded-systems-12-card-1",
@@ -1453,9 +1456,10 @@
         "embedded-systems-8:adc-mixed-select",
         "embedded-systems-8:antialias-nyquist",
         "embedded-systems-8:zoh-sinc-null",
-        "embedded-systems-8:adc-combined-enob"
+        "embedded-systems-8:adc-combined-enob",
+        "embedded-systems-8:adc-nyquist-dma-isr-jitter-budget-structured"
       ],
-      "points": 11
+      "points": 15
     },
     {
       "id": "embedded-systems-9-practice",
@@ -1549,9 +1553,10 @@
         "embedded-systems-12:fault-select",
         "embedded-systems-12:wwdg-kick-margin",
         "embedded-systems-12:crc-length-limit",
-        "embedded-systems-12:wwdg-min-window-ratio"
+        "embedded-systems-12:wwdg-min-window-ratio",
+        "embedded-systems-12:watchdog-failsafe-margin-audit-structured"
       ],
-      "points": 11
+      "points": 15
     },
     {
       "id": "embedded-systems-13-lab",
@@ -1739,10 +1744,15 @@
       "version": "0.3.0",
       "date": "2026-12-25",
       "summary": "Wave 17D added 2 symbolic rational-expression items (2 points each) and 2 fixed-axis interactive graph items (3 points each) to the public practice bank (114 -> 118 items) across Lessons 2, 4, and 5. Remains partial, unreviewed, and formative-only with null workload."
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-26",
+      "summary": "Wave 19D-2 added 2 original multi-criterion structured analytic-rubric items (4 points each; 118 -> 120 total practice items, 17 variants preserved) wired to Lessons 8 and 12 covering DMA/ISR worst-case latency & ADC Nyquist anti-aliasing budgets and windowed watchdog fail-safe timing margins while preserving partial, unreviewed, formative-only status and null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.4.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All peripheral maps, clock trees, latency traces, I2C/SPI/CAN bus parameters, ADC noise models, and battery budgets are synthetic teaching models rather than physical silicon characterization.",
     "Functional-safety certification (ISO 26262 ASIL, DO-178C, IEC 61508, IEC 62304), clinical medical device FDA/EMA regulatory approval, human patient dosing or stimulation, live mains or high-voltage switching procedures, EMC compliance testing, and commercial product deployment are explicitly out of scope.",

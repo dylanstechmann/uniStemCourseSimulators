@@ -1,6 +1,6 @@
 # Feedback Control Systems
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.4.0.**
 
 First-principles quantitative feedback control theory linking physical electromechanical and thermal plant modeling, Jacobian linearization, block-diagram reduction and Mason's gain formula, second-order transient response and RHP-zero undershoot proofs, steady-state error constants and disturbance rejection, Routh-Hurwitz stability and internal stability, root-locus synthesis, filtered PID control with back-calculation anti-windup and IMC tuning, lead/lag compensation, Bode gain and phase margins, Nyquist encirclements, sensitivity $S(s)/T(s)$ waterbed limits and pure time-delay bounds, state-space controllability/observability, Ackermann pole placement and Luenberger observers, Zero-Order Hold/Tustin discrete control, and multi-constraint compensator trade-offs across synthetic models.
 
@@ -29,10 +29,10 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 4 | [BIBO vs. Internal Stability and the Routh-Hurwitz Criterion](modules/04-routh-hurwitz-stability-internal-stability.md) | 7 | 5 |
 | 5 | [Root Locus Construction Rules, Asymptotes, Breakaway Points, and Gain Tuning](modules/05-root-locus-construction-parametric-tuning.md) | 8 | 5 |
 | 6 | [PID Control Architectures, Derivative Filtering, and Integrator Anti-Windup](modules/06-pid-control-derivative-filtering-anti-windup.md) | 7 | 5 |
-| 7 | [Lead, Lag, and Lead-Lag Compensator Design in the s-Plane](modules/07-lead-lag-compensation-s-plane-design.md) | 7 | 5 |
+| 7 | [Lead, Lag, and Lead-Lag Compensator Design in the s-Plane](modules/07-lead-lag-compensation-s-plane-design.md) | 8 | 5 |
 | 8 | [Frequency Response, Asymptotic Bode Plots, Gain Margin, and Phase Margin](modules/08-bode-analysis-gain-phase-margins.md) | 7 | 5 |
 | 9 | [Cauchy Argument Principle and the Nyquist Stability Criterion](modules/09-nyquist-stability-criterion-encirclements.md) | 7 | 5 |
-| 10 | [Sensitivity S(s), Complementary Sensitivity T(s), Waterbed Limits, and Time Delays](modules/10-sensitivity-robustness-waterbed-time-delay.md) | 7 | 5 |
+| 10 | [Sensitivity S(s), Complementary Sensitivity T(s), Waterbed Limits, and Time Delays](modules/10-sensitivity-robustness-waterbed-time-delay.md) | 8 | 5 |
 | 11 | [State-Space Realizations, Matrix Exponential, Controllability, and Observability](modules/11-state-space-controllability-observability.md) | 7 | 5 |
 | 12 | [Full-State Feedback Pole Placement and Luenberger Observers](modules/12-state-feedback-pole-placement-luenberger-observers.md); [Virtual Lab: Synthetic Step-Transient, Frequency-Sweep, and Delay-Margin Reconciliation](labs/loop-response-identification-lab.md) | 13 | 9 |
 | 13 | [Discrete-Time Control: Sampling, Zero-Order Hold, Tustin Pre-Warping, and Jury Stability](modules/13-digital-control-z-plane-zoh-tustin.md); [Multi-Constraint Compensator Design Audit Project Guide (Optional, Ungraded)](assignments/compensator-design-audit-project-guide.md) | 12 | 8 |
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and physical-confounder diagnostics), 118 public practice items (with 17 seeded `authored-variants-v1` variants preserved across baseline numeric items, 12 derivation-level numeric items, 2 bounded rational-expression symbolic items, and 2 interactive SVG graph items), 80 retrieval cards, 1 synthetic CSV loop-identification virtual lab (`labs/loop-response-identification-lab.md`), 1 optional multi-constraint compensator audit project guide (`assignments/compensator-design-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 zero-point Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and physical-confounder diagnostics), 120 public practice items (with 17 seeded `authored-variants-v1` variants preserved across baseline numeric items, 12 derivation-level numeric items, 2 bounded rational-expression symbolic items, 2 interactive SVG graph items, and 2 multi-criterion structured analytic-rubric items added in 0.4.0 covering lead-lag phase-margin budgeting and sensitivity peak $M_s$ / Bode waterbed diagnostics), 80 retrieval cards, 1 synthetic CSV loop-identification virtual lab (`labs/loop-response-identification-lab.md`), 1 optional multi-constraint compensator audit project guide (`assignments/compensator-design-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 zero-point Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

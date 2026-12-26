@@ -5633,6 +5633,290 @@
           "2026-12-24 (0.3.0): Original synthetic analog electronics interactive graph item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "analog-electronics-12:opamp-gbw-slew-noise-budget-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion op-amp front-end budget audit for a synthetic non-inverting sensor amplifier (R_1 = 1.00 kOhm, R_f = 9.00 kOhm, T = 300 K with 4 k_B T = 1.6568 * 10^-20 J) built with GBW = 12.0 MHz, SR = 4.00 V/us, white voltage noise e_nw = 6.00 nV/sqrt(Hz) (negligible i_n and 1/f corner), V_OS = 0.50 mV, I_OS = 20.0 nA, a capacitor-bypassed bias-compensation resistor R_c = R_1 || R_f = 900 Ohm (contributing zero AC thermal noise), and peak output sinusoid swing V_p = 2.00 V.",
+      "response_fields": [
+        {
+          "id": "gbw_and_slew_ceiling",
+          "type": "single_choice",
+          "prompt": "With noise gain NG = 1 + R_f/R_1 = 10.0, what are the small-signal closed-loop bandwidth f_-3dB and large-signal full-power slew bandwidth f_FPBW at V_p = 2.00 V?",
+          "options": [
+            "f_-3dB = 1.33 MHz (GBW/9.0) and f_FPBW = 636.6 kHz",
+            "f_-3dB = 1.20 MHz (GBW/10.0) and f_FPBW = 318.3 kHz (SR/(2 pi V_p)), showing large-signal slewing limits output distortion 3.77x below f_-3dB",
+            "f_-3dB = 1.20 MHz and f_FPBW = 2.00 MHz, so the stage is strictly GBW-limited",
+            "f_-3dB = 12.0 MHz and f_FPBW = 318.3 kHz because non-inverting stages preserve full GBW"
+          ],
+          "points": 1
+        },
+        {
+          "id": "dc_offset_error_budget",
+          "type": "single_choice",
+          "prompt": "Because R_c = R_p = R_1 || R_f = 900 Ohm cancels common-mode bias current I_B, what is the worst-case DC output offset magnitude |V_O_err_max| = NG(|V_OS| + I_OS R_p)?",
+          "options": [
+            "0.518 mV (forgetting the noise-gain multiplier NG = 10.0)",
+            "4.66 mV (using inverting signal gain 9.0 instead of noise gain 10.0)",
+            "5.18 mV (10.0 * (0.50 mV + 0.018 mV)), dominated by input offset voltage V_OS",
+            "23.0 mV (using R_1 + R_f = 10.0 kOhm instead of R_1 || R_f = 900 Ohm)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "integrated_rms_noise",
+          "type": "single_choice",
+          "prompt": "Combining op-amp white noise e_nw = 6.00 nV/sqrt(Hz) with feedback resistor thermal noise 4 k_B T R_p (14.91 * 10^-18 V^2/Hz) over brickwall bandwidth Delta f_n = (pi/2) f_-3dB = 1.885 MHz, what are total input-referred noise density e_n_tot, input RMS noise v_n_in_rms, and output RMS noise v_n_out_rms?",
+          "options": [
+            "e_n_tot = 7.135 nV/sqrt(Hz), v_n_in_rms = 9.80 uV_rms, and v_n_out_rms = 98.0 uV_rms",
+            "e_n_tot = 9.86 nV/sqrt(Hz) (adding voltage densities linearly), v_n_in_rms = 13.5 uV_rms, and v_n_out_rms = 135 uV_rms",
+            "e_n_tot = 7.135 nV/sqrt(Hz), v_n_in_rms = 7.82 uV_rms (omitting pi/2 factor), and v_n_out_rms = 78.2 uV_rms",
+            "e_n_tot = 6.00 nV/sqrt(Hz) (omitting resistor thermal noise), v_n_in_rms = 8.24 uV_rms, and v_n_out_rms = 82.4 uV_rms"
+          ],
+          "points": 1
+        },
+        {
+          "id": "noise_confounders_and_scope",
+          "type": "single_choice",
+          "prompt": "What breaks this stationary noise budget if the shunt bypass capacitor across R_c is omitted or closed-loop PM drops to 35 deg, and what scope boundary applies?",
+          "options": [
+            "Removing the capacitor across R_c lowers total noise by cancelling resistor thermal fluctuations, and low PM shrinks Delta f_n",
+            "Leaving R_c unbypassed affects only DC offset while leaving AC noise unchanged, and this calculation qualifies medical ECG front ends",
+            "Popcorn burst noise and RF EMI rectification average cleanly to zero inside the white thermal formula",
+            "An unbypassed R_c adds a second uncorrelated 4 k_B T R_c noise term (doubling resistor thermal variance) and PM = 35 deg peaking inflates Delta f_n above 2 f_-3dB; this synthetic stationary budget excludes silicon tape-out qualification, AC mains isolation certification, EMC compliance, and medical-device regulatory clearance"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "analog-electronics-12-objective-1",
+        "analog-electronics-12-objective-2",
+        "analog-electronics-12-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "gbw_and_slew_ceiling",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "dc_offset_error_budget",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "integrated_rms_noise",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "noise_confounders_and_scope",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "gbw_and_slew_ceiling",
+            "criterion": "Separates small-signal GBW bandwidth from large-signal slew-rate ceiling.",
+            "points": 1,
+            "evidence": [
+              "NG = 1 + 9.00/1.00 = 10.0 -> f_-3dB = 12.0 MHz / 10.0 = 1.20 MHz",
+              "f_FPBW = 4.00 * 10^6 / (2 pi * 2.00) = 318.3 kHz",
+              "slew-limited 3.77x below small-signal f_-3dB"
+            ]
+          },
+          {
+            "id": "dc_offset_error_budget",
+            "criterion": "Computes compensated DC output offset error using noise gain and parallel R_p.",
+            "points": 1,
+            "evidence": [
+              "R_p = (1.00 * 9.00) / 10.0 = 900 Ohm",
+              "I_OS * R_p = 20.0 nA * 900 Ohm = 0.018 mV",
+              "|V_O_err_max| = 10.0 * (0.50 + 0.018) = 5.18 mV"
+            ]
+          },
+          {
+            "id": "integrated_rms_noise",
+            "criterion": "Integrates uncorrelated op-amp and resistor thermal PSD over brickwall bandwidth (pi/2) f_-3dB.",
+            "points": 1,
+            "evidence": [
+              "e_n_tot = sqrt(36.0 + 14.91) = 7.135 nV/sqrt(Hz)",
+              "Delta f_n = (pi/2) * 1.20 MHz = 1.885 MHz",
+              "v_n_in_rms = 9.80 uV_rms, v_n_out_rms = 98.0 uV_rms"
+            ]
+          },
+          {
+            "id": "noise_confounders_and_scope",
+            "criterion": "Diagnoses unbypassed R_c thermal penalty, low-PM noise peaking, and non-operational scope.",
+            "points": 1,
+            "evidence": [
+              "unbypassed R_c doubles resistor thermal variance",
+              "low PM peaking pushes Delta f_n well above (pi/2) f_-3dB",
+              "synthetic model excluding tape-out, mains isolation, EMC, and medical clearance"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate NG = 1 + R_f/R_1, f_-3dB = GBW/NG, f_FPBW = SR/(2 pi V_p), |V_O_err_max| = NG(|V_OS| + I_OS R_p), and integrate e_nw^2 + 4 k_B T R_p over Delta f_n = (pi/2) f_-3dB.",
+        "solution": "NG = 10.0 yields f_-3dB = 1.20 MHz and f_FPBW = 318.3 kHz (slew-limited 3.77x below f_-3dB); compensated DC error is |V_O_err_max| = 5.18 mV; uncorrelated PSD sum gives e_n_tot = 7.135 nV/sqrt(Hz), v_n_in_rms = 9.80 uV_rms, and v_n_out_rms = 98.0 uV_rms; unbypassed R_c doubles resistor noise variance and low PM inflates Delta f_n, strictly within non-operational synthetic teaching scope.",
+        "lesson_ids": [
+          "analog-electronics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic analog electronics multi-criterion structured analytic-rubric item authored on 2026-12-26 for Wave 19D-2; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-15:diffpair-cmrr-miller-pm-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion differential-pair CMRR and two-stage Miller phase-margin compensation audit for a synthetic CMOS signal chain: matched NMOS input differential pair (I_SS = 0.800 mA, k_n = 4.00 mA/V^2, tail resistance R_SS = 100 kOhm, resistive load mismatch Delta R_D / R_D = 0.010 in differential CMRR test) feeding an inverting second stage (g_m2 = 4.00 mS, load C_L = 40.0 pF) with Miller capacitor C_c = 10.0 pF and feedback factor beta = 0.250 (G_CL = 4.00).",
+      "response_fields": [
+        {
+          "id": "diffpair_gm_and_cmrr",
+          "type": "single_choice",
+          "prompt": "At balanced branch current I_D = 0.400 mA, what are input overdrive V_ov1, transconductance g_m1, and mismatch-limited differential CMRR (1 + 2 g_m1 R_SS) / (Delta R_D / R_D)?",
+          "options": [
+            "V_ov1 = 0.4472 V, g_m1 = 1.789 mS, and CMRR_diff = 35,877 (91.10 dB)",
+            "V_ov1 = 0.6325 V, g_m1 = 2.530 mS, and CMRR_diff = 50,700 (94.10 dB)",
+            "V_ov1 = 0.4472 V, g_m1 = 1.789 mS, and CMRR_diff = 358.8 (51.10 dB, omitting the 1% load mismatch factor)",
+            "V_ov1 = 0.2000 V, g_m1 = 4.000 mS, and CMRR_diff = 80,100 (98.07 dB)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "miller_crossover_and_rhp_zero",
+          "type": "single_choice",
+          "prompt": "With beta = 0.250, g_m1 = 1.789 mS, g_m2 = 4.00 mS, C_c = 10.0 pF, and C_L = 40.0 pF, what are unity-gain loop crossover f_u = beta g_m1/(2 pi C_c), non-dominant pole f_p2 = g_m2/(2 pi C_L), and uncanceled Miller RHP zero f_z = g_m2/(2 pi C_c)?",
+          "options": [
+            "f_u = 28.47 MHz, f_p2 = 15.92 MHz, and f_z = 63.66 MHz",
+            "f_u = 7.12 MHz, f_p2 = 63.66 MHz, and f_z = 15.92 MHz",
+            "f_u = 7.12 MHz, f_p2 = 15.92 MHz, and uncanceled RHP feedthrough zero f_z = 63.66 MHz",
+            "f_u = 1.78 MHz, f_p2 = 15.92 MHz, and f_z = 31.83 MHz"
+          ],
+          "points": 1
+        },
+        {
+          "id": "phase_margin_and_nulling_resistor",
+          "type": "single_choice",
+          "prompt": "How does the uncanceled RHP zero affect phase margin PM relative to a 60.0 deg target, and what nulling resistor R_z = 1/g_m2 restores the stability margin?",
+          "options": [
+            "With R_z = 0, the RHP zero adds +6.38 deg phase lead giving PM = 72.29 deg, so no nulling resistor is needed",
+            "With R_z = 0, PM = 90 - arctan(7.12/15.92) - arctan(7.12/63.66) = 59.53 deg (< 60.0 deg target); inserting R_z = 1/g_m2 = 250 Ohm pushes f_z -> infinity and lifts PM to 65.91 deg (>= 60.0 deg)",
+            "With R_z = 0, PM = 45.0 deg; inserting R_z = 1/g_m1 = 559 Ohm lifts PM to 60.0 deg",
+            "With R_z = 0, PM = 65.91 deg; inserting R_z = 250 Ohm lowers PM to 59.53 deg"
+          ],
+          "points": 1
+        },
+        {
+          "id": "asymptotes_confounders_and_scope",
+          "type": "single_choice",
+          "prompt": "Which high-frequency confounder, asymptotic limit check, and non-operational scope boundary accurately govern this chained two-stage amplifier audit?",
+          "options": [
+            "Parasitic tail capacitance C_SS improves high-frequency CMRR monotonically, and verifying PM >= 60 deg qualifies foundry silicon tape-out",
+            "Adding external capacitive load C_L raises f_p2 and increases unity-gain phase margin",
+            "In the zero-feedback limit beta -> 0, closed-loop gain converges to 1/beta while loop transmission T -> infinity",
+            "Tail capacitance C_SS rolls off CMRR above 1/(2 pi R_SS C_SS), external C_L lowers f_p2 = g_m2/(2 pi C_L), and as C_c -> 0 or a_0 -> infinity the asymptotic limits behave physically; this synthetic small-signal chain excludes foundry silicon tape-out qualification, EMC layout certification, and medical-device regulatory clearance"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "analog-electronics-15-objective-1",
+        "analog-electronics-15-objective-2",
+        "analog-electronics-15-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "diffpair_gm_and_cmrr",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "miller_crossover_and_rhp_zero",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "phase_margin_and_nulling_resistor",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "asymptotes_confounders_and_scope",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "diffpair_gm_and_cmrr",
+            "criterion": "Chains square-law differential-pair bias into g_m1 and mismatch-limited CMRR.",
+            "points": 1,
+            "evidence": [
+              "V_ov1 = sqrt(2 * 0.400 / 4.00) = 0.4472 V",
+              "g_m1 = 2 * 0.400 / 0.4472 = 1.789 mS",
+              "CMRR_diff = (1 + 2 * 1.7889 * 100) / 0.010 = 35,877 (91.10 dB)"
+            ]
+          },
+          {
+            "id": "miller_crossover_and_rhp_zero",
+            "criterion": "Computes Miller crossover f_u, output pole f_p2, and uncanceled RHP zero f_z.",
+            "points": 1,
+            "evidence": [
+              "f_u = 0.250 * 1.7889 mS / (2 pi * 10 pF) = 7.118 MHz",
+              "f_p2 = 4.00 mS / (2 pi * 40 pF) = 15.915 MHz",
+              "f_z = 4.00 mS / (2 pi * 10 pF) = 63.66 MHz"
+            ]
+          },
+          {
+            "id": "phase_margin_and_nulling_resistor",
+            "criterion": "Evaluates RHP-zero phase-margin erosion and exact nulling resistor R_z = 1/g_m2 recovery.",
+            "points": 1,
+            "evidence": [
+              "PM(R_z=0) = 90 - 24.10 - 6.38 = 59.53 deg < 60 deg",
+              "R_z = 1 / 4.00 mS = 250 Ohm cancels RHP zero",
+              "PM(R_z=250 Ohm) = 90 - 24.10 = 65.91 deg >= 60 deg"
+            ]
+          },
+          {
+            "id": "asymptotes_confounders_and_scope",
+            "criterion": "Diagnoses tail-capacitance CMRR roll-off, C_L pole drop, asymptotes, and non-operational scope.",
+            "points": 1,
+            "evidence": [
+              "C_SS degrades HF CMRR above 1/(2 pi R_SS C_SS)",
+              "extra C_L lowers f_p2 and phase margin",
+              "synthetic chain excluding silicon tape-out, EMC, and medical clearance"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute V_ov1 = sqrt(2 I_D / k_n), g_m1 = 2 I_D / V_ov1, CMRR_diff = (1 + 2 g_m1 R_SS)/(Delta R_D / R_D), f_u = beta g_m1 / (2 pi C_c), f_p2 = g_m2 / (2 pi C_L), f_z = g_m2 / (2 pi C_c), and R_z = 1/g_m2.",
+        "solution": "V_ov1 = 0.4472 V and g_m1 = 1.789 mS yield CMRR_diff = 35,877 (91.10 dB); Miller compensation gives f_u = 7.12 MHz, f_p2 = 15.92 MHz, and uncanceled RHP zero f_z = 63.66 MHz; without R_z, PM = 59.53 deg (< 60 deg), while R_z = 1/g_m2 = 250 Ohm cancels f_z and lifts PM to 65.91 deg; tail C_SS and external C_L degrade HF CMRR and stability within strictly non-operational synthetic teaching scope.",
+        "lesson_ids": [
+          "analog-electronics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic analog electronics multi-criterion structured analytic-rubric item authored on 2026-12-26 for Wave 19D-2; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
     }
   ]
 }

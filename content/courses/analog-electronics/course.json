@@ -6,7 +6,7 @@
   "domain": "Electrical engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -16,7 +16,8 @@
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Analog Electronics course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV amplifier bias/bandwidth/noise virtual lab, 1 optional sensor AFE design project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
       "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-12) to MIT 6.012 / 6.301 / Sedra-Smith quantitative rigor with step-by-step first-principles KaTeX derivations, quantitative scaling/regime tables, and model-breakdown/hardware-confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114 total, preserving 17 variants), 12 retrieval cards (68 -> 80 total), and a deepened quantitative analog-electronics:case rubric while preserving partial, unreviewed, formative-only status.",
-      "2026-12-24 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on source-degenerated CS MOSFET gain and negative-feedback closed-loop gain; 2 interactive SVG coordinate-graph checks on diode small-signal conductance scaling and op-amp gain-bandwidth product trade-off; 114 -> 118 items) while preserving partial, unreviewed, formative-only status and non-clinical/non-tape-out scope exclusions."
+      "2026-12-24 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on source-degenerated CS MOSFET gain and negative-feedback closed-loop gain; 2 interactive SVG coordinate-graph checks on diode small-signal conductance scaling and op-amp gain-bandwidth product trade-off; 114 -> 118 items) while preserving partial, unreviewed, formative-only status and non-clinical/non-tape-out scope exclusions.",
+      "2026-12-26 (0.4.0): Wave 19D-2 added 2 original multi-criterion structured analytic-rubric items (4 points each; 118 -> 120 total public practice items, 17 variants preserved) on op-amp GBW / slew-rate / DC offset / input-referred noise budgeting (Lesson 12) and two-stage differential-pair CMRR / Miller phase-margin compensation auditing (Lesson 15) while preserving partial, unreviewed, formative-only status and null workload."
     ]
   },
   "prerequisites": {
@@ -1072,7 +1073,8 @@
             "analog-electronics-12:noise-bw-factor",
             "analog-electronics-12:slew-vs-gbw",
             "analog-electronics-12:deep-deriv-calc",
-            "analog-electronics-12:graph-opamp-gbw-bandwidth"
+            "analog-electronics-12:graph-opamp-gbw-bandwidth",
+            "analog-electronics-12:opamp-gbw-slew-noise-budget-structured"
           ],
           "card_ids": [
             "analog-electronics-12-card-1",
@@ -1213,7 +1215,8 @@
             "analog-electronics-15:synth-audit-table",
             "analog-electronics-15:synth-limits-select",
             "analog-electronics-15:dimensional-check",
-            "analog-electronics-15:sublinear-scaling"
+            "analog-electronics-15:sublinear-scaling",
+            "analog-electronics-15:diffpair-cmrr-miller-pm-audit-structured"
           ],
           "card_ids": [
             "analog-electronics-15-card-1",
@@ -1549,9 +1552,10 @@
         "analog-electronics-12:noise-bw-factor",
         "analog-electronics-12:slew-vs-gbw",
         "analog-electronics-12:deep-deriv-calc",
-        "analog-electronics-12:graph-opamp-gbw-bandwidth"
+        "analog-electronics-12:graph-opamp-gbw-bandwidth",
+        "analog-electronics-12:opamp-gbw-slew-noise-budget-structured"
       ],
-      "points": 13
+      "points": 17
     },
     {
       "id": "analog-electronics-13-lab",
@@ -1641,9 +1645,10 @@
         "analog-electronics-15:synth-audit-table",
         "analog-electronics-15:synth-limits-select",
         "analog-electronics-15:dimensional-check",
-        "analog-electronics-15:sublinear-scaling"
+        "analog-electronics-15:sublinear-scaling",
+        "analog-electronics-15:diffpair-cmrr-miller-pm-audit-structured"
       ],
-      "points": 10
+      "points": 14
     },
     {
       "id": "analog-electronics-16-practice",
@@ -1739,10 +1744,15 @@
       "version": "0.3.0",
       "date": "2026-12-24",
       "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 1, 6, 11, and 12. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-26",
+      "summary": "Wave 19D-2 added 2 original multi-criterion structured analytic-rubric items (4 points each; 118 -> 120 total practice items, 17 variants preserved) wired to Lessons 12 and 15 covering op-amp GBW/slew/noise budgets and differential-pair CMRR / Miller phase-margin compensation audits while preserving partial, unreviewed, formative-only status and null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.4.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All semiconductor parameters, amplifier traces, Miller capacitances, noise floors, and AFE candidates are synthetic teaching models rather than experimental silicon measurements.",
     "High-voltage AC mains safety isolation, switched-mode power-converter magnetics, foundry IC tape-out fabrication recipes, clinical medical-device regulatory approval (FDA/EMA), human patient-contact isolation testing, and commercial product distribution are explicitly out of scope.",

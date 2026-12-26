@@ -1,6 +1,6 @@
 # Robotics and Mechatronics
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.4.0.**
 
 First-principles quantitative robotics and mechatronics linking 3D rigid-body rotations ($SO(3)$) and unit quaternions, $SE(3)$ homogeneous transforms and screw twists, Denavit–Hartenberg and Product of Exponentials (PoE) forward kinematics, geometric Jacobians and Yoshikawa manipulability, static force-torque duality and damped least-squares (DLS) inverse kinematics, Euler–Lagrange manipulator dynamics, reflected actuator-gearhead inertia and motor thermal/voltage envelopes, quadrature encoders and zero-order-hold lag, cubic/quintic/trapezoidal trajectories, PD+gravity and computed-torque control, impedance and hybrid force-position interaction, and differential-drive EKF localization across synthetic benchmarks.
 
@@ -33,14 +33,14 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 8 | [Mechatronic Sensors & Sampled-Data Loops: Encoders, IMUs, Aliasing & ZOH Lag](modules/08-sensors-encoders-imu-sampled-data.md) | 7 | 5 |
 | 9 | [Joint-Space & Task-Space Trajectory Generation: Cubic, Quintic & Trapezoidal Profiles](modules/09-cubic-quintic-trajectories.md) | 8 | 5 |
 | 10 | [Model-Based Motion Control: PD+Gravity & Computed-Torque Feedback Linearization](modules/10-computed-torque-motion-control.md) | 7 | 5 |
-| 11 | [Physical Interaction Control: Impedance, Admittance & Hybrid Force-Position Regulation](modules/11-impedance-hybrid-force-control.md) | 7 | 5 |
+| 11 | [Physical Interaction Control: Impedance, Admittance & Hybrid Force-Position Regulation](modules/11-impedance-hybrid-force-control.md) | 8 | 5 |
 | 12 | [Mobile-Robot Kinematics & EKF Localization: Differential Drive & Covariance Updates](modules/12-mobile-kinematics-ekf-localization.md); [Virtual Lab: Synthetic Actuator, Reflected-Inertia & EKF Telemetry Reconciliation](labs/mechatronic-telemetry-ekf-lab.md) | 13 | 9 |
-| 13 | [Coupled Kinematic, Dynamic, Actuator-Thermal & Control-Bandwidth Trade-Offs](modules/13-coupled-mechatronic-tradeoffs.md); [Coupled 2-DOF Manipulator & Mechatronic Drive Audit Project Guide (Optional, Ungraded)](assignments/mechatronic-drive-audit-project-guide.md) | 12 | 8 |
+| 13 | [Coupled Kinematic, Dynamic, Actuator-Thermal & Control-Bandwidth Trade-Offs](modules/13-coupled-mechatronic-tradeoffs.md); [Coupled 2-DOF Manipulator & Mechatronic Drive Audit Project Guide (Optional, Ungraded)](assignments/mechatronic-drive-audit-project-guide.md) | 13 | 8 |
 | 14 | [Cumulative Quantitative Synthesis: End-to-End Kinematics, Dynamics & Control Budgets](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Model Discrimination, Parameter Identifiability & EKF Consistency](modules/15-model-identifiability-case-analysis.md) | 12 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative regime tables, and hardware-confounder diagnostics), 118 public practice items (including 2 bounded rational-expression symbolic items, 2 interactive SVG graph items, and 17 seeded `authored-variants-v1` variants), 80 retrieval cards, 1 synthetic CSV actuator/EKF telemetry virtual lab (`labs/mechatronic-telemetry-ekf-lab.md`), 1 optional coupled 2-DOF manipulator and drive audit project guide (`assignments/mechatronic-drive-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative regime tables, and hardware-confounder diagnostics), 120 public practice items (including 2 bounded rational-expression symbolic items, 2 interactive SVG graph items, 2 multi-criterion structured analytic-rubric items added in 0.4.0 covering impedance/damping passivity stability and manipulability vs. drive saturation trade-offs, and 17 seeded `authored-variants-v1` variants), 80 retrieval cards, 1 synthetic CSV actuator/EKF telemetry virtual lab (`labs/mechatronic-telemetry-ekf-lab.md`), 1 optional coupled 2-DOF manipulator and drive audit project guide (`assignments/mechatronic-drive-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

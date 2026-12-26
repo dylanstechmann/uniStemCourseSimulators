@@ -5682,6 +5682,290 @@
           "Original synthetic feedback-control formative graph item developed with AI assistance for Wave 13 (0.3.0); no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "feedback-control-7:lead-lag-phase-margin-budget-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion analytic audit of a synthetic Type-1 servo lead-lag compensator centered at target crossover omega_gc' = 12.0 rad/s using a single-stage lead network targeting phi_m = 45.0 deg cascaded with a unity-high-frequency lag stage C_lag(s) = (s + z_lag)/(s + p_lag) providing DC error-constant boost beta = 8.00 at z_lag = 1.20 rad/s.",
+      "response_fields": [
+        {
+          "id": "lead_alpha_noise_gain",
+          "type": "single_choice",
+          "prompt": "For phi_m = 45.0 deg, what are the lead attenuation ratio alpha = (1 - sin phi_m)/(1 + sin phi_m), gain at omega_m (1/sqrt(alpha)), and high-frequency sensor-noise amplification 1/alpha?",
+          "options": [
+            "alpha = 0.333, gain at omega_m = 1.73 (+4.77 dB), and HF noise gain 1/alpha = 3.00",
+            "alpha = 0.1716, gain at omega_m = 2.414 (+7.66 dB), and HF noise gain 1/alpha = 5.83",
+            "alpha = 0.0718, gain at omega_m = 3.73 (+11.44 dB), and HF noise gain 1/alpha = 13.93",
+            "alpha = 0.500, gain at omega_m = 1.414 (+3.01 dB), and HF noise gain 1/alpha = 2.00"
+          ],
+          "points": 1
+        },
+        {
+          "id": "lead_zero_pole_placement",
+          "type": "single_choice",
+          "prompt": "Placing peak phase lead at omega_m = omega_gc' = 12.0 rad/s with alpha = 0.1716, what lead zero z_c and lead pole p_c satisfy omega_m = sqrt(z_c p_c) and z_c/p_c = alpha?",
+          "options": [
+            "z_c = 2.06 rad/s and p_c = 70.0 rad/s",
+            "z_c = 6.00 rad/s and p_c = 24.0 rad/s",
+            "z_c = 4.97 rad/s and p_c = 28.97 rad/s",
+            "z_c = 12.0 rad/s and p_c = 69.9 rad/s"
+          ],
+          "points": 1
+        },
+        {
+          "id": "lag_phase_penalty",
+          "type": "single_choice",
+          "prompt": "With lag zero z_lag = 1.20 rad/s and beta = 8.00 (p_lag = 0.150 rad/s), what exact crossover phase shift phi_lag occurs at omega_gc' = 12.0 rad/s, and what net lead-lag phase boost results?",
+          "options": [
+            "phi_lag = -4.99 deg (-arctan(0.100) + arctan(0.0125)), leaving +40.01 deg net phase boost while multiplying K_v by 8.00",
+            "phi_lag = -45.0 deg, canceling the entire lead phase margin boost at crossover",
+            "phi_lag = +4.99 deg, increasing net phase boost to +49.99 deg",
+            "phi_lag = -14.04 deg, cutting net phase boost below +31 deg"
+          ],
+          "points": 1
+        },
+        {
+          "id": "confounder_and_scope",
+          "type": "single_choice",
+          "prompt": "Which physical breakdown diagnosis and course scope boundary accurately govern this synthetic lead-lag design budget?",
+          "options": [
+            "Single-stage lead works cleanly up to phi_m = 85 deg without saturating actuators, and clearing 40 deg phase margin certifies industrial PLC deployment",
+            "Lag pole-zero dipoles have zero effect on 2% step settling tails, and lead networks can push crossover arbitrarily past a plant RHP zero",
+            "Passing this algebraic s-plane design grants aerospace flight-control qualification and live hardware sign-off",
+            "Demanding phi_m > 65 deg in one stage drives severe 1/alpha HF noise saturation, near-origin lag dipoles leave slow 1-3% settling tails, and this synthetic LTI budget carries no hardware commissioning or safety-interlock certification"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "feedback-control-7-objective-1",
+        "feedback-control-7-objective-2",
+        "feedback-control-7-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "lead_alpha_noise_gain",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "lead_zero_pole_placement",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "lag_phase_penalty",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "confounder_and_scope",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "lead_alpha_noise_gain",
+            "criterion": "Computes exact lead alpha, geometric-mean boost, and HF noise gain.",
+            "points": 1,
+            "evidence": [
+              "alpha = (1 - 0.7071)/(1 + 0.7071) = 0.1716",
+              "1/sqrt(alpha) = 2.414 (+7.66 dB)",
+              "HF noise amplification 1/alpha = 5.83"
+            ]
+          },
+          {
+            "id": "lead_zero_pole_placement",
+            "criterion": "Places lead zero and pole symmetrically in log-frequency around omega_gc'.",
+            "points": 1,
+            "evidence": [
+              "z_c = 12.0 * sqrt(0.1716) = 4.97 rad/s",
+              "p_c = 12.0 / sqrt(0.1716) = 28.97 rad/s",
+              "sqrt(4.97 * 28.97) = 12.0 rad/s"
+            ]
+          },
+          {
+            "id": "lag_phase_penalty",
+            "criterion": "Evaluates exact near-origin lag phase penalty and net lead-lag margin.",
+            "points": 1,
+            "evidence": [
+              "p_lag = 1.20 / 8.00 = 0.150 rad/s",
+              "phi_lag = -5.71 deg + 0.72 deg = -4.99 deg",
+              "net phase boost = +45.0 - 4.99 = +40.01 deg"
+            ]
+          },
+          {
+            "id": "confounder_and_scope",
+            "criterion": "Identifies HF noise saturation, lag tail confounders, and non-operational scope.",
+            "points": 1,
+            "evidence": [
+              "single-stage phi_m > 65 deg amplifies noise and saturates actuators",
+              "near-origin lag dipole adds slow settling tail",
+              "synthetic LTI model with no commissioning or certification claims"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate alpha = (1 - sin 45 deg)/(1 + sin 45 deg), place z_c = w_m sqrt(alpha) and p_c = w_m / sqrt(alpha), compute exact lag angle -arctan(z_lag/w_m) + arctan(p_lag/w_m), and review Section 5 confounders and non-operational boundaries.",
+        "solution": "At phi_m = 45.0 deg, alpha = 0.1716 gives 1/sqrt(alpha) = 2.414 (+7.66 dB) and HF noise gain 1/alpha = 5.83; z_c = 4.97 rad/s and p_c = 28.97 rad/s center peak lead at 12.0 rad/s; the lag stage (z_lag = 1.20, p_lag = 0.150 rad/s) deducts 4.99 deg for a net +40.01 deg boost; physical breakdown arises from HF saturation above phi_m ~ 65 deg and slow lag dipole tails, within strictly non-operational synthetic scope.",
+        "lesson_ids": [
+          "feedback-control-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic feedback control systems multi-criterion structured analytic-rubric item authored on 2026-12-26 for Wave 19D-2; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-10:sensitivity-peak-waterbed-diagnostic-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion closed-loop robustness and disturbance-rejection diagnostic for a synthetic relative-degree r >= 2 unity-feedback plant with one open-loop unstable RHP pole at p = 1.00 rad/s, minimum Nyquist distance d_min = 0.500, delay-free crossover omega_gc = 8.00 rad/s with PM_0 = 52.0 deg, and target low-frequency sensitivity |S(j omega)| <= 0.250 on [0, 4.00] rad/s rolling off by omega_2 = 20.0 rad/s.",
+      "response_fields": [
+        {
+          "id": "ms_and_guaranteed_margins",
+          "type": "single_choice",
+          "prompt": "From minimum Nyquist critical-point distance d_min = 0.500, what are the sensitivity peak M_s = ||S||_inf and the guaranteed lower bounds on Gain Margin and Phase Margin?",
+          "options": [
+            "M_s = 0.500, GM >= 1.50 (3.52 dB), and PM >= 60.0 deg",
+            "M_s = 2.50, GM >= 1.67 (4.44 dB), and PM >= 23.07 deg",
+            "M_s = 2.00, GM >= M_s/(M_s - 1) = 2.00 (6.02 dB), and PM >= 2 arcsin(1/(2 M_s)) = 28.96 deg",
+            "M_s = 4.00, GM >= 1.33 (2.50 dB), and PM >= 14.36 deg"
+          ],
+          "points": 1
+        },
+        {
+          "id": "waterbed_peak_floor",
+          "type": "single_choice",
+          "prompt": "Applying Bode's sensitivity integral with open-loop RHP pole p = 1.00 rad/s, |S| <= 0.250 over [0, 4.00] rad/s, and roll-off ceiling omega_2 = 20.0 rad/s, what hard lower bound is forced on M_s?",
+          "options": [
+            "M_s >= exp((pi * 1.00 + 4.00 * ln(4.00)) / (20.0 - 4.00)) = 1.721 (leaving narrow room below M_s = 2.00)",
+            "M_s >= 1.000 exactly because any stabilizing loop cancels the unstable-pole area penalty",
+            "M_s >= exp((4.00 * ln(4.00)) / 20.0) = 1.320 because RHP poles subtract from the Bode integral",
+            "M_s >= 4.000, proving that M_s = 2.00 is mathematically impossible for any controller"
+          ],
+          "points": 1
+        },
+        {
+          "id": "delay_and_uncertainty_gate",
+          "type": "single_choice",
+          "prompt": "Evaluate the maximum tolerable pure time delay tau_max at omega_gc = 8.00 rad/s (PM_0 = 52.0 deg) and the small-gain robust stability test |W_m(omega) T(j omega)| < 1 at a high-frequency point where |T| = 1.50 and multiplicative uncertainty W_m = 0.700.",
+          "options": [
+            "tau_max = 0.406 s and |W_m T| = 0.467 < 1 (passes small-gain robustness)",
+            "tau_max = 0.0650 s and |W_m T| = 0.800 < 1 (passes small-gain robustness)",
+            "tau_max = 0.1134 s (113.4 ms) and |W_m T| = 0.700 < 1 (passes because W_m < 1)",
+            "tau_max = 0.1134 s (113.4 ms) and |W_m T| = 1.050 > 1 (fails small-gain robust stability because the Nyquist uncertainty disk can touch -1 + j0)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "disturbance_vs_noise_scope",
+          "type": "single_choice",
+          "prompt": "Why cannot a designer simultaneously force |S| <= 0.10 and |T| <= 0.10 inside the same frequency band, and what operational boundary applies to this diagnostic?",
+          "options": [
+            "Because S(s) - T(s) = 1 allows both to vanish simultaneously once a high-order notch filter is added",
+            "Because S(s) + T(s) = 1 identically implies |S| + |T| >= 1 everywhere (raising loop gain in a sensor-noise band passes noise via T ~ 1), and this synthetic LTI audit provides no hardware commissioning, PLC safety-interlock certification, or regulatory clearance",
+            "Because Bode's integral applies only to delay-free plants, and passing |W_m T| < 1 certifies physical safety-interlock operation",
+            "Because |T| controls low-frequency disturbance rejection while |S| controls high-frequency sensor noise"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "feedback-control-10-objective-1",
+        "feedback-control-10-objective-2",
+        "feedback-control-10-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ms_and_guaranteed_margins",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "waterbed_peak_floor",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "delay_and_uncertainty_gate",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "disturbance_vs_noise_scope",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "ms_and_guaranteed_margins",
+            "criterion": "Converts Nyquist distance d_min into sensitivity peak M_s and guaranteed GM/PM.",
+            "points": 1,
+            "evidence": [
+              "M_s = 1 / 0.500 = 2.00",
+              "GM >= 2.00 / (2.00 - 1) = 2.00 (6.02 dB)",
+              "PM >= 2 arcsin(0.25) = 28.96 deg"
+            ]
+          },
+          {
+            "id": "waterbed_peak_floor",
+            "criterion": "Applies Bode sensitivity waterbed integral with unstable RHP pole penalty.",
+            "points": 1,
+            "evidence": [
+              "pi * 1.00 + 4.00 * ln(4) = 8.6868",
+              "8.6868 / (20.0 - 4.0) = 0.5429",
+              "M_s >= exp(0.5429) = 1.721"
+            ]
+          },
+          {
+            "id": "delay_and_uncertainty_gate",
+            "criterion": "Computes pure delay ceiling tau_max and tests small-gain robust stability |W_m T| < 1.",
+            "points": 1,
+            "evidence": [
+              "tau_max = (52.0 * pi/180) / 8.00 = 0.1134 s",
+              "|W_m T| = 0.700 * 1.50 = 1.050 > 1",
+              "small-gain robust stability condition fails"
+            ]
+          },
+          {
+            "id": "disturbance_vs_noise_scope",
+            "criterion": "Enforces S + T = 1 complementarity trade-off and explicit non-operational scope.",
+            "points": 1,
+            "evidence": [
+              "S(s) + T(s) = 1 forces |S| + |T| >= 1",
+              "frequency-band separation required between tracking and noise",
+              "synthetic LTI audit with no commissioning or safety certification"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use M_s = 1/d_min, GM >= M_s/(M_s - 1), PM >= 2 arcsin(1/(2 M_s)), Bode's integral floor exp((pi p + w_1 ln(1/eps))/(w_2 - w_1)), tau_max = PM_0(rad)/w_gc, and |W_m T| < 1.",
+        "solution": "d_min = 0.500 gives M_s = 2.00, GM >= 2.00 (6.02 dB), and PM >= 28.96 deg; Bode's waterbed integral with RHP pole p = 1.00 rad/s forces M_s >= 1.721; tau_max = 0.1134 s (113.4 ms) while |W_m T| = 1.050 > 1 fails small-gain robust stability; S + T = 1 forbids simultaneous attenuation of disturbances and sensor noise at the same frequency, strictly within non-operational synthetic teaching scope.",
+        "lesson_ids": [
+          "feedback-control-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic feedback control systems multi-criterion structured analytic-rubric item authored on 2026-12-26 for Wave 19D-2; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
     }
   ]
 }

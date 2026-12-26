@@ -26,7 +26,13 @@ The simulation uses a synthetic pre-filtration QC window of pH 7.10–7.30 and 2
 
 ## Bicarbonate, CO₂ and phenol red
 
-In a bicarbonate/CO₂-buffered medium, dissolved CO₂, carbonic acid, hydrogen ions and bicarbonate are linked by equilibrium. The gas atmosphere is therefore part of the buffer system. A formulation needs its specified bicarbonate concentration and CO₂ tension; transferring it blindly between a CO₂ incubator and room air changes the equilibrium and can shift pH. HEPES can provide additional non-volatile buffering, but adding it changes composition and can change osmolality.
+In a bicarbonate/CO₂-buffered medium, dissolved CO₂, carbonic acid, hydrogen ions and bicarbonate are linked by equilibrium. The gas atmosphere is therefore part of the buffer system, following the Henderson–Hasselbalch relation linking $\text{pH}$ to bicarbonate concentration $[\text{HCO}_3^-]$ and dissolved $\text{CO}_2$ governed by Henry's law ($[\text{CO}_2(\text{aq})] = \alpha_{\text{CO}_2} P_{\text{CO}_2}$):
+
+$$
+\text{pH} = \text{p}K_a + \log_{10}\!\left(\frac{[\text{HCO}_3^-]}{\alpha_{\text{CO}_2}\, P_{\text{CO}_2}}\right)
+$$
+
+A formulation needs its specified bicarbonate concentration and CO₂ tension; transferring it blindly between a CO₂ incubator and room air changes the equilibrium and can shift pH. HEPES can provide additional non-volatile buffering, but adding it changes composition and can change osmolality.
 
 Phenol red is an indicator, not the buffer. Yellow suggests relatively acidic conditions and purple relatively alkaline conditions in this teaching example. Colour is a prompt to investigate handling, CO₂ equilibration, metabolism or contamination; it is not a calibrated pH result, and it does not report osmolality or sterility. Some experiments omit phenol red because an indicator can interfere with an assay or have biological activity. Follow the selected formulation rather than treating its presence as mandatory.
 
@@ -40,7 +46,11 @@ Heat-inactivating serum is also a decision, not a ritual. It can reduce compleme
 
 ## Work the supplement arithmetic from the final volume
 
-For a stock of concentration C₁ and required final concentration C₂, use C₁V₁ = C₂V₂, where V₂ is the **finished batch volume**, not the basal volume before supplementation. Then calculate basal volume by subtraction after accounting for every addition.
+For a stock of concentration C₁ and required final concentration C₂, use C₁V₁ = C₂V₂, where V₂ is the **finished batch volume**, not the basal volume before supplementation. Then calculate basal volume by subtraction after accounting for every addition. Written in LaTeX alongside the plain-text conservation form for $k$ liquid additions $V_i$:
+
+$$
+C_1 V_1 = C_2 V_2 \implies V_1 = \frac{C_2 V_2}{C_1}, \qquad V_{\text{basal}} = V_{\text{final}} - \sum_{i=1}^{k} V_i
+$$
 
 **Worked example 1: two independent stock calculations.** For 250 mL final medium at 8% (v/v) serum from undiluted serum, V₁ = (0.08 × 250)/1 = **20 mL serum**. Separately, for 400 mL final medium at 2 mM L-glutamine from a 200 mM stock, V₁ = (2 mM × 400 mL)/(200 mM) = **4 mL stock**. The 100× description gives the same result: 400/100 = 4 mL. A common error is to divide the basal volume by 100 and then add stock on top; that produces a slightly different final concentration because the final volume has changed.
 
@@ -49,6 +59,12 @@ For a stock of concentration C₁ and required final concentration C₂, use C�
 **Worked example 3: an osmolality estimate with an explicit approximation.** Suppose the same synthetic components have measured osmolalities of 290 mOsm/kg for basal medium, 300 for serum and 400 for the glutamine stock. A simple volume-weighted teaching estimate is
 
 (445 × 290 + 50 × 300 + 5 × 400)/500 = 146,050/500 = **292.1 mOsm/kg**, reported to three significant figures as **292 mOsm/kg**.
+
+In summation form, the synthetic volume-weighted osmolality approximation $\Pi_{\text{mix}}$ and net aliquotable filtrate volume $V_{\text{avail}}$ (given synthetic recovery fraction $f_{\text{rec}} = 0.98$ and control volume $V_{\text{QC}} = 10\ \text{mL}$) are:
+
+$$
+\Pi_{\text{mix}} \approx \frac{\sum_{i} V_i \Pi_i}{V_{\text{final}}} = \frac{445 \times 290 + 50 \times 300 + 5 \times 400}{500} = 292.1\ \text{mOsm/kg}, \qquad V_{\text{avail}} = f_{\text{rec}} V_{\text{final}} - V_{\text{QC}}
+$$
 
 Real mixing need not be perfectly volume-additive, solutes interact, and pipetting and instrument uncertainty remain. Use this expression only to audit the synthetic model; use the measured complete-medium result and the product-specific procedure for a real batch.
 

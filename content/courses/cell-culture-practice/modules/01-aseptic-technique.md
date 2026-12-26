@@ -18,7 +18,13 @@ By the end of this lesson, you should be able to:
 
 A Class II biological safety cabinet is the accepted primary containment for culturing mammalian cells. BMBL, 6th edition, says that human and other primate cells should be treated as potentially infectious and handled at a minimum with BSL-2 practices, engineering controls and facilities, and that using a biological safety cabinet for culturing activities is the universally accepted best practice (current Appendix H, printed p. 473). A risk assessment must come first, especially for human, primate or primary material (printed p. 471).
 
-The cabinet's product protection depends on HEPA-filtered unidirectional airflow. FDA's aseptic-processing guidance describes the critical zone as ISO 5 (Class 100) and gives a typical vertical unidirectional velocity of 0.45 m/s ±20% in the working area (printed p. 6). That airflow is easily disturbed. Interventions increase contamination risk; contact sterile materials only with sterile instruments or surfaces; sanitize or change gloves repeatedly; move slowly; keep your body out of the airflow path; and avoid unnecessary motion or talking near exposed product (printed pp. 13–14). Geraghty et al. add cell-culture-specific rules: swab the cabinet and items with 70% alcohol before work, do not make rapid movements, manipulate fluids slowly, never obstruct the grilles or front opening, do not overcrowd the cabinet, organize the area so sterile reagents and cultures do not contact contaminants, clean after each session, and do not use a Bunsen burner in a cabinet (§3.4.1).
+The cabinet's product protection depends on HEPA-filtered unidirectional airflow. FDA's aseptic-processing guidance describes the critical zone as ISO 5 (Class 100) and gives a typical vertical unidirectional velocity of 0.45 m/s ±20% in the working area (printed p. 6). Expressed as a tolerance band and laminar sweep rate $Q_{\text{air}}$ across an unobstructed working cross-section $A_{\text{work}}$:
+
+$$
+v_{\text{HEPA}} = 0.45 \pm 0.09\ \text{m/s} \quad \bigl(0.36\ \text{m/s} \le v_{\text{HEPA}} \le 0.54\ \text{m/s}\bigr), \qquad Q_{\text{air}} = v_{\text{HEPA}}\, A_{\text{work}}
+$$
+
+That airflow is easily disturbed. Interventions increase contamination risk; contact sterile materials only with sterile instruments or surfaces; sanitize or change gloves repeatedly; move slowly; keep your body out of the airflow path; and avoid unnecessary motion or talking near exposed product (printed pp. 13–14). Geraghty et al. add cell-culture-specific rules: swab the cabinet and items with 70% alcohol before work, do not make rapid movements, manipulate fluids slowly, never obstruct the grilles or front opening, do not overcrowd the cabinet, organize the area so sterile reagents and cultures do not contact contaminants, clean after each session, and do not use a Bunsen burner in a cabinet (§3.4.1).
 
 A UV lamp may be installed, but its effectiveness is limited and shadowed. It does not replace chemical surface disinfection (§3.4.1). FDA likewise requires sterile disinfectants and adequate contact time, and notes that 70% isopropyl alcohol is not sporicidal (printed p. 34).
 
@@ -75,7 +81,17 @@ The expired lot is not used even if it looks clear. The turbid flask is never op
 
 Visible turbidity is useful but late and incomplete. Geraghty et al. state that mycoplasma can grow to very high titres without producing turbidity or obvious symptoms, that mycoplasmas are about 0.15–0.3 µm and pleomorphic, that they pass standard 0.22 µm bacteriological filters, and that 0.1 µm filters are required for sterilization against them (§4.2). They also warn that mollicutes are often resistant to penicillin and streptomycin and that overreliance on antibiotics rather than aseptic technique can increase contamination (§§4.2 and 4.2.3). Routine dedicated testing is therefore the assured way to detect them (§4.2.4).
 
-Standard sterility controls are different from a mycoplasma assay. FDA's process-simulation guidance requires media-fill units to be incubated for at least 14 days within 20–35 °C. When two temperatures are used, each must be held for at least 7 days, starting with the lower temperature (printed p. 25). Typical lower and higher ranges for fungal and bacterial recovery are 20–25 °C and 30–35 °C (printed p. 35). This lesson adapts that principle to sterility-control samples drawn from spent and fresh medium.
+Standard sterility controls are different from a mycoplasma assay. FDA's process-simulation guidance requires media-fill units to be incubated for at least 14 days within 20–35 °C. When two temperatures are used, each must be held for at least 7 days, starting with the lower temperature (printed p. 25). Typical lower and higher ranges for fungal and bacterial recovery are 20–25 °C and 30–35 °C (printed p. 35). This lesson adapts that principle to sterility-control samples drawn from spent and fresh medium. Quantitatively, the dual-temperature incubation schedule and filter-versus-mollicute size inequality obey:
+
+$$
+t_{\text{total}} = t_{\text{low}} + t_{\text{high}} \ge 14\ \text{d}, \qquad t_{\text{low}} \ge 7\ \text{d}\ \bigl(20\text{–}25\,^\circ\text{C}\bigr), \qquad t_{\text{high}} \ge 7\ \text{d}\ \bigl(30\text{–}35\,^\circ\text{C}\bigr)
+$$
+
+$$
+d_{\text{myco}} \in [0.15,\, 0.30]\,\mu\text{m} \;\not>\; d_{\text{sterilizing}} = 0.22\,\mu\text{m} \;>\; d_{\text{mollicute}} = 0.10\,\mu\text{m}
+$$
+
+Here $t_{\text{low}}$ precedes $t_{\text{high}}$ so fungal or slower-growing organisms are not suppressed before the warmer stage, and $d_{\text{myco}}$ overlaps $0.22\,\mu\text{m}$, showing why standard sterilizing filtration does not guarantee mollicute exclusion.
 
 **Worked example 2: interpreting three results.** A medium change is performed correctly, but the hidden scenario can still contaminate the culture.
 

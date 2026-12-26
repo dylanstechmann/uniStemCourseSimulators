@@ -1,4 +1,4 @@
-"""Analog Electronics 0.3.0 package validation, provenance, CSV & independent recalculations."""
+"""Analog Electronics 0.4.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -465,7 +465,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_analog_electronics_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.4.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -473,9 +473,13 @@ def test_analog_electronics_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["calculus-2"]
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 120 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(1 for q in BANK.values() if q["type"] == "symbolic") >= 2
     assert sum(1 for q in BANK.values() if q["type"] == "graph") >= 2
+    assert {qid for qid, q in BANK.items() if q["type"] == "structured"} == {
+        f"{CID}-12:opamp-gbw-slew-noise-budget-structured",
+        f"{CID}-15:diffpair-cmrr-miller-pm-audit-structured",
+    }
     for assess in MANIFEST["assessments"]:
         assert sum(BANK[qid]["points"] for qid in assess["question_ids"]) == assess["points"]
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
@@ -710,3 +714,44 @@ def test_analog_electronics_symbolic_and_graph_items_grade():
         }
         assert grade(item, AttemptRequest(response=good)).correct, qid
         assert grade(item, AttemptRequest(response=bad)).score == 0, qid
+
+
+@pytest.mark.parametrize(
+    "qid",
+    [
+        f"{CID}-12:opamp-gbw-slew-noise-budget-structured",
+        f"{CID}-15:diffpair-cmrr-miller-pm-audit-structured",
+    ],
+)
+def test_analog_electronics_structured_items_grade(qid: str):
+    item = BANK[qid]
+    assert item["type"] == "structured"
+    fields = item["response_fields"]
+    specs = {s["id"]: s for s in item["solution_spec"]["field_specs"]}
+    full = {f["id"]: str(specs[f["id"]]["answer"]) for f in fields}
+    wrong = {
+        f["id"]: str((specs[f["id"]]["answer"] + 1) % len(f["options"])) for f in fields
+    }
+    half_idx = len(fields) // 2
+    partial = {
+        f["id"]: (full[f["id"]] if idx < half_idx else wrong[f["id"]])
+        for idx, f in enumerate(fields)
+    }
+    expected_partial = sum(float(f["points"]) for f in fields[:half_idx])
+
+    res_full = grade(item, AttemptRequest(response=full))
+    assert res_full.correct and res_full.score == pytest.approx(item["points"]), qid
+    assert res_full.feedback.diagnosis == "structured_rubric_complete", qid
+    assert len(res_full.feedback.components) == len(fields), qid
+
+    res_partial = grade(item, AttemptRequest(response=partial))
+    assert not res_partial.correct, qid
+    assert res_partial.score == pytest.approx(expected_partial), qid
+    assert res_partial.feedback.diagnosis == "structured_rubric_partial", qid
+    assert [c.score for c in res_partial.feedback.components] == [
+        float(f["points"]) if idx < half_idx else 0.0 for idx, f in enumerate(fields)
+    ], qid
+
+    res_wrong = grade(item, AttemptRequest(response=wrong))
+    assert not res_wrong.correct and res_wrong.score == 0, qid
+    assert res_wrong.feedback.diagnosis == "structured_rubric_incorrect", qid

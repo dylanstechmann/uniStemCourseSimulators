@@ -5438,6 +5438,230 @@
           "2026-12-25 (0.3.0): Original synthetic stem-cell biology interactive graph item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "stem-cell-biology-12:clonal-kinetics-audit-structured",
+      "type": "structured",
+      "prompt": "Complete the three-criterion quantitative reconciliation audit across labs/lineage-kinetics-traces.csv (records SC01–SC06).",
+      "response_fields": [
+        {
+          "id": "sc04_velocity_mismatch",
+          "type": "single_choice",
+          "prompt": "In record SC04 (u = 16.0, s = 28.0, β = 1.25 h⁻¹, γ = 0.50 h⁻¹, reported_velocity_per_h = −4.00 h⁻¹), what is the recomputed instantaneous RNA velocity v_calc = β u − γ s, and what does the discrepancy flag?",
+          "options": [
+            "v_calc = −4.00 h⁻¹ matches the reported value, confirming transcriptional repression in SC04",
+            "v_calc = +6.00 h⁻¹ disagrees in both sign and magnitude with reported −4.00 h⁻¹, flagging a velocity-reconciliation mismatch (sign-inversion or kinetic-regime artifact) rather than confirmed repression",
+            "v_calc = +14.00 h⁻¹ because γ s is added to β u during spliced induction",
+            "v_calc = 0.00 h⁻¹ because SC04 is a homeostatic critical branching clone (p = q = 0.30)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "sc01_vs_sc06_branching_drift",
+          "type": "single_choice",
+          "prompt": "Compare record SC01 (p = 0.35, q = 0.25, N_eff = 12, λ_rep = 0.20 d⁻¹) against subcritical record SC06 (p = 0.22, q = 0.30, N_eff = 15, λ_rep = 0.15 d⁻¹). Which quantitative pair of extinction probability π_ext = min(1, q/p) and neutral-drift fixation time τ_fix = (N_eff² − 1) / (6 λ_rep) is accurate?",
+          "options": [
+            "SC01 has π_ext = 1.000, τ_fix = 119.2 d; SC06 has π_ext = 0.733, τ_fix = 248.9 d",
+            "SC01 has π_ext = 0.714, τ_fix = 12.0 d; SC06 has π_ext = 1.364, τ_fix = 15.0 d",
+            "SC01 (supercritical, μ = 1.10) has π_ext = 0.7143 and τ_fix = 119.2 d, whereas SC06 (subcritical, μ = 0.92) faces certain extinction π_ext = 1.000 with neutral-drift τ_fix = 248.9 d",
+            "Both SC01 and SC06 share π_ext = 0.7143 because asymmetric division probability r cancels out of extinction"
+          ],
+          "points": 1
+        },
+        {
+          "id": "sc05_blank_and_generator_scope",
+          "type": "single_choice",
+          "prompt": "Record SC05 leaves unspliced_u, spliced_s, and reported_velocity_per_h blank (evidence_status = rna-velocity-unrecorded), and SC01–SC06 come from one shared synthetic scenario generator. What data-hygiene rule applies?",
+          "options": [
+            "Preserve SC05's RNA velocity as explicitly unrecorded without zero-imputation, and avoid pooling SC01–SC06 as independent biological replicates",
+            "Substitute u = 0 and s = 0 in SC05 so v_calc = 0.00 h⁻¹ can be pooled with SC01–SC04 and SC06",
+            "Delete SC05's branching parameters (p = 0.40, q = 0.20) and neutral-drift time (42.0 d) because its RNA counts are blank",
+            "Average reported velocities across SC01–SC06 including mismatched SC04 to obtain a cohort mean velocity"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "stem-cell-biology-12-objective-1",
+        "stem-cell-biology-12-objective-2",
+        "stem-cell-biology-12-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "sc04_velocity_mismatch",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "sc01_vs_sc06_branching_drift",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "sc05_blank_and_generator_scope",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "sc04_velocity_mismatch",
+            "criterion": "Recomputes SC04 v_calc = +6.00 h⁻¹ against reported −4.00 h⁻¹ to diagnose a velocity-reconciliation mismatch.",
+            "points": 1,
+            "evidence": [
+              "1.25(16.0) − 0.50(28.0) = +6.00 h⁻¹",
+              "sign and magnitude clash with reported −4.00 h⁻¹"
+            ]
+          },
+          {
+            "id": "sc01_vs_sc06_branching_drift",
+            "criterion": "Evaluates supercritical SC01 (π_ext = 0.7143, τ_fix = 119.2 d) vs subcritical SC06 (π_ext = 1.000, τ_fix = 248.9 d).",
+            "points": 1,
+            "evidence": [
+              "SC01: q/p = 0.7143, τ_fix = 143/1.20 = 119.2 d",
+              "SC06: q > p caps π_ext at 1.000, τ_fix = 224/0.90 = 248.9 d"
+            ]
+          },
+          {
+            "id": "sc05_blank_and_generator_scope",
+            "criterion": "Preserves blank SC05 RNA velocity without zero-imputation and refuses invalid pooling of correlated scenario rows.",
+            "points": 1,
+            "evidence": [
+              "SC05 blank RNA counts kept unrecorded",
+              "SC01–SC06 not pooled as independent biological replicates"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute β u − γ s in SC04, cap π_ext = min(1, q/p) for subcritical SC06, and keep blank SC05 un-imputed.",
+        "solution": "SC04 computes to v_calc = +6.00 h⁻¹ vs. reported −4.00 h⁻¹ (mismatch). SC01 has π_ext = 0.7143 and τ_fix = 119.2 d, whereas subcritical SC06 has π_ext = 1.000 and τ_fix = 248.9 d. SC05's blank RNA channels stay unrecorded, and correlated scenario rows must not be pooled.",
+        "lesson_ids": [
+          "stem-cell-biology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-26 (0.4.0): Original synthetic stem-cell biology multi-criterion structured analytic-rubric item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "stem-cell-biology-15:potency-artifact-audit-structured",
+      "type": "structured",
+      "prompt": "Complete the three-criterion potency-versus-artifact case audit comparing synthetic candidate lines SynthLine-14X and SynthLine-14Y.",
+      "response_fields": [
+        {
+          "id": "mixture_entropy_decomposition",
+          "type": "single_choice",
+          "prompt": "Both SynthLine-14X and SynthLine-14Y show identical bulk lineage proportions (0.34, 0.33, 0.33, 0.00) and bulk entropy H(p̄) = 1.585 bits, yet single-cell barcoding splits SynthLine-14X into three equal unipotent subpopulations (w = 1/3 each). What do mean clone entropy H̄_clone and Jensen-Shannon mixture excess ΔH_mix = H(p̄) − H̄_clone reveal?",
+          "options": [
+            "H̄_clone = 1.585 bits and ΔH_mix = 0.000 bits for SynthLine-14X, proving cell-intrinsic trilineage potency",
+            "H̄_clone = 0.792 bits and ΔH_mix = 0.792 bits, showing half of SynthLine-14X cells are pluripotent",
+            "For SynthLine-14X, H̄_clone = 0.000 bits and ΔH_mix = 1.585 bits (100% mixture artifact), proving bulk Shannon entropy alone cannot distinguish clonal mixtures from true single-cell multipotency",
+            "Because both lines share identical OCT4/SOX2 bulk expression and bulk H = 1.585 bits, clonal decomposition adds no information"
+          ],
+          "points": 1
+        },
+        {
+          "id": "aneuploid_sweep_and_bayes_ppv",
+          "type": "single_choice",
+          "prompt": "In SynthLine-14X, an aneuploid subclone starting at f_0 = 0.020 with Δr = 0.10 d⁻¹ grows for t = 30.0 d, while SynthLine-14Y passes an orthogonal functional test (Se = 0.90, Sp = 0.98, LR_+ = 45.0) from prior π = 0.10. Which quantitative pair [f(30 d), posterior PPV] is accurate?",
+          "options": [
+            "f(30 d) = 6.0% (linear growth) and posterior PPV = 98.0% (equal to assay specificity)",
+            "f(30 d) = 29.1% aneuploid takeover masking euploid drift in SynthLine-14X, and posterior PPV = 83.3% for SynthLine-14Y after orthogonal functional updating",
+            "f(30 d) = 2.0% (no sweep at 30 days) and posterior PPV = 45.0% (equal to LR_+)",
+            "f(30 d) = 50.0% and posterior PPV = 10.0% because Bayes' rule leaves the prior unchanged"
+          ],
+          "points": 1
+        },
+        {
+          "id": "nonclinical_nonrecipe_gate",
+          "type": "single_choice",
+          "prompt": "Even when a synthetic candidate like SynthLine-14Y clears clonal entropy, branching survival, and orthogonal Bayesian checks, which strict scope boundary applies?",
+          "options": [
+            "Passing synthetic mathematical checks demonstrates algebraic model consistency only—strictly excluding human dosing, clinical cell-therapy trials, transplantation decisions, FDA/EMA/GMP release, and wet-lab culture recipes",
+            "Achieving 83.3% posterior PPV authorizes GMP cell-bank release and human transplantation dosing",
+            "Zero mixture excess ΔH_mix = 0.00 bits substitutes for institutional biosafety review and karyotype SOPs",
+            "Completing the synthesis rubric grants university laboratory competency and academic credit"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "stem-cell-biology-15-objective-1",
+        "stem-cell-biology-15-objective-2",
+        "stem-cell-biology-15-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mixture_entropy_decomposition",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "aneuploid_sweep_and_bayes_ppv",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "nonclinical_nonrecipe_gate",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "mixture_entropy_decomposition",
+            "criterion": "Separates bulk entropy (1.585 bits) from single-clone entropy (0.000 bits) to diagnose a 100% mixture artifact.",
+            "points": 1,
+            "evidence": [
+              "H̄_clone = 0.000 bits across three unipotent clones",
+              "ΔH_mix = 1.585 bits exposes bulk mixture illusion"
+            ]
+          },
+          {
+            "id": "aneuploid_sweep_and_bayes_ppv",
+            "criterion": "Computes logistic sweep f(30 d) = 29.1% and Bayes posterior PPV = 83.3% under orthogonal LR_+ = 45.0.",
+            "points": 1,
+            "evidence": [
+              "f(30 d) = 1/(1 + 49 exp(−3)) = 29.1%",
+              "PPV = 0.09 / (0.09 + 0.018) = 83.3%"
+            ]
+          },
+          {
+            "id": "nonclinical_nonrecipe_gate",
+            "criterion": "Enforces strict non-clinical, non-dosing, non-GMP, and non-recipe scope boundaries.",
+            "points": 1,
+            "evidence": [
+              "algebraic model consistency only",
+              "excludes dosing, trials, FDA/EMA/GMP, and culture recipes"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute ΔH_mix = H(p̄) − H̄_clone, evaluate logistic f(30 d) and Bayes PPV = π Se / (π Se + (1−π)(1−Sp)), and apply non-clinical boundaries.",
+        "solution": "SynthLine-14X has H̄_clone = 0.000 bits and ΔH_mix = 1.585 bits (100% mixture artifact) plus f(30 d) = 29.1% aneuploid takeover. SynthLine-14Y updates from prior 0.10 to PPV = 83.3% under orthogonal functional testing. All synthetic checks strictly exclude clinical, GMP, and wet-lab claims.",
+        "lesson_ids": [
+          "stem-cell-biology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-26 (0.4.0): Original synthetic stem-cell biology multi-criterion structured analytic-rubric item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

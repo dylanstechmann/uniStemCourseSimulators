@@ -26,7 +26,13 @@ Routes are investigated after containment. Shared medium or supplements, non-ste
 
 ## Mycoplasma: clear medium is not negative evidence
 
-Mycoplasmas and related mollicutes lack a rigid cell wall, can pass some filters used for bacterial control and may reach high concentrations without turbidity or an obvious change in cell appearance. Drexler and Uphoff review effects on metabolism, growth, macromolecular synthesis and experimental readouts. Consequently, “looks healthy” and “was filtered” do not answer the mycoplasma question. The simulator deliberately hides mycoplasma status until a dedicated test is ordered, including for a flask that looks entirely normal.
+Mycoplasmas and related mollicutes lack a rigid cell wall, can pass some filters used for bacterial control and may reach high concentrations without turbidity or an obvious change in cell appearance. Drexler and Uphoff review effects on metabolism, growth, macromolecular synthesis and experimental readouts. Under unconstrained exponential doubling with doubling time $t_d$, a small undetected inoculum $N_0$ scales rapidly in log-titre over time $t$:
+
+$$
+N(t) = N_0\, 2^{t / t_d} \implies \Delta\log_{10} N = \frac{t}{t_d}\log_{10} 2
+$$
+
+Because mollicute cells are small ($0.15\text{–}0.30\,\mu\text{m}$) and scatter relatively little light, $\log_{10} N$ can rise by several decades without obvious medium cloudiness. Consequently, “looks healthy” and “was filtered” do not answer the mycoplasma question. The simulator deliberately hides mycoplasma status until a dedicated test is ordered, including for a flask that looks entirely normal.
 
 Three method families illustrate why the name of a test is not enough:
 
@@ -67,6 +73,12 @@ The current standard is **ANSI/ATCC ASN-0002-2022, Authentication of Human Cell 
 For the numeric exercises and simulator, a deliberately simple **classroom shared-call percentage** is defined as:
 
   100 × shared allele-call observations / total allele-call observations in the synthetic reference.
+
+Written as a multiset overlap across $L$ synthetic loci with allele multiplicities $m_{\text{sample},\ell}(a)$ and $m_{\text{ref},\ell}(a)$ (and total reference calls $N_{\text{ref}}$):
+
+$$
+N_{\text{shared}} = \sum_{\ell=1}^{L} \sum_{a} \min\!\bigl(m_{\text{sample},\ell}(a),\, m_{\text{ref},\ell}(a)\bigr), \qquad P_{\text{shared}} = 100 \times \frac{N_{\text{shared}}}{N_{\text{ref}}}
+$$
 
 For repeated alleles, pair observations by their multiplicities rather than counting only whether an allele occurs anywhere. This arithmetic is an exercise in reading a tiny synthetic table, **not** the Tanabe or Masters algorithm, a universal threshold, or a substitute for ASN-0002 interpretation. Real interpretation must state the algorithm, compared loci, missing calls, reference provenance, mixtures, drift or microsatellite instability, and the standard's match categories.
 

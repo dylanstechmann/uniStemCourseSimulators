@@ -1,4 +1,4 @@
-"""Nuclear Systems Integration Capstone 0.2.0 package, provenance, CSV and recalculations."""
+"""Nuclear Systems Integration Capstone 0.3.0 package, provenance, CSV, variants and recalculations."""
 
 from __future__ import annotations
 
@@ -9,10 +9,14 @@ import re
 from collections import Counter
 from pathlib import Path
 
+import jsonschema
 import pytest
+from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from courselab.units import parse_unit
+from courselab.variants import assignment_form_ids, resolve_variant
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/nuclear-systems-integration-capstone"
@@ -122,7 +126,7 @@ def failed_screens(values: dict[str, float | str | None]) -> set[str]:
 
 def test_package_inventory_provenance_sources_and_curriculum():
     assert MANIFEST["id"] == CID
-    assert MANIFEST["version"] == "0.2.0"
+    assert MANIFEST["version"] == "0.3.0"
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["license"] == "CC-BY-4.0"
     assert MANIFEST["review"]["status"] == "unreviewed"
@@ -141,6 +145,35 @@ def test_package_inventory_provenance_sources_and_curriculum():
     assert len(BANK) == 52
     assert sum(q["type"] == "symbolic" for q in BANK.values()) >= 2
     assert sum(q["type"] == "graph" for q in BANK.values()) >= 2
+    assert sum("randomization" in q for q in BANK.values()) == 17
+    assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 34
+    for assessment in MANIFEST["assessments"]:
+        if assessment["question_ids"]:
+            form_ids = assignment_form_ids([BANK[qid] for qid in assessment["question_ids"]])
+            if form_ids:
+                assert form_ids == ["base", "v1", "v2"], assessment["id"]
+    q_schema = json.loads(
+        (ROOT / "content/schemas/question.schema.json").read_text(encoding="utf-8")
+    )
+    reg = Registry().with_resource(
+        "urn:uni-stem-course-simulators:schema:question:1.1", Resource.from_contents(q_schema)
+    )
+    for schema_name, doc in [
+        ("course.schema.json", MANIFEST),
+        (
+            "question-bank.schema.json",
+            {
+                "schema_version": "1.0",
+                "course_id": CID,
+                "license": "CC-BY-4.0",
+                "questions": list(BANK.values()),
+            },
+        ),
+    ]:
+        jsonschema.Draft202012Validator(
+            json.loads((ROOT / "content/schemas" / schema_name).read_text(encoding="utf-8")),
+            registry=reg,
+        ).validate(doc)
     assert len(CARDS) == 40
     assert len(CASES) == 7
     assert len(SOURCE_MAP["modules"]) == 8
@@ -339,12 +372,127 @@ NUM_CASES = [
 
 @pytest.mark.parametrize("qid,expected,unit", NUM_CASES)
 def test_numeric_items_recompute_and_grade(qid: str, expected: float, unit: str):
-    item = BANK[qid]
+    raw = BANK[qid]
+    item = resolve_variant(raw, "base") if "randomization" in raw else resolve_variant(raw, None)
     spec = item["solution_spec"]
+    parse_unit(spec["unit"])
     assert spec["answer"] == pytest.approx(expected, abs=spec["tolerance"]), qid
     assert grade(item, AttemptRequest(response=fmt(expected, unit))).correct, qid
     wrong = expected * 1.25 + spec["tolerance"] * 3.0 + 1.0
     assert not grade(item, AttemptRequest(response=fmt(wrong, unit))).correct, qid
+
+
+VARIANT_CASES = [
+    (f"{CID}-1:mission-energy", "v1", (60.0 / 0.36) * 45.0 * 86400.0 / 1e6, ""),
+    (f"{CID}-1:mission-energy", "v2", (75.0 / 0.42) * 21.0 * 86400.0 / 1e6, ""),
+    (f"{CID}-1:coolant-flow", "v1", 150e6 / (5200.0 * 40.0), "kg/s"),
+    (f"{CID}-1:coolant-flow", "v2", 90e6 / (5000.0 * 36.0), "kg/s"),
+    (f"{CID}-2:six-factor", "v1", 1.92 * 0.75 * 0.80 * 1.04 * 0.96 * 0.97, ""),
+    (f"{CID}-2:six-factor", "v2", 1.82 * 0.70 * 0.80 * 1.03 * 0.95 * 0.96, ""),
+    (f"{CID}-2:reactivity-pcm", "v1", (1.0040 - 1.0) / 1.0040 * 1e5, ""),
+    (f"{CID}-2:reactivity-pcm", "v2", (1.0018 - 1.0) / 1.0018 * 1e5, ""),
+    (f"{CID}-2:burnup", "v1", 1260000.0 / 35000.0, ""),
+    (f"{CID}-2:burnup", "v2", 1080000.0 / 24000.0, ""),
+    (f"{CID}-3:surface-heat-flux", "v1", 22000.0 / (math.pi * 0.010) / 1e6, ""),
+    (f"{CID}-3:surface-heat-flux", "v2", 15000.0 / (math.pi * 0.0085) / 1e6, ""),
+    (f"{CID}-3:channel-delta-t", "v1", 65000.0 / (0.400 * 5200.0), "K"),
+    (f"{CID}-3:channel-delta-t", "v2", 42000.0 / (0.320 * 5600.0), "K"),
+    (
+        f"{CID}-3:way-wigner",
+        "v1",
+        0.0622 * ((0.5 * 86400.0) ** -0.2 - (180.5 * 86400.0) ** -0.2) * 100.0,
+        "%",
+    ),
+    (
+        f"{CID}-3:way-wigner",
+        "v2",
+        0.0622 * ((2.0 * 86400.0) ** -0.2 - (502.0 * 86400.0) ** -0.2) * 100.0,
+        "%",
+    ),
+    (
+        f"{CID}-4:centerline-temp",
+        "v1",
+        295.0
+        + 15000.0 / (2.0 * math.pi * 0.00475 * 30000.0)
+        + 15000.0 * math.log(0.00475 / 0.00420) / (2.0 * math.pi * 16.0)
+        + 15000.0 / (2.0 * math.pi * 0.00410 * 6500.0)
+        + 15000.0 / (4.0 * math.pi * 3.6),
+        "",
+    ),
+    (
+        f"{CID}-4:centerline-temp",
+        "v2",
+        285.0
+        + 21000.0 / (2.0 * math.pi * 0.00475 * 28000.0)
+        + 21000.0 * math.log(0.00475 / 0.00420) / (2.0 * math.pi * 16.0)
+        + 21000.0 / (2.0 * math.pi * 0.00410 * 5500.0)
+        + 21000.0 / (4.0 * math.pi * 3.4),
+        "",
+    ),
+    (f"{CID}-4:gap-rise", "v1", 21000.0 / (2.0 * math.pi * 0.00420 * 5000.0), "K"),
+    (f"{CID}-4:gap-rise", "v2", 15000.0 / (2.0 * math.pi * 0.00400 * 7500.0), "K"),
+    (f"{CID}-4:dpa", "v1", 2.5e22 * 2800.0 * 1e-24, ""),
+    (f"{CID}-4:dpa", "v2", 1.6e22 * 2500.0 * 1e-24, ""),
+    (
+        f"{CID}-5:multilayer-transmission",
+        "v1",
+        1.04 * math.exp(-0.20 * 3.0) * 1.02 * math.exp(-0.25 * 2.0),
+        "",
+    ),
+    (
+        f"{CID}-5:multilayer-transmission",
+        "v2",
+        1.08 * math.exp(-0.22 * 6.0) * 1.03 * math.exp(-0.24 * 3.0),
+        "",
+    ),
+    (f"{CID}-5:inferred-activity", "v1", 2.10 / (0.30 * 0.80 * 0.320), "Bq"),
+    (f"{CID}-5:inferred-activity", "v2", 1.35 / (0.30 * 0.90 * 0.320), "Bq"),
+    (f"{CID}-6:product-mass", "v1", 1200.0 * (0.0071 - 0.0020) / (0.040 - 0.0020), "kg"),
+    (f"{CID}-6:product-mass", "v2", 750.0 * (0.0071 - 0.0025) / (0.050 - 0.0025), "kg"),
+    (f"{CID}-6:burnup-energy", "v1", 40.0 * 25000.0 * 8.64e10 / 1e15, ""),
+    (f"{CID}-6:burnup-energy", "v2", 45.0 * 24000.0 * 8.64e10 / 1e15, ""),
+    (
+        f"{CID}-7:audit-transmission",
+        "v1",
+        1.06 * math.exp(-0.22 * 3.0) * 1.02 * math.exp(-0.20 * 1.5),
+        "",
+    ),
+    (
+        f"{CID}-7:audit-transmission",
+        "v2",
+        1.04 * math.exp(-0.16 * 1.5) * 1.02 * math.exp(-0.20 * 1.0),
+        "",
+    ),
+    (f"{CID}-8:memo-margin", "v1", 1.950 / 0.325, ""),
+    (f"{CID}-8:memo-margin", "v2", 1.440 / 0.450, ""),
+]
+
+
+@pytest.mark.parametrize("qid,vid,expected,unit", VARIANT_CASES)
+def test_seeded_variants_resolve_recompute_and_grade(
+    qid: str, vid: str, expected: float, unit: str
+):
+    resolved = resolve_variant(BANK[qid], vid)
+    spec = resolved["solution_spec"]
+    parse_unit(spec["unit"])
+    assert spec["unit"] == unit, (qid, vid)
+    assert 0 < spec["tolerance"] < abs(spec["answer"]), (qid, vid)
+    assert spec["answer"] == pytest.approx(expected, abs=spec["tolerance"]), (qid, vid)
+    assert grade(resolved, AttemptRequest(response=fmt(expected, unit))).correct, (qid, vid)
+    wrong = expected * 1.25 + spec["tolerance"] * 3.0 + 1.0
+    assert not grade(resolved, AttemptRequest(response=fmt(wrong, unit))).correct, (qid, vid)
+
+
+def test_seeded_variant_inventory_matches_parametrized_cases():
+    actual = {
+        (qid, variant["id"])
+        for qid, item in BANK.items()
+        for variant in item.get("randomization", {}).get("variants", [])
+    }
+    expected = {(qid, vid) for qid, vid, _, _ in VARIANT_CASES}
+    assert actual == expected
+    assert len({qid for qid, _ in actual}) == 17
+    assert len(actual) == 34
 
 
 def test_data_interpretation_recompute_and_grade():

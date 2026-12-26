@@ -5349,5 +5349,230 @@
         ]
       }
     }
+,
+    {
+      "id": "regenerative-medicine-12:construct-trace-audit-structured",
+      "type": "structured",
+      "prompt": "Complete the three-criterion quantitative reconciliation audit across labs/regen-construct-traces.csv (records RC01–RC06).",
+      "response_fields": [
+        {
+          "id": "rc03_hypoxia_diagnosis",
+          "type": "single_choice",
+          "prompt": "In record RC03 (D_O2 = 1800 μm²/s, C_0 = 0.18 mol/m³, C_crit = 0.02 mol/m³, Q = 0.024 mol/(m³·s), L = 250 μm), what are the planar penetration ceiling L_max and dimensionless hypoxia number Γ_slab = (L / L_max)², and what physical state do they diagnose?",
+          "options": [
+            "L_max = 250.0 μm and Γ_slab = 1.000, placing RC03 exactly at full oxygenation without a hypoxic core",
+            "L_max = 154.9 μm and Γ_slab = 2.604 > 1, confirming a diffusion-limited central hypoxic core because L exceeds L_max",
+            "L_max = 309.8 μm and Γ_slab = 0.651 < 1, indicating excess oxygen supply across the entire slab",
+            "L_max = 154.9 μm and Γ_slab = 0.384 < 1 because Γ_slab is defined as (L_max / L)²"
+          ],
+          "points": 1
+        },
+        {
+          "id": "rc04_modulus_collapse",
+          "type": "single_choice",
+          "prompt": "In record RC04 at t = 14.0 d (E_scaf,0 = 75.0 kPa, k_deg = 0.140 d⁻¹, E_neo,max = 45.0 kPa, k_neo = 0.020 d⁻¹), how do E_scaf(14), E_neo(14), and E_net(14) explain the evidence_status = modulus-gap-transient flag?",
+          "options": [
+            "E_scaf(14) = 56.4 kPa and E_neo(14) = 14.7 kPa give E_net(14) = 71.0 kPa, so no mechanical dip occurs",
+            "E_scaf(14) = 0.00 kPa and E_neo(14) = 45.0 kPa give E_net(14) = 45.0 kPa at full neotissue replacement",
+            "Rapid hydrolysis (k_deg / k_neo = 7.0) drops E_scaf(14) to 10.56 kPa while sluggish deposition adds only E_neo(14) = 10.99 kPa, depressing E_net(14) to 21.55 kPa",
+            "High porosity cancels neotissue modulus so E_net(14) equals E_scaf(14) − E_neo(14) = −0.43 kPa"
+          ],
+          "points": 1
+        },
+        {
+          "id": "cohort_and_missing_hygiene",
+          "type": "single_choice",
+          "prompt": "How must records RC01/RC02 (cohort_group = chemistry-alpha-trajectory, t = 7 d and 28 d) and RC05 (blank VEGF columns, evidence_status = vegf-channel-unrecorded) be handled during statistical summary?",
+          "options": [
+            "Treat RC01 and RC02 as correlated longitudinal time points of one chemistry (n_independent < 6) and leave RC05's λ_VEGF explicitly unrecorded without zero-imputation",
+            "Treat all six rows as six independent biological replicates and fill RC05's blank VEGF columns with 0.0 μm",
+            "Replace RC05's blank VEGF parameters with RC06's values (λ_VEGF = 200.0 μm) and report them as measured",
+            "Drop RC01, RC02, and RC05 so only three rows remain in the dataset"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "regenerative-medicine-12-objective-1",
+        "regenerative-medicine-12-objective-2",
+        "regenerative-medicine-12-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "rc03_hypoxia_diagnosis",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "rc04_modulus_collapse",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "cohort_and_missing_hygiene",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "rc03_hypoxia_diagnosis",
+            "criterion": "Recomputes RC03 L_max = 154.9 μm and Γ_slab = 2.604 > 1 to diagnose central core hypoxia.",
+            "points": 1,
+            "evidence": [
+              "L_max = 154.9 μm < L = 250 μm",
+              "Γ_slab = 2.604 confirms hypoxic core"
+            ]
+          },
+          {
+            "id": "rc04_modulus_collapse",
+            "criterion": "Decomposes RC04 E_net(14) = 21.55 kPa into decaying scaffold (10.56 kPa) and sluggish neotissue (10.99 kPa).",
+            "points": 1,
+            "evidence": [
+              "k_deg / k_neo = 7.0 remodeling mismatch",
+              "E_scaf = 10.56 kPa, E_neo = 10.99 kPa, E_net = 21.55 kPa"
+            ]
+          },
+          {
+            "id": "cohort_and_missing_hygiene",
+            "criterion": "Flags RC01/RC02 longitudinal cohort correlation and preserves RC05 blank VEGF cells without imputation.",
+            "points": 1,
+            "evidence": [
+              "RC01/RC02 share chemistry-alpha-trajectory (n_independent < 6)",
+              "RC05 λ_VEGF kept unrecorded without zero-filling"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check L_max = √(2 D_O2 (C_0 − C_crit)/Q) in RC03, evaluate both exponentials in RC04 at t = 14 d, and respect cohort_group and blank VEGF cells.",
+        "solution": "RC03 yields L_max = 154.9 μm and Γ_slab = 2.604 > 1 (hypoxic core). RC04 loses scaffold stiffness to 10.56 kPa while gaining only 10.99 kPa of neotissue (E_net = 21.55 kPa). RC01/RC02 are correlated longitudinal points of one chemistry, and RC05's VEGF channel remains unrecorded.",
+        "lesson_ids": [
+          "regenerative-medicine-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-26 (0.4.0): Original synthetic regenerative medicine multi-criterion structured analytic-rubric item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "regenerative-medicine-15:multiscale-identifiability-audit-structured",
+      "type": "structured",
+      "prompt": "Complete the three-criterion multi-scale construct-failure and parameter-identifiability audit for synthetic hepatic construct SynthOrgan-Z1.",
+      "response_fields": [
+        {
+          "id": "shear_oxygen_contradiction",
+          "type": "single_choice",
+          "prompt": "In SynthOrgan-Z1 (N_ch = 100 channels carrying Q_H = 8.00 mL/min, Q_ch = 1.333 mm³/s, μ = 0.85 mPa·s), narrow 30.0 μm channels satisfy Krogh oxygenation (ΔC = 0.0734 mol/m³) yet induce τ_w = 53.4 Pa. Expanding channel radius 5-fold to 150.0 μm at constant Q_ch alters τ_w by what factor and to what value?",
+          "options": [
+            "Drops wall shear 5-fold (r⁻¹ scaling) to 10.69 Pa, still far above the 1.20 Pa detachment limit",
+            "Drops wall shear 25-fold (r⁻² scaling) to 2.138 Pa, still above the 1.20 Pa detachment limit",
+            "Drops wall shear 125-fold (r⁻³ scaling) to 0.4275 Pa, restoring physiological shear below 1.20 Pa while preserving Q_H = 8.00 mL/min and well-stirred clearance 5.333 mL/min",
+            "Raises wall shear 125-fold because wider channels increase laminar velocity gradient at fixed flow"
+          ],
+          "points": 1
+        },
+        {
+          "id": "lmax_modulus_identifiability",
+          "type": "single_choice",
+          "prompt": "Observing a single planar oxygen ceiling L_max = 200 μm and a single day-28 modulus E_net(28) = 64.93 kPa leaves which physical parameter pairs non-identifiable, and what orthogonal checks break both degeneracies?",
+          "options": [
+            "Both D_O2 and Q are uniquely identified by L_max alone; only surface oxygen C_0 is degenerate",
+            "L_max identifies only the ratio D_O2 / Q while single-time-point E_net(28) confounds k_deg with k_neo; breaking them requires acellular D_O2 or C_0-perturbation checks plus longitudinal/acellular degradation and matrix-mass controls",
+            "Repeating 20 identical day-28 compression tests on the same construct uniquely separates E_scaf(28) from E_neo(28)",
+            "Measuring bulk DNA mass alone resolves both D_O2 / Q and pinhole TEER leakage simultaneously"
+          ],
+          "points": 1
+        },
+        {
+          "id": "r4_nonclinical_boundary",
+          "type": "single_choice",
+          "prompt": "Which scope boundary must be enforced when presenting an audited synthetic construct model like SynthOrgan-Z1?",
+          "options": [
+            "Algebraic multi-scale consistency stays strictly non-clinical and formative-only, excluding human dosing, clinical trials, patient engraftment predictions, FDA/EMA/RMAT regulatory clearance, GMP release, and wet-lab recipes",
+            "Meeting Krogh oxygen, shear, and clearance bounds establishes preclinical safety and GMP batch-release readiness",
+            "Well-stirred hepatic clearance of 5.333 mL/min directly specifies human transplant sizing without regulatory review",
+            "Passing every Case studio rubric criterion awards professional biomedical-engineering accreditation"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "regenerative-medicine-15-objective-1",
+        "regenerative-medicine-15-objective-2",
+        "regenerative-medicine-15-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "shear_oxygen_contradiction",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "lmax_modulus_identifiability",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "r4_nonclinical_boundary",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "shear_oxygen_contradiction",
+            "criterion": "Applies Poiseuille r⁻³ wall-shear scaling (5³ = 125× reduction) to lower τ_w from 53.4 Pa to 0.4275 Pa.",
+            "points": 1,
+            "evidence": [
+              "5-fold radius expansion reduces τ_w by 125×",
+              "τ_w = 0.4275 Pa < 1.20 Pa while keeping CL_H,WS = 5.333 mL/min"
+            ]
+          },
+          {
+            "id": "lmax_modulus_identifiability",
+            "criterion": "Diagnoses D_O2/Q and k_deg-vs-k_neo degeneracies and specifies orthogonal acellular and longitudinal controls.",
+            "points": 1,
+            "evidence": [
+              "L_max constrains only D_O2/Q",
+              "single-time-point E_net(28) confounds k_deg and k_neo"
+            ]
+          },
+          {
+            "id": "r4_nonclinical_boundary",
+            "criterion": "Enforces strict R4 non-clinical, non-dosing, non-regulatory, and non-GMP boundaries.",
+            "points": 1,
+            "evidence": [
+              "synthetic formative-only scope",
+              "excludes human dosing, trials, FDA/EMA/RMAT, and GMP release"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Recall τ_w = 4 μ Q_ch / (π r_c³), identify what scalar L_max and single-day E_net leave confounded, and enforce R4 scope boundaries.",
+        "solution": "Raising channel radius 5-fold from 30 to 150 μm cuts laminar wall shear by 5³ = 125× to 0.4275 Pa while keeping hepatic well-stirred clearance at 5.333 mL/min. Scalar L_max leaves D_O2/Q degenerate and single-day E_net(28) confounds k_deg with k_neo, requiring acellular and longitudinal controls. All conclusions remain strictly non-clinical and formative-only.",
+        "lesson_ids": [
+          "regenerative-medicine-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-26 (0.4.0): Original synthetic regenerative medicine multi-criterion structured analytic-rubric item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    }
   ]
 }
