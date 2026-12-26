@@ -1168,9 +1168,11 @@ describe("materials and chemical engineering tools", () => {
       expect(
         missingAlert.closest("section.study-calculator"),
       ).not.toHaveAttribute("aria-busy", "true");
-      expect(consoleError).toHaveBeenCalledWith(
-        expect.stringContaining('Study tool "dilution" was not found'),
-      );
+      await waitFor(() => {
+        expect(consoleError).toHaveBeenCalledWith(
+          expect.stringContaining('Study tool "dilution" was not found'),
+        );
+      });
     } finally {
       categoryLoaderOverrides.nextLoad = null;
       clearStudyToolCategoryCache();
