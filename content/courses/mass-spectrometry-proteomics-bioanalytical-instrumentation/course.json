@@ -1,0 +1,1772 @@
+{
+  "schema_version": "1.0",
+  "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation",
+  "title": "Mass Spectrometry, Proteomics, Metabolomics & Open Bioanalytical Instrumentation",
+  "description": "University-level analytical chemistry and bioengineering course scoped above foundational analytical chemistry, biochemistry, organic chemistry, and electromagnetism, covering ion mass-to-charge physics, monoisotopic versus average mass, mass defect, and ppm mass accuracy; electrospray ionization (ESI) Taylor-cone and Rayleigh fission limits, MALDI desorption, and matrix ion suppression; quadrupole mass filter Mathieu (a, q) stability diagrams, RF/DC scan lines, and transmission trade-offs; time-of-flight (TOF) analyzers, delayed extraction, reflectron energy focusing, and resolving power; Orbitrap and FT-ICR electrostatic and cyclotron traps, transient duration scaling, and space-charge limits; coupled LC-MS/MS van Deemter plate height, gradient peak capacity, scan duty cycles, and quadrupole isolation purity; tandem MS (CID/HCD/ETD) peptide backbone b/y fragmentation ladders and cosine scoring; bottom-up proteomics target-decoy FDR, monotonic q-values, parsimonious protein inference, and DDA versus DIA; targeted quantitative isotope-dilution LC-MS/MS (SRM/PRM), LOD/LOQ, and SIL-IS normalization; untargeted metabolomics adduct deconvolution, isotopic fine structure, and retention-time indexing; high-dimensional flow cytometry, fluorescence spectral unmixing, and spillover compensation matrices; ion detectors, shot noise, dead-time paralysis, and dynamic range; a three-table synthetic virtual lab; open-hardware benchtop ion optics, vacuum foreline conductance, and modular BOM economics; a five-link synthetic mass spectrometry assay audit capstone; cumulative sensitivity-resolution-speed-specificity synthesis; and matrix-suppression, isobaric-interference, carryover, and inference scope auditing. Personal hobby and learning open-source STEM project developed with substantial AI assistance; original, unreviewed, formative-only, strictly benign synthetic computational teaching models only, and strictly non-clinical, non-diagnostic, non-forensic, and non-regulated.",
+  "domain": "Analytical Chemistry & Bioengineering",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.2.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-26 (0.2.0): Initial AI-assisted original Mass Spectrometry, Proteomics, Metabolomics & Open Bioanalytical Instrumentation course package across 14 proposed weeks (17 modules/lessons, 51 lesson objectives mapped to 6 course outcomes, 118 formative practice items including 17 deterministic authored-variants-v1 numeric variants, 2 AST-allowlisted SymPy symbolic rational-expression checks, and 2 fixed-axis interactive SVG graph coordinate checks, 80 retrieval cards, 5 synthetic-original CSV lab and capstone tables, separate capstone worked example, and 6 Case Studio self-assessment prompts). All seven third-party comparators and references are strictly link-only; zero external prose, figures, problems, or datasets imported. Strictly benign synthetic computational teaching models only; strictly non-clinical, non-diagnostic, non-forensic, non-regulated, and zero actionable wet-lab or high-voltage hardware construction protocols."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "analytical-chemistry",
+      "biochemistry",
+      "organic-chemistry-2",
+      "physics-em"
+    ],
+    "recommended_course_ids": [
+      "statistics",
+      "instrumentation-and-sensors",
+      "computational-biology-bioinformatics"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Analytical calibration, detection limits, and foundational chromatography (or completion of analytical-chemistry)",
+      "Amino-acid structures, peptide bonds, and biomolecular chemistry (or completion of biochemistry)",
+      "Molecular formulas, gas-phase organic reactivity, and introductory spectroscopy (or completion of organic-chemistry-2)",
+      "Electrostatic and magnetic forces, RF electric fields, and signal conditioning (or completion of physics-em)"
+    ],
+    "statement": "Recommended sequence: Analytical Chemistry, Biochemistry I: Proteins, Enzymes & Metabolism, Organic Chemistry II: Synthesis, Catalysis & Spectroscopic Analysis, and Physics: Electricity & Magnetism; recommended Probability, Biostatistics & Experimental Design, Instrumentation, Sensors & Signal Conditioning, and Computational Biology, Bioinformatics & Systems Modeling. These project-planned dependencies do not establish university admission, credentialing, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-1",
+      "description": "Quantify ion mass-to-charge physics, monoisotopic versus average mass, mass defect, ppm mass accuracy, electrospray Rayleigh/Taylor-cone stability, MALDI matrix desorption, and quadrupole Mathieu (a, q) RF/DC mass-filter stability.",
+      "bloom": "apply"
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-2",
+      "description": "Analyze time-of-flight reflectron energy focusing and resolving power, Orbitrap axial harmonic and FT-ICR cyclotron transient scaling under space-charge limits, and coupled LC-MS/MS van Deemter plate height, gradient peak capacity, and scan duty cycles.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-3",
+      "description": "Formulate CID/HCD/ETD peptide backbone b/y and c/z fragmentation ladders and library cosine scoring, evaluate bottom-up proteomics target-decoy FDR, q-values, and parsimonious protein inference across DDA and DIA, and quantify targeted isotope-dilution SRM/PRM calibration, LOD/LOQ, and internal-standard normalization.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-4",
+      "description": "Perform untargeted metabolomics adduct deconvolution, isotopic fine-structure discrimination, and retention-time indexing; invert fluorescence spectral-unmixing and flow-cytometry spillover compensation matrices; and model electron-multiplier, MCP, and image-current detector shot noise and dynamic range.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-5",
+      "description": "Reconcile synthetic TOF mass-axis calibration, isotope-dilution LC-MS/MS calibration, and multi-channel fluorescence spectral-unmixing virtual-lab CSV tables with strict blank preservation and artifact quarantine, and evaluate open-hardware benchtop ion-optics, vacuum foreline conductance, and modular bioanalytical BOM economics.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-6",
+      "description": "Synthesize mass accuracy, Orbitrap/TOF resolving power, chromatographic peak capacity, target-decoy FDR, and isotope-dilution LOQ into an auditable five-link synthetic assay memo, optimize coupled sensitivity-resolution-speed-specificity trade-offs, and enforce strict non-clinical, non-diagnostic, non-forensic governance boundaries.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-objective-1",
+      "description": "Compute multiply charged protonated ion m/z values with exact electron-mass correction and relative ppm mass accuracy.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-1"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-objective-2",
+      "description": "Calculate binomial 13C M+1/M isotopic ratios, IUPAC/Kendrick mass defects, and isobar resolving power R = m / delta_m.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-1"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-objective-3",
+      "description": "Evaluate monoisotopic-to-average crossover regimes, electron-mass omission errors, and unresolved isobar centroid pulling.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-1"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-objective-1",
+      "description": "Compute ESI Rayleigh droplet charge limits, Smith Taylor-cone onset voltages, and nano-ESI droplet volume scaling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-1"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-objective-2",
+      "description": "Quantify post-extraction ESI Matrix Factor ion suppression and MALDI matrix-to-analyte isolation molar ratios.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-1"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-objective-3",
+      "description": "Distinguish Ion Evaporation versus Charged Residue ESI mechanisms, asymmetric Rayleigh fission, and corona/in-source limits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-1"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-objective-1",
+      "description": "Derive Mathieu (a, q) parameters and calculate quadrupole peak RF amplitude V and resolving DC scan voltage U at the apex.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-1"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-objective-2",
+      "description": "Determine RF-only ion-guide low-mass cutoffs (q_max = 0.908) and axial transit RF oscillation cycle counts N_RF.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-1"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-objective-3",
+      "description": "Evaluate quadrupole resolution-versus-transmission trade-offs, axial kinetic-energy broadening, and hyperbolic versus cylindrical rod aberrations.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-1"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-objective-1",
+      "description": "Derive linear TOF flight time, symbolic quadratic m/q calibration, sqrt(m/z) calibration plots, and temporal resolving power R = t / (2 * delta_t).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-2"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-objective-2",
+      "description": "Compute single-stage reflectron turnaround depth d_p and verify first-order kinetic-energy focusing condition L_tot = 4 * d_p.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-2"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-objective-3",
+      "description": "Quantify thermal flight-tube expansion drift in ppm and evaluate delayed extraction and orthogonal acceleration (oa-TOF) trade-offs.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-2"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-objective-1",
+      "description": "Calculate Orbitrap axial harmonic R scaling ((m/z)^-1/2), FT-ICR cyclotron frequency f_c, and FT-ICR R scaling ((m/z)^-1).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-2"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-objective-2",
+      "description": "Quantify Coulomb space-charge calibration drift in ppm and transient-duration scan-rate ceilings.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-2"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-objective-3",
+      "description": "Evaluate Orbitrap versus FT-ICR high-m/z crossovers, Hann apodization trade-offs, UHV damping, and AGC space-charge governance.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-2"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-objective-1",
+      "description": "Formulate the symbolic van Deemter plate-height equation and compute u_opt, H_min, and sub-2-um UHPLC pressure scaling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-2"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-objective-2",
+      "description": "Compute reversed-phase gradient peak capacity n_c, DDA/MS2 peak sampling density N_pts, and Precursor Ion Fraction (PIF).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-2"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-objective-3",
+      "description": "Audit Davis-Giddings chromatographic overlap, extra-column dead volume, and precursor isolation window purity trade-offs.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-2"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-objective-1",
+      "description": "Compute center-of-mass collision energy E_cm across collision gases and compare resonant ion-trap CID against beam-type HCD.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-3"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-objective-2",
+      "description": "Calculate monoisotopic peptide b/y fragment ladders, complementary ion sums, spectral-library cosine scores, and phosphopeptide neutral-loss shifts.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-3"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-objective-3",
+      "description": "Evaluate mobile-proton proline effects, Leu/Ile degeneracy, and non-ergodic radical ETD preservation of labile PTMs.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-3"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-objective-1",
+      "description": "Compute concatenated target-decoy PSM FDR and monotonic q-values across descending search-score cutoffs.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-3"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-objective-2",
+      "description": "Quantify protein-level FDR inflation from single-hit decoy scatter and contrast global FDR against marginal local PEP and parsimonious inference.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-3"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-objective-3",
+      "description": "Budget fixed-window DIA cycle times and evaluate DDA stochastic missingness against DIA chimeric multiplexing and entrapment calibration.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-3"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-objective-1",
+      "description": "Apply stable-isotope-labeled internal standard (SIL-IS) peak-area ratio normalization and plot isotope-dilution calibration curves.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-3"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-objective-2",
+      "description": "Compute analytical LOD and LOQ from blank noise, scheduled SRM dwell times, and 1/x^2 heteroscedastic calibration weights.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-3"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-objective-3",
+      "description": "Audit qualifier-to-quantifier transition-ratio deviations, 13C/15N versus deuterium co-elution fidelity, and high-resolution PRM specificity.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-3"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-objective-1",
+      "description": "Deconvolve positive-mode ESI adduct ions ([M+H]+, [M+Na]+, [M+NH4]+) into neutral monoisotopic masses and quantify feature degeneracy collapse.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-4"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-objective-2",
+      "description": "Calculate ultra-high-resolution isotopic fine-structure resolving power (34S vs 13C2), halogen M+2 signatures, and linear retention indices (RI).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-4"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-objective-3",
+      "description": "Diagnose in-source fragments versus authentic metabolites and enforce Metabolomics Standards Initiative (MSI) Level 1-4 confidence tiers.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-4"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-objective-1",
+      "description": "Invert exact 2x2 fluorescence spillover compensation matrices and solve overdetermined OLS spectral unmixing with residual auditing.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-4"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-objective-2",
+      "description": "Compute spectral collinearity Variance Inflation Factors (VIF) and Poisson photon-counting Spillover Spreading Error (SSE).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-4"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-objective-3",
+      "description": "Evaluate overdetermined autofluorescence extraction, biexponential display of negative compensated events, and tandem-dye stability controls.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-4"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-objective-1",
+      "description": "Compute discrete-dynode electron multiplier gain G = delta^n and Poisson ion-counting shot-noise CV and SNR.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-4"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-objective-2",
+      "description": "Invert non-paralyzable TDC/MCP dead-time count loss, quantify upward M+1/M isotope-ratio distortion, and compute linear dynamic range in decades.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-4"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-objective-3",
+      "description": "Contrast destructive high-m/z velocity-limited impact detectors against charge-proportional nondestructive image-current preamplifiers.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-4"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-objective-1",
+      "description": "Reconcile synthetic TOF mass-axis calibration triplicates while preserving TOF_09 blanks and quarantining +400 ppm saturated TOF_10.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-5"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-objective-2",
+      "description": "Reconcile synthetic isotope-dilution LC-MS/MS concentrations under 50% suppression (IDM_05) while quarantining isobaric IDM_07 and preserving IDM_08 blanks.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-5"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-objective-3",
+      "description": "Reconcile synthetic 2x2 fluorescence spectral unmixing (CYT_04) while quarantining unmodeled autofluorescence CYT_07 and preserving saturated CYT_08 blanks.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-5"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-objective-1",
+      "description": "Compute vacuum foreline effective pumping speed S_eff = S_p * C / (S_p + C) and molecular-flow cylindrical conductance D^3 / L scaling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-5"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-objective-2",
+      "description": "Evaluate modular open-hardware bioanalytical BOM unit-cost reductions, consumable Pareto floors, and QC-yield-adjusted effective cost C_eff.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-5"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-objective-3",
+      "description": "Diagnose conductance bottlenecks, virtual leaks, and strict non-operational HV/laser/vacuum safety boundaries.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-5"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-objective-1",
+      "description": "Build and verify the five-link synthetic mass spectrometry audit pipeline across rehearsal candidates R_MS_1 and R_MS_2.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-6"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-objective-2",
+      "description": "Screen evaluation candidates P_MS_1 through P_MS_4 using explicit non-compensatory per-link flags while preserving blank FDR and blank-noise fields.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-6"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-objective-3",
+      "description": "Perform threshold sensitivity audits and enforce strict non-clinical, non-diagnostic, non-forensic, non-regulated pedagogical scope boundaries.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-6"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-objective-1",
+      "description": "Compute quadrature total assay CV and fractional variance shares across sample-prep, LC integration, and ion-counting shot noise.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-6"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-objective-2",
+      "description": "Optimize coupled Orbitrap DIA window ceilings under chromatographic peak-sampling constraints and contrast FT-trap versus oa-TOF speed decoupling.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-6"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-objective-3",
+      "description": "Synthesize orthogonal specificity upgrades and multi-dimensional error budgets when chemical matrix noise limits LOQ.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-6"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-objective-1",
+      "description": "Prove single-channel suppression-versus-depletion Jacobian non-identifiability and compute co-eluting SIL-IS discrimination SNR.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-6"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-objective-2",
+      "description": "Quantify co-eluting isobaric apparent-concentration inflation and reciprocal qualifier/quantifier ratio collapse requiring HRMS PRM remediation.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-6"
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-objective-3",
+      "description": "Compute injector carryover bias from non-randomized run ordering, specify blank-bracketing protocols, and enforce strict non-clinical, non-forensic, non-regulated governance.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": "Proposed 14-week upper-division analytical chemistry & bioengineering sequence (partial, unreviewed, formative-only; not credit-bearing)",
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Mass-to-charge physics, monoisotopic vs. average mass, mass defect & ppm mass accuracy",
+        "lesson_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-1"
+        ],
+        "assessment_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Electrospray ionization (ESI) Taylor-cone/Rayleigh limits, MALDI & matrix ion suppression",
+        "lesson_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-2"
+        ],
+        "assessment_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Quadrupole mass filters: Mathieu (a, q) stability diagram, RF/DC scan line & transmission trade-offs",
+        "lesson_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-3"
+        ],
+        "assessment_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Time-of-flight (TOF) analyzers, delayed extraction, reflectron energy focusing & resolving power",
+        "lesson_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-4"
+        ],
+        "assessment_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Orbitrap & FT-ICR electrostatic/cyclotron traps: transient duration, R scaling & space charge",
+        "lesson_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-5"
+        ],
+        "assessment_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Coupled LC-MS/MS: van Deemter plate height, peak capacity, duty cycle & quadrupole isolation windows",
+        "lesson_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-6"
+        ],
+        "assessment_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Tandem MS (CID/HCD/ETD) peptide backbone b/y fragmentation & de novo/library scoring",
+        "lesson_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-7"
+        ],
+        "assessment_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Bottom-up proteomics statistics: target-decoy FDR, q-values, protein inference & DDA vs. DIA",
+        "lesson_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-8"
+        ],
+        "assessment_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Targeted quantitative isotope-dilution LC-MS/MS (SRM/PRM), LOD/LOQ & internal-standard normalization",
+        "lesson_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-9"
+        ],
+        "assessment_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Untargeted metabolomics: adduct deconvolution, isotopic fine structure & retention-time indexing",
+        "lesson_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-10"
+        ],
+        "assessment_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "High-dimensional flow cytometry, fluorescence spectral unmixing & spillover compensation matrices",
+        "lesson_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-11"
+        ],
+        "assessment_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Ion detectors, shot noise & dynamic range plus Synthetic Virtual Lab: TOF calibration, isotope-dilution LC-MS/MS & spectral unmixing",
+        "lesson_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-12",
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-13"
+        ],
+        "assessment_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-practice",
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Open-hardware benchtop ion optics, vacuum foreline pumps & modular bioanalytical BOM economics plus Capstone Project Guide",
+        "lesson_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-14",
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-15"
+        ],
+        "assessment_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-practice",
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative sensitivity-resolution-speed-specificity synthesis, matrix-suppression/isobaric-interference case analysis & capstone self-check",
+        "lesson_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-16",
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-17"
+        ],
+        "assessment_ids": [
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-practice",
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-practice",
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-integrative-project",
+          "mass-spectrometry-proteomics-bioanalytical-instrumentation-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, formative practice, virtual lab, and optional capstone durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-module-1",
+      "title": "Mass-to-Charge Physics, Monoisotopic vs. Average Mass, Mass Defect & ppm Mass Accuracy",
+      "source_ids": [
+        "mspb-mit-5-310",
+        "mspb-mit-5-310-syl",
+        "mspb-nist-msdc",
+        "mspb-nist-webbook"
+      ],
+      "lessons": [
+        {
+          "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-1",
+          "title": "Mass-to-Charge Physics, Monoisotopic vs. Average Mass, Mass Defect & ppm Mass Accuracy",
+          "reading": "modules/01-mass-to-charge-isotopes-mass-defect-ppm.md",
+          "worked_example": "On synthetic analyzer SynMS-1 (m_H+ = 1.007276 Da), neutral peptide M = 1600.8000 Da yields m/z 801.4073 (z = 2) and 401.2073 (z = 4), lock-ion centroid 500.2515 vs 500.2500 gives +2.9985 ppm, 50 carbons yield 54.08% binomial 13C M+1/M, separating CO+ from N2+ requires R = 2500, and C20H34O2 exhibits +0.2559 Da IUPAC mass defect.",
+          "objectives": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-objective-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-objective-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-objective-3"
+          ],
+          "question_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-1:mz-multiply-charged",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-1:ppm-mass-accuracy",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-1:c13-m1-ratio-pct",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-1:isobar-resolving-power",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-1:mass-defect-kendrick-trace",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-1:electron-mass-omission-choice",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-1:mass-defect-isotopes-select"
+          ],
+          "card_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-card-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-card-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-card-3",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-card-4",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-module-2",
+      "title": "Electrospray Ionization (ESI) Taylor-Cone/Rayleigh Limits, MALDI & Matrix Ion Suppression",
+      "source_ids": [
+        "mspb-nist-msdc",
+        "mspb-nist-webbook"
+      ],
+      "lessons": [
+        {
+          "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-2",
+          "title": "Electrospray Ionization (ESI) Taylor-Cone/Rayleigh Limits, MALDI & Matrix Ion Suppression",
+          "reading": "modules/02-esi-rayleigh-taylor-maldi-matrix-suppression.md",
+          "worked_example": "On synthetic source SynIon-2 (gamma = 0.050 N/m), Rayleigh fission limits a 100 nm droplet to 3301 elementary charges (26405 at 400 nm), Smith onset voltage equals 2511.6 V at 50 um tip radius and 10 mm gap, post-extraction area drop 400000 to 260000 yields 35.0% suppression (MF = 0.650), MALDI CHCA/peptide mixing gives 5000 molar excess, and 10x smaller nano-ESI droplets cut volume 1000-fold.",
+          "objectives": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-objective-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-objective-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-objective-3"
+          ],
+          "question_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-2:esi-rayleigh-charge-limit",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-2:esi-taylor-onset-voltage",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-2:esi-matrix-suppression-pct",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-2:maldi-matrix-analyte-ratio",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-2:esi-droplet-fission-trace",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-2:iem-vs-crm-choice",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-2:esi-maldi-physics-select"
+          ],
+          "card_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-card-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-card-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-card-3",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-card-4",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-module-3",
+      "title": "Quadrupole Mass Filters: Mathieu (a, q) Stability Diagram, RF/DC Scan Line & Transmission Trade-Offs",
+      "source_ids": [
+        "mspb-nist-msdc",
+        "mspb-nist-webbook"
+      ],
+      "lessons": [
+        {
+          "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-3",
+          "title": "Quadrupole Mass Filters: Mathieu (a, q) Stability Diagram, RF/DC Scan Line & Transmission Trade-Offs",
+          "reading": "modules/03-quadrupole-mathieu-stability-rf-dc.md",
+          "worked_example": "On synthetic quadrupole SynQuad-3 (r_0 = 5.00 mm, f = 1.00 MHz), Mathieu apex q = 0.706 requires V = 902.72 V at m/z 500 (1444.35 V at m/z 800) and DC scan voltage U = 167.85 V at V = 1000 V; RF-only guide mode (q_max = 0.908) sets LMCO at m/z 388.77, a 5 eV m/z 400 ion sees 96.58 RF cycles across 0.150 m rods, and 0.25 Da peaks at m/z 500 achieve R = 2000.",
+          "objectives": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-objective-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-objective-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-objective-3"
+          ],
+          "question_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-3:quad-rf-amplitude-apex",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-3:quad-dc-scan-voltage",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-3:quad-rf-only-lmco",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-3:quad-rf-transit-cycles",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-3:quad-resolution-transmission-trace",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-3:quad-axial-energy-choice",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-3:quad-mathieu-stability-select"
+          ],
+          "card_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-card-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-card-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-card-3",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-card-4",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-module-4",
+      "title": "Time-of-Flight (TOF) Analyzers, Delayed Extraction, Reflectron Energy Focusing & Resolving Power",
+      "source_ids": [
+        "mspb-nist-msdc",
+        "mspb-nist-webbook"
+      ],
+      "lessons": [
+        {
+          "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-4",
+          "title": "Time-of-Flight (TOF) Analyzers, Delayed Extraction, Reflectron Energy Focusing & Resolving Power",
+          "reading": "modules/04-tof-delayed-extraction-reflectron-resolving-power.md",
+          "worked_example": "On synthetic TOF SynTOF-4 (V = 20000 V, L = 1.50 m), flight time is 24.145 us at m/z 1000 (48.290 us at m/z 4000) with quadratic inversion m/q = 2 V t^2 / L^2 and linear sqrt(m/z) calibration crossing (10, 8.50), (20, 16.50), and (30, 24.50); 0.80 ns FWHM at 32.00 us gives R = 20000, reflectron field 40000 V/m sets d_p = 0.500 m and L_tot = 2.00 m, and +1.50 K warming drives +48.0 ppm drift.",
+          "objectives": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-objective-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-objective-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-objective-3"
+          ],
+          "question_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-4:tof-flight-time-us",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-4:tof-resolving-power",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-4:tof-reflectron-depth-m",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-4:tof-thermal-drift-ppm",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-4:symbolic-tof-mz",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-4:graph-tof-sqrt-mz-calibration",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-4:tof-reflectron-focusing-trace",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-4:tof-oa-esi-choice",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-4:tof-physics-select"
+          ],
+          "card_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-card-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-card-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-card-3",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-card-4",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-module-5",
+      "title": "Orbitrap & FT-ICR Electrostatic/Cyclotron Traps: Transient Duration, R Scaling & Space Charge",
+      "source_ids": [
+        "mspb-mit-5-310",
+        "mspb-nist-msdc",
+        "mspb-nist-webbook"
+      ],
+      "lessons": [
+        {
+          "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-5",
+          "title": "Orbitrap & FT-ICR Electrostatic/Cyclotron Traps: Transient Duration, R Scaling & Space Charge",
+          "reading": "modules/05-orbitrap-fticr-transient-space-charge.md",
+          "worked_example": "On synthetic dual trap SynTrap-5, Orbitrap R_200 = 120000 scales as (m/z)^(-1/2) to 60000 at m/z 800 and 40000 at m/z 1800, 7.00 T FT-ICR yields f_c = 268.73 kHz at m/z 400 with R scaling as (m/z)^(-1) from 250000 to 100000 at m/z 1000, a -1.50 Hz space-charge pull at 250 kHz causes +6.00 ppm bias, and a 512 ms transient caps scan rate at 1.953 Hz.",
+          "objectives": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-objective-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-objective-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-objective-3"
+          ],
+          "question_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-5:orbitrap-resolving-power-scaling",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-5:fticr-cyclotron-freq-khz",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-5:fticr-resolving-power-scaling",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-5:trap-space-charge-ppm-shift",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-5:trap-transient-resolution-trace",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-5:orbitrap-vs-fticr-crossover-choice",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-5:trap-fourier-physics-select"
+          ],
+          "card_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-card-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-card-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-card-3",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-card-4",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-module-6",
+      "title": "Coupled LC-MS/MS: van Deemter Plate Height, Peak Capacity, Duty Cycle & Quadrupole Isolation Windows",
+      "source_ids": [
+        "mspb-mit-5-310",
+        "mspb-mit-5-36",
+        "mspb-ncbi-proteins"
+      ],
+      "lessons": [
+        {
+          "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-6",
+          "title": "Coupled LC-MS/MS: van Deemter Plate Height, Peak Capacity, Duty Cycle & Quadrupole Isolation Windows",
+          "reading": "modules/06-lc-ms-van-deemter-peak-capacity-duty-cycle.md",
+          "worked_example": "On synthetic UHPLC-MS/MS SynLC-6 (A = 2.00 um, B = 4.50, C = 0.50), van Deemter optimization gives u_opt = 3.00 mm/s (4.00 mm/s at B = 8.00) and H_min = 5.00 um (30000 plates on 150 mm); a 60 min gradient with 18 s peaks achieves peak capacity n_c = 201.0, a 1.000 s Top-15 cycle samples 16 s peaks at 16.0 points/peak, and 720000 / 900000 counts yields PIF = 80.0%.",
+          "objectives": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-objective-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-objective-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-objective-3"
+          ],
+          "question_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-6:lc-vandeemter-uopt",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-6:lc-vandeemter-hmin",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-6:lc-gradient-peak-capacity",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-6:lc-duty-cycle-points",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-6:symbolic-van-deemter",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-6:lc-pif-isolation-trace",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-6:lc-sub2um-uhplc-choice",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-6:lc-ms-coupling-select"
+          ],
+          "card_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-card-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-card-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-card-3",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-card-4",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-module-7",
+      "title": "Tandem MS (CID/HCD/ETD) Peptide Backbone b/y Fragmentation & De Novo / Library Scoring",
+      "source_ids": [
+        "mspb-mit-5-36",
+        "mspb-mit-7-91j",
+        "mspb-nist-msdc",
+        "mspb-ncbi-proteins"
+      ],
+      "lessons": [
+        {
+          "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-7",
+          "title": "Tandem MS (CID/HCD/ETD) Peptide Backbone b/y Fragmentation & De Novo / Library Scoring",
+          "reading": "modules/07-tandem-ms-cid-hcd-etd-peptide-fragmentation.md",
+          "worked_example": "On synthetic fragmentation bench SynFrag-7 at E_lab = 30.0 eV, E_cm equals 1.050 eV in N2 (1.500 eV in Ar); tetrapeptide G-A-V-K ([M+H]+ = 374.2399) yields complementary ions b2+ = 129.0659 and y2+ = 246.1813 summing to 375.2472, vectors (3, 4, 0) vs (4, 3, 0) score cosine 0.9600, and H3PO4 loss from a z = 2 phosphopeptide shifts m/z by -48.9885 Th.",
+          "objectives": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-objective-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-objective-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-objective-3"
+          ],
+          "question_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-7:frag-ecm-energy-ev",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-7:frag-y2-ion-mz",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-7:frag-cosine-similarity",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-7:frag-phospho-neutral-loss-mz",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-7:frag-complementary-sum-trace",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-7:frag-proline-hcd-choice",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-7:frag-tandem-select"
+          ],
+          "card_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-card-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-card-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-card-3",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-card-4",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-module-8",
+      "title": "Bottom-Up Proteomics Statistics: Target-Decoy FDR, q-Values, Protein Inference & DDA vs. DIA",
+      "source_ids": [
+        "mspb-mit-5-36",
+        "mspb-mit-7-91j",
+        "mspb-nist-msdc",
+        "mspb-ncbi-proteins"
+      ],
+      "lessons": [
+        {
+          "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-8",
+          "title": "Bottom-Up Proteomics Statistics: Target-Decoy FDR, q-Values, Protein Inference & DDA vs. DIA",
+          "reading": "modules/08-proteomics-target-decoy-fdr-qvalue-dda-dia.md",
+          "worked_example": "On synthetic proteomics engine SynProt-8, 36 decoys in 4000 targets yield 0.900% PSM FDR (0.800% for 40 / 5000), yet single-hit scatter onto 32 decoy proteins versus 800 target proteins inflates protein FDR 4.44-fold to 4.00%; raw FDRs (0.50%, 1.20%, 0.95%) produce monotonic q(s_2) = 0.95%, and 40 DIA windows (15 Th across 400-1000) run in a 1.400 s cycle.",
+          "objectives": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-objective-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-objective-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-objective-3"
+          ],
+          "question_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-8:prot-tda-psm-fdr-pct",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-8:prot-fdr-inflation-pct",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-8:prot-dia-window-count",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-8:prot-dia-cycle-time-s",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-8:prot-qvalue-monotonicity-trace",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-8:prot-parsimony-choice",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-8:prot-stats-dda-dia-select"
+          ],
+          "card_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-card-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-card-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-card-3",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-card-4",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-module-9",
+      "title": "Targeted Quantitative Isotope-Dilution LC-MS/MS (SRM/PRM), LOD/LOQ & Internal-Standard Normalization",
+      "source_ids": [
+        "mspb-mit-5-310",
+        "mspb-mit-5-310-syl",
+        "mspb-nist-webbook"
+      ],
+      "lessons": [
+        {
+          "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-9",
+          "title": "Targeted Quantitative Isotope-Dilution LC-MS/MS (SRM/PRM), LOD/LOQ & Internal-Standard Normalization",
+          "reading": "modules/09-targeted-isotope-dilution-srm-prm-lod-loq.md",
+          "worked_example": "On synthetic targeted assay SynQuant-9 (C_IS = 20.0 nM, R_f = 1.00), peak-area ratios (10, 0.50), (20, 1.00), and (40, 2.00) yield linear slope 0.0500 1/nM, A_L / A_H = 350000 / 250000 gives 28.00 nM (36.00 nM at 450000) even under suppression, sigma_blank = 0.0060 sets LOD = 0.396 and LOQ = 1.200 nM, 20 SRM transitions in 600 ms allow 25.0 ms dwell, 1/x^2 weighting gives 10000-fold leverage, and 0.540 vs 0.400 flags +35.0% interference.",
+          "objectives": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-objective-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-objective-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-objective-3"
+          ],
+          "question_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-9:quant-sil-is-conc-nm",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-9:quant-loq-nm",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-9:quant-srm-dwell-ms",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-9:quant-weighted-ratio",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-9:graph-isotope-dilution-calibration",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-9:quant-transition-ratio-trace",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-9:quant-c13-vs-deuterium-choice",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-9:quant-idms-srm-prm-select"
+          ],
+          "card_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-card-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-card-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-card-3",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-card-4",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-module-10",
+      "title": "Untargeted Metabolomics: Adduct Deconvolution, Isotopic Fine Structure & Retention-Time Indexing",
+      "source_ids": [
+        "mspb-mit-5-310-syl",
+        "mspb-mit-5-36",
+        "mspb-mit-7-91j"
+      ],
+      "lessons": [
+        {
+          "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-10",
+          "title": "Untargeted Metabolomics: Adduct Deconvolution, Isotopic Fine Structure & Retention-Time Indexing",
+          "reading": "modules/10-untargeted-metabolomics-adducts-isotopic-fine-structure-rt.md",
+          "worked_example": "On synthetic metabolomics platform SynMetab-10, sodiated [M+Na]+ ions at 203.0526 and 365.1054 deconvolve cleanly to neutral masses 180.0634 and 342.1162 Da; resolving 34S vs 13C2 (0.0109 Da) at m/z 327 requires R_IFS = 30000, t_R = 11.40 min between 10.00 and 12.50 min yields RI = 1056.0, monochlorinated M+2/M equals 31.96%, and 75.0% degeneracy collapse reduces 4800 features to 1200 putative compounds.",
+          "objectives": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-objective-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-objective-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-objective-3"
+          ],
+          "question_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-10:metab-adduct-neutral-mass",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-10:metab-ifs-resolving-power",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-10:metab-retention-index",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-10:metab-chlorine-m2-pct",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-10:metab-feature-collapse-trace",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-10:metab-insource-fragment-choice",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-10:metab-annotation-select"
+          ],
+          "card_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-card-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-card-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-card-3",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-card-4",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-module-11",
+      "title": "High-Dimensional Flow Cytometry, Fluorescence Spectral Unmixing & Spillover Compensation Matrices",
+      "source_ids": [
+        "mspb-mit-5-36",
+        "mspb-mit-7-91j",
+        "mspb-ncbi-proteins"
+      ],
+      "lessons": [
+        {
+          "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-11",
+          "title": "High-Dimensional Flow Cytometry, Fluorescence Spectral Unmixing & Spillover Compensation Matrices",
+          "reading": "modules/11-flow-cytometry-fluorescence-spectral-unmixing-compensation.md",
+          "worked_example": "On synthetic cytometer SynCyto-11 (M = [[1.00, 0.20], [0.30, 1.00]], det = 0.94), raw (1040, 1440) inverts to a_1 = 800.0 and a_2 = 1200.0 (a_1 = 600.0 for (800, 1180)); cos(theta) = 0.800 produces VIF = 2.778 fold, 3-detector OLS unmixing on (420, 290, 50) yields a_hat = 510.0 with residual norm 53.85 exposing autofluorescence, and bright channel noise propagates SSE sigma(a_1) = 25.0.",
+          "objectives": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-objective-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-objective-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-objective-3"
+          ],
+          "question_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-11:cyto-2x2-comp-a1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-11:cyto-spectral-vif",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-11:cyto-unmix-ols-scale",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-11:cyto-spillover-spread-sd",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-11:cyto-autofluorescence-residual-trace",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-11:cyto-sse-poisson-choice",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-11:cyto-unmixing-select"
+          ],
+          "card_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-card-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-card-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-card-3",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-card-4",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-module-12",
+      "title": "Ion Detectors (Electron Multipliers, MCP, Image-Current Preamps), Shot Noise & Dynamic Range",
+      "source_ids": [
+        "mspb-mit-7-91j",
+        "mspb-ncbi-proteins"
+      ],
+      "lessons": [
+        {
+          "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-12",
+          "title": "Ion Detectors (Electron Multipliers, MCP, Image-Current Preamps), Shot Noise & Dynamic Range",
+          "reading": "modules/12-ion-detectors-shot-noise-dynamic-range.md",
+          "worked_example": "On synthetic detector benchmark SynDet-12, 12 dynodes at yield 3.00 deliver gain 531441 (1048576 for 10 stages at 4.00), 2500 counted ions set Poisson shot-noise CV = 2.00%, non-paralyzable TDC dead time 10.0 ns inverts 20000 kHz observed to 25000 kHz true while inflating true 20.00% M+1/M upward to 23.81%, and 200 to 20,000,000 counts spans 5.00 decades.",
+          "objectives": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-objective-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-objective-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-objective-3"
+          ],
+          "question_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-12:det-em-gain",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-12:det-shot-noise-cv-pct",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-12:det-deadtime-true-rate-khz",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-12:det-dynamic-range-decades",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-12:det-deadtime-isotope-bias-trace",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-12:det-image-current-choice",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-12:det-noise-dynamic-range-select"
+          ],
+          "card_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-card-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-card-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-card-3",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-card-4",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-module-13",
+      "title": "Virtual Lab: TOF Mass-Axis Calibration, Isotope-Dilution LC-MS/MS & Spectral-Unmixing Synthetic Data Reconciliation",
+      "source_ids": [
+        "mspb-mit-5-310",
+        "mspb-mit-5-310-syl",
+        "mspb-mit-5-36",
+        "mspb-nist-msdc"
+      ],
+      "lessons": [
+        {
+          "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-13",
+          "title": "Virtual Lab: TOF Mass-Axis Calibration, Isotope-Dilution LC-MS/MS & Spectral-Unmixing Synthetic Data Reconciliation",
+          "reading": "modules/13-virtual-lab-tof-isotope-dilution-spectral-unmixing.md",
+          "worked_example": "Reconciling `labs/tof-mass-calibration-synthetic.csv` verifies TOF_05 (24.5000 us) and TOF_07 (32.5000 us) while preserving TOF_09 blanks and quarantining +400 ppm saturated TOF_10; `labs/isotope-dilution-lcms-synthetic.csv` verifies 50%-suppressed IDM_05 (40.00 nM) while quarantining +55% interferent IDM_07 and preserving IDM_08 blanks; `labs/spectral-unmixing-panel-synthetic.csv` verifies CYT_04 (a_1 = 800, a_2 = 1200) while quarantining autofluorescent CYT_07 (residual 0.210) and preserving saturated CYT_08 blanks.",
+          "objectives": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-objective-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-objective-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-objective-3"
+          ],
+          "question_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-13:lab-tof05-flight-time-us",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-13:lab-idm05-conc-nm",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-13:lab-cyt04-unmixing-reconciliation",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-13:lab-hygiene-structured",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-13:lab-tof10-bias-direction-choice",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-13:lab-reconciliation-select"
+          ],
+          "card_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-card-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-card-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-card-3",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-module-14",
+      "title": "Open-Hardware Benchtop Ion Optics, Vacuum Foreline Pumps & Modular Bioanalytical BOM Economics",
+      "source_ids": [
+        "mspb-mit-5-310",
+        "mspb-nist-msdc",
+        "mspb-nist-webbook"
+      ],
+      "lessons": [
+        {
+          "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-14",
+          "title": "Open-Hardware Benchtop Ion Optics, Vacuum Foreline Pumps & Modular Bioanalytical BOM Economics",
+          "reading": "modules/14-open-hardware-ion-optics-vacuum-bom-economics.md",
+          "worked_example": "On synthetic open-hardware bench SynHW-14, a 60.0 L/s turbopump delivers S_eff = 20.0 L/s through a 30.0 L/s hose (lifting to 40.0 L/s at 120.0 L/s conductance), doubling diameter and halving length boosts molecular-flow conductance 16.0-fold, and an 8-fold modular cytometry BOM drop to 12.00 USD/sample yields 15.00 USD/passing sample at 80% QC pass rate with a 70% consumable cost floor.",
+          "objectives": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-objective-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-objective-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-objective-3"
+          ],
+          "question_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-14:hw-effective-pumping-speed",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-14:hw-tube-conductance-fold",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-14:hw-bom-effective-cost-trace",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-14:hw-vacuum-bom-structured",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-14:hw-d3-over-l-choice",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-14:hw-vacuum-economics-select"
+          ],
+          "card_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-card-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-card-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-card-3",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-module-15",
+      "title": "Capstone Project Guide: Five-Link Synthetic Mass Spectrometry & Bioanalytical Assay Audit",
+      "source_ids": [
+        "mspb-mit-5-310",
+        "mspb-mit-5-36",
+        "mspb-mit-7-91j"
+      ],
+      "lessons": [
+        {
+          "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-15",
+          "title": "Capstone Project Guide: Five-Link Synthetic Mass Spectrometry & Bioanalytical Assay Audit",
+          "reading": "assignments/capstone-mass-spec-audit-guide.md",
+          "worked_example": "Rehearsal R_MS_1 clears all five synthetic screens (1.999 ppm, R(800) = 60000, n_c = 201.0, 15.00 pts/peak, 0.80%/0.85% FDR, LOQ = 1.200 nM, 5.00% ratio shift); R_MS_2 fails mass accuracy (8.996 ppm), sampling (6.00 pts/peak), and FDR; P_MS_1 is the sole all-pass candidate while P_MS_2 fails sampling and protein FDR (2.80%), P_MS_3 fails R(800) = 22500 and LOQ = 3.500 nM, and P_MS_4 fails peak capacity, blanks, and +45.00% severe isobaric interference.",
+          "objectives": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-objective-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-objective-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-objective-3"
+          ],
+          "question_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-15:capstone-rms1-ppm-error",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-15:capstone-pms3-res-800",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-15:capstone-rehearsal-trace",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-15:capstone-audit-structured",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-15:capstone-perlink-choice",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-15:capstone-screens-select"
+          ],
+          "card_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-card-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-card-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-card-3",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-module-16",
+      "title": "Cumulative Synthesis: Sensitivity, Resolving Power, Scan Speed & Quantitative Specificity Trade-Offs",
+      "source_ids": [
+        "mspb-mit-5-310",
+        "mspb-mit-5-310-syl",
+        "mspb-mit-7-91j"
+      ],
+      "lessons": [
+        {
+          "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-16",
+          "title": "Cumulative Synthesis: Sensitivity, Resolving Power, Scan Speed & Quantitative Specificity Trade-Offs",
+          "reading": "modules/15-cumulative-sensitivity-resolution-scan-specificity-synthesis.md",
+          "worked_example": "On synthetic synthesis model SynSynth-15 (CV_prep = 3.00%, CV_LC = 2.00%), N_ions = 625 (CV_shot = 4.00%) gives CV_tot = 5.385% with 55.17% shot-noise variance share; quadrupling N_ions to 2500 lowers CV_tot to 4.123% while shifting the bottleneck to sample prep (52.94%), and 16.0 s peaks at 10 pts/peak with 0.320 s MS1 and 0.064 s MS2 cap Orbitrap DIA at 20.0 windows.",
+          "objectives": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-objective-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-objective-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-objective-3"
+          ],
+          "question_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-16:synth-total-assay-cv-pct",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-16:synth-max-dia-windows",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-16:synth-variance-share-trace",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-16:synth-tradeoff-structured",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-16:synth-wide-dia-chimera-choice",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-16:synth-coupling-select"
+          ],
+          "card_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-card-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-card-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-card-3",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-module-17",
+      "title": "Case Analysis: Matrix Suppression, Co-Eluting Isobaric Interference & Inference Scope Boundaries",
+      "source_ids": [
+        "mspb-mit-5-310",
+        "mspb-mit-7-91j"
+      ],
+      "lessons": [
+        {
+          "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-17",
+          "title": "Case Analysis: Matrix Suppression, Co-Eluting Isobaric Interference & Inference Scope Boundaries",
+          "reading": "modules/16-case-analysis-matrix-suppression-isobaric-interference-scope.md",
+          "worked_example": "In synthetic audit case SynCase-16, co-eluting SIL-IS breaks single-channel M1/M2 non-identifiability at SNR = 10.00 (200000 / 20000; 8.00 at 25000 noise), a +15.0 nM quantifier isobar on a 10.0 nM analyte inflates apparent concentration 2.50-fold to 25.0 nM while collapsing qualifier/quantifier ratio -60.0% (0.400 to 0.160), and 0.50% carryover from 1000 nM calibrators injects a 5.00 nM (+50%) bias requiring randomized run order and blank bracketing.",
+          "objectives": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-objective-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-objective-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-objective-3"
+          ],
+          "question_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-17:case-sil-is-snr",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-17:case-isobaric-inflation-fold",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-17:case-carryover-artifact-trace",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-17:case-identifiability-structured",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-17:case-run-order-confounding-choice",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-17:case-probes-nonclinical-select"
+          ],
+          "card_ids": [
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-card-1",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-card-2",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-card-3",
+            "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Mass-to-Charge Physics, Monoisotopic vs. Average Mass, Mass Defect & ppm Mass Accuracy practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-objective-1",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-objective-2",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-objective-3",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-1"
+      ],
+      "question_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-1:mz-multiply-charged",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-1:ppm-mass-accuracy",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-1:c13-m1-ratio-pct",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-1:isobar-resolving-power",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-1:mass-defect-kendrick-trace",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-1:electron-mass-omission-choice",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-1:mass-defect-isotopes-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Electrospray Ionization (ESI) Taylor-Cone/Rayleigh Limits, MALDI & Matrix Ion Suppression practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-objective-1",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-objective-2",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-objective-3",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-1"
+      ],
+      "question_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-2:esi-rayleigh-charge-limit",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-2:esi-taylor-onset-voltage",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-2:esi-matrix-suppression-pct",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-2:maldi-matrix-analyte-ratio",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-2:esi-droplet-fission-trace",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-2:iem-vs-crm-choice",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-2:esi-maldi-physics-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Quadrupole Mass Filters: Mathieu (a, q) Stability Diagram, RF/DC Scan Line & Transmission Trade-Offs practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-objective-1",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-objective-2",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-objective-3",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-1"
+      ],
+      "question_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-3:quad-rf-amplitude-apex",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-3:quad-dc-scan-voltage",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-3:quad-rf-only-lmco",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-3:quad-rf-transit-cycles",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-3:quad-resolution-transmission-trace",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-3:quad-axial-energy-choice",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-3:quad-mathieu-stability-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Time-of-Flight (TOF) Analyzers, Delayed Extraction, Reflectron Energy Focusing & Resolving Power practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-objective-1",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-objective-2",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-objective-3",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-2"
+      ],
+      "question_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-4:tof-flight-time-us",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-4:tof-resolving-power",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-4:tof-reflectron-depth-m",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-4:tof-thermal-drift-ppm",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-4:symbolic-tof-mz",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-4:graph-tof-sqrt-mz-calibration",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-4:tof-reflectron-focusing-trace",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-4:tof-oa-esi-choice",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-4:tof-physics-select"
+      ],
+      "points": 14
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Orbitrap & FT-ICR Electrostatic/Cyclotron Traps: Transient Duration, R Scaling & Space Charge practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-objective-1",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-objective-2",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-objective-3",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-2"
+      ],
+      "question_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-5:orbitrap-resolving-power-scaling",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-5:fticr-cyclotron-freq-khz",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-5:fticr-resolving-power-scaling",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-5:trap-space-charge-ppm-shift",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-5:trap-transient-resolution-trace",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-5:orbitrap-vs-fticr-crossover-choice",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-5:trap-fourier-physics-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Coupled LC-MS/MS: van Deemter Plate Height, Peak Capacity, Duty Cycle & Quadrupole Isolation Windows practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-objective-1",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-objective-2",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-objective-3",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-2"
+      ],
+      "question_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-6:lc-vandeemter-uopt",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-6:lc-vandeemter-hmin",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-6:lc-gradient-peak-capacity",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-6:lc-duty-cycle-points",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-6:symbolic-van-deemter",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-6:lc-pif-isolation-trace",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-6:lc-sub2um-uhplc-choice",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-6:lc-ms-coupling-select"
+      ],
+      "points": 11
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Tandem MS (CID/HCD/ETD) Peptide Backbone b/y Fragmentation & De Novo / Library Scoring practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-objective-1",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-objective-2",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-objective-3",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-3"
+      ],
+      "question_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-7:frag-ecm-energy-ev",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-7:frag-y2-ion-mz",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-7:frag-cosine-similarity",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-7:frag-phospho-neutral-loss-mz",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-7:frag-complementary-sum-trace",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-7:frag-proline-hcd-choice",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-7:frag-tandem-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Bottom-Up Proteomics Statistics: Target-Decoy FDR, q-Values, Protein Inference & DDA vs. DIA practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-objective-1",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-objective-2",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-objective-3",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-3"
+      ],
+      "question_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-8:prot-tda-psm-fdr-pct",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-8:prot-fdr-inflation-pct",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-8:prot-dia-window-count",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-8:prot-dia-cycle-time-s",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-8:prot-qvalue-monotonicity-trace",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-8:prot-parsimony-choice",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-8:prot-stats-dda-dia-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Targeted Quantitative Isotope-Dilution LC-MS/MS (SRM/PRM), LOD/LOQ & Internal-Standard Normalization practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-objective-1",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-objective-2",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-objective-3",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-3"
+      ],
+      "question_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-9:quant-sil-is-conc-nm",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-9:quant-loq-nm",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-9:quant-srm-dwell-ms",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-9:quant-weighted-ratio",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-9:graph-isotope-dilution-calibration",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-9:quant-transition-ratio-trace",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-9:quant-c13-vs-deuterium-choice",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-9:quant-idms-srm-prm-select"
+      ],
+      "points": 12
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Untargeted Metabolomics: Adduct Deconvolution, Isotopic Fine Structure & Retention-Time Indexing practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-objective-1",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-objective-2",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-objective-3",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-4"
+      ],
+      "question_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-10:metab-adduct-neutral-mass",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-10:metab-ifs-resolving-power",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-10:metab-retention-index",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-10:metab-chlorine-m2-pct",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-10:metab-feature-collapse-trace",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-10:metab-insource-fragment-choice",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-10:metab-annotation-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "High-Dimensional Flow Cytometry, Fluorescence Spectral Unmixing & Spillover Compensation Matrices practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-objective-1",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-objective-2",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-objective-3",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-4"
+      ],
+      "question_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-11:cyto-2x2-comp-a1",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-11:cyto-spectral-vif",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-11:cyto-unmix-ols-scale",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-11:cyto-spillover-spread-sd",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-11:cyto-autofluorescence-residual-trace",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-11:cyto-sse-poisson-choice",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-11:cyto-unmixing-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Ion Detectors (Electron Multipliers, MCP, Image-Current Preamps), Shot Noise & Dynamic Range practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-objective-1",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-objective-2",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-objective-3",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-4"
+      ],
+      "question_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-12:det-em-gain",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-12:det-shot-noise-cv-pct",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-12:det-deadtime-true-rate-khz",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-12:det-dynamic-range-decades",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-12:det-deadtime-isotope-bias-trace",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-12:det-image-current-choice",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-12:det-noise-dynamic-range-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-lab",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Virtual Lab: TOF Mass-Axis Calibration, Isotope-Dilution LC-MS/MS & Spectral-Unmixing Synthetic Data Reconciliation (open practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-objective-1",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-objective-2",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-objective-3",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-5"
+      ],
+      "question_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-13:lab-tof05-flight-time-us",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-13:lab-idm05-conc-nm",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-13:lab-cyt04-unmixing-reconciliation",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-13:lab-hygiene-structured",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-13:lab-tof10-bias-direction-choice",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-13:lab-reconciliation-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Open-Hardware Benchtop Ion Optics, Vacuum Foreline Pumps & Modular Bioanalytical BOM Economics practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-objective-1",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-objective-2",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-objective-3",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-5"
+      ],
+      "question_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-14:hw-effective-pumping-speed",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-14:hw-tube-conductance-fold",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-14:hw-bom-effective-cost-trace",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-14:hw-vacuum-bom-structured",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-14:hw-d3-over-l-choice",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-14:hw-vacuum-economics-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone rehearsal: five-link synthetic mass spectrometry & bioanalytical assay audit (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-objective-1",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-objective-2",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-objective-3",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-6"
+      ],
+      "question_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-15:capstone-rms1-ppm-error",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-15:capstone-pms3-res-800",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-15:capstone-rehearsal-trace",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-15:capstone-audit-structured",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-15:capstone-perlink-choice",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-15:capstone-screens-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Synthesis: Sensitivity, Resolving Power, Scan Speed & Quantitative Specificity Trade-Offs practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-objective-1",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-objective-2",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-objective-3",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-6"
+      ],
+      "question_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-16:synth-total-assay-cv-pct",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-16:synth-max-dia-windows",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-16:synth-variance-share-trace",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-16:synth-tradeoff-structured",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-16:synth-wide-dia-chimera-choice",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-16:synth-coupling-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Matrix Suppression, Co-Eluting Isobaric Interference & Inference Scope Boundaries practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-objective-1",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-objective-2",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-objective-3",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-outcome-6"
+      ],
+      "question_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-17:case-sil-is-snr",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-17:case-isobaric-inflation-fold",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-17:case-carryover-artifact-trace",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-17:case-identifiability-structured",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-17:case-run-order-confounding-choice",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-17:case-probes-nonclinical-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Five-link synthetic mass spectrometry & bioanalytical assay audit project milestones M1-M5 in Case Studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Matrix suppression, co-eluting isobaric interference, carryover & inference scope audit case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/tof-mass-calibration-synthetic.csv",
+    "labs/isotope-dilution-lcms-synthetic.csv",
+    "labs/spectral-unmixing-panel-synthetic.csv",
+    "assignments/capstone-rehearsal.csv",
+    "assignments/capstone-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-26",
+      "summary": "Initial AI-assisted original Mass Spectrometry, Proteomics, Metabolomics & Open Bioanalytical Instrumentation course package across 14 proposed weeks (17 modules/lessons, 51 lesson objectives mapped to 6 outcomes, 118 practice items including 17 seeded variants, 2 symbolic items, and 2 interactive graph items, 80 retrieval cards, 5 synthetic CSV datasets, capstone guide and worked example, and 6 Case Studio self-checks). Strictly benign computational teaching models only; non-clinical, non-diagnostic, non-forensic, non-regulated, partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational course package (version 0.2.0) developed as a personal hobby and learning STEM project with substantial AI assistance; it provides no university credit, credential, certificate, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All mass analyzer models (SynMS-1, SynIon-2, SynQuad-3, SynTOF-4, SynTrap-5, SynLC-6, SynFrag-7, SynProt-8, SynQuant-9, SynMetab-10, SynCyto-11, SynDet-12), virtual-lab CSV tables (SynTOF-L1, SynQuant-L2, SynCyto-L3), open-hardware BOM abstractions (SynHW-14), synthesis budgets (SynSynth-15), case scenarios (SynCase-16), and capstone panels are strictly benign synthetic-original computational teaching abstractions rather than clinical specimens, forensic exhibits, or vendor calibration records.",
+    "Clinical diagnostics, CLIA/CAP/IVD laboratory qualification, therapeutic drug monitoring, newborn screening, forensic toxicology, legal chain-of-custody workflows, FDA/EMA/ICH M10 bioanalytical method validation, and actionable wet-lab extraction or high-voltage hardware fabrication protocols are strictly out of scope.",
+    "Full raw vendor binary spectral files, proteome search binaries, and proprietary spectral libraries are not bundled.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances with strict complement margins below 100%."
+  ],
+  "intentionally_omitted": [
+    "Clinical diagnostics, CLIA/CAP/IVD assay qualification, newborn screening, and therapeutic drug monitoring.",
+    "Forensic toxicology, controlled-substance identification, legal chain-of-custody reporting, and evidentiary workflows.",
+    "Regulated bioanalytical method validation under FDA, EMA, ICH M10, or GLP/GMP frameworks.",
+    "Actionable wet-lab sample extraction recipes, biohazard handling, high-voltage RF/DC power-supply wiring, Class 3B/4 laser enclosures, or vacuum-vessel fabrication instructions.",
+    "Summative graded examinations, protected answer keys, academic credit, and formal human subject-matter review."
+  ]
+}

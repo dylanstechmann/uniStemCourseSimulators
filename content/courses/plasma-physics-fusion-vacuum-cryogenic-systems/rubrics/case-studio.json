@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "course_id": "plasma-physics-fusion-vacuum-cryogenic-systems",
+  "cases": [
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 13). Implement the five-link compact tokamak, UHV torus, and superconducting cryogenic systems audit pipeline for assignments/capstone-rehearsal.csv and assignments/capstone-candidates.csv: compute q_95, V_p, p, β_t, β_N, and Greenwald fraction f_G; f_DT, W_th, P_fus, P_α, P_Br, P_trans, P_aux, Q_fus, and q_div; S_eff, P_base, and τ_vac; ΔT_marg, e_quench, Q_cold, and Carnot P_cryo; and P_th, P_gross, P_recirc, P_net, f_recirc, and SLEC. Document exact SI unit conversions and synthetic-original provenance.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-15-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I converted all inputs consistently to SI units (including n_20 to m⁻³, T_keV to J, q_out in μPa·m/s, and ρ_Cu in nΩ·m) and implemented all five coupled screening equations.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified fuel dilution f_DT = (6 − Z_eff)/5, quadratic fusion scaling, series UHV conductance S_eff, adiabatic quench energy e_quench, Carnot cryoplant power P_cryo, and SLEC in synthetic CU.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I preserved synthetic-original provenance tags and documented all physical constants and 0D idealizations explicitly.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 13). Reconcile rehearsal designs R_TOK_1 and R_TOK_2 across all five synthetic teaching screens and confirm numerical agreement with assignments/capstone-worked-example.md. Explain physically why R_TOK_2 passes vacuum and magnet_cryo while failing mhd_stability, fusion_divertor, and plant_econ.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-15-objective-1",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced every intermediate SI output for R_TOK_1 and R_TOK_2 within rounding against assignments/capstone-worked-example.md.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I reported explicit per-link pass/fail results across all five screens without collapsing failures into an opaque weighted average.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I traced R_TOK_2's failures directly to its low 6.50 T field (q_95 = 2.406, β_N = 3.271), elevated Z_eff = 1.90 and τ_E = 0.95 s (Q_fus = 5.576, q_div = 10.85 MW/m²), and recirculating collapse (f_recirc = 75.69%, SLEC = 313.1 CU/(MW·h)).",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link screening table for evaluation candidates P_TOK_1 through P_TOK_4, confirm P_TOK_2 as the unique all-pass design, propagate independent GUM quadrature uncertainties into toroidal plasma beta β_t ∝ n_e · T / B_0², and diagnose each failing candidate's physical bottleneck.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-15-objective-2",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-14-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I calculated all five links accurately for P_TOK_1 through P_TOK_4 and confirmed P_TOK_2 (9.4 T, 20 K REBCO, SLEC = 58.80 CU/(MW·h)) as the sole all-pass design.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I propagated independent GUM uncertainties into β_t (6.557% combined) and verified temperature T as the dominant 58.14% variance driver.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I distinguished P_TOK_1's unstable MHD trap (q_95 = 2.303, β_N = 4.217) from P_TOK_3's unbaked vacuum/impurity failure and P_TOK_4's 4.2 K LTS quench and Carnot cryoplant penalty.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 13). Execute a coupled sensitivity and diagnostic identifiability audit around R_TOK_1: perturb R_TOK_1 under an impurity influx (Z_eff: 1.50 → 2.20) and a 4.2 K cryostat MLI degradation upset (q_MLI: 2.0 → 20.0 W/m², η_cryo = 0.20), quantify B_0⁴ power leverage and confinement restoration floor τ_E,min, and prove why a scalar P_aux surge leaves τ_E and Z_eff structurally non-identifiable without orthogonal diagnostics.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-15-objective-2",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-16-objective-2",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-17-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I quantified the Z_eff = 2.20 upset (Q_fus collapsing to 5.908, f_recirc surging to 73.47%, requiring τ_E,min = 1.501 s to restore Q = 10) and 4.2 K MLI upset (P_cryo = 22.89 MW, f_recirc = 35.45%).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I derived B_0⁴ compact fusion power leverage (+20% field yielding 2.074× power density) and hyperbolic low-Q recirculating power escalation.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I proved rank-1 Jacobian deficiency of scalar P_aux monitoring and sized orthogonal 14.1 MeV neutron and bremsstrahlung diagnostics.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Write a concise non-operational safety and scope memo: document at least two physical idealizations in the 0D five-link model (such as volume-averaged profiles omitting peaked core reactivity/radiation, steady algebraic power balance omitting disruptions and ELM heat pulses, or uniform MLI omitting 3D cryostat shorts), propose an analytical bounding check for each, and explicitly disclaim nuclear/NRC reactor licensing, tritium-handling clearance, ASME pressure/vacuum-vessel stamping, HV/RF/magnetic/cryogen-ODH operational safety approval, PE stamping, academic credit, and HR credentialing.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I documented at least two explicit physical idealizations in the 0D five-link plasma–vacuum–cryogenic algebraic model.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed a concrete non-operational analytical bounding calculation for each idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed nuclear/NRC reactor licensing, tritium handling, ASME pressure/vacuum-vessel stamping, HV/RF/magnetic/cryogen-ODH operational clearance, PE stamping, academic credit, and HR credentialing.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems:case",
+      "prompt": "During a burning-plasma shot on synthetic design R_TOK_1 (W_th = 171.84 MJ, nominal P_fus = 629.95 MW, P_Br = 13.80 MW, P_aux = 33.44 MW), auxiliary heating jumps suddenly to P_aux = 76.03 MW to hold stored thermal energy constant — explained identically by Model M1 (pure confinement loss: τ_E drops from 1.18 s to 0.9130 s at clean Z_eff = 1.50, pushing q_div to 6.274 MW/m²) and Model M2 (low-Z impurity influx: Z_eff climbs from 1.50 to 2.20 at healthy τ_E = 1.18 s, slashing P_fus to 449.21 MW and Q_fus to 5.908 while raising P_Br to 20.24 MW). Prove via sensitivity Jacobian rank why scalar P_aux monitoring is structurally degenerate, compute discrimination SNRs for a 14.1 MeV neutron flux monitor (σ_N = 25.0 MW) and visible/soft-X-ray bremsstrahlung spectroscopy (σ_Br = 1.20 MW), report conservative protection bounds across both models prior to probe resolution, and complete a strict non-operational safety and scope audit.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-13-objective-2",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-16-objective-3",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-17-objective-1",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-17-objective-2",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I proved Jacobian rank deficiency (rank 1 < 2) for scalar P_aux monitoring of (τ_E, Z_eff) and verified both M1 (τ_E = 0.9130 s) and M2 (Z_eff = 2.20) yield P_aux = 76.03 MW.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I calculated orthogonal discrimination SNRs for 14.1 MeV neutron flux (7.230σ) and bremsstrahlung spectroscopy (5.368σ), both clearing the 3σ decision bar.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I explained why running both channels catches mixed simultaneous faults and unmodeled third mechanisms like high-Z tungsten core line radiation.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I bounded worst-case margins across both hypotheses (M1's 6.274 MW/m² divertor load and M2's Q = 5.91 / f_recirc = 73.5% collapse) and explicitly disclaimed NRC licensing, tritium handling, ASME vessel stamping, HV/RF/magnetic/cryogen-ODH operational clearance, PE stamping, credit, and HR credentialing.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

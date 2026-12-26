@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-card-1",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-1",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-objective-1"
+      ],
+      "front": "Write the exact m/z formula for a multiply protonated biomolecule [M + zH]z+ including proton mass.",
+      "back": "m/z = (M + z * m_H+) / z = M/z + 1.007276 Da, subtracting electron rest mass m_e = 0.000549 Da from neutral H = 1.007825 Da."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-card-2",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-1",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-objective-1"
+      ],
+      "front": "How is relative mass accuracy in ppm defined from observed and theoretical m/z?",
+      "back": "delta_m_ppm = 1,000,000 * (m_obs - m_theo) / m_theo; omitting one electron mass at m/z 500 creates a +1.10 ppm systematic bias."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-card-3",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-1",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-objective-2"
+      ],
+      "front": "Write the carbon-only binomial M+1 to M peak intensity ratio and its crossover carbon count.",
+      "back": "I_(M+1) / I_M = n_C * p_13 / (1 - p_13) ~ 0.010816 * n_C (for p_13 = 0.0107); M+1 overtakes monoisotopic M0 above ~93 carbons."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-card-4",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-1",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-objective-2"
+      ],
+      "front": "State the Kendrick mass scaling formula for homologous CH2 lipid or alkyl series.",
+      "back": "KM = m_IUPAC * (14.00000 / 14.01565) and KMD = round(KM) - KM; homologs differing only by CH2 units share identical KMD."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-card-5",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-1",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-1-objective-3"
+      ],
+      "front": "How does charge state z appear directly inside a resolved 13C isotopic cluster?",
+      "back": "Adjacent 13C isotopologues separate by delta(m/z) = 1.0034 / z (0.5017 Th for z = 2, 0.2508 Th for z = 4), allowing direct charge read-off."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-card-1",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-2",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-objective-1"
+      ],
+      "front": "Write Lord Rayleigh's droplet charge stability limit q_R and its radius scaling exponent.",
+      "back": "q_R = 8 * pi * sqrt(eps_0 * gamma * R^3) and z_R = q_R / e, scaling as R^(3/2) so 4x radius raises maximum charge 8-fold."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-card-2",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-2",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-objective-1"
+      ],
+      "front": "Write Smith's Taylor-cone electrospray onset voltage formula V_on.",
+      "back": "V_on = sqrt(gamma * r_c / (2 * eps_0)) * ln(4 * d / r_c); organic modifiers lower surface tension gamma and reduce onset voltage."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-card-3",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-2",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-objective-2"
+      ],
+      "front": "Define the post-extraction ESI Matrix Factor (MF) and percentage ion suppression.",
+      "back": "MF = A_post / A_neat and Suppression (%) = 100 * (1 - MF), isolating ESI ionization suppression cleanly from extraction recovery."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-card-4",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-2",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-objective-2"
+      ],
+      "front": "Why does nanoflow ESI (10x smaller initial droplet diameter) strongly suppress matrix effects?",
+      "back": "Droplet volume drops 1000-fold (D^3) and surface-to-volume ratio rises 10-fold, leaving far fewer nonvolatile salts competing for surface charge."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-card-5",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-2",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-2-objective-3"
+      ],
+      "front": "Contrast the Ion Evaporation Model (IEM) and Charged Residue Model (CRM) in ESI.",
+      "back": "IEM ejects small preformed ions directly via intense droplet-surface fields, whereas CRM deposits Rayleigh charges onto large folded proteins upon final droplet dryness."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-card-1",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-3",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-objective-1"
+      ],
+      "front": "Write the dimensionless Mathieu parameters a and q governing linear quadrupole ion stability.",
+      "back": "a = 8*z*e*U / (m*r_0^2*Omega^2) and q = 4*z*e*V / (m*r_0^2*Omega^2), where slope a/q = 2U/V is strictly independent of m/z."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-card-2",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-3",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-objective-1"
+      ],
+      "front": "State the first quadrupole stability triangle apex coordinates (a, q) and apex voltage ratio U/V.",
+      "back": "Apex sits at a = 0.237, q = 0.706, giving U/V = a / (2q) = 0.16785; sweeping U and V together scans m/z linearly."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-card-3",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-3",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-objective-2"
+      ],
+      "front": "What is the RF-only quadrupole low-mass cutoff condition on q and how does it work as an ion guide?",
+      "back": "With U = 0 (a = 0), all ions satisfying 0 < q < 0.908 remain radially confined, while lighter ions with q > 0.908 are ejected radially."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-card-4",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-3",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-objective-2"
+      ],
+      "front": "How does axial ion kinetic energy affect quadrupole transit RF cycles N_RF and resolving power?",
+      "back": "N_RF = f * L / v_z drops as axial velocity rises; because R scales roughly as N_RF^2, excessive injection energy blurs peak edges."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-card-5",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-3",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-3-objective-3"
+      ],
+      "front": "Why do hyperbolic quadrupole rods outperform cylindrical rods at high resolving power?",
+      "back": "Hyperbolic electrodes create a pure quadratic saddle potential, whereas cylindrical approximations introduce dodecapole (r^6) aberrations that degrade peak shape."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-card-1",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-4",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-objective-1"
+      ],
+      "front": "Write the ideal linear TOF flight time t and inverted quadratic mass-to-charge formula m/q.",
+      "back": "t = L * sqrt(m / (2*q*V)) and m/q = 2 * V * t^2 / L^2; empirical calibration takes linear-in-sqrt(m/z) form t = t_0 + k*sqrt(m/z)."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-card-2",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-4",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-objective-1"
+      ],
+      "front": "Why does TOF mass resolving power include a factor of 2 in the denominator (R = t / (2 * delta_t))?",
+      "back": "Because m/z scales with t^2, fractional mass width doubles fractional arrival-time width: delta_m / m = 2 * delta_t / t."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-card-3",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-4",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-objective-2"
+      ],
+      "front": "State the single-stage reflectron turnaround depth d_p and first-order energy-focusing condition.",
+      "back": "d_p = V_0 / E_ref and L_tot = 4 * d_p (setting dT/dU = 0); higher-KE ions penetrate deeper, adding turnaround time that cancels faster drift."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-card-4",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-4",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-objective-3"
+      ],
+      "front": "How does uncalibrated flight-tube thermal expansion delta_T shift apparent TOF mass in ppm?",
+      "back": "Flight time scales linearly with length L while m/z scales with t^2, doubling fractional expansion: delta_m_ppm = 2 * 10^6 * alpha_CTE * delta_T."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-card-5",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-4",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-4-objective-3"
+      ],
+      "front": "How does orthogonal acceleration (oa-TOF) enable coupling continuous ESI sources to pulsed TOF?",
+      "back": "Collisional cooling damps transverse divergence before kHz perpendicular pulsing, minimizing flight-axis energy spread while sampling continuously."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-card-1",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-5",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-objective-1"
+      ],
+      "front": "Compare how resolving power scales with m/z at fixed transient duration in Orbitrap versus FT-ICR.",
+      "back": "Orbitrap axial harmonic motion gives R proportional to (m/z)^(-1/2), whereas FT-ICR cyclotron frequency gives R proportional to (m/z)^(-1)."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-card-2",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-5",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-objective-1"
+      ],
+      "front": "Write the FT-ICR cyclotron frequency formula f_c in a uniform magnetic field B.",
+      "back": "f_c = z * e * B / (2 * pi * m), independent of ion velocity and scaling linearly with magnetic field strength B."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-card-3",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-5",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-objective-2"
+      ],
+      "front": "How does downward Coulomb space-charge frequency pulling in FT-ICR shift apparent calibrated mass?",
+      "back": "Because m/z is inversely proportional to f_c, a downward shift delta_f_sc < 0 pulls apparent mass upward by delta_m_ppm = 10^6 * |delta_f_sc| / f_c."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-card-4",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-5",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-objective-2"
+      ],
+      "front": "Explain the role of Automatic Gain Control (AGC) in hybrid Orbitrap mass spectrometers.",
+      "back": "AGC meters C-trap ion fill time via pre-scans to keep total trapped charge bounded, preventing Coulomb calibration shifts and peak coalescence."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-card-5",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-5",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-5-objective-3"
+      ],
+      "front": "What trade-off does applying a Hann apodization window introduce in Fourier-transform MS?",
+      "back": "Smooth windowing suppresses sinc ringing sidelobes around intense peaks by > 30 dB while widening main peaks ~1.5-2x (lowering R slightly)."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-card-1",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-6",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-objective-1"
+      ],
+      "front": "Write the van Deemter plate-height equation H(u) and its optimum velocity u_opt and H_min.",
+      "back": "H(u) = A + B/u + C*u, minimized at u_opt = sqrt(B / C) with minimum plate height H_min = A + 2 * sqrt(B * C)."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-card-2",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-6",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-objective-1"
+      ],
+      "front": "Why do sub-2-um UHPLC particles flatten the high-velocity van Deemter branch and raise pressure?",
+      "back": "Mass-transfer resistance C scales as d_p^2 (dropping ~8.6x from 5 to 1.7 um), while Kozeny-Carman backpressure surges as d_p^-2 to d_p^-3."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-card-3",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-6",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-objective-2"
+      ],
+      "front": "Write reversed-phase gradient peak capacity n_c and chromatographic peak sampling density N_pts.",
+      "back": "n_c = 1 + t_G / w_b and N_pts = w_b / t_cycle; maintaining N_pts >= 10 prevents random apex-aliasing integration error."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-card-4",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-6",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-objective-2"
+      ],
+      "front": "Define Precursor Ion Fraction (PIF) inside a quadrupole precursor isolation window.",
+      "back": "PIF = I_target / (I_target + I_background); low PIF produces chimeric MS2 spectra and compresses isobaric reporter-ion ratios."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-card-5",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-6",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-6-objective-3"
+      ],
+      "front": "What does Davis-Giddings statistical overlap theory warn about complex chromatograms?",
+      "back": "Under random elution, extensive co-elution occurs far below n_c, capping single-component resolved peaks near 0.37 * n_c even at optimal load."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-card-1",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-7",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-objective-1"
+      ],
+      "front": "Write the center-of-mass collision energy E_cm for ion mass m_p striking neutral gas mass m_g.",
+      "back": "E_cm = E_lab * m_g / (m_p + m_g); heavier collision gas (Ar vs N2 vs He) converts a larger share of E_lab into internal vibrational energy."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-card-2",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-7",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-objective-2"
+      ],
+      "front": "Write the exact complementary-ion sum identity linking b_i+ and y_(n-i)+ peptide backbone ions.",
+      "back": "b_i+ + y_(n-i)+ = [M + H]+ + m_H+ = M + 2 * m_H+, letting de novo algorithms pair N-terminal and C-terminal ladders directly."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-card-3",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-7",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-objective-2"
+      ],
+      "front": "Compute the signature m/z neutral-loss shift for H3PO4 elimination from a charge-z phosphopeptide.",
+      "back": "delta(m/z) = 97.9769 / z (48.99 Th for z = 2, 32.66 Th for z = 3), flagging Ser/Thr phosphorylation under vibrational CID/HCD."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-card-4",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-7",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-objective-3"
+      ],
+      "front": "Contrast beam-type HCD with resonant ion-trap CID regarding the low-mass cutoff.",
+      "back": "Resonant ion-trap CID loses fragments below ~1/3 precursor m/z due to Mathieu q_max = 0.908, whereas beam-type HCD eliminates that cutoff completely."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-card-5",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-7",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-7-objective-3"
+      ],
+      "front": "Why does ETD preserve labile phosphorylation and O-GlcNAc PTMs better than CID or HCD?",
+      "back": "ETD triggers fast non-ergodic radical cleavage of N-C_alpha bonds into c/z* ions before vibrational energy redistributes to cleave weak PTM bonds."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-card-1",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-8",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-objective-1"
+      ],
+      "front": "Write the concatenated Target-Decoy Approach (TDA) global FDR formula and monotonic q-value.",
+      "back": "FDR(s) = N_D(s) / N_T(s) (target list) and q(s) = min_{s' <= s} FDR(s'), assuming false hits match target and decoy sequences equally."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-card-2",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-8",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-objective-2"
+      ],
+      "front": "Why does 1% PSM-level FDR routinely inflate to 4-10% protein-level FDR if uncontrolled?",
+      "back": "True target PSMs cluster densely onto expressed proteins (many PSMs/protein), whereas false decoys scatter as single-hit wonders across distinct decoy proteins."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-card-3",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-8",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-objective-2"
+      ],
+      "front": "Distinguish global cumulative FDR (q-value) from marginal local Posterior Error Probability (PEP).",
+      "back": "Global FDR averages error across all accepted hits above s, whereas local PEP(s) is the error probability right at cutoff s (routinely 10-25% at 1% global FDR)."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-card-4",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-8",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-objective-2"
+      ],
+      "front": "Explain Occam's-razor parsimonious protein inference for shared tryptic peptides.",
+      "back": "Indistinguishable isoforms merge into one protein group and shared razor peptides assign only to the minimal unique-peptide-supported protein set."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-card-5",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-8",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-8-objective-3"
+      ],
+      "front": "Contrast DDA stochastic missingness with DIA multiplexed-window cycle budgets.",
+      "back": "DDA gives clean MS2 spectra with 30-60% run-to-run missingness, whereas DIA tiles every precursor deterministically (t_cycle = t_MS1 + N_win*t_MS2) with chimeric MS2."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-card-1",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-9",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-objective-1"
+      ],
+      "front": "Explain algebraically how a co-eluting 13C/15N SIL-IS cancels ESI matrix suppression.",
+      "back": "Both A_L and A_H share identical MF(t_R), injection volume, and extraction recovery, which cancel cleanly in C_L = (C_IS / R_f) * (A_L / A_H)."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-card-2",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-9",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-objective-1"
+      ],
+      "front": "Why are 13C/15N internal standards preferred over heavily deuterated (2H) standards in RP-LC-MS?",
+      "back": "Deuterated C-D isotope effects slightly shorten C18 retention time, breaking exact co-elution inside rapidly changing matrix-suppression zones."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-card-3",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-9",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-objective-2"
+      ],
+      "front": "Write the analytical LOD and LOQ formulas from blank response-ratio noise and calibration slope.",
+      "back": "LOD = 3.3 * sigma_blank / S and LOQ = 10.0 * sigma_blank / S (giving LOQ / LOD = 3.03)."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-card-4",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-9",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-objective-2"
+      ],
+      "front": "Why is 1/x^2 weighted regression standard over multi-decade LC-MS/MS calibration curves?",
+      "back": "Constant relative CV means variance scales as x^2; 1/x^2 weighting gives low calibrators equal relative leverage instead of letting high points dominate near LOQ."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-card-5",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-9",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-9-objective-3"
+      ],
+      "front": "What does a > 30% qualifier-to-quantifier SRM transition-ratio shift indicate?",
+      "back": "It exposes a co-eluting nominal isobaric interferent contaminating one unit-resolution transition, requiring high-resolution PRM or modified LC selectivity."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-card-1",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-10",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-objective-1"
+      ],
+      "front": "State the exact positive-mode ESI mass offsets of [M + H]+, [M + NH4]+, and [M + Na]+ from M.",
+      "back": "[M + H]+ adds +1.0073 Da, [M + NH4]+ adds +18.0338 Da (+17.0266 vs H+), and [M + Na]+ adds +22.9892 Da (+21.9819 vs H+)."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-card-2",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-10",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-objective-2"
+      ],
+      "front": "What resolving power separates the M+2 isotopic fine-structure doublet 34S versus 13C2?",
+      "back": "34S (+1.9958 Da) and 13C2 (+2.0067 Da) differ by 0.0109 Da, requiring R = (m/z) / 0.0109 (~30000 at m/z 327) to prove sulfur presence."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-card-3",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-10",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-objective-2"
+      ],
+      "front": "What M+2 to M intensity ratio signals a monochlorinated compound in metabolomics?",
+      "back": "Natural 37Cl (24.22%) vs 35Cl (75.78%) produces a signature 31.96% (~1/3 height) M+2 peak separated by +1.997 Da."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-card-4",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-10",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-objective-2"
+      ],
+      "front": "Write the linear Retention Index (RI) formula interpolating t_R between bracket standards n and n+1.",
+      "back": "RI = 100 * (n + (t_R - t_n) / (t_(n+1) - t_n)), normalizing elution order across column-length and instrument drift."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-card-5",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-10",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-10-objective-3"
+      ],
+      "front": "State what distinguishes Metabolomics Standards Initiative (MSI) Level 1 from Level 2.",
+      "back": "MSI Level 1 requires orthogonal confirmation (mass, MS2, RT/RI) against an authentic reference standard analyzed on the exact same platform; Level 2 relies on library matching."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-card-1",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-11",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-objective-1"
+      ],
+      "front": "Write the exact 2x2 spillover compensation inverse formulas for abundances a_1 and a_2.",
+      "back": "With M = [[1, s_12], [s_21, 1]] and det = 1 - s_12*s_21, a_1 = (y_1 - s_12*y_2)/det and a_2 = (y_2 - s_21*y_1)/det."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-card-2",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-11",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-objective-1"
+      ],
+      "front": "Write the overdetermined OLS spectral unmixing estimator and residual norm diagnostic.",
+      "back": "a_hat = (S^T S)^(-1) S^T y with residual r = y - S*a_hat; elevated ||r||_2 exposes unmodeled autofluorescence or tandem-dye degradation."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-card-3",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-11",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-objective-2"
+      ],
+      "front": "Write the Variance Inflation Factor (VIF) for two normalized fluorophore spectra with cosine similarity cos(theta).",
+      "back": "VIF = 1 / (1 - cos^2(theta)), rising from 1.00 for orthogonal dyes to 2.78 at cos(theta) = 0.80 and exploding above 25 near 0.98."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-card-4",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-11",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-objective-2"
+      ],
+      "front": "Why does Spillover Spreading Error (SSE) persist after mathematically exact spillover compensation?",
+      "back": "Compensation removes mean spillover bias linearly but adds independent detector Poisson shot-noise variances in quadrature through M^-1."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-card-5",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-11",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-11-objective-3"
+      ],
+      "front": "Why do cytometrists display compensated fluorescence on biexponential (Logicle/arcsinh) axes?",
+      "back": "Noise subtraction around zero produces legitimate small negative compensated values; biexponential axes show zero/negative events linearly while compressing bright decades."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-card-1",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-12",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-objective-1"
+      ],
+      "front": "Write discrete-dynode electron multiplier gain G and Poisson ion-counting shot-noise CV.",
+      "back": "G = delta^n across n dynodes with yield delta; discrete N counted ions give SNR = sqrt(N) and CV_shot = 100 / sqrt(N)%."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-card-2",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-12",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-objective-2"
+      ],
+      "front": "Write the non-paralyzable TDC/MCP dead-time count loss and exact inverse correction equations.",
+      "back": "R_obs = R_true / (1 + R_true * tau_d) inverts to R_true = R_obs / (1 - R_obs * tau_d), valid below saturation."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-card-3",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-12",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-objective-2"
+      ],
+      "front": "Why does TDC dead-time saturation bias M+1 to M isotopic ratios systematically upward?",
+      "back": "The bright monoisotopic M peak suffers far greater fractional dead-time suppression than the weaker M+1 peak, inflating observed (M+1)/M."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-card-4",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-12",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-objective-2"
+      ],
+      "front": "How is linear dynamic range expressed in decades from I_min and I_max?",
+      "back": "DR_dec = log10(I_max / I_min), measuring orders of magnitude between noise floor and saturation onset."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-card-5",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-12",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-12-objective-3"
+      ],
+      "front": "Why do image-current preamplifiers excel over dynode impact detectors for heavy intact proteins?",
+      "back": "Image-current amplitude scales linearly with charge state z and suffers zero high-m/z secondary-electron impact-velocity threshold falloff."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-card-1",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-13",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-objective-1"
+      ],
+      "front": "In the synthetic TOF virtual lab CSV, why is row TOF_10 quarantined from calibration fitting?",
+      "back": "TDC dead-time pulse pileup delays TOF_10's centroid by +4.8 ns (24.5048 vs 24.5000 us), creating a +400 ppm upward mass bias."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-card-2",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-13",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-objective-2"
+      ],
+      "front": "What does virtual-lab checkpoint IDM_05 demonstrate under 50% ESI matrix suppression?",
+      "back": "Both area_light and area_heavy drop by half, keeping area_ratio = 2.0000 and calc_conc_nm = 40.00 nM exact; meanwhile IDM_07 (+55% qual/quant shift) is quarantined."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-card-3",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-13",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-objective-3"
+      ],
+      "front": "How does virtual-lab event CYT_07 expose failure of a two-fluorophore unmixing model?",
+      "back": "Unmodeled cellular autofluorescence spikes CYT_07's 3rd-detector unmix_residual to 0.210 (> 10x ok baseline <= 0.014), requiring quarantine."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-card-4",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-13",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-objective-1"
+      ],
+      "front": "What strict rule applies to blank cells in TOF_09, IDM_08, and CYT_08 across the virtual-lab CSVs?",
+      "back": "Preserve every blank cell explicitly as missing without zero-filling, avoiding corrupted replicate means, division by zero, and false-negative fluorescence."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-card-1",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-14",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-objective-1"
+      ],
+      "front": "Write effective vacuum pumping speed S_eff for pump speed S_p connected via manifold conductance C.",
+      "back": "1 / S_eff = 1 / S_p + 1 / C, giving S_eff = S_p * C / (S_p + C) < min(S_p, C); narrow hoses choke oversized pumps."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-card-2",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-14",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-objective-1"
+      ],
+      "front": "How does Knudsen molecular-flow cylindrical-tube conductance scale with diameter D and length L?",
+      "back": "C ~ 12.1 * D^3 / L (L/s for air at 293 K, cm); doubling diameter and halving length boosts conductance 16-fold."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-card-3",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-14",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-objective-2"
+      ],
+      "front": "Write QC-yield-adjusted effective unit cost C_eff and identify the Pareto floor in modular cytometry BOMs.",
+      "back": "C_eff = C_sample / q_pass; once open-hardware electronics cut amortized capital, consumables/reagents and QC pass yield dominate per-passing-sample cost."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-card-4",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-14",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-14-objective-3"
+      ],
+      "front": "What causes a vacuum 'virtual leak' and why is Module 14 strictly non-operational?",
+      "back": "Trapped gas behind blind threads or porous polymers bleeds slowly into high vacuum; lethal 1-20 kV HV, laser, and implosion hazards keep this module conceptual only."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-card-1",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-15",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-objective-1"
+      ],
+      "front": "List the five coupled screening links audited in the synthetic mass spectrometry capstone.",
+      "back": "Link 1: ppm & Orbitrap R(eval_mz); Link 2: n_c & N_pts; Link 3: PSM & protein FDR; Link 4: isotope-dilution LOQ; Link 5: qual/quant transition-ratio specificity."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-card-2",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-15",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-objective-2"
+      ],
+      "front": "Why does capstone candidate P_MS_2 fail despite strong mass accuracy, high n_c, and 0.88% PSM FDR?",
+      "back": "Its 2.00 s cycle undersamples 12.0 s peaks at 6.00 pts/peak (< 10.0) and protein-level FDR inflates to 2.80% (> 1.00%)."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-card-3",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-15",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-objective-2"
+      ],
+      "front": "Which four failure flags apply to capstone candidate P_MS_4 without zero-filling?",
+      "back": "low-peak-capacity (101.0), missing-fdr-audit (blank decoys/protein FDR), missing-loq-audit (blank sigma_blank), and severe-isobaric-interference (+45.0% shift)."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-card-4",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-15",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-objective-3"
+      ],
+      "front": "Why do per-link capstone flags never confer CLIA/IVD, forensic, or regulatory validation?",
+      "back": "The five inequalities are strictly authored pedagogical bounds on synthetic-original CSVs; passing P_MS_1 establishes zero clinical, forensic, or FDA/EMA/ICH M10 claims."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-card-1",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-16",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-objective-1"
+      ],
+      "front": "Write the quadrature total assay CV formula combining prep, LC, and ion-counting shot noise.",
+      "back": "CV_tot = sqrt(CV_prep^2 + CV_LC^2 + (100/sqrt(N_ions))^2); once N_ions grows enough for CV_prep to dominate, extra ion counts give diminishing returns."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-card-2",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-16",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-objective-2"
+      ],
+      "front": "Write the maximum DIA window count N_win,max under peak width w_b and minimum sampling N_pts,min.",
+      "back": "N_win,max = (w_b / N_pts,min - t_MS1) / t_MS2; doubling Orbitrap MS2 resolution roughly doubles t_MS2 and halves N_win,max."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-card-3",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-16",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-objective-2"
+      ],
+      "front": "How does oa-TOF differ from Orbitrap regarding the resolution versus scan-speed trade-off?",
+      "back": "Microsecond oa-TOF pushes largely decouple moderate resolution (30k-60k) from cycle speed, whereas Orbitrap R scales linearly with ms-scale transient length T."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-card-4",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-16",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-objective-3"
+      ],
+      "front": "When chemical matrix noise dominates sigma_blank near LOQ, what upgrade beats higher detector gain?",
+      "back": "Orthogonal specificity upgrades\u2014narrower quadrupole isolation, high-resolution ppm PRM extraction, and higher LC peak capacity\u2014slash chemical background directly."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-card-1",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-17",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-objective-1"
+      ],
+      "front": "Why can raw single-channel peak area never distinguish 50% analyte depletion (M1) from 50% ESI suppression (M2)?",
+      "back": "A_obs = k * C_L * MF has a rank-1 Jacobian for two unknowns; a co-eluting 13C/15N SIL-IS adds an orthogonal full-rank equation (SNR = 10.0 in SynCase-16)."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-card-2",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-17",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-objective-2"
+      ],
+      "front": "How does a +15 nM quantifier-only isobaric interferent on a 10 nM analyte alter qualifier/quantifier ratio?",
+      "back": "Apparent concentration inflates 2.50-fold to 25.0 nM while qualifier/quantifier ratio collapses reciprocally by -60.0% (0.400 to 0.160), flagging HRMS PRM confirmation."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-card-3",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-17",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-objective-3"
+      ],
+      "front": "Calculate the carryover bias when 0.50% of a 1000 nM calibrator enters a 10 nM sample, and state the defense.",
+      "back": "Carryover injects 5.00 nM (+50.0% false elevation); defend with randomized sample run order and double solvent-blank bracketing after high standards."
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-card-4",
+      "lesson_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation-17",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-objective-3"
+      ],
+      "front": "State the non-clinical governance boundary enforced across SynCase-16 and the entire package.",
+      "back": "All models and CSVs are synthetic-original, unreviewed, formative-only educational tools with zero clinical diagnostic, CLIA/IVD, forensic, or regulated bioanalytical claims."
+    }
+  ]
+}

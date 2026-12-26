@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "optimal-control-state-estimation-robot-manipulation",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-1-card-1",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-1",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-1-objective-1"
+      ],
+      "front": "Write the finite-horizon controllability Gramian W_c(T) and explain its physical meaning.",
+      "back": "W_c(T) = integral from 0 to T of exp(A t) B B^T exp(A^T t) dt; its eigenvalues quantify how much state displacement can be achieved per unit control energy."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-1-card-2",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-1",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-1-objective-1"
+      ],
+      "front": "How is the infinite-horizon observability Gramian W_o found for a Hurwitz matrix A?",
+      "back": "Solve the algebraic Lyapunov equation A^T W_o + W_o A + C^T C = 0; x_0^T W_o x_0 equals the total L2 output energy generated from initial state x_0."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-1-card-3",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-1",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-1-objective-2"
+      ],
+      "front": "State the Popov-Belevitch-Hautus (PBH) modal rank test for controllability and stabilizability.",
+      "back": "(A, B) is controllable iff rank([λ I − A, B]) = n for all eigenvalues λ of A; it is stabilizable iff full rank holds for all eigenvalues with Re(λ) >= 0."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-1-card-4",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-1",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-1-objective-3"
+      ],
+      "front": "Write the minimum-energy open-loop input u_opt(t) steering x_0 to x_f over [0, T].",
+      "back": "u_opt(t) = B^T exp(A^T (T − t)) W_c(T)^−1 (x_f − exp(A T) x_0), requiring minimum L2 energy (x_f − exp(A T) x_0)^T W_c(T)^−1 (x_f − exp(A T) x_0)."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-1-card-5",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-1",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-1-objective-3"
+      ],
+      "front": "Why does full binary rank of the Kalman controllability matrix fail to guarantee practical controllability?",
+      "back": "A matrix can be algebraically full rank yet have a huge Gramian condition number κ(W_c), requiring astronomically high actuator energy along weakly controllable directions."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-2-card-1",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-2",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-2-objective-1"
+      ],
+      "front": "Write the control Hamiltonian and costate differential equation in Pontryagin's Maximum Principle.",
+      "back": "With H(x, u, λ) = L(x, u) + λ^T f(x, u), optimal trajectories satisfy x_dot = ∂H/∂λ, costate equation λ_dot = −∂H/∂x, and pointwise minimization u* = argmin_u H."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-2-card-2",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-2",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-2-objective-2"
+      ],
+      "front": "What is the minimum-time bang-bang maneuver duration T_min for a rest-to-rest double integrator?",
+      "back": "Under |u| <= u_max across distance p_0, switching occurs halfway at t_s = sqrt(p_0 / u_max), giving total minimum time T_min = 2 sqrt(p_0 / u_max)."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-2-card-3",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-2",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-2-objective-2"
+      ],
+      "front": "What defines a singular arc in a control-affine Pontryagin optimal control problem?",
+      "back": "A singular arc arises when the switching function ∂H/∂u = λ^T g(x) vanishes identically on a finite interval, requiring repeated time differentiation to solve for interior control u*."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-2-card-4",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-2",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-2-objective-3"
+      ],
+      "front": "State the continuous-time Hamilton-Jacobi-Bellman (HJB) partial differential equation.",
+      "back": "−∂V/∂t = min_u [L(x, u) + (∇_x V)^T f(x, u)]; any smooth solution V(x, t) yields a globally sufficient closed-loop optimal feedback policy u*(x, t)."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-2-card-5",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-2",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-2-objective-3"
+      ],
+      "front": "Contrast Pontryagin's Maximum Principle against HJB dynamic programming in robotics.",
+      "back": "PMP gives open-loop necessary conditions along a single trajectory via a boundary-value problem, while HJB gives global sufficient feedback but suffers the curse of dimensionality."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-3-card-1",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-3",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-3-objective-1"
+      ],
+      "front": "Write the Continuous Algebraic Riccati Equation (CARE) and optimal LQR gain K.",
+      "back": "A^T P + P A + Q − P B R^−1 B^T P = 0 yields stabilizing SPD matrix P under stabilizability/detectability, with state feedback u* = −K x where K = R^−1 B^T P."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-3-card-2",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-3",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-3-objective-2"
+      ],
+      "front": "State the discrete-time DARE and optimal linear feedback gain K_d.",
+      "back": "P = Q + A^T P A − A^T P B (R + B^T P B)^−1 B^T P A, producing discrete optimal feedback u_k* = −K_d x_k with K_d = (R + B^T P B)^−1 B^T P A."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-3-card-3",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-3",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-3-objective-2"
+      ],
+      "front": "How does Bryson's scaling rule pick initial diagonal LQR weights Q and R?",
+      "back": "Set diagonal entries to inverse squared maximum acceptable excursions: Q_ii = 1 / x_i,max^2 and R_jj = 1 / u_j,max^2, making every cost term dimensionless."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-3-card-4",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-3",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-3-objective-3"
+      ],
+      "front": "State the Kalman Return Difference Inequality and guaranteed margins of continuous full-state LQR.",
+      "back": "Full-state continuous LQR satisfies |1 + L(jω)| >= 1 for all ω, keeping Nyquist plots outside the unit disk at (−1, 0) and guaranteeing >= 60° PM and [0.5, ∞) GM."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-3-card-5",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-3",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-3-objective-3"
+      ],
+      "front": "Why do discrete-time DARE controllers forfeit infinite upward gain margin?",
+      "back": "Finite sampling period T_s and zero-order hold bend the discrete return-difference disk, imposing a finite upper gain limit before closed-loop poles cross the unit circle."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-4-card-1",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-4",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-4-objective-1"
+      ],
+      "front": "Write the discrete Kalman filter predict and measurement-update covariance equations.",
+      "back": "Predict: P_k^- = A P_{k-1}^+ A^T + Q; innovation covariance S_k = H P_k^- H^T + R; gain K_k = P_k^- H^T S_k^−1; Joseph update P_k^+ = (I − K_k H) P_k^- (I − K_k H)^T + K_k R K_k^T."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-4-card-2",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-4",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-4-objective-1"
+      ],
+      "front": "Why is the Joseph-form covariance update preferred over P^+ = (I − K H) P^- in embedded code?",
+      "back": "The Joseph form sums two congruent symmetric positive-semidefinite terms, preventing floating-point roundoff from producing negative eigenvalues or asymmetric P^+."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-4-card-3",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-4",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-4-objective-2"
+      ],
+      "front": "Explain the algebraic duality between the LQR regulator CARE and the Kalman estimator CARE.",
+      "back": "Replacing (A, B, Q_c, R_c) with (A^T, C^T, Q_w, R_v) maps the LQR Riccati equation directly into the Kalman steady-state error covariance Riccati equation."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-4-card-4",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-4",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-4-objective-3"
+      ],
+      "front": "What statistical properties must the innovation sequence satisfy in a matched Kalman filter?",
+      "back": "Innovations ν_k = y_k − H x_hat_k^- must form zero-mean white Gaussian noise with covariance S_k, so Normalized Innovation Squared ν_k^T S_k^−1 ν_k follows χ^2(m_y)."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-4-card-5",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-4",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-4-objective-3"
+      ],
+      "front": "Why does setting process noise covariance Q = 0 often cause Kalman filter divergence?",
+      "back": "Posterior variance P_k decays to zero so gain K_k vanishes; the overconfident filter stops listening to sensors and diverges whenever unmodeled dynamics drift."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-5-card-1",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-5",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-5-objective-1"
+      ],
+      "front": "State the LQG separation principle for nominal linear-Gaussian systems.",
+      "back": "The optimal LQG output-feedback law couples the deterministic LQR gain K directly to the Kalman state estimate x_hat, and closed-loop eigenvalues equal the union of eig(A − B K) and eig(A − L C)."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-5-card-2",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-5",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-5-objective-1"
+      ],
+      "front": "How does steady-state LQG quadratic cost decompose between process noise and estimation error?",
+      "back": "Total steady-state LQG cost rate equals full-state process-noise cost tr(P_c Q_w) plus estimation-error penalty tr(P_f K^T R K)."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-5-card-3",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-5",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-5-objective-2"
+      ],
+      "front": "What is the central warning of Doyle's 1978 LQG margin theorem?",
+      "back": "Even though full-state LQR and the Kalman filter individually have 60-degree phase margins, combining them into an LQG compensator guarantees ZERO minimum gain or phase margin."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-5-card-4",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-5",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-5-objective-3"
+      ],
+      "front": "How does Loop Transfer Recovery (LTR) restore LQR loop margins at the plant input?",
+      "back": "LTR inflates fictitious observer process noise to Q_LTR = Q_0 + q^2 B B^T; as q grows on minimum-phase plants, the LQG return ratio converges asymptotically to full-state LQR."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-5-card-5",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-5",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-5-objective-3"
+      ],
+      "front": "Name the two main practical limitations of Loop Transfer Recovery (LTR).",
+      "back": "High recovery gain q amplifies high-frequency sensor noise into actuator commands, and right-half-plane (non-minimum-phase) plant zeros block exact asymptotic recovery."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-6-card-1",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-6",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-6-objective-1"
+      ],
+      "front": "How does the Extended Kalman Filter propagate mean and covariance through nonlinear dynamics?",
+      "back": "EKF propagates the mean through nonlinear f(x, u) and h(x), then linearizes via first-order Jacobian matrices F_k and H_k to update covariance with standard Kalman equations."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-6-card-2",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-6",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-6-objective-1"
+      ],
+      "front": "When does first-order EKF linearization cause covariance overconfidence and filter divergence?",
+      "back": "When prior uncertainty is large or dynamics/measurements are strongly curved, linearizing around an inaccurate estimate drops second-order bias and understates true variance."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-6-card-3",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-6",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-6-objective-2"
+      ],
+      "front": "How many sigma points does a symmetric Unscented Kalman Filter use and what accuracy does it achieve?",
+      "back": "UKF propagates 2 n + 1 deterministic sigma points through exact nonlinear maps, capturing transformed means to at least second order (third order for Gaussian priors) without Jacobians."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-6-card-4",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-6",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-6-objective-3"
+      ],
+      "front": "Define effective sample size N_eff in a particle filter and explain why adaptive resampling is used.",
+      "back": "N_eff = 1 / sum(w_i^2) measures active weight diversity; resampling only when N_eff drops below a threshold (such as N / 2) prevents weight collapse while limiting sample impoverishment."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-6-card-5",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-6",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-6-objective-3"
+      ],
+      "front": "Why can a particle filter track multimodal posteriors while EKF and UKF cannot?",
+      "back": "EKF and UKF project every posterior onto a single unimodal Gaussian (mean and covariance), whereas particle filters represent arbitrary multimodal distributions via weighted sample clouds."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-7-card-1",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-7",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-7-objective-1"
+      ],
+      "front": "Contrast single shooting against direct collocation for unstable robotic trajectory optimization.",
+      "back": "Single shooting integrates dynamics forward from u_0..u_{N-1}, causing exponential exp(λ T) sensitivity blow-up, whereas direct collocation optimizes sparse state-control knots via local defect constraints."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-7-card-2",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-7",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-7-objective-1"
+      ],
+      "front": "Write the trapezoidal direct-collocation defect constraint across knot step h.",
+      "back": "Defect residual d_k = x_{k+1} − x_k − (h / 2) (f(x_k, u_k) + f(x_{k+1}, u_{k+1})) = 0 enforces second-order implicit integration locally between adjacent knots."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-7-card-3",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-7",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-7-objective-2"
+      ],
+      "front": "Explain the structural difference between full DDP and iterative LQR (iLQR).",
+      "back": "Full DDP contracts second-order dynamics tensors (f_xx, f_xu, f_uu) for quadratic convergence, while iLQR drops those tensors to form a faster Gauss-Newton Riccati backward pass."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-7-card-4",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-7",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-7-objective-2"
+      ],
+      "front": "Why is Levenberg-Marquardt regularization (Q_uu + μ I) needed in an iLQR backward pass?",
+      "back": "On nonconvex nonlinear trajectories, Q_uu can lose positive definiteness; adding μ I guarantees invertible Cholesky factorization and enforces a valid descent direction."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-7-card-5",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-7",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-7-objective-3"
+      ],
+      "front": "What valuable closed-loop byproduct does iLQR compute alongside the nominal trajectory?",
+      "back": "At every knot k, the iLQR backward pass automatically yields a local time-varying feedback gain K_k = −Q_uu^−1 Q_ux for stabilizing trajectory tracking."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-8-card-1",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-8",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-8-objective-1"
+      ],
+      "front": "State the receding-horizon execution rule of Model Predictive Control (MPC).",
+      "back": "At every sample k, solve the finite-horizon constrained optimization from live state x_k, apply ONLY the first control action u_0*, then shift the horizon and re-solve at k + 1."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-8-card-2",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-8",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-8-objective-1"
+      ],
+      "front": "Compare computational horizon scaling of condensed (dense) vs. sparse banded MPC QPs.",
+      "back": "Eliminating states into a dense QP scales cubically O(N^3 m^3) in horizon N, whereas preserving stagewise structure with banded Riccati solvers scales linearly O(N (n + m)^3)."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-8-card-3",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-8",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-8-objective-2"
+      ],
+      "front": "Why are actuator torque bounds enforced as hard constraints while state bounds use soft slacks?",
+      "back": "Physical torque caps can always be satisfied, whereas external bumps or noise can momentarily push x_k past a hard state bound and crash an unsoftened QP with infeasibility."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-8-card-4",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-8",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-8-objective-3"
+      ],
+      "front": "How do terminal cost P_f and terminal invariant set X_f prove closed-loop MPC stability?",
+      "back": "Shifting the prior optimal tail and appending a feasible terminal LQR law inside X_f establishes recursive feasibility and proves V*(x_k) is a strictly decreasing Lyapunov function."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-8-card-5",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-8",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-8-objective-3"
+      ],
+      "front": "What hazard arises when shrinking MPC horizon N without a terminal DARE cost P_f?",
+      "back": "A myopic horizon ignores long-term braking or stabilization requirements, allowing the arm to enter states from which actuator bounds prevent recovery (loss of recursive feasibility)."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-9-card-1",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-9",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-9-objective-1"
+      ],
+      "front": "Write the standard rigid-body manipulator Euler-Lagrange equation of motion.",
+      "back": "M(q) q_ddot + C(q, q_dot) q_dot + g(q) = τ + J(q)^T F_ext, where M(q) is symmetric positive-definite joint inertia, C captures Coriolis/centrifugal effects, and g(q) is gravity torque."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-9-card-2",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-9",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-9-objective-1"
+      ],
+      "front": "What physical property does skew-symmetry of M_dot(q) − 2 C(q, q_dot) express?",
+      "back": "It guarantees q_dot^T (M_dot − 2 C) q_dot = 0, meaning Coriolis and centrifugal forces perform zero net mechanical work and the manipulator map τ -> q_dot is passive."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-9-card-3",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-9",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-9-objective-2"
+      ],
+      "front": "Write the virtual-work static force-to-torque mapping and explain why it avoids singularities.",
+      "back": "τ = J(q)^T F maps Cartesian end-effector wrenches directly into joint torques without inverting J, staying bounded and well-defined even at kinematic singularities."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-9-card-4",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-9",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-9-objective-3"
+      ],
+      "front": "Write the operational-space effective inertia matrix Λ(q) for a manipulator.",
+      "back": "Λ(q) = (J(q) M(q)^−1 J(q)^T)^−1 expresses the apparent Cartesian inertia felt at the end-effector along task directions."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-9-card-5",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-9",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-9-objective-3"
+      ],
+      "front": "What does the Yoshikawa manipulability index w(q) = sqrt(det(J J^T)) measure?",
+      "back": "It measures the volume of the velocity manipulability ellipsoid (distance from kinematic singularities); w(q) -> 0 signals loss of motion authority along a Cartesian axis."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-10-card-1",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-10",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-10-objective-1"
+      ],
+      "front": "Contrast the input-output causality of Hogan impedance control versus admittance control.",
+      "back": "Impedance control senses motion and commands torque (excelling on stiff surfaces with backdrivable arms), whereas admittance control senses force and commands motion (suited to geared arms on soft contacts)."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-10-card-2",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-10",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-10-objective-1"
+      ],
+      "front": "Write the steady-state contact force of a 1-DOF impedance controller against an elastic wall.",
+      "back": "Virtual stiffness K_v and wall stiffness K_e act in series: K_eq = K_v K_e / (K_v + K_e), giving F_ss = K_eq x_d."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-10-card-3",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-10",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-10-objective-2"
+      ],
+      "front": "How does contacting a stiff environment K_e affect an impedance controller's damping ratio?",
+      "back": "Total stiffness jumps from K_v to K_v + K_e, cutting in-contact damping ratio to ζ_contact = B_v / (2 sqrt(M_x (K_v + K_e))) and promoting bounce unless B_v is sized for contact."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-10-card-4",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-10",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-10-objective-2"
+      ],
+      "front": "State the simplified Colgate-Schenkel sampled-data passivity limit for virtual stiffness.",
+      "back": "Zero-order hold injects energy proportional to K_v T_s / 2, requiring physical damping b_phys > K_v T_s / 2 (so K_v < 2 b_phys / T_s) to keep pure virtual walls strictly passive."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-10-card-5",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-10",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-10-objective-3"
+      ],
+      "front": "How does Raibert-Craig hybrid force-position control separate constrained and free task axes?",
+      "back": "Orthogonal selection matrices S and (I − S) apply motion feedback along unconstrained tangent axes and force feedback along environment-constrained normal axes."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-11-card-1",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-11",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-11-objective-1"
+      ],
+      "front": "Write the 3D Coulomb friction-cone constraint and its half-angle θ_f.",
+      "back": "Normal compression f_n >= 0 and tangential shear sqrt(f_tx^2 + f_ty^2) <= μ_s f_n, defining a circular cone of half-angle θ_f = arctan(μ_s) around the contact normal."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-11-card-2",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-11",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-11-objective-1"
+      ],
+      "front": "Why do linear-programming grasp solvers use an inscribed polyhedral friction pyramid?",
+      "back": "Replacing the quadratic circular cone with an inscribed polygon yields linear inequalities solvable by LP/QP while staying conservatively inside the true Coulomb cone."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-11-card-3",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-11",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-11-objective-2"
+      ],
+      "front": "State Nguyen's antipodal condition for planar two-finger force-closure grasping.",
+      "back": "Two frictional point contacts achieve planar force closure iff the line segment joining both contact points lies strictly inside both friction cones."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-11-card-4",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-11",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-11-objective-2"
+      ],
+      "front": "What does force closure require in wrench space for a multi-finger grasp matrix G?",
+      "back": "Nonnegative linear combinations of contact friction-cone wrench rays mapped through G must positively span all 6D (or 3D planar) wrenches with the origin strictly in their interior."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-11-card-5",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-11",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-11-objective-3"
+      ],
+      "front": "Write the Signorini unilateral contact Linear Complementarity Problem (LCP) conditions.",
+      "back": "Non-penetration φ >= 0, non-adhesive compression λ_n >= 0, and complementarity φ λ_n = 0 ensure contacts either separate with zero force or touch at zero gap."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-12-card-1",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-12",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-12-objective-1"
+      ],
+      "front": "Write the dynamically consistent null-space torque projector N^T and state its invariance property.",
+      "back": "N^T = I − J^T (J M^−1 J^T)^−1 J M^−1 satisfies J M^−1 N^T = 0 identically, guaranteeing secondary posture torques produce zero primary Cartesian acceleration."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-12-card-2",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-12",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-12-objective-1"
+      ],
+      "front": "Contrast soft task weighting in a whole-body QP against strict hierarchical null-space projection.",
+      "back": "Soft weights trade off conflicting tasks proportionally (allowing slight primary-task leakage), whereas strict null-space or cascaded QPs protect high-priority tasks completely."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-12-card-3",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-12",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-12-objective-2"
+      ],
+      "front": "Why does a constrained whole-body QP outperform naive per-joint torque clipping under saturation?",
+      "back": "Independent clipping rotates the end-effector wrench off-axis and can break friction cones, whereas a QP reallocates torque across redundant joints inside all bounds coherently."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-12-card-4",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-12",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-12-objective-3"
+      ],
+      "front": "Write the effective loop delay and phase-margin erosion of a sampled-data digital controller.",
+      "back": "Effective delay sums ZOH half-sample delay plus compute/bus latency: τ_eff = T_s / 2 + τ_comp, eroding phase margin by Δφ = ω_c τ_eff radians."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-12-card-5",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-12",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-12-objective-3"
+      ],
+      "front": "How does integrator anti-windup protect a manipulator leaving torque saturation?",
+      "back": "Clamping or back-calculating the integral state while torque is saturated prevents large accumulated error from driving severe overshoot once the joint unlocks."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-13-card-1",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-13",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-13-objective-1"
+      ],
+      "front": "State the two mandatory virtual-lab data-hygiene rules applied to the CSV files in labs/.",
+      "back": "Never impute or overwrite blank cells (K4, H4, C4 stay blank with separately labeled forecasts), and quarantine out-of-regime breakdown rows (K6, H6, C6) prior to fitting."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-13-card-2",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-13",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-13-objective-1"
+      ],
+      "front": "Explain why row K6 in labs/lqr-kalman-riccati-synthetic.csv has empirical MSE = 7.85 mm^2.",
+      "back": "By MSE = Variance + Bias^2, unmodeled 2.50 mm sensor bias adds 6.25 mm^2 onto the 1.60 mm^2 Riccati variance and breaks zero-mean innovation whiteness."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-13-card-3",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-13",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-13-objective-2"
+      ],
+      "front": "What causes row H6 in labs/mpc-horizon-qp-synthetic.csv to jump to cost J_cl = 48.60?",
+      "back": "Removing terminal DARE cost P_f at short horizon N = 2 causes myopic constraint-boundary failure, quadrupling closed-loop cost above the 12.00 LQR floor."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-13-card-4",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-13",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-13-objective-3"
+      ],
+      "front": "Why must row C6 in labs/impedance-contact-force-synthetic.csv be gated out of linear stiffness fitting?",
+      "back": "At K_e = 50000 N/m, discrete-time contact chatter violates Colgate passivity, spiking force to 34.80 N (+19.05 N above static prediction) and degrading tangential traction."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-14-card-1",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-14",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-14-objective-1"
+      ],
+      "front": "Write the amortized unit cost and custom-vs-COTS break-even volume formulas for open-hardware arms.",
+      "back": "Amortized unit cost is C_unit = C_bom + C_NRE / N_arms, and break-even batch size against a commercial arm is N_BE = C_NRE / (C_COTS − C_bom)."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-14-card-2",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-14",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-14-objective-2"
+      ],
+      "front": "How does reflected rotor inertia J_refl scale with gear ratio N in QDD vs. harmonic drives?",
+      "back": "Reflected inertia scales quadratically as J_refl = N^2 J_m, so an 8:1 QDD reducer has 156x lower reflected inertia than a 100:1 harmonic drive on the same rotor."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-14-card-3",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-14",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-14-objective-2"
+      ],
+      "front": "Why do QDD actuators favor wide-diameter pancake motors with high motor constant K_m?",
+      "back": "Static copper heat scales as (τ / (N K_m))^2; maximizing gap radius and K_m = K_t / sqrt(R) offsets low gear ratio N to keep static holding dissipation manageable."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-14-card-4",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-14",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-14-objective-3"
+      ],
+      "front": "What critical safety costs are explicitly excluded from synthetic CU QDD BOM totals?",
+      "back": "Synthetic CU BOM sums omit ISO 10218 / ISO/TS 15066 cobot safety certification, dual-channel STO/SLS functional-safety hardware (ISO 13849), and regulatory compliance NRE."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-15-card-1",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-15",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-15-objective-1"
+      ],
+      "front": "List the five independent screening links in the synthetic manipulator capstone audit.",
+      "back": "Link 1 control_margins (PM_eff, u_QP), Link 2 estimation (σ_x, L_inf), Link 3 compliance (F_ss, ζ_imp), Link 4 grasp_actuation (SF_slip, u_τ), and Link 5 economics (C_BOM, ρ_τ)."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-15-card-2",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-15",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-15-objective-2"
+      ],
+      "front": "Why is candidate P_MAN_2 the unique all-pass evaluation drive while P_MAN_3 fails Link 5?",
+      "back": "P_MAN_2 clears all ten sub-thresholds across all five links; P_MAN_3 clears BOM cost (820 CU) yet fails dual-sided Link 5 torque density (3.20 < 4.00 N·m/kg) plus Link 4 grasp/torque bounds."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-15-card-3",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-15",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-15-objective-2"
+      ],
+      "front": "How do Links 3 and 4 couple mathematically in the five-link manipulator capstone?",
+      "back": "Steady-state compliant contact force F_ss from Link 3 enters Link 4's required joint torque τ_req = τ_ext + L_arm F_ss, directly driving torque utilization u_τ."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-15-card-4",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-15",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-15-objective-3"
+      ],
+      "front": "State the non-operational safety boundary of passing all five synthetic capstone screens.",
+      "back": "Clearing all five algebraic screens is strictly formative and grants NO ISO 10218 / ISO/TS 15066 cobot safety certification, NO physical robot actuation sign-off, and NO academic credit."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-16-card-1",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-16",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-16-objective-1"
+      ],
+      "front": "State the exact elasticity of steady-state random-walk Kalman RMSE σ_x and bandwidth L_inf to sensor noise r_v.",
+      "back": "For a_e = 0, σ_x = (q_w r_v)^(1/4) has elasticity +1/4 in r_v, while bandwidth L_inf = (q_w / r_v)^(1/2) has elasticity −1/2, explaining why bandwidth degrades faster than RMSE."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-16-card-2",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-16",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-16-objective-2"
+      ],
+      "front": "What coupled failure occurs on baseline R_MAN_1 when workpiece stiffness jumps 5x (2400 -> 12000 N/m)?",
+      "back": "Contact force climbs from 15.0 to 18.75 N (still passing <= 25 N), yet lever torque raises Link 4 joint utilization from 70.0% to 81.25% (failing <= 80% torque headroom)."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-16-card-3",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-16",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-16-objective-2"
+      ],
+      "front": "What happens to baseline R_MAN_1 when MPC compute latency jumps from 3.0 ms to 13.0 ms?",
+      "back": "Total effective delay reaches 15.0 ms, eroding 21.49° of phase margin and dropping PM_eff to 38.51° (below the 40.0° stability floor)."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-16-card-4",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-16",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-16-objective-3"
+      ],
+      "front": "Why can a steady-state all-pass manipulator still fail under localized transient events?",
+      "back": "High-speed rigid impacts, sudden actuator saturation windup, and unmodeled structural resonances produce millisecond force and instability spikes invisible to steady-state averages."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-17-card-1",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-17",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-17-objective-1"
+      ],
+      "front": "Why does repeated force measurement at one penetration x_0 leave (K_eq, F_c) structurally unidentifiable?",
+      "back": "Each repeat duplicates row [x_0, 1], keeping the sensitivity Jacobian strictly rank-1 and the 2x2 Fisher information matrix singular regardless of replicate count."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-17-card-2",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-17",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-17-objective-2"
+      ],
+      "front": "How do doubled-penetration and direction-reversal probes separate stiffness Model M1 from friction Model M2?",
+      "back": "Doubling x_0 -> 40 mm separates M1 (33.0 N) from M2 (23.0 N) by 40 σ, while reversing push direction flips ±F_c to create an 80 σ hysteresis separation (6 N vs. 26 N loop width)."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-17-card-3",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-17",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-17-objective-2"
+      ],
+      "front": "How does empirical innovation variance S_emp resolve Kalman Q/R scale degeneracy?",
+      "back": "Scaling (Q, R) by c > 0 leaves steady-state Kalman gain K_inf strictly unchanged, yet scales S_inf linearly by c, making empirical innovation variance decisive."
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation-17-card-4",
+      "lesson_id": "optimal-control-state-estimation-robot-manipulation-17",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-17-objective-3"
+      ],
+      "front": "How must an engineer bound design margins before orthogonal probes resolve M1 versus M2?",
+      "back": "Carry M1's worst-case K_eq = 750 N/m for contact-stability and peak-force checks AND M2's worst-case F_c = 13.0 N for torque and slip checks without averaging the two models."
+    }
+  ]
+}

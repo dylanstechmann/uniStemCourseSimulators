@@ -1,0 +1,9 @@
+sample_id,data_status,assay_id,true_conc_nm,is_conc_nm,area_light,area_heavy,area_ratio,calc_conc_nm,qual_quant_ratio,qc_status,notes
+IDM_01,synthetic-original,SynQuant-L2,2.00,20.00,40000,400000,0.1000,2.00,0.396,ok,low calibrator above LOQ matching linear response ratio A_light/A_heavy = C_light/20
+IDM_02,synthetic-original,SynQuant-L2,5.00,20.00,100000,400000,0.2500,5.00,0.402,ok,lower-mid calibrator matching 1:1 SIL-IS relative response factor
+IDM_03,synthetic-original,SynQuant-L2,10.00,20.00,200000,400000,0.5000,10.00,0.398,ok,mid calibrator with stable qualifier-to-quantifier ratio near 0.400
+IDM_04,synthetic-original,SynQuant-L2,20.00,20.00,400000,400000,1.0000,20.00,0.404,ok,equimolar light-to-heavy point matching area_ratio = 1.0000
+IDM_05,synthetic-original,SynQuant-L2,40.00,20.00,400000,200000,2.0000,40.00,0.400,ok,checkpoint sample under 50% ESI matrix suppression; co-eluting SIL-IS preserves exact ratio 2.0000 and 40.00 nM concentration
+IDM_06,synthetic-original,SynQuant-L2,80.00,20.00,1600000,400000,4.0000,80.00,0.395,ok,upper-range calibrator inside linear dynamic range
+IDM_07,synthetic-original,SynQuant-L2,10.00,20.00,320000,400000,0.8000,,0.620,isobaric-transition-interference,co-eluting isobaric fragment inflates qualifier/quantifier ratio to 0.620 (+55% vs 0.400 reference); quarantine from quantitative reporting
+IDM_08,synthetic-original,SynQuant-L2,15.00,20.00,300000,,,,0.401,missing-is-peak,missing internal-standard peak integration; preserve blank area_heavy without zero-filling or dividing by zero

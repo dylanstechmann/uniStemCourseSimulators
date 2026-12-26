@@ -1,0 +1,7 @@
+run_id,data_status,horizon_N,terminal_P,Ts_ms,t_qp_ms,J_cl,notes
+H1,synthetic-original,5,yes,5.00,1.000,12.04,clean banded QP MPC run with terminal DARE cost P_f
+H2,synthetic-original,10,yes,5.00,1.600,12.01,clean banded QP MPC run on linear O(N) runtime curve
+H3,synthetic-original,15,yes,5.00,2.200,12.00,clean banded QP MPC run converging to infinite-horizon LQR cost
+H4,synthetic-original,20,yes,5.00,,,missed RTOS profiler trace at N = 20; keep blank and do not impute
+H5,synthetic-original,25,yes,5.00,3.400,12.00,clean long-horizon banded QP MPC run within 70 percent budget
+H6,synthetic-original,2,no,5.00,0.640,48.60,myopic short-horizon breakdown without terminal cost P_f; recursive feasibility lost near constraint boundary

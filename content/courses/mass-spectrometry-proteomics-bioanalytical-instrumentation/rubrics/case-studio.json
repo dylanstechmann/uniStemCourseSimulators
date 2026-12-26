@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "course_id": "mass-spectrometry-proteomics-bioanalytical-instrumentation",
+  "cases": [
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 13). Build the deterministic five-link synthetic bioanalytical audit script for `assignments/capstone-rehearsal.csv` and `assignments/capstone-candidates.csv`: compute relative mass error in ppm and Orbitrap-scaled resolving power R(eval_mz), gradient peak capacity n_c and scan points across the elution peak N_pts, target-decoy PSM and protein-level FDR screens, isotope-dilution LOD and LOQ from blank noise and calibration slope, and qualifier-to-quantifier transition-ratio deviation separating severe isobaric interference (> 30%) from moderate drift. Preserve all blank CSV cells without zero-filling.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed all five mass spectrometry and bioanalytical audit links with verified formulas, consistent units, and exact intermediate values.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I separated severe co-eluting isobaric interference (delta_ratio > 30%) from moderate drift and preserved blank n_decoy_psm, protein_fdr_pct, and sigma_blank cells without zero imputation.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I documented synthetic-original provenance and explicit non-clinical, non-diagnostic, non-forensic, and non-regulated bioanalytical boundaries.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 13). Reconcile rehearsal candidates R_MS_1 and R_MS_2 against all five synthetic assay screens and verify every intermediate calculation against `assignments/capstone-worked-example.md`. Explain why R_MS_2 fails mass accuracy (9.00 ppm > 5.0 ppm), peak sampling duty cycle (6.00 points/peak < 10.0), and FDR control (2.00% PSM / 3.20% protein) even while passing isotope-dilution LOQ (1.400 nM) and transition-ratio specificity (4.00%).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-objective-1",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced all five quantitative metrics for R_MS_1 and R_MS_2 matching the worked example within rounding.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I reported explicit per-link pass/fail flags rather than collapsing heterogeneous failures into one weighted score.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I diagnosed how a 2.50 s scan cycle aliases a 15.0 s elution peak down to 6.00 points and how 60 decoys in 3000 targets drives protein FDR to 3.20%.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link audit table for candidates P_MS_1 through P_MS_4 in `assignments/capstone-candidates.csv`, verifying that P_MS_1 is the sole all-pass evaluation candidate and diagnosing P_MS_2's undersampled peak (6.00 points/peak) and protein-level FDR inflation (2.80% despite 0.88% PSM FDR), P_MS_3's insufficient Orbitrap resolving power at m/z 800 (22500) and weak LOQ (3.500 nM), and P_MS_4's low peak capacity (101.0), severe isobaric interference (+45.00% ratio shift), and blank FDR/LOQ fields.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I verified P_MS_1 passes all five screens and reproduced exact failure sets for P_MS_2, P_MS_3, and P_MS_4.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I explained why P_MS_2 fails protein-level FDR despite clearing 1% PSM FDR and why blank FDR/LOQ fields on P_MS_4 cannot be zero-filled.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I documented all five screening thresholds as authored pedagogical inequalities rather than CLIA/IVD, forensic, or regulatory bioanalytical acceptance criteria.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 13). Conduct a multi-parameter sensitivity and trade-off audit across the capstone candidates: perturb Orbitrap transient resolution res_200, chromatographic peak width and scan cycle time, target-decoy protein FDR mapping, blank noise sigma_blank, and qualifier/quantifier transition ratios near screening boundaries, and compute how quadrupling ion injection counts versus tightening sample-prep CV reshapes total assay CV variance shares.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-objective-2",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I perturbed at least four bioanalytical audit parameters and identified exact pass/fail threshold flip boundaries.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I quantified the coupled trade-off between Orbitrap resolving power, DIA window budget, peak sampling density, and shot-noise CV.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I diagnosed suppression-versus-depletion degeneracy and specified SIL-IS, qualifier-ratio, and HRMS confirmation probes.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Author the modeling idealizations and non-clinical scope audit statement: document at least two physical or statistical idealizations per link, specify non-operational computational verification checks, and explicitly disclaim clinical diagnostics, CLIA/CAP/IVD test validation, forensic toxicology or chain-of-custody reporting, regulated FDA/EMA/ICH M10 bioanalytical qualification, and actionable wet-lab or high-voltage hardware assembly procedures.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I listed concrete idealizations per link (space-charge Orbitrap shifts, non-uniform gradient peak widths, TDA decoy-equivalence assumptions, heteroscedastic LOQ noise, shared-fragment transition interference).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed computational or statistical verification checks (lock-mass ppm drift charts, apex-sampling residual tests, entrapment decoy calibration, 1/x^2 weighted residuals, full-MS2 PRM cosine audits).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed clinical diagnostics, CLIA/IVD qualification, forensic toxicology, regulated bioanalytical sign-off, and actionable wet-lab or high-voltage bench protocols.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "mass-spectrometry-proteomics-bioanalytical-instrumentation:case",
+      "prompt": "A quantitative bioanalytical audit memo presents three confounded observations on strictly synthetic mixtures: (a) Model M1 (true analyte concentration drops 50% at constant matrix factor MF = 1.00) and Model M2 (constant true concentration under 50% ESI matrix suppression, MF = 0.50) produce identical 200,000-count raw peak areas (vs 400,000 neat control), while a spiked co-eluting 13C/15N SIL-IS yields a 200,000-count internal-standard separation at sigma_IS = 20,000 counts; (b) a co-eluting isobaric interferent adds +15.0 nM-equivalent area exclusively to the quantifier SRM transition of a true 10.0 nM analyte (shifting qualifier/quantifier ratio from 0.400 to 0.160); and (c) running low-concentration Group B (10.0 nM) immediately after 1000 nM high calibrators with 0.50% injector carryover injects a spurious artifact. Compute the SIL-IS discrimination SNR, the isobaric apparent-concentration inflation fold, and the carryover artifact in nM, and specify the randomized run-order, blank-bracketing, orthogonal-transition/HRMS, and strict non-clinical, non-diagnostic, non-forensic, non-regulated scope audit protocol.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-13-objective-2",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-16-objective-3",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-objective-1",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-objective-2",
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I demonstrated the single-channel Jacobian non-identifiability between M1 and M2 and computed the co-eluting SIL-IS discrimination SNR = 10.00 (200,000 / 20,000).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I computed the isobaric apparent-concentration inflation fold = 2.50 (25.0 / 10.0 nM) and explained how the -60.0% qualifier-ratio collapse plus high-resolution PRM exposes the interferent.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I computed the injector carryover artifact = 5.00 nM (0.50% of 1000 nM, +50% false bias) and explained why randomized injection order and solvent-blank bracketing are required.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I enforced strict non-clinical, non-diagnostic, non-forensic, and non-regulated bioanalytical scope boundaries throughout the audit.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

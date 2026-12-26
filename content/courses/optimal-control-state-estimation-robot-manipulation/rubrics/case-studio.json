@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "course_id": "optimal-control-state-estimation-robot-manipulation",
+  "cases": [
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 13). Build the five-link synthetic optimal-control, estimation, MPC, and compliant manipulator audit pipeline for assignments/capstone-rehearsal.csv and assignments/capstone-candidates.csv: compute delay-eroded phase margin PM_eff and QP utilization u_QP, steady-state Kalman RMSE σ_x and gain bandwidth L_inf, series contact force F_ss and free-space damping ratio ζ_imp, friction-cone slip safety factor SF_slip and coupled joint torque utilization u_τ, and synthetic QDD BOM cost C_BOM with torque-to-mass density ρ_τ. Document all unit conversions and synthetic-original provenance.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-15-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I converted sampling/compute latencies (ms to s), radians-to-degrees phase lag, penetration (mm to m), and Kalman noise units (mm^2/s and mm^2·s) accurately across all five screening equations.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified both dual-sided thresholds independently in every link and propagated Link 3 contact force F_ss cleanly into Link 4 required joint torque τ_req = τ_ext + L_arm F_ss.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I tagged all records synthetic-original and documented idealizing assumptions (LTI scalar CARE, rigid link inertia, static series contact, and omitted collision dynamics).",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 13). Reconcile rehearsal manipulators R_MAN_1 and R_MAN_2 against all five synthetic screens and verify numerical agreement with assignments/capstone-worked-example.md. Explain physically why R_MAN_2 passes grasp_actuation yet fails control_margins, estimation, compliance, and economics simultaneously.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-15-objective-1",
+        "optimal-control-state-estimation-robot-manipulation-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced all five-link outputs for R_MAN_1 (PM_eff = 52.84 deg, σ_x = 1.000 mm, F_ss = 15.00 N, u_τ = 70.00%, C_BOM = 820.0 CU) and R_MAN_2 (PM_eff = 34.08 deg, F_ss = 30.00 N, C_BOM = 1020.0 CU) against the worked example.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I reported five separate per-link boolean pass/fail flags without collapsing independent physical failures into one weighted score.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I linked R_MAN_2's failures directly to high bandwidth-delay product, noisy 0.30 mm^2·s sensing, stiff underdamped K_v = 1800 N/m contact, and expensive 1020 CU BOM.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link screening ledger for evaluation candidates P_MAN_1 through P_MAN_4, confirm P_MAN_2 as the unique all-pass manipulator, and diagnose each failing candidate's bottlenecks (including P_MAN_3 clearing C_BOM <= 950 CU yet failing torque-to-mass density ρ_τ and Link 4 grasp/torque margins).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-15-objective-2",
+        "optimal-control-state-estimation-robot-manipulation-14-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I evaluated all five links for P_MAN_1 through P_MAN_4 and verified P_MAN_2 as the unique all-pass candidate.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I distinguished P_MAN_1's latency/compliance failures, P_MAN_3's grasp-actuation and torque-density failures, and P_MAN_4's estimation/actuation/BOM failures.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I propagated quadrature sensitivity on key uncertain inputs (compute jitter τ_comp, sensor PSD r_v, environment stiffness K_e, and friction μ_s).",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 13). Execute a coupled estimation, latency, compliance, and torque sensitivity audit on baseline R_MAN_1: perturb compute latency (3.0 -> 13.0 ms and 3.0 -> 7.0 ms), sensor noise (4x r_v degradation), and workpiece stiffness (5x K_e jump to 12000 N/m), identify cross-link cascades, and explain why a single steady push force measurement cannot separate elastic stiffness K_eq from Coulomb friction F_c.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-15-objective-2",
+        "optimal-control-state-estimation-robot-manipulation-16-objective-2",
+        "optimal-control-state-estimation-robot-manipulation-17-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I quantified how raising compute latency to 13.0 ms drops PM_eff to 38.51 deg (failing >= 40 deg), and how 4x sensor-noise degradation drops Kalman bandwidth L_inf to 8.23 s^-1 (failing >= 10 s^-1).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I traced the 5x stiffer workpiece cascade showing Link 3 F_ss rising to 18.75 N (passing <= 25 N) yet pushing Link 4 joint torque utilization to 81.25% (failing <= 80%).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I diagnosed rank-1 (K_eq, F_c) and Kalman Q/R scale degeneracies and specified orthogonal penetration-step, direction-reversal, and innovation-variance probes.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Write the scope and non-operational safety limitations memo: document at least two physical or modeling idealizations (for example, static series contact omitting high-speed impact impulse dynamics, rigid-link dynamics omitting gearbox backlash/flexibility, scalar CARE omitting cross-axis coupling, or synthetic CU BOM omitting compliance certification NRE), propose an analytical bounding check for each, and explicitly disclaim ISO 10218 / ISO/TS 15066 cobot safety certification, STO/SLS functional-safety sign-off, physical robot actuation authorization, academic credit, and HR credentialing.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I documented at least two explicit physical, control, or economic idealizations in the five-link synthetic manipulator audit.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I formulated a concrete analytical bounding check for each idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed ISO 10218 / ISO/TS 15066 cobot safety certification, functional-safety STO/SLS sign-off, physical robot actuation authorization, academic credit, and HR credentialing.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "optimal-control-state-estimation-robot-manipulation:case",
+      "prompt": "A synthetic compliant manipulator axis commanded to slow steady penetration x_0 = 20.0 mm records total push resistance F_tot,0 = 18.0 N (wrist F/T uncertainty σ_F = 0.250 N)—identically matched by elastic-stiffness Model M1 (K_eq = 750.0 N/m, F_c = 3.00 N) and Coulomb-friction Model M2 (K_eq = 250.0 N/m, F_c = 13.00 N)—while its companion Kalman filter shows identical gain K_inf under 4x scaled (q, r) covariances. Prove via Jacobian rank why repeated trials at x_0 = 20.0 mm leave (K_eq, F_c) unidentifiable; compute M1-vs.-M2 separation SNR at x_1 = 40.0 mm (40.0 σ) and direction-reversal hysteresis (80.0 σ); explain how empirical innovation variance S_emp breaks Q/R scale degeneracy (0.80 -> 3.20 mm^2); enforce conservative worst-case bounding before probes run; and uphold strict non-operational disclaimers (NO ISO 10218 / ISO/TS 15066 cobot safety certification, NO physical actuation sign-off).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "optimal-control-state-estimation-robot-manipulation-13-objective-3",
+        "optimal-control-state-estimation-robot-manipulation-16-objective-3",
+        "optimal-control-state-estimation-robot-manipulation-17-objective-1",
+        "optimal-control-state-estimation-robot-manipulation-17-objective-2",
+        "optimal-control-state-estimation-robot-manipulation-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I proved rank-1 Jacobian degeneracy for single-penetration force y = K_eq x_0 + F_c and Kalman gain invariance under (c Q, c R) scaling.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I computed exact M1 vs. M2 separation at x_1 = 40.0 mm (33.0 vs. 23.0 N, 40.0 σ) and pull-back reversal (12.0 vs. −8.0 N, 80.0 σ) against σ_F = 0.250 N.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I specified orthogonal penetration-step, direction-reversal, and empirical innovation-variance probes while flagging viscous drag, Hertzian nonlinearity, and sensor drift confounders.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I applied conservative worst-case K_eq = 750 N/m (contact stability) and F_c = 13.0 N (torque/slip) bounds and explicitly disclaimed ISO 10218 / ISO/TS 15066 cobot safety certification, physical actuation authorization, and academic credit.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

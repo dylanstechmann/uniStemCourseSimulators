@@ -1,0 +1,1777 @@
+{
+  "schema_version": "1.0",
+  "id": "cryobiology-biopreservation-low-temperature-biophysics",
+  "title": "Cryobiology, Biopreservation, Vitrification & Low-Temperature Biophysics",
+  "description": "First-principles cryobiology, biopreservation, vitrification, and low-temperature biophysics spanning aqueous freezing-point depression, unfrozen channel fraction, and CPA phase diagrams, Boyle–van 't Hoff osmotic equilibrium, V_b, and membrane tolerance limits, Kedem–Katchalsky coupled water and CPA transport (L_p, P_s, σ) and stepwise loading/unloading, cryogenic Biot-number cooling regimes and Stefan moving-boundary solidification fronts, classical homogeneous and heterogeneous ice nucleation theory, Mazur's two-factor IIF and solution-effects cooling window, Arrhenius CPA chemical toxicity exposure integrals, vitrification glass transition (Gordon–Taylor), VFT viscosity, and TTT critical cooling kinetics, devitrification critical warming rates (CWR) and volumetric magnetic-nanoparticle nanowarming, thermo-mechanical vitrified-glass fracture bounds, lyophilization sublimation vapor pressure, collapse temperature T_c, and primary/secondary drying, hypothermic Q_10 metabolic/ion-pump decoupling, trehalose dry-state glass margins, and LN2 dewar boil-off physics, synthetic osmotic/toxicity/boil-off virtual-lab reconciliation, open-hardware LN2-vapor and Stirling cryostorage BOM economics, cumulative multi-scale trade-off synthesis, and parameter-identifiability case analysis. Personal hobby/learning open-source STEM project developed with substantial AI assistance; strictly original, computational, synthetic, unreviewed, formative-only, and non-clinical with zero clinical preservation, human organ transplant, or FDA/AATB tissue-bank certification claims.",
+  "domain": "Biomedical Engineering",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.2.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-26 (0.2.0): Initial AI-assisted original Cryobiology, Biopreservation, Vitrification & Low-Temperature Biophysics course package across 14 proposed weeks (17 modules/lessons, 51 lesson objectives mapped to 6 course outcomes, 118 practice items including 17 seeded authored-variants-v1 numeric items, 2 AST-allowlisted SymPy symbolic items, and 2 fixed-axis coordinate-graph items, 80 retrieval cards with plain-text fronts, 3 synthetic virtual-lab CSVs, optional synthetic multi-scale biopreservation protocol capstone audit with rehearsal/candidate CSVs and separate worked example, and 6 Case studio self-assessments). Personal hobby/learning STEM project; strictly computational, synthetic, non-clinical, and non-transplant with zero clinical preservation, human organ transplant, FDA/AATB tissue-bank certification, academic credit, or HR credentialing, and link-only third-party references; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "biophysics",
+      "thermodynamics",
+      "heat-mass-transfer",
+      "cell-culture-practice"
+    ],
+    "recommended_course_ids": [
+      "physical-chemistry",
+      "differential-equations",
+      "materials-science"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Membrane transport, osmotic potentials, and cellular macromolecular thermodynamics (or completion of biophysics)",
+      "Chemical potential, phase equilibria, latent heat, and Carnot/refrigeration cycles (or completion of thermodynamics)",
+      "Conduction, convection, Biot/Fourier numbers, and diffusive mass transfer (or completion of heat-mass-transfer)",
+      "Aseptic culture handling concepts, osmolarity awareness, and basic cell viability assays (or completion of cell-culture-practice)"
+    ],
+    "statement": "Recommended sequence: Biophysics, Thermodynamics, Heat and Mass Transfer, and Cell Culture Practice; recommended Physical Chemistry, Differential Equations, and Materials Science. These project-planned dependencies do not establish university admission, credit transfer, clinical cryobank licensure, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-outcome-1",
+      "description": "Formulate aqueous freezing-point depression, unfrozen freeze-concentration fractions, Boyle–van 't Hoff osmotic equilibrium and tolerance bounds, and Kedem–Katchalsky coupled water and cryoprotectant membrane transport across stepwise loading and unloading cycles.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-outcome-2",
+      "description": "Apply cryogenic Biot-number cooling regimes, Stefan moving-boundary solidification fronts, classical homogeneous and heterogeneous ice nucleation theory, and Mazur's two-factor IIF versus solution-effects survival kinetics.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-outcome-3",
+      "description": "Evaluate Arrhenius CPA chemical toxicity exposure integrals, vitrification glass transition temperatures (Gordon–Taylor), VFT viscosity divergence, TTT critical cooling rates, devitrification critical warming rates, and volumetric nanoparticle nanowarming energy balances.",
+      "bloom": "apply"
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-outcome-4",
+      "description": "Analyze vitrified-glass thermo-mechanical fracture bounds, lyophilization sublimation heat-mass balances and collapse constraints, hypothermic Q_10 metabolic/ion-pump decoupling, trehalose dry-state stabilization, and cryogenic dewar boil-off physics.",
+      "bloom": "apply"
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-outcome-5",
+      "description": "Reconcile synthetic Boyle–van 't Hoff osmotic, Arrhenius CPA toxicity, and LN2 dewar boil-off virtual-lab CSV datasets while preserving missing observations and regime boundaries, and evaluate open-hardware LN2-vapor versus Stirling cryostorage BOM economics.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-outcome-6",
+      "description": "Integrate osmotic, toxicity, vitrification, nanowarming/fracture, and cryostorage economics models in a synthetic multi-scale biopreservation capstone audit, cumulative trade-off synthesis, and parameter-identifiability case study while strictly separating computational teaching models from clinical preservation, human organ transplant, FDA/tissue-bank certification, and academic credentialing.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-1-objective-1",
+      "description": "Compute ideal cryoscopic freezing-point depression ΔT_f = K_f m_osm and Gibbs-Helmholtz molar crystallization driving force Δμ in aqueous cryo-buffers.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-1"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-1-objective-2",
+      "description": "Apply solute mass conservation (lever rule) to quantify freeze-concentrated liquidus osmolality and unfrozen channel fraction U(ΔT).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-1"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-1-objective-3",
+      "description": "Evaluate equilibrium ice-liquid water activity a_w(T), colligative CPA salt dilution, and non-ideal hydration limits in concentrated cocktails.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-1"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-2-objective-1",
+      "description": "Formulate the Boyle-van 't Hoff equilibrium volume relation V/V_0 = V_b + (1 − V_b)(C_0 / C_e) and extract V_b from linear osmotic sweeps.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-1"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-2-objective-2",
+      "description": "Invert mechanical shrinkage and swelling limits [(V/V_0)_min, (V/V_0)_max] to establish safe non-permeating osmolarity windows [C_min, C_max].",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-1"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-2-objective-3",
+      "description": "Evaluate van 't Hoff osmotic pressure Π = C R T and diagnose hypotonic swelling lysis during rapid one-step CPA dilution.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-1"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-3-objective-1",
+      "description": "Apply Kedem-Katchalsky coupled flux equations (L_p, P_s, σ) to evaluate initial water efflux J_v and diffusive CPA influx J_s.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-1"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-3-objective-2",
+      "description": "Derive spherical CPA equilibration timescale τ_s = (1 − V_b) r / (3 P_s) and Arrhenius temperature scaling of membrane permeability.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-1"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-3-objective-3",
+      "description": "Design stepwise CPA loading and non-permeating sucrose osmotic-buffer washout steps that bound shrink-swell transients inside osmotic limits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-1"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-4-objective-1",
+      "description": "Compute Biot number Bi = h L_c / k and lumped thermal time constant τ_th = ρ c_p L_c / h to separate uniform straw cooling from gradient-limited cryovials.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-2"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-4-objective-2",
+      "description": "Derive and evaluate the Stefan number Ste and 1D quasi-steady Stefan moving-boundary freezing front depth x_f(t) = sqrt(2 k_i ΔT t / (ρ_i L_f)).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-2"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-4-objective-3",
+      "description": "Quantify quadratic L_c^2 conduction-lag scaling and diagnose latent-heat recalescence plateaus during bulk freezing.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-2"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-5-objective-1",
+      "description": "Derive critical spherical ice nucleus radius r_crit and homogeneous nucleation barrier ΔG_hom / (k_B T) from surface-versus-volume free energy.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-2"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-5-objective-2",
+      "description": "Evaluate heterogeneous wetting factor f(θ) and explain why container impurities trigger bulk freezing far above the −38 °C homogeneous limit.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-2"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-5-objective-3",
+      "description": "Apply Poisson droplet survival exp(−J V t), Gibbs-Thomson curvature recrystallization, and controlled extracellular ice seeding.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-2"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-6-objective-1",
+      "description": "Derive the analytical Mazur two-factor optimal cooling rate B_opt = sqrt(a/b) and peak survival S_max = exp(−2 sqrt(a b)).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-2"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-6-objective-2",
+      "description": "Quantify fast-cooling IIF hazard probabilities P_IIF = 1 − exp(−Ω_IIF) versus slow-cooling solution-effects injury.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-2"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-6-objective-3",
+      "description": "Evaluate surface-to-volume cell-radius scaling of B_opt, permeating CPA window broadening, and two-step interrupted slow cooling.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-2"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-7-objective-1",
+      "description": "Compute Arrhenius concentration-power CPA toxicity integrals J_tox, chemical survival exp(−J_tox), and maximum safe isothermal hold times t_max.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-3"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-7-objective-2",
+      "description": "Apply differential activation-energy scaling (E_a,tox − E_a,P) to optimize CPA loading temperature against coupled permeation slowdown.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-3"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-7-objective-3",
+      "description": "Evaluate multi-CPA cocktail C^α toxicity dilution, non-permeating osmotic concentration, and staged cold vitrification loading.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-3"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-8-objective-1",
+      "description": "Formulate and evaluate the Gordon-Taylor binary mixture glass transition equation T_g(w_1) across CPA-water compositions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-3"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-8-objective-2",
+      "description": "Apply Vogel-Fulcher-Tammann (VFT) fragile-liquid viscosity scaling and operational 10^12 Pa·s kinetic arrest below T_g.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-3"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-8-objective-3",
+      "description": "Compute Critical Cooling Rate (CCR) from TTT C-curve noses, exponential CPA suppression of CCR, and amorphous vitrified fractions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-3"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-9-objective-1",
+      "description": "Explain the cold-nucleation vs warm-growth kinetic asymmetry driving CWR to exceed CCR by orders of magnitude and calculate devitrification transit times.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-3"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-9-objective-2",
+      "description": "Derive and evaluate the volumetric SPION nanowarming energy balance B_w = 60 c_NP SAR / (ρ c_p) and volumetric power density requirements.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-3"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-9-objective-3",
+      "description": "Contrast radius-independent volumetric nanowarming against R_c^-2 convective core-warming collapse and diagnose nanoparticle clumping risks.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-3"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-10-objective-1",
+      "description": "Compute constrained biaxial thermal stress σ_th = E α_T ΔT / (1 − ν), steady parabolic slab gradients ΔT_cw, and free-slab crack-free cooling ceilings B_max.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-4"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-10-objective-2",
+      "description": "Apply linear-elastic fracture mechanics (LEFM) to compute critical surface crack depths a_c and container-wall differential thermal-expansion stresses.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-4"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-10-objective-3",
+      "description": "Distinguish viscoelastic stress relaxation above T_g from brittle cleavage below T_g to specify annealing holds and compliant containers.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-4"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-11-objective-1",
+      "description": "Compute equilibrium ice sublimation vapor pressure P_ice(T) via Clausius-Clapeyron and explain the exponential impact of collapse temperature T_c.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-4"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-11-objective-2",
+      "description": "Solve coupled primary-drying sublimation mass flux ṁ_sub, drying duration, and shelf-to-product heat balance T_s − T_p.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-4"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-11-objective-3",
+      "description": "Evaluate secondary-drying bound-water desorption kinetics and the chamber-pressure trade-off balancing gas conduction K_v against sublimation drive.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-4"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-12-objective-1",
+      "description": "Apply van 't Hoff Q_10 scaling to hypothermic metabolic suppression and quantify active ion-pump versus passive membrane-leak decoupling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-4"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-12-objective-2",
+      "description": "Evaluate dry-state trehalose versus sucrose glassy stability margins (T_g − T_store ≥ 50 K) and impermeant hypothermic buffer mechanisms.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-4"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-12-objective-3",
+      "description": "Compute cryogenic dewar LN2 volumetric boil-off rates, passive static hold times, and MLI floating radiation-shield attenuation factors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-4"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-13-objective-1",
+      "description": "Reconcile synthetic Boyle-van 't Hoff data (labs/boyle-vant-hoff-osmotic-synthetic.csv), preserving blank row O4 and quarantining hypotonic-lysis row O6.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-5"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-13-objective-2",
+      "description": "Reconcile synthetic Arrhenius CPA toxicity data (labs/cpa-toxicity-arrhenius-synthetic.csv), keeping blank row A4 un-imputed and flagging 37 °C breakdown row A6.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-5"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-13-objective-3",
+      "description": "Reconcile synthetic LN2 dewar boil-off data (labs/cryogenic-dewar-boiloff-cooling-synthetic.csv), preserving blank row D4 and quarantining vacuum-loss row D6.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-5"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-14-objective-1",
+      "description": "Compute Carnot cryogenic refrigeration COP and Stirling cryocooler electrical wall power P_elec across storage temperatures.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-5"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-14-objective-2",
+      "description": "Evaluate capital-versus-operating synthetic CU break-even horizons Y_BE and blackout autonomy trade-offs between LN2-vapor dewars and electric cryocoolers.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-5"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-14-objective-3",
+      "description": "Audit open-hardware controlled-rate cryostorage batch amortization while upholding strict synthetic-CU and non-clinical scope boundaries.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-5",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-6"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-15-objective-1",
+      "description": "Implement the five-link synthetic osmotic, toxicity, vitrification, nanowarming/fracture, and cryostorage-BOM screening pipeline with verified SI conversions.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-6"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-15-objective-2",
+      "description": "Screen rehearsal protocols (R_CRYO_1, R_CRYO_2) and evaluation candidates (P_CRYO_1–P_CRYO_4) across all five dual-sided screens and diagnose per-link bottlenecks.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-6"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-15-objective-3",
+      "description": "Separate computational synthetic screening strictly from clinical biopreservation, human organ transplant, FDA/AATB tissue-bank certification, and academic credit.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-6"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-16-objective-1",
+      "description": "Chain Arrhenius toxicity leverage, quadratic slab-thickness fracture scaling, convective R^-2 collapse, and linear volumetric nanowarming elasticities into one unified trade-off balance.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-5",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-6"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-16-objective-2",
+      "description": "Quantify multi-scale threshold crossings around baseline R_CRYO_1 under +12 K warming, 1.5× slab enlargement, and −35% nanoparticle reduction.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-5",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-6"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-16-objective-3",
+      "description": "Distinguish bulk volume-averaged compliance from localized SPION agglomeration, edge-crack adhesion, and diffusion-limited core failures.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-6"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-17-objective-1",
+      "description": "Prove Jacobian rank-1 structural non-identifiability in single-concentration toxicity (k, α), single-temperature L_p(T), and single-time-point K-K transport calibrations.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-5",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-6"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-17-objective-2",
+      "description": "Design minimal orthogonal cryobiology probes (multi-concentration toxicity + osmotic controls, multi-temperature sweeps, time-resolved shrink-swell curves) and compute discrimination SNR.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-6"
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-17-objective-3",
+      "description": "Enforce conservative worst-case hold-time ceilings under unresolved kinetic ambiguity while upholding strict non-clinical, zero human-organ / FDA / tissue-bank scope boundaries.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Aqueous solution thermodynamics, freezing-point depression, unfrozen fraction & CPA phase diagrams",
+        "lesson_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-1"
+        ],
+        "assessment_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Boyle–van 't Hoff osmotic equilibrium, non-osmotic volume V_b & osmotic tolerance limits",
+        "lesson_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-2"
+        ],
+        "assessment_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Kedem–Katchalsky coupled membrane transport (L_p, P_s, σ) & stepwise CPA loading/unloading",
+        "lesson_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-3"
+        ],
+        "assessment_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Cryogenic heat transfer, Biot-number cooling regimes & Stefan moving-boundary fronts",
+        "lesson_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-4"
+        ],
+        "assessment_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Classical nucleation theory (CNT): homogeneous/heterogeneous ice nucleation & supercooling",
+        "lesson_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-5"
+        ],
+        "assessment_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Mazur's two-factor hypothesis: IIF kinetics, solution-effects injury & optimal cooling window",
+        "lesson_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-6"
+        ],
+        "assessment_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "CPA toxicity Arrhenius integrals, permeating/non-permeating blends & exposure bounds",
+        "lesson_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-7"
+        ],
+        "assessment_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Vitrification biophysics: glass transition T_g, Gordon–Taylor mixing, VFT viscosity & TTT kinetics",
+        "lesson_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-8"
+        ],
+        "assessment_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Devitrification kinetics, critical warming rate (CWR) & volumetric nanowarming",
+        "lesson_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-9"
+        ],
+        "assessment_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Thermo-mechanical stress, differential thermal contraction & vitrified-glass fracture bounds",
+        "lesson_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-10"
+        ],
+        "assessment_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Lyophilization (freeze-drying): sublimation vapor pressure, collapse T_c & primary/secondary drying",
+        "lesson_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-11"
+        ],
+        "assessment_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Hypothermic biostasis (Q_10), trehalose stabilization, LN2 boil-off & synthetic virtual lab",
+        "lesson_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-12",
+          "cryobiology-biopreservation-low-temperature-biophysics-13"
+        ],
+        "assessment_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-12-practice",
+          "cryobiology-biopreservation-low-temperature-biophysics-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Open-hardware LN2-vapor/Stirling cryostorage BOM economics plus capstone audit guide",
+        "lesson_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-14",
+          "cryobiology-biopreservation-low-temperature-biophysics-15"
+        ],
+        "assessment_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-14-practice",
+          "cryobiology-biopreservation-low-temperature-biophysics-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative multi-scale cryobiology trade-off synthesis, identifiability case & capstone self-check",
+        "lesson_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-16",
+          "cryobiology-biopreservation-low-temperature-biophysics-17"
+        ],
+        "assessment_ids": [
+          "cryobiology-biopreservation-low-temperature-biophysics-16-practice",
+          "cryobiology-biopreservation-low-temperature-biophysics-17-practice",
+          "cryobiology-biopreservation-low-temperature-biophysics-integrative-project",
+          "cryobiology-biopreservation-low-temperature-biophysics-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, synthetic virtual lab, and optional capstone durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-module-1",
+      "title": "Aqueous Solution Thermodynamics, Freezing-Point Depression, Unfrozen Fraction & CPA Phase Diagrams",
+      "source_ids": [
+        "cblb-mit-2-51-syl",
+        "cblb-mit-20-320",
+        "cblb-mit-5-60"
+      ],
+      "lessons": [
+        {
+          "id": "cryobiology-biopreservation-low-temperature-biophysics-1",
+          "title": "Aqueous Solution Thermodynamics, Freezing-Point Depression, Unfrozen Fraction & CPA Phase Diagrams",
+          "reading": "modules/01-aqueous-thermodynamics-freezing-point-and-phase-diagrams.md",
+          "worked_example": "Using K_f = 1.86 K·kg/mol, a 1.50 mol/kg synthetic CPA buffer depresses freezing by 2.790 K (4.650 K at 2.50 mol/kg); isotonic 0.300 mol/kg saline cooled 10.0 K leaves only 5.580% unfrozen water (8.065 mol/kg equilibrium osmolality at ΔT = 15.0 K), pure water at 253.15 K carries Δμ = 439.9 J/mol crystallization drive, and equilibrium water activity at 268.15 K equals 95.19%.",
+          "objectives": [
+            "cryobiology-biopreservation-low-temperature-biophysics-1-objective-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-1-objective-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-1-objective-3"
+          ],
+          "question_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-1:freezing-point-depression",
+            "cryobiology-biopreservation-low-temperature-biophysics-1:unfrozen-water-fraction",
+            "cryobiology-biopreservation-low-temperature-biophysics-1:crystallization-driving-force",
+            "cryobiology-biopreservation-low-temperature-biophysics-1:equilibrium-water-activity",
+            "cryobiology-biopreservation-low-temperature-biophysics-1:freeze-concentration-audit",
+            "cryobiology-biopreservation-low-temperature-biophysics-1:aqueous-thermo-select",
+            "cryobiology-biopreservation-low-temperature-biophysics-1:nonideal-vitrification-depression"
+          ],
+          "card_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-1-card-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-1-card-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-1-card-3",
+            "cryobiology-biopreservation-low-temperature-biophysics-1-card-4",
+            "cryobiology-biopreservation-low-temperature-biophysics-1-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-module-2",
+      "title": "Boyle–van 't Hoff Osmotic Equilibrium, Non-Osmotic Volume (V_b) & Osmotic Tolerance Limits",
+      "source_ids": [
+        "cblb-mit-20-320",
+        "cblb-ncbi-membrane"
+      ],
+      "lessons": [
+        {
+          "id": "cryobiology-biopreservation-low-temperature-biophysics-2",
+          "title": "Boyle–van 't Hoff Osmotic Equilibrium, Non-Osmotic Volume (V_b) & Osmotic Tolerance Limits",
+          "reading": "modules/02-boyle-vant-hoff-osmotic-equilibrium-and-tolerance-limits.md",
+          "worked_example": "A synthetic spherical model cell (V_b = 0.250, C_0 = 0.300 M) equilibrates at 50.0% volume in 0.900 M sucrose (40.0% in 1.500 M); tolerance bounds [0.450, 1.500] map to safe external osmolarity window [0.1800 M, 1.125 M], 1.20 M ideal solute exerts 2.925 MPa osmotic pressure at 293.15 K, and clean linear slope 0.750 recovers V_b = 25.0%.",
+          "objectives": [
+            "cryobiology-biopreservation-low-temperature-biophysics-2-objective-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-2-objective-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-2-objective-3"
+          ],
+          "question_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-2:bvh-hypertonic-volume",
+            "cryobiology-biopreservation-low-temperature-biophysics-2:osmotic-max-hypertonic",
+            "cryobiology-biopreservation-low-temperature-biophysics-2:osmotic-min-hypotonic",
+            "cryobiology-biopreservation-low-temperature-biophysics-2:vant-hoff-osmotic-pressure",
+            "cryobiology-biopreservation-low-temperature-biophysics-2:symbolic-boyle-vant-hoff",
+            "cryobiology-biopreservation-low-temperature-biophysics-2:bvh-vb-extraction-audit",
+            "cryobiology-biopreservation-low-temperature-biophysics-2:osmotic-equilibrium-select",
+            "cryobiology-biopreservation-low-temperature-biophysics-2:one-step-washout-lysis"
+          ],
+          "card_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-2-card-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-2-card-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-2-card-3",
+            "cryobiology-biopreservation-low-temperature-biophysics-2-card-4",
+            "cryobiology-biopreservation-low-temperature-biophysics-2-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-module-3",
+      "title": "Kedem–Katchalsky Coupled Membrane Transport (L_p, P_s, σ) & Stepwise CPA Loading/Unloading",
+      "source_ids": [
+        "cblb-mit-20-320",
+        "cblb-mit-5-60",
+        "cblb-ncbi-membrane"
+      ],
+      "lessons": [
+        {
+          "id": "cryobiology-biopreservation-low-temperature-biophysics-3",
+          "title": "Kedem–Katchalsky Coupled Membrane Transport (L_p, P_s, σ) & Stepwise CPA Loading/Unloading",
+          "reading": "modules/03-kedem-katchalsky-membrane-transport-and-cpa-loading.md",
+          "worked_example": "Stepping a synthetic membrane (L_p = 0.400 μm/(min·MPa), σ = 0.800, 293.15 K) into 1.50 M CPA drives initial water efflux 1.170 μm/min (2.340 μm/min at 3.00 M); an r = 12.0 μm cell (V_b = 0.250, P_s = 1.50 μm/min) equilibrates with τ_s = 2.00 min, chilling L_p (E_a = 50 kJ/mol) to 273.15 K cuts it from 0.500 to 0.09689 μm/(min·MPa), pure diffusive flux at 1.50 M is 0.300 mmol/(m^2·s), and 3.0 min loading at τ_s = 1.50 min reaches 1.297 M.",
+          "objectives": [
+            "cryobiology-biopreservation-low-temperature-biophysics-3-objective-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-3-objective-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-3-objective-3"
+          ],
+          "question_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-3:kk-initial-water-flux",
+            "cryobiology-biopreservation-low-temperature-biophysics-3:cpa-equilibration-tau",
+            "cryobiology-biopreservation-low-temperature-biophysics-3:arrhenius-lp-cooling",
+            "cryobiology-biopreservation-low-temperature-biophysics-3:kk-diffusive-cpa-flux",
+            "cryobiology-biopreservation-low-temperature-biophysics-3:shrink-swell-washout-audit",
+            "cryobiology-biopreservation-low-temperature-biophysics-3:kk-transport-select",
+            "cryobiology-biopreservation-low-temperature-biophysics-3:staverman-sigma-limits"
+          ],
+          "card_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-3-card-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-3-card-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-3-card-3",
+            "cryobiology-biopreservation-low-temperature-biophysics-3-card-4",
+            "cryobiology-biopreservation-low-temperature-biophysics-3-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-module-4",
+      "title": "Cryogenic Heat Transfer, Biot-Number Cooling Regimes & Stefan Moving-Boundary Solidification Fronts",
+      "source_ids": [
+        "cblb-mit-2-51",
+        "cblb-mit-2-51-syl",
+        "cblb-openstax-thermo"
+      ],
+      "lessons": [
+        {
+          "id": "cryobiology-biopreservation-low-temperature-biophysics-4",
+          "title": "Cryogenic Heat Transfer, Biot-Number Cooling Regimes & Stefan Moving-Boundary Solidification Fronts",
+          "reading": "modules/04-cryogenic-heat-transfer-biot-regimes-and-stefan-fronts.md",
+          "worked_example": "A 4.00 mm half-thickness slab (k = 0.600 W/(m·K)) exhibits Bi = 0.300 in 45 W/(m^2·K) LN2 vapor (2.000 in a 300 W/(m^2·K) boiling bath); a 1D quasi-steady Stefan front at ΔT = 30.0 K grows to 5.11 mm in 60 s (tracing 6.00, 12.00, and 18.00 mm across 100, 400, and 900 s), ice at ΔT = 40.0 K has Ste = 0.2459, a 0.500 mm straw cools with τ_th = 21.0 s, and 10× scale-up multiplies conduction lag 100-fold.",
+          "objectives": [
+            "cryobiology-biopreservation-low-temperature-biophysics-4-objective-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-4-objective-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-4-objective-3"
+          ],
+          "question_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-4:cryo-slab-biot-number",
+            "cryobiology-biopreservation-low-temperature-biophysics-4:stefan-front-depth",
+            "cryobiology-biopreservation-low-temperature-biophysics-4:stefan-number-ice",
+            "cryobiology-biopreservation-low-temperature-biophysics-4:lumped-straw-time-constant",
+            "cryobiology-biopreservation-low-temperature-biophysics-4:graph-stefan-front-progression",
+            "cryobiology-biopreservation-low-temperature-biophysics-4:cryovial-scaleup-conduction-audit",
+            "cryobiology-biopreservation-low-temperature-biophysics-4:cryo-heat-transfer-select",
+            "cryobiology-biopreservation-low-temperature-biophysics-4:latent-heat-plateau-cause"
+          ],
+          "card_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-4-card-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-4-card-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-4-card-3",
+            "cryobiology-biopreservation-low-temperature-biophysics-4-card-4",
+            "cryobiology-biopreservation-low-temperature-biophysics-4-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-module-5",
+      "title": "Classical Nucleation Theory (CNT): Homogeneous & Heterogeneous Ice Nucleation, Supercooling & Crystal Growth",
+      "source_ids": [
+        "cblb-mit-2-51",
+        "cblb-mit-5-60",
+        "cblb-nist-fluids"
+      ],
+      "lessons": [
+        {
+          "id": "cryobiology-biopreservation-low-temperature-biophysics-5",
+          "title": "Classical Nucleation Theory (CNT): Homogeneous & Heterogeneous Ice Nucleation, Supercooling & Crystal Growth",
+          "reading": "modules/05-classical-nucleation-theory-supercooling-and-ice-growth.md",
+          "worked_example": "At ΔT = 20.0 K supercooling (γ_sl = 0.0280 J/m^2), critical spherical ice embryo radius equals 2.501 nm (1.251 nm at ΔT = 40.0 K); at 233.15 K the dimensionless homogeneous barrier reaches 56.97 k_B T, a 60° contact-angle catalyst slashes critical heterogeneous barrier ΔG_het to 15.63% of homogeneous ΔG_hom, and 1.00 pL microdroplets held 10 s at J = 5.00 × 10^12 m^-3·s^-1 remain 95.12% unfrozen (96.08% at 20 s, J = 2.00 × 10^12).",
+          "objectives": [
+            "cryobiology-biopreservation-low-temperature-biophysics-5-objective-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-5-objective-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-5-objective-3"
+          ],
+          "question_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-5:cnt-critical-radius",
+            "cryobiology-biopreservation-low-temperature-biophysics-5:cnt-homogeneous-barrier",
+            "cryobiology-biopreservation-low-temperature-biophysics-5:cnt-heterogeneous-wetting",
+            "cryobiology-biopreservation-low-temperature-biophysics-5:cnt-microdroplet-survival",
+            "cryobiology-biopreservation-low-temperature-biophysics-5:microdroplet-seeding-audit",
+            "cryobiology-biopreservation-low-temperature-biophysics-5:cnt-nucleation-select",
+            "cryobiology-biopreservation-low-temperature-biophysics-5:bulk-vs-hom-freezing"
+          ],
+          "card_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-5-card-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-5-card-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-5-card-3",
+            "cryobiology-biopreservation-low-temperature-biophysics-5-card-4",
+            "cryobiology-biopreservation-low-temperature-biophysics-5-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-module-6",
+      "title": "Mazur's Two-Factor Hypothesis: Intracellular Ice Formation (IIF), Solution-Effects Injury & Optimal Cooling-Rate Window",
+      "source_ids": [
+        "cblb-mit-2-51",
+        "cblb-mit-5-60",
+        "cblb-nist-fluids"
+      ],
+      "lessons": [
+        {
+          "id": "cryobiology-biopreservation-low-temperature-biophysics-6",
+          "title": "Mazur's Two-Factor Hypothesis: Intracellular Ice Formation (IIF), Solution-Effects Injury & Optimal Cooling-Rate Window",
+          "reading": "modules/06-mazur-two-factor-iif-kinetics-and-solution-effects.md",
+          "worked_example": "For two-factor survival S(B) = exp(−a/B − b B) with a = 0.080 K/min and b = 0.020 min/K, optimal cooling peaks at B_opt = 2.00 K/min (0.750 K/min for a larger low-L_p model) with 92.31% survival, plunging to 66.76% at 20.0 K/min due to IIF; a 5 μm lymphocyte dehydrates 10.0× faster than a 50 μm oocyte, and cumulative SCN hazard 0.350 yields 29.53% IIF probability.",
+          "objectives": [
+            "cryobiology-biopreservation-low-temperature-biophysics-6-objective-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-6-objective-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-6-objective-3"
+          ],
+          "question_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-6:mazur-optimal-cooling-rate",
+            "cryobiology-biopreservation-low-temperature-biophysics-6:mazur-peak-survival",
+            "cryobiology-biopreservation-low-temperature-biophysics-6:mazur-fast-cooling-penalty",
+            "cryobiology-biopreservation-low-temperature-biophysics-6:mazur-cell-radius-scaling",
+            "cryobiology-biopreservation-low-temperature-biophysics-6:iif-probability-cpa-audit",
+            "cryobiology-biopreservation-low-temperature-biophysics-6:mazur-two-factor-select",
+            "cryobiology-biopreservation-low-temperature-biophysics-6:two-step-interrupted-cooling"
+          ],
+          "card_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-6-card-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-6-card-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-6-card-3",
+            "cryobiology-biopreservation-low-temperature-biophysics-6-card-4",
+            "cryobiology-biopreservation-low-temperature-biophysics-6-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-module-7",
+      "title": "Cryoprotectant (CPA) Toxicity Arrhenius Integrals, Permeating vs. Non-Permeating Formulations & Exposure Bounds",
+      "source_ids": [
+        "cblb-mit-20-320",
+        "cblb-mit-5-60",
+        "cblb-ncbi-membrane"
+      ],
+      "lessons": [
+        {
+          "id": "cryobiology-biopreservation-low-temperature-biophysics-7",
+          "title": "Cryoprotectant (CPA) Toxicity Arrhenius Integrals, Permeating vs. Non-Permeating Formulations & Exposure Bounds",
+          "reading": "modules/07-cpa-toxicity-arrhenius-integrals-and-exposure-bounds.md",
+          "worked_example": "At 277.15 K (k_tox = 0.00200 M^-2·min^-1, α = 2.0), a 5.0 min exposure to 4.00 M CPA accumulates J_tox = 0.1600 (85.21% survival, rising to J_tox = 0.3600 at 6.00 M); chilling from 295.15 K to 273.15 K (E_a,tox = 75 kJ/mol) suppresses k_tox 11.72-fold and cuts net toxicity per permeated mole 2.272-fold (E_a,P = 50 kJ/mol), while S_tox ≥ 90% caps 5.0 M hold time at 2.810 min.",
+          "objectives": [
+            "cryobiology-biopreservation-low-temperature-biophysics-7-objective-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-7-objective-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-7-objective-3"
+          ],
+          "question_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-7:cpa-toxicity-integral",
+            "cryobiology-biopreservation-low-temperature-biophysics-7:cpa-toxicity-survival",
+            "cryobiology-biopreservation-low-temperature-biophysics-7:arrhenius-toxicity-suppression",
+            "cryobiology-biopreservation-low-temperature-biophysics-7:cpa-max-hold-time",
+            "cryobiology-biopreservation-low-temperature-biophysics-7:differential-ea-loading-audit",
+            "cryobiology-biopreservation-low-temperature-biophysics-7:cpa-toxicity-select",
+            "cryobiology-biopreservation-low-temperature-biophysics-7:staged-cold-vitrification-loading"
+          ],
+          "card_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-7-card-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-7-card-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-7-card-3",
+            "cryobiology-biopreservation-low-temperature-biophysics-7-card-4",
+            "cryobiology-biopreservation-low-temperature-biophysics-7-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-module-8",
+      "title": "Vitrification Biophysics: Glass Transition (T_g), Gordon–Taylor Mixing, VFT Viscosity & TTT Critical Cooling Kinetics",
+      "source_ids": [
+        "cblb-mit-2-51",
+        "cblb-mit-2-51-syl",
+        "cblb-openstax-thermo"
+      ],
+      "lessons": [
+        {
+          "id": "cryobiology-biopreservation-low-temperature-biophysics-8",
+          "title": "Vitrification Biophysics: Glass Transition (T_g), Gordon–Taylor Mixing, VFT Viscosity & TTT Critical Cooling Kinetics",
+          "reading": "modules/08-vitrification-glass-transition-vft-viscosity-and-ttt.md",
+          "worked_example": "Blending binary CPA (T_g1 = 165.0 K, T_g2 = 136.0 K, k_g = 2.00) at w_1 = 0.500 gives Gordon-Taylor T_g = 145.67 K (149.96 K at w_1 = 0.650); a TTT nose at 210 K / 1.60 min below 250 K sets CCR = 25.00 K/min, fragile VFT viscosity reaches 162.8 Pa·s at 200 K, raising CPA from 5.0 to 6.5 M slashes CCR from 80.0 to 15.36 K/min, and Φ_c = 0.040 preserves 96.08% amorphous glass.",
+          "objectives": [
+            "cryobiology-biopreservation-low-temperature-biophysics-8-objective-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-8-objective-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-8-objective-3"
+          ],
+          "question_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-8:gordon-taylor-tg",
+            "cryobiology-biopreservation-low-temperature-biophysics-8:ttt-critical-cooling-rate",
+            "cryobiology-biopreservation-low-temperature-biophysics-8:vft-fragile-viscosity",
+            "cryobiology-biopreservation-low-temperature-biophysics-8:cpa-ccr-exponential-suppression",
+            "cryobiology-biopreservation-low-temperature-biophysics-8:symbolic-gordon-taylor",
+            "cryobiology-biopreservation-low-temperature-biophysics-8:ttt-amorphous-fraction-audit",
+            "cryobiology-biopreservation-low-temperature-biophysics-8:vitrification-physics-select",
+            "cryobiology-biopreservation-low-temperature-biophysics-8:below-tg-storage-stability"
+          ],
+          "card_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-8-card-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-8-card-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-8-card-3",
+            "cryobiology-biopreservation-low-temperature-biophysics-8-card-4",
+            "cryobiology-biopreservation-low-temperature-biophysics-8-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-module-9",
+      "title": "Devitrification Kinetics, Critical Warming Rate (CWR) & Electromagnetic / Magnetic-Nanoparticle Nanowarming",
+      "source_ids": [
+        "cblb-mit-2-51",
+        "cblb-mit-2-51-syl",
+        "cblb-openstax-thermo"
+      ],
+      "lessons": [
+        {
+          "id": "cryobiology-biopreservation-low-temperature-biophysics-9",
+          "title": "Devitrification Kinetics, Critical Warming Rate (CWR) & Electromagnetic / Magnetic-Nanoparticle Nanowarming",
+          "reading": "modules/09-devitrification-critical-warming-rate-and-nanowarming.md",
+          "worked_example": "Uniformly dispersed SPIONs (c_NP = 10.0 kg/m^3, SAR = 400000 W/kg, ρ = 1080 kg/m^3, c_p = 2500 J/(kg·K)) deliver adiabatic nanowarming rate 88.89 K/min (133.33 K/min at 15.0 kg/m^3); achieving 120 K/min demands 5400 kW/m^3, crossing a 90 K devitrification band at 180 K/min takes 30.0 s, 16 mm convective bath warming collapses 64-fold vs a 2 mm straw, and CWR / CCR reaches 15.0-fold.",
+          "objectives": [
+            "cryobiology-biopreservation-low-temperature-biophysics-9-objective-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-9-objective-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-9-objective-3"
+          ],
+          "question_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-9:nanowarming-rate-bw",
+            "cryobiology-biopreservation-low-temperature-biophysics-9:nanowarming-power-density",
+            "cryobiology-biopreservation-low-temperature-biophysics-9:devitrification-transit-time",
+            "cryobiology-biopreservation-low-temperature-biophysics-9:convective-warming-collapse",
+            "cryobiology-biopreservation-low-temperature-biophysics-9:cwr-ccr-asymmetry-audit",
+            "cryobiology-biopreservation-low-temperature-biophysics-9:devitrification-nanowarming-select",
+            "cryobiology-biopreservation-low-temperature-biophysics-9:nanoparticle-agglomeration-failure"
+          ],
+          "card_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-9-card-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-9-card-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-9-card-3",
+            "cryobiology-biopreservation-low-temperature-biophysics-9-card-4",
+            "cryobiology-biopreservation-low-temperature-biophysics-9-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-module-10",
+      "title": "Thermo-Mechanical Stress, Differential Thermal Contraction & Vitrified-Glass Fracture Bounds Near T_g",
+      "source_ids": [
+        "cblb-mit-5-60",
+        "cblb-nist-fluids",
+        "cblb-openstax-thermo"
+      ],
+      "lessons": [
+        {
+          "id": "cryobiology-biopreservation-low-temperature-biophysics-10",
+          "title": "Thermo-Mechanical Stress, Differential Thermal Contraction & Vitrified-Glass Fracture Bounds Near T_g",
+          "reading": "modules/10-thermomechanical-thermal-stress-and-glass-fracture-bounds.md",
+          "worked_example": "Below T_g, a vitrified CPA glass (E = 3000 MPa, α_T = 1.00 × 10^-4 K^-1, ν = 0.250) under ΔT = 15.0 K develops 6.00 MPa biaxial thermal stress (10.00 MPa at 25.0 K); a 5.00 mm slab cooled at 0.400 K/s develops ΔT_cw = 10.00 K, LEFM toughness 0.120 MPa·m^(1/2) sets critical flaw depth 0.357 mm at 3.20 MPa, a 4.00 mm free slab caps crack-free cooling at 45.0 K/min, and rigid glass-vial adhesion across 50 K generates 15.00 MPa mismatch stress.",
+          "objectives": [
+            "cryobiology-biopreservation-low-temperature-biophysics-10-objective-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-10-objective-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-10-objective-3"
+          ],
+          "question_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-10:biaxial-thermal-stress",
+            "cryobiology-biopreservation-low-temperature-biophysics-10:parabolic-slab-gradient",
+            "cryobiology-biopreservation-low-temperature-biophysics-10:lefm-critical-crack-depth",
+            "cryobiology-biopreservation-low-temperature-biophysics-10:max-crack-free-cooling-rate",
+            "cryobiology-biopreservation-low-temperature-biophysics-10:vial-wall-mismatch-audit",
+            "cryobiology-biopreservation-low-temperature-biophysics-10:thermomechanical-fracture-select",
+            "cryobiology-biopreservation-low-temperature-biophysics-10:why-cracking-below-tg"
+          ],
+          "card_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-10-card-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-10-card-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-10-card-3",
+            "cryobiology-biopreservation-low-temperature-biophysics-10-card-4",
+            "cryobiology-biopreservation-low-temperature-biophysics-10-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-module-11",
+      "title": "Lyophilization (Freeze-Drying) Biophysics: Ice Sublimation Vapor Pressure, Collapse Temperature (T_c), Primary & Secondary Drying",
+      "source_ids": [
+        "cblb-mit-5-60",
+        "cblb-nist-fluids",
+        "cblb-openstax-thermo"
+      ],
+      "lessons": [
+        {
+          "id": "cryobiology-biopreservation-low-temperature-biophysics-11",
+          "title": "Lyophilization (Freeze-Drying) Biophysics: Ice Sublimation Vapor Pressure, Collapse Temperature (T_c), Primary & Secondary Drying",
+          "reading": "modules/11-lyophilization-sublimation-collapse-and-drying-kinetics.md",
+          "worked_example": "Clausius-Clapeyron ice sublimation pressure equals 38.00 Pa at 243.15 K (103.2 Pa at 253.15 K); across cake resistance 2.00 × 10^5 m/s and 25 Pa pressure drive, a 4.0 cm^2 vial sublimates 0.0500 mg/s (10.00 h for 1.80 g ice) requiring 14.19 K shelf elevation above T_p, and 4.0 h secondary drying at k_d = 0.500 h^-1 trims residual moisture from 8.00% to 1.515%.",
+          "objectives": [
+            "cryobiology-biopreservation-low-temperature-biophysics-11-objective-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-11-objective-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-11-objective-3"
+          ],
+          "question_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-11:clausius-clapeyron-pice",
+            "cryobiology-biopreservation-low-temperature-biophysics-11:primary-drying-sublimation-rate",
+            "cryobiology-biopreservation-low-temperature-biophysics-11:primary-drying-duration",
+            "cryobiology-biopreservation-low-temperature-biophysics-11:lyo-shelf-elevation",
+            "cryobiology-biopreservation-low-temperature-biophysics-11:secondary-drying-collapse-audit",
+            "cryobiology-biopreservation-low-temperature-biophysics-11:lyophilization-select",
+            "cryobiology-biopreservation-low-temperature-biophysics-11:chamber-pressure-optimum"
+          ],
+          "card_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-11-card-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-11-card-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-11-card-3",
+            "cryobiology-biopreservation-low-temperature-biophysics-11-card-4",
+            "cryobiology-biopreservation-low-temperature-biophysics-11-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-module-12",
+      "title": "Hypothermic Biostasis (0–10 °C), Q_10 Metabolic/Ion-Pump Arrest, Trehalose Glass Stabilization & Cryogen Dewar Boil-Off",
+      "source_ids": [
+        "cblb-nist-fluids",
+        "cblb-ncbi-membrane",
+        "cblb-openstax-thermo"
+      ],
+      "lessons": [
+        {
+          "id": "cryobiology-biopreservation-low-temperature-biophysics-12",
+          "title": "Hypothermic Biostasis (0–10 °C), Q_10 Metabolic/Ion-Pump Arrest, Trehalose Glass Stabilization & Cryogen Dewar Boil-Off",
+          "reading": "modules/12-hypothermic-biostasis-q10-trehalose-and-cryogen-boiloff.md",
+          "worked_example": "Chilling from 37 °C to 4 °C (−33.0 K) at Q_10 = 2.50 cuts metabolic rate to 4.862% (10.15% at Q_10 = 2.00; tracing 6.40%, 16.00%, and 40.00% at 7, 17, and 27 °C) while pump/leak mismatch (2.50 vs 1.40) raises relative passive leak 5.695-fold at 7 °C; a 2.50 W heat leak boils 55.92 mL/h LN2, 30.0 L at 0.050 L/h holds 600.0 h, and 19 MLI shields cut radiative flux 20.0-fold.",
+          "objectives": [
+            "cryobiology-biopreservation-low-temperature-biophysics-12-objective-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-12-objective-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-12-objective-3"
+          ],
+          "question_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-12:hypothermic-q10-rate",
+            "cryobiology-biopreservation-low-temperature-biophysics-12:ln2-dewar-boiloff-rate",
+            "cryobiology-biopreservation-low-temperature-biophysics-12:ln2-dewar-hold-time",
+            "cryobiology-biopreservation-low-temperature-biophysics-12:mli-radiation-shield-factor",
+            "cryobiology-biopreservation-low-temperature-biophysics-12:graph-hypothermic-q10-curve",
+            "cryobiology-biopreservation-low-temperature-biophysics-12:ion-pump-leak-decoupling-audit",
+            "cryobiology-biopreservation-low-temperature-biophysics-12:hypothermic-boiloff-select",
+            "cryobiology-biopreservation-low-temperature-biophysics-12:trehalose-vs-sucrose-tg"
+          ],
+          "card_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-12-card-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-12-card-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-12-card-3",
+            "cryobiology-biopreservation-low-temperature-biophysics-12-card-4",
+            "cryobiology-biopreservation-low-temperature-biophysics-12-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-module-13",
+      "title": "Synthetic Virtual Lab: Osmotic Boyle–van 't Hoff, Arrhenius CPA Toxicity & Cryogenic Dewar Boil-Off Calibration",
+      "source_ids": [
+        "cblb-mit-2-51",
+        "cblb-mit-20-320",
+        "cblb-nist-fluids"
+      ],
+      "lessons": [
+        {
+          "id": "cryobiology-biopreservation-low-temperature-biophysics-13",
+          "title": "Synthetic Virtual Lab: Osmotic Boyle–van 't Hoff, Arrhenius CPA Toxicity & Cryogenic Dewar Boil-Off Calibration",
+          "reading": "modules/13-virtual-lab-osmotic-toxicity-and-cryogenic-calibration.md",
+          "worked_example": "Reconciling three synthetic-original CSVs recovers osmotic V_b = 0.250 (forecasting 55.0% for blank O4 while quarantining −0.545 hypotonic-lysis O6), Arrhenius E_a = 72.0 kJ/mol (forecasting 0.006592 M^-2·min^-1 for blank A4 while quarantining 2.6× denaturation-excess A6), and dewar parasitic baseline Q_0 = 1.50 W (forecasting 100.65 mL/h for blank D4 while excluding +82.5 mL/h frost-bridge D6).",
+          "objectives": [
+            "cryobiology-biopreservation-low-temperature-biophysics-13-objective-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-13-objective-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-13-objective-3"
+          ],
+          "question_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-13:lab-bvh-o4-pred",
+            "cryobiology-biopreservation-low-temperature-biophysics-13:lab-arrhenius-a4-pred",
+            "cryobiology-biopreservation-low-temperature-biophysics-13:lab-dewar-d4-d6-audit",
+            "cryobiology-biopreservation-low-temperature-biophysics-13:lab-reconciliation-structured",
+            "cryobiology-biopreservation-low-temperature-biophysics-13:virtual-lab-audit-select",
+            "cryobiology-biopreservation-low-temperature-biophysics-13:lab-blank-reporting-rule"
+          ],
+          "card_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-13-card-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-13-card-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-13-card-3",
+            "cryobiology-biopreservation-low-temperature-biophysics-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-module-14",
+      "title": "Open-Hardware LN2-Vapor Dewars, Stirling Cryocoolers & Controlled-Rate Freezer Synthetic BOM Economics",
+      "source_ids": [
+        "cblb-mit-2-51",
+        "cblb-nist-fluids",
+        "cblb-openstax-thermo"
+      ],
+      "lessons": [
+        {
+          "id": "cryobiology-biopreservation-low-temperature-biophysics-14",
+          "title": "Open-Hardware LN2-Vapor Dewars, Stirling Cryocoolers & Controlled-Rate Freezer Synthetic BOM Economics",
+          "reading": "modules/14-open-hardware-ln2-vapor-stirling-cryostorage-economics.md",
+          "worked_example": "Lifting cryogenic heat from 120 K to 300 K caps ideal Carnot COP at 0.6667 (dropping to 0.3636 at 80 K); a 25% second-law-efficient Stirling cooler lifting 12.0 W draws 72.0 W wall power, an 8400 CU Stirling bench (600 CU/yr) breaks even against a 3600 CU LN2-vapor dewar (1800 CU/yr) at 4.00 years, and a 12000 CU bench over 250 batches/yr plus 15 CU/batch amortizes at 63.00 CU/batch.",
+          "objectives": [
+            "cryobiology-biopreservation-low-temperature-biophysics-14-objective-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-14-objective-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-14-objective-3"
+          ],
+          "question_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-14:carnot-cryocooler-cop",
+            "cryobiology-biopreservation-low-temperature-biophysics-14:stirling-electrical-power",
+            "cryobiology-biopreservation-low-temperature-biophysics-14:cryostorage-breakeven-audit",
+            "cryobiology-biopreservation-low-temperature-biophysics-14:open-hardware-cryo-structured",
+            "cryobiology-biopreservation-low-temperature-biophysics-14:open-hardware-cryo-select",
+            "cryobiology-biopreservation-low-temperature-biophysics-14:vapor-phase-vs-liquid-storage"
+          ],
+          "card_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-14-card-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-14-card-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-14-card-3",
+            "cryobiology-biopreservation-low-temperature-biophysics-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-module-15",
+      "title": "Capstone Project Guide: Synthetic Multi-Scale Biopreservation Protocol Audit",
+      "source_ids": [
+        "cblb-mit-2-51",
+        "cblb-mit-2-51-syl",
+        "cblb-mit-5-60"
+      ],
+      "lessons": [
+        {
+          "id": "cryobiology-biopreservation-low-temperature-biophysics-15",
+          "title": "Capstone Project Guide: Synthetic Multi-Scale Biopreservation Protocol Audit",
+          "reading": "assignments/capstone-biopreservation-protocol-audit-guide.md",
+          "worked_example": "Rehearsal R_CRYO_1 clears all five synthetic screens (V_eq/V_0 = 0.5500, τ_s = 2.00 min; S_tox = 94.18%; T_g = 148.14 K, M_cool = 1.60; B_w = 106.67 K/min, σ_th = 2.40 MPa; 63.00 CU/batch), whereas R_CRYO_2 fails toxicity (76.37%), warming/fracture (62.22 K/min, 4.00 MPa), and economics (108.00 CU/batch); evaluation protocol P_CRYO_2 (S_tox = 96.25%, B_w = 124.44 K/min) is the unique all-pass bench.",
+          "objectives": [
+            "cryobiology-biopreservation-low-temperature-biophysics-15-objective-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-15-objective-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-15-objective-3"
+          ],
+          "question_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-15:capstone-rcryo1-stox",
+            "cryobiology-biopreservation-low-temperature-biophysics-15:capstone-rcryo2-nanowarming",
+            "cryobiology-biopreservation-low-temperature-biophysics-15:capstone-pcryo2-warming-audit",
+            "cryobiology-biopreservation-low-temperature-biophysics-15:capstone-audit-structured",
+            "cryobiology-biopreservation-low-temperature-biophysics-15:capstone-audit-select",
+            "cryobiology-biopreservation-low-temperature-biophysics-15:capstone-rcryo2-remediation"
+          ],
+          "card_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-15-card-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-15-card-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-15-card-3",
+            "cryobiology-biopreservation-low-temperature-biophysics-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-module-16",
+      "title": "Cumulative Multi-Scale Cryobiology Trade-Off Synthesis: Osmotic–Toxicity–Vitrification–Nanowarming–Fracture Coupling",
+      "source_ids": [
+        "cblb-mit-2-51",
+        "cblb-mit-20-320"
+      ],
+      "lessons": [
+        {
+          "id": "cryobiology-biopreservation-low-temperature-biophysics-16",
+          "title": "Cumulative Multi-Scale Cryobiology Trade-Off Synthesis: Osmotic–Toxicity–Vitrification–Nanowarming–Fracture Coupling",
+          "reading": "modules/15-cumulative-multiscale-cryobiology-tradeoff-synthesis.md",
+          "worked_example": "Perturbing baseline R_CRYO_1 shows warming CPA loading +12.0 K (277.15 to 289.15 K) drops S_tox from 94.18% to 80.30% (chilling −4.0 K lifts it to 96.27%), enlarging slab half-thickness 1.50× multiplies glassy thermal stress 2.25× from 2.40 to 5.40 MPa (above 3.20 MPa limit), and cutting SPION dosing −35% pulls nanowarming rate down from 106.67 to 69.33 K/min (below 85.0 K/min CWR).",
+          "objectives": [
+            "cryobiology-biopreservation-low-temperature-biophysics-16-objective-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-16-objective-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-16-objective-3"
+          ],
+          "question_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-16:synthesis-warm-load-stox",
+            "cryobiology-biopreservation-low-temperature-biophysics-16:synthesis-slab-thickness-stress",
+            "cryobiology-biopreservation-low-temperature-biophysics-16:synthesis-cnp-cut-audit",
+            "cryobiology-biopreservation-low-temperature-biophysics-16:synthesis-coupling-structured",
+            "cryobiology-biopreservation-low-temperature-biophysics-16:synthesis-coupling-select",
+            "cryobiology-biopreservation-low-temperature-biophysics-16:synthesis-to-case-bridge"
+          ],
+          "card_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-16-card-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-16-card-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-16-card-3",
+            "cryobiology-biopreservation-low-temperature-biophysics-16-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-module-17",
+      "title": "Case Analysis: Cryopreservation Parameter Identifiability, Kinetic Drift & Non-Clinical Scope Audit",
+      "source_ids": [
+        "cblb-mit-2-51",
+        "cblb-mit-20-320"
+      ],
+      "lessons": [
+        {
+          "id": "cryobiology-biopreservation-low-temperature-biophysics-17",
+          "title": "Case Analysis: Cryopreservation Parameter Identifiability, Kinetic Drift & Non-Clinical Scope Audit",
+          "reading": "modules/16-case-analysis-parameter-identifiability-drift-and-scope.md",
+          "worked_example": "Quadratic toxicity model M1 (r_1 = 0.00200 C^2) and cubic model M2 (r_2 = 0.000500 C^3) match r_meas = 0.0320 min^-1 identically at C_0 = 4.00 M; probing at C = 6.00 M separates them by 0.0360 min^-1 (0.0720 vs 0.1080, 36.0 σ at σ_r = 0.0010) versus 1.76 σ at C = 4.20 M (0.03528 vs 0.03704), while conservative planning carries M2's 0.976 min ceiling under strict non-clinical scope.",
+          "objectives": [
+            "cryobiology-biopreservation-low-temperature-biophysics-17-objective-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-17-objective-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-17-objective-3"
+          ],
+          "question_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-17:case-m2-high-conc",
+            "cryobiology-biopreservation-low-temperature-biophysics-17:case-m2-near-crossover",
+            "cryobiology-biopreservation-low-temperature-biophysics-17:case-probe-discrimination-snr",
+            "cryobiology-biopreservation-low-temperature-biophysics-17:case-identifiability-structured",
+            "cryobiology-biopreservation-low-temperature-biophysics-17:case-identifiability-select",
+            "cryobiology-biopreservation-low-temperature-biophysics-17:case-conservative-hold-bound"
+          ],
+          "card_ids": [
+            "cryobiology-biopreservation-low-temperature-biophysics-17-card-1",
+            "cryobiology-biopreservation-low-temperature-biophysics-17-card-2",
+            "cryobiology-biopreservation-low-temperature-biophysics-17-card-3",
+            "cryobiology-biopreservation-low-temperature-biophysics-17-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Aqueous Solution Thermodynamics, Freezing-Point Depression, Unfrozen Fraction & CPA Phase Diagrams practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-1-objective-1",
+        "cryobiology-biopreservation-low-temperature-biophysics-1-objective-2",
+        "cryobiology-biopreservation-low-temperature-biophysics-1-objective-3",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-1"
+      ],
+      "question_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-1:freezing-point-depression",
+        "cryobiology-biopreservation-low-temperature-biophysics-1:unfrozen-water-fraction",
+        "cryobiology-biopreservation-low-temperature-biophysics-1:crystallization-driving-force",
+        "cryobiology-biopreservation-low-temperature-biophysics-1:equilibrium-water-activity",
+        "cryobiology-biopreservation-low-temperature-biophysics-1:freeze-concentration-audit",
+        "cryobiology-biopreservation-low-temperature-biophysics-1:aqueous-thermo-select",
+        "cryobiology-biopreservation-low-temperature-biophysics-1:nonideal-vitrification-depression"
+      ],
+      "points": 9
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Boyle–van 't Hoff Osmotic Equilibrium, Non-Osmotic Volume (V_b) & Osmotic Tolerance Limits practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-2-objective-1",
+        "cryobiology-biopreservation-low-temperature-biophysics-2-objective-2",
+        "cryobiology-biopreservation-low-temperature-biophysics-2-objective-3",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-1"
+      ],
+      "question_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-2:bvh-hypertonic-volume",
+        "cryobiology-biopreservation-low-temperature-biophysics-2:osmotic-max-hypertonic",
+        "cryobiology-biopreservation-low-temperature-biophysics-2:osmotic-min-hypotonic",
+        "cryobiology-biopreservation-low-temperature-biophysics-2:vant-hoff-osmotic-pressure",
+        "cryobiology-biopreservation-low-temperature-biophysics-2:symbolic-boyle-vant-hoff",
+        "cryobiology-biopreservation-low-temperature-biophysics-2:bvh-vb-extraction-audit",
+        "cryobiology-biopreservation-low-temperature-biophysics-2:osmotic-equilibrium-select",
+        "cryobiology-biopreservation-low-temperature-biophysics-2:one-step-washout-lysis"
+      ],
+      "points": 11
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Kedem–Katchalsky Coupled Membrane Transport (L_p, P_s, σ) & Stepwise CPA Loading/Unloading practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-3-objective-1",
+        "cryobiology-biopreservation-low-temperature-biophysics-3-objective-2",
+        "cryobiology-biopreservation-low-temperature-biophysics-3-objective-3",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-1"
+      ],
+      "question_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-3:kk-initial-water-flux",
+        "cryobiology-biopreservation-low-temperature-biophysics-3:cpa-equilibration-tau",
+        "cryobiology-biopreservation-low-temperature-biophysics-3:arrhenius-lp-cooling",
+        "cryobiology-biopreservation-low-temperature-biophysics-3:kk-diffusive-cpa-flux",
+        "cryobiology-biopreservation-low-temperature-biophysics-3:shrink-swell-washout-audit",
+        "cryobiology-biopreservation-low-temperature-biophysics-3:kk-transport-select",
+        "cryobiology-biopreservation-low-temperature-biophysics-3:staverman-sigma-limits"
+      ],
+      "points": 9
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cryogenic Heat Transfer, Biot-Number Cooling Regimes & Stefan Moving-Boundary Solidification Fronts practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-4-objective-1",
+        "cryobiology-biopreservation-low-temperature-biophysics-4-objective-2",
+        "cryobiology-biopreservation-low-temperature-biophysics-4-objective-3",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-2"
+      ],
+      "question_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-4:cryo-slab-biot-number",
+        "cryobiology-biopreservation-low-temperature-biophysics-4:stefan-front-depth",
+        "cryobiology-biopreservation-low-temperature-biophysics-4:stefan-number-ice",
+        "cryobiology-biopreservation-low-temperature-biophysics-4:lumped-straw-time-constant",
+        "cryobiology-biopreservation-low-temperature-biophysics-4:graph-stefan-front-progression",
+        "cryobiology-biopreservation-low-temperature-biophysics-4:cryovial-scaleup-conduction-audit",
+        "cryobiology-biopreservation-low-temperature-biophysics-4:cryo-heat-transfer-select",
+        "cryobiology-biopreservation-low-temperature-biophysics-4:latent-heat-plateau-cause"
+      ],
+      "points": 12
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Classical Nucleation Theory (CNT): Homogeneous & Heterogeneous Ice Nucleation, Supercooling & Crystal Growth practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-5-objective-1",
+        "cryobiology-biopreservation-low-temperature-biophysics-5-objective-2",
+        "cryobiology-biopreservation-low-temperature-biophysics-5-objective-3",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-2"
+      ],
+      "question_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-5:cnt-critical-radius",
+        "cryobiology-biopreservation-low-temperature-biophysics-5:cnt-homogeneous-barrier",
+        "cryobiology-biopreservation-low-temperature-biophysics-5:cnt-heterogeneous-wetting",
+        "cryobiology-biopreservation-low-temperature-biophysics-5:cnt-microdroplet-survival",
+        "cryobiology-biopreservation-low-temperature-biophysics-5:microdroplet-seeding-audit",
+        "cryobiology-biopreservation-low-temperature-biophysics-5:cnt-nucleation-select",
+        "cryobiology-biopreservation-low-temperature-biophysics-5:bulk-vs-hom-freezing"
+      ],
+      "points": 9
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Mazur's Two-Factor Hypothesis: Intracellular Ice Formation (IIF), Solution-Effects Injury & Optimal Cooling-Rate Window practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-6-objective-1",
+        "cryobiology-biopreservation-low-temperature-biophysics-6-objective-2",
+        "cryobiology-biopreservation-low-temperature-biophysics-6-objective-3",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-2"
+      ],
+      "question_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-6:mazur-optimal-cooling-rate",
+        "cryobiology-biopreservation-low-temperature-biophysics-6:mazur-peak-survival",
+        "cryobiology-biopreservation-low-temperature-biophysics-6:mazur-fast-cooling-penalty",
+        "cryobiology-biopreservation-low-temperature-biophysics-6:mazur-cell-radius-scaling",
+        "cryobiology-biopreservation-low-temperature-biophysics-6:iif-probability-cpa-audit",
+        "cryobiology-biopreservation-low-temperature-biophysics-6:mazur-two-factor-select",
+        "cryobiology-biopreservation-low-temperature-biophysics-6:two-step-interrupted-cooling"
+      ],
+      "points": 9
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cryoprotectant (CPA) Toxicity Arrhenius Integrals, Permeating vs. Non-Permeating Formulations & Exposure Bounds practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-7-objective-1",
+        "cryobiology-biopreservation-low-temperature-biophysics-7-objective-2",
+        "cryobiology-biopreservation-low-temperature-biophysics-7-objective-3",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-3"
+      ],
+      "question_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-7:cpa-toxicity-integral",
+        "cryobiology-biopreservation-low-temperature-biophysics-7:cpa-toxicity-survival",
+        "cryobiology-biopreservation-low-temperature-biophysics-7:arrhenius-toxicity-suppression",
+        "cryobiology-biopreservation-low-temperature-biophysics-7:cpa-max-hold-time",
+        "cryobiology-biopreservation-low-temperature-biophysics-7:differential-ea-loading-audit",
+        "cryobiology-biopreservation-low-temperature-biophysics-7:cpa-toxicity-select",
+        "cryobiology-biopreservation-low-temperature-biophysics-7:staged-cold-vitrification-loading"
+      ],
+      "points": 9
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Vitrification Biophysics: Glass Transition (T_g), Gordon–Taylor Mixing, VFT Viscosity & TTT Critical Cooling Kinetics practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-8-objective-1",
+        "cryobiology-biopreservation-low-temperature-biophysics-8-objective-2",
+        "cryobiology-biopreservation-low-temperature-biophysics-8-objective-3",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-3"
+      ],
+      "question_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-8:gordon-taylor-tg",
+        "cryobiology-biopreservation-low-temperature-biophysics-8:ttt-critical-cooling-rate",
+        "cryobiology-biopreservation-low-temperature-biophysics-8:vft-fragile-viscosity",
+        "cryobiology-biopreservation-low-temperature-biophysics-8:cpa-ccr-exponential-suppression",
+        "cryobiology-biopreservation-low-temperature-biophysics-8:symbolic-gordon-taylor",
+        "cryobiology-biopreservation-low-temperature-biophysics-8:ttt-amorphous-fraction-audit",
+        "cryobiology-biopreservation-low-temperature-biophysics-8:vitrification-physics-select",
+        "cryobiology-biopreservation-low-temperature-biophysics-8:below-tg-storage-stability"
+      ],
+      "points": 11
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Devitrification Kinetics, Critical Warming Rate (CWR) & Electromagnetic / Magnetic-Nanoparticle Nanowarming practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-9-objective-1",
+        "cryobiology-biopreservation-low-temperature-biophysics-9-objective-2",
+        "cryobiology-biopreservation-low-temperature-biophysics-9-objective-3",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-3"
+      ],
+      "question_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-9:nanowarming-rate-bw",
+        "cryobiology-biopreservation-low-temperature-biophysics-9:nanowarming-power-density",
+        "cryobiology-biopreservation-low-temperature-biophysics-9:devitrification-transit-time",
+        "cryobiology-biopreservation-low-temperature-biophysics-9:convective-warming-collapse",
+        "cryobiology-biopreservation-low-temperature-biophysics-9:cwr-ccr-asymmetry-audit",
+        "cryobiology-biopreservation-low-temperature-biophysics-9:devitrification-nanowarming-select",
+        "cryobiology-biopreservation-low-temperature-biophysics-9:nanoparticle-agglomeration-failure"
+      ],
+      "points": 9
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Thermo-Mechanical Stress, Differential Thermal Contraction & Vitrified-Glass Fracture Bounds Near T_g practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-10-objective-1",
+        "cryobiology-biopreservation-low-temperature-biophysics-10-objective-2",
+        "cryobiology-biopreservation-low-temperature-biophysics-10-objective-3",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-4"
+      ],
+      "question_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-10:biaxial-thermal-stress",
+        "cryobiology-biopreservation-low-temperature-biophysics-10:parabolic-slab-gradient",
+        "cryobiology-biopreservation-low-temperature-biophysics-10:lefm-critical-crack-depth",
+        "cryobiology-biopreservation-low-temperature-biophysics-10:max-crack-free-cooling-rate",
+        "cryobiology-biopreservation-low-temperature-biophysics-10:vial-wall-mismatch-audit",
+        "cryobiology-biopreservation-low-temperature-biophysics-10:thermomechanical-fracture-select",
+        "cryobiology-biopreservation-low-temperature-biophysics-10:why-cracking-below-tg"
+      ],
+      "points": 9
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Lyophilization (Freeze-Drying) Biophysics: Ice Sublimation Vapor Pressure, Collapse Temperature (T_c), Primary & Secondary Drying practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-11-objective-1",
+        "cryobiology-biopreservation-low-temperature-biophysics-11-objective-2",
+        "cryobiology-biopreservation-low-temperature-biophysics-11-objective-3",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-4"
+      ],
+      "question_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-11:clausius-clapeyron-pice",
+        "cryobiology-biopreservation-low-temperature-biophysics-11:primary-drying-sublimation-rate",
+        "cryobiology-biopreservation-low-temperature-biophysics-11:primary-drying-duration",
+        "cryobiology-biopreservation-low-temperature-biophysics-11:lyo-shelf-elevation",
+        "cryobiology-biopreservation-low-temperature-biophysics-11:secondary-drying-collapse-audit",
+        "cryobiology-biopreservation-low-temperature-biophysics-11:lyophilization-select",
+        "cryobiology-biopreservation-low-temperature-biophysics-11:chamber-pressure-optimum"
+      ],
+      "points": 9
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Hypothermic Biostasis (0–10 °C), Q_10 Metabolic/Ion-Pump Arrest, Trehalose Glass Stabilization & Cryogen Dewar Boil-Off practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-12-objective-1",
+        "cryobiology-biopreservation-low-temperature-biophysics-12-objective-2",
+        "cryobiology-biopreservation-low-temperature-biophysics-12-objective-3",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-4"
+      ],
+      "question_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-12:hypothermic-q10-rate",
+        "cryobiology-biopreservation-low-temperature-biophysics-12:ln2-dewar-boiloff-rate",
+        "cryobiology-biopreservation-low-temperature-biophysics-12:ln2-dewar-hold-time",
+        "cryobiology-biopreservation-low-temperature-biophysics-12:mli-radiation-shield-factor",
+        "cryobiology-biopreservation-low-temperature-biophysics-12:graph-hypothermic-q10-curve",
+        "cryobiology-biopreservation-low-temperature-biophysics-12:ion-pump-leak-decoupling-audit",
+        "cryobiology-biopreservation-low-temperature-biophysics-12:hypothermic-boiloff-select",
+        "cryobiology-biopreservation-low-temperature-biophysics-12:trehalose-vs-sucrose-tg"
+      ],
+      "points": 12
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-13-lab",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Synthetic Virtual Lab: Osmotic Boyle–van 't Hoff, Arrhenius CPA Toxicity & Cryogenic Dewar Boil-Off Calibration data-reconciliation practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-13-objective-1",
+        "cryobiology-biopreservation-low-temperature-biophysics-13-objective-2",
+        "cryobiology-biopreservation-low-temperature-biophysics-13-objective-3",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-5"
+      ],
+      "question_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-13:lab-bvh-o4-pred",
+        "cryobiology-biopreservation-low-temperature-biophysics-13:lab-arrhenius-a4-pred",
+        "cryobiology-biopreservation-low-temperature-biophysics-13:lab-dewar-d4-d6-audit",
+        "cryobiology-biopreservation-low-temperature-biophysics-13:lab-reconciliation-structured",
+        "cryobiology-biopreservation-low-temperature-biophysics-13:virtual-lab-audit-select",
+        "cryobiology-biopreservation-low-temperature-biophysics-13:lab-blank-reporting-rule"
+      ],
+      "points": 10
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Open-Hardware LN2-Vapor Dewars, Stirling Cryocoolers & Controlled-Rate Freezer Synthetic BOM Economics practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-14-objective-1",
+        "cryobiology-biopreservation-low-temperature-biophysics-14-objective-2",
+        "cryobiology-biopreservation-low-temperature-biophysics-14-objective-3",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-5",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-6"
+      ],
+      "question_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-14:carnot-cryocooler-cop",
+        "cryobiology-biopreservation-low-temperature-biophysics-14:stirling-electrical-power",
+        "cryobiology-biopreservation-low-temperature-biophysics-14:cryostorage-breakeven-audit",
+        "cryobiology-biopreservation-low-temperature-biophysics-14:open-hardware-cryo-structured",
+        "cryobiology-biopreservation-low-temperature-biophysics-14:open-hardware-cryo-select",
+        "cryobiology-biopreservation-low-temperature-biophysics-14:vapor-phase-vs-liquid-storage"
+      ],
+      "points": 10
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone rehearsal: synthetic multi-scale biopreservation protocol audit (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-15-objective-1",
+        "cryobiology-biopreservation-low-temperature-biophysics-15-objective-2",
+        "cryobiology-biopreservation-low-temperature-biophysics-15-objective-3",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-6"
+      ],
+      "question_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-15:capstone-rcryo1-stox",
+        "cryobiology-biopreservation-low-temperature-biophysics-15:capstone-rcryo2-nanowarming",
+        "cryobiology-biopreservation-low-temperature-biophysics-15:capstone-pcryo2-warming-audit",
+        "cryobiology-biopreservation-low-temperature-biophysics-15:capstone-audit-structured",
+        "cryobiology-biopreservation-low-temperature-biophysics-15:capstone-audit-select",
+        "cryobiology-biopreservation-low-temperature-biophysics-15:capstone-rcryo2-remediation"
+      ],
+      "points": 10
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Multi-Scale Cryobiology Trade-Off Synthesis: Osmotic–Toxicity–Vitrification–Nanowarming–Fracture Coupling practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-16-objective-1",
+        "cryobiology-biopreservation-low-temperature-biophysics-16-objective-2",
+        "cryobiology-biopreservation-low-temperature-biophysics-16-objective-3",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-5",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-6"
+      ],
+      "question_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-16:synthesis-warm-load-stox",
+        "cryobiology-biopreservation-low-temperature-biophysics-16:synthesis-slab-thickness-stress",
+        "cryobiology-biopreservation-low-temperature-biophysics-16:synthesis-cnp-cut-audit",
+        "cryobiology-biopreservation-low-temperature-biophysics-16:synthesis-coupling-structured",
+        "cryobiology-biopreservation-low-temperature-biophysics-16:synthesis-coupling-select",
+        "cryobiology-biopreservation-low-temperature-biophysics-16:synthesis-to-case-bridge"
+      ],
+      "points": 10
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Cryopreservation Parameter Identifiability, Kinetic Drift & Non-Clinical Scope Audit practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-17-objective-1",
+        "cryobiology-biopreservation-low-temperature-biophysics-17-objective-2",
+        "cryobiology-biopreservation-low-temperature-biophysics-17-objective-3",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-5",
+        "cryobiology-biopreservation-low-temperature-biophysics-outcome-6"
+      ],
+      "question_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-17:case-m2-high-conc",
+        "cryobiology-biopreservation-low-temperature-biophysics-17:case-m2-near-crossover",
+        "cryobiology-biopreservation-low-temperature-biophysics-17:case-probe-discrimination-snr",
+        "cryobiology-biopreservation-low-temperature-biophysics-17:case-identifiability-structured",
+        "cryobiology-biopreservation-low-temperature-biophysics-17:case-identifiability-select",
+        "cryobiology-biopreservation-low-temperature-biophysics-17:case-conservative-hold-bound"
+      ],
+      "points": 10
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Synthetic multi-scale biopreservation protocol audit milestones M1–M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Cryopreservation parameter identifiability, kinetic drift & non-clinical scope audit case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade, academic credit, clinical certification, or HR credential is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/boyle-vant-hoff-osmotic-synthetic.csv",
+    "labs/cpa-toxicity-arrhenius-synthetic.csv",
+    "labs/cryogenic-dewar-boiloff-cooling-synthetic.csv",
+    "assignments/capstone-rehearsal.csv",
+    "assignments/capstone-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-26",
+      "summary": "Initial AI-assisted original Cryobiology, Biopreservation, Vitrification & Low-Temperature Biophysics course package across 14 proposed weeks (17 modules/lessons, 118 practice items with 17 seeded variants, 2 symbolic items, 2 interactive graph items, 80 retrieval cards, 5 synthetic CSV tables, optional synthetic multi-scale biopreservation protocol capstone audit with separate worked example, and 6 Case studio self-checks). Remains partial, unreviewed, formative-only, strictly computational and synthetic, and non-clinical with zero clinical preservation, human organ transplant, FDA/AATB tissue-bank certification, academic credit, or HR credentialing."
+    }
+  ],
+  "limitations": [
+    "This package is a personal hobby/learning open-source STEM project developed with substantial AI assistance; it is an unreviewed, formative-only educational simulation (version 0.2.0) and provides no academic credit, university equivalency, clinical licensure, or HR credentialing.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All aqueous phase parameters, osmotic equilibrium sweeps, CPA toxicity trajectories, glass-transition blends, nanowarming SAR values, lyophilization cakes, LN2 dewar boil-off curves, and capstone protocols are strictly synthetic-original computational teaching models rather than clinical biobank logs or human specimen datasets.",
+    "Strictly computational, synthetic, and non-clinical: this package makes zero clinical preservation claims, zero human organ transplant or surgical perfusion protocols, zero clinical gamete, embryo, stem-cell, or blood-banking instructions, and zero FDA (21 CFR Part 1271), AATB, FACT, or tissue-bank regulatory certification claims.",
+    "Full 3D thermo-poroelastic finite-element fracture engines, molecular-dynamics ice nucleation solvers, multi-solute non-ideal Pitzer/UNIFAC activity engines, and high-voltage RF/AMF induction hardware designs are not implemented.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances (with tight complement-scaled tolerances on near-100% percentage outcomes).",
+    "Open-hardware LN2-vapor dewar, Stirling cryocooler, and controlled-rate freezer BOM comparisons use arbitrary synthetic unitless currency (CU) rather than live vendor quotes or clinical procurement contracts."
+  ],
+  "intentionally_omitted": [
+    "Clinical biopreservation SOPs, human organ transplant perfusion or cold-ischemia surgical procedures, and clinical gamete, embryo, hematopoietic stem-cell, or blood-bank preservation protocols.",
+    "FDA (21 CFR Part 1271), AATB, FACT, AABB, EU Tissues and Cells Directive, or hospital tissue-bank regulatory certification, QA release sign-off, and cryogenic room-ventilation / OSHA asphyxiation safety licensing.",
+    "Wet-lab liquid nitrogen pressurized vessel operations, RF/magnetic coil high-voltage electrical construction, and live animal or human specimen preservation experiments.",
+    "Summative graded examinations, protected assessment keys, academic credit, HR credentialing, and qualified human subject-matter review."
+  ]
+}

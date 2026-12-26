@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "course_id": "cryobiology-biopreservation-low-temperature-biophysics",
+  "cases": [
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 13). Build the five-link synthetic multi-scale biopreservation screening pipeline for assignments/capstone-rehearsal.csv and assignments/capstone-candidates.csv: compute Link 1 Boyle-van 't Hoff osmotic equilibrium V_eq/V_0 and Kedem-Katchalsky CPA equilibration time constant tau_s, Link 2 Arrhenius CPA chemical toxicity integral J_tox and survival percentage S_tox, Link 3 Gordon-Taylor glass transition T_g and cooling margin ratio B_cool/CCR, Link 4 volumetric nanowarming rate B_w and constrained thermal stress sigma_th, and Link 5 open-hardware cryostorage capital BOM and amortized per-batch cost. Document SI conversions, equations, and synthetic-original provenance.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-15-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I verified unit conversions across M, um/min, K, kJ/mol, kg/m^3, W/kg, MPa, K^-1, and synthetic CU, implementing all five coupled screening equations accurately.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I separated dual-sided sub-conditions across every link (osmotic V_eq and tau_s; toxicity S_tox; vitrification T_g and B_cool/CCR; nanowarming B_w and fracture stress sigma_th; capital BOM and per-batch cost).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I labeled all records synthetic-original and documented every idealizing biophysical assumption explicitly.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 13). Reconcile rehearsal configurations R_CRYO_1 and R_CRYO_2 against all five synthetic screens and confirm numerical agreement with assignments/capstone-worked-example.md. Explain physically why R_CRYO_2 clears osmotic (V_eq/V_0 = 0.5500, tau_s = 2.00 min) and vitrification (T_g = 148.14 K, margin 1.60) yet fails toxicity (76.37% at 291.15 K), warming/fracture (62.22 K/min < 85.0 K/min CWR and 4.00 MPa > 3.20 MPa), and economics (22000 CU BOM, 108.00 CU/batch).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-15-objective-1",
+        "cryobiology-biopreservation-low-temperature-biophysics-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced every quantitative output for R_CRYO_1 and R_CRYO_2 within rounding against assignments/capstone-worked-example.md.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I reported independent per-link pass/fail flags without collapsing independent biophysical failure modes into a composite score.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I traced R_CRYO_2's failures directly to warm 291.15 K CPA loading, insufficient 7.0 kg/m^3 nanoparticle dosing, excessive 10.0 K thermal gradient, and oversized capital BOM.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link screening table for evaluation candidates P_CRYO_1 through P_CRYO_4, confirm P_CRYO_2 as the unique all-pass protocol, and diagnose each failing candidate's bottlenecks (including P_CRYO_4 clearing the 18000 CU capital BOM ceiling yet failing the 75.0 CU/batch amortization benchmark at 100.00 CU/batch).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-15-objective-2",
+        "cryobiology-biopreservation-low-temperature-biophysics-14-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed all five links accurately for P_CRYO_1 through P_CRYO_4 and confirmed P_CRYO_2 as the unique all-pass configuration.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I distinguished P_CRYO_1's osmotic shrinkage/permeation and BOM failures, P_CRYO_3's low-w_1 vitrification and thermal-gradient fracture failures, and P_CRYO_4's warm toxicity, low-cNP devitrification, and batch-amortization failures.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I documented key parametric sensitivities (Arrhenius loading-temperature leverage, quadratic slab-thickness stress scaling, and linear nanoparticle warming scaling).",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 13). Run a coupled multi-scale sensitivity and identifiability audit on baseline R_CRYO_1: warm CPA loading temperature by +12.0 K (277.15 to 289.15 K), enlarge vitrified slab half-thickness 1.5x (raising parabolic thermal gradient 2.25x from 6.0 to 13.5 K), and cut nanoparticle concentration by -35% (12.0 to 7.8 kg/m^3); identify which screens flip from pass to fail, and explain why a single-concentration toxicity reading cannot separate quadratic from cubic concentration-exponent kinetics.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-15-objective-2",
+        "cryobiology-biopreservation-low-temperature-biophysics-16-objective-2",
+        "cryobiology-biopreservation-low-temperature-biophysics-17-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I quantified S_tox dropping from 94.18% to 80.30% (+12 K load temperature), thermal stress rising from 2.40 to 5.40 MPa (1.5x slab thickness), and nanowarming rate dropping from 106.67 to 69.33 K/min (-35% c_NP), flagging all three threshold crossings.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I contrasted linear volumetric nanowarming elasticity (+1) against quadratic conductive slab-stress elasticity (+2) and steep exponential Arrhenius toxicity sensitivity.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I diagnosed rank-1 (k, alpha) toxicity degeneracy at single C_0 = 4.00 M and specified multi-concentration orthogonal probes.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Author the scope and non-clinical limitations memo: state at least two physical model idealizations (for example, constant-concentration toxicity integral ignoring Kedem-Katchalsky CPA transient lag, uniform nanoparticle SAR neglecting agglomeration hot spots, linear elastic glass stress omitting viscoelastic relaxation near T_g, or single-step non-permeating osmotic equilibrium proxy), propose a concrete computational analytical bound for each, and explicitly disclaim clinical biopreservation, human organ transplantation, clinical gamete/embryo/blood-bank preservation, FDA/AATB tissue-bank certification, academic credit, and HR credentialing.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I documented at least two explicit biophysical idealizations in the five-link synthetic biopreservation audit.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed a concrete computational analytical bounding check or sensitivity test for each idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed clinical preservation, human organ transplantation, clinical tissue/blood/gamete banking, FDA or AATB regulatory certification, academic credit, and HR credentialing.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "cryobiology-biopreservation-low-temperature-biophysics:case",
+      "prompt": "A synthetic isothermal CPA toxicity calibration at T_0 = 277.15 K and single concentration C_0 = 4.00 M logs instantaneous hazard rate r_meas = 0.0320 min^-1 (measurement noise floor sigma_r = 0.0010 min^-1)\u2014equally reproduced by quadratic Model M1 (r_1 = 0.00200 C^2) and cubic Model M2 (r_2 = 0.000500 C^3)\u2014alongside a single-temperature permeability L_p(T_0) entry and a single-time-point osmotic volume snapshot. Prove via sensitivity Jacobian rank why scalar single-point measurements leave toxicity (k, alpha), Arrhenius permeability (L_p,ref, E_a), and coupled transport (L_p, P_s) degenerate; compute M1-vs-M2 separation at C = 6.00 M (36.0 sigma) and C = 4.20 M (1.76 sigma); design minimal orthogonal computational probes (multi-concentration toxicity sweeps with osmolality controls, multi-temperature permeability sweeps, and time-resolved shrink-swell curves); carry M2's conservative 0.976 min hold-time ceiling at 6.00 M under unresolved ambiguity; and close with an explicit non-clinical, non-transplant, zero human organ / tissue-bank / FDA certification scope audit.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "cryobiology-biopreservation-low-temperature-biophysics-13-objective-3",
+        "cryobiology-biopreservation-low-temperature-biophysics-16-objective-3",
+        "cryobiology-biopreservation-low-temperature-biophysics-17-objective-1",
+        "cryobiology-biopreservation-low-temperature-biophysics-17-objective-2",
+        "cryobiology-biopreservation-low-temperature-biophysics-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I proved Jacobian rank-1 deficiency for single-concentration toxicity (k, alpha), single-temperature Arrhenius permeability (L_p,ref, E_a), and single-time-point coupled transport (L_p, P_s).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I computed M1 vs M2 predictions at C = 6.00 M (0.0720 vs 0.1080 min^-1, gap 0.0360, 36.0 sigma) and C = 4.20 M (0.03528 vs 0.03704 min^-1, gap 0.001764, 1.76 sigma) against sigma_r = 0.0010 min^-1.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I designed minimal orthogonal probes (multi-concentration toxicity + osmotic control, multi-temperature L_p sweep, time-resolved shrink-swell curve) and noted osmotic shock as an unmodeled confounder.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I carried conservative worst-case hold-time bounds (M2's 0.976 min ceiling vs M1's 1.463 min at 6.00 M) and explicitly disclaimed clinical preservation, human organ transplant, tissue-bank/FDA certification, and academic credit.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}
