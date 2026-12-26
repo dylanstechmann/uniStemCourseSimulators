@@ -637,6 +637,26 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "secondary_zones": ("bio-lab", "gene-editing-evidence"),
         "rationale": "Quantitative nucleosome/chromatin kinetics, CpG methylation maintenance-drift ODEs, bulk cell-type deconvolution and Simpson-paradox clock confounding audits, Gompertz-Makeham/Cox survival calibration, and targeted amplicon QC assay economics anchor computational aging-biomarker modeling in medical-research alongside bio-lab sequencing QC and gene-editing-evidence workflows.",
     },
+    "cryobiology-biopreservation-low-temperature-biophysics": {
+        "primary_zone": "bio-lab",
+        "secondary_zones": ("medical-research", "life-support"),
+        "rationale": "Synthetic Boyle-van 't Hoff osmotic equilibrium, Kedem-Katchalsky CPA transport, Mazur cooling kinetics, Gordon-Taylor vitrification, volumetric nanowarming, lyophilization, and LN2-vapor/Stirling cryostorage boil-off models anchor biopreservation metrology in bio-lab while supporting medical-research storage literacy and life-support cryogenic thermal budgets.",
+    },
+    "mass-spectrometry-proteomics-bioanalytical-instrumentation": {
+        "primary_zone": "bio-lab",
+        "secondary_zones": ("medical-research", "fabrication-yard"),
+        "rationale": "Ion mass-to-charge physics, ESI/MALDI ionization, quadrupole Mathieu stability, TOF/Orbitrap/FT-ICR resolution scaling, LC-MS/MS proteomics target-decoy FDR, isotope-dilution quantification, spectral flow unmixing, and foreline vacuum conductance models anchor quantitative bioanalytical instrumentation in bio-lab alongside medical-research assay interpretation and fabrication-yard open-hardware vacuum/optics BOMs.",
+    },
+    "optimal-control-state-estimation-robot-manipulation": {
+        "primary_zone": "robotics-bay",
+        "secondary_zones": ("drone-ops", "fabrication-yard"),
+        "rationale": "Controllability/observability Gramians, Pontryagin/HJB optimality, continuous/discrete LQR, Kalman/EKF/UKF/particle state estimation, receding-horizon QP MPC, operational-space impedance/hybrid force control, friction-cone grasp mechanics, and open-hardware QDD manipulator BOM models anchor compliant manipulation in robotics-bay alongside drone-ops state estimation and fabrication-yard actuation hardware.",
+    },
+    "plasma-physics-fusion-vacuum-cryogenic-systems": {
+        "primary_zone": "life-support",
+        "secondary_zones": ("fabrication-yard", "training-center"),
+        "rationale": "Synthetic Debye shielding, guiding-center drifts, ideal/resistive MHD equilibrium and stability, D-T Lawson power balance, Knudsen free-molecular UHV conductance/pump-down ODEs, and NbTi/Nb3Sn/REBCO superconducting magnet quench and MLI cryoplant budgets anchor advanced energy, vacuum, and cryogenic facility modeling in life-support alongside fabrication-yard UHV/PVD hardware and training-center plasma physics literacy.",
+    },
 }
 
 

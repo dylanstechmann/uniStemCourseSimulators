@@ -724,9 +724,11 @@ def test_real_repository_exposes_degree_tracks_and_expanded_course_routes():
         "track-water-environmental-regenerative-infrastructure",
         "track-biomedical-imaging-quantitative-diagnostics",
         "track-geroscience-epigenetics-longevity-systems",
+        "track-bioanalytical-proteomics-cryopreservation",
+        "track-plasma-fusion-vacuum-cryogenic-engineering",
     ]
     assert [track.track_group for track in curriculum.degree_tracks[:4]] == ["mission"] * 4
-    assert [track.track_group for track in curriculum.degree_tracks[4:]] == ["discipline"] * 18
+    assert [track.track_group for track in curriculum.degree_tracks[4:]] == ["discipline"] * 20
     assert len(repository.catalog()) == 102
     for track in curriculum.degree_tracks:
         assert track.track_group in ("mission", "discipline")

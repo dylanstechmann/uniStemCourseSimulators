@@ -75,25 +75,30 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
     ),
   ).toBeVisible();
 
-  expect(curriculum.degree_tracks).toHaveLength(22);
+  expect(curriculum.degree_tracks).toHaveLength(24);
+  const totalProjects = curriculum.degree_tracks.reduce(
+    (sum, track) => sum + track.hands_on_projects.length,
+    0,
+  );
+  expect(totalProjects).toBe(71);
   for (const track of curriculum.degree_tracks) {
     await expect(
       tracksSection.locator("summary", { hasText: track.title }),
     ).toBeVisible();
   }
 
-  // Verify Wave 14–18 group filters ("All tracks", "Interdisciplinary missions", "Discipline degrees") and Degree Track keyword search.
+  // Verify Wave 14–19 group filters ("All tracks", "Interdisciplinary missions", "Discipline degrees") and Degree Track keyword search.
   const trackFilterGroup = tracksSection.getByRole("group", {
     name: "Filter degree tracks by type",
   });
   await expect(trackFilterGroup).toBeVisible();
   await expect(
-    trackFilterGroup.getByRole("button", { name: "All tracks (22)" }),
+    trackFilterGroup.getByRole("button", { name: "All tracks (24)" }),
   ).toHaveAttribute("aria-pressed", "true");
   await trackFilterGroup
-    .getByRole("button", { name: "Discipline degrees (18)" })
+    .getByRole("button", { name: "Discipline degrees (20)" })
     .click();
-  await expect(tracksSection.locator("details.track-card")).toHaveCount(18);
+  await expect(tracksSection.locator("details.track-card")).toHaveCount(20);
   await expect(
     tracksSection.locator("summary", {
       hasText: "Biomedical Engineering (BME)",
@@ -109,12 +114,23 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
       hasText: "Geroscience, Epigenetics & Quantitative Aging Biology",
     }),
   ).toBeVisible();
+  await expect(
+    tracksSection.locator("summary", {
+      hasText:
+        "Bioanalytical Instrumentation, Proteomics & Biopreservation Engineering",
+    }),
+  ).toBeVisible();
+  await expect(
+    tracksSection.locator("summary", {
+      hasText: "Plasma Physics, Fusion Energy, High-Vacuum & Cryogenic Systems",
+    }),
+  ).toBeVisible();
   await trackFilterGroup
-    .getByRole("button", { name: "All tracks (22)" })
+    .getByRole("button", { name: "All tracks (24)" })
     .click();
-  await expect(tracksSection.locator("details.track-card")).toHaveCount(22);
+  await expect(tracksSection.locator("details.track-card")).toHaveCount(24);
 
-  // Wave 18: Degree Track keyword filter narrows tracks and clears cleanly.
+  // Wave 18–19: Degree Track keyword filter narrows tracks and clears cleanly.
   const trackSearchInput = tracksSection.getByRole("searchbox", {
     name: "Filter degree tracks",
   });
@@ -128,7 +144,7 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
   await tracksSection
     .getByRole("button", { name: "Clear track search" })
     .click();
-  await expect(tracksSection.locator("details.track-card")).toHaveCount(22);
+  await expect(tracksSection.locator("details.track-card")).toHaveCount(24);
 
   // Expand the Regenerative Medicine & Bioengineering track via keyboard.
   const regenTrack = curriculum.degree_tracks.find(
@@ -169,7 +185,7 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
     }),
   ).toBeVisible();
 
-  // Wave 17: Pin target track -> "Pinned targets (1)" pill -> unpin falls back cleanly to All tracks (20) with zero API writes.
+  // Wave 17–19: Pin target track -> "Pinned targets (1)" pill -> unpin falls back cleanly to All tracks (24) with zero API writes.
   const pinButton = regenCard.getByRole("button", {
     name: `Pin target track for ${regenTrack.title}`,
   });
@@ -185,7 +201,7 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
   await pinButton.click();
   await expect(pinButton).toHaveAttribute("aria-pressed", "false");
   await expect(pinnedFilterBtn).toBeHidden();
-  await expect(tracksSection.locator("details.track-card")).toHaveCount(22);
+  await expect(tracksSection.locator("details.track-card")).toHaveCount(24);
 
   await expectBasicAccessibility(page);
 
