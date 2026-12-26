@@ -5544,6 +5544,283 @@
           "2026-12-24 (0.4.0): Original synthetic nuclear materials interactive graph item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-5:dnbr-chf-thermal-margin-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion boiling-crisis DNBR and CHF thermal-margin audit for a synthetic symmetric cosine-heated PWR-like subchannel of active height H = 3.60 m (z in [-1.80, +1.80] m), mass flow rate m_dot = 0.340 kg/s, latent heat h_fg = 1.150 MJ/kg, inlet equilibrium quality x_in = -0.150, rod outer diameter D_o = 9.50 mm, peak linear heat rate q'_0 = 54.0 kW/m (q'(z) = q'_0 * cos(pi*z/H)), and synthetic uniform-flux CHF correlation q''_CHF,u(z) = 2.70 * [1 - 1.80 * x_e(z)] MW/m^2 at G = G_ref. Audit midplane z = 0.00 m (Tong factor F_Tong = 1.02) vs. downstream z_1 = +0.60 m (F_Tong = 1.14) against an illustrative synthetic target MDNBR >= 1.40.",
+      "response_fields": [
+        {
+          "id": "axial_equilibrium_quality",
+          "type": "single_choice",
+          "prompt": "Using x_e(z) = x_in + (q'_0 * H / (pi * m_dot * h_fg)) * [1 + sin(pi*z/H)], what are the local equilibrium qualities x_e(0) at midplane and x_e(+0.60 m) downstream?",
+          "options": [
+            "x_e(0) = -0.0709 and x_e(+0.60 m) = +0.00826 (using half the channel enthalpy integral)",
+            "x_e(0) = +0.00826 and x_e(+0.60 m) = +0.08739",
+            "x_e(0) = +0.00826 and x_e(+0.60 m) = -0.0709 (subtracting sin(pi/6) instead of adding)",
+            "x_e(0) = +0.1583 and x_e(+0.60 m) = +0.2374 (omitting negative inlet subcooling x_in = -0.150)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "midplane_vs_downstream_dnbr",
+          "type": "single_choice",
+          "prompt": "Compare local heat flux q''(z) = q'(z)/(pi*D_o), uniform CHF q''_CHF,u(z), and Tong-corrected DNBR_nu(z) = q''_CHF,u(z)/(F_Tong(z) * q''(z)) at z = 0.00 m vs. z_1 = +0.60 m against the 1.40 synthetic margin floor.",
+          "options": [
+            "At z = 0: q'' = 1.809 MW/m^2, q''_CHF,u = 2.660 MW/m^2, DNBR_nu = 1.441 (passes >= 1.40); at z_1 = +0.60 m: q'' = 1.567 MW/m^2, q''_CHF,u = 2.275 MW/m^2, DNBR_nu = 1.274 (fails < 1.40, demonstrating downstream MDNBR shift above midplane)",
+            "At z = 0: DNBR_nu = 1.441; at z_1 = +0.60 m: DNBR_nu = 1.655 because cosine flux drops by cos(30 deg) = 0.866 faster than CHF falls",
+            "At z = 0: DNBR_nu = 1.470; at z_1 = +0.60 m: DNBR_nu = 1.452, so both stations pass the 1.40 synthetic margin floor (omitting F_Tong)",
+            "At z = 0: q'' = 1.809 MW/m^2 and DNBR_nu = 1.274 (fails); at z_1 = +0.60 m: DNBR_nu = 1.441 (passes)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "allowable_flux_derate_audit",
+          "type": "single_choice",
+          "prompt": "Holding local x_e(+0.60 m) = +0.08739 and F_Tong = 1.14 fixed as a conservative first estimate, what maximum local heat flux q''_allow(+0.60 m) restores DNBR_nu = 1.40, what percent local flux reduction is implied, and why is a true channel-power derate slightly smaller?",
+          "options": [
+            "q''_allow = 1.625 MW/m^2 (requiring no reduction because F_Tong multiplies the numerator)",
+            "q''_allow = 1.240 MW/m^2, requiring a 20.9% flux reduction, and a true channel derate requires an even larger reduction because lowering power raises x_e",
+            "q''_allow = 1.426 MW/m^2 (a 9.02% local flux reduction from 1.567 MW/m^2); a true channel-power derate is slightly smaller because reducing power also lowers x_e(+0.60 m) and raises q''_CHF,u",
+            "q''_allow = 1.500 MW/m^2 (a 4.28% local flux reduction), unaffected by equilibrium quality feedback"
+          ],
+          "points": 1
+        },
+        {
+          "id": "dnb_vs_dryout_and_scope_gate",
+          "type": "single_choice",
+          "prompt": "Which physical distinction separates DNB from annular dryout, and what scope exclusion governs this synthetic boiling-crisis audit?",
+          "options": [
+            "DNB occurs only at high quality (x_e > 0.4) via liquid-film depletion, and passing MDNBR >= 1.40 certifies commercial fuel reload licensing",
+            "Subcooled/low-quality DNB is driven by local vapor-blanketing bubble crowding (audited via local DNBR with Tong axial memory), whereas high-quality annular dryout is driven by integral liquid-film evaporation/entrainment (audited via Critical Power Ratio CPR); this synthetic correlation excludes NRC regulatory licensing, proprietary CHF look-up table qualification, and operational plant limits",
+            "DNB and dryout share identical wall-temperature excursion severity and both depend solely on inlet temperature",
+            "Evaluating linear-quality CHF at z = 0 and z = +0.60 m replaces subchannel cross-flow codes and ASME thermal-hydraulic qualification"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-5-objective-1",
+        "nuclear-thermal-hydraulics-materials-5-objective-2",
+        "nuclear-thermal-hydraulics-materials-5-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "axial_equilibrium_quality",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "midplane_vs_downstream_dnbr",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "allowable_flux_derate_audit",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "dnb_vs_dryout_and_scope_gate",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "axial_equilibrium_quality",
+            "criterion": "Integrates cosine linear heat rate to obtain equilibrium quality at midplane and downstream.",
+            "points": 1,
+            "evidence": [
+              "Delta x_half = (54000 * 3.60) / (pi * 0.340 * 1.150e6) = 0.15826",
+              "x_e(0) = -0.150 + 0.15826 = +0.00826",
+              "x_e(+0.60 m) = -0.150 + 1.5 * 0.15826 = +0.08739"
+            ]
+          },
+          {
+            "id": "midplane_vs_downstream_dnbr",
+            "criterion": "Evaluates Tong-corrected DNBR at z = 0 and z = +0.60 m, diagnosing the downstream MDNBR violation.",
+            "points": 1,
+            "evidence": [
+              "z = 0: q'' = 1.809 MW/m^2, q''_CHF,u = 2.660 MW/m^2, DNBR_nu = 1.441 >= 1.40",
+              "z = +0.60 m: q'' = 1.567 MW/m^2, q''_CHF,u = 2.275 MW/m^2, DNBR_nu = 1.274 < 1.40"
+            ]
+          },
+          {
+            "id": "allowable_flux_derate_audit",
+            "criterion": "Sizes allowable heat flux for DNBR_nu = 1.40 and explains coupled quality-feedback conservatism.",
+            "points": 1,
+            "evidence": [
+              "q''_allow = 2.2753 / (1.14 * 1.40) = 1.426 MW/m^2 (9.02% reduction)",
+              "lowering channel power also reduces x_e(+0.60 m), raising q''_CHF,u"
+            ]
+          },
+          {
+            "id": "dnb_vs_dryout_and_scope_gate",
+            "criterion": "Distinguishes local DNB from integral dryout (CPR) and enforces non-licensing synthetic scope.",
+            "points": 1,
+            "evidence": [
+              "DNB = local low-quality bubble crowding; dryout = high-quality film depletion",
+              "excludes NRC licensing, proprietary CHF tables, and operational plant limits"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute x_e(z) = x_in + (q'_0*H/(pi*m_dot*h_fg))*(1 + sin(pi*z/H)), q''(z) = (q'_0/(pi*D_o))*cos(pi*z/H), q''_CHF,u = 2.70*(1 - 1.80*x_e), and DNBR_nu = q''_CHF,u/(F_Tong*q'').",
+        "solution": "x_e rises from +0.00826 at z = 0 to +0.08739 at z = +0.60 m. Although q'' drops from 1.809 to 1.567 MW/m^2, rising quality and Tong F_Tong = 1.14 push DNBR_nu from 1.441 (passes >= 1.40) down to 1.274 (fails < 1.40). Restoring DNBR_nu = 1.40 at fixed x_e requires q''_allow = 1.426 MW/m^2 (-9.02%; true channel derate is slightly smaller via reduced x_e), strictly within synthetic non-licensing scope.",
+        "lesson_ids": [
+          "nuclear-thermal-hydraulics-materials-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic nuclear thermal-hydraulics multi-criterion structured analytic-rubric item authored on 2026-12-26 for Wave 19D-3B; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-10:cladding-hoop-stress-dpa-swelling-budget-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion structural cladding hoop-stress, dpa void-swelling, irradiation-creep, and embrittlement budget for a synthetic thin-wall cylindrical alloy tube (mean radius r_m = 4.50 mm, wall thickness t = 0.600 mm, net internal pressure differential Delta p = 16.0 MPa) exposed to fast neutron flux phi_f = 2.50 x 10^14 cm^-2*s^-1 (damage cross section sigma_d = 9.00 x 10^-22 cm^2) for 4.00 years (1 yr = 3.1536 x 10^7 s). Synthetic alloy parameters: steady swelling rate S_0 = 0.250 %/dpa above incubation dpa_0 = 12.0 dpa (illustrative ceiling 4.00% volumetric swelling); irradiation creep B_0 = 2.00 x 10^-6 MPa^-1*dpa^-1 and D_0 = 8.00 x 10^-5 MPa^-1 driven by von Mises equivalent stress sigma_eq = (sqrt(3)/2)*sigma_theta; dispersed-barrier hardening M = 3.06, alpha_b = 0.35, mu_s = 8.00 x 10^4 MPa, b = 2.50 x 10^-10 m, loop density N_d = 3.60 x 10^22 m^-3, diameter d_d = 4.00 nm, and C_DBTT = 0.55 K/MPa.",
+      "response_fields": [
+        {
+          "id": "dpa_and_void_swelling_budget",
+          "type": "single_choice",
+          "prompt": "What are the cumulative damage dose (dpa), volumetric void swelling Delta V/V_0 = S_0*(dpa - dpa_0), isotropic linear/diametral swelling Delta L/L_0 ≈ (Delta V/V_0)/3, and margin against the 4.00% synthetic cap?",
+          "options": [
+            "28.38 dpa, Delta V/V_0 = 7.096%, Delta L/L_0 = 2.365%, failing by +3.10 pp (omitting incubation dpa_0 = 12.0)",
+            "7.10 dpa (1-year dose only), Delta V/V_0 = 0.000% (below incubation dpa_0 = 12.0), passing with full margin",
+            "28.38 dpa, Delta V/V_0 = 4.096% (Delta L/L_0 = 1.365%), exceeding the illustrative 4.00% volumetric swelling ceiling by +0.096 percentage points",
+            "28.38 dpa, Delta V/V_0 = 4.096% and Delta L/L_0 = 4.096%, passing because linear swelling equals volumetric swelling"
+          ],
+          "points": 1
+        },
+        {
+          "id": "hoop_stress_and_irradiation_creep",
+          "type": "single_choice",
+          "prompt": "Evaluate thin-wall cladding hoop stress sigma_theta = Delta p * r_m / t, von Mises equivalent stress sigma_eq = (sqrt(3)/2)*sigma_theta, and total irradiation creep strain epsilon_irr = B_0*sigma_eq*dpa + D_0*sigma_eq*(Delta V/V_0).",
+          "options": [
+            "sigma_theta = 120.0 MPa, sigma_eq = 103.9 MPa, giving SIPA creep 0.590% + swelling-coupled creep 0.034% = 0.624% total irradiation creep strain",
+            "sigma_theta = 120.0 MPa, sigma_eq = 120.0 MPa, giving total irradiation creep strain 0.721% (omitting biaxial von Mises factor sqrt(3)/2)",
+            "sigma_theta = 60.0 MPa (axial stress only), sigma_eq = 52.0 MPa, giving total irradiation creep strain 0.312%",
+            "sigma_theta = 120.0 MPa, sigma_eq = 103.9 MPa, giving total irradiation creep strain 3.996% (multiplying D_0 by swelling in % rather than fraction 0.04096)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "dispersed_barrier_hardening_and_dbtt",
+          "type": "single_choice",
+          "prompt": "Compute the dispersed-barrier yield stress increment Delta sigma_y = M*alpha_b*mu_s*b*sqrt(N_d*d_d) and resulting brittle transition shift Delta DBTT = C_DBTT * Delta sigma_y.",
+          "options": [
+            "Delta sigma_y = 84.0 MPa and Delta DBTT = 46.2 K (omitting Taylor factor M = 3.06)",
+            "Delta sigma_y = 257.0 MPa and Delta DBTT = 141.4 K",
+            "Delta sigma_y = 734.4 MPa and Delta DBTT = 403.9 K (omitting obstacle strength alpha_b = 0.35)",
+            "Delta sigma_y = 257.0 MPa and Delta DBTT = 467.3 K (dividing by C_DBTT instead of multiplying)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "homologous_window_and_scope_gate",
+          "type": "single_choice",
+          "prompt": "Why does void swelling peak inside an intermediate 0.30-0.55 T_m homologous temperature window, and what engineering scope boundary applies to this budget?",
+          "options": [
+            "Swelling increases monotonically with temperature up to the melting point T_m, and meeting 4.0% synthetic swelling qualifies ASME nuclear vessel certification",
+            "At low T (< 0.30 T_m) vacancies are immobile so mutual recombination dominates; at high T (> 0.55 T_m) thermal vacancy emission dissolves voids; this synthetic budget excludes NRC cladding qualification, ASME fracture-code certification, and operational reactor licensing",
+            "Void swelling peaks below 0.20 T_m where dislocation climb is fastest, and irradiation creep fully prevents DBTT embrittlement",
+            "Linear S_0*(dpa - dpa_0) captures thermal creep, hydride reorientation, and PCMI stress concentration identically across all alloys"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-10-objective-1",
+        "nuclear-thermal-hydraulics-materials-10-objective-2",
+        "nuclear-thermal-hydraulics-materials-10-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "dpa_and_void_swelling_budget",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "hoop_stress_and_irradiation_creep",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "dispersed_barrier_hardening_and_dbtt",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "homologous_window_and_scope_gate",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "dpa_and_void_swelling_budget",
+            "criterion": "Computes 4-year dpa dose, post-incubation volumetric/linear void swelling, and margin deficit.",
+            "points": 1,
+            "evidence": [
+              "dpa = 9.00e-22 * 2.50e14 * 3.1536e7 * 4.00 = 28.38 dpa",
+              "Delta V/V_0 = 0.250 * (28.38 - 12.0) = 4.096% (> 4.00% cap); Delta L/L_0 = 1.365%"
+            ]
+          },
+          {
+            "id": "hoop_stress_and_irradiation_creep",
+            "criterion": "Evaluates thin-wall hoop stress, von Mises equivalent stress, and SIPA + swelling-coupled creep strain.",
+            "points": 1,
+            "evidence": [
+              "sigma_theta = 16.0 * 4.50 / 0.600 = 120.0 MPa; sigma_eq = 103.9 MPa",
+              "epsilon_irr = 0.590% (SIPA) + 0.034% (swelling-coupled) = 0.624%"
+            ]
+          },
+          {
+            "id": "dispersed_barrier_hardening_and_dbtt",
+            "criterion": "Applies dispersed-barrier loop hardening to obtain Delta sigma_y and Delta DBTT.",
+            "points": 1,
+            "evidence": [
+              "Delta sigma_y = 3.06 * 0.35 * 8.00e4 * 2.50e-10 * sqrt(1.44e14) = 257.0 MPa",
+              "Delta DBTT = 0.55 * 257.0 = 141.4 K"
+            ]
+          },
+          {
+            "id": "homologous_window_and_scope_gate",
+            "criterion": "Explains 0.30-0.55 T_m swelling window cutoffs and enforces non-licensing synthetic scope.",
+            "points": 1,
+            "evidence": [
+              "low-T recombination (< 0.30 T_m) and high-T thermal vacancy emission (> 0.55 T_m)",
+              "excludes NRC qualification, ASME fracture certification, and operational licensing"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute dpa = sigma_d*phi_f*t, Delta V/V_0 = S_0*(dpa - dpa_0), sigma_theta = Delta p*r_m/t, sigma_eq = (sqrt(3)/2)*sigma_theta, epsilon_irr using fractional swelling, and Delta sigma_y = M*alpha_b*mu_s*b*sqrt(N_d*d_d).",
+        "solution": "Four-year exposure yields 28.38 dpa, volumetric swelling 4.096% (exceeding the 4.00% synthetic ceiling; linear swelling 1.365%), hoop stress 120.0 MPa (sigma_eq = 103.9 MPa), irradiation creep 0.624% (0.590% SIPA + 0.034% swelling-coupled), Delta sigma_y = 257.0 MPa, and Delta DBTT = 141.4 K. Void swelling peaks in 0.30-0.55 T_m between low-T recombination and high-T thermal emission, strictly within synthetic non-licensing scope.",
+        "lesson_ids": [
+          "nuclear-thermal-hydraulics-materials-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic nuclear materials multi-criterion structured analytic-rubric item authored on 2026-12-26 for Wave 19D-3B; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
     }
   ]
 }
