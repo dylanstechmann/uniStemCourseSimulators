@@ -1253,22 +1253,34 @@ test("Wave 18: My learning reading progress & due badges, LessonStudy paired str
     expect(readFileSync(csvPath!, "utf8")).toContain("Flip angle");
     await expectWcagAA(page);
 
-    // QuickJumpDialog ArrowDown + Enter keyboard navigation to My learning workspace shortcut
+    // QuickJumpDialog ArrowDown + Enter keyboard navigation to the 2nd option (My notes)
     await page.keyboard.press("Control+k");
     const dialog = page.locator("dialog.quick-jump-dialog");
     await expect(dialog).toBeVisible();
     const combo = dialog.getByRole("combobox", {
       name: "Jump to course, tool, or bench lab",
     });
-    await combo.fill("My learning");
-    await expect(
-      dialog.getByRole("option", { name: /My learning/ }).first(),
-    ).toHaveAttribute("aria-selected", "true");
+    const quickJumpOptions = dialog.getByRole("option");
+    const firstOption = quickJumpOptions.nth(0);
+    const secondOption = quickJumpOptions.nth(1);
+    await expect(firstOption).toHaveAttribute("aria-selected", "true");
+    const secondOptionId = await secondOption.getAttribute("id");
+    expect(secondOptionId).toBeTruthy();
+    await combo.press("ArrowDown");
+    await expect(secondOption).toHaveAttribute("aria-selected", "true");
+    await expect(firstOption).toHaveAttribute("aria-selected", "false");
+    await expect(combo).toHaveAttribute(
+      "aria-activedescendant",
+      secondOptionId!,
+    );
     await combo.press("Enter");
     await expect(dialog).toBeHidden();
+    await expect(page).toHaveURL(/#\/notebook$/);
+
+    // Navigate to My learning and verify GET /api/v1/learning/summary reading progress bar & card badge
+    await page.getByRole("link", { name: /My learning/ }).click();
     await expect(page).toHaveURL(/#\/learning$/);
 
-    // Verify GET /api/v1/learning/summary reading progress bar & due-card badge
     const courseCard = page.locator(".learning-course-card", {
       hasText: "Biomedical Imaging Physics",
     });
@@ -1278,8 +1290,14 @@ test("Wave 18: My learning reading progress & due badges, LessonStudy paired str
     ).toBeVisible();
     await expect(courseCard.locator("progress")).toHaveAttribute("value", "1");
     await expect(courseCard.locator("progress")).toHaveAttribute("max", "17");
-    await expect(courseCard.locator(".learning-due-badge")).toContainText(
-      "80 cards due",
+    const cardBadge = courseCard.locator("span.learning-due-badge");
+    await expect(cardBadge).toHaveClass(/is-new/);
+    await expect(cardBadge).toHaveText("80 new cards");
+    await expect(
+      courseCard.getByRole("link", { name: "Review queue", exact: true }),
+    ).toHaveAttribute(
+      "href",
+      "#/course/biomedical-imaging-medical-physics-diagnostics/review",
     );
     await expectWcagAA(page);
   } finally {

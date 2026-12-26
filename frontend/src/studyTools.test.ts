@@ -1,5 +1,5 @@
-import { readdirSync } from "node:fs";
-import { resolve } from "node:path";
+import { readdirSync, readFileSync } from "node:fs";
+import { dirname, relative, resolve } from "node:path";
 import katex from "katex";
 import { describe, expect, it } from "vitest";
 import { studyToolCatalog } from "./studyToolCatalog";
@@ -2623,5 +2623,67 @@ describe("Wave 18C-1 new course study tools & equation search index", () => {
       }
     }
     expect(coveredCourses.size).toBe(diskCourses.size);
+  });
+
+  it("forbids production source files from importing eager studyTools or studyToolCurves barrels", () => {
+    const srcDir = resolve(process.cwd(), "src");
+    const forbiddenBarrels = new Set([
+      resolve(srcDir, "studyTools"),
+      resolve(srcDir, "studyToolCurves"),
+    ]);
+    const excludedFiles = new Set([
+      resolve(srcDir, "studyTools.ts"),
+      resolve(srcDir, "studyToolCurves.ts"),
+    ]);
+    const directBarrelPattern =
+      /^(?:\.\.?\/)+(?:studyTools|studyToolCurves)(?:\.[cm]?[jt]sx?)?$/;
+    const importSpecifierPattern =
+      /(?:from\s+|import\s*\(\s*|import\s+)(["'])([^"']+)\1/g;
+
+    const productionFiles: string[] = [];
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const fullPath = resolve(dir, entry.name);
+        if (entry.isDirectory()) {
+          walk(fullPath);
+          continue;
+        }
+        if (
+          !entry.isFile() ||
+          !/\.tsx?$/.test(entry.name) ||
+          /\.test\.tsx?$/.test(entry.name) ||
+          excludedFiles.has(fullPath)
+        ) {
+          continue;
+        }
+        productionFiles.push(fullPath);
+      }
+    };
+    walk(srcDir);
+
+    expect(productionFiles.length).toBeGreaterThan(20);
+
+    const offenders: string[] = [];
+    for (const filePath of productionFiles) {
+      const source = readFileSync(filePath, "utf8")
+        .replace(/\/\*[\s\S]*?\*\//g, "")
+        .replace(/^\s*\/\/.*$/gm, "");
+      for (const match of source.matchAll(importSpecifierPattern)) {
+        const specifier = match[2];
+        if (!specifier.startsWith(".")) continue;
+        const resolved = resolve(
+          dirname(filePath),
+          specifier.replace(/\.[cm]?[jt]sx?$/, ""),
+        );
+        if (
+          forbiddenBarrels.has(resolved) ||
+          directBarrelPattern.test(specifier)
+        ) {
+          offenders.push(`${relative(srcDir, filePath)} -> ${specifier}`);
+        }
+      }
+    }
+
+    expect(offenders).toEqual([]);
   });
 });

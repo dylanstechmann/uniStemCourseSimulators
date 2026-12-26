@@ -370,6 +370,51 @@ function initialValue(param: BenchParam): BenchParamValue {
   return "";
 }
 
+function stripFilterQueryParams(query?: string): string {
+  if (!query) return "";
+  const params = new URLSearchParams(query);
+  params.delete("course");
+  params.delete("track");
+  return params.toString();
+}
+
+function removeHashQueryParam(
+  paramName: "course" | "track",
+  basePath: string,
+  activeId?: string,
+) {
+  const hash = window.location.hash;
+  if (!hash) return;
+  const raw = hash.startsWith("#") ? hash.slice(1) : hash;
+  const qIdx = raw.indexOf("?");
+  if (qIdx === -1) return;
+  const pathPart = raw.slice(0, qIdx);
+  const params = new URLSearchParams(raw.slice(qIdx + 1));
+  if (!params.has(paramName)) return;
+  params.delete(paramName);
+  const segments = pathPart.split("/").filter(Boolean);
+  const nextPath =
+    segments.length >= 2
+      ? pathPart
+      : activeId
+        ? `${basePath}/${encodeURIComponent(activeId)}`
+        : basePath;
+  const nextQuery = params.toString();
+  window.location.hash = nextQuery ? `${nextPath}?${nextQuery}` : nextPath;
+}
+
+function resolveValidCourseFilter(
+  rawCourseFilter: string | null | undefined,
+  courses: CourseSummary[],
+): string | null {
+  const trimmed = rawCourseFilter?.trim();
+  if (!trimmed) return null;
+  const isKnown =
+    courses.some((course) => course.id === trimmed) ||
+    benchProtocolsForCourse(trimmed).length > 0;
+  return isKnown ? trimmed : null;
+}
+
 export function BenchPractice({
   protocolId,
   initialQuery,
@@ -388,6 +433,10 @@ export function BenchPractice({
   const initialMatchedTrack = initialTrackId
     ? degreeTracks.find((track) => track.id === initialTrackId)
     : undefined;
+  const validCourseFilterProp = useMemo(
+    () => resolveValidCourseFilter(courseFilter, courses),
+    [courseFilter, courses],
+  );
   const [protocols, setProtocols] = useState<BenchProtocolSummary[]>([]);
   const [category, setCategory] = useState<BenchCategory | "all">("all");
   const [query, setQuery] = useState("");
@@ -395,18 +444,37 @@ export function BenchPractice({
     () => initialMatchedTrack?.id ?? "all",
   );
   const [activeCourseFilter, setActiveCourseFilter] = useState<string | null>(
-    () => courseFilter?.trim() || null,
+    () => validCourseFilterProp,
+  );
+  const [selectedProtocolId, setSelectedProtocolId] = useState<string | null>(
+    () => protocolId ?? null,
+  );
+  const lastAppliedCourseFilterRef = useRef<string | null>(
+    validCourseFilterProp,
   );
   const lastAppliedInitialTrackRef = useRef<string | undefined>(
     initialMatchedTrack?.id,
   );
+  const lastProtocolIdPropRef = useRef<string | undefined>(protocolId);
   const [error, setError] = useState("");
   const searchId = useId();
   const trackSelectId = useId();
 
   useEffect(() => {
-    setActiveCourseFilter(courseFilter?.trim() || null);
-  }, [courseFilter]);
+    if (lastAppliedCourseFilterRef.current === validCourseFilterProp) {
+      return;
+    }
+    lastAppliedCourseFilterRef.current = validCourseFilterProp;
+    setActiveCourseFilter(validCourseFilterProp);
+  }, [validCourseFilterProp]);
+
+  useEffect(() => {
+    if (lastProtocolIdPropRef.current === protocolId) return;
+    lastProtocolIdPropRef.current = protocolId;
+    if (protocolId) {
+      setSelectedProtocolId(protocolId);
+    }
+  }, [protocolId]);
 
   useEffect(() => {
     if (!initialTrackId) {
@@ -532,16 +600,74 @@ export function BenchPractice({
       courseTitlesById,
     ],
   );
-  const requestedProtocol = protocolId
-    ? protocols.find((item) => item.id === protocolId)
-    : undefined;
+  const scopedProtocols = useMemo(
+    () =>
+      protocols.filter((item) => {
+        if (courseProtocolIdSet && !courseProtocolIdSet.has(item.id)) {
+          return false;
+        }
+        const courseIds = courseIdsByProtocol.get(item.id) ?? [];
+        if (
+          selectedTrackCourseIds &&
+          !courseIds.some((cid) => selectedTrackCourseIds.has(cid))
+        ) {
+          return false;
+        }
+        return true;
+      }),
+    [
+      protocols,
+      courseProtocolIdSet,
+      selectedTrackCourseIds,
+      courseIdsByProtocol,
+    ],
+  );
+  const scopedProtocolIdSet = useMemo(
+    () => new Set(scopedProtocols.map((item) => item.id)),
+    [scopedProtocols],
+  );
+
+  useEffect(() => {
+    if (protocols.length === 0) return;
+    if (activeCourseFilter || selectedTrackCourseIds) {
+      if (scopedProtocols.length === 0) return;
+      setSelectedProtocolId((current) =>
+        current && scopedProtocolIdSet.has(current)
+          ? current
+          : scopedProtocols[0].id,
+      );
+      return;
+    }
+    setSelectedProtocolId((current) => {
+      if (current && protocols.some((item) => item.id === current)) {
+        return current;
+      }
+      return protocols[0]?.id ?? null;
+    });
+  }, [
+    protocols,
+    activeCourseFilter,
+    selectedTrackCourseIds,
+    scopedProtocols,
+    scopedProtocolIdSet,
+  ]);
+
   const selected =
     (activeCourseFilter &&
-    visibleProtocols.length > 0 &&
-    (!requestedProtocol ||
-      !visibleProtocols.some((item) => item.id === requestedProtocol.id))
-      ? visibleProtocols[0]
-      : requestedProtocol || visibleProtocols[0]) || protocols[0];
+    courseProtocolIdSet &&
+    scopedProtocols.length > 0 &&
+    (!selectedProtocolId || !courseProtocolIdSet.has(selectedProtocolId))
+      ? scopedProtocols[0]
+      : selectedTrackCourseIds &&
+          scopedProtocols.length > 0 &&
+          (!selectedProtocolId || !scopedProtocolIdSet.has(selectedProtocolId))
+        ? scopedProtocols[0]
+        : protocols.find((item) => item.id === selectedProtocolId) ||
+          scopedProtocols[0]) || protocols[0];
+  const runnerQuery = useMemo(
+    () => stripFilterQueryParams(initialQuery),
+    [initialQuery],
+  );
   const selectedRelatedCourses = useMemo(() => {
     if (!selected) return [];
     const ids = courseIdsByProtocol.get(selected.id) ?? [];
@@ -664,11 +790,7 @@ export function BenchPractice({
               type="button"
               onClick={() => {
                 setActiveCourseFilter(null);
-                if (window.location.hash.includes("course=")) {
-                  window.location.hash = selectedTrack
-                    ? `/bench?track=${encodeURIComponent(selectedTrack.id)}`
-                    : "/bench";
-                }
+                removeHashQueryParam("course", "/bench", selected?.id);
               }}
             >
               Show all bench labs
@@ -687,7 +809,13 @@ export function BenchPractice({
             <a href={`#/courses?track=${encodeURIComponent(selectedTrack.id)}`}>
               View track in catalog
             </a>
-            <button type="button" onClick={() => setSelectedTrackId("all")}>
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedTrackId("all");
+                removeHashQueryParam("track", "/bench", selected?.id);
+              }}
+            >
               Clear track filter
             </button>
           </div>
@@ -743,9 +871,9 @@ export function BenchPractice({
       )}
       {selected && (
         <ProtocolRunner
-          key={`${selected.id}:${initialQuery ?? ""}`}
+          key={`${selected.id}:${runnerQuery}`}
           id={selected.id}
-          initialQuery={initialQuery}
+          initialQuery={runnerQuery}
         />
       )}
       {selectedRelatedCourses.length > 0 && (

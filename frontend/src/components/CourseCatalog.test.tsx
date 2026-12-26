@@ -2555,11 +2555,12 @@ describe("catalog maturity and filtering", () => {
       within(tracksSection).getByRole("button", { name: "Clear track search" }),
     );
     expect(trackSearch).toHaveValue("");
+    expect(trackSearch).toHaveFocus();
     expect(
       screen.getByText("Showing 2 of 2 degree tracks"),
     ).toBeInTheDocument();
 
-    // Course catalog shows visible Clear filters button even when results are non-empty
+    // Course catalog shows visible Clear filters button even when results are non-empty and restores focus to heading
     expect(screen.queryByRole("button", { name: "Clear filters" })).toBeNull();
     await user.selectOptions(screen.getByLabelText("Domain"), "Engineering");
     expect(
@@ -2569,5 +2570,131 @@ describe("catalog maturity and filtering", () => {
     await user.click(clearBtn);
     expect(screen.getByLabelText("Domain")).toHaveValue("all");
     expect(screen.queryByRole("button", { name: "Clear filters" })).toBeNull();
+    expect(
+      screen.getByRole("heading", { name: "Course catalog", level: 2 }),
+    ).toHaveFocus();
+  });
+
+  it("updates track-group pill counts from search-filtered tracks, resets empty track state, focuses initialTrackId after clearing track search, and shows empty catalog availability copy", async () => {
+    const user = userEvent.setup();
+    const scrollIntoView = vi.fn();
+    Object.defineProperty(Element.prototype, "scrollIntoView", {
+      configurable: true,
+      value: scrollIntoView,
+    });
+    const curriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Remediation coverage map.",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [
+        {
+          id: "track-regen",
+          title: "Regenerative Medicine & Bioengineering",
+          track_group: "mission",
+          goal: "Stem cells and hydrogel scaffolds.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["cell-biology"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+        {
+          id: "track-ece",
+          title: "Electrical & Computer Engineering",
+          track_group: "discipline",
+          goal: "Circuit analysis and embedded control.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["circuits"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+      ],
+    };
+
+    // 1. Empty courses array with no active filters shows availability copy without a Clear filters button
+    const { container, rerender } = render(
+      <CourseCatalog
+        courses={[]}
+        enrollments={[]}
+        bookmarks={[]}
+        curriculum={curriculum}
+      />,
+    );
+    expect(
+      screen.getByText("No courses are currently available."),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Clear filters" })).toBeNull();
+
+    // 2. Track-group pill counts reflect search-filtered tracks and empty track state provides Reset track filters
+    rerender(
+      <CourseCatalog
+        courses={courses}
+        enrollments={[]}
+        bookmarks={[]}
+        curriculum={curriculum}
+      />,
+    );
+    const tracksSection = screen
+      .getByRole("heading", { name: "Goal-Driven Degree Tracks" })
+      .closest("section")!;
+    const trackSearch = within(tracksSection).getByRole("searchbox", {
+      name: "Filter degree tracks",
+    });
+    const groupBar = within(tracksSection).getByRole("group", {
+      name: "Filter degree tracks by type",
+    });
+
+    await user.type(trackSearch, "hydrogel");
+    expect(
+      within(groupBar).getByRole("button", { name: "All tracks (1)" }),
+    ).toBeInTheDocument();
+    expect(
+      within(groupBar).getByRole("button", {
+        name: "Interdisciplinary missions (1)",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(groupBar).getByRole("button", { name: "Discipline degrees (0)" }),
+    ).toBeInTheDocument();
+
+    // Switching to Discipline degrees yields 0 visible tracks with a Reset track filters button
+    await user.click(
+      within(groupBar).getByRole("button", { name: "Discipline degrees (0)" }),
+    );
+    const resetTrackBtn = within(tracksSection).getByRole("button", {
+      name: "Reset track filters",
+    });
+    await user.click(resetTrackBtn);
+    expect(trackSearch).toHaveValue("");
+    expect(trackSearch).toHaveFocus();
+    expect(
+      within(groupBar).getByRole("button", { name: "All tracks (2)" }),
+    ).toHaveAttribute("aria-pressed", "true");
+
+    // 3. initialTrackId scrolls and focuses matched track even when trackSearch previously hid it
+    await user.type(trackSearch, "hydrogel");
+    expect(
+      within(tracksSection).queryByText("Electrical & Computer Engineering"),
+    ).toBeNull();
+
+    rerender(
+      <CourseCatalog
+        courses={courses}
+        enrollments={[]}
+        bookmarks={[]}
+        curriculum={curriculum}
+        initialTrackId="track-ece"
+      />,
+    );
+    expect(trackSearch).toHaveValue("");
+    const summaries = container.querySelectorAll(
+      "details.track-card > summary",
+    );
+    expect(summaries).toHaveLength(2);
+    expect(summaries[1]).toHaveFocus();
+    expect(scrollIntoView).toHaveBeenCalled();
   });
 });

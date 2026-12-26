@@ -5,6 +5,7 @@ import type {
   StudyToolMeta,
 } from "../studyToolCatalog";
 import type { StudyToolCurve } from "../studyToolCurves/shared";
+import { STUDY_TOOL_EQUATIONS } from "../studyToolSearchIndex";
 
 export type StudyToolField = {
   id: string;
@@ -28,14 +29,16 @@ export type StudyToolControl = {
 
 export type StudyToolSpec = {
   id: StudyToolId;
-  equation: string;
   equationTex: string;
   assumptions: string;
   fields: StudyToolField[];
   controls?: StudyToolControl[];
 };
 
-export type StudyTool = StudyToolMeta & Omit<StudyToolSpec, "id">;
+export type StudyTool = StudyToolMeta &
+  Omit<StudyToolSpec, "id"> & {
+    equation: string;
+  };
 
 export type StudyToolResult = {
   label: string;
@@ -72,9 +75,15 @@ export function hydrateCategoryTools(
         `Missing studyToolCatalog metadata for tool "${spec.id}" in category "${category}".`,
       );
     }
+    const equation = STUDY_TOOL_EQUATIONS[spec.id];
+    if (!equation) {
+      throw new Error(
+        `Missing STUDY_TOOL_EQUATIONS entry for tool "${spec.id}" in category "${category}".`,
+      );
+    }
     return {
       ...meta,
-      equation: spec.equation,
+      equation,
       equationTex: spec.equationTex,
       assumptions: spec.assumptions,
       fields: spec.fields,

@@ -13,7 +13,6 @@ import {
 const categorySpecs: StudyToolSpec[] = [
   {
     id: "dilution",
-    equation: "C₁V₁ = C₂V₂; V₁ = C₂V₂/C₁",
     equationTex: "C_1 V_1 = C_2 V_2, \\quad V_1 = \\frac{C_2 V_2}{C_1}",
     assumptions:
       "Uses the same concentration unit for stock and target and assumes additive volumes. The target cannot exceed the stock concentration.",
@@ -42,7 +41,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "buffer",
-    equation: "pH = pKa + log₁₀([base]/[acid])",
     equationTex:
       "\\mathrm{pH} = \\mathrm{p}K_a + \\log_{10}\\!\\left(\\frac{[\\text{base}]}{[\\text{acid}]}\\right)",
     assumptions:
@@ -67,7 +65,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "enzyme",
-    equation: "v = Vmax[S]/(Km + [S])",
     equationTex: "v = \\frac{V_{\\max}[S]}{K_m + [S]}",
     assumptions:
       "Assumes initial-rate, steady-state Michaelis–Menten behavior, with no inhibitor or cooperativity. Km and substrate concentration use the same unit.",
@@ -90,8 +87,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "rc",
-    equation:
-      "τ = RC; charging V/Vstep = 1 − exp(−t/τ); discharge V/V₀ = exp(−t/τ); E/E₀ = (V/V₀)²",
     equationTex:
       "\\begin{gathered} \\tau = RC, \\quad \\frac{V_{\\text{charge}}}{V_{\\text{step}}} = 1 - e^{-t/\\tau} \\\\ \\frac{V_{\\text{discharge}}}{V_0} = e^{-t/\\tau}, \\quad \\frac{E}{E_0} = \\left(\\frac{V}{V_0}\\right)^2 \\end{gathered}",
     assumptions:
@@ -116,7 +111,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "diffusion",
-    equation: "tscale = L²/D; ⟨r²⟩ = 2dDt",
     equationTex:
       "t_{\\text{scale}} = \\frac{L^2}{D}, \\quad \\langle r^2 \\rangle = 2 d D t",
     assumptions:
@@ -139,7 +133,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "ohm",
-    equation: "I = V/R; P = VI",
     equationTex: "I = \\frac{V}{R}, \\quad P = VI",
     assumptions:
       "Assumes a positive, constant ohmic resistance. The voltage sign sets the current direction; dissipated power is nonnegative.",
@@ -156,7 +149,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "crystal-diffraction",
-    equation: "dₕₖₗ = a/√(h² + k² + l²); 2d sin(θ) = λ; 2θ = 2asin[λ/(2d)]",
     equationTex:
       "\\begin{gathered} d_{hkl} = \\frac{a}{\\sqrt{h^2 + k^2 + l^2}}, \\quad 2 d \\sin\\theta = \\lambda \\\\ 2\\theta = 2\\arcsin\\!\\left(\\frac{\\lambda}{2d}\\right) \\end{gathered}",
     assumptions:
@@ -183,8 +175,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "stream-balance",
-    equation:
-      "A in = FzA; B formed = X(A in); A out = A in − B formed; B product = R(B formed)",
     equationTex:
       "\\begin{gathered} A_{\\text{in}} = F z_A, \\quad B_{\\text{formed}} = X A_{\\text{in}} \\\\ A_{\\text{out}} = A_{\\text{in}} - B_{\\text{formed}}, \\quad B_{\\text{product}} = R B_{\\text{formed}} \\end{gathered}",
     assumptions:
@@ -221,8 +211,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "tolerance-stack",
-    equation:
-      "Nominal total = Σxᵢ; worst-case tolerance = Σtᵢ; conditional RSS = √(Σtᵢ²)",
     equationTex:
       "X_{\\text{nom}} = \\sum_{i} x_i, \\quad T_{\\text{WC}} = \\sum_{i} t_i, \\quad T_{\\text{RSS}} = \\sqrt{\\sum_{i} t_i^2}",
     assumptions:
@@ -274,7 +262,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "process-capability",
-    equation: "Cp = (USL − LSL)/(6s); Cpk = min(USL − mean, mean − LSL)/(3s)",
     equationTex:
       "C_p = \\frac{\\mathrm{USL} - \\mathrm{LSL}}{6s}, \\quad C_{pk} = \\frac{\\min(\\mathrm{USL} - \\bar{x},\\; \\bar{x} - \\mathrm{LSL})}{3s}",
     assumptions:
@@ -321,8 +308,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "beer-lambert-lod-calibration",
-    equation:
-      "A = ε b c; T = 10^(−A) × 100%; LOD = 3.3 σ_blank / m; LOQ = 10 σ_blank / m",
     equationTex:
       "\\begin{gathered} A = \\varepsilon b c, \\quad T = 10^{-A} \\times 100\\% \\\\ \\mathrm{LOD} = \\frac{3.3\\,\\sigma_{\\text{blank}}}{m}, \\quad \\mathrm{LOQ} = \\frac{10\\,\\sigma_{\\text{blank}}}{m} \\end{gathered}",
     assumptions:
@@ -366,8 +351,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "arrhenius-eyring-kinetics",
-    equation:
-      "k₂/k₁ = exp[−(Ea/R)(1/T₂ − 1/T₁)]; t₁/₂ = ln(2)/k₂; Q₁₀ = exp[(Ea/R)(10/(T₁(T₁+10)))]",
     equationTex:
       "\\begin{gathered} \\frac{k_2}{k_1} = \\exp\\!\\left[-\\frac{E_a}{R}\\left(\\frac{1}{T_2} - \\frac{1}{T_1}\\right)\\right], \\quad t_{1/2} = \\frac{\\ln 2}{k_2} \\\\ Q_{10} = \\exp\\!\\left[\\frac{E_a}{R}\\cdot\\frac{10}{T_1(T_1 + 10)}\\right] \\end{gathered}",
     assumptions:
@@ -404,7 +387,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "projectile-harmonic-dynamics",
-    equation: "ωn = √(k/m); T₀ = 2π/ωn; cc = 2√(km); ζ = c/cc; E₀ = ½kx₀²",
     equationTex:
       "\\begin{gathered} \\omega_n = \\sqrt{\\frac{k}{m}}, \\quad T_0 = \\frac{2\\pi}{\\omega_n}, \\quad c_c = 2\\sqrt{km} \\\\ \\zeta = \\frac{c}{c_c}, \\quad E_0 = \\frac{1}{2}k x_0^2 \\end{gathered}",
     assumptions:
@@ -440,8 +422,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "matrix-2x2-eigen-condition",
-    equation:
-      "tr(A) = a + d; det(A) = ad − bc; λ = (tr ± √(tr² − 4det))/2; κ₂(A) = σmax/σmin",
     equationTex:
       "\\begin{gathered} \\operatorname{tr}(A) = a + d, \\quad \\det(A) = ad - bc \\\\ \\lambda = \\frac{\\operatorname{tr}(A) \\pm \\sqrt{\\operatorname{tr}(A)^2 - 4\\det(A)}}{2}, \\quad \\kappa_2(A) = \\frac{\\sigma_{\\max}}{\\sigma_{\\min}} \\end{gathered}",
     assumptions:
@@ -455,7 +435,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "numerical-ode-stability-error",
-    equation: "y_exact = y₀e^(−λNh); y_FE = y₀(1 − hλ)^N; FE stable iff hλ ≤ 2",
     equationTex:
       "\\begin{gathered} y_{\\text{exact}} = y_0 e^{-\\lambda N h}, \\quad y_{\\text{FE}} = y_0 (1 - h\\lambda)^N \\\\ \\text{FE stable iff } h\\lambda \\le 2 \\end{gathered}",
     assumptions:
@@ -487,8 +466,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "sample-size-confidence-interval",
-    equation:
-      "SE = s/√n; HW95 = 1.96 SE; d = Δ/s; n/arm ≈ ⌈2(1.96 + 0.8416)²/d²⌉",
     equationTex:
       "\\begin{gathered} \\mathrm{SE} = \\frac{s}{\\sqrt{n}}, \\quad \\mathrm{HW}_{95} = 1.96\\,\\mathrm{SE}, \\quad d = \\frac{\\Delta}{s} \\\\ n_{\\text{arm}} \\approx \\left\\lceil \\frac{2(1.96 + 0.8416)^2}{d^2} \\right\\rceil \\end{gathered}",
     assumptions:
@@ -519,8 +496,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "exponential-logistic-growth",
-    equation:
-      "N_exp(t) = N₀e^(rt); N_log(t) = K/[1 + ((K − N₀)/N₀)e^(−rt)]; td = ln(2)/r",
     equationTex:
       "\\begin{gathered} N_{\\text{exp}}(t) = N_0 e^{rt}, \\quad t_d = \\frac{\\ln 2}{r} \\\\ N_{\\text{log}}(t) = \\frac{K}{1 + \\left(\\frac{K - N_0}{N_0}\\right)e^{-rt}} \\end{gathered}",
     assumptions:
@@ -557,8 +532,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "bioethics-dp-fdr-budget",
-    equation:
-      "ε_tot = k ε_q; P_max = e^(ε_tot)/(1 + e^(ε_tot)); PPV = π(1−β) / [π(1−β) + (1−π)α]",
     equationTex:
       "\\begin{gathered} \\varepsilon_{\\text{tot}} = k\\varepsilon_q, \\quad P_{\\max} = \\frac{e^{\\varepsilon_{\\text{tot}}}}{1 + e^{\\varepsilon_{\\text{tot}}}} \\\\ \\mathrm{PPV} = \\frac{\\pi(1 - \\beta)}{\\pi(1 - \\beta) + (1 - \\pi)\\alpha} \\end{gathered}",
     assumptions:
@@ -607,8 +580,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "boltzmann-partition-quantum-well",
-    equation:
-      "E₁ = h²/(8 mₑ L²); Eₙ = n² E₁; x = ΔE/(kBT); Z = 1 + g e^(−x); p₁ = g e^(−x)/Z; CV/kB = x² p₁(1 − p₁)",
     equationTex:
       "\\begin{gathered} E_1 = \\frac{h^2}{8 m_e L^2}, \\quad E_n = n^2 E_1, \\quad x = \\frac{\\Delta E}{k_B T} \\\\ Z = 1 + g e^{-x}, \\quad p_1 = \\frac{g e^{-x}}{Z}, \\quad \\frac{C_V}{k_B} = x^2 p_1 (1 - p_1) \\end{gathered}",
     assumptions:
@@ -652,8 +623,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "optics-abbe-gaussian-snr",
-    equation:
-      "dAbbe = λ/(2 NA); dRayleigh = 0.61 λ/NA; dz = 2 n λ/NA²; 1/si = 1/f − 1/so; M = −si/so; SNR = Ns/√(Ns + Nbg + σr²)",
     equationTex:
       "\\begin{gathered} d_{\\mathrm{Abbe}} = \\frac{\\lambda}{2\\,\\mathrm{NA}}, \\quad d_{\\mathrm{Rayleigh}} = \\frac{0.61\\,\\lambda}{\\mathrm{NA}}, \\quad d_z = \\frac{2 n \\lambda}{\\mathrm{NA}^2} \\\\ \\frac{1}{s_i} = \\frac{1}{f} - \\frac{1}{s_o}, \\quad M = -\\frac{s_i}{s_o}, \\quad \\mathrm{SNR} = \\frac{N_s}{\\sqrt{N_s + N_{\\mathrm{bg}} + \\sigma_r^2}} \\end{gathered}",
     assumptions:

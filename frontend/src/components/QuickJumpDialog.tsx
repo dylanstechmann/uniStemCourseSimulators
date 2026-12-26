@@ -91,6 +91,8 @@ const fallbackInvokers = new WeakMap<HTMLDialogElement, HTMLElement | null>();
 
 export function openQuickJumpDialog(dialog: HTMLDialogElement | null): void {
   if (!dialog || dialog.open) return;
+  const list = dialog.querySelector<HTMLElement>(".quick-jump-results");
+  if (list) list.scrollTop = 0;
   if (typeof dialog.showModal === "function") {
     dialog.showModal();
   } else {
@@ -103,6 +105,7 @@ export function openQuickJumpDialog(dialog: HTMLDialogElement | null): void {
     dialog.setAttribute("open", "");
     dialog.querySelector<HTMLElement>("[autofocus]")?.focus();
   }
+  if (list) list.scrollTop = 0;
 }
 
 export function closeQuickJumpDialog(dialog: HTMLDialogElement | null): void {
@@ -132,6 +135,7 @@ export function QuickJumpDialog({
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   const optionRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const titleId = useId();
   const searchInputId = useId();
@@ -149,6 +153,9 @@ export function QuickJumpDialog({
       dialog.returnValue = "";
       setQuery("");
       setActiveIndex(0);
+      if (listRef.current) {
+        listRef.current.scrollTop = 0;
+      }
     };
     dialog.addEventListener("close", handleClose);
     return () => dialog.removeEventListener("close", handleClose);
@@ -345,6 +352,9 @@ export function QuickJumpDialog({
 
   function handleInputKeyDown(event: ReactKeyboardEvent<HTMLInputElement>) {
     if (event.nativeEvent.isComposing) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+      return;
+    }
     if (visibleItems.length === 0) return;
 
     if (event.key === "ArrowDown") {
@@ -355,12 +365,6 @@ export function QuickJumpDialog({
       setActiveIndex(
         (prev) => (prev - 1 + visibleItems.length) % visibleItems.length,
       );
-    } else if (event.key === "Home") {
-      event.preventDefault();
-      setActiveIndex(0);
-    } else if (event.key === "End") {
-      event.preventDefault();
-      setActiveIndex(visibleItems.length - 1);
     } else if (event.key === "Enter") {
       event.preventDefault();
       const activeEl = optionRefs.current[effectiveActiveIndex];
@@ -439,6 +443,7 @@ export function QuickJumpDialog({
           : `Showing ${visibleItems.length} quick picks out of ${totalMatches} total items`}
       </p>
       <ul
+        ref={listRef}
         id={listboxId}
         role="listbox"
         aria-label="Quick jump results"

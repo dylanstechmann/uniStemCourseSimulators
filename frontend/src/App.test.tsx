@@ -2,7 +2,7 @@ import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import App from "./App";
-import { api } from "./api";
+import { api, ApiError } from "./api";
 import { PINNED_TRACKS_STORAGE_KEY } from "./pinnedTracks";
 import type {
   AssessmentPlan,
@@ -92,18 +92,19 @@ describe("shared scientific tools route", () => {
     });
     window.location.hash = "/tools/diffusion";
     render(<App />);
+    const calcButton = await screen.findByRole(
+      "button",
+      { name: "Calculate" },
+      { timeout: 5000 },
+    );
     expect(
-      await screen.findByRole(
-        "heading",
-        { name: "Diffusion timescale" },
-        { timeout: 5000 },
-      ),
+      screen.getByRole("heading", { name: "Diffusion timescale" }),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Study tools" })).toHaveAttribute(
       "aria-current",
       "page",
     );
-    await userEvent.click(screen.getByRole("button", { name: "Calculate" }));
+    await userEvent.click(calcButton);
     expect(screen.getByText("10 s")).toBeInTheDocument();
   });
 
@@ -126,14 +127,14 @@ describe("shared scientific tools route", () => {
 
     expect(
       await screen.findByRole(
-        "heading",
-        { name: "Diffusion timescale" },
+        "spinbutton",
+        { name: "Diffusion distance (μm)" },
         { timeout: 5000 },
       ),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("spinbutton", { name: "Diffusion distance (μm)" }),
     ).toHaveValue(2);
+    expect(
+      screen.getByRole("heading", { name: "Diffusion timescale" }),
+    ).toBeInTheDocument();
     expect(
       screen.getByText("Characteristic diffusion time").nextElementSibling,
     ).toHaveTextContent("4 s");
@@ -1717,6 +1718,7 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
           completed_lessons: 4,
           total_lessons: 10,
           due_cards: 7,
+          new_cards: 0,
           scheduled_cards: 5,
           total_cards: 12,
         },
@@ -1728,13 +1730,16 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
     ]);
     vi.spyOn(api, "benchProtocol").mockResolvedValue(dlsProtocol);
 
-    // 1. My learning displays server learning summary progress bar & due-card badge
+    // 1. My learning displays server learning summary progress bar & non-interactive due-card badge
     window.location.hash = "/learning";
     const { unmount } = render(<App />);
     expect(
       await screen.findByText("4 / 10 lessons marked read"),
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /7 cards due/ })).toHaveAttribute(
+    const dueBadge = screen.getByText("7 cards due");
+    expect(dueBadge.tagName).toBe("SPAN");
+    expect(dueBadge).toHaveClass("learning-due-badge", "is-due");
+    expect(screen.getByRole("link", { name: "Review queue" })).toHaveAttribute(
       "href",
       "#/course/biophysics/review",
     );
@@ -1767,5 +1772,354 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
     expect(
       screen.getByRole("heading", { name: "Related courses" }),
     ).toBeInTheDocument();
+  });
+
+  it("degrades gracefully with a non-blocking notice when getLearningSummary rejects while still rendering enrolled cards", async () => {
+    const bioCourse: Course = {
+      id: "biophysics",
+      title: "Biophysics",
+      description: "Mechanics and transport in living systems.",
+      domain: "Life sciences",
+      level: "Year 3",
+      maturity: "partial",
+      version: "0.3.0",
+      lesson_count: 10,
+      limitations: [],
+      prerequisites: {
+        course_ids: [],
+        recommended_course_ids: [],
+        concurrent_course_ids: [],
+        knowledge: [],
+        statement: "",
+      },
+      outcomes: [],
+      lesson_objectives: [],
+      modules: [],
+      weeks: [],
+      syllabus_markdown: "Biophysics syllabus.",
+      license: "CC-BY-4.0",
+      review_status: "unreviewed",
+      assessment_policy: {},
+    };
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: { id: "guest-err", email: null, is_guest: true },
+      csrf_token: "token",
+    });
+    vi.spyOn(api, "courses").mockResolvedValue([bioCourse]);
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    vi.spyOn(api, "curriculum").mockResolvedValue({
+      schema_version: "1.0",
+      description: "Test map",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+    });
+    vi.spyOn(api, "enrollments").mockResolvedValue([
+      {
+        course_id: "biophysics",
+        content_version: "0.3.0",
+        created_at: "2026-01-01T00:00:00Z",
+      },
+    ]);
+    vi.spyOn(api, "bookmarks").mockResolvedValue([]);
+    const summarySpy = vi
+      .spyOn(api, "getLearningSummary")
+      .mockRejectedValue(new ApiError("Service unavailable", 503));
+
+    window.location.hash = "/learning";
+    render(<App />);
+
+    expect(
+      await screen.findByText(
+        "Per-course reading and review counts are temporarily unavailable.",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Biophysics" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(summarySpy).toHaveBeenCalledWith({
+      signal: expect.any(AbortSignal),
+    });
+    expect(warnSpy).toHaveBeenCalledWith(
+      "Unable to load learning summary",
+      503,
+    );
+  });
+
+  it("gates getLearningSummary strictly on #/learning with enrollments and clears prior user counts on direct account switch", async () => {
+    const user = userEvent.setup();
+    const bioCourse: Course = {
+      id: "biophysics",
+      title: "Biophysics",
+      description: "Mechanics and transport in living systems.",
+      domain: "Life sciences",
+      level: "Year 3",
+      maturity: "partial",
+      version: "0.3.0",
+      lesson_count: 10,
+      limitations: [],
+      prerequisites: {
+        course_ids: [],
+        recommended_course_ids: [],
+        concurrent_course_ids: [],
+        knowledge: [],
+        statement: "",
+      },
+      outcomes: [],
+      lesson_objectives: [],
+      modules: [],
+      weeks: [],
+      syllabus_markdown: "Biophysics syllabus.",
+      license: "CC-BY-4.0",
+      review_status: "unreviewed",
+      assessment_policy: {},
+    };
+
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: { id: "guest-a", email: null, is_guest: true },
+      csrf_token: "token-a",
+    });
+    vi.spyOn(api, "courses").mockResolvedValue([bioCourse]);
+    vi.spyOn(api, "course").mockResolvedValue(bioCourse);
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    vi.spyOn(api, "curriculum").mockResolvedValue({
+      schema_version: "1.0",
+      description: "Test map",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+    });
+    vi.spyOn(api, "enrollments").mockResolvedValue([
+      {
+        course_id: "biophysics",
+        content_version: "0.3.0",
+        created_at: "2026-01-01T00:00:00Z",
+      },
+    ]);
+    vi.spyOn(api, "bookmarks").mockResolvedValue([]);
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "reviewQueue").mockResolvedValue({
+      course_id: "biophysics",
+      content_version: "0.3.0",
+      policy_version: "retrieval-schedule-v1",
+      policy: "Self-rated.",
+      generated_at: "2026-01-01T00:00:00Z",
+      counts: { due: 0, new: 0, upcoming: 0 },
+      due: [],
+      new: [],
+      upcoming: [],
+      limitations: "",
+    });
+    vi.spyOn(api, "progress").mockResolvedValue([]);
+    vi.spyOn(api, "notes").mockResolvedValue([]);
+    vi.spyOn(api, "attempts").mockResolvedValue([]);
+    vi.spyOn(api, "gradebook").mockResolvedValue({
+      course_id: "biophysics",
+      assessment_role: "formative",
+      aggregation: "best",
+      score: 0,
+      max_score: 0,
+      attempt_count: 0,
+      manual_override_count: 0,
+      objective_evidence_policy: {
+        version: "practice-evidence-v1",
+        minimum_distinct_items: 3,
+        minimum_item_coverage: 0.8,
+        minimum_performance: 0.8,
+      },
+      objective_evidence: {},
+      limitations: "",
+    });
+    vi.spyOn(api, "assessmentPlan").mockResolvedValue({
+      course_id: "biophysics",
+      content_version: "0.3.0",
+      grading_mode: "formative-only",
+      course_grade_status: "not_configured",
+      categories: [],
+      category_aggregation: "points",
+      attempt_policy: "",
+      solution_release: "",
+      late_policy: "",
+      appeals: "",
+      assessments: [],
+    });
+    vi.spyOn(api, "gradedSubmissions").mockResolvedValue([]);
+    vi.spyOn(api, "login").mockResolvedValue({
+      user: { id: "account-b", email: "b@example.org", is_guest: false },
+      csrf_token: "token-b",
+    });
+
+    let resolveUserBSummary!: (value: {
+      courses: {
+        course_id: string;
+        completed_lessons: number;
+        total_lessons: number;
+        due_cards: number;
+        new_cards: number;
+        scheduled_cards: number;
+        total_cards: number;
+      }[];
+    }) => void;
+    const userBSummaryPromise = new Promise<{
+      courses: {
+        course_id: string;
+        completed_lessons: number;
+        total_lessons: number;
+        due_cards: number;
+        new_cards: number;
+        scheduled_cards: number;
+        total_cards: number;
+      }[];
+    }>((resolve) => {
+      resolveUserBSummary = resolve;
+    });
+
+    const summarySpy = vi
+      .spyOn(api, "getLearningSummary")
+      .mockResolvedValueOnce({
+        courses: [
+          {
+            course_id: "biophysics",
+            completed_lessons: 9,
+            total_lessons: 10,
+            due_cards: 5,
+            new_cards: 0,
+            scheduled_cards: 5,
+            total_cards: 10,
+          },
+        ],
+      })
+      .mockReturnValueOnce(userBSummaryPromise);
+
+    // 1. Visiting #/courses does NOT call getLearningSummary
+    window.location.hash = "/courses";
+    render(<App />);
+    await screen.findByRole("heading", { name: "Course catalog" });
+    expect(summarySpy).not.toHaveBeenCalled();
+
+    // 2. Visiting #/course/biophysics does NOT call getLearningSummary
+    act(() => {
+      window.location.hash = "/course/biophysics";
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    });
+    await screen.findByRole("heading", { name: "Biophysics", level: 1 });
+    expect(summarySpy).not.toHaveBeenCalled();
+
+    // 3. Visiting #/learning calls getLearningSummary once for guest-a
+    await user.click(screen.getByRole("link", { name: /My learning/ }));
+    expect(
+      await screen.findByText("9 / 10 lessons marked read"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("5 cards due")).toBeInTheDocument();
+    expect(summarySpy).toHaveBeenCalledTimes(1);
+
+    // 4. Switch directly from guest-a to account-b via Account panel
+    await user.click(screen.getByRole("link", { name: "Account and data" }));
+    await user.click(
+      screen.getByRole("button", { name: "Use an existing account" }),
+    );
+    await user.type(screen.getByLabelText("Email address"), "b@example.org");
+    await user.type(screen.getByLabelText("Password"), "correct-horse-battery");
+    await user.click(screen.getByRole("button", { name: "Sign in" }));
+    expect(await screen.findByRole("status")).toHaveTextContent("Signed in.");
+
+    // 5. Return to #/learning while account-b's summary is still pending -> guest-a's 9/10 counts MUST NOT leak!
+    await user.click(screen.getByRole("link", { name: /My learning/ }));
+    await screen.findByRole("link", { name: "Biophysics" });
+    expect(screen.queryByText("9 / 10 lessons marked read")).toBeNull();
+    expect(screen.queryByText("5 cards due")).toBeNull();
+
+    // Once account-b's summary resolves, account-b's counts appear
+    await act(async () => {
+      resolveUserBSummary({
+        courses: [
+          {
+            course_id: "biophysics",
+            completed_lessons: 1,
+            total_lessons: 10,
+            due_cards: 0,
+            new_cards: 8,
+            scheduled_cards: 0,
+            total_cards: 8,
+          },
+        ],
+      });
+      await userBSummaryPromise;
+    });
+    expect(
+      await screen.findByText("1 / 10 lessons marked read"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("8 new cards")).toBeInTheDocument();
+  });
+
+  it("keeps active StudyTools session mounted when clearing ?course= because App strips filter query params", async () => {
+    const user = userEvent.setup();
+    const bioCourse: Course = {
+      id: "biophysics",
+      title: "Biophysics",
+      description: "Mechanics and transport.",
+      domain: "Life sciences",
+      level: "Year 3",
+      maturity: "partial",
+      version: "0.3.0",
+      lesson_count: 10,
+      limitations: [],
+      prerequisites: {
+        course_ids: [],
+        recommended_course_ids: [],
+        concurrent_course_ids: [],
+        knowledge: [],
+        statement: "",
+      },
+      outcomes: [],
+      lesson_objectives: [],
+      modules: [],
+      weeks: [],
+      syllabus_markdown: "Biophysics syllabus.",
+      license: "CC-BY-4.0",
+      review_status: "unreviewed",
+      assessment_policy: {},
+    };
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: null,
+      csrf_token: null,
+    });
+    vi.spyOn(api, "courses").mockResolvedValue([bioCourse]);
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    vi.spyOn(api, "curriculum").mockResolvedValue({
+      schema_version: "1.0",
+      description: "Test map",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+    });
+
+    window.location.hash = "/tools/wlc-polymer-force?course=biophysics";
+    render(<App />);
+    const lpInput = await screen.findByRole(
+      "spinbutton",
+      { name: "Persistence length Lp (nm)" },
+      { timeout: 5000 },
+    );
+    await user.clear(lpInput);
+    await user.type(lpInput, "42");
+    await user.click(screen.getByRole("button", { name: "Calculate" }));
+    expect(
+      screen.getByText("Kuhn length b").nextElementSibling,
+    ).toHaveTextContent("84 nm");
+
+    // Clicking "Show all study tools" removes ?course= without remounting Calculator
+    await user.click(
+      screen.getByRole("button", { name: "Show all study tools" }),
+    );
+    expect(window.location.hash).toBe("#/tools/wlc-polymer-force");
+    expect(
+      screen.getByRole("spinbutton", { name: "Persistence length Lp (nm)" }),
+    ).toHaveValue(42);
+    expect(
+      screen.getByText("Kuhn length b").nextElementSibling,
+    ).toHaveTextContent("84 nm");
   });
 });

@@ -1,3 +1,11 @@
+/**
+ * Eager test and verification barrel for all study-tool curve generators.
+ *
+ * WARNING: MUST NOT be imported by production UI modules. Importing this barrel
+ * eagerly bundles every curve generator into the initial chunk. Production code
+ * must use `studyToolCatalog.ts` + `studyTools/categoryLoader.ts` to load curve
+ * builders lazily per category.
+ */
 import type { StudyTool } from "./studyTools/shared";
 import { buildAutonomousCurve } from "./studyToolCurves/autonomousCurves";
 import { buildFacilitiesCurve } from "./studyToolCurves/facilitiesCurves";

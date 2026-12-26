@@ -48,7 +48,6 @@ export function CourseWorkspace({
   onEnroll,
   onUpgrade,
   onBookmark,
-  onLearningProgressChange,
 }: {
   id: string;
   archivedVersion?: string;
@@ -68,7 +67,6 @@ export function CourseWorkspace({
   onEnroll: () => Promise<void>;
   onUpgrade: () => Promise<void>;
   onBookmark: (saved: boolean) => Promise<void>;
-  onLearningProgressChange?: () => void;
 }) {
   const [course, setCourse] = useState<Course | null>(null);
   const [archivedVersions, setArchivedVersions] = useState<string[]>([]);
@@ -318,7 +316,6 @@ export function CourseWorkspace({
   }
   async function rateCard(cardId: string, rating: CardRating) {
     const result = await api.reviewCard(id, cardId, rating);
-    onLearningProgressChange?.();
     try {
       setReviewQueue(await api.reviewQueue(id));
       setReviewError("");
@@ -353,7 +350,6 @@ export function CourseWorkspace({
       ...previous.filter((item) => item.lesson_id !== lessonId),
       mark,
     ]);
-    onLearningProgressChange?.();
   }
   const courseLink = archivedVersion
     ? `#/course/${encodeURIComponent(id)}/version/${encodeURIComponent(archivedVersion)}`

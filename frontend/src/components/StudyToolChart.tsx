@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { downloadTextFile } from "../downloadFile";
 import type { CurveSeries, StudyToolCurve } from "../studyToolCurves/shared";
 
 const WIDTH = 640;
@@ -14,7 +15,7 @@ const TONE_COLOR: Record<string, string> = {
   accent: "var(--warn-ink)",
 };
 
-const PLAIN_NUMERIC_CELL = /^-?(?:\d+\.?\d*|\.\d+)$/;
+const PLAIN_NUMERIC_CELL = /^-?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
 
 function sanitizeCsvFormulaCell(raw: string): string {
   const trimmedStart = raw.replace(/^[ \t\r\n]+/, "");
@@ -51,60 +52,10 @@ export function serializeCurveCsv(
 }
 
 export function downloadCurveCsv(toolId: string, csv: string): boolean {
-  if (
-    typeof document === "undefined" ||
-    typeof Blob === "undefined" ||
-    typeof URL === "undefined" ||
-    typeof URL.createObjectURL !== "function"
-  ) {
-    return false;
-  }
-
-  let link: HTMLAnchorElement | null = null;
-  let objectUrl = "";
-  let succeeded = false;
-  try {
-    const blob = new Blob([csv], {
-      type: "text/csv;charset=utf-8",
-    });
-    objectUrl = URL.createObjectURL(blob);
-    link = document.createElement("a");
-    link.href = objectUrl;
-    const safeId =
-      toolId.replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "") ||
-      "study-tool";
-    link.download = `${safeId}-curve.csv`;
-    document.body.append(link);
-    link.click();
-    succeeded = true;
-    return true;
-  } catch {
-    if (objectUrl && typeof URL.revokeObjectURL === "function") {
-      try {
-        URL.revokeObjectURL(objectUrl);
-      } catch {
-        // Ignore teardown error from synthetic URL implementations.
-      }
-    }
-    return false;
-  } finally {
-    link?.remove();
-    if (succeeded && objectUrl && typeof URL.revokeObjectURL === "function") {
-      const urlToRevoke = objectUrl;
-      const revoke = () => {
-        try {
-          URL.revokeObjectURL(urlToRevoke);
-        } catch {
-          // Ignore teardown error from synthetic URL implementations.
-        }
-      };
-      if (typeof setTimeout === "function") {
-        setTimeout(revoke, 10_000);
-      } else {
-        revoke();
-      }
-    }
-  }
+  const safeId =
+    toolId.replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "") ||
+    "study-tool";
+  return downloadTextFile(`${safeId}-curve.csv`, csv, "text/csv;charset=utf-8");
 }
 
 function dashFor(style: CurveSeries["style"]): string | undefined {
@@ -145,6 +96,7 @@ function CurveFigure({
 
   useEffect(() => {
     setFeedback({ state: "idle", message: "" });
+    lastMessageRef.current = "";
     if (timerRef.current !== null) {
       clearTimeout(timerRef.current);
       timerRef.current = null;
@@ -172,10 +124,12 @@ function CurveFigure({
     }
     lastMessageRef.current = message;
     setFeedback({ state: ok ? "downloaded" : "failed", message });
-    timerRef.current = setTimeout(() => {
-      setFeedback({ state: "idle", message: "" });
-      timerRef.current = null;
-    }, 2000);
+    if (ok) {
+      timerRef.current = setTimeout(() => {
+        setFeedback({ state: "idle", message: "" });
+        timerRef.current = null;
+      }, 2000);
+    }
   }
 
   const xSpan = Math.max(curve.xMax - curve.xMin, 1e-12);
@@ -400,13 +354,12 @@ function CurveFigure({
           </button>
           <span
             className="copy-status"
+            role="status"
             aria-live="polite"
             aria-atomic="true"
             data-state={feedback.state}
           >
-            {feedback.message ? (
-              <span role="status">{feedback.message}</span>
-            ) : null}
+            {feedback.message}
           </span>
         </span>
       </div>

@@ -94,7 +94,7 @@
   --enrolled-bg-dark: #192d23;
   --graph-bg-light: #fbfdfb;
   --graph-bg-dark: #131d19;
-  --graph-border-light: #87978d;
+  --graph-border-light: #74857a;
   --graph-border-dark: #6c8578;
   --graph-grid-light: #d5dfd8;
   --graph-grid-dark: #283b32;
@@ -2196,6 +2196,11 @@ footer {
   --warn-ink: var(--hc-warn-ink-light);
   --alert-bg: var(--hc-alert-bg-light);
   --alert-ink: var(--hc-alert-ink-light);
+  --graph-bg: var(--hc-white-light);
+  --graph-border: var(--hc-border-input-light);
+  --graph-grid: var(--hc-line-light);
+  --graph-axis: var(--hc-ink-light);
+  --graph-text: var(--hc-ink-light);
   background: var(--paper);
   color: var(--ink);
   min-height: 100vh;
@@ -2233,6 +2238,11 @@ footer {
     --warn-ink: var(--hc-warn-ink-dark);
     --alert-bg: var(--hc-alert-bg-dark);
     --alert-ink: var(--hc-alert-ink-dark);
+    --graph-bg: var(--hc-white-dark);
+    --graph-border: var(--hc-border-input-dark);
+    --graph-grid: var(--hc-line-dark);
+    --graph-axis: var(--hc-ink-dark);
+    --graph-text: var(--hc-ink-dark);
   }
 }
 @supports not (color: light-dark(white, black)) {
@@ -2268,6 +2278,11 @@ footer {
     --warn-ink: var(--hc-warn-ink-dark);
     --alert-bg: var(--hc-alert-bg-dark);
     --alert-ink: var(--hc-alert-ink-dark);
+    --graph-bg: var(--hc-white-dark);
+    --graph-border: var(--hc-border-input-dark);
+    --graph-grid: var(--hc-line-dark);
+    --graph-axis: var(--hc-ink-dark);
+    --graph-text: var(--hc-ink-dark);
   }
   :root:has(> head > meta[name="color-scheme"][content="light"])
     .high-contrast {
@@ -2302,6 +2317,11 @@ footer {
     --warn-ink: var(--hc-warn-ink-light);
     --alert-bg: var(--hc-alert-bg-light);
     --alert-ink: var(--hc-alert-ink-light);
+    --graph-bg: var(--hc-white-light);
+    --graph-border: var(--hc-border-input-light);
+    --graph-grid: var(--hc-line-light);
+    --graph-axis: var(--hc-ink-light);
+    --graph-text: var(--hc-ink-light);
   }
 }
 @supports (color: light-dark(white, black)) {
@@ -2376,6 +2396,14 @@ footer {
       var(--hc-alert-ink-light),
       var(--hc-alert-ink-dark)
     );
+    --graph-bg: light-dark(var(--hc-white-light), var(--hc-white-dark));
+    --graph-border: light-dark(
+      var(--hc-border-input-light),
+      var(--hc-border-input-dark)
+    );
+    --graph-grid: light-dark(var(--hc-line-light), var(--hc-line-dark));
+    --graph-axis: light-dark(var(--hc-ink-light), var(--hc-ink-dark));
+    --graph-text: light-dark(var(--hc-ink-light), var(--hc-ink-dark));
   }
 }
 .appeal-form,
@@ -3719,18 +3747,12 @@ footer {
 .learning-due-badge {
   display: inline-flex;
   align-items: center;
-  min-block-size: 32px;
   padding: 3px 10px;
   border-radius: 999px;
   border: 1px solid var(--line);
   font-size: 0.8rem;
   font-weight: 700;
-  text-decoration: none;
-}
-
-.learning-due-badge:hover,
-.learning-due-badge:focus-visible {
-  text-decoration: underline;
+  line-height: 1.35;
 }
 
 .learning-due-badge.is-due {
@@ -3739,14 +3761,25 @@ footer {
   color: var(--warn-ink);
 }
 
+.learning-due-badge.is-new {
+  background: var(--wash);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
 .learning-due-badge.is-caught-up {
   background: var(--ok-bg);
   border-color: var(--ok-border);
   color: var(--ok-ink);
 }
 
+.high-contrast .learning-due-badge.is-due,
+.high-contrast .learning-due-badge.is-new,
+.high-contrast .learning-due-badge.is-caught-up {
+  border-color: var(--ink);
+}
+
 @media (pointer: coarse) {
-  .learning-due-badge,
   .lesson-paired-link,
   .track-clear-search,
   .catalog-clear-filters {

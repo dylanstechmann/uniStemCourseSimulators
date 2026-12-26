@@ -36,6 +36,7 @@ class LearningCourseSummary(BaseModel):
     completed_lessons: int = Field(ge=0)
     total_lessons: int = Field(ge=0)
     due_cards: int = Field(ge=0)
+    new_cards: int = Field(ge=0)
     scheduled_cards: int = Field(ge=0)
     total_cards: int = Field(ge=0)
 

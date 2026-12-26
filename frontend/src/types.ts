@@ -218,6 +218,7 @@ export interface LearningCourseSummary {
   completed_lessons: number;
   total_lessons: number;
   due_cards: number;
+  new_cards: number;
   scheduled_cards: number;
   total_cards: number;
 }

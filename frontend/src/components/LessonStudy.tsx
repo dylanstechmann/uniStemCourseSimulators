@@ -168,6 +168,20 @@ export function LessonStudy({
     () => (courseId ? benchProtocolsForCourse(courseId) : []),
     [courseId],
   );
+  const hasPairedTools = pairedTools.length > 0;
+  const hasPairedBench = pairedBench.length > 0;
+  const pairedStripLabel =
+    hasPairedTools && hasPairedBench
+      ? "Paired calculators & bench labs"
+      : hasPairedTools
+        ? "Paired calculators"
+        : "Paired bench labs";
+  const pairedStripAriaLabel =
+    hasPairedTools && hasPairedBench
+      ? "Paired calculators and bench labs"
+      : hasPairedTools
+        ? "Paired calculators"
+        : "Paired bench labs";
 
   const {
     headingIdPrefix,
@@ -198,34 +212,6 @@ export function LessonStudy({
       <article className="card lesson-reader">
         <span className="eyebrow">Lesson · original content</span>
         <h2>{lesson.title}</h2>
-        {courseId && (pairedTools.length > 0 || pairedBench.length > 0) && (
-          <aside
-            className="lesson-paired-strip"
-            aria-label="Paired calculators and bench labs"
-          >
-            <span className="lesson-paired-label">
-              Paired calculators &amp; bench labs
-            </span>
-            <div className="lesson-paired-links">
-              {pairedTools.length > 0 && (
-                <a
-                  className="lesson-paired-link"
-                  href={`#/tools?course=${encodeURIComponent(courseId)}`}
-                >
-                  Study tools ({pairedTools.length})
-                </a>
-              )}
-              {pairedBench.length > 0 && (
-                <a
-                  className="lesson-paired-link"
-                  href={`#/bench?course=${encodeURIComponent(courseId)}`}
-                >
-                  Bench labs ({pairedBench.length})
-                </a>
-              )}
-            </div>
-          </aside>
-        )}
         {showToc && <LessonToc lesson={lesson} />}
         <MarkdownReader headingIdPrefix={headingIdPrefix}>
           {lesson.markdown}
@@ -299,6 +285,32 @@ export function LessonStudy({
             content depth or institutional endorsement.
           </p>
         </section>
+        {courseId && (hasPairedTools || hasPairedBench) && (
+          <aside
+            className="lesson-paired-strip"
+            aria-label={pairedStripAriaLabel}
+          >
+            <span className="lesson-paired-label">{pairedStripLabel}</span>
+            <div className="lesson-paired-links">
+              {hasPairedTools && (
+                <a
+                  className="lesson-paired-link"
+                  href={`#/tools?course=${encodeURIComponent(courseId)}`}
+                >
+                  Study tools ({pairedTools.length})
+                </a>
+              )}
+              {hasPairedBench && (
+                <a
+                  className="lesson-paired-link"
+                  href={`#/bench?course=${encodeURIComponent(courseId)}`}
+                >
+                  Bench labs ({pairedBench.length})
+                </a>
+              )}
+            </div>
+          </aside>
+        )}
         <button
           onClick={markRead}
           disabled={!enabled || busy}

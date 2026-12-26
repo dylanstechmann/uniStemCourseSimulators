@@ -48,6 +48,7 @@ async function request<T>(
   path: string,
   method = "GET",
   body?: unknown,
+  options?: { signal?: AbortSignal },
 ): Promise<T> {
   const headers: Record<string, string> = { Accept: "application/json" };
   if (body !== undefined) headers["Content-Type"] = "application/json";
@@ -57,6 +58,7 @@ async function request<T>(
     credentials: "include",
     headers,
     ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+    ...(options?.signal ? { signal: options.signal } : {}),
   });
   if (!response.ok) {
     const error = (await response.json().catch(() => ({}))) as {
@@ -124,8 +126,13 @@ export const api = {
     ),
   sources: () => request<Source[]>("/sources"),
   enrollments: () => request<Enrollment[]>("/enrollments"),
-  getLearningSummary: () =>
-    request<LearningSummaryResponse>("/learning/summary"),
+  getLearningSummary: (options?: { signal?: AbortSignal }) =>
+    request<LearningSummaryResponse>(
+      "/learning/summary",
+      "GET",
+      undefined,
+      options,
+    ),
   enroll: (course_id: string) =>
     request<Enrollment>("/enrollments", "POST", { course_id }),
   upgradeEnrollment: (id: string) =>

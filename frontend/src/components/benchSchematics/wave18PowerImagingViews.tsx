@@ -1,4 +1,5 @@
 import type { BenchRun } from "../../types";
+import { FlowsheetStage, ThresholdBar } from "./primitives";
 import {
   adaptiveThemeStroke,
   finiteNumber,
@@ -21,185 +22,6 @@ type InductorWaveformPoint = {
   phase_pct: number;
   i_l_a: number;
 };
-
-type ThresholdBarProps = {
-  x: number;
-  y: number;
-  width: number;
-  height?: number;
-  label: string;
-  readout: string;
-  readoutFill: string;
-  fillWidth: number | null;
-  fillColor: string;
-  thresholdX?: number;
-  thresholdHalved?: boolean;
-};
-
-function ThresholdBar({
-  x,
-  y,
-  width,
-  height = 11,
-  label,
-  readout,
-  readoutFill,
-  fillWidth,
-  fillColor,
-  thresholdX,
-  thresholdHalved = false,
-}: ThresholdBarProps) {
-  const rightX = x + width;
-  const barY = y + 5;
-  const topY = barY - (thresholdHalved ? 2 : 3);
-  const botY = barY + height + (thresholdHalved ? 2 : 3);
-  return (
-    <>
-      <text
-        x={x}
-        y={y}
-        fontSize="8.5"
-        fontWeight="600"
-        fill="var(--graph-text)"
-      >
-        {label}
-      </text>
-      <text
-        x={rightX}
-        y={y}
-        textAnchor="end"
-        fontSize="8.5"
-        fontWeight="700"
-        fill={readoutFill}
-      >
-        {readout}
-      </text>
-      <rect
-        x={x}
-        y={barY}
-        width={width}
-        height={height}
-        rx="3"
-        fill="var(--paper)"
-        stroke="var(--graph-border)"
-        strokeWidth="1"
-      />
-      {fillWidth !== null && (
-        <rect
-          x={x}
-          y={barY + 1}
-          width={Math.max(3, fillWidth).toFixed(1)}
-          height={height - 2}
-          rx="2"
-          fill={fillColor}
-        />
-      )}
-      {thresholdX !== undefined && (
-        <>
-          <line
-            x1={thresholdX.toFixed(1)}
-            y1={topY}
-            x2={thresholdX.toFixed(1)}
-            y2={botY}
-            stroke="var(--paper)"
-            strokeWidth="3.2"
-          />
-          <line
-            x1={thresholdX.toFixed(1)}
-            y1={topY}
-            x2={thresholdX.toFixed(1)}
-            y2={botY}
-            stroke="var(--warn-ink)"
-            strokeWidth="1.6"
-            strokeDasharray="2 2"
-          />
-        </>
-      )}
-    </>
-  );
-}
-
-type FlowsheetStageProps = {
-  x: number;
-  width: number;
-  title: string;
-  metricText: string;
-  stageState: BadgeState;
-  pillState: BadgeState;
-  pillText: string;
-};
-
-function FlowsheetStage({
-  x,
-  width,
-  title,
-  metricText,
-  stageState,
-  pillState,
-  pillText,
-}: FlowsheetStageProps) {
-  const cx = x + width / 2;
-  const pillFill =
-    pillState === "neutral" ? "var(--paper)" : themeFill(pillState);
-  const pillStroke =
-    pillState === "neutral"
-      ? "var(--graph-border)"
-      : adaptiveThemeStroke(pillState);
-  return (
-    <>
-      <rect
-        x={x}
-        y="34"
-        width={width}
-        height="68"
-        rx="5"
-        fill={themeFill(stageState)}
-        stroke={adaptiveThemeStroke(stageState)}
-        strokeWidth="1.5"
-      />
-      <text
-        x={cx}
-        y="49"
-        textAnchor="middle"
-        fontSize="9.5"
-        fontWeight="700"
-        fill="var(--graph-text)"
-      >
-        {title}
-      </text>
-      <text
-        x={cx}
-        y="65"
-        textAnchor="middle"
-        fontSize="8.5"
-        fontWeight="600"
-        fill={themeInk(stageState)}
-      >
-        {metricText}
-      </text>
-      <rect
-        x={x + 10}
-        y="74"
-        width={width - 20}
-        height="20"
-        rx="3"
-        fill={pillFill}
-        stroke={pillStroke}
-        strokeWidth="1.2"
-      />
-      <text
-        x={cx}
-        y="87"
-        textAnchor="middle"
-        fontSize="8"
-        fontWeight="700"
-        fill={themeInk(pillState)}
-      >
-        {pillText}
-      </text>
-    </>
-  );
-}
 
 /* 1. Synchronous Buck Converter Gate-Drive, Ripple & Thermal Triage ------- */
 
@@ -790,6 +612,7 @@ export function buildPowerConverterBuckView(run: BenchRun): SchematicView {
         x={barX}
         y={41}
         width={barW}
+        height={11}
         label="No-Load P_in (cap 1.5 W)"
         readout={
           noLoadPowerW !== null
@@ -814,6 +637,7 @@ export function buildPowerConverterBuckView(run: BenchRun): SchematicView {
         x={barX}
         y={75}
         width={barW}
+        height={11}
         label="Inductor ΔI_L (cap 4.2 A)"
         readout={
           deltaIL !== null
@@ -1378,6 +1202,7 @@ export function buildBiomedicalImagingPhantomView(
         x={leftBarX}
         y={147}
         width={leftBarW}
+        height={11}
         label="CT Water |HU| (cap 5 HU)"
         readout={
           waterHu !== null
@@ -1400,6 +1225,7 @@ export function buildBiomedicalImagingPhantomView(
         x={leftBarX}
         y={180}
         width={leftBarW}
+        height={11}
         label="MRI B₀ FWHM (cap 25 Hz)"
         readout={
           fwhmHz !== null
@@ -1447,6 +1273,7 @@ export function buildBiomedicalImagingPhantomView(
         x={rightBarX}
         y={147}
         width={rightBarW}
+        height={11}
         label="MRI RF SNR (floor 60)"
         readout={
           mriSnr !== null
@@ -1469,6 +1296,7 @@ export function buildBiomedicalImagingPhantomView(
         x={rightBarX}
         y={180}
         width={rightBarW}
+        height={11}
         label="US Penetration (floor 10 cm)"
         readout={
           usPenCm !== null

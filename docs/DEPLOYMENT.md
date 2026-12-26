@@ -139,6 +139,20 @@ Production Compose applies CPU and memory caps to PostgreSQL (2 CPUs/2 GiB), API
 
 Inspect service status, certificate errors and the learner workflow over HTTPS before opening the service to learners. If using a custom port or another proxy, deliberately update allowed origins and trusted forwarding configuration. HTTPS cookies will not work over plain HTTP. Password rotation must update PostgreSQL's actual role password and the mounted secret together; changing a file alone does not rotate an existing database. Plan rotation and session revocation without putting secret values in shell history or logs.
 
+### Reverse-proxy compression and static-asset routing (BREACH mitigation)
+
+Both [frontend/nginx.conf](../frontend/nginx.conf) and [deploy/Caddyfile](../deploy/Caddyfile) restrict HTTP compression (`gzip`/`zstd`) to static assets and an exact 5-route unauthenticated, public, read-only `GET`/`HEAD` JSON allowlist:
+
+- `GET /api/v1/courses`
+- `GET /api/v1/curriculum`
+- `GET /api/v1/sources`
+- `GET /api/v1/bench/protocols`
+- `GET /api/v1/courses/<slug>` (matching `^/api/v1/courses/[^/]+$`)
+
+**Never enable HTTP compression (`gzip`, `zstd`, or `br`) on authenticated `/api/*` responses**, `/api/v1/auth/*` (which carry session cookies and `csrf_token` values), `/api/v1/courses/*/lessons/*` (which carry signed `variant_token` values), or any private learner endpoint. Compressing responses that combine attacker-influenced input with secret tokens exposes a BREACH compression side-channel oracle. Keep fallback `location /api/` set to `gzip off;` in `frontend/nginx.conf` (and never add `add_header` inside `location` blocks, which would silently drop server-level security headers), and keep `encode` in `deploy/Caddyfile` strictly scoped to `@compressible_public`.
+
+In `deploy/Caddyfile`, `reverse_proxy web:80` sets `header_up -Accept-Encoding` so nginx returns uncompressed upstream responses and Caddy performs single-pass `zstd`/`gzip` compression strictly on `@compressible_public` routes (while stripping `Cookie`, `Authorization`, and `X-Csrf-Token` from JSON access logs). In `frontend/nginx.conf`, hashed Vite chunks under `location ^~ /assets/` use `expires 1y; try_files $uri =404;` so stale cache misses return `404` instead of falling through to SPA `index.html`.
+
 ## Backup
 
 Learner exports are not a database backup. Keep encrypted, access-controlled, off-host backups of PostgreSQL, the matching code/content version, migration revision and the private deployment configuration/secret needed for recovery. Database dumps contain learner records, password hashes, session records and exact graded assessment source archives with answer keys; handle them as highly restricted private data. A database dump does not include global role definitions or Caddy certificate volumes. Define retention and recovery objectives, and rehearse restoration on an isolated deployment.

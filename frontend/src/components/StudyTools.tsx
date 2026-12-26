@@ -14,7 +14,7 @@ import {
   studyToolCategories,
   studyToolsForCourse,
 } from "../studyToolCatalog";
-import type { StudyToolCategory } from "../studyToolCatalog";
+import type { StudyToolCategory, StudyToolId } from "../studyToolCatalog";
 import { STUDY_TOOL_EQUATIONS } from "../studyToolSearchIndex";
 import {
   getCachedStudyToolCategory,
@@ -280,6 +280,54 @@ function CopyPresetLinkButton({
   );
 }
 
+const CATEGORY_LOAD_ERROR_MESSAGE =
+  "Could not load the calculator bundle for this category. Check your connection or reload the page.";
+
+function stripFilterQueryParams(query?: string): string {
+  if (!query) return "";
+  const params = new URLSearchParams(query);
+  params.delete("course");
+  params.delete("track");
+  return params.toString();
+}
+
+function removeHashQueryParam(
+  paramName: "course" | "track",
+  basePath: string,
+  activeId?: string,
+) {
+  const hash = window.location.hash;
+  if (!hash) return;
+  const raw = hash.startsWith("#") ? hash.slice(1) : hash;
+  const qIdx = raw.indexOf("?");
+  if (qIdx === -1) return;
+  const pathPart = raw.slice(0, qIdx);
+  const params = new URLSearchParams(raw.slice(qIdx + 1));
+  if (!params.has(paramName)) return;
+  params.delete(paramName);
+  const segments = pathPart.split("/").filter(Boolean);
+  const nextPath =
+    segments.length >= 2
+      ? pathPart
+      : activeId
+        ? `${basePath}/${encodeURIComponent(activeId)}`
+        : basePath;
+  const nextQuery = params.toString();
+  window.location.hash = nextQuery ? `${nextPath}?${nextQuery}` : nextPath;
+}
+
+function resolveValidCourseFilter(
+  rawCourseFilter: string | null | undefined,
+  courses: CourseSummary[],
+): string | null {
+  const trimmed = rawCourseFilter?.trim();
+  if (!trimmed) return null;
+  const isKnown =
+    courses.some((course) => course.id === trimmed) ||
+    studyToolsForCourse(trimmed).length > 0;
+  return isKnown ? trimmed : null;
+}
+
 export function StudyTools({
   toolId,
   initialQuery,
@@ -298,23 +346,35 @@ export function StudyTools({
   const initialMatchedTrack = initialTrackId
     ? degreeTracks.find((track) => track.id === initialTrackId)
     : undefined;
+  const validCourseFilterProp = useMemo(
+    () => resolveValidCourseFilter(courseFilter, courses),
+    [courseFilter, courses],
+  );
   const [category, setCategory] = useState<StudyToolCategory | "all">("all");
   const [query, setQuery] = useState("");
   const [selectedTrackId, setSelectedTrackId] = useState(
     () => initialMatchedTrack?.id ?? "all",
   );
   const [activeCourseFilter, setActiveCourseFilter] = useState<string | null>(
-    () => courseFilter?.trim() || null,
+    () => validCourseFilterProp,
+  );
+  const lastAppliedCourseFilterRef = useRef<string | null>(
+    validCourseFilterProp,
   );
   const lastAppliedInitialTrackRef = useRef<string | undefined>(
     initialMatchedTrack?.id,
   );
   const searchId = useId();
   const trackSelectId = useId();
+  const statusHeadingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    setActiveCourseFilter(courseFilter?.trim() || null);
-  }, [courseFilter]);
+    if (lastAppliedCourseFilterRef.current === validCourseFilterProp) {
+      return;
+    }
+    lastAppliedCourseFilterRef.current = validCourseFilterProp;
+    setActiveCourseFilter(validCourseFilterProp);
+  }, [validCourseFilterProp]);
 
   useEffect(() => {
     if (!initialTrackId) {
@@ -419,16 +479,74 @@ export function StudyTools({
       courseTitlesById,
     ],
   );
+  const scopedTools = useMemo(
+    () =>
+      studyToolCatalog.filter((tool) => {
+        if (courseToolIdSet && !courseToolIdSet.has(tool.id)) {
+          return false;
+        }
+        if (
+          selectedTrackCourseIds &&
+          !tool.courseIds.some((cid) => selectedTrackCourseIds.has(cid))
+        ) {
+          return false;
+        }
+        return true;
+      }),
+    [courseToolIdSet, selectedTrackCourseIds],
+  );
+  const scopedToolIdSet = useMemo(
+    () => new Set(scopedTools.map((tool) => tool.id)),
+    [scopedTools],
+  );
   const requestedMeta = toolId
     ? studyToolCatalog.find((tool) => tool.id === toolId)
     : undefined;
+  const [selectedToolId, setSelectedToolId] = useState<StudyToolId>(() => {
+    if (
+      activeCourseFilter &&
+      courseToolIdSet &&
+      scopedTools.length > 0 &&
+      (!requestedMeta || !courseToolIdSet.has(requestedMeta.id))
+    ) {
+      return scopedTools[0].id;
+    }
+    if (
+      selectedTrackCourseIds &&
+      scopedTools.length > 0 &&
+      (!requestedMeta || !scopedToolIdSet.has(requestedMeta.id))
+    ) {
+      return scopedTools[0].id;
+    }
+    return requestedMeta?.id ?? studyToolCatalog[0].id;
+  });
+  const lastToolIdPropRef = useRef<string | undefined>(toolId);
+
+  useEffect(() => {
+    if (lastToolIdPropRef.current === toolId) return;
+    lastToolIdPropRef.current = toolId;
+    if (requestedMeta) {
+      setSelectedToolId(requestedMeta.id);
+    }
+  }, [toolId, requestedMeta]);
+
+  useEffect(() => {
+    if (!activeCourseFilter && !selectedTrackCourseIds) return;
+    if (scopedTools.length === 0) return;
+    setSelectedToolId((current) =>
+      scopedToolIdSet.has(current) ? current : scopedTools[0].id,
+    );
+  }, [
+    activeCourseFilter,
+    selectedTrackCourseIds,
+    scopedTools,
+    scopedToolIdSet,
+  ]);
+
   const selectedMeta =
-    (activeCourseFilter &&
-    visibleTools.length > 0 &&
-    (!requestedMeta ||
-      !visibleTools.some((tool) => tool.id === requestedMeta.id))
-      ? visibleTools[0]
-      : requestedMeta || visibleTools[0]) || studyToolCatalog[0];
+    studyToolCatalog.find((tool) => tool.id === selectedToolId) ??
+    scopedTools[0] ??
+    studyToolCatalog[0];
   const selectedCategory = selectedMeta.category;
   const cachedCategoryModule = getCachedStudyToolCategory(selectedCategory);
   const [loadedModules, setLoadedModules] = useState<
@@ -440,12 +558,15 @@ export function StudyTools({
     category: StudyToolCategory;
     message: string;
   } | null>(null);
+  const [retryingCategory, setRetryingCategory] =
+    useState<StudyToolCategory | null>(null);
   const [retryNonce, setRetryNonce] = useState(0);
 
   const activeCategoryModule =
     cachedCategoryModule ?? loadedModules[selectedCategory] ?? null;
   const activeLoadError =
     loadErrorState?.category === selectedCategory ? loadErrorState.message : "";
+  const isRetrying = retryingCategory === selectedCategory;
 
   useEffect(() => {
     if (activeCategoryModule) return;
@@ -453,6 +574,9 @@ export function StudyTools({
     loadStudyToolCategory(selectedCategory)
       .then((mod) => {
         if (cancelled) return;
+        setRetryingCategory((prev) =>
+          prev === selectedCategory ? null : prev,
+        );
         setLoadErrorState((prev) =>
           prev?.category === selectedCategory ? null : prev,
         );
@@ -462,14 +586,14 @@ export function StudyTools({
             : { ...prev, [selectedCategory]: mod },
         );
       })
-      .catch((reason) => {
+      .catch(() => {
         if (cancelled) return;
+        setRetryingCategory((prev) =>
+          prev === selectedCategory ? null : prev,
+        );
         setLoadErrorState({
           category: selectedCategory,
-          message:
-            reason instanceof Error
-              ? reason.message
-              : "Could not load calculator module.",
+          message: CATEGORY_LOAD_ERROR_MESSAGE,
         });
       });
     return () => {
@@ -483,6 +607,19 @@ export function StudyTools({
       null,
     [activeCategoryModule, selectedMeta.id],
   );
+  const missingSelectedTool = Boolean(activeCategoryModule && !selectedTool);
+  const calculatorQuery = useMemo(
+    () => stripFilterQueryParams(initialQuery),
+    [initialQuery],
+  );
+
+  useEffect(() => {
+    if (missingSelectedTool) {
+      console.error(
+        `Study tool "${selectedMeta.id}" was not found in loaded category "${selectedCategory}".`,
+      );
+    }
+  }, [missingSelectedTool, selectedMeta.id, selectedCategory]);
 
   const activeCategoryLabel =
     category === "all"
@@ -581,11 +718,7 @@ export function StudyTools({
               type="button"
               onClick={() => {
                 setActiveCourseFilter(null);
-                if (window.location.hash.includes("course=")) {
-                  window.location.hash = selectedTrack
-                    ? `/tools?track=${encodeURIComponent(selectedTrack.id)}`
-                    : "/tools";
-                }
+                removeHashQueryParam("course", "/tools", selectedMeta.id);
               }}
             >
               Show all study tools
@@ -604,7 +737,13 @@ export function StudyTools({
             <a href={`#/courses?track=${encodeURIComponent(selectedTrack.id)}`}>
               View track in catalog
             </a>
-            <button type="button" onClick={() => setSelectedTrackId("all")}>
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedTrackId("all");
+                removeHashQueryParam("track", "/tools", selectedMeta.id);
+              }}
+            >
               Clear track filter
             </button>
           </div>
@@ -659,25 +798,68 @@ export function StudyTools({
       ) : null}
       {selectedTool && activeCategoryModule ? (
         <Calculator
-          key={`${selectedTool.id}:${initialQuery ?? ""}`}
+          key={`${selectedTool.id}:${calculatorQuery}`}
           tool={selectedTool}
           categoryModule={activeCategoryModule}
-          initialQuery={initialQuery}
+          initialQuery={calculatorQuery}
         />
+      ) : missingSelectedTool ? (
+        <section
+          className="card study-calculator"
+          aria-labelledby={`tool-status-${selectedMeta.id}`}
+        >
+          <h2
+            id={`tool-status-${selectedMeta.id}`}
+            ref={statusHeadingRef}
+            tabIndex={-1}
+          >
+            {selectedMeta.title}
+          </h2>
+          <p role="alert" className="error">
+            This calculator definition is currently unavailable. Try another
+            calculator or reload the page.
+          </p>
+          <div className="actions">
+            <button type="button" onClick={() => window.location.reload()}>
+              Reload page
+            </button>
+          </div>
+        </section>
       ) : activeLoadError ? (
-        <section className="card study-calculator">
+        <section
+          className="card study-calculator"
+          aria-labelledby={`tool-status-${selectedMeta.id}`}
+          aria-busy={isRetrying ? "true" : undefined}
+        >
+          <h2
+            id={`tool-status-${selectedMeta.id}`}
+            ref={statusHeadingRef}
+            tabIndex={-1}
+          >
+            {selectedMeta.title}
+          </h2>
           <p role="alert" className="error">
             {activeLoadError}
           </p>
+          {isRetrying && (
+            <p className="muted" role="status">
+              Loading {selectedMeta.title} calculator…
+            </p>
+          )}
           <div className="actions">
             <button
               type="button"
+              disabled={isRetrying}
               onClick={() => {
-                setLoadErrorState(null);
+                setRetryingCategory(selectedCategory);
                 setRetryNonce((count) => count + 1);
+                statusHeadingRef.current?.focus();
               }}
             >
-              Retry
+              {isRetrying ? "Retrying…" : "Retry"}
+            </button>
+            <button type="button" onClick={() => window.location.reload()}>
+              Reload page
             </button>
           </div>
         </section>
@@ -685,9 +867,12 @@ export function StudyTools({
         <section
           className="card study-calculator"
           aria-busy="true"
-          aria-label={`Loading ${selectedMeta.title} calculator`}
+          aria-labelledby={`tool-status-${selectedMeta.id}`}
         >
-          <p className="muted">Loading {selectedMeta.title} calculator…</p>
+          <h2 id={`tool-status-${selectedMeta.id}`}>{selectedMeta.title}</h2>
+          <p className="muted" role="status">
+            Loading {selectedMeta.title} calculator…
+          </p>
         </section>
       )}
       <section className="card">

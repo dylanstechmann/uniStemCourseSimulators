@@ -24,6 +24,7 @@ export function MyLearningView({
   courses,
   enrollments,
   learningSummary = {},
+  summaryUnavailable = false,
   bookmarks,
   hasSession,
   needsVersionReview,
@@ -34,6 +35,7 @@ export function MyLearningView({
   courses: CourseSummary[];
   enrollments: Enrollment[];
   learningSummary?: Record<string, LearningCourseSummary>;
+  summaryUnavailable?: boolean;
   bookmarks: string[];
   hasSession: boolean;
   needsVersionReview: boolean;
@@ -432,6 +434,11 @@ export function MyLearningView({
         aria-labelledby="enrolled-courses-heading"
       >
         <h2 id="enrolled-courses-heading">Enrolled courses</h2>
+        {summaryUnavailable && enrolledEntries.length > 0 && (
+          <p className="muted" role="status">
+            Per-course reading and review counts are temporarily unavailable.
+          </p>
+        )}
         {enrolledEntries.length > 0 ? (
           <div className="course-grid">
             {enrolledEntries.map(({ course, enrollment, updateAvailable }) => {
@@ -482,23 +489,34 @@ export function MyLearningView({
                         max={Math.max(courseSummary.total_lessons, 1)}
                         aria-label={`${course.title}: ${courseSummary.completed_lessons} / ${courseSummary.total_lessons} lessons marked read`}
                       />
-                      {courseSummary.total_cards > 0 && (
-                        <div className="learning-due-row">
-                          <a
-                            className={`learning-due-badge ${
-                              courseSummary.due_cards > 0
-                                ? "is-due"
-                                : "is-caught-up"
-                            }`}
-                            href={`${courseHref}/review`}
-                          >
-                            {courseSummary.due_cards > 0
-                              ? `${courseSummary.due_cards} ${courseSummary.due_cards === 1 ? "card" : "cards"} due`
-                              : "All scheduled cards caught up"}{" "}
-                            <span className="sr-only">for {course.title}</span>
-                          </a>
-                        </div>
-                      )}
+                      {courseSummary.total_cards > 0 &&
+                        (() => {
+                          const dueCards = courseSummary.due_cards;
+                          const newCards = courseSummary.new_cards;
+                          const badgeClass =
+                            dueCards > 0
+                              ? "is-due"
+                              : newCards > 0
+                                ? "is-new"
+                                : "is-caught-up";
+                          const badgeText =
+                            dueCards > 0 && newCards > 0
+                              ? `${dueCards} ${dueCards === 1 ? "card" : "cards"} due · ${newCards} new`
+                              : dueCards > 0
+                                ? `${dueCards} ${dueCards === 1 ? "card" : "cards"} due`
+                                : newCards > 0
+                                  ? `${newCards} new ${newCards === 1 ? "card" : "cards"}`
+                                  : "All scheduled cards caught up";
+                          return (
+                            <div className="learning-due-row">
+                              <span
+                                className={`learning-due-badge ${badgeClass}`}
+                              >
+                                {badgeText}
+                              </span>
+                            </div>
+                          );
+                        })()}
                     </div>
                   )}
                   <div className="course-meta">

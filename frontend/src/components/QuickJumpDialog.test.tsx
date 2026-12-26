@@ -135,7 +135,7 @@ describe("QuickJumpDialog native modal palette", () => {
     expect(dialog.open).toBe(false);
   });
 
-  it("supports ArrowDown, ArrowUp, Home, End, query reset, scrollIntoView, and Enter navigation", async () => {
+  it("supports ArrowDown, ArrowUp, query reset, scrollIntoView, Enter navigation, native Home/End, modifier passthrough, scrollTop reset, and zero-match no-ops", async () => {
     const user = userEvent.setup();
     const scrollIntoView = vi.fn();
     Object.defineProperty(Element.prototype, "scrollIntoView", {
@@ -152,6 +152,9 @@ describe("QuickJumpDialog native modal palette", () => {
     const combobox = screen.getByRole("combobox", {
       name: "Jump to course, tool, or bench lab",
     });
+    const listbox = screen.getByRole("listbox", {
+      name: "Quick jump results",
+    });
     const options = screen.getAllByRole("option");
     expect(options.length).toBeGreaterThan(3);
 
@@ -166,20 +169,76 @@ describe("QuickJumpDialog native modal palette", () => {
     expect(combobox).toHaveAttribute("aria-activedescendant", options[1].id);
     expect(scrollIntoView).toHaveBeenCalledWith({ block: "nearest" });
 
-    // End jumps to last item; ArrowDown wraps back to index 0
-    await user.keyboard("{End}");
+    // Home and End are NOT prevented so native caret/selection movement works
+    const homeEvent = new KeyboardEvent("keydown", {
+      key: "Home",
+      bubbles: true,
+      cancelable: true,
+    });
+    combobox.dispatchEvent(homeEvent);
+    expect(homeEvent.defaultPrevented).toBe(false);
+    expect(options[1]).toHaveAttribute("aria-selected", "true");
+
+    const endEvent = new KeyboardEvent("keydown", {
+      key: "End",
+      bubbles: true,
+      cancelable: true,
+    });
+    combobox.dispatchEvent(endEvent);
+    expect(endEvent.defaultPrevented).toBe(false);
+    expect(options[1]).toHaveAttribute("aria-selected", "true");
+
+    // Modifier + ArrowDown/ArrowUp/Enter are NOT prevented and do not move highlight or navigate
+    for (const mod of [
+      { altKey: true },
+      { ctrlKey: true },
+      { metaKey: true },
+      { shiftKey: true },
+    ]) {
+      for (const key of ["ArrowDown", "ArrowUp", "Enter"]) {
+        const modEvent = new KeyboardEvent("keydown", {
+          key,
+          bubbles: true,
+          cancelable: true,
+          ...mod,
+        });
+        combobox.dispatchEvent(modEvent);
+        expect(modEvent.defaultPrevented).toBe(false);
+      }
+    }
+    expect(dialog.open).toBe(true);
+    expect(options[1]).toHaveAttribute("aria-selected", "true");
+
+    // ArrowUp returns to index 0, then wraps to last item; ArrowDown wraps back to index 0
     const lastOption = options[options.length - 1];
+    await user.keyboard("{ArrowUp}");
+    expect(options[0]).toHaveAttribute("aria-selected", "true");
+    await user.keyboard("{ArrowUp}");
     expect(lastOption).toHaveAttribute("aria-selected", "true");
     expect(combobox).toHaveAttribute("aria-activedescendant", lastOption.id);
-
     await user.keyboard("{ArrowDown}");
     expect(options[0]).toHaveAttribute("aria-selected", "true");
 
-    // ArrowUp wraps to last item; Home returns to index 0
-    await user.keyboard("{ArrowUp}");
-    expect(lastOption).toHaveAttribute("aria-selected", "true");
-    await user.keyboard("{Home}");
-    expect(options[0]).toHaveAttribute("aria-selected", "true");
+    // Zero-match query sets aria-expanded="false", omits aria-activedescendant, and ArrowDown/Enter are no-ops
+    await user.type(combobox, "zzz-no-match-anywhere");
+    expect(combobox).toHaveAttribute("aria-expanded", "false");
+    expect(combobox).not.toHaveAttribute("aria-activedescendant");
+    await user.keyboard("{ArrowDown}{ArrowUp}{Enter}");
+    expect(dialog.open).toBe(true);
+    expect(window.location.hash).toBe("");
+
+    // Scroll list down, close dialog, reopen -> scrollTop resets to 0
+    await user.clear(combobox);
+    listbox.scrollTop = 240;
+    expect(listbox.scrollTop).toBe(240);
+    await user.click(screen.getByRole("button", { name: "Close" }));
+    expect(dialog.open).toBe(false);
+    expect(listbox.scrollTop).toBe(0);
+
+    listbox.scrollTop = 180;
+    await user.click(openBtn);
+    expect(dialog.open).toBe(true);
+    expect(listbox.scrollTop).toBe(0);
 
     // Typing resets active index to 0 and Enter activates the highlighted option
     await user.keyboard("{ArrowDown}");

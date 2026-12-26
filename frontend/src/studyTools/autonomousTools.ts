@@ -13,7 +13,6 @@ import {
 const categorySpecs: StudyToolSpec[] = [
   {
     id: "workspace-overlap",
-    equation: "Overlap = max(0, min(end A, end B) − max(start A, start B)).",
     equationTex:
       "\\text{Overlap} = \\max\\!\\big(0,\\; \\min(e_A, e_B) - \\max(s_A, s_B)\\big)",
     assumptions:
@@ -53,8 +52,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "second-order-control-response",
-    equation:
-      "G(s) = ωn²/(s² + 2ζωns + ωn²); ωd = ωn√(1 − ζ²); %OS = 100 exp(−πζ/√(1 − ζ²)); ts ≈ 4/(ζωn)",
     equationTex:
       "\\begin{gathered} G(s) = \\frac{\\omega_n^2}{s^2 + 2\\zeta\\omega_n s + \\omega_n^2}, \\quad \\omega_d = \\omega_n\\sqrt{1 - \\zeta^2} \\\\ \\%\\mathrm{OS} = 100\\exp\\!\\left(-\\frac{\\pi\\zeta}{\\sqrt{1 - \\zeta^2}}\\right), \\quad t_s \\approx \\frac{4}{\\zeta\\omega_n} \\end{gathered}",
     assumptions:
@@ -79,8 +76,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "adc-quantization-nyquist",
-    equation:
-      "Δ = V_FS/2^N; v_q,rms = Δ/√12; SQNR = 6.0206N + 1.7609 dB; t_1/2LSB = τ(N + 1)ln(2)",
     equationTex:
       "\\begin{gathered} \\Delta = \\frac{V_{\\mathrm{FS}}}{2^N}, \\quad v_{q,\\mathrm{rms}} = \\frac{\\Delta}{\\sqrt{12}} \\\\ \\mathrm{SQNR} = 6.0206 N + 1.7609\\;\\text{dB}, \\quad t_{\\frac{1}{2}\\mathrm{LSB}} = \\tau (N + 1)\\ln 2 \\end{gathered}",
     assumptions:
@@ -124,8 +119,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "rlc-impedance-resonance",
-    equation:
-      "f₀ = 1/(2π√(LC)); |Z| = √(R² + (ωL − 1/(ωC))²); Q = (1/R)√(L/C); BW = f₀/Q",
     equationTex:
       "\\begin{gathered} f_0 = \\frac{1}{2\\pi\\sqrt{LC}}, \\quad |Z| = \\sqrt{R^2 + \\left(\\omega L - \\frac{1}{\\omega C}\\right)^2} \\\\ Q = \\frac{1}{R}\\sqrt{\\frac{L}{C}}, \\quad \\mathrm{BW} = \\frac{f_0}{Q} \\end{gathered}",
     assumptions:
@@ -163,7 +156,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "opamp-gain-gbw-margin",
-    equation: "1/β = 1 + Rf/Rin; f_−3dB = GBW/(1 + Rf/Rin); f_FP = SR/(2π Vpk)",
     equationTex:
       "\\begin{gathered} \\frac{1}{\\beta} = 1 + \\frac{R_f}{R_{\\text{in}}}, \\quad f_{-3\\text{dB}} = \\frac{\\mathrm{GBW}}{1 + R_f / R_{\\text{in}}} \\\\ f_{\\mathrm{FP}} = \\frac{\\mathrm{SR}}{2\\pi V_{\\text{pk}}} \\end{gathered}",
     assumptions:
@@ -228,8 +220,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "digital-logic-timing-power",
-    equation:
-      "Tmin = tcq + tcomb,max + tsetup; Hold slack = tcq + tcomb,min − thold; Pdyn = α C VDD² f",
     equationTex:
       "\\begin{gathered} T_{\\min} = t_{cq} + t_{\\text{comb},\\max} + t_{\\text{setup}} \\\\ \\text{Hold slack} = t_{cq} + t_{\\text{comb},\\min} - t_{\\text{hold}}, \\quad P_{\\text{dyn}} = \\alpha C V_{DD}^2 f \\end{gathered}",
     assumptions:
@@ -296,8 +286,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "planar-2link-kinematics-jacobian",
-    equation:
-      "x = L₁cosθ₁ + L₂cos(θ₁+θ₂); y = L₁sinθ₁ + L₂sin(θ₁+θ₂); det(J) = L₁L₂sinθ₂; τ = JᵀF",
     equationTex:
       "\\begin{gathered} x = L_1\\cos\\theta_1 + L_2\\cos(\\theta_1 + \\theta_2), \\quad y = L_1\\sin\\theta_1 + L_2\\sin(\\theta_1 + \\theta_2) \\\\ \\det(J) = L_1 L_2 \\sin\\theta_2, \\quad \\boldsymbol{\\tau} = J^{\\top}\\mathbf{F} \\end{gathered}",
     assumptions:
@@ -337,8 +325,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "cache-amat-amdahl-roofline",
-    equation:
-      "S(p) = 1/[(1 − f) + f/p]; AMAT = t_hit + m₁(t_L2 + m₂ t_mem); I* = P_peak/B_mem; P = min(P_peak, I·B_mem)",
     equationTex:
       "\\begin{gathered} S(p) = \\frac{1}{(1 - f) + f/p}, \\quad \\mathrm{AMAT} = t_{\\text{hit}} + m_1\\left(t_{\\mathrm{L2}} + m_2\\, t_{\\text{mem}}\\right) \\\\ I^* = \\frac{P_{\\text{peak}}}{B_{\\text{mem}}}, \\quad P(I) = \\min\\!\\left(P_{\\text{peak}},\\; I\\cdot B_{\\text{mem}}\\right) \\end{gathered}",
     assumptions:
@@ -413,8 +399,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "bayes-opt-gp-acquisition",
-    equation:
-      "UCB = μ + κσ; z = (μ − fbest)/σ; F₁ = 2PR/(P + R); Dice = 2J/(1 + J); sridge = 1/(1 + λ/s²)",
     equationTex:
       "\\begin{gathered} \\mathrm{UCB} = \\mu + \\kappa\\sigma, \\quad z = \\frac{\\mu - f_{\\mathrm{best}}}{\\sigma}, \\quad F_1 = \\frac{2 P R}{P + R} \\\\ \\mathrm{Dice} = \\frac{2 J}{1 + J}, \\quad s_{\\mathrm{ridge}} = \\frac{1}{1 + \\lambda / s^2} \\end{gathered}",
     assumptions:
@@ -474,8 +458,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "manufacturing-taylor-mrr-abbe",
-    equation:
-      "T_life = (C/V)^(1/n); MRR = d·w·v_f / 1000; R_a = 1000·f_rev²/(32 r_nose); e_Abbe = 10⁻³ L_abbe θ; e_th = 10⁻³ L_abbe α ΔT; e_tot = e_Abbe + e_th",
     equationTex:
       "\\begin{gathered} T_{\\mathrm{life}} = \\left(\\frac{C}{V}\\right)^{1/n}, \\quad \\mathrm{MRR} = \\frac{d\\,w\\,v_f}{1000}, \\quad R_a = \\frac{1000\\,f_{\\mathrm{rev}}^2}{32\\,r_{\\mathrm{nose}}} \\\\ e_{\\mathrm{Abbe}} = 10^{-3} L_{\\mathrm{abbe}}\\,\\theta, \\quad e_{\\mathrm{th}} = 10^{-3} L_{\\mathrm{abbe}}\\,\\alpha\\,\\Delta T, \\quad e_{\\mathrm{tot}} = e_{\\mathrm{Abbe}} + e_{\\mathrm{th}} \\end{gathered}",
     assumptions:
@@ -566,8 +548,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "semiconductor-pn-mosfet-lithography",
-    equation:
-      "V_ov = max(0, V_GS − V_th); I_D = ½ k_n V_ov²; g_m = k_n V_ov; R = k₁ λ / NA; DOF = k₂ λ / NA² (k₂ = 0.5)",
     equationTex:
       "\\begin{gathered} V_{\\mathrm{ov}} = \\max(0, V_{GS} - V_{\\mathrm{th}}), \\quad I_D = \\frac{1}{2} k_n V_{\\mathrm{ov}}^2, \\quad g_m = k_n V_{\\mathrm{ov}} \\\\ R = k_1 \\frac{\\lambda}{\\mathrm{NA}}, \\quad \\mathrm{DOF} = k_2 \\frac{\\lambda}{\\mathrm{NA}^2} \\quad (k_2 = 0.5) \\end{gathered}",
     assumptions:
@@ -619,8 +599,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "vision-stereo-depth-ransac",
-    equation:
-      "B = B_mm / 1000; d = f B / z; δz = 1000 z² δd / (f B); Δx = 1000 z / f; k = ⌈ln(1 − p) / ln(1 − wˢ)⌉ (k = 1 if w = 1)",
     equationTex:
       "\\begin{gathered} B = \\frac{B_{\\mathrm{mm}}}{1000}, \\quad d = \\frac{f B}{z}, \\quad \\delta z = \\frac{1000\\,z^2\\,\\delta d}{f B}, \\quad \\Delta x = \\frac{1000\\,z}{f} \\\\ k = \\left\\lceil \\frac{\\ln(1 - p)}{\\ln(1 - w^s)} \\right\\rceil \\quad (k = 1 \\text{ if } w = 1) \\end{gathered}",
     assumptions:
@@ -681,8 +659,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "power-buck-mosfet-bldc-drive",
-    equation:
-      "D = V_out / V_in; ΔI_L = V_out(1 − D)/(L f_sw); I_margin = I_out − ΔI_L/2; P_cond = D I_out² R_DS(on); P_sw = (1/2) V_in I_out t_sw f_sw; T_J = T_amb + (P_cond + P_sw) R_θJA",
     equationTex:
       "\\begin{gathered} D = \\frac{V_{\\mathrm{out}}}{V_{\\mathrm{in}}}, \\quad \\Delta I_L = \\frac{V_{\\mathrm{out}}(1 - D)}{L f_{\\mathrm{sw}}}, \\quad I_{\\mathrm{margin}} = I_{\\mathrm{out}} - \\frac{\\Delta I_L}{2} \\\\ P_{\\mathrm{cond}} = D I_{\\mathrm{out}}^2 R_{\\mathrm{DS(on)}}, \\quad P_{\\mathrm{sw}} = \\frac{1}{2} V_{\\mathrm{in}} I_{\\mathrm{out}} t_{\\mathrm{sw}} f_{\\mathrm{sw}}, \\quad T_J = T_{\\mathrm{amb}} + (P_{\\mathrm{cond}} + P_{\\mathrm{sw}}) R_{\\theta\\mathrm{JA}} \\end{gathered}",
     assumptions:

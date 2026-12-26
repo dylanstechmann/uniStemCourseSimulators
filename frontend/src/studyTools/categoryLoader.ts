@@ -40,9 +40,18 @@ export function loadStudyToolCategory(
     }
     categoryCache.set(category, mod);
     return mod;
-  })().finally(() => {
-    pendingLoads.delete(category);
-  });
+  })()
+    .catch((error: unknown) => {
+      console.warn(
+        `Failed to load study tool category "${category}"`,
+        error instanceof Error ? error.name : "error",
+      );
+      pendingLoads.delete(category);
+      throw error;
+    })
+    .finally(() => {
+      pendingLoads.delete(category);
+    });
 
   pendingLoads.set(category, loadPromise);
   return loadPromise;

@@ -13,8 +13,6 @@ import {
 const categorySpecs: StudyToolSpec[] = [
   {
     id: "wlc-polymer-force",
-    equation:
-      "F = (kBT/Lp)[1/(4(1 − z/Lc)²) − 1/4 + z/Lc]; keff = 3kBT/(2LpLc); b = 2Lp",
     equationTex:
       "\\begin{gathered} F = \\frac{k_B T}{L_p}\\left[\\frac{1}{4(1 - z/L_c)^2} - \\frac{1}{4} + \\frac{z}{L_c}\\right] \\\\ k_{\\text{eff}} = \\frac{3 k_B T}{2 L_p L_c}, \\quad b = 2 L_p \\end{gathered}",
     assumptions:
@@ -52,8 +50,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "nernst-ghk-membrane",
-    equation:
-      "E_ion = (RT/F) ln([ion]_o/[ion]_i); V_m = (RT/F) ln(([K⁺]_o + (P_Na/P_K)[Na⁺]_o)/([K⁺]_i + (P_Na/P_K)[Na⁺]_i))",
     equationTex:
       "\\begin{gathered} E_{\\text{ion}} = \\frac{RT}{F}\\ln\\!\\left(\\frac{[\\text{ion}]_o}{[\\text{ion}]_i}\\right) \\\\ V_m = \\frac{RT}{F}\\ln\\!\\left(\\frac{[\\mathrm{K}^+]_o + (P_{\\mathrm{Na}}/P_{\\mathrm{K}})[\\mathrm{Na}^+]_o}{[\\mathrm{K}^+]_i + (P_{\\mathrm{Na}}/P_{\\mathrm{K}})[\\mathrm{Na}^+]_i}\\right) \\end{gathered}",
     assumptions:
@@ -105,8 +101,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "dlvo-colloid-stability",
-    equation:
-      "κ⁻¹ = 0.304/√I (nm); U_vdW = −A_H R/(12 h); U_el = 2πε₀ε_r R ψ₀² exp(−κh)",
     equationTex:
       "\\begin{gathered} \\kappa^{-1} = \\frac{0.304}{\\sqrt{I}}\\;\\text{nm}, \\quad U_{\\text{vdW}} = -\\frac{A_H R}{12 h} \\\\ U_{\\text{el}} = 2\\pi\\varepsilon_0\\varepsilon_r R \\psi_0^2 e^{-\\kappa h} \\end{gathered}",
     assumptions:
@@ -150,8 +144,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "scaffold-porosity-modulus",
-    equation:
-      "E₀ = E_s(1 − φ)²; E_scaf(t) = E₀ exp(−k_d t); E_total = E_scaf(t) + E_tissue; v_D = k₀ ΔP/(μ L)",
     equationTex:
       "\\begin{gathered} E_0 = E_s(1 - \\phi)^2, \\quad E_{\\text{scaf}}(t) = E_0 e^{-k_d t} \\\\ E_{\\text{total}} = E_{\\text{scaf}}(t) + E_{\\text{tissue}}, \\quad v_D = \\frac{k_0 \\Delta P}{\\mu L} \\end{gathered}",
     assumptions:
@@ -219,8 +211,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "dose-response-hill-binding",
-    equation:
-      "θ = [L]^n / (Kd^n + [L]^n); pKd = −log₁₀(Kd in M); EC90/EC10 = 81^(1/n)",
     equationTex:
       "\\begin{gathered} \\theta = \\frac{[L]^{n_H}}{K_d^{n_H} + [L]^{n_H}} \\\\ \\mathrm{p}K_d = -\\log_{10}(K_d\\;\\text{[M]}), \\quad \\frac{\\mathrm{EC}_{90}}{\\mathrm{EC}_{10}} = 81^{1/n_H} \\end{gathered}",
     assumptions:
@@ -258,8 +248,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "cell-population-doublings-passage",
-    equation:
-      "ΔPDL = log₂(Nf/N₀); μ = ln(Nf/N₀)/Δt; td = ln(2)/μ; split = Nf/Nseed",
     equationTex:
       "\\begin{gathered} \\Delta\\mathrm{PDL} = \\log_2\\!\\left(\\frac{N_f}{N_0}\\right), \\quad \\mu = \\frac{\\ln(N_f / N_0)}{\\Delta t} \\\\ t_d = \\frac{\\ln 2}{\\mu}, \\quad \\text{split} = \\frac{N_f}{N_{\\text{seed}}} \\end{gathered}",
     assumptions:
@@ -303,8 +291,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "hardy-weinberg-chi-square",
-    equation:
-      "p = (2nAA + nAa)/(2N); q = 1 − p; E = (Np², 2Npq, Nq²); χ² = Σ(O − E)²/E",
     equationTex:
       "\\begin{gathered} p = \\frac{2 n_{AA} + n_{Aa}}{2N}, \\quad q = 1 - p \\\\ E = (N p^2,\\; 2 N p q,\\; N q^2), \\quad \\chi^2 = \\sum \\frac{(O - E)^2}{E} \\end{gathered}",
     assumptions:
@@ -332,7 +318,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "qpcr-amplification-efficiency",
-    equation: "E = 10^(−1/m) − 1; N(Ct) = N₀(1 + E)^Ct; FC = (1 + E)^(−ΔΔCt)",
     equationTex:
       "\\begin{gathered} E = 10^{-1/m} - 1, \\quad N(C_t) = N_0 (1 + E)^{C_t} \\\\ \\mathrm{FC} = (1 + E)^{-\\Delta\\Delta C_t} \\end{gathered}",
     assumptions:
@@ -370,8 +355,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "viral-vector-moi-poisson",
-    equation:
-      "P(0) = e^(−MOI); P(≥1) = 1 − e^(−MOI); P(1) = MOI·e^(−MOI); P(≥2) = 1 − (1 + MOI)e^(−MOI); P(k) = MOI^k e^(−MOI)/k!",
     equationTex:
       "\\begin{gathered} P(0) = e^{-\\mathrm{MOI}}, \\quad P(\\ge 1) = 1 - e^{-\\mathrm{MOI}}, \\quad P(1) = \\mathrm{MOI}\\,e^{-\\mathrm{MOI}} \\\\ P(\\ge 2) = 1 - (1 + \\mathrm{MOI})e^{-\\mathrm{MOI}}, \\quad P(k) = \\frac{\\mathrm{MOI}^k e^{-\\mathrm{MOI}}}{k!} \\end{gathered}",
     assumptions:
@@ -401,8 +384,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "nanocarrier-two-compartment-pk",
-    equation:
-      "C₁(t) = A e^(−αt) + B e^(−βt); AUC₀→∞ = A/α + B/β; t₁/₂,β = ln(2)/β; RF = a N^(3/5); Brush ratio = RF/D",
     equationTex:
       "\\begin{gathered} C_1(t) = A e^{-\\alpha t} + B e^{-\\beta t}, \\quad \\mathrm{AUC}_{0\\to\\infty} = \\frac{A}{\\alpha} + \\frac{B}{\\beta}, \\quad t_{1/2,\\beta} = \\frac{\\ln 2}{\\beta} \\\\ R_F = a N^{3/5}, \\quad \\text{Brush ratio} = \\frac{R_F}{D} \\end{gathered}",
     assumptions:
@@ -464,8 +445,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "microfluidic-poiseuille-peclet",
-    equation:
-      "Rh = 12 μ L/(w h³); ΔP = Rh Q; U = Q/(w h); τw = 6 μ Q/(w h²); Re = ρ U Dh/μ; Pe = U w/D; Lmix = Pe·w",
     equationTex:
       "\\begin{gathered} R_h = \\frac{12\\mu L}{w h^3}, \\quad \\Delta P = R_h Q, \\quad U = \\frac{Q}{w h}, \\quad \\tau_w = \\frac{6\\mu Q}{w h^2} \\\\ D_h = \\frac{2 w h}{w + h}, \\quad \\mathrm{Re} = \\frac{\\rho U D_h}{\\mu}, \\quad \\mathrm{Pe} = \\frac{U w}{D}, \\quad L_{\\mathrm{mix}} = \\mathrm{Pe}\\,w \\end{gathered}",
     assumptions:
@@ -517,8 +496,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "bioinformatics-fba-hill-fdr",
-    equation:
-      "θ = xⁿ/(Kⁿ + xⁿ); V = Vmax θ; s = n(1 − θ); log₂(EC₉₀/EC₁₀) = (log₂ 81)/n; E = (M·N)·2^(−S′); pBH = (k/m) α",
     equationTex:
       "\\begin{gathered} \\theta = \\frac{x^n}{K^n + x^n}, \\quad V = V_{\\max}\\,\\theta, \\quad s = n(1 - \\theta), \\quad \\log_2\\!\\left(\\frac{\\mathrm{EC}_{90}}{\\mathrm{EC}_{10}}\\right) = \\frac{\\log_2 81}{n} \\\\ E = (M N)\\,2^{-S'}, \\quad p_{\\mathrm{BH}} = \\frac{k}{m}\\,\\alpha \\end{gathered}",
     assumptions:
@@ -590,8 +567,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "synbio-rbs-toggle-burden",
-    equation:
-      "Y_unburdened = V_max [f_leak + (1 − f_leak)/(1 + (R/K)ⁿ)]; FC = V_max / Y_unburdened; g_eff = g_0/(1 + b_load); Y_eff = Y_unburdened/(1 + b_load); Δg = 100·b_load/(1 + b_load)",
     equationTex:
       "\\begin{gathered} Y_{\\mathrm{unburdened}} = V_{\\max}\\!\\left(f_{\\mathrm{leak}} + \\frac{1 - f_{\\mathrm{leak}}}{1 + (R/K)^n}\\right), \\quad \\mathrm{FC} = \\frac{V_{\\max}}{Y_{\\mathrm{unburdened}}} \\\\ g_{\\mathrm{eff}} = \\frac{g_0}{1 + b_{\\mathrm{load}}}, \\quad Y_{\\mathrm{eff}} = \\frac{Y_{\\mathrm{unburdened}}}{1 + b_{\\mathrm{load}}}, \\quad \\Delta g_{\\%} = \\frac{100\\,b_{\\mathrm{load}}}{1 + b_{\\mathrm{load}}} \\end{gathered}",
     assumptions:
@@ -649,8 +624,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "protein-folding-spr-library",
-    equation:
-      "T_K = T + 273.15; T_m,K = T_m + 273.15; ΔG_fold(T) = −ΔH_m (1 − T_K / T_m,K); f_fold = 100 / (1 + exp(ΔG_fold / (R T_K))); K_D = (k_off / k_on) × 10⁹; θ = 100 [L] / (K_D + [L]); P_cov = 100 (1 − exp(−N / L))",
     equationTex:
       "\\begin{gathered} T_K = T + 273.15, \\quad T_{m,K} = T_m + 273.15, \\quad \\Delta G_{\\mathrm{fold}}(T) = -\\Delta H_m\\!\\left(1 - \\frac{T_K}{T_{m,K}}\\right) \\\\ f_{\\mathrm{fold}} = \\frac{100}{1 + \\exp\\!\\left(\\frac{\\Delta G_{\\mathrm{fold}}}{R T_K}\\right)}, \\quad K_D = \\frac{k_{\\mathrm{off}}}{k_{\\mathrm{on}}} \\times 10^9, \\quad \\theta = \\frac{100\\,[L]}{K_D + [L]}, \\quad P_{\\mathrm{cov}} = 100\\!\\left(1 - e^{-N/L}\\right) \\end{gathered}",
     assumptions:
@@ -714,8 +687,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "imaging-ct-mri-ultrasound-snr",
-    equation:
-      "HU = 1000(μ_t − μ_w)/μ_w; I/I₀ = exp(−μ_t L); E₁ = exp(−TR/T₁); α_E = arccos(E₁); S/M₀ = (1 − E₁) sin(α)/(1 − E₁ cos(α)); R = ((Z₂ − Z₁)/(Z₂ + Z₁))²; T = 1 − R",
     equationTex:
       "\\begin{gathered} \\mathrm{HU} = 1000\\,\\frac{\\mu_t - \\mu_w}{\\mu_w}, \\quad \\frac{I}{I_0} = e^{-\\mu_t L}, \\quad E_1 = e^{-\\mathrm{TR}/T_1} \\\\ \\alpha_E = \\arccos(E_1), \\quad \\frac{S(\\alpha)}{M_0} = \\frac{(1 - E_1)\\sin\\alpha}{1 - E_1\\cos\\alpha}, \\quad R = \\left(\\frac{Z_2 - Z_1}{Z_2 + Z_1}\\right)^2, \\quad T = 1 - R \\end{gathered}",
     assumptions:
@@ -779,8 +750,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "epigenetics-methylation-gompertz-clock",
-    equation:
-      "β_bulk = f₁ β₁ + (1 − f₁) β₂; Δβ = β_bulk − β₁; β(n) = β₀ p_mⁿ; MRDT = ln(2)/γ",
     equationTex:
       "\\begin{gathered} \\beta_{\\mathrm{bulk}} = f_1 \\beta_1 + (1 - f_1)\\beta_2, \\quad \\Delta\\beta = \\beta_{\\mathrm{bulk}} - \\beta_1 \\\\ \\beta(n) = \\beta_0\\,p_m^{\\,n}, \\quad \\mathrm{MRDT} = \\frac{\\ln 2}{\\gamma} \\end{gathered}",
     assumptions:

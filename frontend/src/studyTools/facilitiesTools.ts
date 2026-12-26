@@ -13,8 +13,6 @@ import {
 const categorySpecs: StudyToolSpec[] = [
   {
     id: "habitat-ledger",
-    equation:
-      "DLI = PPFD × hours × 3600/10⁶; energy = power × hours/1000; makeup = demand − recovered",
     equationTex:
       "\\begin{gathered} \\mathrm{DLI} = \\frac{\\mathrm{PPFD} \\cdot h \\cdot 3600}{10^6}, \\quad E = \\frac{P \\cdot h}{1000} \\\\ W_{\\text{makeup}} = W_{\\text{demand}} - W_{\\text{recovered}} \\end{gathered}",
     assumptions:
@@ -62,8 +60,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "habitat-outage",
-    equation:
-      "Demand = load × time. Delivered energy = min(usable energy, load × time, power limit × time).",
     equationTex:
       "\\begin{gathered} E_{\\text{demand}} = P_{\\text{load}}\\, t \\\\ E_{\\text{delivered}} = \\min\\!\\left(E_{\\text{usable}},\\; P_{\\text{load}}\\, t,\\; P_{\\max}\\, t\\right) \\end{gathered}",
     assumptions:
@@ -87,8 +83,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "water-storage-interval",
-    equation:
-      "Available = opening stock + local supply + recovered supply. Delivered = min(available, demand).",
     equationTex:
       "\\begin{gathered} V_{\\text{avail}} = V_{\\text{open}} + V_{\\text{local}} + V_{\\text{rec}} \\\\ V_{\\text{deliv}} = \\min(V_{\\text{avail}},\\; V_{\\text{demand}}) \\end{gathered}",
     assumptions:
@@ -118,8 +112,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "storage-vs-generation-dispatch",
-    equation:
-      "Carry = min(cap, max(0, open + gen1 − load1)); spill1 = max(0, open + gen1 − load1 − cap); overlap = max(0, min(endA, endB) − max(startA, startB)).",
     equationTex:
       "\\begin{gathered} S_1 = \\min\\!\\big(C,\\; \\max(0,\\, S_0 + G_1 - L_1)\\big), \\quad \\text{Spill}_1 = \\max(0,\\, S_0 + G_1 - L_1 - C) \\\\ \\text{Overlap} = \\max\\!\\big(0,\\; \\min(e_A, e_B) - \\max(s_A, s_B)\\big) \\end{gathered}",
     assumptions:
@@ -228,8 +220,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "reactor-six-factor",
-    equation:
-      "k∞ = η f p ε; keff = k∞ P_F P_T; ρ = (keff − 1)/keff; ρ($) = ρ/βeff",
     equationTex:
       "\\begin{gathered} k_\\infty = \\eta f p \\varepsilon, \\quad k_{\\text{eff}} = k_\\infty P_F P_T \\\\ \\rho = \\frac{k_{\\text{eff}} - 1}{k_{\\text{eff}}}, \\quad \\rho(\\$) = \\frac{\\rho}{\\beta_{\\text{eff}}} \\end{gathered}",
     assumptions:
@@ -292,8 +282,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "gamma-shielding-attenuation",
-    equation:
-      "I_uncoll = I₀ exp(−μx); I_buildup = B I₀ exp(−μx); HVL = ln(2)/μ; TVL = ln(10)/μ",
     equationTex:
       "\\begin{gathered} I_{\\text{uncoll}} = I_0 e^{-\\mu x}, \\quad I_{\\text{buildup}} = B I_0 e^{-\\mu x} \\\\ \\mathrm{HVL} = \\frac{\\ln 2}{\\mu}, \\quad \\mathrm{TVL} = \\frac{\\ln 10}{\\mu} \\end{gathered}",
     assumptions:
@@ -328,8 +316,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "carnot-rankine-cycle",
-    equation:
-      "η_Carnot = 1 − T_C/T_H; η_actual = f_rev η_Carnot; Ẇ_net = η_actual Q̇_H; Ṡ_gen = Q̇_C/T_C − Q̇_H/T_H",
     equationTex:
       "\\begin{gathered} \\eta_{\\text{Carnot}} = 1 - \\frac{T_C}{T_H}, \\quad \\eta_{\\text{actual}} = f_{\\text{rev}}\\,\\eta_{\\text{Carnot}} \\\\ \\dot{W}_{\\text{net}} = \\eta_{\\text{actual}}\\,\\dot{Q}_H, \\quad \\dot{S}_{\\text{gen}} = \\frac{\\dot{Q}_C}{T_C} - \\frac{\\dot{Q}_H}{T_H} \\end{gathered}",
     assumptions:
@@ -366,7 +352,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "pipe-reynolds-darcy",
-    equation: "Re = ρvD/μ; ΔP = f_D(L/D)(ρv²/2); Q = (πD²/4)v; Pe = vD/D_m",
     equationTex:
       "\\begin{gathered} \\mathrm{Re} = \\frac{\\rho v D}{\\mu}, \\quad \\Delta P = f_D \\frac{L}{D} \\frac{\\rho v^2}{2} \\\\ Q = \\frac{\\pi D^2}{4} v, \\quad \\mathrm{Pe} = \\frac{v D}{D_m} \\end{gathered}",
     assumptions:
@@ -423,8 +408,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "beam-bending-deflection",
-    equation:
-      "I = bh³/12; σ_max = M_max(h/2)/I; simply supported: M = PL/4, δ = PL³/(48EI); cantilever: M = PL, δ = PL³/(3EI)",
     equationTex:
       "\\begin{gathered} I = \\frac{b h^3}{12}, \\quad \\sigma_{\\max} = \\frac{M_{\\max}(h/2)}{I} \\\\ \\text{Simple: } M = \\frac{PL}{4},\\; \\delta = \\frac{PL^3}{48EI} \\\\ \\text{Cantilever: } M = PL,\\; \\delta = \\frac{PL^3}{3EI} \\end{gathered}",
     assumptions:
@@ -496,7 +479,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "bolt-preload-shaft-torsion",
-    equation: "J = πd⁴/32; τmax = Td/(2J); θ = TL/(GJ); σvM = √(σa² + 3τmax²)",
     equationTex:
       "\\begin{gathered} J = \\frac{\\pi d^4}{32}, \\quad \\tau_{\\max} = \\frac{Td}{2J} \\\\ \\theta = \\frac{TL}{GJ}, \\quad \\sigma_{\\text{vM}} = \\sqrt{\\sigma_a^2 + 3\\tau_{\\max}^2} \\end{gathered}",
     assumptions:
@@ -546,8 +528,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "biosafety-ach-bigelow-clearance",
-    equation:
-      "C(t)/C₀ = exp(−ACH·t/60); t_99 = 60 ln(100)/ACH; log₁₀(N/N₀) = −t_hold/D",
     equationTex:
       "\\begin{gathered} \\frac{C(t)}{C_0} = \\exp\\!\\left(-\\frac{\\mathrm{ACH}\\cdot t}{60}\\right), \\quad t_{99} = \\frac{60\\ln 100}{\\mathrm{ACH}} \\\\ \\log_{10}\\!\\left(\\frac{N}{N_0}\\right) = -\\frac{t_{\\text{hold}}}{D} \\end{gathered}",
     assumptions:
@@ -594,8 +574,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "bateman-decay-counting",
-    equation:
-      "A₁ = A₀e^(−λ₁t); A₂ = A₀λ₂(e^(−λ₁t) − e^(−λ₂t))/(λ₂ − λ₁); N = ε∫(A₁ + A₂)dt",
     equationTex:
       "\\begin{gathered} A_1(t) = A_0 e^{-\\lambda_1 t}, \\quad A_2(t) = \\frac{A_0 \\lambda_2}{\\lambda_2 - \\lambda_1}\\left(e^{-\\lambda_1 t} - e^{-\\lambda_2 t}\\right) \\\\ N_{\\text{counts}} = \\varepsilon \\int_t^{t+t_c}\\left(A_1(s) + A_2(s)\\right)ds \\end{gathered}",
     assumptions:
@@ -647,8 +625,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "one-group-inhour-prompt-jump",
-    equation:
-      "Λω² + (λΛ + βeff − ρ)ω − ρλ = 0; PJ = βeff/(βeff − ρ); ρ($) = ρ/βeff",
     equationTex:
       "\\begin{gathered} \\Lambda\\omega^2 + (\\lambda\\Lambda + \\beta_{\\text{eff}} - \\rho)\\omega - \\rho\\lambda = 0 \\ \\mathrm{PJ} = \\frac{\\beta_{\\text{eff}}}{\\beta_{\\text{eff}} - \\rho}, \\quad \\rho(\\$) = \\frac{\\rho}{\\beta_{\\text{eff}}} \\end{gathered}",
     assumptions:
@@ -689,8 +665,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "counting-statistics-mda",
-    equation:
-      "mi = Ni/ti; ri = mi/(1 − miτ); r = rg − rb; σr = √(Ng/tg² + Nb/tb²); μb = rb tg; V = μb(1 + tg/tb); Lc = 1.645√V; Ld = 2.71 + 3.29√V; MDA = Ld/(tgεPγ)",
     equationTex:
       "\\begin{gathered} m_i = \\frac{N_i}{t_i}, \\quad r_i = \\frac{m_i}{1 - m_i\\tau}, \\quad r = r_g - r_b, \\quad \\sigma_r = \\sqrt{\\frac{N_g}{t_g^2} + \\frac{N_b}{t_b^2}} \\ \\mu_b = r_b t_g, \\quad V = \\mu_b\\left(1 + \\frac{t_g}{t_b}\\right), \\quad L_c = 1.645\\sqrt{V}, \\quad L_d = 2.71 + 3.29\\sqrt{V} \\ \\mathrm{MDA} = \\frac{L_d}{t_g \\varepsilon P_\\gamma} \\end{gathered}",
     assumptions:
@@ -748,8 +722,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "dnbr-quality-margin",
-    equation:
-      "xe = xin + Q/(ṁhfg); q″CHF = q″CHF,0(1 − cx xe)(G/Gref)^0.35/Ftong; DNBR = q″CHF/q″local",
     equationTex:
       "\\begin{gathered} x_e = x_{\\text{in}} + \\frac{Q}{\\dot{m} h_{fg}}, \\quad q''_{\\text{CHF}} = \\frac{q''_{\\text{CHF},0}\\left(1 - c_x x_e\\right)\\left(G/G_{\\text{ref}}\\right)^{0.35}}{F_{\\text{Tong}}}, \\quad \\mathrm{DNBR} = \\frac{q''_{\\text{CHF}}}{q''_{\\text{local}}} \\end{gathered}",
     assumptions:
@@ -835,8 +807,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "natural-circulation-margin",
-    equation:
-      "ṁ = (2ρ₀²βgQ̇Δz/(cpRloop))^(1/3); ΔT = Q̇/(ṁcp); Δpbuoy = ρ₀βgΔTΔz",
     equationTex:
       "\\begin{gathered} \\dot{m} = \\left(\\frac{2\\rho_0^2\\beta_{\\text{th}} g \\dot{Q}\\Delta z_{\\text{th}}}{c_p R_{\\text{loop}}}\\right)^{1/3}, \\quad \\Delta T_{\\text{nc}} = \\frac{\\dot{Q}}{\\dot{m} c_p} \\ \\Delta p_{\\text{buoy}} = \\rho_0 \\beta_{\\text{th}} g \\Delta T_{\\text{nc}} \\Delta z_{\\text{th}} \\end{gathered}",
     assumptions:
@@ -910,8 +880,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "decay-heat-shutdown-budget",
-    equation:
-      "Q(t) = Q₀ f₀ exp(−t/τ); E(t) = Q₀ f₀ τ(1 − exp(−t/τ)); tthr = τ ln(Q₀ f₀/Qthr)",
     equationTex:
       "\\begin{gathered} Q(t) = Q_0 f_0 e^{-t/\\tau}, \\quad E(t) = Q_0 f_0 \\tau\\left(1-e^{-t/\\tau}\\right) \\\\ t_{\\text{thr}} = \\tau \\ln\\!\\left(\\frac{Q_0 f_0}{Q_{\\text{thr}}}\\right) \\end{gathered}",
     assumptions:
@@ -956,8 +924,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "activation-saturation-activity",
-    equation:
-      "R = Nσφ; Asat = R; A(tirr) = Asat(1 − e^(−λtirr)); Acool = A(tirr)e^(−λtcool); λ = ln2/T₁/₂",
     equationTex:
       "\\begin{gathered} R = N\\sigma\\phi, \\quad A_{\\text{sat}} = R, \\quad A(t_{\\text{irr}}) = A_{\\text{sat}}\\left(1-e^{-\\lambda t_{\\text{irr}}}\\right) \\\\ A_{\\text{cool}} = A(t_{\\text{irr}})e^{-\\lambda t_{\\text{cool}}}, \\quad \\lambda = \\frac{\\ln 2}{T_{1/2}} \\end{gathered}",
     assumptions:
@@ -1007,8 +973,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "fuel-pin-radial-conduction",
-    equation:
-      "q''' = q′/(πR²); ΔT₀ = q′/(4πk); T(r) = Ts + q′(R² − r²)/(4πkR²); q″s = q′/(2πR)",
     equationTex:
       "\\begin{gathered} q''' = \\frac{q'}{\\pi R^2}, \\quad \\Delta T_0 = \\frac{q'}{4\\pi k}, \\quad T(r) = T_s + \\frac{q'}{4\\pi k}\\left(1-\\frac{r^2}{R^2}\\right) \\ q''_s = \\frac{q'}{2\\pi R} \\end{gathered}",
     assumptions:
@@ -1053,7 +1017,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "multilayer-shield-transmission",
-    equation: "τtot = Σ μᵢxᵢ; T = B exp(−Σ μᵢxᵢ); Iout = I₀B exp(−Σ μᵢxᵢ)",
     equationTex:
       "\\begin{gathered} \\tau_{\\text{tot}} = \\sum_i \\mu_i x_i, \\quad T = B e^{-\\sum_i \\mu_i x_i} \\ I_{\\text{out}} = I_0 B e^{-\\sum_i \\mu_i x_i} \\end{gathered}",
     assumptions:
@@ -1111,8 +1074,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "lumped-biot-heat-exchanger",
-    equation:
-      "Bi = h Lc / k; θ = exp(−Bi·Fo); ΔTlm = (ΔT₁ − ΔT₂)/ln(ΔT₁/ΔT₂); Q = U A ΔTlm",
     equationTex:
       "\\begin{gathered} \\mathrm{Bi} = \\frac{h L_c}{k}, \\quad \\theta(\\mathrm{Fo}) = e^{-\\mathrm{Bi}\\cdot\\mathrm{Fo}} \\\\ \\Delta T_{\\mathrm{lm}} = \\frac{\\Delta T_1 - \\Delta T_2}{\\ln(\\Delta T_1 / \\Delta T_2)}, \\quad Q = U A \\Delta T_{\\mathrm{lm}} \\end{gathered}",
     assumptions:
@@ -1177,8 +1138,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "euler-buckling-column-capacity",
-    equation:
-      "rg = √(I/A); λ = KL/rg; Pcr = π²EI/(KL)²; σcr = Pcr/A; Pgov = min(Pcr, σy A)",
     equationTex:
       "\\begin{gathered} r_g = \\sqrt{\\frac{I}{A}}, \\quad \\lambda = \\frac{K L}{r_g}, \\quad P_{\\mathrm{cr}} = \\frac{\\pi^2 E I}{(K L)^2} \\\\ \\sigma_{\\mathrm{cr}} = \\frac{P_{\\mathrm{cr}}}{A}, \\quad P_{\\mathrm{gov}} = \\min\\!\\left(P_{\\mathrm{cr}},\\; \\sigma_y A\\right) \\end{gathered}",
     assumptions:
@@ -1230,8 +1189,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "electrochem-nernst-butler-volmer",
-    equation:
-      "E_oc = E° − (RT/(nF)) ln Q_rxn; η_tot = I(R_s + R_ct); V_d = E_oc − η_tot; P_d = V_d I; η_E = η_c (V_d / V_c); P_Ω = I² R_s",
     equationTex:
       "\\begin{gathered} E_{\\mathrm{oc}} = E^\\circ - \\frac{R T}{n F}\\ln Q_{\\mathrm{rxn}}, \\quad \\eta_{\\mathrm{tot}} = I(R_s + R_{\\mathrm{ct}}), \\quad V_d = E_{\\mathrm{oc}} - \\eta_{\\mathrm{tot}} \\\\ P_d = V_d I, \\quad \\eta_E = \\eta_c\\,\\frac{V_d}{V_c}, \\quad P_{\\Omega} = I^2 R_s \\end{gathered}",
     assumptions:
@@ -1301,8 +1258,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "hvac-cleanroom-ach-psychrometrics",
-    equation:
-      "k_eff = ACH·(η_hepa/100); C(t)/C₀ = 100·exp(−k_eff·t/60); t_99 = 60 ln(100)/k_eff; Q_cond = U·A_env·ΔT/1000; Q_vent_net = (1 − ε_erv/100)·ρ c_p Q_vent ΔT; Q_saved = (ε_erv/100)·ρ c_p Q_vent ΔT",
     equationTex:
       "\\begin{gathered} k_{\\mathrm{eff}} = \\mathrm{ACH}\\,\\frac{\\eta_{\\mathrm{hepa}}}{100}, \\quad \\frac{C(t)}{C_0} = 100\\,\\exp\\!\\left(-k_{\\mathrm{eff}}\\frac{t}{60}\\right), \\quad t_{99} = \\frac{60\\ln 100}{k_{\\mathrm{eff}}} \\\\ Q_{\\mathrm{cond}} = \\frac{U A_{\\mathrm{env}} \\Delta T}{1000}, \\quad Q_{\\mathrm{vent,net}} = \\left(1 - \\frac{\\varepsilon_{\\mathrm{erv}}}{100}\\right)\\rho c_p Q_{\\mathrm{vent}}\\Delta T, \\quad Q_{\\mathrm{saved}} = \\frac{\\varepsilon_{\\mathrm{erv}}}{100}\\,\\rho c_p Q_{\\mathrm{vent}}\\Delta T \\end{gathered}",
     assumptions:
@@ -1364,8 +1319,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "water-ro-osmotic-uv-disinfection",
-    equation:
-      "Π_wall = CP·Π_feed; NDP = max(0, ΔP − Π_wall); J_w = A_w·NDP; log₁₀(N₀/N) = k_UV F / ln(10); S = 100 exp(−k_UV F); R_UV = 100 (1 − exp(−k_UV F))",
     equationTex:
       "\\begin{gathered} \\Pi_{\\mathrm{wall}} = \\mathrm{CP}\\,\\Pi_{\\mathrm{feed}}, \\quad \\mathrm{NDP} = \\max(0, \\Delta P - \\Pi_{\\mathrm{wall}}), \\quad J_w = A_w\\,\\mathrm{NDP} \\\\ \\log_{10}\\!\\left(\\frac{N_0}{N}\\right) = \\frac{k_{\\mathrm{UV}} F}{\\ln 10}, \\quad S = 100\\,e^{-k_{\\mathrm{UV}} F}, \\quad R_{\\mathrm{UV}} = 100\\!\\left(1 - e^{-k_{\\mathrm{UV}} F}\\right) \\end{gathered}",
     assumptions:
@@ -1413,8 +1366,6 @@ const categorySpecs: StudyToolSpec[] = [
   },
   {
     id: "catalysis-thiele-effectiveness-breakthrough",
-    equation:
-      "φ = R√(k/D_eff); η = (3/φ²)(φ coth φ − 1); Φ_WP = r_obs R²/(D_eff C_s); t_void = L/u; t_st = (L/u)(1 + β)",
     equationTex:
       "\\begin{gathered} \\phi = R\\sqrt{\\frac{k}{D_{\\mathrm{eff}}}}, \\quad \\eta = \\frac{3}{\\phi^2}\\left(\\phi\\coth\\phi - 1\\right), \\quad \\Phi_{\\mathrm{WP}} = \\frac{r_{\\mathrm{obs}} R^2}{D_{\\mathrm{eff}} C_s} \\\\ t_{\\mathrm{void}} = \\frac{L}{u}, \\quad t_{\\mathrm{st}} = \\frac{L}{u}(1 + \\beta) \\end{gathered}",
     assumptions:

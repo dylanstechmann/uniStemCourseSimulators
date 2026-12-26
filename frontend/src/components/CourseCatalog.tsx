@@ -91,6 +91,7 @@ export function CourseCatalog({
   const trackSummaryRefs = useRef<Map<string, HTMLElement>>(new Map());
   const tracksHeadingRef = useRef<HTMLHeadingElement>(null);
   const allTracksButtonRef = useRef<HTMLButtonElement>(null);
+  const trackSearchInputRef = useRef<HTMLInputElement>(null);
   const catalogHeadingRef = useRef<HTMLHeadingElement>(null);
   const lastTrackAnnouncementRef = useRef("");
   const pendingPinnedUnpinRef = useRef<{
@@ -232,6 +233,8 @@ export function CourseCatalog({
       }
     }
   }, [trackGroup, pinnedTracksCount, tracks.length]);
+  const normalizedTrackSearch = trackSearch.trim().toLowerCase();
+  const trackSearchInputId = `${idPrefix}-track-search`;
   useEffect(() => {
     if (compact || !initialTrackId) return;
     const matched = tracks.find((track) => track.id === initialTrackId);
@@ -246,13 +249,17 @@ export function CourseCatalog({
       });
     }
     summary.focus({ preventScroll: true });
-  }, [compact, effectiveTrackGroup, initialTrackId, tracks]);
+  }, [
+    compact,
+    effectiveTrackGroup,
+    initialTrackId,
+    normalizedTrackSearch,
+    tracks,
+  ]);
   const nodes = useMemo(
     () => new Map((curriculum?.nodes ?? []).map((node) => [node.id, node])),
     [curriculum?.nodes],
   );
-  const normalizedTrackSearch = trackSearch.trim().toLowerCase();
-  const trackSearchInputId = `${idPrefix}-track-search`;
   const trackHaystacksById = useMemo(
     () =>
       new Map(
@@ -280,26 +287,38 @@ export function CourseCatalog({
       ),
     [tracks, nodes, coursesById],
   );
-  const visibleTracks = useMemo(() => {
-    const groupFiltered =
-      effectiveTrackGroup === "all"
-        ? tracks
-        : effectiveTrackGroup === "pinned"
-          ? tracks.filter((track) => pinnedTrackIdSet.has(track.id))
-          : tracks.filter(
-              (track) => getTrackGroup(track) === effectiveTrackGroup,
-            );
-    if (!normalizedTrackSearch) return groupFiltered;
-    return groupFiltered.filter((track) =>
+  const searchFilteredTracks = useMemo(() => {
+    if (!normalizedTrackSearch) return tracks;
+    return tracks.filter((track) =>
       (trackHaystacksById.get(track.id) ?? "").includes(normalizedTrackSearch),
     );
-  }, [
-    tracks,
-    effectiveTrackGroup,
-    pinnedTrackIdSet,
-    normalizedTrackSearch,
-    trackHaystacksById,
-  ]);
+  }, [tracks, normalizedTrackSearch, trackHaystacksById]);
+  const displayedTrackCount = searchFilteredTracks.length;
+  const displayedMissionTrackCount = useMemo(
+    () =>
+      searchFilteredTracks.filter((track) => getTrackGroup(track) === "mission")
+        .length,
+    [searchFilteredTracks],
+  );
+  const displayedDisciplineTrackCount =
+    displayedTrackCount - displayedMissionTrackCount;
+  const displayedPinnedTracksCount = useMemo(
+    () =>
+      searchFilteredTracks.filter((track) => pinnedTrackIdSet.has(track.id))
+        .length,
+    [searchFilteredTracks, pinnedTrackIdSet],
+  );
+  const visibleTracks = useMemo(() => {
+    if (effectiveTrackGroup === "all") return searchFilteredTracks;
+    if (effectiveTrackGroup === "pinned") {
+      return searchFilteredTracks.filter((track) =>
+        pinnedTrackIdSet.has(track.id),
+      );
+    }
+    return searchFilteredTracks.filter(
+      (track) => getTrackGroup(track) === effectiveTrackGroup,
+    );
+  }, [searchFilteredTracks, effectiveTrackGroup, pinnedTrackIdSet]);
   useEffect(() => {
     const pending = pendingPinnedUnpinRef.current;
     if (!pending) return;
@@ -480,6 +499,15 @@ export function CourseCatalog({
     effectiveOnlyBookmarked,
   ].filter(Boolean).length;
   const hasActiveCatalogFilters = activeCatalogFilterCount > 0;
+  function handleClearTrackSearch() {
+    setTrackSearch("");
+    trackSearchInputRef.current?.focus();
+  }
+  function handleResetTrackFilters() {
+    setTrackSearch("");
+    setTrackGroup("all");
+    trackSearchInputRef.current?.focus();
+  }
   function handleClearFilters() {
     setSearch("");
     setDomain("all");
@@ -489,6 +517,7 @@ export function CourseCatalog({
     setOnlyPrereqsMet(false);
     setOnlyEnrolled(false);
     setOnlyBookmarked(false);
+    catalogHeadingRef.current?.focus();
   }
   return (
     <>
@@ -552,6 +581,7 @@ export function CourseCatalog({
               <div className="filter-field">
                 <label htmlFor={trackSearchInputId}>Filter degree tracks</label>
                 <input
+                  ref={trackSearchInputRef}
                   id={trackSearchInputId}
                   type="search"
                   value={trackSearch}
@@ -568,7 +598,7 @@ export function CourseCatalog({
                   <button
                     type="button"
                     className="track-clear-search"
-                    onClick={() => setTrackSearch("")}
+                    onClick={handleClearTrackSearch}
                   >
                     Clear track search
                   </button>
@@ -589,7 +619,7 @@ export function CourseCatalog({
                   aria-pressed={effectiveTrackGroup === "all"}
                   onClick={() => setTrackGroup("all")}
                 >
-                  All tracks ({tracks.length})
+                  All tracks ({displayedTrackCount})
                 </button>
                 {hasBothTrackGroups && (
                   <>
@@ -598,14 +628,14 @@ export function CourseCatalog({
                       aria-pressed={effectiveTrackGroup === "mission"}
                       onClick={() => setTrackGroup("mission")}
                     >
-                      Interdisciplinary missions ({missionTrackCount})
+                      Interdisciplinary missions ({displayedMissionTrackCount})
                     </button>
                     <button
                       type="button"
                       aria-pressed={effectiveTrackGroup === "discipline"}
                       onClick={() => setTrackGroup("discipline")}
                     >
-                      Discipline degrees ({disciplineTrackCount})
+                      Discipline degrees ({displayedDisciplineTrackCount})
                     </button>
                   </>
                 )}
@@ -615,7 +645,7 @@ export function CourseCatalog({
                     aria-pressed={effectiveTrackGroup === "pinned"}
                     onClick={() => setTrackGroup("pinned")}
                   >
-                    Pinned targets ({pinnedTracksCount})
+                    Pinned targets ({displayedPinnedTracksCount})
                   </button>
                 )}
               </div>
@@ -639,6 +669,9 @@ export function CourseCatalog({
                   : ""}
                 .
               </p>
+              <button type="button" onClick={handleResetTrackFilters}>
+                Reset track filters
+              </button>
             </div>
           ) : (
             <div className="pathway-grid">
@@ -1479,12 +1512,11 @@ export function CourseCatalog({
       </div>
       {filtered.length === 0 && (
         <div className="empty">
-          <p>No courses match these filters.</p>
-          {!hasActiveCatalogFilters && (
-            <button type="button" onClick={handleClearFilters}>
-              Clear filters
-            </button>
-          )}
+          <p>
+            {hasActiveCatalogFilters
+              ? "No courses match these filters."
+              : "No courses are currently available."}
+          </p>
         </div>
       )}
     </>

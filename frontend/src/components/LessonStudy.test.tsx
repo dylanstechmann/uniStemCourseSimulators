@@ -1,8 +1,42 @@
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import type { BenchProtocolMeta } from "../benchCatalog";
+import type { StudyToolMeta } from "../studyToolCatalog";
 import type { Lesson, Note } from "../types";
 import { LessonStudy } from "./LessonStudy";
+
+const catalogOverrides = vi.hoisted(() => ({
+  toolsForCourse: null as ((courseId: string) => StudyToolMeta[]) | null,
+  benchForCourse: null as ((courseId: string) => BenchProtocolMeta[]) | null,
+}));
+
+vi.mock("../studyToolCatalog", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../studyToolCatalog")>();
+  return {
+    ...actual,
+    studyToolsForCourse: (courseId: string) =>
+      catalogOverrides.toolsForCourse
+        ? catalogOverrides.toolsForCourse(courseId)
+        : actual.studyToolsForCourse(courseId),
+  };
+});
+
+vi.mock("../benchCatalog", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../benchCatalog")>();
+  return {
+    ...actual,
+    benchProtocolsForCourse: (courseId: string) =>
+      catalogOverrides.benchForCourse
+        ? catalogOverrides.benchForCourse(courseId)
+        : actual.benchProtocolsForCourse(courseId),
+  };
+});
+
+afterEach(() => {
+  catalogOverrides.toolsForCourse = null;
+  catalogOverrides.benchForCourse = null;
+});
 
 const lesson: Lesson = {
   id: "lesson-one",
@@ -249,11 +283,12 @@ describe("lesson note saving", () => {
     ).toHaveAttribute("href", "#/course/cell-biology/lesson/lesson-three");
   });
 
-  it("renders Paired calculators & bench labs strip when courseId maps to tools or bench protocols", () => {
+  it("renders dynamic paired strip labels placed after lesson reading content and sources", () => {
     const { rerender } = render(
       <LessonStudy {...props()} courseId="biophysics" />,
     );
 
+    // 1. Both study tools and bench labs mapped
     const strip = screen.getByRole("complementary", {
       name: "Paired calculators and bench labs",
     });
@@ -267,12 +302,80 @@ describe("lesson note saving", () => {
       within(strip).getByRole("link", { name: /^Bench labs \(\d+\)$/ }),
     ).toHaveAttribute("href", "#/bench?course=biophysics");
 
-    // Omitted when course has no mapped tools or bench protocols
-    rerender(<LessonStudy {...props()} courseId="unmapped-course-id" />);
+    // Verify placement: after MarkdownReader content & sources, before Mark as read button
+    const readingText = screen.getByText(
+      "Choose a control before interpreting the result.",
+    );
+    const sourcesHeading = screen.getByRole("heading", {
+      name: "Source alignment references",
+    });
+    const markReadBtn = screen.getByRole("button", { name: "Mark as read" });
     expect(
-      screen.queryByRole("complementary", {
-        name: "Paired calculators and bench labs",
-      }),
+      readingText.compareDocumentPosition(strip) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      sourcesHeading.compareDocumentPosition(strip) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(
+      strip.compareDocumentPosition(markReadBtn) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+
+    // 2. Study tools only
+    catalogOverrides.toolsForCourse = () => [
+      {
+        id: "dilution",
+        category: "foundational",
+        title: "Dilution",
+        description: "Dilution calculator.",
+        courseIds: ["tools-only-course"],
+      },
+    ];
+    catalogOverrides.benchForCourse = () => [];
+    rerender(<LessonStudy {...props()} courseId="tools-only-course" />);
+    const toolsOnlyStrip = screen.getByRole("complementary", {
+      name: "Paired calculators",
+    });
+    expect(
+      within(toolsOnlyStrip).getByText("Paired calculators"),
+    ).toBeInTheDocument();
+    expect(
+      within(toolsOnlyStrip).getByRole("link", { name: "Study tools (1)" }),
+    ).toHaveAttribute("href", "#/tools?course=tools-only-course");
+    expect(
+      within(toolsOnlyStrip).queryByRole("link", { name: /Bench labs/ }),
     ).toBeNull();
+
+    // 3. Bench labs only
+    catalogOverrides.toolsForCourse = () => [];
+    catalogOverrides.benchForCourse = () => [
+      {
+        id: "micropipette-gravimetric-verification",
+        title: "Gravimetric verification",
+        category: "wet-lab-biosafety",
+        courseIds: ["bench-only-course"],
+      },
+    ];
+    rerender(<LessonStudy {...props()} courseId="bench-only-course" />);
+    const benchOnlyStrip = screen.getByRole("complementary", {
+      name: "Paired bench labs",
+    });
+    expect(
+      within(benchOnlyStrip).getByText("Paired bench labs"),
+    ).toBeInTheDocument();
+    expect(
+      within(benchOnlyStrip).getByRole("link", { name: "Bench labs (1)" }),
+    ).toHaveAttribute("href", "#/bench?course=bench-only-course");
+    expect(
+      within(benchOnlyStrip).queryByRole("link", { name: /Study tools/ }),
+    ).toBeNull();
+
+    // 4. Omitted when course has no mapped tools or bench protocols
+    catalogOverrides.toolsForCourse = null;
+    catalogOverrides.benchForCourse = null;
+    rerender(<LessonStudy {...props()} courseId="unmapped-course-id" />);
+    expect(screen.queryByRole("complementary")).toBeNull();
   });
 });
