@@ -284,7 +284,9 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
   const levelSelect = searchRegion.getByRole("combobox", { name: "Level" });
   await levelSelect.selectOption("Year 4");
   await expect(
-    page.locator(".course-grid").getByRole("link", { name: "Biophysics" }),
+    page
+      .locator(".course-grid")
+      .getByRole("link", { name: "Biophysics", exact: true }),
   ).toBeHidden();
   const clearFiltersBtn = page
     .locator(".catalog-active-filters")
