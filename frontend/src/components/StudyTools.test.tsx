@@ -1251,23 +1251,22 @@ describe("materials and chemical engineering tools", () => {
         },
       ]);
       expect(downloadBtn).toHaveAttribute("data-downloaded", "");
-      expect(within(copyControl).getByRole("status").textContent).toBe(
-        "Downloaded curve CSV",
-      );
+      const csvStatus = copyControl.querySelector(
+        ".copy-status",
+      ) as HTMLElement;
+      expect(csvStatus).toHaveAttribute("aria-live", "polite");
+      expect(csvStatus.textContent).toBe("Downloaded curve CSV");
 
       // Repeat click dedups screen-reader announcement with \u00A0
       act(() => {
         fireEvent.click(downloadBtn);
       });
-      expect(within(copyControl).getByRole("status").textContent).toBe(
-        "Downloaded curve CSV\u00A0",
-      );
+      expect(csvStatus.textContent).toBe("Downloaded curve CSV\u00A0");
 
       // Status clears after 2000ms (persistent live region returns to empty/idle), while ObjectURL revocation is deferred until 10,000ms
       act(() => {
         vi.advanceTimersByTime(2000);
       });
-      const csvStatus = within(copyControl).getByRole("status");
       expect(csvStatus.textContent).toBe("");
       expect(csvStatus).toHaveAttribute("data-state", "idle");
       expect(revokeObjectURL).not.toHaveBeenCalled();
@@ -1285,9 +1284,7 @@ describe("materials and chemical engineering tools", () => {
         fireEvent.click(downloadBtn);
       });
       expect(downloadBtn).toHaveAttribute("data-failed", "");
-      expect(within(copyControl).getByRole("status").textContent).toBe(
-        "Download failed",
-      );
+      expect(csvStatus.textContent).toBe("Download failed");
       expect(clickSpy).toHaveBeenCalledTimes(2);
     } finally {
       Object.defineProperty(URL, "createObjectURL", {

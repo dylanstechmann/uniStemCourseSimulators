@@ -354,7 +354,6 @@ function CurveFigure({
           </button>
           <span
             className="copy-status"
-            role="status"
             aria-live="polite"
             aria-atomic="true"
             data-state={feedback.state}

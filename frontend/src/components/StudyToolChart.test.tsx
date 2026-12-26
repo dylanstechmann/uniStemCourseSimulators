@@ -101,16 +101,16 @@ describe("StudyToolChart CSV download feedback and live region", () => {
       });
       const copyControl = downloadBtn.closest(".copy-control") as HTMLElement;
 
-      // Single persistent live region is mounted before any click, with no nested role="status"
-      const initialStatuses = within(copyControl).getAllByRole("status");
-      expect(initialStatuses).toHaveLength(1);
-      const statusRegion = initialStatuses[0];
-      expect(statusRegion).toHaveClass("copy-status");
+      // Single persistent polite live region is mounted before any click, with no nested or duplicate role="status"
+      const statusRegion = copyControl.querySelector(
+        ".copy-status",
+      ) as HTMLElement;
+      expect(statusRegion).not.toBeNull();
       expect(statusRegion).toHaveAttribute("aria-live", "polite");
       expect(statusRegion).toHaveAttribute("aria-atomic", "true");
       expect(statusRegion).toHaveAttribute("data-state", "idle");
       expect(statusRegion.textContent).toBe("");
-      expect(statusRegion.querySelector('[role="status"]')).toBeNull();
+      expect(within(copyControl).queryByRole("status")).toBeNull();
 
       // Successful download announces and auto-clears after 2000ms while keeping the same live region mounted
       act(() => {
@@ -119,8 +119,7 @@ describe("StudyToolChart CSV download feedback and live region", () => {
       expect(clickSpy).toHaveBeenCalledTimes(1);
       expect(statusRegion).toHaveAttribute("data-state", "downloaded");
       expect(statusRegion.textContent).toBe("Downloaded curve CSV");
-      expect(within(copyControl).getAllByRole("status")).toHaveLength(1);
-      expect(statusRegion.querySelector('[role="status"]')).toBeNull();
+      expect(within(copyControl).queryByRole("status")).toBeNull();
 
       act(() => {
         vi.advanceTimersByTime(1999);
@@ -132,7 +131,7 @@ describe("StudyToolChart CSV download feedback and live region", () => {
       });
       expect(statusRegion).toHaveAttribute("data-state", "idle");
       expect(statusRegion.textContent).toBe("");
-      expect(within(copyControl).getAllByRole("status")).toHaveLength(1);
+      expect(within(copyControl).queryByRole("status")).toBeNull();
 
       // Failed download stays visible even well past 2000ms
       createObjectURL.mockImplementationOnce(() => {
