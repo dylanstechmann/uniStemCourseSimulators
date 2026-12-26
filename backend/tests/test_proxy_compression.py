@@ -25,6 +25,7 @@ SENSITIVE_API_PATHS = (
     "/api/v1/enrollments",
     "/api/v1/notes",
     "/api/v1/progress/cell-biology",
+    "/api/v1/reviews",
     "/api/v1/reviews/cell-biology",
     "/api/v1/gradebook/cell-biology",
     "/api/v1/learner/export",

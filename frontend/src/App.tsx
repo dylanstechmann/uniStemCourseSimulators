@@ -9,9 +9,7 @@ import type {
   Session,
   Source,
 } from "./types";
-import { AccountPanel } from "./components/AccountPanel";
 import { CourseCatalog } from "./components/CourseCatalog";
-import { MyLearningView } from "./components/MyLearningView";
 import {
   openQuickJumpDialog,
   QuickJumpDialog,
@@ -35,6 +33,11 @@ import {
   type ThemePreference,
 } from "./theme";
 
+const AccountPanel = lazy(() =>
+  import("./components/AccountPanel").then((module) => ({
+    default: module.AccountPanel,
+  })),
+);
 const BenchPractice = lazy(() =>
   import("./components/BenchPractice").then((module) => ({
     default: module.BenchPractice,
@@ -45,9 +48,19 @@ const CourseWorkspace = lazy(() =>
     default: module.CourseWorkspace,
   })),
 );
+const DailyReviewHub = lazy(() =>
+  import("./components/DailyReviewHub").then((module) => ({
+    default: module.DailyReviewHub,
+  })),
+);
 const InstructorReview = lazy(() =>
   import("./components/InstructorReview").then((module) => ({
     default: module.InstructorReview,
+  })),
+);
+const MyLearningView = lazy(() =>
+  import("./components/MyLearningView").then((module) => ({
+    default: module.MyLearningView,
   })),
 );
 const NotebookView = lazy(() =>
@@ -290,7 +303,8 @@ export default function App() {
         segs[0] !== "account" &&
         segs[0] !== "notebook" &&
         segs[0] !== "instructor" &&
-        segs[0] !== "learning");
+        segs[0] !== "learning" &&
+        segs[0] !== "review");
     const hasTrackParam = Boolean(
       new URLSearchParams(queryPart).get("track")?.trim(),
     );
@@ -351,7 +365,9 @@ export default function App() {
               ? "instructor"
               : segments[0] === "learning"
                 ? "learning"
-                : "courses";
+                : segments[0] === "review"
+                  ? "review"
+                  : "courses";
   const isLearningPage = page === "learning";
   const hasUser = Boolean(session.user);
   const enrollmentCount = enrollments.length;
@@ -473,6 +489,12 @@ export default function App() {
             aria-current={page === "learning" ? "page" : undefined}
           >
             My learning <span className="nav-count">{enrollments.length}</span>
+          </a>
+          <a
+            href="#/review"
+            aria-current={page === "review" ? "page" : undefined}
+          >
+            Daily review
           </a>
           {session.user ? (
             <a
@@ -608,14 +630,26 @@ export default function App() {
               </button>
             </>
           ) : page === "account" ? (
-            <AccountPanel
-              session={session}
-              onSession={setSession}
-              themePreference={themePreference}
-              systemTheme={systemTheme}
-              onThemeChange={updateThemePreference}
-              onClearPinnedTracks={handleClearPinnedTracks}
-            />
+            <Suspense fallback={<p role="status">Loading account…</p>}>
+              <AccountPanel
+                session={session}
+                onSession={setSession}
+                themePreference={themePreference}
+                systemTheme={systemTheme}
+                onThemeChange={updateThemePreference}
+                onClearPinnedTracks={handleClearPinnedTracks}
+              />
+            </Suspense>
+          ) : page === "review" ? (
+            <Suspense fallback={<p role="status">Loading daily review…</p>}>
+              <DailyReviewHub
+                hasSession={sessionReady && !!session.user}
+                courses={courses}
+                enrollments={enrollments}
+                curriculum={curriculum}
+                needsVersionReview={needsNotebookReview}
+              />
+            </Suspense>
           ) : page === "instructor" ? (
             <Suspense fallback={<p role="status">Loading view…</p>}>
               <InstructorReview />
@@ -684,18 +718,20 @@ export default function App() {
               />
             </Suspense>
           ) : page === "learning" ? (
-            <MyLearningView
-              courses={courses}
-              enrollments={enrollments}
-              learningSummary={learningSummary}
-              summaryUnavailable={summaryUnavailable}
-              bookmarks={bookmarks}
-              hasSession={sessionReady && !!session.user}
-              needsVersionReview={needsNotebookReview}
-              curriculum={curriculum}
-              pinnedTrackIds={pinnedTrackIds}
-              onTogglePinTrack={handleTogglePinTrack}
-            />
+            <Suspense fallback={<p role="status">Loading learning view…</p>}>
+              <MyLearningView
+                courses={courses}
+                enrollments={enrollments}
+                learningSummary={learningSummary}
+                summaryUnavailable={summaryUnavailable}
+                bookmarks={bookmarks}
+                hasSession={sessionReady && !!session.user}
+                needsVersionReview={needsNotebookReview}
+                curriculum={curriculum}
+                pinnedTrackIds={pinnedTrackIds}
+                onTogglePinTrack={handleTogglePinTrack}
+              />
+            </Suspense>
           ) : (
             <CourseCatalog
               courses={courses}

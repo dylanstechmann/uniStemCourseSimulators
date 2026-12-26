@@ -114,9 +114,7 @@ const ToolEquation = memo(function ToolEquation({
           aria-atomic="true"
           data-state={feedback.state}
         >
-          {feedback.message ? (
-            <span role="status">{feedback.message}</span>
-          ) : null}
+          {feedback.message}
         </span>
       </span>
     </div>
@@ -277,9 +275,7 @@ function CopyPresetLinkButton({
         aria-atomic="true"
         data-state={feedback.state}
       >
-        {feedback.message ? (
-          <span role="status">{feedback.message}</span>
-        ) : null}
+        {feedback.message}
       </span>
     </span>
   );
@@ -969,7 +965,7 @@ function Calculator({
             {error}
           </p>
         )}
-        <div role="status" aria-live="polite">
+        <div role="status">
           {result && (
             <dl className="tool-results">
               {result.map((item) => (

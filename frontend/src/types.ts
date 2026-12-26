@@ -166,6 +166,7 @@ export interface Question {
     | "file_upload";
   prompt: string;
   options: string[];
+  symbolic_variables?: string[];
   unit?: string;
   significant_figures?: number | null;
   points: number;
@@ -221,6 +222,10 @@ export interface LearningCourseSummary {
   new_cards: number;
   scheduled_cards: number;
   total_cards: number;
+  attempted_questions: number;
+  total_questions: number;
+  next_lesson_id: string | null;
+  next_lesson_title: string | null;
 }
 export interface LearningSummaryResponse {
   courses: LearningCourseSummary[];
@@ -491,6 +496,10 @@ export interface ReviewQueueCard {
   schedule: CardSchedule | null;
   content_changed_since_last_review: boolean;
 }
+export interface DailyReviewCard extends ReviewQueueCard {
+  course_id: string;
+  course_title: string;
+}
 export interface ReviewQueue {
   course_id: string;
   content_version: string;
@@ -501,6 +510,24 @@ export interface ReviewQueue {
   due: ReviewQueueCard[];
   new: ReviewQueueCard[];
   upcoming: ReviewQueueCard[];
+  limitations: string;
+}
+export interface DailyReviewQueue {
+  policy_version: string;
+  policy: string;
+  generated_at: string;
+  counts: {
+    due: number;
+    new: number;
+    upcoming: number;
+    total_due_all_courses?: number;
+    total_new_all_courses?: number;
+    returned?: number;
+  };
+  limit?: number;
+  due: DailyReviewCard[];
+  new: DailyReviewCard[];
+  upcoming?: DailyReviewCard[];
   limitations: string;
 }
 export interface CardReviewResult {

@@ -39,6 +39,10 @@ class LearningCourseSummary(BaseModel):
     new_cards: int = Field(ge=0)
     scheduled_cards: int = Field(ge=0)
     total_cards: int = Field(ge=0)
+    attempted_questions: int = Field(ge=0)
+    total_questions: int = Field(ge=0)
+    next_lesson_id: str | None = None
+    next_lesson_title: str | None = None
 
 
 class LearningSummaryResponse(BaseModel):
@@ -229,6 +233,7 @@ class PublicQuestion(BaseModel):
     graph_spec: PublicGraphSpec | None = None
     accepted_media_types: list[str] = Field(default_factory=list)
     max_upload_bytes: int | None = Field(default=None, ge=1, le=MAX_CSV_UPLOAD_BYTES)
+    symbolic_variables: list[str] = Field(default_factory=list)
     variant_id: str | None = None
     variant_token: str | None = None
     learning_objective_ids: list[str] = Field(default_factory=list)
@@ -627,6 +632,22 @@ class ReviewQueueResponse(BaseModel):
     due: list[ReviewQueueCard]
     new: list[ReviewQueueCard]
     upcoming: list[ReviewQueueCard]
+    limitations: str
+
+
+class DailyReviewCard(ReviewQueueCard):
+    course_id: str
+    course_title: str
+
+
+class DailyReviewQueueResponse(BaseModel):
+    policy_version: str
+    policy: str
+    generated_at: str
+    counts: dict[str, int]
+    limit: int = Field(ge=1, le=200)
+    due: list[DailyReviewCard]
+    new: list[DailyReviewCard]
     limitations: str
 
 

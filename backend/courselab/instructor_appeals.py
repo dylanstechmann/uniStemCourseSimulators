@@ -1,5 +1,7 @@
 """Instructor queue and audited decisions for formative learner appeals."""
 
+from typing import Any
+
 from fastapi import APIRouter, HTTPException, Query, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -13,6 +15,7 @@ from .schemas import AppealReviewRequest
 from .variants import VariantTokenError, resolve_variant
 
 router = APIRouter(prefix="/api/v1")
+_UNSET: Any = object()
 
 
 def verified_review_question(content, attempt: Attempt) -> dict | None:
@@ -32,9 +35,19 @@ def verified_review_question(content, attempt: Attempt) -> dict | None:
         return None
 
 
-def instructor_appeal_record(content, appeal: Appeal, attempt: Attempt, db: Session) -> dict:
-    learner = db.get(User, appeal.user_id)
-    review = db.scalar(select(AppealReview).where(AppealReview.appeal_id == appeal.id))
+def instructor_appeal_record(
+    content,
+    appeal: Appeal,
+    attempt: Attempt,
+    db: Session,
+    *,
+    learner: User | None = _UNSET,
+    review: AppealReview | None = _UNSET,
+) -> dict:
+    if learner is _UNSET:
+        learner = db.get(User, appeal.user_id)
+    if review is _UNSET:
+        review = db.scalar(select(AppealReview).where(AppealReview.appeal_id == appeal.id))
     question = verified_review_question(content, attempt)
     content_is_current = question is not None
     review_question = (
@@ -85,12 +98,40 @@ def instructor_appeals(
             .where(AppealReview.appeal_id == Appeal.id)
             .exists()
         )
-    appeals = db.scalars(statement.limit(limit))
+    appeals = list(db.scalars(statement.limit(limit)))
+    if not appeals:
+        return []
+    attempt_ids = {appeal.attempt_id for appeal in appeals}
+    user_ids = {appeal.user_id for appeal in appeals}
+    appeal_ids = [appeal.id for appeal in appeals]
+    attempts_by_id = {
+        attempt.id: attempt
+        for attempt in db.scalars(select(Attempt).where(Attempt.id.in_(attempt_ids)))
+    }
+    users_by_id = {
+        user.id: user
+        for user in db.scalars(select(User).where(User.id.in_(user_ids)))
+    }
+    reviews_by_appeal = {
+        review.appeal_id: review
+        for review in db.scalars(
+            select(AppealReview).where(AppealReview.appeal_id.in_(appeal_ids))
+        )
+    }
     result = []
     for appeal in appeals:
-        attempt = db.get(Attempt, appeal.attempt_id)
+        attempt = attempts_by_id.get(appeal.attempt_id)
         if attempt:
-            result.append(instructor_appeal_record(request.app.state.content, appeal, attempt, db))
+            result.append(
+                instructor_appeal_record(
+                    request.app.state.content,
+                    appeal,
+                    attempt,
+                    db,
+                    learner=users_by_id.get(appeal.user_id),
+                    review=reviews_by_appeal.get(appeal.id),
+                )
+            )
     return result
 
 
@@ -131,4 +172,6 @@ def review_appeal(
     )
     db.add(review)
     db.commit()
-    return instructor_appeal_record(request.app.state.content, appeal, attempt, db)
+    return instructor_appeal_record(
+        request.app.state.content, appeal, attempt, db, review=review
+    )

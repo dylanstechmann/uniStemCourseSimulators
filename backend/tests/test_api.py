@@ -3,7 +3,7 @@ from datetime import timedelta
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import func, select
+from sqlalchemy import event, func, select
 from sqlalchemy.orm import Session
 
 from courselab.db import Appeal, AppealReview, Attempt, Enrollment, Note, SessionToken, User, now
@@ -519,6 +519,7 @@ def test_symbolic_practice_hides_key_and_persists_equivalent_response(enrolled, 
     lesson = enrolled.get("/api/v1/courses/test-course/lessons/lesson-one").json()
     question = next(item for item in lesson["questions"] if item["id"] == "symbolic")
     assert question["type"] == "symbolic"
+    assert question["symbolic_variables"] == ["x"]
     assert "expression" not in question
     forbidden_keys(question)
 
@@ -1101,3 +1102,156 @@ def test_body_size_limit(enrolled):
     assert (
         enrolled.put("/api/v1/notes/test-course/lesson-one", json={"body": "x" * 100000}).status_code == 413
     )
+
+
+def _count_sql(app, fn):
+    statements: list[str] = []
+
+    def listener(_conn, _cursor, statement, *_args):
+        statements.append(statement)
+
+    event.listen(app.state.engine, "before_cursor_execute", listener)
+    try:
+        result = fn()
+    finally:
+        event.remove(app.state.engine, "before_cursor_execute", listener)
+    return len(statements), result
+
+
+def test_formative_and_lesson_endpoints_run_in_constant_sql_queries(app, enrolled):
+    # Lesson delivery: 7 questions on test-course must issue only 1 batched Attempt query (never 1 per question).
+    lesson_queries_before, lesson_resp = _count_sql(
+        app, lambda: enrolled.get("/api/v1/courses/test-course/lessons/lesson-one")
+    )
+    assert lesson_resp.status_code == 200
+    assert len(lesson_resp.json()["questions"]) == 7
+    # 2 auth lookups (session + user) + 1 batched ROW_NUMBER Attempt query = 3.
+    assert lesson_queries_before == 3
+
+    with TestClient(app, headers={"Origin": "http://localhost:8080"}) as reviewer:
+        register_and_operator_provision_reviewer(app, reviewer)
+
+        def create_reviewed_attempt_and_appeal(index: int) -> None:
+            att = submit(enrolled, response=1).json()
+            app_resp = enrolled.post(
+                f"/api/v1/attempts/{att['id']}/appeals",
+                json={"reason": f"Please review formative attempt number {index} against rubric."},
+            )
+            assert app_resp.status_code == 201
+            rev_resp = reviewer.post(
+                f"/api/v1/instructor/appeals/{app_resp.json()['id']}/review",
+                json={
+                    "decision": "upheld",
+                    "review_note": f"Automatic score confirmed for formative appeal {index}.",
+                },
+            )
+            assert rev_resp.status_code == 200
+
+        create_reviewed_attempt_and_appeal(1)
+        attempts_q1, attempts_r1 = _count_sql(app, lambda: enrolled.get("/api/v1/attempts"))
+        appeals_q1, appeals_r1 = _count_sql(app, lambda: enrolled.get("/api/v1/appeals"))
+        inst_q1, inst_r1 = _count_sql(app, lambda: reviewer.get("/api/v1/instructor/appeals?status=all"))
+        assert len(attempts_r1.json()) == 1
+        assert len(appeals_r1.json()) == 1
+        assert len(inst_r1.json()) == 1
+
+        for idx in range(2, 6):
+            create_reviewed_attempt_and_appeal(idx)
+
+        attempts_q5, attempts_r5 = _count_sql(app, lambda: enrolled.get("/api/v1/attempts"))
+        appeals_q5, appeals_r5 = _count_sql(app, lambda: enrolled.get("/api/v1/appeals"))
+        inst_q5, inst_r5 = _count_sql(app, lambda: reviewer.get("/api/v1/instructor/appeals?status=all"))
+        assert len(attempts_r5.json()) == 5
+        assert len(appeals_r5.json()) == 5
+        assert len(inst_r5.json()) == 5
+
+        assert attempts_q5 == attempts_q1
+        assert appeals_q5 == appeals_q1
+        assert inst_q5 == inst_q1
+
+
+def test_graded_submission_and_appeal_endpoints_run_in_constant_sql_queries(app, guest, content_root):
+    course_dir = content_root / "courses" / "test-course"
+    practice_bank = json.loads((course_dir / "question-banks" / "practice.json").read_text(encoding="utf-8"))
+    choice_q = practice_bank["questions"][0]
+    (course_dir / "question-banks" / "private-hw.json").write_text(
+        json.dumps({"course_id": "test-course", "questions": [choice_q]}),
+        encoding="utf-8",
+    )
+    manifest_path = course_dir / "course.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["grading_policy"] = {
+        "mode": "graded-course",
+        "categories": [{"id": "homework", "title": "Homework", "weight": 1.0}],
+        "category_aggregation": "points",
+        "attempt_policy": "Up to five attempts; highest score counts.",
+        "solution_release": "After the deadline.",
+        "late_policy": "No late submissions.",
+        "appeals": "Request human review.",
+    }
+    manifest["assessments"] = [
+        {
+            "id": "homework-1",
+            "type": "homework",
+            "mode": "graded",
+            "title": "Homework 1",
+            "path": "question-banks/private-hw.json",
+            "objective_ids": ["objective"],
+            "question_ids": ["choice"],
+            "points": 2,
+            "category_id": "homework",
+            "week": 1,
+            "attempt_limit": 5,
+            "attempt_scoring": "highest",
+        }
+    ]
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    assert guest.post("/api/v1/enrollments", json={"course_id": "test-course"}).status_code == 201
+
+    with TestClient(app, headers={"Origin": "http://localhost:8080"}) as reviewer:
+        register_and_operator_provision_reviewer(app, reviewer, email="graded-reviewer@example.org")
+
+        def create_graded_submission_and_appeal(index: int) -> None:
+            sub = guest.post(
+                "/api/v1/assessments/test-course/homework-1/submissions",
+                json={"responses": {"choice": {"response": 1}}},
+            )
+            assert sub.status_code == 201
+            app_resp = guest.post(
+                f"/api/v1/graded-submissions/{sub.json()['id']}/appeals",
+                json={"reason": f"Please review graded submission attempt number {index}."},
+            )
+            assert app_resp.status_code == 201
+            rev_resp = reviewer.post(
+                f"/api/v1/instructor/graded-appeals/{app_resp.json()['id']}/review",
+                json={
+                    "decision": "upheld",
+                    "review_note": f"Archived source verified and score confirmed for submission {index}.",
+                },
+            )
+            assert rev_resp.status_code == 200
+
+        create_graded_submission_and_appeal(1)
+        sub_q1, sub_r1 = _count_sql(app, lambda: guest.get("/api/v1/assessments/test-course/submissions"))
+        ga_q1, ga_r1 = _count_sql(app, lambda: guest.get("/api/v1/graded-appeals"))
+        iga_q1, iga_r1 = _count_sql(app, lambda: reviewer.get("/api/v1/instructor/graded-appeals?status=all"))
+        assert len(sub_r1.json()) == 1
+        assert len(ga_r1.json()) == 1
+        assert len(iga_r1.json()) == 1
+        assert iga_r1.json()[0]["specification_verified"] is True
+
+        for idx in range(2, 6):
+            create_graded_submission_and_appeal(idx)
+
+        sub_q5, sub_r5 = _count_sql(app, lambda: guest.get("/api/v1/assessments/test-course/submissions"))
+        ga_q5, ga_r5 = _count_sql(app, lambda: guest.get("/api/v1/graded-appeals"))
+        iga_q5, iga_r5 = _count_sql(app, lambda: reviewer.get("/api/v1/instructor/graded-appeals?status=all"))
+        assert len(sub_r5.json()) == 5
+        assert len(ga_r5.json()) == 5
+        assert len(iga_r5.json()) == 5
+        assert all(item["specification_verified"] is True for item in iga_r5.json())
+
+        assert sub_q5 == sub_q1
+        assert ga_q5 == ga_q1
+        assert iga_q5 == iga_q1

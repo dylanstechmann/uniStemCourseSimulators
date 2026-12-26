@@ -18,6 +18,7 @@ import {
   type BenchCategory,
 } from "../benchCatalog";
 import { getTrackCourseIds } from "../curriculumGraph";
+import { downloadTextFile } from "../downloadFile";
 import {
   removeHashQueryParam,
   resolveValidCourseFilter,
@@ -161,7 +162,6 @@ function CopySeedButton({ seed }: { seed: number }) {
       <span
         className="copy-status"
         role="status"
-        aria-live="polite"
         aria-atomic="true"
         data-state={feedback.state}
       >
@@ -361,9 +361,7 @@ function CopyTextButton({
         aria-atomic="true"
         data-state={feedback.state}
       >
-        {feedback.message ? (
-          <span role="status">{feedback.message}</span>
-        ) : null}
+        {feedback.message}
       </span>
     </span>
   );
@@ -1323,20 +1321,12 @@ function Debrief({
     met === null ? "Not applicable" : met ? "Met" : "Missed";
   function handleDownloadJson() {
     const payload = buildDebriefJsonPayload(protocol, run);
-    const blob = new Blob([JSON.stringify(payload, null, 2)], {
-      type: "application/json;charset=utf-8",
-    });
-    const url = URL.createObjectURL(blob);
-    try {
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `${protocol.id}-seed-${run.seed}-debrief.json`;
-      document.body.append(link);
-      link.click();
-      link.remove();
-    } finally {
-      URL.revokeObjectURL(url);
-    }
+    downloadTextFile(
+      `${protocol.id}-seed-${run.seed}-debrief.json`,
+      JSON.stringify(payload, null, 2),
+      "application/json;charset=utf-8",
+      "Bench debrief JSON download failed",
+    );
   }
   return (
     <section className="card bench-debrief" aria-labelledby="debrief-title">

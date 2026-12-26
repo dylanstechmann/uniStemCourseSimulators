@@ -10,6 +10,7 @@ import type {
   Course,
   CurriculumMap,
   CourseSummary,
+  DailyReviewQueue,
   Enrollment,
   Appeal,
   AssessmentAnswer,
@@ -263,6 +264,23 @@ export const api = {
       },
     ),
   gradebook: (id: string) => request<Gradebook>(`/gradebook/${encode(id)}`),
+  dailyReviewQueue: (options?: {
+    courseId?: string;
+    limit?: number;
+    signal?: AbortSignal;
+  }) => {
+    const params = new URLSearchParams();
+    if (options?.courseId) params.set("course_id", options.courseId);
+    if (options?.limit !== undefined)
+      params.set("limit", String(options.limit));
+    const query = params.toString();
+    return request<DailyReviewQueue>(
+      query ? `/reviews?${query}` : "/reviews",
+      "GET",
+      undefined,
+      options?.signal ? { signal: options.signal } : undefined,
+    );
+  },
   reviewQueue: (id: string) => request<ReviewQueue>(`/reviews/${encode(id)}`),
   reviewCard: (id: string, cardId: string, rating: CardRating) =>
     request<CardReviewResult>(

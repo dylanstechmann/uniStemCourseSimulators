@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { api } from "../api";
@@ -11,6 +11,7 @@ import type { Session } from "../types";
 import { AccountPanel } from "./AccountPanel";
 
 afterEach(() => {
+  vi.useRealTimers();
   vi.restoreAllMocks();
   try {
     window.localStorage.clear();
@@ -102,5 +103,56 @@ describe("AccountPanel browser-local storage isolation and disclosure", () => {
       screen.getByRole("button", { name: "Delete account and saved data" }),
     );
     expect(window.localStorage.getItem(PINNED_TRACKS_STORAGE_KEY)).toBeNull();
+  });
+
+  it("exports learner data via shared downloadTextFile with deferred URL revocation", async () => {
+    const exportPayload = { user: { id: "user-1" }, enrollments: [] };
+    vi.spyOn(api, "exportData").mockResolvedValue(exportPayload);
+    const createObjectURL = vi.fn().mockReturnValue("blob:learner-export");
+    const revokeObjectURL = vi.fn();
+    const originalCreate = URL.createObjectURL;
+    const originalRevoke = URL.revokeObjectURL;
+    Object.defineProperty(URL, "createObjectURL", {
+      configurable: true,
+      value: createObjectURL,
+    });
+    Object.defineProperty(URL, "revokeObjectURL", {
+      configurable: true,
+      value: revokeObjectURL,
+    });
+    const clickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(() => {});
+
+    try {
+      render(<AccountPanel session={signedInSession} onSession={vi.fn()} />);
+      vi.useFakeTimers();
+      await act(async () => {
+        fireEvent.click(
+          screen.getByRole("button", { name: "Export learner data" }),
+        );
+        await Promise.resolve();
+      });
+      expect(createObjectURL).toHaveBeenCalledTimes(1);
+      expect(clickSpy).toHaveBeenCalledTimes(1);
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "Learner data exported. Keep the downloaded file private.",
+      );
+      expect(revokeObjectURL).not.toHaveBeenCalled();
+
+      act(() => {
+        vi.advanceTimersByTime(10_000);
+      });
+      expect(revokeObjectURL).toHaveBeenCalledWith("blob:learner-export");
+    } finally {
+      Object.defineProperty(URL, "createObjectURL", {
+        configurable: true,
+        value: originalCreate,
+      });
+      Object.defineProperty(URL, "revokeObjectURL", {
+        configurable: true,
+        value: originalRevoke,
+      });
+    }
   });
 });

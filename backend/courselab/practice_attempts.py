@@ -1,5 +1,7 @@
 """Formative attempt submission and learner-facing attempt views."""
 
+from typing import Any
+
 from fastapi import APIRouter, HTTPException, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -12,6 +14,7 @@ from .serialization import timestamp
 from .variants import VariantTokenError, verify_variant_token
 
 router = APIRouter(prefix="/api/v1")
+_UNSET: Any = object()
 
 
 def appeal_view(appeal: Appeal, attempt: Attempt, review: AppealReview | None = None) -> dict:
@@ -38,13 +41,21 @@ def appeal_view(appeal: Appeal, attempt: Attempt, review: AppealReview | None = 
     }
 
 
-def attempt_view(item: Attempt, db: Session) -> dict:
-    appeal = db.scalar(select(Appeal).where(Appeal.attempt_id == item.id))
-    review = (
-        db.scalar(select(AppealReview).where(AppealReview.appeal_id == appeal.id))
-        if appeal
-        else None
-    )
+def attempt_view(
+    item: Attempt,
+    db: Session,
+    *,
+    appeal: Appeal | None = _UNSET,
+    review: AppealReview | None = _UNSET,
+) -> dict:
+    if appeal is _UNSET:
+        appeal = db.scalar(select(Appeal).where(Appeal.attempt_id == item.id))
+    if review is _UNSET:
+        review = (
+            db.scalar(select(AppealReview).where(AppealReview.appeal_id == appeal.id))
+            if appeal
+            else None
+        )
     effective_score = (
         float(review.override_score)
         if review and review.decision == "adjusted"
@@ -104,7 +115,7 @@ def submit(course_id: str, question_id: str, body: AttemptRequest, request: Requ
     )
     db.add(item)
     db.commit()
-    return attempt_view(item, db)
+    return attempt_view(item, db, appeal=None, review=None)
 
 
 @router.post("/attempts/{attempt_id}/appeals", status_code=201)
@@ -129,17 +140,32 @@ def create_appeal(attempt_id: str, body: AppealRequest, request: Request, db: DB
 @router.get("/appeals")
 def learner_appeals(request: Request, db: DB):
     user, _ = require_identity(request, db)
-    appeals = db.scalars(
-        select(Appeal)
-        .where(Appeal.user_id == user.id)
-        .order_by(Appeal.created_at, Appeal.id)
+    appeals = list(
+        db.scalars(
+            select(Appeal)
+            .where(Appeal.user_id == user.id)
+            .order_by(Appeal.created_at, Appeal.id)
+        )
     )
+    if not appeals:
+        return []
+    attempt_ids = {appeal.attempt_id for appeal in appeals}
+    appeal_ids = [appeal.id for appeal in appeals]
+    attempts_by_id = {
+        attempt.id: attempt
+        for attempt in db.scalars(select(Attempt).where(Attempt.id.in_(attempt_ids)))
+    }
+    reviews_by_appeal = {
+        review.appeal_id: review
+        for review in db.scalars(
+            select(AppealReview).where(AppealReview.appeal_id.in_(appeal_ids))
+        )
+    }
     result = []
     for appeal in appeals:
-        attempt = db.get(Attempt, appeal.attempt_id)
-        review = db.scalar(select(AppealReview).where(AppealReview.appeal_id == appeal.id))
+        attempt = attempts_by_id.get(appeal.attempt_id)
         if attempt:
-            result.append(appeal_view(appeal, attempt, review))
+            result.append(appeal_view(appeal, attempt, reviews_by_appeal.get(appeal.id)))
     return result
 
 
@@ -149,4 +175,29 @@ def attempts(request: Request, db: DB, course_id: str | None = None):
     query = select(Attempt).where(Attempt.user_id == user.id).order_by(Attempt.created_at, Attempt.id)
     if course_id:
         query = query.where(Attempt.course_id == course_id)
-    return [attempt_view(item, db) for item in db.scalars(query)]
+    rows = list(db.scalars(query))
+    if not rows:
+        return []
+    attempt_ids = [item.id for item in rows]
+    appeals_by_attempt = {
+        appeal.attempt_id: appeal
+        for appeal in db.scalars(select(Appeal).where(Appeal.attempt_id.in_(attempt_ids)))
+    }
+    reviews_by_appeal: dict[str, AppealReview] = {}
+    if appeals_by_attempt:
+        appeal_ids = [appeal.id for appeal in appeals_by_attempt.values()]
+        reviews_by_appeal = {
+            review.appeal_id: review
+            for review in db.scalars(
+                select(AppealReview).where(AppealReview.appeal_id.in_(appeal_ids))
+            )
+        }
+    return [
+        attempt_view(
+            item,
+            db,
+            appeal=(appeal := appeals_by_attempt.get(item.id)),
+            review=reviews_by_appeal.get(appeal.id) if appeal else None,
+        )
+        for item in rows
+    ]

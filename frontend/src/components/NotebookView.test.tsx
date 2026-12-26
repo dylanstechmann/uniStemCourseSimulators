@@ -1,11 +1,20 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { api } from "../api";
 import type { CourseSummary, NotebookPage } from "../types";
 import { NotebookView } from "./NotebookView";
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
 
 const course: CourseSummary = {
   id: "cell-biology",
@@ -200,13 +209,38 @@ describe("cross-course notebook", () => {
       const downloadBtn = screen.getByRole("button", {
         name: "Download notes (.md)",
       });
+      const actionsBox = downloadBtn.closest(
+        ".notebook-actions",
+      ) as HTMLElement;
       expect(downloadBtn).toHaveAttribute("type", "button");
-      await user.click(downloadBtn);
+
+      vi.useFakeTimers();
+      act(() => {
+        fireEvent.click(downloadBtn);
+      });
 
       expect(createObjectURL).toHaveBeenCalledTimes(1);
       expect(anchorClick).toHaveBeenCalledTimes(1);
-      expect(revokeObjectURL).toHaveBeenCalledWith("blob:mock-notes");
+      expect(revokeObjectURL).not.toHaveBeenCalled();
       expect(capturedDownload).toBe("uni-stem-study-notes.md");
+
+      const status = actionsBox.querySelector(".copy-status") as HTMLElement;
+      expect(status).toHaveAttribute("aria-live", "polite");
+      expect(status).toHaveAttribute("aria-atomic", "true");
+      expect(status.querySelector('[role="status"], [aria-live]')).toBeNull();
+      expect(status.textContent).toBe("Downloaded 1 note as Markdown.");
+
+      // Repeat click appends \u00A0 so screen readers re-announce
+      act(() => {
+        fireEvent.click(downloadBtn);
+      });
+      expect(status.textContent).toBe("Downloaded 1 note as Markdown.\u00A0");
+
+      act(() => {
+        vi.advanceTimersByTime(10_000);
+      });
+      expect(revokeObjectURL).toHaveBeenCalledWith("blob:mock-notes");
+      vi.useRealTimers();
 
       const blob = createObjectURL.mock.calls[0][0] as Blob;
       expect(blob).toBeInstanceOf(Blob);
@@ -224,16 +258,8 @@ describe("cross-course notebook", () => {
       expect(text).toContain("Membranes and transport");
       expect(text).toContain("2026-10-11T12:00:00Z");
       expect(text).toContain("Use the matched vehicle control.");
-      expect(screen.getByRole("status").textContent).toBe(
-        "Downloaded 1 note as Markdown.",
-      );
-
-      // Repeat click appends \u00A0 so screen readers re-announce
-      await user.click(downloadBtn);
-      expect(screen.getByRole("status").textContent).toBe(
-        "Downloaded 1 note as Markdown.\u00A0",
-      );
     } finally {
+      vi.useRealTimers();
       URL.createObjectURL = originalCreateObjectURL;
       URL.revokeObjectURL = originalRevokeObjectURL;
     }

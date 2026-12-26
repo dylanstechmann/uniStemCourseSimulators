@@ -1407,3 +1407,165 @@ test("Wave 18: Buck Converter & Biomedical Imaging Phantom Bench Practice live /
   await higherContrastBtn.click();
   await darkModeBtn.click();
 });
+
+test("Wave 19: Daily Review Hub Focus Mode shortcuts, enriched My learning cards, and Cryobiology symbolic variable chips pass WCAG AA", async ({
+  page,
+}) => {
+  try {
+    await page.goto("/#/account");
+    await page
+      .getByRole("button", { name: "Start guest session", exact: true })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "Guest session", exact: true }),
+    ).toBeVisible({ timeout: 15_000 });
+
+    // 1. Enroll in Wave 19 Cryobiology course and exercise symbolic variable chips + live grading
+    await page.goto(
+      "/#/course/cryobiology-biopreservation-low-temperature-biophysics",
+    );
+    await page
+      .getByRole("button", { name: "Enroll in partial course", exact: true })
+      .click();
+    await expect(page.getByText("Enrolled", { exact: true })).toBeVisible({
+      timeout: 20_000,
+    });
+
+    await page.goto(
+      "/#/course/cryobiology-biopreservation-low-temperature-biophysics/lesson/cryobiology-biopreservation-low-temperature-biophysics-2",
+    );
+    const symbolicCard = page.locator(
+      'section[data-question-id="cryobiology-biopreservation-low-temperature-biophysics-2:symbolic-boyle-vant-hoff"]',
+    );
+    await expect(symbolicCard).toBeVisible({ timeout: 15_000 });
+    const chipGroup = symbolicCard.getByRole("group", {
+      name: "Insert declared variables",
+    });
+    await expect(chipGroup).toBeVisible();
+    await chipGroup.getByRole("button", { name: "V_b", exact: true }).click();
+    const symbolicInput = symbolicCard.getByLabel("Algebraic expression");
+    await expect(symbolicInput).toHaveValue("V_b");
+    await expect(symbolicInput).toBeFocused();
+    await symbolicInput.fill("V_b + (1 - V_b) * C_0 / C_e");
+    await symbolicCard
+      .getByRole("button", { name: "Submit practice response", exact: true })
+      .click();
+    await expect(
+      symbolicCard.getByRole("heading", { name: /2 \/ 2 practice points/ }),
+    ).toBeVisible({ timeout: 15_000 });
+    await expectWcagAA(page);
+
+    // 2. Navigate to My learning and verify enriched practice count, Continue reading link, and daily review CTA
+    await page.getByRole("link", { name: /My learning/ }).click();
+    await expect(page).toHaveURL(/#\/learning$/);
+
+    const reviewCta = page.locator("a.learning-review-cta-link");
+    await expect(reviewCta).toBeVisible({ timeout: 15_000 });
+    await expect(reviewCta).toHaveAttribute("href", "#/review");
+
+    const cryoCard = page.locator(".learning-course-card", {
+      hasText: "Cryobiology, Biopreservation",
+    });
+    await expect(cryoCard).toBeVisible();
+    await expect(
+      cryoCard.getByText(/1 \/ \d+ practice items attempted/),
+    ).toBeVisible();
+    const continueLink = cryoCard.locator("a.learning-continue-link");
+    await expect(continueLink).toBeVisible();
+    await expect(continueLink).toContainText("Continue reading:");
+    await expect(continueLink).toHaveAttribute(
+      "href",
+      "#/course/cryobiology-biopreservation-low-temperature-biophysics/lesson/cryobiology-biopreservation-low-temperature-biophysics-1",
+    );
+    await expectWcagAA(page);
+
+    // 3. Open Daily Review Hub (#/review), verify Focus Mode Space reveal, rating shortcut, and live progress update
+    await reviewCta.click();
+    await expect(page).toHaveURL(/#\/review$/);
+    await expect(
+      page.getByRole("heading", { name: "Daily review", level: 1 }),
+    ).toBeVisible({ timeout: 15_000 });
+
+    const focusCard = page.locator(".review-focus-card");
+    await expect(focusCard).toBeVisible({ timeout: 15_000 });
+    const progressBar = page.locator(".review-queue-progress progress");
+    await expect(progressBar).toHaveAttribute("value", "0");
+
+    // Focus main container so Space and rating shortcut fire outside any button/input
+    await page.locator("#main-content").focus();
+    await page.keyboard.press("Space");
+    await expect(focusCard.locator(".review-focus-answer")).toBeVisible();
+
+    await page.keyboard.press("3");
+    await expect(page.locator(".review-hub-status")).toContainText(
+      /Saved “good”/,
+      { timeout: 15_000 },
+    );
+    await expect(progressBar).toHaveAttribute("value", "1");
+    await expectWcagAA(page);
+  } finally {
+    await deleteGuestSession(page);
+  }
+});
+
+test("Wave 19: Catalytic Packed-Bed, Mass Spec ESI & Robotics Kalman/IMU Bench Practice live /replay SVG schematics pass Light, Dark, and High-Contrast Dark WCAG AA", async ({
+  page,
+}) => {
+  const darkModeBtn = page.getByRole("button", {
+    name: "Dark mode",
+    exact: true,
+  });
+  const higherContrastBtn = page.getByRole("button", {
+    name: "Higher contrast",
+    exact: true,
+  });
+
+  const wave19BenchProtocols = [
+    {
+      id: "catalytic-packed-bed-rtd-and-selectivity-triage",
+      seed: 19,
+    },
+    {
+      id: "mass-spec-esi-tuning-and-mass-calibration-triage",
+      seed: 23,
+    },
+    {
+      id: "robotics-kalman-imu-and-compliance-triage",
+      seed: 29,
+    },
+  ];
+
+  for (const protocol of wave19BenchProtocols) {
+    await page.goto(
+      `/#/bench/${encodeURIComponent(protocol.id)}?seed=${protocol.seed}&mode=guided`,
+    );
+    const startRunBtn = page.getByRole("button", {
+      name: "Start run",
+      exact: true,
+    });
+    await expect(startRunBtn).toBeVisible({ timeout: 15_000 });
+    await expect(
+      page.getByRole("heading", { name: "Related courses" }),
+    ).toBeVisible();
+
+    await startRunBtn.click();
+    await expect(page.locator(".bench-schematic svg")).toBeVisible({
+      timeout: 15_000,
+    });
+
+    if ((await page.locator(".bench-action input").count()) === 0) {
+      await page.getByRole("button", { name: "Do it", exact: true }).click();
+      await expect(page.locator(".bench-log > li")).toHaveCount(1, {
+        timeout: 15_000,
+      });
+    }
+
+    await expectWcagAA(page);
+    await darkModeBtn.click();
+    await expectWcagAA(page);
+    await higherContrastBtn.click();
+    await expectWcagAA(page);
+    await higherContrastBtn.click();
+    await darkModeBtn.click();
+  }
+});

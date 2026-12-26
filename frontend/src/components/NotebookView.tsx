@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { api, errorMessage } from "../api";
+import { downloadTextFile } from "../downloadFile";
 import type { CourseSummary, NotebookNote, NotebookPage } from "../types";
 
 const pageSize = 50;
@@ -49,11 +50,14 @@ export function NotebookView({
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
-  const [exportStatus, setExportStatus] = useState("");
+  const [exportFeedback, setExportFeedback] = useState<{
+    state: "idle" | "downloaded" | "failed";
+    message: string;
+  }>({ state: "idle", message: "" });
   const lastExportMessageRef = useRef("");
 
   useEffect(() => {
-    setExportStatus("");
+    setExportFeedback({ state: "idle", message: "" });
     let active = true;
     if (!hasSession) {
       setPage(null);
@@ -120,27 +124,24 @@ export function NotebookView({
 
   function handleDownloadNotes() {
     const markdown = buildNotebookMarkdown(items, filterSummary);
-    const blob = new Blob([markdown], {
-      type: "text/markdown;charset=utf-8",
-    });
-    const url = URL.createObjectURL(blob);
-    try {
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "uni-stem-study-notes.md";
-      document.body.append(link);
-      link.click();
-      link.remove();
-    } finally {
-      URL.revokeObjectURL(url);
-    }
+    const ok = downloadTextFile(
+      "uni-stem-study-notes.md",
+      markdown,
+      "text/markdown;charset=utf-8",
+      "Study notes Markdown download failed",
+    );
     const noun = items.length === 1 ? "note" : "notes";
-    let message = `Downloaded ${items.length} ${noun} as Markdown.`;
+    let message = ok
+      ? `Downloaded ${items.length} ${noun} as Markdown.`
+      : "Download failed";
     if (message === lastExportMessageRef.current) {
       message += "\u00A0";
     }
     lastExportMessageRef.current = message;
-    setExportStatus(message);
+    setExportFeedback({
+      state: ok ? "downloaded" : "failed",
+      message,
+    });
   }
 
   return (
@@ -228,11 +229,9 @@ export function NotebookView({
                       className="copy-status"
                       aria-live="polite"
                       aria-atomic="true"
-                      data-state={exportStatus ? "copied" : "idle"}
+                      data-state={exportFeedback.state}
                     >
-                      {exportStatus ? (
-                        <span role="status">{exportStatus}</span>
-                      ) : null}
+                      {exportFeedback.message}
                     </span>
                   </div>
                 )}

@@ -5,11 +5,11 @@ from collections import defaultdict
 from datetime import datetime
 
 from fastapi import APIRouter, HTTPException, Request
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, or_, select
 
 from .assessment import effective_protection
 from .content import ContentInvalid, ContentMissing, CourseSummaryMetadata
-from .db import AssessmentInstance, CardReview, Enrollment, GradedSubmission, Progress, now
+from .db import AssessmentInstance, Attempt, CardReview, Enrollment, GradedSubmission, Progress, now
 from .dependencies import DB, require_csrf, require_enrollment, require_identity
 from .schemas import AssessmentPlanResponse, EnrollmentRequest, LearningSummaryResponse
 from .serialization import timestamp
@@ -199,13 +199,40 @@ def learning_summary(request: Request, db: DB):
     ):
         latest_due_by_key[(course_id, card_id, card_sha256)] = due_at
 
+    # Single batched query for distinct attempted questions pinned to each course's current version.
+    attempted_by_course: dict[str, set[str]] = defaultdict(set)
+    for course_id, question_id in db.execute(
+        select(Attempt.course_id, Attempt.question_id)
+        .distinct()
+        .where(
+            Attempt.user_id == user.id,
+            or_(
+                *[
+                    and_(
+                        Attempt.course_id == course_id,
+                        Attempt.content_version == metadata.version,
+                    )
+                    for course_id, metadata in eligible
+                ]
+            ),
+        )
+    ):
+        attempted_by_course[course_id].add(question_id)
+
     reference_time = now()
     summaries = []
     for course_id, metadata in eligible:
+        completed = completed_by_course.get(course_id, set())
         total_lessons = len(metadata.authored_lesson_ids)
-        completed_lessons = len(
-            completed_by_course.get(course_id, set()) & metadata.authored_lesson_ids
-        )
+        completed_lessons = len(completed & metadata.authored_lesson_ids)
+
+        next_lesson_id: str | None = None
+        next_lesson_title: str | None = None
+        for lesson_id, lesson_title in metadata.lessons:
+            if lesson_id not in completed:
+                next_lesson_id = lesson_id
+                next_lesson_title = lesson_title
+                break
 
         due_cards = 0
         new_cards = 0
@@ -219,6 +246,11 @@ def learning_summary(request: Request, db: DB):
             else:
                 scheduled_cards += 1
 
+        attempted_questions = len(
+            attempted_by_course.get(course_id, set()) & metadata.published_question_ids
+        )
+        total_questions = len(metadata.published_question_ids)
+
         summaries.append(
             {
                 "course_id": course_id,
@@ -228,6 +260,10 @@ def learning_summary(request: Request, db: DB):
                 "new_cards": new_cards,
                 "scheduled_cards": scheduled_cards,
                 "total_cards": len(metadata.card_digests),
+                "attempted_questions": attempted_questions,
+                "total_questions": total_questions,
+                "next_lesson_id": next_lesson_id,
+                "next_lesson_title": next_lesson_title,
             }
         )
     return {"courses": summaries}

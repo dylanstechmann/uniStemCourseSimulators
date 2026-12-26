@@ -5,6 +5,7 @@ import binascii
 import hashlib
 import json
 import math
+from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -25,6 +26,8 @@ from .grading import question_spec_digest
 from .schemas import AttemptRequest
 from .serialization import timestamp
 from .variants import resolve_variant
+
+_UNSET: Any = object()
 
 
 class GradedSubmissionViews:
@@ -67,19 +70,24 @@ class GradedSubmissionViews:
         instance: AssessmentInstance,
         course_id: str,
         db: Session,
+        *,
+        appeal: GradedSubmissionAppeal | None = _UNSET,
+        review: GradedSubmissionAppealReview | None = _UNSET,
     ) -> dict:
-        appeal = db.scalar(
-            select(GradedSubmissionAppeal).where(GradedSubmissionAppeal.submission_id == item.id)
-        )
-        review = (
-            db.scalar(
-                select(GradedSubmissionAppealReview).where(
-                    GradedSubmissionAppealReview.appeal_id == appeal.id
-                )
+        if appeal is _UNSET:
+            appeal = db.scalar(
+                select(GradedSubmissionAppeal).where(GradedSubmissionAppeal.submission_id == item.id)
             )
-            if appeal
-            else None
-        )
+        if review is _UNSET:
+            review = (
+                db.scalar(
+                    select(GradedSubmissionAppealReview).where(
+                        GradedSubmissionAppealReview.appeal_id == appeal.id
+                    )
+                )
+                if appeal
+                else None
+            )
         effective_score = (
             float(review.override_score)
             if review and review.decision == "adjusted"
@@ -109,6 +117,8 @@ class GradedSubmissionViews:
         enrollment: Enrollment,
         plan: AssessmentPlan,
         instance: AssessmentInstance,
+        *,
+        archive: AssessmentSourceArchive | None = _UNSET,
     ) -> list[dict] | None:
         """Return exact answer-free question specs only while every saved digest matches."""
         try:
@@ -122,14 +132,15 @@ class GradedSubmissionViews:
                 or enrollment.content_version != submission.content_version
             ):
                 return None
-            archive = db.scalar(
-                select(AssessmentSourceArchive).where(
-                    AssessmentSourceArchive.course_id == enrollment.course_id,
-                    AssessmentSourceArchive.content_version == submission.content_version,
-                    AssessmentSourceArchive.assessment_id == instance.assessment_id,
-                    AssessmentSourceArchive.source_sha256 == instance.source_sha256,
+            if archive is _UNSET:
+                archive = db.scalar(
+                    select(AssessmentSourceArchive).where(
+                        AssessmentSourceArchive.course_id == enrollment.course_id,
+                        AssessmentSourceArchive.content_version == submission.content_version,
+                        AssessmentSourceArchive.assessment_id == instance.assessment_id,
+                        AssessmentSourceArchive.source_sha256 == instance.source_sha256,
+                    )
                 )
-            )
             if archive is None:
                 return None
             source_bytes = bytes(archive.source_bytes)
@@ -214,19 +225,36 @@ class GradedSubmissionViews:
             return None
 
     def instructor_appeal_record(
-        self, appeal: GradedSubmissionAppeal, submission: GradedSubmission, db: Session
+        self,
+        appeal: GradedSubmissionAppeal,
+        submission: GradedSubmission,
+        db: Session,
+        *,
+        enrollment: Enrollment | None = _UNSET,
+        instance: AssessmentInstance | None = _UNSET,
+        plan: AssessmentPlan | None = _UNSET,
+        review: GradedSubmissionAppealReview | None = _UNSET,
+        learner: User | None = _UNSET,
+        archive: AssessmentSourceArchive | None = _UNSET,
     ) -> dict:
-        enrollment = db.get(Enrollment, submission.enrollment_id)
-        instance = db.get(AssessmentInstance, submission.assessment_instance_id)
-        plan = db.get(AssessmentPlan, submission.plan_id)
-        review = db.scalar(
-            select(GradedSubmissionAppealReview).where(
-                GradedSubmissionAppealReview.appeal_id == appeal.id
+        if enrollment is _UNSET:
+            enrollment = db.get(Enrollment, submission.enrollment_id)
+        if instance is _UNSET:
+            instance = db.get(AssessmentInstance, submission.assessment_instance_id)
+        if plan is _UNSET:
+            plan = db.get(AssessmentPlan, submission.plan_id)
+        if review is _UNSET:
+            review = db.scalar(
+                select(GradedSubmissionAppealReview).where(
+                    GradedSubmissionAppealReview.appeal_id == appeal.id
+                )
             )
-        )
-        learner = db.get(User, appeal.user_id)
+        if learner is _UNSET:
+            learner = db.get(User, appeal.user_id)
         questions = (
-            self.verified_review_questions(db, submission, enrollment, plan, instance)
+            self.verified_review_questions(
+                db, submission, enrollment, plan, instance, archive=archive
+            )
             if enrollment and plan and instance
             else None
         )

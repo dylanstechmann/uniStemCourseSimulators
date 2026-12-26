@@ -15,7 +15,10 @@ import type {
 
 beforeAll(async () => {
   await Promise.all([
+    import("./components/AccountPanel"),
     import("./components/CourseWorkspace"),
+    import("./components/DailyReviewHub"),
+    import("./components/MyLearningView"),
     import("./components/StudyTools"),
     import("./components/BenchPractice"),
     import("./components/MathMarkdown"),
@@ -1721,6 +1724,10 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
           new_cards: 0,
           scheduled_cards: 5,
           total_cards: 12,
+          attempted_questions: 3,
+          total_questions: 15,
+          next_lesson_id: "biophysics-5",
+          next_lesson_title: "Membrane potentials",
         },
       ],
     });
@@ -1960,6 +1967,10 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
         new_cards: number;
         scheduled_cards: number;
         total_cards: number;
+        attempted_questions: number;
+        total_questions: number;
+        next_lesson_id: string | null;
+        next_lesson_title: string | null;
       }[];
     }) => void;
     const userBSummaryPromise = new Promise<{
@@ -1971,6 +1982,10 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
         new_cards: number;
         scheduled_cards: number;
         total_cards: number;
+        attempted_questions: number;
+        total_questions: number;
+        next_lesson_id: string | null;
+        next_lesson_title: string | null;
       }[];
     }>((resolve) => {
       resolveUserBSummary = resolve;
@@ -1988,6 +2003,10 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
             new_cards: 0,
             scheduled_cards: 5,
             total_cards: 10,
+            attempted_questions: 4,
+            total_questions: 12,
+            next_lesson_id: "biophysics-10",
+            next_lesson_title: "Polymer mechanics",
           },
         ],
       })
@@ -2043,6 +2062,10 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
             new_cards: 8,
             scheduled_cards: 0,
             total_cards: 8,
+            attempted_questions: 0,
+            total_questions: 12,
+            next_lesson_id: "biophysics-2",
+            next_lesson_title: "Thermal fluctuations",
           },
         ],
       });
@@ -2222,5 +2245,44 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
     expect(
       screen.getByRole("heading", { name: dlsProtocol.title }),
     ).toBeInTheDocument();
+  });
+
+  it("routes #/review to DailyReviewHub and highlights Daily review in the sidebar navigation", async () => {
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: { id: "guest-review", email: null, is_guest: true },
+      csrf_token: "token",
+    });
+    vi.spyOn(api, "courses").mockResolvedValue([]);
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    vi.spyOn(api, "curriculum").mockResolvedValue({
+      schema_version: "1.0",
+      description: "Test map",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+    });
+    vi.spyOn(api, "enrollments").mockResolvedValue([]);
+    vi.spyOn(api, "bookmarks").mockResolvedValue([]);
+    vi.spyOn(api, "dailyReviewQueue").mockResolvedValue({
+      policy_version: "retrieval-schedule-v1",
+      policy: "Self-rated spaced retrieval.",
+      generated_at: "2026-12-26T12:00:00Z",
+      counts: { due: 0, new: 0, upcoming: 0 },
+      limit: 40,
+      due: [],
+      new: [],
+      limitations: "Ratings schedule study timing only.",
+    });
+
+    window.location.hash = "/review";
+    render(<App />);
+
+    expect(
+      await screen.findByRole("heading", { name: "Daily review", level: 1 }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Daily review" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
   });
 });

@@ -554,11 +554,11 @@ describe("materials and chemical engineering tools", () => {
       name: "Filter calculators by track",
     });
     expect(filterGroup).toBeInTheDocument();
-    const allBtn = screen.getByRole("button", { name: /All tools \(75\)/ });
+    const allBtn = screen.getByRole("button", { name: /All tools \(79\)/ });
     expect(allBtn).toHaveAttribute("aria-pressed", "true");
 
     const regenBtn = screen.getByRole("button", {
-      name: /Regenerative & Bioengineering \(16\)/,
+      name: /Regenerative & Bioengineering \(17\)/,
     });
     await user.click(regenBtn);
     expect(regenBtn).toHaveAttribute("aria-pressed", "true");
@@ -578,7 +578,7 @@ describe("materials and chemical engineering tools", () => {
     );
 
     const nuclearBtn = screen.getByRole("button", {
-      name: /Facilities, Energy & Nuclear \(26\)/,
+      name: /Facilities, Energy & Nuclear \(27\)/,
     });
     await user.click(nuclearBtn);
     expect(
@@ -586,7 +586,7 @@ describe("materials and chemical engineering tools", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        /Showing 26 calculators in Facilities, Energy & Nuclear/,
+        /Showing 27 calculators in Facilities, Energy & Nuclear/,
       ),
     ).toBeInTheDocument();
   });
@@ -618,8 +618,8 @@ describe("materials and chemical engineering tools", () => {
     ).toBeInTheDocument();
   });
 
-  it("provides valid KaTeX equationTex for all 75 study tools and renders KaTeX equations cleanly", async () => {
-    expect(studyTools).toHaveLength(75);
+  it("provides valid KaTeX equationTex for all 79 study tools and renders KaTeX equations cleanly", async () => {
+    expect(studyTools).toHaveLength(79);
     for (const tool of studyTools) {
       expect(tool.equationTex.trim().length).toBeGreaterThan(0);
       const html = katex.renderToString(tool.equationTex, {
@@ -752,7 +752,10 @@ describe("materials and chemical engineering tools", () => {
       expect(writeText).toHaveBeenCalledWith(dilutionTool.equationTex);
       expect(copyBtn).toBeEnabled();
 
-      const status = within(equationBox).getByRole("status");
+      const status = equationBox.querySelector(".copy-status") as HTMLElement;
+      expect(status).toHaveAttribute("aria-live", "polite");
+      expect(status).toHaveAttribute("aria-atomic", "true");
+      expect(status.querySelector('[role="status"], [aria-live]')).toBeNull();
       expect(copyBtn.contains(status)).toBe(false);
       expect(status.textContent).toBe("Copied LaTeX");
 
@@ -775,7 +778,8 @@ describe("materials and chemical engineering tools", () => {
       act(() => {
         vi.advanceTimersByTime(900);
       });
-      expect(within(equationBox).queryByRole("status")).toBeNull();
+      expect(status.textContent).toBe("");
+      expect(status).toHaveAttribute("data-state", "idle");
 
       // Failure path when clipboard rejects
       writeText.mockRejectedValueOnce(new Error("Clipboard denied"));
@@ -783,9 +787,7 @@ describe("materials and chemical engineering tools", () => {
         fireEvent.click(copyBtn);
       });
       expect(copyBtn).toBeEnabled();
-      expect(within(equationBox).getByRole("status").textContent).toBe(
-        "Copy failed",
-      );
+      expect(status.textContent).toBe("Copy failed");
     } finally {
       Object.defineProperty(navigator, "clipboard", {
         configurable: true,
@@ -872,23 +874,28 @@ describe("materials and chemical engineering tools", () => {
       expect(copiedUrl).toContain("ppfd=200");
       expect(copiedUrl).toContain("photoperiod=16");
       expect(copyBtn).toHaveAttribute("data-copied", "");
-      expect(within(copyControl).getByRole("status").textContent).toBe(
-        "Copied preset link",
-      );
+      const presetStatus = copyControl.querySelector(
+        ".copy-status",
+      ) as HTMLElement;
+      expect(presetStatus).toHaveAttribute("aria-live", "polite");
+      expect(presetStatus).toHaveAttribute("aria-atomic", "true");
+      expect(
+        presetStatus.querySelector('[role="status"], [aria-live]'),
+      ).toBeNull();
+      expect(presetStatus.textContent).toBe("Copied preset link");
 
       act(() => {
         vi.advanceTimersByTime(2000);
       });
-      expect(within(copyControl).queryByRole("status")).toBeNull();
+      expect(presetStatus.textContent).toBe("");
+      expect(presetStatus).toHaveAttribute("data-state", "idle");
 
       writeText.mockRejectedValueOnce(new Error("Denied"));
       await act(async () => {
         fireEvent.click(copyBtn);
       });
       expect(copyBtn).toHaveAttribute("data-failed", "");
-      expect(within(copyControl).getByRole("status").textContent).toBe(
-        "Copy failed",
-      );
+      expect(presetStatus.textContent).toBe("Copy failed");
     } finally {
       Object.defineProperty(navigator, "clipboard", {
         configurable: true,

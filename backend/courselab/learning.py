@@ -1,7 +1,7 @@
 """Learner lesson delivery endpoints."""
 
 from fastapi import APIRouter, Request, Response
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from .db import Attempt
 from .dependencies import DB, optional_identity, require_course_enrollment, require_identity
@@ -17,31 +17,45 @@ def lesson(course_id: str, lesson_id: str, request: Request, db: DB):
     settings = request.app.state.settings
     version = content.manifest(course_id)["version"]
     identity = optional_identity(request, db)
+    _, lesson_entry = content.lesson_record(course_id, lesson_id)
+    lesson_question_ids = list(lesson_entry.get("question_ids", []))
+
+    preferred_variants: dict[str, str] = {}
+    if identity and lesson_question_ids:
+        ranked = (
+            select(
+                Attempt.question_id,
+                Attempt.response,
+                func.row_number()
+                .over(
+                    partition_by=Attempt.question_id,
+                    order_by=(Attempt.created_at.desc(), Attempt.id.desc()),
+                )
+                .label("rn"),
+            )
+            .where(
+                Attempt.user_id == identity[0].id,
+                Attempt.course_id == course_id,
+                Attempt.content_version == version,
+                Attempt.question_id.in_(lesson_question_ids),
+            )
+            .subquery()
+        )
+        for question_id, saved_response in db.execute(
+            select(ranked.c.question_id, ranked.c.response).where(ranked.c.rn == 1)
+        ):
+            if isinstance(saved_response, dict):
+                saved_variant_id = saved_response.get("variant_id")
+                if isinstance(saved_variant_id, str):
+                    preferred_variants[question_id] = saved_variant_id
 
     def public_question(question: dict):
-        preferred_variant_id = None
-        if identity:
-            previous = db.scalar(
-                select(Attempt)
-                .where(
-                    Attempt.user_id == identity[0].id,
-                    Attempt.course_id == course_id,
-                    Attempt.content_version == version,
-                    Attempt.question_id == question["id"],
-                )
-                .order_by(Attempt.created_at.desc(), Attempt.id.desc())
-                .limit(1)
-            )
-            if previous and isinstance(previous.response, dict):
-                saved_variant_id = previous.response.get("variant_id")
-                if isinstance(saved_variant_id, str):
-                    preferred_variant_id = saved_variant_id
         token, variant_id, resolved = issue_variant_token(
             question,
             course_id,
             version,
             settings.variant_token_secret,
-            preferred_variant_id=preferred_variant_id,
+            preferred_variant_id=preferred_variants.get(question["id"]),
         )
         return content.public_question(resolved, variant_id, token)
 

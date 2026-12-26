@@ -1,7 +1,103 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { errorMessage } from "../api";
 import type { Appeal, Attempt, Question } from "../types";
 import { FeedbackView } from "./FeedbackView";
+
+const IGNORED_MATH_IDENTIFIERS = new Set([
+  "sqrt",
+  "exp",
+  "log",
+  "ln",
+  "sin",
+  "cos",
+  "tan",
+  "abs",
+  "pi",
+  "e",
+]);
+
+function checkSymbolicExpressionSyntax(
+  expression: string,
+  declaredVariables?: string[],
+): string | null {
+  const trimmed = expression.trim();
+  if (!trimmed) return null;
+
+  const warnings: string[] = [];
+
+  let depth = 0;
+  let unbalanced = false;
+  for (const ch of trimmed) {
+    if (ch === "(") {
+      depth += 1;
+    } else if (ch === ")") {
+      depth -= 1;
+      if (depth < 0) {
+        unbalanced = true;
+        break;
+      }
+    }
+  }
+  if (depth !== 0) unbalanced = true;
+  if (unbalanced) {
+    warnings.push(
+      "Unbalanced parentheses: check that every '(' has a matching ')'.",
+    );
+  }
+
+  if (declaredVariables && declaredVariables.length > 0) {
+    const declaredSet = new Set(declaredVariables);
+    const withoutNumbers = trimmed.replace(
+      /\b(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/g,
+      " ",
+    );
+    const tokens = withoutNumbers.match(/[A-Za-z_][A-Za-z0-9_]*/g) ?? [];
+    const undeclared: string[] = [];
+    const seen = new Set<string>();
+    for (const token of tokens) {
+      if (
+        declaredSet.has(token) ||
+        IGNORED_MATH_IDENTIFIERS.has(token) ||
+        seen.has(token)
+      ) {
+        continue;
+      }
+      seen.add(token);
+      undeclared.push(token);
+    }
+    if (undeclared.length > 0) {
+      warnings.push(
+        `Undeclared ${undeclared.length === 1 ? "symbol" : "symbols"}: ${undeclared.join(", ")}. Declared variables: ${declaredVariables.join(", ")}.`,
+      );
+    }
+  }
+
+  return warnings.length > 0 ? warnings.join(" ") : null;
+}
+
+function countLexicalSignificantFigures(
+  raw: string,
+  allowTrailingUnit = false,
+): number {
+  const trimmed = raw.trim();
+  if (!trimmed) return 0;
+  const normalized = normalizeNumericInput(trimmed);
+  const pattern = allowTrailingUnit
+    ? /^([+-]?(?:\d+\.?\d*|\.\d+))(?:[eE][+-]?\d+)?(?:\s+.*)?$/
+    : /^([+-]?(?:\d+\.?\d*|\.\d+))(?:[eE][+-]?\d+)?$/;
+  const match = pattern.exec(normalized);
+  if (!match) return 0;
+  const mantissa = match[1].replace(/^[+-]/, "");
+  if (mantissa.includes(".")) {
+    const digits = mantissa.replace(".", "").replace(/^0+/, "");
+    if (digits) return digits.length;
+    const decimalPlaces = mantissa.split(".")[1]?.length ?? 0;
+    return decimalPlaces || 1;
+  }
+  const digits = mantissa.replace(/^0+/, "");
+  if (!digits) return 1;
+  return digits.replace(/0+$/, "").length;
+}
 
 function fileAsBase64(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -94,12 +190,15 @@ function normalizeNumericInput(text: string): string {
 function GraphResponse({
   question,
   values,
+  showAllValidation,
   onChange,
 }: {
   question: Question;
   values: Record<string, { x: string; y: string }>;
+  showAllValidation: boolean;
   onChange: (pointId: string, coordinate: "x" | "y", value: string) => void;
 }) {
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
   const graph = question.graph_spec;
   if (!graph) return null;
   const width = 640;
@@ -306,22 +405,52 @@ function GraphResponse({
             <div className="input-grid">
               {(["x", "y"] as const).map((coordinate) => {
                 const axis = coordinate === "x" ? xAxis : yAxis;
+                const fieldKey = `${point.id}_${coordinate}`;
                 const inputId = `${question.id}-${point.id}-${coordinate}`;
+                const errorId = `${inputId}-bounds-error`;
+                const rawCoordinate = values[point.id]?.[coordinate] ?? "";
+                const trimmedCoordinate = rawCoordinate.trim();
+                let boundsError: string | null = null;
+                if (trimmedCoordinate !== "") {
+                  const parsed = Number(trimmedCoordinate);
+                  if (!Number.isFinite(parsed)) {
+                    boundsError = `Enter a finite coordinate between ${formatted(axis.minimum)} and ${formatted(axis.maximum)}.`;
+                  } else if (parsed < axis.minimum || parsed > axis.maximum) {
+                    boundsError = `Value ${formatted(parsed)} is outside the ${axis.label} axis bounds (${formatted(axis.minimum)} to ${formatted(axis.maximum)}).`;
+                  }
+                }
+                const showBoundsError =
+                  Boolean(boundsError) &&
+                  (showAllValidation || Boolean(touched[fieldKey]));
                 return (
                   <div key={coordinate}>
                     <label htmlFor={inputId}>{axis.label} coordinate</label>
                     <input
                       id={inputId}
-                      name={`${point.id}_${coordinate}`}
+                      name={fieldKey}
                       type="number"
                       inputMode="decimal"
                       step="any"
-                      value={values[point.id]?.[coordinate] ?? ""}
+                      value={rawCoordinate}
                       onChange={(event) =>
                         onChange(point.id, coordinate, event.target.value)
                       }
+                      onBlur={() =>
+                        setTouched((previous) =>
+                          previous[fieldKey]
+                            ? previous
+                            : { ...previous, [fieldKey]: true },
+                        )
+                      }
+                      aria-invalid={showBoundsError ? "true" : "false"}
+                      aria-describedby={showBoundsError ? errorId : undefined}
                       autoComplete="off"
                     />
+                    {showBoundsError && boundsError ? (
+                      <small id={errorId} className="field-error">
+                        Error: {boundsError}
+                      </small>
+                    ) : null}
                   </div>
                 );
               })}
@@ -369,6 +498,45 @@ export function Assessment({
   const [appealBusy, setAppealBusy] = useState(false);
   const [appealError, setAppealError] = useState("");
   const [error, setError] = useState("");
+  const [symbolicInteracted, setSymbolicInteracted] = useState(false);
+  const [graphSubmitted, setGraphSubmitted] = useState(false);
+  const symbolicInputRef = useRef<HTMLInputElement>(null);
+  const pendingCaretRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (pendingCaretRef.current === null) return;
+    const caret = pendingCaretRef.current;
+    pendingCaretRef.current = null;
+    const input = symbolicInputRef.current;
+    if (input) {
+      input.focus();
+      try {
+        input.setSelectionRange(caret, caret);
+      } catch {
+        // Ignore selection range errors on unsupported inputs.
+      }
+    }
+  }, [value]);
+
+  function insertSymbolicVariable(variable: string) {
+    const input = symbolicInputRef.current;
+    const start = input?.selectionStart ?? value.length;
+    const end = input?.selectionEnd ?? value.length;
+    const nextValue = `${value.slice(0, start)}${variable}${value.slice(end)}`;
+    pendingCaretRef.current = start + variable.length;
+    setValue(nextValue);
+    input?.focus();
+  }
+
+  const symbolicWarning =
+    question.type === "symbolic" && symbolicInteracted
+      ? checkSymbolicExpressionSyntax(value, question.symbolic_variables)
+      : null;
+
+  const numericSigFigs =
+    question.type === "numeric" && question.significant_figures
+      ? countLexicalSignificantFigures(value)
+      : null;
   const graphResponse = Object.fromEntries(
     Object.entries(graphResponses)
       .flatMap(([pointId, point]) => [
@@ -388,9 +556,12 @@ export function Assessment({
       setError("Select at least one option before submitting.");
       return;
     }
-    if (question.type === "symbolic" && !value.trim()) {
-      setError("Enter an algebraic expression before submitting.");
-      return;
+    if (question.type === "symbolic") {
+      setSymbolicInteracted(true);
+      if (!value.trim()) {
+        setError("Enter an algebraic expression before submitting.");
+        return;
+      }
     }
     if (
       question.type === "numeric" &&
@@ -430,9 +601,12 @@ export function Assessment({
       setError("Enter or select at least one field before submitting.");
       return;
     }
-    if (question.type === "graph" && Object.keys(graphResponse).length === 0) {
-      setError("Enter at least one graph coordinate before submitting.");
-      return;
+    if (question.type === "graph") {
+      setGraphSubmitted(true);
+      if (Object.keys(graphResponse).length === 0) {
+        setError("Enter at least one graph coordinate before submitting.");
+        return;
+      }
     }
     setBusy(true);
     try {
@@ -590,9 +764,24 @@ export function Assessment({
                           ? `Include a unit compatible with ${field.unit}.`
                           : "This field has no separate unit; enter the value only."}
                       </small>{" "}
-                      <span className="muted" aria-live="polite">
+                      <span className="muted">
                         ({(fieldResponses[field.id] ?? "").length}/1000)
                       </span>
+                      {field.significant_figures
+                        ? (() => {
+                            const detected = countLexicalSignificantFigures(
+                              fieldResponses[field.id] ?? "",
+                              true,
+                            );
+                            return (
+                              <span className="muted sigfig-counter">
+                                {" "}
+                                · {detected} significant{" "}
+                                {detected === 1 ? "figure" : "figures"} detected
+                              </span>
+                            );
+                          })()
+                        : null}
                     </div>
                   ) : (
                     <div>
@@ -626,6 +815,7 @@ export function Assessment({
             <GraphResponse
               question={question}
               values={graphResponses}
+              showAllValidation={graphSubmitted}
               onChange={(pointId, coordinate, coordinateValue) =>
                 setGraphResponses((previous) => ({
                   ...previous,
@@ -657,9 +847,14 @@ export function Assessment({
                       : undefined
                   }
                 />{" "}
-                <span className="muted" aria-live="polite">
-                  ({value.length}/1000)
-                </span>
+                <span className="muted">({value.length}/1000)</span>
+                {numericSigFigs !== null ? (
+                  <span className="muted sigfig-counter">
+                    {" "}
+                    · {numericSigFigs} significant{" "}
+                    {numericSigFigs === 1 ? "figure" : "figures"} detected
+                  </span>
+                ) : null}
                 {question.significant_figures ? (
                   <small id={`${question.id}-precision-help`}>
                     Report exactly {question.significant_figures} significant
@@ -717,20 +912,61 @@ export function Assessment({
               <label htmlFor={`${question.id}-value`}>
                 Algebraic expression
               </label>
+              {question.symbolic_variables &&
+              question.symbolic_variables.length > 0 ? (
+                <div
+                  className="variable-chips"
+                  role="group"
+                  aria-label="Insert declared variables"
+                >
+                  <span className="muted variable-chips-label">
+                    Declared variables:
+                  </span>
+                  {question.symbolic_variables.map((variable) => (
+                    <button
+                      key={variable}
+                      type="button"
+                      className="variable-chip"
+                      onClick={() => insertSymbolicVariable(variable)}
+                    >
+                      {variable}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
               <input
+                ref={symbolicInputRef}
                 id={`${question.id}-value`}
                 name="value"
                 type="text"
                 inputMode="text"
                 value={value}
                 onChange={(event) => setValue(event.target.value)}
+                onBlur={() => {
+                  if (value.trim() !== "") {
+                    setSymbolicInteracted(true);
+                  }
+                }}
                 required
                 maxLength={256}
                 autoComplete="off"
                 autoCapitalize="off"
                 spellCheck={false}
-                aria-describedby={`${question.id}-expression-help`}
+                aria-invalid={symbolicWarning ? "true" : "false"}
+                aria-describedby={
+                  symbolicWarning
+                    ? `${question.id}-expression-help ${question.id}-expression-warning`
+                    : `${question.id}-expression-help`
+                }
               />
+              {symbolicWarning ? (
+                <p
+                  id={`${question.id}-expression-warning`}
+                  className="field-warning"
+                >
+                  Warning: {symbolicWarning}
+                </p>
+              ) : null}
               <small id={`${question.id}-expression-help`}>
                 Use explicit multiplication (2*x) and ^ or ** for powers.
                 Arithmetic expressions only; function calls are not supported.
