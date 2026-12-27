@@ -94,28 +94,6 @@ describe("ChunkErrorBoundary and retryableLazy", () => {
     ).toBeInTheDocument();
     expect(screen.queryByRole("alert")).toBeNull();
 
-    // StudyToolMergeError logs via console.error rather than console.warn
-    errorSpy.mockClear();
-    warnSpy.mockClear();
-    function MergeFailureView(): never {
-      const mergeError = new Error("Duplicate tool id in category merge");
-      mergeError.name = "StudyToolMergeError";
-      throw mergeError;
-    }
-    rerender(
-      <ChunkErrorBoundary resetKey="merge-err" label="study tools">
-        <MergeFailureView />
-      </ChunkErrorBoundary>,
-    );
-    expect(screen.getByRole("alert")).toHaveTextContent(
-      "Unable to load study tools",
-    );
-    expect(errorSpy).toHaveBeenCalledWith(
-      'Unable to load view "study tools" due to data integrity error',
-      expect.objectContaining({ name: "StudyToolMergeError" }),
-    );
-    expect(warnSpy).not.toHaveBeenCalled();
-
     // Non-Error throws are guarded safely
     warnSpy.mockClear();
     function StringThrowView(): never {
@@ -130,6 +108,7 @@ describe("ChunkErrorBoundary and retryableLazy", () => {
       'Unable to load view chunk "unknown view"',
       "UnknownError",
     );
+    expect(errorSpy).toHaveBeenCalled();
   });
 
   it("genuinely re-invokes a rejecting retryableLazy import on Retry and caches once resolved", async () => {
@@ -259,6 +238,59 @@ describe("ChunkErrorBoundary and retryableLazy", () => {
       await screen.findByRole("heading", { name: "Loaded after returning" }),
     ).toBeInTheDocument();
     expect(factory).toHaveBeenCalledTimes(2);
+  });
+
+  it("recovers from a rejecting retryableLazy import when resetKey changes on a mounted boundary (including unmount-while-pending)", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    let rejectFirst!: (reason: Error) => void;
+    const firstPromise = new Promise<{ default: () => React.JSX.Element }>(
+      (_resolve, reject) => {
+        rejectFirst = reject;
+      },
+    );
+    const factory = vi
+      .fn<() => Promise<{ default: () => React.JSX.Element }>>()
+      .mockReturnValueOnce(firstPromise)
+      .mockResolvedValueOnce({
+        default: function RecoveredAfterResetKey() {
+          return <h2>Recovered via resetKey</h2>;
+        },
+      });
+    const LazySubView = retryableLazy(factory);
+
+    const { rerender } = render(
+      <ChunkErrorBoundary resetKey="tab-a" label="gradebook view">
+        <Suspense fallback={<p role="status">Loading…</p>}>
+          <LazySubView />
+        </Suspense>
+      </ChunkErrorBoundary>,
+    );
+    expect(factory).toHaveBeenCalledTimes(1);
+
+    // Unmount LazySubView while its import is still pending, then reject the orphaned promise
+    rerender(
+      <ChunkErrorBoundary resetKey="tab-other" label="gradebook view">
+        <p>Other subview</p>
+      </ChunkErrorBoundary>,
+    );
+    rejectFirst(new Error("Timed out after unmount"));
+    await firstPromise.catch(() => undefined);
+
+    // Re-mounting under a new resetKey on the same mounted boundary retries cleanly
+    rerender(
+      <ChunkErrorBoundary resetKey="tab-b" label="gradebook view">
+        <Suspense fallback={<p role="status">Loading…</p>}>
+          <LazySubView />
+        </Suspense>
+      </ChunkErrorBoundary>,
+    );
+    expect(
+      await screen.findByRole("heading", { name: "Recovered via resetKey" }),
+    ).toBeInTheDocument();
+    expect(factory).toHaveBeenCalledTimes(2);
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 
   it("isolates a failing lazy route chunk inside App with headingLevel 1 without white-screening navigation", async () => {

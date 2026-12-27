@@ -800,7 +800,9 @@ def grade(question: dict, request: AttemptRequest) -> GradeResult:
         if not match:
             diagnosis = "malformed_response"
         else:
-            supplied_unit = request.unit if request.unit is not None else match[2]
+            field_unit_text = request.unit.strip() if request.unit is not None else ""
+            inline_unit_text = match[2].strip()
+            supplied_unit = field_unit_text or inline_unit_text
             authored_unit = spec.get("unit") or ""
             try:
                 expected = parse_unit(authored_unit)
@@ -814,9 +816,9 @@ def grade(question: dict, request: AttemptRequest) -> GradeResult:
                 if authored_dimensions != expected.dimensions:
                     raise GradingUnavailable("Authored dimensions do not match the authored unit")
             try:
-                if request.unit is not None and match[2]:
-                    field_unit = parse_unit(request.unit)
-                    inline_unit = parse_unit(match[2])
+                if field_unit_text and inline_unit_text:
+                    field_unit = parse_unit(field_unit_text)
+                    inline_unit = parse_unit(inline_unit_text)
                     if field_unit != inline_unit:
                         diagnosis = "unit_mistake"
                         supplied = None

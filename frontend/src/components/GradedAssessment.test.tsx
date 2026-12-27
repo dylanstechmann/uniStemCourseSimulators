@@ -578,6 +578,8 @@ describe("graded assignment submission", () => {
     await user.type(optAnswerInput, "4.0 μM");
     expect(optCounter).toHaveTextContent(/2 significant figures detected/);
 
+    // Typing into the optional unit box and clearing back to whitespace normalizes to unit: undefined
+    await user.type(optUnitInput, "   ");
     await user.click(screen.getByRole("button", { name: "Submit assignment" }));
     await waitFor(() =>
       expect(api.submitGradedAssessment).toHaveBeenCalledWith(

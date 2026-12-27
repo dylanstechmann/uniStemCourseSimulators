@@ -480,4 +480,69 @@ describe("spaced retrieval review queue", () => {
     );
     expect(rateSpy).toHaveBeenCalledTimes(2);
   });
+
+  it("handles Focus mode rating rejection by clearing stale status, showing an alert, keeping card revealed, and allowing retry", async () => {
+    const user = userEvent.setup();
+    const goodSchedule = schedule({
+      last_rating: "good",
+      interval_days: 6,
+      review_count: 2,
+    });
+    const onRate = vi
+      .fn<(cardId: string, rating: CardRating) => Promise<CardReviewResult>>()
+      .mockResolvedValueOnce({
+        card_id: "due-card",
+        lesson_id: "cell-biology-1",
+        rating: "good",
+        schedule: goodSchedule,
+      })
+      .mockRejectedValueOnce(new Error("Review server temporarily unavailable"))
+      .mockResolvedValueOnce({
+        card_id: "due-card",
+        lesson_id: "cell-biology-1",
+        rating: "easy",
+        schedule: schedule({
+          last_rating: "easy",
+          interval_days: 10,
+          review_count: 3,
+        }),
+      });
+
+    render(
+      <ReviewQueueView
+        courseId="cell-biology"
+        queue={queue()}
+        enabled
+        onRate={onRate}
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Focus mode" }));
+    await user.click(screen.getByRole("button", { name: "Reveal answer" }));
+
+    // 1. Seed a saved status message first
+    await user.click(screen.getByRole("button", { name: /^Good:/ }));
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      /Saved “good”\. Next review in 6 days/,
+    );
+
+    // 2. Next rating rejects -> stale status clears, alert appears, card stays revealed & enabled
+    await user.click(screen.getByRole("button", { name: "Reveal answer" }));
+    await user.click(screen.getByRole("button", { name: /^Hard:/ }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Review server temporarily unavailable",
+    );
+    expect(screen.getByRole("status")).toHaveTextContent("");
+    expect(screen.getByText("Back of due-card")).toBeInTheDocument();
+    const easyBtn = screen.getByRole("button", { name: /^Easy:/ });
+    expect(easyBtn).toBeEnabled();
+
+    // 3. Retry via keyboard shortcut succeeds cleanly (proving focusBusyRef reset in finally)
+    await user.keyboard("4");
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      /Saved “easy”\. Next review in 10 days/,
+    );
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(onRate).toHaveBeenCalledTimes(3);
+  });
 });

@@ -1,5 +1,4 @@
 import {
-  lazy,
   memo,
   Suspense,
   useEffect,
@@ -37,9 +36,8 @@ import type {
   StudyToolResult,
 } from "../studyTools/shared";
 import type { CourseSummary, DegreeTrack } from "../types";
+import { LazyMathMarkdown as MathMarkdown } from "./LazyMathMarkdown";
 import { StudyToolChart } from "./StudyToolChart";
-
-const MathMarkdown = lazy(() => import("./MathMarkdown"));
 
 const ToolEquation = memo(function ToolEquation({
   equation,

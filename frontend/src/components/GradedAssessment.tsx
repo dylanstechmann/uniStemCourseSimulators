@@ -653,10 +653,23 @@ export function GradedAssessment({
     }
     setBusy(true);
     try {
+      const normalizedAnswers: Record<string, AssessmentAnswer> = {};
+      for (const question of assessment.questions) {
+        const current = answers[question.id];
+        if (!current) continue;
+        if (question.type === "numeric") {
+          normalizedAnswers[question.id] = {
+            ...current,
+            unit: current.unit?.trim() || undefined,
+          };
+        } else {
+          normalizedAnswers[question.id] = current;
+        }
+      }
       const submission = await api.submitGradedAssessment(
         courseId,
         assessmentId,
-        answers,
+        normalizedAnswers,
         assessment.assignment_token,
       );
       setAnswers({});

@@ -1,34 +1,30 @@
 import {
+  createContext,
   createElement,
   lazy,
+  useContext,
   type ComponentProps,
   type ComponentType,
   type LazyExoticComponent,
 } from "react";
 
-const failedResetters = new Set<() => void>();
-
-export function resetFailedLazyImports(): void {
-  for (const reset of failedResetters) {
-    reset();
-  }
-  failedResetters.clear();
-}
+export const ChunkRetryContext = createContext<string>("default");
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function retryableLazy<T extends ComponentType<any>>(
   factory: () => Promise<{ default: T }>,
 ): ComponentType<ComponentProps<T>> {
   let current: LazyExoticComponent<T> | null = null;
+  let failed = false;
+  let failedToken: string | null = null;
 
-  function createLazy(): LazyExoticComponent<T> {
+  function createLazy(token: string): LazyExoticComponent<T> {
     const instance: LazyExoticComponent<T> = lazy(() => {
       const markFailed = () => {
-        failedResetters.add(() => {
-          if (current === instance) {
-            current = null;
-          }
-        });
+        if (current === instance) {
+          failed = true;
+          failedToken = token;
+        }
       };
       try {
         return factory().catch((error: unknown) => {
@@ -44,8 +40,11 @@ export function retryableLazy<T extends ComponentType<any>>(
   }
 
   return function RetryableLazyComponent(props: ComponentProps<T>) {
-    if (!current) {
-      current = createLazy();
+    const token = useContext(ChunkRetryContext);
+    if (!current || (failed && token !== failedToken)) {
+      failed = false;
+      failedToken = null;
+      current = createLazy(token);
     }
     return createElement(current, props);
   };

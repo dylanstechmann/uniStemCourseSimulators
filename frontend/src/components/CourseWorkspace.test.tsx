@@ -1680,4 +1680,52 @@ describe("course schedule activity deep links", () => {
     ).toBeInTheDocument();
     expect(screen.queryByRole("alert")).toBeNull();
   });
+
+  it("preserves courseError instead of hanging on Loading course across sub-route changes", async () => {
+    vi.spyOn(api, "course").mockRejectedValueOnce(
+      new Error("Course service temporarily unavailable"),
+    );
+    vi.spyOn(api, "lesson").mockRejectedValueOnce(new Error("Lesson offline"));
+
+    const { rerender } = render(
+      <CourseWorkspace
+        id={course.id}
+        lessonId="l1"
+        showGradebook={false}
+        catalog={[course]}
+        enrolled={false}
+        hasSession={false}
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Course service temporarily unavailable",
+    );
+
+    // Switching sub-routes on the same mounted CourseWorkspace must NOT clear courseError
+    rerender(
+      <CourseWorkspace
+        id={course.id}
+        showGradebook={false}
+        catalog={[course]}
+        enrolled={false}
+        hasSession={false}
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Course service temporarily unavailable",
+    );
+    expect(screen.queryByText("Loading course…")).toBeNull();
+  });
 });

@@ -1,4 +1,6 @@
 import json
+import logging
+from contextlib import contextmanager
 from pathlib import Path
 
 import pytest
@@ -8,6 +10,29 @@ from alembic import command
 from alembic.config import Config
 from courselab.config import Settings
 from courselab.db import database
+
+
+@contextmanager
+def _preserve_courselab_loggers_ctx():
+    """Keep Alembic's fileConfig(disable_existing_loggers=True) from disabling app loggers for later tests."""
+    logger_dict = logging.root.manager.loggerDict
+    prior_disabled = {
+        name: logger.disabled
+        for name, logger in logger_dict.items()
+        if name.startswith("courselab") and isinstance(logger, logging.Logger)
+    }
+    try:
+        yield
+    finally:
+        for name, logger in logger_dict.items():
+            if name.startswith("courselab") and isinstance(logger, logging.Logger):
+                logger.disabled = prior_disabled.get(name, False)
+
+
+@pytest.fixture(autouse=True)
+def _preserve_courselab_loggers():
+    with _preserve_courselab_loggers_ctx():
+        yield
 
 
 def test_alembic_upgrade_matches_metadata(tmp_path, monkeypatch):
@@ -127,3 +152,16 @@ def test_self_declared_email_environment_is_not_authorization(monkeypatch):
     monkeypatch.setenv("INSTRUCTOR_EMAILS", "reviewer@example.org")
     settings = Settings.from_environment()
     assert not hasattr(settings, "instructor_emails")
+
+
+def test_alembic_fixture_restores_courselab_loggers_after_file_config(tmp_path, monkeypatch):
+    probe = logging.getLogger("courselab.retrieval_routes")
+    probe.disabled = False
+    url = f"sqlite:///{tmp_path}/logger-probe.db"
+    monkeypatch.setenv("DATABASE_URL", url)
+    backend = Path(__file__).resolve().parents[1]
+    config = Config(str(backend / "alembic.ini"))
+    config.set_main_option("script_location", str(backend / "alembic"))
+    with _preserve_courselab_loggers_ctx():
+        command.upgrade(config, "head")
+    assert probe.disabled is False

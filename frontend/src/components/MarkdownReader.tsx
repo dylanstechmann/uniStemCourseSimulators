@@ -1,8 +1,7 @@
-import { lazy, Suspense, useMemo } from "react";
+import { Suspense, useMemo } from "react";
 import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
-
-const MathMarkdown = lazy(() => import("./MathMarkdown"));
+import { LazyMathMarkdown as MathMarkdown } from "./LazyMathMarkdown";
 
 const CODE = /(```[\s\S]*?```|`[^`\n]*`)/g;
 const MATH = /\$|\\\(|\\\[/;

@@ -119,12 +119,14 @@ export function CourseWorkspace({
   const [reviewError, setReviewError] = useState("");
   const [gradebookError, setGradebookError] = useState("");
   const [gradebookRetryKey, setGradebookRetryKey] = useState(0);
+  const [courseError, setCourseError] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const readingProgressLabelId = useId();
   useEffect(() => {
     let active = true;
     setCourse(null);
+    setCourseError("");
     setError("");
     setActiveGradedAssessmentId(null);
     setActivePracticeAssessmentId(null);
@@ -133,7 +135,7 @@ export function CourseWorkspace({
         if (active) setCourse(data);
       })
       .catch((error) => {
-        if (active) setError(errorMessage(error));
+        if (active) setCourseError(errorMessage(error));
       });
     return () => {
       active = false;
@@ -516,9 +518,9 @@ export function CourseWorkspace({
     return (
       <>
         <h1>Course workspace</h1>
-        {error ? (
+        {courseError ? (
           <p className="error" role="alert">
-            {error}
+            {courseError}
           </p>
         ) : (
           <p role="status">Loading course…</p>

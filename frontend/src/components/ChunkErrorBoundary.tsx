@@ -1,5 +1,7 @@
 import { Component, Fragment, type ReactNode } from "react";
-import { resetFailedLazyImports } from "../retryableLazy";
+import { ChunkRetryContext } from "../retryableLazy";
+
+let nextBoundaryInstanceId = 1;
 
 interface ChunkErrorBoundaryProps {
   resetKey?: string;
@@ -18,10 +20,7 @@ export class ChunkErrorBoundary extends Component<
   ChunkErrorBoundaryProps,
   ChunkErrorBoundaryState
 > {
-  constructor(props: ChunkErrorBoundaryProps) {
-    super(props);
-    resetFailedLazyImports();
-  }
+  private readonly instanceId = nextBoundaryInstanceId++;
 
   state: ChunkErrorBoundaryState = {
     hasError: false,
@@ -33,17 +32,9 @@ export class ChunkErrorBoundary extends Component<
   }
 
   componentDidCatch(error: unknown) {
-    resetFailedLazyImports();
     const view = this.props.label ?? "view";
     const errorName =
       error instanceof Error ? error.name || "Error" : "UnknownError";
-    if (error instanceof Error && error.name === "StudyToolMergeError") {
-      console.error(
-        `Unable to load view "${view}" due to data integrity error`,
-        error,
-      );
-      return;
-    }
     console.warn(`Unable to load view chunk "${view}"`, errorName);
   }
 
@@ -54,7 +45,6 @@ export class ChunkErrorBoundary extends Component<
   }
 
   private handleRetry = () => {
-    resetFailedLazyImports();
     this.setState((previous) => ({
       hasError: false,
       retryCount: previous.retryCount + 1,
@@ -98,8 +88,11 @@ export class ChunkErrorBoundary extends Component<
       );
     }
 
+    const token = `${this.instanceId}:${this.props.resetKey ?? ""}:${this.state.retryCount}`;
     return (
-      <Fragment key={this.state.retryCount}>{this.props.children}</Fragment>
+      <ChunkRetryContext.Provider value={token}>
+        <Fragment key={this.state.retryCount}>{this.props.children}</Fragment>
+      </ChunkRetryContext.Provider>
     );
   }
 }
