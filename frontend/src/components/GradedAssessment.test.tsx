@@ -528,11 +528,33 @@ describe("graded assignment submission", () => {
 
     const reqUnitInput = screen.getByLabelText("Unit");
     expect(reqUnitInput).toBeRequired();
+    // Blank and whitespace-only units must both be rejected on unit_required: true questions
     fireEvent.submit(firstRender.container.querySelector("form")!);
     expect(screen.getByRole("alert")).toHaveTextContent(
       "Enter the unit for numeric-req before submitting.",
     );
     expect(api.submitGradedAssessment).not.toHaveBeenCalled();
+
+    await user.type(reqUnitInput, "   ");
+    fireEvent.submit(firstRender.container.querySelector("form")!);
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Enter the unit for numeric-req before submitting.",
+    );
+    expect(api.submitGradedAssessment).not.toHaveBeenCalled();
+
+    // Padded valid unit trims cleanly on submit
+    vi.mocked(api.submitGradedAssessment).mockResolvedValueOnce(submission);
+    await user.clear(reqUnitInput);
+    await user.type(reqUnitInput, "  μM  ");
+    await user.click(screen.getByRole("button", { name: "Submit assignment" }));
+    await waitFor(() =>
+      expect(api.submitGradedAssessment).toHaveBeenCalledWith(
+        "fixture-course",
+        "homework-1",
+        { "numeric-req": { response: "4.0 μM", unit: "μM" } },
+        undefined,
+      ),
+    );
     firstRender.unmount();
 
     vi.mocked(api.gradedAssessment).mockResolvedValueOnce({

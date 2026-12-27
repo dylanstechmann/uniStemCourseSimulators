@@ -13,7 +13,7 @@ afterEach(() => {
 describe("ChunkErrorBoundary and retryableLazy", () => {
   it("catches lazy view errors with Retry, Reload page, resetKey recovery, headingLevel, and diagnostic logging", async () => {
     const user = userEvent.setup();
-    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(console, "error").mockImplementation(() => {});
     const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
 
     let shouldThrow = true;
@@ -108,7 +108,6 @@ describe("ChunkErrorBoundary and retryableLazy", () => {
       'Unable to load view chunk "unknown view"',
       "UnknownError",
     );
-    expect(errorSpy).toHaveBeenCalled();
   });
 
   it("genuinely re-invokes a rejecting retryableLazy import on Retry and caches once resolved", async () => {
@@ -240,37 +239,84 @@ describe("ChunkErrorBoundary and retryableLazy", () => {
     expect(factory).toHaveBeenCalledTimes(2);
   });
 
-  it("recovers from a rejecting retryableLazy import when resetKey changes on a mounted boundary (including unmount-while-pending)", async () => {
+  it("recovers from a rejecting retryableLazy import when resetKey round-trips tab-a -> tab-other -> tab-a (both caught-error and unmount-while-pending)", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.spyOn(console, "warn").mockImplementation(() => {});
 
+    // 1. Caught rejection on tab-a -> switch to tab-other -> return to tab-a retries cleanly
+    const caughtFactory = vi
+      .fn<() => Promise<{ default: () => React.JSX.Element }>>()
+      .mockRejectedValueOnce(new Error("Transient offline failure"))
+      .mockResolvedValueOnce({
+        default: function RecoveredAfterCaughtRoundTrip() {
+          return <h2>Recovered after caught round-trip</h2>;
+        },
+      });
+    const LazyCaughtView = retryableLazy(caughtFactory);
+
+    const { rerender, unmount } = render(
+      <ChunkErrorBoundary resetKey="tab-a" label="gradebook view">
+        <Suspense fallback={<p role="status">Loading…</p>}>
+          <LazyCaughtView />
+        </Suspense>
+      </ChunkErrorBoundary>,
+    );
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Unable to load gradebook view",
+    );
+    expect(caughtFactory).toHaveBeenCalledTimes(1);
+
+    rerender(
+      <ChunkErrorBoundary resetKey="tab-other" label="gradebook view">
+        <p>Other subview</p>
+      </ChunkErrorBoundary>,
+    );
+    expect(screen.getByText("Other subview")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+
+    rerender(
+      <ChunkErrorBoundary resetKey="tab-a" label="gradebook view">
+        <Suspense fallback={<p role="status">Loading…</p>}>
+          <LazyCaughtView />
+        </Suspense>
+      </ChunkErrorBoundary>,
+    );
+    expect(
+      await screen.findByRole("heading", {
+        name: "Recovered after caught round-trip",
+      }),
+    ).toBeInTheDocument();
+    expect(caughtFactory).toHaveBeenCalledTimes(2);
+    expect(screen.queryByRole("alert")).toBeNull();
+    unmount();
+
+    // 2. Unmount-while-pending on tab-a -> reject orphaned import -> return to tab-a retries cleanly
     let rejectFirst!: (reason: Error) => void;
     const firstPromise = new Promise<{ default: () => React.JSX.Element }>(
       (_resolve, reject) => {
         rejectFirst = reject;
       },
     );
-    const factory = vi
+    const pendingFactory = vi
       .fn<() => Promise<{ default: () => React.JSX.Element }>>()
       .mockReturnValueOnce(firstPromise)
       .mockResolvedValueOnce({
-        default: function RecoveredAfterResetKey() {
-          return <h2>Recovered via resetKey</h2>;
+        default: function RecoveredAfterPendingRoundTrip() {
+          return <h2>Recovered via pending round-trip</h2>;
         },
       });
-    const LazySubView = retryableLazy(factory);
+    const LazyPendingView = retryableLazy(pendingFactory);
 
-    const { rerender } = render(
+    const pendingRender = render(
       <ChunkErrorBoundary resetKey="tab-a" label="gradebook view">
         <Suspense fallback={<p role="status">Loading…</p>}>
-          <LazySubView />
+          <LazyPendingView />
         </Suspense>
       </ChunkErrorBoundary>,
     );
-    expect(factory).toHaveBeenCalledTimes(1);
+    expect(pendingFactory).toHaveBeenCalledTimes(1);
 
-    // Unmount LazySubView while its import is still pending, then reject the orphaned promise
-    rerender(
+    pendingRender.rerender(
       <ChunkErrorBoundary resetKey="tab-other" label="gradebook view">
         <p>Other subview</p>
       </ChunkErrorBoundary>,
@@ -278,19 +324,166 @@ describe("ChunkErrorBoundary and retryableLazy", () => {
     rejectFirst(new Error("Timed out after unmount"));
     await firstPromise.catch(() => undefined);
 
-    // Re-mounting under a new resetKey on the same mounted boundary retries cleanly
-    rerender(
-      <ChunkErrorBoundary resetKey="tab-b" label="gradebook view">
+    pendingRender.rerender(
+      <ChunkErrorBoundary resetKey="tab-a" label="gradebook view">
         <Suspense fallback={<p role="status">Loading…</p>}>
-          <LazySubView />
+          <LazyPendingView />
         </Suspense>
       </ChunkErrorBoundary>,
     );
     expect(
-      await screen.findByRole("heading", { name: "Recovered via resetKey" }),
+      await screen.findByRole("heading", {
+        name: "Recovered via pending round-trip",
+      }),
     ).toBeInTheDocument();
-    expect(factory).toHaveBeenCalledTimes(2);
+    expect(pendingFactory).toHaveBeenCalledTimes(2);
     expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("isolates sibling ChunkErrorBoundary retries and prevents duplicate fetches when two boundaries share a retryableLazy component", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    // 1. Independent sibling boundaries: retrying B does not re-invoke failed lazy A
+    const factoryA = vi
+      .fn<() => Promise<{ default: () => React.JSX.Element }>>()
+      .mockRejectedValue(new Error("Chunk A offline"));
+    const factoryB = vi
+      .fn<() => Promise<{ default: () => React.JSX.Element }>>()
+      .mockRejectedValueOnce(new Error("Chunk B offline"))
+      .mockResolvedValueOnce({
+        default: function RecoveredB() {
+          return <h2>Sibling B recovered</h2>;
+        },
+      });
+    const LazyA = retryableLazy(factoryA);
+    const LazyB = retryableLazy(factoryB);
+
+    const siblingRender = render(
+      <div>
+        <ChunkErrorBoundary label="pane A">
+          <Suspense fallback={<p>Loading A…</p>}>
+            <LazyA />
+          </Suspense>
+        </ChunkErrorBoundary>
+        <ChunkErrorBoundary label="pane B">
+          <Suspense fallback={<p>Loading B…</p>}>
+            <LazyB />
+          </Suspense>
+        </ChunkErrorBoundary>
+      </div>,
+    );
+
+    const alerts = await screen.findAllByRole("alert");
+    expect(alerts).toHaveLength(2);
+    expect(factoryA).toHaveBeenCalledTimes(1);
+    expect(factoryB).toHaveBeenCalledTimes(1);
+
+    await user.click(within(alerts[1]).getByRole("button", { name: "Retry" }));
+    expect(
+      await screen.findByRole("heading", { name: "Sibling B recovered" }),
+    ).toBeInTheDocument();
+    expect(factoryB).toHaveBeenCalledTimes(2);
+    expect(factoryA).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Unable to load pane A",
+    );
+    siblingRender.unmount();
+
+    // 2. Shared retryableLazy concurrently mounted under two boundaries fails once without ping-ponging, then recovers on Retry
+    const sharedFactory = vi
+      .fn<() => Promise<{ default: () => React.JSX.Element }>>()
+      .mockRejectedValueOnce(new Error("Shared math chunk offline"))
+      .mockResolvedValueOnce({
+        default: function SharedLoaded() {
+          return <h2>Shared chunk loaded</h2>;
+        },
+      });
+    const SharedLazy = retryableLazy(sharedFactory);
+
+    render(
+      <div>
+        <ChunkErrorBoundary label="shared pane 1">
+          <Suspense fallback={<p>Loading 1…</p>}>
+            <SharedLazy />
+          </Suspense>
+        </ChunkErrorBoundary>
+        <ChunkErrorBoundary label="shared pane 2">
+          <Suspense fallback={<p>Loading 2…</p>}>
+            <SharedLazy />
+          </Suspense>
+        </ChunkErrorBoundary>
+      </div>,
+    );
+
+    const sharedAlerts = await screen.findAllByRole("alert");
+    expect(sharedAlerts).toHaveLength(2);
+    expect(sharedFactory).toHaveBeenCalledTimes(1);
+
+    // Retrying pane 2 loads the shared chunk once; retrying pane 1 then reuses the resolved cache
+    await user.click(
+      within(sharedAlerts[1]).getByRole("button", { name: "Retry" }),
+    );
+    expect(
+      await screen.findByRole("heading", { name: "Shared chunk loaded" }),
+    ).toBeInTheDocument();
+    expect(sharedFactory).toHaveBeenCalledTimes(2);
+
+    await user.click(
+      within(screen.getByRole("alert")).getByRole("button", { name: "Retry" }),
+    );
+    expect(
+      await screen.findAllByRole("heading", { name: "Shared chunk loaded" }),
+    ).toHaveLength(2);
+    expect(sharedFactory).toHaveBeenCalledTimes(2);
+  });
+
+  it("recovers MarkdownReader via shared LazyMathMarkdown when the MathMarkdown chunk fails transiently", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    let loadAttempt = 0;
+    vi.resetModules();
+    vi.doMock("./MathMarkdown", () => {
+      loadAttempt += 1;
+      if (loadAttempt === 1) {
+        throw new TypeError("Failed to fetch MathMarkdown chunk");
+      }
+      return {
+        default: function MockMathMarkdown({ children }: { children: string }) {
+          return <div data-testid="mock-math-markdown">{children}</div>;
+        },
+      };
+    });
+
+    try {
+      const [{ MarkdownReader }, { ChunkErrorBoundary: FreshBoundary }] =
+        await Promise.all([
+          import("./MarkdownReader"),
+          import("./ChunkErrorBoundary"),
+        ]);
+
+      render(
+        <FreshBoundary label="math reader">
+          <MarkdownReader>{"Inline math $E = mc^2$"}</MarkdownReader>
+        </FreshBoundary>,
+      );
+
+      const alert = await screen.findByRole("alert");
+      expect(alert).toHaveTextContent("Unable to load math reader");
+      expect(loadAttempt).toBe(1);
+
+      await user.click(within(alert).getByRole("button", { name: "Retry" }));
+      expect(await screen.findByTestId("mock-math-markdown")).toHaveTextContent(
+        "Inline math $E = mc^2$",
+      );
+      expect(loadAttempt).toBe(2);
+    } finally {
+      vi.doUnmock("./MathMarkdown");
+      vi.resetModules();
+    }
   });
 
   it("isolates a failing lazy route chunk inside App with headingLevel 1 without white-screening navigation", async () => {

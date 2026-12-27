@@ -14,6 +14,8 @@ interface ChunkErrorBoundaryProps {
 interface ChunkErrorBoundaryState {
   hasError: boolean;
   retryCount: number;
+  resetGeneration: number;
+  prevResetKey: string | undefined;
 }
 
 export class ChunkErrorBoundary extends Component<
@@ -25,7 +27,23 @@ export class ChunkErrorBoundary extends Component<
   state: ChunkErrorBoundaryState = {
     hasError: false,
     retryCount: 0,
+    resetGeneration: 0,
+    prevResetKey: this.props.resetKey,
   };
+
+  static getDerivedStateFromProps(
+    props: ChunkErrorBoundaryProps,
+    state: ChunkErrorBoundaryState,
+  ): Partial<ChunkErrorBoundaryState> | null {
+    if (props.resetKey !== state.prevResetKey) {
+      return {
+        hasError: false,
+        prevResetKey: props.resetKey,
+        resetGeneration: state.resetGeneration + 1,
+      };
+    }
+    return null;
+  }
 
   static getDerivedStateFromError(): Partial<ChunkErrorBoundaryState> {
     return { hasError: true };
@@ -36,12 +54,6 @@ export class ChunkErrorBoundary extends Component<
     const errorName =
       error instanceof Error ? error.name || "Error" : "UnknownError";
     console.warn(`Unable to load view chunk "${view}"`, errorName);
-  }
-
-  componentDidUpdate(prevProps: ChunkErrorBoundaryProps) {
-    if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
-      this.setState({ hasError: false });
-    }
   }
 
   private handleRetry = () => {
@@ -88,7 +100,7 @@ export class ChunkErrorBoundary extends Component<
       );
     }
 
-    const token = `${this.instanceId}:${this.props.resetKey ?? ""}:${this.state.retryCount}`;
+    const token = `${this.instanceId}:${this.state.resetGeneration}:${this.state.retryCount}`;
     return (
       <ChunkRetryContext.Provider value={token}>
         <Fragment key={this.state.retryCount}>{this.props.children}</Fragment>

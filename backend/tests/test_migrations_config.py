@@ -11,27 +11,35 @@ from alembic.config import Config
 from courselab.config import Settings
 from courselab.db import database
 
+_PROBE_COURSELAB_LOGGER = logging.getLogger("courselab.retrieval_routes")
+_PROBE_THIRD_PARTY_LOGGER = logging.getLogger("httpx")
+
 
 @contextmanager
-def _preserve_courselab_loggers_ctx():
-    """Keep Alembic's fileConfig(disable_existing_loggers=True) from disabling app loggers for later tests."""
+def _preserve_logging_state_ctx():
+    """Keep Alembic's fileConfig(disable_existing_loggers=True) from altering root or app loggers for later tests."""
+    root = logging.getLogger()
+    prior_root_level = root.level
+    prior_root_handlers = list(root.handlers)
     logger_dict = logging.root.manager.loggerDict
     prior_disabled = {
         name: logger.disabled
-        for name, logger in logger_dict.items()
-        if name.startswith("courselab") and isinstance(logger, logging.Logger)
+        for name, logger in list(logger_dict.items())
+        if isinstance(logger, logging.Logger)
     }
     try:
         yield
     finally:
-        for name, logger in logger_dict.items():
-            if name.startswith("courselab") and isinstance(logger, logging.Logger):
+        root.setLevel(prior_root_level)
+        root.handlers[:] = prior_root_handlers
+        for name, logger in list(logger_dict.items()):
+            if isinstance(logger, logging.Logger):
                 logger.disabled = prior_disabled.get(name, False)
 
 
 @pytest.fixture(autouse=True)
-def _preserve_courselab_loggers():
-    with _preserve_courselab_loggers_ctx():
+def _preserve_logging_state():
+    with _preserve_logging_state_ctx():
         yield
 
 
@@ -154,14 +162,32 @@ def test_self_declared_email_environment_is_not_authorization(monkeypatch):
     assert not hasattr(settings, "instructor_emails")
 
 
-def test_alembic_fixture_restores_courselab_loggers_after_file_config(tmp_path, monkeypatch):
-    probe = logging.getLogger("courselab.retrieval_routes")
-    probe.disabled = False
-    url = f"sqlite:///{tmp_path}/logger-probe.db"
-    monkeypatch.setenv("DATABASE_URL", url)
-    backend = Path(__file__).resolve().parents[1]
-    config = Config(str(backend / "alembic.ini"))
-    config.set_main_option("script_location", str(backend / "alembic"))
-    with _preserve_courselab_loggers_ctx():
-        command.upgrade(config, "head")
-    assert probe.disabled is False
+def test_alembic_fixture_restores_logging_state_after_file_config(tmp_path, monkeypatch, caplog):
+    # Verify autouse fixture preserved pre-imported loggers and caplog after earlier migration tests
+    assert _PROBE_COURSELAB_LOGGER.disabled is False
+    assert _PROBE_THIRD_PARTY_LOGGER.disabled is False
+    with caplog.at_level(logging.WARNING, logger="courselab.retrieval_routes"):
+        _PROBE_COURSELAB_LOGGER.warning("alembic-autouse-caplog-probe")
+    assert "alembic-autouse-caplog-probe" in caplog.text
+
+    # Also verify root level, root handlers, and non-courselab loggers across a direct upgrade run
+    root = logging.getLogger()
+    sentinel_handler = logging.NullHandler()
+    prior_level = root.level
+    root.addHandler(sentinel_handler)
+    root.setLevel(logging.INFO)
+    try:
+        url = f"sqlite:///{tmp_path}/logger-probe.db"
+        monkeypatch.setenv("DATABASE_URL", url)
+        backend = Path(__file__).resolve().parents[1]
+        config = Config(str(backend / "alembic.ini"))
+        config.set_main_option("script_location", str(backend / "alembic"))
+        with _preserve_logging_state_ctx():
+            command.upgrade(config, "head")
+        assert _PROBE_COURSELAB_LOGGER.disabled is False
+        assert _PROBE_THIRD_PARTY_LOGGER.disabled is False
+        assert root.level == logging.INFO
+        assert sentinel_handler in root.handlers
+    finally:
+        root.removeHandler(sentinel_handler)
+        root.setLevel(prior_level)
