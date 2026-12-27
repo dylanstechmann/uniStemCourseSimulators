@@ -1,4 +1,11 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { errorMessage } from "../api";
 import type {
   CardRating,
@@ -68,7 +75,13 @@ export function ReviewQueueView({
   const [focusBusy, setFocusBusy] = useState(false);
   const [focusStatus, setFocusStatus] = useState("");
   const [focusError, setFocusError] = useState("");
+  const [focusRestoreTick, setFocusRestoreTick] = useState(0);
   const focusBusyRef = useRef(false);
+  const lastFocusStatusRef = useRef("");
+  const focusHeadingRef = useRef<HTMLHeadingElement>(null);
+  const sectionHeadingRef = useRef<HTMLHeadingElement>(null);
+  const pendingFocusRestoreRef = useRef(false);
+  const prevShowFocusViewRef = useRef(false);
   const progressLabelId = useId();
   const focusHeadingId = useId();
   const focusAnswerId = useId();
@@ -93,6 +106,64 @@ export function ReviewQueueView({
   const isRevealed =
     activeCard !== null && revealedCardId === activeCard.card_id;
 
+  const announceFocusStatus = useCallback((rawMessage: string) => {
+    let next = rawMessage;
+    if (next === lastFocusStatusRef.current) {
+      next += "\u00A0";
+    }
+    lastFocusStatusRef.current = next;
+    setFocusStatus(next);
+  }, []);
+
+  const handleFocusRate = useCallback(
+    async (
+      cardId: string,
+      rating: CardRating,
+    ): Promise<CardReviewResult | void> => {
+      if (!enabled || focusBusyRef.current) return;
+      focusBusyRef.current = true;
+      setFocusBusy(true);
+      setFocusError("");
+      setFocusStatus("");
+      try {
+        const result = await onRate(cardId, rating);
+        setRevealedCardId(null);
+        pendingFocusRestoreRef.current = true;
+        setFocusRestoreTick((tick) => tick + 1);
+        announceFocusStatus(
+          `Saved “${rating}”. ${describeSchedule(result.schedule)}`,
+        );
+        return result;
+      } catch (reason) {
+        setFocusStatus("");
+        setFocusError(errorMessage(reason));
+        return;
+      } finally {
+        focusBusyRef.current = false;
+        setFocusBusy(false);
+      }
+    },
+    [enabled, onRate, announceFocusStatus],
+  );
+
+  useEffect(() => {
+    const leftFocusOnDepletion =
+      prevShowFocusViewRef.current &&
+      !showFocusView &&
+      focusMode &&
+      activeEntries.length === 0;
+    prevShowFocusViewRef.current = showFocusView;
+
+    if (!pendingFocusRestoreRef.current && !leftFocusOnDepletion) return;
+    pendingFocusRestoreRef.current = false;
+
+    if (showFocusView) {
+      focusHeadingRef.current?.focus();
+    } else {
+      sectionHeadingRef.current?.focus();
+    }
+  }, [focusRestoreTick, showFocusView, focusMode, activeEntries.length]);
+
   useEffect(() => {
     if (!showFocusView || !activeCard) return;
     function handleKeyDown(event: KeyboardEvent) {
@@ -115,32 +186,25 @@ export function ReviewQueueView({
       if (!rating) return;
       if (!isRevealed || !enabled || focusBusy || focusBusyRef.current) return;
       event.preventDefault();
-      focusBusyRef.current = true;
-      setFocusBusy(true);
-      setFocusError("");
-      setFocusStatus("");
-      void onRate(activeCard.card_id, rating)
-        .then((result) => {
-          setFocusStatus(
-            `Saved “${rating}”. ${describeSchedule(result.schedule)}`,
-          );
-        })
-        .catch((reason) => {
-          setFocusError(errorMessage(reason));
-        })
-        .finally(() => {
-          focusBusyRef.current = false;
-          setFocusBusy(false);
-        });
+      void handleFocusRate(activeCard.card_id, rating);
     }
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [showFocusView, activeCard, isRevealed, enabled, focusBusy, onRate]);
+  }, [
+    showFocusView,
+    activeCard,
+    isRevealed,
+    enabled,
+    focusBusy,
+    handleFocusRate,
+  ]);
 
   return (
     <section className="card" aria-labelledby="review-queue-heading">
-      <h2 id="review-queue-heading">Spaced retrieval review</h2>
+      <h2 id="review-queue-heading" ref={sectionHeadingRef} tabIndex={-1}>
+        Spaced retrieval review
+      </h2>
       <p className="score" aria-live="polite">
         {queue.counts.due} due now · {queue.counts.new} not yet reviewed ·{" "}
         {queue.counts.upcoming} scheduled later
@@ -190,13 +254,25 @@ export function ReviewQueueView({
           </span>
         </div>
       )}
+      {(focusMode || focusStatus) && (
+        <p className="copy-status review-hub-status" role="status">
+          {focusStatus}
+        </p>
+      )}
+      {focusError && (
+        <p role="alert" className="error">
+          {focusError}
+        </p>
+      )}
       {showFocusView && activeEntry ? (
         <article className="review-focus-card" aria-labelledby={focusHeadingId}>
           <p className="muted review-focus-indicator">
             Card 1 of {activeEntries.length} ready for review ·{" "}
             {activeEntry.bucket}
           </p>
-          <h3 id={focusHeadingId}>{activeEntry.card.front}</h3>
+          <h3 id={focusHeadingId} ref={focusHeadingRef} tabIndex={-1}>
+            {activeEntry.card.front}
+          </h3>
           <p className="muted">
             From{" "}
             <a
@@ -228,22 +304,14 @@ export function ReviewQueueView({
                 key={activeEntry.card.card_id}
                 cardId={activeEntry.card.card_id}
                 schedule={activeEntry.card.schedule}
-                enabled={enabled}
-                busy={focusBusy}
+                enabled={enabled && !focusBusy}
                 showShortcuts
-                onRate={(rating) => {
-                  setFocusStatus("");
-                  setFocusError("");
-                  return onRate(activeEntry.card.card_id, rating);
-                }}
+                suppressFeedback
+                onRate={(rating) =>
+                  handleFocusRate(activeEntry.card.card_id, rating)
+                }
               />
             </div>
-          )}
-          {focusStatus && <p role="status">{focusStatus}</p>}
-          {focusError && (
-            <p role="alert" className="error">
-              {focusError}
-            </p>
           )}
           <p className="review-kbd-legend muted">
             Shortcuts: <kbd>Space</kbd> reveal answer · <kbd>1</kbd> Again ·{" "}

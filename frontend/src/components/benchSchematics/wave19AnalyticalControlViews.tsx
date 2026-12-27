@@ -1885,11 +1885,11 @@ export function buildRoboticsKalmanComplianceView(
       <text
         x="358"
         y="128"
-        fontSize="9.5"
+        fontSize="9"
         fontWeight="700"
         fill="var(--graph-text)"
       >
-        Contact Force Ripple &amp; Tracking RMS
+        Contact Ripple &amp; Tracking RMS
       </text>
       <text
         x="616"

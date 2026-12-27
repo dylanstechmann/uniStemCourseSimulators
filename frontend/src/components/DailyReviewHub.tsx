@@ -30,6 +30,7 @@ const EMPTY_TRACK_QUEUE: DailyReviewQueue = {
   policy: "",
   generated_at: "",
   counts: { due: 0, new: 0, upcoming: 0 },
+  limit: 50,
   due: [],
   new: [],
   limitations:
@@ -70,14 +71,13 @@ export function DailyReviewHub({
   const lastStatusRef = useRef("");
   const queueEpochRef = useRef(0);
   const ratingInFlightRef = useRef(false);
-  const rateRequestIdRef = useRef(0);
+  const trackFilterRef = useRef<HTMLSelectElement>(null);
+  const courseFilterRef = useRef<HTMLSelectElement>(null);
   const focusHeadingRef = useRef<HTMLHeadingElement>(null);
   const completionHeadingRef = useRef<HTMLHeadingElement>(null);
   const listHeadingRefs = useRef<Map<string, HTMLHeadingElement>>(new Map());
-  const pendingFocusRef = useRef<{
-    mode: "focus" | "list";
-    index: number;
-  } | null>(null);
+  const pendingFocusRef = useRef<number | null>(null);
+  const pendingBatchFocusRef = useRef(false);
 
   const courseFilterId = useId();
   const trackFilterId = useId();
@@ -140,13 +140,17 @@ export function DailyReviewHub({
   }, [enrolledCourses, selectedCourseId]);
 
   useEffect(() => {
-    queueEpochRef.current += 1;
-    rateRequestIdRef.current += 1;
-    ratingInFlightRef.current = false;
-    pendingFocusRef.current = null;
+    function resetInFlightState() {
+      queueEpochRef.current += 1;
+      ratingInFlightRef.current = false;
+      pendingFocusRef.current = null;
+    }
+
+    resetInFlightState();
     setRatingBusy(false);
 
     if (!hasSession) {
+      pendingBatchFocusRef.current = false;
       setQueue(null);
       setLoading(false);
       setError("");
@@ -162,70 +166,32 @@ export function DailyReviewHub({
     setRevealedCardKey(null);
     setReviewedCount(0);
 
-    if (!selectedCourseId && selectedTrackId) {
-      const courseIdsForTrack = trackEnrolledCourseIdsKey
+    const isTrackOnly = !selectedCourseId && Boolean(selectedTrackId);
+    const courseIdsForTrack =
+      isTrackOnly && trackEnrolledCourseIdsKey
         ? trackEnrolledCourseIdsKey.split("\0")
         : [];
-      if (courseIdsForTrack.length === 0) {
-        setQueue(EMPTY_TRACK_QUEUE);
-        setLoading(false);
-        return () => {
-          queueEpochRef.current += 1;
-          rateRequestIdRef.current += 1;
-          ratingInFlightRef.current = false;
-          pendingFocusRef.current = null;
-        };
-      }
 
-      const controller = new AbortController();
-      const requestEpoch = queueEpochRef.current;
-      setLoading(true);
-
-      api
-        .dailyReviewQueue({
-          courseIds: courseIdsForTrack,
-          signal: controller.signal,
-        })
-        .then((result) => {
-          if (
-            controller.signal.aborted ||
-            queueEpochRef.current !== requestEpoch
-          ) {
-            return;
-          }
-          setQueue(result);
-          setLoading(false);
-        })
-        .catch((reason: unknown) => {
-          if (
-            controller.signal.aborted ||
-            queueEpochRef.current !== requestEpoch ||
-            (reason instanceof Error && reason.name === "AbortError")
-          ) {
-            return;
-          }
-          setError(errorMessage(reason));
-          setLoading(false);
-        });
-
+    if (isTrackOnly && courseIdsForTrack.length === 0) {
+      pendingBatchFocusRef.current = false;
+      setQueue(EMPTY_TRACK_QUEUE);
+      setLoading(false);
       return () => {
-        controller.abort();
-        queueEpochRef.current += 1;
-        rateRequestIdRef.current += 1;
-        ratingInFlightRef.current = false;
-        pendingFocusRef.current = null;
+        resetInFlightState();
       };
     }
 
+    setQueue(null);
     const controller = new AbortController();
     const requestEpoch = queueEpochRef.current;
     setLoading(true);
 
+    const requestOptions = isTrackOnly
+      ? { courseIds: courseIdsForTrack, signal: controller.signal }
+      : { courseId: selectedCourseId || undefined, signal: controller.signal };
+
     api
-      .dailyReviewQueue({
-        courseId: selectedCourseId || undefined,
-        signal: controller.signal,
-      })
+      .dailyReviewQueue(requestOptions)
       .then((result) => {
         if (
           controller.signal.aborted ||
@@ -235,6 +201,11 @@ export function DailyReviewHub({
         }
         setQueue(result);
         setLoading(false);
+        if (pendingBatchFocusRef.current) {
+          pendingBatchFocusRef.current = false;
+          pendingFocusRef.current = 0;
+          setFocusRestoreTick((tick) => tick + 1);
+        }
       })
       .catch((reason: unknown) => {
         if (
@@ -244,16 +215,14 @@ export function DailyReviewHub({
         ) {
           return;
         }
+        pendingBatchFocusRef.current = false;
         setError(errorMessage(reason));
         setLoading(false);
       });
 
     return () => {
       controller.abort();
-      queueEpochRef.current += 1;
-      rateRequestIdRef.current += 1;
-      ratingInFlightRef.current = false;
-      pendingFocusRef.current = null;
+      resetInFlightState();
     };
   }, [
     hasSession,
@@ -282,7 +251,7 @@ export function DailyReviewHub({
   const activeEntry = activeEntries[0] ?? null;
   const activeCard = activeEntry?.card ?? null;
   const activeCardIdKey = activeCard ? cardKey(activeCard) : null;
-  const showFocusView = focusMode && activeCard !== null;
+  const showFocusView = focusMode && !loading && !error && activeCard !== null;
   const isRevealed =
     activeCardIdKey !== null && revealedCardKey === activeCardIdKey;
 
@@ -293,8 +262,8 @@ export function DailyReviewHub({
   const isCappedBatch = totalActive > activeEntries.length;
 
   useEffect(() => {
-    const pending = pendingFocusRef.current;
-    if (!pending) return;
+    const pendingIndex = pendingFocusRef.current;
+    if (pendingIndex === null) return;
     pendingFocusRef.current = null;
 
     if (activeEntries.length === 0) {
@@ -306,7 +275,7 @@ export function DailyReviewHub({
       return;
     }
     const nextEntry =
-      activeEntries[Math.min(pending.index, activeEntries.length - 1)];
+      activeEntries[Math.min(pendingIndex, activeEntries.length - 1)];
     if (nextEntry) {
       listHeadingRefs.current.get(cardKey(nextEntry.card))?.focus();
     }
@@ -330,8 +299,8 @@ export function DailyReviewHub({
       if (ratingInFlightRef.current) return;
       ratingInFlightRef.current = true;
       const rateEpoch = queueEpochRef.current;
-      const requestId = ++rateRequestIdRef.current;
       setRatingBusy(true);
+      setStatusMessage("");
       setRatingError("");
       try {
         const result = await api.reviewCard(
@@ -377,10 +346,7 @@ export function DailyReviewHub({
         });
         setRevealedCardKey(null);
         setReviewedCount((previous) => previous + 1);
-        pendingFocusRef.current = {
-          mode: focusMode ? "focus" : "list",
-          index: cardIndex,
-        };
+        pendingFocusRef.current = cardIndex;
         setFocusRestoreTick((tick) => tick + 1);
         announceStatus(
           `Saved “${rating}”. ${describeSchedule(result.schedule)}`,
@@ -390,16 +356,17 @@ export function DailyReviewHub({
         if (queueEpochRef.current !== rateEpoch) {
           return;
         }
+        setStatusMessage("");
         setRatingError(errorMessage(reason));
         return;
       } finally {
-        if (rateRequestIdRef.current === requestId) {
+        if (queueEpochRef.current === rateEpoch) {
           ratingInFlightRef.current = false;
           setRatingBusy(false);
         }
       }
     },
-    [announceStatus, focusMode],
+    [announceStatus],
   );
 
   useEffect(() => {
@@ -481,9 +448,11 @@ export function DailyReviewHub({
                   <label htmlFor={trackFilterId}>Degree track</label>
                   <select
                     id={trackFilterId}
+                    ref={trackFilterRef}
                     value={selectedTrackId}
                     onChange={(event) => {
                       const nextTrackId = event.currentTarget.value;
+                      pendingBatchFocusRef.current = false;
                       setSelectedTrackId(nextTrackId);
                       if (nextTrackId && selectedCourseId) {
                         const nextTrack = degreeTracks.find(
@@ -516,8 +485,10 @@ export function DailyReviewHub({
                 <label htmlFor={courseFilterId}>Course</label>
                 <select
                   id={courseFilterId}
+                  ref={courseFilterRef}
                   value={selectedCourseId}
                   onChange={(event) => {
+                    pendingBatchFocusRef.current = false;
                     setSelectedCourseId(event.currentTarget.value);
                     setStatusMessage("");
                     setRatingError("");
@@ -536,10 +507,14 @@ export function DailyReviewHub({
                   <button
                     type="button"
                     onClick={() => {
+                      pendingBatchFocusRef.current = false;
                       setSelectedTrackId("");
                       setSelectedCourseId("");
                       setStatusMessage("");
                       setRatingError("");
+                      (
+                        trackFilterRef.current ?? courseFilterRef.current
+                      )?.focus();
                     }}
                   >
                     Clear filters
@@ -590,7 +565,7 @@ export function DailyReviewHub({
                   <div className="track-progress-header">
                     <span id={progressLabelId} className="track-progress-label">
                       {isCappedBatch
-                        ? `Current batch: ${reviewedCount} of ${sessionTotal} loaded ${sessionTotal === 1 ? "card" : "cards"} reviewed (${totalActive} total active)`
+                        ? `Current batch: ${reviewedCount} of ${sessionTotal} loaded ${sessionTotal === 1 ? "card" : "cards"} reviewed (${totalActive} active remaining)`
                         : `Session progress: ${reviewedCount} of ${sessionTotal} active ${sessionTotal === 1 ? "card" : "cards"} reviewed`}
                     </span>
                     <span className="track-progress-pct" aria-hidden="true">
@@ -667,7 +642,10 @@ export function DailyReviewHub({
                       <button
                         type="button"
                         className="primary"
-                        onClick={() => setRefreshKey((value) => value + 1)}
+                        onClick={() => {
+                          pendingBatchFocusRef.current = true;
+                          setRefreshKey((value) => value + 1);
+                        }}
                       >
                         Load next batch
                       </button>
@@ -748,7 +726,6 @@ export function DailyReviewHub({
                           cardId={activeEntry.card.card_id}
                           schedule={activeEntry.card.schedule}
                           enabled={!ratingBusy}
-                          busy={ratingBusy}
                           showShortcuts
                           suppressFeedback
                           onRate={(rating) =>
@@ -809,7 +786,6 @@ export function DailyReviewHub({
                               cardId={card.card_id}
                               schedule={card.schedule}
                               enabled={!ratingBusy}
-                              busy={ratingBusy}
                               suppressFeedback
                               onRate={(rating) =>
                                 handleRateCard(card, rating, index)

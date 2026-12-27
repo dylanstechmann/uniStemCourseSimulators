@@ -19,13 +19,17 @@ import {
   studyToolCategories,
   studyToolsForCourse,
 } from "../studyToolCatalog";
-import type { StudyToolCategory, StudyToolId } from "../studyToolCatalog";
+import type {
+  StudyToolCategory,
+  StudyToolChunkKey,
+  StudyToolId,
+} from "../studyToolCatalog";
 import { STUDY_TOOL_EQUATIONS } from "../studyToolSearchIndex";
 import {
   getCachedStudyToolChunkForTool,
   loadStudyToolChunkForTool,
   studyToolChunkForTool,
-  type StudyToolChunkKey,
+  studyToolChunkModuleName,
 } from "../studyTools/categoryLoader";
 import type {
   StudyTool,
@@ -283,7 +287,7 @@ function CopyPresetLinkButton({
   );
 }
 
-const CATEGORY_LOAD_ERROR_MESSAGE =
+const CHUNK_LOAD_ERROR_MESSAGE =
   "Could not load the calculator bundle for this category. Check your connection or reload the page.";
 
 function hasLinkedStudyTools(courseId: string): boolean {
@@ -517,14 +521,14 @@ export function StudyTools({
   );
   const [retryNonce, setRetryNonce] = useState(0);
 
-  const activeCategoryModule =
+  const activeChunkModule =
     cachedChunkModule ?? loadedModules[selectedChunkKey] ?? null;
   const activeLoadError =
     loadErrorState?.chunkKey === selectedChunkKey ? loadErrorState.message : "";
   const isRetrying = retryingChunk === selectedChunkKey;
 
   useEffect(() => {
-    if (activeCategoryModule) return;
+    if (activeChunkModule) return;
     let cancelled = false;
     loadStudyToolChunkForTool(selectedMeta.id)
       .then((mod) => {
@@ -544,21 +548,21 @@ export function StudyTools({
         setRetryingChunk((prev) => (prev === selectedChunkKey ? null : prev));
         setLoadErrorState({
           chunkKey: selectedChunkKey,
-          message: CATEGORY_LOAD_ERROR_MESSAGE,
+          message: CHUNK_LOAD_ERROR_MESSAGE,
         });
       });
     return () => {
       cancelled = true;
     };
-  }, [selectedMeta.id, selectedChunkKey, activeCategoryModule, retryNonce]);
+  }, [selectedMeta.id, selectedChunkKey, activeChunkModule, retryNonce]);
 
   const selectedTool = useMemo(
     () =>
-      activeCategoryModule?.specs.find((tool) => tool.id === selectedMeta.id) ??
+      activeChunkModule?.specs.find((tool) => tool.id === selectedMeta.id) ??
       null,
-    [activeCategoryModule, selectedMeta.id],
+    [activeChunkModule, selectedMeta.id],
   );
-  const missingSelectedTool = Boolean(activeCategoryModule && !selectedTool);
+  const missingSelectedTool = Boolean(activeChunkModule && !selectedTool);
   const calculatorQuery = useMemo(
     () => stripFilterQueryParams(initialQuery),
     [initialQuery],
@@ -567,7 +571,7 @@ export function StudyTools({
   useEffect(() => {
     if (missingSelectedTool) {
       console.error(
-        `Study tool "${selectedMeta.id}" was not found in loaded chunk "${selectedChunkKey}".`,
+        `Study tool "${selectedMeta.id}" was not found in loaded chunk "${studyToolChunkModuleName(selectedChunkKey)}".`,
       );
     }
   }, [missingSelectedTool, selectedMeta.id, selectedChunkKey]);
@@ -751,11 +755,11 @@ export function StudyTools({
           calculator above to switch from {selectedMeta.title}.
         </p>
       ) : null}
-      {selectedTool && activeCategoryModule ? (
+      {selectedTool && activeChunkModule ? (
         <Calculator
           key={`${selectedTool.id}:${calculatorQuery}`}
           tool={selectedTool}
-          categoryModule={activeCategoryModule}
+          categoryModule={activeChunkModule}
           initialQuery={calculatorQuery}
         />
       ) : missingSelectedTool ? (

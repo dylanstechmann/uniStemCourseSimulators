@@ -82,6 +82,13 @@ export type StudyToolId =
 export type StudyToolCategory =
   "foundational" | "regenerative" | "autonomous-labs" | "facilities-nuclear";
 
+export type StudyToolChunkKey =
+  | "foundational"
+  | "regenerative"
+  | "autonomous-labs"
+  | "facilities-core"
+  | "facilities-energy-nuclear";
+
 export const studyToolCategories: { id: StudyToolCategory; label: string }[] = [
   {
     id: "foundational",
@@ -104,6 +111,7 @@ export const studyToolCategories: { id: StudyToolCategory; label: string }[] = [
 export type StudyToolMeta = {
   id: StudyToolId;
   category: StudyToolCategory;
+  chunk: StudyToolChunkKey;
   title: string;
   description: string;
   courseIds: string[];
@@ -113,6 +121,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "dilution",
     category: "foundational",
+    chunk: "foundational",
     title: "Dilution",
     description:
       "Find the stock and diluent volumes for a target concentration.",
@@ -121,6 +130,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "buffer",
     category: "foundational",
+    chunk: "foundational",
     title: "Buffer pH",
     description:
       "Explore the Henderson–Hasselbalch concentration approximation.",
@@ -129,6 +139,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "enzyme",
     category: "foundational",
+    chunk: "foundational",
     title: "Enzyme kinetics",
     description: "Calculate a rate in the simple Michaelis–Menten model.",
     courseIds: ["cell-biology", "biochemistry"],
@@ -136,6 +147,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "rc",
     category: "foundational",
+    chunk: "foundational",
     title: "RC charging and discharging",
     description:
       "Compare voltage during charging with voltage and stored energy during discharge through the same resistor.",
@@ -144,6 +156,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "diffusion",
     category: "foundational",
+    chunk: "foundational",
     title: "Diffusion timescale",
     description:
       "Compare a characteristic diffusion time with the ensemble time for a cloud to spread in free space along a line or across a plane.",
@@ -152,6 +165,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "ohm",
     category: "foundational",
+    chunk: "foundational",
     title: "Ohm’s law",
     description: "Calculate current and dissipated power for a resistive load.",
     courseIds: ["circuits", "physics-em"],
@@ -159,6 +173,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "crystal-diffraction",
     category: "foundational",
+    chunk: "foundational",
     title: "Cubic crystal diffraction",
     description:
       "Calculate cubic interplanar spacing and a first-order Bragg angle for a synthetic reflection.",
@@ -167,6 +182,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "stream-balance",
     category: "foundational",
+    chunk: "foundational",
     title: "Reactive stream balance",
     description:
       "Close a steady synthetic reactor/separator balance for generic species A and B.",
@@ -175,6 +191,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "tolerance-stack",
     category: "foundational",
+    chunk: "foundational",
     title: "Tolerance stack",
     description:
       "Compare a three-term arithmetic worst-case stack with a conditional independent RSS model.",
@@ -183,6 +200,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "process-capability",
     category: "foundational",
+    chunk: "foundational",
     title: "Process capability indices",
     description:
       "Calculate Cp and Cpk only for an explicitly declared stable synthetic process.",
@@ -194,6 +212,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "habitat-ledger",
     category: "facilities-nuclear",
+    chunk: "facilities-core",
     title: "Habitat ledger",
     description:
       "Estimate daily light, equipment-energy and water accounting for a habitat model.",
@@ -206,6 +225,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "habitat-outage",
     category: "facilities-nuclear",
+    chunk: "facilities-core",
     title: "Habitat outage budget",
     description:
       "Check whether a backup source can supply a constant electrical load throughout a synthetic outage.",
@@ -214,6 +234,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "workspace-overlap",
     category: "autonomous-labs",
+    chunk: "autonomous-labs",
     title: "Shared workspace timing",
     description:
       "Check whether two tasks reserve the same exclusive zone at overlapping times.",
@@ -222,6 +243,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "water-storage-interval",
     category: "facilities-nuclear",
+    chunk: "facilities-core",
     title: "Water storage interval",
     description:
       "Account for an agricultural water withdrawal, a shortfall, and any water left for the next interval.",
@@ -233,6 +255,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "storage-vs-generation-dispatch",
     category: "facilities-nuclear",
+    chunk: "facilities-core",
     title: "Storage vs generation & booking custody",
     description:
       "Compare cyclic generation and storage capacity across two intervals, then check whether an inert task fits spilled energy, half-open zone timing and custody handoff rules.",
@@ -241,6 +264,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "wlc-polymer-force",
     category: "regenerative",
+    chunk: "regenerative",
     title: "Worm-like chain (WLC) force",
     description:
       "Compute Marko–Siggia entropic stretching force, thermal energy scale, and low-force spring stiffness for a semiflexible biopolymer.",
@@ -253,6 +277,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "nernst-ghk-membrane",
     category: "regenerative",
+    chunk: "regenerative",
     title: "Nernst & GHK membrane potential",
     description:
       "Compare K⁺ and Na⁺ Nernst equilibrium potentials with the two-ion Goldman–Hodgkin–Katz steady-state membrane potential.",
@@ -261,6 +286,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "dlvo-colloid-stability",
     category: "regenerative",
+    chunk: "regenerative",
     title: "DLVO colloidal interaction potential",
     description:
       "Compare electrostatic double-layer repulsion and van der Waals attraction between identical synthetic nanoparticles in aqueous 1:1 electrolyte.",
@@ -269,6 +295,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "scaffold-porosity-modulus",
     category: "regenerative",
+    chunk: "regenerative",
     title: "Scaffold porosity, degradation & Darcy flow",
     description:
       "Estimate open-cell scaffold modulus scaling, first-order hydrolytic stiffness decay with parallel tissue sharing, and creeping-flow Darcy perfusion velocity.",
@@ -277,6 +304,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "reactor-six-factor",
     category: "facilities-nuclear",
+    chunk: "facilities-energy-nuclear",
     title: "Six-factor neutron multiplication",
     description:
       "Evaluate infinite and effective multiplication factors, reactivity in pcm and dollars, and prompt-critical margin for a synthetic lumped core.",
@@ -285,6 +313,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "gamma-shielding-attenuation",
     category: "facilities-nuclear",
+    chunk: "facilities-energy-nuclear",
     title: "Gamma attenuation & buildup",
     description:
       "Compare narrow-beam exponential attenuation with a buildup-adjusted synthetic transmission rate, half-value layer, and tenth-value layer.",
@@ -293,6 +322,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "carnot-rankine-cycle",
     category: "facilities-nuclear",
+    chunk: "facilities-energy-nuclear",
     title: "Carnot limit & cycle entropy balance",
     description:
       "Compare the reversible Carnot ceiling against an irreversible heat-engine cycle, tracking net power, rejected heat, and entropy generation.",
@@ -305,6 +335,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "pipe-reynolds-darcy",
     category: "facilities-nuclear",
+    chunk: "facilities-core",
     title: "Pipe Reynolds & Darcy–Weisbach drop",
     description:
       "Evaluate pipe Reynolds number, laminar vs declared turbulent Darcy–Weisbach pressure drop, volumetric flow, hydraulic power, and Péclet number.",
@@ -313,6 +344,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "beam-bending-deflection",
     category: "facilities-nuclear",
+    chunk: "facilities-core",
     title: "Beam bending stress & deflection",
     description:
       "Calculate second moment of area, maximum bending stress, deflection, and elastic yield margin for a rectangular beam under a point load.",
@@ -326,6 +358,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "second-order-control-response",
     category: "autonomous-labs",
+    chunk: "autonomous-labs",
     title: "Second-order step & frequency response",
     description:
       "Compute damped oscillation frequency, percent overshoot, peak time, 2% settling estimate, and resonant peak for a canonical second-order system.",
@@ -339,6 +372,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "adc-quantization-nyquist",
     category: "autonomous-labs",
+    chunk: "autonomous-labs",
     title: "ADC quantization, Nyquist & RC settling",
     description:
       "Calculate ideal LSB step size, RMS quantization noise, sinusoidal SQNR, Nyquist oversampling ratio, and half-LSB sample-and-hold RC settling time.",
@@ -352,6 +386,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "dose-response-hill-binding",
     category: "regenerative",
+    chunk: "regenerative",
     title: "Hill receptor–ligand binding",
     description:
       "Calculate equilibrium fractional occupancy, synthetic assay response, pKd affinity index, and EC90/EC10 dynamic-range span.",
@@ -365,6 +400,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "cell-population-doublings-passage",
     category: "regenerative",
+    chunk: "regenerative",
     title: "Cell population doublings & split ratio",
     description:
       "Compute passage population doubling increment (ΔPDL), cumulative PDL, specific growth rate, doubling time, and next-passage split ratio.",
@@ -380,6 +416,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "hardy-weinberg-chi-square",
     category: "regenerative",
+    chunk: "regenerative",
     title: "Hardy–Weinberg & χ² equilibrium test",
     description:
       "Estimate biallelic allele frequencies, expected genotype counts, observed vs expected heterozygosity, and 1-df Pearson χ² statistic.",
@@ -388,6 +425,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "beer-lambert-lod-calibration",
     category: "foundational",
+    chunk: "foundational",
     title: "Beer–Lambert & calibration LOD/LOQ",
     description:
       "Convert absorbance to percent transmittance and concentration, and compute synthetic linear-calibration LOD and LOQ from blank scatter.",
@@ -401,6 +439,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "arrhenius-eyring-kinetics",
     category: "foundational",
+    chunk: "foundational",
     title: "Arrhenius kinetics & Q10 scaling",
     description:
       "Project a first-order rate constant and half-life to a new temperature using activation energy Ea and compute the local Q10 factor.",
@@ -415,6 +454,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "rlc-impedance-resonance",
     category: "autonomous-labs",
+    chunk: "autonomous-labs",
     title: "Series RLC impedance & resonance",
     description:
       "Compute resonant frequency, inductive/capacitive reactances, total impedance magnitude and phase, quality factor Q, and −3 dB bandwidth.",
@@ -423,6 +463,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "opamp-gain-gbw-margin",
     category: "autonomous-labs",
+    chunk: "autonomous-labs",
     title: "Op-amp gain, GBW & slew-rate limit",
     description:
       "Compare signal gain, noise gain, small-signal −3 dB bandwidth, and full-power slew-rate bandwidth for inverting and non-inverting op-amp stages.",
@@ -436,6 +477,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "digital-logic-timing-power",
     category: "autonomous-labs",
+    chunk: "autonomous-labs",
     title: "Digital timing slack & CMOS power",
     description:
       "Evaluate synchronous setup and hold timing slacks, maximum clock frequency, and dynamic CMOS switching power.",
@@ -448,6 +490,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "projectile-harmonic-dynamics",
     category: "foundational",
+    chunk: "foundational",
     title: "Damped spring–mass oscillator",
     description:
       "Compute natural frequency, period, critical damping, damping ratio, initial stored elastic energy, and damped frequency for a 1-DOF oscillator.",
@@ -461,6 +504,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "matrix-2x2-eigen-condition",
     category: "foundational",
+    chunk: "foundational",
     title: "2×2 matrix eigenvalues & condition number",
     description:
       "Evaluate trace, determinant, Frobenius norm, real or complex-conjugate eigenvalues, singular values, and 2-norm condition number κ₂(A).",
@@ -475,6 +519,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "numerical-ode-stability-error",
     category: "foundational",
+    chunk: "foundational",
     title: "ODE Euler vs RK4 stability & error",
     description:
       "Compare Forward Euler and classical RK4 against the exact solution of Dahlquist’s test equation y' = −λy across N fixed steps.",
@@ -490,6 +535,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "sample-size-confidence-interval",
     category: "foundational",
+    chunk: "foundational",
     title: "Standard error, 95% CI & power sample size",
     description:
       "Compute standard error, large-sample 95% CI half-width, standardized effect size (Cohen’s d), and approximate two-arm sample size for 80% power.",
@@ -503,6 +549,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "exponential-logistic-growth",
     category: "foundational",
+    chunk: "foundational",
     title: "Exponential vs logistic growth",
     description:
       "Compare unconstrained exponential growth with carrying-capacity logistic saturation, initial doubling time, inflection time, and instantaneous rate.",
@@ -518,6 +565,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "bolt-preload-shaft-torsion",
     category: "facilities-nuclear",
+    chunk: "facilities-core",
     title: "Shaft torsion, twist & von Mises stress",
     description:
       "Evaluate polar moment of area, maximum torsional shear, elastic twist angle, axial stress, von Mises equivalent stress, and yield margin for a solid circular shaft.",
@@ -531,6 +579,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "bioethics-dp-fdr-budget",
     category: "foundational",
+    chunk: "foundational",
     title: "Differential privacy & Bayesian FDR budget",
     description:
       "Track sequential differential-privacy composition ceilings alongside Bayesian positive predictive value (PPV) and false discovery rate (FDR).",
@@ -539,6 +588,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "biosafety-ach-bigelow-clearance",
     category: "facilities-nuclear",
+    chunk: "facilities-core",
     title: "Room ACH clearance & Bigelow thermal decay",
     description:
       "Estimate well-mixed room airborne clearance times from air changes per hour (ACH) alongside isothermal Bigelow D-value log-reduction.",
@@ -551,6 +601,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "bateman-decay-counting",
     category: "facilities-nuclear",
+    chunk: "facilities-energy-nuclear",
     title: "Bateman two-member decay & counting",
     description:
       "Track parent and daughter activities through a synthetic A → B → stable chain and integrate the expected detector counts over a counting window.",
@@ -563,6 +614,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "one-group-inhour-prompt-jump",
     category: "facilities-nuclear",
+    chunk: "facilities-energy-nuclear",
     title: "One-group inhour & prompt jump",
     description:
       "Solve the one-delayed-group inhour equation for asymptotic reactor period, prompt-jump amplitude, reactivity in dollars and sub-prompt margin.",
@@ -571,6 +623,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "counting-statistics-mda",
     category: "facilities-nuclear",
+    chunk: "facilities-energy-nuclear",
     title: "Counting statistics & Currie MDA",
     description:
       "Compute net count rate, Poisson uncertainty, signal-to-noise ratio, Currie decision/detection limits and efficiency-corrected MDA for a synthetic counting measurement.",
@@ -583,6 +636,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "dnbr-quality-margin",
     category: "facilities-nuclear",
+    chunk: "facilities-energy-nuclear",
     title: "Quality-dependent DNBR margin",
     description:
       "Evaluate a local equilibrium-quality, uniform and Tong-corrected CHF proxy, local DNBR, allowable heat flux and margin to a synthetic screening bound for user-supplied cumulative power and local heat flux.",
@@ -591,6 +645,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "natural-circulation-margin",
     category: "facilities-nuclear",
+    chunk: "facilities-energy-nuclear",
     title: "Closed-loop natural-circulation margin",
     description:
       "Estimate single-phase Boussinesq loop mass flow, core temperature rise, buoyancy head, hot-leg subcooling margin and passive decay-heat capacity.",
@@ -599,6 +654,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "decay-heat-shutdown-budget",
     category: "facilities-nuclear",
+    chunk: "facilities-energy-nuclear",
     title: "Decay-heat shutdown budget",
     description:
       "Estimate a single-exponential decay-heat proxy after shutdown, integrated removed energy, remaining energy and time to cross a declared screening threshold.",
@@ -610,6 +666,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "activation-saturation-activity",
     category: "facilities-nuclear",
+    chunk: "facilities-energy-nuclear",
     title: "Activation saturation & cooling activity",
     description:
       "Compute constant-flux activation production rate, saturation activity, build-up during irradiation and activity after a decay interval under a single-product model.",
@@ -621,6 +678,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "fuel-pin-radial-conduction",
     category: "facilities-nuclear",
+    chunk: "facilities-energy-nuclear",
     title: "Fuel-pin radial conduction",
     description:
       "Estimate cylindrical fuel-pin volumetric heat generation, centerline temperature, mid-radius temperature, surface heat flux and margin to a declared centerline screening limit.",
@@ -632,6 +690,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "multilayer-shield-transmission",
     category: "facilities-nuclear",
+    chunk: "facilities-energy-nuclear",
     title: "Multilayer slab shield transmission",
     description:
       "Evaluate narrow-beam transmission through up to three slabs with layer thicknesses and linear attenuation coefficients, optional declared buildup factor, total optical depth and transmitted rate.",
@@ -643,6 +702,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "qpcr-amplification-efficiency",
     category: "regenerative",
+    chunk: "regenerative",
     title: "qPCR efficiency & ΔΔCt fold-change",
     description:
       "Compute PCR amplification efficiency from a standard-curve slope, idealized exponential copy number at cycle Ct, and relative fold-change from ΔΔCt.",
@@ -657,6 +717,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "viral-vector-moi-poisson",
     category: "regenerative",
+    chunk: "regenerative",
     title: "Viral-vector MOI & Poisson occupancy",
     description:
       "Evaluate synthetic Poisson transduction occupancy (zero-copy, transduced, single-copy, multi-copy, and exact k-copy fractions) from multiplicity of infection (MOI).",
@@ -671,6 +732,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "nanocarrier-two-compartment-pk",
     category: "regenerative",
+    chunk: "regenerative",
     title: "Nanocarrier 2-compartment PK & PEG brush",
     description:
       "Evaluate a synthetic bi-exponential two-compartment mass-balance curve, total exposure AUC, terminal half-life, and Flory-scaling PEG brush regime ratio.",
@@ -685,6 +747,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "planar-2link-kinematics-jacobian",
     category: "autonomous-labs",
+    chunk: "autonomous-labs",
     title: "Planar 2-link kinematics & Jacobian",
     description:
       "Compute planar 2-DOF forward kinematics, Jacobian determinant (manipulability), radial reach, and static joint torques from an applied end-effector force.",
@@ -699,6 +762,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "cache-amat-amdahl-roofline",
     category: "autonomous-labs",
+    chunk: "autonomous-labs",
     title: "Cache AMAT, Amdahl & roofline",
     description:
       "Combine Amdahl parallel speedup, two-level cache Average Memory Access Time (AMAT), and roofline ridge-point throughput bounds.",
@@ -713,6 +777,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "lumped-biot-heat-exchanger",
     category: "facilities-nuclear",
+    chunk: "facilities-core",
     title: "Lumped Biot transient & LMTD exchanger",
     description:
       "Evaluate the Biot number and lumped-capacitance thermal decay alongside counterflow log-mean temperature difference (LMTD) and heat duty.",
@@ -728,6 +793,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "euler-buckling-column-capacity",
     category: "facilities-nuclear",
+    chunk: "facilities-core",
     title: "Euler column buckling & yield capacity",
     description:
       "Compute radius of gyration, slenderness ratio, ideal Euler critical buckling load and stress, and governing yield-vs-buckling capacity.",
@@ -742,6 +808,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "boltzmann-partition-quantum-well",
     category: "foundational",
+    chunk: "foundational",
     title: "Quantum well & Boltzmann 2-level system",
     description:
       "Calculate 1D infinite square-well electron energy levels alongside canonical 2-level Boltzmann partition function, excited population, and Schottky heat capacity.",
@@ -756,6 +823,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "optics-abbe-gaussian-snr",
     category: "foundational",
+    chunk: "foundational",
     title:
       "Microscope resolution (Abbe/Rayleigh), thin lens & fluorescence SNR",
     description:
@@ -770,6 +838,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "microfluidic-poiseuille-peclet",
     category: "regenerative",
+    chunk: "regenerative",
     title:
       "Microchannel Hagen–Poiseuille resistance, shear stress & Péclet mixing",
     description:
@@ -784,6 +853,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "bioinformatics-fba-hill-fdr",
     category: "regenerative",
+    chunk: "regenerative",
     title:
       "Gene-regulation Hill switch, sequence E-value & Benjamini–Hochberg FDR",
     description:
@@ -798,6 +868,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "bayes-opt-gp-acquisition",
     category: "autonomous-labs",
+    chunk: "autonomous-labs",
     title:
       "Bayesian optimization UCB acquisition, F1/Dice metrics & ridge shrinkage",
     description:
@@ -812,6 +883,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "electrochem-nernst-butler-volmer",
     category: "facilities-nuclear",
+    chunk: "facilities-energy-nuclear",
     title:
       "Electrochemical Nernst potential, cell polarization & round-trip efficiency",
     description:
@@ -826,6 +898,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "manufacturing-taylor-mrr-abbe",
     category: "autonomous-labs",
+    chunk: "autonomous-labs",
     title:
       "CNC cutting speed (Taylor life), MRR, roughness & Abbe/thermal error",
     description:
@@ -840,6 +913,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "synbio-rbs-toggle-burden",
     category: "regenerative",
+    chunk: "regenerative",
     title: "Genetic circuit Hill repression, fold-change & ribosomal burden",
     description:
       "Model cooperative Hill transcriptional repression with basal promoter leak, fold-repression dynamic range, and host ribosomal-burden growth attenuation.",
@@ -853,6 +927,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "hvac-cleanroom-ach-psychrometrics",
     category: "facilities-nuclear",
+    chunk: "facilities-core",
     title: "Cleanroom particle decay (ACH/HEPA), envelope load & ERV recovery",
     description:
       "Compute HEPA-adjusted airborne particle decay rate, remaining particle fraction, 99% clean-up time, conductive envelope heat load, net sensible ventilation load, and energy-recovery ventilator (ERV) savings.",
@@ -867,6 +942,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "semiconductor-pn-mosfet-lithography",
     category: "autonomous-labs",
+    chunk: "autonomous-labs",
     title: "MOSFET saturation transfer & Rayleigh lithography resolution",
     description:
       "Compute long-channel MOSFET saturation drain current and transconductance alongside Rayleigh photolithography minimum half-pitch and depth of focus.",
@@ -881,6 +957,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "protein-folding-spr-library",
     category: "regenerative",
+    chunk: "regenerative",
     title: "Protein thermal folding, SPR binding affinity & library coverage",
     description:
       "Compute two-state thermal folding stability and folded fraction alongside SPR dissociation constant, equilibrium ligand occupancy, and Poisson directed-evolution library coverage.",
@@ -895,6 +972,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "vision-stereo-depth-ransac",
     category: "autonomous-labs",
+    chunk: "autonomous-labs",
     title: "Stereo vision disparity, depth uncertainty & RANSAC trials",
     description:
       "Compute rectified stereo pixel disparity, quadratic standoff depth uncertainty, lateral pixel footprint, and minimum RANSAC iterations for a target confidence probability.",
@@ -909,6 +987,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "water-ro-osmotic-uv-disinfection",
     category: "facilities-nuclear",
+    chunk: "facilities-core",
     title: "Reverse osmosis permeate flux & UV-C Chick–Watson disinfection",
     description:
       "Compute concentration-polarized membrane-wall osmotic pressure, net driving pressure, reverse osmosis permeate flux, and UV-C Chick–Watson log10 inactivation and percent reduction.",
@@ -923,6 +1002,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "imaging-ct-mri-ultrasound-snr",
     category: "regenerative",
+    chunk: "regenerative",
     title:
       "Biomedical imaging: CT Hounsfield, MRI Ernst angle & ultrasound reflection",
     description:
@@ -938,6 +1018,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "power-buck-mosfet-bldc-drive",
     category: "autonomous-labs",
+    chunk: "autonomous-labs",
     title: "Buck converter ripple, MOSFET switching loss & thermal margin",
     description:
       "Compute ideal buck duty cycle, inductor peak-to-peak current ripple and CCM/DCM margin, high-side MOSFET conduction and switching power losses, and steady-state junction temperature margin.",
@@ -952,6 +1033,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "catalysis-thiele-effectiveness-breakthrough",
     category: "facilities-nuclear",
+    chunk: "facilities-core",
     title:
       "Catalyst Thiele modulus, Weisz–Prater criterion & packed-bed breakthrough",
     description:
@@ -967,6 +1049,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "epigenetics-methylation-gompertz-clock",
     category: "regenerative",
+    chunk: "regenerative",
     title:
       "Epigenetic methylation confounding, maintenance drift & Gompertz MRDT",
     description:
@@ -982,6 +1065,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "cryo-vitrification-warming-osmotic",
     category: "regenerative",
+    chunk: "regenerative",
     title:
       "Cryobiology: Boyle–van ’t Hoff osmosis, vitrification margin & nanowarming",
     description:
@@ -996,6 +1080,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "mass-spec-quadrupole-tof-resolution",
     category: "foundational",
+    chunk: "foundational",
     title:
       "Mass spectrometry: TOF flight time, quadrupole Mathieu q & resolving power",
     description:
@@ -1011,6 +1096,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "control-lqr-kalman-mpc-horizon",
     category: "autonomous-labs",
+    chunk: "autonomous-labs",
     title:
       "Optimal control: scalar DARE LQR, steady-state Kalman gain & decay horizon",
     description:
@@ -1025,6 +1111,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "plasma-lawson-vacuum-conductance",
     category: "facilities-nuclear",
+    chunk: "facilities-energy-nuclear",
     title:
       "Plasma physics: Debye length, Lawson triple product & UHV pump-down",
     description:

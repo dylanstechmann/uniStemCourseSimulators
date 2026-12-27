@@ -1,4 +1,10 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { api } from "../api";
@@ -392,5 +398,256 @@ describe("graded assignment submission", () => {
     expect(
       document.getElementById(input.getAttribute("aria-describedby")!),
     ).toHaveTextContent("no separate unit; enter the value only");
+  });
+
+  it("renders declared variable chips, syntax help, and post-blur syntax warnings on graded symbolic questions", async () => {
+    vi.mocked(api.gradedAssessment).mockResolvedValue({
+      ...assessment,
+      questions: [
+        {
+          id: "sym-q",
+          type: "symbolic",
+          prompt: "Express the scaled concentration.",
+          options: [],
+          symbolic_variables: ["C_0", "V_1"],
+          points: 2,
+          learning_objective_ids: ["objective"],
+          assessment_role: "graded",
+        },
+      ],
+    });
+    const user = userEvent.setup();
+    render(
+      <GradedAssessment
+        courseId="fixture-course"
+        assessmentId="homework-1"
+        enabled
+        history={[]}
+        onSubmitted={vi.fn(async () => undefined)}
+        onAppeal={vi.fn()}
+      />,
+    );
+
+    await screen.findByText("Express the scaled concentration.");
+    const chipGroup = screen.getByRole("group", {
+      name: "Insert declared variables",
+    });
+    const c0Chip = within(chipGroup).getByRole("button", { name: "C_0" });
+    expect(c0Chip).toHaveAttribute("title", "Insert C_0");
+    expect(
+      within(chipGroup).getByRole("button", { name: "V_1" }),
+    ).toBeInTheDocument();
+
+    const input = screen.getByLabelText("Expression") as HTMLInputElement;
+    expect(input).toHaveAttribute("aria-invalid", "false");
+    expect(input).toHaveAttribute(
+      "aria-describedby",
+      "graded-sym-q-expression-help",
+    );
+    expect(
+      document.getElementById("graded-sym-q-expression-help"),
+    ).toHaveTextContent(
+      "Use explicit multiplication (2*x) and ^ or ** for powers. Arithmetic expressions only; function calls are not supported.",
+    );
+
+    // Clicking a variable chip inserts at caret, keeps focus, and avoids premature blur warnings
+    await user.type(input, "(");
+    await user.click(c0Chip);
+    expect(input).toHaveValue("(C_0");
+    expect(input).toHaveFocus();
+    expect(input).toHaveAttribute("aria-invalid", "false");
+    expect(screen.queryByText(/Warning:/)).toBeNull();
+
+    // Typing invalid syntax before blur stays silent; blurring surfaces warnings via aria-invalid + aria-describedby
+    await user.clear(input);
+    await user.type(input, "sqrt(C_0) + unknown_var");
+    expect(input).toHaveAttribute("aria-invalid", "false");
+
+    await user.tab();
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(input).toHaveAttribute(
+      "aria-describedby",
+      "graded-sym-q-expression-help graded-sym-q-expression-warning",
+    );
+    const warning = screen.getByText(/Warning:/);
+    expect(warning).toHaveTextContent(/Function calls are not supported/);
+    expect(warning).toHaveTextContent(/Undeclared symbols: sqrt, unknown_var/);
+
+    // Valid arithmetic with declared variables clears the warning immediately
+    await user.clear(input);
+    await user.type(input, "2 * C_0 / V_1");
+    expect(input).toHaveAttribute("aria-invalid", "false");
+    expect(input).toHaveAttribute(
+      "aria-describedby",
+      "graded-sym-q-expression-help",
+    );
+    expect(screen.queryByText(/Warning:/)).toBeNull();
+  });
+
+  it("enforces required numeric units while allowing blank optional units and counting inline-unit significant figures", async () => {
+    const user = userEvent.setup();
+    vi.mocked(api.gradedAssessment).mockResolvedValueOnce({
+      ...assessment,
+      questions: [
+        {
+          id: "numeric-req",
+          type: "numeric",
+          prompt: "Report the required-unit concentration.",
+          options: [],
+          unit: "μM",
+          unit_required: true,
+          significant_figures: 2,
+          points: 2,
+          learning_objective_ids: ["objective"],
+          assessment_role: "graded",
+        },
+      ],
+    });
+    const firstRender = render(
+      <GradedAssessment
+        courseId="fixture-course"
+        assessmentId="homework-1"
+        enabled
+        history={[]}
+        onSubmitted={vi.fn(async () => undefined)}
+        onAppeal={vi.fn()}
+      />,
+    );
+
+    await screen.findByText("Report the required-unit concentration.");
+    const reqCounter = firstRender.container.querySelector(
+      ".sigfig-counter",
+    ) as HTMLElement;
+    expect(reqCounter).not.toBeNull();
+    expect(reqCounter).not.toHaveAttribute("aria-live");
+    expect(reqCounter).toHaveTextContent(/0 significant figures detected/);
+
+    const reqAnswerInput = screen.getByLabelText("Numerical answer");
+    await user.type(reqAnswerInput, "4.0 μM");
+    expect(reqCounter).toHaveTextContent(/2 significant figures detected/);
+
+    const reqUnitInput = screen.getByLabelText("Unit");
+    expect(reqUnitInput).toBeRequired();
+    fireEvent.submit(firstRender.container.querySelector("form")!);
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Enter the unit for numeric-req before submitting.",
+    );
+    expect(api.submitGradedAssessment).not.toHaveBeenCalled();
+    firstRender.unmount();
+
+    vi.mocked(api.gradedAssessment).mockResolvedValueOnce({
+      ...assessment,
+      questions: [
+        {
+          id: "numeric-opt",
+          type: "numeric",
+          prompt: "Report the optional-unit concentration.",
+          options: [],
+          unit: "μM",
+          unit_required: false,
+          significant_figures: 2,
+          points: 2,
+          learning_objective_ids: ["objective"],
+          assessment_role: "graded",
+        },
+      ],
+    });
+    vi.mocked(api.submitGradedAssessment).mockResolvedValueOnce(submission);
+
+    const secondRender = render(
+      <GradedAssessment
+        courseId="fixture-course"
+        assessmentId="homework-1"
+        enabled
+        history={[]}
+        onSubmitted={vi.fn(async () => undefined)}
+        onAppeal={vi.fn()}
+      />,
+    );
+
+    await screen.findByText("Report the optional-unit concentration.");
+    const optCounter = secondRender.container.querySelector(
+      ".sigfig-counter",
+    ) as HTMLElement;
+    const optAnswerInput = screen.getByLabelText("Numerical answer");
+    const optUnitInput = screen.getByLabelText(
+      "Unit (optional — expected: μM)",
+    );
+    expect(optUnitInput).not.toBeRequired();
+
+    await user.type(optAnswerInput, "4.0 μM");
+    expect(optCounter).toHaveTextContent(/2 significant figures detected/);
+
+    await user.click(screen.getByRole("button", { name: "Submit assignment" }));
+    await waitFor(() =>
+      expect(api.submitGradedAssessment).toHaveBeenCalledWith(
+        "fixture-course",
+        "homework-1",
+        { "numeric-opt": { response: "4.0 μM", unit: undefined } },
+        undefined,
+      ),
+    );
+    expect(
+      await screen.findByRole("heading", { name: /Attempt 1/ }),
+    ).toBeInTheDocument();
+  });
+
+  it("counts significant figures on graded data_interpretation fields with compact units and rejects malformed multi-number strings", async () => {
+    vi.mocked(api.gradedAssessment).mockResolvedValue({
+      ...assessment,
+      questions: [
+        {
+          id: "data-sigfig",
+          type: "data_interpretation",
+          prompt: "Quantify the shift.",
+          options: [],
+          points: 2,
+          learning_objective_ids: ["objective"],
+          assessment_role: "graded",
+          response_fields: [
+            {
+              id: "delta",
+              type: "numeric",
+              prompt: "Calculate the concentration difference.",
+              options: [],
+              unit: "μM",
+              points: 2,
+              significant_figures: 2,
+            },
+          ],
+        },
+      ],
+    });
+    const user = userEvent.setup();
+    const { container } = render(
+      <GradedAssessment
+        courseId="fixture-course"
+        assessmentId="homework-1"
+        enabled
+        history={[]}
+        onSubmitted={vi.fn(async () => undefined)}
+        onAppeal={vi.fn()}
+      />,
+    );
+
+    await screen.findByText("Quantify the shift.");
+    const counter = container.querySelector(".sigfig-counter") as HTMLElement;
+    expect(counter).not.toBeNull();
+    expect(counter).not.toHaveAttribute("aria-live");
+    expect(counter).toHaveTextContent(/0 significant figures detected/);
+
+    const fieldInput = screen.getByLabelText(
+      /Calculate the concentration difference/,
+    );
+    await user.type(fieldInput, "4.0μM");
+    expect(counter).toHaveTextContent(/2 significant figures detected/);
+
+    await user.clear(fieldInput);
+    await user.type(fieldInput, "12.5%");
+    expect(counter).toHaveTextContent(/3 significant figures detected/);
+
+    await user.clear(fieldInput);
+    await user.type(fieldInput, "1.20 34");
+    expect(counter).toHaveTextContent(/0 significant figures detected/);
   });
 });

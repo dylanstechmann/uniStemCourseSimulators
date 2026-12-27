@@ -1,11 +1,15 @@
 import json
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from courselab import enrollments as enrollments_module
+from courselab import graded_views as graded_views_module
+from courselab import retrieval_queries as retrieval_queries_module
+from courselab import retrieval_routes as retrieval_routes_module
 from courselab.db import Appeal, AppealReview, Attempt, Enrollment, Note, SessionToken, User, now
 from courselab.dependencies import COOKIE, token_hash
 from courselab.grading import question_spec_digest
@@ -1105,7 +1109,7 @@ def test_body_size_limit(enrolled):
     )
 
 
-def test_public_question_exposes_unit_required_without_leaking_grading_spec(client, content_root):
+def test_public_question_exposes_unit_required_without_leaking_grading_spec(enrolled, content_root):
     bank_path = content_root / "courses" / "test-course" / "question-banks" / "practice.json"
     bank = json.loads(bank_path.read_text(encoding="utf-8"))
     bank["questions"].extend(
@@ -1170,7 +1174,7 @@ def test_public_question_exposes_unit_required_without_leaking_grading_spec(clie
     manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
     bump_mtime(manifest_path)
 
-    response = client.get("/api/v1/courses/test-course/lessons/lesson-one")
+    response = enrolled.get("/api/v1/courses/test-course/lessons/lesson-one")
     assert response.status_code == 200
     assert "PRIVATE_UNIT_SENTINEL" not in response.text
     payload = response.json()
@@ -1182,7 +1186,7 @@ def test_public_question_exposes_unit_required_without_leaking_grading_spec(clie
     assert by_id["numeric-optional-unit"]["unit"] == "μM"
     assert by_id["numeric-optional-unit"]["unit_required"] is False
     assert by_id["numeric-default-unit"]["unit"] == "mg"
-    assert by_id["numeric-default-unit"]["unit_required"] is True
+    assert by_id["numeric-default-unit"]["unit_required"] is False
     assert by_id["numeric-dimensionless"]["unit"] is None
     assert by_id["numeric-dimensionless"]["unit_required"] is None
     assert by_id["choice"]["unit_required"] is None
@@ -1193,6 +1197,27 @@ def test_public_question_exposes_unit_required_without_leaking_grading_spec(clie
         assert "tolerance" not in by_id[qid]
         assert "relative_tolerance" not in by_id[qid]
         assert "solution_spec" not in by_id[qid]
+
+    # Verify public unit_required matches live server grading 1:1 on blank-unit submissions.
+    for qid, value in (
+        ("numeric", "80"),
+        ("numeric-optional-unit", "12.5"),
+        ("numeric-default-unit", "4.2"),
+    ):
+        attempt_resp = enrolled.post(
+            f"/api/v1/courses/test-course/questions/{qid}/attempts",
+            json={"response": value, "unit": ""},
+        )
+        assert attempt_resp.status_code == 201
+        attempt_payload = attempt_resp.json()
+        diagnosis = attempt_payload["result"]["feedback"]["diagnosis"]
+        assert (diagnosis == "unit_mistake") is (by_id[qid]["unit_required"] is True)
+        if by_id[qid]["unit_required"] is True:
+            assert diagnosis == "unit_mistake"
+            assert attempt_payload["result"]["correct"] is False
+        else:
+            assert diagnosis == "correct_result_reasoning_not_assessed"
+            assert attempt_payload["result"]["correct"] is True
 
 
 def test_lesson_delivery_preferred_variants_returns_latest_in_constant_sql(
@@ -1353,6 +1378,7 @@ def test_formative_and_lesson_endpoints_run_in_constant_sql_queries(app, enrolle
             )
             return {
                 "unappealed": unappealed["id"],
+                "open_attempt": open_att["id"],
                 "open_appeal": open_app["id"],
                 "adjusted_attempt": adj_att["id"],
                 "adjusted_appeal": adj_app["id"],
@@ -1363,14 +1389,23 @@ def test_formative_and_lesson_endpoints_run_in_constant_sql_queries(app, enrolle
             attempts_r1 = enrolled.get("/api/v1/attempts")
         with count_sql(app.state.engine) as app_s1:
             appeals_r1 = enrolled.get("/api/v1/appeals")
+        with count_sql(app.state.engine) as exp_s1:
+            export_r1 = enrolled.get("/api/v1/learner/export")
         with count_sql(app.state.engine) as open_s1:
             inst_open_r1 = reviewer.get("/api/v1/instructor/appeals?status=open")
+        with count_sql(app.state.engine) as rev_s1:
+            inst_rev_r1 = reviewer.get("/api/v1/instructor/appeals?status=reviewed")
         with count_sql(app.state.engine) as all_s1:
             inst_all_r1 = reviewer.get("/api/v1/instructor/appeals?status=all")
 
         assert len(attempts_r1.json()) == 3
         assert len(appeals_r1.json()) == 2
+        assert export_r1.status_code == 200
+        assert len(export_r1.json()["attempts"]) == 3
+        assert len(export_r1.json()["appeals"]) == 2
         assert len(inst_open_r1.json()) == 1
+        assert len(inst_rev_r1.json()) == 1
+        assert inst_rev_r1.json()[0]["id"] == batch1["adjusted_appeal"]
         assert len(inst_all_r1.json()) == 2
 
         batch2 = create_mixed_batch(enrolled, "guest-2", 2.0)
@@ -1380,8 +1415,12 @@ def test_formative_and_lesson_endpoints_run_in_constant_sql_queries(app, enrolle
             attempts_r2 = enrolled.get("/api/v1/attempts")
         with count_sql(app.state.engine) as app_s2:
             appeals_r2 = enrolled.get("/api/v1/appeals")
+        with count_sql(app.state.engine) as exp_s2:
+            export_r2 = enrolled.get("/api/v1/learner/export")
         with count_sql(app.state.engine) as open_s2:
             inst_open_r2 = reviewer.get("/api/v1/instructor/appeals?status=open")
+        with count_sql(app.state.engine) as rev_s2:
+            inst_rev_r2 = reviewer.get("/api/v1/instructor/appeals?status=reviewed")
         with count_sql(app.state.engine) as all_s2:
             inst_all_r2 = reviewer.get("/api/v1/instructor/appeals?status=all")
 
@@ -1389,12 +1428,41 @@ def test_formative_and_lesson_endpoints_run_in_constant_sql_queries(app, enrolle
         assert len(attempts_by_id) == 6
         assert attempts_by_id[batch1["unappealed"]]["appeal"] is None
         assert attempts_by_id[batch1["unappealed"]]["effective_score"] == 0.0
+        assert attempts_by_id[batch1["open_attempt"]]["appeal"]["status"] == "open"
+        assert attempts_by_id[batch1["open_attempt"]]["effective_score"] == 0.0
         assert attempts_by_id[batch1["adjusted_attempt"]]["effective_score"] == 1.5
         assert attempts_by_id[batch2["adjusted_attempt"]]["effective_score"] == 2.0
+
+        assert export_r2.status_code == 200
+        exported_attempts = {item["id"]: item for item in export_r2.json()["attempts"]}
+        assert len(exported_attempts) == 6
+        assert exported_attempts[batch1["unappealed"]]["appeal"] is None
+        assert exported_attempts[batch1["unappealed"]]["effective_score"] == 0.0
+        assert exported_attempts[batch1["open_attempt"]]["appeal"]["status"] == "open"
+        assert exported_attempts[batch1["open_attempt"]]["effective_score"] == 0.0
+        assert exported_attempts[batch1["adjusted_attempt"]]["effective_score"] == 1.5
+        assert exported_attempts[batch2["adjusted_attempt"]]["effective_score"] == 2.0
+        exported_appeals = {item["id"]: item for item in export_r2.json()["appeals"]}
+        assert len(exported_appeals) == 4
+        assert exported_appeals[batch1["open_appeal"]]["status"] == "open"
+        assert exported_appeals[batch1["open_appeal"]]["effective_score"] == 0.0
+        assert exported_appeals[batch1["adjusted_appeal"]]["effective_score"] == 1.5
+        assert exported_appeals[batch2["adjusted_appeal"]]["effective_score"] == 2.0
 
         assert len(appeals_r2.json()) == 4
         assert len(inst_open_r2.json()) == 3
         assert all(item["status"] == "open" for item in inst_open_r2.json())
+
+        inst_rev_items = inst_rev_r2.json()
+        assert len(inst_rev_items) == 3
+        assert {item["id"] for item in inst_rev_items} == {
+            batch1["adjusted_appeal"],
+            batch2["adjusted_appeal"],
+            batch3["adjusted_appeal"],
+        }
+        assert all(item["status"] == "adjusted" and item["decision"] == "adjusted" for item in inst_rev_items)
+        open_appeal_ids = {batch1["open_appeal"], batch2["open_appeal"], batch3["open_appeal"]}
+        assert all(item["id"] not in open_appeal_ids for item in inst_rev_items)
 
         inst_all_by_id = {item["id"]: item for item in inst_all_r2.json()}
         assert len(inst_all_by_id) == 6
@@ -1407,7 +1475,9 @@ def test_formative_and_lesson_endpoints_run_in_constant_sql_queries(app, enrolle
 
         assert len(att_s2) == len(att_s1)
         assert len(app_s2) == len(app_s1)
+        assert len(exp_s2) == len(exp_s1)
         assert len(open_s2) == len(open_s1)
+        assert len(rev_s2) == len(rev_s1)
         assert len(all_s2) == len(all_s1)
 
 
@@ -1527,6 +1597,7 @@ def test_graded_submission_and_appeal_endpoints_run_in_constant_sql_queries(app,
             )
             return {
                 "unappealed": unappealed["id"],
+                "open_sub": open_sub["id"],
                 "open_appeal": open_app["id"],
                 "adjusted_sub": adj_sub["id"],
                 "adjusted_appeal": adj_app["id"],
@@ -1538,14 +1609,23 @@ def test_graded_submission_and_appeal_endpoints_run_in_constant_sql_queries(app,
             sub_r1 = guest.get("/api/v1/assessments/test-course/submissions")
         with count_sql(app.state.engine) as ga_s1:
             ga_r1 = guest.get("/api/v1/graded-appeals")
+        with count_sql(app.state.engine) as gexp_s1:
+            gexp_r1 = guest.get("/api/v1/learner/export")
         with count_sql(app.state.engine) as iga_open_s1:
             iga_open_r1 = reviewer.get("/api/v1/instructor/graded-appeals?status=open")
+        with count_sql(app.state.engine) as iga_rev_s1:
+            iga_rev_r1 = reviewer.get("/api/v1/instructor/graded-appeals?status=reviewed")
         with count_sql(app.state.engine) as iga_all_s1:
             iga_all_r1 = reviewer.get("/api/v1/instructor/graded-appeals?status=all")
 
         assert len(sub_r1.json()) == 3
         assert len(ga_r1.json()) == 2
+        assert gexp_r1.status_code == 200
+        assert len(gexp_r1.json()["graded_submissions"]) == 3
+        assert len(gexp_r1.json()["graded_submission_appeals"]) == 2
         assert len(iga_open_r1.json()) == 1
+        assert len(iga_rev_r1.json()) == 1
+        assert iga_rev_r1.json()[0]["id"] == g1["adjusted_appeal"]
         assert len(iga_all_r1.json()) == 2
         assert all(item["specification_verified"] is True for item in iga_all_r1.json())
 
@@ -1557,8 +1637,12 @@ def test_graded_submission_and_appeal_endpoints_run_in_constant_sql_queries(app,
             sub_r2 = guest.get("/api/v1/assessments/test-course/submissions")
         with count_sql(app.state.engine) as ga_s2:
             ga_r2 = guest.get("/api/v1/graded-appeals")
+        with count_sql(app.state.engine) as gexp_s2:
+            gexp_r2 = guest.get("/api/v1/learner/export")
         with count_sql(app.state.engine) as iga_open_s2:
             iga_open_r2 = reviewer.get("/api/v1/instructor/graded-appeals?status=open")
+        with count_sql(app.state.engine) as iga_rev_s2:
+            iga_rev_r2 = reviewer.get("/api/v1/instructor/graded-appeals?status=reviewed")
         with count_sql(app.state.engine) as iga_all_s2:
             iga_all_r2 = reviewer.get("/api/v1/instructor/graded-appeals?status=all")
 
@@ -1566,12 +1650,46 @@ def test_graded_submission_and_appeal_endpoints_run_in_constant_sql_queries(app,
         assert len(subs_by_id) == 6
         assert subs_by_id[g1["unappealed"]]["appeal"] is None
         assert subs_by_id[g1["unappealed"]]["effective_score"] == 0.0
+        assert subs_by_id[g1["open_sub"]]["appeal"]["status"] == "open"
+        assert subs_by_id[g1["open_sub"]]["effective_score"] == 0.0
         assert subs_by_id[g1["adjusted_sub"]]["effective_score"] == 1.5
         assert subs_by_id[g2["adjusted_sub"]]["effective_score"] == 3.0
+
+        assert gexp_r2.status_code == 200
+        exported_subs = {item["id"]: item for item in gexp_r2.json()["graded_submissions"]}
+        assert len(exported_subs) == 6
+        assert exported_subs[g1["unappealed"]]["appeal"] is None
+        assert exported_subs[g1["unappealed"]]["effective_score"] == 0.0
+        assert exported_subs[g1["open_sub"]]["appeal"]["status"] == "open"
+        assert exported_subs[g1["open_sub"]]["effective_score"] == 0.0
+        assert exported_subs[g1["adjusted_sub"]]["effective_score"] == 1.5
+        assert exported_subs[g2["adjusted_sub"]]["effective_score"] == 3.0
+        exported_ga = {item["id"]: item for item in gexp_r2.json()["graded_submission_appeals"]}
+        assert len(exported_ga) == 4
+        assert exported_ga[g1["open_appeal"]]["status"] == "open"
+        assert exported_ga[g1["open_appeal"]]["effective_score"] == 0.0
+        assert exported_ga[g1["adjusted_appeal"]]["effective_score"] == 1.5
+        assert exported_ga[g2["adjusted_appeal"]]["effective_score"] == 3.0
 
         assert len(ga_r2.json()) == 4
         assert len(iga_open_r2.json()) == 3
         assert all(item["status"] == "open" for item in iga_open_r2.json())
+
+        iga_rev_items = iga_rev_r2.json()
+        assert len(iga_rev_items) == 3
+        assert {item["id"] for item in iga_rev_items} == {
+            g1["adjusted_appeal"],
+            g2["adjusted_appeal"],
+            l2["adjusted_appeal"],
+        }
+        assert all(
+            item["status"] == "adjusted"
+            and item["decision"] == "adjusted"
+            and item["specification_verified"] is True
+            for item in iga_rev_items
+        )
+        open_graded_appeal_ids = {g1["open_appeal"], g2["open_appeal"], l2["open_appeal"]}
+        assert all(item["id"] not in open_graded_appeal_ids for item in iga_rev_items)
 
         iga_by_id = {item["id"]: item for item in iga_all_r2.json()}
         assert len(iga_by_id) == 6
@@ -1592,5 +1710,179 @@ def test_graded_submission_and_appeal_endpoints_run_in_constant_sql_queries(app,
 
         assert len(sub_s2) == len(sub_s1)
         assert len(ga_s2) == len(ga_s1)
+        assert len(gexp_s2) == len(gexp_s1)
         assert len(iga_open_s2) == len(iga_open_s1)
+        assert len(iga_rev_s2) == len(iga_rev_s1)
         assert len(iga_all_s2) == len(iga_all_s1)
+
+
+def test_chunked_batch_queries_match_unchunked_responses(app, guest, content_root, monkeypatch):
+    course_dir = content_root / "courses" / "test-course"
+    practice_bank = json.loads((course_dir / "question-banks" / "practice.json").read_text(encoding="utf-8"))
+    base_manifest = json.loads((course_dir / "course.json").read_text(encoding="utf-8"))
+
+    # Clone two extra courses so all 3 enrolled courses split across chunk size 1.
+    for clone_id, clone_title in (("chunk-course-a", "Chunk Course A"), ("chunk-course-b", "Chunk Course B")):
+        dst = content_root / "courses" / clone_id
+        (dst / "modules").mkdir(parents=True)
+        (dst / "question-banks").mkdir()
+        (dst / "modules" / "one.md").write_text("# Experiment\n\nChunk fixture.", encoding="utf-8")
+        (dst / "syllabus.md").write_text("# Syllabus\n\nChunk fixture.", encoding="utf-8")
+        clone_manifest = {**base_manifest, "id": clone_id, "title": clone_title}
+        (dst / "course.json").write_text(json.dumps(clone_manifest), encoding="utf-8")
+        clone_cards = json.loads(
+            (course_dir / "question-banks" / "retrieval-cards.json").read_text(encoding="utf-8")
+        )
+        clone_cards["course_id"] = clone_id
+        (dst / "question-banks" / "retrieval-cards.json").write_text(
+            json.dumps(clone_cards), encoding="utf-8"
+        )
+        clone_bank = {**practice_bank, "course_id": clone_id}
+        (dst / "question-banks" / "practice.json").write_text(json.dumps(clone_bank), encoding="utf-8")
+
+    # Configure two graded assessments (2 distinct source archives) on test-course.
+    choice_q = practice_bank["questions"][0]
+    hw2_q = {**choice_q, "id": "choice-hw2", "prompt": "Select chunk homework-2 control.", "points": 3}
+    (course_dir / "question-banks" / "private-hw-1.json").write_text(
+        json.dumps({"course_id": "test-course", "questions": [choice_q]}),
+        encoding="utf-8",
+    )
+    (course_dir / "question-banks" / "private-hw-2.json").write_text(
+        json.dumps({"course_id": "test-course", "questions": [hw2_q]}),
+        encoding="utf-8",
+    )
+    graded_manifest = {
+        **base_manifest,
+        "grading_policy": {
+            "mode": "graded-course",
+            "categories": [{"id": "homework", "title": "Homework", "weight": 1.0}],
+            "category_aggregation": "points",
+            "attempt_policy": "Up to five attempts; highest score counts.",
+            "solution_release": "After the deadline.",
+            "late_policy": "No late submissions.",
+            "appeals": "Request human review.",
+        },
+        "assessments": [
+            {
+                "id": "homework-1",
+                "type": "homework",
+                "mode": "graded",
+                "title": "Homework 1",
+                "path": "question-banks/private-hw-1.json",
+                "objective_ids": ["objective"],
+                "question_ids": ["choice"],
+                "points": 2,
+                "category_id": "homework",
+                "week": 1,
+                "attempt_limit": 5,
+                "attempt_scoring": "highest",
+            },
+            {
+                "id": "homework-2",
+                "type": "homework",
+                "mode": "graded",
+                "title": "Homework 2",
+                "path": "question-banks/private-hw-2.json",
+                "objective_ids": ["objective"],
+                "question_ids": ["choice-hw2"],
+                "points": 3,
+                "category_id": "homework",
+                "week": 2,
+                "attempt_limit": 5,
+                "attempt_scoring": "highest",
+            },
+        ],
+    }
+    manifest_path = course_dir / "course.json"
+    manifest_path.write_text(json.dumps(graded_manifest), encoding="utf-8")
+    bump_mtime(manifest_path)
+
+    clock = [datetime(2026, 10, 22, 12, 0, 0)]
+    monkeypatch.setattr(retrieval_routes_module, "now", lambda: clock[0])
+    monkeypatch.setattr(enrollments_module, "now", lambda: clock[0])
+
+    for cid in ("test-course", "chunk-course-a", "chunk-course-b"):
+        assert guest.post("/api/v1/enrollments", json={"course_id": cid}).status_code == 201
+        assert guest.post(f"/api/v1/courses/{cid}/questions/choice/attempts", json={"response": 0}).status_code == 201
+
+    assert guest.patch("/api/v1/progress/test-course/lesson-one", json={"completed": True}).status_code == 200
+    assert guest.patch("/api/v1/progress/chunk-course-a/lesson-one", json={"completed": True}).status_code == 200
+
+    # One due card (again -> +10m), one upcoming card (good -> +1d), one new card (unreviewed).
+    assert (
+        guest.post("/api/v1/courses/test-course/cards/control-card/reviews", json={"rating": "again"}).status_code
+        == 201
+    )
+    assert (
+        guest.post("/api/v1/courses/chunk-course-a/cards/control-card/reviews", json={"rating": "good"}).status_code
+        == 201
+    )
+
+    sub1 = guest.post(
+        "/api/v1/assessments/test-course/homework-1/submissions",
+        json={"responses": {"choice": {"response": 1}}},
+    ).json()
+    sub2 = guest.post(
+        "/api/v1/assessments/test-course/homework-2/submissions",
+        json={"responses": {"choice-hw2": {"response": 1}}},
+    ).json()
+    app1 = guest.post(
+        f"/api/v1/graded-submissions/{sub1['id']}/appeals",
+        json={"reason": "Chunk test graded appeal one requesting manual review."},
+    ).json()
+    assert (
+        guest.post(
+            f"/api/v1/graded-submissions/{sub2['id']}/appeals",
+            json={"reason": "Chunk test graded appeal two remaining open for queue."},
+        ).status_code
+        == 201
+    )
+
+    with TestClient(app, headers={"Origin": "http://localhost:8080"}) as reviewer:
+        register_and_operator_provision_reviewer(app, reviewer, email="chunk-reviewer@example.org")
+        assert (
+            reviewer.post(
+                f"/api/v1/instructor/graded-appeals/{app1['id']}/review",
+                json={
+                    "decision": "adjusted",
+                    "override_score": 1.5,
+                    "review_note": "Archive verified and score adjusted for chunk parity test.",
+                },
+            ).status_code
+            == 200
+        )
+
+        # Advance 15 minutes and keep the clock fixed across baseline and chunked requests.
+        clock[0] += timedelta(minutes=15)
+
+        baseline_reviews = guest.get("/api/v1/reviews").json()
+        baseline_summary = guest.get("/api/v1/learning/summary").json()
+        baseline_graded_appeals = reviewer.get("/api/v1/instructor/graded-appeals?status=all").json()
+
+        assert baseline_reviews["counts"] == {"due": 1, "new": 1, "upcoming": 1}
+        assert len(baseline_summary["courses"]) == 3
+        assert len(baseline_graded_appeals) == 2
+        assert all(item["specification_verified"] is True for item in baseline_graded_appeals)
+
+        monkeypatch.setattr(retrieval_queries_module, "_COURSE_ID_CHUNK_SIZE", 1)
+        monkeypatch.setattr(enrollments_module, "_PROGRESS_CHUNK_SIZE", 1)
+        monkeypatch.setattr(enrollments_module, "_ATTEMPT_PAIR_CHUNK_SIZE", 1)
+        monkeypatch.setattr(graded_views_module, "_ARCHIVE_KEY_CHUNK_SIZE", 1)
+
+        with count_sql(app.state.engine) as review_stmts:
+            chunked_reviews = guest.get("/api/v1/reviews").json()
+        with count_sql(app.state.engine) as summary_stmts:
+            chunked_summary = guest.get("/api/v1/learning/summary").json()
+        with count_sql(app.state.engine) as appeal_stmts:
+            chunked_graded_appeals = reviewer.get("/api/v1/instructor/graded-appeals?status=all").json()
+
+        assert chunked_reviews == baseline_reviews
+        assert chunked_summary == baseline_summary
+        assert chunked_graded_appeals == baseline_graded_appeals
+
+        # Confirm multi-chunk SQL loops actually executed across chunks.
+        assert sum("card_reviews" in stmt for stmt in review_stmts) == 3
+        assert sum("progress" in stmt for stmt in summary_stmts) == 3
+        assert sum("card_reviews" in stmt for stmt in summary_stmts) == 3
+        assert sum("attempts" in stmt for stmt in summary_stmts) == 3
+        assert sum("assessment_source_archives" in stmt for stmt in appeal_stmts) == 2

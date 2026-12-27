@@ -638,7 +638,9 @@ def test_learning_summary_avoids_n_plus_one_queries(app, enrolled, content_root)
     assert count_one == count_three == 6
 
 
-def test_learning_summary_logs_missing_and_invalid_content_without_pii(app, client, content_root, caplog):
+def test_learning_summary_logs_missing_and_invalid_content_without_pii(
+    app, client, content_root, caplog, monkeypatch
+):
     secret_email = "pii-sentinel-learner@example.com"
     reg = client.post(
         "/api/v1/auth/register",
@@ -661,6 +663,10 @@ def test_learning_summary_logs_missing_and_invalid_content_without_pii(app, clie
         db.add(Enrollment(user_id=user_id, course_id="broken-course", content_version="0.1.0"))
         db.commit()
 
+    # Guard against alembic/env.py fileConfig(disable_existing_loggers=True) in earlier tests.
+    summary_logger = logging.getLogger("courselab.enrollments")
+    monkeypatch.setattr(summary_logger, "disabled", False)
+    monkeypatch.setattr(summary_logger, "propagate", True)
     with caplog.at_level(logging.WARNING, logger="courselab.enrollments"):
         response = client.get("/api/v1/learning/summary")
 

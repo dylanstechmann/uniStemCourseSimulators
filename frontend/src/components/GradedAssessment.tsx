@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api, errorMessage } from "../api";
 import {
   checkSymbolicExpressionSyntax,
@@ -12,6 +12,7 @@ import type {
   GradedSubmission,
   Question,
 } from "../types";
+import { SignificantFigureCounter } from "./SignificantFigureCounter";
 
 async function fileAsBase64(file: File): Promise<string> {
   const bytes = new Uint8Array(await file.arrayBuffer());
@@ -44,17 +45,56 @@ function GradedQuestion({
   onChange: (value: AssessmentAnswer) => void;
 }) {
   const [symbolicInteracted, setSymbolicInteracted] = useState(false);
+  const symbolicInputRef = useRef<HTMLInputElement>(null);
+  const chipsGroupRef = useRef<HTMLDivElement | null>(null);
+  const pendingCaretRef = useRef<number | null>(null);
   const response = answer?.response;
   const checked = Array.isArray(response) ? response : [];
   const fields = objectValue(answer);
   const rawText = textValue(answer);
+
+  useEffect(() => {
+    if (pendingCaretRef.current === null) return;
+    const caret = pendingCaretRef.current;
+    pendingCaretRef.current = null;
+    const input = symbolicInputRef.current;
+    if (input) {
+      input.focus();
+      try {
+        input.setSelectionRange(caret, caret);
+      } catch {
+        // Ignore selection range errors on unsupported inputs.
+      }
+    }
+  }, [rawText]);
+
+  function insertSymbolicVariable(variable: string) {
+    const input = symbolicInputRef.current;
+    const start = input?.selectionStart ?? rawText.length;
+    const end = input?.selectionEnd ?? rawText.length;
+    const nextValue = `${rawText.slice(0, start)}${variable}${rawText.slice(end)}`;
+    const nextCaret = start + variable.length;
+    if (nextValue === rawText) {
+      input?.focus();
+      try {
+        input?.setSelectionRange(nextCaret, nextCaret);
+      } catch {
+        // Ignore selection range errors on unsupported inputs.
+      }
+      return;
+    }
+    pendingCaretRef.current = nextCaret;
+    onChange({ response: nextValue, unit: answer?.unit });
+    input?.focus();
+  }
+
   const symbolicWarning =
     question.type === "symbolic" && symbolicInteracted
       ? checkSymbolicExpressionSyntax(rawText, question.symbolic_variables)
       : null;
   const numericSigFigs =
     question.type === "numeric" && question.significant_figures
-      ? countLexicalSignificantFigures(rawText)
+      ? countLexicalSignificantFigures(rawText, Boolean(question.unit))
       : null;
   const unitRequired = isNumericUnitRequired(question);
   return (
@@ -108,7 +148,34 @@ function GradedQuestion({
             <label htmlFor={`graded-${question.id}-answer`}>
               {question.type === "numeric" ? "Numerical answer" : "Expression"}
             </label>
+            {question.type === "symbolic" &&
+            question.symbolic_variables &&
+            question.symbolic_variables.length > 0 ? (
+              <div
+                ref={chipsGroupRef}
+                className="variable-chips"
+                role="group"
+                aria-label="Insert declared variables"
+              >
+                <span className="muted variable-chips-label">
+                  Declared variables (click to insert):
+                </span>
+                {question.symbolic_variables.map((variable) => (
+                  <button
+                    key={variable}
+                    type="button"
+                    className="variable-chip"
+                    title={`Insert ${variable}`}
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={() => insertSymbolicVariable(variable)}
+                  >
+                    {variable}
+                  </button>
+                ))}
+              </div>
+            ) : null}
             <input
+              ref={question.type === "symbolic" ? symbolicInputRef : undefined}
               id={`graded-${question.id}-answer`}
               value={rawText}
               onChange={(event) =>
@@ -116,7 +183,13 @@ function GradedQuestion({
               }
               onBlur={
                 question.type === "symbolic"
-                  ? () => {
+                  ? (event) => {
+                      if (
+                        event.relatedTarget instanceof Node &&
+                        chipsGroupRef.current?.contains(event.relatedTarget)
+                      ) {
+                        return;
+                      }
                       if (rawText.trim() !== "") {
                         setSymbolicInteracted(true);
                       }
@@ -125,7 +198,8 @@ function GradedQuestion({
               }
               maxLength={1000}
               autoComplete="off"
-              inputMode={question.type === "numeric" ? "text" : undefined}
+              autoCapitalize={question.type === "symbolic" ? "off" : undefined}
+              inputMode="text"
               spellCheck={false}
               aria-invalid={
                 question.type === "symbolic"
@@ -137,17 +211,15 @@ function GradedQuestion({
               aria-describedby={
                 question.type === "numeric" && question.significant_figures
                   ? `graded-${question.id}-precision-help`
-                  : question.type === "symbolic" && symbolicWarning
-                    ? `graded-${question.id}-expression-warning`
+                  : question.type === "symbolic"
+                    ? symbolicWarning
+                      ? `graded-${question.id}-expression-help graded-${question.id}-expression-warning`
+                      : `graded-${question.id}-expression-help`
                     : undefined
               }
             />
             {numericSigFigs !== null ? (
-              <span className="muted sigfig-counter">
-                {" "}
-                · {numericSigFigs} significant{" "}
-                {numericSigFigs === 1 ? "figure" : "figures"} detected
-              </span>
+              <SignificantFigureCounter count={numericSigFigs} />
             ) : null}
             {symbolicWarning ? (
               <p
@@ -156,6 +228,12 @@ function GradedQuestion({
               >
                 Warning: {symbolicWarning}
               </p>
+            ) : null}
+            {question.type === "symbolic" ? (
+              <small id={`graded-${question.id}-expression-help`}>
+                Use explicit multiplication (2*x) and ^ or ** for powers.
+                Arithmetic expressions only; function calls are not supported.
+              </small>
             ) : null}
             {question.type === "numeric" && question.significant_figures ? (
               <small id={`graded-${question.id}-precision-help`}>
@@ -185,7 +263,9 @@ function GradedQuestion({
                     unit: event.target.value,
                   })
                 }
+                required={unitRequired}
                 maxLength={100}
+                autoComplete="off"
                 placeholder={question.unit}
               />
             </div>
@@ -232,21 +312,14 @@ function GradedQuestion({
                       ? `Include a unit compatible with ${field.unit}.`
                       : "This field has no separate unit; enter the value only."}
                   </small>
-                  {field.significant_figures
-                    ? (() => {
-                        const detected = countLexicalSignificantFigures(
-                          fields[field.id] ?? "",
-                          true,
-                        );
-                        return (
-                          <span className="muted sigfig-counter">
-                            {" "}
-                            · {detected} significant{" "}
-                            {detected === 1 ? "figure" : "figures"} detected
-                          </span>
-                        );
-                      })()
-                    : null}
+                  {field.significant_figures ? (
+                    <SignificantFigureCounter
+                      count={countLexicalSignificantFigures(
+                        fields[field.id] ?? "",
+                        true,
+                      )}
+                    />
+                  ) : null}
                 </div>
               ) : (
                 <div>
@@ -558,6 +631,7 @@ export function GradedAssessment({
     const missing = assessment.questions.find((question) => {
       const response = answers[question.id]?.response;
       if (response === undefined || response === "") return true;
+      if (typeof response === "string" && !response.trim()) return true;
       if (Array.isArray(response)) return response.length === 0;
       if (typeof response === "object")
         return Object.keys(response).length === 0;
@@ -565,6 +639,16 @@ export function GradedAssessment({
     });
     if (missing) {
       setError(`Enter a response for ${missing.id} before submitting.`);
+      return;
+    }
+    const missingUnit = assessment.questions.find(
+      (question) =>
+        question.type === "numeric" &&
+        isNumericUnitRequired(question) &&
+        !(answers[question.id]?.unit ?? "").trim(),
+    );
+    if (missingUnit) {
+      setError(`Enter the unit for ${missingUnit.id} before submitting.`);
       return;
     }
     setBusy(true);

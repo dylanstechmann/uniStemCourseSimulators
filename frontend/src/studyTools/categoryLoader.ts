@@ -1,20 +1,11 @@
 import {
-  studyToolCategoryForId,
-  type StudyToolCategory,
+  studyToolCatalog,
+  type StudyToolChunkKey,
   type StudyToolId,
 } from "../studyToolCatalog";
-import {
-  mergeFacilitiesSubmodules,
-  StudyToolMergeError,
-} from "./facilitiesMerge";
 import type { StudyToolCategoryModule } from "./shared";
 
-export type StudyToolChunkKey =
-  | "foundational"
-  | "regenerative"
-  | "autonomous-labs"
-  | "facilities-core"
-  | "facilities-energy-nuclear";
+export type { StudyToolChunkKey };
 
 const CHUNK_MODULE_NAMES: Record<StudyToolChunkKey, string> = {
   foundational: "foundationalTools",
@@ -24,80 +15,31 @@ const CHUNK_MODULE_NAMES: Record<StudyToolChunkKey, string> = {
   "facilities-energy-nuclear": "facilitiesEnergyNuclearTools",
 };
 
-const FACILITIES_CORE_TOOL_IDS: ReadonlySet<StudyToolId> = new Set<StudyToolId>(
-  [
-    "habitat-ledger",
-    "habitat-outage",
-    "water-storage-interval",
-    "storage-vs-generation-dispatch",
-    "pipe-reynolds-darcy",
-    "beam-bending-deflection",
-    "bolt-preload-shaft-torsion",
-    "biosafety-ach-bigelow-clearance",
-    "lumped-biot-heat-exchanger",
-    "euler-buckling-column-capacity",
-    "hvac-cleanroom-ach-psychrometrics",
-    "water-ro-osmotic-uv-disinfection",
-    "catalysis-thiele-effectiveness-breakthrough",
-  ],
+const CHUNK_BY_TOOL_ID = new Map<StudyToolId, StudyToolChunkKey>(
+  studyToolCatalog.map((meta) => [meta.id, meta.chunk]),
 );
-
-const FACILITIES_ENERGY_NUCLEAR_TOOL_IDS: ReadonlySet<StudyToolId> =
-  new Set<StudyToolId>([
-    "reactor-six-factor",
-    "gamma-shielding-attenuation",
-    "carnot-rankine-cycle",
-    "bateman-decay-counting",
-    "one-group-inhour-prompt-jump",
-    "counting-statistics-mda",
-    "dnbr-quality-margin",
-    "natural-circulation-margin",
-    "decay-heat-shutdown-budget",
-    "activation-saturation-activity",
-    "fuel-pin-radial-conduction",
-    "multilayer-shield-transmission",
-    "electrochem-nernst-butler-volmer",
-    "plasma-lawson-vacuum-conductance",
-  ]);
 
 const chunkCache = new Map<StudyToolChunkKey, StudyToolCategoryModule>();
 const pendingChunkLoads = new Map<
   StudyToolChunkKey,
   Promise<StudyToolCategoryModule>
 >();
-const categoryCache = new Map<StudyToolCategory, StudyToolCategoryModule>();
-const pendingCategoryLoads = new Map<
-  StudyToolCategory,
-  Promise<StudyToolCategoryModule>
->();
+
+export function studyToolChunkModuleName(chunkKey: StudyToolChunkKey): string {
+  return CHUNK_MODULE_NAMES[chunkKey];
+}
 
 export function studyToolChunkForTool(toolId: StudyToolId): StudyToolChunkKey {
-  const category = studyToolCategoryForId(toolId);
-  if (!category) {
+  const chunkKey = CHUNK_BY_TOOL_ID.get(toolId);
+  if (!chunkKey) {
     console.error(
       `Study tool "${toolId}" is not registered in studyToolCatalog.`,
     );
-    throw new StudyToolMergeError(
-      toolId,
+    throw new Error(
       `Study tool "${toolId}" is not registered in studyToolCatalog.`,
     );
   }
-  if (category !== "facilities-nuclear") {
-    return category;
-  }
-  if (FACILITIES_CORE_TOOL_IDS.has(toolId)) {
-    return "facilities-core";
-  }
-  if (FACILITIES_ENERGY_NUCLEAR_TOOL_IDS.has(toolId)) {
-    return "facilities-energy-nuclear";
-  }
-  console.error(
-    `Study tool "${toolId}" has no mapped facilities-nuclear chunk.`,
-  );
-  throw new StudyToolMergeError(
-    toolId,
-    `Study tool "${toolId}" has no mapped facilities-nuclear chunk.`,
-  );
+  return chunkKey;
 }
 
 function loadChunk(
@@ -109,7 +51,7 @@ function loadChunk(
   const pending = pendingChunkLoads.get(chunkKey);
   if (pending) return pending;
 
-  const moduleName = CHUNK_MODULE_NAMES[chunkKey];
+  const moduleName = studyToolChunkModuleName(chunkKey);
   const loadPromise = (async () => {
     let mod: StudyToolCategoryModule;
     switch (chunkKey) {
@@ -131,13 +73,6 @@ function loadChunk(
         break;
     }
     chunkCache.set(chunkKey, mod);
-    if (
-      chunkKey === "foundational" ||
-      chunkKey === "regenerative" ||
-      chunkKey === "autonomous-labs"
-    ) {
-      categoryCache.set(chunkKey, mod);
-    }
     return mod;
   })()
     .catch((error: unknown) => {
@@ -155,12 +90,6 @@ function loadChunk(
   return loadPromise;
 }
 
-export function getCachedStudyToolChunk(
-  chunkKey: StudyToolChunkKey,
-): StudyToolCategoryModule | null {
-  return chunkCache.get(chunkKey) ?? null;
-}
-
 export function getCachedStudyToolChunkForTool(
   toolId: StudyToolId,
 ): StudyToolCategoryModule | null {
@@ -168,66 +97,14 @@ export function getCachedStudyToolChunkForTool(
   return chunkCache.get(chunkKey) ?? null;
 }
 
-export async function loadStudyToolChunkForTool(
+export function loadStudyToolChunkForTool(
   toolId: StudyToolId,
 ): Promise<StudyToolCategoryModule> {
   const chunkKey = studyToolChunkForTool(toolId);
-  const mod = await loadChunk(chunkKey);
-  if (!mod.specs.some((spec) => spec.id === toolId)) {
-    console.error(
-      `Study tool "${toolId}" was not found in loaded chunk "${CHUNK_MODULE_NAMES[chunkKey]}".`,
-    );
-  }
-  return mod;
+  return loadChunk(chunkKey);
 }
 
-export function getCachedStudyToolCategory(
-  category: StudyToolCategory,
-): StudyToolCategoryModule | null {
-  return categoryCache.get(category) ?? null;
-}
-
-export function loadStudyToolCategory(
-  category: StudyToolCategory,
-): Promise<StudyToolCategoryModule> {
-  const cached = categoryCache.get(category);
-  if (cached) return Promise.resolve(cached);
-
-  if (category !== "facilities-nuclear") {
-    return loadChunk(category);
-  }
-
-  const pending = pendingCategoryLoads.get(category);
-  if (pending) return pending;
-
-  const loadPromise = (async () => {
-    const [core, energyNuclear] = await Promise.all([
-      loadChunk("facilities-core"),
-      loadChunk("facilities-energy-nuclear"),
-    ]);
-    const mod = mergeFacilitiesSubmodules([core, energyNuclear]);
-    categoryCache.set(category, mod);
-    return mod;
-  })()
-    .catch((error: unknown) => {
-      if (error instanceof StudyToolMergeError) {
-        console.error(
-          `Study tool merge integrity error for "${error.toolId}" in category "${category}".`,
-        );
-      }
-      throw error;
-    })
-    .finally(() => {
-      pendingCategoryLoads.delete(category);
-    });
-
-  pendingCategoryLoads.set(category, loadPromise);
-  return loadPromise;
-}
-
-export function clearStudyToolCategoryCache(): void {
+export function clearStudyToolChunkCache(): void {
   chunkCache.clear();
   pendingChunkLoads.clear();
-  categoryCache.clear();
-  pendingCategoryLoads.clear();
 }

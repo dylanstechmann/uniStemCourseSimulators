@@ -522,7 +522,7 @@ export interface DailyReviewQueue {
     new: number;
     upcoming: number;
   };
-  limit?: number;
+  limit: number;
   due: DailyReviewCard[];
   new: DailyReviewCard[];
   limitations: string;

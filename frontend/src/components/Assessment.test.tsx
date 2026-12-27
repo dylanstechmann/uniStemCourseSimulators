@@ -1,4 +1,10 @@
-import { render, screen, fireEvent, within } from "@testing-library/react";
+import {
+  render,
+  screen,
+  fireEvent,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Assessment } from "./Assessment";
@@ -926,6 +932,12 @@ describe("formative assessment submission", () => {
     );
     expect(
       vehicle.getByText(/outside the Dose \(μM\) axis bounds \(0 to 1\)/),
+    ).toBeInTheDocument();
+    await waitFor(() =>
+      expect(submit).toHaveBeenCalledWith({ vehicle_x: "5" }, undefined),
+    );
+    expect(
+      await screen.findByText("1 / 1 practice points"),
     ).toBeInTheDocument();
   });
 

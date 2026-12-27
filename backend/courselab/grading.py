@@ -10,6 +10,7 @@ import math
 import re
 from decimal import Decimal, DecimalException
 from fractions import Fraction
+from typing import Any
 
 from .schemas import (
     MAX_CSV_UPLOAD_BYTES,
@@ -726,6 +727,11 @@ def question_spec_digest(question: dict, variant_id: str | None = None) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
+def numeric_unit_required(spec: dict[str, Any]) -> bool:
+    """Return whether a numeric question spec requires a learner-supplied unit."""
+    return bool(spec.get("unit_required", False))
+
+
 def grade(question: dict, request: AttemptRequest) -> GradeResult:
     spec = question["solution_spec"]
     if question.get("randomization") is not None:
@@ -820,7 +826,7 @@ def grade(question: dict, request: AttemptRequest) -> GradeResult:
                     supplied = parse_unit(supplied_unit) if supplied_unit else expected
                 if supplied is None:
                     pass
-                elif (spec.get("unit_required", False) and authored_unit and not supplied_unit):
+                elif numeric_unit_required(spec) and authored_unit and not supplied_unit:
                     diagnosis = "unit_mistake"
                 elif supplied.dimensions != expected.dimensions or supplied.context != expected.context:
                     diagnosis = "unit_mistake"

@@ -1,6 +1,7 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { api, ApiError, errorMessage } from "./api";
 import { stripFilterQueryParams } from "./filterQuery";
+import { retryableLazy } from "./retryableLazy";
 import type {
   CourseSummary,
   CurriculumMap,
@@ -34,42 +35,42 @@ import {
   type ThemePreference,
 } from "./theme";
 
-const AccountPanel = lazy(() =>
+const AccountPanel = retryableLazy(() =>
   import("./components/AccountPanel").then((module) => ({
     default: module.AccountPanel,
   })),
 );
-const BenchPractice = lazy(() =>
+const BenchPractice = retryableLazy(() =>
   import("./components/BenchPractice").then((module) => ({
     default: module.BenchPractice,
   })),
 );
-const CourseWorkspace = lazy(() =>
+const CourseWorkspace = retryableLazy(() =>
   import("./components/CourseWorkspace").then((module) => ({
     default: module.CourseWorkspace,
   })),
 );
-const DailyReviewHub = lazy(() =>
+const DailyReviewHub = retryableLazy(() =>
   import("./components/DailyReviewHub").then((module) => ({
     default: module.DailyReviewHub,
   })),
 );
-const InstructorReview = lazy(() =>
+const InstructorReview = retryableLazy(() =>
   import("./components/InstructorReview").then((module) => ({
     default: module.InstructorReview,
   })),
 );
-const MyLearningView = lazy(() =>
+const MyLearningView = retryableLazy(() =>
   import("./components/MyLearningView").then((module) => ({
     default: module.MyLearningView,
   })),
 );
-const NotebookView = lazy(() =>
+const NotebookView = retryableLazy(() =>
   import("./components/NotebookView").then((module) => ({
     default: module.NotebookView,
   })),
 );
-const StudyTools = lazy(() =>
+const StudyTools = retryableLazy(() =>
   import("./components/StudyTools").then((module) => ({
     default: module.StudyTools,
   })),
@@ -637,8 +638,8 @@ export default function App() {
           ) : page === "account" ? (
             <ChunkErrorBoundary
               key={routeChunkKey}
-              resetKey={routeChunkKey}
               label="account settings"
+              headingLevel={1}
             >
               <Suspense fallback={<p role="status">Loading account…</p>}>
                 <AccountPanel
@@ -654,8 +655,8 @@ export default function App() {
           ) : page === "review" ? (
             <ChunkErrorBoundary
               key={routeChunkKey}
-              resetKey={routeChunkKey}
               label="daily review"
+              headingLevel={1}
             >
               <Suspense fallback={<p role="status">Loading daily review…</p>}>
                 <DailyReviewHub
@@ -670,8 +671,8 @@ export default function App() {
           ) : page === "instructor" ? (
             <ChunkErrorBoundary
               key={routeChunkKey}
-              resetKey={routeChunkKey}
               label="instructor review"
+              headingLevel={1}
             >
               <Suspense fallback={<p role="status">Loading view…</p>}>
                 <InstructorReview />
@@ -680,8 +681,8 @@ export default function App() {
           ) : page === "tools" ? (
             <ChunkErrorBoundary
               key={routeChunkKey}
-              resetKey={routeChunkKey}
               label="study tools"
+              headingLevel={1}
             >
               <Suspense fallback={<p role="status">Loading study tools…</p>}>
                 <StudyTools
@@ -697,8 +698,8 @@ export default function App() {
           ) : page === "bench" ? (
             <ChunkErrorBoundary
               key={routeChunkKey}
-              resetKey={routeChunkKey}
               label="bench practice"
+              headingLevel={1}
             >
               <Suspense fallback={<p role="status">Loading bench practice…</p>}>
                 <BenchPractice
@@ -714,8 +715,8 @@ export default function App() {
           ) : page === "notebook" ? (
             <ChunkErrorBoundary
               key={routeChunkKey}
-              resetKey={routeChunkKey}
               label="my notes"
+              headingLevel={1}
             >
               <Suspense fallback={<p role="status">Loading notes…</p>}>
                 <NotebookView
@@ -732,12 +733,11 @@ export default function App() {
           ) : courseId ? (
             <ChunkErrorBoundary
               key={routeChunkKey}
-              resetKey={routeChunkKey}
               label="course workspace"
+              headingLevel={1}
             >
               <Suspense fallback={<p role="status">Loading course…</p>}>
                 <CourseWorkspace
-                  key={`${courseId}:${archivedVersion || "current"}`}
                   id={courseId}
                   archivedVersion={archivedVersion}
                   lessonId={lessonId}
@@ -767,8 +767,8 @@ export default function App() {
           ) : page === "learning" ? (
             <ChunkErrorBoundary
               key={routeChunkKey}
-              resetKey={routeChunkKey}
               label="my learning"
+              headingLevel={1}
             >
               <Suspense fallback={<p role="status">Loading learning view…</p>}>
                 <MyLearningView

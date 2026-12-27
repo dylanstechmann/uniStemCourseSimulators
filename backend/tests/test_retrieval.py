@@ -469,7 +469,7 @@ def test_daily_review_queue_repeatable_course_filter_normalization_and_bounds(
 
 
 def test_daily_review_queue_content_missing_vs_invalid_logging_and_no_practice_dependency(
-    app, client, content_root, caplog
+    app, client, content_root, caplog, monkeypatch
 ):
     secret_email = "review-hub-pii-sentinel@example.com"
     reg = client.post(
@@ -498,6 +498,10 @@ def test_daily_review_queue_content_missing_vs_invalid_logging_and_no_practice_d
         db.commit()
 
     app.state.content._question_cache.clear()
+    # Guard against alembic/env.py fileConfig(disable_existing_loggers=True) in earlier tests.
+    route_logger = logging.getLogger("courselab.retrieval_routes")
+    monkeypatch.setattr(route_logger, "disabled", False)
+    monkeypatch.setattr(route_logger, "propagate", True)
     with caplog.at_level(logging.WARNING, logger="courselab.retrieval_routes"):
         response = client.get("/api/v1/reviews")
 
@@ -556,3 +560,64 @@ def test_post_card_review_queries_only_single_card_history(app, enrolled, conten
     assert response.json()["schedule"]["review_count"] == 2
     assert len(card_review_selects) == 1
     assert "card_reviews.card_id =" in card_review_selects[0]
+
+
+def test_course_review_queue_uses_windowed_sql_and_matches_multi_review_state(
+    app, enrolled, content_root, monkeypatch
+):
+    _clone_course_with_cards(content_root, "windowed-course", "Windowed Course", ["w-1", "w-2", "w-3"])
+    assert enrolled.post("/api/v1/enrollments", json={"course_id": "windowed-course"}).status_code == 201
+
+    clock = [datetime(2026, 10, 20, 10, 0, 0)]
+    monkeypatch.setattr(retrieval_module, "now", lambda: clock[0])
+
+    # Review w-1 twice (becomes due), w-2 once with easy (stays upcoming), w-3 once then edit text (resets to new).
+    assert (
+        enrolled.post("/api/v1/courses/windowed-course/cards/w-1/reviews", json={"rating": "good"}).status_code
+        == 201
+    )
+    clock[0] += timedelta(days=2)
+    assert (
+        enrolled.post("/api/v1/courses/windowed-course/cards/w-1/reviews", json={"rating": "hard"}).status_code
+        == 201
+    )
+    assert (
+        enrolled.post("/api/v1/courses/windowed-course/cards/w-2/reviews", json={"rating": "easy"}).status_code
+        == 201
+    )
+    assert (
+        enrolled.post("/api/v1/courses/windowed-course/cards/w-3/reviews", json={"rating": "good"}).status_code
+        == 201
+    )
+
+    cards_path = content_root / "courses" / "windowed-course" / "question-banks" / "retrieval-cards.json"
+    pkg = json.loads(cards_path.read_text(encoding="utf-8"))
+    pkg["cards"][2]["back"] = "Edited card back invalidating prior digest."
+    cards_path.write_text(json.dumps(pkg), encoding="utf-8")
+    bump_mtime(cards_path)
+
+    clock[0] += timedelta(days=2)
+
+    with count_sql(app.state.engine) as statements:
+        resp = enrolled.get("/api/v1/reviews/windowed-course")
+
+    assert resp.status_code == 200
+    payload = resp.json()
+    assert payload["counts"] == {"due": 1, "new": 1, "upcoming": 1}
+    assert payload["due"][0]["card_id"] == "w-1"
+    assert payload["due"][0]["schedule"]["review_count"] == 2
+    assert payload["due"][0]["schedule"]["last_rating"] == "hard"
+    assert payload["due"][0]["content_changed_since_last_review"] is False
+    assert payload["upcoming"][0]["card_id"] == "w-2"
+    assert payload["upcoming"][0]["schedule"]["review_count"] == 1
+    assert payload["new"][0]["card_id"] == "w-3"
+    assert payload["new"][0]["schedule"] is None
+    assert payload["new"][0]["content_changed_since_last_review"] is True
+
+    card_review_selects = [
+        stmt for stmt in statements if "SELECT" in stmt.upper() and "card_reviews" in stmt
+    ]
+    assert len(card_review_selects) == 1
+    assert "ROW_NUMBER()" in card_review_selects[0].upper()
+    assert not hasattr(retrieval_module, "card_review_history")
+    assert not hasattr(retrieval_module, "card_schedule_view")

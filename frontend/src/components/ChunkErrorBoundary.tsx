@@ -1,8 +1,10 @@
 import { Component, Fragment, type ReactNode } from "react";
+import { resetFailedLazyImports } from "../retryableLazy";
 
 interface ChunkErrorBoundaryProps {
   resetKey?: string;
   label?: string;
+  headingLevel?: 1 | 2;
   onReload?: () => void;
   children: ReactNode;
 }
@@ -16,6 +18,11 @@ export class ChunkErrorBoundary extends Component<
   ChunkErrorBoundaryProps,
   ChunkErrorBoundaryState
 > {
+  constructor(props: ChunkErrorBoundaryProps) {
+    super(props);
+    resetFailedLazyImports();
+  }
+
   state: ChunkErrorBoundaryState = {
     hasError: false,
     retryCount: 0,
@@ -25,8 +32,19 @@ export class ChunkErrorBoundary extends Component<
     return { hasError: true };
   }
 
-  componentDidCatch(error: Error) {
-    console.warn("Unable to load view chunk", error.name || "Error");
+  componentDidCatch(error: unknown) {
+    resetFailedLazyImports();
+    const view = this.props.label ?? "view";
+    const errorName =
+      error instanceof Error ? error.name || "Error" : "UnknownError";
+    if (error instanceof Error && error.name === "StudyToolMergeError") {
+      console.error(
+        `Unable to load view "${view}" due to data integrity error`,
+        error,
+      );
+      return;
+    }
+    console.warn(`Unable to load view chunk "${view}"`, errorName);
   }
 
   componentDidUpdate(prevProps: ChunkErrorBoundaryProps) {
@@ -36,6 +54,7 @@ export class ChunkErrorBoundary extends Component<
   }
 
   private handleRetry = () => {
+    resetFailedLazyImports();
     this.setState((previous) => ({
       hasError: false,
       retryCount: previous.retryCount + 1,
@@ -55,9 +74,10 @@ export class ChunkErrorBoundary extends Component<
       const heading = this.props.label
         ? `Unable to load ${this.props.label}`
         : "Unable to load this view";
+      const Heading = this.props.headingLevel === 1 ? "h1" : "h2";
       return (
         <section className="card error" role="alert">
-          <h2>{heading}</h2>
+          <Heading>{heading}</Heading>
           <p>
             This view could not be loaded. Check your connection, try again, or
             reload the page to fetch the latest version.

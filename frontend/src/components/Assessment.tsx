@@ -8,6 +8,7 @@ import {
 } from "../questionValidation";
 import type { Appeal, Attempt, Question } from "../types";
 import { FeedbackView } from "./FeedbackView";
+import { SignificantFigureCounter } from "./SignificantFigureCounter";
 
 function fileAsBase64(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -344,6 +345,7 @@ export function Assessment({
   const [symbolicInteracted, setSymbolicInteracted] = useState(false);
   const [graphSubmitted, setGraphSubmitted] = useState(false);
   const symbolicInputRef = useRef<HTMLInputElement>(null);
+  const chipsGroupRef = useRef<HTMLDivElement | null>(null);
   const pendingCaretRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -622,21 +624,14 @@ export function Assessment({
                       <span className="muted">
                         ({(fieldResponses[field.id] ?? "").length}/1000)
                       </span>
-                      {field.significant_figures
-                        ? (() => {
-                            const detected = countLexicalSignificantFigures(
-                              fieldResponses[field.id] ?? "",
-                              true,
-                            );
-                            return (
-                              <span className="muted sigfig-counter">
-                                {" "}
-                                · {detected} significant{" "}
-                                {detected === 1 ? "figure" : "figures"} detected
-                              </span>
-                            );
-                          })()
-                        : null}
+                      {field.significant_figures ? (
+                        <SignificantFigureCounter
+                          count={countLexicalSignificantFigures(
+                            fieldResponses[field.id] ?? "",
+                            true,
+                          )}
+                        />
+                      ) : null}
                     </div>
                   ) : (
                     <div>
@@ -704,11 +699,7 @@ export function Assessment({
                 />{" "}
                 <span className="muted">({value.length}/1000)</span>
                 {numericSigFigs !== null ? (
-                  <span className="muted sigfig-counter">
-                    {" "}
-                    · {numericSigFigs} significant{" "}
-                    {numericSigFigs === 1 ? "figure" : "figures"} detected
-                  </span>
+                  <SignificantFigureCounter count={numericSigFigs} />
                 ) : null}
                 {question.significant_figures ? (
                   <small id={`${question.id}-precision-help`}>
@@ -775,6 +766,7 @@ export function Assessment({
               {question.symbolic_variables &&
               question.symbolic_variables.length > 0 ? (
                 <div
+                  ref={chipsGroupRef}
                   className="variable-chips"
                   role="group"
                   aria-label="Insert declared variables"
@@ -788,6 +780,7 @@ export function Assessment({
                       type="button"
                       className="variable-chip"
                       title={`Insert ${variable}`}
+                      onMouseDown={(event) => event.preventDefault()}
                       onClick={() => insertSymbolicVariable(variable)}
                     >
                       {variable}
@@ -805,8 +798,8 @@ export function Assessment({
                 onChange={(event) => setValue(event.target.value)}
                 onBlur={(event) => {
                   if (
-                    event.relatedTarget instanceof HTMLElement &&
-                    event.relatedTarget.closest(".variable-chips")
+                    event.relatedTarget instanceof Node &&
+                    chipsGroupRef.current?.contains(event.relatedTarget)
                   ) {
                     return;
                   }

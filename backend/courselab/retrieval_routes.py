@@ -1,7 +1,6 @@
 """Self-assessed retrieval-card queue and review endpoints."""
 
 import logging
-from collections import defaultdict
 from datetime import datetime
 
 from fastapi import APIRouter, HTTPException, Query, Request
@@ -44,19 +43,6 @@ REVIEW_LIMITATIONS = (
 )
 
 
-def card_review_history(
-    db: Session, user: User, course_id: str
-) -> dict[str, list[CardReview]]:
-    history: dict[str, list[CardReview]] = defaultdict(list)
-    for item in db.scalars(
-        select(CardReview)
-        .where(CardReview.user_id == user.id, CardReview.course_id == course_id)
-        .order_by(CardReview.reviewed_at, CardReview.id)
-    ):
-        history[item.card_id].append(item)
-    return history
-
-
 def single_card_review_history(
     db: Session, user: User, course_id: str, card_id: str
 ) -> list[CardReview]:
@@ -73,8 +59,22 @@ def single_card_review_history(
     )
 
 
-def card_schedule_view(reviews: list[CardReview], reference_time: datetime) -> dict:
-    return build_card_schedule(reviews[-1], len(reviews), reference_time)
+def _review_card_view(
+    card: CachedRetrievalCard,
+    schedule: dict | None,
+    *,
+    content_changed: bool,
+) -> dict:
+    return {
+        "card_id": card.id,
+        "lesson_id": card.lesson_id,
+        "lesson_title": card.lesson_title,
+        "front": card.front,
+        "back": card.back,
+        "learning_objective_ids": list(card.learning_objective_ids),
+        "schedule": schedule,
+        "content_changed_since_last_review": content_changed,
+    }
 
 
 def published_card(content, course_id: str, card_id: str) -> CachedRetrievalCard:
@@ -198,14 +198,11 @@ def daily_review_queue(
         {
             "course_id": cid,
             "course_title": course_title,
-            "card_id": card.id,
-            "lesson_id": card.lesson_id,
-            "lesson_title": card.lesson_title,
-            "front": card.front,
-            "back": card.back,
-            "learning_objective_ids": list(card.learning_objective_ids),
-            "schedule": build_card_schedule(latest, latest.review_count, reference_time),
-            "content_changed_since_last_review": False,
+            **_review_card_view(
+                card,
+                build_card_schedule(latest, latest.review_count, reference_time),
+                content_changed=False,
+            ),
         }
         for _due_at, cid, course_title, card, latest in selected_due
     ]
@@ -213,14 +210,7 @@ def daily_review_queue(
         {
             "course_id": cid,
             "course_title": course_title,
-            "card_id": card.id,
-            "lesson_id": card.lesson_id,
-            "lesson_title": card.lesson_title,
-            "front": card.front,
-            "back": card.back,
-            "learning_objective_ids": list(card.learning_objective_ids),
-            "schedule": None,
-            "content_changed_since_last_review": changed,
+            **_review_card_view(card, None, content_changed=changed),
         }
         for cid, course_title, card, changed in selected_new
     ]
@@ -247,24 +237,29 @@ def review_queue(course_id: str, request: Request, db: DB):
     content = request.app.state.content
     enrollment = require_enrollment(db, user, course_id, content)
     reference_time = now()
-    history = card_review_history(db, user, course_id)
+
+    latest_by_digest: dict[tuple[str, str], LatestCardReviewRow] = {}
+    reviewed_card_ids: set[str] = set()
+    for row in latest_card_reviews_by_digest(db, user.id, [course_id]):
+        latest_by_digest[(row.card_id, row.card_sha256)] = row
+        reviewed_card_ids.add(row.card_id)
+
     due, new, upcoming = [], [], []
     for card in content.course_retrieval_cards_cached(course_id):
-        reviews = history.get(card.id, [])
-        current = current_card_reviews(reviews, card.digest)
-        item = {
-            "card_id": card.id,
-            "lesson_id": card.lesson_id,
-            "lesson_title": card.lesson_title,
-            "front": card.front,
-            "back": card.back,
-            "learning_objective_ids": list(card.learning_objective_ids),
-            "schedule": card_schedule_view(current, reference_time) if current else None,
-            "content_changed_since_last_review": bool(reviews) and not current,
-        }
-        if not current:
+        latest = latest_by_digest.get((card.id, card.digest))
+        schedule = (
+            build_card_schedule(latest, latest.review_count, reference_time)
+            if latest is not None
+            else None
+        )
+        item = _review_card_view(
+            card,
+            schedule,
+            content_changed=latest is None and card.id in reviewed_card_ids,
+        )
+        if latest is None:
             new.append(item)
-        elif current[-1].due_at <= reference_time:
+        elif latest.due_at <= reference_time:
             due.append(item)
         else:
             upcoming.append(item)
@@ -332,5 +327,5 @@ def review_card(course_id: str, card_id: str, body: CardReviewRequest, request: 
         "card_id": card_id,
         "lesson_id": card.lesson_id,
         "rating": body.rating,
-        "schedule": card_schedule_view([*current, item], reviewed_at),
+        "schedule": build_card_schedule(item, len(current) + 1, reviewed_at),
     }

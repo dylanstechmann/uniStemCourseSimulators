@@ -1,7 +1,5 @@
 """Formative attempt submission and learner-facing attempt views."""
 
-from typing import Any
-
 from fastapi import APIRouter, HTTPException, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -14,7 +12,6 @@ from .serialization import timestamp
 from .variants import VariantTokenError, verify_variant_token
 
 router = APIRouter(prefix="/api/v1")
-_UNSET: Any = object()
 
 
 def appeal_view(appeal: Appeal, attempt: Attempt, review: AppealReview | None = None) -> dict:
@@ -43,19 +40,10 @@ def appeal_view(appeal: Appeal, attempt: Attempt, review: AppealReview | None = 
 
 def attempt_view(
     item: Attempt,
-    db: Session,
     *,
-    appeal: Appeal | None = _UNSET,
-    review: AppealReview | None = _UNSET,
+    appeal: Appeal | None = None,
+    review: AppealReview | None = None,
 ) -> dict:
-    if appeal is _UNSET:
-        appeal = db.scalar(select(Appeal).where(Appeal.attempt_id == item.id))
-    if review is _UNSET:
-        review = (
-            db.scalar(select(AppealReview).where(AppealReview.appeal_id == appeal.id))
-            if appeal
-            else None
-        )
     effective_score = (
         float(review.override_score)
         if review and review.decision == "adjusted"
@@ -115,7 +103,7 @@ def submit(course_id: str, question_id: str, body: AttemptRequest, request: Requ
     )
     db.add(item)
     db.commit()
-    return attempt_view(item, db, appeal=None, review=None)
+    return attempt_view(item)
 
 
 @router.post("/attempts/{attempt_id}/appeals", status_code=201)
@@ -154,7 +142,7 @@ def attempt_views(
     if course_id:
         query = query.where(Attempt.course_id == course_id)
     return [
-        attempt_view(attempt, db, appeal=appeal, review=review)
+        attempt_view(attempt, appeal=appeal, review=review)
         for attempt, appeal, review in db.execute(query)
     ]
 

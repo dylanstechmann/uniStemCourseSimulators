@@ -19,6 +19,15 @@ const SUPERSCRIPT_DIGITS: Record<string, string> = {
   "⁺": "+",
 };
 
+// Mirrors backend/courselab/grading.py scientific-notation power patterns.
+const MULTIPLICATION_POWER_PATTERN =
+  /(?<=[\d.])\s*[×xX*·⋅]\s*10(?!\d)(?:\s*(?:(?:\^|\*\*)\s*([+-]?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)))?/g;
+const SPACED_POWER_PATTERN =
+  /(?<=[\d.])\s+10(?!\d)\s*(?:(?:\^|\*\*)\s*([+-]?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+))/g;
+const BARE_POWER_PATTERN =
+  /^([+-]?)10(?!\d)\s*(?:(?:\^|\*\*)\s*([+-]?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+))/;
+const STACKED_POWER_PATTERN = /e([+-]?\d+)e([+-]?\d+)/g;
+
 function plainExponent(exponent: string): string {
   return Array.from(
     exponent,
@@ -26,11 +35,19 @@ function plainExponent(exponent: string): string {
   ).join("");
 }
 
+function combinePowerMatch(
+  _match: string,
+  caret: string | undefined,
+  superscript: string | undefined,
+): string {
+  return `e${plainExponent(caret ?? superscript ?? "1")}`;
+}
+
 function combineStackedPowers(text: string): string {
   let combined = text;
   for (let pass = 0; pass < 8; pass += 1) {
     const next = combined.replace(
-      /e([+-]?\d+)e([+-]?\d+)/g,
+      STACKED_POWER_PATTERN,
       (_match, first: string, second: string) =>
         `e${Number(first) + Number(second)}`,
     );
@@ -44,30 +61,20 @@ export function normalizeNumericInput(text: string): string {
   const normalized = text
     .replace(/[\u00a0\u202f]/g, " ")
     .replace(/[\u2212\u2013\u2014]/g, "-")
+    .replace(MULTIPLICATION_POWER_PATTERN, combinePowerMatch)
+    .replace(SPACED_POWER_PATTERN, combinePowerMatch)
     .replace(
-      /(?<=[\d.])\s*[×xX*·⋅]\s*10(?!\d)(?:\s*(?:(?:\^|\*\*)\s*([+-]?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)))?/g,
-      (_match, caret: string | undefined, superscript: string | undefined) =>
-        `e${plainExponent(caret ?? superscript ?? "1")}`,
-    )
-    .replace(
-      /(?<=[\d.])\s+10(?!\d)\s*(?:(?:\^|\*\*)\s*([+-]?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+))/g,
-      (_match, caret: string | undefined, superscript: string | undefined) =>
-        `e${plainExponent(caret ?? superscript ?? "")}`,
-    )
-    .replace(
-      /^([+-]?)10(?!\d)\s*(?:(?:\^|\*\*)\s*([+-]?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+))/,
+      BARE_POWER_PATTERN,
       (
-        _match,
+        match,
         sign: string,
         caret: string | undefined,
         superscript: string | undefined,
-      ) => `${sign}1e${plainExponent(caret ?? superscript ?? "")}`,
+      ) => `${sign}1${combinePowerMatch(match, caret, superscript)}`,
     )
-    .replace(
-      /(?<=[\d.])\s*[×xX*·⋅]\s*10(?!\d)(?:\s*(?:(?:\^|\*\*)\s*([+-]?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)))?/g,
-      (_match, caret: string | undefined, superscript: string | undefined) =>
-        `e${plainExponent(caret ?? superscript ?? "1")}`,
-    );
+    // Re-run after BARE_POWER_PATTERN so bare-power products fold before
+    // stacking (`10^3 × 10^2` -> `1e3 × 10^2` -> `1e3e2`).
+    .replace(MULTIPLICATION_POWER_PATTERN, combinePowerMatch);
   return combineStackedPowers(normalized);
 }
 
@@ -112,7 +119,7 @@ export function checkSymbolicExpressionSyntax(
     " ",
   );
 
-  if (/[A-Za-z_][A-Za-z0-9_]*\s*\(/.test(withoutNumbers)) {
+  if (/\b[A-Za-z_][A-Za-z0-9_]*\s*\(/.test(withoutNumbers)) {
     warnings.push(
       "Function calls are not supported; use arithmetic expressions only.",
     );
@@ -143,9 +150,9 @@ export function checkSymbolicExpressionSyntax(
 // Mirrors backend/courselab/grading.py NUMBER pattern so compact units
 // ("12.5%", "4.0μM", "37.0°C") and spaced units ("4.0 mmol/L", "1.20 1/s")
 // match while malformed multi-number strings ("1.20 34") return 0.
-const NUMBER_ONLY_PATTERN = /^([+-]?(?:\d+\.?\d*|\.\d+))(?:[eE][+-]?\d+)?$/;
+const NUMBER_ONLY_PATTERN = /^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:[eE][+-]?\d+)?$/;
 const NUMBER_WITH_UNIT_PATTERN =
-  /^([+-]?(?:\d+\.?\d*|\.\d+))(?:[eE][+-]?\d+)?\s*(?:(?:[A-Za-zμµΩω°%]|1\/[A-Za-z])[A-Za-z0-9μµΩω°%·/⁻¹²³^*(). _-]*)?$/;
+  /^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:[eE][+-]?\d+)?\s*(?:(?:[A-Za-zμµΩω°%]|1\/[A-Za-z])[A-Za-z0-9μµΩω°%·/⁻¹²³^*(). _-]*)?$/;
 
 export function countLexicalSignificantFigures(
   raw: string,

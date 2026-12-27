@@ -2,7 +2,7 @@ import { useState } from "react";
 import { errorMessage } from "../api";
 import type { CardRating, CardReviewResult, CardSchedule } from "../types";
 
-export const RATINGS: {
+const RATINGS: {
   value: CardRating;
   shortcut: string;
   label: string;
@@ -38,7 +38,7 @@ export const RATING_SHORTCUTS: Record<string, CardRating> = Object.fromEntries(
   RATINGS.map((item) => [item.shortcut, item.value]),
 ) as Record<string, CardRating>;
 
-export function isEditableTarget(target: EventTarget | null): boolean {
+function isEditableTarget(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
   const tag = target.tagName.toLowerCase();
   return (
@@ -54,6 +54,12 @@ export function isShortcutBlockedTarget(
   target: EventTarget | null,
   key?: string,
 ): boolean {
+  if (
+    typeof document !== "undefined" &&
+    Boolean(document.querySelector("dialog[open], [aria-modal='true']"))
+  ) {
+    return true;
+  }
   if (isEditableTarget(target)) return true;
   if (key === " " || key === "Space") {
     if (!(target instanceof HTMLElement)) return false;
@@ -89,7 +95,6 @@ export function CardRatingControls({
   enabled,
   onRate,
   showShortcuts = false,
-  busy: externalBusy = false,
   suppressFeedback = false,
 }: {
   cardId: string;
@@ -97,16 +102,14 @@ export function CardRatingControls({
   enabled: boolean;
   onRate: (rating: CardRating) => Promise<CardReviewResult | void>;
   showShortcuts?: boolean;
-  busy?: boolean;
   suppressFeedback?: boolean;
 }) {
   const [internalBusy, setInternalBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
-  const isBusy = externalBusy || internalBusy;
 
   async function rate(rating: CardRating) {
-    if (!enabled || isBusy) return;
+    if (!enabled || internalBusy) return;
     setInternalBusy(true);
     if (!suppressFeedback) {
       setError("");
@@ -143,7 +146,7 @@ export function CardRatingControls({
             type="button"
             title={item.hint}
             aria-label={`${item.label}: ${item.hint}`}
-            disabled={!enabled || isBusy}
+            disabled={!enabled || internalBusy}
             onClick={() => void rate(item.value)}
           >
             {item.label}

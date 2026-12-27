@@ -3,12 +3,11 @@ import { dirname, relative, resolve } from "node:path";
 import katex from "katex";
 import { describe, expect, it, vi } from "vitest";
 import {
-  clearStudyToolCategoryCache,
-  getCachedStudyToolChunk,
+  clearStudyToolChunkCache,
   getCachedStudyToolChunkForTool,
-  loadStudyToolCategory,
   loadStudyToolChunkForTool,
   studyToolChunkForTool,
+  studyToolChunkModuleName,
 } from "./studyTools/categoryLoader";
 import {
   mergeFacilitiesSubmodules,
@@ -1888,13 +1887,16 @@ describe("Wave 16C-1 new course study tools", () => {
     expect(studyTools).toHaveLength(79);
     expect(studyToolCatalog).toHaveLength(79);
     expect(
-      studyTools.map(({ id, category, title, description, courseIds }) => ({
-        id,
-        category,
-        title,
-        description,
-        courseIds,
-      })),
+      studyTools.map(
+        ({ id, category, chunk, title, description, courseIds }) => ({
+          id,
+          category,
+          chunk,
+          title,
+          description,
+          courseIds,
+        }),
+      ),
     ).toEqual(studyToolCatalog);
     for (const tool of studyTools) {
       for (const field of tool.fields) {
@@ -2128,13 +2130,16 @@ describe("Wave 17C-1 new course study tools", () => {
       102,
     );
     expect(
-      studyTools.map(({ id, category, title, description, courseIds }) => ({
-        id,
-        category,
-        title,
-        description,
-        courseIds,
-      })),
+      studyTools.map(
+        ({ id, category, chunk, title, description, courseIds }) => ({
+          id,
+          category,
+          chunk,
+          title,
+          description,
+          courseIds,
+        }),
+      ),
     ).toEqual(studyToolCatalog);
 
     const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
@@ -2643,19 +2648,21 @@ describe("Wave 18C-1 new course study tools & equation search index", () => {
     expect(coveredCourses.size).toBe(diskCourses.size);
   });
 
-  it("forbids production source files from importing eager studyTools, studyToolCurves, or unsplit facilities barrels", () => {
+  it("forbids production source files from importing eager studyTools, studyToolCurves, unsplit facilities barrels, or facilitiesMerge", () => {
     const srcDir = resolve(process.cwd(), "src");
     const forbiddenBarrels = new Set([
       resolve(srcDir, "studyTools"),
       resolve(srcDir, "studyToolCurves"),
       resolve(srcDir, "studyTools/facilitiesTools"),
       resolve(srcDir, "studyToolCurves/facilitiesCurves"),
+      resolve(srcDir, "studyTools/facilitiesMerge"),
     ]);
     const excludedFiles = new Set([
       resolve(srcDir, "studyTools.ts"),
       resolve(srcDir, "studyToolCurves.ts"),
       resolve(srcDir, "studyTools/facilitiesTools.ts"),
       resolve(srcDir, "studyToolCurves/facilitiesCurves.ts"),
+      resolve(srcDir, "studyTools/facilitiesMerge.ts"),
     ]);
     const directBarrelPattern =
       /^(?:\.\.?\/)+(?:studyTools|studyToolCurves)(?:\.[cm]?[jt]sx?)?$/;
@@ -2954,9 +2961,13 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
     ).toEqual(["plasma-lawson-vacuum-conductance"]);
   });
 
-  it("loads both split facilities-nuclear submodules in parallel via categoryLoader while preserving catalog order and API", async () => {
-    clearStudyToolCategoryCache();
-    const mod = await loadStudyToolCategory("facilities-nuclear");
+  it("merges split facilities-nuclear submodules while preserving catalog order and API", async () => {
+    clearStudyToolChunkCache();
+    const [coreMod, energyMod] = await Promise.all([
+      loadStudyToolChunkForTool("habitat-ledger"),
+      loadStudyToolChunkForTool("plasma-lawson-vacuum-conductance"),
+    ]);
+    const mod = mergeFacilitiesSubmodules([coreMod, energyMod]);
     const expectedIds = studyToolCatalog
       .filter((meta) => meta.category === "facilities-nuclear")
       .map((meta) => meta.id);
@@ -2987,35 +2998,40 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
   });
 
   it("loads only the single required facilities-nuclear sub-chunk per tool and maps all 79 catalog tools with merge integrity errors", async () => {
-    clearStudyToolCategoryCache();
+    clearStudyToolChunkCache();
     expect(studyToolChunkForTool("habitat-ledger")).toBe("facilities-core");
     expect(studyToolChunkForTool("plasma-lawson-vacuum-conductance")).toBe(
       "facilities-energy-nuclear",
     );
+    expect(studyToolChunkModuleName("facilities-core")).toBe(
+      "facilitiesCoreTools",
+    );
+    expect(studyToolChunkModuleName("facilities-energy-nuclear")).toBe(
+      "facilitiesEnergyNuclearTools",
+    );
 
     const coreMod = await loadStudyToolChunkForTool("habitat-ledger");
     expect(coreMod.specs.some((s) => s.id === "habitat-ledger")).toBe(true);
-    expect(getCachedStudyToolChunk("facilities-core")).toBe(coreMod);
-    expect(getCachedStudyToolChunk("facilities-energy-nuclear")).toBeNull();
     expect(getCachedStudyToolChunkForTool("habitat-outage")).toBe(coreMod);
     expect(
       getCachedStudyToolChunkForTool("plasma-lawson-vacuum-conductance"),
     ).toBeNull();
 
-    clearStudyToolCategoryCache();
+    clearStudyToolChunkCache();
     const energyMod = await loadStudyToolChunkForTool(
       "plasma-lawson-vacuum-conductance",
     );
     expect(
       energyMod.specs.some((s) => s.id === "plasma-lawson-vacuum-conductance"),
     ).toBe(true);
-    expect(getCachedStudyToolChunk("facilities-energy-nuclear")).toBe(
+    expect(getCachedStudyToolChunkForTool("reactor-six-factor")).toBe(
       energyMod,
     );
-    expect(getCachedStudyToolChunk("facilities-core")).toBeNull();
+    expect(getCachedStudyToolChunkForTool("habitat-ledger")).toBeNull();
 
-    // Every catalog tool maps to a chunk that actually provides its spec
+    // Every catalog tool declares a chunk key that matches the loaded chunk specs
     for (const meta of studyToolCatalog) {
+      expect(studyToolChunkForTool(meta.id)).toBe(meta.chunk);
       const mod = await loadStudyToolChunkForTool(meta.id);
       expect(mod.specs.some((spec) => spec.id === meta.id)).toBe(true);
     }
@@ -3041,12 +3057,12 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
       coreMod.specs[0].id,
     );
 
-    // Unregistered tool ID logs static integrity error at console.error and throws StudyToolMergeError
+    // Unregistered tool ID logs static integrity error at console.error and throws
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     try {
       expect(() =>
         studyToolChunkForTool("nonexistent-tool" as StudyToolId),
-      ).toThrow(StudyToolMergeError);
+      ).toThrow(/not registered in studyToolCatalog/);
       expect(errorSpy).toHaveBeenCalledWith(
         expect.stringContaining('"nonexistent-tool"'),
       );

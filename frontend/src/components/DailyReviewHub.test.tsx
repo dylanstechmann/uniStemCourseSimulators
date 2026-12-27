@@ -521,12 +521,13 @@ describe("DailyReviewHub cross-course spaced retrieval", () => {
       });
     });
 
-    // Clear filters resets both selects
+    // Clear filters resets both selects and restores focus to Degree track select
     await user.click(screen.getByRole("button", { name: "Clear filters" }));
-    expect(screen.getByRole("combobox", { name: "Degree track" })).toHaveValue(
-      "",
-    );
+    const trackSelect = screen.getByRole("combobox", { name: "Degree track" });
+    expect(trackSelect).toHaveValue("");
     expect(screen.getByRole("combobox", { name: "Course" })).toHaveValue("");
+    expect(trackSelect).toHaveFocus();
+    expect(document.activeElement).not.toBe(document.body);
   });
 
   it("shows empty enrollment prompt when signed in with zero enrollments", async () => {
@@ -614,7 +615,7 @@ describe("DailyReviewHub cross-course spaced retrieval", () => {
     );
     expect(
       await screen.findByRole("progressbar", {
-        name: "Current batch: 0 of 1 loaded card reviewed (160 total active)",
+        name: "Current batch: 0 of 1 loaded card reviewed (160 active remaining)",
       }),
     ).toBeInTheDocument();
 
@@ -628,14 +629,17 @@ describe("DailyReviewHub cross-course spaced retrieval", () => {
     expect(batchHeading).toHaveFocus();
     expect(
       screen.getByRole("progressbar", {
-        name: "Current batch: 1 of 1 loaded card reviewed (159 total active)",
+        name: "Current batch: 1 of 1 loaded card reviewed (159 active remaining)",
       }),
     ).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Load next batch" }));
-    expect(
-      await screen.findByText("Question for cryo-new-2"),
-    ).toBeInTheDocument();
+    const nextBatchHeading = await screen.findByRole("heading", {
+      name: "Question for cryo-new-2",
+      level: 3,
+    });
+    expect(nextBatchHeading).toHaveFocus();
+    expect(document.activeElement).not.toBe(document.body);
     expect(queueSpy).toHaveBeenCalledTimes(3);
     expect(queueSpy).toHaveBeenLastCalledWith({
       courseIds: ["cryobiology"],
@@ -941,5 +945,249 @@ describe("DailyReviewHub cross-course spaced retrieval", () => {
     // Rating buttons on the new filter must remain enabled (not stuck disabled)
     await user.click(screen.getByRole("button", { name: "Reveal answer" }));
     expect(screen.getByRole("button", { name: /^Good:/ })).toBeEnabled();
+  });
+
+  it("resets an incompatible Course selection and fetches once with track courseIds when switching Degree track", async () => {
+    const user = userEvent.setup();
+    const queueSpy = vi
+      .spyOn(api, "dailyReviewQueue")
+      .mockResolvedValueOnce(makeQueue())
+      .mockResolvedValueOnce(
+        makeQueue({
+          counts: { due: 1, new: 0, upcoming: 0 },
+          new: [],
+        }),
+      )
+      .mockResolvedValueOnce(
+        makeQueue({
+          counts: { due: 0, new: 1, upcoming: 0 },
+          due: [],
+          new: [
+            makeCard(
+              "mass-spec",
+              "Mass Spectrometry & Proteomics",
+              "ms-track-only",
+            ),
+          ],
+        }),
+      );
+
+    render(
+      <DailyReviewHub
+        hasSession
+        courses={courses}
+        enrollments={enrollments}
+        curriculum={curriculum}
+      />,
+    );
+
+    expect(
+      await screen.findByText("Question for cryo-due-1"),
+    ).toBeInTheDocument();
+
+    // First select cryobiology course
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Course" }),
+      "cryobiology",
+    );
+    await waitFor(() => {
+      expect(queueSpy).toHaveBeenCalledTimes(2);
+    });
+
+    // Switch to Analytical Chemistry track (mass-spec only) -> resets Course and fetches ONCE with track courseIds
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Degree track" }),
+      "track-analytical",
+    );
+    expect(
+      await screen.findByText("Question for ms-track-only"),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("combobox", { name: "Course" })).toHaveValue("");
+    expect(queueSpy).toHaveBeenCalledTimes(3);
+    expect(queueSpy).toHaveBeenLastCalledWith({
+      courseIds: ["mass-spec"],
+      signal: expect.any(AbortSignal),
+    });
+  });
+
+  it("ignores a late reviewCard rejection after filter switch and clears prior saved status before showing a same-epoch failure alert", async () => {
+    const user = userEvent.setup();
+    let rejectStaleReview!: (reason: unknown) => void;
+    const staleRejectPromise = new Promise<CardReviewResult>((_res, rej) => {
+      rejectStaleReview = rej;
+    });
+
+    vi.spyOn(api, "dailyReviewQueue")
+      .mockResolvedValueOnce(makeQueue())
+      .mockResolvedValueOnce(makeQueue());
+    vi.spyOn(api, "reviewCard")
+      .mockReturnValueOnce(staleRejectPromise)
+      .mockResolvedValueOnce({
+        card_id: "cryo-due-1",
+        lesson_id: "cryobiology-1",
+        rating: "good",
+        schedule: makeSchedule({ interval_days: 6, review_count: 2 }),
+      })
+      .mockRejectedValueOnce(new Error("Second rating failed"));
+
+    const { container } = render(
+      <DailyReviewHub
+        hasSession
+        courses={courses}
+        enrollments={enrollments}
+        curriculum={curriculum}
+      />,
+    );
+
+    expect(
+      await screen.findByText("Question for cryo-due-1"),
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Reveal answer" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Good:/ }));
+
+    // Switch filter while reviewCard is in flight, then reject the stale reviewCard
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Course" }),
+      "mass-spec",
+    );
+    expect(
+      await screen.findByText("Question for cryo-due-1"),
+    ).toBeInTheDocument();
+
+    await act(async () => {
+      rejectStaleReview(new Error("Stale rating network error"));
+      await staleRejectPromise.catch(() => {});
+    });
+    expect(screen.queryByRole("alert")).toBeNull();
+
+    // Same-epoch: first rating succeeds (sets status), second rating fails (must clear prior saved status)
+    await user.click(screen.getByRole("button", { name: "Reveal answer" }));
+    await user.click(screen.getByRole("button", { name: /^Good:/ }));
+    const liveStatus = container.querySelector(
+      ".review-hub-status",
+    ) as HTMLElement;
+    expect(liveStatus).toHaveTextContent(/Saved “good”/);
+    expect(liveStatus).toHaveAttribute("data-state", "saved");
+
+    await user.click(screen.getByRole("button", { name: "Reveal answer" }));
+    await user.click(screen.getByRole("button", { name: /^Easy:/ }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Second rating failed",
+    );
+    expect(liveStatus).toHaveTextContent("");
+    expect(liveStatus).toHaveAttribute("data-state", "idle");
+  });
+
+  it("suppresses stale cards and keyboard shortcuts during loading and error states", async () => {
+    const user = userEvent.setup();
+    let rejectSecondFetch!: (reason: unknown) => void;
+    const pendingSecondFetch = new Promise<DailyReviewQueue>((_res, rej) => {
+      rejectSecondFetch = rej;
+    });
+
+    vi.spyOn(api, "dailyReviewQueue")
+      .mockResolvedValueOnce(makeQueue())
+      .mockReturnValueOnce(pendingSecondFetch);
+    const reviewSpy = vi.spyOn(api, "reviewCard");
+
+    render(
+      <DailyReviewHub
+        hasSession
+        courses={courses}
+        enrollments={enrollments}
+        curriculum={curriculum}
+      />,
+    );
+
+    expect(
+      await screen.findByText("Question for cryo-due-1"),
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Reveal answer" }));
+    expect(screen.getByText("Answer for cryo-due-1")).toBeInTheDocument();
+
+    // Switch filter -> enters loading state and clears stale queue
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Course" }),
+      "mass-spec",
+    );
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Loading your daily review queue…",
+    );
+    expect(screen.queryByText("Question for cryo-due-1")).toBeNull();
+
+    // Shortcuts during loading do nothing
+    fireEvent.keyDown(window, { key: " " });
+    fireEvent.keyDown(window, { key: "3" });
+    expect(reviewSpy).not.toHaveBeenCalled();
+
+    // Fetch fails -> enters error state; shortcuts remain blocked
+    await act(async () => {
+      rejectSecondFetch(new Error("Queue load failed"));
+      await pendingSecondFetch.catch(() => {});
+    });
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Queue load failed",
+    );
+    fireEvent.keyDown(window, { key: " " });
+    fireEvent.keyDown(window, { key: "3" });
+    expect(reviewSpy).not.toHaveBeenCalled();
+  });
+
+  it("restores focus to Course select on Clear filters when no degree tracks are present, and blocks shortcuts when a modal dialog is open", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(api, "dailyReviewQueue").mockResolvedValue(makeQueue());
+    const reviewSpy = vi.spyOn(api, "reviewCard").mockResolvedValue({
+      card_id: "cryo-due-1",
+      lesson_id: "cryobiology-1",
+      rating: "good",
+      schedule: makeSchedule({ interval_days: 6, review_count: 2 }),
+    });
+
+    const { container } = render(
+      <div>
+        <dialog aria-label="Quick jump">Quick jump modal</dialog>
+        <DailyReviewHub
+          hasSession
+          courses={courses}
+          enrollments={enrollments}
+          curriculum={null}
+        />
+      </div>,
+    );
+
+    expect(
+      await screen.findByText("Question for cryo-due-1"),
+    ).toBeInTheDocument();
+
+    // Clear filters without degree tracks restores focus to Course select
+    const courseSelect = screen.getByRole("combobox", { name: "Course" });
+    await user.selectOptions(courseSelect, "mass-spec");
+    await user.click(screen.getByRole("button", { name: "Clear filters" }));
+    expect(courseSelect).toHaveValue("");
+    expect(courseSelect).toHaveFocus();
+    expect(document.activeElement).not.toBe(document.body);
+
+    // Wait for queue to finish reloading after clearing filters
+    expect(
+      await screen.findByText("Question for cryo-due-1"),
+    ).toBeInTheDocument();
+
+    // Open <dialog open> blocks Space and 1–4 shortcuts
+    const dialog = container.querySelector("dialog") as HTMLDialogElement;
+    dialog.setAttribute("open", "");
+    courseSelect.blur();
+    fireEvent.keyDown(window, { key: " " });
+    expect(screen.queryByText("Answer for cryo-due-1")).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "Reveal answer" }));
+    expect(screen.getByText("Answer for cryo-due-1")).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: "3" });
+    expect(reviewSpy).not.toHaveBeenCalled();
+
+    // Closing dialog re-enables keyboard shortcuts
+    dialog.removeAttribute("open");
+    await user.keyboard("3");
+    expect(reviewSpy).toHaveBeenCalledTimes(1);
+    expect(reviewSpy).toHaveBeenCalledWith("cryobiology", "cryo-due-1", "good");
   });
 });

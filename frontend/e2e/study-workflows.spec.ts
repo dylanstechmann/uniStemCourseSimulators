@@ -1253,7 +1253,7 @@ test("Wave 18: My learning reading progress & due badges, LessonStudy paired str
     expect(readFileSync(csvPath!, "utf8")).toContain("Flip angle");
     await expectWcagAA(page);
 
-    // QuickJumpDialog ArrowDown + Enter keyboard navigation to the 2nd option (My notes)
+    // QuickJumpDialog ArrowDown + Enter keyboard navigation to the 2nd option (Daily review)
     await page.keyboard.press("Control+k");
     const dialog = page.locator("dialog.quick-jump-dialog");
     await expect(dialog).toBeVisible();
@@ -1275,7 +1275,7 @@ test("Wave 18: My learning reading progress & due badges, LessonStudy paired str
     );
     await combo.press("Enter");
     await expect(dialog).toBeHidden();
-    await expect(page).toHaveURL(/#\/notebook$/);
+    await expect(page).toHaveURL(/#\/review$/);
 
     // Navigate to My learning and verify GET /api/v1/learning/summary reading progress bar & card badge
     await page.getByRole("link", { name: /My learning/ }).click();

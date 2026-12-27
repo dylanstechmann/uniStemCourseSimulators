@@ -117,7 +117,7 @@ def latest_card_reviews_by_digest(
     """Fetch the latest review and review count per (course_id, card_id, card_sha256).
 
     Partitions by exact card digest and orders by ``(reviewed_at DESC, id DESC)``,
-    matching ``card_review_history`` + ``current_card_reviews[-1]``. Chunks course IDs
+    matching ``single_card_review_history`` + ``current_card_reviews[-1]``. Chunks course IDs
     at 500 so normal workloads issue 1 SQL query while huge catalogs stay within
     SQLite/PostgreSQL bind-parameter limits.
     """

@@ -9,17 +9,31 @@ import {
 import userEvent from "@testing-library/user-event";
 import katex from "katex";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { studyToolCategories, studyTools } from "../studyTools";
+import { studyTools } from "../studyTools";
 import type { StudyToolId } from "../studyToolCatalog";
 import {
-  clearStudyToolCategoryCache,
-  getCachedStudyToolChunk,
-  loadStudyToolCategory,
+  clearStudyToolChunkCache,
+  getCachedStudyToolChunkForTool,
+  loadStudyToolChunkForTool,
 } from "../studyTools/categoryLoader";
 import type { StudyToolCategoryModule } from "../studyTools/shared";
 import type { CourseSummary, DegreeTrack } from "../types";
 import { serializeCurveCsv } from "./StudyToolChart";
 import { StudyTools } from "./StudyTools";
+
+const CHUNK_REPRESENTATIVE_TOOL_IDS: StudyToolId[] = [
+  "dilution",
+  "wlc-polymer-force",
+  "workspace-overlap",
+  "habitat-ledger",
+  "reactor-six-factor",
+];
+
+function preloadAllStudyToolChunks() {
+  return Promise.all(
+    CHUNK_REPRESENTATIVE_TOOL_IDS.map((id) => loadStudyToolChunkForTool(id)),
+  );
+}
 
 const categoryLoaderOverrides = vi.hoisted(() => ({
   nextLoad: null as
@@ -48,10 +62,7 @@ vi.mock("../studyTools/categoryLoader", async (importOriginal) => {
 });
 
 beforeAll(async () => {
-  await Promise.all([
-    import("./MathMarkdown"),
-    ...studyToolCategories.map((cat) => loadStudyToolCategory(cat.id)),
-  ]);
+  await Promise.all([import("./MathMarkdown"), preloadAllStudyToolChunks()]);
 }, 60_000);
 
 function getResultStatus(): HTMLElement {
@@ -1049,7 +1060,7 @@ describe("materials and chemical engineering tools", () => {
   });
 
   it("lazy-loads a cold category chunk with heading hierarchy + status role and switches synchronously within the cached category", async () => {
-    clearStudyToolCategoryCache();
+    clearStudyToolChunkCache();
     try {
       const { rerender } = render(
         <StudyTools toolId="dilution" courses={[]} />,
@@ -1080,8 +1091,10 @@ describe("materials and chemical engineering tools", () => {
       expect(
         await screen.findByRole("button", { name: "Calculate" }),
       ).toBeInTheDocument();
-      expect(getCachedStudyToolChunk("facilities-core")).not.toBeNull();
-      expect(getCachedStudyToolChunk("facilities-energy-nuclear")).toBeNull();
+      expect(getCachedStudyToolChunkForTool("habitat-ledger")).not.toBeNull();
+      expect(
+        getCachedStudyToolChunkForTool("plasma-lawson-vacuum-conductance"),
+      ).toBeNull();
 
       // Switching to a facilities-energy-nuclear tool loads its separate sub-chunk on demand
       rerender(
@@ -1091,12 +1104,10 @@ describe("materials and chemical engineering tools", () => {
         await screen.findByRole("button", { name: "Calculate" }),
       ).toBeInTheDocument();
       expect(
-        getCachedStudyToolChunk("facilities-energy-nuclear"),
+        getCachedStudyToolChunkForTool("plasma-lawson-vacuum-conductance"),
       ).not.toBeNull();
     } finally {
-      await Promise.all(
-        studyToolCategories.map((cat) => loadStudyToolCategory(cat.id)),
-      );
+      await preloadAllStudyToolChunks();
     }
   });
 
@@ -1105,7 +1116,7 @@ describe("materials and chemical engineering tools", () => {
     const consoleError = vi
       .spyOn(console, "error")
       .mockImplementation(() => {});
-    clearStudyToolCategoryCache();
+    clearStudyToolChunkCache();
     try {
       // 1. Chunk load rejection -> clean user-facing alert + Reload page + Retry recovery
       let attempts = 0;
@@ -1143,7 +1154,7 @@ describe("materials and chemical engineering tools", () => {
       firstRender.unmount();
 
       // 2. Mid-load category switch ignores stale rejection from previous category
-      clearStudyToolCategoryCache();
+      clearStudyToolChunkCache();
       let rejectFoundational!: (err: Error) => void;
       const foundationalPromise = new Promise<StudyToolCategoryModule>(
         (_resolve, reject) => {
@@ -1172,8 +1183,8 @@ describe("materials and chemical engineering tools", () => {
       expect(screen.queryByRole("alert")).toBeNull();
       unmount();
 
-      // 3. activeCategoryModule loaded without selectedTool -> role="alert" + console.error (not stuck aria-busy)
-      clearStudyToolCategoryCache();
+      // 3. activeChunkModule loaded without selectedTool -> role="alert" + single console.error using module name (not stuck aria-busy)
+      clearStudyToolChunkCache();
       categoryLoaderOverrides.nextLoad = async () => ({
         category: "foundational",
         specs: [],
@@ -1187,16 +1198,15 @@ describe("materials and chemical engineering tools", () => {
         missingAlert.closest("section.study-calculator"),
       ).not.toHaveAttribute("aria-busy", "true");
       await waitFor(() => {
+        expect(consoleError).toHaveBeenCalledTimes(1);
         expect(consoleError).toHaveBeenCalledWith(
-          expect.stringContaining('Study tool "dilution" was not found'),
+          'Study tool "dilution" was not found in loaded chunk "foundationalTools".',
         );
       });
     } finally {
       categoryLoaderOverrides.nextLoad = null;
-      clearStudyToolCategoryCache();
-      await Promise.all(
-        studyToolCategories.map((cat) => loadStudyToolCategory(cat.id)),
-      );
+      clearStudyToolChunkCache();
+      await preloadAllStudyToolChunks();
     }
   });
 

@@ -1,11 +1,6 @@
 import { studyToolCatalog } from "../studyToolCatalog";
 import type { StudyToolId } from "../studyToolCatalog";
-import type { StudyToolCurve } from "../studyToolCurves/shared";
-import type {
-  StudyTool,
-  StudyToolCategoryModule,
-  StudyToolResult,
-} from "./shared";
+import type { StudyTool, StudyToolCategoryModule } from "./shared";
 
 export class StudyToolMergeError extends Error {
   readonly toolId: StudyToolId;
@@ -17,22 +12,10 @@ export class StudyToolMergeError extends Error {
   }
 }
 
-export type FacilitiesSubmodule = {
-  specs: StudyTool[];
-  calculate: (
-    tool: StudyTool,
-    input: Record<string, string>,
-  ) => StudyToolResult;
-  buildCurve: (
-    tool: StudyTool,
-    input: Record<string, string>,
-  ) => StudyToolCurve | null;
-};
-
 export function mergeFacilitiesSubmodules(
-  submodules: readonly FacilitiesSubmodule[],
+  submodules: readonly StudyToolCategoryModule[],
 ): StudyToolCategoryModule {
-  const ownerById = new Map<StudyToolId, FacilitiesSubmodule>();
+  const ownerById = new Map<StudyToolId, StudyToolCategoryModule>();
   const specById = new Map<StudyToolId, StudyTool>();
 
   for (const sub of submodules) {

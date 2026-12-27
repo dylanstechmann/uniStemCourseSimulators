@@ -15,10 +15,12 @@ from collections import OrderedDict
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
+from typing import TypeVar
 from urllib.parse import quote, unquote, urlsplit
 
 from pydantic import ValidationError
 
+from .grading import numeric_unit_required
 from .retrieval import card_digest
 from .schemas import (
     CourseSummary,
@@ -42,6 +44,9 @@ class ContentMissing(LookupError):
 
 class ContentInvalid(ValueError):
     pass
+
+
+_CacheValueT = TypeVar("_CacheValueT")
 
 
 @dataclass(frozen=True)
@@ -783,16 +788,55 @@ class ContentRepository:
                 return False
         return True
 
+    @staticmethod
+    def _validated_manifest_identity(manifest: dict) -> tuple[str, str]:
+        version = manifest["version"]
+        if not isinstance(version, str) or not version:
+            raise ContentInvalid("Course manifest version is invalid")
+        title = manifest["title"]
+        if not isinstance(title, str) or not title:
+            raise ContentInvalid("Course manifest title is invalid")
+        return version, title
+
+    def _lookup_stat_cache(
+        self,
+        course_id: str,
+        cache: dict[str, tuple[tuple[tuple[str, int, int], ...], _CacheValueT]],
+    ) -> tuple[tuple[str, int, int], _CacheValueT | None]:
+        manifest_stat = self._file(course_id, "course.json").stat()
+        manifest_entry = ("course.json", manifest_stat.st_mtime_ns, manifest_stat.st_size)
+        with self._cache_lock:
+            cached = cache.get(course_id)
+        if cached is not None and self._stat_signature_matches(course_id, manifest_entry, cached[0]):
+            return manifest_entry, cached[1]
+        return manifest_entry, None
+
+    def _stat_manifest_dependency(
+        self,
+        course_id: str,
+        manifest: dict,
+        key: str,
+        missing_message: str,
+        *,
+        default: str | None = None,
+        unsafe_message: str | None = None,
+    ) -> tuple[str, int, int] | None:
+        ref = manifest.get(key) if default is None else manifest.get(key, default)
+        if default is None and not ref:
+            return None
+        if not isinstance(ref, str) or not ref or "\\" in ref:
+            raise ContentInvalid(unsafe_message or f"Unsafe {key} reference")
+        try:
+            dep_stat = self._file(course_id, ref).stat()
+        except ContentMissing as exc:
+            raise ContentInvalid(missing_message) from exc
+        return (ref, dep_stat.st_mtime_ns, dep_stat.st_size)
+
     def _build_course_retrieval_deck(
         self, course_id: str, manifest: dict
     ) -> CourseRetrievalDeck:
         try:
-            version = manifest["version"]
-            if not isinstance(version, str) or not version:
-                raise ContentInvalid("Course manifest version is invalid")
-            title = manifest["title"]
-            if not isinstance(title, str) or not title:
-                raise ContentInvalid("Course manifest title is invalid")
+            version, title = self._validated_manifest_identity(manifest)
             cards = self._build_cached_retrieval_cards(course_id, manifest)
         except (KeyError, TypeError) as exc:
             raise ContentInvalid("Course retrieval deck metadata is invalid") from exc
@@ -806,34 +850,27 @@ class ContentRepository:
         ``package_snapshot`` mode.
         """
         if self.package_snapshot is not None:
-            manifest = self.manifest(course_id)
-            return self._build_course_retrieval_deck(course_id, manifest)
+            return self._build_course_retrieval_deck(course_id, self.manifest(course_id))
 
-        manifest_stat = self._file(course_id, "course.json").stat()
-        manifest_entry = ("course.json", manifest_stat.st_mtime_ns, manifest_stat.st_size)
-
-        with self._cache_lock:
-            cached = self._retrieval_deck_cache.get(course_id)
-
-        if cached is not None and self._stat_signature_matches(course_id, manifest_entry, cached[0]):
-            return cached[1]
+        manifest_entry, cached_deck = self._lookup_stat_cache(course_id, self._retrieval_deck_cache)
+        if cached_deck is not None:
+            return cached_deck
 
         manifest = self.manifest(course_id)
         sig_entries: list[tuple[str, int, int]] = [manifest_entry]
-        cards_ref = manifest.get("retrieval_cards")
-        if cards_ref:
-            if not isinstance(cards_ref, str):
-                raise ContentInvalid("Unsafe retrieval-card reference")
-            try:
-                cards_stat = self._file(course_id, cards_ref).stat()
-            except ContentMissing as exc:
-                raise ContentInvalid("Retrieval-card package is missing") from exc
-            sig_entries.append((cards_ref, cards_stat.st_mtime_ns, cards_stat.st_size))
+        cards_entry = self._stat_manifest_dependency(
+            course_id,
+            manifest,
+            "retrieval_cards",
+            "Retrieval-card package is missing",
+            unsafe_message="Unsafe retrieval-card reference",
+        )
+        if cards_entry is not None:
+            sig_entries.append(cards_entry)
 
         deck = self._build_course_retrieval_deck(course_id, manifest)
-        sig = tuple(sig_entries)
         with self._cache_lock:
-            self._retrieval_deck_cache[course_id] = (sig, deck)
+            self._retrieval_deck_cache[course_id] = (tuple(sig_entries), deck)
         return deck
 
     def course_retrieval_cards_cached(self, course_id: str) -> tuple[CachedRetrievalCard, ...]:
@@ -849,12 +886,7 @@ class ContentRepository:
         self, course_id: str, manifest: dict
     ) -> CourseSummaryMetadata:
         try:
-            version = manifest["version"]
-            if not isinstance(version, str) or not version:
-                raise ContentInvalid("Course manifest version is invalid")
-            title = manifest["title"]
-            if not isinstance(title, str) or not title:
-                raise ContentInvalid("Course manifest title is invalid")
+            version, title = self._validated_manifest_identity(manifest)
             modules = manifest["modules"]
             if not isinstance(modules, list):
                 raise ContentInvalid("Course manifest modules are invalid")
@@ -902,43 +934,38 @@ class ContentRepository:
         ``copy.deepcopy`` calls, and zero SHA-256 recomputations.
         """
         if self.package_snapshot is not None:
-            manifest = self.manifest(course_id)
-            return self._build_summary_metadata(course_id, manifest)
+            return self._build_summary_metadata(course_id, self.manifest(course_id))
 
-        manifest_stat = self._file(course_id, "course.json").stat()
-        manifest_entry = ("course.json", manifest_stat.st_mtime_ns, manifest_stat.st_size)
-
-        with self._cache_lock:
-            cached = self._summary_cache.get(course_id)
-
-        if cached is not None and self._stat_signature_matches(course_id, manifest_entry, cached[0]):
-            return cached[1]
+        manifest_entry, cached_metadata = self._lookup_stat_cache(course_id, self._summary_cache)
+        if cached_metadata is not None:
+            return cached_metadata
 
         manifest = self.manifest(course_id)
         sig_entries: list[tuple[str, int, int]] = [manifest_entry]
-        cards_ref = manifest.get("retrieval_cards")
-        if cards_ref:
-            if not isinstance(cards_ref, str):
-                raise ContentInvalid("Unsafe retrieval-card reference")
-            try:
-                cards_stat = self._file(course_id, cards_ref).stat()
-            except ContentMissing as exc:
-                raise ContentInvalid("Retrieval-card package is missing") from exc
-            sig_entries.append((cards_ref, cards_stat.st_mtime_ns, cards_stat.st_size))
+        cards_entry = self._stat_manifest_dependency(
+            course_id,
+            manifest,
+            "retrieval_cards",
+            "Retrieval-card package is missing",
+            unsafe_message="Unsafe retrieval-card reference",
+        )
+        if cards_entry is not None:
+            sig_entries.append(cards_entry)
 
-        practice_ref = manifest.get("practice_question_bank", "question-banks/practice.json")
-        if not isinstance(practice_ref, str) or not practice_ref or "\\" in practice_ref:
-            raise ContentInvalid("Unsafe practice question-bank reference")
-        try:
-            practice_stat = self._file(course_id, practice_ref).stat()
-        except ContentMissing as exc:
-            raise ContentInvalid("Practice question-bank package is missing") from exc
-        sig_entries.append((practice_ref, practice_stat.st_mtime_ns, practice_stat.st_size))
+        practice_entry = self._stat_manifest_dependency(
+            course_id,
+            manifest,
+            "practice_question_bank",
+            "Practice question-bank package is missing",
+            default="question-banks/practice.json",
+            unsafe_message="Unsafe practice question-bank reference",
+        )
+        if practice_entry is not None:
+            sig_entries.append(practice_entry)
 
         metadata = self._build_summary_metadata(course_id, manifest)
-        sig = tuple(sig_entries)
         with self._cache_lock:
-            self._summary_cache[course_id] = (sig, metadata)
+            self._summary_cache[course_id] = (tuple(sig_entries), metadata)
         return metadata
 
     def retrieval_cards(self, course_id: str, lesson_id: str) -> list[PublicRetrievalCard]:
@@ -967,7 +994,7 @@ class ContentRepository:
         spec = question.get("solution_spec") or {}
         unit = spec.get("unit")
         unit_required = (
-            bool(spec.get("unit_required", True))
+            numeric_unit_required(spec)
             if question["type"] == "numeric" and isinstance(unit, str) and bool(unit.strip())
             else None
         )
