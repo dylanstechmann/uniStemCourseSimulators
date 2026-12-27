@@ -352,6 +352,30 @@ def test_robotics_unparked_and_incomplete_reject_correct_diagnosis(library):
     assert cm_u["corrective-action-matched"] is False
     assert unparked["debrief"]["all_critical_met"] is False
 
+    incomplete = replay(
+        model,
+        seed,
+        "practice",
+        [
+            act("verify_estop_and_torque_limits"),
+            act("run_kalman_innovation_nis_audit", sample_hz=200.0),
+            act("sweep_encoder_step_latency", step_deg=20.0),
+            act("probe_compliant_contact_force", stiffness_n_m=300.0),
+            act("audit_joint_tracking_rms_margin"),
+            act("engage_estop_and_park_arm_home"),
+            act(
+                "submit_robotics_triage",
+                finding=EXPECTED_FINDING[fault],
+                corrective_action=EXPECTED_CORRECTIVE_ACTION[fault],
+            ),
+        ],
+    ).view()
+    cm_i = checkpoint_map(incomplete)
+    assert cm_i["static-imu-gyro-bias-checked"] is False
+    assert cm_i["arm-parked-and-torque-disabled"] is True
+    assert cm_i["corrective-action-matched"] is False
+    assert incomplete["debrief"]["all_critical_met"] is False
+
 
 @pytest.mark.parametrize(
     "kwargs, failed_checkpoint, action_idx",

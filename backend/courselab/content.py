@@ -56,6 +56,13 @@ class CachedRetrievalCard:
 
 
 @dataclass(frozen=True)
+class CourseRetrievalDeck:
+    version: str
+    title: str
+    cards: tuple[CachedRetrievalCard, ...]
+
+
+@dataclass(frozen=True)
 class CourseSummaryMetadata:
     version: str
     title: str
@@ -85,9 +92,9 @@ class ContentRepository:
         self._cache_lock = threading.RLock()
         self._question_cache: OrderedDict[tuple, list[dict]] = OrderedDict()
         self._manifest_cache: dict[str, tuple[tuple[int, int], dict]] = {}
-        self._retrieval_cards_cache: dict[
+        self._retrieval_deck_cache: dict[
             str,
-            tuple[tuple[tuple[str, int, int], ...], tuple[CachedRetrievalCard, ...]],
+            tuple[tuple[tuple[str, int, int], ...], CourseRetrievalDeck],
         ] = {}
         self._summary_cache: dict[
             str,
@@ -697,7 +704,11 @@ class ContentRepository:
         if not isinstance(reference, str):
             raise ContentInvalid("Unsafe retrieval-card reference")
         try:
-            package = json.loads(self._read(course_id, reference))
+            raw_text = self._read(course_id, reference)
+        except ContentMissing as exc:
+            raise ContentInvalid("Retrieval-card package is missing") from exc
+        try:
+            package = json.loads(raw_text)
         except json.JSONDecodeError as exc:
             raise ContentInvalid("Retrieval-card package is invalid JSON") from exc
         if not isinstance(package, dict) or package.get("course_id") != course_id:
@@ -772,22 +783,37 @@ class ContentRepository:
                 return False
         return True
 
-    def course_retrieval_cards_cached(self, course_id: str) -> tuple[CachedRetrievalCard, ...]:
-        """Return an immutable tuple of lesson-assigned retrieval cards with precomputed digests.
+    def _build_course_retrieval_deck(
+        self, course_id: str, manifest: dict
+    ) -> CourseRetrievalDeck:
+        try:
+            version = manifest["version"]
+            if not isinstance(version, str) or not version:
+                raise ContentInvalid("Course manifest version is invalid")
+            title = manifest["title"]
+            if not isinstance(title, str) or not title:
+                raise ContentInvalid("Course manifest title is invalid")
+            cards = self._build_cached_retrieval_cards(course_id, manifest)
+        except (KeyError, TypeError) as exc:
+            raise ContentInvalid("Course retrieval deck metadata is invalid") from exc
+        return CourseRetrievalDeck(version=version, title=title, cards=cards)
 
-        Backed by a stat-keyed cache over ``course.json`` and ``retrieval_cards`` so cache hits
-        perform zero JSON parses, zero copies, and zero SHA-256 recomputations. Bypasses the
-        cache in ``package_snapshot`` mode.
+    def course_retrieval_deck(self, course_id: str) -> CourseRetrievalDeck:
+        """Return an immutable deck (version, title, cached cards) keyed only on manifest + cards.
+
+        Backed by a stat-keyed cache over ``course.json`` and ``retrieval_cards`` without ever
+        reading ``practice.json`` or touching ``_question_cache``. Bypasses the cache in
+        ``package_snapshot`` mode.
         """
         if self.package_snapshot is not None:
             manifest = self.manifest(course_id)
-            return self._build_cached_retrieval_cards(course_id, manifest)
+            return self._build_course_retrieval_deck(course_id, manifest)
 
         manifest_stat = self._file(course_id, "course.json").stat()
         manifest_entry = ("course.json", manifest_stat.st_mtime_ns, manifest_stat.st_size)
 
         with self._cache_lock:
-            cached = self._retrieval_cards_cache.get(course_id)
+            cached = self._retrieval_deck_cache.get(course_id)
 
         if cached is not None and self._stat_signature_matches(course_id, manifest_entry, cached[0]):
             return cached[1]
@@ -798,14 +824,26 @@ class ContentRepository:
         if cards_ref:
             if not isinstance(cards_ref, str):
                 raise ContentInvalid("Unsafe retrieval-card reference")
-            cards_stat = self._file(course_id, cards_ref).stat()
+            try:
+                cards_stat = self._file(course_id, cards_ref).stat()
+            except ContentMissing as exc:
+                raise ContentInvalid("Retrieval-card package is missing") from exc
             sig_entries.append((cards_ref, cards_stat.st_mtime_ns, cards_stat.st_size))
 
-        cards = self._build_cached_retrieval_cards(course_id, manifest)
+        deck = self._build_course_retrieval_deck(course_id, manifest)
         sig = tuple(sig_entries)
         with self._cache_lock:
-            self._retrieval_cards_cache[course_id] = (sig, cards)
-        return cards
+            self._retrieval_deck_cache[course_id] = (sig, deck)
+        return deck
+
+    def course_retrieval_cards_cached(self, course_id: str) -> tuple[CachedRetrievalCard, ...]:
+        """Return an immutable tuple of lesson-assigned retrieval cards with precomputed digests.
+
+        Backed by the ``course_retrieval_deck`` stat-keyed cache over ``course.json`` and
+        ``retrieval_cards`` so cache hits perform zero JSON parses, zero copies, and zero
+        SHA-256 recomputations. Bypasses the cache in ``package_snapshot`` mode.
+        """
+        return self.course_retrieval_deck(course_id).cards
 
     def _build_summary_metadata(
         self, course_id: str, manifest: dict
@@ -830,11 +868,19 @@ class ContentRepository:
                     lessons_list.append((lesson_id, lesson_title))
             lessons = tuple(lessons_list)
             authored_lesson_ids = frozenset(lesson_id for lesson_id, _ in lessons)
-            cards = self.course_retrieval_cards_cached(course_id)
+            cards = (
+                self._build_cached_retrieval_cards(course_id, manifest)
+                if self.package_snapshot is not None
+                else self.course_retrieval_cards_cached(course_id)
+            )
             card_digests = tuple((card.id, card.digest) for card in cards)
+            try:
+                published_questions = self.questions(course_id)
+            except ContentMissing as exc:
+                raise ContentInvalid("Practice question-bank package is missing") from exc
             published_question_ids = frozenset(
                 question["id"]
-                for question in self.questions(course_id)
+                for question in published_questions
                 if isinstance(question.get("id"), str)
             )
         except (KeyError, TypeError) as exc:
@@ -874,13 +920,19 @@ class ContentRepository:
         if cards_ref:
             if not isinstance(cards_ref, str):
                 raise ContentInvalid("Unsafe retrieval-card reference")
-            cards_stat = self._file(course_id, cards_ref).stat()
+            try:
+                cards_stat = self._file(course_id, cards_ref).stat()
+            except ContentMissing as exc:
+                raise ContentInvalid("Retrieval-card package is missing") from exc
             sig_entries.append((cards_ref, cards_stat.st_mtime_ns, cards_stat.st_size))
 
         practice_ref = manifest.get("practice_question_bank", "question-banks/practice.json")
         if not isinstance(practice_ref, str) or not practice_ref or "\\" in practice_ref:
             raise ContentInvalid("Unsafe practice question-bank reference")
-        practice_stat = self._file(course_id, practice_ref).stat()
+        try:
+            practice_stat = self._file(course_id, practice_ref).stat()
+        except ContentMissing as exc:
+            raise ContentInvalid("Practice question-bank package is missing") from exc
         sig_entries.append((practice_ref, practice_stat.st_mtime_ns, practice_stat.st_size))
 
         metadata = self._build_summary_metadata(course_id, manifest)
@@ -903,23 +955,6 @@ class ContentRepository:
             if card.lesson_id == lesson_id
         ]
 
-    def course_retrieval_cards(self, course_id: str) -> list[dict]:
-        """Every lesson-assigned card in syllabus order, with learner-visible fields only.
-
-        Cards that no lesson assigns are not published, matching the lesson DTO boundary.
-        """
-        return [
-            {
-                "id": card.id,
-                "lesson_id": card.lesson_id,
-                "lesson_title": card.lesson_title,
-                "front": card.front,
-                "back": card.back,
-                "learning_objective_ids": list(card.learning_objective_ids),
-            }
-            for card in self.course_retrieval_cards_cached(course_id)
-        ]
-
     def public_question(
         self, question: dict, variant_id: str | None = None, variant_token: str | None = None
     ) -> PublicQuestion:
@@ -929,13 +964,21 @@ class ContentRepository:
                 return None
             return field.get("significant_figures")
 
+        spec = question.get("solution_spec") or {}
+        unit = spec.get("unit")
+        unit_required = (
+            bool(spec.get("unit_required", True))
+            if question["type"] == "numeric" and isinstance(unit, str) and bool(unit.strip())
+            else None
+        )
+
         return PublicQuestion(
             id=question["id"], type=question["type"], prompt=question["prompt"],
-            options=question.get("options", []), unit=question.get("solution_spec", {}).get("unit"),
-            significant_figures=question.get("solution_spec", {}).get("significant_figures"),
+            options=question.get("options", []), unit=unit, unit_required=unit_required,
+            significant_figures=spec.get("significant_figures"),
             points=question.get("points", 1), learning_objective_ids=question.get("objective_ids", []),
             selection="multiple" if question["type"] == "multiple_select" else "single",
-            partial_credit_policy=(question.get("solution_spec", {}).get("partial_credit")
+            partial_credit_policy=(spec.get("partial_credit")
                                    if question["type"] == "multiple_select" else None),
             response_fields=[
                 {

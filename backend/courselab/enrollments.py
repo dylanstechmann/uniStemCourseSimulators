@@ -8,14 +8,17 @@ from fastapi import APIRouter, HTTPException, Request
 from sqlalchemy import and_, func, or_, select
 
 from .assessment import effective_protection
-from .content import ContentInvalid, ContentMissing, CourseSummaryMetadata
-from .db import AssessmentInstance, Attempt, CardReview, Enrollment, GradedSubmission, Progress, now
+from .db import AssessmentInstance, Attempt, Enrollment, GradedSubmission, Progress, now
 from .dependencies import DB, require_csrf, require_enrollment, require_identity
+from .retrieval_queries import latest_card_reviews_by_digest, load_current_enrollments
 from .schemas import AssessmentPlanResponse, EnrollmentRequest, LearningSummaryResponse
 from .serialization import timestamp
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
+
+_PROGRESS_CHUNK_SIZE = 500
+_ATTEMPT_PAIR_CHUNK_SIZE = 250
 
 
 @router.post("/api/v1/enrollments", status_code=201)
@@ -98,7 +101,7 @@ def enrollments(request: Request, db: DB):
 
 @router.get("/api/v1/learning/summary", response_model=LearningSummaryResponse)
 def learning_summary(request: Request, db: DB):
-    """Read-only per-course reading and spaced-retrieval summary across enrolled courses.
+    """Read-only per-course reading, practice, and spaced-retrieval summary across enrolled courses.
 
     Enrollments pinned to an outdated ``content_version`` are omitted until upgraded
     via ``PUT /api/v1/enrollments/{course_id}/version``, matching ``GET /api/v1/notes``
@@ -109,43 +112,25 @@ def learning_summary(request: Request, db: DB):
     matches ``counts["due"]``, ``new_cards`` matches ``counts["new"]``, and
     ``scheduled_cards`` matches ``counts["upcoming"]``.
 
+    Practice progress reports ``attempted_questions`` (distinct published questions in
+    the current ``practice_question_bank`` attempted on the enrollment's current
+    ``content_version``, never exceeding ``total_questions``) and ``total_questions``
+    (total published practice questions in that bank). Reading resume points report
+    ``next_lesson_id`` and ``next_lesson_title`` for the first authored lesson in
+    syllabus order not yet marked completed (or ``None`` once all lessons are completed).
+
     Courses are ordered deterministically by ``created_at DESC, course_id ASC``,
     matching ``GET /api/v1/enrollments``.
     """
     user, _ = require_identity(request, db)
     content = request.app.state.content
-    user_enrollments = list(
-        db.scalars(
-            select(Enrollment)
-            .where(Enrollment.user_id == user.id)
-            .order_by(Enrollment.created_at.desc(), Enrollment.course_id.asc())
-        )
+    eligible = load_current_enrollments(
+        db,
+        user.id,
+        content.course_summary_metadata,
+        endpoint="learning_summary",
+        log=logger,
     )
-    if not user_enrollments:
-        return {"courses": []}
-
-    eligible: list[tuple[str, CourseSummaryMetadata]] = []
-    for enrollment in user_enrollments:
-        course_id = enrollment.course_id
-        try:
-            metadata = content.course_summary_metadata(course_id)
-        except ContentMissing:
-            logger.warning(
-                "Skipping enrolled course with missing content package: course_id=%s",
-                course_id,
-            )
-            continue
-        except ContentInvalid as exc:
-            logger.error(
-                "Skipping enrolled course with invalid content package: course_id=%s (%s)",
-                course_id,
-                exc,
-            )
-            continue
-        if enrollment.content_version != metadata.version:
-            continue
-        eligible.append((course_id, metadata))
-
     if not eligible:
         return {"courses": []}
 
@@ -153,71 +138,45 @@ def learning_summary(request: Request, db: DB):
 
     # Single batched query for completed lessons across eligible courses (no N+1).
     completed_by_course: dict[str, set[str]] = defaultdict(set)
-    for course_id, lesson_id in db.execute(
-        select(Progress.course_id, Progress.lesson_id).where(
-            Progress.user_id == user.id,
-            Progress.course_id.in_(eligible_ids),
-            Progress.completed.is_(True),
-        )
-    ):
-        completed_by_course[course_id].add(lesson_id)
-
-    # Single scalar window query fetching only the latest due_at per
-    # (course_id, card_id, card_sha256) ordered by (reviewed_at DESC, id DESC),
-    # matching retrieval_routes.card_review_history + current_card_reviews[-1].
-    ranked_reviews = (
-        select(
-            CardReview.course_id,
-            CardReview.card_id,
-            CardReview.card_sha256,
-            CardReview.due_at,
-            func.row_number()
-            .over(
-                partition_by=(
-                    CardReview.course_id,
-                    CardReview.card_id,
-                    CardReview.card_sha256,
-                ),
-                order_by=(CardReview.reviewed_at.desc(), CardReview.id.desc()),
+    for start in range(0, len(eligible_ids), _PROGRESS_CHUNK_SIZE):
+        chunk = eligible_ids[start : start + _PROGRESS_CHUNK_SIZE]
+        for course_id, lesson_id in db.execute(
+            select(Progress.course_id, Progress.lesson_id).where(
+                Progress.user_id == user.id,
+                Progress.course_id.in_(chunk),
+                Progress.completed.is_(True),
             )
-            .label("rn"),
-        )
-        .where(
-            CardReview.user_id == user.id,
-            CardReview.course_id.in_(eligible_ids),
-        )
-        .subquery()
-    )
-    latest_due_by_key: dict[tuple[str, str, str], datetime] = {}
-    for course_id, card_id, card_sha256, due_at in db.execute(
-        select(
-            ranked_reviews.c.course_id,
-            ranked_reviews.c.card_id,
-            ranked_reviews.c.card_sha256,
-            ranked_reviews.c.due_at,
-        ).where(ranked_reviews.c.rn == 1)
-    ):
-        latest_due_by_key[(course_id, card_id, card_sha256)] = due_at
+        ):
+            completed_by_course[course_id].add(lesson_id)
+
+    # Single scalar window query fetching the latest due_at per
+    # (course_id, card_id, card_sha256) ordered by (reviewed_at DESC, id DESC).
+    latest_due_by_key: dict[tuple[str, str, str], datetime] = {
+        (row.course_id, row.card_id, row.card_sha256): row.due_at
+        for row in latest_card_reviews_by_digest(db, user.id, eligible_ids)
+    }
 
     # Single batched query for distinct attempted questions pinned to each course's current version.
     attempted_by_course: dict[str, set[str]] = defaultdict(set)
-    for course_id, question_id in db.execute(
-        select(Attempt.course_id, Attempt.question_id)
-        .distinct()
-        .where(
-            Attempt.user_id == user.id,
-            or_(
-                *[
-                    and_(
-                        Attempt.course_id == course_id,
-                        Attempt.content_version == metadata.version,
-                    )
-                    for course_id, metadata in eligible
-                ]
-            ),
-        )
-    ):
-        attempted_by_course[course_id].add(question_id)
+    for start in range(0, len(eligible), _ATTEMPT_PAIR_CHUNK_SIZE):
+        pair_chunk = eligible[start : start + _ATTEMPT_PAIR_CHUNK_SIZE]
+        for course_id, question_id in db.execute(
+            select(Attempt.course_id, Attempt.question_id)
+            .distinct()
+            .where(
+                Attempt.user_id == user.id,
+                or_(
+                    *[
+                        and_(
+                            Attempt.course_id == course_id,
+                            Attempt.content_version == metadata.version,
+                        )
+                        for course_id, metadata in pair_chunk
+                    ]
+                ),
+            )
+        ):
+            attempted_by_course[course_id].add(question_id)
 
     reference_time = now()
     summaries = []

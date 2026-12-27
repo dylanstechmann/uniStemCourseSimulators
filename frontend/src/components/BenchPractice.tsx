@@ -1315,18 +1315,39 @@ function Debrief({
   protocol: BenchProtocol;
   run: BenchRun;
 }) {
+  const [downloadFeedback, setDownloadFeedback] = useState<{
+    state: "idle" | "downloaded" | "failed";
+    message: string;
+  }>({ state: "idle", message: "" });
+  const lastDownloadMessageRef = useRef("");
+  const resetKey = `${protocol.id}:${run.seed}:${run.log.length}`;
+
+  useEffect(() => {
+    setDownloadFeedback({ state: "idle", message: "" });
+    lastDownloadMessageRef.current = "";
+  }, [resetKey]);
+
   const debrief = run.debrief;
   if (!debrief) return null;
   const label = (met: boolean | null) =>
     met === null ? "Not applicable" : met ? "Met" : "Missed";
   function handleDownloadJson() {
     const payload = buildDebriefJsonPayload(protocol, run);
-    downloadTextFile(
+    const ok = downloadTextFile(
       `${protocol.id}-seed-${run.seed}-debrief.json`,
       JSON.stringify(payload, null, 2),
       "application/json;charset=utf-8",
       "Bench debrief JSON download failed",
     );
+    let nextMessage = ok ? "Downloaded debrief JSON." : "Download failed";
+    if (nextMessage === lastDownloadMessageRef.current) {
+      nextMessage += "\u00A0";
+    }
+    lastDownloadMessageRef.current = nextMessage;
+    setDownloadFeedback({
+      state: ok ? "downloaded" : "failed",
+      message: nextMessage,
+    });
   }
   return (
     <section className="card bench-debrief" aria-labelledby="debrief-title">
@@ -1343,12 +1364,30 @@ function Debrief({
         <CopyTextButton
           label="Copy debrief (Markdown)"
           copiedMessage="Copied debrief"
-          resetKey={`${protocol.id}:${run.seed}:${run.log.length}`}
+          resetKey={resetKey}
           getText={() => buildDebriefMarkdown(protocol, run)}
         />
-        <button type="button" onClick={handleDownloadJson}>
-          Download debrief (.json)
-        </button>
+        <span className="copy-control">
+          <button
+            type="button"
+            className="copy-button"
+            onClick={handleDownloadJson}
+            data-downloaded={
+              downloadFeedback.state === "downloaded" ? "" : undefined
+            }
+            data-failed={downloadFeedback.state === "failed" ? "" : undefined}
+          >
+            Download debrief (.json)
+          </button>
+          <span
+            className="copy-status"
+            aria-live="polite"
+            aria-atomic="true"
+            data-state={downloadFeedback.state}
+          >
+            {downloadFeedback.message}
+          </span>
+        </span>
       </div>
       {debrief.revealed.length > 0 && (
         <>

@@ -3,13 +3,14 @@ from datetime import timedelta
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import event, func, select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from courselab.db import Appeal, AppealReview, Attempt, Enrollment, Note, SessionToken, User, now
 from courselab.dependencies import COOKIE, token_hash
 from courselab.grading import question_spec_digest
-from courselab.variants import _seeded_variant_id, verify_variant_token
+from courselab.variants import _seeded_variant_id, issue_variant_token, verify_variant_token
+from tests._helpers import bump_mtime, count_sql
 
 
 def enroll(client):
@@ -1104,78 +1105,328 @@ def test_body_size_limit(enrolled):
     )
 
 
-def _count_sql(app, fn):
-    statements: list[str] = []
+def test_public_question_exposes_unit_required_without_leaking_grading_spec(client, content_root):
+    bank_path = content_root / "courses" / "test-course" / "question-banks" / "practice.json"
+    bank = json.loads(bank_path.read_text(encoding="utf-8"))
+    bank["questions"].extend(
+        [
+            {
+                "id": "numeric-optional-unit",
+                "type": "numeric",
+                "prompt": "Enter concentration.",
+                "points": 1,
+                "visibility": "public-practice-authoring",
+                "objective_ids": ["objective"],
+                "solution_spec": {
+                    "answer": 12.5,
+                    "unit": "μM",
+                    "tolerance": 0.2,
+                    "unit_required": False,
+                },
+                "feedback": {
+                    "hint": "Check dilution factor.",
+                    "solution": "PRIVATE_UNIT_SENTINEL",
+                    "lesson_ids": ["lesson-one"],
+                },
+            },
+            {
+                "id": "numeric-default-unit",
+                "type": "numeric",
+                "prompt": "Enter mass.",
+                "points": 1,
+                "visibility": "public-practice-authoring",
+                "objective_ids": ["objective"],
+                "solution_spec": {"answer": 4.2, "unit": "mg", "tolerance": 0.1},
+                "feedback": {
+                    "hint": "Use grams to mg.",
+                    "solution": "PRIVATE_UNIT_SENTINEL",
+                    "lesson_ids": ["lesson-one"],
+                },
+            },
+            {
+                "id": "numeric-dimensionless",
+                "type": "numeric",
+                "prompt": "Enter dimensionless ratio.",
+                "points": 1,
+                "visibility": "public-practice-authoring",
+                "objective_ids": ["objective"],
+                "solution_spec": {"answer": 2.0, "tolerance": 0.05},
+                "feedback": {
+                    "hint": "Divide peak heights.",
+                    "solution": "PRIVATE_UNIT_SENTINEL",
+                    "lesson_ids": ["lesson-one"],
+                },
+            },
+        ]
+    )
+    bank_path.write_text(json.dumps(bank), encoding="utf-8")
+    bump_mtime(bank_path)
 
-    def listener(_conn, _cursor, statement, *_args):
-        statements.append(statement)
+    manifest_path = content_root / "courses" / "test-course" / "course.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["modules"][0]["lessons"][0]["question_ids"].extend(
+        ["numeric-optional-unit", "numeric-default-unit", "numeric-dimensionless"]
+    )
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    bump_mtime(manifest_path)
 
-    event.listen(app.state.engine, "before_cursor_execute", listener)
-    try:
-        result = fn()
-    finally:
-        event.remove(app.state.engine, "before_cursor_execute", listener)
-    return len(statements), result
+    response = client.get("/api/v1/courses/test-course/lessons/lesson-one")
+    assert response.status_code == 200
+    assert "PRIVATE_UNIT_SENTINEL" not in response.text
+    payload = response.json()
+    forbidden_keys(payload)
+    by_id = {q["id"]: q for q in payload["questions"]}
+
+    assert by_id["numeric"]["unit"] == "μmol/min"
+    assert by_id["numeric"]["unit_required"] is True
+    assert by_id["numeric-optional-unit"]["unit"] == "μM"
+    assert by_id["numeric-optional-unit"]["unit_required"] is False
+    assert by_id["numeric-default-unit"]["unit"] == "mg"
+    assert by_id["numeric-default-unit"]["unit_required"] is True
+    assert by_id["numeric-dimensionless"]["unit"] is None
+    assert by_id["numeric-dimensionless"]["unit_required"] is None
+    assert by_id["choice"]["unit_required"] is None
+    assert by_id["symbolic"]["unit_required"] is None
+
+    for qid in ("numeric", "numeric-optional-unit", "numeric-default-unit", "numeric-dimensionless"):
+        assert "answer" not in by_id[qid]
+        assert "tolerance" not in by_id[qid]
+        assert "relative_tolerance" not in by_id[qid]
+        assert "solution_spec" not in by_id[qid]
+
+
+def test_lesson_delivery_preferred_variants_returns_latest_in_constant_sql(
+    app, enrolled, content_root
+):
+    bank_path = content_root / "courses" / "test-course" / "question-banks" / "practice.json"
+    bank = json.loads(bank_path.read_text(encoding="utf-8"))
+    bank["questions"][0]["randomization"] = {
+        "seeded": True,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+            {
+                "id": "v1",
+                "prompt": "Variant 1 prompt",
+                "options": ["Vehicle v1", "Active v1"],
+                "solution_spec": {"answer": 0},
+            },
+            {
+                "id": "v2",
+                "prompt": "Variant 2 prompt",
+                "options": ["Vehicle v2", "Active v2"],
+                "solution_spec": {"answer": 0},
+            },
+        ],
+    }
+    bank["questions"].append(
+        {
+            "id": "choice-two",
+            "type": "single_choice",
+            "prompt": "Second base prompt",
+            "visibility": "public-practice-authoring",
+            "options": ["A", "B"],
+            "points": 1,
+            "objective_ids": ["objective"],
+            "solution_spec": {"answer": 0},
+            "feedback": {
+                "hint": "Pick A.",
+                "solution": "PRIVATE_TEST_SENTINEL",
+                "lesson_ids": ["lesson-one"],
+            },
+            "randomization": {
+                "seeded": True,
+                "generator_id": "authored-variants-v1",
+                "variants": [
+                    {
+                        "id": "b1",
+                        "prompt": "Second variant b1 prompt",
+                        "options": ["A1", "B1"],
+                        "solution_spec": {"answer": 0},
+                    },
+                    {
+                        "id": "b2",
+                        "prompt": "Second variant b2 prompt",
+                        "options": ["A2", "B2"],
+                        "solution_spec": {"answer": 0},
+                    },
+                ],
+            },
+        }
+    )
+    bank_path.write_text(json.dumps(bank), encoding="utf-8")
+    bump_mtime(bank_path)
+
+    manifest_path = content_root / "courses" / "test-course" / "course.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["modules"][0]["lessons"][0]["question_ids"].append("choice-two")
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    bump_mtime(manifest_path)
+
+    secret = app.state.settings.variant_token_secret
+    choice_q = bank["questions"][0]
+    choice_two_q = bank["questions"][-1]
+
+    with count_sql(app.state.engine) as before_stmts:
+        before_resp = enrolled.get("/api/v1/courses/test-course/lessons/lesson-one")
+    assert before_resp.status_code == 200
+    assert len(before_stmts) == 3
+
+    # Submit sequential attempts on `choice` (v1 first, then v2 later) and one on `choice-two` (b1).
+    v1_token, _, _ = issue_variant_token(
+        choice_q, "test-course", "0.1.0", secret, preferred_variant_id="v1"
+    )
+    v2_token, _, _ = issue_variant_token(
+        choice_q, "test-course", "0.1.0", secret, preferred_variant_id="v2"
+    )
+    b1_token, _, _ = issue_variant_token(
+        choice_two_q, "test-course", "0.1.0", secret, preferred_variant_id="b1"
+    )
+
+    first_attempt = submit(enrolled, question="choice", response=0, variant_token=v1_token).json()
+    with app.state.sessions() as db:
+        row = db.get(Attempt, first_attempt["id"])
+        assert row is not None
+        row.created_at = row.created_at - timedelta(minutes=5)
+        db.commit()
+
+    second_attempt = submit(enrolled, question="choice", response=0, variant_token=v2_token).json()
+    assert second_attempt["response"]["variant_id"] == "v2"
+    b1_attempt = submit(enrolled, question="choice-two", response=0, variant_token=b1_token).json()
+    assert b1_attempt["response"]["variant_id"] == "b1"
+
+    with count_sql(app.state.engine) as after_stmts:
+        after_resp = enrolled.get("/api/v1/courses/test-course/lessons/lesson-one")
+    assert after_resp.status_code == 200
+    # Still exactly 3 SQL statements (2 auth + 1 batched ROW_NUMBER Attempt query).
+    assert len(after_stmts) == len(before_stmts) == 3
+    by_id = {q["id"]: q for q in after_resp.json()["questions"]}
+    assert by_id["choice"]["variant_id"] == "v2"
+    assert by_id["choice"]["prompt"] == "Variant 2 prompt"
+    assert by_id["choice-two"]["variant_id"] == "b1"
+    assert by_id["choice-two"]["prompt"] == "Second variant b1 prompt"
 
 
 def test_formative_and_lesson_endpoints_run_in_constant_sql_queries(app, enrolled):
     # Lesson delivery: 7 questions on test-course must issue only 1 batched Attempt query (never 1 per question).
-    lesson_queries_before, lesson_resp = _count_sql(
-        app, lambda: enrolled.get("/api/v1/courses/test-course/lessons/lesson-one")
-    )
+    with count_sql(app.state.engine) as lesson_stmts:
+        lesson_resp = enrolled.get("/api/v1/courses/test-course/lessons/lesson-one")
     assert lesson_resp.status_code == 200
     assert len(lesson_resp.json()["questions"]) == 7
     # 2 auth lookups (session + user) + 1 batched ROW_NUMBER Attempt query = 3.
-    assert lesson_queries_before == 3
+    assert len(lesson_stmts) == 3
 
-    with TestClient(app, headers={"Origin": "http://localhost:8080"}) as reviewer:
+    with (
+        TestClient(app, headers={"Origin": "http://localhost:8080"}) as learner_two,
+        TestClient(app, headers={"Origin": "http://localhost:8080"}) as reviewer,
+    ):
+        reg = learner_two.post(
+            "/api/v1/auth/register",
+            json={"email": "formative-learner2@example.org", "password": "second-learner-password"},
+        )
+        assert reg.status_code == 201
+        learner_two.headers["X-CSRF-Token"] = reg.json()["csrf_token"]
+        assert enroll(learner_two).status_code == 201
         register_and_operator_provision_reviewer(app, reviewer)
 
-        def create_reviewed_attempt_and_appeal(index: int) -> None:
-            att = submit(enrolled, response=1).json()
-            app_resp = enrolled.post(
-                f"/api/v1/attempts/{att['id']}/appeals",
-                json={"reason": f"Please review formative attempt number {index} against rubric."},
+        def create_mixed_batch(learner_client: TestClient, tag: str, override: float) -> dict[str, str]:
+            unappealed = submit(learner_client, response=1).json()
+            open_att = submit(learner_client, response=1).json()
+            open_app = learner_client.post(
+                f"/api/v1/attempts/{open_att['id']}/appeals",
+                json={"reason": f"Open formative appeal for {tag} awaiting instructor review."},
+            ).json()
+            adj_att = submit(learner_client, response=1).json()
+            adj_app = learner_client.post(
+                f"/api/v1/attempts/{adj_att['id']}/appeals",
+                json={"reason": f"Adjusted formative appeal for {tag} requesting partial credit."},
+            ).json()
+            assert (
+                reviewer.post(
+                    f"/api/v1/instructor/appeals/{adj_app['id']}/review",
+                    json={
+                        "decision": "adjusted",
+                        "override_score": override,
+                        "review_note": f"Adjusted score applied for formative appeal {tag}.",
+                    },
+                ).status_code
+                == 200
             )
-            assert app_resp.status_code == 201
-            rev_resp = reviewer.post(
-                f"/api/v1/instructor/appeals/{app_resp.json()['id']}/review",
-                json={
-                    "decision": "upheld",
-                    "review_note": f"Automatic score confirmed for formative appeal {index}.",
-                },
-            )
-            assert rev_resp.status_code == 200
+            return {
+                "unappealed": unappealed["id"],
+                "open_appeal": open_app["id"],
+                "adjusted_attempt": adj_att["id"],
+                "adjusted_appeal": adj_app["id"],
+            }
 
-        create_reviewed_attempt_and_appeal(1)
-        attempts_q1, attempts_r1 = _count_sql(app, lambda: enrolled.get("/api/v1/attempts"))
-        appeals_q1, appeals_r1 = _count_sql(app, lambda: enrolled.get("/api/v1/appeals"))
-        inst_q1, inst_r1 = _count_sql(app, lambda: reviewer.get("/api/v1/instructor/appeals?status=all"))
-        assert len(attempts_r1.json()) == 1
-        assert len(appeals_r1.json()) == 1
-        assert len(inst_r1.json()) == 1
+        batch1 = create_mixed_batch(enrolled, "guest-1", 1.5)
+        with count_sql(app.state.engine) as att_s1:
+            attempts_r1 = enrolled.get("/api/v1/attempts")
+        with count_sql(app.state.engine) as app_s1:
+            appeals_r1 = enrolled.get("/api/v1/appeals")
+        with count_sql(app.state.engine) as open_s1:
+            inst_open_r1 = reviewer.get("/api/v1/instructor/appeals?status=open")
+        with count_sql(app.state.engine) as all_s1:
+            inst_all_r1 = reviewer.get("/api/v1/instructor/appeals?status=all")
 
-        for idx in range(2, 6):
-            create_reviewed_attempt_and_appeal(idx)
+        assert len(attempts_r1.json()) == 3
+        assert len(appeals_r1.json()) == 2
+        assert len(inst_open_r1.json()) == 1
+        assert len(inst_all_r1.json()) == 2
 
-        attempts_q5, attempts_r5 = _count_sql(app, lambda: enrolled.get("/api/v1/attempts"))
-        appeals_q5, appeals_r5 = _count_sql(app, lambda: enrolled.get("/api/v1/appeals"))
-        inst_q5, inst_r5 = _count_sql(app, lambda: reviewer.get("/api/v1/instructor/appeals?status=all"))
-        assert len(attempts_r5.json()) == 5
-        assert len(appeals_r5.json()) == 5
-        assert len(inst_r5.json()) == 5
+        batch2 = create_mixed_batch(enrolled, "guest-2", 2.0)
+        batch3 = create_mixed_batch(learner_two, "reg-1", 1.25)
 
-        assert attempts_q5 == attempts_q1
-        assert appeals_q5 == appeals_q1
-        assert inst_q5 == inst_q1
+        with count_sql(app.state.engine) as att_s2:
+            attempts_r2 = enrolled.get("/api/v1/attempts")
+        with count_sql(app.state.engine) as app_s2:
+            appeals_r2 = enrolled.get("/api/v1/appeals")
+        with count_sql(app.state.engine) as open_s2:
+            inst_open_r2 = reviewer.get("/api/v1/instructor/appeals?status=open")
+        with count_sql(app.state.engine) as all_s2:
+            inst_all_r2 = reviewer.get("/api/v1/instructor/appeals?status=all")
+
+        attempts_by_id = {item["id"]: item for item in attempts_r2.json()}
+        assert len(attempts_by_id) == 6
+        assert attempts_by_id[batch1["unappealed"]]["appeal"] is None
+        assert attempts_by_id[batch1["unappealed"]]["effective_score"] == 0.0
+        assert attempts_by_id[batch1["adjusted_attempt"]]["effective_score"] == 1.5
+        assert attempts_by_id[batch2["adjusted_attempt"]]["effective_score"] == 2.0
+
+        assert len(appeals_r2.json()) == 4
+        assert len(inst_open_r2.json()) == 3
+        assert all(item["status"] == "open" for item in inst_open_r2.json())
+
+        inst_all_by_id = {item["id"]: item for item in inst_all_r2.json()}
+        assert len(inst_all_by_id) == 6
+        assert inst_all_by_id[batch1["adjusted_appeal"]]["effective_score"] == 1.5
+        assert inst_all_by_id[batch1["adjusted_appeal"]]["learner"] == "Guest account"
+        assert inst_all_by_id[batch3["adjusted_appeal"]]["effective_score"] == 1.25
+        assert inst_all_by_id[batch3["adjusted_appeal"]]["learner"] == "formative-learner2@example.org"
+        assert inst_all_by_id[batch3["open_appeal"]]["status"] == "open"
+        assert inst_all_by_id[batch3["open_appeal"]]["effective_score"] == 0.0
+
+        assert len(att_s2) == len(att_s1)
+        assert len(app_s2) == len(app_s1)
+        assert len(open_s2) == len(open_s1)
+        assert len(all_s2) == len(all_s1)
 
 
 def test_graded_submission_and_appeal_endpoints_run_in_constant_sql_queries(app, guest, content_root):
     course_dir = content_root / "courses" / "test-course"
     practice_bank = json.loads((course_dir / "question-banks" / "practice.json").read_text(encoding="utf-8"))
     choice_q = practice_bank["questions"][0]
-    (course_dir / "question-banks" / "private-hw.json").write_text(
+    hw2_q = {
+        **choice_q,
+        "id": "choice-hw2",
+        "prompt": "Select the homework-2 negative control.",
+        "points": 4,
+    }
+    (course_dir / "question-banks" / "private-hw-1.json").write_text(
         json.dumps({"course_id": "test-course", "questions": [choice_q]}),
+        encoding="utf-8",
+    )
+    (course_dir / "question-banks" / "private-hw-2.json").write_text(
+        json.dumps({"course_id": "test-course", "questions": [hw2_q]}),
         encoding="utf-8",
     )
     manifest_path = course_dir / "course.json"
@@ -1195,7 +1446,7 @@ def test_graded_submission_and_appeal_endpoints_run_in_constant_sql_queries(app,
             "type": "homework",
             "mode": "graded",
             "title": "Homework 1",
-            "path": "question-banks/private-hw.json",
+            "path": "question-banks/private-hw-1.json",
             "objective_ids": ["objective"],
             "question_ids": ["choice"],
             "points": 2,
@@ -1203,55 +1454,143 @@ def test_graded_submission_and_appeal_endpoints_run_in_constant_sql_queries(app,
             "week": 1,
             "attempt_limit": 5,
             "attempt_scoring": "highest",
-        }
+        },
+        {
+            "id": "homework-2",
+            "type": "homework",
+            "mode": "graded",
+            "title": "Homework 2",
+            "path": "question-banks/private-hw-2.json",
+            "objective_ids": ["objective"],
+            "question_ids": ["choice-hw2"],
+            "points": 4,
+            "category_id": "homework",
+            "week": 2,
+            "attempt_limit": 5,
+            "attempt_scoring": "highest",
+        },
     ]
     manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    bump_mtime(manifest_path)
 
     assert guest.post("/api/v1/enrollments", json={"course_id": "test-course"}).status_code == 201
 
-    with TestClient(app, headers={"Origin": "http://localhost:8080"}) as reviewer:
+    with (
+        TestClient(app, headers={"Origin": "http://localhost:8080"}) as learner_two,
+        TestClient(app, headers={"Origin": "http://localhost:8080"}) as reviewer,
+    ):
+        reg = learner_two.post(
+            "/api/v1/auth/register",
+            json={"email": "graded-learner2@example.org", "password": "second-graded-password"},
+        )
+        assert reg.status_code == 201
+        learner_two.headers["X-CSRF-Token"] = reg.json()["csrf_token"]
+        assert learner_two.post("/api/v1/enrollments", json={"course_id": "test-course"}).status_code == 201
         register_and_operator_provision_reviewer(app, reviewer, email="graded-reviewer@example.org")
 
-        def create_graded_submission_and_appeal(index: int) -> None:
-            sub = guest.post(
-                "/api/v1/assessments/test-course/homework-1/submissions",
-                json={"responses": {"choice": {"response": 1}}},
+        def submit_graded(learner_client: TestClient, assessment_id: str, question_id: str) -> dict:
+            resp = learner_client.post(
+                f"/api/v1/assessments/test-course/{assessment_id}/submissions",
+                json={"responses": {question_id: {"response": 1}}},
             )
-            assert sub.status_code == 201
-            app_resp = guest.post(
-                f"/api/v1/graded-submissions/{sub.json()['id']}/appeals",
-                json={"reason": f"Please review graded submission attempt number {index}."},
+            assert resp.status_code == 201
+            return resp.json()
+
+        def create_mixed_graded_batch(
+            learner_client: TestClient,
+            assessment_id: str,
+            question_id: str,
+            tag: str,
+            override: float,
+        ) -> dict[str, str]:
+            unappealed = submit_graded(learner_client, assessment_id, question_id)
+            open_sub = submit_graded(learner_client, assessment_id, question_id)
+            open_app = learner_client.post(
+                f"/api/v1/graded-submissions/{open_sub['id']}/appeals",
+                json={"reason": f"Open graded appeal for {tag} awaiting review."},
+            ).json()
+            adj_sub = submit_graded(learner_client, assessment_id, question_id)
+            adj_app = learner_client.post(
+                f"/api/v1/graded-submissions/{adj_sub['id']}/appeals",
+                json={"reason": f"Adjusted graded appeal for {tag} requesting manual override."},
+            ).json()
+            assert (
+                reviewer.post(
+                    f"/api/v1/instructor/graded-appeals/{adj_app['id']}/review",
+                    json={
+                        "decision": "adjusted",
+                        "override_score": override,
+                        "review_note": f"Archived source verified and score adjusted for {tag}.",
+                    },
+                ).status_code
+                == 200
             )
-            assert app_resp.status_code == 201
-            rev_resp = reviewer.post(
-                f"/api/v1/instructor/graded-appeals/{app_resp.json()['id']}/review",
-                json={
-                    "decision": "upheld",
-                    "review_note": f"Archived source verified and score confirmed for submission {index}.",
-                },
-            )
-            assert rev_resp.status_code == 200
+            return {
+                "unappealed": unappealed["id"],
+                "open_appeal": open_app["id"],
+                "adjusted_sub": adj_sub["id"],
+                "adjusted_appeal": adj_app["id"],
+            }
 
-        create_graded_submission_and_appeal(1)
-        sub_q1, sub_r1 = _count_sql(app, lambda: guest.get("/api/v1/assessments/test-course/submissions"))
-        ga_q1, ga_r1 = _count_sql(app, lambda: guest.get("/api/v1/graded-appeals"))
-        iga_q1, iga_r1 = _count_sql(app, lambda: reviewer.get("/api/v1/instructor/graded-appeals?status=all"))
-        assert len(sub_r1.json()) == 1
-        assert len(ga_r1.json()) == 1
-        assert len(iga_r1.json()) == 1
-        assert iga_r1.json()[0]["specification_verified"] is True
+        g1 = create_mixed_graded_batch(guest, "homework-1", "choice", "guest-hw1", 1.5)
 
-        for idx in range(2, 6):
-            create_graded_submission_and_appeal(idx)
+        with count_sql(app.state.engine) as sub_s1:
+            sub_r1 = guest.get("/api/v1/assessments/test-course/submissions")
+        with count_sql(app.state.engine) as ga_s1:
+            ga_r1 = guest.get("/api/v1/graded-appeals")
+        with count_sql(app.state.engine) as iga_open_s1:
+            iga_open_r1 = reviewer.get("/api/v1/instructor/graded-appeals?status=open")
+        with count_sql(app.state.engine) as iga_all_s1:
+            iga_all_r1 = reviewer.get("/api/v1/instructor/graded-appeals?status=all")
 
-        sub_q5, sub_r5 = _count_sql(app, lambda: guest.get("/api/v1/assessments/test-course/submissions"))
-        ga_q5, ga_r5 = _count_sql(app, lambda: guest.get("/api/v1/graded-appeals"))
-        iga_q5, iga_r5 = _count_sql(app, lambda: reviewer.get("/api/v1/instructor/graded-appeals?status=all"))
-        assert len(sub_r5.json()) == 5
-        assert len(ga_r5.json()) == 5
-        assert len(iga_r5.json()) == 5
-        assert all(item["specification_verified"] is True for item in iga_r5.json())
+        assert len(sub_r1.json()) == 3
+        assert len(ga_r1.json()) == 2
+        assert len(iga_open_r1.json()) == 1
+        assert len(iga_all_r1.json()) == 2
+        assert all(item["specification_verified"] is True for item in iga_all_r1.json())
 
-        assert sub_q5 == sub_q1
-        assert ga_q5 == ga_q1
-        assert iga_q5 == iga_q1
+        # Expand across a second archive (homework-2) and a second learner (learner_two).
+        g2 = create_mixed_graded_batch(guest, "homework-2", "choice-hw2", "guest-hw2", 3.0)
+        l2 = create_mixed_graded_batch(learner_two, "homework-2", "choice-hw2", "reg-hw2", 2.5)
+
+        with count_sql(app.state.engine) as sub_s2:
+            sub_r2 = guest.get("/api/v1/assessments/test-course/submissions")
+        with count_sql(app.state.engine) as ga_s2:
+            ga_r2 = guest.get("/api/v1/graded-appeals")
+        with count_sql(app.state.engine) as iga_open_s2:
+            iga_open_r2 = reviewer.get("/api/v1/instructor/graded-appeals?status=open")
+        with count_sql(app.state.engine) as iga_all_s2:
+            iga_all_r2 = reviewer.get("/api/v1/instructor/graded-appeals?status=all")
+
+        subs_by_id = {item["id"]: item for item in sub_r2.json()}
+        assert len(subs_by_id) == 6
+        assert subs_by_id[g1["unappealed"]]["appeal"] is None
+        assert subs_by_id[g1["unappealed"]]["effective_score"] == 0.0
+        assert subs_by_id[g1["adjusted_sub"]]["effective_score"] == 1.5
+        assert subs_by_id[g2["adjusted_sub"]]["effective_score"] == 3.0
+
+        assert len(ga_r2.json()) == 4
+        assert len(iga_open_r2.json()) == 3
+        assert all(item["status"] == "open" for item in iga_open_r2.json())
+
+        iga_by_id = {item["id"]: item for item in iga_all_r2.json()}
+        assert len(iga_by_id) == 6
+        assert all(item["specification_verified"] is True for item in iga_by_id.values())
+        assert iga_by_id[g1["adjusted_appeal"]]["assessment_id"] == "homework-1"
+        assert iga_by_id[g1["adjusted_appeal"]]["questions"][0]["id"] == "choice"
+        assert iga_by_id[g1["adjusted_appeal"]]["effective_score"] == 1.5
+        assert iga_by_id[g1["adjusted_appeal"]]["learner"] == "Guest account"
+        assert iga_by_id[g2["adjusted_appeal"]]["assessment_id"] == "homework-2"
+        assert iga_by_id[g2["adjusted_appeal"]]["questions"][0]["id"] == "choice-hw2"
+        assert iga_by_id[g2["adjusted_appeal"]]["effective_score"] == 3.0
+        assert iga_by_id[l2["adjusted_appeal"]]["assessment_id"] == "homework-2"
+        assert iga_by_id[l2["adjusted_appeal"]]["questions"][0]["id"] == "choice-hw2"
+        assert iga_by_id[l2["adjusted_appeal"]]["effective_score"] == 2.5
+        assert iga_by_id[l2["adjusted_appeal"]]["learner"] == "graded-learner2@example.org"
+        assert iga_by_id[l2["open_appeal"]]["status"] == "open"
+        assert iga_by_id[l2["open_appeal"]]["effective_score"] == 0.0
+
+        assert len(sub_s2) == len(sub_s1)
+        assert len(ga_s2) == len(ga_s1)
+        assert len(iga_open_s2) == len(iga_open_s1)
+        assert len(iga_all_s2) == len(iga_all_s1)

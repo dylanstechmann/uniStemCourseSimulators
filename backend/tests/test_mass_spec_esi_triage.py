@@ -334,6 +334,30 @@ def test_mass_spec_unparked_and_incomplete_reject_correct_diagnosis(library):
     assert cm_u["corrective-action-matched"] is False
     assert unparked["debrief"]["all_critical_met"] is False
 
+    incomplete = replay(
+        model,
+        seed,
+        "practice",
+        [
+            act("verify_esi_interlocks_and_calibrant_scope"),
+            act("infuse_neat_calibrant_mass_axis", spray_kv=3.5),
+            act("run_matrix_spike_suppression_test", flow_ul_min=20.0),
+            act("measure_tof_resolving_power_and_tailing", desolv_temp_c=300.0),
+            act("verify_detector_linearity_and_baseline"),
+            act("vent_source_and_park_ms_standby"),
+            act(
+                "submit_ms_triage",
+                finding=EXPECTED_FINDING[fault],
+                corrective_action=EXPECTED_CORRECTIVE_ACTION[fault],
+            ),
+        ],
+    ).view()
+    cm_i = checkpoint_map(incomplete)
+    assert cm_i["vacuum-manifold-gauges-checked"] is False
+    assert cm_i["esi-hv-disabled-and-parked-safe"] is True
+    assert cm_i["corrective-action-matched"] is False
+    assert incomplete["debrief"]["all_critical_met"] is False
+
 
 @pytest.mark.parametrize(
     "kwargs, failed_checkpoint, action_idx",

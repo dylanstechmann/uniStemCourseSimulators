@@ -663,11 +663,11 @@ export function buildCatalyticPackedBedView(run: BenchRun): SchematicView {
       <text
         x="358"
         y="128"
-        fontSize="9.5"
+        fontSize="9"
         fontWeight="700"
         fill="var(--graph-text)"
       >
-        Pellet Effectiveness η &amp; BET Dispersion
+        Pellet η &amp; BET Dispersion
       </text>
       <text
         x="616"
@@ -1586,11 +1586,11 @@ export function buildRoboticsKalmanComplianceView(
       <text
         x="24"
         y="24"
-        fontSize="9.5"
+        fontSize="9"
         fontWeight="700"
         fill="var(--graph-text)"
       >
-        Encoder Step Response &amp; Contact Force F(t)
+        Step Response &amp; Contact Force F(t)
       </text>
       <text
         x="328"

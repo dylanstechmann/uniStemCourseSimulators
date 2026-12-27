@@ -336,4 +336,36 @@ describe("case studio", () => {
       URL.revokeObjectURL = originalRevokeObjectURL;
     }
   });
+
+  it("reports failed download status when URL.createObjectURL throws during draft Markdown download", () => {
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const originalCreateObjectURL = URL.createObjectURL;
+    URL.createObjectURL = vi.fn(() => {
+      throw new Error("Blob URL creation blocked");
+    });
+
+    try {
+      render(<CaseStudio course={course} enrolled={false} enabled={false} />);
+      const downloadBtn = screen.getByRole("button", {
+        name: "Download draft (.md)",
+      });
+      const downloadControl = downloadBtn.closest(
+        ".copy-control",
+      ) as HTMLElement;
+
+      fireEvent.click(downloadBtn);
+
+      const status = downloadControl.querySelector(
+        ".copy-status",
+      ) as HTMLElement;
+      expect(status).toHaveAttribute("data-state", "failed");
+      expect(status.textContent).toBe("Download failed");
+      expect(warnSpy).toHaveBeenCalledWith(
+        "Case draft Markdown download failed (cell-biology-cell-biology:case-draft.md)",
+        "Error",
+      );
+    } finally {
+      URL.createObjectURL = originalCreateObjectURL;
+    }
+  });
 });

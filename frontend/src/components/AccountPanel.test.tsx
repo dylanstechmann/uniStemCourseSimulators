@@ -155,4 +155,41 @@ describe("AccountPanel browser-local storage isolation and disclosure", () => {
       });
     }
   });
+
+  it("surfaces an accessible error alert when URL.createObjectURL throws during learner data export", async () => {
+    const exportPayload = { user: { id: "user-1" }, enrollments: [] };
+    vi.spyOn(api, "exportData").mockResolvedValue(exportPayload);
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const originalCreate = URL.createObjectURL;
+    Object.defineProperty(URL, "createObjectURL", {
+      configurable: true,
+      value: vi.fn(() => {
+        throw new Error("Blob URL creation blocked");
+      }),
+    });
+
+    try {
+      render(<AccountPanel session={signedInSession} onSession={vi.fn()} />);
+      await act(async () => {
+        fireEvent.click(
+          screen.getByRole("button", { name: "Export learner data" }),
+        );
+        await Promise.resolve();
+      });
+
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        "Unable to start the learner data download in this browser.",
+      );
+      expect(screen.queryByRole("status")).toBeNull();
+      expect(warnSpy).toHaveBeenCalledWith(
+        "Learner data export download failed (uni-stem-course-simulators-learner-data.json)",
+        "Error",
+      );
+    } finally {
+      Object.defineProperty(URL, "createObjectURL", {
+        configurable: true,
+        value: originalCreate,
+      });
+    }
+  });
 });

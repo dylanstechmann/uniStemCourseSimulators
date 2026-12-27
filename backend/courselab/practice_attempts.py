@@ -137,67 +137,50 @@ def create_appeal(attempt_id: str, body: AppealRequest, request: Request, db: DB
     return appeal_view(appeal, attempt)
 
 
+def attempt_views(
+    db: Session,
+    user_id: str,
+    *,
+    course_id: str | None = None,
+) -> list[dict]:
+    """Load learner attempts with optional appeals/reviews in a single joined query."""
+    query = (
+        select(Attempt, Appeal, AppealReview)
+        .outerjoin(Appeal, Appeal.attempt_id == Attempt.id)
+        .outerjoin(AppealReview, AppealReview.appeal_id == Appeal.id)
+        .where(Attempt.user_id == user_id)
+        .order_by(Attempt.created_at, Attempt.id)
+    )
+    if course_id:
+        query = query.where(Attempt.course_id == course_id)
+    return [
+        attempt_view(attempt, db, appeal=appeal, review=review)
+        for attempt, appeal, review in db.execute(query)
+    ]
+
+
+def learner_appeal_views(db: Session, user_id: str) -> list[dict]:
+    """Load learner formative appeals with attempts and optional reviews in one query."""
+    query = (
+        select(Appeal, Attempt, AppealReview)
+        .join(Attempt, Attempt.id == Appeal.attempt_id)
+        .outerjoin(AppealReview, AppealReview.appeal_id == Appeal.id)
+        .where(Appeal.user_id == user_id)
+        .order_by(Appeal.created_at, Appeal.id)
+    )
+    return [
+        appeal_view(appeal, attempt, review)
+        for appeal, attempt, review in db.execute(query)
+    ]
+
+
 @router.get("/appeals")
 def learner_appeals(request: Request, db: DB):
     user, _ = require_identity(request, db)
-    appeals = list(
-        db.scalars(
-            select(Appeal)
-            .where(Appeal.user_id == user.id)
-            .order_by(Appeal.created_at, Appeal.id)
-        )
-    )
-    if not appeals:
-        return []
-    attempt_ids = {appeal.attempt_id for appeal in appeals}
-    appeal_ids = [appeal.id for appeal in appeals]
-    attempts_by_id = {
-        attempt.id: attempt
-        for attempt in db.scalars(select(Attempt).where(Attempt.id.in_(attempt_ids)))
-    }
-    reviews_by_appeal = {
-        review.appeal_id: review
-        for review in db.scalars(
-            select(AppealReview).where(AppealReview.appeal_id.in_(appeal_ids))
-        )
-    }
-    result = []
-    for appeal in appeals:
-        attempt = attempts_by_id.get(appeal.attempt_id)
-        if attempt:
-            result.append(appeal_view(appeal, attempt, reviews_by_appeal.get(appeal.id)))
-    return result
+    return learner_appeal_views(db, user.id)
 
 
 @router.get("/attempts")
 def attempts(request: Request, db: DB, course_id: str | None = None):
     user, _ = require_identity(request, db)
-    query = select(Attempt).where(Attempt.user_id == user.id).order_by(Attempt.created_at, Attempt.id)
-    if course_id:
-        query = query.where(Attempt.course_id == course_id)
-    rows = list(db.scalars(query))
-    if not rows:
-        return []
-    attempt_ids = [item.id for item in rows]
-    appeals_by_attempt = {
-        appeal.attempt_id: appeal
-        for appeal in db.scalars(select(Appeal).where(Appeal.attempt_id.in_(attempt_ids)))
-    }
-    reviews_by_appeal: dict[str, AppealReview] = {}
-    if appeals_by_attempt:
-        appeal_ids = [appeal.id for appeal in appeals_by_attempt.values()]
-        reviews_by_appeal = {
-            review.appeal_id: review
-            for review in db.scalars(
-                select(AppealReview).where(AppealReview.appeal_id.in_(appeal_ids))
-            )
-        }
-    return [
-        attempt_view(
-            item,
-            db,
-            appeal=(appeal := appeals_by_attempt.get(item.id)),
-            review=reviews_by_appeal.get(appeal.id) if appeal else None,
-        )
-        for item in rows
-    ]
+    return attempt_views(db, user.id, course_id=course_id)

@@ -10,9 +10,10 @@ import userEvent from "@testing-library/user-event";
 import katex from "katex";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { studyToolCategories, studyTools } from "../studyTools";
-import type { StudyToolCategory } from "../studyToolCatalog";
+import type { StudyToolId } from "../studyToolCatalog";
 import {
   clearStudyToolCategoryCache,
+  getCachedStudyToolChunk,
   loadStudyToolCategory,
 } from "../studyTools/categoryLoader";
 import type { StudyToolCategoryModule } from "../studyTools/shared";
@@ -23,10 +24,8 @@ import { StudyTools } from "./StudyTools";
 const categoryLoaderOverrides = vi.hoisted(() => ({
   nextLoad: null as
     | ((
-        category: StudyToolCategory,
-        actual: (
-          category: StudyToolCategory,
-        ) => Promise<StudyToolCategoryModule>,
+        toolId: StudyToolId,
+        actual: (toolId: StudyToolId) => Promise<StudyToolCategoryModule>,
       ) => Promise<StudyToolCategoryModule>)
     | null,
 }));
@@ -36,14 +35,14 @@ vi.mock("../studyTools/categoryLoader", async (importOriginal) => {
     await importOriginal<typeof import("../studyTools/categoryLoader")>();
   return {
     ...actual,
-    loadStudyToolCategory: (category: StudyToolCategory) => {
+    loadStudyToolChunkForTool: (toolId: StudyToolId) => {
       if (categoryLoaderOverrides.nextLoad) {
         return categoryLoaderOverrides.nextLoad(
-          category,
-          actual.loadStudyToolCategory,
+          toolId,
+          actual.loadStudyToolChunkForTool,
         );
       }
-      return actual.loadStudyToolCategory(category);
+      return actual.loadStudyToolChunkForTool(toolId);
     },
   };
 });
@@ -1075,6 +1074,25 @@ describe("materials and chemical engineering tools", () => {
         screen.getByRole("heading", { name: "Buffer pH", level: 2 }),
       ).toBeInTheDocument();
       expect(screen.queryByText(/Loading Buffer pH calculator/)).toBeNull();
+
+      // Opening a facilities-core tool loads only facilities-core, not facilities-energy-nuclear
+      rerender(<StudyTools toolId="habitat-ledger" courses={[]} />);
+      expect(
+        await screen.findByRole("button", { name: "Calculate" }),
+      ).toBeInTheDocument();
+      expect(getCachedStudyToolChunk("facilities-core")).not.toBeNull();
+      expect(getCachedStudyToolChunk("facilities-energy-nuclear")).toBeNull();
+
+      // Switching to a facilities-energy-nuclear tool loads its separate sub-chunk on demand
+      rerender(
+        <StudyTools toolId="plasma-lawson-vacuum-conductance" courses={[]} />,
+      );
+      expect(
+        await screen.findByRole("button", { name: "Calculate" }),
+      ).toBeInTheDocument();
+      expect(
+        getCachedStudyToolChunk("facilities-energy-nuclear"),
+      ).not.toBeNull();
     } finally {
       await Promise.all(
         studyToolCategories.map((cat) => loadStudyToolCategory(cat.id)),
@@ -1091,14 +1109,14 @@ describe("materials and chemical engineering tools", () => {
     try {
       // 1. Chunk load rejection -> clean user-facing alert + Reload page + Retry recovery
       let attempts = 0;
-      categoryLoaderOverrides.nextLoad = (cat, actual) => {
+      categoryLoaderOverrides.nextLoad = (id, actual) => {
         attempts += 1;
         if (attempts === 1) {
           return Promise.reject(
             new Error("TypeError: Failed to fetch dynamically imported module"),
           );
         }
-        return actual(cat);
+        return actual(id);
       };
 
       const firstRender = render(<StudyTools toolId="dilution" courses={[]} />);
@@ -1132,9 +1150,9 @@ describe("materials and chemical engineering tools", () => {
           rejectFoundational = reject;
         },
       );
-      categoryLoaderOverrides.nextLoad = (cat, actual) => {
-        if (cat === "foundational") return foundationalPromise;
-        return actual(cat);
+      categoryLoaderOverrides.nextLoad = (id, actual) => {
+        if (id === "dilution") return foundationalPromise;
+        return actual(id);
       };
 
       const { rerender, unmount } = render(
@@ -1156,8 +1174,8 @@ describe("materials and chemical engineering tools", () => {
 
       // 3. activeCategoryModule loaded without selectedTool -> role="alert" + console.error (not stuck aria-busy)
       clearStudyToolCategoryCache();
-      categoryLoaderOverrides.nextLoad = async (cat) => ({
-        category: cat,
+      categoryLoaderOverrides.nextLoad = async () => ({
+        category: "foundational",
         specs: [],
         calculate: () => [],
         buildCurve: () => null,

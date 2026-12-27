@@ -876,11 +876,23 @@ describe("bench practice", () => {
           return originalAppend(...nodes);
         });
 
+      const downloadBtn = screen.getByRole("button", {
+        name: "Download debrief (.json)",
+      });
+      const downloadControl = downloadBtn.closest(
+        ".copy-control",
+      ) as HTMLElement;
+      expect(downloadControl).not.toBeNull();
+      const downloadStatus = downloadControl.querySelector(
+        ".copy-status",
+      ) as HTMLElement;
+      expect(downloadStatus).toHaveAttribute("aria-live", "polite");
+      expect(downloadStatus).toHaveAttribute("aria-atomic", "true");
+      expect(downloadStatus).toHaveAttribute("data-state", "idle");
+
       vi.useFakeTimers();
       act(() => {
-        fireEvent.click(
-          screen.getByRole("button", { name: "Download debrief (.json)" }),
-        );
+        fireEvent.click(downloadBtn);
       });
       expect(createObjectURL).toHaveBeenCalledTimes(1);
       const blob = createObjectURL.mock.calls[0][0] as Blob;
@@ -888,7 +900,30 @@ describe("bench practice", () => {
       expect(blob.type).toContain("application/json");
       expect(capturedDownload).toBe(`${protocol.id}-seed-31415-debrief.json`);
       expect(anchorClick).toHaveBeenCalledTimes(1);
+      expect(downloadBtn).toHaveAttribute("data-downloaded", "");
+      expect(downloadStatus).toHaveAttribute("data-state", "downloaded");
+      expect(downloadStatus.textContent).toBe("Downloaded debrief JSON.");
       expect(revokeObjectURL).not.toHaveBeenCalled();
+
+      // Repeat click appends \u00A0 for VoiceOver live-region dedup
+      act(() => {
+        fireEvent.click(downloadBtn);
+      });
+      expect(downloadStatus.textContent).toBe("Downloaded debrief JSON.\u00A0");
+
+      // Failure path when URL.createObjectURL throws announces Download failed
+      const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+      createObjectURL.mockImplementationOnce(() => {
+        throw new Error("Blob blocked");
+      });
+      act(() => {
+        fireEvent.click(downloadBtn);
+      });
+      expect(downloadBtn).toHaveAttribute("data-failed", "");
+      expect(downloadStatus).toHaveAttribute("data-state", "failed");
+      expect(downloadStatus.textContent).toBe("Download failed");
+      warnSpy.mockRestore();
+
       act(() => {
         vi.advanceTimersByTime(10_000);
       });

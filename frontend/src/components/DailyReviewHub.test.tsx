@@ -1,8 +1,16 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { api } from "../api";
 import type {
+  CardReviewResult,
   CardSchedule,
   CourseSummary,
   CurriculumMap,
@@ -14,6 +22,7 @@ import { DailyReviewHub } from "./DailyReviewHub";
 
 afterEach(() => {
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
 
 const courses: CourseSummary[] = [
@@ -81,6 +90,26 @@ const curriculum: CurriculumMap = {
       advanced_or_queued_course_ids: [],
       hands_on_projects: [],
     },
+    {
+      id: "track-both",
+      title: "Bioanalytical Cryo Track",
+      goal: "Combined cryobiology and mass spectrometry studies.",
+      non_credential_disclaimer: "Self-study only.",
+      foundation_course_ids: ["cryobiology"],
+      core_course_ids: ["mass-spec"],
+      advanced_or_queued_course_ids: [],
+      hands_on_projects: [],
+    },
+    {
+      id: "track-unenrolled",
+      title: "Plasma Physics Track",
+      goal: "Unenrolled plasma course.",
+      non_credential_disclaimer: "Self-study only.",
+      foundation_course_ids: [],
+      core_course_ids: ["plasma-physics"],
+      advanced_or_queued_course_ids: [],
+      hands_on_projects: [],
+    },
   ],
 };
 
@@ -131,11 +160,8 @@ function makeQueue(
       due: 1,
       new: 1,
       upcoming: 1,
-      total_due_all_courses: 1,
-      total_new_all_courses: 1,
-      returned: 2,
     },
-    limit: 40,
+    limit: 50,
     due: [
       makeCard("cryobiology", "Cryobiology & Biopreservation", "cryo-due-1", {
         schedule: makeSchedule({ due: true }),
@@ -168,7 +194,22 @@ describe("DailyReviewHub cross-course spaced retrieval", () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
-  it("loads cross-course queue with AbortController cleanup, runs Focus Mode with guarded keyboard shortcuts, and updates progress", async () => {
+  it("serializes repeated course_id query parameters in api.dailyReviewQueue", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(
+        new Response(JSON.stringify(makeQueue()), { status: 200 }),
+      );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await api.dailyReviewQueue({ courseIds: ["cryobiology", "mass-spec"] });
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/v1/reviews?course_id=cryobiology&course_id=mass-spec",
+      expect.objectContaining({ method: "GET", credentials: "include" }),
+    );
+  });
+
+  it("loads cross-course queue with AbortController cleanup, runs Focus Mode with guarded keyboard shortcuts, restores focus, and updates progress", async () => {
     const user = userEvent.setup();
     let capturedSignal: AbortSignal | undefined;
     const queueSpy = vi
@@ -253,16 +294,17 @@ describe("DailyReviewHub cross-course spaced retrieval", () => {
     expect(progressBar).toHaveAttribute("value", "0");
     expect(progressBar).toHaveAttribute("max", "2");
 
-    // Persistent polite live region with NO nested role="status"
+    // Persistent polite live region with NO nested role="status" and semantic data-state
     const liveStatus = container.querySelector(
       ".review-hub-status",
     ) as HTMLElement;
     expect(liveStatus).toHaveAttribute("aria-live", "polite");
     expect(liveStatus).toHaveAttribute("aria-atomic", "true");
+    expect(liveStatus).toHaveAttribute("data-state", "idle");
     expect(liveStatus).not.toHaveAttribute("role");
     expect(liveStatus.querySelector('[role="status"], [aria-live]')).toBeNull();
 
-    // Shortcut guards: IME composing, modifiers, input, textarea, select, button, link, contentEditable
+    // Shortcut guards: IME composing, modifiers, input, textarea, select, button, link, contentEditable for Space
     fireEvent.keyDown(window, { key: " ", isComposing: true });
     expect(screen.queryByText("Answer for cryo-due-1")).toBeNull();
 
@@ -306,24 +348,32 @@ describe("DailyReviewHub cross-course spaced retrieval", () => {
     await user.keyboard("3");
     expect(reviewSpy).not.toHaveBeenCalled();
 
-    // Space reveals answer when focus is outside blocked elements
-    await user.keyboard(" ");
+    // Clicking "Reveal answer" leaves focus on "Hide answer" button
+    await user.click(revealBtn);
     expect(screen.getByText("Answer for cryo-due-1")).toBeInTheDocument();
+    const hideBtn = screen.getByRole("button", { name: "Hide answer" });
+    expect(hideBtn).toHaveFocus();
 
-    // Rating shortcuts blocked during composing / modifier / focus on button
+    // Rating shortcuts remain blocked during composing, modifiers, or inside editable inputs
     fireEvent.keyDown(window, { key: "3", isComposing: true });
     fireEvent.keyDown(window, { key: "3", metaKey: true });
-    revealBtn.focus();
-    fireEvent.keyDown(revealBtn, { key: "3" });
+    scratchInput.focus();
+    fireEvent.keyDown(scratchInput, { key: "3" });
     expect(reviewSpy).not.toHaveBeenCalled();
 
-    // Pressing "3" rates card 1 as "good" and advances to card 2
-    revealBtn.blur();
+    // Pressing "3" while focus is on "Hide answer" button IMMEDIATELY rates card 1
+    // AND restores focus to the next card's heading (never document.body)
+    hideBtn.focus();
+    expect(hideBtn).toHaveFocus();
     await user.keyboard("3");
     expect(reviewSpy).toHaveBeenCalledWith("cryobiology", "cryo-due-1", "good");
-    expect(
-      await screen.findByText("Question for ms-new-1"),
-    ).toBeInTheDocument();
+    const nextCardHeading = await screen.findByRole("heading", {
+      name: "Question for ms-new-1",
+      level: 3,
+    });
+    expect(nextCardHeading).toHaveFocus();
+    expect(document.activeElement).not.toBe(document.body);
+    expect(liveStatus).toHaveAttribute("data-state", "saved");
     expect(liveStatus).toHaveTextContent(
       /Saved “good”\. Next review in 6 days/,
     );
@@ -333,14 +383,17 @@ describe("DailyReviewHub cross-course spaced retrieval", () => {
       }),
     ).toHaveAttribute("value", "1");
 
-    // Reveal card 2 via Space and rate "4" (easy) to reach caught-up state
+    // Space reveals card 2 immediately from focused card heading, and "4" finishes session and focuses caught-up heading
     await user.keyboard(" ");
     expect(screen.getByText("Answer for ms-new-1")).toBeInTheDocument();
     await user.keyboard("4");
     expect(reviewSpy).toHaveBeenCalledWith("mass-spec", "ms-new-1", "easy");
-    expect(
-      await screen.findByText(/All active cards in this view are caught up/),
-    ).toBeInTheDocument();
+    const caughtUpHeading = await screen.findByRole("heading", {
+      name: /All active cards in this view are caught up/,
+      level: 3,
+    });
+    expect(caughtUpHeading).toHaveFocus();
+    expect(document.activeElement).not.toBe(document.body);
     expect(
       screen.getByRole("progressbar", {
         name: "Session progress: 2 of 2 active cards reviewed",
@@ -352,7 +405,7 @@ describe("DailyReviewHub cross-course spaced retrieval", () => {
     expect(capturedSignal?.aborted).toBe(true);
   });
 
-  it("filters by degree track and course, supports clear filters, and recovers from fetch errors", async () => {
+  it("filters server-side by degree track (sending courseIds), handles empty track enrollment locally, filters by course, and recovers from errors", async () => {
     const user = userEvent.setup();
     const queueSpy = vi
       .spyOn(api, "dailyReviewQueue")
@@ -360,12 +413,25 @@ describe("DailyReviewHub cross-course spaced retrieval", () => {
       .mockResolvedValueOnce(makeQueue())
       .mockResolvedValueOnce(
         makeQueue({
-          counts: { due: 0, new: 1, upcoming: 0 },
+          counts: { due: 0, new: 1, upcoming: 4 },
           due: [],
-          upcoming: [],
+          new: [
+            makeCard("mass-spec", "Mass Spectrometry & Proteomics", "ms-new-1"),
+          ],
         }),
       )
-      .mockResolvedValueOnce(makeQueue());
+      .mockResolvedValueOnce(
+        makeQueue({
+          counts: { due: 1, new: 1, upcoming: 3 },
+        }),
+      )
+      .mockResolvedValueOnce(
+        makeQueue({
+          counts: { due: 0, new: 1, upcoming: 0 },
+          due: [],
+        }),
+      )
+      .mockResolvedValue(makeQueue());
 
     render(
       <DailyReviewHub
@@ -384,32 +450,79 @@ describe("DailyReviewHub cross-course spaced retrieval", () => {
       await screen.findByText("Question for cryo-due-1"),
     ).toBeInTheDocument();
 
-    // Filter by Analytical Chemistry degree track -> shows only mass-spec card
+    // Filter by Analytical Chemistry degree track -> server-side fetch with courseIds: ["mass-spec"]
     await user.selectOptions(
       screen.getByRole("combobox", { name: "Degree track" }),
       "track-analytical",
     );
-    expect(screen.getByText("Question for ms-new-1")).toBeInTheDocument();
-    expect(screen.queryByText("Question for cryo-due-1")).toBeNull();
+    expect(
+      await screen.findByText("Question for ms-new-1"),
+    ).toBeInTheDocument();
+    expect(queueSpy).toHaveBeenLastCalledWith({
+      courseIds: ["mass-spec"],
+      signal: expect.any(AbortSignal),
+    });
+    const summary = screen.getByLabelText("Daily review summary");
+    expect(
+      within(summary).getByText("Scheduled later").nextElementSibling,
+    ).toHaveTextContent("4");
+    expect(screen.queryByRole("table")).toBeNull();
 
-    // Filter by specific course -> passes courseId to API
+    // Multi-course degree track passes all enrolled track course IDs
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Degree track" }),
+      "track-both",
+    );
+    expect(
+      await screen.findByText("Question for cryo-due-1"),
+    ).toBeInTheDocument();
+    expect(queueSpy).toHaveBeenLastCalledWith({
+      courseIds: ["cryobiology", "mass-spec"],
+      signal: expect.any(AbortSignal),
+    });
+
+    // Track with 0 enrolled courses skips network call and shows clean empty-filter state
+    const callsBeforeUnenrolled = queueSpy.mock.calls.length;
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Degree track" }),
+      "track-unenrolled",
+    );
+    expect(
+      await screen.findByText(
+        /No retrieval cards match the current course or degree-track filter/,
+      ),
+    ).toBeInTheDocument();
+    expect(queueSpy).toHaveBeenCalledTimes(callsBeforeUnenrolled);
+    const emptySummary = screen.getByLabelText("Daily review summary");
+    expect(
+      within(emptySummary).getByText("Due now").nextElementSibling,
+    ).toHaveTextContent("0");
+    expect(
+      within(emptySummary).getByText("Not yet reviewed").nextElementSibling,
+    ).toHaveTextContent("0");
+    expect(
+      within(emptySummary).getByText("Scheduled later").nextElementSibling,
+    ).toHaveTextContent("0");
+
+    // Reset track and filter by specific course -> passes courseId to API
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Degree track" }),
+      "",
+    );
+    await screen.findByText("Question for ms-new-1");
     await user.selectOptions(
       screen.getByRole("combobox", { name: "Course" }),
       "mass-spec",
     );
-    await act(async () => {
-      await Promise.resolve();
-    });
-    expect(queueSpy).toHaveBeenLastCalledWith({
-      courseId: "mass-spec",
-      signal: expect.any(AbortSignal),
+    await waitFor(() => {
+      expect(queueSpy).toHaveBeenLastCalledWith({
+        courseId: "mass-spec",
+        signal: expect.any(AbortSignal),
+      });
     });
 
     // Clear filters resets both selects
     await user.click(screen.getByRole("button", { name: "Clear filters" }));
-    expect(
-      await screen.findByText("Question for cryo-due-1"),
-    ).toBeInTheDocument();
     expect(screen.getByRole("combobox", { name: "Degree track" })).toHaveValue(
       "",
     );
@@ -422,7 +535,6 @@ describe("DailyReviewHub cross-course spaced retrieval", () => {
         counts: { due: 0, new: 0, upcoming: 0 },
         due: [],
         new: [],
-        upcoming: [],
       }),
     );
 
@@ -433,44 +545,46 @@ describe("DailyReviewHub cross-course spaced retrieval", () => {
     ).toHaveAttribute("href", "#/courses");
   });
 
-  it("offers Load next batch when a limited batch finishes with more queued cards on the server", async () => {
+  it("labels capped batches explicitly and keeps Load next batch enabled under a degree-track filter", async () => {
     const user = userEvent.setup();
     const queueSpy = vi
       .spyOn(api, "dailyReviewQueue")
-      .mockResolvedValueOnce(
-        makeQueue({
-          counts: {
-            due: 2,
-            new: 0,
-            upcoming: 0,
-            total_due_all_courses: 2,
-            total_new_all_courses: 0,
-            returned: 1,
-          },
-          limit: 1,
-          new: [],
-        }),
-      )
+      .mockResolvedValueOnce(makeQueue())
       .mockResolvedValueOnce(
         makeQueue({
           counts: {
             due: 1,
-            new: 0,
-            upcoming: 1,
-            total_due_all_courses: 1,
-            total_new_all_courses: 0,
-            returned: 1,
+            new: 159,
+            upcoming: 5,
           },
           limit: 1,
           due: [
             makeCard(
               "cryobiology",
               "Cryobiology & Biopreservation",
-              "cryo-due-2",
+              "cryo-due-1",
               { schedule: makeSchedule({ due: true }) },
             ),
           ],
           new: [],
+        }),
+      )
+      .mockResolvedValueOnce(
+        makeQueue({
+          counts: {
+            due: 0,
+            new: 159,
+            upcoming: 6,
+          },
+          limit: 1,
+          due: [],
+          new: [
+            makeCard(
+              "cryobiology",
+              "Cryobiology & Biopreservation",
+              "cryo-new-2",
+            ),
+          ],
         }),
       );
     vi.spyOn(api, "reviewCard").mockResolvedValueOnce({
@@ -481,22 +595,351 @@ describe("DailyReviewHub cross-course spaced retrieval", () => {
     });
 
     render(
-      <DailyReviewHub hasSession courses={courses} enrollments={enrollments} />,
+      <DailyReviewHub
+        hasSession
+        courses={courses}
+        enrollments={enrollments}
+        curriculum={curriculum}
+      />,
+    );
+
+    expect(
+      await screen.findByText("Question for cryo-due-1"),
+    ).toBeInTheDocument();
+
+    // Select degree track with server counts exceeding the loaded batch
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Degree track" }),
+      "track-cryo",
+    );
+    expect(
+      await screen.findByRole("progressbar", {
+        name: "Current batch: 0 of 1 loaded card reviewed (160 total active)",
+      }),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Reveal answer" }));
+    await user.click(screen.getByRole("button", { name: /^Good:/ }));
+
+    const batchHeading = await screen.findByRole("heading", {
+      name: /Batch complete\. 159 more cards remain in your queue\./,
+      level: 3,
+    });
+    expect(batchHeading).toHaveFocus();
+    expect(
+      screen.getByRole("progressbar", {
+        name: "Current batch: 1 of 1 loaded card reviewed (159 total active)",
+      }),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Load next batch" }));
+    expect(
+      await screen.findByText("Question for cryo-new-2"),
+    ).toBeInTheDocument();
+    expect(queueSpy).toHaveBeenCalledTimes(3);
+    expect(queueSpy).toHaveBeenLastCalledWith({
+      courseIds: ["cryobiology"],
+      signal: expect.any(AbortSignal),
+    });
+  });
+
+  it("shows role='alert', preserves active card and reviewedCount, and re-enables buttons when api.reviewCard rejects", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(api, "dailyReviewQueue").mockResolvedValue(makeQueue());
+    vi.spyOn(api, "reviewCard").mockRejectedValueOnce(
+      new Error("Rating save failed"),
+    );
+
+    render(
+      <DailyReviewHub
+        hasSession
+        courses={courses}
+        enrollments={enrollments}
+        curriculum={curriculum}
+      />,
     );
 
     expect(
       await screen.findByText("Question for cryo-due-1"),
     ).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Reveal answer" }));
-    await user.click(screen.getByRole("button", { name: /^Good:/ }));
+    const goodBtn = screen.getByRole("button", { name: /^Good:/ });
+    await user.click(goodBtn);
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Rating save failed",
+    );
+    // Card remains active and revealed, reviewedCount stays 0, buttons re-enabled
+    expect(screen.getByText("Question for cryo-due-1")).toBeInTheDocument();
+    expect(screen.getByText("Answer for cryo-due-1")).toBeInTheDocument();
+    expect(
+      screen.getByRole("progressbar", {
+        name: "Session progress: 0 of 2 active cards reviewed",
+      }),
+    ).toHaveAttribute("value", "0");
+    for (const btn of within(
+      screen.getByRole("group", {
+        name: "Rate your recall for card cryo-due-1",
+      }),
+    ).getAllByRole("button")) {
+      expect(btn).toBeEnabled();
+    }
+  });
+
+  it("renders list view with self-assessment disclaimer and schedule summary when Focus mode is toggled off, disables global shortcuts, and restores focus on list rating", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(api, "dailyReviewQueue").mockResolvedValue(makeQueue());
+    const reviewSpy = vi.spyOn(api, "reviewCard").mockResolvedValueOnce({
+      card_id: "cryo-due-1",
+      lesson_id: "cryobiology-1",
+      rating: "good",
+      schedule: makeSchedule({ interval_days: 6, review_count: 2 }),
+    });
+
+    render(
+      <DailyReviewHub
+        hasSession
+        courses={courses}
+        enrollments={enrollments}
+        curriculum={curriculum}
+      />,
+    );
 
     expect(
-      await screen.findByText(/Batch complete\. 1 more card remains/),
+      await screen.findByText("Question for cryo-due-1"),
     ).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Load next batch" }));
+
+    const focusToggle = screen.getByRole("button", { name: "Focus mode" });
+    expect(focusToggle).toHaveAttribute("aria-pressed", "true");
+    await user.click(focusToggle);
+    expect(focusToggle).toHaveAttribute("aria-pressed", "false");
+
+    const list = screen.getByRole("list", { name: "Active retrieval cards" });
+    expect(list.tagName).toBe("OL");
     expect(
-      await screen.findByText("Question for cryo-due-2"),
+      within(list).getByText("Question for cryo-due-1"),
     ).toBeInTheDocument();
-    expect(queueSpy).toHaveBeenCalledTimes(2);
+    expect(within(list).getByText("Question for ms-new-1")).toBeInTheDocument();
+
+    // Shared CardRatingControls restores self-assessment disclaimer & describeSchedule in List Mode
+    const firstCardItem = within(list).getAllByRole("listitem")[0];
+    await user.click(within(firstCardItem).getByText("Reveal answer"));
+    expect(
+      within(firstCardItem).getByText(
+        /This is a self-assessment, not a score\./,
+      ),
+    ).toBeInTheDocument();
+    expect(
+      within(firstCardItem).getByText("Due for review now."),
+    ).toBeInTheDocument();
+
+    // Global Space / 1-4 shortcuts are disabled in List Mode
+    fireEvent.keyDown(window, { key: " " });
+    fireEvent.keyDown(window, { key: "3" });
+    expect(reviewSpy).not.toHaveBeenCalled();
+
+    // Rating in List Mode moves focus to the next card's heading
+    await user.click(
+      within(firstCardItem).getByRole("button", { name: /^Good:/ }),
+    );
+    expect(reviewSpy).toHaveBeenCalledWith("cryobiology", "cryo-due-1", "good");
+    const remainingHeading = await screen.findByRole("heading", {
+      name: "Question for ms-new-1",
+      level: 3,
+    });
+    expect(remainingHeading).toHaveFocus();
+    expect(document.activeElement).not.toBe(document.body);
+  });
+
+  it("aborts an in-flight dailyReviewQueue request and ignores late resolves or AbortErrors when switching Course", async () => {
+    const user = userEvent.setup();
+    let firstSignal: AbortSignal | undefined;
+    let resolveFirst!: (queue: DailyReviewQueue) => void;
+    let rejectFirst!: (reason: unknown) => void;
+    const firstPromise = new Promise<DailyReviewQueue>((resolve, reject) => {
+      resolveFirst = resolve;
+      rejectFirst = reject;
+    });
+
+    const queueSpy = vi
+      .spyOn(api, "dailyReviewQueue")
+      .mockImplementationOnce((options) => {
+        firstSignal = options?.signal;
+        return firstPromise;
+      })
+      .mockResolvedValueOnce(
+        makeQueue({
+          counts: { due: 0, new: 1, upcoming: 0 },
+          due: [],
+          new: [
+            makeCard(
+              "mass-spec",
+              "Mass Spectrometry & Proteomics",
+              "ms-filtered",
+            ),
+          ],
+        }),
+      );
+
+    render(
+      <DailyReviewHub
+        hasSession
+        courses={courses}
+        enrollments={enrollments}
+        curriculum={curriculum}
+      />,
+    );
+
+    expect(queueSpy).toHaveBeenCalledTimes(1);
+    expect(firstSignal?.aborted).toBe(false);
+
+    // Switch course while first request is still pending
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Course" }),
+      "mass-spec",
+    );
+    expect(firstSignal?.aborted).toBe(true);
+    expect(
+      await screen.findByText("Question for ms-filtered"),
+    ).toBeInTheDocument();
+
+    // Late resolution of aborted first promise must be ignored
+    await act(async () => {
+      resolveFirst(makeQueue());
+      await firstPromise;
+    });
+    expect(screen.getByText("Question for ms-filtered")).toBeInTheDocument();
+    expect(screen.queryByText("Question for cryo-due-1")).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
+
+    // Also verify AbortError on a subsequent filter switch does not show an alert
+    let secondSignal: AbortSignal | undefined;
+    const abortPromise = new Promise<DailyReviewQueue>((_resolve, reject) => {
+      rejectFirst = reject;
+    });
+    queueSpy
+      .mockImplementationOnce((options) => {
+        secondSignal = options?.signal;
+        return abortPromise;
+      })
+      .mockResolvedValueOnce(
+        makeQueue({
+          counts: { due: 1, new: 0, upcoming: 0 },
+          due: [
+            makeCard(
+              "cryobiology",
+              "Cryobiology & Biopreservation",
+              "cryo-only",
+              { schedule: makeSchedule({ due: true }) },
+            ),
+          ],
+          new: [],
+        }),
+      );
+
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Course" }),
+      "",
+    );
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Course" }),
+      "cryobiology",
+    );
+    expect(secondSignal?.aborted).toBe(true);
+
+    const abortErr = new Error("Aborted");
+    abortErr.name = "AbortError";
+    await act(async () => {
+      rejectFirst(abortErr);
+      await abortPromise.catch(() => {});
+    });
+
+    expect(
+      await screen.findByText("Question for cryo-only"),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("prevents synchronous double-POST on rapid double-tap and ignores stale reviewCard settlement after filter switch", async () => {
+    const user = userEvent.setup();
+    let resolveReview!: (value: CardReviewResult) => void;
+    const deferredReview = new Promise<CardReviewResult>((resolve) => {
+      resolveReview = resolve;
+    });
+
+    vi.spyOn(api, "dailyReviewQueue")
+      .mockResolvedValueOnce(makeQueue())
+      .mockResolvedValueOnce(
+        makeQueue({
+          counts: { due: 0, new: 1, upcoming: 2 },
+          due: [],
+          new: [
+            makeCard(
+              "mass-spec",
+              "Mass Spectrometry & Proteomics",
+              "ms-fresh-only",
+            ),
+          ],
+        }),
+      );
+    const reviewSpy = vi
+      .spyOn(api, "reviewCard")
+      .mockReturnValueOnce(deferredReview);
+
+    render(
+      <DailyReviewHub
+        hasSession
+        courses={courses}
+        enrollments={enrollments}
+        curriculum={curriculum}
+      />,
+    );
+
+    expect(
+      await screen.findByText("Question for cryo-due-1"),
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Reveal answer" }));
+
+    // Synchronous double-tap of "3" fires only ONE POST
+    fireEvent.keyDown(window, { key: "3" });
+    fireEvent.keyDown(window, { key: "3" });
+    expect(reviewSpy).toHaveBeenCalledTimes(1);
+
+    // Switch course filter while reviewCard is still pending
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Course" }),
+      "mass-spec",
+    );
+    expect(
+      await screen.findByText("Question for ms-fresh-only"),
+    ).toBeInTheDocument();
+
+    // Now the stale reviewCard from the prior filter resolves -> must NOT corrupt new filter's queue or reviewedCount
+    await act(async () => {
+      resolveReview({
+        card_id: "cryo-due-1",
+        lesson_id: "cryobiology-1",
+        rating: "good",
+        schedule: makeSchedule({ interval_days: 6, review_count: 2 }),
+      });
+      await deferredReview;
+    });
+
+    expect(screen.getByText("Question for ms-fresh-only")).toBeInTheDocument();
+    const summary = screen.getByLabelText("Daily review summary");
+    expect(
+      within(summary).getByText("Not yet reviewed").nextElementSibling,
+    ).toHaveTextContent("1");
+    expect(
+      within(summary).getByText("Scheduled later").nextElementSibling,
+    ).toHaveTextContent("2");
+    expect(
+      screen.getByRole("progressbar", {
+        name: "Session progress: 0 of 1 active card reviewed",
+      }),
+    ).toHaveAttribute("value", "0");
+    // Rating buttons on the new filter must remain enabled (not stuck disabled)
+    await user.click(screen.getByRole("button", { name: "Reveal answer" }));
+    expect(screen.getByRole("button", { name: /^Good:/ })).toBeEnabled();
   });
 });

@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import App from "./App";
 import { api, ApiError } from "./api";
+import { ChunkErrorBoundary } from "./components/ChunkErrorBoundary";
 import { PINNED_TRACKS_STORAGE_KEY } from "./pinnedTracks";
 import type {
   AssessmentPlan,
@@ -2284,5 +2285,228 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
       "aria-current",
       "page",
     );
+  });
+
+  it("clears stale learningSummary counts when a subsequent learningSummary fetch fails on revisit", async () => {
+    const user = userEvent.setup();
+    const bioCourse: Course = {
+      id: "biophysics",
+      title: "Biophysics",
+      description: "Mechanics and transport in living systems.",
+      domain: "Life sciences",
+      level: "Year 3",
+      maturity: "partial",
+      version: "0.3.0",
+      lesson_count: 10,
+      limitations: [],
+      prerequisites: {
+        course_ids: [],
+        recommended_course_ids: [],
+        concurrent_course_ids: [],
+        knowledge: [],
+        statement: "",
+      },
+      outcomes: [],
+      lesson_objectives: [],
+      modules: [],
+      weeks: [],
+      syllabus_markdown: "Biophysics syllabus.",
+      license: "CC-BY-4.0",
+      review_status: "unreviewed",
+      assessment_policy: {},
+    };
+
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: { id: "guest-stale", email: null, is_guest: true },
+      csrf_token: "token",
+    });
+    vi.spyOn(api, "courses").mockResolvedValue([bioCourse]);
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    vi.spyOn(api, "curriculum").mockResolvedValue({
+      schema_version: "1.0",
+      description: "Test map",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+    });
+    vi.spyOn(api, "enrollments").mockResolvedValue([
+      {
+        course_id: "biophysics",
+        content_version: "0.3.0",
+        created_at: "2026-01-01T00:00:00Z",
+      },
+    ]);
+    vi.spyOn(api, "bookmarks").mockResolvedValue([]);
+    vi.spyOn(api, "learningSummary")
+      .mockResolvedValueOnce({
+        courses: [
+          {
+            course_id: "biophysics",
+            completed_lessons: 4,
+            total_lessons: 10,
+            due_cards: 7,
+            new_cards: 0,
+            scheduled_cards: 5,
+            total_cards: 12,
+            attempted_questions: 3,
+            total_questions: 15,
+            next_lesson_id: "biophysics-5",
+            next_lesson_title: "Membrane potentials",
+          },
+        ],
+      })
+      .mockRejectedValueOnce(new ApiError("Service unavailable", 503));
+
+    window.location.hash = "/learning";
+    render(<App />);
+
+    expect(await screen.findByText("7 cards due")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Start daily review (7 due)" }),
+    ).toBeInTheDocument();
+
+    // Navigate away and back to trigger a second summary fetch that rejects
+    await user.click(screen.getByRole("link", { name: "Course catalog" }));
+    await screen.findByRole("heading", { name: "Course catalog" });
+
+    await user.click(screen.getByRole("link", { name: /My learning/ }));
+    expect(
+      await screen.findByText(
+        "Per-course reading and review counts are temporarily unavailable.",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("7 cards due")).toBeNull();
+    expect(
+      screen.queryByRole("link", { name: "Start daily review (7 due)" }),
+    ).toBeNull();
+    expect(screen.queryByText("4 / 10 lessons marked read")).toBeNull();
+  });
+
+  it("catches lazy view errors inside ChunkErrorBoundary with Retry, Reload page, and resetKey recovery", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    let shouldThrow = true;
+    function FlakyView() {
+      if (shouldThrow) {
+        throw new Error("Failed to fetch dynamically imported module");
+      }
+      return <h2>Recovered lazy view</h2>;
+    }
+
+    const onReload = vi.fn();
+    const { rerender } = render(
+      <ChunkErrorBoundary
+        resetKey="route-a"
+        label="daily review"
+        onReload={onReload}
+      >
+        <FlakyView />
+      </ChunkErrorBoundary>,
+    );
+
+    const alert = screen.getByRole("alert");
+    expect(alert).toHaveTextContent("Unable to load daily review");
+    await user.click(
+      within(alert).getByRole("button", { name: "Reload page" }),
+    );
+    expect(onReload).toHaveBeenCalledTimes(1);
+
+    // Retry re-renders children cleanly once transient failure resolves
+    shouldThrow = false;
+    await user.click(within(alert).getByRole("button", { name: "Retry" }));
+    expect(
+      screen.getByRole("heading", { name: "Recovered lazy view" }),
+    ).toBeInTheDocument();
+
+    // Changing resetKey clears a failed boundary automatically (route switch recovery)
+    shouldThrow = true;
+    rerender(
+      <ChunkErrorBoundary
+        resetKey="route-b"
+        label="daily review"
+        onReload={onReload}
+      >
+        <FlakyView />
+      </ChunkErrorBoundary>,
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Unable to load daily review",
+    );
+
+    shouldThrow = false;
+    rerender(
+      <ChunkErrorBoundary
+        resetKey="route-c"
+        label="daily review"
+        onReload={onReload}
+      >
+        <FlakyView />
+      </ChunkErrorBoundary>,
+    );
+    expect(
+      screen.getByRole("heading", { name: "Recovered lazy view" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("isolates a failing lazy route chunk inside App without white-screening navigation", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+
+    vi.resetModules();
+    vi.doMock("./components/InstructorReview", () => ({
+      InstructorReview: () => {
+        throw new Error("Loading chunk InstructorReview failed");
+      },
+    }));
+
+    try {
+      const [{ default: FreshApp }, { api: freshApi }] = await Promise.all([
+        import("./App"),
+        import("./api"),
+      ]);
+      vi.spyOn(freshApi, "session").mockResolvedValue({
+        user: { id: "reviewer-1", email: "rev@example.org", is_guest: false },
+        csrf_token: "token",
+        can_review: true,
+      });
+      vi.spyOn(freshApi, "courses").mockResolvedValue([]);
+      vi.spyOn(freshApi, "sources").mockResolvedValue([]);
+      vi.spyOn(freshApi, "curriculum").mockResolvedValue({
+        schema_version: "1.0",
+        description: "Test map",
+        nodes: [],
+        pathways: [],
+        alignment_maps: [],
+      });
+      vi.spyOn(freshApi, "enrollments").mockResolvedValue([]);
+      vi.spyOn(freshApi, "bookmarks").mockResolvedValue([]);
+
+      window.location.hash = "/instructor";
+      render(<FreshApp />);
+
+      const alert = await screen.findByRole("alert", {}, { timeout: 5000 });
+      expect(alert).toHaveTextContent("Unable to load instructor review");
+      expect(
+        within(alert).getByRole("button", { name: "Retry" }),
+      ).toBeInTheDocument();
+      expect(
+        within(alert).getByRole("button", { name: "Reload page" }),
+      ).toBeInTheDocument();
+
+      // Sidebar navigation remains alive and navigating away resets the error boundary
+      await user.click(screen.getByRole("link", { name: "Course catalog" }));
+      expect(
+        await screen.findByRole("heading", { name: "Course catalog" }),
+      ).toBeInTheDocument();
+      expect(screen.queryByRole("alert")).toBeNull();
+    } finally {
+      vi.doUnmock("./components/InstructorReview");
+      vi.resetModules();
+    }
   });
 });

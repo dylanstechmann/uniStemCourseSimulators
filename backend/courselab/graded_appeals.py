@@ -1,18 +1,16 @@
 """Learner history and human review routes for graded submissions."""
 
 from fastapi import APIRouter, HTTPException, Query, Request
-from sqlalchemy import and_, or_, select
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
 from .db import (
     AssessmentInstance,
     AssessmentPlan,
-    AssessmentSourceArchive,
     Enrollment,
     GradedSubmission,
     GradedSubmissionAppeal,
     GradedSubmissionAppealReview,
-    User,
 )
 from .dependencies import DB, require_csrf, require_enrollment, require_identity, require_reviewer
 from .schemas import (
@@ -41,59 +39,9 @@ def graded_submission_history(course_id: str, request: Request, db: DB):
     )
     if not plan:
         return []
-    rows = list(
-        db.scalars(
-            select(GradedSubmission)
-            .where(
-                GradedSubmission.enrollment_id == enrollment.id,
-                GradedSubmission.plan_id == plan.id,
-            )
-            .order_by(GradedSubmission.submitted_at, GradedSubmission.id)
-        )
+    return request.app.state.graded_views.submission_views(
+        db, enrollment.id, plan.id, course_id
     )
-    if not rows:
-        return []
-    by_instance = {
-        item.id: item
-        for item in db.scalars(
-            select(AssessmentInstance).where(AssessmentInstance.plan_id == plan.id)
-        )
-    }
-    valid_rows = [row for row in rows if row.assessment_instance_id in by_instance]
-    if not valid_rows:
-        return []
-    submission_ids = [row.id for row in valid_rows]
-    appeals_by_submission = {
-        appeal.submission_id: appeal
-        for appeal in db.scalars(
-            select(GradedSubmissionAppeal).where(
-                GradedSubmissionAppeal.submission_id.in_(submission_ids)
-            )
-        )
-    }
-    reviews_by_appeal: dict[str, GradedSubmissionAppealReview] = {}
-    if appeals_by_submission:
-        appeal_ids = [appeal.id for appeal in appeals_by_submission.values()]
-        reviews_by_appeal = {
-            review.appeal_id: review
-            for review in db.scalars(
-                select(GradedSubmissionAppealReview).where(
-                    GradedSubmissionAppealReview.appeal_id.in_(appeal_ids)
-                )
-            )
-        }
-    views = request.app.state.graded_views
-    return [
-        views.submission_view(
-            row,
-            by_instance[row.assessment_instance_id],
-            course_id,
-            db,
-            appeal=(appeal := appeals_by_submission.get(row.id)),
-            review=reviews_by_appeal.get(appeal.id) if appeal else None,
-        )
-        for row in valid_rows
-    ]
 
 
 @router.post("/api/v1/graded-submissions/{submission_id}/appeals", status_code=201)
@@ -140,67 +88,7 @@ def create_graded_submission_appeal(
 @router.get("/api/v1/graded-appeals", response_model=list[GradedSubmissionAppealResponse])
 def learner_graded_submission_appeals(request: Request, db: DB):
     user, _ = require_identity(request, db)
-    appeals = list(
-        db.scalars(
-            select(GradedSubmissionAppeal)
-            .where(GradedSubmissionAppeal.user_id == user.id)
-            .order_by(GradedSubmissionAppeal.created_at, GradedSubmissionAppeal.id)
-        )
-    )
-    if not appeals:
-        return []
-    submission_ids = {appeal.submission_id for appeal in appeals}
-    appeal_ids = [appeal.id for appeal in appeals]
-    submissions_by_id = {
-        item.id: item
-        for item in db.scalars(
-            select(GradedSubmission).where(GradedSubmission.id.in_(submission_ids))
-        )
-    }
-    instance_ids = {item.assessment_instance_id for item in submissions_by_id.values()}
-    enrollment_ids = {item.enrollment_id for item in submissions_by_id.values()}
-    instances_by_id = (
-        {
-            item.id: item
-            for item in db.scalars(
-                select(AssessmentInstance).where(AssessmentInstance.id.in_(instance_ids))
-            )
-        }
-        if instance_ids
-        else {}
-    )
-    enrollments_by_id = (
-        {
-            item.id: item
-            for item in db.scalars(
-                select(Enrollment).where(Enrollment.id.in_(enrollment_ids))
-            )
-        }
-        if enrollment_ids
-        else {}
-    )
-    reviews_by_appeal = {
-        review.appeal_id: review
-        for review in db.scalars(
-            select(GradedSubmissionAppealReview).where(
-                GradedSubmissionAppealReview.appeal_id.in_(appeal_ids)
-            )
-        )
-    }
-    views = request.app.state.graded_views
-    records = []
-    for appeal in appeals:
-        submission = submissions_by_id.get(appeal.submission_id)
-        instance = instances_by_id.get(submission.assessment_instance_id) if submission else None
-        enrollment = enrollments_by_id.get(submission.enrollment_id) if submission else None
-        review = reviews_by_appeal.get(appeal.id)
-        if submission and instance and enrollment:
-            records.append(
-                views.appeal_view(
-                    appeal, submission, instance, enrollment.course_id, review
-                )
-            )
-    return records
+    return request.app.state.graded_views.learner_appeal_views(db, user.id)
 
 
 @router.get(
@@ -216,147 +104,12 @@ def instructor_graded_submission_appeals(
     reviewer = require_reviewer(request, db)
     if status not in {"open", "reviewed", "all"}:
         raise HTTPException(422, "Status must be open, reviewed, or all")
-    review_exists = select(GradedSubmissionAppealReview.id).where(
-        GradedSubmissionAppealReview.appeal_id == GradedSubmissionAppeal.id
-    ).exists()
-    statement = (
-        select(GradedSubmissionAppeal)
-        .where(GradedSubmissionAppeal.user_id != reviewer.id)
-        .order_by(GradedSubmissionAppeal.created_at, GradedSubmissionAppeal.id)
+    return request.app.state.graded_views.instructor_appeal_records(
+        db,
+        reviewer_id=reviewer.id,
+        status=status,
+        limit=limit,
     )
-    if status == "open":
-        statement = statement.where(~review_exists)
-    elif status == "reviewed":
-        statement = statement.where(review_exists)
-    appeals = list(db.scalars(statement.limit(limit)))
-    if not appeals:
-        return []
-    submission_ids = {appeal.submission_id for appeal in appeals}
-    appeal_ids = [appeal.id for appeal in appeals]
-    user_ids = {appeal.user_id for appeal in appeals}
-    submissions_by_id = {
-        item.id: item
-        for item in db.scalars(
-            select(GradedSubmission).where(GradedSubmission.id.in_(submission_ids))
-        )
-    }
-    enrollment_ids = {item.enrollment_id for item in submissions_by_id.values()}
-    instance_ids = {item.assessment_instance_id for item in submissions_by_id.values()}
-    plan_ids = {item.plan_id for item in submissions_by_id.values()}
-    enrollments_by_id = (
-        {
-            item.id: item
-            for item in db.scalars(
-                select(Enrollment).where(Enrollment.id.in_(enrollment_ids))
-            )
-        }
-        if enrollment_ids
-        else {}
-    )
-    instances_by_id = (
-        {
-            item.id: item
-            for item in db.scalars(
-                select(AssessmentInstance).where(AssessmentInstance.id.in_(instance_ids))
-            )
-        }
-        if instance_ids
-        else {}
-    )
-    plans_by_id = (
-        {
-            item.id: item
-            for item in db.scalars(
-                select(AssessmentPlan).where(AssessmentPlan.id.in_(plan_ids))
-            )
-        }
-        if plan_ids
-        else {}
-    )
-    reviews_by_appeal = {
-        review.appeal_id: review
-        for review in db.scalars(
-            select(GradedSubmissionAppealReview).where(
-                GradedSubmissionAppealReview.appeal_id.in_(appeal_ids)
-            )
-        )
-    }
-    users_by_id = {
-        user.id: user
-        for user in db.scalars(select(User).where(User.id.in_(user_ids)))
-    }
-    archive_keys = {
-        (
-            enrollment.course_id,
-            submission.content_version,
-            instance.assessment_id,
-            instance.source_sha256,
-        )
-        for appeal in appeals
-        if (submission := submissions_by_id.get(appeal.submission_id)) is not None
-        and (enrollment := enrollments_by_id.get(submission.enrollment_id)) is not None
-        and (instance := instances_by_id.get(submission.assessment_instance_id)) is not None
-    }
-    archives_by_key: dict[tuple[str, str, str, str], AssessmentSourceArchive] = {}
-    if archive_keys:
-        archives_by_key = {
-            (
-                item.course_id,
-                item.content_version,
-                item.assessment_id,
-                item.source_sha256,
-            ): item
-            for item in db.scalars(
-                select(AssessmentSourceArchive).where(
-                    or_(
-                        *[
-                            and_(
-                                AssessmentSourceArchive.course_id == cid,
-                                AssessmentSourceArchive.content_version == cver,
-                                AssessmentSourceArchive.assessment_id == aid,
-                                AssessmentSourceArchive.source_sha256 == sha,
-                            )
-                            for cid, cver, aid, sha in sorted(archive_keys)
-                        ]
-                    )
-                )
-            )
-        }
-    views = request.app.state.graded_views
-    records = []
-    for appeal in appeals:
-        submission = submissions_by_id.get(appeal.submission_id)
-        if not submission:
-            continue
-        enrollment = enrollments_by_id.get(submission.enrollment_id)
-        instance = instances_by_id.get(submission.assessment_instance_id)
-        plan = plans_by_id.get(submission.plan_id)
-        archive = (
-            archives_by_key.get(
-                (
-                    enrollment.course_id,
-                    submission.content_version,
-                    instance.assessment_id,
-                    instance.source_sha256,
-                )
-            )
-            if enrollment and instance
-            else None
-        )
-        records.append(
-            views.instructor_appeal_record(
-                appeal,
-                submission,
-                db,
-                enrollment=enrollment,
-                instance=instance,
-                plan=plan,
-                review=reviews_by_appeal.get(appeal.id),
-                learner=users_by_id.get(appeal.user_id),
-                archive=archive,
-            )
-        )
-    return records
 
 
 @router.post("/api/v1/instructor/graded-appeals/{appeal_id}/review")

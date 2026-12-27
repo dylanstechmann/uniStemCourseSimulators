@@ -14,7 +14,10 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
-from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
+from tests.content._symbolic_graph_helpers import (
+    assert_structured_rubric_items,
+    assert_symbolic_and_graph_items,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/embedded-systems"
@@ -643,42 +646,11 @@ def test_embedded_systems_symbolic_and_graph_items_grade():
     )
 
 
-@pytest.mark.parametrize(
-    "qid",
-    [
-        f"{CID}-8:adc-nyquist-dma-isr-jitter-budget-structured",
-        f"{CID}-12:watchdog-failsafe-margin-audit-structured",
-    ],
-)
-def test_embedded_systems_structured_items_grade(qid: str):
-    item = BANK[qid]
-    assert item["type"] == "structured"
-    fields = item["response_fields"]
-    specs = {s["id"]: s for s in item["solution_spec"]["field_specs"]}
-    full = {f["id"]: str(specs[f["id"]]["answer"]) for f in fields}
-    wrong = {
-        f["id"]: str((specs[f["id"]]["answer"] + 1) % len(f["options"])) for f in fields
-    }
-    half_idx = len(fields) // 2
-    partial = {
-        f["id"]: (full[f["id"]] if idx < half_idx else wrong[f["id"]])
-        for idx, f in enumerate(fields)
-    }
-    expected_partial = sum(float(f["points"]) for f in fields[:half_idx])
-
-    res_full = grade(item, AttemptRequest(response=full))
-    assert res_full.correct and res_full.score == pytest.approx(item["points"]), qid
-    assert res_full.feedback.diagnosis == "structured_rubric_complete", qid
-    assert len(res_full.feedback.components) == len(fields), qid
-
-    res_partial = grade(item, AttemptRequest(response=partial))
-    assert not res_partial.correct, qid
-    assert res_partial.score == pytest.approx(expected_partial), qid
-    assert res_partial.feedback.diagnosis == "structured_rubric_partial", qid
-    assert [c.score for c in res_partial.feedback.components] == [
-        float(f["points"]) if idx < half_idx else 0.0 for idx, f in enumerate(fields)
-    ], qid
-
-    res_wrong = grade(item, AttemptRequest(response=wrong))
-    assert not res_wrong.correct and res_wrong.score == 0, qid
-    assert res_wrong.feedback.diagnosis == "structured_rubric_incorrect", qid
+def test_embedded_systems_structured_items_grade():
+    assert_structured_rubric_items(
+        BANK,
+        (
+            f"{CID}-8:adc-nyquist-dma-isr-jitter-budget-structured",
+            f"{CID}-12:watchdog-failsafe-margin-audit-structured",
+        ),
+    )

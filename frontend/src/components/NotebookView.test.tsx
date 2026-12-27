@@ -279,4 +279,43 @@ describe("cross-course notebook", () => {
       screen.queryByRole("button", { name: "Download notes (.md)" }),
     ).toBeNull();
   });
+
+  it("reports failed download status when URL.createObjectURL throws during notes Markdown download", async () => {
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const originalCreateObjectURL = URL.createObjectURL;
+    URL.createObjectURL = vi.fn(() => {
+      throw new Error("Blob URL creation blocked");
+    });
+
+    try {
+      vi.spyOn(api, "notebook").mockResolvedValue(page);
+      render(
+        <NotebookView
+          hasSession
+          courses={[course]}
+          needsVersionReview={false}
+        />,
+      );
+      await screen.findByText("1 saved note");
+
+      const downloadBtn = screen.getByRole("button", {
+        name: "Download notes (.md)",
+      });
+      const actionsBox = downloadBtn.closest(
+        ".notebook-actions",
+      ) as HTMLElement;
+
+      fireEvent.click(downloadBtn);
+
+      const status = actionsBox.querySelector(".copy-status") as HTMLElement;
+      expect(status).toHaveAttribute("data-state", "failed");
+      expect(status.textContent).toBe("Download failed");
+      expect(warnSpy).toHaveBeenCalledWith(
+        "Study notes Markdown download failed (uni-stem-study-notes.md)",
+        "Error",
+      );
+    } finally {
+      URL.createObjectURL = originalCreateObjectURL;
+    }
+  });
 });

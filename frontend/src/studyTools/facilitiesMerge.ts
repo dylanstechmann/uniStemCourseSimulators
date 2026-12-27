@@ -7,6 +7,16 @@ import type {
   StudyToolResult,
 } from "./shared";
 
+export class StudyToolMergeError extends Error {
+  readonly toolId: StudyToolId;
+
+  constructor(toolId: StudyToolId, message: string) {
+    super(message);
+    this.name = "StudyToolMergeError";
+    this.toolId = toolId;
+  }
+}
+
 export type FacilitiesSubmodule = {
   specs: StudyTool[];
   calculate: (
@@ -27,6 +37,12 @@ export function mergeFacilitiesSubmodules(
 
   for (const sub of submodules) {
     for (const spec of sub.specs) {
+      if (ownerById.has(spec.id)) {
+        throw new StudyToolMergeError(
+          spec.id,
+          `Duplicate facilities-nuclear study tool specification for "${spec.id}".`,
+        );
+      }
       ownerById.set(spec.id, sub);
       specById.set(spec.id, spec);
     }
@@ -37,7 +53,8 @@ export function mergeFacilitiesSubmodules(
     .map((meta) => {
       const spec = specById.get(meta.id);
       if (!spec) {
-        throw new Error(
+        throw new StudyToolMergeError(
+          meta.id,
           `Missing facilities-nuclear study tool specification for "${meta.id}".`,
         );
       }

@@ -8,7 +8,6 @@ from .case_studio import draft_view
 from .db import (
     Appeal,
     AppealReview,
-    AssessmentInstance,
     Attempt,
     Bookmark,
     CardReview,
@@ -23,7 +22,7 @@ from .db import (
     now,
 )
 from .dependencies import COOKIE, DB, require_csrf, require_identity
-from .practice_attempts import appeal_view, attempt_view
+from .practice_attempts import attempt_views, learner_appeal_views
 from .serialization import timestamp
 
 router = APIRouter()
@@ -33,16 +32,6 @@ router = APIRouter()
 def export(request: Request, db: DB):
     user, _ = require_identity(request, db)
     user_enrollments = list(db.scalars(select(Enrollment).where(Enrollment.user_id == user.id)))
-    enrollment_by_id = {item.id: item for item in user_enrollments}
-    graded_rows = list(
-        db.scalars(
-            select(GradedSubmission).where(
-                GradedSubmission.enrollment_id.in_(list(enrollment_by_id))
-                if enrollment_by_id
-                else False
-            )
-        )
-    )
     views = request.app.state.graded_views
     return {
         "schema_version": "1.0",
@@ -52,50 +41,10 @@ def export(request: Request, db: DB):
             {"course_id": item.course_id, "content_version": item.content_version}
             for item in user_enrollments
         ],
-        "attempts": [
-            attempt_view(item, db)
-            for item in db.scalars(select(Attempt).where(Attempt.user_id == user.id))
-        ],
-        "graded_submissions": [
-            views.submission_view(
-                item,
-                db.get(AssessmentInstance, item.assessment_instance_id),
-                enrollment_by_id[item.enrollment_id].course_id,
-                db,
-            )
-            for item in graded_rows
-            if item.assessment_instance_id and item.enrollment_id in enrollment_by_id
-        ],
-        "appeals": [
-            appeal_view(
-                appeal,
-                db.get(Attempt, appeal.attempt_id),
-                db.scalar(select(AppealReview).where(AppealReview.appeal_id == appeal.id)),
-            )
-            for appeal in db.scalars(select(Appeal).where(Appeal.user_id == user.id))
-            if db.get(Attempt, appeal.attempt_id)
-        ],
-        "graded_submission_appeals": [
-            views.appeal_view(
-                appeal,
-                submission,
-                instance,
-                enrollment_by_id[submission.enrollment_id].course_id,
-                db.scalar(
-                    select(GradedSubmissionAppealReview).where(
-                        GradedSubmissionAppealReview.appeal_id == appeal.id
-                    )
-                ),
-            )
-            for appeal in db.scalars(
-                select(GradedSubmissionAppeal).where(
-                    GradedSubmissionAppeal.user_id == user.id
-                )
-            )
-            if (submission := db.get(GradedSubmission, appeal.submission_id))
-            and (instance := db.get(AssessmentInstance, submission.assessment_instance_id))
-            and submission.enrollment_id in enrollment_by_id
-        ],
+        "attempts": attempt_views(db, user.id),
+        "graded_submissions": views.learner_submission_views(db, user.id),
+        "appeals": learner_appeal_views(db, user.id),
+        "graded_submission_appeals": views.learner_appeal_views(db, user.id),
         "progress": [
             {"course_id": item.course_id, "lesson_id": item.lesson_id, "completed": item.completed}
             for item in db.scalars(select(Progress).where(Progress.user_id == user.id))

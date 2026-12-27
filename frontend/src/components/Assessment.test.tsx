@@ -757,7 +757,7 @@ describe("formative assessment submission", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders clickable symbolic variable chips that insert at cursor and refocus the input", async () => {
+  it("renders clickable symbolic variable chips that insert at cursor, replace selection, refocus, and avoid premature blur warnings", async () => {
     const user = userEvent.setup();
     const submit = vi.fn().mockResolvedValue(attempt);
     const chipQuestion: Question = {
@@ -769,18 +769,32 @@ describe("formative assessment submission", () => {
     const chipGroup = screen.getByRole("group", {
       name: "Insert declared variables",
     });
+    expect(chipGroup).toHaveTextContent(
+      "Declared variables (click to insert):",
+    );
+    const vbChip = within(chipGroup).getByRole("button", { name: "V_b" });
+    expect(vbChip).toHaveAttribute("title", "Insert V_b");
     const input = screen.getByLabelText(
       "Algebraic expression",
     ) as HTMLInputElement;
 
-    await user.click(within(chipGroup).getByRole("button", { name: "V_b" }));
-    expect(input).toHaveValue("V_b");
+    // Typing an incomplete expression and clicking a chip must not trigger premature blur warnings
+    await user.type(input, "(");
+    await user.click(vbChip);
+    expect(input).toHaveValue("(V_b");
     expect(input).toHaveFocus();
+    expect(input).toHaveAttribute("aria-invalid", "false");
+    expect(screen.queryByText(/Warning:/)).toBeNull();
 
-    await user.type(input, " + ");
+    // Inserting at a mid-string selection replaces only the selected range and advances the caret
+    await user.clear(input);
+    await user.type(input, "1 + 2");
+    input.setSelectionRange(2, 4);
     await user.click(within(chipGroup).getByRole("button", { name: "C_0" }));
-    expect(input).toHaveValue("V_b + C_0");
+    expect(input).toHaveValue("1 C_02");
     expect(input).toHaveFocus();
+    expect(input.selectionStart).toBe(5);
+    expect(input.selectionEnd).toBe(5);
   });
 
   it("pre-checks symbolic syntax after interaction via aria-invalid and aria-describedby without blocking submission", async () => {
@@ -821,9 +835,28 @@ describe("formative assessment submission", () => {
     );
     expect(submit).toHaveBeenCalledWith("(V_b + unknown_var", undefined);
 
-    // Fixing expression (including allowed math functions and scientific notation) clears warning immediately
+    // Function calls like sqrt(V_b) trigger explicit function-call and undeclared-symbol warnings
     await user.clear(input);
-    await user.type(input, "1e-3 * sqrt(V_b) + pi * C_0 / C_e");
+    await user.type(input, "sqrt(V_b)");
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByText(/Warning:/)).toHaveTextContent(
+      /Function calls are not supported/,
+    );
+    expect(screen.getByText(/Warning:/)).toHaveTextContent(
+      /Undeclared symbol: sqrt/,
+    );
+
+    // Undeclared constants like pi trigger an undeclared-symbol warning unless explicitly declared
+    await user.clear(input);
+    await user.type(input, "pi * C_0 / C_e");
+    expect(input).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByText(/Warning:/)).toHaveTextContent(
+      /Undeclared symbol: pi/,
+    );
+
+    // Pure arithmetic with scientific notation and declared variables clears warning immediately
+    await user.clear(input);
+    await user.type(input, "1e-3 * V_b + C_0 / C_e");
     expect(input).toHaveAttribute("aria-invalid", "false");
     expect(input).toHaveAttribute(
       "aria-describedby",
@@ -868,6 +901,31 @@ describe("formative assessment submission", () => {
       vehicle.getByText(
         /outside the Mean response \(units\) axis bounds \(0 to 10\)/,
       ),
+    ).toBeInTheDocument();
+  });
+
+  it("reveals unblurred graph bounds validation errors on form submit", async () => {
+    const user = userEvent.setup();
+    const submit = vi.fn().mockResolvedValue(attempt);
+    const { container } = render(
+      <Assessment question={graphQuestion} enabled onSubmit={submit} />,
+    );
+    const vehicle = within(screen.getByRole("group", { name: "Vehicle" }));
+    const xInput = vehicle.getByLabelText("Dose (μM) coordinate");
+
+    await user.type(xInput, "5");
+    expect(xInput).toHaveFocus();
+    expect(xInput).toHaveAttribute("aria-invalid", "false");
+
+    // Submit without blurring the coordinate input
+    fireEvent.submit(container.querySelector("form")!);
+    expect(xInput).toHaveAttribute("aria-invalid", "true");
+    expect(xInput).toHaveAttribute(
+      "aria-describedby",
+      `${graphQuestion.id}-vehicle-x-bounds-error`,
+    );
+    expect(
+      vehicle.getByText(/outside the Dose \(μM\) axis bounds \(0 to 1\)/),
     ).toBeInTheDocument();
   });
 
@@ -916,5 +974,97 @@ describe("formative assessment submission", () => {
     expect(
       screen.getByText(/3 significant figures detected/),
     ).toBeInTheDocument();
+  });
+
+  it("counts significant figures on data_interpretation fields with spaced/compact units and rejects malformed multi-number strings", async () => {
+    const user = userEvent.setup();
+    const sigFigDataQuestion: Question = {
+      ...dataInterpretationQuestion,
+      response_fields: dataInterpretationQuestion.response_fields!.map(
+        (field) =>
+          field.id === "difference"
+            ? { ...field, significant_figures: 2 }
+            : field,
+      ),
+    };
+    const { container } = render(
+      <Assessment question={sigFigDataQuestion} enabled onSubmit={vi.fn()} />,
+    );
+
+    const counter = container.querySelector(".sigfig-counter") as HTMLElement;
+    expect(counter).not.toBeNull();
+    expect(counter).not.toHaveAttribute("aria-live");
+    expect(counter).toHaveTextContent(/0 significant figures detected/);
+
+    const diffInput = screen.getByLabelText(
+      /Calculate treatment minus control/,
+    );
+    await user.type(diffInput, "4.0 μM");
+    expect(counter).toHaveTextContent(/2 significant figures detected/);
+
+    await user.clear(diffInput);
+    await user.type(diffInput, "12.5%");
+    expect(counter).toHaveTextContent(/3 significant figures detected/);
+
+    await user.clear(diffInput);
+    await user.type(diffInput, "4.0μM");
+    expect(counter).toHaveTextContent(/2 significant figures detected/);
+
+    await user.clear(diffInput);
+    await user.type(diffInput, "37.0°C");
+    expect(counter).toHaveTextContent(/3 significant figures detected/);
+
+    await user.clear(diffInput);
+    await user.type(diffInput, "1.20 34");
+    expect(counter).toHaveTextContent(/0 significant figures detected/);
+  });
+
+  it("allows blank unit submission when unit_required is false while enforcing unit when true or omitted", async () => {
+    const user = userEvent.setup();
+    const submitOptional = vi.fn().mockResolvedValue(attempt);
+    const optionalUnitQuestion: Question = {
+      ...numericQuestion,
+      unit_required: false,
+    };
+    const { unmount } = render(
+      <Assessment
+        question={optionalUnitQuestion}
+        enabled
+        onSubmit={submitOptional}
+      />,
+    );
+
+    const optionalUnitInput = screen.getByLabelText(
+      "Unit (optional — expected: µmol/min)",
+    );
+    expect(optionalUnitInput).not.toBeRequired();
+    await user.type(screen.getByLabelText("Numerical value"), "80");
+    await user.click(
+      screen.getByRole("button", { name: "Submit practice response" }),
+    );
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(submitOptional).toHaveBeenCalledWith("80", undefined);
+    unmount();
+
+    const submitRequired = vi.fn().mockResolvedValue(attempt);
+    const requiredUnitQuestion: Question = {
+      ...numericQuestion,
+      unit_required: true,
+    };
+    const { container } = render(
+      <Assessment
+        question={requiredUnitQuestion}
+        enabled
+        onSubmit={submitRequired}
+      />,
+    );
+    const requiredUnitInput = screen.getByLabelText("Unit");
+    expect(requiredUnitInput).toBeRequired();
+    await user.type(screen.getByLabelText("Numerical value"), "80");
+    fireEvent.submit(container.querySelector("form")!);
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Enter the unit for this quantity.",
+    );
+    expect(submitRequired).not.toHaveBeenCalled();
   });
 });

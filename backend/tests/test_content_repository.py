@@ -1,10 +1,10 @@
 import json
-import os
 from pathlib import Path
 
 import pytest
 
 from courselab.content import ContentInvalid, ContentMissing, ContentRepository
+from tests._helpers import bump_mtime
 
 
 def test_percentage_point_unit_is_public_without_exposing_the_answer_key():
@@ -533,8 +533,7 @@ def test_questions_cache_invalidates_when_bank_changes(app, content_root, monkey
     bank = json.loads(bank_path.read_text(encoding="utf-8"))
     bank["questions"][0]["prompt"] = "Select the changed negative control."
     bank_path.write_text(json.dumps(bank, indent=2) + "\n", encoding="utf-8")
-    stat = bank_path.stat()
-    os.utime(bank_path, ns=(stat.st_atime_ns, stat.st_mtime_ns + 1_000_000))
+    bump_mtime(bank_path)
 
     second = repository.questions("test-course")
     assert second[0]["prompt"] == "Select the changed negative control."
@@ -821,8 +820,7 @@ def test_repository_caches_manifest_catalog_curriculum_and_sources_safely(conten
     updated_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     updated_manifest["title"] = "Updated Fixture Title"
     manifest_path.write_text(json.dumps(updated_manifest), encoding="utf-8")
-    stat = manifest_path.stat()
-    os.utime(manifest_path, ns=(stat.st_atime_ns, stat.st_mtime_ns + 1_000_000))
+    bump_mtime(manifest_path)
 
     assert repository.manifest("test-course")["title"] == "Updated Fixture Title"
     assert repository.catalog()[0].title == "Updated Fixture Title"
@@ -834,8 +832,7 @@ def test_repository_caches_manifest_catalog_curriculum_and_sources_safely(conten
     updated_map = json.loads(map_path.read_text(encoding="utf-8"))
     updated_map["description"] = "Updated map description"
     map_path.write_text(json.dumps(updated_map), encoding="utf-8")
-    map_stat = map_path.stat()
-    os.utime(map_path, ns=(map_stat.st_atime_ns, map_stat.st_mtime_ns + 1_000_000))
+    bump_mtime(map_path)
     assert repository.curriculum().description == "Updated map description"
 
     # Sources cache hit, defensive dict copy, and disk invalidation
@@ -855,8 +852,7 @@ def test_repository_caches_manifest_catalog_curriculum_and_sources_safely(conten
         json.dumps({"sources": [{"id": "s1", "title": "Source 1 Revised", "url": "https://example.org", "institution": "Inst", "license": "CC-BY-4.0"}]}),
         encoding="utf-8",
     )
-    reg_stat = registry_path.stat()
-    os.utime(registry_path, ns=(reg_stat.st_atime_ns, reg_stat.st_mtime_ns + 1_000_000))
+    bump_mtime(registry_path)
     assert repository.sources()[0]["title"] == "Source 1 Revised"
 
     # Archived package_snapshot mode bypasses disk stat caching cleanly
@@ -904,8 +900,7 @@ def test_question_cache_lru_eviction_and_stale_version_cleanup(content_root):
     updated_34 = json.loads(bank_34.read_text(encoding="utf-8"))
     updated_34["questions"][0]["prompt"] = "Updated 34 prompt"
     bank_34.write_text(json.dumps(updated_34), encoding="utf-8")
-    stat = bank_34.stat()
-    os.utime(bank_34, ns=(stat.st_atime_ns, stat.st_mtime_ns + 1_000_000))
+    bump_mtime(bank_34)
 
     assert repository.questions("course-34")[0]["prompt"] == "Updated 34 prompt"
     assert sum(1 for key in repository._question_cache if key[0] == "course-34") == 1
@@ -923,21 +918,22 @@ def test_retrieval_card_cache_hit_invalidation_and_snapshot_bypass(content_root,
 
     monkeypatch.setattr(repository, "_read", counting_read)
 
+    deck_1 = repository.course_retrieval_deck("test-course")
+    deck_2 = repository.course_retrieval_deck("test-course")
+    assert deck_1 is deck_2
+    assert deck_1.version == "0.1.0"
+    assert deck_1.title == "Fixture"
+    assert repository._question_cache == {}
+    assert not hasattr(repository, "course_retrieval_cards")
+
     cached_1 = repository.course_retrieval_cards_cached("test-course")
     cached_2 = repository.course_retrieval_cards_cached("test-course")
-    assert cached_1 is cached_2
+    assert cached_1 is cached_2 is deck_1.cards
     assert len(cached_1) == 1
     assert cached_1[0].id == "control-card"
+    assert cached_1[0].front == "What does a vehicle control match?"
+    assert cached_1[0].learning_objective_ids == ("objective",)
     assert len(cached_1[0].digest) == 64
-    assert reads == ["course.json", "question-banks/retrieval-cards.json"]
-
-    # Dict view builds fresh copies without re-reading disk or allowing caller mutation of cache.
-    dicts_1 = repository.course_retrieval_cards("test-course")
-    dicts_1[0]["front"] = "Mutated by caller"
-    dicts_1[0]["learning_objective_ids"].append("injected")
-    dicts_2 = repository.course_retrieval_cards("test-course")
-    assert dicts_2[0]["front"] == "What does a vehicle control match?"
-    assert dicts_2[0]["learning_objective_ids"] == ["objective"]
     assert reads == ["course.json", "question-banks/retrieval-cards.json"]
 
     # Editing retrieval-cards.json invalidates the cache immediately.
@@ -945,8 +941,7 @@ def test_retrieval_card_cache_hit_invalidation_and_snapshot_bypass(content_root,
     cards_pkg = json.loads(cards_path.read_text(encoding="utf-8"))
     cards_pkg["cards"][0]["back"] = "Updated card explanation."
     cards_path.write_text(json.dumps(cards_pkg), encoding="utf-8")
-    stat = cards_path.stat()
-    os.utime(cards_path, ns=(stat.st_atime_ns, stat.st_mtime_ns + 1_000_000))
+    bump_mtime(cards_path)
 
     cached_3 = repository.course_retrieval_cards_cached("test-course")
     assert cached_3 is not cached_1
@@ -958,14 +953,13 @@ def test_retrieval_card_cache_hit_invalidation_and_snapshot_bypass(content_root,
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     manifest["modules"][0]["lessons"][0]["title"] = "Updated Experiment Title"
     manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
-    mstat = manifest_path.stat()
-    os.utime(manifest_path, ns=(mstat.st_atime_ns, mstat.st_mtime_ns + 1_000_000))
+    bump_mtime(manifest_path)
 
     cached_4 = repository.course_retrieval_cards_cached("test-course")
     assert cached_4 is not cached_3
     assert cached_4[0].lesson_title == "Updated Experiment Title"
 
-    # package_snapshot mode bypasses _retrieval_cards_cache cleanly.
+    # package_snapshot mode bypasses _retrieval_deck_cache cleanly.
     archived = ContentRepository(
         content_root,
         package_snapshot=("test-course", repository.package_files("test-course")),
@@ -973,7 +967,26 @@ def test_retrieval_card_cache_hit_invalidation_and_snapshot_bypass(content_root,
     )
     archived_cards = archived.course_retrieval_cards_cached("test-course")
     assert archived_cards == cached_4
-    assert archived._retrieval_cards_cache == {}
+    assert archived._retrieval_deck_cache == {}
+
+    # Missing practice.json raises ContentInvalid for course_summary_metadata,
+    # while course_retrieval_deck still succeeds without touching _question_cache.
+    practice_path = content_root / "courses" / "test-course" / "question-banks" / "practice.json"
+    practice_path.unlink()
+    deck_without_practice = ContentRepository(content_root).course_retrieval_deck("test-course")
+    assert len(deck_without_practice.cards) == 1
+    with pytest.raises(ContentInvalid, match="Practice question-bank package is missing"):
+        ContentRepository(content_root).course_summary_metadata("test-course")
+
+    # Missing retrieval-cards.json when course.json exists raises ContentInvalid (not ContentMissing).
+    cards_path.unlink()
+    fresh_repo = ContentRepository(content_root)
+    with pytest.raises(ContentInvalid, match="Retrieval-card package is missing"):
+        fresh_repo.course_retrieval_deck("test-course")
+    with pytest.raises(ContentInvalid, match="Retrieval-card package is missing"):
+        fresh_repo.course_retrieval_cards_cached("test-course")
+    with pytest.raises(ContentInvalid, match="Retrieval-card package is missing"):
+        fresh_repo.course_summary_metadata("test-course")
 
 
 def test_public_question_exposes_symbolic_variables_without_leaking_solution():

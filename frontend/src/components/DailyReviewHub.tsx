@@ -17,68 +17,24 @@ import type {
   DailyReviewQueue,
   Enrollment,
 } from "../types";
-import { describeSchedule } from "./CardRatingControls";
+import {
+  CardRatingControls,
+  describeSchedule,
+  isShortcutBlockedTarget,
+  RATING_SHORTCUTS,
+} from "./CardRatingControls";
 import { MarkdownReader } from "./MarkdownReader";
 
-const RATING_OPTIONS: {
-  value: CardRating;
-  shortcut: string;
-  label: string;
-  hint: string;
-}[] = [
-  {
-    value: "again",
-    shortcut: "1",
-    label: "Again",
-    hint: "I could not recall the answer",
-  },
-  {
-    value: "hard",
-    shortcut: "2",
-    label: "Hard",
-    hint: "I recalled it with real effort",
-  },
-  {
-    value: "good",
-    shortcut: "3",
-    label: "Good",
-    hint: "I recalled it after a short pause",
-  },
-  {
-    value: "easy",
-    shortcut: "4",
-    label: "Easy",
-    hint: "I recalled it immediately",
-  },
-];
-
-const RATING_SHORTCUTS: Record<string, CardRating> = {
-  "1": "again",
-  "2": "hard",
-  "3": "good",
-  "4": "easy",
+const EMPTY_TRACK_QUEUE: DailyReviewQueue = {
+  policy_version: "retrieval-schedule-v1",
+  policy: "",
+  generated_at: "",
+  counts: { due: 0, new: 0, upcoming: 0 },
+  due: [],
+  new: [],
+  limitations:
+    "Ratings schedule study timing and are not practice scores or mastery evidence.",
 };
-
-function isShortcutBlockedTarget(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  const tag = target.tagName.toLowerCase();
-  if (
-    tag === "input" ||
-    tag === "textarea" ||
-    tag === "select" ||
-    tag === "button" ||
-    tag === "a" ||
-    tag === "summary"
-  ) {
-    return true;
-  }
-  return Boolean(
-    target.isContentEditable ||
-    target.closest(
-      "input, textarea, select, button, a, summary, [contenteditable='true'], [contenteditable='']",
-    ),
-  );
-}
 
 function cardKey(card: Pick<DailyReviewCard, "course_id" | "card_id">): string {
   return `${card.course_id}:${card.card_id}`;
@@ -109,7 +65,20 @@ export function DailyReviewHub({
   const [reviewedCount, setReviewedCount] = useState(0);
   const [statusMessage, setStatusMessage] = useState("");
   const [ratingError, setRatingError] = useState("");
+  const [focusRestoreTick, setFocusRestoreTick] = useState(0);
+
   const lastStatusRef = useRef("");
+  const queueEpochRef = useRef(0);
+  const ratingInFlightRef = useRef(false);
+  const rateRequestIdRef = useRef(0);
+  const focusHeadingRef = useRef<HTMLHeadingElement>(null);
+  const completionHeadingRef = useRef<HTMLHeadingElement>(null);
+  const listHeadingRefs = useRef<Map<string, HTMLHeadingElement>>(new Map());
+  const pendingFocusRef = useRef<{
+    mode: "focus" | "list";
+    index: number;
+  } | null>(null);
+
   const courseFilterId = useId();
   const trackFilterId = useId();
   const progressLabelId = useId();
@@ -132,18 +101,34 @@ export function DailyReviewHub({
     () => (selectedTrack ? new Set(getTrackCourseIds(selectedTrack)) : null),
     [selectedTrack],
   );
+  const currentEnrolledCourses = useMemo(
+    () =>
+      enrollments
+        .map((enrollment) => {
+          const course = courseById.get(enrollment.course_id);
+          if (!course) return null;
+          if (enrollment.content_version !== course.version) return null;
+          return course;
+        })
+        .filter((course): course is CourseSummary => course !== null),
+    [enrollments, courseById],
+  );
   const enrolledCourses = useMemo(() => {
-    const current = enrollments
-      .map((enrollment) => {
-        const course = courseById.get(enrollment.course_id);
-        if (!course) return null;
-        if (enrollment.content_version !== course.version) return null;
-        return course;
-      })
-      .filter((course): course is CourseSummary => course !== null);
-    if (!selectedTrackCourseIds) return current;
-    return current.filter((course) => selectedTrackCourseIds.has(course.id));
-  }, [enrollments, courseById, selectedTrackCourseIds]);
+    if (!selectedTrackCourseIds) return currentEnrolledCourses;
+    return currentEnrolledCourses.filter((course) =>
+      selectedTrackCourseIds.has(course.id),
+    );
+  }, [currentEnrolledCourses, selectedTrackCourseIds]);
+
+  const trackEnrolledCourseIds = useMemo(() => {
+    if (!selectedTrackId) return null;
+    if (!selectedTrackCourseIds) return [];
+    return enrolledCourses.map((course) => course.id);
+  }, [selectedTrackId, selectedTrackCourseIds, enrolledCourses]);
+
+  const trackEnrolledCourseIdsKey = trackEnrolledCourseIds
+    ? trackEnrolledCourseIds.join("\0")
+    : null;
 
   useEffect(() => {
     if (
@@ -155,6 +140,12 @@ export function DailyReviewHub({
   }, [enrolledCourses, selectedCourseId]);
 
   useEffect(() => {
+    queueEpochRef.current += 1;
+    rateRequestIdRef.current += 1;
+    ratingInFlightRef.current = false;
+    pendingFocusRef.current = null;
+    setRatingBusy(false);
+
     if (!hasSession) {
       setQueue(null);
       setLoading(false);
@@ -166,12 +157,69 @@ export function DailyReviewHub({
       return;
     }
 
-    const controller = new AbortController();
-    setLoading(true);
     setError("");
     setRatingError("");
     setRevealedCardKey(null);
     setReviewedCount(0);
+
+    if (!selectedCourseId && selectedTrackId) {
+      const courseIdsForTrack = trackEnrolledCourseIdsKey
+        ? trackEnrolledCourseIdsKey.split("\0")
+        : [];
+      if (courseIdsForTrack.length === 0) {
+        setQueue(EMPTY_TRACK_QUEUE);
+        setLoading(false);
+        return () => {
+          queueEpochRef.current += 1;
+          rateRequestIdRef.current += 1;
+          ratingInFlightRef.current = false;
+          pendingFocusRef.current = null;
+        };
+      }
+
+      const controller = new AbortController();
+      const requestEpoch = queueEpochRef.current;
+      setLoading(true);
+
+      api
+        .dailyReviewQueue({
+          courseIds: courseIdsForTrack,
+          signal: controller.signal,
+        })
+        .then((result) => {
+          if (
+            controller.signal.aborted ||
+            queueEpochRef.current !== requestEpoch
+          ) {
+            return;
+          }
+          setQueue(result);
+          setLoading(false);
+        })
+        .catch((reason: unknown) => {
+          if (
+            controller.signal.aborted ||
+            queueEpochRef.current !== requestEpoch ||
+            (reason instanceof Error && reason.name === "AbortError")
+          ) {
+            return;
+          }
+          setError(errorMessage(reason));
+          setLoading(false);
+        });
+
+      return () => {
+        controller.abort();
+        queueEpochRef.current += 1;
+        rateRequestIdRef.current += 1;
+        ratingInFlightRef.current = false;
+        pendingFocusRef.current = null;
+      };
+    }
+
+    const controller = new AbortController();
+    const requestEpoch = queueEpochRef.current;
+    setLoading(true);
 
     api
       .dailyReviewQueue({
@@ -179,13 +227,19 @@ export function DailyReviewHub({
         signal: controller.signal,
       })
       .then((result) => {
-        if (controller.signal.aborted) return;
+        if (
+          controller.signal.aborted ||
+          queueEpochRef.current !== requestEpoch
+        ) {
+          return;
+        }
         setQueue(result);
         setLoading(false);
       })
       .catch((reason: unknown) => {
         if (
           controller.signal.aborted ||
+          queueEpochRef.current !== requestEpoch ||
           (reason instanceof Error && reason.name === "AbortError")
         ) {
           return;
@@ -196,54 +250,33 @@ export function DailyReviewHub({
 
     return () => {
       controller.abort();
+      queueEpochRef.current += 1;
+      rateRequestIdRef.current += 1;
+      ratingInFlightRef.current = false;
+      pendingFocusRef.current = null;
     };
-  }, [hasSession, selectedCourseId, refreshKey]);
-
-  const visibleDue = useMemo(() => {
-    const items = queue?.due ?? [];
-    if (!selectedTrackCourseIds) return items;
-    return items.filter((card) => selectedTrackCourseIds.has(card.course_id));
-  }, [queue?.due, selectedTrackCourseIds]);
-
-  const visibleNew = useMemo(() => {
-    const items = queue?.new ?? [];
-    if (!selectedTrackCourseIds) return items;
-    return items.filter((card) => selectedTrackCourseIds.has(card.course_id));
-  }, [queue?.new, selectedTrackCourseIds]);
-
-  const visibleUpcoming = useMemo(() => {
-    const items = queue?.upcoming ?? [];
-    if (!selectedTrackCourseIds) return items;
-    return items.filter((card) => selectedTrackCourseIds.has(card.course_id));
-  }, [queue?.upcoming, selectedTrackCourseIds]);
-
-  const summaryCounts = useMemo(() => {
-    if (!queue) return { due: 0, new: 0, upcoming: 0 };
-    if (selectedTrackCourseIds) {
-      return {
-        due: visibleDue.length,
-        new: visibleNew.length,
-        upcoming: visibleUpcoming.length,
-      };
-    }
-    return queue.counts;
   }, [
-    queue,
-    selectedTrackCourseIds,
-    visibleDue.length,
-    visibleNew.length,
-    visibleUpcoming.length,
+    hasSession,
+    selectedCourseId,
+    selectedTrackId,
+    trackEnrolledCourseIdsKey,
+    refreshKey,
   ]);
+
+  const summaryCounts = queue?.counts ?? { due: 0, new: 0, upcoming: 0 };
 
   const activeEntries = useMemo(
     () => [
-      ...visibleDue.map((card) => ({ card, bucket: "Due now" as const })),
-      ...visibleNew.map((card) => ({
+      ...(queue?.due ?? []).map((card) => ({
+        card,
+        bucket: "Due now" as const,
+      })),
+      ...(queue?.new ?? []).map((card) => ({
         card,
         bucket: "Not yet reviewed" as const,
       })),
     ],
-    [visibleDue, visibleNew],
+    [queue?.due, queue?.new],
   );
 
   const activeEntry = activeEntries[0] ?? null;
@@ -253,9 +286,31 @@ export function DailyReviewHub({
   const isRevealed =
     activeCardIdKey !== null && revealedCardKey === activeCardIdKey;
 
+  const totalActive = summaryCounts.due + summaryCounts.new;
   const sessionTotal = reviewedCount + activeEntries.length;
   const sessionPercent =
     sessionTotal > 0 ? Math.round((reviewedCount / sessionTotal) * 100) : 0;
+  const isCappedBatch = totalActive > activeEntries.length;
+
+  useEffect(() => {
+    const pending = pendingFocusRef.current;
+    if (!pending) return;
+    pendingFocusRef.current = null;
+
+    if (activeEntries.length === 0) {
+      completionHeadingRef.current?.focus();
+      return;
+    }
+    if (showFocusView) {
+      focusHeadingRef.current?.focus();
+      return;
+    }
+    const nextEntry =
+      activeEntries[Math.min(pending.index, activeEntries.length - 1)];
+    if (nextEntry) {
+      listHeadingRefs.current.get(cardKey(nextEntry.card))?.focus();
+    }
+  }, [focusRestoreTick, activeEntries, showFocusView]);
 
   const announceStatus = useCallback((rawMessage: string) => {
     let next = rawMessage;
@@ -270,7 +325,12 @@ export function DailyReviewHub({
     async (
       card: DailyReviewCard,
       rating: CardRating,
-    ): Promise<CardReviewResult> => {
+      cardIndex = 0,
+    ): Promise<CardReviewResult | void> => {
+      if (ratingInFlightRef.current) return;
+      ratingInFlightRef.current = true;
+      const rateEpoch = queueEpochRef.current;
+      const requestId = ++rateRequestIdRef.current;
       setRatingBusy(true);
       setRatingError("");
       try {
@@ -279,6 +339,9 @@ export function DailyReviewHub({
           card.card_id,
           rating,
         );
+        if (queueEpochRef.current !== rateEpoch) {
+          return;
+        }
         const key = cardKey(card);
         setQueue((previous) => {
           if (!previous) return previous;
@@ -291,22 +354,13 @@ export function DailyReviewHub({
             schedule: result.schedule,
             content_changed_since_last_review: false,
           };
-          const nextUpcoming = (previous.upcoming ?? []).filter(
-            (item) => cardKey(item) !== key,
-          );
           if (result.schedule.due) {
             nextDue.push(updatedCard);
-          } else {
-            nextUpcoming.push(updatedCard);
-            nextUpcoming.sort((a, b) =>
-              (a.schedule?.due_at ?? "").localeCompare(
-                b.schedule?.due_at ?? "",
-              ),
-            );
           }
           return {
             ...previous,
             counts: {
+              ...previous.counts,
               due: Math.max(
                 0,
                 previous.counts.due -
@@ -319,23 +373,33 @@ export function DailyReviewHub({
             },
             due: nextDue,
             new: nextNew,
-            upcoming: nextUpcoming,
           };
         });
         setRevealedCardKey(null);
         setReviewedCount((previous) => previous + 1);
+        pendingFocusRef.current = {
+          mode: focusMode ? "focus" : "list",
+          index: cardIndex,
+        };
+        setFocusRestoreTick((tick) => tick + 1);
         announceStatus(
           `Saved “${rating}”. ${describeSchedule(result.schedule)}`,
         );
         return result;
       } catch (reason) {
+        if (queueEpochRef.current !== rateEpoch) {
+          return;
+        }
         setRatingError(errorMessage(reason));
-        throw reason;
+        return;
       } finally {
-        setRatingBusy(false);
+        if (rateRequestIdRef.current === requestId) {
+          ratingInFlightRef.current = false;
+          setRatingBusy(false);
+        }
       }
     },
-    [announceStatus],
+    [announceStatus, focusMode],
   );
 
   useEffect(() => {
@@ -343,9 +407,12 @@ export function DailyReviewHub({
     function handleKeyDown(event: KeyboardEvent) {
       if (event.isComposing || event.keyCode === 229) return;
       if (event.ctrlKey || event.metaKey || event.altKey) return;
-      if (isShortcutBlockedTarget(event.target)) return;
+      const isSpace = event.key === " " || event.code === "Space";
+      if (isShortcutBlockedTarget(event.target, isSpace ? " " : event.key)) {
+        return;
+      }
 
-      if (event.key === " " || event.code === "Space") {
+      if (isSpace) {
         event.preventDefault();
         setRevealedCardKey((previous) =>
           previous === activeCardIdKey ? null : activeCardIdKey,
@@ -355,11 +422,9 @@ export function DailyReviewHub({
 
       const rating = RATING_SHORTCUTS[event.key];
       if (!rating) return;
-      if (!isRevealed || ratingBusy) return;
+      if (!isRevealed || ratingBusy || ratingInFlightRef.current) return;
       event.preventDefault();
-      void handleRateCard(activeCard, rating).catch(() => {
-        // Error state is already surfaced inside handleRateCard.
-      });
+      void handleRateCard(activeCard, rating, 0);
     }
 
     window.addEventListener("keydown", handleKeyDown);
@@ -418,9 +483,22 @@ export function DailyReviewHub({
                     id={trackFilterId}
                     value={selectedTrackId}
                     onChange={(event) => {
-                      setSelectedTrackId(event.currentTarget.value);
-                      setReviewedCount(0);
-                      setRevealedCardKey(null);
+                      const nextTrackId = event.currentTarget.value;
+                      setSelectedTrackId(nextTrackId);
+                      if (nextTrackId && selectedCourseId) {
+                        const nextTrack = degreeTracks.find(
+                          (track) => track.id === nextTrackId,
+                        );
+                        const nextTrackSet = nextTrack
+                          ? new Set(getTrackCourseIds(nextTrack))
+                          : null;
+                        if (
+                          nextTrackSet &&
+                          !nextTrackSet.has(selectedCourseId)
+                        ) {
+                          setSelectedCourseId("");
+                        }
+                      }
                       setStatusMessage("");
                       setRatingError("");
                     }}
@@ -460,8 +538,6 @@ export function DailyReviewHub({
                     onClick={() => {
                       setSelectedTrackId("");
                       setSelectedCourseId("");
-                      setReviewedCount(0);
-                      setRevealedCardKey(null);
                       setStatusMessage("");
                       setRatingError("");
                     }}
@@ -513,8 +589,9 @@ export function DailyReviewHub({
                 <div className="track-progress review-queue-progress">
                   <div className="track-progress-header">
                     <span id={progressLabelId} className="track-progress-label">
-                      Session progress: {reviewedCount} of {sessionTotal} active{" "}
-                      {sessionTotal === 1 ? "card" : "cards"} reviewed
+                      {isCappedBatch
+                        ? `Current batch: ${reviewedCount} of ${sessionTotal} loaded ${sessionTotal === 1 ? "card" : "cards"} reviewed (${totalActive} total active)`
+                        : `Session progress: ${reviewedCount} of ${sessionTotal} active ${sessionTotal === 1 ? "card" : "cards"} reviewed`}
                     </span>
                     <span className="track-progress-pct" aria-hidden="true">
                       {sessionPercent}%
@@ -533,7 +610,7 @@ export function DailyReviewHub({
                 className="copy-status review-hub-status"
                 aria-live="polite"
                 aria-atomic="true"
-                data-state={statusMessage ? "copied" : "idle"}
+                data-state={statusMessage ? "saved" : "idle"}
               >
                 {statusMessage}
               </p>
@@ -546,10 +623,12 @@ export function DailyReviewHub({
               <section className="card" aria-labelledby="daily-review-heading">
                 <h2 id="daily-review-heading">Active review queue</h2>
                 <p className="notice">{queue.limitations}</p>
-                <details>
-                  <summary>How the schedule works</summary>
-                  <p>{queue.policy}</p>
-                </details>
+                {queue.policy && (
+                  <details>
+                    <summary>How the schedule works</summary>
+                    <p>{queue.policy}</p>
+                  </details>
+                )}
 
                 {activeEntries.length > 0 && (
                   <div className="review-focus-toolbar">
@@ -578,17 +657,13 @@ export function DailyReviewHub({
                       <a href="#/courses">Explore the course catalog</a> to
                       enroll in a course and schedule retrieval cards.
                     </p>
-                  ) : !selectedTrackCourseIds &&
-                    summaryCounts.due + summaryCounts.new > 0 ? (
+                  ) : totalActive > 0 ? (
                     <div className="notice">
-                      <p>
-                        Batch complete. {summaryCounts.due + summaryCounts.new}{" "}
-                        more{" "}
-                        {summaryCounts.due + summaryCounts.new === 1
-                          ? "card remains"
-                          : "cards remain"}{" "}
-                        in your queue.
-                      </p>
+                      <h3 ref={completionHeadingRef} tabIndex={-1}>
+                        Batch complete. {totalActive} more{" "}
+                        {totalActive === 1 ? "card remains" : "cards remain"} in
+                        your queue.
+                      </h3>
                       <button
                         type="button"
                         className="primary"
@@ -598,12 +673,20 @@ export function DailyReviewHub({
                       </button>
                     </div>
                   ) : summaryCounts.upcoming > 0 || reviewedCount > 0 ? (
-                    <p className="notice">
-                      All active cards in this view are caught up.{" "}
-                      {summaryCounts.upcoming > 0
-                        ? `${summaryCounts.upcoming} ${summaryCounts.upcoming === 1 ? "card is" : "cards are"} scheduled for later.`
-                        : ""}
-                    </p>
+                    <div className="notice">
+                      <h3 ref={completionHeadingRef} tabIndex={-1}>
+                        All active cards in this view are caught up.
+                      </h3>
+                      {summaryCounts.upcoming > 0 && (
+                        <p>
+                          {summaryCounts.upcoming}{" "}
+                          {summaryCounts.upcoming === 1
+                            ? "card is"
+                            : "cards are"}{" "}
+                          scheduled for later.
+                        </p>
+                      )}
+                    </div>
                   ) : hasFilters ? (
                     <p className="empty">
                       No retrieval cards match the current course or
@@ -642,7 +725,9 @@ export function DailyReviewHub({
                       {activeEntry.card.content_changed_since_last_review &&
                         " · card text changed since your last review, so its schedule restarted"}
                     </p>
-                    <h3 id={focusHeadingId}>{activeEntry.card.front}</h3>
+                    <h3 id={focusHeadingId} ref={focusHeadingRef} tabIndex={-1}>
+                      {activeEntry.card.front}
+                    </h3>
                     <button
                       type="button"
                       aria-expanded={isRevealed}
@@ -658,42 +743,18 @@ export function DailyReviewHub({
                     {isRevealed && (
                       <div id={focusAnswerId} className="review-focus-answer">
                         <MarkdownReader>{activeEntry.card.back}</MarkdownReader>
-                        <div
-                          className="card-rating"
-                          role="group"
-                          aria-label={`Rate your recall for card ${activeEntry.card.card_id}`}
-                        >
-                          <p className="muted">
-                            After revealing the answer, rate your own recall to
-                            schedule the next review. This is a self-assessment,
-                            not a score.
-                          </p>
-                          <div className="actions">
-                            {RATING_OPTIONS.map((item) => (
-                              <button
-                                key={item.value}
-                                type="button"
-                                title={item.hint}
-                                aria-label={`${item.label}: ${item.hint}`}
-                                disabled={ratingBusy}
-                                onClick={() =>
-                                  void handleRateCard(
-                                    activeEntry.card,
-                                    item.value,
-                                  ).catch(() => {})
-                                }
-                              >
-                                {item.label}{" "}
-                                <kbd aria-hidden="true">{item.shortcut}</kbd>
-                              </button>
-                            ))}
-                          </div>
-                          {activeEntry.card.schedule && (
-                            <p className="muted">
-                              {describeSchedule(activeEntry.card.schedule)}
-                            </p>
-                          )}
-                        </div>
+                        <CardRatingControls
+                          key={activeCardIdKey ?? activeEntry.card.card_id}
+                          cardId={activeEntry.card.card_id}
+                          schedule={activeEntry.card.schedule}
+                          enabled={!ratingBusy}
+                          busy={ratingBusy}
+                          showShortcuts
+                          suppressFeedback
+                          onRate={(rating) =>
+                            handleRateCard(activeEntry.card, rating, 0)
+                          }
+                        />
                       </div>
                     )}
                     <p className="review-kbd-legend muted">
@@ -704,14 +765,25 @@ export function DailyReviewHub({
                   </article>
                 ) : (
                   <ol aria-label="Active retrieval cards">
-                    {activeEntries.map(({ card, bucket }) => {
+                    {activeEntries.map(({ card, bucket }, index) => {
                       const key = cardKey(card);
                       return (
                         <li className="review-card" key={key}>
                           <span className="eyebrow">
                             {resolveCourseTitle(card)} · {bucket}
                           </span>
-                          <h3>{card.front}</h3>
+                          <h3
+                            tabIndex={-1}
+                            ref={(el) => {
+                              if (el) {
+                                listHeadingRefs.current.set(key, el);
+                              } else {
+                                listHeadingRefs.current.delete(key);
+                              }
+                            }}
+                          >
+                            {card.front}
+                          </h3>
                           <p className="muted">
                             From{" "}
                             <a
@@ -725,99 +797,29 @@ export function DailyReviewHub({
                             >
                               {card.lesson_title}
                             </a>
+                            {card.content_changed_since_last_review &&
+                              " · card text changed since your last review, so its schedule restarted"}
                           </p>
                           <details
                             aria-label={`Answer for card ${card.card_id}`}
                           >
                             <summary>Reveal answer</summary>
                             <MarkdownReader>{card.back}</MarkdownReader>
-                            <div
-                              className="card-rating"
-                              role="group"
-                              aria-label={`Rate your recall for card ${card.card_id}`}
-                            >
-                              <div className="actions">
-                                {RATING_OPTIONS.map((item) => (
-                                  <button
-                                    key={item.value}
-                                    type="button"
-                                    title={item.hint}
-                                    aria-label={`${item.label}: ${item.hint}`}
-                                    disabled={ratingBusy}
-                                    onClick={() =>
-                                      void handleRateCard(
-                                        card,
-                                        item.value,
-                                      ).catch(() => {})
-                                    }
-                                  >
-                                    {item.label}
-                                  </button>
-                                ))}
-                              </div>
-                            </div>
+                            <CardRatingControls
+                              cardId={card.card_id}
+                              schedule={card.schedule}
+                              enabled={!ratingBusy}
+                              busy={ratingBusy}
+                              suppressFeedback
+                              onRate={(rating) =>
+                                handleRateCard(card, rating, index)
+                              }
+                            />
                           </details>
                         </li>
                       );
                     })}
                   </ol>
-                )}
-
-                {visibleUpcoming.length > 0 && (
-                  <>
-                    <h3>Scheduled later</h3>
-                    <div
-                      className="table-scroll"
-                      role="region"
-                      aria-label="Scrollable upcoming daily review schedule"
-                      tabIndex={0}
-                    >
-                      <table>
-                        <caption>
-                          Upcoming reviews across courses, earliest first. Dates
-                          are shown in your browser&apos;s time zone.
-                        </caption>
-                        <thead>
-                          <tr>
-                            <th scope="col">Card</th>
-                            <th scope="col">Course</th>
-                            <th scope="col">Lesson</th>
-                            <th scope="col">Next review</th>
-                            <th scope="col">Last rating</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {visibleUpcoming.map((card) => (
-                            <tr key={cardKey(card)}>
-                              <th scope="row">{card.front}</th>
-                              <td>
-                                <a
-                                  href={`#/course/${encodeURIComponent(card.course_id)}`}
-                                >
-                                  {resolveCourseTitle(card)}
-                                </a>
-                              </td>
-                              <td>
-                                <a
-                                  href={`#/course/${encodeURIComponent(card.course_id)}/lesson/${encodeURIComponent(card.lesson_id)}`}
-                                >
-                                  {card.lesson_title}
-                                </a>
-                              </td>
-                              <td>
-                                {card.schedule
-                                  ? new Date(
-                                      card.schedule.due_at,
-                                    ).toLocaleString()
-                                  : "—"}
-                              </td>
-                              <td>{card.schedule?.last_rating ?? "—"}</td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </>
                 )}
               </section>
             </>

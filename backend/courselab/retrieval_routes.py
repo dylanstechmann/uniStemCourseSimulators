@@ -2,13 +2,14 @@
 
 import logging
 from collections import defaultdict
+from datetime import datetime
 
-from fastapi import APIRouter, Query, Request
-from sqlalchemy import func, select
+from fastapi import APIRouter, HTTPException, Query, Request
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from .content import CachedRetrievalCard, ContentInvalid, ContentMissing, CourseSummaryMetadata
-from .db import CardReview, Enrollment, User, now
+from .content import CachedRetrievalCard, ContentMissing
+from .db import CardReview, User, now
 from .dependencies import DB, require_csrf, require_enrollment, require_identity
 from .retrieval import (
     POLICY_SUMMARY,
@@ -16,6 +17,12 @@ from .retrieval import (
     ScheduleState,
     current_card_reviews,
     next_state,
+)
+from .retrieval_queries import (
+    LatestCardReviewRow,
+    build_card_schedule,
+    latest_card_reviews_by_digest,
+    load_current_enrollments,
 )
 from .schemas import (
     CardReviewRequest,
@@ -27,6 +34,9 @@ from .serialization import timestamp
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1")
+
+MAX_COURSE_ID_LENGTH = 100
+MAX_COURSE_ID_FILTERS = 200
 
 REVIEW_LIMITATIONS = (
     "Ratings are your own self-assessment after revealing an answer. The schedule only decides "
@@ -63,19 +73,8 @@ def single_card_review_history(
     )
 
 
-def card_schedule_view(reviews: list[CardReview], reference_time) -> dict:
-    latest = reviews[-1]
-    return {
-        "policy_version": latest.policy_version,
-        "last_rating": latest.rating,
-        "review_count": len(reviews),
-        "repetitions": latest.repetitions,
-        "ease": float(latest.ease),
-        "interval_days": float(latest.interval_days),
-        "due_at": timestamp(latest.due_at),
-        "reviewed_at": timestamp(latest.reviewed_at),
-        "due": latest.due_at <= reference_time,
-    }
+def card_schedule_view(reviews: list[CardReview], reference_time: datetime) -> dict:
+    return build_card_schedule(reviews[-1], len(reviews), reference_time)
 
 
 def published_card(content, course_id: str, card_id: str) -> CachedRetrievalCard:
@@ -85,199 +84,155 @@ def published_card(content, course_id: str, card_id: str) -> CachedRetrievalCard
     raise ContentMissing("Retrieval card not found")
 
 
+def _normalize_course_id_filters(raw_course_ids: list[str] | None) -> set[str] | None:
+    if raw_course_ids is None:
+        return None
+    unique_ids: set[str] = set()
+    for raw_id in raw_course_ids:
+        cid = raw_id.strip()
+        if not cid:
+            continue
+        if len(cid) > MAX_COURSE_ID_LENGTH:
+            raise HTTPException(
+                422,
+                f"Each course_id filter must be at most {MAX_COURSE_ID_LENGTH} characters",
+            )
+        unique_ids.add(cid)
+        if len(unique_ids) > MAX_COURSE_ID_FILTERS:
+            raise HTTPException(
+                422,
+                f"At most {MAX_COURSE_ID_FILTERS} unique course_id filters may be provided",
+            )
+    return unique_ids or None
+
+
 @router.get("/reviews", response_model=DailyReviewQueueResponse)
 def daily_review_queue(
     request: Request,
     db: DB,
-    course_id: str | None = None,
+    course_ids: list[str] | None = Query(default=None, alias="course_id"),
     limit: int = Query(default=50, ge=1, le=200),
 ):
-    """Cross-course daily review hub across all current-version enrolled courses."""
+    """Cross-course daily review hub across current-version enrolled courses.
+
+    Course scope:
+        Pass repeatable ``course_id`` query parameters (e.g. ``?course_id=a&course_id=b``)
+        to restrict enrolled courses in SQL before applying ``limit`` truncation. Blank or
+        whitespace-only ``course_id`` values are ignored so ``?course_id=`` behaves as
+        unfiltered. Each non-empty ID must be at most 100 characters and at most 200 unique
+        IDs may be supplied. Enrollments pinned to an outdated ``content_version`` are skipped.
+
+    Batch-cap semantics:
+        ``limit`` bounds total returned cards (``len(due) + len(new) <= limit``), filling due
+        cards first in earliest-``due_at`` order and spending any remaining budget on new cards
+        in enrollment and syllabus order. ``counts`` reports full totals across the selected
+        course scope before ``limit`` truncation.
+
+    Upcoming cards and empty scopes:
+        Only ``counts.upcoming`` is returned; the full ``upcoming`` card array is omitted from
+        this cross-course hub (use ``GET /api/v1/reviews/{course_id}`` for per-course upcoming
+        cards). When no current-version enrollments match the requested scope, the endpoint
+        returns 200 with zeroed ``counts`` and empty ``due`` and ``new`` arrays.
+    """
     user, _ = require_identity(request, db)
+    scoped_course_ids = _normalize_course_id_filters(course_ids)
     content = request.app.state.content
     reference_time = now()
 
-    user_enrollments = list(
-        db.scalars(
-            select(Enrollment)
-            .where(Enrollment.user_id == user.id)
-            .order_by(Enrollment.created_at.desc(), Enrollment.course_id.asc())
-        )
+    eligible = load_current_enrollments(
+        db,
+        user.id,
+        content.course_retrieval_deck,
+        endpoint="daily_review_queue",
+        course_ids=scoped_course_ids,
+        log=logger,
     )
-    eligible: list[tuple[str, CourseSummaryMetadata, tuple[CachedRetrievalCard, ...]]] = []
-    for enrollment in user_enrollments:
-        enrolled_course_id = enrollment.course_id
-        try:
-            metadata = content.course_summary_metadata(enrolled_course_id)
-            cards = content.course_retrieval_cards_cached(enrolled_course_id)
-        except ContentMissing:
-            logger.warning(
-                "Skipping enrolled course with missing content package: course_id=%s",
-                enrolled_course_id,
-            )
-            continue
-        except ContentInvalid as exc:
-            logger.error(
-                "Skipping enrolled course with invalid content package: course_id=%s (%s)",
-                enrolled_course_id,
-                exc,
-            )
-            continue
-        if enrollment.content_version != metadata.version:
-            continue
-        eligible.append((enrolled_course_id, metadata, cards))
 
     if not eligible:
         return {
             "policy_version": POLICY_VERSION,
             "policy": POLICY_SUMMARY,
             "generated_at": timestamp(reference_time),
-            "counts": {
-                "due": 0,
-                "new": 0,
-                "upcoming": 0,
-                "total_due_all_courses": 0,
-                "total_new_all_courses": 0,
-                "returned": 0,
-            },
+            "counts": {"due": 0, "new": 0, "upcoming": 0},
             "limit": limit,
             "due": [],
             "new": [],
             "limitations": REVIEW_LIMITATIONS,
         }
 
-    eligible_ids = [cid for cid, _, _ in eligible]
-    ranked_reviews = (
-        select(
-            CardReview.course_id,
-            CardReview.card_id,
-            CardReview.card_sha256,
-            CardReview.policy_version,
-            CardReview.rating,
-            CardReview.repetitions,
-            CardReview.ease,
-            CardReview.interval_days,
-            CardReview.due_at,
-            CardReview.reviewed_at,
-            func.row_number()
-            .over(
-                partition_by=(
-                    CardReview.course_id,
-                    CardReview.card_id,
-                    CardReview.card_sha256,
-                ),
-                order_by=(CardReview.reviewed_at.desc(), CardReview.id.desc()),
-            )
-            .label("rn"),
-            func.count(CardReview.id)
-            .over(
-                partition_by=(
-                    CardReview.course_id,
-                    CardReview.card_id,
-                    CardReview.card_sha256,
-                ),
-            )
-            .label("review_count"),
-        )
-        .where(
-            CardReview.user_id == user.id,
-            CardReview.course_id.in_(eligible_ids),
-        )
-        .subquery()
-    )
-    latest_by_digest: dict[tuple[str, str, str], object] = {}
+    eligible_ids = [cid for cid, _ in eligible]
+    latest_by_digest: dict[tuple[str, str, str], LatestCardReviewRow] = {}
     reviewed_cards: set[tuple[str, str]] = set()
-    for row in db.execute(
-        select(
-            ranked_reviews.c.course_id,
-            ranked_reviews.c.card_id,
-            ranked_reviews.c.card_sha256,
-            ranked_reviews.c.policy_version,
-            ranked_reviews.c.rating,
-            ranked_reviews.c.repetitions,
-            ranked_reviews.c.ease,
-            ranked_reviews.c.interval_days,
-            ranked_reviews.c.due_at,
-            ranked_reviews.c.reviewed_at,
-            ranked_reviews.c.review_count,
-        ).where(ranked_reviews.c.rn == 1)
-    ):
+    for row in latest_card_reviews_by_digest(db, user.id, eligible_ids):
         latest_by_digest[(row.course_id, row.card_id, row.card_sha256)] = row
         reviewed_cards.add((row.course_id, row.card_id))
 
-    scoped_due: list[dict] = []
-    scoped_new: list[dict] = []
-    scoped_upcoming = 0
-    total_due_all_courses = 0
-    total_new_all_courses = 0
+    due_candidates: list[
+        tuple[datetime, str, str, CachedRetrievalCard, LatestCardReviewRow]
+    ] = []
+    new_candidates: list[tuple[str, str, CachedRetrievalCard, bool]] = []
+    new_count = 0
+    upcoming_count = 0
 
-    for cid, metadata, cards in eligible:
-        in_scope = course_id is None or cid == course_id
-        for card in cards:
+    for cid, deck in eligible:
+        for card in deck.cards:
             latest = latest_by_digest.get((cid, card.id, card.digest))
             if latest is None:
-                total_new_all_courses += 1
-                if in_scope:
-                    scoped_new.append(
-                        {
-                            "course_id": cid,
-                            "course_title": metadata.title,
-                            "card_id": card.id,
-                            "lesson_id": card.lesson_id,
-                            "lesson_title": card.lesson_title,
-                            "front": card.front,
-                            "back": card.back,
-                            "learning_objective_ids": list(card.learning_objective_ids),
-                            "schedule": None,
-                            "content_changed_since_last_review": (cid, card.id) in reviewed_cards,
-                        }
+                new_count += 1
+                if len(new_candidates) < limit:
+                    new_candidates.append(
+                        (cid, deck.title, card, (cid, card.id) in reviewed_cards)
                     )
             elif latest.due_at <= reference_time:
-                total_due_all_courses += 1
-                if in_scope:
-                    scoped_due.append(
-                        {
-                            "course_id": cid,
-                            "course_title": metadata.title,
-                            "card_id": card.id,
-                            "lesson_id": card.lesson_id,
-                            "lesson_title": card.lesson_title,
-                            "front": card.front,
-                            "back": card.back,
-                            "learning_objective_ids": list(card.learning_objective_ids),
-                            "schedule": {
-                                "policy_version": latest.policy_version,
-                                "last_rating": latest.rating,
-                                "review_count": int(latest.review_count),
-                                "repetitions": latest.repetitions,
-                                "ease": float(latest.ease),
-                                "interval_days": float(latest.interval_days),
-                                "due_at": timestamp(latest.due_at),
-                                "reviewed_at": timestamp(latest.reviewed_at),
-                                "due": True,
-                            },
-                            "content_changed_since_last_review": False,
-                        }
-                    )
-            elif in_scope:
-                scoped_upcoming += 1
+                due_candidates.append((latest.due_at, cid, deck.title, card, latest))
+            else:
+                upcoming_count += 1
 
-    scoped_due.sort(key=lambda item: item["schedule"]["due_at"])
-    limited_due = scoped_due[:limit]
-    remaining = max(0, limit - len(limited_due))
-    limited_new = scoped_new[:remaining]
+    due_count = len(due_candidates)
+    due_candidates.sort(key=lambda entry: entry[0])
+    selected_due = due_candidates[:limit]
+    remaining = max(0, limit - len(selected_due))
+    selected_new = new_candidates[:remaining]
+
+    limited_due = [
+        {
+            "course_id": cid,
+            "course_title": course_title,
+            "card_id": card.id,
+            "lesson_id": card.lesson_id,
+            "lesson_title": card.lesson_title,
+            "front": card.front,
+            "back": card.back,
+            "learning_objective_ids": list(card.learning_objective_ids),
+            "schedule": build_card_schedule(latest, latest.review_count, reference_time),
+            "content_changed_since_last_review": False,
+        }
+        for _due_at, cid, course_title, card, latest in selected_due
+    ]
+    limited_new = [
+        {
+            "course_id": cid,
+            "course_title": course_title,
+            "card_id": card.id,
+            "lesson_id": card.lesson_id,
+            "lesson_title": card.lesson_title,
+            "front": card.front,
+            "back": card.back,
+            "learning_objective_ids": list(card.learning_objective_ids),
+            "schedule": None,
+            "content_changed_since_last_review": changed,
+        }
+        for cid, course_title, card, changed in selected_new
+    ]
 
     return {
         "policy_version": POLICY_VERSION,
         "policy": POLICY_SUMMARY,
         "generated_at": timestamp(reference_time),
         "counts": {
-            "due": len(scoped_due),
-            "new": len(scoped_new),
-            "upcoming": scoped_upcoming,
-            "total_due_all_courses": total_due_all_courses,
-            "total_new_all_courses": total_new_all_courses,
-            "returned": len(limited_due) + len(limited_new),
+            "due": due_count,
+            "new": new_count,
+            "upcoming": upcoming_count,
         },
         "limit": limit,
         "due": limited_due,

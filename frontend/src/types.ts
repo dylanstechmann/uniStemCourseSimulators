@@ -168,6 +168,7 @@ export interface Question {
   options: string[];
   symbolic_variables?: string[];
   unit?: string;
+  unit_required?: boolean | null;
   significant_figures?: number | null;
   points: number;
   selection?: "single" | "multiple";
@@ -520,14 +521,10 @@ export interface DailyReviewQueue {
     due: number;
     new: number;
     upcoming: number;
-    total_due_all_courses?: number;
-    total_new_all_courses?: number;
-    returned?: number;
   };
   limit?: number;
   due: DailyReviewCard[];
   new: DailyReviewCard[];
-  upcoming?: DailyReviewCard[];
   limitations: string;
 }
 export interface CardReviewResult {

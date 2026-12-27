@@ -91,6 +91,9 @@ describe("QuickJumpDialog native modal palette", () => {
       within(listbox).getByRole("option", { name: /My learning.*Workspace/ }),
     ).toHaveAttribute("href", "#/learning");
     expect(
+      within(listbox).getByRole("option", { name: /Daily review.*Workspace/ }),
+    ).toHaveAttribute("href", "#/review");
+    expect(
       within(listbox).getByRole("option", { name: /My notes.*Workspace/ }),
     ).toHaveAttribute("href", "#/notebook");
     expect(
@@ -364,6 +367,26 @@ describe("QuickJumpDialog native modal palette", () => {
     );
 
     await user.click(trackLink);
+    expect(dialog.open).toBe(false);
+  });
+
+  it("matches the Daily review workspace shortcut by title and spaced-retrieval keywords", async () => {
+    const user = userEvent.setup();
+    const { container } = render(<Harness />);
+    const dialog = container.querySelector("dialog") as HTMLDialogElement;
+
+    await user.click(screen.getByRole("button", { name: "Open palette" }));
+    const searchInput = screen.getByRole("combobox", {
+      name: "Jump to course, tool, or bench lab",
+    });
+
+    await user.type(searchInput, "flashcards");
+    const reviewOption = screen.getByRole("option", {
+      name: /Daily review.*Workspace.*Cross-course spaced retrieval cards across your enrollments/,
+    });
+    expect(reviewOption).toHaveAttribute("href", "#/review");
+
+    await user.click(reviewOption);
     expect(dialog.open).toBe(false);
   });
 });

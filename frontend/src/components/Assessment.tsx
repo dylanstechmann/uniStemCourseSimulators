@@ -1,103 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { errorMessage } from "../api";
+import {
+  checkSymbolicExpressionSyntax,
+  countLexicalSignificantFigures,
+  isNumericUnitRequired,
+  normalizeNumericInput,
+} from "../questionValidation";
 import type { Appeal, Attempt, Question } from "../types";
 import { FeedbackView } from "./FeedbackView";
-
-const IGNORED_MATH_IDENTIFIERS = new Set([
-  "sqrt",
-  "exp",
-  "log",
-  "ln",
-  "sin",
-  "cos",
-  "tan",
-  "abs",
-  "pi",
-  "e",
-]);
-
-function checkSymbolicExpressionSyntax(
-  expression: string,
-  declaredVariables?: string[],
-): string | null {
-  const trimmed = expression.trim();
-  if (!trimmed) return null;
-
-  const warnings: string[] = [];
-
-  let depth = 0;
-  let unbalanced = false;
-  for (const ch of trimmed) {
-    if (ch === "(") {
-      depth += 1;
-    } else if (ch === ")") {
-      depth -= 1;
-      if (depth < 0) {
-        unbalanced = true;
-        break;
-      }
-    }
-  }
-  if (depth !== 0) unbalanced = true;
-  if (unbalanced) {
-    warnings.push(
-      "Unbalanced parentheses: check that every '(' has a matching ')'.",
-    );
-  }
-
-  if (declaredVariables && declaredVariables.length > 0) {
-    const declaredSet = new Set(declaredVariables);
-    const withoutNumbers = trimmed.replace(
-      /\b(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/g,
-      " ",
-    );
-    const tokens = withoutNumbers.match(/[A-Za-z_][A-Za-z0-9_]*/g) ?? [];
-    const undeclared: string[] = [];
-    const seen = new Set<string>();
-    for (const token of tokens) {
-      if (
-        declaredSet.has(token) ||
-        IGNORED_MATH_IDENTIFIERS.has(token) ||
-        seen.has(token)
-      ) {
-        continue;
-      }
-      seen.add(token);
-      undeclared.push(token);
-    }
-    if (undeclared.length > 0) {
-      warnings.push(
-        `Undeclared ${undeclared.length === 1 ? "symbol" : "symbols"}: ${undeclared.join(", ")}. Declared variables: ${declaredVariables.join(", ")}.`,
-      );
-    }
-  }
-
-  return warnings.length > 0 ? warnings.join(" ") : null;
-}
-
-function countLexicalSignificantFigures(
-  raw: string,
-  allowTrailingUnit = false,
-): number {
-  const trimmed = raw.trim();
-  if (!trimmed) return 0;
-  const normalized = normalizeNumericInput(trimmed);
-  const pattern = allowTrailingUnit
-    ? /^([+-]?(?:\d+\.?\d*|\.\d+))(?:[eE][+-]?\d+)?(?:\s+.*)?$/
-    : /^([+-]?(?:\d+\.?\d*|\.\d+))(?:[eE][+-]?\d+)?$/;
-  const match = pattern.exec(normalized);
-  if (!match) return 0;
-  const mantissa = match[1].replace(/^[+-]/, "");
-  if (mantissa.includes(".")) {
-    const digits = mantissa.replace(".", "").replace(/^0+/, "");
-    if (digits) return digits.length;
-    const decimalPlaces = mantissa.split(".")[1]?.length ?? 0;
-    return decimalPlaces || 1;
-  }
-  const digits = mantissa.replace(/^0+/, "");
-  if (!digits) return 1;
-  return digits.replace(/0+$/, "").length;
-}
 
 function fileAsBase64(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -118,73 +28,6 @@ function fileAsBase64(file: File): Promise<string> {
       reject(reader.error ?? new Error("The selected file could not be read."));
     reader.readAsDataURL(file);
   });
-}
-
-const SUPERSCRIPT_DIGITS: Record<string, string> = {
-  "⁰": "0",
-  "¹": "1",
-  "²": "2",
-  "³": "3",
-  "⁴": "4",
-  "⁵": "5",
-  "⁶": "6",
-  "⁷": "7",
-  "⁸": "8",
-  "⁹": "9",
-  "⁻": "-",
-  "⁺": "+",
-};
-
-function plainExponent(exponent: string): string {
-  return Array.from(
-    exponent,
-    (character) => SUPERSCRIPT_DIGITS[character] ?? character,
-  ).join("");
-}
-
-function combineStackedPowers(text: string): string {
-  let combined = text;
-  for (let pass = 0; pass < 8; pass += 1) {
-    const next = combined.replace(
-      /e([+-]?\d+)e([+-]?\d+)/g,
-      (_match, first: string, second: string) =>
-        `e${Number(first) + Number(second)}`,
-    );
-    if (next === combined) break;
-    combined = next;
-  }
-  return combined;
-}
-
-function normalizeNumericInput(text: string): string {
-  const normalized = text
-    .replace(/[\u00a0\u202f]/g, " ")
-    .replace(/[\u2212\u2013\u2014]/g, "-")
-    .replace(
-      /(?<=[\d.])\s*[×xX*·⋅]\s*10(?!\d)(?:\s*(?:(?:\^|\*\*)\s*([+-]?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)))?/g,
-      (_match, caret: string | undefined, superscript: string | undefined) =>
-        `e${plainExponent(caret ?? superscript ?? "1")}`,
-    )
-    .replace(
-      /(?<=[\d.])\s+10(?!\d)\s*(?:(?:\^|\*\*)\s*([+-]?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+))/g,
-      (_match, caret: string | undefined, superscript: string | undefined) =>
-        `e${plainExponent(caret ?? superscript ?? "")}`,
-    )
-    .replace(
-      /^([+-]?)10(?!\d)\s*(?:(?:\^|\*\*)\s*([+-]?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+))/,
-      (
-        _match,
-        sign: string,
-        caret: string | undefined,
-        superscript: string | undefined,
-      ) => `${sign}1e${plainExponent(caret ?? superscript ?? "")}`,
-    )
-    .replace(
-      /(?<=[\d.])\s*[×xX*·⋅]\s*10(?!\d)(?:\s*(?:(?:\^|\*\*)\s*([+-]?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)))?/g,
-      (_match, caret: string | undefined, superscript: string | undefined) =>
-        `e${plainExponent(caret ?? superscript ?? "1")}`,
-    );
-  return combineStackedPowers(normalized);
 }
 
 function GraphResponse({
@@ -523,10 +366,22 @@ export function Assessment({
     const start = input?.selectionStart ?? value.length;
     const end = input?.selectionEnd ?? value.length;
     const nextValue = `${value.slice(0, start)}${variable}${value.slice(end)}`;
-    pendingCaretRef.current = start + variable.length;
+    const nextCaret = start + variable.length;
+    if (nextValue === value) {
+      input?.focus();
+      try {
+        input?.setSelectionRange(nextCaret, nextCaret);
+      } catch {
+        // Ignore selection range errors on unsupported inputs.
+      }
+      return;
+    }
+    pendingCaretRef.current = nextCaret;
     setValue(nextValue);
     input?.focus();
   }
+
+  const unitRequired = isNumericUnitRequired(question);
 
   const symbolicWarning =
     question.type === "symbolic" && symbolicInteracted
@@ -570,7 +425,7 @@ export function Assessment({
       setError("Enter a finite numerical value.");
       return;
     }
-    if (question.type === "numeric" && question.unit && !unit.trim()) {
+    if (question.type === "numeric" && unitRequired && !unit.trim()) {
       setError("Enter the unit for this quantity.");
       return;
     }
@@ -865,19 +720,24 @@ export function Assessment({
               </div>
               {question.unit ? (
                 <div>
-                  <label htmlFor={`${question.id}-unit`}>Unit</label>
+                  <label htmlFor={`${question.id}-unit`}>
+                    {unitRequired
+                      ? "Unit"
+                      : `Unit (optional — expected: ${question.unit})`}
+                  </label>
                   <input
                     id={`${question.id}-unit`}
                     name="unit"
                     value={unit}
                     onChange={(event) => setUnit(event.target.value)}
-                    required
+                    required={unitRequired}
                     autoComplete="off"
                     aria-describedby={`${question.id}-unit-help`}
                   />
                   <small id={`${question.id}-unit-help`}>
-                    Enter a unit explicitly. The grader checks the unit as well
-                    as the value.
+                    {unitRequired
+                      ? "Enter a unit explicitly. The grader checks the unit as well as the value."
+                      : `Unit is optional for this item (expected: ${question.unit}). Leave blank to submit the numerical value alone, or include a compatible unit.`}
                   </small>
                 </div>
               ) : (
@@ -920,13 +780,14 @@ export function Assessment({
                   aria-label="Insert declared variables"
                 >
                   <span className="muted variable-chips-label">
-                    Declared variables:
+                    Declared variables (click to insert):
                   </span>
                   {question.symbolic_variables.map((variable) => (
                     <button
                       key={variable}
                       type="button"
                       className="variable-chip"
+                      title={`Insert ${variable}`}
                       onClick={() => insertSymbolicVariable(variable)}
                     >
                       {variable}
@@ -942,7 +803,13 @@ export function Assessment({
                 inputMode="text"
                 value={value}
                 onChange={(event) => setValue(event.target.value)}
-                onBlur={() => {
+                onBlur={(event) => {
+                  if (
+                    event.relatedTarget instanceof HTMLElement &&
+                    event.relatedTarget.closest(".variable-chips")
+                  ) {
+                    return;
+                  }
                   if (value.trim() !== "") {
                     setSymbolicInteracted(true);
                   }

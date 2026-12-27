@@ -10,6 +10,7 @@ import type {
   Source,
 } from "./types";
 import { CourseCatalog } from "./components/CourseCatalog";
+import { ChunkErrorBoundary } from "./components/ChunkErrorBoundary";
 import {
   openQuickJumpDialog,
   QuickJumpDialog,
@@ -408,6 +409,7 @@ export default function App() {
               ? reason.name
               : "error",
         );
+        setLearningSummary({});
         setSummaryUnavailable(true);
       });
     return () => {
@@ -452,6 +454,9 @@ export default function App() {
         course.version !== enrollment.content_version,
     ),
   );
+  const routeChunkKey = courseId
+    ? `course:${courseId}:${archivedVersion || "current"}`
+    : page;
   return (
     <div
       className={`app-shell${largeText ? " large-text" : ""}${highContrast ? " high-contrast" : ""}`}
@@ -630,108 +635,156 @@ export default function App() {
               </button>
             </>
           ) : page === "account" ? (
-            <Suspense fallback={<p role="status">Loading account…</p>}>
-              <AccountPanel
-                session={session}
-                onSession={setSession}
-                themePreference={themePreference}
-                systemTheme={systemTheme}
-                onThemeChange={updateThemePreference}
-                onClearPinnedTracks={handleClearPinnedTracks}
-              />
-            </Suspense>
+            <ChunkErrorBoundary
+              key={routeChunkKey}
+              resetKey={routeChunkKey}
+              label="account settings"
+            >
+              <Suspense fallback={<p role="status">Loading account…</p>}>
+                <AccountPanel
+                  session={session}
+                  onSession={setSession}
+                  themePreference={themePreference}
+                  systemTheme={systemTheme}
+                  onThemeChange={updateThemePreference}
+                  onClearPinnedTracks={handleClearPinnedTracks}
+                />
+              </Suspense>
+            </ChunkErrorBoundary>
           ) : page === "review" ? (
-            <Suspense fallback={<p role="status">Loading daily review…</p>}>
-              <DailyReviewHub
-                hasSession={sessionReady && !!session.user}
-                courses={courses}
-                enrollments={enrollments}
-                curriculum={curriculum}
-                needsVersionReview={needsNotebookReview}
-              />
-            </Suspense>
+            <ChunkErrorBoundary
+              key={routeChunkKey}
+              resetKey={routeChunkKey}
+              label="daily review"
+            >
+              <Suspense fallback={<p role="status">Loading daily review…</p>}>
+                <DailyReviewHub
+                  hasSession={sessionReady && !!session.user}
+                  courses={courses}
+                  enrollments={enrollments}
+                  curriculum={curriculum}
+                  needsVersionReview={needsNotebookReview}
+                />
+              </Suspense>
+            </ChunkErrorBoundary>
           ) : page === "instructor" ? (
-            <Suspense fallback={<p role="status">Loading view…</p>}>
-              <InstructorReview />
-            </Suspense>
+            <ChunkErrorBoundary
+              key={routeChunkKey}
+              resetKey={routeChunkKey}
+              label="instructor review"
+            >
+              <Suspense fallback={<p role="status">Loading view…</p>}>
+                <InstructorReview />
+              </Suspense>
+            </ChunkErrorBoundary>
           ) : page === "tools" ? (
-            <Suspense fallback={<p role="status">Loading study tools…</p>}>
-              <StudyTools
-                toolId={routeToolId}
-                initialQuery={simulatorQuery}
-                courses={courses}
-                degreeTracks={curriculum?.degree_tracks ?? []}
-                initialTrackId={initialTrackId}
-                courseFilter={initialCourseId}
-              />
-            </Suspense>
+            <ChunkErrorBoundary
+              key={routeChunkKey}
+              resetKey={routeChunkKey}
+              label="study tools"
+            >
+              <Suspense fallback={<p role="status">Loading study tools…</p>}>
+                <StudyTools
+                  toolId={routeToolId}
+                  initialQuery={simulatorQuery}
+                  courses={courses}
+                  degreeTracks={curriculum?.degree_tracks ?? []}
+                  initialTrackId={initialTrackId}
+                  courseFilter={initialCourseId}
+                />
+              </Suspense>
+            </ChunkErrorBoundary>
           ) : page === "bench" ? (
-            <Suspense fallback={<p role="status">Loading bench practice…</p>}>
-              <BenchPractice
-                protocolId={routeProtocolId}
-                initialQuery={simulatorQuery}
-                courses={courses}
-                degreeTracks={curriculum?.degree_tracks ?? []}
-                initialTrackId={initialTrackId}
-                courseFilter={initialCourseId}
-              />
-            </Suspense>
+            <ChunkErrorBoundary
+              key={routeChunkKey}
+              resetKey={routeChunkKey}
+              label="bench practice"
+            >
+              <Suspense fallback={<p role="status">Loading bench practice…</p>}>
+                <BenchPractice
+                  protocolId={routeProtocolId}
+                  initialQuery={simulatorQuery}
+                  courses={courses}
+                  degreeTracks={curriculum?.degree_tracks ?? []}
+                  initialTrackId={initialTrackId}
+                  courseFilter={initialCourseId}
+                />
+              </Suspense>
+            </ChunkErrorBoundary>
           ) : page === "notebook" ? (
-            <Suspense fallback={<p role="status">Loading notes…</p>}>
-              <NotebookView
-                hasSession={sessionReady && !!session.user}
-                courses={courses.filter((course) =>
-                  currentEnrollments.some(
-                    (enrollment) => enrollment.course_id === course.id,
-                  ),
-                )}
-                needsVersionReview={needsNotebookReview}
-              />
-            </Suspense>
+            <ChunkErrorBoundary
+              key={routeChunkKey}
+              resetKey={routeChunkKey}
+              label="my notes"
+            >
+              <Suspense fallback={<p role="status">Loading notes…</p>}>
+                <NotebookView
+                  hasSession={sessionReady && !!session.user}
+                  courses={courses.filter((course) =>
+                    currentEnrollments.some(
+                      (enrollment) => enrollment.course_id === course.id,
+                    ),
+                  )}
+                  needsVersionReview={needsNotebookReview}
+                />
+              </Suspense>
+            </ChunkErrorBoundary>
           ) : courseId ? (
-            <Suspense fallback={<p role="status">Loading course…</p>}>
-              <CourseWorkspace
-                key={`${courseId}:${archivedVersion || "current"}`}
-                id={courseId}
-                archivedVersion={archivedVersion}
-                lessonId={lessonId}
-                assessmentId={assessmentId}
-                showGradebook={segments[2] === "gradebook"}
-                showReview={segments[2] === "review"}
-                showCases={segments[lessonSegment] === "cases"}
-                catalog={courses}
-                curriculum={curriculum}
-                enrolledCourseIds={enrolledCourseIds}
-                enrollmentVersion={
-                  enrollments.find((item) => item.course_id === courseId)
-                    ?.content_version
-                }
-                enrolled={enrollments.some(
-                  (item) => item.course_id === courseId,
-                )}
-                hasSession={sessionReady && !!session.user}
-                bookmarked={bookmarks.includes(courseId)}
-                sources={sources}
-                onEnroll={() => enroll(courseId)}
-                onUpgrade={() => upgradeEnrollment(courseId)}
-                onBookmark={(saved) => bookmark(courseId, saved)}
-              />
-            </Suspense>
+            <ChunkErrorBoundary
+              key={routeChunkKey}
+              resetKey={routeChunkKey}
+              label="course workspace"
+            >
+              <Suspense fallback={<p role="status">Loading course…</p>}>
+                <CourseWorkspace
+                  key={`${courseId}:${archivedVersion || "current"}`}
+                  id={courseId}
+                  archivedVersion={archivedVersion}
+                  lessonId={lessonId}
+                  assessmentId={assessmentId}
+                  showGradebook={segments[2] === "gradebook"}
+                  showReview={segments[2] === "review"}
+                  showCases={segments[lessonSegment] === "cases"}
+                  catalog={courses}
+                  curriculum={curriculum}
+                  enrolledCourseIds={enrolledCourseIds}
+                  enrollmentVersion={
+                    enrollments.find((item) => item.course_id === courseId)
+                      ?.content_version
+                  }
+                  enrolled={enrollments.some(
+                    (item) => item.course_id === courseId,
+                  )}
+                  hasSession={sessionReady && !!session.user}
+                  bookmarked={bookmarks.includes(courseId)}
+                  sources={sources}
+                  onEnroll={() => enroll(courseId)}
+                  onUpgrade={() => upgradeEnrollment(courseId)}
+                  onBookmark={(saved) => bookmark(courseId, saved)}
+                />
+              </Suspense>
+            </ChunkErrorBoundary>
           ) : page === "learning" ? (
-            <Suspense fallback={<p role="status">Loading learning view…</p>}>
-              <MyLearningView
-                courses={courses}
-                enrollments={enrollments}
-                learningSummary={learningSummary}
-                summaryUnavailable={summaryUnavailable}
-                bookmarks={bookmarks}
-                hasSession={sessionReady && !!session.user}
-                needsVersionReview={needsNotebookReview}
-                curriculum={curriculum}
-                pinnedTrackIds={pinnedTrackIds}
-                onTogglePinTrack={handleTogglePinTrack}
-              />
-            </Suspense>
+            <ChunkErrorBoundary
+              key={routeChunkKey}
+              resetKey={routeChunkKey}
+              label="my learning"
+            >
+              <Suspense fallback={<p role="status">Loading learning view…</p>}>
+                <MyLearningView
+                  courses={courses}
+                  enrollments={enrollments}
+                  learningSummary={learningSummary}
+                  summaryUnavailable={summaryUnavailable}
+                  bookmarks={bookmarks}
+                  hasSession={sessionReady && !!session.user}
+                  needsVersionReview={needsNotebookReview}
+                  curriculum={curriculum}
+                  pinnedTrackIds={pinnedTrackIds}
+                  onTogglePinTrack={handleTogglePinTrack}
+                />
+              </Suspense>
+            </ChunkErrorBoundary>
           ) : (
             <CourseCatalog
               courses={courses}

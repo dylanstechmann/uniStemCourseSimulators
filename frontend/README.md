@@ -49,34 +49,41 @@ Compose stack configured with raised `COURSELAB_RATE_LIMIT` and
 
 ## Current behavior and limits
 
-The app uses lazy route splitting (`MyLearningView`, `AccountPanel`,
-`DailyReviewHub`, `StudyTools`, `BenchPractice`, `CourseWorkspace`,
-`NotebookView`, `InstructorReview`, plus six lazy `CourseWorkspace` sub-views:
-`AssessmentPlanView`, `CaseStudio`, `GradebookView`, `GradedAssessment`,
-`PracticeAssessmentView`, and `ReviewQueueView`, cutting the `CourseWorkspace`
-request waterfall from `7 -> 2` on overview and `7 -> 4` on lessons) and unified
-client export helpers (`downloadFile.ts`). It supports guest/account sessions,
-version-pinned enrollment, safe KaTeX-capable lesson reading across all 102
-partial packages, 24 Goal-Driven Degree Tracks, 11 curriculum pathways, 79 Study
-Tools (across 4 UI categories with `facilities-nuclear` split internally into
-`facilitiesCoreTools` and `facilitiesEnergyNuclearTools` so every lazy tool
-chunk stays `< 65 kB` raw), and 44 Bench Practice simulations across 11 lazy
-WCAG 2.1 SC 1.4.11 SVG chunks.
+The app uses lazy route splitting wrapped in keyed `ChunkErrorBoundary`
+instances around lazy `<Suspense>` routes and `CourseWorkspace` sub-tabs
+(`MyLearningView`, `AccountPanel`, `DailyReviewHub`, `StudyTools`,
+`BenchPractice`, `CourseWorkspace`, `NotebookView`, `InstructorReview`, plus six
+lazy `CourseWorkspace` sub-views: `AssessmentPlanView`, `CaseStudio`,
+`GradebookView`, `GradedAssessment`, `PracticeAssessmentView`, and
+`ReviewQueueView`, cutting the `CourseWorkspace` request waterfall from `7 -> 2`
+on overview and `7 -> 4` on lessons) and unified client export helpers
+(`downloadFile.ts`). It supports guest/account sessions, version-pinned
+enrollment, safe KaTeX-capable lesson reading across all 102 partial packages,
+24 Goal-Driven Degree Tracks, 11 curriculum pathways, 79 Study Tools (across 4 UI
+categories with per-tool Study Tools chunk loading so `facilitiesCoreTools` and
+`facilitiesEnergyNuclearTools` are loaded individually for the selected tool and
+every lazy tool chunk stays `< 65 kB` raw), and 44 Bench Practice simulations
+across 11 lazy WCAG 2.1 SC 1.4.11 SVG chunks.
 
 Implemented learner and instructor workflows include:
 - **`Assessment`:** single-choice, multiple-select, numeric (with a non-leaky
-  lexical significant-figure counter), bounded symbolic (with clickable variable
+  lexical significant-figure counter and unit enforcement driven by
+  `PublicQuestion.unit_required`), bounded symbolic (with clickable variable
   chips from leak-free `PublicQuestion.symbolic_variables` and post-interaction
   syntax pre-check), structured analytic-rubric, data-interpretation, fixed-axis
-  graph (with axis-bounds validation), and bounded CSV numeric-table formative
-  submissions, plus versioned graded-assignment submissions where configured,
-  layered feedback, and learner appeal requests.
+  graph (with non-blocking inline axis-bounds validation), and bounded CSV
+  numeric-table formative submissions, plus versioned graded-assignment
+  submissions where configured, layered feedback, and learner appeal requests.
 - **`CaseStudio`:** self-assessed case prompts and saved private drafts with
   Markdown copy/download export across all 102 packages.
 - **`DailyReviewHub` (`#/review`) and per-course `ReviewQueueView`:** spaced
-  retrieval scheduling via `GET /api/v1/reviews` (optional `?course_id=` and
-  `?limit=`) and `/api/v1/reviews/{course_id}`, with opt-in Focus Mode (`Space`
-  reveal, `1`–`4` rate shortcuts).
+  retrieval scheduling via `GET /api/v1/reviews` (server-scoped repeatable
+  `?course_id=` degree-track and course filters plus `?limit=` batch cap) and
+  `/api/v1/reviews/{course_id}`. `DailyReviewHub` (also reachable via `Daily
+  review` in `QuickJumpDialog`) enables Focus Mode by default (toggleable to the
+  full list view) with focus restoration and `Space` reveal / `1`–`4` rate
+  shortcuts; per-course `ReviewQueueView` offers opt-in Focus Mode with `Space`
+  reveal and `1`–`4` rate shortcuts.
 - **`MyLearningView`:** powered by enriched `GET /api/v1/learning/summary`,
   showing `"Start daily review"`, `"X / Y lessons marked read"` progress,
   `"X / Y practice items attempted"`, `"Continue reading"` links, degree-track

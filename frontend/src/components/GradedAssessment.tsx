@@ -1,5 +1,10 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { api, errorMessage } from "../api";
+import {
+  checkSymbolicExpressionSyntax,
+  countLexicalSignificantFigures,
+  isNumericUnitRequired,
+} from "../questionValidation";
 import type {
   AssessmentAnswer,
   GradedAssessment as GradedAssessmentData,
@@ -38,9 +43,20 @@ function GradedQuestion({
   disabled: boolean;
   onChange: (value: AssessmentAnswer) => void;
 }) {
+  const [symbolicInteracted, setSymbolicInteracted] = useState(false);
   const response = answer?.response;
   const checked = Array.isArray(response) ? response : [];
   const fields = objectValue(answer);
+  const rawText = textValue(answer);
+  const symbolicWarning =
+    question.type === "symbolic" && symbolicInteracted
+      ? checkSymbolicExpressionSyntax(rawText, question.symbolic_variables)
+      : null;
+  const numericSigFigs =
+    question.type === "numeric" && question.significant_figures
+      ? countLexicalSignificantFigures(rawText)
+      : null;
+  const unitRequired = isNumericUnitRequired(question);
   return (
     <fieldset className="assessment card" disabled={disabled}>
       <legend>
@@ -94,39 +110,78 @@ function GradedQuestion({
             </label>
             <input
               id={`graded-${question.id}-answer`}
-              value={textValue(answer)}
+              value={rawText}
               onChange={(event) =>
                 onChange({ response: event.target.value, unit: answer?.unit })
+              }
+              onBlur={
+                question.type === "symbolic"
+                  ? () => {
+                      if (rawText.trim() !== "") {
+                        setSymbolicInteracted(true);
+                      }
+                    }
+                  : undefined
               }
               maxLength={1000}
               autoComplete="off"
               inputMode={question.type === "numeric" ? "text" : undefined}
               spellCheck={false}
+              aria-invalid={
+                question.type === "symbolic"
+                  ? symbolicWarning
+                    ? "true"
+                    : "false"
+                  : undefined
+              }
               aria-describedby={
                 question.type === "numeric" && question.significant_figures
                   ? `graded-${question.id}-precision-help`
-                  : undefined
+                  : question.type === "symbolic" && symbolicWarning
+                    ? `graded-${question.id}-expression-warning`
+                    : undefined
               }
             />
+            {numericSigFigs !== null ? (
+              <span className="muted sigfig-counter">
+                {" "}
+                · {numericSigFigs} significant{" "}
+                {numericSigFigs === 1 ? "figure" : "figures"} detected
+              </span>
+            ) : null}
+            {symbolicWarning ? (
+              <p
+                id={`graded-${question.id}-expression-warning`}
+                className="field-warning"
+              >
+                Warning: {symbolicWarning}
+              </p>
+            ) : null}
             {question.type === "numeric" && question.significant_figures ? (
               <small id={`graded-${question.id}-precision-help`}>
                 Report exactly {question.significant_figures} significant
                 figures.{" "}
                 {question.unit
-                  ? "Include the unit requested for this quantity."
+                  ? unitRequired
+                    ? "Include the unit requested for this quantity."
+                    : `Unit is optional (expected: ${question.unit}).`
                   : "Enter the value only."}
               </small>
             ) : null}
           </div>
           {question.type === "numeric" && question.unit && (
             <div>
-              <label htmlFor={`graded-${question.id}-unit`}>Unit</label>
+              <label htmlFor={`graded-${question.id}-unit`}>
+                {unitRequired
+                  ? "Unit"
+                  : `Unit (optional — expected: ${question.unit})`}
+              </label>
               <input
                 id={`graded-${question.id}-unit`}
                 value={answer?.unit ?? ""}
                 onChange={(event) =>
                   onChange({
-                    response: textValue(answer),
+                    response: rawText,
                     unit: event.target.value,
                   })
                 }
@@ -177,6 +232,21 @@ function GradedQuestion({
                       ? `Include a unit compatible with ${field.unit}.`
                       : "This field has no separate unit; enter the value only."}
                   </small>
+                  {field.significant_figures
+                    ? (() => {
+                        const detected = countLexicalSignificantFigures(
+                          fields[field.id] ?? "",
+                          true,
+                        );
+                        return (
+                          <span className="muted sigfig-counter">
+                            {" "}
+                            · {detected} significant{" "}
+                            {detected === 1 ? "figure" : "figures"} detected
+                          </span>
+                        );
+                      })()
+                    : null}
                 </div>
               ) : (
                 <div>

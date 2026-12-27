@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { errorMessage } from "../api";
 import type {
   CardRating,
@@ -6,32 +6,13 @@ import type {
   ReviewQueue,
   ReviewQueueCard,
 } from "../types";
-import { CardRatingControls, describeSchedule } from "./CardRatingControls";
+import {
+  CardRatingControls,
+  describeSchedule,
+  isShortcutBlockedTarget,
+  RATING_SHORTCUTS,
+} from "./CardRatingControls";
 import { MarkdownReader } from "./MarkdownReader";
-
-const RATING_SHORTCUTS: Record<string, CardRating> = {
-  "1": "again",
-  "2": "hard",
-  "3": "good",
-  "4": "easy",
-};
-
-function isEditableTarget(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  const tag = target.tagName.toLowerCase();
-  return (
-    tag === "input" ||
-    tag === "textarea" ||
-    tag === "select" ||
-    target.isContentEditable ||
-    Boolean(target.closest("[contenteditable='true'], [contenteditable='']"))
-  );
-}
-
-function isInteractiveActivationTarget(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  return Boolean(target.closest("a, button, summary"));
-}
 
 function ReviewCard({
   courseId,
@@ -87,6 +68,7 @@ export function ReviewQueueView({
   const [focusBusy, setFocusBusy] = useState(false);
   const [focusStatus, setFocusStatus] = useState("");
   const [focusError, setFocusError] = useState("");
+  const focusBusyRef = useRef(false);
   const progressLabelId = useId();
   const focusHeadingId = useId();
   const focusAnswerId = useId();
@@ -114,11 +96,14 @@ export function ReviewQueueView({
   useEffect(() => {
     if (!showFocusView || !activeCard) return;
     function handleKeyDown(event: KeyboardEvent) {
+      if (event.isComposing || event.keyCode === 229) return;
       if (event.ctrlKey || event.metaKey || event.altKey) return;
-      if (isEditableTarget(event.target)) return;
+      const isSpace = event.key === " " || event.code === "Space";
+      if (isShortcutBlockedTarget(event.target, isSpace ? " " : event.key)) {
+        return;
+      }
 
-      if (event.key === " " || event.code === "Space") {
-        if (isInteractiveActivationTarget(event.target)) return;
+      if (isSpace) {
         event.preventDefault();
         setRevealedCardId((previous) =>
           previous === activeCard.card_id ? null : activeCard.card_id,
@@ -128,8 +113,9 @@ export function ReviewQueueView({
 
       const rating = RATING_SHORTCUTS[event.key];
       if (!rating) return;
-      if (!isRevealed || !enabled || focusBusy) return;
+      if (!isRevealed || !enabled || focusBusy || focusBusyRef.current) return;
       event.preventDefault();
+      focusBusyRef.current = true;
       setFocusBusy(true);
       setFocusError("");
       setFocusStatus("");
@@ -143,6 +129,7 @@ export function ReviewQueueView({
           setFocusError(errorMessage(reason));
         })
         .finally(() => {
+          focusBusyRef.current = false;
           setFocusBusy(false);
         });
     }
@@ -241,7 +228,9 @@ export function ReviewQueueView({
                 key={activeEntry.card.card_id}
                 cardId={activeEntry.card.card_id}
                 schedule={activeEntry.card.schedule}
-                enabled={enabled && !focusBusy}
+                enabled={enabled}
+                busy={focusBusy}
+                showShortcuts
                 onRate={(rating) => {
                   setFocusStatus("");
                   setFocusError("");

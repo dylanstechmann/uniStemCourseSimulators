@@ -1,11 +1,19 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import katex from "katex";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   clearStudyToolCategoryCache,
+  getCachedStudyToolChunk,
+  getCachedStudyToolChunkForTool,
   loadStudyToolCategory,
+  loadStudyToolChunkForTool,
+  studyToolChunkForTool,
 } from "./studyTools/categoryLoader";
+import {
+  mergeFacilitiesSubmodules,
+  StudyToolMergeError,
+} from "./studyTools/facilitiesMerge";
 import { studyToolCatalog } from "./studyToolCatalog";
 import { STUDY_TOOL_EQUATIONS } from "./studyToolSearchIndex";
 import {
@@ -2976,5 +2984,74 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
       /Unknown facilities-nuclear study tool/,
     );
     expect(mod.buildCurve(unknownTool, {})).toBeNull();
+  });
+
+  it("loads only the single required facilities-nuclear sub-chunk per tool and maps all 79 catalog tools with merge integrity errors", async () => {
+    clearStudyToolCategoryCache();
+    expect(studyToolChunkForTool("habitat-ledger")).toBe("facilities-core");
+    expect(studyToolChunkForTool("plasma-lawson-vacuum-conductance")).toBe(
+      "facilities-energy-nuclear",
+    );
+
+    const coreMod = await loadStudyToolChunkForTool("habitat-ledger");
+    expect(coreMod.specs.some((s) => s.id === "habitat-ledger")).toBe(true);
+    expect(getCachedStudyToolChunk("facilities-core")).toBe(coreMod);
+    expect(getCachedStudyToolChunk("facilities-energy-nuclear")).toBeNull();
+    expect(getCachedStudyToolChunkForTool("habitat-outage")).toBe(coreMod);
+    expect(
+      getCachedStudyToolChunkForTool("plasma-lawson-vacuum-conductance"),
+    ).toBeNull();
+
+    clearStudyToolCategoryCache();
+    const energyMod = await loadStudyToolChunkForTool(
+      "plasma-lawson-vacuum-conductance",
+    );
+    expect(
+      energyMod.specs.some((s) => s.id === "plasma-lawson-vacuum-conductance"),
+    ).toBe(true);
+    expect(getCachedStudyToolChunk("facilities-energy-nuclear")).toBe(
+      energyMod,
+    );
+    expect(getCachedStudyToolChunk("facilities-core")).toBeNull();
+
+    // Every catalog tool maps to a chunk that actually provides its spec
+    for (const meta of studyToolCatalog) {
+      const mod = await loadStudyToolChunkForTool(meta.id);
+      expect(mod.specs.some((spec) => spec.id === meta.id)).toBe(true);
+    }
+
+    // Merge integrity error throws distinct StudyToolMergeError with static toolId
+    let missingError: unknown;
+    try {
+      mergeFacilitiesSubmodules([]);
+    } catch (err) {
+      missingError = err;
+    }
+    expect(missingError).toBeInstanceOf(StudyToolMergeError);
+    expect((missingError as StudyToolMergeError).toolId).toBe("habitat-ledger");
+
+    let duplicateError: unknown;
+    try {
+      mergeFacilitiesSubmodules([coreMod, coreMod]);
+    } catch (err) {
+      duplicateError = err;
+    }
+    expect(duplicateError).toBeInstanceOf(StudyToolMergeError);
+    expect((duplicateError as StudyToolMergeError).toolId).toBe(
+      coreMod.specs[0].id,
+    );
+
+    // Unregistered tool ID logs static integrity error at console.error and throws StudyToolMergeError
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      expect(() =>
+        studyToolChunkForTool("nonexistent-tool" as StudyToolId),
+      ).toThrow(StudyToolMergeError);
+      expect(errorSpy).toHaveBeenCalledWith(
+        expect.stringContaining('"nonexistent-tool"'),
+      );
+    } finally {
+      errorSpy.mockRestore();
+    }
   });
 });

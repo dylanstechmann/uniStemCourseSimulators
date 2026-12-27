@@ -22,8 +22,10 @@ import {
 import type { StudyToolCategory, StudyToolId } from "../studyToolCatalog";
 import { STUDY_TOOL_EQUATIONS } from "../studyToolSearchIndex";
 import {
-  getCachedStudyToolCategory,
-  loadStudyToolCategory,
+  getCachedStudyToolChunkForTool,
+  loadStudyToolChunkForTool,
+  studyToolChunkForTool,
+  type StudyToolChunkKey,
 } from "../studyTools/categoryLoader";
 import type {
   StudyTool,
@@ -501,59 +503,54 @@ export function StudyTools({
     studyToolCatalog.find((tool) => tool.id === selectedToolId) ??
     scopedTools[0] ??
     studyToolCatalog[0];
-  const selectedCategory = selectedMeta.category;
-  const cachedCategoryModule = getCachedStudyToolCategory(selectedCategory);
+  const selectedChunkKey = studyToolChunkForTool(selectedMeta.id);
+  const cachedChunkModule = getCachedStudyToolChunkForTool(selectedMeta.id);
   const [loadedModules, setLoadedModules] = useState<
-    Partial<Record<StudyToolCategory, StudyToolCategoryModule>>
-  >(() =>
-    cachedCategoryModule ? { [selectedCategory]: cachedCategoryModule } : {},
-  );
+    Partial<Record<StudyToolChunkKey, StudyToolCategoryModule>>
+  >(() => (cachedChunkModule ? { [selectedChunkKey]: cachedChunkModule } : {}));
   const [loadErrorState, setLoadErrorState] = useState<{
-    category: StudyToolCategory;
+    chunkKey: StudyToolChunkKey;
     message: string;
   } | null>(null);
-  const [retryingCategory, setRetryingCategory] =
-    useState<StudyToolCategory | null>(null);
+  const [retryingChunk, setRetryingChunk] = useState<StudyToolChunkKey | null>(
+    null,
+  );
   const [retryNonce, setRetryNonce] = useState(0);
 
   const activeCategoryModule =
-    cachedCategoryModule ?? loadedModules[selectedCategory] ?? null;
+    cachedChunkModule ?? loadedModules[selectedChunkKey] ?? null;
   const activeLoadError =
-    loadErrorState?.category === selectedCategory ? loadErrorState.message : "";
-  const isRetrying = retryingCategory === selectedCategory;
+    loadErrorState?.chunkKey === selectedChunkKey ? loadErrorState.message : "";
+  const isRetrying = retryingChunk === selectedChunkKey;
 
   useEffect(() => {
     if (activeCategoryModule) return;
     let cancelled = false;
-    loadStudyToolCategory(selectedCategory)
+    loadStudyToolChunkForTool(selectedMeta.id)
       .then((mod) => {
         if (cancelled) return;
-        setRetryingCategory((prev) =>
-          prev === selectedCategory ? null : prev,
-        );
+        setRetryingChunk((prev) => (prev === selectedChunkKey ? null : prev));
         setLoadErrorState((prev) =>
-          prev?.category === selectedCategory ? null : prev,
+          prev?.chunkKey === selectedChunkKey ? null : prev,
         );
         setLoadedModules((prev) =>
-          prev[selectedCategory] === mod
+          prev[selectedChunkKey] === mod
             ? prev
-            : { ...prev, [selectedCategory]: mod },
+            : { ...prev, [selectedChunkKey]: mod },
         );
       })
       .catch(() => {
         if (cancelled) return;
-        setRetryingCategory((prev) =>
-          prev === selectedCategory ? null : prev,
-        );
+        setRetryingChunk((prev) => (prev === selectedChunkKey ? null : prev));
         setLoadErrorState({
-          category: selectedCategory,
+          chunkKey: selectedChunkKey,
           message: CATEGORY_LOAD_ERROR_MESSAGE,
         });
       });
     return () => {
       cancelled = true;
     };
-  }, [selectedCategory, activeCategoryModule, retryNonce]);
+  }, [selectedMeta.id, selectedChunkKey, activeCategoryModule, retryNonce]);
 
   const selectedTool = useMemo(
     () =>
@@ -570,10 +567,10 @@ export function StudyTools({
   useEffect(() => {
     if (missingSelectedTool) {
       console.error(
-        `Study tool "${selectedMeta.id}" was not found in loaded category "${selectedCategory}".`,
+        `Study tool "${selectedMeta.id}" was not found in loaded chunk "${selectedChunkKey}".`,
       );
     }
-  }, [missingSelectedTool, selectedMeta.id, selectedCategory]);
+  }, [missingSelectedTool, selectedMeta.id, selectedChunkKey]);
 
   const activeCategoryLabel =
     category === "all"
@@ -809,7 +806,7 @@ export function StudyTools({
               type="button"
               disabled={isRetrying}
               onClick={() => {
-                setRetryingCategory(selectedCategory);
+                setRetryingChunk(selectedChunkKey);
                 setRetryNonce((count) => count + 1);
                 statusHeadingRef.current?.focus();
               }}

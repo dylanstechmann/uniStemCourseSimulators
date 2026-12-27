@@ -1,12 +1,13 @@
 import json
-import os
+import logging
 from datetime import datetime, timedelta
 from pathlib import Path
 
 import pytest
-from sqlalchemy import event
+from fastapi.testclient import TestClient
 
 from courselab import retrieval_routes as retrieval_module
+from courselab.db import Enrollment
 from courselab.retrieval import (
     MAX_INTERVAL_DAYS,
     MIN_EASE,
@@ -15,6 +16,9 @@ from courselab.retrieval import (
     card_digest,
     next_state,
 )
+from tests._helpers import bump_mtime, count_sql
+
+ORIGIN = "http://localhost:8080"
 
 START = datetime(2026, 10, 7, 12, 0, 0)
 CARD = {"id": "control-card", "lesson_id": "lesson-one", "front": "Front", "back": "Back"}
@@ -173,11 +177,6 @@ def test_gradebook_lists_authored_objectives_without_tagged_items(enrolled, cont
     assert evidence["objective"]["status"] == "no_evidence"
 
 
-def _bump_mtime(path: Path, delta_ns: int = 1_000_000) -> None:
-    stat = path.stat()
-    os.utime(path, ns=(stat.st_atime_ns, stat.st_mtime_ns + delta_ns))
-
-
 def _clone_course_with_cards(content_root: Path, course_id: str, title: str, card_ids: list[str]) -> None:
     src = content_root / "courses" / "test-course"
     dst = content_root / "courses" / course_id
@@ -218,14 +217,7 @@ def test_daily_review_queue_handles_empty_and_validates_limit(guest):
     empty = guest.get("/api/v1/reviews")
     assert empty.status_code == 200
     payload = empty.json()
-    assert payload["counts"] == {
-        "due": 0,
-        "new": 0,
-        "upcoming": 0,
-        "total_due_all_courses": 0,
-        "total_new_all_courses": 0,
-        "returned": 0,
-    }
+    assert payload["counts"] == {"due": 0, "new": 0, "upcoming": 0}
     assert payload["due"] == []
     assert payload["new"] == []
     assert payload["limit"] == 50
@@ -244,8 +236,8 @@ def test_daily_review_queue_cross_course_ordering_filters_limit_and_version_pin(
     clock = [datetime(2026, 10, 10, 12, 0, 0)]
     monkeypatch.setattr(retrieval_module, "now", lambda: clock[0])
 
-    # Review b-1 first ("again" -> due +10m), then a-1 ("good" -> due +1d), then test-course ("again" -> due +10m later),
-    # and a-2 ("easy" -> due +4d, stays upcoming).
+    # Review b-1 first ("again" -> due +10m), then control-card ("again" -> due +10m later),
+    # then a-1 ("good" -> due +1d), and a-2 ("easy" -> due +4d, stays upcoming).
     assert (
         enrolled.post("/api/v1/courses/course-beta/cards/b-1/reviews", json={"rating": "again"}).status_code
         == 201
@@ -269,14 +261,7 @@ def test_daily_review_queue_cross_course_ordering_filters_limit_and_version_pin(
     clock[0] += timedelta(days=2)
 
     all_queue = enrolled.get("/api/v1/reviews").json()
-    assert all_queue["counts"] == {
-        "due": 3,
-        "new": 2,
-        "upcoming": 1,
-        "total_due_all_courses": 3,
-        "total_new_all_courses": 2,
-        "returned": 5,
-    }
+    assert all_queue["counts"] == {"due": 3, "new": 2, "upcoming": 1}
     assert [(item["course_id"], item["card_id"]) for item in all_queue["due"]] == [
         ("course-beta", "b-1"),
         ("test-course", "control-card"),
@@ -294,39 +279,22 @@ def test_daily_review_queue_cross_course_ordering_filters_limit_and_version_pin(
     capped_due = enrolled.get("/api/v1/reviews?limit=2").json()
     assert len(capped_due["due"]) == 2
     assert len(capped_due["new"]) == 0
-    assert capped_due["counts"]["returned"] == 2
-    assert capped_due["counts"]["due"] == 3
-    assert capped_due["counts"]["new"] == 2
+    assert capped_due["counts"] == {"due": 3, "new": 2, "upcoming": 1}
 
     capped_mixed = enrolled.get("/api/v1/reviews?limit=4").json()
     assert len(capped_mixed["due"]) == 3
     assert len(capped_mixed["new"]) == 1
-    assert capped_mixed["counts"]["returned"] == 4
+    assert capped_mixed["counts"] == {"due": 3, "new": 2, "upcoming": 1}
 
-    # ?course_id= restricts returned cards and scoped counts while preserving global totals.
+    # ?course_id= restricts returned cards and scoped counts.
     filtered = enrolled.get("/api/v1/reviews?course_id=course-alpha").json()
-    assert filtered["counts"] == {
-        "due": 1,
-        "new": 1,
-        "upcoming": 1,
-        "total_due_all_courses": 3,
-        "total_new_all_courses": 2,
-        "returned": 2,
-    }
+    assert filtered["counts"] == {"due": 1, "new": 1, "upcoming": 1}
     assert [(item["course_id"], item["card_id"]) for item in filtered["due"]] == [("course-alpha", "a-1")]
     assert [(item["course_id"], item["card_id"]) for item in filtered["new"]] == [("course-alpha", "a-3")]
 
     # O(1) SQL query count check on GET /api/v1/reviews across 3 enrolled courses.
-    statements: list[str] = []
-
-    def count_sql(_conn, _cursor, statement, *_args):
-        statements.append(statement)
-
-    event.listen(app.state.engine, "before_cursor_execute", count_sql)
-    try:
+    with count_sql(app.state.engine) as statements:
         assert enrolled.get("/api/v1/reviews").status_code == 200
-    finally:
-        event.remove(app.state.engine, "before_cursor_execute", count_sql)
     # 2 auth lookups (session + user) + 1 Enrollment + 1 batched CardReview window query = 4.
     assert len(statements) == 4
 
@@ -335,11 +303,10 @@ def test_daily_review_queue_cross_course_ordering_filters_limit_and_version_pin(
     beta_manifest = json.loads(beta_manifest_path.read_text(encoding="utf-8"))
     beta_manifest["version"] = "0.2.0"
     beta_manifest_path.write_text(json.dumps(beta_manifest), encoding="utf-8")
-    _bump_mtime(beta_manifest_path)
+    bump_mtime(beta_manifest_path)
 
     after_bump = enrolled.get("/api/v1/reviews").json()
-    assert after_bump["counts"]["due"] == 2
-    assert after_bump["counts"]["new"] == 1
+    assert after_bump["counts"] == {"due": 2, "new": 1, "upcoming": 1}
     assert all(item["course_id"] != "course-beta" for item in after_bump["due"] + after_bump["new"])
 
     # Editing an already-reviewed card resets it into `new` with content_changed_since_last_review=True.
@@ -347,12 +314,223 @@ def test_daily_review_queue_cross_course_ordering_filters_limit_and_version_pin(
     alpha_cards = json.loads(alpha_cards_path.read_text(encoding="utf-8"))
     alpha_cards["cards"][0]["back"] = "Revised explanation invalidating prior card digest."
     alpha_cards_path.write_text(json.dumps(alpha_cards), encoding="utf-8")
-    _bump_mtime(alpha_cards_path)
+    bump_mtime(alpha_cards_path)
 
     after_edit = enrolled.get("/api/v1/reviews?course_id=course-alpha").json()
     edited_item = next(item for item in after_edit["new"] if item["card_id"] == "a-1")
     assert edited_item["content_changed_since_last_review"] is True
     assert edited_item["schedule"] is None
+
+
+def test_daily_review_queue_isolates_multiple_users(app, content_root):
+    _clone_course_with_cards(content_root, "course-private", "Private Course", ["p-1", "p-2"])
+    with (
+        TestClient(app, headers={"Origin": ORIGIN}) as user_a,
+        TestClient(app, headers={"Origin": ORIGIN}) as user_b,
+    ):
+        a_session = user_a.post("/api/v1/auth/guest", json={}).json()
+        user_a.headers["X-CSRF-Token"] = a_session["csrf_token"]
+        b_session = user_b.post("/api/v1/auth/guest", json={}).json()
+        user_b.headers["X-CSRF-Token"] = b_session["csrf_token"]
+
+        assert user_a.post("/api/v1/enrollments", json={"course_id": "test-course"}).status_code == 201
+        assert user_b.post("/api/v1/enrollments", json={"course_id": "test-course"}).status_code == 201
+        assert user_b.post("/api/v1/enrollments", json={"course_id": "course-private"}).status_code == 201
+        assert (
+            user_b.post("/api/v1/courses/test-course/cards/control-card/reviews", json={"rating": "good"}).status_code
+            == 201
+        )
+        assert (
+            user_b.post("/api/v1/courses/course-private/cards/p-1/reviews", json={"rating": "again"}).status_code
+            == 201
+        )
+
+        queue_a = user_a.get("/api/v1/reviews").json()
+        assert queue_a["counts"] == {"due": 0, "new": 1, "upcoming": 0}
+        assert [(item["course_id"], item["card_id"]) for item in queue_a["new"]] == [
+            ("test-course", "control-card")
+        ]
+        assert queue_a["due"] == []
+
+        queue_b = user_b.get("/api/v1/reviews").json()
+        assert queue_b["counts"] == {"due": 0, "new": 1, "upcoming": 2}
+        assert [(item["course_id"], item["card_id"]) for item in queue_b["new"]] == [
+            ("course-private", "p-2")
+        ]
+
+
+def test_daily_review_queue_multi_review_and_post_edit_digest_reset(enrolled, content_root, monkeypatch):
+    clock = [datetime(2026, 10, 12, 9, 0, 0)]
+    monkeypatch.setattr(retrieval_module, "now", lambda: clock[0])
+
+    # First review: "good" (interval 1d, repetitions 1, ease 2.5).
+    assert review(enrolled, "good").status_code == 201
+    # Second review after 2 days: "hard" (interval 1.2d, repetitions 2, ease 2.35).
+    clock[0] += timedelta(days=2)
+    assert review(enrolled, "hard").status_code == 201
+
+    # Advance past the 1.2-day interval so the card is due with review_count == 2.
+    clock[0] += timedelta(days=2)
+    queue = enrolled.get("/api/v1/reviews").json()
+    assert queue["counts"] == {"due": 1, "new": 0, "upcoming": 0}
+    card = queue["due"][0]
+    assert card["card_id"] == "control-card"
+    assert card["content_changed_since_last_review"] is False
+    assert card["schedule"]["review_count"] == 2
+    assert card["schedule"]["last_rating"] == "hard"
+    assert card["schedule"]["repetitions"] == 2
+    assert card["schedule"]["interval_days"] == 1.2
+    assert card["schedule"]["ease"] == 2.35
+    assert card["schedule"]["due"] is True
+
+    # Edit card text to invalidate the prior digest, then review the edited card once.
+    cards_path = content_root / "courses" / "test-course" / "question-banks" / "retrieval-cards.json"
+    pkg = json.loads(cards_path.read_text(encoding="utf-8"))
+    pkg["cards"][0]["back"] = "Updated vehicle control definition after course edit."
+    cards_path.write_text(json.dumps(pkg), encoding="utf-8")
+    bump_mtime(cards_path)
+
+    edited_queue = enrolled.get("/api/v1/reviews").json()
+    assert edited_queue["counts"] == {"due": 0, "new": 1, "upcoming": 0}
+    assert edited_queue["new"][0]["content_changed_since_last_review"] is True
+    assert edited_queue["new"][0]["schedule"] is None
+
+    # Review the edited card with "again" (10m delay) and advance 15 minutes so it appears in `due`.
+    assert review(enrolled, "again").status_code == 201
+    clock[0] += timedelta(minutes=15)
+    after_relearn = enrolled.get("/api/v1/reviews").json()
+    assert after_relearn["counts"] == {"due": 1, "new": 0, "upcoming": 0}
+    restarted = after_relearn["due"][0]
+    assert restarted["content_changed_since_last_review"] is False
+    assert restarted["schedule"]["review_count"] == 1
+    assert restarted["schedule"]["last_rating"] == "again"
+    assert restarted["schedule"]["repetitions"] == 0
+    assert restarted["schedule"]["due"] is True
+
+
+def test_daily_review_queue_repeatable_course_filter_normalization_and_bounds(
+    enrolled, content_root, monkeypatch
+):
+    _clone_course_with_cards(content_root, "track-alpha", "Track Alpha", ["ta-1", "ta-2"])
+    _clone_course_with_cards(content_root, "track-beta", "Track Beta", ["tb-1", "tb-2"])
+    _clone_course_with_cards(
+        content_root,
+        "overflow-course",
+        "Overflow Course",
+        [f"ov-{idx:02d}" for idx in range(55)],
+    )
+    clock = [datetime(2026, 10, 14, 10, 0, 0)]
+    monkeypatch.setattr(retrieval_module, "now", lambda: clock[0])
+
+    # Enroll track courses first and overflow course last so overflow ranks first by created_at DESC.
+    assert enrolled.post("/api/v1/enrollments", json={"course_id": "track-alpha"}).status_code == 201
+    assert enrolled.post("/api/v1/enrollments", json={"course_id": "track-beta"}).status_code == 201
+    assert enrolled.post("/api/v1/enrollments", json={"course_id": "overflow-course"}).status_code == 201
+
+    # Schedule one card due in track-alpha and one upcoming in track-beta.
+    assert (
+        enrolled.post("/api/v1/courses/track-alpha/cards/ta-1/reviews", json={"rating": "again"}).status_code
+        == 201
+    )
+    assert (
+        enrolled.post("/api/v1/courses/track-beta/cards/tb-1/reviews", json={"rating": "easy"}).status_code
+        == 201
+    )
+    clock[0] += timedelta(minutes=15)
+
+    # Unfiltered default limit=50 fills with 1 due + 49 new (overflow dominates; track-beta new is cut off).
+    unfiltered = enrolled.get("/api/v1/reviews").json()
+    assert unfiltered["counts"] == {"due": 1, "new": 58, "upcoming": 1}
+    assert len(unfiltered["due"]) + len(unfiltered["new"]) == 50
+
+    # Empty / whitespace ?course_id= normalizes to unfiltered.
+    assert enrolled.get("/api/v1/reviews?course_id=").json()["counts"] == unfiltered["counts"]
+    assert enrolled.get("/api/v1/reviews?course_id=%20%20").json()["counts"] == unfiltered["counts"]
+
+    # Repeatable ?course_id=track-alpha&course_id=track-beta filters in SQL BEFORE limit=50 truncation.
+    scoped = enrolled.get("/api/v1/reviews?course_id=track-alpha&course_id=track-beta").json()
+    assert scoped["counts"] == {"due": 1, "new": 2, "upcoming": 1}
+    assert [(item["course_id"], item["card_id"]) for item in scoped["due"]] == [("track-alpha", "ta-1")]
+    assert {(item["course_id"], item["card_id"]) for item in scoped["new"]} == {
+        ("track-alpha", "ta-2"),
+        ("track-beta", "tb-2"),
+    }
+
+    # Non-enrolled scope returns an empty 200 response cleanly.
+    empty_scoped = enrolled.get("/api/v1/reviews?course_id=not-enrolled").json()
+    assert empty_scoped["counts"] == {"due": 0, "new": 0, "upcoming": 0}
+    assert empty_scoped["due"] == []
+    assert empty_scoped["new"] == []
+
+    # Validation bounds: >100-char course_id or >200 unique course_ids return 422.
+    assert enrolled.get(f"/api/v1/reviews?course_id={'a' * 101}").status_code == 422
+    too_many = "&".join(f"course_id=c-{idx}" for idx in range(201))
+    assert enrolled.get(f"/api/v1/reviews?{too_many}").status_code == 422
+
+
+def test_daily_review_queue_content_missing_vs_invalid_logging_and_no_practice_dependency(
+    app, client, content_root, caplog
+):
+    secret_email = "review-hub-pii-sentinel@example.com"
+    reg = client.post(
+        "/api/v1/auth/register",
+        json={"email": secret_email, "password": "correct-horse-battery-staple"},
+    )
+    assert reg.status_code == 201
+    csrf_token = reg.json()["csrf_token"]
+    user_id = reg.json()["user"]["id"]
+    session_cookie = client.cookies.get("courselab_session", "")
+    client.headers["X-CSRF-Token"] = csrf_token
+    assert client.post("/api/v1/enrollments", json={"course_id": "test-course"}).status_code == 201
+
+    # Course with valid course.json + retrieval-cards.json but missing practice.json must STILL work!
+    _clone_course_with_cards(content_root, "no-practice-course", "No Practice Course", ["np-1"])
+    (content_root / "courses" / "no-practice-course" / "question-banks" / "practice.json").unlink()
+
+    # Course with valid course.json but missing referenced retrieval-cards.json -> ContentInvalid (ERROR).
+    _clone_course_with_cards(content_root, "missing-cards-course", "Missing Cards Course", ["mc-1"])
+    (content_root / "courses" / "missing-cards-course" / "question-banks" / "retrieval-cards.json").unlink()
+
+    with app.state.sessions() as db:
+        db.add(Enrollment(user_id=user_id, course_id="no-practice-course", content_version="0.1.0"))
+        db.add(Enrollment(user_id=user_id, course_id="missing-cards-course", content_version="0.1.0"))
+        db.add(Enrollment(user_id=user_id, course_id="missing-manifest-course", content_version="0.1.0"))
+        db.commit()
+
+    app.state.content._question_cache.clear()
+    with caplog.at_level(logging.WARNING, logger="courselab.retrieval_routes"):
+        response = client.get("/api/v1/reviews")
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["counts"] == {"due": 0, "new": 2, "upcoming": 0}
+    assert {(item["course_id"], item["card_id"]) for item in payload["new"]} == {
+        ("test-course", "control-card"),
+        ("no-practice-course", "np-1"),
+    }
+    # daily_review_queue never reads practice.json or touches _question_cache.
+    assert app.state.content._question_cache == {}
+
+    warning_messages = [
+        record.getMessage() for record in caplog.records if record.levelno == logging.WARNING
+    ]
+    error_messages = [
+        record.getMessage() for record in caplog.records if record.levelno == logging.ERROR
+    ]
+    assert any(
+        "endpoint=daily_review_queue" in msg and "missing-manifest-course" in msg
+        for msg in warning_messages
+    )
+    assert any(
+        "endpoint=daily_review_queue" in msg and "missing-cards-course" in msg
+        for msg in error_messages
+    )
+    assert not any("missing-cards-course" in msg for msg in warning_messages)
+
+    all_logs = "\n".join(record.getMessage() for record in caplog.records)
+    for pii_value in (user_id, secret_email, csrf_token, session_cookie):
+        if pii_value:
+            assert pii_value not in all_logs
 
 
 def test_post_card_review_queries_only_single_card_history(app, enrolled, content_root):
@@ -366,20 +544,14 @@ def test_post_card_review_queries_only_single_card_history(app, enrolled, conten
             == 201
         )
 
-    card_review_selects: list[str] = []
-
-    def capture_sql(_conn, _cursor, statement, *_args):
-        if "SELECT" in statement.upper() and "card_reviews" in statement:
-            card_review_selects.append(statement)
-
-    event.listen(app.state.engine, "before_cursor_execute", capture_sql)
-    try:
+    with count_sql(app.state.engine) as statements:
         response = enrolled.post(
             "/api/v1/courses/multi-card-course/cards/c-2/reviews", json={"rating": "good"}
         )
-    finally:
-        event.remove(app.state.engine, "before_cursor_execute", capture_sql)
 
+    card_review_selects = [
+        stmt for stmt in statements if "SELECT" in stmt.upper() and "card_reviews" in stmt
+    ]
     assert response.status_code == 201
     assert response.json()["schedule"]["review_count"] == 2
     assert len(card_review_selects) == 1

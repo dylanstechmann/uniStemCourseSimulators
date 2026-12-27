@@ -15,7 +15,10 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
-from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
+from tests.content._symbolic_graph_helpers import (
+    assert_structured_rubric_items,
+    assert_symbolic_and_graph_items,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/stem-cell-biology"
@@ -579,39 +582,10 @@ def test_stem_cell_biology_symbolic_and_graph_items_grade():
 
 
 def test_stem_cell_biology_structured_items_grade_full_partial_and_wrong():
-    expected_ids = (
-        f"{CID}-12:clonal-kinetics-audit-structured",
-        f"{CID}-15:potency-artifact-audit-structured",
+    assert_structured_rubric_items(
+        BANK,
+        (
+            f"{CID}-12:clonal-kinetics-audit-structured",
+            f"{CID}-15:potency-artifact-audit-structured",
+        ),
     )
-    for qid in expected_ids:
-        item = BANK[qid]
-        assert item["type"] == "structured"
-        specs = item["solution_spec"]["field_specs"]
-        fields = {f["id"]: f for f in item["response_fields"]}
-        good = {s["id"]: str(s["answer"]) for s in specs}
-        bad = {
-            s["id"]: str((s["answer"] + 1) % len(fields[s["id"]]["options"]))
-            for s in specs
-        }
-        partial_one = {**bad, specs[0]["id"]: good[specs[0]["id"]]}
-        partial_two = {**good, specs[-1]["id"]: bad[specs[-1]["id"]]}
-
-        res_full = grade(item, AttemptRequest(response=good))
-        assert res_full.correct and res_full.score == pytest.approx(float(item["points"])), qid
-        assert res_full.feedback.diagnosis == "structured_rubric_complete", qid
-
-        res_p1 = grade(item, AttemptRequest(response=partial_one))
-        assert not res_p1.correct and res_p1.score == pytest.approx(1.0), qid
-        assert res_p1.feedback.diagnosis == "structured_rubric_partial", qid
-
-        res_p2 = grade(item, AttemptRequest(response=partial_two))
-        assert not res_p2.correct and res_p2.score == pytest.approx(2.0), qid
-        assert res_p2.feedback.diagnosis == "structured_rubric_partial", qid
-
-        res_bad = grade(item, AttemptRequest(response=bad))
-        assert not res_bad.correct and res_bad.score == pytest.approx(0.0), qid
-        assert res_bad.feedback.diagnosis == "structured_rubric_incorrect", qid
-
-        res_malformed = grade(item, AttemptRequest(response="not-a-dict"))
-        assert not res_malformed.correct and res_malformed.score == pytest.approx(0.0), qid
-        assert res_malformed.feedback.diagnosis == "malformed_response", qid

@@ -266,11 +266,18 @@ export const api = {
   gradebook: (id: string) => request<Gradebook>(`/gradebook/${encode(id)}`),
   dailyReviewQueue: (options?: {
     courseId?: string;
+    courseIds?: string[];
     limit?: number;
     signal?: AbortSignal;
   }) => {
     const params = new URLSearchParams();
-    if (options?.courseId) params.set("course_id", options.courseId);
+    if (options?.courseIds && options.courseIds.length > 0) {
+      for (const cid of options.courseIds) {
+        params.append("course_id", cid);
+      }
+    } else if (options?.courseId) {
+      params.append("course_id", options.courseId);
+    }
     if (options?.limit !== undefined)
       params.set("limit", String(options.limit));
     const query = params.toString();

@@ -1,11 +1,11 @@
 import { buildFacilitiesCoreCurve } from "../studyToolCurves/facilitiesCoreCurves";
 import { parseValues, type StudyToolCurve } from "../studyToolCurves/shared";
-import type { FacilitiesSubmodule } from "./facilitiesMerge";
 import {
   assertFiniteStudyToolResult,
   hydrateCategoryTools,
   parseStudyToolInput,
   type StudyTool,
+  type StudyToolCategoryModule,
   type StudyToolResult,
   type StudyToolSpec,
 } from "./shared";
@@ -728,12 +728,12 @@ const categorySpecs: StudyToolSpec[] = [
   },
 ];
 
-export const specs: StudyTool[] = hydrateCategoryTools(
+const specs: StudyTool[] = hydrateCategoryTools(
   "facilities-nuclear",
   categorySpecs,
 );
 
-export function calculate(
+function calculate(
   tool: StudyTool,
   input: Record<string, string>,
 ): StudyToolResult {
@@ -1227,7 +1227,7 @@ export function calculate(
   return assertFiniteStudyToolResult(result);
 }
 
-export function buildCurve(
+function buildCurve(
   tool: StudyTool,
   input: Record<string, string>,
 ): StudyToolCurve | null {
@@ -1236,7 +1236,8 @@ export function buildCurve(
   return buildFacilitiesCoreCurve(tool, v, input);
 }
 
-export const facilitiesCoreSubmodule: FacilitiesSubmodule = {
+export const facilitiesCoreSubmodule: StudyToolCategoryModule = {
+  category: "facilities-nuclear",
   specs,
   calculate,
   buildCurve,

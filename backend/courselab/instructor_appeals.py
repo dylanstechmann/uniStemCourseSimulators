@@ -82,57 +82,28 @@ def instructor_appeals(
     if status not in {"open", "reviewed", "all"}:
         raise HTTPException(422, "Status must be open, reviewed, or all")
     statement = (
-        select(Appeal)
+        select(Appeal, Attempt, User, AppealReview)
+        .join(Attempt, Attempt.id == Appeal.attempt_id)
+        .outerjoin(User, User.id == Appeal.user_id)
+        .outerjoin(AppealReview, AppealReview.appeal_id == Appeal.id)
         .where(Appeal.user_id != reviewer.id)
         .order_by(Appeal.created_at, Appeal.id)
     )
     if status == "open":
-        statement = statement.where(
-            ~select(AppealReview.id)
-            .where(AppealReview.appeal_id == Appeal.id)
-            .exists()
-        )
+        statement = statement.where(AppealReview.id.is_(None))
     elif status == "reviewed":
-        statement = statement.where(
-            select(AppealReview.id)
-            .where(AppealReview.appeal_id == Appeal.id)
-            .exists()
+        statement = statement.where(AppealReview.id.is_not(None))
+    return [
+        instructor_appeal_record(
+            request.app.state.content,
+            appeal,
+            attempt,
+            db,
+            learner=learner,
+            review=review,
         )
-    appeals = list(db.scalars(statement.limit(limit)))
-    if not appeals:
-        return []
-    attempt_ids = {appeal.attempt_id for appeal in appeals}
-    user_ids = {appeal.user_id for appeal in appeals}
-    appeal_ids = [appeal.id for appeal in appeals]
-    attempts_by_id = {
-        attempt.id: attempt
-        for attempt in db.scalars(select(Attempt).where(Attempt.id.in_(attempt_ids)))
-    }
-    users_by_id = {
-        user.id: user
-        for user in db.scalars(select(User).where(User.id.in_(user_ids)))
-    }
-    reviews_by_appeal = {
-        review.appeal_id: review
-        for review in db.scalars(
-            select(AppealReview).where(AppealReview.appeal_id.in_(appeal_ids))
-        )
-    }
-    result = []
-    for appeal in appeals:
-        attempt = attempts_by_id.get(appeal.attempt_id)
-        if attempt:
-            result.append(
-                instructor_appeal_record(
-                    request.app.state.content,
-                    appeal,
-                    attempt,
-                    db,
-                    learner=users_by_id.get(appeal.user_id),
-                    review=reviews_by_appeal.get(appeal.id),
-                )
-            )
-    return result
+        for appeal, attempt, learner, review in db.execute(statement.limit(limit))
+    ]
 
 
 @router.post("/instructor/appeals/{appeal_id}/review")
