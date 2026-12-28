@@ -652,6 +652,42 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "secondary_zones": ("drone-ops", "fabrication-yard"),
         "rationale": "Controllability/observability Gramians, Pontryagin/HJB optimality, continuous/discrete LQR, Kalman/EKF/UKF/particle state estimation, receding-horizon QP MPC, operational-space impedance/hybrid force control, friction-cone grasp mechanics, and open-hardware QDD manipulator BOM models anchor compliant manipulation in robotics-bay alongside drone-ops state estimation and fabrication-yard actuation hardware.",
     },
+    "quantitative-neuroscience-neural-engineering": {
+        "primary_zone": "bio-lab",
+        "secondary_zones": ("training-center",),
+        "rationale": (
+            "Synthetic cable biophysics, neural-interface noise budgets, glymphatic clearance, and "
+            "brain-aging proteostasis models support bio-lab regenerative and longevity research literacy "
+            "without making clinical, diagnostic, or human-implant claims."
+        ),
+    },
+    "algorithms-data-structures-scientific-software": {
+        "primary_zone": "robotics-bay",
+        "secondary_zones": ("training-center", "bio-lab"),
+        "rationale": (
+            "Synthetic asymptotic analysis, spatial KD-tree/BVH geometry indexing, A*/flow scheduling, "
+            "and cache-aware deterministic scientific pipelines support autonomous lab orchestration "
+            "and robotics-bay compute planning without safety-critical software certification claims."
+        ),
+    },
+    "rf-microwave-electromagnetics-antennas": {
+        "primary_zone": "fabrication-yard",
+        "secondary_zones": ("robotics-bay", "life-support"),
+        "rationale": (
+            "Synthetic transmission-line matching, VNA S-parameter de-embedding, cavity resonators, "
+            "and EMI shielding budgets support open-hardware RF bench instrumentation, imaging coils, "
+            "and communications troubleshooting without FCC/ITU or medical-SAR authorization claims."
+        ),
+    },
+    "computational-mechanics-fem-cfd-multiphysics": {
+        "primary_zone": "fabrication-yard",
+        "secondary_zones": ("life-support", "robotics-bay"),
+        "rationale": (
+            "Synthetic Galerkin FEA, finite-volume CFD stability, Richardson/GCI mesh verification, "
+            "and open-source multiphysics solver workflows reduce design-iteration hardware cost across "
+            "structural, thermal, and fluid subsystems without PE stamping or ASME qualification claims."
+        ),
+    },
     "plasma-physics-fusion-vacuum-cryogenic-systems": {
         "primary_zone": "life-support",
         "secondary_zones": ("fabrication-yard", "training-center"),
