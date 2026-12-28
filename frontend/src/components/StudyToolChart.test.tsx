@@ -1,10 +1,16 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { downloadTextFile } from "../downloadFile";
-import type { StudyToolCurve } from "../studyToolCurves/shared";
-import { serializeCurveCsv, StudyToolChart } from "./StudyToolChart";
+import {
+  curvesShareAxes,
+  serializeCurveCsv,
+  StudyToolChart,
+  type StudyToolCurveWithUnits,
+} from "./StudyToolChart";
 
-function makeCurve(overrides: Partial<StudyToolCurve> = {}): StudyToolCurve {
+function makeCurve(
+  overrides: Partial<StudyToolCurveWithUnits> = {},
+): StudyToolCurveWithUnits {
   return {
     title: "Synthetic Response Curve",
     caption: "Sampled synthetic relationship for CSV export testing.",
@@ -208,5 +214,187 @@ describe("downloadTextFile", () => {
         value: originalCreate,
       });
     }
+  });
+});
+
+describe("StudyToolChart baseline overlay and shared axis scaling", () => {
+  it("overlays a dashed baseline polyline, expands shared X/Y domain without clipping, updates legend and SVG <desc>, and keeps CSV export on active curve", () => {
+    const createObjectURL = vi.fn((blob: Blob) => {
+      createdBlobs.push(blob);
+      return "blob:baseline-csv";
+    });
+    const createdBlobs: Blob[] = [];
+    const clickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(() => {});
+    const originalCreate = URL.createObjectURL;
+    const originalRevoke = URL.revokeObjectURL;
+    Object.defineProperty(URL, "createObjectURL", {
+      configurable: true,
+      value: createObjectURL,
+    });
+    Object.defineProperty(URL, "revokeObjectURL", {
+      configurable: true,
+      value: vi.fn(),
+    });
+
+    try {
+      const currentCurve = makeCurve({
+        xMin: 0,
+        xMax: 10,
+        yMin: 0,
+        yMax: 10,
+        series: [
+          {
+            label: "Active",
+            tone: "primary",
+            style: "solid",
+            points: [
+              { x: 0, y: 2 },
+              { x: 10, y: 10 },
+            ],
+          },
+        ],
+        tableHeaders: ["x", "active_y"],
+        tableRows: [
+          ["0", "2"],
+          ["10", "10"],
+        ],
+      });
+      const baselineCurve = makeCurve({
+        xMin: 0,
+        xMax: 20,
+        yMin: -5,
+        yMax: 25,
+        series: [
+          {
+            label: "Active",
+            tone: "primary",
+            style: "solid",
+            points: [
+              { x: 0, y: -5 },
+              { x: 20, y: 25 },
+            ],
+          },
+        ],
+        tableHeaders: ["x", "baseline_y"],
+        tableRows: [
+          ["0", "-5"],
+          ["20", "25"],
+        ],
+      });
+
+      const { container } = render(
+        <StudyToolChart
+          toolId="baseline-tool"
+          curve={currentCurve}
+          baselineCurve={baselineCurve}
+        />,
+      );
+
+      // Dashed baseline polyline rendered with theme token and stroke-dasharray="6 4"
+      const baselinePolyline = container.querySelector(
+        'polyline[data-series="baseline"]',
+      );
+      expect(baselinePolyline).not.toBeNull();
+      expect(baselinePolyline).toHaveAttribute(
+        "stroke",
+        "var(--graph-baseline)",
+      );
+      expect(baselinePolyline).toHaveAttribute("stroke-dasharray", "6 4");
+
+      // Both polylines stay strictly within plot box [66..616] x [22..216]
+      const currentPolyline = container.querySelector(
+        'polyline[data-series="current"]',
+      );
+      expect(currentPolyline).not.toBeNull();
+      for (const poly of [baselinePolyline!, currentPolyline!]) {
+        const coords = (poly.getAttribute("points") ?? "")
+          .trim()
+          .split(/\s+/)
+          .map((pair) => pair.split(",").map(Number));
+        for (const [px, py] of coords) {
+          expect(px).toBeGreaterThanOrEqual(66);
+          expect(px).toBeLessThanOrEqual(616);
+          expect(py).toBeGreaterThanOrEqual(22);
+          expect(py).toBeLessThanOrEqual(216);
+        }
+      }
+
+      // Expanded Y-axis ticks include -5 and 25, and X-axis tick includes 20
+      const svg = screen.getByRole("img", { name: "Synthetic Response Curve" });
+      expect(svg).toHaveTextContent("-5");
+      expect(svg).toHaveTextContent("25");
+      expect(svg).toHaveTextContent("20");
+
+      // Legend distinguishes Current vs Pinned baseline with dashed baseline swatch
+      const legend = screen.getByRole("list", { name: "Plot series" });
+      expect(within(legend).getByText("Current (Active)")).toBeInTheDocument();
+      expect(
+        within(legend).getByText("Pinned baseline (Active)"),
+      ).toBeInTheDocument();
+      expect(
+        legend.querySelector(".legend-swatch.legend-baseline.legend-dashed"),
+      ).not.toBeNull();
+
+      // SVG <desc> is linked via aria-describedby and describes both series and shared ranges
+      const descId = svg.getAttribute("aria-describedby");
+      expect(descId).toBeTruthy();
+      const descEl = container.querySelector(`#${CSS.escape(descId!)}`);
+      expect(descEl?.tagName.toLowerCase()).toBe("desc");
+      expect(descEl).toHaveTextContent(/Compares current series/i);
+      expect(descEl).toHaveTextContent(/pinned baseline/i);
+      expect(descEl).toHaveTextContent(/dashed/i);
+
+      // CSV download continues to export only the active curve
+      act(() => {
+        fireEvent.click(
+          screen.getByRole("button", { name: "Download curve (.csv)" }),
+        );
+      });
+      expect(clickSpy).toHaveBeenCalledTimes(1);
+      expect(createdBlobs).toHaveLength(1);
+    } finally {
+      Object.defineProperty(URL, "createObjectURL", {
+        configurable: true,
+        value: originalCreate,
+      });
+      Object.defineProperty(URL, "revokeObjectURL", {
+        configurable: true,
+        value: originalRevoke,
+      });
+    }
+  });
+
+  it("ignores baselineCurve when xLabel, yLabel, xUnit, or yUnit differs", () => {
+    const base = makeCurve({ xUnit: "s", yUnit: "V" });
+    expect(curvesShareAxes(base, makeCurve({ xUnit: "s", yUnit: "V" }))).toBe(
+      true,
+    );
+    expect(curvesShareAxes(base, makeCurve({ xLabel: "Other x" }))).toBe(false);
+    expect(curvesShareAxes(base, makeCurve({ yLabel: "Other y" }))).toBe(false);
+    expect(curvesShareAxes(base, makeCurve({ xUnit: "ms", yUnit: "V" }))).toBe(
+      false,
+    );
+    expect(curvesShareAxes(base, makeCurve({ xUnit: "s", yUnit: "mV" }))).toBe(
+      false,
+    );
+
+    const { container } = render(
+      <StudyToolChart
+        toolId="unit-mismatch-tool"
+        curve={base}
+        baselineCurve={makeCurve({ xUnit: "s", yUnit: "mV", yMax: 500 })}
+      />,
+    );
+    expect(
+      container.querySelector('polyline[data-series="baseline"]'),
+    ).toBeNull();
+    expect(screen.queryByText(/Pinned baseline/)).toBeNull();
+    const svg = screen.getByRole("img", { name: "Synthetic Response Curve" });
+    const tickLabels = Array.from(svg.querySelectorAll("text")).map(
+      (node) => node.textContent,
+    );
+    expect(tickLabels).not.toContain("500");
   });
 });

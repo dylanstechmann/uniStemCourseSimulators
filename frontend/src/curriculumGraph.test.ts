@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  computePrerequisiteClosure,
   FALLBACK_MISSION_TRACK_IDS,
   getDownstreamUnlocks,
   getTrackCourseIds,
@@ -327,5 +328,105 @@ describe("getDownstreamUnlocks and isPrerequisitesEnrolled", () => {
         new Set(["cell-biology", "organic-chemistry"]),
       ),
     ).toBe(true);
+  });
+});
+
+describe("computePrerequisiteClosure (Review Focus #2)", () => {
+  const withPrereqs = (id: string, title: string, prereqs: string[]) =>
+    makeNode({
+      id,
+      title,
+      prerequisites: {
+        course_ids: prereqs,
+        recommended_course_ids: [],
+        concurrent_course_ids: [],
+        knowledge: [],
+        statement: "",
+      },
+    });
+
+  it("returns empty array for root courses with 0 prerequisites or unknown course IDs", () => {
+    const nodes = [withPrereqs("calc-1", "Calculus I", [])];
+    expect(computePrerequisiteClosure("calc-1", nodes)).toEqual([]);
+    expect(computePrerequisiteClosure("missing-course", nodes)).toEqual([]);
+    expect(computePrerequisiteClosure("calc-1", [])).toEqual([]);
+  });
+
+  it("orders deep multi-tier chains with highest-depth foundations first down to depth 1", () => {
+    const nodes = [
+      withPrereqs("tier-4", "Algebra", []),
+      withPrereqs("tier-3", "Calculus I", ["tier-4"]),
+      withPrereqs("tier-2", "Differential Equations", ["tier-3"]),
+      withPrereqs("tier-1", "Control Theory", ["tier-2"]),
+      withPrereqs("target", "Autonomous Robotics", ["tier-1"]),
+    ];
+
+    expect(computePrerequisiteClosure("target", nodes)).toEqual([
+      { depth: 4, courseIds: ["tier-4"] },
+      { depth: 3, courseIds: ["tier-3"] },
+      { depth: 2, courseIds: ["tier-2"] },
+      { depth: 1, courseIds: ["tier-1"] },
+    ]);
+  });
+
+  it("deduplicates diamond DAG ancestors at their deepest distance tier and preserves catalog order within tiers", () => {
+    // Catalog order puts shared-base first, then mid-b before mid-a to prove catalog order (not alphabetical)
+    const nodes = [
+      withPrereqs("shared-base", "Linear Algebra", []),
+      withPrereqs("mid-b", "Signals", ["shared-base"]),
+      withPrereqs("mid-a", "Circuits", ["shared-base"]),
+      withPrereqs("bridge", "Embedded Control", ["mid-a"]),
+      withPrereqs("capstone", "Autonomous Lab", [
+        "shared-base",
+        "mid-b",
+        "bridge",
+      ]),
+    ];
+
+    // shared-base has paths of length 1 (direct), 2 (via mid-b), and 3 (via bridge -> mid-a -> shared-base)
+    expect(computePrerequisiteClosure("capstone", nodes)).toEqual([
+      { depth: 3, courseIds: ["shared-base"] },
+      { depth: 2, courseIds: ["mid-a"] },
+      { depth: 1, courseIds: ["mid-b", "bridge"] },
+    ]);
+  });
+
+  it("terminates safely on direct self-loops, cycles back to target, and ancestor cycles", () => {
+    const cyclicNodes = [
+      withPrereqs("alpha", "Alpha", ["beta", "alpha"]),
+      withPrereqs("beta", "Beta", ["gamma"]),
+      withPrereqs("gamma", "Gamma", ["beta", "alpha"]),
+      withPrereqs("delta", "Delta", ["beta"]),
+    ];
+
+    // Target cycle alpha -> beta -> gamma -> alpha (excluding alpha itself)
+    expect(computePrerequisiteClosure("alpha", cyclicNodes)).toEqual([
+      { depth: 2, courseIds: ["gamma"] },
+      { depth: 1, courseIds: ["beta"] },
+    ]);
+
+    // Ancestor cycle delta -> beta <-> gamma (plus back-edge gamma -> alpha -> beta)
+    expect(computePrerequisiteClosure("delta", cyclicNodes)).toEqual([
+      { depth: 3, courseIds: ["alpha"] },
+      { depth: 2, courseIds: ["gamma"] },
+      { depth: 1, courseIds: ["beta"] },
+    ]);
+  });
+
+  it("ignores dangling or unknown prerequisite IDs and duplicate prerequisite entries cleanly", () => {
+    const nodes = [
+      withPrereqs("foundation", "General Chemistry", ["ghost-0"]),
+      withPrereqs("organic", "Organic Chemistry", [
+        "foundation",
+        "foundation",
+        "ghost-1",
+      ]),
+      withPrereqs("biochem", "Biochemistry", ["organic", "ghost-2", "organic"]),
+    ];
+
+    expect(computePrerequisiteClosure("biochem", nodes)).toEqual([
+      { depth: 2, courseIds: ["foundation"] },
+      { depth: 1, courseIds: ["organic"] },
+    ]);
   });
 });

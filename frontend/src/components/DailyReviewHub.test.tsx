@@ -1190,4 +1190,164 @@ describe("DailyReviewHub cross-course spaced retrieval", () => {
     expect(reviewSpy).toHaveBeenCalledTimes(1);
     expect(reviewSpy).toHaveBeenCalledWith("cryobiology", "cryo-due-1", "good");
   });
+
+  it("exports visible filtered queue cards as Anki TSV and JSON via the existing persistent polite live region and disables export when 0 cards", async () => {
+    const user = userEvent.setup();
+    const capturedBlobs: Blob[] = [];
+    const createObjectURL = vi.fn((blob: Blob) => {
+      capturedBlobs.push(blob);
+      return `blob:daily-export-${capturedBlobs.length}`;
+    });
+    const revokeObjectURL = vi.fn();
+    const clickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(() => {});
+    const originalCreate = URL.createObjectURL;
+    const originalRevoke = URL.revokeObjectURL;
+
+    Object.defineProperty(URL, "createObjectURL", {
+      configurable: true,
+      value: createObjectURL,
+    });
+    Object.defineProperty(URL, "revokeObjectURL", {
+      configurable: true,
+      value: revokeObjectURL,
+    });
+
+    const readBlob = (blob: Blob) =>
+      new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsText(blob);
+      });
+
+    vi.spyOn(api, "dailyReviewQueue")
+      .mockResolvedValueOnce(makeQueue())
+      .mockResolvedValueOnce(
+        makeQueue({
+          counts: { due: 0, new: 1, upcoming: 0 },
+          due: [],
+          new: [
+            makeCard(
+              "mass-spec",
+              "Mass Spectrometry & Proteomics",
+              "ms-filtered-1",
+              { front: "-$E=mc^2$", back: "+1+1" },
+            ),
+          ],
+        }),
+      );
+
+    try {
+      const { container } = render(
+        <DailyReviewHub
+          hasSession
+          courses={courses}
+          enrollments={enrollments}
+          curriculum={curriculum}
+        />,
+      );
+
+      expect(
+        await screen.findByText("Question for cryo-due-1"),
+      ).toBeInTheDocument();
+
+      const liveStatus = container.querySelector(
+        ".review-hub-status",
+      ) as HTMLElement;
+      expect(liveStatus).toHaveAttribute("aria-live", "polite");
+      expect(liveStatus).not.toHaveAttribute("role");
+      expect(container.querySelectorAll('[role="status"]')).toHaveLength(0);
+
+      // Export full visible queue as TSV
+      const tsvBtn = screen.getByRole("button", {
+        name: "Export cards (.tsv)",
+      });
+      const jsonBtn = screen.getByRole("button", {
+        name: "Export queue (.json)",
+      });
+      expect(tsvBtn).toHaveAttribute("type", "button");
+      expect(jsonBtn).toHaveAttribute("type", "button");
+      expect(tsvBtn).toBeEnabled();
+      expect(jsonBtn).toBeEnabled();
+
+      await user.click(tsvBtn);
+      expect(clickSpy).toHaveBeenCalledTimes(1);
+      expect(liveStatus).toHaveTextContent("Exported 2 cards as Anki TSV.");
+      expect(liveStatus).toHaveAttribute("data-state", "saved");
+      expect(container.querySelectorAll('[role="status"]')).toHaveLength(0);
+
+      const initialTsv = await readBlob(capturedBlobs[0]);
+      expect(initialTsv).toContain("Question for cryo-due-1");
+      expect(initialTsv).toContain("Question for ms-new-1");
+
+      // Filter by course -> export JSON exports ONLY the filtered card
+      await user.selectOptions(
+        screen.getByRole("combobox", { name: "Course" }),
+        "mass-spec",
+      );
+      expect(await screen.findByText("-$E=mc^2$")).toBeInTheDocument();
+
+      await user.click(
+        screen.getByRole("button", { name: "Export queue (.json)" }),
+      );
+      const filteredStatus = container.querySelector(
+        ".review-hub-status",
+      ) as HTMLElement;
+      expect(filteredStatus).toHaveTextContent("Exported 1 card as JSON.");
+      expect(filteredStatus).toHaveAttribute("data-state", "saved");
+      expect(container.querySelectorAll('[role="status"]')).toHaveLength(0);
+
+      const filteredJson = JSON.parse(await readBlob(capturedBlobs[1])) as {
+        schema_version: string;
+        scope_label: string;
+        card_count: number;
+        cards: { card_id: string; course_id: string }[];
+      };
+      expect(filteredJson.schema_version).toBe("flashcard-export-v1");
+      expect(filteredJson.scope_label).toContain(
+        "Mass Spectrometry & Proteomics",
+      );
+      expect(filteredJson.card_count).toBe(1);
+      expect(filteredJson.cards[0].card_id).toBe("ms-filtered-1");
+
+      // Failure path reports failed state in the same persistent live region
+      Object.defineProperty(URL, "createObjectURL", {
+        configurable: true,
+        value: undefined,
+      });
+      await user.click(
+        screen.getByRole("button", { name: "Export cards (.tsv)" }),
+      );
+      expect(filteredStatus).toHaveTextContent("Export failed.");
+      expect(filteredStatus).toHaveAttribute("data-state", "failed");
+
+      // Unenrolled track yields 0 cards -> both export buttons are disabled
+      await user.selectOptions(
+        screen.getByRole("combobox", { name: "Degree track" }),
+        "track-unenrolled",
+      );
+      expect(
+        await screen.findByText(
+          /No retrieval cards match the current course or degree-track filter/,
+        ),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole("button", { name: "Export cards (.tsv)" }),
+      ).toBeDisabled();
+      expect(
+        screen.getByRole("button", { name: "Export queue (.json)" }),
+      ).toBeDisabled();
+    } finally {
+      Object.defineProperty(URL, "createObjectURL", {
+        configurable: true,
+        value: originalCreate,
+      });
+      Object.defineProperty(URL, "revokeObjectURL", {
+        configurable: true,
+        value: originalRevoke,
+      });
+    }
+  });
 });

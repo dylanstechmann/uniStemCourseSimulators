@@ -13,7 +13,7 @@ from courselab import content as content_module
 from courselab import enrollments as enrollments_module
 from courselab import retrieval_routes as retrieval_module
 from courselab.content import ContentRepository
-from courselab.db import CardReview, Enrollment, Progress, now
+from courselab.db import Appeal, AppealReview, CardReview, Enrollment, Progress, now
 from courselab.retrieval import current_card_reviews
 from tests._helpers import bump_mtime, count_sql
 
@@ -135,6 +135,8 @@ def test_learning_summary_enrolled_zero_progress(enrolled):
                 "total_cards": 1,
                 "attempted_questions": 0,
                 "total_questions": 7,
+                "provisional_mastered_objectives": 0,
+                "total_objectives": 4,
                 "next_lesson_id": "lesson-one",
                 "next_lesson_title": "Experiment",
             }
@@ -349,6 +351,8 @@ def test_learning_summary_ignores_deleted_lessons_and_missing_courses(app, enrol
                 "total_cards": 1,
                 "attempted_questions": 0,
                 "total_questions": 7,
+                "provisional_mastered_objectives": 0,
+                "total_objectives": 4,
                 "next_lesson_id": "lesson-one",
                 "next_lesson_title": "Experiment",
             }
@@ -392,6 +396,8 @@ def test_learning_summary_skips_outdated_content_version_until_upgraded(app, enr
                 "total_cards": 1,
                 "attempted_questions": 0,
                 "total_questions": 7,
+                "provisional_mastered_objectives": 0,
+                "total_objectives": 4,
                 "next_lesson_id": None,
                 "next_lesson_title": None,
             }
@@ -418,6 +424,8 @@ def test_learning_summary_skips_outdated_content_version_until_upgraded(app, enr
         "total_cards": 1,
         "attempted_questions": 0,
         "total_questions": 7,
+        "provisional_mastered_objectives": 0,
+        "total_objectives": 4,
         "next_lesson_id": None,
         "next_lesson_title": None,
     }
@@ -431,6 +439,8 @@ def test_learning_summary_skips_outdated_content_version_until_upgraded(app, enr
         "total_cards": 1,
         "attempted_questions": 0,
         "total_questions": 7,
+        "provisional_mastered_objectives": 0,
+        "total_objectives": 4,
         "next_lesson_id": "lesson-one",
         "next_lesson_title": "Experiment",
     }
@@ -520,6 +530,8 @@ def test_learning_summary_isolates_multiple_users(app, content_root):
             "total_cards": 3,
             "attempted_questions": 0,
             "total_questions": 7,
+            "provisional_mastered_objectives": 0,
+            "total_objectives": 4,
             "next_lesson_id": "lesson-one",
             "next_lesson_title": "Experiment",
         }
@@ -535,6 +547,8 @@ def test_learning_summary_isolates_multiple_users(app, content_root):
             "total_cards": 3,
             "attempted_questions": 0,
             "total_questions": 7,
+            "provisional_mastered_objectives": 0,
+            "total_objectives": 4,
             "next_lesson_id": "lesson-three",
             "next_lesson_title": "Standards",
         }
@@ -744,6 +758,13 @@ def test_course_summary_metadata_cache_hit_invalidation_and_lock_free_manifest(c
     assert meta1.published_question_ids == frozenset(
         {"choice", "numeric", "multi", "symbolic", "data", "structured", "graph"}
     )
+    assert meta1.authored_objective_ids == (
+        "objective",
+        "symbolic-objective",
+        "data-objective",
+        "structured-objective",
+    )
+    assert len(meta1.question_objective_specs) == 7
     assert reads == [
         "course.json",
         "question-banks/retrieval-cards.json",
@@ -821,3 +842,121 @@ def test_current_card_reviews_lives_in_retrieval_domain_module():
     reviews = [_StubReview("aaa"), _StubReview("bbb"), _StubReview("aaa")]
     assert len(current_card_reviews(reviews, "aaa")) == 2
     assert not hasattr(enrollments_module, "current_card_reviews")
+
+
+def _assert_gradebook_objective_parity(client: TestClient, course_id: str) -> dict:
+    gradebook = client.get(f"/api/v1/gradebook/{course_id}").json()
+    summary_courses = client.get("/api/v1/learning/summary").json()["courses"]
+    entry = next(item for item in summary_courses if item["course_id"] == course_id)
+    expected_total = len(gradebook["objective_evidence"])
+    expected_mastered = sum(
+        1
+        for evidence in gradebook["objective_evidence"].values()
+        if evidence["status"] == "provisional_practice_mastery"
+    )
+    assert entry["total_objectives"] == expected_total
+    assert entry["provisional_mastered_objectives"] == expected_mastered
+    return entry
+
+
+def test_learning_summary_provisional_objectives_match_gradebook_with_overrides_and_version_isolation(
+    app, enrolled, content_root
+):
+    # Baseline: 0 mastered of 4 authored objectives.
+    entry0 = _assert_gradebook_objective_parity(enrolled, "test-course")
+    assert entry0["provisional_mastered_objectives"] == 0
+    assert entry0["total_objectives"] == 4
+
+    # 1 correct item on "objective" (out of 3) is insufficient_evidence -> still 0 mastered.
+    assert (
+        enrolled.post(
+            "/api/v1/courses/test-course/questions/numeric/attempts",
+            json={"response": "80 μmol/min"},
+        ).status_code
+        == 201
+    )
+    entry1 = _assert_gradebook_objective_parity(enrolled, "test-course")
+    assert entry1["provisional_mastered_objectives"] == 0
+
+    # Complete all 3 items for "objective" with < 80% performance (choice wrong 0/2, numeric 1/1, multi 3/3 -> 4/6 = 66.7%).
+    choice_wrong = enrolled.post(
+        "/api/v1/courses/test-course/questions/choice/attempts",
+        json={"response": 1},
+    )
+    assert choice_wrong.status_code == 201
+    choice_attempt_id = choice_wrong.json()["id"]
+    assert (
+        enrolled.post(
+            "/api/v1/courses/test-course/questions/multi/attempts",
+            json={"response": [0, 1, 2]},
+        ).status_code
+        == 201
+    )
+    entry2 = _assert_gradebook_objective_parity(enrolled, "test-course")
+    assert entry2["provisional_mastered_objectives"] == 0
+
+    # Upheld appeal review (no override_score) leaves provisional_mastered_objectives at 0.
+    user_id = enrolled.get("/api/v1/auth/session").json()["user"]["id"]
+    with app.state.sessions() as db:
+        appeal = Appeal(
+            attempt_id=choice_attempt_id,
+            user_id=user_id,
+            reason="Instructor verified equivalent vehicle-control rationale.",
+        )
+        db.add(appeal)
+        db.flush()
+        review = AppealReview(
+            appeal_id=appeal.id,
+            reviewer_user_id=None,
+            reviewer_email="instructor@example.com",
+            decision="upheld",
+            review_note="Automatic scoring confirmed on first check.",
+            override_score=None,
+        )
+        db.add(review)
+        db.commit()
+        review_id = review.id
+
+    entry_upheld = _assert_gradebook_objective_parity(enrolled, "test-course")
+    assert entry_upheld["provisional_mastered_objectives"] == 0
+
+    # Adjusted instructor appeal review lifts choice from 0 -> 2 (6/6 = 100%) -> provisional_practice_mastery!
+    with app.state.sessions() as db:
+        stored_review = db.get(AppealReview, review_id)
+        stored_review.decision = "adjusted"
+        stored_review.override_score = 2.0
+        stored_review.review_note = "Awarding full practice points after review."
+        db.commit()
+
+    # Still strictly 6 SQL queries even with adjusted appeal joins!
+    with count_sql(app.state.engine) as statements:
+        summary_after_override = enrolled.get("/api/v1/learning/summary")
+    assert summary_after_override.status_code == 200
+    assert len(statements) == 6
+
+    entry3 = _assert_gradebook_objective_parity(enrolled, "test-course")
+    assert entry3["provisional_mastered_objectives"] == 1
+    assert entry3["total_objectives"] == 4
+
+    # Adding an authored objective with no tagged questions increases total_objectives to 5 ("no_items").
+    manifest_path = content_root / "courses" / "test-course" / "course.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["lesson_objectives"].append(
+        {"id": "uncovered-objective", "description": "Untagged objective", "bloom": "evaluate"}
+    )
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    bump_mtime(manifest_path)
+
+    entry4 = _assert_gradebook_objective_parity(enrolled, "test-course")
+    assert entry4["provisional_mastered_objectives"] == 1
+    assert entry4["total_objectives"] == 5
+
+    # Upgrading course version isolates prior version's mastered objectives back to 0.
+    manifest["version"] = "0.2.0"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    bump_mtime(manifest_path)
+    assert enrolled.put("/api/v1/enrollments/test-course/version").status_code == 200
+
+    entry5 = _assert_gradebook_objective_parity(enrolled, "test-course")
+    assert entry5["provisional_mastered_objectives"] == 0
+    assert entry5["total_objectives"] == 5

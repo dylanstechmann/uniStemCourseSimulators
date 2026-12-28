@@ -69,23 +69,46 @@ function fmtTick(n: number): string {
   return Number(n.toPrecision(3)).toString();
 }
 
+export type StudyToolCurveWithUnits = StudyToolCurve & {
+  xUnit?: string;
+  yUnit?: string;
+};
+
+export function curvesShareAxes(
+  a: StudyToolCurveWithUnits,
+  b: StudyToolCurveWithUnits,
+): boolean {
+  return (
+    a.xLabel === b.xLabel &&
+    a.yLabel === b.yLabel &&
+    a.xUnit === b.xUnit &&
+    a.yUnit === b.yUnit
+  );
+}
+
 export function StudyToolChart({
   toolId,
   curve,
+  baselineCurve = null,
 }: {
   toolId: string;
-  curve: StudyToolCurve | null;
+  curve: StudyToolCurveWithUnits | null;
+  baselineCurve?: StudyToolCurveWithUnits | null;
 }) {
   if (!curve) return null;
-  return <CurveFigure toolId={toolId} curve={curve} />;
+  return (
+    <CurveFigure toolId={toolId} curve={curve} baselineCurve={baselineCurve} />
+  );
 }
 
 function CurveFigure({
   toolId,
   curve,
+  baselineCurve,
 }: {
   toolId: string;
-  curve: StudyToolCurve;
+  curve: StudyToolCurveWithUnits;
+  baselineCurve: StudyToolCurveWithUnits | null;
 }) {
   const [feedback, setFeedback] = useState<{
     state: "idle" | "downloaded" | "failed";
@@ -132,22 +155,50 @@ function CurveFigure({
     }
   }
 
-  const xSpan = Math.max(curve.xMax - curve.xMin, 1e-12);
-  const ySpan = Math.max(curve.yMax - curve.yMin, 1e-12);
-  const mapX = (x: number) => PAD.left + ((x - curve.xMin) / xSpan) * PLOT_W;
-  const mapY = (y: number) =>
-    PAD.top + PLOT_H - ((y - curve.yMin) / ySpan) * PLOT_H;
+  const activeBaseline =
+    baselineCurve && curvesShareAxes(curve, baselineCurve)
+      ? baselineCurve
+      : null;
 
-  const xTicks = [0, 0.25, 0.5, 0.75, 1].map(
-    (f) => curve.xMin + f * (curve.xMax - curve.xMin),
-  );
-  const yTicks = [0, 0.25, 0.5, 0.75, 1].map(
-    (f) => curve.yMin + f * (curve.yMax - curve.yMin),
-  );
+  let xMin = curve.xMin;
+  let xMax = curve.xMax;
+  let yMin = curve.yMin;
+  let yMax = curve.yMax;
+  if (activeBaseline) {
+    xMin = Math.min(xMin, activeBaseline.xMin);
+    xMax = Math.max(xMax, activeBaseline.xMax);
+    yMin = Math.min(yMin, activeBaseline.yMin);
+    yMax = Math.max(yMax, activeBaseline.yMax);
+    for (const series of [...curve.series, ...activeBaseline.series]) {
+      for (const point of series.points) {
+        if (Number.isFinite(point.x)) {
+          if (point.x < xMin) xMin = point.x;
+          if (point.x > xMax) xMax = point.x;
+        }
+        if (Number.isFinite(point.y)) {
+          if (point.y < yMin) yMin = point.y;
+          if (point.y > yMax) yMax = point.y;
+        }
+      }
+    }
+  }
+
+  const xSpan = Math.max(xMax - xMin, 1e-12);
+  const ySpan = Math.max(yMax - yMin, 1e-12);
+  const mapX = (x: number) => PAD.left + ((x - xMin) / xSpan) * PLOT_W;
+  const mapY = (y: number) => PAD.top + PLOT_H - ((y - yMin) / ySpan) * PLOT_H;
+
+  const xTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => xMin + f * (xMax - xMin));
+  const yTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => yMin + f * (yMax - yMin));
 
   const instanceId = useId();
   const titleId = `chart-title-${toolId}-${instanceId}`;
+  const descId = `chart-desc-${toolId}-${instanceId}`;
   const tableCaptionId = `chart-table-${toolId}-${instanceId}`;
+  const currentSeriesLabels = curve.series.map((s) => s.label).join(", ");
+  const svgDescription = activeBaseline
+    ? `${curve.caption} Compares current series (${currentSeriesLabels}, solid) against pinned baseline (${activeBaseline.series.map((s) => s.label).join(", ")}, dashed) over shared axes ${curve.xLabel} from ${fmtTick(xMin)} to ${fmtTick(xMax)} and ${curve.yLabel} from ${fmtTick(yMin)} to ${fmtTick(yMax)}.`
+    : `${curve.caption} Plots ${curve.yLabel} versus ${curve.xLabel} from ${fmtTick(xMin)} to ${fmtTick(xMax)} for series: ${currentSeriesLabels}.`;
   return (
     <figure className="study-tool-chart">
       <div className="chart-header">
@@ -159,9 +210,20 @@ function CurveFigure({
                 className={`legend-swatch legend-${series.tone} legend-${series.style}`}
                 aria-hidden="true"
               />
-              {series.label}
+              {activeBaseline ? `Current (${series.label})` : series.label}
             </li>
           ))}
+          {activeBaseline && (
+            <li key="pinned-baseline">
+              <span
+                className="legend-swatch legend-baseline legend-dashed"
+                aria-hidden="true"
+              />
+              {activeBaseline.series.length === 1
+                ? `Pinned baseline (${activeBaseline.series[0].label})`
+                : "Pinned baseline"}
+            </li>
+          )}
         </ul>
       </div>
       <svg
@@ -171,8 +233,10 @@ function CurveFigure({
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         role="img"
         aria-labelledby={titleId}
+        aria-describedby={descId}
       >
         <title>{curve.title}</title>
+        <desc id={descId}>{svgDescription}</desc>
         <rect
           x={PAD.left}
           y={PAD.top}
@@ -227,7 +291,7 @@ function CurveFigure({
             </g>
           );
         })}
-        {curve.zeroLineY && curve.yMin < 0 && curve.yMax > 0 && (
+        {curve.zeroLineY && yMin < 0 && yMax > 0 && (
           <line
             x1={PAD.left}
             y1={mapY(0)}
@@ -238,7 +302,7 @@ function CurveFigure({
           />
         )}
         {curve.markers.map((marker) => {
-          if (marker.x < curve.xMin || marker.x > curve.xMax) return null;
+          if (marker.x < xMin || marker.x > xMax) return null;
           const mx = mapX(marker.x);
           const color = TONE_COLOR[marker.tone ?? "accent"];
           return (
@@ -266,12 +330,26 @@ function CurveFigure({
             </g>
           );
         })}
+        {activeBaseline?.series.map((series, idx) => (
+          <polyline
+            key={`baseline-${series.label}-${idx}`}
+            data-series="baseline"
+            fill="none"
+            stroke="var(--graph-baseline)"
+            strokeWidth="2.2"
+            strokeDasharray="6 4"
+            points={series.points
+              .map((p) => `${mapX(p.x).toFixed(1)},${mapY(p.y).toFixed(1)}`)
+              .join(" ")}
+          />
+        ))}
         {curve.series.map((series) => {
           const color = TONE_COLOR[series.tone];
           if (series.style === "points") {
             return (
               <g key={series.label}>
                 <polyline
+                  data-series="current"
                   fill="none"
                   stroke={color}
                   strokeWidth="1.4"
@@ -297,6 +375,7 @@ function CurveFigure({
           return (
             <polyline
               key={series.label}
+              data-series="current"
               fill="none"
               stroke={color}
               strokeWidth="2.4"

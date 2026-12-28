@@ -1728,4 +1728,211 @@ describe("course schedule activity deep links", () => {
     );
     expect(screen.queryByText("Loading course…")).toBeNull();
   });
+
+  it("renders a native transitive prerequisite chain disclosure with tier ordering, clickable links, and visual+text status chips when signed in", async () => {
+    const user = userEvent.setup();
+    const capstoneCourse: Course = {
+      ...course,
+      id: "tissue-engineering",
+      title: "Tissue Engineering",
+      prerequisites: {
+        course_ids: ["biomaterials", "cell-biology"],
+        recommended_course_ids: [],
+        concurrent_course_ids: [],
+        knowledge: [],
+        statement: "Complete biomaterials and cell biology first.",
+      },
+    };
+    const curriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Transitive prerequisite chain test map.",
+      nodes: [
+        {
+          id: "general-chemistry",
+          title: "General Chemistry",
+          domain: "Chemistry",
+          level: "Year 1",
+          maturity: "partial",
+          description: "Foundational chemistry.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "general-chemistry",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "cell-biology",
+          title: "Foundations of Cell and Molecular Biology",
+          domain: "Life sciences",
+          level: "Year 1",
+          maturity: "partial",
+          description: "Cell biology.",
+          prerequisites: {
+            course_ids: ["general-chemistry"],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "cell-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "biomaterials",
+          title: "Biomaterials & Polymer Scaffolds",
+          domain: "Bioengineering",
+          level: "Year 3",
+          maturity: "partial",
+          description: "Scaffold design.",
+          prerequisites: {
+            course_ids: ["cell-biology"],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "biomaterials",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "tissue-engineering",
+          title: "Tissue Engineering",
+          domain: "Bioengineering",
+          level: "Year 4",
+          maturity: "partial",
+          description: "Capstone course.",
+          prerequisites: {
+            course_ids: ["biomaterials", "cell-biology"],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "tissue-engineering",
+          related_package_ids: [],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [],
+    };
+    vi.spyOn(api, "course").mockResolvedValue(capstoneCourse);
+
+    const { container, rerender } = render(
+      <CourseWorkspace
+        id={capstoneCourse.id}
+        showGradebook={false}
+        catalog={[course, capstoneCourse]}
+        curriculum={curriculum}
+        enrolledCourseIds={["general-chemistry"]}
+        enrolled={false}
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    await screen.findByRole("heading", { name: "Tissue Engineering" });
+
+    const chainDetails = container.querySelector(
+      "details.prereq-chain",
+    ) as HTMLDetailsElement | null;
+    expect(chainDetails).not.toBeNull();
+    const summary = chainDetails!.querySelector("summary") as HTMLElement;
+    expect(summary).toHaveTextContent(
+      "Prerequisite path (3 courses across 3 tiers)",
+    );
+    // Accessibility accordion guidance: no heading elements inside <summary>
+    expect(summary.querySelector("h1, h2, h3, h4, h5, h6")).toBeNull();
+
+    await user.click(summary);
+    expect(chainDetails!.open).toBe(true);
+
+    // Ordered earliest foundation (Depth 3) -> Depth 2 -> Direct prerequisites (Tier 1)
+    const tiers = Array.from(
+      chainDetails!.querySelectorAll("li.prereq-chain-tier"),
+    );
+    expect(tiers).toHaveLength(3);
+
+    expect(
+      within(tiers[0] as HTMLElement).getByRole("link", {
+        name: "General Chemistry",
+      }),
+    ).toHaveAttribute("href", "#/course/general-chemistry");
+    expect(
+      within(tiers[0] as HTMLElement).getByText("Enrolled"),
+    ).toHaveTextContent("✓ Enrolled");
+
+    expect(
+      within(tiers[1] as HTMLElement).getByRole("link", {
+        name: "Foundations of Cell and Molecular Biology",
+      }),
+    ).toHaveAttribute("href", "#/course/cell-biology");
+    expect(
+      within(tiers[1] as HTMLElement).getByText("Not started"),
+    ).toHaveTextContent("○ Not started");
+
+    expect(
+      within(tiers[2] as HTMLElement).getByRole("link", {
+        name: "Biomaterials & Polymer Scaffolds",
+      }),
+    ).toHaveAttribute("href", "#/course/biomaterials");
+    expect(
+      within(tiers[2] as HTMLElement).getByText("Not started"),
+    ).toHaveTextContent("○ Not started");
+
+    // Signed-out visitors still see links without enrollment status chips
+    rerender(
+      <CourseWorkspace
+        id={capstoneCourse.id}
+        showGradebook={false}
+        catalog={[course, capstoneCourse]}
+        curriculum={curriculum}
+        enrolledCourseIds={[]}
+        enrolled={false}
+        hasSession={false}
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    expect(
+      within(chainDetails!).queryByText(/Enrolled|Not started/),
+    ).toBeNull();
+    expect(
+      within(chainDetails!).getByRole("link", { name: "General Chemistry" }),
+    ).toBeInTheDocument();
+
+    // Hidden when the course has 0 prerequisites in the curriculum graph
+    rerender(
+      <CourseWorkspace
+        id={capstoneCourse.id}
+        showGradebook={false}
+        catalog={[course, capstoneCourse]}
+        curriculum={{ ...curriculum, nodes: [] }}
+        enrolledCourseIds={[]}
+        enrolled={false}
+        hasSession={false}
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    expect(container.querySelector("details.prereq-chain")).toBeNull();
+  });
 });

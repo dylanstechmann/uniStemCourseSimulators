@@ -37,7 +37,91 @@ import type {
 } from "../studyTools/shared";
 import type { CourseSummary, DegreeTrack } from "../types";
 import { LazyMathMarkdown as MathMarkdown } from "./LazyMathMarkdown";
-import { StudyToolChart } from "./StudyToolChart";
+import {
+  curvesShareAxes,
+  StudyToolChart,
+  type StudyToolCurveWithUnits,
+} from "./StudyToolChart";
+
+type PinnedBaseline = {
+  toolId: StudyToolId;
+  label: string;
+  curve: StudyToolCurveWithUnits | null;
+  outputs: StudyToolResult;
+  summary: string;
+};
+
+function formatToolOutputValue(value: number, unit: string): string {
+  return `${Number(value.toPrecision(6)).toString()}${unit ? ` ${unit}` : ""}`;
+}
+
+function summarizeToolInputs(
+  tool: StudyTool,
+  input: Record<string, string>,
+): string {
+  const parts: string[] = [];
+  for (const field of tool.fields) {
+    const value = input[field.id]?.trim();
+    if (value) {
+      parts.push(`${field.label}: ${value}`);
+    }
+  }
+  for (const control of tool.controls ?? []) {
+    const option = control.options.find(
+      (item) => item.value === input[control.id],
+    );
+    if (option) {
+      parts.push(`${control.label}: ${option.label}`);
+    }
+  }
+  return parts.join("; ");
+}
+
+function resultsDiffer(
+  baselineOutputs: StudyToolResult,
+  currentOutputs: StudyToolResult,
+): boolean {
+  if (baselineOutputs.length !== currentOutputs.length) return true;
+  return baselineOutputs.some((item, index) => {
+    const current = currentOutputs[index];
+    return (
+      item.label !== current.label ||
+      item.unit !== current.unit ||
+      formatToolOutputValue(item.value, item.unit) !==
+        formatToolOutputValue(current.value, current.unit)
+    );
+  });
+}
+
+function buildComparisonRows(
+  baselineOutputs: StudyToolResult,
+  currentOutputs: StudyToolResult,
+): { label: string; baselineValue: string; currentValue: string }[] {
+  const baselineByLabel = new Map(
+    baselineOutputs.map((item) => [
+      item.label,
+      formatToolOutputValue(item.value, item.unit),
+    ]),
+  );
+  const currentByLabel = new Map(
+    currentOutputs.map((item) => [
+      item.label,
+      formatToolOutputValue(item.value, item.unit),
+    ]),
+  );
+  const orderedLabels: string[] = [];
+  for (const item of baselineOutputs) {
+    if (!orderedLabels.includes(item.label)) orderedLabels.push(item.label);
+  }
+  for (const item of currentOutputs) {
+    if (!orderedLabels.includes(item.label)) orderedLabels.push(item.label);
+  }
+  return orderedLabels.map((label) => ({
+    label,
+    baselineValue: baselineByLabel.get(label) ?? "—",
+    currentValue: currentByLabel.get(label) ?? "—",
+  }));
+}
 
 const ToolEquation = memo(function ToolEquation({
   equation,
@@ -868,10 +952,54 @@ function Calculator({
     initialState.result,
   );
   const [error, setError] = useState(initialState.error);
+  const [baseline, setBaseline] = useState<PinnedBaseline | null>(null);
+  const compareCaptionId = useId();
   const curve = useMemo(
-    () => (result ? categoryModule.buildCurve(tool, input) : null),
+    () =>
+      result
+        ? (categoryModule.buildCurve(
+            tool,
+            input,
+          ) as StudyToolCurveWithUnits | null)
+        : null,
     [result, categoryModule, tool, input],
   );
+  const activeBaseline = useMemo(() => {
+    if (!baseline || baseline.toolId !== tool.id) return null;
+    if (baseline.curve && curve && !curvesShareAxes(baseline.curve, curve)) {
+      return null;
+    }
+    return baseline;
+  }, [baseline, tool.id, curve]);
+
+  useEffect(() => {
+    if (
+      baseline &&
+      (baseline.toolId !== tool.id ||
+        (baseline.curve && curve && !curvesShareAxes(baseline.curve, curve)))
+    ) {
+      setBaseline(null);
+    }
+  }, [baseline, tool.id, curve]);
+
+  const comparisonRows = useMemo(
+    () =>
+      result && activeBaseline && resultsDiffer(activeBaseline.outputs, result)
+        ? buildComparisonRows(activeBaseline.outputs, result)
+        : null,
+    [result, activeBaseline],
+  );
+
+  function handlePinBaseline() {
+    if (!result) return;
+    setBaseline({
+      toolId: tool.id,
+      label: "Pinned baseline",
+      curve,
+      outputs: result.map((item) => ({ ...item })),
+      summary: summarizeToolInputs(tool, input),
+    });
+  }
 
   return (
     <section
@@ -953,10 +1081,21 @@ function Calculator({
               setInput(defaultToolInputs(tool));
               setResult(null);
               setError("");
+              setBaseline(null);
             }}
           >
             Reset example
           </button>
+          {result && (
+            <button type="button" onClick={handlePinBaseline}>
+              {activeBaseline ? "Update baseline" : "Pin baseline"}
+            </button>
+          )}
+          {activeBaseline && (
+            <button type="button" onClick={() => setBaseline(null)}>
+              Clear baseline
+            </button>
+          )}
           <CopyPresetLinkButton tool={tool} input={input} />
         </div>
         {error && (
@@ -970,10 +1109,7 @@ function Calculator({
               {result.map((item) => (
                 <div key={item.label}>
                   <dt>{item.label}</dt>
-                  <dd>
-                    {Number(item.value.toPrecision(6)).toString()}
-                    {item.unit ? ` ${item.unit}` : ""}
-                  </dd>
+                  <dd>{formatToolOutputValue(item.value, item.unit)}</dd>
                 </div>
               ))}
             </dl>
@@ -988,7 +1124,51 @@ function Calculator({
               ) : null;
             })}
         </div>
-        {result && <StudyToolChart toolId={tool.id} curve={curve} />}
+        {activeBaseline && !comparisonRows && (
+          <p className="muted baseline-pinned-note">
+            Baseline pinned
+            {activeBaseline.summary ? ` (${activeBaseline.summary})` : ""}.
+            Change an input and select Calculate to compare.
+          </p>
+        )}
+        {comparisonRows && activeBaseline && (
+          <div
+            className="table-scroll baseline-compare"
+            tabIndex={0}
+            role="region"
+            aria-labelledby={compareCaptionId}
+          >
+            <table className="baseline-compare-table">
+              <caption id={compareCaptionId}>
+                Comparison against {activeBaseline.label.toLowerCase()}
+                {activeBaseline.summary ? ` (${activeBaseline.summary})` : ""}
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Metric</th>
+                  <th scope="col">Pinned baseline</th>
+                  <th scope="col">Current</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonRows.map((row) => (
+                  <tr key={row.label}>
+                    <th scope="row">{row.label}</th>
+                    <td>{row.baselineValue}</td>
+                    <td>{row.currentValue}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {result && (
+          <StudyToolChart
+            toolId={tool.id}
+            curve={curve}
+            baselineCurve={activeBaseline?.curve ?? null}
+          />
+        )}
       </form>
       <h3>Model assumptions</h3>
       <p>{tool.assumptions}</p>

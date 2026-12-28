@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type {
   CardRating,
   CardReviewResult,
@@ -60,6 +60,9 @@ const queue = (overrides: Partial<ReviewQueue> = {}): ReviewQueue => ({
 });
 
 describe("spaced retrieval review queue", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
   it("separates due, new and scheduled cards and keeps the self-assessment notice", () => {
     render(
       <ReviewQueueView
@@ -544,5 +547,163 @@ describe("spaced retrieval review queue", () => {
     );
     expect(screen.queryByRole("alert")).toBeNull();
     expect(onRate).toHaveBeenCalledTimes(3);
+  });
+
+  it("exports due, new, and upcoming cards as Anki TSV and JSON via the single persistent polite live region and disables buttons when empty", async () => {
+    const user = userEvent.setup();
+    const capturedBlobs: Blob[] = [];
+    const createObjectURL = vi.fn((blob: Blob) => {
+      capturedBlobs.push(blob);
+      return `blob:review-export-${capturedBlobs.length}`;
+    });
+    const revokeObjectURL = vi.fn();
+    const clickSpy = vi
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(() => {});
+    const originalCreate = URL.createObjectURL;
+    const originalRevoke = URL.revokeObjectURL;
+
+    Object.defineProperty(URL, "createObjectURL", {
+      configurable: true,
+      value: createObjectURL,
+    });
+    Object.defineProperty(URL, "revokeObjectURL", {
+      configurable: true,
+      value: revokeObjectURL,
+    });
+
+    const readBlob = (blob: Blob) =>
+      new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsText(blob);
+      });
+
+    try {
+      const { rerender } = render(
+        <ReviewQueueView
+          courseId="cell-biology"
+          queue={queue({
+            due: [
+              card("due-card", {
+                front: "=CMD\tformula",
+                back: "Line 1\nLine 2",
+                learning_objective_ids: ["cb-lo-1"],
+                schedule: schedule({ due: true }),
+              }),
+            ],
+            new: [
+              card("new-card", {
+                front: "-$E=mc^2$",
+                back: "-2.98e-8",
+                content_changed_since_last_review: true,
+              }),
+            ],
+          })}
+          enabled
+          onRate={vi.fn()}
+        />,
+      );
+
+      const tsvBtn = screen.getByRole("button", {
+        name: "Export cards (.tsv)",
+      });
+      const jsonBtn = screen.getByRole("button", {
+        name: "Export queue (.json)",
+      });
+      expect(tsvBtn).toHaveAttribute("type", "button");
+      expect(jsonBtn).toHaveAttribute("type", "button");
+      expect(tsvBtn).toBeEnabled();
+      expect(jsonBtn).toBeEnabled();
+
+      // Single persistent polite live region, no duplicate role="status"
+      const statusRegions = screen.getAllByRole("status");
+      expect(statusRegions).toHaveLength(1);
+      expect(statusRegions[0]).toHaveAttribute("aria-live", "polite");
+      expect(statusRegions[0]).toHaveAttribute("aria-atomic", "true");
+
+      // Export Anki TSV (all 3 cards: due + new + upcoming)
+      await user.click(tsvBtn);
+      expect(clickSpy).toHaveBeenCalledTimes(1);
+      expect(screen.getAllByRole("status")).toHaveLength(1);
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "Exported 3 cards as Anki TSV.",
+      );
+      expect(screen.getByRole("status")).toHaveAttribute("data-state", "saved");
+
+      const tsvText = await readBlob(capturedBlobs[0]);
+      expect(tsvText).toContain("#separator:tab");
+      expect(tsvText).toContain("#html:true");
+      expect(tsvText).toContain("#tags column:3");
+      expect(tsvText).toContain("#notetype:Basic");
+      expect(tsvText).toContain("'=CMD formula\tLine 1<br>Line 2\t");
+      expect(tsvText).toContain("-$E=mc^2$\t-2.98e-8\t");
+      expect(tsvText).toContain("Front of later-card\tBack of later-card\t");
+
+      // Export JSON
+      await user.click(jsonBtn);
+      expect(clickSpy).toHaveBeenCalledTimes(2);
+      expect(screen.getByRole("status")).toHaveTextContent(
+        "Exported 3 cards as JSON.",
+      );
+      const jsonPayload = JSON.parse(await readBlob(capturedBlobs[1])) as {
+        schema_version: string;
+        card_count: number;
+        limitations: string;
+        cards: { card_id: string; bucket: string }[];
+      };
+      expect(jsonPayload.schema_version).toBe("flashcard-export-v1");
+      expect(jsonPayload.card_count).toBe(3);
+      expect(jsonPayload.limitations).toMatch(/synthetic/i);
+      expect(jsonPayload.cards.map((c) => `${c.bucket}:${c.card_id}`)).toEqual([
+        "due:due-card",
+        "new:new-card",
+        "upcoming:later-card",
+      ]);
+
+      // Failure path updates the same live region with data-state="failed"
+      Object.defineProperty(URL, "createObjectURL", {
+        configurable: true,
+        value: undefined,
+      });
+      await user.click(tsvBtn);
+      expect(screen.getAllByRole("status")).toHaveLength(1);
+      expect(screen.getByRole("status")).toHaveTextContent("Export failed.");
+      expect(screen.getByRole("status")).toHaveAttribute(
+        "data-state",
+        "failed",
+      );
+
+      // Empty queue disables both export buttons
+      rerender(
+        <ReviewQueueView
+          courseId="cell-biology"
+          queue={queue({
+            counts: { due: 0, new: 0, upcoming: 0 },
+            due: [],
+            new: [],
+            upcoming: [],
+          })}
+          enabled
+          onRate={vi.fn()}
+        />,
+      );
+      expect(
+        screen.getByRole("button", { name: "Export cards (.tsv)" }),
+      ).toBeDisabled();
+      expect(
+        screen.getByRole("button", { name: "Export queue (.json)" }),
+      ).toBeDisabled();
+    } finally {
+      Object.defineProperty(URL, "createObjectURL", {
+        configurable: true,
+        value: originalCreate,
+      });
+      Object.defineProperty(URL, "revokeObjectURL", {
+        configurable: true,
+        value: originalRevoke,
+      });
+    }
   });
 });

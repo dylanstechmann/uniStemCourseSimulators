@@ -8,6 +8,12 @@ import {
 } from "react";
 import { api, errorMessage } from "../api";
 import { getTrackCourseIds } from "../curriculumGraph";
+import {
+  buildFlashcardExportLimitations,
+  downloadFlashcardsJson,
+  downloadFlashcardsTsv,
+  type ExportableFlashcard,
+} from "../flashcardExport";
 import type {
   CardRating,
   CardReviewResult,
@@ -65,6 +71,9 @@ export function DailyReviewHub({
   const [ratingBusy, setRatingBusy] = useState(false);
   const [reviewedCount, setReviewedCount] = useState(0);
   const [statusMessage, setStatusMessage] = useState("");
+  const [statusState, setStatusState] = useState<"idle" | "saved" | "failed">(
+    "idle",
+  );
   const [ratingError, setRatingError] = useState("");
   const [focusRestoreTick, setFocusRestoreTick] = useState(0);
 
@@ -157,6 +166,7 @@ export function DailyReviewHub({
       setReviewedCount(0);
       setRevealedCardKey(null);
       setStatusMessage("");
+      setStatusState("idle");
       setRatingError("");
       return;
     }
@@ -301,6 +311,7 @@ export function DailyReviewHub({
       const rateEpoch = queueEpochRef.current;
       setRatingBusy(true);
       setStatusMessage("");
+      setStatusState("idle");
       setRatingError("");
       try {
         const result = await api.reviewCard(
@@ -348,6 +359,7 @@ export function DailyReviewHub({
         setReviewedCount((previous) => previous + 1);
         pendingFocusRef.current = cardIndex;
         setFocusRestoreTick((tick) => tick + 1);
+        setStatusState("saved");
         announceStatus(
           `Saved “${rating}”. ${describeSchedule(result.schedule)}`,
         );
@@ -357,6 +369,7 @@ export function DailyReviewHub({
           return;
         }
         setStatusMessage("");
+        setStatusState("idle");
         setRatingError(errorMessage(reason));
         return;
       } finally {
@@ -405,12 +418,79 @@ export function DailyReviewHub({
     handleRateCard,
   ]);
 
-  function resolveCourseTitle(card: DailyReviewCard): string {
-    return (
+  const resolveCourseTitle = useCallback(
+    (card: DailyReviewCard): string =>
       card.course_title ||
       courseById.get(card.course_id)?.title ||
-      card.course_id
-    );
+      card.course_id,
+    [courseById],
+  );
+
+  const exportableCards = useMemo<ExportableFlashcard[]>(
+    () =>
+      activeEntries.map(({ card, bucket }) => ({
+        card_id: card.card_id,
+        course_id: card.course_id,
+        course_title: resolveCourseTitle(card),
+        lesson_id: card.lesson_id,
+        lesson_title: card.lesson_title,
+        front: card.front,
+        back: card.back,
+        learning_objective_ids: card.learning_objective_ids,
+        bucket: bucket === "Due now" ? "due" : "new",
+        schedule: card.schedule,
+      })),
+    [activeEntries, resolveCourseTitle],
+  );
+
+  const exportScopeLabel = selectedCourseId
+    ? `Daily review — ${courseById.get(selectedCourseId)?.title || selectedCourseId}`
+    : selectedTrack
+      ? `Daily review — ${selectedTrack.title}`
+      : "Daily review (all enrolled courses)";
+
+  const exportFilenameBase = selectedCourseId
+    ? `daily-review-${selectedCourseId}`
+    : selectedTrack
+      ? `daily-review-${selectedTrack.id}`
+      : "daily-review";
+
+  function handleExportTsv() {
+    if (exportableCards.length === 0) return;
+    setRatingError("");
+    const ok = downloadFlashcardsTsv(exportFilenameBase, exportableCards, {
+      scope_label: exportScopeLabel,
+      limitations: buildFlashcardExportLimitations(queue?.limitations),
+    });
+    if (ok) {
+      const count = exportableCards.length;
+      setStatusState("saved");
+      announceStatus(
+        `Exported ${count} ${count === 1 ? "card" : "cards"} as Anki TSV.`,
+      );
+    } else {
+      setStatusState("failed");
+      announceStatus("Export failed.");
+    }
+  }
+
+  function handleExportJson() {
+    if (exportableCards.length === 0) return;
+    setRatingError("");
+    const ok = downloadFlashcardsJson(exportFilenameBase, exportableCards, {
+      scope_label: exportScopeLabel,
+      limitations: buildFlashcardExportLimitations(queue?.limitations),
+    });
+    if (ok) {
+      const count = exportableCards.length;
+      setStatusState("saved");
+      announceStatus(
+        `Exported ${count} ${count === 1 ? "card" : "cards"} as JSON.`,
+      );
+    } else {
+      setStatusState("failed");
+      announceStatus("Export failed.");
+    }
   }
 
   const hasFilters = Boolean(selectedCourseId || selectedTrackId);
@@ -469,6 +549,7 @@ export function DailyReviewHub({
                         }
                       }
                       setStatusMessage("");
+                      setStatusState("idle");
                       setRatingError("");
                     }}
                   >
@@ -491,6 +572,7 @@ export function DailyReviewHub({
                     pendingBatchFocusRef.current = false;
                     setSelectedCourseId(event.currentTarget.value);
                     setStatusMessage("");
+                    setStatusState("idle");
                     setRatingError("");
                   }}
                 >
@@ -511,6 +593,7 @@ export function DailyReviewHub({
                       setSelectedTrackId("");
                       setSelectedCourseId("");
                       setStatusMessage("");
+                      setStatusState("idle");
                       setRatingError("");
                       (
                         trackFilterRef.current ?? courseFilterRef.current
@@ -585,7 +668,7 @@ export function DailyReviewHub({
                 className="copy-status review-hub-status"
                 aria-live="polite"
                 aria-atomic="true"
-                data-state={statusMessage ? "saved" : "idle"}
+                data-state={statusState}
               >
                 {statusMessage}
               </p>
@@ -605,25 +688,41 @@ export function DailyReviewHub({
                   </details>
                 )}
 
-                {activeEntries.length > 0 && (
-                  <div className="review-focus-toolbar">
-                    <button
-                      type="button"
-                      aria-pressed={focusMode}
-                      onClick={() => {
-                        setFocusMode((previous) => !previous);
-                        setRevealedCardKey(null);
-                      }}
-                    >
-                      Focus mode
-                    </button>
-                    <span className="muted">
-                      {focusMode
-                        ? "Showing one active card at a time with keyboard shortcuts."
-                        : "Showing the full list of active cards across courses."}
-                    </span>
-                  </div>
-                )}
+                <div className="review-focus-toolbar">
+                  {activeEntries.length > 0 && (
+                    <>
+                      <button
+                        type="button"
+                        aria-pressed={focusMode}
+                        onClick={() => {
+                          setFocusMode((previous) => !previous);
+                          setRevealedCardKey(null);
+                        }}
+                      >
+                        Focus mode
+                      </button>
+                      <span className="muted">
+                        {focusMode
+                          ? "Showing one active card at a time with keyboard shortcuts."
+                          : "Showing the full list of active cards across courses."}
+                      </span>
+                    </>
+                  )}
+                  <button
+                    type="button"
+                    disabled={exportableCards.length === 0}
+                    onClick={handleExportTsv}
+                  >
+                    Export cards (.tsv)
+                  </button>
+                  <button
+                    type="button"
+                    disabled={exportableCards.length === 0}
+                    onClick={handleExportJson}
+                  >
+                    Export queue (.json)
+                  </button>
+                </div>
 
                 {activeEntries.length === 0 ? (
                   enrollments.length === 0 ? (

@@ -7,6 +7,12 @@ import {
   useState,
 } from "react";
 import { errorMessage } from "../api";
+import {
+  buildFlashcardExportLimitations,
+  downloadFlashcardsJson,
+  downloadFlashcardsTsv,
+  type ExportableFlashcard,
+} from "../flashcardExport";
 import type {
   CardRating,
   CardReviewResult,
@@ -30,7 +36,10 @@ function ReviewCard({
   courseId: string;
   card: ReviewQueueCard;
   enabled: boolean;
-  onRate: (cardId: string, rating: CardRating) => Promise<CardReviewResult>;
+  onRate: (
+    cardId: string,
+    rating: CardRating,
+  ) => Promise<CardReviewResult | void>;
 }) {
   return (
     <li className="review-card">
@@ -52,6 +61,7 @@ function ReviewCard({
           cardId={card.card_id}
           schedule={card.schedule}
           enabled={enabled}
+          suppressFeedback
           onRate={(rating) => onRate(card.card_id, rating)}
         />
       </details>
@@ -74,6 +84,9 @@ export function ReviewQueueView({
   const [revealedCardId, setRevealedCardId] = useState<string | null>(null);
   const [focusBusy, setFocusBusy] = useState(false);
   const [focusStatus, setFocusStatus] = useState("");
+  const [statusState, setStatusState] = useState<"idle" | "saved" | "failed">(
+    "idle",
+  );
   const [focusError, setFocusError] = useState("");
   const [focusRestoreTick, setFocusRestoreTick] = useState(0);
   const focusBusyRef = useRef(false);
@@ -100,6 +113,44 @@ export function ReviewQueueView({
     ],
     [queue.due, queue.new],
   );
+  const exportableCards = useMemo<ExportableFlashcard[]>(
+    () => [
+      ...queue.due.map((card) => ({
+        card_id: card.card_id,
+        course_id: courseId,
+        lesson_id: card.lesson_id,
+        lesson_title: card.lesson_title,
+        front: card.front,
+        back: card.back,
+        learning_objective_ids: card.learning_objective_ids,
+        bucket: "due" as const,
+        schedule: card.schedule,
+      })),
+      ...queue.new.map((card) => ({
+        card_id: card.card_id,
+        course_id: courseId,
+        lesson_id: card.lesson_id,
+        lesson_title: card.lesson_title,
+        front: card.front,
+        back: card.back,
+        learning_objective_ids: card.learning_objective_ids,
+        bucket: "new" as const,
+        schedule: card.schedule,
+      })),
+      ...queue.upcoming.map((card) => ({
+        card_id: card.card_id,
+        course_id: courseId,
+        lesson_id: card.lesson_id,
+        lesson_title: card.lesson_title,
+        front: card.front,
+        back: card.back,
+        learning_objective_ids: card.learning_objective_ids,
+        bucket: "upcoming" as const,
+        schedule: card.schedule,
+      })),
+    ],
+    [courseId, queue.due, queue.new, queue.upcoming],
+  );
   const activeEntry = activeEntries[0] ?? null;
   const activeCard = activeEntry?.card ?? null;
   const showFocusView = focusMode && activeCard !== null;
@@ -125,17 +176,20 @@ export function ReviewQueueView({
       setFocusBusy(true);
       setFocusError("");
       setFocusStatus("");
+      setStatusState("idle");
       try {
         const result = await onRate(cardId, rating);
         setRevealedCardId(null);
         pendingFocusRestoreRef.current = true;
         setFocusRestoreTick((tick) => tick + 1);
+        setStatusState("saved");
         announceFocusStatus(
           `Saved “${rating}”. ${describeSchedule(result.schedule)}`,
         );
         return result;
       } catch (reason) {
         setFocusStatus("");
+        setStatusState("idle");
         setFocusError(errorMessage(reason));
         return;
       } finally {
@@ -145,6 +199,70 @@ export function ReviewQueueView({
     },
     [enabled, onRate, announceFocusStatus],
   );
+
+  const handleListRate = useCallback(
+    async (
+      cardId: string,
+      rating: CardRating,
+    ): Promise<CardReviewResult | void> => {
+      if (!enabled) return;
+      setFocusError("");
+      setFocusStatus("");
+      setStatusState("idle");
+      try {
+        const result = await onRate(cardId, rating);
+        setStatusState("saved");
+        announceFocusStatus(
+          `Saved “${rating}”. ${describeSchedule(result.schedule)}`,
+        );
+        return result;
+      } catch (reason) {
+        setFocusStatus("");
+        setStatusState("idle");
+        setFocusError(errorMessage(reason));
+        return;
+      }
+    },
+    [enabled, onRate, announceFocusStatus],
+  );
+
+  function handleExportTsv() {
+    if (exportableCards.length === 0) return;
+    setFocusError("");
+    const ok = downloadFlashcardsTsv(courseId, exportableCards, {
+      scope_label: `Course: ${courseId}`,
+      limitations: buildFlashcardExportLimitations(queue.limitations),
+    });
+    if (ok) {
+      const count = exportableCards.length;
+      setStatusState("saved");
+      announceFocusStatus(
+        `Exported ${count} ${count === 1 ? "card" : "cards"} as Anki TSV.`,
+      );
+    } else {
+      setStatusState("failed");
+      announceFocusStatus("Export failed.");
+    }
+  }
+
+  function handleExportJson() {
+    if (exportableCards.length === 0) return;
+    setFocusError("");
+    const ok = downloadFlashcardsJson(courseId, exportableCards, {
+      scope_label: `Course: ${courseId}`,
+      limitations: buildFlashcardExportLimitations(queue.limitations),
+    });
+    if (ok) {
+      const count = exportableCards.length;
+      setStatusState("saved");
+      announceFocusStatus(
+        `Exported ${count} ${count === 1 ? "card" : "cards"} as JSON.`,
+      );
+    } else {
+      setStatusState("failed");
+      announceFocusStatus("Export failed.");
+    }
+  }
 
   useEffect(() => {
     const leftFocusOnDepletion =
@@ -233,32 +351,53 @@ export function ReviewQueueView({
         <summary>How the schedule works</summary>
         <p>{queue.policy}</p>
       </details>
-      {activeEntries.length > 0 && (
-        <div className="review-focus-toolbar">
-          <button
-            type="button"
-            aria-pressed={focusMode}
-            onClick={() => {
-              setFocusMode((previous) => !previous);
-              setRevealedCardId(null);
-              setFocusStatus("");
-              setFocusError("");
-            }}
-          >
-            Focus mode
-          </button>
-          <span className="muted">
-            {focusMode
-              ? "Showing one active card at a time with optional keyboard shortcuts."
-              : "Review one card at a time with optional keyboard shortcuts."}
-          </span>
-        </div>
-      )}
-      {(focusMode || focusStatus) && (
-        <p className="copy-status review-hub-status" role="status">
-          {focusStatus}
-        </p>
-      )}
+      <div className="review-focus-toolbar">
+        {activeEntries.length > 0 && (
+          <>
+            <button
+              type="button"
+              aria-pressed={focusMode}
+              onClick={() => {
+                setFocusMode((previous) => !previous);
+                setRevealedCardId(null);
+                setFocusStatus("");
+                setStatusState("idle");
+                setFocusError("");
+              }}
+            >
+              Focus mode
+            </button>
+            <span className="muted">
+              {focusMode
+                ? "Showing one active card at a time with optional keyboard shortcuts."
+                : "Review one card at a time with optional keyboard shortcuts."}
+            </span>
+          </>
+        )}
+        <button
+          type="button"
+          disabled={exportableCards.length === 0}
+          onClick={handleExportTsv}
+        >
+          Export cards (.tsv)
+        </button>
+        <button
+          type="button"
+          disabled={exportableCards.length === 0}
+          onClick={handleExportJson}
+        >
+          Export queue (.json)
+        </button>
+      </div>
+      <p
+        className="copy-status review-hub-status"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        data-state={statusState}
+      >
+        {focusStatus}
+      </p>
       {focusError && (
         <p role="alert" className="error">
           {focusError}
@@ -331,7 +470,7 @@ export function ReviewQueueView({
                   courseId={courseId}
                   card={card}
                   enabled={enabled}
-                  onRate={onRate}
+                  onRate={handleListRate}
                 />
               ))}
             </ol>
@@ -347,7 +486,7 @@ export function ReviewQueueView({
                   courseId={courseId}
                   card={card}
                   enabled={enabled}
-                  onRate={onRate}
+                  onRate={handleListRate}
                 />
               ))}
             </ol>

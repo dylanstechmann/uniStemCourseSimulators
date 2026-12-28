@@ -957,6 +957,8 @@ describe("MyLearningView personal study dashboard", () => {
             total_cards: 20,
             attempted_questions: 5,
             total_questions: 24,
+            provisional_mastered_objectives: 2,
+            total_objectives: 6,
             next_lesson_id: "cell-biology-4",
             next_lesson_title: "Membrane trafficking",
           },
@@ -970,6 +972,8 @@ describe("MyLearningView personal study dashboard", () => {
             total_cards: 10,
             attempted_questions: 8,
             total_questions: 16,
+            provisional_mastered_objectives: 0,
+            total_objectives: 5,
             next_lesson_id: null,
             next_lesson_title: null,
           },
@@ -983,6 +987,8 @@ describe("MyLearningView personal study dashboard", () => {
             total_cards: 0,
             attempted_questions: 0,
             total_questions: 0,
+            provisional_mastered_objectives: 0,
+            total_objectives: 0,
             next_lesson_id: "circuits-2",
             next_lesson_title: "Node-voltage analysis",
           },
@@ -1044,6 +1050,10 @@ describe("MyLearningView personal study dashboard", () => {
     expect(
       within(cellCard).getByText("5 / 24 practice items attempted"),
     ).toBeInTheDocument();
+    const cellObjectives = within(cellCard).getByText(
+      "2 / 6 objectives (provisional practice indicator)",
+    );
+    expect(cellObjectives).toHaveClass("learning-objectives-meta");
     expect(
       within(cellCard).getByRole("link", {
         name: "Continue reading: Membrane trafficking",
@@ -1069,6 +1079,11 @@ describe("MyLearningView personal study dashboard", () => {
     expect(
       within(bioCard).getByText("12 / 12 lessons marked read"),
     ).toBeInTheDocument();
+    expect(
+      within(bioCard).getByText(
+        "0 / 5 objectives (provisional practice indicator)",
+      ),
+    ).toBeInTheDocument();
     const bioBadge = within(bioCard).getByText("All scheduled cards caught up");
     expect(bioBadge.tagName).toBe("SPAN");
     expect(bioBadge).toHaveClass("learning-due-badge", "is-caught-up");
@@ -1082,6 +1097,9 @@ describe("MyLearningView personal study dashboard", () => {
     ).toBeInTheDocument();
     expect(
       within(circuitsCard).queryByText(/practice items attempted/),
+    ).toBeNull();
+    expect(
+      within(circuitsCard).queryByText(/provisional practice indicator/),
     ).toBeNull();
     expect(
       within(circuitsCard).getByRole("link", {

@@ -1,7 +1,11 @@
 import { Suspense, useEffect, useId, useMemo, useState } from "react";
 import { api, errorMessage } from "../api";
 import { benchProtocolsForCourse } from "../benchCatalog";
-import { getDownstreamUnlocks, getTracksForCourse } from "../curriculumGraph";
+import {
+  computePrerequisiteClosure,
+  getDownstreamUnlocks,
+  getTracksForCourse,
+} from "../curriculumGraph";
 import { retryableLazy } from "../retryableLazy";
 import { studyToolsForCourse } from "../studyToolCatalog";
 import type {
@@ -475,6 +479,18 @@ export function CourseWorkspace({
         ? getDownstreamUnlocks(curriculum, course.id)
         : { requiredBy: [], recommendedBy: [] },
     [curriculum, course],
+  );
+  const prerequisiteChain = useMemo(
+    () =>
+      course
+        ? computePrerequisiteClosure(course.id, curriculum?.nodes ?? [])
+        : [],
+    [course, curriculum?.nodes],
+  );
+  const totalPrereqChainCourses = useMemo(
+    () =>
+      prerequisiteChain.reduce((sum, tier) => sum + tier.courseIds.length, 0),
+    [prerequisiteChain],
   );
   function prerequisites(ids: string[], showReadiness = false) {
     return ids.length ? (
@@ -1293,6 +1309,80 @@ export function CourseWorkspace({
                 </ul>
                 <h3>Required course dependencies</h3>
                 {prerequisites(course.prerequisites.course_ids, true)}
+                {prerequisiteChain.length > 0 && (
+                  <details className="prereq-chain">
+                    <summary>
+                      Prerequisite path ({totalPrereqChainCourses}{" "}
+                      {totalPrereqChainCourses === 1 ? "course" : "courses"}{" "}
+                      across {prerequisiteChain.length}{" "}
+                      {prerequisiteChain.length === 1 ? "tier" : "tiers"})
+                    </summary>
+                    <p className="muted">
+                      Transitive required prerequisites ordered from earliest
+                      foundations to immediate prerequisites (planning guidance
+                      only; not university equivalency).
+                    </p>
+                    <ol className="prereq-chain-tiers">
+                      {prerequisiteChain.map((tier) => (
+                        <li key={tier.depth} className="prereq-chain-tier">
+                          <p className="prereq-chain-tier-label">
+                            <strong>
+                              {tier.depth === 1
+                                ? "Direct prerequisites (Tier 1)"
+                                : `Foundational tier (Depth ${tier.depth})`}
+                            </strong>
+                          </p>
+                          <ul className="course-prereq-list">
+                            {tier.courseIds.map((prereqId) => {
+                              const node = nodesById.get(prereqId);
+                              const catalogEntry = catalogById.get(prereqId);
+                              const title =
+                                catalogEntry?.title || node?.title || prereqId;
+                              const linkTarget = catalogEntry
+                                ? prereqId
+                                : node?.package_id;
+                              const isEnrolled =
+                                enrolledCourseIdSet.has(prereqId);
+                              return (
+                                <li
+                                  key={prereqId}
+                                  className="course-prereq-item"
+                                >
+                                  {linkTarget ? (
+                                    <a
+                                      href={`#/course/${encodeURIComponent(linkTarget)}`}
+                                    >
+                                      {title}
+                                    </a>
+                                  ) : (
+                                    <span>{title}</span>
+                                  )}
+                                  {hasSession && (
+                                    <span
+                                      className={`course-prereq-status-chip ${
+                                        isEnrolled
+                                          ? "is-satisfied"
+                                          : "is-pending"
+                                      }`}
+                                      data-satisfied={
+                                        isEnrolled ? "true" : "false"
+                                      }
+                                    >
+                                      <span aria-hidden="true">
+                                        {isEnrolled ? "✓" : "○"}
+                                      </span>{" "}
+                                      {isEnrolled ? "Enrolled" : "Not started"}
+                                    </span>
+                                  )}
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </li>
+                      ))}
+                    </ol>
+                  </details>
+                )}
                 <h3>Recommended preparation</h3>
                 {prerequisites(course.prerequisites.recommended_course_ids)}
                 <h3>Concurrent course dependencies</h3>
