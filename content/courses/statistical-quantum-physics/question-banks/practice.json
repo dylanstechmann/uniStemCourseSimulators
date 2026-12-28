@@ -5610,6 +5610,282 @@
           "Original synthetic statistical-quantum-physics formative graph item developed with AI assistance for Wave 13 (0.3.0); no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "statistical-quantum-physics-10:barrier-tunneling-wkb-resonance-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion 1D quantum tunneling, WKB Fowler-Nordheim field-emission, and above-barrier transmission resonance audit for a synthetic free electron (m = m_e = 9.109 × 10^-31 kg, hbar = 1.055 × 10^-34 J*s, e = 1.602 × 10^-19 C). First analyze a rectangular barrier of height V_0 = 4.00 eV and width L = 0.500 nm at sub-barrier energy E = 1.50 eV and above-barrier energies E > V_0. Separately analyze a triangular WKB field-emission barrier of height phi_B = 3.00 eV under uniform electric field F = 5.00 × 10^9 V/m (5.00 V/nm).",
+      "response_fields": [
+        {
+          "id": "rectangular_evanescent_and_thick_transmission",
+          "type": "single_choice",
+          "prompt": "At E = 1.50 eV below the rectangular barrier (V_0 = 4.00 eV, L = 0.500 nm), compute evanescent decay constant kappa = sqrt(2*m_e*(V_0 - E))/hbar, exponent 2*kappa*L, and thick-barrier transmission T_thick = (16*E*(V_0 - E)/V_0^2)*exp(-2*kappa*L).",
+          "options": [
+            "kappa = 10.25 nm^-1 (using V_0 = 4.00 eV instead of V_0 - E = 2.50 eV), 2*kappa*L = 10.25, and T_thick = 1.33 × 10^-4",
+            "kappa = 8.100 nm^-1, 2*kappa*L = 8.100, and T_thick = 1.14 × 10^-3 (matching exact rectangular-barrier transmission 1.14 × 10^-3 to three significant digits)",
+            "kappa = 8.100 nm^-1, kappa*L = 4.050, and T_thick = 6.53 × 10^-2 (omitting the factor of 2 in exp(-2*kappa*L))",
+            "kappa = 8.100 nm^-1, 2*kappa*L = 8.100, and T_thick = 3.03 × 10^-4 (omitting the prefactor 16*E*(V_0 - E)/V_0^2 = 3.75)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "fowler_nordheim_wkb_exponent",
+          "type": "single_choice",
+          "prompt": "For the triangular barrier V(x) = phi_B - e*F*x with phi_B = 3.00 eV and F = 5.00 × 10^9 V/m, evaluate the WKB Fowler-Nordheim exponent Gamma_FN = 4*sqrt(2*m_e)*phi_B^(3/2) / (3*hbar*e*F) and transmission T_FN = exp(-Gamma_FN).",
+          "options": [
+            "Gamma_FN = 10.65 and T_FN = 2.37 × 10^-5 (using rectangular factor 2 instead of triangular 4/3)",
+            "Gamma_FN = 3.55 and T_FN = 2.87 × 10^-2 (omitting the factor of 2 in the WKB probability integral)",
+            "Gamma_FN = 14.20 and T_FN = 6.82 × 10^-7 (doubling the turning-point width x_t = phi_B/(e*F))",
+            "Gamma_FN = 7.10 and T_FN = exp(-7.10) = 8.26 × 10^-4"
+          ],
+          "points": 1
+        },
+        {
+          "id": "ramsauer_townsend_above_barrier_resonance",
+          "type": "single_choice",
+          "prompt": "For above-barrier scattering (E > V_0 = 4.00 eV) across the L = 0.500 nm rectangular barrier, find the first two Ramsauer-Townsend unit-transmission (T = 1) resonance energies satisfying k_2*L = n*pi.",
+          "options": [
+            "E_1 = V_0 + (hbar*pi/L)^2/(2*m_e) = 4.00 + 1.504 = 5.504 eV (n = 1) and E_2 = 4.00 + 6.017 = 10.02 eV (n = 2)",
+            "E_1 = 1.504 eV (n = 1) and E_2 = 6.017 eV (n = 2), omitting the barrier-height offset V_0 = 4.00 eV",
+            "E_1 = 4.376 eV (n = 1) and E_2 = 5.504 eV (n = 2), using k_2*L = n*pi/2 instead of n*pi",
+            "Above-barrier scattering gives T = 1 identically for all E > V_0 = 4.00 eV with zero wave reflection"
+          ],
+          "points": 1
+        },
+        {
+          "id": "exponential_width_sensitivity_and_scope",
+          "type": "single_choice",
+          "prompt": "How sensitively does sub-barrier rectangular transmission respond to widening L by +0.100 nm (0.500 nm -> 0.600 nm), and what non-operational scope boundary applies?",
+          "options": [
+            "Increasing L by 20% decreases T_thick linearly by 20% to 9.10 × 10^-4",
+            "Increasing L by +0.100 nm increases T_thick because longer barriers support stronger resonant waves below V_0",
+            "Widening L by +0.100 nm multiplies T_thick by exp(-2*kappa*0.100 nm) = 0.198 (a 5.05× suppression, dropping transmission by 80%); this synthetic 1D model excludes semiconductor cleanroom foundry process qualification, cryostat safety certification, clinical radiation dosimetry, and regulatory device clearance",
+            "Matching T_thick = 1.14 × 10^-3 validates real gate-oxide breakdown lifetime and cleanroom lithography tolerances"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "statistical-quantum-physics-10-objective-1",
+        "statistical-quantum-physics-10-objective-2",
+        "statistical-quantum-physics-10-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "rectangular_evanescent_and_thick_transmission",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "fowler_nordheim_wkb_exponent",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "ramsauer_townsend_above_barrier_resonance",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "exponential_width_sensitivity_and_scope",
+            "type": "single_choice",
+            "answer": 2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "rectangular_evanescent_and_thick_transmission",
+            "criterion": "Computes evanescent decay constant kappa and thick-barrier rectangular transmission probability.",
+            "points": 1,
+            "evidence": [
+              "kappa = sqrt(2*m_e*(2.50 eV))/hbar = 8.100 nm^-1; 2*kappa*L = 8.100",
+              "T_thick = 3.75 * exp(-8.100) = 1.14 × 10^-3"
+            ]
+          },
+          {
+            "id": "fowler_nordheim_wkb_exponent",
+            "criterion": "Evaluates the WKB Fowler-Nordheim triangular-barrier tunneling exponent and transmission.",
+            "points": 1,
+            "evidence": [
+              "Gamma_FN = 4*sqrt(2*m_e)*(3.00 eV)^(3/2)/(3*hbar*e*F) = 7.10",
+              "T_FN = exp(-7.10) = 8.26 × 10^-4"
+            ]
+          },
+          {
+            "id": "ramsauer_townsend_above_barrier_resonance",
+            "criterion": "Computes above-barrier Ramsauer-Townsend T = 1 resonance energies E_n = V_0 + (hbar*n*pi/L)^2/(2*m_e).",
+            "points": 1,
+            "evidence": [
+              "n = 1: E_1 = 4.00 + 1.504 = 5.504 eV",
+              "n = 2: E_2 = 4.00 + 6.017 = 10.02 eV"
+            ]
+          },
+          {
+            "id": "exponential_width_sensitivity_and_scope",
+            "criterion": "Quantifies exponential +0.100 nm width suppression (0.198×) and states non-cleanroom / non-dosimetry scope.",
+            "points": 1,
+            "evidence": [
+              "exp(-2 * 8.100 * 0.100) = exp(-1.620) = 0.198 (5.05× drop)",
+              "excludes cleanroom foundry qualification, cryostat safety certification, clinical dosimetry, and regulatory clearance"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate kappa = sqrt(2*m_e*(V_0 - E))/hbar, T_thick = (16*E*(V_0 - E)/V_0^2)*exp(-2*kappa*L), Gamma_FN = 4*sqrt(2*m_e)*phi_B^(3/2)/(3*hbar*e*F), and E_n = V_0 + (hbar*n*pi/L)^2/(2*m_e).",
+        "solution": "At E = 1.50 eV below V_0 = 4.00 eV, kappa = 8.100 nm^-1 and T_thick = 1.14 × 10^-3. The triangular WKB barrier yields Gamma_FN = 7.10 and T_FN = 8.26 × 10^-4. Above the barrier, Ramsauer-Townsend resonances occur at E_1 = 5.504 eV and E_2 = 10.02 eV. Adding just 0.100 nm to L suppresses tunneling by 5.05× (0.198×), strictly within synthetic non-cleanroom / non-dosimetry educational scope.",
+        "lesson_ids": [
+          "statistical-quantum-physics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic statistical and quantum physics multi-criterion structured analytic-rubric item authored on 2026-12-28 for Wave 20D-3; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-14:density-matrix-entropy-carrier-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion quantum density-matrix entropy and semiconductor carrier-statistics audit. Part A: a synthetic two-level quantum system (energy splitting Delta E = 12.0 meV) has density matrix rho = [[0.74, 0.18], [0.18, 0.26]] in the energy eigenbasis. Part B: a synthetic non-degenerate n-type semiconductor has bandgap E_g = 1.12 eV, fixed effective density prefactor N_eff = 2.50 × 10^19 cm^-3, and fully ionized donor doping N_D = 1.00 × 10^16 cm^-3 evaluated at T = 300 K and T = 400 K (k_B = 8.617 × 10^-5 eV/K).",
+      "response_fields": [
+        {
+          "id": "density_matrix_eigenvalues_and_purity",
+          "type": "single_choice",
+          "prompt": "Diagonalize rho = [[0.74, 0.18], [0.18, 0.26]] to obtain its eigenvalues (lambda_1, lambda_2) and purity Tr(rho^2), and classify whether the state is pure or mixed.",
+          "options": [
+            "Eigenvalues are lambda_1 = 0.80 and lambda_2 = 0.20 with Tr(rho^2) = 0.74^2 + 0.26^2 + 2*(0.18)^2 = 0.680 (0.5 < 0.680 < 1, a partially coherent mixed state; ignoring off-diagonal coherences would falsely give 0.615)",
+            "Eigenvalues are 0.74 and 0.26 with Tr(rho^2) = 0.615 (omitting the 2*|rho_12|^2 coherence term)",
+            "Eigenvalues are 1.00 and 0.00 with Tr(rho^2) = 1.00 (pure state whenever off-diagonal coherences are non-zero)",
+            "Eigenvalues are 0.80 and 0.20 with Tr(rho^2) = 0.640 (squaring only the dominant eigenvalue)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "von_neumann_entropy_and_dephasing",
+          "type": "single_choice",
+          "prompt": "Compute dimensionless von Neumann entropy S_vN/k_B = -Tr(rho*ln rho) in nats, compare against complete energy-basis dephasing (setting rho_12 -> 0), and assess canonical Gibbs equilibrium.",
+          "options": [
+            "S_vN/k_B = 0.7219 nats (using log_2 instead of natural log), and dephasing lowers entropy to 0.5731 nats",
+            "S_vN/k_B = 0.5731 nats (evaluating diagonal populations only), so rho is already an exact canonical Gibbs state at T = 100.5 K",
+            "S_vN/k_B = -(0.80*ln 0.80 + 0.20*ln 0.20) = 0.5004 nats; rho is not a canonical Gibbs state in the energy basis because rho_12 = 0.18 != 0 (though its eigenvalue ratio 0.20/0.80 matches T_eff = 100.5 K), and pure dephasing to diagonal (0.74, 0.26) strictly increases entropy to 0.5731 nats",
+            "S_vN/k_B = 0.5004 nats, and removing off-diagonal coherence leaves von Neumann entropy invariant because Tr(rho) = 1 is unchanged"
+          ],
+          "points": 1
+        },
+        {
+          "id": "semiconductor_intrinsic_and_minority_carriers",
+          "type": "single_choice",
+          "prompt": "Compute intrinsic carrier density n_i(300 K) = N_eff*exp(-E_g/(2*k_B*T)), minority hole density p_0(300 K) = n_i^2 / N_D, and n_i(400 K) in the fixed-N_eff teaching model.",
+          "options": [
+            "n_i(300 K) = 3.83 cm^-3 (omitting the factor of 2 in E_g/(2*k_B*T)), p_0 = 1.47 × 10^-15 cm^-3, and n_i(400 K) = 1.93 × 10^5 cm^-3",
+            "n_i(300 K) = 9.78 × 10^9 cm^-3, minority holes are suppressed to p_0 = n_i^2 / N_D = 9.57 × 10^3 cm^-3, and warming to 400 K raises n_i by 225× to 2.20 × 10^12 cm^-3 (still below N_D = 1.00 × 10^16 cm^-3, remaining extrinsic)",
+            "n_i(300 K) = 9.78 × 10^9 cm^-3, p_0 = n_i / N_D = 9.78 × 10^-7 cm^-3, and n_i(400 K) = 1.30 × 10^10 cm^-3",
+            "n_i(300 K) = 9.78 × 10^9 cm^-3, p_0 = 9.57 × 10^3 cm^-3, and warming to 400 K drives n_i above N_D so the crystal turns intrinsic"
+          ],
+          "points": 1
+        },
+        {
+          "id": "nondegenerate_limits_and_nonoperational_scope",
+          "type": "single_choice",
+          "prompt": "When does the Boltzmann law of mass action break down, and what non-operational scope boundary applies to this synthetic audit?",
+          "options": [
+            "The Boltzmann law n_0*p_0 = n_i^2 remains exact at arbitrary degenerate doping levels and cryogenic temperatures down to 0 K",
+            "Holding N_eff constant captures full T^(3/2) density-of-states and Varshni bandgap temperature dependence exactly",
+            "Verifying n_i(300 K) and Tr(rho^2) in synthetic algebra qualifies semiconductor foundry fabrication and clinical MRI magnet protocols",
+            "Boltzmann carrier statistics fail under heavy degenerate doping when E_F approaches or enters a band edge, and fixed-N_eff models neglect T^(3/2) density-of-states and Varshni bandgap shifts; this synthetic audit excludes semiconductor cleanroom foundry process qualification, cryostat or superconducting magnet safety certification, clinical MRI/X-ray imaging or human radiation dosimetry, and regulatory device clearance"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "statistical-quantum-physics-14-objective-1",
+        "statistical-quantum-physics-14-objective-2",
+        "statistical-quantum-physics-14-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "density_matrix_eigenvalues_and_purity",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "von_neumann_entropy_and_dephasing",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "semiconductor_intrinsic_and_minority_carriers",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "nondegenerate_limits_and_nonoperational_scope",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "density_matrix_eigenvalues_and_purity",
+            "criterion": "Diagonalizes rho = [[0.74, 0.18], [0.18, 0.26]] to find eigenvalues (0.80, 0.20) and purity 0.680.",
+            "points": 1,
+            "evidence": [
+              "0.50 +/- sqrt(0.24^2 + 0.18^2) = 0.50 +/- 0.30 -> lambda_1 = 0.80, lambda_2 = 0.20",
+              "Tr(rho^2) = 0.74^2 + 0.26^2 + 2*(0.18)^2 = 0.680 (mixed state)"
+            ]
+          },
+          {
+            "id": "von_neumann_entropy_and_dephasing",
+            "criterion": "Computes eigenbasis von Neumann entropy (0.5004 nats), dephasing entropy rise (0.5731 nats), and non-Gibbs coherence diagnosis.",
+            "points": 1,
+            "evidence": [
+              "S_vN/k_B = -(0.80*ln 0.80 + 0.20*ln 0.20) = 0.5004 nats; T_eff = 100.5 K",
+              "dephased diagonal (0.74, 0.26) increases entropy to 0.5731 nats; rho_12 != 0 breaks energy-basis Gibbs form"
+            ]
+          },
+          {
+            "id": "semiconductor_intrinsic_and_minority_carriers",
+            "criterion": "Computes non-degenerate n_i(300 K), mass-action minority p_0, and 400 K thermal carrier amplification.",
+            "points": 1,
+            "evidence": [
+              "n_i(300 K) = 9.78 × 10^9 cm^-3; p_0 = n_i^2 / N_D = 9.57 × 10^3 cm^-3",
+              "n_i(400 K) = 2.20 × 10^12 cm^-3 (225× rise, still extrinsic vs. N_D = 1.00 × 10^16 cm^-3)"
+            ]
+          },
+          {
+            "id": "nondegenerate_limits_and_nonoperational_scope",
+            "criterion": "Identifies Boltzmann degeneracy/temperature-model limits and enforces non-cleanroom / non-cryostat / non-clinical scope.",
+            "points": 1,
+            "evidence": [
+              "degenerate doping violates Boltzmann statistics; fixed N_eff omits T^(3/2) and Varshni shifts",
+              "excludes cleanroom qualification, cryostat/magnet safety certification, clinical imaging/dosimetry, and regulatory clearance"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Find eigenvalues via 0.5 +/- sqrt(((rho_11 - rho_22)/2)^2 + |rho_12|^2), evaluate S_vN/k_B = -sum(lambda_i*ln lambda_i), and use n_i = N_eff*exp(-E_g/(2*k_B*T)) with p_0 = n_i^2/N_D.",
+        "solution": "The density matrix has eigenvalues 0.80 and 0.20, purity Tr(rho^2) = 0.680, and eigenbasis entropy S_vN/k_B = 0.5004 nats (rising to 0.5731 nats upon pure dephasing; rho_12 = 0.18 prevents canonical energy-basis Gibbs form). In the semiconductor model, n_i(300 K) = 9.78 × 10^9 cm^-3, minority holes drop to p_0 = 9.57 × 10^3 cm^-3, and n_i(400 K) = 2.20 × 10^12 cm^-3 remains extrinsic. Degeneracy limits and non-cleanroom / non-cryostat / non-clinical exclusions remain strictly enforced.",
+        "lesson_ids": [
+          "statistical-quantum-physics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic statistical and quantum physics multi-criterion structured analytic-rubric item authored on 2026-12-28 for Wave 20D-3; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Physical Chemistry
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.4.0.**
 
 University-level quantitative physical chemistry connecting real-gas virial/cubic equations of state and fugacity, First/Second/Third Laws, Maxwell relations, phase and reaction equilibrium, Debye–Huckel electrolyte theory, quantum postulates and model systems (particle-in-a-box, harmonic oscillator, tunneling, rigid rotor, hydrogen atom), variational/perturbation approximations, LCAO-MO and Huckel $\pi$-theory, molecular spectroscopy, statistical partition functions, kinetic theory, and Eyring/Lindemann chemical kinetics across synthetic models.
 
@@ -34,13 +34,13 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 9 | [Hydrogenic Orbitals, Electron Spin, Variational & Perturbation Methods](modules/09-hydrogen-atom-variational-perturbation.md) | 7 | 5 |
 | 10 | [Molecular Orbital Theory: H_2^+, Secular Determinants & Huckel pi-Systems](modules/10-molecular-orbital-secular-huckel.md) | 7 | 5 |
 | 11 | [Molecular Spectroscopy: Rotational, Anharmonic Vibrational & Franck-Condon Transitions](modules/11-molecular-spectroscopy-rotational-vibrational.md) | 7 | 5 |
-| 12 | [Statistical Mechanics: Boltzmann Distribution & Molecular Partition Functions](modules/12-statistical-mechanics-partition-functions.md); [Virtual Lab: Synthetic Calorimetric, Spectroscopic & Eyring Kinetic Trace Reconciliation](labs/pchem-spectro-thermo-lab.md) | 13 | 9 |
+| 12 | [Statistical Mechanics: Boltzmann Distribution & Molecular Partition Functions](modules/12-statistical-mechanics-partition-functions.md); [Virtual Lab: Synthetic Calorimetric, Spectroscopic & Eyring Kinetic Trace Reconciliation](labs/pchem-spectro-thermo-lab.md) | 14 | 9 |
 | 13 | [Kinetic Theory of Gases, Eyring Transition-State Theory & Lindemann Mechanisms](modules/13-kinetic-theory-eyring-tst-lindemann.md); [Coupled Spectro-Thermo-Kinetic Reaction Channel Audit Project Guide (Optional, Ungraded)](assignments/pchem-reaction-channel-project-guide.md) | 12 | 8 |
-| 14 | [Cumulative Quantitative Synthesis: Bridging Partition Functions, Equilibrium & Kinetics](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Model Discrimination & Parameter Identifiability in Physical Chemistry](modules/15-model-identifiability-case-analysis.md) | 12 | 8 |
+| 14 | [Cumulative Quantitative Synthesis: Bridging Partition Functions, Equilibrium & Kinetics](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Model Discrimination & Parameter Identifiability in Physical Chemistry](modules/15-model-identifiability-case-analysis.md) | 13 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (modules 01–12 deepened in 0.2.0 with first-principles KaTeX derivations, quantitative regime-scaling tables, and experimental confounders), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, including 34 seeded `authored-variants-v1` variants across numeric items), 80 retrieval cards, 1 synthetic CSV thermo-spectro-kinetic virtual lab (`labs/pchem-spectro-thermo-lab.md`), 1 optional reaction-channel audit project guide (`assignments/pchem-reaction-channel-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.0, formative-only): 17 modules/lessons (modules 01–12 deepened in 0.2.0 with first-principles KaTeX derivations, quantitative regime-scaling tables, and experimental confounders), 120 public practice items (numeric, symbolic, interactive graph, four-criterion structured analytic-rubric, data interpretation, multiple-select, and single-choice, including 34 seeded `authored-variants-v1` variants across numeric items and 2 four-criterion structured analytic-rubric audits added in version 0.4.0), 80 retrieval cards, 1 synthetic CSV thermo-spectro-kinetic virtual lab (`labs/pchem-spectro-thermo-lab.md`), 1 optional reaction-channel audit project guide (`assignments/pchem-reaction-channel-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

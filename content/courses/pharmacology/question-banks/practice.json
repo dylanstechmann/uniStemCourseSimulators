@@ -5616,6 +5616,282 @@
           "2026-12-24 (0.3.0): Original synthetic pharmacology interactive graph item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "pharmacology-13:receptor-compartment-trace-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion quantitative reconciliation audit across labs/receptor-compartment-traces.csv (synthetic records PH01–PH06 spanning ligand-sweep and chamber-sweep).",
+      "response_fields": [
+        {
+          "id": "ph04_gaddum_mismatch_audit",
+          "type": "single_choice",
+          "prompt": "In record PH04 ([A] = 24.0 nM, K_d = 8.0 nM, [B] = 40.0 nM, K_B = 20.0 nM, measured_occupancy = 0.7500), how does Gaddum competitive prediction θ_pred = ([A]/K_d)/(1 + [A]/K_d + [B]/K_B) compare against the recorded value, and what artifact is diagnosed?",
+          "options": [
+            "θ_pred = 0.7500 matches measured_occupancy = 0.7500 identically because [B]/K_B = 2.0 cancels out at [A] = 3 K_d",
+            "θ_pred = 0.5000 sits 0.2500 (1.50×) below measured_occupancy = 0.7500—which instead matches zero-antagonist occupancy 3/(1 + 3) = 0.7500—diagnosing an unmodeled competitive-antagonist breakdown (e.g., omitted antagonist, positive allosteric modulation, or non-equilibrated binding)",
+            "θ_pred = 0.6000 sits 0.1500 below measured_occupancy = 0.7500 solely because central volume V_1 = 20.0 L exceeds PH01's 15.0 L",
+            "θ_pred = 0.3750 sits 2.00× below measured_occupancy = 0.7500 because K_B must be divided by [B]"
+          ],
+          "points": 1
+        },
+        {
+          "id": "ph01_to_ph03_schild_equivalence",
+          "type": "single_choice",
+          "prompt": "Across PH01–PH03 (ligand-sweep, K_d = 10.0 nM, K_B = 25.0 nM), [B] rises from 0 to 25.0 to 50.0 nM while [A] rises from 20.0 to 40.0 to 60.0 nM at constant θ = 0.6667. What Schild dose-ratio progression DR = [A]/[A]_0 and pA_2 = -log_10(K_B / M) do PH01–PH03 confirm?",
+          "options": [
+            "DR advances linearly as 1.00, 2.00, 3.00 matching 1 + [B]/K_B with unit Schild slope (1.00) and pA_2 = 7.60 (K_B = 25.0 nM)",
+            "DR advances exponentially as 1.00, 4.00, 9.00 with Schild slope 2.00 and pA_2 = 8.00",
+            "DR hits a saturable allosteric ceiling at 2.00 with pA_2 = 6.60 because [A] triples while θ stays fixed",
+            "DR equals 0.6667 across all three rows and pA_2 cannot be determined without V_ss"
+          ],
+          "points": 1
+        },
+        {
+          "id": "ph05_unrecorded_auc_and_chamber_sweep",
+          "type": "single_choice",
+          "prompt": "Record PH05 (chamber-sweep, V_1 = 20.0 L, k_10 = 0.25 h⁻¹, k_12 = 0.35 h⁻¹, k_21 = 0.20 h⁻¹, M_0 = 160.0 mg) has blank measured_auc_mg_h_l (evidence_status = auc-channel-unrecorded). What theoretical values and data-hygiene rules apply?",
+          "options": [
+            "Replace blank measured_auc_mg_h_l with 0.0 mg·h/L and average all 6 rows PH01–PH06 as n = 6 independent chamber clearance replicates",
+            "Delete PH05 completely from the table because missing AUC invalidates V_ss = 55.00 L and θ = 0.6667",
+            "Retain PH05's consistent occupancy (0.6667) and V_ss = 55.00 L, note theoretical AUC_pred = M_0/(k_10 V_1) = 32.00 mg·h/L while keeping measured_auc_mg_h_l explicitly unrecorded (never 0.0, which would imply infinite clearance), and treat ligand-sweep and chamber-sweep as correlated non-independent sweeps",
+            "Copy PH01's measured_auc_mg_h_l = 40.00 mg·h/L into PH05 so all rows share complete numeric columns"
+          ],
+          "points": 1
+        },
+        {
+          "id": "synthetic_pkpd_scope_boundary",
+          "type": "single_choice",
+          "prompt": "Even after calibrated records reconcile Gaddum occupancy, V_ss, and AUC across PH01–PH06, what physical modeling limit and scope boundary remain strictly mandatory?",
+          "options": [
+            "Exact reconciliation of synthetic V_ss and AUC establishes clinical equivalence and certifies regulatory clearance dossiers",
+            "Unit Schild slope across PH01–PH03 validates wet-lab radioligand binding assay SOPs and patient administration protocols",
+            "Deterministic mass-balance agreement across two abstract chambers eliminates biological assay variance and inter-subject PK variability",
+            "These deterministic synthetic traces model abstract chambers with zero experimental variability; all calculations remain unreviewed, formative-only educational abstractions strictly excluding clinical care, patient-directed drug-dosing decisions, regulatory clearance pathways (FDA/EMA), and wet-lab bioassay protocols"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "pharmacology-13-objective-1",
+        "pharmacology-13-objective-2",
+        "pharmacology-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ph04_gaddum_mismatch_audit",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "ph01_to_ph03_schild_equivalence",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "ph05_unrecorded_auc_and_chamber_sweep",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "synthetic_pkpd_scope_boundary",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "ph04_gaddum_mismatch_audit",
+            "criterion": "Recomputes PH04 Gaddum occupancy (0.5000 vs. recorded 0.7500) and diagnoses the competitive-antagonist breakdown.",
+            "points": 1,
+            "evidence": [
+              "θ_pred = 3 / (1 + 3 + 2) = 0.5000 vs. recorded 0.7500 (+0.2500 excess)",
+              "recorded 0.7500 equals zero-antagonist occupancy 3/4, diagnosing antagonist omission or allosteric/kinetic artifact"
+            ]
+          },
+          {
+            "id": "ph01_to_ph03_schild_equivalence",
+            "criterion": "Verifies linear Schild dose-ratio progression (1.00, 2.00, 3.00) and pA_2 = 7.60 across PH01–PH03.",
+            "points": 1,
+            "evidence": [
+              "DR = [A]/[A]_0 = 1.00, 2.00, 3.00 matching 1 + [B]/25 nM (Schild slope = 1.00)",
+              "pA_2 = -log_10(25.0 × 10⁻⁹) = 7.60"
+            ]
+          },
+          {
+            "id": "ph05_unrecorded_auc_and_chamber_sweep",
+            "criterion": "Computes PH05 V_ss and theoretical AUC_pred while keeping measured AUC unrecorded and sweeps correlated.",
+            "points": 1,
+            "evidence": [
+              "V_ss = 55.00 L, θ = 0.6667, and AUC_pred = 32.00 mg·h/L computed without overwriting blank measured cell",
+              "ligand-sweep and chamber-sweep share fixed chamber constants and are non-independent"
+            ]
+          },
+          {
+            "id": "synthetic_pkpd_scope_boundary",
+            "criterion": "Enforces deterministic synthetic-chamber limits and non-clinical, non-dosing, non-regulatory scope boundaries.",
+            "points": 1,
+            "evidence": [
+              "synthetic traces omit biological assay variability and inter-subject PK variance",
+              "excludes clinical care, patient-directed drug-dosing decisions, FDA/EMA regulatory clearance, and wet-lab bioassays"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check PH04's Gaddum ratio 3/(1+3+2), compute DR = [A]/20 and -log_10(25 × 10⁻⁹) across PH01–PH03, keep PH05's blank AUC unrecorded without substituting zero, and apply the non-clinical boundary.",
+        "solution": "In PH04, θ_pred = 0.5000 sits 0.2500 below measured 0.7500 (matching zero-antagonist occupancy 3/4). Across PH01–PH03, DR = 1, 2, 3 confirms unit Schild slope with pA_2 = 7.60. In PH05, V_ss = 55.00 L and θ = 0.6667 remain valid while measured AUC stays unrecorded (theoretical AUC_pred = 32.00 mg·h/L) and sweeps remain correlated. All findings are strictly synthetic, unreviewed, formative-only, and non-clinical.",
+        "lesson_ids": [
+          "pharmacology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-28 (0.4.0): Original synthetic pharmacology four-criterion structured analytic-rubric item authored with AI assistance for Wave 20D-1; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-16:flipflop-operational-identifiability-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion quantitative structural-identifiability audit across synthetic Bateman flip-flop kinetics, Black–Leff operational agonism with Furchgott receptor inactivation, and competitive versus negative allosteric modulator concentration shifts.",
+      "response_fields": [
+        {
+          "id": "bateman_flipflop_symmetry",
+          "type": "single_choice",
+          "prompt": "Two synthetic Bateman parameterizations—Model I (k_a = 1.60 h⁻¹, k_e = 0.40 h⁻¹) and flip-flop Model II (k_a = 0.40 h⁻¹, k_e = 1.60 h⁻¹)—receive equal absorbed mass F M_0 = 120.0 mg and match identical peak concentration. What exact t_max, apparent volume ratio (V/F)_I/(V/F)_II, and orthogonal probe separate them?",
+          "options": [
+            "t_max = 1.155 h and (V/F)_I/(V/F)_II = 1.00, making both models identical even after direct central-chamber impulse injection",
+            "t_max = 0.866 h and (V/F)_I/(V/F)_II = 0.25, resolved by halving the oral input mass F M_0",
+            "t_max = ln(4)/1.20 = 1.155 h and (V/F)_I/(V/F)_II = k_a,I/k_a,II = 4.00, broken orthogonally by direct central-compartment impulse injection bypassing the k_a reservoir to measure true k_e and CL",
+            "t_max = 2.310 h for Model I vs. 1.155 h for Model II, allowing single-curve visual separation without central injection"
+          ],
+          "points": 1
+        },
+        {
+          "id": "operational_furchgott_break",
+          "type": "single_choice",
+          "prompt": "Operational Model A (E_max = 100.0, τ = 4.00, K_A = 50.0 nM) and Model B (E_max = 120.0, τ = 2.00, K_A = 30.0 nM) both generate baseline E_asym = 80.0 and EC_50 = 10.0 nM. After Furchgott irreversible inactivation leaves active receptor fraction q = 0.25 (τ' = q τ), what diverged pairs (E'_asym, EC'_50) break the operational degeneracy?",
+          "options": [
+            "Model A shifts to (E'_asym = 50.0, EC'_50 = 25.0 nM) whereas Model B shifts to (E'_asym = 40.0, EC'_50 = 20.0 nM), unambiguously separating τ and K_A",
+            "Both Model A and Model B shift identically to (E'_asym = 50.0, EC'_50 = 25.0 nM) because q scales baseline E_asym uniformly",
+            "Model A shifts to (E'_asym = 40.0, EC'_50 = 20.0 nM) whereas Model B shifts to (E'_asym = 50.0, EC'_50 = 25.0 nM)",
+            "Both models preserve EC'_50 = 10.0 nM while E'_asym drops to 20.0 (one-quarter of baseline 80.0)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "allosteric_ceiling_vs_competitive_schild",
+          "type": "single_choice",
+          "prompt": "At modulator concentration [B] = 100.0 nM, a competitive antagonist (K_B = 50.0 nM) and a negative allosteric modulator (NAM, K_B = 20.0 nM, α = 0.20) both shift agonist K_A = 10.0 nM identically to K_app = 30.0 nM. Raising [B] tenfold to 1000.0 nM yields what discriminating K_app values?",
+          "options": [
+            "Both models increase K_app tenfold to 300.0 nM, leaving competitive antagonism and NAM structurally indistinguishable at high [B]",
+            "Competitive K_app rises linearly without ceiling to 210.0 nM, whereas NAM K_app saturates to 46.36 nM—bounded above by the allosteric ceiling K_A/α = 50.0 nM",
+            "Competitive K_app saturates at 50.0 nM whereas NAM K_app rises linearly to 210.0 nM because α < 1 amplifies dissociation",
+            "Competitive K_app falls to 10.0 nM while NAM K_app stays locked at 30.0 nM once [B] > K_B"
+          ],
+          "points": 1
+        },
+        {
+          "id": "identifiability_vs_clinical_boundary",
+          "type": "single_choice",
+          "prompt": "When central-impulse, Furchgott inactivation, and multi-decade modulator probes establish structural identifiability across synthetic equations, what practical caveat and course scope boundary remain binding?",
+          "options": [
+            "Structural identifiability in noiseless ODEs guarantees tight parameter confidence intervals in noisy biological assays and certifies regulatory submissions",
+            "Breaking flip-flop symmetry establishes patient-specific compartmental administration rules and university course equivalency",
+            "Distinguishing NAM ceilings from competitive Schild shifts verifies wet-lab receptor binding protocols and product safety margins",
+            "Structural identifiability holds strictly for deterministic noiseless synthetic models (real assay noise introduces practical confidence-interval trade-offs) and remains an unreviewed, formative-only educational abstraction strictly excluding clinical care, patient-directed drug-dosing decisions, regulatory clearance pathways (FDA/EMA), and wet-lab protocols"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "pharmacology-16-objective-1",
+        "pharmacology-16-objective-2",
+        "pharmacology-16-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "bateman_flipflop_symmetry",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "operational_furchgott_break",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "allosteric_ceiling_vs_competitive_schild",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "identifiability_vs_clinical_boundary",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "bateman_flipflop_symmetry",
+            "criterion": "Quantifies Bateman flip-flop t_max = 1.155 h, 4.00× apparent V/F scaling, and central-impulse resolution.",
+            "points": 1,
+            "evidence": [
+              "t_max = ln(1.60/0.40)/(1.60 - 0.40) = 1.155 h; (V/F)_I/(V/F)_II = 1.60/0.40 = 4.00",
+              "direct central impulse bypasses k_a to identify true k_e and CL"
+            ]
+          },
+          {
+            "id": "operational_furchgott_break",
+            "criterion": "Applies Furchgott inactivation (q = 0.25) to separate degenerate operational models A and B.",
+            "points": 1,
+            "evidence": [
+              "Model A (τ' = 1.00): E'_asym = 50.0, EC'_50 = 25.0 nM",
+              "Model B (τ' = 0.50): E'_asym = 40.0, EC'_50 = 20.0 nM"
+            ]
+          },
+          {
+            "id": "allosteric_ceiling_vs_competitive_schild",
+            "criterion": "Distinguishes unbounded competitive Schild shift (210.0 nM) from saturable NAM ceiling (46.36 nM < 50.0 nM) at [B] = 1000 nM.",
+            "points": 1,
+            "evidence": [
+              "Competitive: K_app = 10(1 + 1000/50) = 210.0 nM",
+              "NAM: K_app = 10(1 + 50)/(1 + 10) = 46.36 nM approaching ceiling K_A/α = 50.0 nM"
+            ]
+          },
+          {
+            "id": "identifiability_vs_clinical_boundary",
+            "criterion": "Separates noiseless structural identifiability from practical noise trade-offs and non-clinical scope boundaries.",
+            "points": 1,
+            "evidence": [
+              "real assay noise creates practical identifiability/confidence-interval trade-offs",
+              "excludes clinical care, patient-directed drug-dosing decisions, FDA/EMA regulatory clearance, and wet-lab protocols"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute ln(4)/1.20 and k_a,I/k_a,II for flip-flop, scale τ' = 0.25τ in both operational models, evaluate K_app at [B] = 1000 nM for competitive vs. NAM, and enforce the synthetic non-clinical boundary.",
+        "solution": "Bateman flip-flop gives identical t_max = 1.155 h with 4.00× apparent V/F ratio, resolved by central impulse injection. Furchgott inactivation (q = 0.25) splits operational Models A and B into (50.0, 25.0 nM) vs. (40.0, 20.0 nM). At [B] = 1000 nM, competitive K_app reaches 210.0 nM whereas NAM saturates at 46.36 nM below its 50.0 nM ceiling. All results remain deterministic synthetic educational models strictly excluding clinical, dosing, or regulatory claims.",
+        "lesson_ids": [
+          "pharmacology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-28 (0.4.0): Original synthetic pharmacology four-criterion structured analytic-rubric item authored with AI assistance for Wave 20D-1; no external dataset imported."
+        ]
+      }
     }
   ]
 }

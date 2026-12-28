@@ -6040,6 +6040,282 @@
           "2026-12-24 (0.3.0): Original synthetic mechanics of materials interactive graph item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "mechanics-of-materials-8:plane-stress-mohr-3d-shear-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion plane-stress transformation, Mohr's circle, and 3D absolute maximum shear audit for a synthetic thin-walled outer-surface stress element with sigma_x = 110.0 MPa, sigma_y = 30.0 MPa, tau_xy = +30.0 MPa, and out-of-plane stress sigma_z = 0 MPa (isotropic linear-elastic steel, E = 200 GPa, nu = 0.30). Evaluate principal stresses, stress components on a material plane rotated theta = +30.0 deg counter-clockwise (CCW) from the x-axis, 3D maximum shear stress, and plane-stress scope boundaries.",
+      "response_fields": [
+        {
+          "id": "mohr_center_radius_principals",
+          "type": "single_choice",
+          "prompt": "Compute Mohr's circle center sigma_avg, radius R, in-plane principal stresses (sigma_1, sigma_2), and principal-plane rotation angle theta_p from the x-axis.",
+          "options": [
+            "sigma_avg = 70.0 MPa, R = 50.0 MPa, sigma_1 = 120.0 MPa, sigma_2 = 20.0 MPa, and theta_p = +36.87 deg CCW (omitting the 1/2 factor on 2*theta_p)",
+            "sigma_avg = 70.0 MPa, R = 50.0 MPa, sigma_1 = 120.0 MPa, sigma_2 = 20.0 MPa, and theta_p = +18.43 deg CCW (2*theta_p = 36.87 deg)",
+            "sigma_avg = 70.0 MPa, R = 70.0 MPa, sigma_1 = 140.0 MPa, sigma_2 = 0 MPa, and theta_p = +18.43 deg CCW (using sigma_x - sigma_y = 80 instead of half-difference 40)",
+            "sigma_avg = 40.0 MPa, R = 50.0 MPa, sigma_1 = 90.0 MPa, sigma_2 = -10.0 MPa, and theta_p = -18.43 deg CW"
+          ],
+          "points": 1
+        },
+        {
+          "id": "rotated_plane_stress_components",
+          "type": "single_choice",
+          "prompt": "Transform the stress tensor onto a plane rotated theta = +30.0 deg CCW (2*theta = 60.0 deg) and verify the first stress invariant sigma_x' + sigma_y' = sigma_x + sigma_y.",
+          "options": [
+            "sigma_x' = 119.64 MPa, sigma_y' = 20.36 MPa, tau_x'y' = +5.98 MPa (substituting theta = 30 deg instead of 2*theta = 60 deg)",
+            "sigma_x' = 64.02 MPa, sigma_y' = 75.98 MPa, tau_x'y' = +49.64 MPa (reversing the signs on the sin(2*theta) terms)",
+            "sigma_x' = 115.98 MPa, sigma_y' = 24.02 MPa (sum = 140.0 MPa invariant preserved), and tau_x'y' = -19.64 MPa",
+            "sigma_x' = 115.98 MPa, sigma_y' = 24.02 MPa, and tau_x'y' = +49.64 MPa (using +((sigma_x - sigma_y)/2)*sin(2*theta) in tau_x'y')"
+          ],
+          "points": 1
+        },
+        {
+          "id": "inplane_vs_3d_absolute_shear",
+          "type": "single_choice",
+          "prompt": "Compare the in-plane maximum shear stress tau_max,inplane against the 3D absolute maximum shear stress tau_abs,max across all three principal circles (sigma_1 = 120.0 MPa, sigma_2 = 20.0 MPa, sigma_3 = 0 MPa).",
+          "options": [
+            "tau_max,inplane = 50.0 MPa, whereas both in-plane principals are tensile so the largest 3D Mohr circle spans sigma_1 to sigma_3 = 0, giving tau_abs,max = (120.0 - 0)/2 = 60.0 MPa (20% higher, acting on an out-of-plane 45 deg facet)",
+            "tau_max,inplane = 50.0 MPa and tau_abs,max = 50.0 MPa because sigma_z = 0 guarantees the in-plane Mohr circle always governs",
+            "tau_max,inplane = 60.0 MPa and tau_abs,max = 50.0 MPa because out-of-plane shear is bounded by the in-plane radius",
+            "tau_max,inplane = 50.0 MPa and tau_abs,max = 70.0 MPa (taking sigma_avg instead of (sigma_1 - sigma_3)/2)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "plane_stress_validity_and_scope",
+          "type": "single_choice",
+          "prompt": "How does plane stress relate to out-of-plane strain epsilon_z, and what non-operational scope boundary applies to this synthetic audit?",
+          "options": [
+            "Setting sigma_z = 0 forces epsilon_z = 0 identically by Hooke's law, so plane stress and plane strain are algebraically identical",
+            "Passing an outer-wall 3D Mohr shear check certifies pressurized vessels under ASME Boiler and Pressure Vessel Code and PE structural design requirements",
+            "Plane stress requires neglecting tau_xy on every rotated plane once principal stresses are positive",
+            "Even with sigma_z = 0, Poisson contraction produces non-zero out-of-plane strain epsilon_z = -(nu/E)*(sigma_x + sigma_y) = -210 microstrain and all three 3D Mohr circles must be checked; this synthetic audit excludes PE structural stamping, ASME/AISC code certification, aircraft airworthiness qualification, and medical-implant regulatory clearance"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "mechanics-of-materials-8-objective-1",
+        "mechanics-of-materials-8-objective-2",
+        "mechanics-of-materials-8-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mohr_center_radius_principals",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "rotated_plane_stress_components",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "inplane_vs_3d_absolute_shear",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "plane_stress_validity_and_scope",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "mohr_center_radius_principals",
+            "criterion": "Extracts Mohr's circle center, radius, principal stresses, and physical principal angle theta_p.",
+            "points": 1,
+            "evidence": [
+              "sigma_avg = (110 + 30)/2 = 70.0 MPa; R = sqrt(40^2 + 30^2) = 50.0 MPa",
+              "sigma_1 = 120.0 MPa, sigma_2 = 20.0 MPa; theta_p = 0.5*atan2(60, 80) = +18.43 deg CCW"
+            ]
+          },
+          {
+            "id": "rotated_plane_stress_components",
+            "criterion": "Evaluates plane-stress transformation at 2*theta = 60 deg while confirming trace invariance.",
+            "points": 1,
+            "evidence": [
+              "sigma_x' = 70 + 40*cos(60 deg) + 30*sin(60 deg) = 115.98 MPa; sigma_y' = 24.02 MPa",
+              "tau_x'y' = -40*sin(60 deg) + 30*cos(60 deg) = -19.64 MPa; sum = 140.0 MPa"
+            ]
+          },
+          {
+            "id": "inplane_vs_3d_absolute_shear",
+            "criterion": "Distinguishes in-plane maximum shear (50.0 MPa) from 3D absolute maximum shear (60.0 MPa) when sigma_1, sigma_2 > 0.",
+            "points": 1,
+            "evidence": [
+              "tau_max,inplane = (120 - 20)/2 = 50.0 MPa",
+              "tau_abs,max = (120 - 0)/2 = 60.0 MPa on out-of-plane 45 deg facet"
+            ]
+          },
+          {
+            "id": "plane_stress_validity_and_scope",
+            "criterion": "Identifies non-zero Poisson thickness strain epsilon_z and enforces non-PE / non-certification boundaries.",
+            "points": 1,
+            "evidence": [
+              "epsilon_z = -(0.30 / 200,000 MPa)*(140 MPa) = -210 microstrain != 0",
+              "excludes PE structural stamping, ASME/AISC code certification, airworthiness, and medical-implant clearance"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute sigma_avg = (sigma_x + sigma_y)/2, R = sqrt(((sigma_x - sigma_y)/2)^2 + tau_xy^2), evaluate transformed components with 2*theta = 60 deg, and check all three principal differences (sigma_1 - sigma_2, sigma_1 - 0, sigma_2 - 0).",
+        "solution": "Mohr's circle has center 70.0 MPa and radius 50.0 MPa, giving sigma_1 = 120.0 MPa, sigma_2 = 20.0 MPa, and theta_p = +18.43 deg CCW. At theta = +30.0 deg CCW (2*theta = 60 deg), sigma_x' = 115.98 MPa, sigma_y' = 24.02 MPa, and tau_x'y' = -19.64 MPa. Because both in-plane principals are tensile with sigma_3 = 0, tau_abs,max = 60.0 MPa exceeds tau_max,inplane = 50.0 MPa. Plane stress still has non-zero Poisson strain epsilon_z = -210 microstrain and remains strictly a synthetic educational audit outside PE/ASME/AISC certification.",
+        "lesson_ids": [
+          "mechanics-of-materials-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic mechanics of materials multi-criterion structured analytic-rubric item authored on 2026-12-28 for Wave 20D-3; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mechanics-of-materials-14:multiaxial-yield-goodman-fatigue-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion multiaxial yield, brittle fracture, and high-cycle fatigue audit across synthetic structural materials. First evaluate a static Quadrant-IV plane-stress state (sigma_1 = +140.0 MPa, sigma_2 = -70.0 MPa, sigma_3 = 0 MPa) in (a) a synthetic ductile alloy (S_y = 350 MPa) and (b) a synthetic brittle cast iron (S_ut = 220 MPa, S_uc = 660 MPa). Then evaluate a synthetic cyclic ductile shaft (S_e = 240 MPa, S_y = 360 MPa, S_ut = 600 MPa) under fluctuating stress sigma_a = 120 MPa, sigma_m = 150 MPa and a two-block spectrum of n_1 = 2.00 × 10^5 cycles at N_1 = 5.00 × 10^5 followed by n_2 = 4.50 × 10^5 cycles at N_2 = 1.50 × 10^6.",
+      "response_fields": [
+        {
+          "id": "ductile_von_mises_vs_tresca",
+          "type": "single_choice",
+          "prompt": "For the static Quadrant-IV state (sigma_1 = +140.0 MPa, sigma_2 = -70.0 MPa, sigma_3 = 0) in the synthetic ductile alloy (S_y = 350 MPa), compute von Mises stress sigma_vM, Tresca stress sigma_Tr, and both yield safety factors.",
+          "options": [
+            "sigma_vM = 121.2 MPa (n_vM = 2.89, using +sigma_1*sigma_2 instead of -sigma_1*sigma_2) and sigma_Tr = 140.0 MPa (n_Tr = 2.50)",
+            "sigma_vM = 210.0 MPa (n_vM = 1.67) and sigma_Tr = 185.2 MPa (n_Tr = 1.89), making von Mises more conservative than Tresca",
+            "sigma_vM = 185.2 MPa (n_vM = 1.89) and sigma_Tr = sigma_1 - sigma_2 = 210.0 MPa (n_Tr = 1.67), showing Tresca is strictly more conservative than von Mises in Quadrant IV",
+            "sigma_vM = 156.5 MPa (n_vM = 2.24, omitting the cross term -sigma_1*sigma_2) and sigma_Tr = 210.0 MPa (n_Tr = 1.67)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "brittle_quadrant4_coulomb_mohr_vs_rankine",
+          "type": "single_choice",
+          "prompt": "For the same Quadrant-IV state (sigma_1 = +140.0 MPa, sigma_2 = -70.0 MPa) in the synthetic brittle cast iron (S_ut = 220 MPa, S_uc = 660 MPa), compare the asymmetric Coulomb-Mohr safety factor n_CM against Rankine maximum-normal-stress safety factor n_R.",
+          "options": [
+            "n_CM = 1 / (140/220 - (-70)/660) = 1.35, whereas Rankine ignores the compressive principal stress and overestimates safety at n_R = 220/140 = 1.57",
+            "n_CM = 1 / (140/220 - 70/660) = 1.89 (subtracting compressive stress magnitude) and n_R = 1.57",
+            "n_CM = 1.57 and n_R = 1.57 identically because tension always governs brittle fracture when sigma_1 > 0",
+            "n_CM = 1 / (140/660 + 70/220) = 1.89 (swapping S_ut and S_uc) and n_R = 660/140 = 4.71"
+          ],
+          "points": 1
+        },
+        {
+          "id": "goodman_soderberg_and_miner_damage",
+          "type": "single_choice",
+          "prompt": "For the cyclic ductile shaft (S_e = 240 MPa, S_y = 360 MPa, S_ut = 600 MPa; sigma_a = 120 MPa, sigma_m = 150 MPa) and two-block spectrum, compute modified Goodman n_G, Soderberg n_S, and Palmgren-Miner cumulative damage D.",
+          "options": [
+            "n_G = 1.09, n_S = 1.33 (swapping S_ut and S_y), and D = 0.70",
+            "n_G = 1.33, n_S = 1.09, and D = (2.00 + 4.50)/(5.00 + 15.0) = 0.325 (summing numerators and denominators separately)",
+            "n_G = 2.00 (ignoring tensile mean stress sigma_m = 150 MPa), n_S = 1.33, and D = 0.70",
+            "n_G = 1 / (120/240 + 150/600) = 1.33, Soderberg n_S = 1 / (120/240 + 150/360) = 1.09 (more conservative), and Palmgren-Miner D = 0.40 + 0.30 = 0.70 (remaining linear damage fraction 0.30)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "envelope_selection_and_noncert_scope",
+          "type": "single_choice",
+          "prompt": "Which modeling limitation governs these failure envelopes, and what scope exclusion remains mandatory?",
+          "options": [
+            "Palmgren-Miner linear damage D = 0.70 proves load-order independence in real notched alloys and certifies infinite field life",
+            "Ductile von Mises and Tresca envelopes assume isotropic yielding, brittle Coulomb-Mohr accounts for tension-compression strength asymmetry, and linear Palmgren-Miner damage neglects load-sequence retardation/acceleration; this synthetic formative exercise excludes PE stamping, ASME/AISC/ACI code certification, aircraft structural fatigue sign-off, and medical-implant regulatory clearance",
+            "Rankine maximum-normal-stress is the most conservative envelope for ductile alloys under pure shear",
+            "Passing n_G = 1.33 in synthetic algebra replaces ASME pressure-vessel fatigue analysis and statutory engineering sign-off"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "mechanics-of-materials-14-objective-1",
+        "mechanics-of-materials-14-objective-2",
+        "mechanics-of-materials-14-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ductile_von_mises_vs_tresca",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "brittle_quadrant4_coulomb_mohr_vs_rankine",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "goodman_soderberg_and_miner_damage",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "envelope_selection_and_noncert_scope",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "ductile_von_mises_vs_tresca",
+            "criterion": "Evaluates 2D von Mises and Tresca equivalent stresses and yield safety factors in Quadrant IV.",
+            "points": 1,
+            "evidence": [
+              "sigma_vM = sqrt(140^2 - 140*(-70) + (-70)^2) = 185.2 MPa -> n_vM = 1.89",
+              "sigma_Tr = 140 - (-70) = 210.0 MPa -> n_Tr = 1.67 (Tresca more conservative)"
+            ]
+          },
+          {
+            "id": "brittle_quadrant4_coulomb_mohr_vs_rankine",
+            "criterion": "Compares Quadrant-IV brittle Coulomb-Mohr safety factor against Rankine maximum-normal-stress.",
+            "points": 1,
+            "evidence": [
+              "1/n_CM = 140/220 + 70/660 = 490/660 -> n_CM = 1.35",
+              "Rankine n_R = 220/140 = 1.57 ignores compressive contribution"
+            ]
+          },
+          {
+            "id": "goodman_soderberg_and_miner_damage",
+            "criterion": "Computes modified Goodman, Soderberg, and Palmgren-Miner linear cumulative damage.",
+            "points": 1,
+            "evidence": [
+              "n_G = 1/(0.50 + 0.25) = 1.33; n_S = 1/(0.50 + 0.417) = 1.09",
+              "D = 0.40 + 0.30 = 0.70 < 1 (remaining linear damage fraction 0.30)"
+            ]
+          },
+          {
+            "id": "envelope_selection_and_noncert_scope",
+            "criterion": "Articulates isotropic/load-sequence assumptions and enforces non-PE / non-code / non-implant scope exclusions.",
+            "points": 1,
+            "evidence": [
+              "distinguishes ductile yielding, brittle asymmetry, and Miner load-order limitation",
+              "excludes PE stamping, ASME/AISC/ACI code certification, and medical-implant clearance"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use sigma_vM = sqrt(sigma_1^2 - sigma_1*sigma_2 + sigma_2^2), sigma_Tr = sigma_1 - sigma_2, 1/n_CM = sigma_1/S_ut - sigma_2/S_uc, 1/n_G = sigma_a/S_e + sigma_m/S_ut, 1/n_S = sigma_a/S_e + sigma_m/S_y, and D = sum(n_i / N_i).",
+        "solution": "In Quadrant IV (140, -70 MPa), ductile von Mises gives sigma_vM = 185.2 MPa (n_vM = 1.89) while Tresca gives sigma_Tr = 210.0 MPa (n_Tr = 1.67). For brittle cast iron, Coulomb-Mohr yields n_CM = 1.35 vs. optimistic Rankine n_R = 1.57. Under cyclic loading, modified Goodman gives n_G = 1.33, conservative Soderberg gives n_S = 1.09, and Palmgren-Miner sums to D = 0.70. All envelopes remain idealized synthetic teaching models excluded from PE stamping, ASME/AISC/ACI certification, and clinical implant clearance.",
+        "lesson_ids": [
+          "mechanics-of-materials-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic mechanics of materials multi-criterion structured analytic-rubric item authored on 2026-12-28 for Wave 20D-3; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
     }
   ]
 }

@@ -1,4 +1,4 @@
-"""Mechanics of Materials 0.3.0 package validation, provenance, CSV & independent recalculations."""
+"""Mechanics of Materials 0.4.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from tests.content._symbolic_graph_helpers import assert_structured_rubric_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/mechanics-of-materials"
@@ -521,7 +522,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_mechanics_of_materials_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.4.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -530,9 +531,13 @@ def test_mechanics_of_materials_package_structure_provenance_and_exclusions():
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 120 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(1 for q in BANK.values() if q["type"] == "symbolic") >= 2
     assert sum(1 for q in BANK.values() if q["type"] == "graph") >= 2
+    assert {qid for qid, q in BANK.items() if q["type"] == "structured"} == {
+        f"{CID}-8:plane-stress-mohr-3d-shear-audit-structured",
+        f"{CID}-14:multiaxial-yield-goodman-fatigue-audit-structured",
+    }
     for assess in MANIFEST["assessments"]:
         assert sum(BANK[qid]["points"] for qid in assess["question_ids"]) == assess["points"]
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 18
@@ -767,3 +772,13 @@ def test_mechanics_of_materials_symbolic_and_graph_items_grade():
         }
         assert grade(item, AttemptRequest(response=good)).correct, qid
         assert grade(item, AttemptRequest(response=bad)).score == 0, qid
+
+
+def test_mechanics_of_materials_structured_items_grade():
+    assert_structured_rubric_items(
+        BANK,
+        (
+            f"{CID}-8:plane-stress-mohr-3d-shear-audit-structured",
+            f"{CID}-14:multiaxial-yield-goodman-fatigue-audit-structured",
+        ),
+    )

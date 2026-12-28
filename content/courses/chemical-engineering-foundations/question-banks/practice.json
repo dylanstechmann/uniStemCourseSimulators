@@ -4414,6 +4414,282 @@
           "2026-12-24 (0.4.0): Original synthetic chemical engineering interactive graph item authored with AI assistance; all streams and species are synthetic; no external problem, code or dataset imported."
         ]
       }
+    },
+    {
+      "id": "chemical-engineering-foundations-7:process-reconciliation-evidence-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion conservation, residual, and evidence-role audit across labs/process-reconciliation.csv (synthetic nonreactive steady mixing scenarios LAB-01, LAB-02, and LAB-03 with generic species A, B, and S).",
+      "response_fields": [
+        {
+          "id": "lab01_component_closure_and_residual",
+          "type": "single_choice",
+          "prompt": "In LAB-01, feed-1 carries (A, B, S) = (20, 12, 8) kg/h (40 kg/h total) and feed-2 carries (18, 30, 12) kg/h (60 kg/h total), while measured product A is 41 kg/h. What are reconciled product (A, B, S) flows, the product-A residual (measured − reconciled), and the proper handling of feed records?",
+          "options": [
+            "Reconciled product (A, B, S) = (41, 42, 20) kg/h (total 103 kg/h) with 0 kg/h residual after raising feed-1 A from 20 to 23 kg/h",
+            "Reconciled product (A, B, S) = (38, 42, 20) kg/h with product-A residual −3 kg/h (reconciled − measured), proving feed-2 is biased",
+            "Reconciled product (A, B, S) = (38, 42, 20) kg/h summing to 100 kg/h, giving a measured-minus-reconciled product-A residual of +3 kg/h without altering feed measurements to force agreement",
+            "Reconciled product (A, B, S) = (38, 30, 20) kg/h because B and S cancel in total closure"
+          ],
+          "points": 1
+        },
+        {
+          "id": "lab02_residual_and_component_check",
+          "type": "single_choice",
+          "prompt": "In LAB-02, feeds sum to reconciled product (A, B, S) = (40, 35, 25) kg/h (100 kg/h total), while measured product total is 102 kg/h and measured product (A, B, S) equal (40, 35, 25) kg/h. How should the +2 kg/h total residual be interpreted?",
+          "options": [
+            "It is a descriptive comparison statistic (102 − 100 = +2 kg/h) showing internal row inconsistency against component sum 40 + 35 + 25 = 100 kg/h, not a new physical stream and not unique proof of which single instrument carries bias without covariance evidence",
+            "It proves exactly 2 kg/h of unmeasured species S accumulated inside the steady mixer",
+            "It proves with 95% statistical confidence that the product totalizer has a +2.0% calibration drift",
+            "It should be absorbed by increasing reconciled product total to 102 kg/h while leaving reconciled A, B, and S unchanged"
+          ],
+          "points": 1
+        },
+        {
+          "id": "lab03_missing_fields_and_correlation",
+          "type": "single_choice",
+          "prompt": "In LAB-03, feed-2 has blank measured_total_kg_h (reconciled 28 + 35 + 7 = 70 kg/h) and product has blank measured_B_kg_h (reconciled 12 + 35 = 47 kg/h). How must blank fields and all nine CSV rows be documented?",
+          "options": [
+            "Replace blank cells with 0 kg/h so every residual can be plotted across all 9 independent observations",
+            "Copy balance-derived 70 kg/h and 47 kg/h directly into the measured columns so LAB-03 achieves zero residuals",
+            "Pool all 9 rows across LAB-01 through LAB-03 as 9 independent replicates to estimate standard error of closure",
+            "Keep blank measured fields explicitly unknown (never zero and never overwritten with balance-derived 70 or 47 kg/h), and report per-scenario closure descriptively because rows within each scenario are correlated records rather than independent replicates"
+          ],
+          "points": 1
+        },
+        {
+          "id": "reconciliation_nonoperational_boundary",
+          "type": "single_choice",
+          "prompt": "After independently verifying total and component closure across LAB-01 through LAB-03, which engineering and safety boundary remains mandatory?",
+          "options": [
+            "Closing all nine rows validates process-plant instrumentation and authorizes controller setpoint deployment",
+            "All rows use synthetic generic species A, B, and S in an unreviewed, formative-only exercise; deterministic arithmetic closure is not proof of safe or feasible operation, sensor calibration validity, equipment sizing, or release approval",
+            "Reconciled flows establish uncertainty-qualified covariance estimates suitable for plant operating targets",
+            "Zero reconciled balance error certifies inherently safe mixing and compliance with process-safety standards"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "chemical-engineering-foundations-7-objective-1",
+        "chemical-engineering-foundations-7-objective-2",
+        "chemical-engineering-foundations-7-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "lab01_component_closure_and_residual",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "lab02_residual_and_component_check",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "lab03_missing_fields_and_correlation",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "reconciliation_nonoperational_boundary",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "lab01_component_closure_and_residual",
+            "criterion": "Computes LAB-01 reconciled product (38, 42, 20) kg/h (total 100 kg/h) and measured-minus-reconciled A residual +3 kg/h without mutating feed data.",
+            "points": 1,
+            "evidence": [
+              "Reconciled product A = 20 + 18 = 38, B = 42, S = 20 kg/h (sum = 100 kg/h)",
+              "Residual_A = 41 − 38 = +3 kg/h; measured feed rows remain intact"
+            ]
+          },
+          {
+            "id": "lab02_residual_and_component_check",
+            "criterion": "Interprets LAB-02 +2 kg/h total residual as a descriptive discrepancy against the 100 kg/h component sum rather than a physical stream or unique sensor diagnosis.",
+            "points": 1,
+            "evidence": [
+              "102 − 100 = +2 kg/h discrepancy against 40 + 35 + 25 = 100 kg/h",
+              "Deterministic closure lacks sensor covariance needed to isolate a single instrument"
+            ]
+          },
+          {
+            "id": "lab03_missing_fields_and_correlation",
+            "criterion": "Preserves LAB-03 blank measured fields as unknown (never zero or overwritten with 70/47 kg/h) and discloses correlated within-scenario rows.",
+            "points": 1,
+            "evidence": [
+              "LAB-03-feed-2 measured_total and LAB-03-product measured_B remain blank/unknown",
+              "9 rows across 3 scenarios are correlated records, not independent replicates"
+            ]
+          },
+          {
+            "id": "reconciliation_nonoperational_boundary",
+            "criterion": "Enforces formative-only, unreviewed, non-operational boundaries separating synthetic arithmetic closure from safe/feasible operation or release approval.",
+            "points": 1,
+            "evidence": [
+              "Generic synthetic species A, B, and S only",
+              "Arithmetic closure is not proof of safe or feasible operation or release approval"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Keep measured and reconciled columns separate, use residual = measured − reconciled, never replace blanks with zero or derived values, and distinguish correlated scenario rows from independent replicates.",
+        "solution": "LAB-01 reconciles to (A, B, S) = (38, 42, 20) kg/h (total 100 kg/h) with product-A residual +3 kg/h. LAB-02's +2 kg/h total residual flags internal row inconsistency against 40 + 35 + 25 = 100 kg/h without uniquely diagnosing a sensor. LAB-03 keeps blank measured cells unknown (never zero or copied from reconciled 70 and 47 kg/h) across correlated scenario rows. Arithmetic closure in this unreviewed, formative-only synthetic lab never proves safe or feasible operation.",
+        "lesson_ids": [
+          "chemical-engineering-foundations-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-28 (0.5.0): Wave 20D-2 original synthetic chemical engineering four-criterion structured analytic-rubric item authored with AI assistance; all streams and generic species A/B/S are synthetic; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-engineering-foundations-14:surge-dynamics-inherent-safety-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion dynamic surge-buffering and inherent-safety synthesis audit for a conceptual liquid surge vessel handling generic synthetic species A, B, and S.",
+      "response_fields": [
+        {
+          "id": "surge_step_and_torricelli_comparison",
+          "type": "single_choice",
+          "prompt": "A synthetic surge vessel holds steady liquid volume V₀ = 16.0 m³ at nominal flow F₀ = 4.0 m³/h. Compare its linear proportional time constant τ_lin = V₀ / F₀ against its linearized turbulent gravity-drained (Torricelli, F_out ∝ √h) time constant τ_Torr = 2 V₀ / F₀, and evaluate linear outlet flow F_out(4.0 h) after a step ΔF = +2.0 m³/h.",
+          "options": [
+            "τ_lin = 4.0 h, τ_Torr = 2.0 h (halving under √h), and F_out(4.0 h) = 4.736 m³/h",
+            "τ_lin = 4.0 h, τ_Torr = 8.0 h (doubling because dF_out/dh = F₀/(2 h₀)), and linear F_out(4.0 h) = 4.0 + 2.0(1 − e⁻¹) = 5.264 m³/h (63.2% of the step shift)",
+            "τ_lin = 4.0 h, τ_Torr = 4.0 h, and linear F_out(4.0 h) = 6.000 m³/h because one time constant completes 100% of a step change",
+            "τ_lin = 0.25 h, τ_Torr = 0.50 h, and linear F_out(4.0 h) = 5.264 m³/h"
+          ],
+          "points": 1
+        },
+        {
+          "id": "attenuation_holdup_inversion",
+          "type": "single_choice",
+          "prompt": "For nominal flow F₀ = 8.0 m³/h facing sinusoidal inlet oscillation at ω = 2.0 rad/h, what exact minimum linear holdup V_eff,min = (F₀/ω)√(AR_max⁻² − 1) satisfies AR_max = 0.25, and how does it compare with the high-frequency asymptote F₀/(ω·AR_max)?",
+          "options": [
+            "V_eff,min = 16.00 m³ exactly, matching the high-frequency asymptote with zero discrepancy",
+            "V_eff,min = 60.00 m³ (forgetting the square root around AR_max⁻² − 1 = 15)",
+            "V_eff,min = 12.00 m³ (using √(1/0.25 − 1) = √3 instead of √(1/0.25² − 1) = √15)",
+            "V_eff,min = 4.0√15 = 15.49 m³, whereas the asymptote F₀/(ω·AR_max) = 16.00 m³ omits the −1 term and overstates required inventory by 3.28%, working against inherent-safety minimization"
+          ],
+          "points": 1
+        },
+        {
+          "id": "inherent_safety_and_flashing_flux",
+          "type": "single_choice",
+          "prompt": "A conceptual flashing two-phase benchmark applies homogeneous-equilibrium ratio χ_2ph = 0.36 to a single-phase vapor reference flux G_ref = 500 kg/(m²·s). What is G_2ph, and what architectural tension links surge holdup to the inherent-safety hierarchy?",
+          "options": [
+            "G_2ph = 180 kg/(m²·s) (single-phase vapor flux overstates flashing discharge per unit area by 2.78×); larger surge holdup lowers cyclic AR while directly opposing inherent-safety Minimization (layer 1, prioritized ahead of passive, active, and procedural layers) by enlarging stored inventory",
+            "G_2ph = 1389 kg/(m²·s) (dividing G_ref by χ_2ph), and larger holdup always improves inherent safety by eliminating all process hazards",
+            "G_2ph = 180 kg/(m²·s), and procedural operator rounds sit above inherent-safety Minimization as the primary risk-reduction layer",
+            "G_2ph = 500 kg/(m²·s) because two-phase flashing leaves critical mass flux identical to single-phase vapor flow"
+          ],
+          "points": 1
+        },
+        {
+          "id": "dynamics_nonoperational_safety_boundary",
+          "type": "single_choice",
+          "prompt": "Which failure modes and non-operational boundaries restrict applying these linear surge and conceptual flashing-ratio calculations?",
+          "options": [
+            "Linear superposition holds across overflow, empty-tank, and valve-saturation limits, and G_2ph directly sizes plant relief valves",
+            "Passing the AR_max = 0.25 check establishes controller tuning parameters and safe plant operating targets",
+            "Hard tank limits, interacting recycle lags, fast exothermic runaway, and non-equilibrium two-phase slip invalidate reduced linear/ratio models; all calculations remain synthetic, unreviewed, and formative-only with generic species A, B, and S, supplying no controller tuning, relief-valve area sizing, line/pump sizing, operating targets, or safety/release approval",
+            "Conceptual inherent-safety hierarchy checklists replace qualified hazard analysis and human safety review"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "chemical-engineering-foundations-14-objective-1",
+        "chemical-engineering-foundations-14-objective-2",
+        "chemical-engineering-foundations-14-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "surge_step_and_torricelli_comparison",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "attenuation_holdup_inversion",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "inherent_safety_and_flashing_flux",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "dynamics_nonoperational_safety_boundary",
+            "type": "single_choice",
+            "answer": 2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "surge_step_and_torricelli_comparison",
+            "criterion": "Computes τ_lin = 4.0 h vs linearized Torricelli τ_Torr = 8.0 h and first-order step response F_out(4.0 h) = 5.264 m³/h.",
+            "points": 1,
+            "evidence": [
+              "τ_lin = 16.0/4.0 = 4.0 h; τ_Torr = 2 V₀/F₀ = 8.0 h",
+              "F_out(4.0 h) = 4.0 + 2.0(1 − e⁻¹) = 5.264 m³/h"
+            ]
+          },
+          {
+            "id": "attenuation_holdup_inversion",
+            "criterion": "Inverts AR_max = 0.25 to exact V_eff,min = 4.0√15 = 15.49 m³ and quantifies the +3.28% inventory overstatement of the 16.00 m³ asymptote.",
+            "points": 1,
+            "evidence": [
+              "V_eff,min = (8.0/2.0)√(16 − 1) = 15.49 m³",
+              "Asymptote 16.00 m³ inflates holdup by 3.28% against minimization"
+            ]
+          },
+          {
+            "id": "inherent_safety_and_flashing_flux",
+            "criterion": "Computes G_2ph = 180 kg/(m²·s) (2.78× below vapor benchmark) and articulates the surge-attenuation vs inherent-safety Minimization tension.",
+            "points": 1,
+            "evidence": [
+              "G_2ph = 0.36 × 500 = 180 kg/(m²·s)",
+              "Larger holdup attenuates ω fluctuations while conflicting with layer-1 Minimization"
+            ]
+          },
+          {
+            "id": "dynamics_nonoperational_safety_boundary",
+            "criterion": "Names nonlinear/multiphase model breakdowns and enforces non-operational, no-relief-sizing, no-controller-tuning, no-safety-approval scope.",
+            "points": 1,
+            "evidence": [
+              "Saturation, recycle feedback, runaway, and flashing slip break reduced models",
+              "No relief sizing, controller tuning, operating targets, or safety/release approval"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check τ_Torr = 2 V₀/F₀ for √h outflow, keep the −1 inside √(AR_max⁻² − 1), multiply G_ref by χ_2ph < 1, and enforce non-operational safety boundaries.",
+        "solution": "Linear τ_lin = 4.0 h doubles to τ_Torr = 8.0 h under Torricelli linearization, and F_out(4.0 h) = 4.0 + 2.0(1 − e⁻¹) = 5.264 m³/h. Exact inversion yields V_eff,min = 4.0√15 = 15.49 m³ (3.28% below the 16.00 m³ asymptote). Scaling G_ref = 500 by χ_2ph = 0.36 gives G_2ph = 180 kg/(m²·s), while larger holdup opposes inherent-safety Minimization. All results stay synthetic, unreviewed, and formative-only with no relief sizing, controller tuning, or safety approval.",
+        "lesson_ids": [
+          "chemical-engineering-foundations-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-28 (0.5.0): Wave 20D-2 original synthetic chemical engineering four-criterion structured analytic-rubric item authored with AI assistance; all streams and generic species A/B/S are synthetic; no external problem, code or dataset imported."
+        ]
+      }
     }
   ]
 }

@@ -6302,6 +6302,282 @@
           "2026-12-25 (0.3.0): Original synthetic nonclinical medicinal chemistry interactive graph item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "medicinal-chemistry-13:sar-adme-trace-reconciliation-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion quantitative reconciliation audit across labs/sar-adme-traces.csv (synthetic records MC01–MC06 spanning congeneric quinazoline-series and indole-series).",
+      "response_fields": [
+        {
+          "id": "mc04_cheng_prusoff_mismatch",
+          "type": "single_choice",
+          "prompt": "In record MC04 (ic50_nM = 120.0 nM, substrate_uM = 40.0 μM, km_uM = 10.0 μM, recorded_ki_nM = 80.0 nM), how does competitive Cheng–Prusoff K_i,pred = IC_50/(1 + [S]/K_m) compare against recorded_ki_nM, and what does this discrepancy diagnose?",
+          "options": [
+            "K_i,pred = 80.0 nM matches recorded_ki_nM = 80.0 nM once [S]/K_m = 4.0 is inverted",
+            "K_i,pred = 30.0 nM sits 2.67× below recorded_ki_nM = 80.0 nM because the +1 term in Cheng–Prusoff is omitted at high substrate",
+            "K_i,pred = 24.0 nM sits 3.33× (+56.0 nM) below recorded_ki_nM = 80.0 nM while MC04's CL_int,u (120.0 μL/(min·mg)) and PAMPA P_e (11.97 × 10⁻⁶ cm/s) reconcile cleanly, diagnosing noncompetitive/uncompetitive kinetics, slow-onset pre-incubation, or tight-binding [E]_T depletion in the biochemical channel",
+            "K_i,pred = 24.0 nM proves the entire MC04 row is corrupted and forces rejection of its calibrated microsomal and PAMPA records"
+          ],
+          "points": 1
+        },
+        {
+          "id": "mc02_clearance_and_pampa_reconciliation",
+          "type": "single_choice",
+          "prompt": "For record MC02 (t_1/2 = 34.657 min, C_prot = 0.50 mg/mL, f_u,inc = 0.40; PAMPA V_D = V_A = 0.200 mL, A = 0.300 cm², t = 14400 s, C_D,0 = 100.0 μM, C_A = 21.5 μM), verify unbound microsomal CL_int,u and PAMPA P_e.",
+          "options": [
+            "CL_int,u = 100.0 μL/(min·mg) (omitting f_u,inc = 0.40 would understate clearance 2.50× as 40.0 μL/(min·mg)) and PAMPA P_e = 13.01 × 10⁻⁶ cm/s (C_eq = 50.0 μM), both reconciling MC02 exactly",
+            "CL_int,u = 40.0 μL/(min·mg) and PAMPA P_e = 13.01 × 10⁻⁶ cm/s because f_u,inc multiplies in the numerator",
+            "CL_int,u = 100.0 μL/(min·mg) and PAMPA P_e = 8.93 × 10⁻⁶ cm/s because C_eq equals C_D,0 = 100.0 μM",
+            "CL_int,u = 250.0 μL/(min·mg) and PAMPA P_e = 26.02 × 10⁻⁶ cm/s after dropping the logarithm in PAMPA"
+          ],
+          "points": 1
+        },
+        {
+          "id": "mc05_blank_pampa_and_series_provenance",
+          "type": "single_choice",
+          "prompt": "Record MC05 (indole-series, ic50_nM = 72.0 nM, [S] = 45.0 μM, K_m = 15.0 μM, t_1/2 = 38.508 min, C_prot = 0.50 mg/mL, f_u,inc = 0.45) leaves pampa_ca_uM and recorded_pe_1e6_cm_s blank (evidence_status = pampa-channel-unrecorded). Which reconciliation protocol preserves evidence integrity?",
+          "options": [
+            "Substitute 0.0 into pampa_ca_uM and recorded_pe_1e6_cm_s so MC05 is scored as impermeable and treat MC01–MC06 as 6 independent random chemical scaffolds",
+            "Retain MC05's consistent K_i = 18.0 nM and CL_int,u = 80.0 μL/(min·mg), keep PAMPA explicitly unrecorded without zero-imputation, and recognize quinazoline-series (MC01–MC03) and indole-series (MC04–MC06) as correlated congeneric series rather than 6 independent scaffolds",
+            "Impute MC06's PAMPA P_e = 16.61 × 10⁻⁶ cm/s into MC05 because both belong to indole-series",
+            "Discard MC05's calibrated K_i and CL_int,u measurements since incomplete rows cannot enter any SAR table"
+          ],
+          "points": 1
+        },
+        {
+          "id": "nonclinical_nonpreparative_scope_gate",
+          "type": "single_choice",
+          "prompt": "After reconciling Cheng–Prusoff K_i, unbound CL_int,u, and PAMPA P_e across MC01–MC06, what experimental limitation and scope boundary remain strictly mandatory?",
+          "options": [
+            "Reconciling synthetic K_i, CL_int,u, and PAMPA P_e validates LC-MS/MS bioanalytical assays and supports regulatory marketing submissions",
+            "High PAMPA P_e in MC06 proves clinical oral absorption and establishes patient administration schedules",
+            "Reconciled quinazoline and indole traces provide wet-lab preparative synthesis routes and purification parameters",
+            "These deterministic synthetic traces omit LC-MS/MS analytical noise, nonspecific membrane retention, and unstirred-water-layer hydrodynamics; all content remains unreviewed, formative-only educational modeling strictly excluding preparative synthesis recipes, clinical trials, FDA/EMA regulatory filings, commercialization, and patient-directed dosing"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "medicinal-chemistry-13-objective-1",
+        "medicinal-chemistry-13-objective-2",
+        "medicinal-chemistry-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mc04_cheng_prusoff_mismatch",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "mc02_clearance_and_pampa_reconciliation",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "mc05_blank_pampa_and_series_provenance",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "nonclinical_nonpreparative_scope_gate",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "mc04_cheng_prusoff_mismatch",
+            "criterion": "Recomputes MC04 competitive K_i = 24.0 nM vs. recorded 80.0 nM (3.33×) and isolates the biochemical-channel mismatch.",
+            "points": 1,
+            "evidence": [
+              "K_i,pred = 120.0 / (1 + 40/10) = 24.0 nM vs. recorded 80.0 nM (3.33×)",
+              "diagnoses noncompetitive/uncompetitive, slow-onset, or Morrison depletion while keeping valid ADME channels"
+            ]
+          },
+          {
+            "id": "mc02_clearance_and_pampa_reconciliation",
+            "criterion": "Verifies MC02 unbound CL_int,u = 100.0 μL/(min·mg) (with f_u,inc bias check) and PAMPA P_e = 13.01 × 10⁻⁶ cm/s.",
+            "points": 1,
+            "evidence": [
+              "CL_int,u = 1000 ln(2)/(34.657 × 0.50 × 0.40) = 100.0 μL/(min·mg) vs. 40.0 without f_u,inc",
+              "PAMPA P_e = 13.01 × 10⁻⁶ cm/s using C_eq = 50.0 μM"
+            ]
+          },
+          {
+            "id": "mc05_blank_pampa_and_series_provenance",
+            "criterion": "Retains MC05 valid K_i/CL_int,u, preserves blank PAMPA unrecorded, and flags congeneric series correlation.",
+            "points": 1,
+            "evidence": [
+              "MC05 K_i = 18.0 nM and CL_int,u = 80.0 μL/(min·mg) retained without imputing PAMPA = 0",
+              "quinazoline-series and indole-series are correlated congeneric series"
+            ]
+          },
+          {
+            "id": "nonclinical_nonpreparative_scope_gate",
+            "criterion": "Identifies omitted analytical/hydrodynamic effects and enforces nonclinical, non-dosing, non-preparative scope.",
+            "points": 1,
+            "evidence": [
+              "omits LC-MS/MS noise, membrane retention, and unstirred-water-layer effects",
+              "excludes preparative synthesis recipes, clinical trials, FDA/EMA filings, commercialization, and patient-directed dosing"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check MC04's 120/(1+4) against 80 nM, verify MC02's f_u,inc = 0.40 correction and PAMPA C_eq = 50 μM, keep MC05's blank PAMPA unrecorded across correlated analog series, and enforce the nonclinical scope boundary.",
+        "solution": "MC04 predicts competitive K_i = 24.0 nM vs. recorded 80.0 nM (3.33× gap) while ADME channels agree, flagging kinetic mechanism or tight-binding mismatch. MC02 reconciles CL_int,u = 100.0 μL/(min·mg) (2.50× above apparent 40.0) and P_e = 13.01 × 10⁻⁶ cm/s. MC05 retains K_i = 18.0 nM and CL_int,u = 80.0 μL/(min·mg) while keeping blank PAMPA unrecorded across correlated congeneric series. All results stay strictly synthetic, unreviewed, formative-only, and nonclinical.",
+        "lesson_ids": [
+          "medicinal-chemistry-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-28 (0.4.0): Original synthetic medicinal-chemistry four-criterion structured analytic-rubric item authored with AI assistance for Wave 20D-1; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "medicinal-chemistry-16:assay-artifact-identifiability-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion quantitative assay-artifact and parameter-identifiability audit covering Morrison enzyme-depletion dilution, Cheng–Prusoff substrate titration, microsomal C_prot / f_u,inc invariance, and jump-dilution reversibility in synthetic biochemical assays.",
+      "response_fields": [
+        {
+          "id": "morrison_enzyme_dilution_probe",
+          "type": "single_choice",
+          "prompt": "At enzyme concentration [E]_T = 50.0 nM, tight-binding Model T1 (K_i^app = 15.0 nM, IC_50 = K_i^app + [E]_T/2) and classical Model C2 (K_i^app = 40.0 nM, negligible depletion) both give IC_50 = 40.0 nM. Diluting enzyme tenfold to [E]_T = 5.00 nM yields what diverging IC_50 values and separation?",
+          "options": [
+            "Both T1 and C2 drop tenfold to IC_50 = 4.00 nM because lower enzyme density lowers inhibitor demand proportionally",
+            "T1 drops to IC_50 = 17.5 nM whereas classical C2 remains fixed at IC_50 = 40.0 nM, opening an unambiguous 22.5 nM (2.29×) discrimination gap",
+            "T1 remains fixed at 40.0 nM whereas C2 rises to 62.5 nM due to reduced substrate turnover",
+            "T1 drops to 15.0 nM identically equal to K_i^app while C2 drops to 20.0 nM"
+          ],
+          "points": 1
+        },
+        {
+          "id": "substrate_titration_mechanism_split",
+          "type": "single_choice",
+          "prompt": "At [S] = K_m = 25.0 μM, competitive Model Comp (K_i = 12.0 nM) and uncompetitive Model Uncomp (K_i' = 12.0 nM) both give IC_50 = 24.0 nM. Raising substrate to [S] = 4 K_m = 100.0 μM yields what opposite IC_50 shifts and ratio?",
+          "options": [
+            "Comp rises to IC_50 = 60.0 nM (12.0 × 5) while Uncomp falls to IC_50 = 15.0 nM (12.0 × 1.25), creating a 4.00× separation in opposite directions",
+            "Both Comp and Uncomp rise equally to IC_50 = 60.0 nM because higher [S] always outcompetes inhibitor binding",
+            "Comp falls to IC_50 = 15.0 nM while Uncomp rises to IC_50 = 60.0 nM because substrate stabilizes the free enzyme",
+            "Comp stays at 24.0 nM while Uncomp rises to 48.0 nM (2.00× ratio)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "cprot_fu_inc_and_jump_dilution_diagnostics",
+          "type": "single_choice",
+          "prompt": "A synthetic compound gives microsomal t_1/2 = 34.66 min at C_prot = 0.25 mg/mL (f_u,inc = 0.80) and t_1/2 = 13.86 min at C_prot = 1.00 mg/mL (f_u,inc = 0.50). Separately, a 100× rapid jump dilution into excess substrate restores full enzyme velocity exponentially with k_rec = 0.01155 min⁻¹. What do both orthogonal probes confirm?",
+          "options": [
+            "Apparent CL_int,app drops from 80.0 to 50.0 μL/(min·mg) proving CYP enzyme saturation, and exponential recovery proves permanent irreversible covalent inactivation",
+            "Unbound CL_int,u doubles from 50.0 to 100.0 μL/(min·mg) across C_prot, and k_rec = 0.01155 min⁻¹ proves fast-equilibrium competitive binding (t_1/2,off < 1 s)",
+            "Apparent CL_int,app drops from 80.0 to 50.0 μL/(min·mg) due to lipid binding while unbound CL_int,u = 100.0 μL/(min·mg) stays strictly invariant across C_prot, and full jump-dilution recovery (t_1/2,off = 60.0 min, τ = 86.6 min) confirms slow-binding reversible inhibition rather than irreversible covalent adduction",
+            "Both probes remain degenerate because neither C_prot titration nor jump dilution separates nonspecific binding from covalent bond formation"
+          ],
+          "points": 1
+        },
+        {
+          "id": "medchem_identifiability_scope_boundary",
+          "type": "single_choice",
+          "prompt": "Once [E]_T-dilution, [S]/K_m-titration, C_prot–f_u,inc invariance, and jump dilution uniquely discriminate competing synthetic assay models, which scope boundary remains strictly binding?",
+          "options": [
+            "Breaking Morrison and Cheng–Prusoff degeneracies validates clinical efficacy predictions and supports regulatory NDA submissions",
+            "Confirming invariant CL_int,u = 100.0 μL/(min·mg) establishes patient dosing protocols and GMP lot release criteria",
+            "Distinguishing reversible slow-off binders from covalent warheads supplies wet-lab synthesis procedures and commercialization clearance",
+            "These orthogonal probes establish mathematical parameter identifiability only within idealized synthetic equations and remain unreviewed, formative-only educational abstractions strictly excluding clinical trials, FDA/EMA regulatory filings, wet-lab preparative synthesis recipes, commercialization, and patient-directed dosing"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "medicinal-chemistry-16-objective-1",
+        "medicinal-chemistry-16-objective-2",
+        "medicinal-chemistry-16-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "morrison_enzyme_dilution_probe",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "substrate_titration_mechanism_split",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "cprot_fu_inc_and_jump_dilution_diagnostics",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "medchem_identifiability_scope_boundary",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "morrison_enzyme_dilution_probe",
+            "criterion": "Separates Morrison tight-binding T1 (17.5 nM) from classical C2 (40.0 nM) upon 10× enzyme dilution.",
+            "points": 1,
+            "evidence": [
+              "T1: IC_50 = 15.0 + 5.00/2 = 17.5 nM vs. C2 fixed at 40.0 nM",
+              "22.5 nM (2.29×) orthogonal separation"
+            ]
+          },
+          {
+            "id": "substrate_titration_mechanism_split",
+            "criterion": "Evaluates diverging competitive (60.0 nM) vs. uncompetitive (15.0 nM) IC_50 shifts at [S] = 4 K_m.",
+            "points": 1,
+            "evidence": [
+              "Comp: 12.0 × (1 + 4) = 60.0 nM; Uncomp: 12.0 × (1 + 1/4) = 15.0 nM",
+              "4.00× opposite-direction separation"
+            ]
+          },
+          {
+            "id": "cprot_fu_inc_and_jump_dilution_diagnostics",
+            "criterion": "Demonstrates invariant unbound CL_int,u = 100.0 μL/(min·mg) across C_prot and slow-reversible jump-dilution recovery (t_1/2,off = 60.0 min).",
+            "points": 1,
+            "evidence": [
+              "CL_int,app shifts 80.0 to 50.0 μL/(min·mg) while CL_int,u = 100.0 μL/(min·mg) stays invariant",
+              "full recovery at k_rec = 0.01155 min⁻¹ (t_1/2,off = 60.0 min, τ = 86.6 min) rules out irreversible covalent inactivation"
+            ]
+          },
+          {
+            "id": "medchem_identifiability_scope_boundary",
+            "criterion": "Enforces idealized synthetic identifiability limits and excludes clinical, regulatory, synthesis, and dosing claims.",
+            "points": 1,
+            "evidence": [
+              "mathematical parameter identifiability in idealized synthetic models only",
+              "excludes clinical trials, FDA/EMA filings, preparative synthesis, commercialization, and patient-directed dosing"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate K_i^app + [E]_T/2 at 5.00 nM, compare 1+[S]/K_m vs. 1+K_m/[S] at 4 K_m, check CL_int,u = 1000 ln(2)/(t_1/2 C_prot f_u,inc) and ln(2)/k_rec, and enforce the nonclinical boundary.",
+        "solution": "Tenfold enzyme dilution splits T1 (17.5 nM) from C2 (40.0 nM; 2.29× gap). Raising [S] to 4 K_m drives Comp to 60.0 nM and Uncomp to 15.0 nM (4.00× split). Across C_prot = 0.25 and 1.00 mg/mL, unbound CL_int,u stays invariant at 100.0 μL/(min·mg) despite lipid-binding shifts in CL_int,app (80.0 vs. 50.0), and jump-dilution recovery (t_1/2,off = 60.0 min) confirms slow-binding reversible inhibition. All conclusions remain strictly synthetic, unreviewed, formative-only, and nonclinical.",
+        "lesson_ids": [
+          "medicinal-chemistry-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-28 (0.4.0): Original synthetic medicinal-chemistry four-criterion structured analytic-rubric item authored with AI assistance for Wave 20D-1; no external dataset imported."
+        ]
+      }
     }
   ]
 }

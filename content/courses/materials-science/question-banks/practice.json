@@ -4230,6 +4230,282 @@
           "2026-12-24 (0.4.0): Original synthetic materials science interactive graph item authored with AI assistance; all materials and measurements are synthetic fictional teaching constructions; no external problem, code or dataset imported."
         ]
       }
+    },
+    {
+      "id": "materials-science-7:multi-technique-characterization-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion quantitative characterization audit across labs/materials-characterization.csv (fictional records C01, C05, and C06 at first-order Bragg wavelength λ = 0.154 nm).",
+      "response_fields": [
+        {
+          "id": "c05_diffraction_and_lattice",
+          "type": "single_choice",
+          "prompt": "Record C05 (fictional Vireolith) has stipulated cubic plane (210) at 2θ = 60.0° and λ = 0.154 nm. Using first-order Bragg geometry d = λ / (2 sin θ) and cubic spacing a = d√(h² + k² + l²), what are d and a?",
+          "options": [
+            "d = 0.0889 nm and a = 0.1988 nm (substituting 2θ = 60.0° directly into sin)",
+            "d = 0.1540 nm (using θ = 30.0°, sin 30.0° = 0.500) and a = 0.1540√5 = 0.3444 nm",
+            "d = 0.1540 nm and a = 0.1540 / √5 = 0.0689 nm (dividing d by √5 instead of multiplying)",
+            "d = 0.1540 nm and a = 0.1540√3 = 0.2667 nm (summing h + k + l = 3 instead of h² + k² + l² = 5)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "c05_mass_loss_and_missing_thermal",
+          "type": "single_choice",
+          "prompt": "For C05 (mass_start = 80.0 mg, mass_end = 79.2 mg, blank thermal_event_c, evidence_status = thermal-event-unknown), what is the relative mass loss and the correct handling of the blank thermal field?",
+          "options": [
+            "1.01% mass loss (dividing by final mass 79.2 mg) and set thermal_event_c = 0 °C so the column is numeric",
+            "0.80% mass loss (using a 100 mg denominator from C01) and impute 260 °C from C04",
+            "1.00% mass loss relative to initial mass ((80.0 − 79.2) / 80.0 × 100%) while preserving thermal_event_c as explicitly unknown without deleting C05's diffraction or mechanical entries",
+            "1.00% mass loss, and remove row C05 entirely because any blank thermal field invalidates Bragg spacing"
+          ],
+          "points": 1
+        },
+        {
+          "id": "c01_c06_channel_separation",
+          "type": "single_choice",
+          "prompt": "Compare fictional C01 (Nivarite: (100), 2θ = 30.0°, 100.0 → 99.0 mg, E = 70.0 GPa, σ_y = 180.0 MPa) against C06 (Zenocarb: (100), 2θ = 35.0°, 90.0 → 88.2 mg, E = 50.0 GPa, σ_y = 120.0 MPa). Which multi-channel conclusion is valid?",
+          "options": [
+            "C01 yields d = a = 0.2975 nm and 1.00% mass loss while C06 yields d = a = 0.2561 nm and 2.00% mass loss; diffraction, TGA mass change, and mechanical modulus/yield remain distinct evidence channels where smaller a does not imply higher stiffness or yield strength",
+            "Because C06 has a smaller cubic spacing a = 0.2561 nm than C01 (0.2975 nm), Bragg geometry guarantees C06 must have higher elastic modulus and yield strength",
+            "Both C01 and C06 exhibit 1.80% mass loss, proving both samples release the same chemical species",
+            "Matching cubic (100) indexing in C01 and C06 uniquely proves both fictional materials share identical composition, texture, and processing history"
+          ],
+          "points": 1
+        },
+        {
+          "id": "characterization_nonoperational_boundary",
+          "type": "single_choice",
+          "prompt": "Once all six synthetic rows in labs/materials-characterization.csv are independently recomputed, which boundary remains mandatory for this lab handoff?",
+          "options": [
+            "Consistent Bragg and TGA arithmetic validates specimen-preparation steps and X-ray diffractometer scan settings",
+            "Reproducing C01–C06 confirms standard-specific compliance and fitness for structural service",
+            "Complete fictional fields on C01–C04 and C06 establish independent experimental replication and material approval",
+            "All records remain synthetic-original fictional teaching constructions in an unreviewed, formative-only course; no instrument operating procedure, acquisition settings, specimen-preparation protocol, phase certification, or material approval is supplied"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "materials-science-7-objective-1",
+        "materials-science-7-objective-2",
+        "materials-science-7-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "c05_diffraction_and_lattice",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "c05_mass_loss_and_missing_thermal",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "c01_c06_channel_separation",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "characterization_nonoperational_boundary",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "c05_diffraction_and_lattice",
+            "criterion": "Computes C05 first-order Bragg spacing d = 0.1540 nm using θ = 30.0° and cubic (210) lattice parameter a = 0.3444 nm.",
+            "points": 1,
+            "evidence": [
+              "θ = 2θ/2 = 30.0°, d = 0.154 / (2 × 0.5) = 0.1540 nm",
+              "a = d√(2² + 1² + 0²) = 0.1540√5 = 0.3444 nm"
+            ]
+          },
+          {
+            "id": "c05_mass_loss_and_missing_thermal",
+            "criterion": "Computes C05 mass loss 1.00% on its own initial mass and preserves the blank thermal-event cell as unknown without discarding valid channels.",
+            "points": 1,
+            "evidence": [
+              "(80.0 − 79.2) / 80.0 × 100% = 1.00%",
+              "thermal_event_c stays thermal-event-unknown (never 0 °C or imputed)"
+            ]
+          },
+          {
+            "id": "c01_c06_channel_separation",
+            "criterion": "Recomputes C01 (a = 0.2975 nm, 1.00% loss) and C06 (a = 0.2561 nm, 2.00% loss) while keeping diffraction, mass-loss, and mechanical channels distinct.",
+            "points": 1,
+            "evidence": [
+              "C01: d = a = 0.2975 nm, 1.00% mass loss; C06: d = a = 0.2561 nm, 2.00% mass loss",
+              "Smaller cubic a in C06 coexists with lower E (50 vs 70 GPa) and σ_y (120 vs 180 MPa)"
+            ]
+          },
+          {
+            "id": "characterization_nonoperational_boundary",
+            "criterion": "Enforces synthetic-original, unreviewed, formative-only boundaries excluding instrument operation, acquisition settings, and material approval.",
+            "points": 1,
+            "evidence": [
+              "No instrument operating procedure or specimen-preparation protocol",
+              "No standard-specific compliance or material approval"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Halve 2θ before evaluating sin(θ), normalize each TGA loss by that row's own initial mass, keep blank thermal fields unknown, and separate structural, thermal, and mechanical channels.",
+        "solution": "For C05, θ = 30.0° yields d = 0.1540 nm and a = 0.1540√5 = 0.3444 nm, with (80.0 − 79.2)/80.0 = 1.00% mass loss while thermal_event_c stays unknown. Comparing C01 (a = 0.2975 nm, 1.00% loss) and C06 (a = 0.2561 nm, 2.00% loss) confirms diffraction, TGA, and mechanical channels are distinct and non-interchangeable. All rows remain synthetic, unreviewed, formative-only teaching data with no instrument operating procedure or material approval.",
+        "lesson_ids": [
+          "materials-science-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-28 (0.5.0): Wave 20D-2 original synthetic materials science four-criterion structured analytic-rubric item authored with AI assistance; all materials and measurements are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "materials-science-14:lot-screening-weibull-synthesis-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion cumulative synthesis audit of synthetic candidate lots Lot S1 through Lot S4 against the stipulated hard gates (2√(Dt) ≥ 0.35 mm, uniform corrosion i_corr ≤ 0.25 A/m², Weibull failure probability P_f(125 MPa) ≤ 10%, and complete non-blank records).",
+      "response_fields": [
+        {
+          "id": "lot_s3_s4_xrd_and_diffusion",
+          "type": "single_choice",
+          "prompt": "For Lot S3 (cubic (111), 2θ = 38.0° at λ = 0.154 nm; D = 1.2 × 10⁻¹¹ m²/s, t = 4900 s) and Lot S1 (D = 2.5 × 10⁻¹¹ m²/s, t = 3600 s), what are Lot S3's lattice parameter a and the nonsteady diffusion lengths 2√(Dt) for Lot S3 and Lot S1?",
+          "options": [
+            "Lot S3 has a = 0.2365 nm (omitting √3) and 2√(Dt) = 0.242 mm (omitting the factor of 2), failing the 0.35 mm gate",
+            "Lot S3 has a = 0.4096 nm, while 2√(Dt) equals 0.300 mm for Lot S1 and 0.242 mm for Lot S3, disqualifying both lots",
+            "Lot S3 has d = 0.2365 nm and a = 0.4096 nm; 2√(Dt) = 0.485 mm for Lot S3 and 0.600 mm for Lot S1, so both clear the 0.35 mm diffusion gate under constant-D semi-infinite assumptions",
+            "Lot S3 has a = 0.7095 nm (multiplying d by 3 instead of √3) and 2√(Dt) = 0.970 mm"
+          ],
+          "points": 1
+        },
+        {
+          "id": "weibull_scatter_comparison",
+          "type": "single_choice",
+          "prompt": "At reference tensile stress σ = 125 MPa, compare Weibull failure probability P_f = 1 − exp[−(σ/σ₀)^m] for Lot S1 (σ₀ = 280 MPa, m = 6) versus Lot S3 (σ₀ = 250 MPa, m = 4) against the 10% brittle survival gate.",
+          "options": [
+            "Lot S1 gives P_f = 0.788% and Lot S3 gives P_f = 6.06%; both clear the 10% gate, with Lot S3 carrying roughly 7.68× higher brittle failure probability due to lower σ₀ and smaller modulus m",
+            "Lot S1 gives P_f = 99.2% and Lot S3 gives P_f = 93.9% (confusing survival probability exp[−(σ/σ₀)^m] with failure probability)",
+            "Lot S1 gives P_f = 6.06% and Lot S3 gives P_f = 0.788% because a smaller Weibull modulus m narrows brittle scatter",
+            "Lot S1 and Lot S3 both exceed 10% failure probability at 125 MPa because σ is half of σ₀"
+          ],
+          "points": 1
+        },
+        {
+          "id": "hard_gate_disqualification_and_ashby_tradeoff",
+          "type": "single_choice",
+          "prompt": "Lot S2 has i_corr = 0.42 A/m² and P_f(125 MPa) = 0.0542% (σ₀ = 320 MPa, m = 8), while Lot S4 has 2√(Dt) = 0.506 mm and a blank corrosion field (corrosion-evidence-unknown). Which screening disposition and Ashby beam index (M_beam = E^(1/2)/ρ) rule apply?",
+          "options": [
+            "Lot S2 passes because its 0.0542% Weibull failure risk offsets its 0.42 A/m² corrosion rate in a weighted score",
+            "Lot S4 passes once its blank corrosion entry is entered as 0.00 A/m², leaving Lots S1, S3, and S4 eligible",
+            "A superior beam Ashby index M_beam = E^(1/2)/ρ automatically waives a failed corrosion or unknown-evidence gate for lightweight bending designs",
+            "Lot S2 is disqualified for exceeding i_corr ≤ 0.25 A/m², Lot S4 stays ineligible with corrosion-evidence-unknown (never zero), only Lots S1 and S3 pass all hard gates, and an attractive M_beam = E^(1/2)/ρ never overrides a failed or unknown gate"
+          ],
+          "points": 1
+        },
+        {
+          "id": "nonoperational_synthesis_boundary",
+          "type": "single_choice",
+          "prompt": "Between eligible synthetic lots Lot S1 and Lot S3, which evidence gaps and non-operational boundaries must the final synthesis dossier state?",
+          "options": [
+            "Clearing all four synthetic gates certifies Lot S1 for field service and provides a validated heat-treatment thermal cycle",
+            "The dossier keeps uniform anodic corrosion (Lot S1 higher i_corr) separate from brittle scatter (Lot S3 higher P_f), lists unmeasured channels (cyclic fatigue, pitting threshold E_pit, spinodal aging, joining), and affirms zero-credit, unreviewed, formative-only status with no heat-treatment recipe, fabrication settings, compliance, or material approval",
+            "Lot S3's lower uniform corrosion current density proves immunity to localized pitting and crevice corrosion in chloride service",
+            "Reproducing the lot table constitutes qualified engineering review and procurement sign-off"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "materials-science-14-objective-1",
+        "materials-science-14-objective-2",
+        "materials-science-14-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "lot_s3_s4_xrd_and_diffusion",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "weibull_scatter_comparison",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "hard_gate_disqualification_and_ashby_tradeoff",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "nonoperational_synthesis_boundary",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "lot_s3_s4_xrd_and_diffusion",
+            "criterion": "Computes Lot S3 cubic (111) lattice parameter a = 0.4096 nm and nonsteady diffusion depths 2√(Dt) = 0.485 mm (S3) and 0.600 mm (S1) under constant-D assumptions.",
+            "points": 1,
+            "evidence": [
+              "Lot S3: d = 0.154/(2 sin 19.0°) = 0.2365 nm, a = d√3 = 0.4096 nm",
+              "2√(Dt): S3 = 0.485 mm, S1 = 0.600 mm (both ≥ 0.35 mm)"
+            ]
+          },
+          {
+            "id": "weibull_scatter_comparison",
+            "criterion": "Computes Weibull failure probabilities P_f(125 MPa) = 0.788% (Lot S1) and 6.06% (Lot S3), recognizing the 7.68× brittle-risk ratio.",
+            "points": 1,
+            "evidence": [
+              "Lot S1: 1 − exp[−(125/280)^6] = 0.788%",
+              "Lot S3: 1 − exp[−(125/250)^4] = 6.06% (ratio 7.68×)"
+            ]
+          },
+          {
+            "id": "hard_gate_disqualification_and_ashby_tradeoff",
+            "criterion": "Disqualifies Lot S2 (i_corr = 0.42 > 0.25 A/m²), preserves Lot S4 as corrosion-evidence-unknown, selects only S1 and S3, and enforces that Ashby M_beam never waives hard gates.",
+            "points": 1,
+            "evidence": [
+              "Lot S2 fails hard corrosion gate despite P_f = 0.0542%",
+              "Lot S4 blank corrosion stays unknown (never 0); M_beam cannot override failed gates"
+            ]
+          },
+          {
+            "id": "nonoperational_synthesis_boundary",
+            "criterion": "Separates uniform corrosion vs brittle scatter trade-offs, names unmeasured failure channels, and enforces non-operational, no-recipe, no-approval scope.",
+            "points": 1,
+            "evidence": [
+              "Unmeasured fatigue, E_pit pitting, spinodal aging, and joining remain open",
+              "No heat-treatment recipe, fabrication settings, compliance, or material approval"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check a = d√3 for cubic (111) at θ = 19.0°, include the factor of 2 in 2√(Dt), evaluate 1 − exp[−(σ/σ₀)^m] rather than survival probability, and never waive hard gates or impute blanks as zero.",
+        "solution": "Lot S3 yields a = 0.4096 nm and 2√(Dt) = 0.485 mm while Lot S1 gives 0.600 mm. At 125 MPa, Weibull failure probability is 0.788% for Lot S1 and 6.06% for Lot S3 (7.68× higher brittle risk), both under 10%. Lot S2 fails the 0.25 A/m² corrosion gate and Lot S4 remains ineligible with corrosion-evidence-unknown; an attractive Ashby beam index never waives failed or missing gates, and no heat-treatment recipe, compliance, or material approval is implied.",
+        "lesson_ids": [
+          "materials-science-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-28 (0.5.0): Wave 20D-2 original synthetic materials science four-criterion structured analytic-rubric item authored with AI assistance; all materials and candidate lots are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
     }
   ]
 }

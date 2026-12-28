@@ -5138,6 +5138,282 @@
           "2026-12-24 (0.4.0): Original synthetic chemical process design interactive graph item authored with AI assistance; all streams and generic species A/B/I are synthetic fictional teaching constructions; no external problem, code or dataset imported."
         ]
       }
+    },
+    {
+      "id": "chemical-process-design-scale-up-7:evidence-lab-scale-hold-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion quantitative and fail-closed evidence audit across labs/process-design-evidence.csv (synthetic fictional scenarios L01–L08).",
+      "response_fields": [
+        {
+          "id": "l03_l05_heat_and_npv",
+          "type": "single_choice",
+          "prompt": "In labs/process-design-evidence.csv, what are bounded heat recovery min(hot_capacity × hot_avail, cold_demand × cold_factor) for L03 (100 × 5 vs 120 × 4) and deterministic scenario NPV for L05 (investment 900, annual net cash 300, discount rate 0.08, horizon 4 years)?",
+          "options": [
+            "L03 recovers 480 kW (cold-side limited: min(500, 480)) and L05 NPV = −900 + 300[1 − 1.08⁻⁴]/0.08 = +93.64 cost units",
+            "L03 recovers 500 kW (using max instead of min) and L05 NPV = +300.0 cost units (undiscounted sum −900 + 4 × 300)",
+            "L03 recovers 480 kW and L05 NPV = −93.64 cost units (reversing cash-flow sign)",
+            "L03 recovers 450 kW (copying L01) and L05 NPV = −7.53 cost units (copying L02)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "l04_l07_autocorrelation_and_dependence",
+          "type": "single_choice",
+          "prompt": "Compare lag-one autocorrelation r₁ = Σ[(xᵢ − x̄)(xᵢ₊₁ − x̄)] / Σ(xᵢ − x̄)² for L04 residuals [1, 1, −1, −1] versus L07 residuals [2, −2, 2, −2], and state the statistical dependence rule for all eight lab scenarios.",
+          "options": [
+            "L04 gives r₁ = +0.50 and L07 gives r₁ = −1.00, and pooling L01–L08 supplies 32 independent residual replicates",
+            "L04 gives r₁ = −0.25 and L07 gives r₁ = +0.75, proving L07 errors are positively persistent",
+            "L04 gives r₁ = 0.00 and L07 gives r₁ = 0.00, establishing independent white-noise replication across all scenarios",
+            "L04 gives r₁ = +0.25 (numerator 1 / denominator 4) and L07 gives r₁ = −0.75 (numerator −12 / denominator 16); repeated instrument residuals and reused scenario columns are correlated and descriptive, never independent replicates for pooled intervals"
+          ],
+          "points": 1
+        },
+        {
+          "id": "l05_l08_scale_and_fail_closed_hold",
+          "type": "single_choice",
+          "prompt": "For L08 (diameter_ratio = 1.5, acceptance_evidence = missing) and L05 (NPV = +93.64 cost units, nonconformance = unresolved), what are L08's declared turbulent P/V and A/V scale ratios and the required gate states?",
+          "options": [
+            "L08 gives P/V = 3.375 (1.5³) and A/V = 1.50, and L05 advances past HOLD because its NPV is strongly positive",
+            "L08 gives P/V = 1.5² = 2.25 and A/V = 1/1.5 = 0.667; BOTH L05 and L08 (and all rows L01–L08) remain HOLD / evidence_gaps_remain because favorable arithmetic never overrides unresolved nonconformance or missing acceptance evidence",
+            "L08 gives P/V = 2.25 and A/V = 0.667, and L08 reaches REVIEW_COMPLETE_SYNTHETIC_ONLY because all equipment fields except acceptance_evidence are complete",
+            "L08 gives P/V = 0.667 and A/V = 2.25, and missing acceptance_evidence defaults to pass under synthetic screening"
+          ],
+          "points": 1
+        },
+        {
+          "id": "lab_nonoperational_release_boundary",
+          "type": "single_choice",
+          "prompt": "Which non-operational and governance disclosure must accompany the completed labs/process-design-evidence.csv review memo?",
+          "options": [
+            "Reproducing L01–L08 qualifies exchanger duty ratings, NDE inspection coverage, and pilot operating parameters",
+            "Dimensionless P/V and A/V scale ratios establish physical similarity and allow direct controller download",
+            "All rows are synthetic-original teaching records in an unreviewed, formative-only course supplying no real chemical identifiers, wall thicknesses, weld/NDE procedures, relief sizing, equipment ratings, pilot run sheets, or release approvals; real readiness requires named qualified reviewers using current authoritative standards",
+            "Closing a single missing field converts a synthetic HOLD row directly into production_approved status"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "chemical-process-design-scale-up-7-objective-1",
+        "chemical-process-design-scale-up-7-objective-2",
+        "chemical-process-design-scale-up-7-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "l03_l05_heat_and_npv",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "l04_l07_autocorrelation_and_dependence",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "l05_l08_scale_and_fail_closed_hold",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "lab_nonoperational_release_boundary",
+            "type": "single_choice",
+            "answer": 2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "l03_l05_heat_and_npv",
+            "criterion": "Computes L03 bounded heat recovery 480 kW (cold-limited) and L05 discounted scenario NPV +93.64 cost units.",
+            "points": 1,
+            "evidence": [
+              "L03: min(100 × 5, 120 × 4) = 480 kW",
+              "L05: −900 + 300[1 − 1.08⁻⁴]/0.08 = +93.64 cost units"
+            ]
+          },
+          {
+            "id": "l04_l07_autocorrelation_and_dependence",
+            "criterion": "Computes lag-one autocorrelations r₁ = +0.25 (L04) and −0.75 (L07) while preserving correlated descriptive non-replication.",
+            "points": 1,
+            "evidence": [
+              "L04 [1, 1, −1, −1] → r₁ = 1/4 = +0.25; L07 [2, −2, 2, −2] → r₁ = −12/16 = −0.75",
+              "Repeated instrument residuals are correlated descriptive records, not independent replicates"
+            ]
+          },
+          {
+            "id": "l05_l08_scale_and_fail_closed_hold",
+            "criterion": "Computes L08 scale ratios P/V = 2.25 and A/V = 0.667 and enforces fail-closed HOLD / evidence_gaps_remain on L05 and L08.",
+            "points": 1,
+            "evidence": [
+              "L08: 1.5² = 2.25, 1/1.5 = 0.667",
+              "Positive NPV on L05 and valid ratios on L08 never waive unresolved nonconformance or missing acceptance"
+            ]
+          },
+          {
+            "id": "lab_nonoperational_release_boundary",
+            "criterion": "Enforces unreviewed, formative-only, non-operational, non-release boundaries requiring named qualified human reviewers and authoritative standards.",
+            "points": 1,
+            "evidence": [
+              "No wall thickness, weld/NDE procedure, relief sizing, equipment rating, or release approval",
+              "Real readiness requires named qualified reviewers using current authoritative standards"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use min() for bounded heat recovery, discount annuity cash flows in L05, divide lag-one cross-products by full-series sum of squares, and enforce fail-closed HOLD whenever any evidence field is open or missing.",
+        "solution": "L03 recovers min(500, 480) = 480 kW and L05 yields NPV = +93.64 cost units. Lag-one autocorrelation is +0.25 for L04 and −0.75 for L07 across correlated descriptive instrument records. L08 gives P/V = 2.25 and A/V = 0.667, yet both L05 (unresolved nonconformance) and L08 (missing acceptance evidence) remain fail-closed HOLD. All calculations are synthetic, unreviewed, and formative-only with no operational, fabrication, safety, or release authority.",
+        "lesson_ids": [
+          "chemical-process-design-scale-up-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-28 (0.5.0): Wave 20D-2 original synthetic chemical process design four-criterion structured analytic-rubric item authored with AI assistance; all scenarios, equipment records, and generic species are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-process-design-scale-up-8:g0-g7-capstone-governance-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion G0–G7 design-transfer governance and candidate audit across assignments/industry-design-review-rehearsal.csv (R01–R09) and assessment-specs/design-review-candidates.csv (DRC-01–DRC-04).",
+      "response_fields": [
+        {
+          "id": "r04_npv_and_r07_lifecycle",
+          "type": "single_choice",
+          "prompt": "In assignments/industry-design-review-rehearsal.csv, what are deterministic NPV for R04 (investment 750, annual net cash 250, rate 0.08, 4 years) and net lifecycle emissions for R07 (upstream 240 × 4, use 80 × 0.25, end-of-life credit −20)?",
+          "options": [
+            "R04 NPV = +250.0 cost units (undiscounted) and R07 net emissions = 980 units (dropping the signed −20 credit)",
+            "R04 NPV = −750 + 250[1 − 1.08⁻⁴]/0.08 = +78.03 cost units and R07 net emissions = 960 + 20 − 20 = 960 emission units (preserving the signed −20 credit explicitly)",
+            "R04 NPV = −102.63 cost units (copying R02) and R07 net emissions = 990 emission units (copying R05)",
+            "R04 NPV = +78.03 cost units and R07 net emissions = 1000 emission units (adding +20 instead of −20)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "r08_capa_and_g0_g7_gates",
+          "type": "single_choice",
+          "prompt": "In assignments/industry-design-review-rehearsal.csv, R08 lists 9 verified CAPA actions out of 15 total with g7_transfer_continued_verification = open. What is R08's verified CAPA percentage, and how do gate states partition R01–R08 versus R09?",
+          "options": [
+            "R08 verified CAPA = 80.0%, and R08 passes G7 because more than half of CAPA actions are verified",
+            "R08 verified CAPA = 40.0% (6/15), and R09 achieves production_approved status once all eight gates are populated",
+            "R08 verified CAPA = 60.0%, and R04 plus R09 both pass because R04 has positive NPV (+78.03)",
+            "R08 verified CAPA = 9/15 × 100% = 60.0% (6 actions remain unverified); R01–R08 each fail one successive gate G0–G7 and stay HOLD / evidence_gaps_remain, while R09 reaches only REVIEW_COMPLETE_SYNTHETIC_ONLY / synthetic_review_complete (never production_approved)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "drc_candidate_gate_reconciliation",
+          "type": "single_choice",
+          "prompt": "In assessment-specs/design-review-candidates.csv, evaluate DRC-04 (micro_av = 2000, baseline_av = 100, v = 0.20 m/s, L = 2.5 m, D_ax = 1.25 × 10⁻³ m²/s, capex = 1400, annual cash = 460, r = 0.10, 5 years, complete-synthetic-roles-named) against DRC-01 through DRC-03.",
+          "options": [
+            "DRC-04 yields a_v ratio = 20.0, Bodenstein Bo = 400, NPV = +343.76 cost units, and REVIEW_COMPLETE_SYNTHETIC_ONLY; meanwhile DRC-01 (missing entrainer compatibility), DRC-02 (open manifold check), and DRC-03 (missing fouling acceptance) remain HOLD despite positive NPV or higher a_v ratios (25.0–40.0)",
+            "DRC-03 outranks DRC-04 and clears all gates because its a_v ratio (40.0) doubles DRC-04's ratio (20.0)",
+            "DRC-04 yields Bo = 0.0025 (inverting vL/D_ax) and NPV = +900.0 cost units, authorizing commercial transfer",
+            "DRC-01 through DRC-04 form four independent physical pilot replicates supporting a 95% confidence interval on NPV"
+          ],
+          "points": 1
+        },
+        {
+          "id": "capstone_fail_closed_nonrelease_boundary",
+          "type": "single_choice",
+          "prompt": "Which governance, process-safety, and release boundary governs the completed zero-point capstone handoff?",
+          "options": [
+            "Populating R09 and DRC-04 establishes achieved readiness, validated process-safety IPLs, and SIL assignments",
+            "FMEA RPN values convert directly into initiating-event probabilities for regulatory approval",
+            "Readiness is a review objective, never an achieved claim: neither R09 nor DRC-04 means production_approved; LOPA arithmetic cannot assign SIL, tolerable risk, or approve an IPL; RPN is ordinal bookkeeping, not probability; and this unreviewed, formative-only package supplies no operational, validation, clinical, regulatory, or commercial release authority",
+            "Once G0–G7 rehearsal arithmetic matches the CSVs, named qualified safety, inspection, quality, and regulatory reviewers are no longer needed"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "chemical-process-design-scale-up-8-objective-1",
+        "chemical-process-design-scale-up-8-objective-2",
+        "chemical-process-design-scale-up-8-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r04_npv_and_r07_lifecycle",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "r08_capa_and_g0_g7_gates",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "drc_candidate_gate_reconciliation",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "capstone_fail_closed_nonrelease_boundary",
+            "type": "single_choice",
+            "answer": 2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "r04_npv_and_r07_lifecycle",
+            "criterion": "Computes R04 NPV = +78.03 cost units and R07 net lifecycle emissions = 960 emission units retaining the signed −20 credit.",
+            "points": 1,
+            "evidence": [
+              "R04: −750 + 250[1 − 1.08⁻⁴]/0.08 = +78.03 cost units",
+              "R07: 240 × 4 + 80 × 0.25 − 20 = 960 emission units"
+            ]
+          },
+          {
+            "id": "r08_capa_and_g0_g7_gates",
+            "criterion": "Computes R08 verified CAPA = 60.0% (9/15) and enforces HOLD on R01–R08 vs REVIEW_COMPLETE_SYNTHETIC_ONLY on R09.",
+            "points": 1,
+            "evidence": [
+              "R08 CAPA: 9 / 15 × 100% = 60.0% with G7 open",
+              "R01–R08 = HOLD; R09 = REVIEW_COMPLETE_SYNTHETIC_ONLY (never production_approved)"
+            ]
+          },
+          {
+            "id": "drc_candidate_gate_reconciliation",
+            "criterion": "Computes DRC-04 a_v ratio = 20.0, Bo = 400, and NPV = +343.76 while keeping DRC-01–DRC-03 on fail-closed HOLD.",
+            "points": 1,
+            "evidence": [
+              "DRC-04: 2000/100 = 20.0, Bo = 0.20 × 2.5 / 0.00125 = 400, NPV = +343.76",
+              "DRC-01..DRC-03 remain HOLD for missing entrainer, manifold, and fouling evidence"
+            ]
+          },
+          {
+            "id": "capstone_fail_closed_nonrelease_boundary",
+            "criterion": "Enforces readiness-as-review-objective, LOPA/SIL/IPL and RPN limits, and non-operational, non-validation, non-release boundaries.",
+            "points": 1,
+            "evidence": [
+              "No production_approved state; LOPA cannot assign SIL or approve IPL; RPN is not probability",
+              "Unreviewed, formative-only; excludes operational, validation, regulatory, and release authority"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Recompute R04 NPV, R07 net emissions with the signed −20 credit, R08 CAPA (9/15), and DRC-04 metrics (a_v ratio, Bo, NPV), then apply fail-closed G0–G7 gate logic without claiming achieved readiness or release.",
+        "solution": "R04 yields NPV = +78.03 cost units and R07 yields 960 net emission units. R08 verifies 60.0% of CAPA actions with G7 open; R01–R08 remain HOLD while R09 reaches only REVIEW_COMPLETE_SYNTHETIC_ONLY. In the candidate table, DRC-04 yields a_v ratio = 20.0, Bo = 400, NPV = +343.76, and REVIEW_COMPLETE_SYNTHETIC_ONLY, whereas DRC-01–DRC-03 stay HOLD for explicit evidence gaps. Readiness remains a review objective with no SIL/IPL approval, process validation, or commercial release.",
+        "lesson_ids": [
+          "chemical-process-design-scale-up-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-28 (0.5.0): Wave 20D-2 original synthetic chemical process design four-criterion structured analytic-rubric item authored with AI assistance; all rehearsal scenarios, candidates, and generic species are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
     }
   ]
 }

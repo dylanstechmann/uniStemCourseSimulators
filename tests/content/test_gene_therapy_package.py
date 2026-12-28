@@ -1,4 +1,4 @@
-"""Gene Therapy 0.3.0 package validation, provenance, CSV & independent recalculations."""
+"""Gene Therapy 0.4.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -14,7 +14,10 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
-from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
+from tests.content._symbolic_graph_helpers import (
+    assert_structured_rubric_items,
+    assert_symbolic_and_graph_items,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/gene-therapy"
@@ -405,7 +408,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_gene_therapy_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.4.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -413,9 +416,10 @@ def test_gene_therapy_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == []
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 120 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
     assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 2
     for assessment in MANIFEST["assessments"]:
         if assessment["question_ids"]:
             assert assessment["points"] == sum(
@@ -667,5 +671,15 @@ def test_gene_therapy_symbolic_and_graph_items_grade():
         (
             f"{CID}-2:graph-langmuir-receptor-occupancy-vs-vector",
             f"{CID}-10:graph-uv-full-capsid-vs-a260-a280",
+        ),
+    )
+
+
+def test_gene_therapy_structured_items_grade_full_partial_and_wrong():
+    assert_structured_rubric_items(
+        BANK,
+        (
+            f"{CID}-13:vector-trace-reconciliation-audit-structured",
+            f"{CID}-16:vcn-uv-identifiability-audit-structured",
         ),
     )

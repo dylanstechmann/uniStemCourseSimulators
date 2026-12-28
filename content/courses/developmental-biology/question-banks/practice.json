@@ -5777,6 +5777,282 @@
           "2026-12-25 (0.3.0): Original synthetic developmental biology interactive graph item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "developmental-biology-13:morphogen-somite-barcode-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion quantitative reconciliation audit across labs/morphogenesis-lineage-traces.csv (synthetic records DB01–DB06 spanning morphogen-sweep and somite-sweep).",
+      "response_fields": [
+        {
+          "id": "db03_sdd_boundary_and_scaling",
+          "type": "single_choice",
+          "prompt": "In record DB03 (D = 9.0 μm²/s, k = 0.0025 s⁻¹, C_0 = 64.0 nM, θ = 8.0 nM), what are the SDD decay length λ = √(D/k), French-flag boundary x_θ,pred = λ ln(C_0/θ), and boundary shift Δx_θ if C_0 doubled to 128.0 nM?",
+          "options": [
+            "λ = 60.00 μm, x_θ,pred = 124.77 μm (reconciling DB03's 124.766 μm), and doubling C_0 shifts the boundary distally by Δx_θ = λ ln(2) = 41.59 μm independently of θ",
+            "λ = 60.00 μm, x_θ,pred = 124.77 μm, and doubling C_0 doubles the boundary position to 249.53 μm",
+            "λ = 36.00 μm, x_θ,pred = 74.86 μm, and doubling C_0 shifts the boundary by 24.95 μm",
+            "λ = 120.0 μm, x_θ,pred = 249.53 μm, and doubling C_0 leaves x_θ unchanged because λ depends only on D and k"
+          ],
+          "points": 1
+        },
+        {
+          "id": "db04_somite_mismatch_and_barcode_risk",
+          "type": "single_choice",
+          "prompt": "Reconcile record DB04 (v_wf = 2.5 μm/min, T_clk = 80.0 min, measured_somite_um = 275.0 μm, clones_k = 60, barcode_diversity_m = 100000) against S_pred = v_wf T_clk and P_coll = 1 - exp(-k_c(k_c - 1)/(2M)).",
+          "options": [
+            "S_pred = 275.0 μm reconciles DB04 identically and P_coll = 0.060% (60/100000)",
+            "S_pred = 200.0 μm sits 75.0 μm below measured 275.0 μm, and P_coll = 3.54% (omitting the factor of 2 in 2M)",
+            "S_pred = 200.0 μm sits 75.0 μm (1.375×) below measured 275.0 μm—flagging wavefront-somite-mismatch despite consistent SDD boundary 113.321 μm—while birthday-paradox collision risk equals P_coll = 1.75%",
+            "S_pred = 200.0 μm proves DB04's SDD boundary channel (113.321 μm) is also invalid and P_coll = 1.75%"
+          ],
+          "points": 1
+        },
+        {
+          "id": "db05_blank_channel_and_sweep_provenance",
+          "type": "single_choice",
+          "prompt": "Record DB05 (somite-sweep, D = 12.0 μm²/s, k = 0.0030 s⁻¹, C_0 = 90.0 nM, θ = 15.0 nM, v_wf = 2.2 μm/min, T_clk = 95.0 min, measured_somite_um = 209.0 μm, clones_k = 50, M = 80000) leaves measured_boundary_um blank (evidence_status = threshold-channel-unrecorded). Which protocol preserves data hygiene and sweep provenance?",
+          "options": [
+            "Replace blank measured_boundary_um with 0.0 μm so plotting scripts run cleanly and treat DB01–DB06 as n = 6 independent wild-type embryos",
+            "Retain DB05's calibrated somite length (209.0 μm) and collision risk (1.52%), note theoretical x_θ,pred = 113.321 μm while keeping measured_boundary_um explicitly unrecorded (never 0.0 μm, which falsely collapses the boundary to the source), and treat morphogen-sweep and somite-sweep as correlated sweeps rather than 6 independent replicates",
+            "Copy DB06's measured_boundary_um = 113.321 μm into DB05's blank cell because both share somite-sweep morphogen inputs",
+            "Discard DB05 completely so its valid somite and clonal barcode measurements are excluded from the lab reconciliation"
+          ],
+          "points": 1
+        },
+        {
+          "id": "synthetic_embryo_scope_boundary",
+          "type": "single_choice",
+          "prompt": "After reconciling SDD boundaries, somite lengths, blank channels, and barcode collision probabilities across DB01–DB06, what physical modeling limit and scope boundary remain strictly mandatory?",
+          "options": [
+            "Reconciling synthetic SDD and somite equations validates confocal fluorescence microscopy calibration and clinical congenital screening cutoffs",
+            "Passing P_coll <= 2.5% in DB01–DB06 certifies wet-lab lineage barcoding protocols and human therapeutic cell-dosing safety",
+            "Matching 1D steady-state SDD predictions captures 3D embryonic tissue growth, active cell mixing, and embryo-to-embryo geometric variability",
+            "These deterministic synthetic traces omit 3D tissue growth, imaging noise, and biological embryo-to-embryo variance; all models remain unreviewed, formative-only educational abstractions strictly excluding clinical diagnostics, regulatory clearance (FDA/EMA), patient-directed interventions, reproductive clinical procedures, and wet-lab embryo-manipulation instructions"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "developmental-biology-13-objective-1",
+        "developmental-biology-13-objective-2",
+        "developmental-biology-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "db03_sdd_boundary_and_scaling",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "db04_somite_mismatch_and_barcode_risk",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "db05_blank_channel_and_sweep_provenance",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "synthetic_embryo_scope_boundary",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "db03_sdd_boundary_and_scaling",
+            "criterion": "Computes DB03 λ = 60.00 μm, x_θ,pred = 124.77 μm, and logarithmic 2× amplitude shift Δx_θ = 41.59 μm.",
+            "points": 1,
+            "evidence": [
+              "λ = √(9.0/0.0025) = 60.00 μm; x_θ = 60.00 ln(8) = 124.77 μm",
+              "doubling C_0 shifts x_θ by λ ln(2) = 41.59 μm"
+            ]
+          },
+          {
+            "id": "db04_somite_mismatch_and_barcode_risk",
+            "criterion": "Diagnoses DB04's +75.0 μm somite mismatch (200.0 vs. 275.0 μm) and computes exact P_coll = 1.75%.",
+            "points": 1,
+            "evidence": [
+              "S_pred = 2.5 × 80.0 = 200.0 μm vs. measured 275.0 μm (+75.0 μm mismatch)",
+              "P_coll = 1 - exp(-(60 × 59)/200000) = 1.75%"
+            ]
+          },
+          {
+            "id": "db05_blank_channel_and_sweep_provenance",
+            "criterion": "Retains valid DB05 somite/barcode metrics, keeps blank boundary unrecorded, and preserves correlated sweep provenance.",
+            "points": 1,
+            "evidence": [
+              "DB05 S_pred = 209.0 μm, P_coll = 1.52%, theoretical x_θ,pred = 113.321 μm kept distinct from blank measured cell",
+              "morphogen-sweep and somite-sweep are correlated sweeps, not 6 independent replicates"
+            ]
+          },
+          {
+            "id": "synthetic_embryo_scope_boundary",
+            "criterion": "States omitted 3D/noise physics and enforces non-clinical, non-dosing, non-regulatory, non-wet-lab scope.",
+            "points": 1,
+            "evidence": [
+              "omits 3D growth, imaging noise, and embryo-to-embryo variance",
+              "excludes clinical diagnostics, FDA/EMA clearance, patient-directed interventions, reproductive procedures, and wet-lab manipulation"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute √(D/k) and λ ln(2) for DB03, check S_pred = 2.5 × 80 and birthday-paradox P_coll for DB04, retain DB05's calibrated channels without substituting 0 μm, and apply the non-clinical boundary.",
+        "solution": "DB03 gives λ = 60.00 μm, x_θ = 124.77 μm, and 2×-source shift Δx_θ = 41.59 μm. DB04 predicts S_pred = 200.0 μm vs. measured 275.0 μm (+75.0 μm mismatch) with P_coll = 1.75%. DB05 preserves valid S = 209.0 μm and P_coll = 1.52% while keeping measured_boundary_um explicitly unrecorded across correlated sweeps. All traces remain synthetic, unreviewed, formative-only models excluding clinical, dosing, regulatory, or wet-lab embryo-manipulation claims.",
+        "lesson_ids": [
+          "developmental-biology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-28 (0.4.0): Original synthetic developmental-biology four-criterion structured analytic-rubric item authored with AI assistance for Wave 20D-1; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-16:patterning-identifiability-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion quantitative model-identifiability audit distinguishing steady-state SDD (D, k) degeneracy, autonomous Turing self-organization versus hierarchical pre-patterning, and somitogenesis clock-and-wavefront (v_wf, T_clk) product confounding in synthetic embryonic models.",
+      "response_fields": [
+        {
+          "id": "sdd_dk_frap_separation",
+          "type": "single_choice",
+          "prompt": "Two synthetic SDD models—G1 (D = 48.0 μm²/s, k = 0.0120 s⁻¹) and G2 (D = 12.0 μm²/s, k = 0.0030 s⁻¹)—share identical steady-state λ = 63.25 μm and boundary x_θ = 131.52 μm at C_0/θ = 8.0. What recovery timescales τ_FRAP = w²/(4D) and ratio separate G1 vs. G2 under a transient FRAP spot of radius w = 24.0 μm?",
+          "options": [
+            "Both G1 and G2 yield τ_FRAP = 6.00 s because equal decay length λ = √(D/k) fixes the transient bleaching timescale",
+            "G1 recovers in τ_FRAP = 3.00 s whereas G2 recovers in τ_FRAP = 12.00 s, creating an exact 4.00× temporal separation that pins D and recovers k = D/λ²",
+            "G1 recovers in τ_FRAP = 12.00 s whereas G2 recovers in τ_FRAP = 3.00 s because higher diffusivity slows fluorescence recovery",
+            "G1 recovers in τ_FRAP = 0.75 s whereas G2 recovers in τ_FRAP = 1.50 s (2.00× separation because τ_FRAP scales as w/√D)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "turing_vs_hierarchical_domain_probe",
+          "type": "single_choice",
+          "prompt": "A synthetic tissue strip of width L = 300 μm displays 3 evenly spaced stripes (spacing Λ = 100 μm). Expanding tissue width to L' = 500 μm at fixed local kinetic and transport parameters yields 5 stripes still spaced at Λ = 100 μm rather than 3 stretched stripes spaced at 167 μm. What patterning mechanism does this domain perturbation favor?",
+          "options": [
+            "An autonomous Turing activator–inhibitor instability, whose intrinsic wavelength Λ_T = 2π/q_max is set by local reaction-diffusion rates so wider domains insert additional stripes at fixed spacing rather than scaling stripes proportionally to L",
+            "A scale-invariant hierarchical morphogen gradient anchored to external anterior-posterior boundaries, which always maintains exactly 3 proportional domains",
+            "Pure maternal-to-zygotic nucleocytoplasmic titration, which locks stripe count to cleavage cycle number independently of domain width",
+            "Neither mechanism, because changing tissue width L cannot distinguish Turing instabilities from hierarchical pre-patterning"
+          ],
+          "points": 1
+        },
+        {
+          "id": "clock_wavefront_hyperbola_break",
+          "type": "single_choice",
+          "prompt": "Two synthetic somitogenesis models—S1 (v_wf = 3.00 μm/min, T_clk = 80.0 min) and S2 (v_wf = 2.00 μm/min, T_clk = 120.0 min)—both yield identical somite length S = v_wf T_clk = 240.0 μm. What orthogonal temporal observable over a 12.0 h (720 min) window breaks the hyperbola, and by how many somites?",
+          "options": [
+            "Measuring terminal somite length across 20 fixed embryos separates S1 from S2 by 40 μm without needing time-lapse observation",
+            "Both S1 and S2 bud 8 somites in 720 min because identical somite size forces identical budding frequency",
+            "Counting somite budding rate dN_som/dt = 1/T_clk over 720 min yields 9 somites (2160 μm total) for S1 versus 6 somites (1440 μm total) for S2—a 1.50× (+3 somite) separation that uniquely pins T_clk and v_wf = S/T_clk",
+            "Counting somite budding rate over 720 min yields 6 somites for S1 versus 9 somites for S2 because faster wavefront velocity slows clock oscillation"
+          ],
+          "points": 1
+        },
+        {
+          "id": "developmental_identifiability_scope_boundary",
+          "type": "single_choice",
+          "prompt": "When FRAP recovery, domain-width expansion, and somite budding-rate perturbations uniquely separate competing synthetic patterning models, what physical caveat and scope boundary remain strictly mandatory?",
+          "options": [
+            "Unique identifiability across synthetic perturbations eliminates receptor-mediated feedback coupling between D and k in living embryos",
+            "Separating S1 from S2 validates clinical prenatal diagnostic thresholds and regulatory review criteria",
+            "Confirming intrinsic Turing wavelength Λ_T = 100 μm establishes wet-lab embryo-culture recipes and human reproductive clinical guidelines",
+            "Identifiability perturbations assume constant parameters across manipulations (whereas living feedback such as receptor-mediated internalization or extracellular matrix binding can co-vary D and k), and all conclusions remain unreviewed, formative-only synthetic abstractions strictly excluding clinical diagnostics, regulatory clearance (FDA/EMA), patient-directed interventions, reproductive clinical procedures, and wet-lab manipulation recipes"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "developmental-biology-16-objective-1",
+        "developmental-biology-16-objective-2",
+        "developmental-biology-16-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "sdd_dk_frap_separation",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "turing_vs_hierarchical_domain_probe",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "clock_wavefront_hyperbola_break",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "developmental_identifiability_scope_boundary",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "sdd_dk_frap_separation",
+            "criterion": "Separates steady-state degenerate SDD models G1 and G2 via transient FRAP timescales (3.00 s vs. 12.00 s, 4.00×).",
+            "points": 1,
+            "evidence": [
+              "τ_FRAP,G1 = 24²/(4 × 48) = 3.00 s vs. τ_FRAP,G2 = 24²/(4 × 12) = 12.00 s",
+              "4.00× separation pins D and recovers k = D/λ²"
+            ]
+          },
+          {
+            "id": "turing_vs_hierarchical_domain_probe",
+            "criterion": "Interprets constant-wavelength stripe insertion under domain expansion (3 to 5 stripes at Λ = 100 μm) as favoring Turing instability.",
+            "points": 1,
+            "evidence": [
+              "intrinsic Turing wavelength Λ_T = 2π/q_max inserts extra stripes as domain expands",
+              "contrasts with boundary-anchored scale-invariant hierarchical pre-patterning"
+            ]
+          },
+          {
+            "id": "clock_wavefront_hyperbola_break",
+            "criterion": "Breaks the S = v_wf T_clk = 240 μm hyperbola using 720-min budding counts (9 vs. 6 somites, 1.50×).",
+            "points": 1,
+            "evidence": [
+              "S1: 720/80 = 9 somites vs. S2: 720/120 = 6 somites (+3 somites, 1.50× rate)",
+              "directly measures T_clk and recovers v_wf = S/T_clk"
+            ]
+          },
+          {
+            "id": "developmental_identifiability_scope_boundary",
+            "criterion": "Notes feedback co-variation of (D, k) and enforces non-clinical, non-dosing, non-regulatory, non-wet-lab boundaries.",
+            "points": 1,
+            "evidence": [
+              "receptor internalization and matrix binding can co-vary D and k across perturbations",
+              "excludes clinical diagnostics, FDA/EMA clearance, patient-directed interventions, reproductive procedures, and wet-lab recipes"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute w²/(4D) for G1 and G2, compare fixed-wavelength stripe insertion against proportional scaling, divide 720 min by 80 and 120 min, and state both feedback and scope limits.",
+        "solution": "FRAP at w = 24.0 μm gives τ_FRAP = 3.00 s (G1) vs. 12.00 s (G2), a 4.00× split breaking steady-state (D, k) degeneracy. Inserting 2 extra stripes at fixed Λ = 100 μm across L' = 500 μm favors autonomous Turing instability over boundary-locked scaling. Over 720 min, S1 buds 9 somites vs. 6 for S2 (+3 somites, 1.50×), resolving v_wf and T_clk. All analyses remain idealized, unreviewed, formative-only synthetic abstractions excluding clinical, dosing, regulatory, or wet-lab manipulation claims.",
+        "lesson_ids": [
+          "developmental-biology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-28 (0.4.0): Original synthetic developmental-biology four-criterion structured analytic-rubric item authored with AI assistance for Wave 20D-1; no external dataset imported."
+        ]
+      }
     }
   ]
 }
