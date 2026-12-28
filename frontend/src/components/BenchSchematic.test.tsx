@@ -43,11 +43,12 @@ describe("BenchSchematic", () => {
       import("./benchSchematics/wave17MicrosystemsWaterViews"),
       import("./benchSchematics/wave18PowerImagingViews"),
       import("./benchSchematics/wave19AnalyticalControlViews"),
+      import("./benchSchematics/wave20FrontierHardwareViews"),
     ]);
   }, 30_000);
 
-  it("renders nothing for unknown protocols and registers all 44 schematic protocols", () => {
-    expect(SCHEMATIC_PROTOCOLS.size).toBe(44);
+  it("renders nothing for unknown protocols and registers all 47 schematic protocols", () => {
+    expect(SCHEMATIC_PROTOCOLS.size).toBe(47);
     const { container } = render(
       <BenchSchematic run={makeRun("nonexistent-bench-protocol", [])} />,
     );
@@ -5972,10 +5973,1022 @@ describe("BenchSchematic", () => {
     oow.unmount();
   });
 
-  it("covers all catalog courses in benchCatalog.ts (including Wave 15–19 courses) and registers schematics for all 44 protocols", () => {
+  it("renders Wave 20 cryopreservation vitrification schematic across neutral, nominal, fault, and out-of-window states without hidden-state leaks or var(--red)", async () => {
+    const neutral = render(
+      <BenchSchematic
+        run={makeRun("cryopreservation-vitrification-and-warming-triage", [])}
+      />,
+    );
+    const neutralSvg = await screen.findByRole("img", {
+      name: "Synthetic vitrification, warming rate & osmotic-shock schematic",
+    });
+    expect(screen.getByText("Cryo PPE: Unverified")).toBeInTheDocument();
+    expect(screen.getByText("Dewar & Ice Audit: pending")).toBeInTheDocument();
+    expect(screen.getByText("CPA & Dilution: pending")).toBeInTheDocument();
+    expect(screen.getByText("Warming Rate: pending")).toBeInTheDocument();
+    expect(
+      screen.queryByText(
+        /OSMOTIC SHOCK|DEVITRIFICATION|GRADIENT \/ ICE|subcritical-warming-devitrification/,
+      ),
+    ).toBeNull();
+    expect(neutralSvg.querySelector('rect[fill="#ffffff"]')).toBeNull();
+    expect(
+      neutralSvg.querySelectorAll(
+        'line[stroke="var(--paper)"][stroke-width="3.2"]',
+      ),
+    ).toHaveLength(5);
+    const src = readFileSync(
+      resolve(
+        process.cwd(),
+        "src/components/benchSchematics/wave20FrontierHardwareViews.tsx",
+      ),
+      "utf8",
+    );
+    expect(src.includes("var(--red)")).toBe(false);
+    neutral.unmount();
+
+    // Nominal PASS state
+    const nominal = render(
+      <BenchSchematic
+        run={makeRun(
+          "cryopreservation-vitrification-and-warming-triage",
+          [
+            {
+              title: "Synthetic cryopreservation vitrification & warming bench",
+              rows: [
+                [
+                  "Cryo PPE, O₂ monitor & scope",
+                  "PARKED SAFE (dewar lid sealed, bath heater OFF, vapor hood purged)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "read_dewar_thermal_gradient",
+              label: "Dewar",
+              params: {},
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Dewar",
+                  data: {
+                    upper_cane_temp_c: -172.0,
+                    thermal_gradient_c: 6.4,
+                    dewar_alert: false,
+                    dewar_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "run_cpa_equilibration_osmotic_probe",
+              label: "CPA",
+              params: { step_duration_min: 6.0 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "CPA",
+                  data: {
+                    min_volume_frac: 0.72,
+                    cpa_permeation_pct: 95.4,
+                    osmotic_alert: false,
+                    duration_valid: true,
+                    cpa_pass: true,
+                    osmotic_volume_curve: [
+                      { time_min: 0, rel_volume: 1.0 },
+                      { time_min: 6, rel_volume: 0.72 },
+                      { time_min: 12, rel_volume: 0.96 },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "run_vitrification_cooling_warming_sweep",
+              label: "Warm",
+              params: { warming_bath_c: 37.0 },
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Warm",
+                  data: {
+                    warming_rate_c_min: 3920,
+                    devit_opacity_idx: 0.032,
+                    warming_rate_alert: false,
+                    devit_alert: false,
+                    bath_valid: true,
+                    warming_pass: true,
+                    thermal_trace: [
+                      { time_s: 0, temp_c: 20, opacity_idx: 0.02 },
+                      { time_s: 15, temp_c: -185, opacity_idx: 0.02 },
+                      { time_s: 34.5, temp_c: 35, opacity_idx: 0.03 },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              index: 3,
+              name: "run_stepwise_cpa_dilution_recovery",
+              label: "Dil",
+              params: { dilution_steps: 4 },
+              clock_minutes: 4,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Dil",
+                  data: {
+                    max_swell_frac: 1.14,
+                    post_dilution_integrity_pct: 94.2,
+                    swell_alert: false,
+                    integrity_alert: false,
+                    steps_valid: true,
+                    dilution_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 4,
+              name: "audit_storage_vitreous_ice_nucleation",
+              label: "Ice",
+              params: {},
+              clock_minutes: 5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Ice",
+                  data: {
+                    ice_fraction_pct: 1.1,
+                    clarity_pct: 97.4,
+                    ice_alert: false,
+                    clarity_pass: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    await screen.findByRole("img", {
+      name: "Synthetic vitrification, warming rate & osmotic-shock schematic",
+    });
+    expect(screen.getByText("Vitrification: PARKED SAFE")).toBeInTheDocument();
+    expect(screen.getByText("Dewar & Ice: PASS (-172 °C)")).toBeInTheDocument();
+    expect(screen.getByText("CPA & Dilution: PASS (94%)")).toBeInTheDocument();
+    expect(
+      screen.getByText("Warming Rate: PASS (3920 °C/min)"),
+    ).toBeInTheDocument();
+    nominal.unmount();
+
+    // Fault state
+    const faulted = render(
+      <BenchSchematic
+        run={makeRun(
+          "cryopreservation-vitrification-and-warming-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "read_dewar_thermal_gradient",
+              label: "Dewar",
+              params: {},
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Dewar",
+                  data: {
+                    upper_cane_temp_c: -115.0,
+                    thermal_gradient_c: 68.0,
+                    dewar_alert: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "run_cpa_equilibration_osmotic_probe",
+              label: "CPA",
+              params: { step_duration_min: 6.0 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "CPA",
+                  data: {
+                    min_volume_frac: 0.39,
+                    cpa_permeation_pct: 68.0,
+                    osmotic_alert: true,
+                    duration_valid: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "run_vitrification_cooling_warming_sweep",
+              label: "Warm",
+              params: { warming_bath_c: 37.0 },
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Warm",
+                  data: {
+                    warming_rate_c_min: 960,
+                    devit_opacity_idx: 0.64,
+                    warming_rate_alert: true,
+                    devit_alert: true,
+                    bath_valid: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 3,
+              name: "run_stepwise_cpa_dilution_recovery",
+              label: "Dil",
+              params: { dilution_steps: 4 },
+              clock_minutes: 4,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Dil",
+                  data: {
+                    max_swell_frac: 1.66,
+                    post_dilution_integrity_pct: 58.0,
+                    swell_alert: true,
+                    integrity_alert: true,
+                    steps_valid: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 4,
+              name: "audit_storage_vitreous_ice_nucleation",
+              label: "Ice",
+              params: {},
+              clock_minutes: 5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Ice",
+                  data: {
+                    ice_fraction_pct: 34.2,
+                    clarity_pct: 61.5,
+                    ice_alert: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const faultSvg = await screen.findByRole("img", {
+      name: "Synthetic vitrification, warming rate & osmotic-shock schematic",
+    });
+    expect(
+      screen.getByText("Dewar: GRADIENT / ICE (-115 °C · 34.2% ice)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("CPA: OSMOTIC SHOCK (Vmin 0.39 · Vmax 1.66)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Warming: DEVITRIFICATION (960 °C/min · op 0.64)"),
+    ).toBeInTheDocument();
+    expect(
+      faultSvg.querySelector(
+        '[fill="var(--legend-secondary)"], [stroke="var(--legend-secondary)"]',
+      ),
+    ).not.toBeNull();
+    faulted.unmount();
+
+    // Out-of-window warning priority
+    const oow = render(
+      <BenchSchematic
+        run={makeRun(
+          "cryopreservation-vitrification-and-warming-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "run_cpa_equilibration_osmotic_probe",
+              label: "CPA",
+              params: { step_duration_min: 1.5 },
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "CPA",
+                  data: {
+                    min_volume_frac: 0.48,
+                    cpa_permeation_pct: 62.0,
+                    osmotic_alert: true,
+                    under_duration: true,
+                    duration_valid: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "run_vitrification_cooling_warming_sweep",
+              label: "Warm",
+              params: { warming_bath_c: 22.0 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Warm",
+                  data: {
+                    warming_rate_c_min: 1100,
+                    devit_opacity_idx: 0.58,
+                    warming_rate_alert: true,
+                    devit_alert: true,
+                    under_bath: true,
+                    bath_valid: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const oowSvg = await screen.findByRole("img", {
+      name: "Synthetic vitrification, warming rate & osmotic-shock schematic",
+    });
+    expect(
+      screen.getByText("CPA Probe: UNDER-DURATION (<4 min)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Warming Bath: UNDER-TEMP (<35 °C)"),
+    ).toBeInTheDocument();
+    expect(oowSvg.textContent).not.toContain("OSMOTIC SHOCK!");
+    expect(oowSvg.textContent).not.toContain("DEVITRIFICATION!");
+    oow.unmount();
+  });
+
+  it("renders Wave 20 UHV/RGA/cryostat schematic across neutral, nominal, fault, and out-of-window states without hidden-state leaks", async () => {
+    const neutral = render(
+      <BenchSchematic
+        run={makeRun("uhv-pumpdown-rga-leak-and-cryostat-triage", [])}
+      />,
+    );
+    const neutralSvg = await screen.findByRole("img", {
+      name: "Synthetic UHV pumpdown, RGA spectrum & cryostat MLI schematic",
+    });
+    expect(screen.getByText("UHV Interlocks: Unverified")).toBeInTheDocument();
+    expect(screen.getByText("UHV & Bakeout: pending")).toBeInTheDocument();
+    expect(screen.getByText("RGA & RoR: pending")).toBeInTheDocument();
+    expect(screen.getByText("Cryostat MLI: pending")).toBeInTheDocument();
+    expect(
+      screen.queryByText(
+        /REAL AIR LEAK|VIRTUAL LEAK|MLI SHORT|trapped-bolt-virtual-leak/,
+      ),
+    ).toBeNull();
+    expect(
+      neutralSvg.querySelectorAll(
+        'line[stroke="var(--paper)"][stroke-width="3.2"]',
+      ),
+    ).toHaveLength(4);
+    neutral.unmount();
+
+    // Nominal PASS state
+    const nominal = render(
+      <BenchSchematic
+        run={makeRun(
+          "uhv-pumpdown-rga-leak-and-cryostat-triage",
+          [
+            {
+              title: "Synthetic UHV pumpdown, RGA & cryostat bench",
+              rows: [
+                [
+                  "UHV interlocks & cryostat scope",
+                  "PARKED SAFE (RGA filament OFF, gate valves isolated, cryostat relief clear)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "run_roughing_turbo_crossover",
+              label: "Cross",
+              params: { crossover_mtorr: 30 },
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Cross",
+                  data: {
+                    base_pressure_ntorr: 2.1,
+                    pressure_alert: false,
+                    crossover_valid: true,
+                    crossover_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "scan_rga_residual_gas_spectrum",
+              label: "RGA",
+              params: { ionizer_ev: 70 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "RGA",
+                  data: {
+                    he_mz4_ntorr: 0.2,
+                    n2_mz28_ntorr: 0.8,
+                    o2_mz32_ntorr: 0.2,
+                    real_leak_alert: false,
+                    virtual_leak_alert: false,
+                    ev_valid: true,
+                    rga_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "run_chamber_bakeout_ramp",
+              label: "Bake",
+              params: { bakeout_temp_c: 130 },
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Bake",
+                  data: {
+                    bakeout_alert: false,
+                    temp_valid: true,
+                    bakeout_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 3,
+              name: "audit_cryostat_mli_thermal_shield",
+              label: "Cryo",
+              params: {},
+              clock_minutes: 4,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Cryo",
+                  data: {
+                    shield_temp_k: 77.4,
+                    parasitic_heat_mw: 168.0,
+                    boiloff_l_hr: 0.12,
+                    cryostat_alert: false,
+                    cryostat_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 4,
+              name: "run_isolation_rate_of_rise_test",
+              label: "RoR",
+              params: {},
+              clock_minutes: 5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "RoR",
+                  data: {
+                    ror_ntorr_min: 0.8,
+                    ror_alert: false,
+                    ror_pass: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    await screen.findByRole("img", {
+      name: "Synthetic UHV pumpdown, RGA spectrum & cryostat MLI schematic",
+    });
+    expect(screen.getByText("UHV Bench: PARKED SAFE")).toBeInTheDocument();
+    expect(
+      screen.getByText("UHV & Bakeout: PASS (2.1 nTorr)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("RGA & RoR: PASS (0.8 nTorr/m)"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Cryostat MLI: PASS (77.4 K)")).toBeInTheDocument();
+    nominal.unmount();
+
+    // Fault state
+    const faulted = render(
+      <BenchSchematic
+        run={makeRun(
+          "uhv-pumpdown-rga-leak-and-cryostat-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "run_roughing_turbo_crossover",
+              label: "Cross",
+              params: { crossover_mtorr: 30 },
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Cross",
+                  data: {
+                    base_pressure_ntorr: 74.0,
+                    pressure_alert: true,
+                    crossover_valid: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "scan_rga_residual_gas_spectrum",
+              label: "RGA",
+              params: { ionizer_ev: 70 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "RGA",
+                  data: {
+                    he_mz4_ntorr: 31.2,
+                    n2_mz28_ntorr: 44.0,
+                    o2_mz32_ntorr: 11.1,
+                    real_leak_alert: true,
+                    virtual_leak_alert: false,
+                    ev_valid: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "audit_cryostat_mli_thermal_shield",
+              label: "Cryo",
+              params: {},
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Cryo",
+                  data: {
+                    shield_temp_k: 124.0,
+                    parasitic_heat_mw: 1180.0,
+                    boiloff_l_hr: 0.96,
+                    cryostat_alert: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const faultSvg = await screen.findByRole("img", {
+      name: "Synthetic UHV pumpdown, RGA spectrum & cryostat MLI schematic",
+    });
+    expect(
+      screen.getByText("UHV Pressure: HIGH BASE (74.0 nTorr)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("RGA: REAL AIR LEAK (He 31.2 · O₂ 11.1)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Cryostat: MLI SHORT (124 K · 0.96 L/h)"),
+    ).toBeInTheDocument();
+    expect(
+      faultSvg.querySelector(
+        '[fill="var(--legend-secondary)"], [stroke="var(--legend-secondary)"]',
+      ),
+    ).not.toBeNull();
+    faulted.unmount();
+
+    // Out-of-window warning priority
+    const oow = render(
+      <BenchSchematic
+        run={makeRun(
+          "uhv-pumpdown-rga-leak-and-cryostat-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "run_roughing_turbo_crossover",
+              label: "Cross",
+              params: { crossover_mtorr: 250 },
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Cross",
+                  data: {
+                    base_pressure_ntorr: 58.0,
+                    pressure_alert: true,
+                    over_crossover: true,
+                    crossover_valid: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "scan_rga_residual_gas_spectrum",
+              label: "RGA",
+              params: { ionizer_ev: 120 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "RGA",
+                  data: {
+                    he_mz4_ntorr: 0.3,
+                    n2_mz28_ntorr: 22.0,
+                    o2_mz32_ntorr: 0.2,
+                    virtual_leak_alert: true,
+                    over_ev: true,
+                    ev_valid: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const oowSvg = await screen.findByRole("img", {
+      name: "Synthetic UHV pumpdown, RGA spectrum & cryostat MLI schematic",
+    });
+    expect(
+      screen.getByText("Crossover: OVER-PRESSURE (>80 mTorr)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("RGA Ionizer: OVER-EV (>90 eV)"),
+    ).toBeInTheDocument();
+    expect(oowSvg.textContent).not.toContain("HIGH BASE P!");
+    expect(oowSvg.textContent).not.toContain("VIRTUAL LEAK!");
+    oow.unmount();
+  });
+
+  it("renders Wave 20 RF VNA S11 & enclosure EMI schematic across neutral, nominal, fault, and out-of-window states without hidden-state leaks", async () => {
+    const neutral = render(
+      <BenchSchematic
+        run={makeRun("rf-vna-s11-matching-and-emi-triage", [])}
+      />,
+    );
+    const neutralSvg = await screen.findByRole("img", {
+      name: "Synthetic RF VNA SOLT, S₁₁ stub match & enclosure EMI schematic",
+    });
+    expect(screen.getByText("ESD & 0 dBm Cap: Unverified")).toBeInTheDocument();
+    expect(screen.getByText("SOLT & De-Embed: pending")).toBeInTheDocument();
+    expect(screen.getByText("S₁₁ & Smith Z: pending")).toBeInTheDocument();
+    expect(screen.getByText("Enclosure EMI: pending")).toBeInTheDocument();
+    expect(
+      screen.queryByText(
+        /CAL PLANE DRIFT|STUB MISMATCH|GROUND-LOOP EMI|vna-calibration-plane-drift/,
+      ),
+    ).toBeNull();
+    expect(
+      neutralSvg.querySelectorAll(
+        'line[stroke="var(--paper)"][stroke-width="3.2"]',
+      ),
+    ).toHaveLength(5);
+    neutral.unmount();
+
+    // Nominal PASS state
+    const nominal = render(
+      <BenchSchematic
+        run={makeRun(
+          "rf-vna-s11-matching-and-emi-triage",
+          [
+            {
+              title: "Synthetic RF VNA S₁₁ matching & EMI bench",
+              rows: [
+                [
+                  "ESD strap, RF power cap & scope",
+                  "PARKED SAFE (VNA RF source OFF, SMA dust caps fitted, ESD safe)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "verify_vna_solt_cal_plane",
+              label: "SOLT",
+              params: { source_power_dbm: -10 },
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "SOLT",
+                  data: {
+                    load_s11_db: -41.0,
+                    phase_error_deg: 0.72,
+                    solt_alert: false,
+                    power_valid: true,
+                    solt_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "sweep_s11_vswr_stub_match",
+              label: "S11",
+              params: { stub_offset_mm: 12.5 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "S11",
+                  data: {
+                    min_s11_db: -22.4,
+                    vswr: 1.16,
+                    mismatch_alert: false,
+                    stub_valid: true,
+                    s11_pass: true,
+                    s11_sweep: [
+                      { freq_ghz: 2.0, s11_db: -3.2 },
+                      { freq_ghz: 2.4, s11_db: -22.4 },
+                      { freq_ghz: 2.92, s11_db: -3.0 },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "measure_coax_fixture_deembed",
+              label: "Deembed",
+              params: { if_bw_hz: 300 },
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Deembed",
+                  data: {
+                    deembed_residual_db: 0.08,
+                    deembed_alert: false,
+                    ifbw_valid: true,
+                    deembed_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 3,
+              name: "scan_enclosure_emi_ground_loop",
+              label: "EMI",
+              params: {},
+              clock_minutes: 4,
+              events: [
+                {
+                  kind: "readout",
+                  text: "EMI",
+                  data: {
+                    noise_floor_dbm: -94.0,
+                    peak_spur_dbm: -86.0,
+                    emi_alert: false,
+                    emi_pass: true,
+                    emi_spectrum: [
+                      { freq_mhz: 10, level_dbm: -94.0 },
+                      { freq_mhz: 120, level_dbm: -86.0 },
+                      { freq_mhz: 240, level_dbm: -93.5 },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              index: 4,
+              name: "audit_smith_impedance_margin",
+              label: "Smith",
+              params: {},
+              clock_minutes: 5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Smith",
+                  data: {
+                    z_error_ohm: 3.2,
+                    impedance_alert: false,
+                    impedance_pass: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    await screen.findByRole("img", {
+      name: "Synthetic RF VNA SOLT, S₁₁ stub match & enclosure EMI schematic",
+    });
+    expect(screen.getByText("VNA Bench: PARKED SAFE")).toBeInTheDocument();
+    expect(
+      screen.getByText("SOLT & De-Embed: PASS (-41 dB)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("S₁₁ & Smith Z: PASS (-22.4 dB)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Enclosure EMI: PASS (-94 dBm)"),
+    ).toBeInTheDocument();
+    nominal.unmount();
+
+    // Fault state
+    const faulted = render(
+      <BenchSchematic
+        run={makeRun(
+          "rf-vna-s11-matching-and-emi-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "verify_vna_solt_cal_plane",
+              label: "SOLT",
+              params: { source_power_dbm: -10 },
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "SOLT",
+                  data: {
+                    load_s11_db: -21.5,
+                    phase_error_deg: 13.4,
+                    solt_alert: true,
+                    power_valid: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "sweep_s11_vswr_stub_match",
+              label: "S11",
+              params: { stub_offset_mm: 12.5 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "S11",
+                  data: {
+                    min_s11_db: -5.8,
+                    vswr: 3.12,
+                    mismatch_alert: true,
+                    stub_valid: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "measure_coax_fixture_deembed",
+              label: "Deembed",
+              params: { if_bw_hz: 300 },
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Deembed",
+                  data: {
+                    deembed_residual_db: 1.08,
+                    deembed_alert: true,
+                    ifbw_valid: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 3,
+              name: "scan_enclosure_emi_ground_loop",
+              label: "EMI",
+              params: {},
+              clock_minutes: 4,
+              events: [
+                {
+                  kind: "readout",
+                  text: "EMI",
+                  data: {
+                    noise_floor_dbm: -76.0,
+                    peak_spur_dbm: -48.0,
+                    emi_alert: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const faultSvg = await screen.findByRole("img", {
+      name: "Synthetic RF VNA SOLT, S₁₁ stub match & enclosure EMI schematic",
+    });
+    expect(
+      screen.getByText("VNA: CAL PLANE DRIFT (-21.5 dB · 1.08 dB)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("DUT: STUB MISMATCH (-5.8 dB · VSWR 3.12)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Enclosure: GROUND-LOOP EMI (-48 dBm)"),
+    ).toBeInTheDocument();
+    expect(
+      faultSvg.querySelector(
+        '[fill="var(--legend-secondary)"], [stroke="var(--legend-secondary)"]',
+      ),
+    ).not.toBeNull();
+    faulted.unmount();
+
+    // Out-of-window warning priority
+    const oow = render(
+      <BenchSchematic
+        run={makeRun(
+          "rf-vna-s11-matching-and-emi-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "verify_vna_solt_cal_plane",
+              label: "SOLT",
+              params: { source_power_dbm: 12 },
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "SOLT",
+                  data: {
+                    load_s11_db: -23.0,
+                    phase_error_deg: 8.5,
+                    solt_alert: true,
+                    over_power: true,
+                    power_valid: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "sweep_s11_vswr_stub_match",
+              label: "S11",
+              params: { stub_offset_mm: 3.0 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "S11",
+                  data: {
+                    min_s11_db: -6.2,
+                    vswr: 2.92,
+                    mismatch_alert: true,
+                    under_stub: true,
+                    stub_valid: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const oowSvg = await screen.findByRole("img", {
+      name: "Synthetic RF VNA SOLT, S₁₁ stub match & enclosure EMI schematic",
+    });
+    expect(
+      screen.getByText("VNA Power: OVER-POWER (>0 dBm)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Stub Offset: UNDER-STUB (<8 mm)"),
+    ).toBeInTheDocument();
+    expect(oowSvg.textContent).not.toContain("STUB MISMATCH!");
+    expect(oowSvg.textContent).not.toContain("DRIFT!");
+    oow.unmount();
+  });
+
+  it("covers all catalog courses in benchCatalog.ts (including Wave 15–20 courses) and registers schematics for all 47 protocols", () => {
     expect(benchCategories.map((c) => c.id)).toContain("core-science");
     expect(benchCategories).toHaveLength(5);
-    expect(benchCatalog).toHaveLength(44);
+    expect(benchCatalog).toHaveLength(47);
 
     for (const proto of benchCatalog) {
       expect(SCHEMATIC_PROTOCOLS.has(proto.id)).toBe(true);
@@ -6023,6 +7036,10 @@ describe("BenchSchematic", () => {
       "mass-spectrometry-proteomics-bioanalytical-instrumentation",
       "optimal-control-state-estimation-robot-manipulation",
       "plasma-physics-fusion-vacuum-cryogenic-systems",
+      "quantitative-neuroscience-neural-engineering",
+      "algorithms-data-structures-scientific-software",
+      "rf-microwave-electromagnetics-antennas",
+      "computational-mechanics-fem-cfd-multiphysics",
     ]) {
       expect(benchProtocolsForCourse(waveCourse).length).toBeGreaterThanOrEqual(
         1,

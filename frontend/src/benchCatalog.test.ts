@@ -27,7 +27,7 @@ describe("benchCatalog parity with content/bench/protocols", () => {
       return { id: parsed.id, title: parsed.title };
     });
 
-    expect(benchCatalog).toHaveLength(44);
+    expect(benchCatalog).toHaveLength(47);
     expect(benchCatalog).toHaveLength(diskProtocols.length);
 
     const diskById = new Map(
@@ -150,6 +150,50 @@ describe("benchCatalog parity with content/bench/protocols", () => {
         "mass-spec-esi-tuning-and-mass-calibration-triage",
       ]),
     );
+
+    expect(
+      benchCategoryForProtocol(
+        "cryopreservation-vitrification-and-warming-triage",
+      ),
+    ).toBe("cell-culture");
+    expect(
+      benchProtocolsForCourse(
+        "quantitative-neuroscience-neural-engineering",
+      ).map((item) => item.id),
+    ).toContain("cryopreservation-vitrification-and-warming-triage");
+    expect(
+      benchProtocolsForCourse(
+        "cryobiology-biopreservation-low-temperature-biophysics",
+      ).map((item) => item.id),
+    ).toContain("cryopreservation-vitrification-and-warming-triage");
+
+    expect(
+      benchCategoryForProtocol("uhv-pumpdown-rga-leak-and-cryostat-triage"),
+    ).toBe("facilities-nuclear");
+    expect(
+      benchProtocolsForCourse(
+        "plasma-physics-fusion-vacuum-cryogenic-systems",
+      ).map((item) => item.id),
+    ).toContain("uhv-pumpdown-rga-leak-and-cryostat-triage");
+    expect(
+      benchProtocolsForCourse(
+        "computational-mechanics-fem-cfd-multiphysics",
+      ).map((item) => item.id),
+    ).toContain("uhv-pumpdown-rga-leak-and-cryostat-triage");
+
+    expect(benchCategoryForProtocol("rf-vna-s11-matching-and-emi-triage")).toBe(
+      "automation-electronics-biofab",
+    );
+    expect(
+      benchProtocolsForCourse("rf-microwave-electromagnetics-antennas").map(
+        (item) => item.id,
+      ),
+    ).toContain("rf-vna-s11-matching-and-emi-triage");
+    expect(
+      benchProtocolsForCourse(
+        "algorithms-data-structures-scientific-software",
+      ).map((item) => item.id),
+    ).toContain("rf-vna-s11-matching-and-emi-triage");
   });
 
   it("references only existing disk course directories and covers every authored course", () => {
@@ -159,7 +203,7 @@ describe("benchCatalog parity with content/bench/protocols", () => {
         .filter((entry) => entry.isDirectory())
         .map((entry) => entry.name),
     );
-    expect(diskCourses.size).toBe(102);
+    expect(diskCourses.size).toBe(106);
 
     const coveredCourses = new Set<string>();
     for (const item of benchCatalog) {

@@ -9,7 +9,8 @@ export type SchematicGroup =
   | "wave16-hardware-energy"
   | "wave17-microsystems-water"
   | "wave18-power-imaging"
-  | "wave19-analytical-control";
+  | "wave19-analytical-control"
+  | "wave20-frontier-hardware";
 
 export const SCHEMATIC_GROUP_BY_PROTOCOL: Record<string, SchematicGroup> = {
   // Wave 4–5 & 14D hardware & engineering schematics (6)
@@ -70,6 +71,11 @@ export const SCHEMATIC_GROUP_BY_PROTOCOL: Record<string, SchematicGroup> = {
   "mass-spec-esi-tuning-and-mass-calibration-triage":
     "wave19-analytical-control",
   "robotics-kalman-imu-and-compliance-triage": "wave19-analytical-control",
+  // Wave 20C-2 vitrification, UHV/RGA/cryostat & RF VNA/EMI frontier hardware schematics (3)
+  "cryopreservation-vitrification-and-warming-triage":
+    "wave20-frontier-hardware",
+  "uhv-pumpdown-rga-leak-and-cryostat-triage": "wave20-frontier-hardware",
+  "rf-vna-s11-matching-and-emi-triage": "wave20-frontier-hardware",
 };
 
 export const SCHEMATIC_PROTOCOLS = new Set(

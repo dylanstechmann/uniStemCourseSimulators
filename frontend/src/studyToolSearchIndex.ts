@@ -153,4 +153,12 @@ export const STUDY_TOOL_EQUATIONS: Record<StudyToolId, string> = {
     "S = Q + a²S − a²b²S²/(R + b²S); K = a b S/(R + b²S); a_cl = a − bK; L = c P⁻/(c²P⁻ + V); P⁺ = (1 − L c)P⁻",
   "plasma-lawson-vacuum-conductance":
     "λ_D = √(ε₀ k_B T_e/(n_e e²)); n T τ_E vs 3.0×10²¹ keV·s/m³; S_eff = S_p C/(S_p + C); P(t) = P_∞ + (P₀ − P_∞)exp(−(S_eff/V)t)",
+  "neuro-hodgkin-huxley-cable-length":
+    "λ = √(r_m/r_i) = √(R_m d/(4 R_i)); τ_m = R_m C_m; V(x)/V₀ = exp(−x/λ); v_u = k_u√d; v_m = k_m d",
+  "algo-complexity-amdahl-roofline-queue":
+    "S(p) = 1/((1 − f) + f/p); P(I) = min(P_peak, I·B_mem); ρ = λ/μ < 1; W = 1/(μ − λ); W_q = ρ/(μ − λ); L = ρ/(1 − ρ)",
+  "rf-smith-vswr-friis-link-budget":
+    "|Γ| = |(Z_L − Z₀)/(Z_L + Z₀)|; VSWR = (1 + |Γ|)/(1 − |Γ|); RL = −20 log₁₀|Γ|; η_tx = (1 − |Γ|²)×100%; F_tot = F₁ + (F₂ − 1)/G₁",
+  "fea-cfd-mesh-gci-cfl-peclet":
+    "e₂₁ = |(φ₁ − φ₂)/φ₁|; GCI₂₁ = F_s e₂₁/(r^p − 1)×100%; φ_ext = φ₁ + (φ₁ − φ₂)/(r^p − 1); CFL = u Δt/Δx; Pe_c = u Δx/α",
 };

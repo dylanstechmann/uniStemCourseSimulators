@@ -226,6 +226,18 @@ const Wave19AnalyticalControlSchematic = lazy(async () => {
   };
 });
 
+const Wave20FrontierHardwareSchematic = lazy(async () => {
+  const mod = await import("./benchSchematics/wave20FrontierHardwareViews");
+  return {
+    default: makeGroupComponent({
+      "cryopreservation-vitrification-and-warming-triage":
+        mod.buildCryopreservationVitrificationView,
+      "uhv-pumpdown-rga-leak-and-cryostat-triage": mod.buildUhvRgaCryostatView,
+      "rf-vna-s11-matching-and-emi-triage": mod.buildRfVnaEmiView,
+    }),
+  };
+});
+
 const GROUP_COMPONENTS: Record<
   SchematicGroup,
   ComponentType<{ run: BenchRun }>
@@ -241,6 +253,7 @@ const GROUP_COMPONENTS: Record<
   "wave17-microsystems-water": Wave17MicrosystemsWaterSchematic,
   "wave18-power-imaging": Wave18PowerImagingSchematic,
   "wave19-analytical-control": Wave19AnalyticalControlSchematic,
+  "wave20-frontier-hardware": Wave20FrontierHardwareSchematic,
 };
 
 export default function BenchSchematic({ run }: { run: BenchRun }) {

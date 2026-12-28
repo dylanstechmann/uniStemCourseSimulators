@@ -553,6 +553,46 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "autonomous-labs-automation",
     ],
   },
+  {
+    id: "cryopreservation-vitrification-and-warming-triage",
+    title:
+      "Cryopreservation vitrification, critical warming & osmotic-shock triage",
+    category: "cell-culture",
+    courseIds: [
+      "cryobiology-biopreservation-low-temperature-biophysics",
+      "quantitative-neuroscience-neural-engineering",
+      "cell-culture-practice",
+      "cell-culture-stem-cell-lab",
+      "regenerative-medicine",
+      "biophysics",
+    ],
+  },
+  {
+    id: "uhv-pumpdown-rga-leak-and-cryostat-triage",
+    title: "UHV pumpdown, RGA leak diagnostics & cryostat MLI boil-off triage",
+    category: "facilities-nuclear",
+    courseIds: [
+      "plasma-physics-fusion-vacuum-cryogenic-systems",
+      "computational-mechanics-fem-cfd-multiphysics",
+      "semiconductor-devices-photonics-microfabrication",
+      "mass-spectrometry-proteomics-bioanalytical-instrumentation",
+      "nuclear-engineering",
+      "thermodynamics",
+    ],
+  },
+  {
+    id: "rf-vna-s11-matching-and-emi-triage",
+    title: "RF VNA SOLT calibration, S₁₁ stub matching & enclosure EMI triage",
+    category: "automation-electronics-biofab",
+    courseIds: [
+      "rf-microwave-electromagnetics-antennas",
+      "algorithms-data-structures-scientific-software",
+      "biomedical-imaging-medical-physics-diagnostics",
+      "analog-electronics",
+      "physics-em",
+      "circuits-2",
+    ],
+  },
 ];
 
 export function benchCategoryForProtocol(id: string): BenchCategory | null {

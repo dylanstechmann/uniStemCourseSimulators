@@ -1,9 +1,17 @@
-import { buildAutonomousCurve } from "../studyToolCurves/autonomousCurves";
+import {
+  buildAutonomousCurve,
+  solveScalarDare,
+} from "../studyToolCurves/autonomousCurves";
 import { parseValues, type StudyToolCurve } from "../studyToolCurves/shared";
 import {
   assertFiniteStudyToolResult,
+  boundedField,
   hydrateCategoryTools,
+  nonNegField,
+  numField,
   parseStudyToolInput,
+  posField,
+  resultRow,
   type StudyTool,
   type StudyToolCategoryModule,
   type StudyToolResult,
@@ -18,36 +26,10 @@ const categorySpecs: StudyToolSpec[] = [
     assumptions:
       "Both tasks use one exclusive zone in an invented 480-minute shift. Intervals include their start and exclude their end, so adjacent bookings can touch. Checklist completion and physical clearance require their own evidence.",
     fields: [
-      {
-        id: "startA",
-        label: "Task A start (min)",
-        initial: "60",
-        minimum: 0,
-        maximum: 480,
-      },
-      {
-        id: "durationA",
-        label: "Task A duration (min)",
-        initial: "60",
-        minimum: 0,
-        exclusiveMinimum: true,
-        maximum: 480,
-      },
-      {
-        id: "startB",
-        label: "Task B start (min)",
-        initial: "105",
-        minimum: 0,
-        maximum: 480,
-      },
-      {
-        id: "durationB",
-        label: "Task B duration (min)",
-        initial: "30",
-        minimum: 0,
-        exclusiveMinimum: true,
-        maximum: 480,
-      },
+      nonNegField("startA", "Task A start (min)", "60", 480),
+      posField("durationA", "Task A duration (min)", "60", 480),
+      nonNegField("startB", "Task B start (min)", "105", 480),
+      posField("durationB", "Task B duration (min)", "30", 480),
     ],
   },
   {
@@ -57,21 +39,8 @@ const categorySpecs: StudyToolSpec[] = [
     assumptions:
       "Unit-DC-gain LTI second-order plant with no finite zeros, transport delay, actuator saturation, or sampling aliasing. For ζ ≥ 1, overshoot is 0% and settling uses the slower real pole σdom = ωn(ζ − √(ζ² − 1)). Resonant peak Mr is shown only for ζ < 1/√2. Teaching model only — not closed-loop hardware commissioning.",
     fields: [
-      {
-        id: "omegaN",
-        label: "Natural frequency ωn (rad/s)",
-        initial: "10",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "zeta",
-        label: "Damping ratio ζ",
-        initial: "0.5",
-        minimum: 0,
-        exclusiveMinimum: true,
-        maximum: 10,
-      },
+      posField("omegaN", "Natural frequency ωn (rad/s)", "10"),
+      posField("zeta", "Damping ratio ζ", "0.5", 10),
     ],
   },
   {
@@ -81,40 +50,11 @@ const categorySpecs: StudyToolSpec[] = [
     assumptions:
       "Ideal uniform N-bit quantizer (integer 1–24) with full-scale sinusoid and uncorrelated quantization noise; excludes thermal noise, INL/DNL, aperture jitter, and anti-aliasing filter roll-off. A Nyquist ratio below 1 indicates aliasing of frequencies above fs/2. Teaching model only — not an instrument calibration certificate.",
     fields: [
-      {
-        id: "bits",
-        label: "ADC resolution N (bits)",
-        initial: "12",
-        minimum: 1,
-        maximum: 24,
-      },
-      {
-        id: "fullScaleV",
-        label: "Full-scale voltage range VFS (V)",
-        initial: "3.3",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "sampleRateHz",
-        label: "Sampling frequency fs (Hz)",
-        initial: "10000",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "maxSignalHz",
-        label: "Highest signal frequency fmax (Hz)",
-        initial: "1000",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "sourceTauUs",
-        label: "Sample-and-hold RC constant τ (μs)",
-        initial: "0.5",
-        minimum: 0,
-      },
+      boundedField("bits", "ADC resolution N (bits)", "12", 1, 24),
+      posField("fullScaleV", "Full-scale voltage range VFS (V)", "3.3"),
+      posField("sampleRateHz", "Sampling frequency fs (Hz)", "10000"),
+      posField("maxSignalHz", "Highest signal frequency fmax (Hz)", "1000"),
+      nonNegField("sourceTauUs", "Sample-and-hold RC constant τ (μs)", "0.5"),
     ],
   },
   {
@@ -124,34 +64,10 @@ const categorySpecs: StudyToolSpec[] = [
     assumptions:
       "Ideal lumped linear time-invariant series R–L–C branch driven by a steady-state sinusoid; neglects inductor winding capacitance, core saturation, and capacitor ESR. Teaching calculation only.",
     fields: [
-      {
-        id: "resistance",
-        label: "Series resistance R (Ω)",
-        initial: "100",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "inductance",
-        label: "Inductance L (mH)",
-        initial: "10",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "capacitance",
-        label: "Capacitance C (μF)",
-        initial: "1",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "frequency",
-        label: "Drive frequency f (Hz)",
-        initial: "1591.55",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
+      posField("resistance", "Series resistance R (Ω)", "100"),
+      posField("inductance", "Inductance L (mH)", "10"),
+      posField("capacitance", "Capacitance C (μF)", "1"),
+      posField("frequency", "Drive frequency f (Hz)", "1591.55"),
     ],
   },
   {
@@ -161,40 +77,11 @@ const categorySpecs: StudyToolSpec[] = [
     assumptions:
       "Single-pole dominant-compensated ideal op-amp model omitting input bias current, DC offset voltage, rail headroom clipping, and capacitive-load phase-margin erosion. Both topologies share noise gain 1 + Rf/Rin for closed-loop bandwidth.",
     fields: [
-      {
-        id: "rin",
-        label: "Input resistor Rin (kΩ)",
-        initial: "10",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "rf",
-        label: "Feedback resistor Rf (kΩ)",
-        initial: "90",
-        minimum: 0,
-      },
-      {
-        id: "gbwMhz",
-        label: "Gain-bandwidth product GBW (MHz)",
-        initial: "10",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "slewRate",
-        label: "Slew rate SR (V/μs)",
-        initial: "5",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "vPeak",
-        label: "Target output sine amplitude Vpk (V)",
-        initial: "2",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
+      posField("rin", "Input resistor Rin (kΩ)", "10"),
+      nonNegField("rf", "Feedback resistor Rf (kΩ)", "90"),
+      posField("gbwMhz", "Gain-bandwidth product GBW (MHz)", "10"),
+      posField("slewRate", "Slew rate SR (V/μs)", "5"),
+      posField("vPeak", "Target output sine amplitude Vpk (V)", "2"),
     ],
     controls: [
       {
@@ -225,63 +112,23 @@ const categorySpecs: StudyToolSpec[] = [
     assumptions:
       "Single synchronous register-to-register path with zero clock skew and jitter; dynamic CMOS power omits static leakage and crowbar current. Negative setup or hold slack indicates a timing violation. Teaching estimate only — not FPGA/ASIC sign-off.",
     fields: [
-      {
-        id: "clockPeriodNs",
-        label: "Target clock period Tclk (ns)",
-        initial: "10",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "tcqNs",
-        label: "Clock-to-Q delay tcq (ns)",
-        initial: "0.8",
-        minimum: 0,
-      },
-      {
-        id: "tCombMaxNs",
-        label: "Max combinational delay tcomb,max (ns)",
-        initial: "6.5",
-        minimum: 0,
-      },
-      {
-        id: "tCombMinNs",
-        label: "Min combinational delay tcomb,min (ns)",
-        initial: "0.4",
-        minimum: 0,
-      },
-      {
-        id: "tSetupNs",
-        label: "Setup time tsetup (ns)",
-        initial: "0.7",
-        minimum: 0,
-      },
-      {
-        id: "tHoldNs",
-        label: "Hold time thold (ns)",
-        initial: "0.5",
-        minimum: 0,
-      },
-      {
-        id: "capPf",
-        label: "Switched capacitance C (pF)",
-        initial: "50",
-        minimum: 0,
-      },
-      {
-        id: "vdd",
-        label: "Supply voltage VDD (V)",
-        initial: "1.8",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "activity",
-        label: "Activity factor α (0–1)",
-        initial: "0.2",
-        minimum: 0,
-        maximum: 1,
-      },
+      posField("clockPeriodNs", "Target clock period Tclk (ns)", "10"),
+      nonNegField("tcqNs", "Clock-to-Q delay tcq (ns)", "0.8"),
+      nonNegField(
+        "tCombMaxNs",
+        "Max combinational delay tcomb,max (ns)",
+        "6.5",
+      ),
+      nonNegField(
+        "tCombMinNs",
+        "Min combinational delay tcomb,min (ns)",
+        "0.4",
+      ),
+      nonNegField("tSetupNs", "Setup time tsetup (ns)", "0.7"),
+      nonNegField("tHoldNs", "Hold time thold (ns)", "0.5"),
+      nonNegField("capPf", "Switched capacitance C (pF)", "50"),
+      posField("vdd", "Supply voltage VDD (V)", "1.8"),
+      nonNegField("activity", "Activity factor α (0–1)", "0.2", 1),
     ],
   },
   {
@@ -291,36 +138,12 @@ const categorySpecs: StudyToolSpec[] = [
     assumptions:
       "Ideal rigid planar 2R serial manipulator with revolute joints in the horizontal plane (omits link gravity, inertia, Coriolis terms, joint friction, and actuator torque ceilings). Kinematic singularities occur at θ₂ = 0° (extended) and θ₂ = ±180° (folded), where det(J) = 0. Synthetic teaching model only — not robot controller sign-off or physical safety certification.",
     fields: [
-      {
-        id: "l1",
-        label: "Link 1 length L₁ (m)",
-        initial: "0.40",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "l2",
-        label: "Link 2 length L₂ (m)",
-        initial: "0.30",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "theta1Deg",
-        label: "Shoulder angle θ₁ (°)",
-        initial: "30",
-        minimum: -360,
-        maximum: 360,
-      },
-      {
-        id: "theta2Deg",
-        label: "Elbow angle θ₂ (°)",
-        initial: "60",
-        minimum: -180,
-        maximum: 180,
-      },
-      { id: "fx", label: "Tip force Fx (N)", initial: "0" },
-      { id: "fy", label: "Tip force Fy (N)", initial: "-10" },
+      posField("l1", "Link 1 length L₁ (m)", "0.40"),
+      posField("l2", "Link 2 length L₂ (m)", "0.30"),
+      boundedField("theta1Deg", "Shoulder angle θ₁ (°)", "30", -360, 360),
+      boundedField("theta2Deg", "Elbow angle θ₂ (°)", "60", -180, 180),
+      numField("fx", "Tip force Fx (N)", "0"),
+      numField("fy", "Tip force Fy (N)", "-10"),
     ],
   },
   {
@@ -330,71 +153,16 @@ const categorySpecs: StudyToolSpec[] = [
     assumptions:
       "Idealized computer-architecture upper-bound models: Amdahl neglects synchronization and communication overheads, two-level AMAT assumes serial miss resolution without prefetching or memory-level parallelism, and the roofline uses a single peak compute and bandwidth ceiling. Synthetic teaching model only — not hardware benchmark certification or silicon sizing.",
     fields: [
-      {
-        id: "parallelFrac",
-        label: "Parallel fraction f (0–1)",
-        initial: "0.85",
-        minimum: 0,
-        maximum: 1,
-      },
-      {
-        id: "workers",
-        label: "Worker count p",
-        initial: "8",
-        minimum: 1,
-      },
-      {
-        id: "l1HitNs",
-        label: "L1 hit time thit (ns)",
-        initial: "1",
-        minimum: 0,
-      },
-      {
-        id: "l1MissRate",
-        label: "L1 miss rate m₁ (0–1)",
-        initial: "0.05",
-        minimum: 0,
-        maximum: 1,
-      },
-      {
-        id: "l2PenaltyNs",
-        label: "L2 penalty tL2 (ns)",
-        initial: "10",
-        minimum: 0,
-      },
-      {
-        id: "l2MissRate",
-        label: "L2 miss rate m₂ (0–1)",
-        initial: "0.20",
-        minimum: 0,
-        maximum: 1,
-      },
-      {
-        id: "dramPenaltyNs",
-        label: "DRAM penalty tmem (ns)",
-        initial: "80",
-        minimum: 0,
-      },
-      {
-        id: "peakGflops",
-        label: "Peak compute Ppeak (GFLOP/s)",
-        initial: "200",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "memBwGbs",
-        label: "Memory bandwidth Bmem (GB/s)",
-        initial: "40",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "intensity",
-        label: "Arithmetic intensity I (FLOP/B)",
-        initial: "2.5",
-        minimum: 0,
-      },
+      nonNegField("parallelFrac", "Parallel fraction f (0–1)", "0.85", 1),
+      boundedField("workers", "Worker count p", "8", 1),
+      nonNegField("l1HitNs", "L1 hit time thit (ns)", "1"),
+      nonNegField("l1MissRate", "L1 miss rate m₁ (0–1)", "0.05", 1),
+      nonNegField("l2PenaltyNs", "L2 penalty tL2 (ns)", "10"),
+      nonNegField("l2MissRate", "L2 miss rate m₂ (0–1)", "0.20", 1),
+      nonNegField("dramPenaltyNs", "DRAM penalty tmem (ns)", "80"),
+      posField("peakGflops", "Peak compute Ppeak (GFLOP/s)", "200"),
+      posField("memBwGbs", "Memory bandwidth Bmem (GB/s)", "40"),
+      nonNegField("intensity", "Arithmetic intensity I (FLOP/B)", "2.5"),
     ],
   },
   {
@@ -404,56 +172,14 @@ const categorySpecs: StudyToolSpec[] = [
     assumptions:
       "Single-point Gaussian-process predictive marginal (mean μ, std σ > 0, exploration weight κ ≥ 0), threshold-fixed binary precision/recall (F₁ = 0 when P = R = 0), exact Jaccard-to-Dice identity Dice = 2J/(1 + J), and 1D orthogonal singular-value ridge shrinkage 1/(1 + λ/s²) for normalized penalty ratio λ/s². Limitations: assumes well-calibrated Gaussian surrogate uncertainty without kernel misspecification, batch-acquisition correlation, or class-imbalance threshold tuning. Synthetic machine-learning teaching model only — non-operational, not autonomous closed-loop actuation, hardware safety gating, or clinical decision support.",
     fields: [
-      {
-        id: "gpMean",
-        label: "GP posterior mean μ",
-        initial: "0.78",
-      },
-      {
-        id: "gpStd",
-        label: "GP posterior std σ",
-        initial: "0.12",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "kappa",
-        label: "Exploration weight κ",
-        initial: "2.0",
-        minimum: 0,
-      },
-      {
-        id: "fBest",
-        label: "Incumbent best fbest",
-        initial: "0.72",
-      },
-      {
-        id: "precision",
-        label: "Precision P (0–1)",
-        initial: "0.85",
-        minimum: 0,
-        maximum: 1,
-      },
-      {
-        id: "recall",
-        label: "Recall R (0–1)",
-        initial: "0.75",
-        minimum: 0,
-        maximum: 1,
-      },
-      {
-        id: "iou",
-        label: "True-positive IoU J (0–1)",
-        initial: "0.65",
-        minimum: 0,
-        maximum: 1,
-      },
-      {
-        id: "lambdaRatio",
-        label: "Ridge penalty ratio λ/s² (≥ 0)",
-        initial: "0.25",
-        minimum: 0,
-      },
+      numField("gpMean", "GP posterior mean μ", "0.78"),
+      posField("gpStd", "GP posterior std σ", "0.12"),
+      nonNegField("kappa", "Exploration weight κ", "2.0"),
+      numField("fBest", "Incumbent best fbest", "0.72"),
+      nonNegField("precision", "Precision P (0–1)", "0.85", 1),
+      nonNegField("recall", "Recall R (0–1)", "0.75", 1),
+      nonNegField("iou", "True-positive IoU J (0–1)", "0.65", 1),
+      nonNegField("lambdaRatio", "Ridge penalty ratio λ/s² (≥ 0)", "0.25"),
     ],
   },
   {
@@ -463,87 +189,18 @@ const categorySpecs: StudyToolSpec[] = [
     assumptions:
       "Basic single-exponent Taylor wear relation V·Tⁿ = C (cutting speed V and constant C in m/min at 1 min), steady rectangular milling MRR = d·w·v_f/1000, ideal kinematic turning roughness R_a ≈ f_rev²/(32 r_nose) (for f_rev < 2 r_nose), small-angle Abbe error e_Abbe = L_abbe·θ, and uniform linear thermal expansion e_th = L_abbe·α·ΔT summed into a conservative worst-case linear error bound e_tot = e_Abbe + e_th without assuming statistical independence. Limitations: omits extended Taylor feed/depth exponents, spindle power and chatter stability lobes, tool runout, built-up edge, transient thermal gradients, and machine-tool geometric calibration maps. Synthetic precision-manufacturing teaching model only — non-operational, not CNC G-code certification, machining safety sign-off, or metrology inspection calibration.",
     fields: [
-      {
-        id: "V",
-        label: "Cutting speed V (m/min)",
-        initial: "150",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "cTaylor",
-        label: "Taylor speed constant C (m/min)",
-        initial: "300",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "nTaylor",
-        label: "Taylor exponent n (0 < n ≤ 1)",
-        initial: "0.25",
-        minimum: 0,
-        exclusiveMinimum: true,
-        maximum: 1,
-      },
-      {
-        id: "d",
-        label: "Axial depth of cut d (mm)",
-        initial: "2.0",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "w",
-        label: "Radial width of cut w (mm)",
-        initial: "10.0",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "vF",
-        label: "Table feed rate v_f (mm/min)",
-        initial: "400",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "fRev",
-        label: "Feed per revolution f_rev (mm/rev)",
-        initial: "0.12",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "rNose",
-        label: "Tool nose radius r_nose (mm)",
-        initial: "0.8",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "lAbbe",
-        label: "Abbe offset arm L_abbe (mm)",
-        initial: "120",
-        minimum: 0,
-      },
-      {
-        id: "thetaUrad",
-        label: "Angular pitch error θ (μrad)",
-        initial: "25",
-        minimum: 0,
-      },
-      {
-        id: "alphaPpm",
-        label: "Thermal expansion CTE α (ppm/K)",
-        initial: "11.7",
-        minimum: 0,
-      },
-      {
-        id: "dT",
-        label: "Temperature shift ΔT (K)",
-        initial: "2.0",
-        minimum: 0,
-      },
+      posField("V", "Cutting speed V (m/min)", "150"),
+      posField("cTaylor", "Taylor speed constant C (m/min)", "300"),
+      posField("nTaylor", "Taylor exponent n (0 < n ≤ 1)", "0.25", 1),
+      posField("d", "Axial depth of cut d (mm)", "2.0"),
+      posField("w", "Radial width of cut w (mm)", "10.0"),
+      posField("vF", "Table feed rate v_f (mm/min)", "400"),
+      posField("fRev", "Feed per revolution f_rev (mm/rev)", "0.12"),
+      posField("rNose", "Tool nose radius r_nose (mm)", "0.8"),
+      nonNegField("lAbbe", "Abbe offset arm L_abbe (mm)", "120"),
+      nonNegField("thetaUrad", "Angular pitch error θ (μrad)", "25"),
+      nonNegField("alphaPpm", "Thermal expansion CTE α (ppm/K)", "11.7"),
+      nonNegField("dT", "Temperature shift ΔT (K)", "2.0"),
     ],
   },
   {
@@ -553,48 +210,12 @@ const categorySpecs: StudyToolSpec[] = [
     assumptions:
       "Long-channel square-law n-MOSFET in saturation (V_DS ≥ V_GS − V_th, zero drain current in cutoff for V_GS ≤ V_th) with k_n = μ_n C_ox (W/L) in mA/V², paired with scalar Rayleigh photolithography half-pitch R = k₁λ/NA (single-exposure diffraction limit k₁ ≥ 0.25) and paraxial depth of focus DOF = k₂λ/NA² using k₂ = 0.5. Limitations: omits channel-length modulation, velocity saturation, subthreshold exponential leakage, mobility degradation, short-channel DIBL, high-NA vector polarization effects, and optical proximity correction (OPC). Synthetic semiconductor-device and microfabrication teaching model only — non-operational, not foundry PDK SPICE sign-off, cleanroom exposure recipe generation, or mask-tapeout qualification.",
     fields: [
-      {
-        id: "vGs",
-        label: "Gate-source voltage V_GS (V)",
-        initial: "1.8",
-        minimum: 0,
-      },
-      {
-        id: "vTh",
-        label: "Threshold voltage V_th (V)",
-        initial: "0.6",
-        minimum: 0,
-      },
-      {
-        id: "kN",
-        label: "Transconductance parameter k_n (mA/V²)",
-        initial: "2.0",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "wavelengthNm",
-        label: "Exposure wavelength λ (nm)",
-        initial: "193",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "na",
-        label: "Projection numerical aperture NA",
-        initial: "0.85",
-        minimum: 0,
-        exclusiveMinimum: true,
-        maximum: 1.5,
-      },
-      {
-        id: "k1",
-        label: "Process factor k₁",
-        initial: "0.40",
-        minimum: 0,
-        exclusiveMinimum: true,
-        maximum: 2,
-      },
+      nonNegField("vGs", "Gate-source voltage V_GS (V)", "1.8"),
+      nonNegField("vTh", "Threshold voltage V_th (V)", "0.6"),
+      posField("kN", "Transconductance parameter k_n (mA/V²)", "2.0"),
+      posField("wavelengthNm", "Exposure wavelength λ (nm)", "193"),
+      posField("na", "Projection numerical aperture NA", "0.85", 1.5),
+      posField("k1", "Process factor k₁", "0.40", 2),
     ],
   },
   {
@@ -604,57 +225,19 @@ const categorySpecs: StudyToolSpec[] = [
     assumptions:
       "Ideal fronto-parallel rectified pinhole stereo pair with identical focal lengths f (px), baseline B = B_mm/1000 (m), first-order disparity error propagation δz ≈ 1000·z²δd/(fB) (mm), lateral pixel footprint Δx = 1000·z/f (mm/px), and independent random minimal-subset draws of integer size s with uniform inlier probability w for RANSAC (returning k = 1 when w = 1). Limitations: omits lens distortion, stereo rectification residual, finite-window block-matching bias, specular or textureless occlusion failures, finite-set sampling without replacement, and degenerate minimal configurations. Synthetic computer-vision and robotics perception teaching model only — non-operational, not autonomous-vehicle safety certification, collision-avoidance sign-off, or industrial metrology calibration.",
     fields: [
-      {
-        id: "focalPx",
-        label: "Rectified focal length f (px)",
-        initial: "800",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "baselineMm",
-        label: "Stereo baseline B_mm (mm)",
-        initial: "120",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "depthM",
-        label: "Target standoff depth z (m)",
-        initial: "2.0",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "dispErrPx",
-        label: "Disparity uncertainty δd (px)",
-        initial: "0.5",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "inlierFrac",
-        label: "RANSAC inlier fraction w (0 < w ≤ 1)",
-        initial: "0.6",
-        minimum: 0,
-        exclusiveMinimum: true,
-        maximum: 1,
-      },
-      {
-        id: "sampleSize",
-        label: "Minimal model sample size s (integer 1–20)",
-        initial: "4",
-        minimum: 1,
-        maximum: 20,
-      },
-      {
-        id: "confProb",
-        label: "Target RANSAC confidence p (0 < p < 1)",
-        initial: "0.99",
-        minimum: 0,
-        exclusiveMinimum: true,
-        maximum: 1,
-      },
+      posField("focalPx", "Rectified focal length f (px)", "800"),
+      posField("baselineMm", "Stereo baseline B_mm (mm)", "120"),
+      posField("depthM", "Target standoff depth z (m)", "2.0"),
+      posField("dispErrPx", "Disparity uncertainty δd (px)", "0.5"),
+      posField("inlierFrac", "RANSAC inlier fraction w (0 < w ≤ 1)", "0.6", 1),
+      boundedField(
+        "sampleSize",
+        "Minimal model sample size s (integer 1–20)",
+        "4",
+        1,
+        20,
+      ),
+      posField("confProb", "Target RANSAC confidence p (0 < p < 1)", "0.99", 1),
     ],
   },
   {
@@ -664,71 +247,35 @@ const categorySpecs: StudyToolSpec[] = [
     assumptions:
       "Ideal step-down buck converter (0 ≤ V_out ≤ V_in) with continuous-conduction duty cycle D = V_out/V_in, triangular inductor current ripple ΔI_L = V_out(1 − D)/(L f_sw), CCM/DCM boundary valley margin I_out − ΔI_L/2 (> 0 indicates CCM), small-ripple high-side MOSFET conduction loss P_cond = D I_out² R_DS(on), piecewise-linear overlap switching loss P_sw = (1/2) V_in I_out t_sw f_sw (requiring t_sw f_sw ≤ 1), and lumped steady-state thermal resistance T_J = T_amb + P_tot R_θJA with T_J,max > T_amb. Limitations: omits low-side MOSFET or freewheeling diode conduction and reverse-recovery losses, gate-drive charge loss, inductor core and winding DCR loss, temperature-dependent R_DS(on) thermal feedback, transient thermal impedance, and BLDC/FOC three-phase commutation harmonics. Synthetic power-electronics teaching model only — non-operational, not motor-drive safety certification, UL/IEC thermal qualification, or high-voltage hardware commissioning.",
     fields: [
-      {
-        id: "vinV",
-        label: "Input bus voltage V_in (V)",
-        initial: "24",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "voutV",
-        label: "Output voltage V_out (V)",
-        initial: "12",
-        minimum: 0,
-      },
-      {
-        id: "ioutA",
-        label: "Load current I_out (A)",
-        initial: "5",
-        minimum: 0,
-      },
-      {
-        id: "inductanceUh",
-        label: "Inductance L (μH)",
-        initial: "47",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "freqKhz",
-        label: "Switching frequency f_sw (kHz)",
-        initial: "100",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "rdsOnMohm",
-        label: "MOSFET on-resistance R_DS(on) (mΩ)",
-        initial: "25",
-        minimum: 0,
-      },
-      {
-        id: "tSwitchNs",
-        label: "Combined switching transition time t_sw (ns)",
-        initial: "40",
-        minimum: 0,
-      },
-      {
-        id: "rThetaJaCW",
-        label: "Junction-to-ambient thermal resistance R_θJA (°C/W)",
-        initial: "40",
-        minimum: 0,
-      },
-      {
-        id: "ambientC",
-        label: "Ambient temperature T_amb (°C)",
-        initial: "25",
-        minimum: -50,
-        maximum: 200,
-      },
-      {
-        id: "tJMaxC",
-        label: "Maximum junction temperature T_J,max (°C)",
-        initial: "125",
-        minimum: 0,
-        maximum: 300,
-      },
+      posField("vinV", "Input bus voltage V_in (V)", "24"),
+      nonNegField("voutV", "Output voltage V_out (V)", "12"),
+      nonNegField("ioutA", "Load current I_out (A)", "5"),
+      posField("inductanceUh", "Inductance L (μH)", "47"),
+      posField("freqKhz", "Switching frequency f_sw (kHz)", "100"),
+      nonNegField("rdsOnMohm", "MOSFET on-resistance R_DS(on) (mΩ)", "25"),
+      nonNegField(
+        "tSwitchNs",
+        "Combined switching transition time t_sw (ns)",
+        "40",
+      ),
+      nonNegField(
+        "rThetaJaCW",
+        "Junction-to-ambient thermal resistance R_θJA (°C/W)",
+        "40",
+      ),
+      boundedField(
+        "ambientC",
+        "Ambient temperature T_amb (°C)",
+        "25",
+        -50,
+        200,
+      ),
+      nonNegField(
+        "tJMaxC",
+        "Maximum junction temperature T_J,max (°C)",
+        "125",
+        300,
+      ),
     ],
   },
   {
@@ -738,62 +285,37 @@ const categorySpecs: StudyToolSpec[] = [
     assumptions:
       "Exact closed-form scalar discrete-time algebraic Riccati equation (DARE) for controllable (b ≠ 0) LQR state feedback and observable (c ≠ 0) steady-state Kalman filtering with independent white Gaussian process noise W ≥ 0 and measurement noise V > 0. Closed-loop horizon trajectory compares active Q/R tuning against 10× and 0.1× Q/R reference weights without actuator saturation. Limitations: excludes multi-input MIMO coupling, input/state constraints in constrained MPC, model mismatch, and time-delay phase loss. Synthetic optimal-control teaching model only — non-operational, not real-time safety-critical flight, medical, or robotic actuation certification.",
     fields: [
-      {
-        id: "plantA",
-        label: "Discrete plant pole a",
-        initial: "1.05",
-        minimum: -10,
-        maximum: 10,
-      },
-      {
-        id: "inputB",
-        label: "Input gain b (b ≠ 0)",
-        initial: "0.5",
-      },
-      {
-        id: "qWeight",
-        label: "State cost weight Q",
-        initial: "4",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "rWeight",
-        label: "Control effort weight R",
-        initial: "1",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "measC",
-        label: "Measurement gain c (c ≠ 0)",
-        initial: "1",
-      },
-      {
-        id: "procVarW",
-        label: "Process noise variance W",
-        initial: "0.2",
-        minimum: 0,
-      },
-      {
-        id: "measVarV",
-        label: "Measurement noise variance V",
-        initial: "0.5",
-        minimum: 0,
-        exclusiveMinimum: true,
-      },
-      {
-        id: "x0",
-        label: "Initial state error x₀",
-        initial: "2.0",
-      },
-      {
-        id: "horizonN",
-        label: "Preview horizon steps N (integer 4–60)",
-        initial: "12",
-        minimum: 4,
-        maximum: 60,
-      },
+      boundedField("plantA", "Discrete plant pole a", "1.05", -10, 10),
+      numField("inputB", "Input gain b (b ≠ 0)", "0.5"),
+      posField("qWeight", "State cost weight Q", "4"),
+      posField("rWeight", "Control effort weight R", "1"),
+      numField("measC", "Measurement gain c (c ≠ 0)", "1"),
+      nonNegField("procVarW", "Process noise variance W", "0.2"),
+      posField("measVarV", "Measurement noise variance V", "0.5"),
+      numField("x0", "Initial state error x₀", "2.0"),
+      boundedField(
+        "horizonN",
+        "Preview horizon steps N (integer 4–60)",
+        "12",
+        4,
+        60,
+      ),
+    ],
+  },
+  {
+    id: "algo-complexity-amdahl-roofline-queue",
+    equationTex:
+      "\\begin{gathered} S(p) = \\frac{1}{(1 - f) + f/p}, \\quad P(I) = \\min\\!\\left(P_{\\mathrm{peak}},\\; I \\cdot B_{\\mathrm{mem}}\\right), \\quad I^* = \\frac{P_{\\mathrm{peak}}}{B_{\\mathrm{mem}}} \\\\ \\rho = \\frac{\\lambda}{\\mu} < 1, \\quad W = \\frac{1}{\\mu - \\lambda}, \\quad W_q = \\frac{\\rho}{\\mu - \\lambda}, \\quad L = \\frac{\\rho}{1 - \\rho} \\end{gathered}",
+    assumptions:
+      "Fixed-problem-size Amdahl parallel speedup without synchronization overhead, single-ceiling roofline bound min(P_peak, I·B_mem), and stationary Poisson-arrival exponential-service M/M/1 FIFO job queue requiring stability ρ = λ/μ < 1. Limitations: omits multi-server M/M/c pooling, heavy-tailed service distributions, priority preemption, cache-hierarchy latency, and load-dependent contention. Synthetic scientific-computing and autonomous-lab teaching model only — non-operational, not production HPC capacity sizing, SLA certification, or automated lab scheduling sign-off.",
+    fields: [
+      nonNegField("parallelFrac", "Parallelizable fraction f (0–1)", "0.80", 1),
+      boundedField("workers", "Parallel workers p (integer ≥ 1)", "8", 1),
+      posField("peakGflops", "Peak compute ceiling P_peak (GFLOP/s)", "400"),
+      posField("memBwGbs", "Memory bandwidth B_mem (GB/s)", "80"),
+      nonNegField("arithIntensity", "Arithmetic intensity I (FLOP/B)", "3.0"),
+      nonNegField("arrivalRate", "Job arrival rate λ (jobs/h)", "6.0"),
+      posField("serviceRate", "Mean service rate μ (jobs/h)", "10.0"),
     ],
   },
 ];
@@ -817,16 +339,16 @@ export function calculate(
         throw new Error("Both tasks must finish within the 480-minute shift.");
       }
       result = [
-        { label: "Task A ends", value: endA, unit: "min" },
-        { label: "Task B ends", value: endB, unit: "min" },
-        {
-          label: "Same-zone overlap",
-          value: Math.max(
+        resultRow("Task A ends", endA, "min"),
+        resultRow("Task B ends", endB, "min"),
+        resultRow(
+          "Same-zone overlap",
+          Math.max(
             0,
             Math.min(endA, endB) - Math.max(values.startA, values.startB),
           ),
-          unit: "min",
-        },
+          "min",
+        ),
       ];
       break;
     }
@@ -838,34 +360,27 @@ export function calculate(
         const tp = Math.PI / omegaD;
         const ts = 4 / (values.zeta * values.omegaN);
         result = [
-          { label: "Damped frequency ωd", value: omegaD, unit: "rad/s" },
-          { label: "Percent overshoot (%OS)", value: percentOs, unit: "%" },
-          { label: "Peak time tp", value: tp, unit: "s" },
-          { label: "2% settling estimate ts", value: ts, unit: "s" },
+          resultRow("Damped frequency ωd", omegaD, "rad/s"),
+          resultRow("Percent overshoot (%OS)", percentOs, "%"),
+          resultRow("Peak time tp", tp, "s"),
+          resultRow("2% settling estimate ts", ts, "s"),
         ];
         if (values.zeta < Math.SQRT1_2) {
-          result.push({
-            label: "Resonant peak magnitude Mr",
-            value: 1 / (2 * values.zeta * root),
-            unit: "",
-          });
+          result.push(
+            resultRow(
+              "Resonant peak magnitude Mr",
+              1 / (2 * values.zeta * root),
+            ),
+          );
         }
       } else {
         const sigmaDom =
           values.omegaN *
           (values.zeta - Math.sqrt(Math.max(0, values.zeta * values.zeta - 1)));
         result = [
-          {
-            label: "Dominant pole decay rate σdom",
-            value: sigmaDom,
-            unit: "1/s",
-          },
-          { label: "Percent overshoot (%OS)", value: 0, unit: "%" },
-          {
-            label: "Dominant-pole 2% settling estimate",
-            value: 4 / sigmaDom,
-            unit: "s",
-          },
+          resultRow("Dominant pole decay rate σdom", sigmaDom, "1/s"),
+          resultRow("Percent overshoot (%OS)", 0, "%"),
+          resultRow("Dominant-pole 2% settling estimate", 4 / sigmaDom, "s"),
         ];
       }
       break;
@@ -884,23 +399,11 @@ export function calculate(
       const nyquistRatio = values.sampleRateHz / (2 * values.maxSignalHz);
       const settlingUs = values.sourceTauUs * (values.bits + 1) * Math.LN2;
       result = [
-        { label: "Quantization step Δ (1 LSB)", value: lsbMv, unit: "mV" },
-        {
-          label: "RMS quantization noise vq,rms",
-          value: vqRmsMv,
-          unit: "mV",
-        },
-        { label: "Ideal sinusoidal SQNR", value: sqnrDb, unit: "dB" },
-        {
-          label: "Nyquist ratio fs/(2 fmax)",
-          value: nyquistRatio,
-          unit: "",
-        },
-        {
-          label: "Half-LSB RC settling time",
-          value: settlingUs,
-          unit: "μs",
-        },
+        resultRow("Quantization step Δ (1 LSB)", lsbMv, "mV"),
+        resultRow("RMS quantization noise vq,rms", vqRmsMv, "mV"),
+        resultRow("Ideal sinusoidal SQNR", sqnrDb, "dB"),
+        resultRow("Nyquist ratio fs/(2 fmax)", nyquistRatio),
+        resultRow("Half-LSB RC settling time", settlingUs, "μs"),
       ];
       break;
     }
@@ -918,13 +421,13 @@ export function calculate(
       const qFactor = (1 / values.resistance) * Math.sqrt(lH / cF);
       const bandwidth = f0 / qFactor;
       result = [
-        { label: "Resonant frequency f0", value: f0, unit: "Hz" },
-        { label: "Inductive reactance XL", value: xL, unit: "Ω" },
-        { label: "Capacitive reactance XC", value: xC, unit: "Ω" },
-        { label: "Impedance magnitude |Z|", value: zMag, unit: "Ω" },
-        { label: "Impedance phase angle φ", value: phaseDeg, unit: "°" },
-        { label: "Quality factor Q", value: qFactor, unit: "" },
-        { label: "−3 dB resonance bandwidth", value: bandwidth, unit: "Hz" },
+        resultRow("Resonant frequency f0", f0, "Hz"),
+        resultRow("Inductive reactance XL", xL, "Ω"),
+        resultRow("Capacitive reactance XC", xC, "Ω"),
+        resultRow("Impedance magnitude |Z|", zMag, "Ω"),
+        resultRow("Impedance phase angle φ", phaseDeg, "°"),
+        resultRow("Quality factor Q", qFactor),
+        resultRow("−3 dB resonance bandwidth", bandwidth, "Hz"),
       ];
       break;
     }
@@ -940,22 +443,10 @@ export function calculate(
       const fullPowerKhz =
         (values.slewRate * 1e6) / (2 * Math.PI * values.vPeak) / 1e3;
       result = [
-        {
-          label: "Ideal closed-loop signal gain ACL",
-          value: signalGain,
-          unit: "V/V",
-        },
-        { label: "Noise gain 1/β", value: noiseGain, unit: "V/V" },
-        {
-          label: "Small-signal −3 dB bandwidth",
-          value: bwKhz,
-          unit: "kHz",
-        },
-        {
-          label: "Full-power slew-rate bandwidth",
-          value: fullPowerKhz,
-          unit: "kHz",
-        },
+        resultRow("Ideal closed-loop signal gain ACL", signalGain, "V/V"),
+        resultRow("Noise gain 1/β", noiseGain, "V/V"),
+        resultRow("Small-signal −3 dB bandwidth", bwKhz, "kHz"),
+        resultRow("Full-power slew-rate bandwidth", fullPowerKhz, "kHz"),
       ];
       break;
     }
@@ -972,22 +463,16 @@ export function calculate(
         fTargetHz *
         1e3;
       result = [
-        { label: "Minimum clock period Tmin", value: tMin, unit: "ns" },
-        { label: "Setup timing slack", value: setupSlack, unit: "ns" },
-        { label: "Hold timing slack", value: holdSlack, unit: "ns" },
+        resultRow("Minimum clock period Tmin", tMin, "ns"),
+        resultRow("Setup timing slack", setupSlack, "ns"),
+        resultRow("Hold timing slack", holdSlack, "ns"),
       ];
       if (tMin > 0) {
-        result.push({
-          label: "Maximum clock frequency fmax",
-          value: 1000 / tMin,
-          unit: "MHz",
-        });
+        result.push(
+          resultRow("Maximum clock frequency fmax", 1000 / tMin, "MHz"),
+        );
       }
-      result.push({
-        label: "Dynamic CMOS power Pdyn",
-        value: pDynMw,
-        unit: "mW",
-      });
+      result.push(resultRow("Dynamic CMOS power Pdyn", pDynMw, "mW"));
       break;
     }
     case "planar-2link-kinematics-jacobian": {
@@ -1021,12 +506,12 @@ export function calculate(
       const tau1 = Math.abs(rawTau1) <= 1e-12 * torqueScale ? 0 : rawTau1;
       const tau2 = Math.abs(rawTau2) <= 1e-12 * torqueScale ? 0 : rawTau2;
       result = [
-        { label: "End-effector x", value: x, unit: "m" },
-        { label: "End-effector y", value: y, unit: "m" },
-        { label: "Radial reach r", value: reach, unit: "m" },
-        { label: "Jacobian determinant det(J)", value: detJ, unit: "m²" },
-        { label: "Static shoulder torque τ₁", value: tau1, unit: "N·m" },
-        { label: "Static elbow torque τ₂", value: tau2, unit: "N·m" },
+        resultRow("End-effector x", x, "m"),
+        resultRow("End-effector y", y, "m"),
+        resultRow("Radial reach r", reach, "m"),
+        resultRow("Jacobian determinant det(J)", detJ, "m²"),
+        resultRow("Static shoulder torque τ₁", tau1, "N·m"),
+        resultRow("Static elbow torque τ₂", tau2, "N·m"),
       ];
       break;
     }
@@ -1044,23 +529,11 @@ export function calculate(
       );
       const peakPct = (attainableGflops / values.peakGflops) * 100;
       result = [
-        { label: "Amdahl speedup S(p)", value: speedup, unit: "×" },
-        {
-          label: "Average memory access time (AMAT)",
-          value: amat,
-          unit: "ns",
-        },
-        {
-          label: "Ridge-point intensity I*",
-          value: ridgeIntensity,
-          unit: "FLOP/B",
-        },
-        {
-          label: "Attainable throughput P(I)",
-          value: attainableGflops,
-          unit: "GFLOP/s",
-        },
-        { label: "Fraction of peak compute", value: peakPct, unit: "%" },
+        resultRow("Amdahl speedup S(p)", speedup, "×"),
+        resultRow("Average memory access time (AMAT)", amat, "ns"),
+        resultRow("Ridge-point intensity I*", ridgeIntensity, "FLOP/B"),
+        resultRow("Attainable throughput P(I)", attainableGflops, "GFLOP/s"),
+        resultRow("Fraction of peak compute", peakPct, "%"),
       ];
       break;
     }
@@ -1075,27 +548,11 @@ export function calculate(
       const dice = (2 * values.iou) / (1 + values.iou);
       const ridgeShrink = 1 / (1 + values.lambdaRatio);
       result = [
-        {
-          label: "Upper Confidence Bound UCB = μ + κσ",
-          value: ucb,
-          unit: "",
-        },
-        {
-          label: "Standardized improvement z = (μ − fbest)/σ",
-          value: zScore,
-          unit: "",
-        },
-        { label: "Harmonic F₁ score", value: f1, unit: "" },
-        {
-          label: "Dice coefficient from IoU 2J/(1 + J)",
-          value: dice,
-          unit: "",
-        },
-        {
-          label: "1D ridge shrinkage factor 1/(1 + λ/s²)",
-          value: ridgeShrink,
-          unit: "",
-        },
+        resultRow("Upper Confidence Bound UCB = μ + κσ", ucb),
+        resultRow("Standardized improvement z = (μ − fbest)/σ", zScore),
+        resultRow("Harmonic F₁ score", f1),
+        resultRow("Dice coefficient from IoU 2J/(1 + J)", dice),
+        resultRow("1D ridge shrinkage factor 1/(1 + λ/s²)", ridgeShrink),
       ];
       break;
     }
@@ -1112,20 +569,12 @@ export function calculate(
       const eTh = values.lAbbe * values.alphaPpm * values.dT * 1e-3;
       const eTot = eAbbe + eTh;
       result = [
-        { label: "Taylor tool life T_life", value: tLife, unit: "min" },
-        {
-          label: "Material removal rate MRR",
-          value: mrr,
-          unit: "cm³/min",
-        },
-        { label: "Ideal surface roughness R_a", value: rA, unit: "μm" },
-        { label: "Abbe offset error e_Abbe", value: eAbbe, unit: "μm" },
-        { label: "Thermal drift e_th", value: eTh, unit: "μm" },
-        {
-          label: "Combined linear error bound e_tot",
-          value: eTot,
-          unit: "μm",
-        },
+        resultRow("Taylor tool life T_life", tLife, "min"),
+        resultRow("Material removal rate MRR", mrr, "cm³/min"),
+        resultRow("Ideal surface roughness R_a", rA, "μm"),
+        resultRow("Abbe offset error e_Abbe", eAbbe, "μm"),
+        resultRow("Thermal drift e_th", eTh, "μm"),
+        resultRow("Combined linear error bound e_tot", eTot, "μm"),
       ];
       break;
     }
@@ -1136,15 +585,11 @@ export function calculate(
       const halfPitchNm = (values.k1 * values.wavelengthNm) / values.na;
       const dofNm = (0.5 * values.wavelengthNm) / (values.na * values.na);
       result = [
-        { label: "Gate overdrive voltage V_ov", value: vOv, unit: "V" },
-        { label: "Saturation drain current I_D", value: iD, unit: "mA" },
-        { label: "Transconductance g_m", value: gM, unit: "mS" },
-        {
-          label: "Rayleigh minimum half-pitch R",
-          value: halfPitchNm,
-          unit: "nm",
-        },
-        { label: "Depth of focus DOF (k₂ = 0.5)", value: dofNm, unit: "nm" },
+        resultRow("Gate overdrive voltage V_ov", vOv, "V"),
+        resultRow("Saturation drain current I_D", iD, "mA"),
+        resultRow("Transconductance g_m", gM, "mS"),
+        resultRow("Rayleigh minimum half-pitch R", halfPitchNm, "nm"),
+        resultRow("Depth of focus DOF (k₂ = 0.5)", dofNm, "nm"),
       ];
       break;
     }
@@ -1193,18 +638,10 @@ export function calculate(
         ransacTrials = Math.max(1, Math.ceil(kRaw));
       }
       result = [
-        { label: "Stereo pixel disparity d", value: disparityPx, unit: "px" },
-        { label: "Depth uncertainty δz", value: depthErrMm, unit: "mm" },
-        {
-          label: "Lateral pixel footprint Δx",
-          value: lateralMmPx,
-          unit: "mm/px",
-        },
-        {
-          label: "RANSAC minimum trials k",
-          value: ransacTrials,
-          unit: "trials",
-        },
+        resultRow("Stereo pixel disparity d", disparityPx, "px"),
+        resultRow("Depth uncertainty δz", depthErrMm, "mm"),
+        resultRow("Lateral pixel footprint Δx", lateralMmPx, "mm/px"),
+        resultRow("RANSAC minimum trials k", ransacTrials, "trials"),
       ];
       break;
     }
@@ -1241,26 +678,18 @@ export function calculate(
       const tJunction = values.ambientC + pTot * values.rThetaJaCW;
       const thermalMargin = values.tJMaxC - tJunction;
       result = [
-        { label: "Ideal buck duty cycle D", value: duty, unit: "" },
-        {
-          label: "Inductor peak-to-peak ripple ΔI_L",
-          value: deltaIL,
-          unit: "A",
-        },
-        {
-          label: "CCM/DCM valley current margin I_out − ΔI_L/2",
-          value: ccmMarginA,
-          unit: "A",
-        },
-        { label: "MOSFET conduction loss P_cond", value: pCond, unit: "W" },
-        { label: "MOSFET switching loss P_sw", value: pSw, unit: "W" },
-        { label: "Total high-side MOSFET loss P_tot", value: pTot, unit: "W" },
-        { label: "Junction temperature T_J", value: tJunction, unit: "°C" },
-        {
-          label: "Thermal margin to T_J,max",
-          value: thermalMargin,
-          unit: "°C",
-        },
+        resultRow("Ideal buck duty cycle D", duty),
+        resultRow("Inductor peak-to-peak ripple ΔI_L", deltaIL, "A"),
+        resultRow(
+          "CCM/DCM valley current margin I_out − ΔI_L/2",
+          ccmMarginA,
+          "A",
+        ),
+        resultRow("MOSFET conduction loss P_cond", pCond, "W"),
+        resultRow("MOSFET switching loss P_sw", pSw, "W"),
+        resultRow("Total high-side MOSFET loss P_tot", pTot, "W"),
+        resultRow("Junction temperature T_J", tJunction, "°C"),
+        resultRow("Thermal margin to T_J,max", thermalMargin, "°C"),
       ];
       break;
     }
@@ -1280,23 +709,7 @@ export function calculate(
           "Preview horizon steps N must be an integer between 4 and 60.",
         );
       }
-      const solveDare = (a: number, g: number, q: number, r: number) => {
-        const g2 = g * g;
-        const beta = r * (1 - a * a) - q * g2;
-        if (!Number.isFinite(g2) || g2 <= 0 || !Number.isFinite(beta)) {
-          return Number.NaN;
-        }
-        if (q === 0) {
-          return beta < 0 ? -beta / g2 : 0;
-        }
-        const disc = beta * beta + 4 * g2 * q * r;
-        if (!Number.isFinite(disc) || disc < 0) return Number.NaN;
-        const root = Math.sqrt(disc);
-        return beta <= 0
-          ? (-beta + root) / (2 * g2)
-          : (2 * q * r) / (beta + root);
-      };
-      const sDare = solveDare(
+      const sDare = solveScalarDare(
         values.plantA,
         values.inputB,
         values.qWeight,
@@ -1317,7 +730,7 @@ export function calculate(
       const jStar = sDare * values.x0 * values.x0;
       const xN = values.x0 * aCl ** values.horizonN;
 
-      const pPrior = solveDare(
+      const pPrior = solveScalarDare(
         values.plantA,
         values.measC,
         values.procVarW,
@@ -1337,17 +750,55 @@ export function calculate(
       const pPost = (values.measVarV * pPrior) / denomKal;
 
       result = [
-        { label: "DARE Riccati solution S", value: sDare, unit: "" },
-        { label: "Steady-state LQR gain K", value: kLqr, unit: "" },
-        { label: "Closed-loop LQR pole a − bK", value: aCl, unit: "" },
-        {
-          label: "Infinite-horizon LQR cost J* = S x₀²",
-          value: jStar,
-          unit: "",
-        },
-        { label: "Steady-state Kalman gain L", value: lKal, unit: "" },
-        { label: "Posterior error variance P⁺", value: pPost, unit: "" },
-        { label: "State error at horizon x_N", value: xN, unit: "" },
+        resultRow("DARE Riccati solution S", sDare),
+        resultRow("Steady-state LQR gain K", kLqr),
+        resultRow("Closed-loop LQR pole a − bK", aCl),
+        resultRow("Infinite-horizon LQR cost J* = S x₀²", jStar),
+        resultRow("Steady-state Kalman gain L", lKal),
+        resultRow("Posterior error variance P⁺", pPost),
+        resultRow("State error at horizon x_N", xN),
+      ];
+      break;
+    }
+    case "algo-complexity-amdahl-roofline-queue": {
+      if (!Number.isInteger(values.workers)) {
+        throw new Error("Parallel workers p must be an integer at least 1.");
+      }
+      if (values.arrivalRate >= values.serviceRate) {
+        throw new Error(
+          "M/M/1 queue is unstable when arrival rate λ ≥ service rate μ (utilization ρ ≥ 1).",
+        );
+      }
+      const slack = values.serviceRate - values.arrivalRate;
+      const rho = values.arrivalRate / values.serviceRate;
+      if (
+        !Number.isFinite(slack) ||
+        slack <= 0 ||
+        !Number.isFinite(rho) ||
+        rho >= 1
+      ) {
+        throw new Error(
+          "M/M/1 queue utilization approaches 1; mean response time diverges.",
+        );
+      }
+      const speedup =
+        1 / (1 - values.parallelFrac + values.parallelFrac / values.workers);
+      const efficiencyPct = (speedup / values.workers) * 100;
+      const ridgeI = values.peakGflops / values.memBwGbs;
+      const bwCeiling = values.arithIntensity * values.memBwGbs;
+      const attainable = Math.min(values.peakGflops, bwCeiling);
+      const meanResponseH = 1 / slack;
+      const meanWaitH = rho / slack;
+      const meanJobsL = values.arrivalRate / slack;
+      result = [
+        resultRow("Amdahl parallel speedup S(p)", speedup, "×"),
+        resultRow("Parallel efficiency S(p)/p", efficiencyPct, "%"),
+        resultRow("Roofline ridge intensity I*", ridgeI, "FLOP/B"),
+        resultRow("Attainable throughput P(I)", attainable, "GFLOP/s"),
+        resultRow("M/M/1 server utilization ρ = λ/μ", rho),
+        resultRow("Mean response time W = 1/(μ − λ)", meanResponseH, "h"),
+        resultRow("Mean queueing wait W_q = ρ/(μ − λ)", meanWaitH, "h"),
+        resultRow("Mean jobs in system L = ρ/(1 − ρ)", meanJobsL, "jobs"),
       ];
       break;
     }

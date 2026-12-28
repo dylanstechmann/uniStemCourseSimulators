@@ -129,3 +129,53 @@ export function assertFiniteStudyToolResult(
   }
   return result;
 }
+
+export function posField(
+  id: string,
+  label: string,
+  initial: string,
+  maximum?: number,
+): StudyToolField {
+  return maximum === undefined
+    ? { id, label, initial, minimum: 0, exclusiveMinimum: true }
+    : { id, label, initial, minimum: 0, exclusiveMinimum: true, maximum };
+}
+
+export function nonNegField(
+  id: string,
+  label: string,
+  initial: string,
+  maximum?: number,
+): StudyToolField {
+  return maximum === undefined
+    ? { id, label, initial, minimum: 0 }
+    : { id, label, initial, minimum: 0, maximum };
+}
+
+export function boundedField(
+  id: string,
+  label: string,
+  initial: string,
+  minimum: number,
+  maximum?: number,
+): StudyToolField {
+  return maximum === undefined
+    ? { id, label, initial, minimum }
+    : { id, label, initial, minimum, maximum };
+}
+
+export function numField(
+  id: string,
+  label: string,
+  initial: string,
+): StudyToolField {
+  return { id, label, initial };
+}
+
+export function resultRow(
+  label: string,
+  value: number,
+  unit = "",
+): StudyToolResult[number] {
+  return { label, value, unit };
+}

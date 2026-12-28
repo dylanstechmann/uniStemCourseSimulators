@@ -1698,6 +1698,9 @@ def test_default_presenter_is_identity_for_every_other_model(library):
         "catalytic-packed-bed-rtd-and-selectivity-triage",
         "mass-spec-esi-tuning-and-mass-calibration-triage",
         "robotics-kalman-imu-and-compliance-triage",
+        "cryopreservation-vitrification-and-warming-triage",
+        "uhv-pumpdown-rga-leak-and-cryostat-triage",
+        "rf-vna-s11-matching-and-emi-triage",
     }
     for protocol_id in set(MODELS) - custom_presenters:
         model = library.get(protocol_id)
@@ -3362,11 +3365,11 @@ def test_bioprinting_check_all_four_conditions_and_api_registration(library, api
     assert checkpoint_map(bad_p)["shear-pressure-respected"] is False
     assert checkpoint_map(bad_p)["safe-print-disposition"] is False
 
-    # All 44 protocols visible via API
+    # All 47 protocols visible via API
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 44
+    assert len(ids) == 47
     assert {BIOREACTOR_DO, OPAMP_TRIAGE, BIOPRINT_CHECK}.issubset(ids)
 
 
@@ -3847,11 +3850,11 @@ def test_wave9b_enzyme_uvvis_triage_all_faults_and_api_listing(library, api):
         assert all(v is True for v in checkpoint_map(view).values())
     assert all(p == initial_panels[0] for p in initial_panels)
 
-    # All 5 Wave 9B protocols appear in public API listing (now 44 total with Wave 19C)
+    # All 5 Wave 9B protocols appear in public API listing (now 47 total with Wave 20C)
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 44
+    assert len(ids) == 47
     assert {DLS_TRIAGE, ELISA_TRIAGE, CONCRETE_TRIAGE, MICROGRID_TRIAGE, ENZYME_TRIAGE}.issubset(ids)
 
 
@@ -4031,7 +4034,7 @@ def test_wave10a_experimental_audit_triage_all_faults_and_api_listing(library, a
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 44
+    assert len(ids) == 47
     assert {AFM_TRIAGE, CALORIMETRY_TRIAGE, OSCILLATOR_TRIAGE, NUMERICAL_TRIAGE, AUDIT_TRIAGE}.issubset(ids)
 
 
@@ -4187,11 +4190,11 @@ def test_wave14d_gamma_mca_deadtime_triage_all_faults_replay_and_safety_gates(li
     assert cm_bad["corrective-action-safe"] is False
     assert bad_drift["debrief"]["all_critical_met"] is False
 
-    # Registered in public API listing (44 total)
+    # Registered in public API listing (47 total)
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 44
+    assert len(ids) == 47
     assert GAMMA_MCA_TRIAGE in ids
 
 
@@ -4204,7 +4207,7 @@ def test_wave16c_battery_eis_and_cleanroom_hepa_api_checks(library, api):
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 44
+    assert len(ids) == 47
     assert {BATTERY_EIS_TRIAGE, CLEANROOM_HEPA_TRIAGE}.issubset(ids)
 
     # Battery EIS: GET detail + POST replay (in-progress and finished)
@@ -4325,7 +4328,7 @@ def test_wave17c_semiconductor_mosfet_and_water_ro_uv_api_checks(library, api):
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 44
+    assert len(ids) == 47
     assert {SEMICONDUCTOR_MOSFET_TRIAGE, WATER_RO_UV_TRIAGE}.issubset(ids)
 
     # Semiconductor MOSFET & photodiode: GET detail + POST replay (in-progress and finished)
@@ -4478,7 +4481,7 @@ def test_wave18c_power_buck_and_biomedical_imaging_api_checks(library, api):
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 44
+    assert len(ids) == 47
     assert {BUCK_CONVERTER_TRIAGE, IMAGING_PHANTOM_TRIAGE}.issubset(ids)
 
     # Buck converter: GET detail + POST replay (in-progress and finished)
@@ -4635,7 +4638,7 @@ def test_wave19c_catalytic_mass_spec_and_robotics_api_checks(library, api):
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 44
+    assert len(ids) == 47
     assert {PACKED_BED_TRIAGE, MASS_SPEC_TRIAGE, ROBOTICS_KALMAN_TRIAGE}.issubset(ids)
 
     # 1. Catalytic packed-bed RTD & selectivity triage
@@ -4810,6 +4813,197 @@ def test_wave19c_catalytic_mass_spec_and_robotics_api_checks(library, api):
     )
     assert rob_422.status_code == 422
     assert "detail" in rob_422.json() and rob_422.json()["rejected_index"] == 1
+
+
+# Wave 20C: 45th, 46th & 47th bench protocols — Cryopreservation Vitrification, UHV/RGA/Cryostat & RF VNA/EMI triage API checks
+CRYO_VITRIFICATION_TRIAGE = "cryopreservation-vitrification-and-warming-triage"
+UHV_RGA_CRYOSTAT_TRIAGE = "uhv-pumpdown-rga-leak-and-cryostat-triage"
+RF_VNA_EMI_TRIAGE = "rf-vna-s11-matching-and-emi-triage"
+
+
+def test_wave20c_cryo_uhv_and_rf_api_checks(library, api):
+    resp = api.get("/api/v1/bench/protocols")
+    assert resp.status_code == 200
+    ids = {item["id"] for item in resp.json()}
+    assert len(ids) == 47
+    assert {
+        CRYO_VITRIFICATION_TRIAGE,
+        UHV_RGA_CRYOSTAT_TRIAGE,
+        RF_VNA_EMI_TRIAGE,
+    }.issubset(ids)
+
+    # 1. Cryopreservation vitrification & warming triage
+    cryo_detail_resp = api.get(f"/api/v1/bench/protocols/{CRYO_VITRIFICATION_TRIAGE}")
+    assert cryo_detail_resp.status_code == 200
+    cryo_detail = cryo_detail_resp.json()
+    assert cryo_detail["id"] == CRYO_VITRIFICATION_TRIAGE
+    assert "checkpoints" not in cryo_detail and "parameters" not in cryo_detail and "guided_steps" not in cryo_detail
+    assert cryo_detail["actions"] and cryo_detail["limitations"]
+
+    cryo_model = library.get(CRYO_VITRIFICATION_TRIAGE)
+    cryo_seed = seed_where(cryo_model, lambda h: h["fault"] == "subcritical-warming-devitrification")
+    cryo_running = api.post(
+        f"/api/v1/bench/protocols/{CRYO_VITRIFICATION_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": cryo_seed,
+            "mode": "guided",
+            "actions": [act("verify_cryo_ppe_and_scope")],
+        },
+    )
+    assert cryo_running.status_code == 200
+    cryo_running_json = cryo_running.json()
+    assert cryo_running_json["finished"] is False
+    assert cryo_running_json["debrief"] is None
+    assert "hidden" not in json.dumps(cryo_running_json)
+
+    cryo_finished = api.post(
+        f"/api/v1/bench/protocols/{CRYO_VITRIFICATION_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": cryo_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_cryo_ppe_and_scope"),
+                act("read_dewar_thermal_gradient"),
+                act("run_cpa_equilibration_osmotic_probe", step_duration_min=6.0),
+                act("run_vitrification_cooling_warming_sweep", warming_bath_c=37.0),
+                act("run_stepwise_cpa_dilution_recovery", dilution_steps=4),
+                act("audit_storage_vitreous_ice_nucleation"),
+                act("secure_dewar_and_park_cryo_standby"),
+                act(
+                    "submit_cryo_vitrification_triage",
+                    finding="subcritical-warming-devitrification",
+                    corrective_action="increase-warming-bath-convection-and-verify-above-critical-warming-rate",
+                ),
+            ],
+        },
+    )
+    assert cryo_finished.status_code == 200
+    cryo_finished_json = cryo_finished.json()
+    assert cryo_finished_json["finished"] is True
+    assert cryo_finished_json["debrief"]["all_critical_met"] is True
+    assert all(v is True for v in checkpoint_map(cryo_finished_json).values())
+
+    # 2. UHV pumpdown, RGA leak & cryostat triage
+    uhv_detail_resp = api.get(f"/api/v1/bench/protocols/{UHV_RGA_CRYOSTAT_TRIAGE}")
+    assert uhv_detail_resp.status_code == 200
+    uhv_detail = uhv_detail_resp.json()
+    assert uhv_detail["id"] == UHV_RGA_CRYOSTAT_TRIAGE
+    assert "checkpoints" not in uhv_detail and "parameters" not in uhv_detail and "guided_steps" not in uhv_detail
+
+    uhv_model = library.get(UHV_RGA_CRYOSTAT_TRIAGE)
+    uhv_seed = seed_where(uhv_model, lambda h: h["fault"] == "trapped-bolt-virtual-leak")
+    uhv_finished = api.post(
+        f"/api/v1/bench/protocols/{UHV_RGA_CRYOSTAT_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": uhv_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_uhv_interlocks_and_cryo_scope"),
+                act("run_roughing_turbo_crossover", crossover_mtorr=30.0),
+                act("scan_rga_residual_gas_spectrum", ionizer_ev=70.0),
+                act("run_chamber_bakeout_ramp", bakeout_temp_c=130.0),
+                act("audit_cryostat_mli_thermal_shield"),
+                act("run_isolation_rate_of_rise_test"),
+                act("isolate_rga_and_park_uhv_standby"),
+                act(
+                    "submit_uhv_cryostat_triage",
+                    finding="trapped-bolt-virtual-leak",
+                    corrective_action="replace-blind-fastener-with-vented-uhv-bolt-and-reverify-pumpdown-tail",
+                ),
+            ],
+        },
+    )
+    assert uhv_finished.status_code == 200
+    uhv_finished_json = uhv_finished.json()
+    assert uhv_finished_json["finished"] is True
+    assert uhv_finished_json["debrief"]["all_critical_met"] is True
+    assert all(v is True for v in checkpoint_map(uhv_finished_json).values())
+
+    # 3. RF VNA SOLT calibration, S11 stub matching & EMI triage
+    rf_detail_resp = api.get(f"/api/v1/bench/protocols/{RF_VNA_EMI_TRIAGE}")
+    assert rf_detail_resp.status_code == 200
+    rf_detail = rf_detail_resp.json()
+    assert rf_detail["id"] == RF_VNA_EMI_TRIAGE
+    assert "checkpoints" not in rf_detail and "parameters" not in rf_detail and "guided_steps" not in rf_detail
+
+    rf_model = library.get(RF_VNA_EMI_TRIAGE)
+    rf_seed = seed_where(rf_model, lambda h: h["fault"] == "enclosure-shield-ground-loop-emi")
+    rf_finished = api.post(
+        f"/api/v1/bench/protocols/{RF_VNA_EMI_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": rf_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_rf_esd_and_scope"),
+                act("verify_vna_solt_cal_plane", source_power_dbm=-10.0),
+                act("sweep_s11_vswr_stub_match", stub_offset_mm=12.5),
+                act("measure_coax_fixture_deembed", if_bw_hz=300.0),
+                act("scan_enclosure_emi_ground_loop"),
+                act("audit_smith_impedance_margin"),
+                act("disable_rf_source_and_park_vna_standby"),
+                act(
+                    "submit_rf_vna_emi_triage",
+                    finding="enclosure-shield-ground-loop-emi",
+                    corrective_action="break-enclosure-shield-ground-loop-bond-gasket-and-reverify-emi-floor",
+                ),
+            ],
+        },
+    )
+    assert rf_finished.status_code == 200
+    rf_finished_json = rf_finished.json()
+    assert rf_finished_json["finished"] is True
+    assert rf_finished_json["debrief"]["all_critical_met"] is True
+    assert all(v is True for v in checkpoint_map(rf_finished_json).values())
+
+    # HTTP 422 rejections with detail and rejected_index
+    cryo_422 = api.post(
+        f"/api/v1/bench/protocols/{CRYO_VITRIFICATION_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": cryo_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_cryo_ppe_and_scope"),
+                act("run_vitrification_cooling_warming_sweep", warming_bath_c=37.0),
+            ],
+        },
+    )
+    assert cryo_422.status_code == 422
+    assert "detail" in cryo_422.json() and cryo_422.json()["rejected_index"] == 1
+
+    uhv_422 = api.post(
+        f"/api/v1/bench/protocols/{UHV_RGA_CRYOSTAT_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": uhv_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_uhv_interlocks_and_cryo_scope"),
+                act("scan_rga_residual_gas_spectrum", ionizer_ev=70.0),
+            ],
+        },
+    )
+    assert uhv_422.status_code == 422
+    assert "detail" in uhv_422.json() and uhv_422.json()["rejected_index"] == 1
+
+    rf_422 = api.post(
+        f"/api/v1/bench/protocols/{RF_VNA_EMI_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": rf_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_rf_esd_and_scope"),
+                act("sweep_s11_vswr_stub_match", stub_offset_mm=12.5),
+            ],
+        },
+    )
+    assert rf_422.status_code == 422
+    assert "detail" in rf_422.json() and rf_422.json()["rejected_index"] == 1
 
 
 

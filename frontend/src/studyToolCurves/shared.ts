@@ -98,3 +98,21 @@ export function sampleIndices(length: number, count = 6): number[] {
     Math.round((i * (length - 1)) / (count - 1)),
   );
 }
+
+export function curveSeries(
+  label: string,
+  points: CurvePoint[],
+  tone: CurveSeries["tone"] = "primary",
+  style: CurveSeries["style"] = "solid",
+): CurveSeries {
+  return { label, tone, style, points };
+}
+
+export function curveMarker(
+  label: string,
+  x: number,
+  y?: number,
+  tone: CurveMarker["tone"] = "accent",
+): CurveMarker {
+  return y === undefined ? { label, x, tone } : { label, x, y, tone };
+}

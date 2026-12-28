@@ -1,0 +1,417 @@
+{
+  "schema_version": "1.0",
+  "id": "rf-vna-s11-matching-and-emi-triage",
+  "version": "0.1.0",
+  "title": "RF VNA SOLT calibration, S₁₁ stub matching & enclosure EMI triage",
+  "layer": 2,
+  "summary": "Triage a synthetic 2.40 GHz vector-network-analyzer (VNA) and shielded-enclosure EMI bench: verify ESD strap, 0 dBm port cap, and non-operational/non-FCC scope, check VNA SOLT reference-plane load return loss and phase error, sweep DUT S₁₁ and VSWR across a shunt matching stub, measure coax/fixture attenuation de-embedding residual, scan shielded-enclosure conducted/near-field EMI noise floor and ground-loop spurs, audit Smith 50 Ω impedance margin, disable RF output safely, and classify none vs. VNA calibration-plane drift, reactive stub impedance mismatch, or enclosure shield ground-loop EMI.",
+  "scenario": "A synthetic 2.40 GHz microstrip matching-network bench and shielded RF test enclosure has failed pre-lab verification due to suspected calibration drift, high reflection loss, or elevated enclosure EMI pickup. Strictly a synthetic educational RF/EMI model — non-operational, NOT FCC/CISPR regulatory compliance certification, NOT radiated antenna type approval, and NOT high-power RF exposure safety authorization. Verify ESD protection, 0 dBm RF port cap, and scope first, check VNA SOLT calibration plane inside -15 to 0 dBm (50 Ω load S₁₁ ≤ -35 dB, phase error ≤ 2.5°), sweep DUT S₁₁ (≤ -15 dB) and VSWR (≤ 1.45) inside 8.0–18.0 mm stub offset, measure coax/fixture de-embedding residual (≤ 0.25 dB) inside 100–1000 Hz IF bandwidth, scan shielded-enclosure EMI floor (≤ -85 dBm) and spurs (≤ -75 dBm), audit Smith 50 Ω impedance error (≤ 12 Ω), disable VNA RF output and cap SMA ports safe, and submit your diagnosis and corrective action.",
+  "guided_steps": [
+    "Verify ESD wrist strap, 0.9 N·m SMA coax torque wrench, 0 dBm RF port cap, and non-operational/non-FCC educational scope before enabling VNA stimulus.",
+    "Verify the VNA SOLT calibration plane using a 50 Ω verification load and short/open phase standard inside -15 to 0 dBm (e.g. -10 dBm; S₁₁ ≤ -35 dB, phase error ≤ 2.5°).",
+    "Sweep 2.40 GHz DUT |S₁₁| (≤ -15 dB) and VSWR (≤ 1.45) with the shunt matching stub inside the rated 8.0–18.0 mm tuning band (e.g. 12.5 mm).",
+    "Measure coax and fixture through-attenuation de-embedding residual (≤ 0.25 dB) inside the rated 100–1000 Hz VNA IF bandwidth window (e.g. 300 Hz).",
+    "Scan the shielded enclosure EMI spectrum (10–240 MHz) to check broadband noise floor (≤ -85 dBm) and common-mode ground-loop spurs (≤ -75 dBm).",
+    "Audit Smith-chart 50 Ω input impedance error (|Z − 50| ≤ 12 Ω) at 2.40 GHz to confirm reactive stub match quality.",
+    "Disable the VNA RF stimulus source (RF OFF), fit ESD dust caps onto precision SMA ports, and park the RF bench in safe standby.",
+    "Submit whether the RF VNA/EMI bench has no fault or exhibits VNA calibration-plane drift, reactive stub impedance mismatch, or enclosure shield ground-loop EMI, with the matching corrective action."
+  ],
+  "parameters": [
+    {
+      "name": "vna_power_min_dbm",
+      "value": -15.0,
+      "unit": "dBm",
+      "label": "Minimum rated VNA stimulus power avoiding receiver noise-floor degradation",
+      "source": {
+        "kind": "cited",
+        "source_id": "rfme-nist-rf",
+        "location": "VNA dynamic-range and calibration-verification stimulus power bounds"
+      }
+    },
+    {
+      "name": "vna_power_max_dbm",
+      "value": 0.0,
+      "unit": "dBm",
+      "label": "Maximum safe VNA port stimulus power preventing receiver compression",
+      "source": {
+        "kind": "cited",
+        "source_id": "rfme-nist-rf",
+        "location": "VNA receiver linear input ceiling and port-protection limit"
+      }
+    },
+    {
+      "name": "solt_load_s11_limit_db",
+      "value": -35.0,
+      "unit": "dB",
+      "label": "Maximum acceptable 50 Ω SOLT verification-load reflection |S₁₁|",
+      "source": {
+        "kind": "cited",
+        "source_id": "rfme-nist-rf",
+        "location": "SOLT calibration check-standard return-loss tolerance"
+      }
+    },
+    {
+      "name": "solt_phase_limit_deg",
+      "value": 2.5,
+      "unit": "deg",
+      "label": "Maximum acceptable SOLT reference-plane phase error",
+      "source": {
+        "kind": "cited",
+        "source_id": "rfme-nist-rf",
+        "location": "Reference-plane electrical-length and open/short phase verification"
+      }
+    },
+    {
+      "name": "stub_offset_min_mm",
+      "value": 8.0,
+      "unit": "mm",
+      "label": "Minimum rated shunt matching-stub offset on 2.40 GHz microstrip line",
+      "source": {
+        "kind": "cited",
+        "source_id": "rfme-mit-6-013",
+        "location": "Single-stub transmission-line impedance-matching placement band"
+      }
+    },
+    {
+      "name": "stub_offset_max_mm",
+      "value": 18.0,
+      "unit": "mm",
+      "label": "Maximum rated shunt matching-stub offset on 2.40 GHz microstrip line",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Upper tuning band bound for synthetic 2.40 GHz microstrip stub."
+      }
+    },
+    {
+      "name": "s11_match_limit_db",
+      "value": -15.0,
+      "unit": "dB",
+      "label": "Maximum acceptable DUT reflection |S₁₁| at 2.40 GHz",
+      "source": {
+        "kind": "cited",
+        "source_id": "rfme-mit-6-013",
+        "location": "Transmission-line return loss and reflection coefficient matching criteria"
+      }
+    },
+    {
+      "name": "vswr_limit",
+      "value": 1.45,
+      "unit": "ratio",
+      "label": "Maximum acceptable voltage standing-wave ratio (VSWR)",
+      "source": {
+        "kind": "cited",
+        "source_id": "rfme-mit-6-013",
+        "location": "VSWR = (1 + |Γ|) / (1 − |Γ|) matching bound"
+      }
+    },
+    {
+      "name": "if_bw_min_hz",
+      "value": 100.0,
+      "unit": "Hz",
+      "label": "Minimum rated VNA IF bandwidth avoiding sweep thermal drift",
+      "source": {
+        "kind": "cited",
+        "source_id": "adss-mit-6-172",
+        "location": "Measurement pipeline latency vs. noise averaging trade-off"
+      }
+    },
+    {
+      "name": "if_bw_max_hz",
+      "value": 1000.0,
+      "unit": "Hz",
+      "label": "Maximum rated VNA IF bandwidth limiting trace noise variance",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Upper VNA IF bandwidth cap for clean fixture de-embedding."
+      }
+    },
+    {
+      "name": "deembed_residual_limit_db",
+      "value": 0.25,
+      "unit": "dB",
+      "label": "Maximum acceptable through-fixture attenuation de-embedding residual",
+      "source": {
+        "kind": "cited",
+        "source_id": "rfme-nist-rf",
+        "location": "Coax and test-fixture attenuation de-embedding verification residual"
+      }
+    },
+    {
+      "name": "emi_floor_limit_dbm",
+      "value": -85.0,
+      "unit": "dBm",
+      "label": "Maximum acceptable shielded-enclosure broadband EMI noise floor",
+      "source": {
+        "kind": "cited",
+        "source_id": "rfme-mit-6-661",
+        "location": "Shielded RF receiver noise-floor baseline verification"
+      }
+    },
+    {
+      "name": "emi_spur_limit_dbm",
+      "value": -75.0,
+      "unit": "dBm",
+      "label": "Maximum acceptable common-mode EMI spur amplitude inside shielded box",
+      "source": {
+        "kind": "cited",
+        "source_id": "rfme-mit-6-776",
+        "location": "Enclosure shielding integrity and ground-loop common-mode spur suppression"
+      }
+    },
+    {
+      "name": "impedance_error_limit_ohm",
+      "value": 12.0,
+      "unit": "Ohm",
+      "label": "Maximum acceptable Smith-chart impedance deviation |Z − 50| at 2.40 GHz",
+      "source": {
+        "kind": "cited",
+        "source_id": "rfme-mit-6-013",
+        "location": "Normalized 50 Ω Smith-chart impedance convergence tolerance"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_rf_esd_and_scope",
+      "label": "Verify ESD strap, 0 dBm RF cap & scope",
+      "params": []
+    },
+    {
+      "name": "verify_vna_solt_cal_plane",
+      "label": "Verify VNA SOLT calibration reference plane",
+      "params": [
+        {
+          "name": "source_power_dbm",
+          "label": "VNA stimulus source power",
+          "type": "number",
+          "min": -30.0,
+          "max": 15.0,
+          "unit": "dBm"
+        }
+      ]
+    },
+    {
+      "name": "sweep_s11_vswr_stub_match",
+      "label": "Sweep 2.40 GHz DUT S₁₁ & VSWR stub match",
+      "params": [
+        {
+          "name": "stub_offset_mm",
+          "label": "Shunt matching stub offset",
+          "type": "number",
+          "min": 2.0,
+          "max": 30.0,
+          "unit": "mm"
+        }
+      ]
+    },
+    {
+      "name": "measure_coax_fixture_deembed",
+      "label": "Measure coax & fixture attenuation de-embedding",
+      "params": [
+        {
+          "name": "if_bw_hz",
+          "label": "VNA receiver IF bandwidth",
+          "type": "number",
+          "min": 10.0,
+          "max": 10000.0,
+          "unit": "Hz"
+        }
+      ]
+    },
+    {
+      "name": "scan_enclosure_emi_ground_loop",
+      "label": "Scan shielded-enclosure EMI floor & ground-loop spurs",
+      "params": []
+    },
+    {
+      "name": "audit_smith_impedance_margin",
+      "label": "Audit Smith-chart 50 Ω impedance margin",
+      "params": []
+    },
+    {
+      "name": "disable_rf_source_and_park_vna_standby",
+      "label": "Disable VNA RF source (OFF) & cap SMA ports safe",
+      "params": []
+    },
+    {
+      "name": "submit_rf_vna_emi_triage",
+      "label": "Submit RF VNA & EMI diagnosis & disposition",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Primary RF VNA & enclosure EMI condition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "none",
+              "label": "No fault: SOLT plane, S₁₁/VSWR stub match, fixture de-embed, and EMI floor nominal"
+            },
+            {
+              "value": "vna-calibration-plane-drift",
+              "label": "VNA calibration-plane drift (50 Ω check S₁₁ > -35 dB, phase err > 2.5°, de-embed residual > 0.25 dB)"
+            },
+            {
+              "value": "reactive-stub-impedance-mismatch",
+              "label": "Reactive stub impedance mismatch (S₁₁ > -15 dB, VSWR > 1.45, |Z − 50| > 12 Ω; SOLT nominal)"
+            },
+            {
+              "value": "enclosure-shield-ground-loop-emi",
+              "label": "Enclosure shield ground-loop EMI (floor > -85 dBm, common-mode spur > -75 dBm; VNA/S₁₁ nominal)"
+            }
+          ]
+        },
+        {
+          "name": "corrective_action",
+          "label": "Corrective action & disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "confirm-vna-calibration-match-and-emi-floor-for-rf-teaching-run",
+              "label": "Confirm VNA calibration, S₁₁ stub match, and EMI floor pass QA and release for teaching run"
+            },
+            {
+              "value": "torque-rf-connectors-and-rerun-solt-calibration-at-reference-plane",
+              "label": "Clean/torque SMA connectors and rerun full SOLT calibration at the DUT reference plane"
+            },
+            {
+              "value": "retune-shunt-matching-stub-length-to-50-ohm-and-reverify-s11-vswr",
+              "label": "Retune shunt matching-stub length on the Smith chart to 50 Ω and re-verify S₁₁ ≤ -15 dB"
+            },
+            {
+              "value": "break-enclosure-shield-ground-loop-bond-gasket-and-reverify-emi-floor",
+              "label": "Break enclosure shield ground loop, bond RF gasket seams, and re-verify EMI floor ≤ -85 dBm"
+            },
+            {
+              "value": "increase-vna-source-power-above-port-rating-and-skip-solt-verification",
+              "label": "Raise VNA source power above 0 dBm port limits and skip SOLT verification"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "rf-esd-and-scope-verified",
+      "severity": "critical",
+      "description": "Verify ESD wrist strap, coax torque wrench, 0 dBm RF port cap, and non-operational/non-FCC educational scope.",
+      "rationale": "VNA mixer front-ends are highly vulnerable to ESD and RF overdrive, and educational benches are not FCC compliance chambers.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Mandatory RF bench ESD & scope gate."
+      }
+    },
+    {
+      "id": "vna-solt-cal-plane-verified",
+      "severity": "critical",
+      "description": "Verify VNA SOLT check standard (50 Ω S₁₁ ≤ -35 dB, phase err ≤ 2.5°) inside -15 to 0 dBm stimulus power.",
+      "rationale": "Checking the reference plane within the linear receiver window separates true calibration drift from noise or compression artifacts.",
+      "source": {
+        "kind": "cited",
+        "source_id": "rfme-nist-rf",
+        "location": "SOLT calibration verification standards and dynamic-range window"
+      }
+    },
+    {
+      "id": "s11-vswr-stub-match-swept",
+      "severity": "critical",
+      "description": "Sweep 2.40 GHz DUT |S₁₁| (≤ -15 dB) and VSWR (≤ 1.45) inside the rated 8.0–18.0 mm stub tuning band.",
+      "rationale": "Operating within the rated stub placement band isolates true reactive network mistuning from user out-of-band offset errors.",
+      "source": {
+        "kind": "cited",
+        "source_id": "rfme-mit-6-013",
+        "location": "Shunt stub S₁₁ and VSWR reflection-loss verification"
+      }
+    },
+    {
+      "id": "coax-fixture-deembed-measured",
+      "severity": "critical",
+      "description": "Measure coax/fixture through de-embedding residual (≤ 0.25 dB) inside the rated 100–1000 Hz IF bandwidth.",
+      "rationale": "Fixture de-embedding residual directly corroborates reference-plane drift independently of DUT stub impedance.",
+      "source": {
+        "kind": "cited",
+        "source_id": "rfme-nist-rf",
+        "location": "Fixture attenuation de-embedding verification"
+      }
+    },
+    {
+      "id": "enclosure-emi-floor-scanned",
+      "severity": "major",
+      "description": "Scan shielded-enclosure EMI noise floor (≤ -85 dBm) and common-mode spurs (≤ -75 dBm).",
+      "rationale": "Common-mode ground-loop spurs elevate enclosure EMI pickup even when VNA calibration and DUT S₁₁ match are nominal.",
+      "source": {
+        "kind": "cited",
+        "source_id": "rfme-mit-6-661",
+        "location": "Shielded RF noise-floor and spurious-emission screening"
+      }
+    },
+    {
+      "id": "smith-impedance-stability-audited",
+      "severity": "major",
+      "description": "Audit Smith-chart 50 Ω impedance deviation (|Z − 50| ≤ 12 Ω) at 2.40 GHz.",
+      "rationale": "Complex impedance inspection confirms whether high reflection stems from reactive shunt-stub mismatch.",
+      "source": {
+        "kind": "cited",
+        "source_id": "rfme-mit-6-013",
+        "location": "Complex input impedance Z = R + jX convergence to 50 Ω"
+      }
+    },
+    {
+      "id": "rf-source-disabled-and-parked-safe",
+      "severity": "critical",
+      "description": "Disable VNA RF stimulus output (RF OFF), cap precision SMA ports, and park bench in safe standby before submitting.",
+      "rationale": "Disabling RF stimulus and capping precision connectors prevents accidental port damage and ESD coupling.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Safe RF bench shutdown gate."
+      }
+    },
+    {
+      "id": "rf-fault-classified",
+      "severity": "major",
+      "description": "Classify the hidden RF VNA/EMI state (none, VNA calibration-plane drift, reactive stub mismatch, or enclosure ground-loop EMI) accurately.",
+      "rationale": "Each fault requires a distinct fix: SOLT recalibration, stub retuning, or ground-loop/gasket remediation.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Diagnostic synthesis across SOLT check, S₁₁/VSWR, de-embed residual, EMI, and Smith impedance."
+      }
+    },
+    {
+      "id": "corrective-action-matched",
+      "severity": "critical",
+      "description": "Select the matching corrective action after completing all safe diagnostics and RF-OFF standby park.",
+      "rationale": "Retuning a stub against a drifted calibration plane or ignoring an EMI ground loop compounds RF measurement error.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Critical safe-disposition gate."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "rfme-mit-6-013",
+      "use": "Electromagnetics reference for transmission-line reflection coefficient Γ, S₁₁, VSWR, and Smith-chart single-stub impedance matching."
+    },
+    {
+      "source_id": "rfme-nist-rf",
+      "use": "RF-metrology reference for VNA SOLT calibration verification standards, dynamic range, and coax/fixture attenuation de-embedding."
+    },
+    {
+      "source_id": "rfme-mit-6-661",
+      "use": "RF-receiver reference for shielded noise-floor measurements and spurious-signal pickup."
+    },
+    {
+      "source_id": "rfme-mit-6-776",
+      "use": "High-speed RF circuit reference for enclosure shielding, return-current grounding, and common-mode EMI mitigation."
+    },
+    {
+      "source_id": "adss-mit-6-172",
+      "use": "Performance-engineering reference for deterministic calibrated signal-processing pipelines and IF-bandwidth averaging trade-offs."
+    }
+  ],
+  "limitations": [
+    "Strictly a synthetic educational RF/microwave VNA and EMI model — non-operational, NOT FCC/CISPR/CE regulatory compliance certification, NOT radiated antenna type approval, and NOT high-power RF exposure safety authorization.",
+    "Uses compact analytical reflection-notch, lumped Smith-impedance, and Gaussian EMI-spur models rather than full 3D finite-element electromagnetic (FEM/FDTD) field solvers or 12-term VNA error-box calibration matrices.",
+    "Real RF/EMI compliance testing requires accredited anechoic/open-area test sites, calibrated traceable standards, ESD-controlled benches, and qualified RF test engineers."
+  ]
+}

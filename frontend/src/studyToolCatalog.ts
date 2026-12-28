@@ -77,14 +77,20 @@ export type StudyToolId =
   | "cryo-vitrification-warming-osmotic"
   | "mass-spec-quadrupole-tof-resolution"
   | "control-lqr-kalman-mpc-horizon"
-  | "plasma-lawson-vacuum-conductance";
+  | "plasma-lawson-vacuum-conductance"
+  | "neuro-hodgkin-huxley-cable-length"
+  | "algo-complexity-amdahl-roofline-queue"
+  | "rf-smith-vswr-friis-link-budget"
+  | "fea-cfd-mesh-gci-cfl-peclet";
 
 export type StudyToolCategory =
   "foundational" | "regenerative" | "autonomous-labs" | "facilities-nuclear";
 
 export type StudyToolChunkKey =
-  | "foundational"
-  | "regenerative"
+  | "foundational-math-physics"
+  | "foundational-chem-analytical"
+  | "regenerative-bio"
+  | "regenerative-delivery-tissue"
   | "autonomous-labs"
   | "facilities-core"
   | "facilities-energy-nuclear";
@@ -121,7 +127,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "dilution",
     category: "foundational",
-    chunk: "foundational",
+    chunk: "foundational-chem-analytical",
     title: "Dilution",
     description:
       "Find the stock and diluent volumes for a target concentration.",
@@ -130,7 +136,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "buffer",
     category: "foundational",
-    chunk: "foundational",
+    chunk: "foundational-chem-analytical",
     title: "Buffer pH",
     description:
       "Explore the Henderson–Hasselbalch concentration approximation.",
@@ -139,7 +145,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "enzyme",
     category: "foundational",
-    chunk: "foundational",
+    chunk: "foundational-chem-analytical",
     title: "Enzyme kinetics",
     description: "Calculate a rate in the simple Michaelis–Menten model.",
     courseIds: ["cell-biology", "biochemistry"],
@@ -147,7 +153,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "rc",
     category: "foundational",
-    chunk: "foundational",
+    chunk: "foundational-math-physics",
     title: "RC charging and discharging",
     description:
       "Compare voltage during charging with voltage and stored energy during discharge through the same resistor.",
@@ -156,7 +162,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "diffusion",
     category: "foundational",
-    chunk: "foundational",
+    chunk: "foundational-chem-analytical",
     title: "Diffusion timescale",
     description:
       "Compare a characteristic diffusion time with the ensemble time for a cloud to spread in free space along a line or across a plane.",
@@ -165,7 +171,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "ohm",
     category: "foundational",
-    chunk: "foundational",
+    chunk: "foundational-math-physics",
     title: "Ohm’s law",
     description: "Calculate current and dissipated power for a resistive load.",
     courseIds: ["circuits", "physics-em"],
@@ -173,7 +179,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "crystal-diffraction",
     category: "foundational",
-    chunk: "foundational",
+    chunk: "foundational-chem-analytical",
     title: "Cubic crystal diffraction",
     description:
       "Calculate cubic interplanar spacing and a first-order Bragg angle for a synthetic reflection.",
@@ -182,7 +188,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "stream-balance",
     category: "foundational",
-    chunk: "foundational",
+    chunk: "foundational-chem-analytical",
     title: "Reactive stream balance",
     description:
       "Close a steady synthetic reactor/separator balance for generic species A and B.",
@@ -191,7 +197,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "tolerance-stack",
     category: "foundational",
-    chunk: "foundational",
+    chunk: "foundational-chem-analytical",
     title: "Tolerance stack",
     description:
       "Compare a three-term arithmetic worst-case stack with a conditional independent RSS model.",
@@ -200,7 +206,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "process-capability",
     category: "foundational",
-    chunk: "foundational",
+    chunk: "foundational-chem-analytical",
     title: "Process capability indices",
     description:
       "Calculate Cp and Cpk only for an explicitly declared stable synthetic process.",
@@ -264,7 +270,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "wlc-polymer-force",
     category: "regenerative",
-    chunk: "regenerative",
+    chunk: "regenerative-bio",
     title: "Worm-like chain (WLC) force",
     description:
       "Compute Marko–Siggia entropic stretching force, thermal energy scale, and low-force spring stiffness for a semiflexible biopolymer.",
@@ -277,7 +283,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "nernst-ghk-membrane",
     category: "regenerative",
-    chunk: "regenerative",
+    chunk: "regenerative-bio",
     title: "Nernst & GHK membrane potential",
     description:
       "Compare K⁺ and Na⁺ Nernst equilibrium potentials with the two-ion Goldman–Hodgkin–Katz steady-state membrane potential.",
@@ -286,7 +292,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "dlvo-colloid-stability",
     category: "regenerative",
-    chunk: "regenerative",
+    chunk: "regenerative-delivery-tissue",
     title: "DLVO colloidal interaction potential",
     description:
       "Compare electrostatic double-layer repulsion and van der Waals attraction between identical synthetic nanoparticles in aqueous 1:1 electrolyte.",
@@ -295,7 +301,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "scaffold-porosity-modulus",
     category: "regenerative",
-    chunk: "regenerative",
+    chunk: "regenerative-delivery-tissue",
     title: "Scaffold porosity, degradation & Darcy flow",
     description:
       "Estimate open-cell scaffold modulus scaling, first-order hydrolytic stiffness decay with parallel tissue sharing, and creeping-flow Darcy perfusion velocity.",
@@ -386,7 +392,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "dose-response-hill-binding",
     category: "regenerative",
-    chunk: "regenerative",
+    chunk: "regenerative-delivery-tissue",
     title: "Hill receptor–ligand binding",
     description:
       "Calculate equilibrium fractional occupancy, synthetic assay response, pKd affinity index, and EC90/EC10 dynamic-range span.",
@@ -400,7 +406,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "cell-population-doublings-passage",
     category: "regenerative",
-    chunk: "regenerative",
+    chunk: "regenerative-delivery-tissue",
     title: "Cell population doublings & split ratio",
     description:
       "Compute passage population doubling increment (ΔPDL), cumulative PDL, specific growth rate, doubling time, and next-passage split ratio.",
@@ -416,7 +422,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "hardy-weinberg-chi-square",
     category: "regenerative",
-    chunk: "regenerative",
+    chunk: "regenerative-bio",
     title: "Hardy–Weinberg & χ² equilibrium test",
     description:
       "Estimate biallelic allele frequencies, expected genotype counts, observed vs expected heterozygosity, and 1-df Pearson χ² statistic.",
@@ -425,7 +431,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "beer-lambert-lod-calibration",
     category: "foundational",
-    chunk: "foundational",
+    chunk: "foundational-chem-analytical",
     title: "Beer–Lambert & calibration LOD/LOQ",
     description:
       "Convert absorbance to percent transmittance and concentration, and compute synthetic linear-calibration LOD and LOQ from blank scatter.",
@@ -439,7 +445,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "arrhenius-eyring-kinetics",
     category: "foundational",
-    chunk: "foundational",
+    chunk: "foundational-chem-analytical",
     title: "Arrhenius kinetics & Q10 scaling",
     description:
       "Project a first-order rate constant and half-life to a new temperature using activation energy Ea and compute the local Q10 factor.",
@@ -490,7 +496,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "projectile-harmonic-dynamics",
     category: "foundational",
-    chunk: "foundational",
+    chunk: "foundational-math-physics",
     title: "Damped spring–mass oscillator",
     description:
       "Compute natural frequency, period, critical damping, damping ratio, initial stored elastic energy, and damped frequency for a 1-DOF oscillator.",
@@ -504,7 +510,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "matrix-2x2-eigen-condition",
     category: "foundational",
-    chunk: "foundational",
+    chunk: "foundational-math-physics",
     title: "2×2 matrix eigenvalues & condition number",
     description:
       "Evaluate trace, determinant, Frobenius norm, real or complex-conjugate eigenvalues, singular values, and 2-norm condition number κ₂(A).",
@@ -519,7 +525,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "numerical-ode-stability-error",
     category: "foundational",
-    chunk: "foundational",
+    chunk: "foundational-math-physics",
     title: "ODE Euler vs RK4 stability & error",
     description:
       "Compare Forward Euler and classical RK4 against the exact solution of Dahlquist’s test equation y' = −λy across N fixed steps.",
@@ -535,7 +541,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "sample-size-confidence-interval",
     category: "foundational",
-    chunk: "foundational",
+    chunk: "foundational-math-physics",
     title: "Standard error, 95% CI & power sample size",
     description:
       "Compute standard error, large-sample 95% CI half-width, standardized effect size (Cohen’s d), and approximate two-arm sample size for 80% power.",
@@ -549,7 +555,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "exponential-logistic-growth",
     category: "foundational",
-    chunk: "foundational",
+    chunk: "foundational-math-physics",
     title: "Exponential vs logistic growth",
     description:
       "Compare unconstrained exponential growth with carrying-capacity logistic saturation, initial doubling time, inflection time, and instantaneous rate.",
@@ -579,7 +585,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "bioethics-dp-fdr-budget",
     category: "foundational",
-    chunk: "foundational",
+    chunk: "foundational-chem-analytical",
     title: "Differential privacy & Bayesian FDR budget",
     description:
       "Track sequential differential-privacy composition ceilings alongside Bayesian positive predictive value (PPV) and false discovery rate (FDR).",
@@ -702,7 +708,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "qpcr-amplification-efficiency",
     category: "regenerative",
-    chunk: "regenerative",
+    chunk: "regenerative-bio",
     title: "qPCR efficiency & ΔΔCt fold-change",
     description:
       "Compute PCR amplification efficiency from a standard-curve slope, idealized exponential copy number at cycle Ct, and relative fold-change from ΔΔCt.",
@@ -717,7 +723,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "viral-vector-moi-poisson",
     category: "regenerative",
-    chunk: "regenerative",
+    chunk: "regenerative-delivery-tissue",
     title: "Viral-vector MOI & Poisson occupancy",
     description:
       "Evaluate synthetic Poisson transduction occupancy (zero-copy, transduced, single-copy, multi-copy, and exact k-copy fractions) from multiplicity of infection (MOI).",
@@ -732,7 +738,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "nanocarrier-two-compartment-pk",
     category: "regenerative",
-    chunk: "regenerative",
+    chunk: "regenerative-delivery-tissue",
     title: "Nanocarrier 2-compartment PK & PEG brush",
     description:
       "Evaluate a synthetic bi-exponential two-compartment mass-balance curve, total exposure AUC, terminal half-life, and Flory-scaling PEG brush regime ratio.",
@@ -808,7 +814,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "boltzmann-partition-quantum-well",
     category: "foundational",
-    chunk: "foundational",
+    chunk: "foundational-math-physics",
     title: "Quantum well & Boltzmann 2-level system",
     description:
       "Calculate 1D infinite square-well electron energy levels alongside canonical 2-level Boltzmann partition function, excited population, and Schottky heat capacity.",
@@ -823,7 +829,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "optics-abbe-gaussian-snr",
     category: "foundational",
-    chunk: "foundational",
+    chunk: "foundational-math-physics",
     title:
       "Microscope resolution (Abbe/Rayleigh), thin lens & fluorescence SNR",
     description:
@@ -838,7 +844,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "microfluidic-poiseuille-peclet",
     category: "regenerative",
-    chunk: "regenerative",
+    chunk: "regenerative-delivery-tissue",
     title:
       "Microchannel Hagen–Poiseuille resistance, shear stress & Péclet mixing",
     description:
@@ -853,7 +859,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "bioinformatics-fba-hill-fdr",
     category: "regenerative",
-    chunk: "regenerative",
+    chunk: "regenerative-bio",
     title:
       "Gene-regulation Hill switch, sequence E-value & Benjamini–Hochberg FDR",
     description:
@@ -913,7 +919,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "synbio-rbs-toggle-burden",
     category: "regenerative",
-    chunk: "regenerative",
+    chunk: "regenerative-bio",
     title: "Genetic circuit Hill repression, fold-change & ribosomal burden",
     description:
       "Model cooperative Hill transcriptional repression with basal promoter leak, fold-repression dynamic range, and host ribosomal-burden growth attenuation.",
@@ -957,7 +963,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "protein-folding-spr-library",
     category: "regenerative",
-    chunk: "regenerative",
+    chunk: "regenerative-bio",
     title: "Protein thermal folding, SPR binding affinity & library coverage",
     description:
       "Compute two-state thermal folding stability and folded fraction alongside SPR dissociation constant, equilibrium ligand occupancy, and Poisson directed-evolution library coverage.",
@@ -1002,7 +1008,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "imaging-ct-mri-ultrasound-snr",
     category: "regenerative",
-    chunk: "regenerative",
+    chunk: "regenerative-delivery-tissue",
     title:
       "Biomedical imaging: CT Hounsfield, MRI Ernst angle & ultrasound reflection",
     description:
@@ -1049,7 +1055,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "epigenetics-methylation-gompertz-clock",
     category: "regenerative",
-    chunk: "regenerative",
+    chunk: "regenerative-bio",
     title:
       "Epigenetic methylation confounding, maintenance drift & Gompertz MRDT",
     description:
@@ -1065,7 +1071,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "cryo-vitrification-warming-osmotic",
     category: "regenerative",
-    chunk: "regenerative",
+    chunk: "regenerative-delivery-tissue",
     title:
       "Cryobiology: Boyle–van ’t Hoff osmosis, vitrification margin & nanowarming",
     description:
@@ -1080,7 +1086,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "mass-spec-quadrupole-tof-resolution",
     category: "foundational",
-    chunk: "foundational",
+    chunk: "foundational-chem-analytical",
     title:
       "Mass spectrometry: TOF flight time, quadrupole Mathieu q & resolving power",
     description:
@@ -1121,6 +1127,62 @@ export const studyToolCatalog: StudyToolMeta[] = [
       "nuclear-engineering",
       "nuclear-thermal-hydraulics-materials",
       "thermodynamics",
+    ],
+  },
+  {
+    id: "neuro-hodgkin-huxley-cable-length",
+    category: "regenerative",
+    chunk: "regenerative-bio",
+    title: "Neuronal cable length, time constant & conduction velocity",
+    description:
+      "Compute passive dendritic cable length constant λ, membrane time constant τ_m, electrotonic voltage attenuation V(x)/V₀, and unmyelinated vs. myelinated conduction velocity scaling.",
+    courseIds: [
+      "quantitative-neuroscience-neural-engineering",
+      "physiology",
+      "biophysics",
+    ],
+  },
+  {
+    id: "algo-complexity-amdahl-roofline-queue",
+    category: "autonomous-labs",
+    chunk: "autonomous-labs",
+    title: "Parallel scaling (Amdahl), roofline throughput & M/M/1 queue",
+    description:
+      "Evaluate Amdahl parallel speedup, roofline attainable GFLOP/s and ridge intensity, and single-server M/M/1 autonomous-lab job queue utilization, mean waiting time, and response time.",
+    courseIds: [
+      "algorithms-data-structures-scientific-software",
+      "programming",
+      "autonomous-labs-automation",
+      "computer-architecture-embedded-systems",
+    ],
+  },
+  {
+    id: "rf-smith-vswr-friis-link-budget",
+    category: "foundational",
+    chunk: "foundational-math-physics",
+    title: "RF impedance mismatch (Γ, VSWR, return loss) & Friis noise cascade",
+    description:
+      "Compute complex load reflection magnitude |Γ|, VSWR, return loss, mismatch transmission efficiency, and two-stage cascaded Friis noise factor and noise figure.",
+    courseIds: [
+      "rf-microwave-electromagnetics-antennas",
+      "physics-em",
+      "analog-electronics",
+      "biomedical-imaging-medical-physics-diagnostics",
+    ],
+  },
+  {
+    id: "fea-cfd-mesh-gci-cfl-peclet",
+    category: "foundational",
+    chunk: "foundational-math-physics",
+    title: "Mesh convergence (GCI), advective CFL & cell Péclet number",
+    description:
+      "Evaluate Richardson extrapolation Grid Convergence Index (GCI₂₁), advective Courant–Friedrichs–Lewy (CFL) stability number, and finite-volume cell Péclet number (Pe_c).",
+    courseIds: [
+      "computational-mechanics-fem-cfd-multiphysics",
+      "numerical-methods",
+      "fluid-mechanics",
+      "mechanics-of-materials",
+      "heat-mass-transfer",
     ],
   },
 ];
