@@ -52,7 +52,7 @@ For `AC01` (`SynthAnalyte-A1`):
 ## 5. Analysis Sequence and Self-Check
 
 1. Recompute $m_{\text{SA}}$, $C_{\text{SA}}$, $C_{\text{ext}}$, and $m_{\text{SA}}/m$ across all recorded rows (`AC01`–`AC04`, `AC06`). Inspect `AC04`: $m_{\text{SA}} = 2.40$ vs. $m = 4.00$ ($\text{Matrix Ratio} = 0.600$, $-40.0\%$ matrix suppression), causing naive external calibration ($3.60\ \mu\text{M}$) to underestimate the standard-addition concentration ($6.00\ \mu\text{M}$) by $40\%$.
-2. Inspect `AC05`: `spiked_signal` is blank (`spike-channel-unrecorded`). Preserve this field as unknown rather than substituting zero (substituting zero would yield nonsensical negative $m_{\text{SA}}$), while still computing $H = 6.30\ \mu\text{m}$, $N = 23{,}809.5$, and $R_s = 2.695$.
+2. Inspect `AC05`: `spiked_signal` is blank (`spike-channel-unrecorded`). Preserve this field as unknown rather than substituting zero (substituting zero would yield nonsensical negative $m_{\text{SA}}$), while still computing $H = 6.30\ \mu\text{m}$, $N = 23{,}809.5$, and $R_s = 2.691$.
 3. Compare `AC02` ($u = 2.00\text{ mm/s}$, $C u = 6.00\ \mu\text{m}$ mass-transfer dominant) against `AC03` ($u = 0.40\text{ mm/s}$, $B/u = 6.00\ \mu\text{m}$ axial-diffusion dominant), noting both produce $H = 9.20\ \mu\text{m}$ on opposite sides of $u_{\text{opt}} = 0.8944\text{ mm/s}$.
 4. Complete the public formative checks in **Practice gradebook** (`Virtual lab: standard-addition, van Deemter, and spike-recovery reconciliation`).
 

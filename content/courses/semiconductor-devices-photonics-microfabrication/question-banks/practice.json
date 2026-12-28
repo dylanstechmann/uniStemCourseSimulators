@@ -665,7 +665,7 @@
       },
       "feedback": {
         "hint": "Evaluate W = sqrt((2 ε_s / q) (1/N_a + 1/N_d) (V_bi + V_R)) in cm, then multiply by 10^4 to convert to μm.",
-        "solution": "With 1/N_a + 1/N_d = 1.10 × 10^-16 cm^3 and V_bi + V_R = 4.7738 V, W = 8.245 × 10^-5 cm = 0.8245 μm.",
+        "solution": "With 1/N_a + 1/N_d = 1.10 × 10^-16 cm^3 and V_bi + V_R = 4.7738 V, W = 8.241 × 10^-5 cm = 0.8241 μm.",
         "lesson_ids": [
           "semiconductor-devices-photonics-microfabrication-3"
         ],
@@ -682,7 +682,7 @@
     {
       "id": "semiconductor-devices-photonics-microfabrication-3:pn-peak-electric-field",
       "type": "numeric",
-      "prompt": "For the reverse-biased abrupt silicon junction above (V_bi + V_R = 4.7738 V, total depletion width W = 0.8245 μm), calculate the peak electric field magnitude |E_max| at the metallurgical junction in MV/m.",
+      "prompt": "For the reverse-biased abrupt silicon junction above (V_bi + V_R = 4.7738 V, total depletion width W = 0.8241 μm), calculate the peak electric field magnitude |E_max| at the metallurgical junction in MV/m.",
       "points": 1,
       "objective_ids": [
         "semiconductor-devices-photonics-microfabrication-3-objective-2"
@@ -697,7 +697,7 @@
       },
       "feedback": {
         "hint": "For a triangular field profile, the voltage integral equals (1/2) |E_max| W, so |E_max| = 2(V_bi + V_R) / W.",
-        "solution": "|E_max| = 2(4.7738 V) / (0.8245 × 10^-6 m) = 1.158 × 10^7 V/m = 11.58 MV/m.",
+        "solution": "|E_max| = 2(4.7738 V) / (0.8241 × 10^-6 m) = 1.159 × 10^7 V/m = 11.59 MV/m.",
         "lesson_ids": [
           "semiconductor-devices-photonics-microfabrication-3"
         ],
@@ -714,7 +714,7 @@
     {
       "id": "semiconductor-devices-photonics-microfabrication-3:pn-junction-capacitance",
       "type": "numeric",
-      "prompt": "A synthetic silicon junction diode of cross-sectional area A = 0.0100 cm^2 (1.00 mm^2) has depletion width W = 0.8245 μm (ε_s = 1.0359 × 10^-12 C/(V·cm)). Compute its depletion capacitance C_j = A ε_s / W in pC/V (equivalent to pF).",
+      "prompt": "A synthetic silicon junction diode of cross-sectional area A = 0.0100 cm^2 (1.00 mm^2) has depletion width W = 0.8241 μm (ε_s = 1.0359 × 10^-12 C/(V·cm)). Compute its depletion capacitance C_j = A ε_s / W in pC/V (equivalent to pF).",
       "points": 1,
       "objective_ids": [
         "semiconductor-devices-photonics-microfabrication-3-objective-3"
@@ -729,7 +729,7 @@
       },
       "feedback": {
         "hint": "Use the parallel-plate depletion formula C_j = A ε_s / W with W in cm, then multiply by 10^12 for pC/V (pF).",
-        "solution": "C_j = 0.0100 × 1.0359 × 10^-12 / (8.245 × 10^-5) = 1.2564 × 10^-10 C/V = 125.6 pC/V (125.6 pF).",
+        "solution": "C_j = 0.0100 × 1.0359 × 10^-12 / (8.241 × 10^-5) = 1.2570 × 10^-10 C/V = 125.7 pC/V (125.7 pF).",
         "lesson_ids": [
           "semiconductor-devices-photonics-microfabrication-3"
         ],
@@ -746,7 +746,7 @@
     {
       "id": "semiconductor-devices-photonics-microfabrication-3:one-sided-depletion-audit",
       "type": "data_interpretation",
-      "prompt": "An abrupt p^+n junction has N_a = 1.00 × 10^17 cm^-3, N_d = 1.00 × 10^16 cm^-3, and total reverse-biased depletion width W = 0.8245 μm.",
+      "prompt": "An abrupt p^+n junction has N_a = 1.00 × 10^17 cm^-3, N_d = 1.00 × 10^16 cm^-3, and total reverse-biased depletion width W = 0.8241 μm.",
       "response_fields": [
         {
           "id": "xn_um",
@@ -778,7 +778,7 @@
           {
             "id": "xn_um",
             "type": "numeric",
-            "answer": 0.7491432084345221,
+            "answer": 0.7491818181818182,
             "unit": "μm",
             "tolerance": 0.003746,
             "unit_required": false,
@@ -794,7 +794,7 @@
       },
       "feedback": {
         "hint": "Balance fixed space charge: x_n = W × N_a / (N_a + N_d).",
-        "solution": "x_n = 0.8245 × (10 / 11) = 0.7495 μm (90.9% of W) because q N_a x_p = q N_d x_n.",
+        "solution": "x_n = 0.8241 × (10 / 11) = 0.7492 μm (90.9% of W) because q N_a x_p = q N_d x_n.",
         "lesson_ids": [
           "semiconductor-devices-photonics-microfabrication-3"
         ],
@@ -1751,7 +1751,7 @@
         "semiconductor-devices-photonics-microfabrication-6-objective-3"
       ],
       "solution_spec": {
-        "answer": 0.41863502571140104,
+        "answer": 0.41866679026834397,
         "unit": "V",
         "tolerance": 0.002093,
         "unit_required": false,
@@ -1760,7 +1760,7 @@
       },
       "feedback": {
         "hint": "Evaluate Q_dep' = sqrt(2 ε_s q N_a (2 φ_F)) first, divide by C_ox, and add V_FB + 2 φ_F.",
-        "solution": "Q_dep' = 1.663 × 10^-7 C/cm^2, so Q_dep'/C_ox = 0.4816 V and V_th = −0.8964 + 0.8334 + 0.4816 = 0.4186 V.",
+        "solution": "Q_dep' = 1.663 × 10^-7 C/cm^2, so Q_dep'/C_ox = 0.4817 V and V_th = −0.8964 + 0.8334 + 0.4817 = 0.4187 V.",
         "lesson_ids": [
           "semiconductor-devices-photonics-microfabrication-6"
         ],

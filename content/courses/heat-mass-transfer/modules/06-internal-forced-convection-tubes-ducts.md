@@ -89,9 +89,9 @@ For noncircular ducts (rectangular channels, concentric annuli), turbulent corre
 
 Consider fluid ($\dot{m} = 0.120\text{ kg/s}$, $c_p = 4180\text{ J}/(\text{kg}\cdot\text{K})$, $k_f = 0.620\text{ W}/(\text{m}\cdot\text{K})$, $\mu = 6.00 \times 10^{-4}\text{ Pa}\cdot\text{s}$, $Pr = 4.045$) entering a smooth circular tube ($D = 0.020\text{ m}$, $L = 3.00\text{ m}$, $L/D = 150 \gg 10$) at $T_{m,i} = 310.0\text{ K}$:
 - Reynolds number: $Re_D = \frac{4\dot{m}}{\pi D \mu} = \frac{4(0.120)}{\pi(0.020)(6.00 \times 10^{-4})} = 12{,}732 > 10^4$ (fully turbulent).
-- Under heating ($n = 0.4$), Dittus–Boelter yields $Nu_D = 0.023\,(12{,}732)^{0.8}\,(4.045)^{0.4} = 77.26$, giving $h = \frac{77.26 \times 0.620}{0.020} = 2395\text{ W}/(\text{m}^2\cdot\text{K})$. (Cross-checking with Gnielinski: $f = (0.790\ln 12{,}732 - 1.64)^{-2} = 0.02940$, giving $Nu_D = 81.94$—within $6\%$ of Dittus–Boelter.)
-- For isothermal wall $T_s = 360.0\text{ K}$ ($A_s = \pi D L = 0.1885\text{ m}^2$), the dimensionless transfer exponent is $\frac{h A_s}{\dot{m} c_p} = \frac{2395 \times 0.1885}{0.120 \times 4180} = 0.9000$.
-- Outlet bulk temperature: $T_{m,o} = 360.0 - 50.0\exp(-0.9000) = 339.67\text{ K}$, delivering total heat rate $q = 0.120(4180)(339.67 - 310.0) = 14{,}882\text{ W}$.
+- Under heating ($n = 0.4$), Dittus–Boelter yields $Nu_D = 0.023\,(12{,}732)^{0.8}\,(4.045)^{0.4} = 77.34$, giving $h = \frac{77.34 \times 0.620}{0.020} = 2398\text{ W}/(\text{m}^2\cdot\text{K})$. (Cross-checking with Gnielinski: $f = (0.790\ln 12{,}732 - 1.64)^{-2} = 0.02945$, giving $Nu_D = 79.94$—within $4\%$ of Dittus–Boelter.)
+- For isothermal wall $T_s = 360.0\text{ K}$ ($A_s = \pi D L = 0.1885\text{ m}^2$), the dimensionless transfer exponent is $\frac{h A_s}{\dot{m} c_p} = \frac{2398 \times 0.1885}{0.120 \times 4180} = 0.9010$.
+- Outlet bulk temperature: $T_{m,o} = 360.0 - 50.0\exp(-0.9010) = 339.69\text{ K}$, delivering total heat rate $q = 0.120(4180)(339.69 - 310.0) = 14{,}893\text{ W}$.
 
 ## 5. Model Breakdown and Experimental Confounders
 

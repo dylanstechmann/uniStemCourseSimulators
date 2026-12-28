@@ -81,7 +81,7 @@ E_{\mathrm{bend}} &= \frac{50.0 \times 50.0}{2 \times (4.30)^2} \times 2.47897 =
 
 $$\begin{aligned}
 \frac{\Delta G_{\mathrm{unwrap}}}{R T} &= \frac{6.00}{2.47897} = 2.42036, \\
-f_{\mathrm{open}} &= \frac{1}{1 + \exp(2.42036)} = \frac{1}{1 + 11.2499} = 0.081636 \quad (8.16\%).
+f_{\mathrm{open}} &= \frac{1}{1 + \exp(2.42036)} = \frac{1}{1 + 11.2499} = 0.081633 \quad (8.16\%).
 \end{aligned}$$
 
    Over $91.8\%$ of the time the binding site remains occluded by the histone core unless assisted by tail modifications or active remodeling.

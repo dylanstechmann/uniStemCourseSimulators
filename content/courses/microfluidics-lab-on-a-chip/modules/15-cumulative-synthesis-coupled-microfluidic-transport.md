@@ -73,10 +73,10 @@ Trace all five coupled screens plus a $-10\%$ height perturbation for synthetic 
    - With syringe/tubing compliance $C_h = 1.0 \times 10^{-12}\ \mathrm{m^3/Pa}$ ($1000\ \mu\mathrm{L/MPa}$), startup settling time constant is $\tau_h = R_{h,\mathrm{rect}} C_h = 14.24\ \mathrm{s}$ ($t_{95\%} = 42.7\ \mathrm{s}$).
 
 2. **Perturbation audit ($-10\%$ height error, $h = 45\ \mu\mathrm{m}$, fixed $Q = 5.0\ \mu\mathrm{L/min}$):**
-   - New aspect ratio $h/w = 0.225$, $1 - 0.630(0.225) = 0.85825$. Exact $R_{h,\mathrm{rect}}' = 1.9188 \times 10^{13}\ \mathrm{Pa\cdot s/m^3}$ ($+34.7\%$), so $\Delta P' = 1599.0\ \mathrm{Pa}$ (still passes $\le 5000\ \mathrm{Pa}$).
+   - New aspect ratio $h/w = 0.225$, $1 - 0.630(0.225) = 0.85825$. Exact $R_{h,\mathrm{rect}}' = 1.9180 \times 10^{13}\ \mathrm{Pa\cdot s/m^3}$ ($+34.7\%$), so $\Delta P' = 1598.3\ \mathrm{Pa}$ (still passes $\le 5000\ \mathrm{Pa}$).
    - Wall shear stress jumps to $\tau_w' = 1.000 \times (50/45)^2 = 1.235\ \mathrm{Pa}$ ($+23.5\%$, still safely inside $[0.50, 2.00]\ \mathrm{Pa}$).
    - Mixing length rises to $L_{\mathrm{mix}}' = 6.510 \times (50/45) = 7.234\ \mathrm{mm}$ (ratio $0.289 \le 1.0$).
-   - Settling time lengthens $+34.7\%$ to $\tau_h' = 19.19\ \mathrm{s}$.
+   - Settling time lengthens $+34.7\%$ to $\tau_h' = 19.18\ \mathrm{s}$.
    - Contrast with a near-boundary chip like `P_CHIP_1` ($h = 35\ \mu\mathrm{m}$, $\Delta P = 5898\ \mathrm{Pa}$, $\tau_w = 3.06\ \mathrm{Pa}$): even a small tolerance shift pushes narrow, thin designs far outside operating margins.
 
 ## What this synthesis establishes and what it cannot establish

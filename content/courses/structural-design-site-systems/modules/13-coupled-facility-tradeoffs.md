@@ -15,7 +15,7 @@ When an integrated candidate fails a single threshold, diagnosing whether a sens
 
 ## 3. Worked Example: 2:1 Stress-Bulb Settlement and Detention Surplus
 
-1. **Stress-bulb coupling:** A column carrying $P_{\text{serv}} = 2400\text{ kN}$ on a $B = 3.00\text{ m}$ square footing above a $H_0 = 3.20\text{ m}$ NC clay layer ($e_0 = 0.85$, $C_c = 0.25$, $\sigma'_0 = 110.0\text{ kPa}$) at mid-depth $z_c = 3.00\text{ m}$ imposes $\Delta\sigma' = 2400 / (3.00 + 3.00)^2 = 66.67\text{ kPa}$ and settlement $\Delta H = (3200/1.85)(0.25)\log_{10}(176.67/110.0) = 89.03\text{ mm}$. Widening $B$ to $4.00\text{ m}$ drops surface pressure by $43.8\%$ yet lowers $\Delta\sigma'$ to $2400/49 = 48.98\text{ kPa}$ ($-26.5\%$), reducing settlement to $69.25\text{ mm}$.
+1. **Stress-bulb coupling:** A column carrying $P_{\text{serv}} = 2400\text{ kN}$ on a $B = 3.00\text{ m}$ square footing above a $H_0 = 3.20\text{ m}$ NC clay layer ($e_0 = 0.85$, $C_c = 0.25$, $\sigma'_0 = 110.0\text{ kPa}$) at mid-depth $z_c = 3.00\text{ m}$ imposes $\Delta\sigma' = 2400 / (3.00 + 3.00)^2 = 66.67\text{ kPa}$ and settlement $\Delta H = (3200/1.85)(0.25)\log_{10}(176.67/110.0) = 88.98\text{ mm}$. Widening $B$ to $4.00\text{ m}$ drops surface pressure by $43.8\%$ yet lowers $\Delta\sigma'$ to $2400/49 = 48.98\text{ kPa}$ ($-26.5\%$), reducing settlement to $69.17\text{ mm}$.
 2. **Detention surplus:** Raising 24-hour SCS runoff depth on a $2.40\text{ ha}$ parcel from $Q_{d,\text{pre}} = 36.0\text{ mm}$ to $Q_{d,\text{post}} = 68.0\text{ mm}$ requires $V_{\text{det}} = (0.068 - 0.036)(24{,}000) = 768.0\text{ m}^3$ of detention volume.
 
 ## 4. Model Assumptions and Scope Boundaries

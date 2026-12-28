@@ -93,6 +93,7 @@ jobs:
         with: { node-version: "24" }
       - run: pip install -r requirements-dev.txt -r backend/requirements.txt
       - run: python tools/validate_content.py
+      - run: python tools/worked_arithmetic_audit.py --check
       - run: python tools/assessment_candidates.py --check docs/ASSESSMENT_CANDIDATE_REPORT.md
       - run: python tools/course_review_evidence.py --course-id cell-biology --check docs/reviews/cell-biology-review-evidence.json
       - run: python tools/cell_biology_public_table_evidence.py --check docs/reviews/cell-biology-public-table-recalculation.json

@@ -104,6 +104,30 @@ def test_significant_figure_requirement_is_checked_after_numeric_tolerance(respo
     assert result.feedback.diagnosis == diagnosis
 
 
+@pytest.mark.parametrize(("response", "answer", "tolerance", "unit", "diagnosis"), [
+    ("1.41", 1.4142156862745099, 1e-6, "", "insufficient_precision"),
+    ("1.414", 1.4142156862745099, 1e-6, "", "insufficient_precision"),
+    ("1.4142", 1.4142156862745099, 1e-6, "", "insufficient_precision"),
+    ("1.42", 1.4142156862745099, 1e-6, "", "numerical_mismatch"),
+    ("1", 1.4142156862745099, 1e-6, "", "numerical_mismatch"),
+    ("0", 0.001, 1e-6, "", "numerical_mismatch"),
+    ("1400", 1414.2, 0.5, "", "insufficient_precision"),
+    ("0.0014 mol/min", 1.414, 1e-4, "mmol/min", "insufficient_precision"),
+])
+def test_insufficient_precision_diagnosis_is_feedback_only(response, answer, tolerance, unit, diagnosis):
+    item = numeric()
+    item["solution_spec"]["answer"] = answer
+    item["solution_spec"]["tolerance"] = tolerance
+    item["solution_spec"]["unit"] = unit
+    item["solution_spec"]["unit_required"] = bool(unit)
+    result = grade(item, AttemptRequest(response=response))
+    assert result.correct is False
+    assert result.score == 0
+    assert result.feedback.diagnosis == diagnosis
+    if diagnosis == "insufficient_precision":
+        assert "more digits" in result.feedback.next_step.lower()
+
+
 def power_item():
     return {"type": "numeric", "points": 1,
             "solution_spec": {"answer": -140.0, "unit": "pA", "tolerance": 0.51,

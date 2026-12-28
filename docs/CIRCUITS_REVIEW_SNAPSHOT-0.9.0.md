@@ -1,0 +1,14 @@
+# Electrical Circuits & Instrumentation review snapshot
+
+This identifies the public package; a digest does not approve circuit models or course depth.
+
+- **Course package:** `circuits` 0.9.0
+- **Public package archive SHA-256:** `43a05e393dc3b30fab0d411f16db51ba43f2b3598083e3a3627126a85ade005d`
+- **Manifest SHA-256:** `75bd60f64637b817e599717ee536348790a2c3c5da39219ca9a596b76aa81afa`
+- **Archive inventory:** 38 files, 720,124 bytes
+- **Calculated:** 2026-12-22
+- **Reproduce:** `python tools/course_package_digest.py --course-id circuits`
+
+Six original foundations plus the digital pair and six connected reports add thirty-eight checkpoints/cards, with the 0.8.0 batch supplying the AC power, RMS and energy foundation and the cumulative final channel audit that close the declared 14-week typical-course scope. All parameters are stipulated synthetic models, not measured component specifications. Code, derivations, diagrams and reports are not graded. The course remains partial, unreviewed and formative-only; the [0.5.0](CIRCUITS_REVIEW_SNAPSHOT-0.5.0.md), [0.6.0](CIRCUITS_REVIEW_SNAPSHOT-0.6.0.md), [0.7.0](CIRCUITS_REVIEW_SNAPSHOT-0.7.0.md) and [0.8.0](CIRCUITS_REVIEW_SNAPSHOT-0.8.0.md) snapshots are preserved.
+
+Version 0.9.0 upgrades all 21 core reading modules (`content/courses/circuits/modules/*.md`) to university-grade multi-line display (`187` blocks) and inline (`1,308` expressions) KaTeX derivations covering DC KCL/KVL/nodal/port analysis and Thévenin/Norton loading, ideal and finite-gain op-amp feedback/bias/output-range limits, differential/common-mode rejection and resistor-mismatch/bias-imbalance errors, first-order RC frequency response and buffered vs. loaded passive ladders, white-noise ENBW/covariance and GUM calibration uncertainty, ADC quantization/acquisition settling and Nyquist aliasing, clamped calibration/headroom/OLS residuals/exponential baseline recovery, second-order series-RLC transients/resonance/impedance, op-amp summing/integrating/differentiating/active-filtering/Sallen–Key/GBW bounds, digital abstraction/Boolean algebra/De Morgan NAND routes/delay ledgers, latches/flip-flops/synchronous setup-hold timing/shift registers/counters, AC RMS/complex power/energy cycling/power-factor correction, dynamic three-pole feedback stability and state-space modes, piecewise MOS bias/small-signal amplification, and nonlinear exponential-diode load lines and local sensitivity models, and sets `accessibility.math_format` to `latex-with-text-alternative`. Every question bank item, seeded alternate, answer key, retrieval card, CSV dataset, Case Studio rubric, lesson ID, learning objective and worked example numerical fact is preserved unchanged. The package remains partial, unreviewed and formative-only; the prior [0.8.1 snapshot](CIRCUITS_REVIEW_SNAPSHOT-0.8.1.md) is preserved verbatim.

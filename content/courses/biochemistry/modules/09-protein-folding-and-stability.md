@@ -109,7 +109,7 @@ K_u &= \exp\!\left(-\frac{6.0}{2.479}\right) = 0.089, \qquad f_N = \frac{1}{1 + 
 \end{aligned}
 $$
 
-**Step 4: comparison.** At the same $1.0\;\mathrm{M}$ denaturant, the first protein has $\Delta G_{\mathrm{unfold}} = 25 - 10(1.0) = 15\;\mathrm{kJ/mol}$ and $f_U \approx e^{-15/2.479} = 0.0023$, so the second protein, with the lower stability in water, shows far more unfolding at the same concentration.
+**Step 4: comparison.** At the same $1.0\;\mathrm{M}$ denaturant, the first protein has $\Delta G_{\mathrm{unfold}} = 25 - 10(1.0) = 15\;\mathrm{kJ/mol}$ and $f_U \approx e^{-15/2.479} = 0.0024$, so the second protein, with the lower stability in water, shows far more unfolding at the same concentration.
 
 ## Limits of this lesson
 

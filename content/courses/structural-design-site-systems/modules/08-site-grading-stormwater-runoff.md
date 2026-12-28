@@ -87,7 +87,7 @@ Whenever width and depth both grow (or both shrink) together—such as pyramidal
 1. **Grading borrow:** Constructing an $18{,}000\text{ m}^3$ compacted structural pad with $s_{\text{shrink}} = 0.90$ requires $V_{\text{bank}} = 18{,}000 / 0.90 = 20{,}000\text{ m}^3$ of bank excavation.
 2. **Kinematic-wave overland $t_c$:** Across a graded grassed apron of overland length $L = 60.0\text{ m}$, Manning roughness $n = 0.040\text{ s/m}^{1/3}$, slope $S_0 = 0.015$, and rainfall excess $i_e = 72.0\text{ mm/h} = 2.00 \times 10^{-5}\text{ m/s}$, $t_c = \frac{60.0^{0.6} \times 0.040^{0.6}}{(2.00 \times 10^{-5})^{0.4} \times 0.015^{0.3}} = \frac{11.665 \times 0.14496}{0.013195 \times 0.28365} = 451.7\text{ s} = 7.53\text{ min}$.
 3. **Rational peak:** A $4.50\text{ ha}$ site containing $1.40\text{ ha}$ pavement ($C = 0.85$), $2.20\text{ ha}$ turf ($C = 0.35$), and $0.90\text{ ha}$ gravel ($C = 0.65$) has $\sum C_j A_j = 1.190 + 0.770 + 0.585 = 2.545\text{ ha}$. Under $i = 90.0\text{ mm/h}$, $Q_p = 2.545(90.0)/360 = 0.6363\text{ m}^3/\text{s}$.
-4. **SCS runoff volume:** With $\text{CN} = 80.0$ and $P = 110.0\text{ mm}$, $S = 25{,}400/80 - 254 = 63.50\text{ mm}$, $I_a = 12.70\text{ mm}$, $Q_d = (110.0 - 12.70)^2 / (110.0 - 12.70 + 63.50) = 58.85\text{ mm}$, and $V_r = 0.05885 \times 45{,}000 = 2648.3\text{ m}^3$.
+4. **SCS runoff volume:** With $\text{CN} = 80.0$ and $P = 110.0\text{ mm}$, $S = 25{,}400/80 - 254 = 63.50\text{ mm}$, $I_a = 12.70\text{ mm}$, $Q_d = (110.0 - 12.70)^2 / (110.0 - 12.70 + 63.50) = 58.88\text{ mm}$, and $V_r = 0.058876 \times 45{,}000 = 2649.4\text{ m}^3$.
 
 ## 6. Quantitative Scaling & Regime Comparison Table
 

@@ -1,6 +1,6 @@
 # Regenerative Medicine
 
-**Maturity: partial. Version: 0.4.0.**
+**Maturity: partial. Version: 0.4.1.**
 
 Quantitative Year 4 regenerative medicine and tissue engineering connecting fibrotic-vs-parenchymal repair ODEs, Gibson-Ashby ECM remodeling, Krogh and Thiele oxygen transport ceilings, VEGF angiogenic sprouting, M1/M2 immune encapsulation, bioreactor shear and viscoelasticity, decellularized ECM mass transfer, power-law biofabrication printability, morphogen-depot receptor occupancy, parenchymal hepatic/renal/cardiac/neural surrogates, organoid necrotic-core scaling, endpoint verification pitfalls, and model-identifiability analysis across synthetic models.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.4.0, formative-only): 16 modules/lessons, 114 public practice items (numeric, symbolic, interactive graph, structured analytic-rubric, data interpretation, multiple-select, and single-choice, including 16 `authored-variants-v1` variants), 76 retrieval cards, 1 synthetic construct transport/remodeling CSV lab (`labs/regen-construct-transport-lab.md`), 1 optional multi-scale construct audit project guide (`assignments/regen-construct-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 zero-point Case studio self-checks. All checks are ungraded formative practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.1, formative-only): 16 modules/lessons, 114 public practice items (numeric, symbolic, interactive graph, structured analytic-rubric, data interpretation, multiple-select, and single-choice, including 16 `authored-variants-v1` variants), 76 retrieval cards, 1 synthetic construct transport/remodeling CSV lab (`labs/regen-construct-transport-lab.md`), 1 optional multi-scale construct audit project guide (`assignments/regen-construct-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 zero-point Case studio self-checks. All checks are ungraded formative practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

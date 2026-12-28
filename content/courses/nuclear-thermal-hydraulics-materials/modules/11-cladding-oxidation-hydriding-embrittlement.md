@@ -71,8 +71,8 @@ Suppose a synthetic zirconium cladding wall of thickness $t_{\text{clad}} = 570\
    $$\delta_{\text{ox}} = 103.85\,\mu\text{m}, \qquad \delta_{\text{metal,cons}} = \frac{103.85}{1.56} = 66.57\,\mu\text{m}, \qquad \text{ECR}_1 = \frac{66.57}{570} \times 100\% = 11.68\%.$$
    If clad rupture exposed both inner and outer walls identically, $\text{ECR}_2 = 2 \times 11.68\% = 23.36\%$.
 2. **Hydride precipitation at $T = 573.0\text{ K}$:** With $C_0 = 1.20 \times 10^5\text{ wppm}$, $Q_H = 3.50 \times 10^4\text{ J/mol}$, and total $C_H = 260.0\text{ wppm}$:
-   $$C_{\text{TSS}}(573.0\text{ K}) = (1.20 \times 10^5)\,\exp\!\left(-\frac{3.50 \times 10^4}{8.31446 \times 573.0}\right) = 77.26\text{ wppm},$$
-   leaving $260.0 - 77.26 = 182.74\text{ wppm}$ precipitated as zirconium hydrides.
+   $$C_{\text{TSS}}(573.0\text{ K}) = (1.20 \times 10^5)\,\exp\!\left(-\frac{3.50 \times 10^4}{8.31446 \times 573.0}\right) = 77.38\text{ wppm},$$
+   leaving $260.0 - 77.38 = 182.62\text{ wppm}$ precipitated as zirconium hydrides.
 
 ## 5. Model Breakdown and Engineering Confounders
 

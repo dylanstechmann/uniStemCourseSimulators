@@ -1,6 +1,6 @@
 # Fluid Mechanics
 
-**Maturity: partial. Version: 0.4.0.**
+**Maturity: partial. Version: 0.4.1.**
 
 First-principles quantitative fluid mechanics spanning fluid continuum properties, Newtonian/non-Newtonian rheology, surface tension, hydrostatics and metacentric stability, Eulerian kinematics and stream functions, Reynolds Transport Theorem integral mass/momentum/angular-momentum balances, Bernoulli and EGL/HGL diagnostics, exact Navier–Stokes laminar solutions, Buckingham Pi similitude, Moody/Colebrook pipe networks, external boundary layers, drag and circulation lift, open-channel specific energy and hydraulic jumps, and 1D isentropic/normal-shock compressible gas dynamics across synthetic models.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.4.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and experimental-confounder diagnostics), 120 public practice items (numeric, symbolic, interactive graph, structured analytic-rubric, data interpretation, multiple-select, and single-choice items, including 2 multi-criterion structured analytic-rubric items added in 0.4.0 covering boundary-layer Reynolds / drag-regime classification and Darcy–Weisbach pumping-head / NPSH cavitation margins, alongside 2 symbolic and 2 interactive graph items and 34 seeded `authored-variants-v1` variants preserved across baseline numeric items plus 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV fluid-diagnostics virtual lab (`labs/fluid-flow-diagnostics-lab.md`), 1 optional coupled pump-loop feasibility project guide (`assignments/pump-loop-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.1, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and experimental-confounder diagnostics), 120 public practice items (numeric, symbolic, interactive graph, structured analytic-rubric, data interpretation, multiple-select, and single-choice items, including 2 multi-criterion structured analytic-rubric items added in 0.4.0 covering boundary-layer Reynolds / drag-regime classification and Darcy–Weisbach pumping-head / NPSH cavitation margins, alongside 2 symbolic and 2 interactive graph items and 34 seeded `authored-variants-v1` variants preserved across baseline numeric items plus 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV fluid-diagnostics virtual lab (`labs/fluid-flow-diagnostics-lab.md`), 1 optional coupled pump-loop feasibility project guide (`assignments/pump-loop-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

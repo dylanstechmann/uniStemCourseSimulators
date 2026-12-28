@@ -395,7 +395,7 @@ def test_package_structure_provenance_sources_units_and_disclaimers():
     assert MANIFEST["title"] == "Electrochemistry, Batteries & Facility Energy Storage"
     assert MANIFEST["domain"] == "Chemical engineering"
     assert MANIFEST["level"] == "Year 4"
-    assert MANIFEST["version"] == "0.2.0"
+    assert MANIFEST["version"] == "0.2.1"
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["license"] == "CC-BY-4.0"
     assert MANIFEST["review"]["status"] == "unreviewed"

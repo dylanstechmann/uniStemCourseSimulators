@@ -1,6 +1,6 @@
 # Agriculture, Construction and Closed-Loop Habitats scope crosswalk
 
-This crosswalk covers version 0.16.0, a twenty-three-route partial survey grouped into sixteen blocks. It was compiled with AI assistance on 2026-11-26 from the local readings and public official course-page titles/descriptions. It is an **agent-run comparison**, not scientific, engineering or owner review. Topic alignment establishes no equivalence, credit, endorsement or physical validation.
+This crosswalk covers version 0.16.1, a twenty-three-route partial survey grouped into sixteen blocks. It was compiled with AI assistance on 2026-11-26 from the local readings and public official course-page titles/descriptions. It is an **agent-run comparison**, not scientific, engineering or owner review. Topic alignment establishes no equivalence, credit, endorsement or physical validation.
 
 ## Comparator boundaries
 

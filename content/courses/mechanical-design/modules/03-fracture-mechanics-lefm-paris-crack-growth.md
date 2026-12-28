@@ -90,8 +90,8 @@ Consider a synthetic structural alloy plate ($K_{Ic} = 54.0\text{ MPa}\sqrt{\tex
 1. **Critical edge-crack depth and energy release rate:**
    $$a_c = \frac{1}{\pi}\left(\frac{54.0}{1.12 \times 240}\right)^2 = 0.01285\text{ m} = 12.85\text{ mm}, \qquad G_{Ic} = \frac{(1 - 0.30^2)(54.0 \times 10^6)^2}{210 \times 10^9} = 12.64\text{ kJ/m}^2.$$
 2. **Closed-form Paris life from $a_i = 1.20\text{ mm}$ to $a_f = 12.0\text{ mm}$ under $\Delta\sigma = 150\text{ MPa}$:**
-   With $(Y\Delta\sigma\sqrt{\pi})^3 = (1.12 \times 150 \times 1.77245)^3 = 2.6401 \times 10^7$ and $m/2 - 1 = 0.5$:
-   $$N_f = \frac{0.0012^{-0.5} - 0.0120^{-0.5}}{0.5 \times 1.5 \times 10^{-11} \times 2.6401 \times 10^7} = \frac{28.8675 - 9.1287}{1.9801 \times 10^{-4}} = 9.968 \times 10^4\text{ cycles}.$$
+   With $(Y\Delta\sigma\sqrt{\pi})^3 = (1.12 \times 150 \times 1.77245)^3 = 2.6403 \times 10^7$ and $m/2 - 1 = 0.5$:
+   $$N_f = \frac{0.0012^{-0.5} - 0.0120^{-0.5}}{0.5 \times 1.5 \times 10^{-11} \times 2.6403 \times 10^7} = \frac{28.8675 - 9.1287}{1.9802 \times 10^{-4}} = 9.968 \times 10^4\text{ cycles}.$$
 
 ## 6. Model Breakdown & Field/Tribology Confounders
 

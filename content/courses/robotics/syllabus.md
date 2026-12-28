@@ -1,6 +1,6 @@
 # Robotics & Mechatronics
 
-**Maturity: partial. Version: 0.9.1.** Personal hobby and learning project with substantial AI assistance; no university equivalence or institutional credit.
+**Maturity: partial. Version: 0.9.2.** Personal hobby and learning project with substantial AI assistance; no university equivalence or institutional credit.
 
 Original instruction develops labeled frames and calibration, Jacobian velocity and force mapping, constrained inverse branches, point-mass dynamics and energy, motor and feedback limits, trajectories and conditional stopping bounds, model-based sensing evidence, a quasistatic comparison of position tracking and force regulation in compliant contact, and model-based joint control with gravity compensation and computed torque. A concept-only humanoid extension compares form factors for confined-space tasks and audits a synthetic shared-workspace schedule. Preserved planar-arm and gearbox lessons remain. An original frame text map has a verbal description.
 
@@ -70,6 +70,6 @@ The 0.6.0 expansion compares actual point-mass dynamics,computed torque,quasista
 
 The 0.7.0 extension adds a worked survey-replay exercise to the week-2 frames lesson: a synthetic eight-fix corridor (`labs/survey-replay.csv`, a new learner resource) separates displacement from path length and duration between fixes from accumulated nominal intervals, and an aggregate-only receipt reports counts, totals and timestamps without republishing per-fix coordinates. No new questions, objectives, assessments or weeks were added, and the package remains partial, unreviewed and formative-only.
 
-Version 0.9.1 is a metadata correction: the Week 1 practice assessment now declares 3 points, matching its three unmodified one-point question items (previously 9). No lesson ID, learning objective, question bank item, seeded alternate, answer key, retrieval card, lab dataset, Case Studio rubric, CSV file or recorded limitation changed. The previous [0.9.0 snapshot](../ROBOTICS_REVIEW_SNAPSHOT-0.9.0.md) is preserved verbatim.
+Version 0.9.2 is a metadata correction: the Week 1 practice assessment now declares 3 points, matching its three unmodified one-point question items (previously 9). No lesson ID, learning objective, question bank item, seeded alternate, answer key, retrieval card, lab dataset, Case Studio rubric, CSV file or recorded limitation changed. The previous [0.9.0 snapshot](../ROBOTICS_REVIEW_SNAPSHOT-0.9.0.md) is preserved verbatim.
 
 The 0.9.0 Wave 12 pass upgrades all 18 core reading modules (`modules/*.md`) to university-grade multi-line display (`185` blocks) and inline (`1,046` expressions) KaTeX derivations and updates `accessibility.math_format` to `latex-with-text-alternative` while preserving every lesson ID, learning objective, synthetic numerical example, question bank, seeded alternate, retrieval card, lab dataset, Case Studio rubric, and recorded limitation.

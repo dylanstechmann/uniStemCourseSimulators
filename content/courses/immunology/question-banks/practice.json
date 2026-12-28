@@ -3413,7 +3413,7 @@
     {
       "id": "immunology-11:treg-depletion-shift",
       "type": "numeric",
-      "prompt": "For the system r_act = 12.0 units/day, K_A = 4.0 units, gamma_A = 0.30 day⁻¹, k_Treg = 0.090 (unit·day)⁻¹, what minimum Treg count R_min (in units) is required just to maintain bistability (so r_act >= 2 * gamma_eff * K_A only holds below R_max; wait—rather, above what critical Treg count R_clear does the high autoreactive state disappear via saddle-node bifurcation)? Enter the bare number only.",
+      "prompt": "In the tolerance model dA/dt = r_act * A^2 / (A^2 + K_A^2) - gamma_eff * A, with gamma_eff = gamma_A + k_Treg * R, take r_act = 12.0 units/day, K_A = 4.0 units, gamma_A = 0.30 day⁻¹ and k_Treg = 0.090 (unit·day)⁻¹. Above what critical Treg count R_clear (in units) does the high autoreactive state disappear through a saddle-node bifurcation? Enter the bare number only.",
       "points": 1,
       "objective_ids": [
         "immunology-11-objective-2"

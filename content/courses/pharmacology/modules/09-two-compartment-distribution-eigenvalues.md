@@ -91,7 +91,7 @@ Consider a synthetic two-chamber system with $V_c = 10.0\text{ L}$, $k_{10} = 0.
    Verifying the interlacing inequality: $\beta = 0.06411 < k_{21} = 0.20 < k_{10} = 0.30 < \alpha = 0.9359$.
 2. **Clearance and all three volumes:** $CL = k_{10} V_c = 3.0\text{ L/h}$, $V_{\text{ss}} = 10.0(1 + 0.50/0.20) = 35.0\text{ L}$, and $V_\beta = 3.0 / 0.06411 = 46.80\text{ L}$. Verifying our gap formula directly:
    $$V_\beta - V_{\text{ss}} = 10.0\,\frac{0.50(0.06411)}{0.20(0.20 - 0.06411)} = 11.79\text{ L} = 46.80 - 35.0\text{ L}.$$
-3. **Bi-exponential impulse trace and microconstant inversion:** For an impulse $M_0 = 90.0\text{ mg}$ ($C_1(0^+) = 9.0\text{ mg/L}$), $A = 9.0(0.9359 - 0.20)/0.8718 = 7.598\text{ mg/L}$ and $B = 1.402\text{ mg/L}$, confirming $\text{AUC} = 7.598/0.9359 + 1.402/0.06411 = 8.118 + 21.882 = 30.0\text{ mg}\cdot\text{h/L} = 90.0/3.0$, and inverse recovery $k_{21} = (7.598 \times 0.06411 + 1.402 \times 0.9359)/9.0 = 0.200\text{ h}^{-1}$.
+3. **Bi-exponential impulse trace and microconstant inversion:** For an impulse $M_0 = 90.0\text{ mg}$ ($C_1(0^+) = 9.0\text{ mg/L}$), $A = 9.0(0.9359 - 0.20)/0.8718 = 7.597\text{ mg/L}$ and $B = 1.403\text{ mg/L}$, confirming $\text{AUC} = 7.597/0.9359 + 1.403/0.06411 = 8.117 + 21.884 = 30.0\text{ mg}\cdot\text{h/L} = 90.0/3.0$, and inverse recovery $k_{21} = (7.597 \times 0.06411 + 1.403 \times 0.9359)/9.0 = 0.200\text{ h}^{-1}$.
 
 ## 5. Model Breakdown, Experimental Confounders, and Scope Boundaries
 

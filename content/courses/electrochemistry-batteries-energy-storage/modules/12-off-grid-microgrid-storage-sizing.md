@@ -91,10 +91,10 @@ Size and audit a synthetic stationary LFP battery bank for a fictional off-grid 
 
 4. **Capital-only synthetic LCOS:** With $C_{\mathrm{capex}} = 220{,}000\ \mathrm{CU}$, $N_{\mathrm{life}} = 3600$ cycles, and $\mathrm{SOH}_{\mathrm{pred}} = 85.0\%$ ($\overline{\mathrm{SOH}} = 0.9250$):
    $$
-   E_{\mathrm{life}} = 3600 \times 400.0 \times 0.85 \times 0.94 \times 0.9250 = 1{,}064{,}333\ \mathrm{kW\cdot h},
+   E_{\mathrm{life}} = 3600 \times 400.0 \times 0.85 \times 0.94 \times 0.9250 = 1{,}064{,}268\ \mathrm{kW\cdot h},
    $$
    $$
-   \mathrm{LCOS} = \frac{220{,}000}{1{,}064{,}333} = 0.2067\ \mathrm{CU/(kW\cdot h)}.
+   \mathrm{LCOS} = \frac{220{,}000}{1{,}064{,}268} = 0.2067\ \mathrm{CU/(kW\cdot h)}.
    $$
    If a competing pack had the same lifetime throughput but $15\%$ higher CAPEX and poor efficiency $\eta_{\mathrm{RT,AC}} = 64\%$ charging from electricity priced at $0.12\ \mathrm{CU/(kW\cdot h)}$, the energy-cost term $0.12 / 0.64 = 0.1875$ versus $0.12 / 0.8376 = 0.1433$ adds another $0.044\ \mathrm{CU/(kW\cdot h)}$ penalty on every single delivered kilowatt-hour!
 

@@ -1,6 +1,6 @@
 # Immunology
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.3.1.**
 
 Quantitative cellular and molecular immunology connecting innate pattern-recognition kinetics, complement cascade amplification, MHC peptide-binding thermodynamics, V(D)J recombination combinatorics, germinal-center affinity maturation, immunoglobulin affinity versus multivalent avidity, TCR kinetic proofreading, T-helper toggle switches, cytotoxic effector dynamics, mucosal sIgA transport, bistable tolerance thresholds, host-pathogen ODEs, and quantitative ELISA/flow immunometrics across synthetic models.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 16 modules/lessons (modules 01–12 deepened to university first-principles KaTeX derivation rigor with quantitative scaling tables and model-breakdown confounders), 112 public practice items (`numeric`, `symbolic`, interactive `graph`, `data_interpretation`, `single_choice`, `multiple_select`, `structured`, and `file_upload`, preserving 36 seeded variants across 18 randomized items), 76 retrieval cards, 1 synthetic ELISA/SPR/flow CSV lab (`labs/immunology-binding-flow-lab.md`), 1 optional integrative screening project guide (`assignments/immune-assay-design-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative-only practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.1, formative-only): 16 modules/lessons (modules 01–12 deepened to university first-principles KaTeX derivation rigor with quantitative scaling tables and model-breakdown confounders), 112 public practice items (`numeric`, `symbolic`, interactive `graph`, `data_interpretation`, `single_choice`, `multiple_select`, `structured`, and `file_upload`, preserving 36 seeded variants across 18 randomized items), 76 retrieval cards, 1 synthetic ELISA/SPR/flow CSV lab (`labs/immunology-binding-flow-lab.md`), 1 optional integrative screening project guide (`assignments/immune-assay-design-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative-only practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

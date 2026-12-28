@@ -14,8 +14,8 @@ Engineering analysis across conduction, convection, radiation, and mass transfer
 ## 2. Chained Multi-Physics Audit Problem
 
 Consider a synthetic heated cylindrical conduit ($D = 0.030\text{ m}$, $L = 2.00\text{ m}$, wall thickness $t_w = 0.0040\text{ m}$, $k_w = 24.0\text{ W}/(\text{m}\cdot\text{K})$) carrying turbulent gas ($Re_D = 30{,}000$, $Pr = 0.710$, $k_f = 0.0280\text{ W}/(\text{m}\cdot\text{K})$, $\rho c_p = 1160\text{ J}/(\text{m}^3\cdot\text{K})$, $Le = 1.10$). Inside, fluid bulk temperature is $T_m = 320.0\text{ K}$ and the outer wall radiates to a large surrounding enclosure ($T_{\text{sur}} = 300.0\text{ K}$, $\varepsilon = 0.800$, $T_{\text{wall,out}} = 450.0\text{ K}$) while a separate parallel counterflow unit ($C_{\min} = 400.0\text{ W/K}$, $C_r = 0.500$, $UA = 600.0\text{ W/K}$, $\Delta T_{\text{in}} = 100.0\text{ K}$) recovers heat:
-1. Internal convection: $Nu_D = 0.023(30{,}000)^{0.8}(0.710)^{0.4} = 76.50$, giving $h_i = \frac{76.50 \times 0.0280}{0.030} = 71.40\text{ W}/(\text{m}^2\cdot\text{K})$.
-2. Chilton–Colburn mass transfer: $h_m = \frac{71.40}{1160(1.10)^{2/3}} = 0.05776\text{ m/s}$.
+1. Internal convection: $Nu_D = 0.023(30{,}000)^{0.8}(0.710)^{0.4} = 76.55$, giving $h_i = \frac{76.55 \times 0.0280}{0.030} = 71.44\text{ W}/(\text{m}^2\cdot\text{K})$.
+2. Chilton–Colburn mass transfer: $h_m = \frac{71.44}{1160(1.10)^{2/3}} = 0.05780\text{ m/s}$.
 3. Outer radiative flux: $q''_{\text{rad}} = 0.800(5.67037 \times 10^{-8})(450^4 - 300^4) = 1492.7\text{ W/m}^2$.
 4. Exchanger effectiveness and heat rate: $\text{NTU} = 1.500$, $\varepsilon = \frac{1 - e^{-0.750}}{1 - 0.5 e^{-0.750}} = 0.6889$, so $\dot{Q} = 0.6889(400.0)(100.0) = 27{,}556\text{ W}$.
 

@@ -94,7 +94,7 @@ $$
    - FR-4 dielectric attenuation at $f = 3{,}000{,}000\ \mathrm{kHz}$ ($3.00\ \mathrm{GHz}$) with $\tan\delta = 0.020$:
 
 $$
-\alpha_d = \frac{\pi\,(3.00 \times 10^9)\,(4.40)\,(3.343 - 1)\,(0.020)}{(2.99792 \times 10^8)\,\sqrt{3.343}\,(4.40 - 1)} = 1.044\ \mathrm{m^{-1}} \quad (9.07\ \mathrm{dB/m}!).
+\alpha_d = \frac{\pi\,(3.00 \times 10^9)\,(4.40)\,(3.343 - 1)\,(0.020)}{(2.99792 \times 10^8)\,\sqrt{3.343}\,(4.40 - 1)} = 1.043\ \mathrm{m^{-1}} \quad (9.06\ \mathrm{dB/m}!).
 $$
 
    - Compare copper conductor attenuation at $f = 4{,}000{,}000\ \mathrm{kHz}$ ($4.00\ \mathrm{GHz}$, $Z_0 = 50.0\ \Omega$, $W = 3.00\ \mathrm{mm}$): surface resistance is $R_s = \sqrt{\pi(4 \times 10^9)(4\pi \times 10^{-7})/(5.80 \times 10^7)} = 0.01650\ \Omega$, giving:
@@ -103,7 +103,7 @@ $$
 \alpha_c \approx \frac{R_s}{Z_0\,W} = \frac{0.01650}{(50.0)\,(3.00 \times 10^{-3})} = 0.1100\ \mathrm{m^{-1}} \quad (0.955\ \mathrm{dB/m}).
 $$
 
-   Even at a higher $4\ \mathrm{GHz}$ frequency, copper loss ($0.110\ \mathrm{m^{-1}}$) is nearly **$10\times$ smaller** than $3\ \mathrm{GHz}$ FR-4 dielectric loss ($1.044\ \mathrm{m^{-1}}$)—proving why microwave front-ends above $2\ \mathrm{GHz}$ rapidly abandon FR-4!
+   Even at a higher $4\ \mathrm{GHz}$ frequency, copper loss ($0.110\ \mathrm{m^{-1}}$) is nearly **$10\times$ smaller** than $3\ \mathrm{GHz}$ FR-4 dielectric loss ($1.043\ \mathrm{m^{-1}}$)—proving why microwave front-ends above $2\ \mathrm{GHz}$ rapidly abandon FR-4!
 
 ## Regimes, assumptions, and non-regulatory scope boundaries
 

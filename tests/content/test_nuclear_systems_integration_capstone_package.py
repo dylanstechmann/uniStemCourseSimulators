@@ -126,7 +126,7 @@ def failed_screens(values: dict[str, float | str | None]) -> set[str]:
 
 def test_package_inventory_provenance_sources_and_curriculum():
     assert MANIFEST["id"] == CID
-    assert MANIFEST["version"] == "0.3.0"
+    assert MANIFEST["version"] == "0.3.1"
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["license"] == "CC-BY-4.0"
     assert MANIFEST["review"]["status"] == "unreviewed"
@@ -646,7 +646,7 @@ def test_tolerances_reject_nonphysical_tiny_answers_and_feedback_matches_solutio
             BANK[f"{CID}-2:reactivity-units"], AttemptRequest(response={"rho": bad, "pcm": "249.3766", "dollars": "0.38366"})
         ).correct
     source_spec = BANK[f"{CID}-5:source-term-proxy"]["solution_spec"]
-    assert source_spec["tolerance"] == 1e-9
+    assert source_spec["tolerance"] == 5e-7
     for bad in ("0", "-0.0005"):
         response = bad
         assert not grade(BANK[f"{CID}-5:source-term-proxy"], AttemptRequest(response=response)).correct

@@ -43,13 +43,13 @@ Download [transcription-perturbation-traces.csv](/api/v1/courses/molecular-biolo
 
 For `MB01` (`Fictional-Locus-A1`, zero mismatches, $\Delta\Delta G_{\text{mm}} = 0.00\text{ kcal/mol}$):
 - **CRISPRi prediction:** $K_d(0) = 0.500\text{ nM}$, so $f_{\text{tx}} = \frac{1}{1 + 20.0 / 0.500} = \frac{1}{41} = 0.02439$ ($2.44\%$ residual expression).
-- **Pfaffl qPCR fold-change:** With $E_{\text{target}} = 0.98$, $\Delta C_{q,\text{target}} = 5.32$, and $\Delta C_{q,\text{ref}} = 0.00$, $\text{FC}_{\text{Pfaffl}} = (1.98)^{-5.32} / 1 = 0.02639$.
+- **Pfaffl qPCR fold-change:** With $E_{\text{target}} = 0.98$, $\Delta C_{q,\text{target}} = 5.32$, and $\Delta C_{q,\text{ref}} = 0.00$, $\text{FC}_{\text{Pfaffl}} = (1.98)^{-5.32} / 1 = 0.02641$.
 - **RNA-seq TPM ratio:** $\text{FC}_{\text{RNAseq}} = 10.0 / 400.0 = 0.02500$. All three channels agree within $\sim 8\%$.
 
 ## 5. Analysis Sequence and Self-Check
 
 1. Recompute $K_d(m)$ and $f_{\text{tx}}$ for all six rows (`MB01`–`MB06`).
-2. Recompute both $\text{FC}_{\text{Pfaffl}}$ and $\text{FC}_{\text{naive}}$ across all rows. Diagnose `MB04`: because $E_{\text{target}} = 0.68$ rather than $1.00$, naive $2^{-7.00} = 0.00781$ underestimates residual expression by $3.39\times$, whereas $\text{FC}_{\text{Pfaffl}} = 1.68^{-7.00} = 0.02652$ reconciles cleanly with RNA-seq ($13.0 / 500.0 = 0.0260$) and CRISPRi prediction ($0.02439$).
+2. Recompute both $\text{FC}_{\text{Pfaffl}}$ and $\text{FC}_{\text{naive}}$ across all rows. Diagnose `MB04`: because $E_{\text{target}} = 0.68$ rather than $1.00$, naive $2^{-7.00} = 0.00781$ underestimates residual expression by $3.39\times$, whereas $\text{FC}_{\text{Pfaffl}} = 1.68^{-7.00} = 0.02647$ reconciles cleanly with RNA-seq ($13.0 / 500.0 = 0.0260$) and CRISPRi prediction ($0.02439$).
 3. Recompute $\text{FC}_{\text{RNAseq}}$ for `MB01`–`MB04` and `MB06`, leaving `MB05` explicitly unrecorded (`rnaseq-channel-unrecorded`) rather than substituting zero.
 4. Note why `MB01` and `MB02` (`replicate_group = G1-batch-A`) are **correlated batch rows**, yielding at most $5$ distinct batch groups across the $6$ table rows rather than $6$ independent replicates.
 5. Complete the public formative checks in **Practice gradebook** (`Virtual lab: synthetic transcriptional and CRISPRi perturbation reconciliation`).

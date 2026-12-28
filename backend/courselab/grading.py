@@ -259,7 +259,7 @@ def _grade_fielded_response(question: dict, request: AttemptRequest, points: flo
             else:
                 diagnosis = next((item for item in (
                     "unit_mistake", "malformed_response", "numerical_mismatch",
-                    "significant_figures_mistake", "incorrect_selection",
+                    "insufficient_precision", "significant_figures_mistake", "incorrect_selection",
                 ) if item in child_diagnoses), "data_interpretation_incorrect")
 
     authored = question.get("feedback", {})
@@ -864,6 +864,17 @@ def grade(question: dict, request: AttemptRequest) -> GradeResult:
                             allowed_error = Fraction(tolerance) + Fraction(relative_tolerance) * abs(Fraction(answer))
                             correct = abs(value_in_expected_unit - Fraction(answer)) <= allowed_error
                             diagnosis = "correct_result" if correct else "numerical_mismatch"
+                            if not correct and value != 0:
+                                typed_sig_figs = count_significant_figures(match[1])
+                                if typed_sig_figs >= 2:
+                                    half_ulp = (
+                                        Fraction(Decimal(10) ** (value.adjusted() - typed_sig_figs + 1))
+                                        * Fraction(1, 2)
+                                        * supplied.scale
+                                        / expected.scale
+                                    )
+                                    if abs(value_in_expected_unit - Fraction(answer)) <= half_ulp:
+                                        diagnosis = "insufficient_precision"
                             if correct and significant_figures is not None:
                                 if count_significant_figures(match[1]) != significant_figures:
                                     correct = False
@@ -905,7 +916,8 @@ def grade(question: dict, request: AttemptRequest) -> GradeResult:
             misconception=None, lesson_id=lesson_ids[0] if lesson_ids else None,
             next_step=("Explain why the result follows from the mechanism; this check did not assess reasoning."
                        if correct else "Check that the units are dimensionally compatible and convert the quantity into the requested unit."
-                       if diagnosis == "unit_mistake" else "Report exactly the requested number of significant figures; use a decimal point or scientific notation to make trailing zeros explicit."
+                       if diagnosis == "unit_mistake" else "Keep more digits from your calculation and round only at the final step before submitting again."
+                       if diagnosis == "insufficient_precision" else "Report exactly the requested number of significant figures; use a decimal point or scientific notation to make trailing zeros explicit."
                        if diagnosis == "significant_figures_mistake" else "Check the algebraic form, signs, powers, and declared variables; this practice check accepts equivalent rational expressions."
                        if diagnosis == "symbolic_mismatch" else "Revisit the linked lesson and check your assumptions before another attempt."),
         ),

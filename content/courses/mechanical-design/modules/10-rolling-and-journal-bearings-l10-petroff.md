@@ -28,7 +28,7 @@ Rolling-contact spalling exhibits wide statistical scatter even within identical
 
 $$R(L) = \exp\!\left[-\left(\frac{x - x_0}{\theta - x_0}\right)^b\right], \qquad x \equiv \frac{L}{L_{10}},$$
 
-where $x_0 = 0.02$ is the guaranteed minimum threshold life ratio, $\theta = 4.459$ is the characteristic life ratio, and $b = 1.483$ is the Weibull shape slope calibrated to rolling-bearing endurance populations (with $R(x = 1) = \exp[-((1 - 0.02)/4.439)^{1.483}] = \exp[-0.1054] \approx 0.900$). Inverting $R(x)$ algebraically for the dimensionless life-adjustment factor $a_1(R) = x = L_R / L_{10}$ gives:
+where $x_0 = 0.02$ is the guaranteed minimum threshold life ratio, $\theta = 4.459$ is the characteristic life ratio, and $b = 1.483$ is the Weibull shape slope calibrated to rolling-bearing endurance populations (with $R(x = 1) = \exp[-((1 - 0.02)/4.439)^{1.483}] = \exp[-0.1064] = 0.899 \approx 0.90$). Inverting $R(x)$ algebraically for the dimensionless life-adjustment factor $a_1(R) = x = L_R / L_{10}$ gives:
 
 $$\ln\!\left(\frac{1}{R}\right) = \left(\frac{a_1 - x_0}{\theta - x_0}\right)^b \implies a_1(R) = x_0 + (\theta - x_0)\left[\ln\!\left(\frac{1}{R}\right)\right]^{1/b}.$$
 

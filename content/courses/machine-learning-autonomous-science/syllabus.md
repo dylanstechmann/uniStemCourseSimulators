@@ -1,6 +1,6 @@
 # Machine Learning, Optimization & Active Experimentation for Science & Labs
 
-Version: 0.2.0.
+Version: 0.2.1.
 
 ## Course description
 

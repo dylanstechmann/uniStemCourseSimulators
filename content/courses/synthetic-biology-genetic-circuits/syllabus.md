@@ -1,6 +1,6 @@
 # Synthetic Biology, Genetic Circuits & Genome Engineering
 
-Version: 0.2.0.
+Version: 0.2.1.
 
 ## Course description
 
@@ -8,7 +8,7 @@ University-level bioengineering and synthetic biology course covering quantitati
 
 ## Status and scope
 
-This is an original, AI-assisted, unreviewed, formative-only partial course package (`maturity: partial`, version 0.2.0) and confers no university credit, credential, certificate, or semester equivalency. All datasets are `synthetic-original`; all third-party MIT OpenCourseWare, NCBI Bookshelf, and NIST URLs are strictly link-only comparators and references with zero external prose, figures, problems, or datasets imported. Every biological part, promoter, repressor, reporter, synthetic genomic locus, metabolic-burden parameter, and containment architecture in this package is a strictly benign, abstract textbook/computational teaching model. This package contains zero actionable wet-lab protocols, zero DNA assembly or cloning recipes, zero pathogen, toxin, virulence, or dual-use biological agents, and strictly disclaims clinical, diagnostic, therapeutic, GMP biomanufacturing, or regulatory biosafety authorization.
+This is an original, AI-assisted, unreviewed, formative-only partial course package (`maturity: partial`, version 0.2.1) and confers no university credit, credential, certificate, or semester equivalency. All datasets are `synthetic-original`; all third-party MIT OpenCourseWare, NCBI Bookshelf, and NIST URLs are strictly link-only comparators and references with zero external prose, figures, problems, or datasets imported. Every biological part, promoter, repressor, reporter, synthetic genomic locus, metabolic-burden parameter, and containment architecture in this package is a strictly benign, abstract textbook/computational teaching model. This package contains zero actionable wet-lab protocols, zero DNA assembly or cloning recipes, zero pathogen, toxin, virulence, or dual-use biological agents, and strictly disclaims clinical, diagnostic, therapeutic, GMP biomanufacturing, or regulatory biosafety authorization.
 
 ## Prerequisites
 

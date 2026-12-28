@@ -101,7 +101,7 @@ Evaluate five synthetic relaxation and pulse-sequence calibration exercises acro
 5. **SPGR Ernst angle and peak signal ($\mathrm{CuSO_4}$ water vial: $T_1 = 250.0\ \mathrm{ms}$, $\mathrm{TR} = 50.0\ \mathrm{ms}$, $S_0 = 100.0$, $\mathrm{TE} \ll T_2^*$):**
    Here $E_1 = e^{-50.0 / 250.0} = e^{-0.20} = 0.818731$, giving Ernst flip angle and peak steady-state signal:
    $$
-   \alpha_E = \arccos(0.818731) = 0.6114\ \mathrm{rad} \quad (35.03^\circ),
+   \alpha_E = \arccos(0.818731) = 0.6116\ \mathrm{rad} \quad (35.04^\circ),
    $$
    $$
    S_{\mathrm{SPGR}}(\alpha_E) = 100.0\sqrt{\frac{1 - 0.818731}{1 + 0.818731}} = 100.0\sqrt{\frac{0.181269}{1.818731}} = 31.57\ \text{a.u.}

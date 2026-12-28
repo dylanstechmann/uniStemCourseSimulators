@@ -1,6 +1,6 @@
 # Robotics and Mechatronics
 
-**Maturity: partial. Version: 0.4.0.**
+**Maturity: partial. Version: 0.4.1.**
 
 First-principles quantitative robotics and mechatronics linking 3D rigid-body rotations ($SO(3)$) and unit quaternions, $SE(3)$ homogeneous transforms and screw twists, Denavit–Hartenberg and Product of Exponentials (PoE) forward kinematics, geometric Jacobians and Yoshikawa manipulability, static force-torque duality and damped least-squares (DLS) inverse kinematics, Euler–Lagrange manipulator dynamics, reflected actuator-gearhead inertia and motor thermal/voltage envelopes, quadrature encoders and zero-order-hold lag, cubic/quintic/trapezoidal trajectories, PD+gravity and computed-torque control, impedance and hybrid force-position interaction, and differential-drive EKF localization across synthetic benchmarks.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.4.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative regime tables, and hardware-confounder diagnostics), 120 public practice items (including 2 bounded rational-expression symbolic items, 2 interactive SVG graph items, 2 multi-criterion structured analytic-rubric items added in 0.4.0 covering impedance/damping passivity stability and manipulability vs. drive saturation trade-offs, and 17 seeded `authored-variants-v1` variants), 80 retrieval cards, 1 synthetic CSV actuator/EKF telemetry virtual lab (`labs/mechatronic-telemetry-ekf-lab.md`), 1 optional coupled 2-DOF manipulator and drive audit project guide (`assignments/mechatronic-drive-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.1, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative regime tables, and hardware-confounder diagnostics), 120 public practice items (including 2 bounded rational-expression symbolic items, 2 interactive SVG graph items, 2 multi-criterion structured analytic-rubric items added in 0.4.0 covering impedance/damping passivity stability and manipulability vs. drive saturation trade-offs, and 17 seeded `authored-variants-v1` variants), 80 retrieval cards, 1 synthetic CSV actuator/EKF telemetry virtual lab (`labs/mechatronic-telemetry-ekf-lab.md`), 1 optional coupled 2-DOF manipulator and drive audit project guide (`assignments/mechatronic-drive-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

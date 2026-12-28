@@ -63,7 +63,7 @@ $$
 \left(\mathbf{K} + \lambda_{\mathrm{cr}}\,\mathbf{K}_G\right)\boldsymbol{\phi} = \mathbf{0} \implies P_{\mathrm{cr}} = \lambda_{\mathrm{cr}}\,P_{\mathrm{ref}}.
 $$
 
-For a single 2-node Hermitian Euler–Bernoulli beam element of flexural rigidity $EI$ and length $L$ clamped at one end and free at the tip, the consistent elastic and geometric stiffness matrices yield $P_{\mathrm{cr,FEM}} = 2.50\,EI/L^2$—barely $1.32\%$ above Euler's exact analytical flagpole buckling load $\frac{\pi^2}{4}EI/L^2 = 2.4674\,EI/L^2$! Remember that linear eigenvalue buckling ALWAYS gives an **unconservative upper bound** on real collapse loads because it ignores initial geometric imperfections, residual welding stresses, and material yielding!
+For a single 2-node Hermitian Euler–Bernoulli beam element of flexural rigidity $EI$ and length $L$ clamped at one end and free at the tip, the consistent elastic and geometric stiffness matrices yield $P_{\mathrm{cr,FEM}} = 2.486\,EI/L^2$—barely $0.75\%$ above Euler's exact analytical flagpole buckling load $\frac{\pi^2}{4}EI/L^2 = 2.4674\,EI/L^2$! Linear eigenvalue buckling ignores initial geometric imperfections, residual welding stresses, and material yielding, so it usually **overestimates** the collapse load of real columns and is badly unconservative for thin shells. It is not a bound for every structure: an edge-supported flat plate has stable post-buckling strength and can carry more than its eigenvalue load.
 
 ## Fully worked example
 
@@ -97,13 +97,17 @@ $$
    Compare exact continuum $f_{1,\mathrm{exact}} = c/(4L) = 1261.9\ \mathrm{Hz}$ ($+10.3\%$ consistent upper bound) and lumped $f_{1,L} = \sqrt{2}\,c/(2\pi L) = 1136.1\ \mathrm{Hz}$ ($-10.0\%$ lower estimate)!
 
 4. **1-element cantilever linear Euler buckling load:**
-   For a cantilever column with $EI = 400{,}000\ \mathrm{N\cdot m^2}$ and $L = 2.00\ \mathrm{m}$, the 1-element consistent geometric-stiffness critical load is:
+   For a cantilever column with $EI = 400{,}000\ \mathrm{N\cdot m^2}$ and $L = 2.00\ \mathrm{m}$, keep the tip deflection and rotation as the two free degrees of freedom. With $\mu = P L^2/(30\,EI)$, setting $\det(\mathbf{K} - P\,\mathbf{K}_G^{(1)}) = 0$ for the unit-load geometric stiffness $\mathbf{K}_G^{(1)}$ gives:
 
 $$
-P_{\mathrm{cr,FEM}} = 2.50\,\frac{EI}{L^2} = 2.50\,\frac{400{,}000}{(2.00)^2} = 250{,}000\ \mathrm{N} = 250.0\ \mathrm{kN},
+(12 - 36\mu)(4 - 4\mu) - (6 - 3\mu)^2 = 135\mu^2 - 156\mu + 12 = 0 \implies \mu = 0.082865, \qquad P_{\mathrm{cr,FEM}} = 30\mu\,\frac{EI}{L^2} = 2.486\,\frac{EI}{L^2}.
 $$
 
-   strictly bounding Euler's exact $246.7\ \mathrm{kN}$ from above by $+1.32\%$!
+$$
+P_{\mathrm{cr,FEM}} = 2.486\,\frac{400{,}000}{(2.00)^2} = 248{,}600\ \mathrm{N} = 248.6\ \mathrm{kN},
+$$
+
+   strictly bounding Euler's exact $246.7\ \mathrm{kN}$ from above by $+0.75\%$!
 
 ## Regimes, assumptions, and non-operational scope boundaries
 

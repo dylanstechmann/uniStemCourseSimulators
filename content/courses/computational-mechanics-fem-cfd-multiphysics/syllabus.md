@@ -1,6 +1,6 @@
 # Computational Mechanics, Finite Element Analysis (FEA), CFD & Multiphysics Simulation
 
-Version: 0.2.0.
+Version: 0.2.1.
 
 ## Course description
 

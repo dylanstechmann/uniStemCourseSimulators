@@ -42,7 +42,7 @@ def test_geroscience_review_snapshot_matches_public_package():
     )
 
     assert actual["course_id"] == "geroscience"
-    assert actual["content_version"] == "0.13.0"
+    assert actual["content_version"] == "0.13.1"
     assert re.search(
         r"Public package archive SHA-256:\*\*\s*`([0-9a-f]{64})`", snapshot
     ).group(1) == actual["package_sha256"]
@@ -66,8 +66,8 @@ def test_geroscience_review_snapshot_matches_public_package():
 
 def test_geroscience_all_23_modules_have_balanced_katex_display_math():
     manifest = json.loads((COURSE / "course.json").read_text(encoding="utf-8"))
-    assert manifest["version"] == "0.13.0"
-    assert manifest["history"][-1]["version"] == "0.13.0"
+    assert manifest["version"] == "0.13.1"
+    assert manifest["history"][-1]["version"] == "0.13.1"
     assert manifest["accessibility"]["math_format"] == "latex-with-text-alternative"
     assert manifest["maturity"] == "partial"
     assert manifest["review"]["status"] == "unreviewed"

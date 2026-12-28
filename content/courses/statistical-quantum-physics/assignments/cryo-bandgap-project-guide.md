@@ -58,7 +58,7 @@ Before analyzing `P_S1..P_S4`, verify your calculation pipeline on [cryo-bandgap
 Consider a distinct fictional candidate `X_SQ` with $m_{\text{eff\_ratio}} = 0.22$, $W = 5.80\text{ nm}$, $T = 7.2\text{ K}$, $\Theta_D = 245.0\text{ K}$, $N_{\text{eff}} = 1.00 \times 10^{19}\text{ cm}^{-3}$, $E_g = 0.034\text{ eV}$, $V_b = 3.05\text{ eV}$, $E_e = 0.46\text{ eV}$, $L_{\text{ox}} = 0.80\text{ nm}$, and $B = 10.5\text{ T}$:
 
 1. **Confinement energy:** $E_1 = \frac{(6.62607 \times 10^{-34})^2}{8(0.22 \times 9.10938 \times 10^{-31})(5.80 \times 10^{-9})^2} = 8.1406 \times 10^{-21}\text{ J} = 50.81\text{ meV} \ge 25.0\text{ meV}$.
-2. **Debye heat capacity:** $C_{V,\text{lat}} = 1943.79 \times (7.2 / 245.0)^3 = 0.04933\text{ J/(mol}\cdot\text{K)} \le 0.300\text{ J/(mol}\cdot\text{K)}$.
+2. **Debye heat capacity:** $C_{V,\text{lat}} = 1943.77 \times (7.2 / 245.0)^3 = 0.04933\text{ J/(mol}\cdot\text{K)} \le 0.300\text{ J/(mol}\cdot\text{K)}$.
 3. **Intrinsic carrier density:** $n_i = 1.00 \times 10^{19} \exp\!\left(-\frac{0.034}{2 \times 8.61733 \times 10^{-5} \times 7.2}\right) = 1.00 \times 10^{19} e^{-27.3994} = 1.260 \times 10^{7}\text{ cm}^{-3} \le 1.00 \times 10^{10}\text{ cm}^{-3}$.
 4. **Oxide tunneling and Zeeman margin:** $\kappa = 8.2454\text{ nm}^{-1}$, $T_{\text{tun}} = 3.823 \times 10^{-6} \le 1.00 \times 10^{-4}$, and $\chi_Z = \frac{2.00(5.78838 \times 10^{-5})(10.5)}{8.61733 \times 10^{-5}(7.2)} = 1.959 \ge 1.50$.
 

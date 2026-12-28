@@ -71,7 +71,7 @@ Consider synthetic $13.8\text{ kV}$ bus `SynthFault-10` on $S_{\text{base}} = 50
    $$S_{\text{sc},3\phi} = \frac{50.0}{0.200} = 250.0\text{ MVA}, \qquad I_{\text{sc},3\phi} = \frac{1.00}{0.200} \times 2091.8 = 10{,}459\text{ A}.$$
    For bolted SLG ($Z_f = 0$), $X_\Sigma = 0.200 + 0.200 + 0.125 = 0.525\text{ pu}$, so $I_{\text{SLG}} = (3.00 / 0.525) \times 2091.8 = 11{,}953\text{ A}$ ($14.3\%$ higher than $I_{\text{sc},3\phi}$ because $X_0 < X_1$).
 2. **Relay coordination at $I_f = 3000\text{ A}$ using IEC Standard Inverse $t = \text{TDS}\frac{0.14}{M^{0.02}-1}$:**
-   Downstream relay `R1` ($I_{\text{pickup}} = 300\text{ A}, M_1 = 10.0, \text{TDS}_1 = 0.15$) trips in $t_1 = 0.15 \times \frac{0.14}{10^{0.02} - 1} = 0.4455\text{ s}$. Upstream relay `R2` ($I_{\text{pickup}} = 500\text{ A}, M_2 = 6.0, \text{TDS}_2 = 0.30$) trips in $t_2 = 0.30 \times \frac{0.14}{6^{0.02} - 1} = 1.1510\text{ s}$, maintaining $\text{CTI} = 1.1510 - 0.4455 = 0.7055\text{ s}$ (well above a $0.30\text{ s}$ target).
+   Downstream relay `R1` ($I_{\text{pickup}} = 300\text{ A}, M_1 = 10.0, \text{TDS}_1 = 0.15$) trips in $t_1 = 0.15 \times \frac{0.14}{10^{0.02} - 1} = 0.4456\text{ s}$. Upstream relay `R2` ($I_{\text{pickup}} = 500\text{ A}, M_2 = 6.0, \text{TDS}_2 = 0.30$) trips in $t_2 = 0.30 \times \frac{0.14}{6^{0.02} - 1} = 1.1512\text{ s}$, maintaining $\text{CTI} = 1.1512 - 0.4456 = 0.7056\text{ s}$ (well above a $0.30\text{ s}$ target).
 
 ## 5. Model Breakdown & Engineering Confounders
 

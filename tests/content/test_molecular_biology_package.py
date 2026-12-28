@@ -373,7 +373,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 def test_molecular_biology_package_structure_provenance_and_exclusions():
     assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (
         "molecular-biology",
-        "0.4.0",
+        "0.4.1",
         "partial",
     )
     assert MANIFEST["review"]["status"] == "unreviewed"

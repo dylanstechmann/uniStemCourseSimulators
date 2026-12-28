@@ -1,6 +1,6 @@
 # Water Treatment, Membrane Desalination, Nutrient Recovery & Closed-Loop Lab Utilities
 
-Version: 0.2.0.
+Version: 0.2.1.
 
 ## Course description
 

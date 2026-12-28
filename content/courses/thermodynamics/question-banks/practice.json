@@ -370,7 +370,7 @@
             },
             "feedback": {
               "hint": "Compute Ru*T/(v_bar - b) - a/v_bar^2 and convert kPa to MPa.",
-              "solution": "P_vdW = 7094.9 - 2624.9 = 4467.2 kPa = 4.4672 MPa.",
+              "solution": "P_vdW = 7092.1 - 2624.9 = 4467.2 kPa = 4.4672 MPa.",
               "lesson_ids": [
                 "thermodynamics-2"
               ],
@@ -2610,7 +2610,7 @@
       },
       "feedback": {
         "hint": "Apply eta_Diesel = 1 - r^(1-k) * [(rc^k - 1) / (k*(rc - 1))].",
-        "solution": "Cutoff factor = (2.20^1.4 - 1)/(1.4*1.2) = 1.1997; r^(-0.4) = 0.3146; eta_Diesel = 0.6224.",
+        "solution": "Cutoff factor = (2.20^1.4 - 1)/(1.4*1.2) = 1.1998; r^(-0.4) = 0.3146; eta_Diesel = 0.6224.",
         "lesson_ids": [
           "thermodynamics-9"
         ],
@@ -4103,7 +4103,7 @@
       "type": "single_choice",
       "prompt": "Why is TC01's Second-Law efficiency (0.8703) higher than its isentropic efficiency (0.8000)?",
       "options": [
-        "Because part of the turbine aerodynamic friction loss remains as elevated exit enthalpy/temperature rather than lost to dead state, reducing the net stream exergy drop dPsi below (h_in - h_out) or raising denominator differently via T0*(s_out - s_in)? Wait: s_out > s_in means -T0*(s_in - s_out) = +T0*(s_out - s_in) > 0, so dPsi = 1378.8 kW < W_is = 1500.0 kW!",
+        "Because friction leaves the exit stream hotter than an isentropic exit, so part of the shortfall in work is still available downstream: the stream gives up 1378.8 kW of exergy, less than the 1500.0 kW isentropic work.",
         "Because turbine shaft work exceeds isentropic work.",
         "Because dead state T0 is zero kelvin.",
         "Because TC01 receives positive heat input."
@@ -4117,7 +4117,7 @@
       },
       "feedback": {
         "hint": "Compare dPsi_drop = 1378.80 kW against W_is = 2.50*(3250 - 2650) = 1500.0 kW.",
-        "solution": "Since W_a = 1200.0 kW, eta_II = 1200.0/1378.80 = 0.8703 > eta_T = 1200.0/1500.0 = 0.8000 because dPsi_drop < W_is (reheat-like partial availability retention at exit).",
+        "solution": "Since W_a = 1200.0 kW, eta_II = 1200.0/1378.80 = 0.8703 > eta_T = 1200.0/1500.0 = 0.8000 because dPsi_drop < W_is. The hotter real exit stream (s_out > s_in, h_out above the isentropic value) keeps some work potential, so friction destroys less exergy than the full 300.0 kW work shortfall.",
         "lesson_ids": [
           "thermodynamics-13"
         ],
@@ -4817,7 +4817,7 @@
       },
       "feedback": {
         "hint": "Evaluate ln(Kp2/Kp1) = -(dH0/Ru)*(1/T2 - 1/T1).",
-        "solution": "ln(Kp2/0.400) = -(96000/8.31446)*(1/1150 - 1/950) = +2.1135; Kp2 = 3.312.",
+        "solution": "ln(Kp2/0.400) = -(96000/8.31446)*(1/1150 - 1/950) = +2.1137; Kp2 = 3.312.",
         "lesson_ids": [
           "thermodynamics-15"
         ],

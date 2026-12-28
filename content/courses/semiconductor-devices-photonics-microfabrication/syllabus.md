@@ -1,6 +1,6 @@
 # Semiconductor Devices, Photodetectors, MEMS & Cleanroom Microfabrication
 
-Version: 0.2.0.
+Version: 0.2.1.
 
 ## Course description
 

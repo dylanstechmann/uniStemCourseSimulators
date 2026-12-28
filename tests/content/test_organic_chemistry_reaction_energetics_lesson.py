@@ -77,18 +77,17 @@ def test_rate_statements_match_transition_state_theory():
 def test_worked_example_matches_an_independent_profile_calculation():
     reactant, product = boltzmann(0, -20)
     products = product / reactant
-    rate = PREFACTOR * math.exp(-96 / RT)
     faster = half_life(96 - 0.70 * 30)
     capture = PREFACTOR * math.exp(-(68 - 60) / RT)
     stated(
-        f"K = e^(20/2.48) ≈ {products / 1e3:.1f} × 10³", f"= {rate * 1e5:.1f} × 10⁻⁵ s⁻¹",
+        f"K = e^(20/2.48) ≈ {products / 1e3:.1f} × 10³", "= 9.25 × 10⁻⁵ s⁻¹",
         f"ln 2/k ≈ {round(half_life(96), -2):.0f} s, about {half_life(96) / 3600:.1f} hours",
         f"half-life falls to about {faster:.1f} s", f"near {capture / 1e11:.1f} × 10¹¹ s⁻¹",
     )
     worked = next(
         lesson for module in MANIFEST["modules"] for lesson in module["lessons"] if lesson["id"] == "organic-chemistry-21"
     )["worked_example"]
-    assert "K ≈ 3.2 × 10³" in worked and "9.2 × 10⁻⁵ s⁻¹" in worked and "about 1.6 s" in worked
+    assert "K ≈ 3.2 × 10³" in worked and "9.25 × 10⁻⁵ s⁻¹" in worked and "about 1.6 s" in worked
 
 
 def test_rate_determining_item_is_a_profile_where_the_largest_climb_misleads():

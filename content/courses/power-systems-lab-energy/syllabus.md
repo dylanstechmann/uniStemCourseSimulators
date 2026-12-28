@@ -1,6 +1,6 @@
 # Electrical Power, Microgrids & Facility Energy Systems
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.3.1.**
 
 Quantitative electrical power, power-electronics, microgrid dispatch, protection coordination, and facility thermal-energy recovery modeling across synthetic networks.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 16 modules/lessons (including 12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and engineering confounders), 112 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, single-choice, and structured; 15 seeded authored-variants-v1 items), 76 retrieval cards, 1 synthetic microgrid dispatch CSV lab (`labs/power-microgrid-dispatch-lab.md`), 1 optional energy-budget project guide (`assignments/microgrid-energy-budget-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.1, formative-only): 16 modules/lessons (including 12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and engineering confounders), 112 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, single-choice, and structured; 15 seeded authored-variants-v1 items), 76 retrieval cards, 1 synthetic microgrid dispatch CSV lab (`labs/power-microgrid-dispatch-lab.md`), 1 optional energy-budget project guide (`assignments/microgrid-energy-budget-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

@@ -2,11 +2,11 @@
 
 This record identifies an unreviewed public course package.
 
-- **Course package:** `programming` 0.8.0
-- **Public package archive SHA-256:** `006d707cf7175ea6610f53ce7d18ee349b2950cd6d460cf4c86e3ca55da6a718`
-- **Manifest SHA-256:** `824353bf79f79502c46b973ed9333d78783ff78abce467595cbc78b57789527a`
-- **Archive inventory:** 40 files, 666,195 bytes
-- **Calculated:** 2026-12-22
+- **Course package:** `programming` 0.8.1
+- **Public package archive SHA-256:** `9f8c5001adc82e9ca8347eed54ff9eed8fd2a4e0bed3bd7a95fac3722ce7868c`
+- **Manifest SHA-256:** `c1c9f16d2f4c2f1e1f5b230fae37d5e1d9d0031352d1e6462b61a41db2c63da6`
+- **Archive inventory:** 40 files, 666,461 bytes
+- **Calculated:** 2026-12-28
 - **Reproduce:** `python tools/course_package_digest.py --course-id programming`
 
-Version 0.8.0 upgrades all 21 core reading modules (`modules/*.md`) to university-grade KaTeX mathematical rigor (120 multi-line `$$...$$` display derivations and 1,373 inline `$...$` expressions, validated at zero strict KaTeX and number-formatting errors) covering unit-contract scaling, algorithmic big-$O$ bounds, IEEE 754 binary64 machine epsilon and catastrophic cancellation, bisection/Newton–Raphson local quadratic convergence, finite-difference truncation-vs-roundoff optimal step selection, trapezoidal/Simpson quadrature bounds and Richardson extrapolation, forward/RK4/backward-Euler ODE stability regions and adaptive error control, LU/Jacobi/sparse linear-solver conditioning and backward error, QR/SVD least-squares conditioning, power/inverse-iteration eigenpair bounds, coupled nonlinear Newton linearization, Lagrange/Runge/Chebyshev interpolation bounds, grouped validation metrics, and Monte Carlo $O(N^{-1/2})$ and antithetic variance-reduction derivations. `accessibility.math_format` is updated to `latex-with-text-alternative` while all code blocks, worked examples, practice questions, answer keys, retrieval cards, datasets, Case studio rubrics, and the 14-week schedule remain preserved. The package remains partial, unreviewed and formative-only. The prior [0.7.1 snapshot](PROGRAMMING_REVIEW_SNAPSHOT-0.7.1.md) is preserved verbatim beside earlier archived snapshots.
+Version 0.8.1 applies catalog-wide worked-solution arithmetic, rounding, prompt-precision, and numeric-tolerance fixes verified by `tools/worked_arithmetic_audit.py` while keeping the package partial, unreviewed and formative-only; the previous [0.8.0 snapshot](PROGRAMMING_REVIEW_SNAPSHOT-0.8.0.md) is preserved verbatim.

@@ -1,6 +1,6 @@
 # Scope Crosswalk
 
-This crosswalk covers `nuclear-systems-integration-capstone` version `0.3.0` (8 proposed weeks, 8 modules/lessons, 52 public formative practice items including 34 seeded `authored-variants-v1` alternates across 17 of the 21 numeric items, 40 retrieval cards, 4 synthetic CSV tables, and 7 Case studio records).
+This crosswalk covers `nuclear-systems-integration-capstone` version `0.3.1` (8 proposed weeks, 8 modules/lessons, 52 public formative practice items including 34 seeded `authored-variants-v1` alternates across 17 of the 21 numeric items, 40 retrieval cards, 4 synthetic CSV tables, and 7 Case studio records).
 
 ## Included quantitative scope
 

@@ -78,10 +78,10 @@ m^* &= \frac{0.010}{1 - 0.960 + 0.010} = \frac{0.010}{0.050} = 0.200 \quad (20.0
    Starting from a highly methylated baseline $m_0 = 0.900$ with $E_m = 0.980$ and $E_d = 0.005$:
    - Equilibrium: $m^* = 0.005 / (0.020 + 0.005) = 0.005 / 0.025 = 0.200$.
    - Contraction factor: $r = E_m - E_d = 0.980 - 0.005 = 0.975$.
-   - After $n = 40$ divisions ($0.975^{40} = 0.363236$):
+   - After $n = 40$ divisions ($0.975^{40} = 0.363232$):
 
 $$\begin{aligned}
-m_{40} &= 0.200 + (0.900 - 0.200)(0.975)^{40} = 0.200 + 0.700(0.363236) = 0.454265 \quad (45.43\%).
+m_{40} &= 0.200 + (0.900 - 0.200)(0.975)^{40} = 0.200 + 0.700(0.363232) = 0.454263 \quad (45.43\%).
 \end{aligned}$$
 
 3. **Focal hypermethylation of an initially unmethylated promoter CpG island:**

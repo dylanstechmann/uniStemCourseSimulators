@@ -76,7 +76,7 @@ Consider a linear synthetic chamber ($V = 20.0\text{ L}$, $CL = 2.3105\text{ L/h
 2. **AUC invariance check:** Single-impulse $\text{AUC}_{0\to\infty} = 40.0 / 2.3105 = 17.31\text{ mg}\cdot\text{h/L}$, matching steady-state interval exposure $\text{AUC}_{0\to\tau,\text{ss}} = \bar{C}_{\text{ss}} \tau = 2.885 \times 6.0 = 17.31\text{ mg}\cdot\text{h/L}$.
 3. **First-order absorption peak:** Separately, for a single Bateman input ($F = 0.75, M_0 = 80.0\text{ mg}, V = 20.0\text{ L}, k_a = 0.90\text{ h}^{-1}, k_e = 0.15\text{ h}^{-1}$):
    $$t_{\max} = \frac{\ln(0.90 / 0.15)}{0.90 - 0.15} = \frac{\ln(6)}{0.75} = 2.389\text{ h}, \qquad C_{\max} = \frac{0.75(80.0)}{20.0}\,e^{-0.15(2.389)} = 3.0(0.6988) = 2.096\text{ mg/L}.$$
-   If this exact Bateman input repeats every $\tau = 6.0\text{ h}$, the steady-state peak shifts earlier to $t_{\max,\text{ss}} = \frac{1}{0.75}\ln\!\left(\frac{0.90(1 - e^{-0.90})}{0.15(1 - e^{-5.40})}\right) = 1.694\text{ h}$.
+   If this exact Bateman input repeats every $\tau = 6.0\text{ h}$, the steady-state peak shifts earlier to $t_{\max,\text{ss}} = \frac{1}{0.75}\ln\!\left(\frac{0.90(1 - e^{-0.90})}{0.15(1 - e^{-5.40})}\right) = 1.699\text{ h}$.
 
 ## 5. Model Breakdown, Experimental Confounders, and Scope Boundaries
 

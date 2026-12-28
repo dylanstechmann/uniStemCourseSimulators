@@ -329,7 +329,7 @@ NUM_CASES = [
     (f"{CID}-5:elliptic-condition-number-scaling", "exact", [25000.0 * 4.0]),
     (f"{CID}-5:cg-iteration-bound-k100", "cg_iter", [100.0, 1.0e-4]),
     (f"{CID}-5:consistent-mass-bar-freq-hz", "bar_freq_consistent", [200000.0, 7850.0, 1.0]),
-    (f"{CID}-5:cantilever-buckling-load-kn", "exact", [2.50 * 400000.0 / 4.0 / 1000.0]),
+    (f"{CID}-5:cantilever-buckling-load-kn", "exact", [2.486 * 400000.0 / 4.0 / 1000.0]),
     (f"{CID}-6:fvm-1d-flux-conservation-w", "exact", [15.0 + 40000.0 * 0.020 * 0.050]),
     (f"{CID}-6:nonortho-overrelaxed-conductance", "exact", [50.0 * (0.040 / 0.800) / 0.020]),
     (f"{CID}-6:triangle-equiangle-skewness", "exact", [max((120.0 - 60.0) / 120.0, (60.0 - 20.0) / 60.0)]),
@@ -466,7 +466,7 @@ def test_package_structure_provenance_sources_units_katex_and_non_pe_scope():
     )
     assert MANIFEST["domain"] == "Mechanical & Computational Engineering"
     assert MANIFEST["level"] == "Year 4"
-    assert MANIFEST["version"] == "0.2.0"
+    assert MANIFEST["version"] == "0.2.1"
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["license"] == "CC-BY-4.0"
     assert MANIFEST["review"]["status"] == "unreviewed"
@@ -492,7 +492,7 @@ def test_package_structure_provenance_sources_units_katex_and_non_pe_scope():
 
     # Backticked prerequisite course IDs in syllabus.md
     syllabus_text = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.2.0." in syllabus_text
+    assert "Version: 0.2.1." in syllabus_text
     for prereq_id in (
         MANIFEST["prerequisites"]["course_ids"]
         + MANIFEST["prerequisites"]["recommended_course_ids"]

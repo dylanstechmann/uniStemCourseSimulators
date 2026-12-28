@@ -49,7 +49,7 @@ This single governing equation classifies every possible Pourbaix boundary into 
    $$
    \frac{\partial E}{\partial \mathrm{pH}} = -\frac{m}{n}(0.05916\ \mathrm{V/pH}) = -\frac{m}{n}(59.16\ \mathrm{mV/pH}).
    $$
-   When $m = n$ (as in HER, OER, or $\mathrm{Fe_2O_3} + 6\mathrm{H}^+ + 2\mathrm{e}^-$? Wait: check $m/n$ carefully! For $\mathrm{Fe_2O_3} + 6\mathrm{H}^+ + 2\mathrm{e}^- \rightleftharpoons 2\mathrm{Fe}^{2+} + 3\mathrm{H_2O}$, $m = 6$ and $n = 2$, so $m/n = 3$ and the slope is a steep $-177.5\ \mathrm{mV/pH}$!). Checking $m/n$ immediately tells an engineer how aggressively a change in local interfacial pH destabilizes an oxide film.
+   When $m = n$, as for the HER and OER lines, the slope is $-59.16\ \mathrm{mV/pH}$. Other couples differ: for $\mathrm{Fe_2O_3} + 6\mathrm{H}^+ + 2\mathrm{e}^- \rightleftharpoons 2\mathrm{Fe}^{2+} + 3\mathrm{H_2O}$, $m = 6$ and $n = 2$, so $m/n = 3$ and the slope is a much steeper $-177.5\ \mathrm{mV/pH}$. Checking $m/n$ immediately tells an engineer how aggressively a change in local interfacial pH destabilizes an oxide film.
 
 ## Immunity, corrosion, passivation, and mixed-potential margins
 

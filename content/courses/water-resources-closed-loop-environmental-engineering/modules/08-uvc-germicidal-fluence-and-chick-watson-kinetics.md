@@ -86,7 +86,7 @@ Evaluate a synthetic UV-C polishing reactor treating clarified water ($\mathrm{U
    If a $2.30\text{-log}$ design benchmark is evaluated ($F = 230\ \mathrm{J/m^2}$), percent inactivation is $100\,(1 - 10^{-2.30}) = 99.499\%$.
 
 4. **Impact of $\mathrm{UVT}_{1\mathrm{cm}}$ drop and CSTR short-circuiting:**
-   - Suppose an upstream clarifier upset drops $\mathrm{UVT}_{1\mathrm{cm}}$ from $0.900$ to $0.700$ ($a_{254} = 0.1549\ \mathrm{cm^{-1}}$, $\alpha_e b = 1.070$). Then $E_{\mathrm{avg}}$ plunges to $120.0(1 - e^{-1.070})/1.070 = 73.70\ \mathrm{W/m^2}$, cutting fluence to $294.8\ \mathrm{J/m^2}$ and $\mathrm{LRV}$ down to $2.95\text{-log}$—failing a $4.0\text{-log}$ teaching target by more than one full order of magnitude!
+   - Suppose an upstream clarifier upset drops $\mathrm{UVT}_{1\mathrm{cm}}$ from $0.900$ to $0.700$ ($a_{254} = 0.1549\ \mathrm{cm^{-1}}$, $\alpha_e b = 1.070$). Then $E_{\mathrm{avg}}$ plunges to $120.0(1 - e^{-1.070})/1.070 = 73.68\ \mathrm{W/m^2}$, cutting fluence to $294.7\ \mathrm{J/m^2}$ and $\mathrm{LRV}$ down to $2.95\text{-log}$—failing a $4.0\text{-log}$ teaching target by more than one full order of magnitude!
    - At $F = 400\ \mathrm{J/m^2}$ ($k_e F = 4.00 \ln 10 = 9.210$), comparing ideal PFR ($\mathrm{LRV} = 4.00$) against an unbaffled single CSTR gives $\mathrm{LRV}_{\mathrm{CSTR}} = \log_{10}(1 + 9.210) = 1.009$—confirming why UV reactors must approximate plug flow closely.
 
 ## Regimes, assumptions, and non-operational scope boundaries

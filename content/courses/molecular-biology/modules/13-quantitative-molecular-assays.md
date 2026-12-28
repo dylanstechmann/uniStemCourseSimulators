@@ -47,7 +47,7 @@ Comparing IP against matched input is mandatory because open chromatin, GC bias,
 Consider a synthetic assay reconciliation dataset `SynthAssay-13A`.
 
 1. **qPCR efficiency error:** A target amplicon exhibits standard-curve slope $-4.435$, giving efficiency $E_{\text{target}} = 10^{1/4.435} - 1 = 0.680$ ($1 + E_{\text{target}} = 1.680$). A perturbation yields $\Delta C_{q,\text{target}} = +7.00$ while an ideal reference gene ($E_{\text{ref}} = 1.00$) has $\Delta C_{q,\text{ref}} = 0.00$.
-   - Efficiency-corrected Pfaffl fold-change: $(1.680)^{-7.00} = 0.02652$ ($37.7\times$ repression).
+   - Efficiency-corrected Pfaffl fold-change: $(1.680)^{-7.00} = 0.02647$ ($37.8\times$ repression).
    - Naive $2^{-\Delta\Delta C_q}$ ($E=1$ assumed): $2^{-7.00} = 0.007813$ ($128\times$ repression)—a $3.39\times$ systematic distortion!
 2. **TPM vs. DESeq2 size factor:** Suppose two samples $S_1, S_2$ have raw counts across three genes `(A, B, C)` of `(100, 200, 100)` in $S_1$ and `(100, 200, 1700)` in $S_2$ (all equal length $L = 1\text{ kb}$).
    - In TPM, gene A drops from $100 / 400 \times 10^6 = 250000\text{ TPM}$ in $S_1$ to $100 / 2000 \times 10^6 = 50000\text{ TPM}$ in $S_2$ (an apparent $5$-fold downregulation!).

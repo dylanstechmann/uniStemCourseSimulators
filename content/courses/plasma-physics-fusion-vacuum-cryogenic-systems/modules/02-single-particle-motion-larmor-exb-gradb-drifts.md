@@ -110,10 +110,10 @@ $$
    - Kinetic energy $W_\perp = 3.52 \times 10^6 \times 1.60217663 \times 10^{-19} = 5.6397 \times 10^{-13}\ \mathrm{J}$.
 
 $$
-r_{L\alpha} = \frac{\sqrt{2\,m_\alpha\,W_\perp}}{2\,e\,B} = \frac{\sqrt{2(6.645 \times 10^{-27})(5.6397 \times 10^{-13})}}{2(1.60218 \times 10^{-19})(9.00)} = 0.03009\ \mathrm{m} = 30.09\ \mathrm{mm}.
+r_{L\alpha} = \frac{\sqrt{2\,m_\alpha\,W_\perp}}{2\,e\,B} = \frac{\sqrt{2(6.645 \times 10^{-27})(5.6397 \times 10^{-13})}}{2(1.60218 \times 10^{-19})(9.00)} = 0.03002\ \mathrm{m} = 30.02\ \mathrm{mm}.
 $$
 
-   At $B = 9.00\ \mathrm{T}$, $30.1\ \mathrm{mm}$ is less than $3\%$ of a $1.10\ \mathrm{m}$ minor radius—ensuring newly born alpha particles remain tightly confined to deposit their $3.52\ \mathrm{MeV}$ energy into the burning core rather than striking the first wall!
+   At $B = 9.00\ \mathrm{T}$, $30.0\ \mathrm{mm}$ is less than $3\%$ of a $1.10\ \mathrm{m}$ minor radius—ensuring newly born alpha particles remain tightly confined to deposit their $3.52\ \mathrm{MeV}$ energy into the burning core rather than striking the first wall!
 
 3. **$\mathbf{E}\times\mathbf{B}$ drift ($E = 25.0\ \mathrm{kV/m}$, $B = 5.00\ \mathrm{T}$):**
 

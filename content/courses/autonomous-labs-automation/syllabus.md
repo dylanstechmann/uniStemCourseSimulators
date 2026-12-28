@@ -1,6 +1,6 @@
 # Autonomous Laboratories, Liquid Handling & Closed-Loop Experimentation
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.3.1.**
 
 Quantitative engineering foundations for self-driving benchtop laboratories connecting gantry kinematics, air-displacement and viscous fluid physics, gravimetric and optical metrology, deadlock-free finite-state coordination, queueing throughput theory, Gaussian-process Bayesian optimization, inline statistical anomaly detection, model-level fail-closed interlocks, data provenance, and open-source hardware cost modeling across synthetic systems.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and hardware-confounder diagnostics), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, single-choice, and structured; 17 seeded variants), 80 retrieval cards, 1 synthetic liquid-handling CSV lab (`labs/autonomous-liquid-handling-lab.md`), 1 optional closed-loop workcell audit project guide (`assignments/closed-loop-assay-project-guide.md`) with rehearsal and candidate CSVs, and 6 zero-point self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.1, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and hardware-confounder diagnostics), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, single-choice, and structured; 17 seeded variants), 80 retrieval cards, 1 synthetic liquid-handling CSV lab (`labs/autonomous-liquid-handling-lab.md`), 1 optional closed-loop workcell audit project guide (`assignments/closed-loop-assay-project-guide.md`) with rehearsal and candidate CSVs, and 6 zero-point self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

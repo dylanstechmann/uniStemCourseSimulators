@@ -43,11 +43,11 @@ Use CODATA constants $R = 8.3144626\text{ J/(mol}\cdot\text{K)}$, $a_{\text{rad}
 
 For `SQ01` (`Synthetic-Specimen-A1`, part of `temp-sweep`):
 - **Heat capacity ($T = 4.0\text{ K}, \Theta_D = 240.0\text{ K}, \gamma_e = 1.80 \times 10^{-3}\text{ J/(mol}\cdot\text{K}^2)$):**
-  $$C_{V,\text{pred}} = (1.80 \times 10^{-3})(4.0) + 1943.79 \left(\frac{4.0}{240.0}\right)^3 = 0.007200 + 0.008999 = 0.016199\text{ J/(mol}\cdot\text{K)}.$$
+  $$C_{V,\text{pred}} = (1.80 \times 10^{-3})(4.0) + 1943.77 \left(\frac{4.0}{240.0}\right)^3 = 0.007200 + 0.008999 = 0.016199\text{ J/(mol}\cdot\text{K)}.$$
 - **Cavity radiant energy ($T_{\text{cav}} = 1200\text{ K}, V_{\text{cav}} = 2.00 \times 10^{-4}\text{ m}^3$):**
   $$U_{\text{rad,pred}} = (7.565733 \times 10^{-16})(2.00 \times 10^{-4})(1200)^4 = 3.13766 \times 10^{-7}\text{ J}.$$
 - **Barrier tunneling ($V_0 = 4.00\text{ eV}, E = 1.50\text{ eV}, L = 0.45\text{ nm}$):**
-  $\kappa = 8.1003 \times 10^9\text{ m}^{-1}$, $2\kappa L = 7.2903$, giving $T_{\text{pred}} = 3.750\,e^{-7.2903} = 2.55772 \times 10^{-3}$, matching every recorded channel in `SQ01`.
+  $\kappa = 8.1004 \times 10^9\text{ m}^{-1}$, $2\kappa L = 7.2904$, giving $T_{\text{pred}} = 3.750\,e^{-7.2904} = 2.55772 \times 10^{-3}$, matching every recorded channel in `SQ01`.
 
 ## 5. Analysis Sequence and Self-Check
 

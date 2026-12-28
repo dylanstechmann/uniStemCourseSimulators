@@ -1,6 +1,6 @@
 # Structural Design & Site Civil Systems
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.3.1.**
 
 Upper-division quantitative structural design and site civil engineering connecting ASD/LRFD load combinations and seismic Equivalent Lateral Force (ELF) distributions, Muller-Breslau influence lines and indeterminate beam/frame analysis, reinforced concrete flexural and shear design (Whitney stress block and $V_c + V_s$), structural steel compression buckling (Euler–Johnson $KL/r$) and connections, lateral force-resisting braced and moment frames, Terzaghi shallow-foundation bearing capacity and 1D consolidation settlement, Rankine/Coulomb retaining walls and slope stability, site grading earthwork balancing, Rational and SCS Curve Number stormwater runoff, Modified Puls detention routing and Manning open-channel hydraulics, 2D seepage flow nets and trenching, serviceability monitoring, and coupled facility structural–site trade-offs across synthetic models.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (modules 01–12 deepened to university first-principles KaTeX derivation rigor with quantitative scaling tables and model-breakdown confounders), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, with 17 seeded `authored-variants-v1` variants across numeric items), 80 retrieval cards, 1 synthetic CSV structural-geotechnical monitoring virtual lab (`labs/structural-geotech-monitoring-lab.md`), 1 optional integrated facility structural-site project guide (`assignments/facility-structural-site-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative-only practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.1, formative-only): 17 modules/lessons (modules 01–12 deepened to university first-principles KaTeX derivation rigor with quantitative scaling tables and model-breakdown confounders), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, with 17 seeded `authored-variants-v1` variants across numeric items), 80 retrieval cards, 1 synthetic CSV structural-geotechnical monitoring virtual lab (`labs/structural-geotech-monitoring-lab.md`), 1 optional integrated facility structural-site project guide (`assignments/facility-structural-site-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative-only practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

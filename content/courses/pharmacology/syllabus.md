@@ -1,6 +1,6 @@
 # Pharmacology
 
-**Maturity: partial. Version: 0.4.0.**
+**Maturity: partial. Version: 0.4.1.**
 
 First-principles quantitative pharmacology linking equilibrium receptor-ligand mass action and ligand depletion, Gaddum competitive antagonism and Schild $pA_2$ regression, Black-Leff operational agonism and receptor reserve, ternary allosteric modulation, Hill/$E_{\max}$ sigmoidal pharmacodynamics and Bliss/Loewe interaction indices, pH-partitioning ion trapping, abstract one-compartment and two-compartment mass-balance ODEs ($CL$, $V_d$, $\text{AUC}$, hybrid eigenvalues), intermittent superposition, saturable Michaelis-Menten elimination and free-fraction scaling, reversible and mechanism-based enzyme inhibition DDI ratios, indirect-response turnover PD ($k_{\text{in}}/k_{\text{out}}$) and receptor desensitization, Sheiner effect-compartment coupling, and structural model identifiability across synthetic models.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.4.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime comparison tables, and model-breakdown/confounder diagnostics), 120 public practice items (numeric, symbolic, interactive graph, structured analytic-rubric, data interpretation, multiple-select, and single-choice, with 17 seeded `authored-variants-v1` variants across key numeric items), 80 retrieval cards, 1 synthetic CSV receptor/compartment virtual lab (`labs/receptor-compartment-trace-lab.md`), 1 optional coupled PK/PD screening and identifiability project guide (`assignments/pkpd-identifiability-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries (including an expanded quantitative identifiability and hysteresis diagnostic case). All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.1, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime comparison tables, and model-breakdown/confounder diagnostics), 120 public practice items (numeric, symbolic, interactive graph, structured analytic-rubric, data interpretation, multiple-select, and single-choice, with 17 seeded `authored-variants-v1` variants across key numeric items), 80 retrieval cards, 1 synthetic CSV receptor/compartment virtual lab (`labs/receptor-compartment-trace-lab.md`), 1 optional coupled PK/PD screening and identifiability project guide (`assignments/pkpd-identifiability-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries (including an expanded quantitative identifiability and hysteresis diagnostic case). All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

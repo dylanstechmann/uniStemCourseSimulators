@@ -99,9 +99,9 @@ Evaluate five benchmark resting-electrostatics calculations at mammalian physiol
    \text{Den} = (1.00)(140.0) + (0.040)(12.0) + (0.450)(115.0) = 140.00 + 0.48 + 51.75 = 192.23\ \mathrm{mM},
    $$
    $$
-   V_m = (26.7258\ \mathrm{mV}) \ln\!\left(\frac{13.40}{192.23}\right) = (26.7258)(-2.66341) = -71.18\ \mathrm{mV}.
+   V_m = (26.7258\ \mathrm{mV}) \ln\!\left(\frac{13.40}{192.23}\right) = (26.7258)(-2.66344) = -71.18\ \mathrm{mV}.
    $$
-   Wait—verify that arithmetic cleanly! $13.40 / 192.23 = 0.0697082$, $\ln(0.0697082) = -2.66344$, times $26.7258 = -71.18\ \mathrm{mV}$! Notice how $P_{Na}/P_K = 0.040$ pulls $V_m$ nearly $24\ \mathrm{mV}$ positive of $E_K = -95.02\ \mathrm{mV}$.
+   Even a small sodium permeability matters: $P_{Na}/P_K = 0.040$ pulls $V_m$ nearly $24\ \mathrm{mV}$ positive of $E_K = -95.02\ \mathrm{mV}$.
 
 4. **Parallel-conductance chord equilibrium ($g_K = 0.800$, $g_{Na} = 0.050$, $g_L = 0.150$; $E_K = -90.0$, $E_{Na} = +60.0$, $E_L = -60.0\ \mathrm{mV}$):**
    $$
