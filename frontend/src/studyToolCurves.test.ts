@@ -17,8 +17,8 @@ function defaultsFor(id: StudyToolId) {
 const ALL_TOOL_IDS: StudyToolId[] = studyTools.map((tool) => tool.id);
 
 describe("interactive Study Tool SVG curves", () => {
-  it("covers all 75 Study Tools with finite curve series and accessible tables", () => {
-    expect(ALL_TOOL_IDS).toHaveLength(75);
+  it("covers all 79 Study Tools with finite curve series and accessible tables", () => {
+    expect(ALL_TOOL_IDS).toHaveLength(79);
   });
 
   it.each(ALL_TOOL_IDS)(
@@ -956,6 +956,139 @@ describe("Wave 18C-1 new course study tool curves", () => {
     "power-buck-mosfet-bldc-drive",
     "catalysis-thiele-effectiveness-breakthrough",
     "epigenetics-methylation-gompertz-clock",
+  ] as StudyToolId[])(
+    "emits zero raw E-notation across captions, labels, markers, and tables for %s",
+    (id) => {
+      const { tool, input } = defaultsFor(id);
+      const curve = buildStudyToolCurve(tool, input)!;
+      const texts = [
+        curve.title,
+        curve.caption,
+        curve.xLabel,
+        curve.yLabel,
+        ...curve.series.map((s) => s.label),
+        ...curve.markers.map((m) => m.label),
+        ...curve.tableHeaders,
+        ...curve.tableRows.flat(),
+      ];
+      for (const text of texts) {
+        expect(text).not.toMatch(rawENotation);
+      }
+    },
+  );
+});
+
+describe("Wave 19C-1 new course study tool curves", () => {
+  const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
+
+  it("builds spherical cryobiology nanowarming gradient curve vs. radius marking active R and 40 K screening radius", () => {
+    const { tool, input } = defaultsFor("cryo-vitrification-warming-osmotic");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBe(0);
+    expect(curve!.series).toHaveLength(3);
+    expect(curve!.markers).toHaveLength(2);
+    expect(curve!.markers[0].x).toBe(5);
+    expect(curve!.markers[0].y).toBeCloseTo(100 / 3, 5);
+    expect(curve!.markers[1].x).toBeCloseTo(Math.sqrt(30), 5);
+    expect(curve!.markers[1].y).toBe(40);
+    expect(curve!.series[0].points[0].y).toBe(0);
+
+    expect(buildStudyToolCurve(tool, { ...input, vB: "1" })).toBeNull();
+    expect(
+      buildStudyToolCurve(tool, { ...input, radiusMm: "1e200" }),
+    ).toBeNull();
+  });
+
+  it("builds linear TOF drift time curve vs. m/z marking active ion and quadrupole RF-only low-mass cutoff", () => {
+    const { tool, input } = defaultsFor("mass-spec-quadrupole-tof-resolution");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBe(0);
+    expect(curve!.series).toHaveLength(2);
+    expect(curve!.markers).toHaveLength(2);
+    expect(curve!.markers[0].x).toBe(500);
+    expect(curve!.markers[1].x).toBeGreaterThan(200);
+    expect(curve!.markers[1].x).toBeLessThan(350);
+    expect(curve!.caption).toContain("RF-only stable");
+
+    const unstable = buildStudyToolCurve(tool, { ...input, rfVoltV: "900" });
+    expect(unstable).not.toBeNull();
+    expect(unstable!.caption).toContain("unstable in RF-only mode");
+
+    expect(buildStudyToolCurve(tool, { ...input, chargeZ: "2.5" })).toBeNull();
+    expect(
+      buildStudyToolCurve(tool, {
+        ...input,
+        rodRadiusMm: "1e200",
+        rfFreqMhz: "1e200",
+      }),
+    ).toBeNull();
+  });
+
+  it("builds closed-loop LQR decay curve comparing active, 10× Q/R, and 0.1× Q/R trajectories", () => {
+    const { tool, input } = defaultsFor("control-lqr-kalman-mpc-horizon");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBe(0);
+    expect(curve!.xMax).toBe(12);
+    expect(curve!.series).toHaveLength(3);
+    expect(curve!.markers).toHaveLength(2);
+    expect(curve!.markers[0].x).toBe(0);
+    expect(curve!.markers[0].y).toBe(2);
+    expect(curve!.markers[1].x).toBe(12);
+    // Aggressive 10x Q/R decays faster than active, which decays faster than 0.1x Q/R at step 1
+    expect(Math.abs(curve!.series[1].points[1].y)).toBeLessThan(
+      Math.abs(curve!.series[0].points[1].y),
+    );
+    expect(Math.abs(curve!.series[0].points[1].y)).toBeLessThan(
+      Math.abs(curve!.series[2].points[1].y),
+    );
+
+    const zeroInit = buildStudyToolCurve(tool, { ...input, x0: "0" });
+    expect(zeroInit).not.toBeNull();
+    expect(zeroInit!.yMax).toBeGreaterThan(zeroInit!.yMin);
+
+    expect(buildStudyToolCurve(tool, { ...input, inputB: "0" })).toBeNull();
+    expect(buildStudyToolCurve(tool, { ...input, measC: "0" })).toBeNull();
+    expect(
+      buildStudyToolCurve(tool, { ...input, horizonN: "10.5" }),
+    ).toBeNull();
+  });
+
+  it("builds UHV log10 pump-down curve comparing conductance-limited vs. ideal pump and outgassing floor", () => {
+    const { tool, input } = defaultsFor("plasma-lawson-vacuum-conductance");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBe(0);
+    expect(curve!.series).toHaveLength(3);
+    expect(curve!.markers).toHaveLength(2);
+    expect(curve!.markers[0].x).toBe(10);
+    expect(curve!.markers[1].x).toBeCloseTo(1.2, 6);
+    // Ideal unthrottled pump drops pressure faster than conductance-limited pump
+    const midIdx = Math.floor(curve!.series[0].points.length / 2);
+    expect(curve!.series[1].points[midIdx].y).toBeLessThan(
+      curve!.series[0].points[midIdx].y,
+    );
+
+    // Zero outgassing omits dotted floor series and remains finite everywhere
+    const zeroOutgas = buildStudyToolCurve(tool, {
+      ...input,
+      outgasPaLs: "0",
+    });
+    expect(zeroOutgas).not.toBeNull();
+    expect(zeroOutgas!.series).toHaveLength(2);
+
+    expect(
+      buildStudyToolCurve(tool, { ...input, densityE20: "1e308" }),
+    ).toBeNull();
+  });
+
+  it.each([
+    "cryo-vitrification-warming-osmotic",
+    "mass-spec-quadrupole-tof-resolution",
+    "control-lqr-kalman-mpc-horizon",
+    "plasma-lawson-vacuum-conductance",
   ] as StudyToolId[])(
     "emits zero raw E-notation across captions, labels, markers, and tables for %s",
     (id) => {

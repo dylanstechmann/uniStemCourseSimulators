@@ -27,7 +27,7 @@ describe("benchCatalog parity with content/bench/protocols", () => {
       return { id: parsed.id, title: parsed.title };
     });
 
-    expect(benchCatalog).toHaveLength(41);
+    expect(benchCatalog).toHaveLength(44);
     expect(benchCatalog).toHaveLength(diskProtocols.length);
 
     const diskById = new Map(
@@ -90,8 +90,55 @@ describe("benchCatalog parity with content/bench/protocols", () => {
       expect.arrayContaining([
         "hplc-van-deemter-and-column-triage",
         "bioreactor-dissolved-oxygen-cascade",
+        "catalytic-packed-bed-rtd-and-selectivity-triage",
       ]),
     );
+    expect(
+      benchCategoryForProtocol(
+        "catalytic-packed-bed-rtd-and-selectivity-triage",
+      ),
+    ).toBe("facilities-nuclear");
+
+    expect(
+      benchCategoryForProtocol(
+        "mass-spec-esi-tuning-and-mass-calibration-triage",
+      ),
+    ).toBe("core-science");
+    expect(
+      benchProtocolsForCourse(
+        "mass-spectrometry-proteomics-bioanalytical-instrumentation",
+      ).map((item) => item.id),
+    ).toContain("mass-spec-esi-tuning-and-mass-calibration-triage");
+    expect(
+      benchProtocolsForCourse(
+        "cryobiology-biopreservation-low-temperature-biophysics",
+      ).map((item) => item.id),
+    ).toEqual(
+      expect.arrayContaining([
+        "freeze-and-thaw-with-viability-outcomes",
+        "mass-spec-esi-tuning-and-mass-calibration-triage",
+      ]),
+    );
+    expect(
+      benchProtocolsForCourse(
+        "plasma-physics-fusion-vacuum-cryogenic-systems",
+      ).map((item) => item.id),
+    ).toEqual(
+      expect.arrayContaining([
+        "mass-spec-esi-tuning-and-mass-calibration-triage",
+        "thermal-hydraulics-loop-and-dnb-margin-triage",
+      ]),
+    );
+
+    expect(
+      benchCategoryForProtocol("robotics-kalman-imu-and-compliance-triage"),
+    ).toBe("automation-electronics-biofab");
+    expect(
+      benchProtocolsForCourse(
+        "optimal-control-state-estimation-robot-manipulation",
+      ).map((item) => item.id),
+    ).toContain("robotics-kalman-imu-and-compliance-triage");
+
     expect(
       benchProtocolsForCourse("epigenetics-multiomics-aging-biomarkers").map(
         (item) => item.id,
@@ -100,6 +147,7 @@ describe("benchCatalog parity with content/bench/protocols", () => {
       expect.arrayContaining([
         "ddpcr-vector-titer-and-contamination-triage",
         "experimental-design-and-governance-audit-triage",
+        "mass-spec-esi-tuning-and-mass-calibration-triage",
       ]),
     );
   });
@@ -111,7 +159,7 @@ describe("benchCatalog parity with content/bench/protocols", () => {
         .filter((entry) => entry.isDirectory())
         .map((entry) => entry.name),
     );
-    expect(diskCourses.size).toBe(98);
+    expect(diskCourses.size).toBe(102);
 
     const coveredCourses = new Set<string>();
     for (const item of benchCatalog) {

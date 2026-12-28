@@ -1,5 +1,4 @@
 import {
-  lazy,
   memo,
   Suspense,
   useEffect,
@@ -19,11 +18,17 @@ import {
   studyToolCategories,
   studyToolsForCourse,
 } from "../studyToolCatalog";
-import type { StudyToolCategory, StudyToolId } from "../studyToolCatalog";
+import type {
+  StudyToolCategory,
+  StudyToolChunkKey,
+  StudyToolId,
+} from "../studyToolCatalog";
 import { STUDY_TOOL_EQUATIONS } from "../studyToolSearchIndex";
 import {
-  getCachedStudyToolCategory,
-  loadStudyToolCategory,
+  getCachedStudyToolChunkForTool,
+  loadStudyToolChunkForTool,
+  studyToolChunkForTool,
+  studyToolChunkModuleName,
 } from "../studyTools/categoryLoader";
 import type {
   StudyTool,
@@ -31,9 +36,8 @@ import type {
   StudyToolResult,
 } from "../studyTools/shared";
 import type { CourseSummary, DegreeTrack } from "../types";
+import { LazyMathMarkdown as MathMarkdown } from "./LazyMathMarkdown";
 import { StudyToolChart } from "./StudyToolChart";
-
-const MathMarkdown = lazy(() => import("./MathMarkdown"));
 
 const ToolEquation = memo(function ToolEquation({
   equation,
@@ -114,9 +118,7 @@ const ToolEquation = memo(function ToolEquation({
           aria-atomic="true"
           data-state={feedback.state}
         >
-          {feedback.message ? (
-            <span role="status">{feedback.message}</span>
-          ) : null}
+          {feedback.message}
         </span>
       </span>
     </div>
@@ -277,15 +279,13 @@ function CopyPresetLinkButton({
         aria-atomic="true"
         data-state={feedback.state}
       >
-        {feedback.message ? (
-          <span role="status">{feedback.message}</span>
-        ) : null}
+        {feedback.message}
       </span>
     </span>
   );
 }
 
-const CATEGORY_LOAD_ERROR_MESSAGE =
+const CHUNK_LOAD_ERROR_MESSAGE =
   "Could not load the calculator bundle for this category. Check your connection or reload the page.";
 
 function hasLinkedStudyTools(courseId: string): boolean {
@@ -505,67 +505,62 @@ export function StudyTools({
     studyToolCatalog.find((tool) => tool.id === selectedToolId) ??
     scopedTools[0] ??
     studyToolCatalog[0];
-  const selectedCategory = selectedMeta.category;
-  const cachedCategoryModule = getCachedStudyToolCategory(selectedCategory);
+  const selectedChunkKey = studyToolChunkForTool(selectedMeta.id);
+  const cachedChunkModule = getCachedStudyToolChunkForTool(selectedMeta.id);
   const [loadedModules, setLoadedModules] = useState<
-    Partial<Record<StudyToolCategory, StudyToolCategoryModule>>
-  >(() =>
-    cachedCategoryModule ? { [selectedCategory]: cachedCategoryModule } : {},
-  );
+    Partial<Record<StudyToolChunkKey, StudyToolCategoryModule>>
+  >(() => (cachedChunkModule ? { [selectedChunkKey]: cachedChunkModule } : {}));
   const [loadErrorState, setLoadErrorState] = useState<{
-    category: StudyToolCategory;
+    chunkKey: StudyToolChunkKey;
     message: string;
   } | null>(null);
-  const [retryingCategory, setRetryingCategory] =
-    useState<StudyToolCategory | null>(null);
+  const [retryingChunk, setRetryingChunk] = useState<StudyToolChunkKey | null>(
+    null,
+  );
   const [retryNonce, setRetryNonce] = useState(0);
 
-  const activeCategoryModule =
-    cachedCategoryModule ?? loadedModules[selectedCategory] ?? null;
+  const activeChunkModule =
+    cachedChunkModule ?? loadedModules[selectedChunkKey] ?? null;
   const activeLoadError =
-    loadErrorState?.category === selectedCategory ? loadErrorState.message : "";
-  const isRetrying = retryingCategory === selectedCategory;
+    loadErrorState?.chunkKey === selectedChunkKey ? loadErrorState.message : "";
+  const isRetrying = retryingChunk === selectedChunkKey;
 
   useEffect(() => {
-    if (activeCategoryModule) return;
+    if (activeChunkModule) return;
     let cancelled = false;
-    loadStudyToolCategory(selectedCategory)
+    loadStudyToolChunkForTool(selectedMeta.id)
       .then((mod) => {
         if (cancelled) return;
-        setRetryingCategory((prev) =>
-          prev === selectedCategory ? null : prev,
-        );
+        setRetryingChunk((prev) => (prev === selectedChunkKey ? null : prev));
         setLoadErrorState((prev) =>
-          prev?.category === selectedCategory ? null : prev,
+          prev?.chunkKey === selectedChunkKey ? null : prev,
         );
         setLoadedModules((prev) =>
-          prev[selectedCategory] === mod
+          prev[selectedChunkKey] === mod
             ? prev
-            : { ...prev, [selectedCategory]: mod },
+            : { ...prev, [selectedChunkKey]: mod },
         );
       })
       .catch(() => {
         if (cancelled) return;
-        setRetryingCategory((prev) =>
-          prev === selectedCategory ? null : prev,
-        );
+        setRetryingChunk((prev) => (prev === selectedChunkKey ? null : prev));
         setLoadErrorState({
-          category: selectedCategory,
-          message: CATEGORY_LOAD_ERROR_MESSAGE,
+          chunkKey: selectedChunkKey,
+          message: CHUNK_LOAD_ERROR_MESSAGE,
         });
       });
     return () => {
       cancelled = true;
     };
-  }, [selectedCategory, activeCategoryModule, retryNonce]);
+  }, [selectedMeta.id, selectedChunkKey, activeChunkModule, retryNonce]);
 
   const selectedTool = useMemo(
     () =>
-      activeCategoryModule?.specs.find((tool) => tool.id === selectedMeta.id) ??
+      activeChunkModule?.specs.find((tool) => tool.id === selectedMeta.id) ??
       null,
-    [activeCategoryModule, selectedMeta.id],
+    [activeChunkModule, selectedMeta.id],
   );
-  const missingSelectedTool = Boolean(activeCategoryModule && !selectedTool);
+  const missingSelectedTool = Boolean(activeChunkModule && !selectedTool);
   const calculatorQuery = useMemo(
     () => stripFilterQueryParams(initialQuery),
     [initialQuery],
@@ -574,10 +569,10 @@ export function StudyTools({
   useEffect(() => {
     if (missingSelectedTool) {
       console.error(
-        `Study tool "${selectedMeta.id}" was not found in loaded category "${selectedCategory}".`,
+        `Study tool "${selectedMeta.id}" was not found in loaded chunk "${studyToolChunkModuleName(selectedChunkKey)}".`,
       );
     }
-  }, [missingSelectedTool, selectedMeta.id, selectedCategory]);
+  }, [missingSelectedTool, selectedMeta.id, selectedChunkKey]);
 
   const activeCategoryLabel =
     category === "all"
@@ -758,11 +753,11 @@ export function StudyTools({
           calculator above to switch from {selectedMeta.title}.
         </p>
       ) : null}
-      {selectedTool && activeCategoryModule ? (
+      {selectedTool && activeChunkModule ? (
         <Calculator
           key={`${selectedTool.id}:${calculatorQuery}`}
           tool={selectedTool}
-          categoryModule={activeCategoryModule}
+          categoryModule={activeChunkModule}
           initialQuery={calculatorQuery}
         />
       ) : missingSelectedTool ? (
@@ -813,7 +808,7 @@ export function StudyTools({
               type="button"
               disabled={isRetrying}
               onClick={() => {
-                setRetryingCategory(selectedCategory);
+                setRetryingChunk(selectedChunkKey);
                 setRetryNonce((count) => count + 1);
                 statusHeadingRef.current?.focus();
               }}
@@ -969,7 +964,7 @@ function Calculator({
             {error}
           </p>
         )}
-        <div role="status" aria-live="polite">
+        <div role="status">
           {result && (
             <dl className="tool-results">
               {result.map((item) => (

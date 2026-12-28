@@ -217,9 +217,15 @@ test("guest enrollment, feedback, notes, progress, account upgrade and deletion 
   await page.getByRole("button", { name: "Save note", exact: true }).click();
   await expect(page.getByText("Note saved.", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Mark as read", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Marked as read — undo" }),
+  ).toBeVisible();
   await page
     .getByRole("button", { name: "Bookmark course", exact: true })
     .click();
+  await expect(
+    page.getByRole("button", { name: "Remove bookmark" }),
+  ).toBeVisible();
   await page.reload();
   await expect(page.getByLabel("Your private note")).toHaveValue(
     /A control tests an alternative explanation/,

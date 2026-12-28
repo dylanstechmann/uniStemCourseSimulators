@@ -1695,6 +1695,9 @@ def test_default_presenter_is_identity_for_every_other_model(library):
         "semiconductor-mosfet-iv-and-photodiode-triage",
         "power-converter-buck-thermal-and-gate-drive-triage",
         "biomedical-imaging-phantom-ct-mri-snr-triage",
+        "catalytic-packed-bed-rtd-and-selectivity-triage",
+        "mass-spec-esi-tuning-and-mass-calibration-triage",
+        "robotics-kalman-imu-and-compliance-triage",
     }
     for protocol_id in set(MODELS) - custom_presenters:
         model = library.get(protocol_id)
@@ -3359,11 +3362,11 @@ def test_bioprinting_check_all_four_conditions_and_api_registration(library, api
     assert checkpoint_map(bad_p)["shear-pressure-respected"] is False
     assert checkpoint_map(bad_p)["safe-print-disposition"] is False
 
-    # All 41 protocols visible via API
+    # All 44 protocols visible via API
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 41
+    assert len(ids) == 44
     assert {BIOREACTOR_DO, OPAMP_TRIAGE, BIOPRINT_CHECK}.issubset(ids)
 
 
@@ -3844,11 +3847,11 @@ def test_wave9b_enzyme_uvvis_triage_all_faults_and_api_listing(library, api):
         assert all(v is True for v in checkpoint_map(view).values())
     assert all(p == initial_panels[0] for p in initial_panels)
 
-    # All 5 Wave 9B protocols appear in public API listing (now 41 total with Wave 18C)
+    # All 5 Wave 9B protocols appear in public API listing (now 44 total with Wave 19C)
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 41
+    assert len(ids) == 44
     assert {DLS_TRIAGE, ELISA_TRIAGE, CONCRETE_TRIAGE, MICROGRID_TRIAGE, ENZYME_TRIAGE}.issubset(ids)
 
 
@@ -4028,7 +4031,7 @@ def test_wave10a_experimental_audit_triage_all_faults_and_api_listing(library, a
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 41
+    assert len(ids) == 44
     assert {AFM_TRIAGE, CALORIMETRY_TRIAGE, OSCILLATOR_TRIAGE, NUMERICAL_TRIAGE, AUDIT_TRIAGE}.issubset(ids)
 
 
@@ -4184,11 +4187,11 @@ def test_wave14d_gamma_mca_deadtime_triage_all_faults_replay_and_safety_gates(li
     assert cm_bad["corrective-action-safe"] is False
     assert bad_drift["debrief"]["all_critical_met"] is False
 
-    # Registered in public API listing (41 total)
+    # Registered in public API listing (44 total)
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 41
+    assert len(ids) == 44
     assert GAMMA_MCA_TRIAGE in ids
 
 
@@ -4201,7 +4204,7 @@ def test_wave16c_battery_eis_and_cleanroom_hepa_api_checks(library, api):
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 41
+    assert len(ids) == 44
     assert {BATTERY_EIS_TRIAGE, CLEANROOM_HEPA_TRIAGE}.issubset(ids)
 
     # Battery EIS: GET detail + POST replay (in-progress and finished)
@@ -4322,7 +4325,7 @@ def test_wave17c_semiconductor_mosfet_and_water_ro_uv_api_checks(library, api):
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 41
+    assert len(ids) == 44
     assert {SEMICONDUCTOR_MOSFET_TRIAGE, WATER_RO_UV_TRIAGE}.issubset(ids)
 
     # Semiconductor MOSFET & photodiode: GET detail + POST replay (in-progress and finished)
@@ -4475,7 +4478,7 @@ def test_wave18c_power_buck_and_biomedical_imaging_api_checks(library, api):
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 41
+    assert len(ids) == 44
     assert {BUCK_CONVERTER_TRIAGE, IMAGING_PHANTOM_TRIAGE}.issubset(ids)
 
     # Buck converter: GET detail + POST replay (in-progress and finished)
@@ -4620,6 +4623,193 @@ def test_wave18c_power_buck_and_biomedical_imaging_api_checks(library, api):
     img_422_json = img_422.json()
     assert "detail" in img_422_json
     assert img_422_json["rejected_index"] == 1
+
+
+# Wave 19C: 42nd, 43rd & 44th bench protocols — Catalytic Packed-Bed, Mass Spec ESI-TOF & Robotics Kalman/Compliance triage API checks
+PACKED_BED_TRIAGE = "catalytic-packed-bed-rtd-and-selectivity-triage"
+MASS_SPEC_TRIAGE = "mass-spec-esi-tuning-and-mass-calibration-triage"
+ROBOTICS_KALMAN_TRIAGE = "robotics-kalman-imu-and-compliance-triage"
+
+
+def test_wave19c_catalytic_mass_spec_and_robotics_api_checks(library, api):
+    resp = api.get("/api/v1/bench/protocols")
+    assert resp.status_code == 200
+    ids = {item["id"] for item in resp.json()}
+    assert len(ids) == 44
+    assert {PACKED_BED_TRIAGE, MASS_SPEC_TRIAGE, ROBOTICS_KALMAN_TRIAGE}.issubset(ids)
+
+    # 1. Catalytic packed-bed RTD & selectivity triage
+    bed_detail_resp = api.get(f"/api/v1/bench/protocols/{PACKED_BED_TRIAGE}")
+    assert bed_detail_resp.status_code == 200
+    bed_detail = bed_detail_resp.json()
+    assert bed_detail["id"] == PACKED_BED_TRIAGE
+    assert "checkpoints" not in bed_detail and "parameters" not in bed_detail and "guided_steps" not in bed_detail
+    assert bed_detail["actions"] and bed_detail["limitations"]
+
+    bed_model = library.get(PACKED_BED_TRIAGE)
+    bed_seed = seed_where(bed_model, lambda h: h["fault"] == "pore-diffusion-limitation")
+    bed_running = api.post(
+        f"/api/v1/bench/protocols/{PACKED_BED_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": bed_seed,
+            "mode": "guided",
+            "actions": [act("verify_containment_and_inert_scope")],
+        },
+    )
+    assert bed_running.status_code == 200
+    bed_running_json = bed_running.json()
+    assert bed_running_json["finished"] is False
+    assert bed_running_json["debrief"] is None
+    assert "hidden" not in json.dumps(bed_running_json)
+
+    bed_finished = api.post(
+        f"/api/v1/bench/protocols/{PACKED_BED_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": bed_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_containment_and_inert_scope"),
+                act("check_baseline_pressure_drop"),
+                act("inject_inert_dye_rtd_pulse", flow_ml_min=80.0),
+                act("run_surrogate_conversion_selectivity_test", bed_temp_c=75.0),
+                act("run_pellet_size_effectiveness_probe", pellet_mm=3.0),
+                act("measure_bet_dispersion_assay"),
+                act("flush_inert_and_park_reactor_safe"),
+                act(
+                    "submit_packed_bed_triage",
+                    finding="pore-diffusion-limitation",
+                    corrective_action="reduce-catalyst-pellet-diameter-and-reverify-effectiveness-factor",
+                ),
+            ],
+        },
+    )
+    assert bed_finished.status_code == 200
+    bed_finished_json = bed_finished.json()
+    assert bed_finished_json["finished"] is True
+    assert bed_finished_json["debrief"]["all_critical_met"] is True
+    assert all(v is True for v in checkpoint_map(bed_finished_json).values())
+
+    # 2. Mass-spec ESI-TOF tuning & calibration triage
+    ms_detail_resp = api.get(f"/api/v1/bench/protocols/{MASS_SPEC_TRIAGE}")
+    assert ms_detail_resp.status_code == 200
+    ms_detail = ms_detail_resp.json()
+    assert ms_detail["id"] == MASS_SPEC_TRIAGE
+    assert "checkpoints" not in ms_detail and "parameters" not in ms_detail and "guided_steps" not in ms_detail
+
+    ms_model = library.get(MASS_SPEC_TRIAGE)
+    ms_seed = seed_where(ms_model, lambda h: h["fault"] == "esi-ion-suppression")
+    ms_finished = api.post(
+        f"/api/v1/bench/protocols/{MASS_SPEC_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": ms_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_esi_interlocks_and_calibrant_scope"),
+                act("read_vacuum_manifold_gauges"),
+                act("infuse_neat_calibrant_mass_axis", spray_kv=3.5),
+                act("run_matrix_spike_suppression_test", flow_ul_min=20.0),
+                act("measure_tof_resolving_power_and_tailing", desolv_temp_c=300.0),
+                act("verify_detector_linearity_and_baseline"),
+                act("vent_source_and_park_ms_standby"),
+                act(
+                    "submit_ms_triage",
+                    finding="esi-ion-suppression",
+                    corrective_action="dilute-and-desalt-matrix-sample-and-reverify-post-column-tic-ratio",
+                ),
+            ],
+        },
+    )
+    assert ms_finished.status_code == 200
+    ms_finished_json = ms_finished.json()
+    assert ms_finished_json["finished"] is True
+    assert ms_finished_json["debrief"]["all_critical_met"] is True
+    assert all(v is True for v in checkpoint_map(ms_finished_json).values())
+
+    # 3. Robotics Kalman IMU & compliance triage
+    rob_detail_resp = api.get(f"/api/v1/bench/protocols/{ROBOTICS_KALMAN_TRIAGE}")
+    assert rob_detail_resp.status_code == 200
+    rob_detail = rob_detail_resp.json()
+    assert rob_detail["id"] == ROBOTICS_KALMAN_TRIAGE
+    assert "checkpoints" not in rob_detail and "parameters" not in rob_detail and "guided_steps" not in rob_detail
+
+    rob_model = library.get(ROBOTICS_KALMAN_TRIAGE)
+    rob_seed = seed_where(rob_model, lambda h: h["fault"] == "encoder-latency-lag")
+    rob_finished = api.post(
+        f"/api/v1/bench/protocols/{ROBOTICS_KALMAN_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": rob_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_estop_and_torque_limits"),
+                act("run_static_imu_gyro_bias_check"),
+                act("run_kalman_innovation_nis_audit", sample_hz=200.0),
+                act("sweep_encoder_step_latency", step_deg=20.0),
+                act("probe_compliant_contact_force", stiffness_n_m=300.0),
+                act("audit_joint_tracking_rms_margin"),
+                act("engage_estop_and_park_arm_home"),
+                act(
+                    "submit_robotics_triage",
+                    finding="encoder-latency-lag",
+                    corrective_action="fix-encoder-dma-buffering-delay-and-reverify-step-phase-margin",
+                ),
+            ],
+        },
+    )
+    assert rob_finished.status_code == 200
+    rob_finished_json = rob_finished.json()
+    assert rob_finished_json["finished"] is True
+    assert rob_finished_json["debrief"]["all_critical_met"] is True
+    assert all(v is True for v in checkpoint_map(rob_finished_json).values())
+
+    # HTTP 422 rejections with detail and rejected_index
+    bed_422 = api.post(
+        f"/api/v1/bench/protocols/{PACKED_BED_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": bed_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_containment_and_inert_scope"),
+                act("run_surrogate_conversion_selectivity_test", bed_temp_c=75.0),
+            ],
+        },
+    )
+    assert bed_422.status_code == 422
+    assert "detail" in bed_422.json() and bed_422.json()["rejected_index"] == 1
+
+    ms_422 = api.post(
+        f"/api/v1/bench/protocols/{MASS_SPEC_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": ms_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_esi_interlocks_and_calibrant_scope"),
+                act("run_matrix_spike_suppression_test", flow_ul_min=20.0),
+            ],
+        },
+    )
+    assert ms_422.status_code == 422
+    assert "detail" in ms_422.json() and ms_422.json()["rejected_index"] == 1
+
+    rob_422 = api.post(
+        f"/api/v1/bench/protocols/{ROBOTICS_KALMAN_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": rob_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_estop_and_torque_limits"),
+                act("sweep_encoder_step_latency", step_deg=20.0),
+            ],
+        },
+    )
+    assert rob_422.status_code == 422
+    assert "detail" in rob_422.json() and rob_422.json()["rejected_index"] == 1
 
 
 

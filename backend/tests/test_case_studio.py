@@ -226,6 +226,10 @@ def test_all_authored_courses_expose_their_existing_case_studies():
     milestone_cases["power-electronics-motor-drives-actuation"] = 5
     milestone_cases["chemical-reaction-engineering-catalysis-separations"] = 5
     milestone_cases["epigenetics-multiomics-aging-biomarkers"] = 5
+    milestone_cases["cryobiology-biopreservation-low-temperature-biophysics"] = 5
+    milestone_cases["mass-spectrometry-proteomics-bioanalytical-instrumentation"] = 5
+    milestone_cases["optimal-control-state-estimation-robot-manipulation"] = 5
+    milestone_cases["plasma-physics-fusion-vacuum-cryogenic-systems"] = 5
     # Physics E&M authored six milestones for its six project tasks.
     milestone_cases["physics-em"] = 6
     additional_cases = {"biomaterials": 1, "cell-culture-practice": 7, "agriculture-construction-habitats": 5, "materials-science": 5, "chemical-engineering-foundations": 5, "materials-engineering-fabrication": 5,

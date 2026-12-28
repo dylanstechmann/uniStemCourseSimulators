@@ -42,11 +42,12 @@ describe("BenchSchematic", () => {
       import("./benchSchematics/wave16HardwareEnergyViews"),
       import("./benchSchematics/wave17MicrosystemsWaterViews"),
       import("./benchSchematics/wave18PowerImagingViews"),
+      import("./benchSchematics/wave19AnalyticalControlViews"),
     ]);
   }, 30_000);
 
-  it("renders nothing for unknown protocols and registers all 41 schematic protocols", () => {
-    expect(SCHEMATIC_PROTOCOLS.size).toBe(41);
+  it("renders nothing for unknown protocols and registers all 44 schematic protocols", () => {
+    expect(SCHEMATIC_PROTOCOLS.size).toBe(44);
     const { container } = render(
       <BenchSchematic run={makeRun("nonexistent-bench-protocol", [])} />,
     );
@@ -4933,10 +4934,1048 @@ describe("BenchSchematic", () => {
     outOfWindow.unmount();
   });
 
-  it("covers all catalog courses in benchCatalog.ts (including Wave 15, Wave 16, Wave 17 & Wave 18 courses) and registers schematics for all 41 protocols", () => {
+  it("renders Wave 19 catalytic packed-bed schematic across neutral, nominal, fault, and out-of-window states without hidden-state leaks or var(--red)", async () => {
+    const neutral = render(
+      <BenchSchematic
+        run={makeRun("catalytic-packed-bed-rtd-and-selectivity-triage", [])}
+      />,
+    );
+    const neutralSvg = await screen.findByRole("img", {
+      name: "Synthetic catalytic packed-bed RTD, pore-diffusion & selectivity schematic",
+    });
+    expect(screen.getByText("Inert Scope: Unverified")).toBeInTheDocument();
+    expect(screen.getByText("ΔP & RTD Pulse: pending")).toBeInTheDocument();
+    expect(
+      screen.getByText("Conversion & Pellet η: pending"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("BET & Dispersion: pending")).toBeInTheDocument();
+    expect(
+      screen.queryByText(
+        /CHANNELING|PORE DIFFUSION|SINTERING|channeling-bypass/,
+      ),
+    ).toBeNull();
+    expect(neutralSvg.querySelector('rect[fill="#ffffff"]')).toBeNull();
+    expect(
+      neutralSvg.querySelectorAll(
+        'line[stroke="var(--paper)"][stroke-width="3.2"]',
+      ),
+    ).toHaveLength(4);
+    const src = readFileSync(
+      resolve(
+        process.cwd(),
+        "src/components/benchSchematics/wave19AnalyticalControlViews.tsx",
+      ),
+      "utf8",
+    );
+    expect(src.includes("var(--red)")).toBe(false);
+    neutral.unmount();
+
+    // Nominal PASS state
+    const nominal = render(
+      <BenchSchematic
+        run={makeRun(
+          "catalytic-packed-bed-rtd-and-selectivity-triage",
+          [
+            {
+              title: "Synthetic catalytic packed-bed RTD & selectivity bench",
+              rows: [
+                [
+                  "Inert tracer scope & containment",
+                  "PARKED SAFE (inert carrier flushed, heater OFF, ΔP = 0.0 kPa)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "check_baseline_pressure_drop",
+              label: "dP",
+              params: {},
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "dP",
+                  data: {
+                    dp_kpa: 28.4,
+                    low_dp_alert: false,
+                    high_dp_alert: false,
+                    dp_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "inject_inert_dye_rtd_pulse",
+              label: "RTD",
+              params: { flow_ml_min: 80 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "RTD",
+                  data: {
+                    peclet_number: 54.0,
+                    bypass_fraction_pct: 2.1,
+                    peclet_alert: false,
+                    bypass_alert: false,
+                    over_flow: false,
+                    under_flow: false,
+                    flow_valid: true,
+                    rtd_pass: true,
+                    rtd_curve: [
+                      { theta: 0.0, e_theta: 0.0 },
+                      { theta: 1.0, e_theta: 1.8 },
+                      { theta: 2.0, e_theta: 0.05 },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "run_surrogate_conversion_selectivity_test",
+              label: "Conv",
+              params: { bed_temp_c: 75 },
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Conv",
+                  data: {
+                    conversion_pct: 86.2,
+                    selectivity_pct: 92.8,
+                    conversion_alert: false,
+                    selectivity_alert: false,
+                    over_temp: false,
+                    under_temp: false,
+                    temp_valid: true,
+                    conv_pass: true,
+                    axial_profile: [
+                      {
+                        z_frac: 0.0,
+                        conversion_pct: 0.0,
+                        selectivity_pct: 100.0,
+                      },
+                      {
+                        z_frac: 1.0,
+                        conversion_pct: 86.2,
+                        selectivity_pct: 92.8,
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              index: 3,
+              name: "run_pellet_size_effectiveness_probe",
+              label: "Pellet",
+              params: { pellet_mm: 3.0 },
+              clock_minutes: 4,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Pellet",
+                  data: {
+                    effectiveness_factor: 0.96,
+                    weisz_prater: 0.18,
+                    effectiveness_alert: false,
+                    weisz_prater_alert: false,
+                    over_pellet: false,
+                    under_pellet: false,
+                    pellet_valid: true,
+                    pellet_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 4,
+              name: "measure_bet_dispersion_assay",
+              label: "BET",
+              params: {},
+              clock_minutes: 5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "BET",
+                  data: {
+                    bet_area_m2_g: 196.0,
+                    dispersion_pct: 42.5,
+                    bet_alert: false,
+                    dispersion_alert: false,
+                    bet_pass: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    await screen.findByRole("img", {
+      name: "Synthetic catalytic packed-bed RTD, pore-diffusion & selectivity schematic",
+    });
+    expect(
+      screen.getByText("Reactor: PARKED SAFE (0 kPa)"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("ΔP & RTD: PASS (Pe 54)")).toBeInTheDocument();
+    expect(
+      screen.getByText("Conv & Pellet η: PASS (η 0.96)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("BET & Dispersion: PASS (196 m²/g)"),
+    ).toBeInTheDocument();
+    nominal.unmount();
+
+    // Fault state: channeling + pore-diffusion + sintering alerts
+    const faulted = render(
+      <BenchSchematic
+        run={makeRun(
+          "catalytic-packed-bed-rtd-and-selectivity-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "check_baseline_pressure_drop",
+              label: "dP",
+              params: {},
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "dP",
+                  data: { dp_kpa: 8.2, low_dp_alert: true, dp_pass: false },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "inject_inert_dye_rtd_pulse",
+              label: "RTD",
+              params: { flow_ml_min: 80 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "RTD",
+                  data: {
+                    peclet_number: 8.4,
+                    bypass_fraction_pct: 33.5,
+                    peclet_alert: true,
+                    bypass_alert: true,
+                    flow_valid: true,
+                    rtd_pass: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "run_pellet_size_effectiveness_probe",
+              label: "Pellet",
+              params: { pellet_mm: 3.0 },
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Pellet",
+                  data: {
+                    effectiveness_factor: 0.42,
+                    weisz_prater: 14.8,
+                    effectiveness_alert: true,
+                    weisz_prater_alert: true,
+                    pellet_valid: true,
+                    pellet_pass: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 3,
+              name: "measure_bet_dispersion_assay",
+              label: "BET",
+              params: {},
+              clock_minutes: 4,
+              events: [
+                {
+                  kind: "readout",
+                  text: "BET",
+                  data: {
+                    bet_area_m2_g: 62.0,
+                    dispersion_pct: 10.5,
+                    bet_alert: true,
+                    dispersion_alert: true,
+                    bet_pass: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const faultSvg = await screen.findByRole("img", {
+      name: "Synthetic catalytic packed-bed RTD, pore-diffusion & selectivity schematic",
+    });
+    expect(
+      screen.getByText("RTD: CHANNELING BYPASS (33.5% · Pe 8)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Pellet: PORE DIFFUSION (η 0.42 · Φ_WP 14.8)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Catalyst: SINTERING (62 m²/g · 11%)"),
+    ).toBeInTheDocument();
+    expect(
+      faultSvg.querySelector(
+        '[fill="var(--legend-secondary)"], [stroke="var(--legend-secondary)"]',
+      ),
+    ).not.toBeNull();
+    faulted.unmount();
+
+    // Out-of-window warning priority beats hardware fault alerts
+    const oow = render(
+      <BenchSchematic
+        run={makeRun(
+          "catalytic-packed-bed-rtd-and-selectivity-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "inject_inert_dye_rtd_pulse",
+              label: "RTD",
+              params: { flow_ml_min: 220 },
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "RTD",
+                  data: {
+                    peclet_number: 14.0,
+                    bypass_fraction_pct: 18.0,
+                    peclet_alert: true,
+                    bypass_alert: true,
+                    over_flow: true,
+                    under_flow: false,
+                    flow_valid: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "run_pellet_size_effectiveness_probe",
+              label: "Pellet",
+              params: { pellet_mm: 7.5 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Pellet",
+                  data: {
+                    effectiveness_factor: 0.51,
+                    weisz_prater: 10.2,
+                    effectiveness_alert: true,
+                    weisz_prater_alert: true,
+                    over_pellet: true,
+                    under_pellet: false,
+                    pellet_valid: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const oowSvg = await screen.findByRole("img", {
+      name: "Synthetic catalytic packed-bed RTD, pore-diffusion & selectivity schematic",
+    });
+    expect(
+      screen.getByText("RTD Pulse: OVER-FLOW (>120 mL/min)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Pellet Probe: OVER-SIZE (>4.0 mm)"),
+    ).toBeInTheDocument();
+    expect(oowSvg.textContent).not.toContain("CHANNELING!");
+    expect(oowSvg.textContent).not.toContain("PORE LIMITED!");
+    oow.unmount();
+  });
+
+  it("renders Wave 19 ESI-TOF mass-spec schematic across neutral, nominal, fault, and out-of-window states without hidden-state leaks", async () => {
+    const neutral = render(
+      <BenchSchematic
+        run={makeRun("mass-spec-esi-tuning-and-mass-calibration-triage", [])}
+      />,
+    );
+    const neutralSvg = await screen.findByRole("img", {
+      name: "Synthetic ESI-TOF mass calibration, matrix suppression & vacuum schematic",
+    });
+    expect(screen.getByText("ESI Interlocks: Unverified")).toBeInTheDocument();
+    expect(screen.getByText("Vacuum & Detector: pending")).toBeInTheDocument();
+    expect(screen.getByText("Mass Axis: pending")).toBeInTheDocument();
+    expect(screen.getByText("Matrix & TOF R: pending")).toBeInTheDocument();
+    expect(
+      screen.queryByText(/MANIFOLD LEAK|DRIFT|ION SUPPRESSION|mass-axis-drift/),
+    ).toBeNull();
+    expect(
+      neutralSvg.querySelectorAll(
+        'line[stroke="var(--paper)"][stroke-width="3.2"]',
+      ),
+    ).toHaveLength(4);
+    neutral.unmount();
+
+    // Nominal PASS state
+    const nominal = render(
+      <BenchSchematic
+        run={makeRun(
+          "mass-spec-esi-tuning-and-mass-calibration-triage",
+          [
+            {
+              title: "Synthetic ESI-TOF mass calibration & vacuum bench",
+              rows: [
+                [
+                  "ESI HV interlock & calibrant scope",
+                  "PARKED SAFE (ESI HV 0.0 kV, syringe stopped, turbo standby)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "read_vacuum_manifold_gauges",
+              label: "Vac",
+              params: {},
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Vac",
+                  data: {
+                    foreline_mtorr: 24.0,
+                    analyzer_utorr: 2.3,
+                    vacuum_alert: false,
+                    vacuum_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "infuse_neat_calibrant_mass_axis",
+              label: "Cal",
+              params: { spray_kv: 3.5 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Cal",
+                  data: {
+                    mass_error_ppm: 1.1,
+                    neat_tic_kcps: 810.0,
+                    mass_error_alert: false,
+                    neat_tic_alert: false,
+                    kv_valid: true,
+                    calibrant_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "run_matrix_spike_suppression_test",
+              label: "Sup",
+              params: { flow_ul_min: 20 },
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Sup",
+                  data: {
+                    suppression_drop_pct: 12.0,
+                    matrix_recovery_pct: 88.0,
+                    suppression_alert: false,
+                    flow_valid: true,
+                    suppression_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 3,
+              name: "measure_tof_resolving_power_and_tailing",
+              label: "Res",
+              params: { desolv_temp_c: 300 },
+              clock_minutes: 4,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Res",
+                  data: {
+                    resolving_power: 29500,
+                    peak_asymmetry: 1.07,
+                    resolution_alert: false,
+                    tailing_alert: false,
+                    temp_valid: true,
+                    resolution_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 4,
+              name: "verify_detector_linearity_and_baseline",
+              label: "Det",
+              params: {},
+              clock_minutes: 5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Det",
+                  data: { detector_pass: true },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    await screen.findByRole("img", {
+      name: "Synthetic ESI-TOF mass calibration, matrix suppression & vacuum schematic",
+    });
+    expect(screen.getByText("ESI-TOF: PARKED SAFE (0 kV)")).toBeInTheDocument();
+    expect(
+      screen.getByText("Vacuum & Detector: PASS (2.3 µTorr)"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Mass Axis: PASS (+1.1 ppm)")).toBeInTheDocument();
+    expect(
+      screen.getByText("Matrix & TOF R: PASS (R 29500)"),
+    ).toBeInTheDocument();
+    nominal.unmount();
+
+    // Fault state
+    const faulted = render(
+      <BenchSchematic
+        run={makeRun(
+          "mass-spec-esi-tuning-and-mass-calibration-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "read_vacuum_manifold_gauges",
+              label: "Vac",
+              params: {},
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Vac",
+                  data: {
+                    foreline_mtorr: 185.0,
+                    analyzer_utorr: 64.5,
+                    vacuum_alert: true,
+                    vacuum_pass: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "infuse_neat_calibrant_mass_axis",
+              label: "Cal",
+              params: { spray_kv: 3.5 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Cal",
+                  data: {
+                    mass_error_ppm: 18.6,
+                    neat_tic_kcps: 760.0,
+                    mass_error_alert: true,
+                    kv_valid: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "run_matrix_spike_suppression_test",
+              label: "Sup",
+              params: { flow_ul_min: 20 },
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Sup",
+                  data: {
+                    suppression_drop_pct: 78.5,
+                    matrix_recovery_pct: 21.5,
+                    suppression_alert: true,
+                    flow_valid: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const faultSvg = await screen.findByRole("img", {
+      name: "Synthetic ESI-TOF mass calibration, matrix suppression & vacuum schematic",
+    });
+    expect(
+      screen.getByText("Vacuum: MANIFOLD LEAK (64.5 µTorr · 185 mTorr)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Mass Axis: DRIFT (+18.6 ppm)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("ESI: ION SUPPRESSION (79% drop)"),
+    ).toBeInTheDocument();
+    expect(
+      faultSvg.querySelector(
+        '[fill="var(--legend-secondary)"], [stroke="var(--legend-secondary)"]',
+      ),
+    ).not.toBeNull();
+    faulted.unmount();
+
+    // Out-of-window warning priority
+    const oow = render(
+      <BenchSchematic
+        run={makeRun(
+          "mass-spec-esi-tuning-and-mass-calibration-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "infuse_neat_calibrant_mass_axis",
+              label: "Cal",
+              params: { spray_kv: 6.0 },
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Cal",
+                  data: {
+                    mass_error_ppm: 9.2,
+                    neat_tic_kcps: 780.0,
+                    mass_error_alert: true,
+                    over_kv: true,
+                    kv_valid: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "run_matrix_spike_suppression_test",
+              label: "Sup",
+              params: { flow_ul_min: 100 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Sup",
+                  data: {
+                    suppression_drop_pct: 79.0,
+                    matrix_recovery_pct: 21.0,
+                    suppression_alert: true,
+                    over_flow: true,
+                    flow_valid: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const oowSvg = await screen.findByRole("img", {
+      name: "Synthetic ESI-TOF mass calibration, matrix suppression & vacuum schematic",
+    });
+    expect(
+      screen.getByText("ESI Spray: OVER-KV (>4.2 kV)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("ESI Flow: OVER-FLOW (>40 µL/min)"),
+    ).toBeInTheDocument();
+    expect(oowSvg.textContent).not.toContain("MASS AXIS DRIFT!");
+    expect(oowSvg.textContent).not.toContain("ION SUPPRESSION!");
+    oow.unmount();
+  });
+
+  it("renders Wave 19 robotics Kalman/IMU & compliance schematic across neutral, nominal, fault, and out-of-window states without hidden-state leaks", async () => {
+    const neutral = render(
+      <BenchSchematic
+        run={makeRun("robotics-kalman-imu-and-compliance-triage", [])}
+      />,
+    );
+    const neutralSvg = await screen.findByRole("img", {
+      name: "Synthetic 2-DOF robot Kalman NIS, encoder latency & compliance schematic",
+    });
+    expect(screen.getByText("E-Stop & Clamp: Unverified")).toBeInTheDocument();
+    expect(screen.getByText("IMU & Kalman NIS: pending")).toBeInTheDocument();
+    expect(screen.getByText("Encoder Latency: pending")).toBeInTheDocument();
+    expect(screen.getByText("Contact & RMS: pending")).toBeInTheDocument();
+    expect(
+      screen.queryByText(
+        /GYRO BIAS DRIFT|LATENCY LAG|STIFFNESS CHATTER|encoder-latency-lag/,
+      ),
+    ).toBeNull();
+    expect(
+      neutralSvg.querySelectorAll(
+        'line[stroke="var(--paper)"][stroke-width="3.2"]',
+      ),
+    ).toHaveLength(4);
+    neutral.unmount();
+
+    // Nominal PASS state
+    const nominal = render(
+      <BenchSchematic
+        run={makeRun(
+          "robotics-kalman-imu-and-compliance-triage",
+          [
+            {
+              title:
+                "Synthetic 2-DOF robot Kalman estimator & compliance bench",
+              rows: [
+                [
+                  "E-stop & torque clamp scope",
+                  "PARKED SAFE (E-stop engaged, arm at home cradle, torque = 0.0 N·m)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "run_static_imu_gyro_bias_check",
+              label: "IMU",
+              params: {},
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "IMU",
+                  data: {
+                    gyro_bias_deg_s: 0.04,
+                    gyro_bias_alert: false,
+                    imu_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "run_kalman_innovation_nis_audit",
+              label: "NIS",
+              params: { sample_hz: 200 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "NIS",
+                  data: {
+                    mean_nis: 0.98,
+                    mean_innov_deg: 0.03,
+                    nis_alert: false,
+                    bias_innov_alert: false,
+                    rate_valid: true,
+                    nis_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "sweep_encoder_step_latency",
+              label: "Enc",
+              params: { step_deg: 20 },
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Enc",
+                  data: {
+                    encoder_latency_ms: 3.4,
+                    phase_lag_deg: 6.2,
+                    latency_alert: false,
+                    phase_lag_alert: false,
+                    step_valid: true,
+                    latency_pass: true,
+                    step_response: [
+                      { t_ms: 0, cmd_deg: 0, enc_deg: 0 },
+                      { t_ms: 100, cmd_deg: 20, enc_deg: 19.6 },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              index: 3,
+              name: "probe_compliant_contact_force",
+              label: "Contact",
+              params: { stiffness_n_m: 300 },
+              clock_minutes: 4,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Contact",
+                  data: {
+                    force_ripple_n: 0.34,
+                    contact_damping_zeta: 0.74,
+                    chatter_alert: false,
+                    damping_alert: false,
+                    stiffness_valid: true,
+                    contact_pass: true,
+                    force_trace: [
+                      { t_ms: 0, force_n: 0 },
+                      { t_ms: 100, force_n: 5.05 },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              index: 4,
+              name: "audit_joint_tracking_rms_margin",
+              label: "RMS",
+              params: {},
+              clock_minutes: 5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "RMS",
+                  data: {
+                    tracking_rms_deg: 0.28,
+                    tracking_alert: false,
+                    tracking_pass: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    await screen.findByRole("img", {
+      name: "Synthetic 2-DOF robot Kalman NIS, encoder latency & compliance schematic",
+    });
+    expect(
+      screen.getByText("2-DOF Arm: PARKED SAFE (0 N·m)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("IMU & Kalman NIS: PASS (NIS 0.98)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Encoder Latency: PASS (3.4 ms)"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Contact & RMS: PASS (0.28°)")).toBeInTheDocument();
+    nominal.unmount();
+
+    // Fault state
+    const faulted = render(
+      <BenchSchematic
+        run={makeRun(
+          "robotics-kalman-imu-and-compliance-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "run_static_imu_gyro_bias_check",
+              label: "IMU",
+              params: {},
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "IMU",
+                  data: { gyro_bias_deg_s: 1.92, gyro_bias_alert: true },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "run_kalman_innovation_nis_audit",
+              label: "NIS",
+              params: { sample_hz: 200 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "NIS",
+                  data: {
+                    mean_nis: 6.4,
+                    mean_innov_deg: 1.85,
+                    nis_alert: true,
+                    bias_innov_alert: true,
+                    rate_valid: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "sweep_encoder_step_latency",
+              label: "Enc",
+              params: { step_deg: 20 },
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Enc",
+                  data: {
+                    encoder_latency_ms: 46.0,
+                    phase_lag_deg: 54.0,
+                    latency_alert: true,
+                    phase_lag_alert: true,
+                    step_valid: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 3,
+              name: "probe_compliant_contact_force",
+              label: "Contact",
+              params: { stiffness_n_m: 300 },
+              clock_minutes: 4,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Contact",
+                  data: {
+                    force_ripple_n: 5.1,
+                    contact_damping_zeta: 0.09,
+                    chatter_alert: true,
+                    damping_alert: true,
+                    stiffness_valid: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const faultSvg = await screen.findByRole("img", {
+      name: "Synthetic 2-DOF robot Kalman NIS, encoder latency & compliance schematic",
+    });
+    expect(
+      screen.getByText("IMU/KF: GYRO BIAS DRIFT (+1.92 °/s · NIS 6.4)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Encoder: LATENCY LAG (46.0 ms · 54°)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Contact: STIFFNESS CHATTER (5.10 N · ζ 0.09)"),
+    ).toBeInTheDocument();
+    expect(
+      faultSvg.querySelector(
+        '[fill="var(--legend-secondary)"], [stroke="var(--legend-secondary)"]',
+      ),
+    ).not.toBeNull();
+    faulted.unmount();
+
+    // Out-of-window warning priority
+    const oow = render(
+      <BenchSchematic
+        run={makeRun(
+          "robotics-kalman-imu-and-compliance-triage",
+          [],
+          [
+            {
+              index: 0,
+              name: "run_kalman_innovation_nis_audit",
+              label: "NIS",
+              params: { sample_hz: 30 },
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "NIS",
+                  data: {
+                    mean_nis: 4.1,
+                    mean_innov_deg: 0.04,
+                    nis_alert: true,
+                    under_rate: true,
+                    rate_valid: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "sweep_encoder_step_latency",
+              label: "Enc",
+              params: { step_deg: 55 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Enc",
+                  data: {
+                    encoder_latency_ms: 21.0,
+                    phase_lag_deg: 28.0,
+                    latency_alert: true,
+                    over_step: true,
+                    step_valid: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "probe_compliant_contact_force",
+              label: "Contact",
+              params: { stiffness_n_m: 1000 },
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Contact",
+                  data: {
+                    force_ripple_n: 4.3,
+                    contact_damping_zeta: 0.14,
+                    chatter_alert: true,
+                    over_stiffness: true,
+                    stiffness_valid: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const oowSvg = await screen.findByRole("img", {
+      name: "Synthetic 2-DOF robot Kalman NIS, encoder latency & compliance schematic",
+    });
+    expect(
+      screen.getByText("Kalman Rate: UNDER-RATE (<100 Hz)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Step Sweep: OVER-STEP (>30°)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Contact Probe: OVER-STIFFNESS (>450 N/m)"),
+    ).toBeInTheDocument();
+    expect(oowSvg.textContent).not.toContain("BIAS DRIFT!");
+    expect(oowSvg.textContent).not.toContain("LATENCY LAG!");
+    expect(oowSvg.textContent).not.toContain("CONTACT CHATTER!");
+    oow.unmount();
+  });
+
+  it("covers all catalog courses in benchCatalog.ts (including Wave 15–19 courses) and registers schematics for all 44 protocols", () => {
     expect(benchCategories.map((c) => c.id)).toContain("core-science");
     expect(benchCategories).toHaveLength(5);
-    expect(benchCatalog).toHaveLength(41);
+    expect(benchCatalog).toHaveLength(44);
 
     for (const proto of benchCatalog) {
       expect(SCHEMATIC_PROTOCOLS.has(proto.id)).toBe(true);
@@ -4957,7 +5996,7 @@ describe("BenchSchematic", () => {
       })
       .sort();
 
-    expect(courseIds.length).toBeGreaterThanOrEqual(82);
+    expect(courseIds.length).toBeGreaterThanOrEqual(102);
     const unlinked = courseIds.filter(
       (id) => benchProtocolsForCourse(id).length === 0,
     );
@@ -4980,6 +6019,10 @@ describe("BenchSchematic", () => {
       "biomedical-imaging-medical-physics-diagnostics",
       "chemical-reaction-engineering-catalysis-separations",
       "epigenetics-multiomics-aging-biomarkers",
+      "cryobiology-biopreservation-low-temperature-biophysics",
+      "mass-spectrometry-proteomics-bioanalytical-instrumentation",
+      "optimal-control-state-estimation-robot-manipulation",
+      "plasma-physics-fusion-vacuum-cryogenic-systems",
     ]) {
       expect(benchProtocolsForCourse(waveCourse).length).toBeGreaterThanOrEqual(
         1,

@@ -1,7 +1,8 @@
-import { useEffect, useId, useMemo, useState } from "react";
+import { Suspense, useEffect, useId, useMemo, useState } from "react";
 import { api, errorMessage } from "../api";
 import { benchProtocolsForCourse } from "../benchCatalog";
 import { getDownstreamUnlocks, getTracksForCourse } from "../curriculumGraph";
+import { retryableLazy } from "../retryableLazy";
 import { studyToolsForCourse } from "../studyToolCatalog";
 import type {
   Attempt,
@@ -18,16 +19,42 @@ import type {
   ReviewQueue,
   Source,
 } from "../types";
-import { GradebookView } from "./GradebookView";
-import { AssessmentPlanView } from "./AssessmentPlanView";
 import { LessonStudy, LessonToc } from "./LessonStudy";
+import { ChunkErrorBoundary } from "./ChunkErrorBoundary";
 import { MarkdownReader } from "./MarkdownReader";
 import { MaturityBadge } from "./MaturityBadge";
-import { GradedAssessment } from "./GradedAssessment";
-import { PracticeAssessmentView } from "./PracticeAssessmentView";
-import { ReviewQueueView } from "./ReviewQueueView";
 import { CourseSchedule } from "./CourseSchedule";
-import { CaseStudio } from "./CaseStudio";
+
+const AssessmentPlanView = retryableLazy(() =>
+  import("./AssessmentPlanView").then((module) => ({
+    default: module.AssessmentPlanView,
+  })),
+);
+const CaseStudio = retryableLazy(() =>
+  import("./CaseStudio").then((module) => ({
+    default: module.CaseStudio,
+  })),
+);
+const GradebookView = retryableLazy(() =>
+  import("./GradebookView").then((module) => ({
+    default: module.GradebookView,
+  })),
+);
+const GradedAssessment = retryableLazy(() =>
+  import("./GradedAssessment").then((module) => ({
+    default: module.GradedAssessment,
+  })),
+);
+const PracticeAssessmentView = retryableLazy(() =>
+  import("./PracticeAssessmentView").then((module) => ({
+    default: module.PracticeAssessmentView,
+  })),
+);
+const ReviewQueueView = retryableLazy(() =>
+  import("./ReviewQueueView").then((module) => ({
+    default: module.ReviewQueueView,
+  })),
+);
 
 export function CourseWorkspace({
   id,
@@ -71,6 +98,7 @@ export function CourseWorkspace({
   const [course, setCourse] = useState<Course | null>(null);
   const [archivedVersions, setArchivedVersions] = useState<string[]>([]);
   const [lesson, setLesson] = useState<Lesson | null>(null);
+  const [lessonError, setLessonError] = useState("");
   const [progress, setProgress] = useState<Progress[]>([]);
   const [notes, setNotes] = useState<Note[]>([]);
   const [attempts, setAttempts] = useState<Attempt[]>([]);
@@ -89,12 +117,16 @@ export function CourseWorkspace({
   >(null);
   const [reviewQueue, setReviewQueue] = useState<ReviewQueue | null>(null);
   const [reviewError, setReviewError] = useState("");
+  const [gradebookError, setGradebookError] = useState("");
+  const [gradebookRetryKey, setGradebookRetryKey] = useState(0);
+  const [courseError, setCourseError] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const readingProgressLabelId = useId();
   useEffect(() => {
     let active = true;
     setCourse(null);
+    setCourseError("");
     setError("");
     setActiveGradedAssessmentId(null);
     setActivePracticeAssessmentId(null);
@@ -103,7 +135,7 @@ export function CourseWorkspace({
         if (active) setCourse(data);
       })
       .catch((error) => {
-        if (active) setError(errorMessage(error));
+        if (active) setCourseError(errorMessage(error));
       });
     return () => {
       active = false;
@@ -128,8 +160,12 @@ export function CourseWorkspace({
     };
   }, [id, enrolled, archivedVersion]);
   useEffect(() => {
+    setError("");
+  }, [id, archivedVersion, lessonId, showGradebook, showReview, showCases]);
+  useEffect(() => {
     let active = true;
     setLesson(null);
+    setLessonError("");
     if (lessonId)
       (archivedVersion
         ? api.archivedLesson(id, archivedVersion, lessonId)
@@ -139,27 +175,35 @@ export function CourseWorkspace({
           if (active) setLesson(data);
         })
         .catch((error) => {
-          if (active) setError(errorMessage(error));
+          if (active) setLessonError(errorMessage(error));
         });
     return () => {
       active = false;
     };
   }, [id, archivedVersion, lessonId]);
+  const isCurrentEnrolled = Boolean(
+    !archivedVersion &&
+    enrolled &&
+    course &&
+    (!enrollmentVersion || enrollmentVersion === course.version),
+  );
+  const needsNotes = isCurrentEnrolled && Boolean(lessonId);
+  const needsAttempts =
+    isCurrentEnrolled && (Boolean(lessonId) || showGradebook);
+  const needsGradebook = isCurrentEnrolled && showGradebook;
+
   useEffect(() => {
     let active = true;
-    if (
-      archivedVersion ||
-      !enrolled ||
-      !course ||
-      (enrollmentVersion && enrollmentVersion !== course.version)
-    ) {
+    if (!isCurrentEnrolled) {
       setProgress([]);
       setNotes([]);
       setAttempts([]);
       setGradebook(null);
+      setGradebookError("");
       setAssessmentPlan(null);
       setGradedSubmissions([]);
       setReviewQueue(null);
+      setReviewError("");
       return;
     }
     setReviewError("");
@@ -171,40 +215,79 @@ export function CourseWorkspace({
       .catch((error) => {
         if (active) setReviewError(errorMessage(error));
       });
-    Promise.all([
-      api.progress(id),
-      api.notes(id),
-      api.attempts(id),
-      api.gradebook(id),
-      api.assessmentPlan(id),
-      api.gradedSubmissions(id),
-    ])
-      .then(
-        ([
-          progress,
-          notes,
-          attempts,
-          gradebook,
-          assessmentPlan,
-          gradedSubmissions,
-        ]) => {
-          if (active) {
-            setProgress(progress);
-            setNotes(notes);
-            setAttempts(attempts);
-            setGradebook(gradebook);
-            setAssessmentPlan(assessmentPlan);
-            setGradedSubmissions(gradedSubmissions);
-          }
-        },
-      )
+    api
+      .progress(id)
+      .then((progressData) => {
+        if (active) setProgress(progressData);
+      })
       .catch((error) => {
         if (active) setError(errorMessage(error));
       });
     return () => {
       active = false;
     };
-  }, [id, archivedVersion, enrolled, course, enrollmentVersion]);
+  }, [id, isCurrentEnrolled, course?.version]);
+
+  useEffect(() => {
+    let active = true;
+    if (!needsNotes) return;
+    api
+      .notes(id)
+      .then((notesData) => {
+        if (active) setNotes(notesData);
+      })
+      .catch((error) => {
+        if (active) setError(errorMessage(error));
+      });
+    return () => {
+      active = false;
+    };
+  }, [id, needsNotes, course?.version]);
+
+  useEffect(() => {
+    let active = true;
+    if (!needsAttempts) return;
+    api
+      .attempts(id)
+      .then((attemptsData) => {
+        if (active) setAttempts(attemptsData);
+      })
+      .catch((error) => {
+        if (active) setError(errorMessage(error));
+      });
+    return () => {
+      active = false;
+    };
+  }, [id, needsAttempts, course?.version]);
+
+  useEffect(() => {
+    let active = true;
+    if (!needsGradebook) return;
+    setGradebookError("");
+    Promise.all([
+      api.gradebook(id),
+      api.assessmentPlan(id),
+      api.gradedSubmissions(id),
+    ])
+      .then(([gradebookData, assessmentPlanData, gradedSubmissionsData]) => {
+        if (active) {
+          setGradebook(gradebookData);
+          setAssessmentPlan(assessmentPlanData);
+          setGradedSubmissions(gradedSubmissionsData);
+        }
+      })
+      .catch((error) => {
+        if (active) {
+          setGradebook(null);
+          setAssessmentPlan(null);
+          setGradedSubmissions([]);
+          setGradebookError(errorMessage(error));
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [id, needsGradebook, course?.version, gradebookRetryKey]);
   useEffect(() => {
     if (!showGradebook || !assessmentId) {
       setActiveGradedAssessmentId(null);
@@ -269,7 +352,11 @@ export function CourseWorkspace({
       variantToken,
     );
     setAttempts((previous) => [...previous, attempt]);
-    setGradebook(await api.gradebook(id));
+    if (showGradebook) {
+      setGradebook(await api.gradebook(id));
+    } else {
+      setGradebook(null);
+    }
     return attempt;
   }
   async function requestAppeal(attemptId: string, reason: string) {
@@ -281,7 +368,11 @@ export function CourseWorkspace({
           : attempt,
       ),
     );
-    setGradebook(await api.gradebook(id));
+    if (showGradebook) {
+      setGradebook(await api.gradebook(id));
+    } else {
+      setGradebook(null);
+    }
     return appeal;
   }
   async function refreshAfterGradedSubmission(submission: GradedSubmission) {
@@ -427,9 +518,9 @@ export function CourseWorkspace({
     return (
       <>
         <h1>Course workspace</h1>
-        {error ? (
+        {courseError ? (
           <p className="error" role="alert">
-            {error}
+            {courseError}
           </p>
         ) : (
           <p role="status">Loading course…</p>
@@ -818,18 +909,25 @@ export function CourseWorkspace({
         )}
         <div className="workspace-main">
           {showCases ? (
-            <CaseStudio
-              key={`${course.version}:${enrolled}`}
-              course={course}
-              enrolled={enrolled && hasSession}
-              enabled={
-                enrolled &&
-                hasSession &&
-                !needsVersionReview &&
-                !archivedVersion
-              }
-              archived={!!archivedVersion}
-            />
+            <ChunkErrorBoundary
+              key={`cases:${course.id}:${course.version}`}
+              label="case studio"
+            >
+              <Suspense fallback={<p role="status">Loading case studio…</p>}>
+                <CaseStudio
+                  key={`${course.version}:${enrolled}`}
+                  course={course}
+                  enrolled={enrolled && hasSession}
+                  enabled={
+                    enrolled &&
+                    hasSession &&
+                    !needsVersionReview &&
+                    !archivedVersion
+                  }
+                  archived={!!archivedVersion}
+                />
+              </Suspense>
+            </ChunkErrorBoundary>
           ) : archivedVersion ? (
             lessonId ? (
               lesson ? (
@@ -858,6 +956,13 @@ export function CourseWorkspace({
                   nextLesson={nextLesson}
                   showToc={false}
                 />
+              ) : lessonError ? (
+                <section className="card">
+                  <h2>Archived lesson unavailable</h2>
+                  <p role="alert" className="error">
+                    {lessonError}
+                  </p>
+                </section>
               ) : (
                 <p role="status">Loading archived lesson…</p>
               )
@@ -895,75 +1000,104 @@ export function CourseWorkspace({
               </>
             )
           ) : showGradebook ? (
-            enrolled && !needsVersionReview && gradebook ? (
-              <>
-                {assessmentPlan && (
-                  <AssessmentPlanView
-                    plan={assessmentPlan}
-                    onOpenAssessment={(assessmentId) => {
-                      setActivePracticeAssessmentId(null);
-                      setActiveGradedAssessmentId(assessmentId);
-                    }}
-                    onOpenPractice={(assessmentId) => {
-                      setActiveGradedAssessmentId(null);
-                      setActivePracticeAssessmentId(assessmentId);
-                    }}
-                  />
-                )}
-                {activeGradedAssessmentId && (
-                  <GradedAssessment
-                    key={activeGradedAssessmentId}
-                    courseId={id}
-                    assessmentId={activeGradedAssessmentId}
-                    enabled={enrolled && !needsVersionReview}
-                    history={gradedSubmissions}
-                    onSubmitted={refreshAfterGradedSubmission}
-                    onAppeal={requestGradedAppeal}
-                  />
-                )}
-                {activePracticeAssessmentId && (
-                  <PracticeAssessmentView
-                    key={activePracticeAssessmentId}
-                    courseId={id}
-                    assessmentId={activePracticeAssessmentId}
-                    enabled={enrolled && !needsVersionReview}
+            enrolled && !needsVersionReview && !gradebookError && gradebook ? (
+              <ChunkErrorBoundary
+                key={`gradebook:${course.id}`}
+                resetKey={`gradebook:${course.id}:${activeGradedAssessmentId ?? ""}:${activePracticeAssessmentId ?? ""}`}
+                label="practice gradebook"
+              >
+                <Suspense
+                  fallback={<p role="status">Loading practice gradebook…</p>}
+                >
+                  {assessmentPlan && (
+                    <AssessmentPlanView
+                      plan={assessmentPlan}
+                      onOpenAssessment={(assessmentId) => {
+                        setActivePracticeAssessmentId(null);
+                        setActiveGradedAssessmentId(assessmentId);
+                      }}
+                      onOpenPractice={(assessmentId) => {
+                        setActiveGradedAssessmentId(null);
+                        setActivePracticeAssessmentId(assessmentId);
+                      }}
+                    />
+                  )}
+                  {activeGradedAssessmentId && (
+                    <GradedAssessment
+                      key={activeGradedAssessmentId}
+                      courseId={id}
+                      assessmentId={activeGradedAssessmentId}
+                      enabled={enrolled && !needsVersionReview}
+                      history={gradedSubmissions}
+                      onSubmitted={refreshAfterGradedSubmission}
+                      onAppeal={requestGradedAppeal}
+                    />
+                  )}
+                  {activePracticeAssessmentId && (
+                    <PracticeAssessmentView
+                      key={activePracticeAssessmentId}
+                      courseId={id}
+                      assessmentId={activePracticeAssessmentId}
+                      enabled={enrolled && !needsVersionReview}
+                      attempts={attempts}
+                      onSubmit={submit}
+                      onAppeal={requestAppeal}
+                      onClose={() => {
+                        setActivePracticeAssessmentId(null);
+                        if (assessmentId) {
+                          window.location.hash = `${courseLink}/gradebook`;
+                        }
+                      }}
+                    />
+                  )}
+                  <GradebookView
+                    gradebook={gradebook}
                     attempts={attempts}
-                    onSubmit={submit}
-                    onAppeal={requestAppeal}
-                    onClose={() => {
-                      setActivePracticeAssessmentId(null);
-                      if (assessmentId) {
-                        window.location.hash = `${courseLink}/gradebook`;
-                      }
-                    }}
+                    course={course}
                   />
-                )}
-                <GradebookView
-                  gradebook={gradebook}
-                  attempts={attempts}
-                  course={course}
-                />
-              </>
+                </Suspense>
+              </ChunkErrorBoundary>
             ) : (
               <section className="card">
                 <h2>Practice gradebook</h2>
-                <p>
-                  {needsVersionReview
-                    ? "Update your enrollment to access current practice tools. Prior attempts and feedback remain available after the update."
-                    : enrolled
-                      ? "Loading saved practice evidence…"
-                      : "Enroll to view your practice attempts and gradebook."}
-                </p>
+                {gradebookError && enrolled && !needsVersionReview ? (
+                  <div className="error" role="alert">
+                    <p>{gradebookError}</p>
+                    <button
+                      type="button"
+                      onClick={() => setGradebookRetryKey((value) => value + 1)}
+                    >
+                      Retry
+                    </button>
+                  </div>
+                ) : needsVersionReview ? (
+                  <p>
+                    Update your enrollment to access current practice tools.
+                    Prior attempts and feedback remain available after the
+                    update.
+                  </p>
+                ) : enrolled ? (
+                  <p role="status">Loading saved practice evidence…</p>
+                ) : (
+                  <p>Enroll to view your practice attempts and gradebook.</p>
+                )}
               </section>
             )
           ) : showReview ? (
             enrolled && !needsVersionReview && reviewQueue ? (
-              <ReviewQueueView
-                courseId={id}
-                queue={reviewQueue}
-                enabled={enrolled && !needsVersionReview}
-                onRate={rateCard}
-              />
+              <ChunkErrorBoundary
+                key={`review:${course.id}`}
+                label="review queue"
+              >
+                <Suspense fallback={<p role="status">Loading review queue…</p>}>
+                  <ReviewQueueView
+                    courseId={id}
+                    queue={reviewQueue}
+                    enabled={enrolled && !needsVersionReview}
+                    onRate={rateCard}
+                  />
+                </Suspense>
+              </ChunkErrorBoundary>
             ) : (
               <section className="card">
                 <h2>Spaced retrieval review</h2>
@@ -1012,6 +1146,13 @@ export function CourseWorkspace({
                 nextLesson={nextLesson}
                 showToc={false}
               />
+            ) : lessonError ? (
+              <section className="card">
+                <h2>Lesson unavailable</h2>
+                <p role="alert" className="error">
+                  {lessonError}
+                </p>
+              </section>
             ) : (
               <p role="status">Loading lesson…</p>
             )

@@ -1,4 +1,4 @@
-"""Robotics and Mechatronics 0.3.0 package validation, provenance, CSV & independent recalculations."""
+"""Robotics and Mechatronics 0.4.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from tests.content._symbolic_graph_helpers import assert_structured_rubric_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/robotics-mechatronics"
@@ -402,7 +403,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_robotics_mechatronics_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.4.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -416,8 +417,13 @@ def test_robotics_mechatronics_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["mechanical-design"]
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 120 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
+    for assessment in MANIFEST["assessments"]:
+        if assessment["question_ids"]:
+            assert assessment["points"] == sum(
+                BANK[qid]["points"] for qid in assessment["question_ids"]
+            ), assessment["id"]
     assert {qid for qid, q in BANK.items() if q["type"] == "symbolic"} == {
         f"{CID}-7:symbolic-reflected-inertia",
         f"{CID}-7:symbolic-motor-speed-torque",
@@ -425,6 +431,10 @@ def test_robotics_mechatronics_package_structure_provenance_and_exclusions():
     assert {qid for qid, q in BANK.items() if q["type"] == "graph"} == {
         f"{CID}-7:motor-torque-speed-graph",
         f"{CID}-9:trapezoidal-velocity-graph",
+    }
+    assert {qid for qid, q in BANK.items() if q["type"] == "structured"} == {
+        f"{CID}-11:impedance-damping-passivity-audit-structured",
+        f"{CID}-14:manipulability-torque-saturation-budget-structured",
     }
     assert set(expected_numeric_map()) == {
         qid for qid, q in BANK.items() if q["type"] == "numeric"
@@ -692,3 +702,13 @@ def test_robotics_mechatronics_graph_items_grade(qid: str):
     assert res_ok.correct and res_ok.score == pytest.approx(item["points"]), qid
     res_bad = grade(item, AttemptRequest(response=wrong))
     assert not res_bad.correct and res_bad.score == 0, qid
+
+
+def test_robotics_mechatronics_structured_items_grade():
+    assert_structured_rubric_items(
+        BANK,
+        (
+            f"{CID}-11:impedance-damping-passivity-audit-structured",
+            f"{CID}-14:manipulability-torque-saturation-budget-structured",
+        ),
+    )

@@ -1,30 +1,60 @@
-import type { StudyToolCategory } from "../studyToolCatalog";
+import {
+  studyToolCatalog,
+  type StudyToolChunkKey,
+  type StudyToolId,
+} from "../studyToolCatalog";
 import type { StudyToolCategoryModule } from "./shared";
 
-const categoryCache = new Map<StudyToolCategory, StudyToolCategoryModule>();
-const pendingLoads = new Map<
-  StudyToolCategory,
+export type { StudyToolChunkKey };
+
+const CHUNK_MODULE_NAMES: Record<StudyToolChunkKey, string> = {
+  foundational: "foundationalTools",
+  regenerative: "regenerativeTools",
+  "autonomous-labs": "autonomousTools",
+  "facilities-core": "facilitiesCoreTools",
+  "facilities-energy-nuclear": "facilitiesEnergyNuclearTools",
+};
+
+const CHUNK_BY_TOOL_ID = new Map<StudyToolId, StudyToolChunkKey>(
+  studyToolCatalog.map((meta) => [meta.id, meta.chunk]),
+);
+
+const chunkCache = new Map<StudyToolChunkKey, StudyToolCategoryModule>();
+const pendingChunkLoads = new Map<
+  StudyToolChunkKey,
   Promise<StudyToolCategoryModule>
 >();
 
-export function getCachedStudyToolCategory(
-  category: StudyToolCategory,
-): StudyToolCategoryModule | null {
-  return categoryCache.get(category) ?? null;
+export function studyToolChunkModuleName(chunkKey: StudyToolChunkKey): string {
+  return CHUNK_MODULE_NAMES[chunkKey];
 }
 
-export function loadStudyToolCategory(
-  category: StudyToolCategory,
+export function studyToolChunkForTool(toolId: StudyToolId): StudyToolChunkKey {
+  const chunkKey = CHUNK_BY_TOOL_ID.get(toolId);
+  if (!chunkKey) {
+    console.error(
+      `Study tool "${toolId}" is not registered in studyToolCatalog.`,
+    );
+    throw new Error(
+      `Study tool "${toolId}" is not registered in studyToolCatalog.`,
+    );
+  }
+  return chunkKey;
+}
+
+function loadChunk(
+  chunkKey: StudyToolChunkKey,
 ): Promise<StudyToolCategoryModule> {
-  const cached = categoryCache.get(category);
+  const cached = chunkCache.get(chunkKey);
   if (cached) return Promise.resolve(cached);
 
-  const pending = pendingLoads.get(category);
+  const pending = pendingChunkLoads.get(chunkKey);
   if (pending) return pending;
 
+  const moduleName = studyToolChunkModuleName(chunkKey);
   const loadPromise = (async () => {
     let mod: StudyToolCategoryModule;
-    switch (category) {
+    switch (chunkKey) {
       case "foundational":
         mod = (await import("./foundationalTools")).foundationalCategoryModule;
         break;
@@ -34,30 +64,47 @@ export function loadStudyToolCategory(
       case "autonomous-labs":
         mod = (await import("./autonomousTools")).autonomousCategoryModule;
         break;
-      case "facilities-nuclear":
-        mod = (await import("./facilitiesTools")).facilitiesCategoryModule;
+      case "facilities-core":
+        mod = (await import("./facilitiesCoreTools")).facilitiesCoreSubmodule;
+        break;
+      case "facilities-energy-nuclear":
+        mod = (await import("./facilitiesEnergyNuclearTools"))
+          .facilitiesEnergyNuclearSubmodule;
         break;
     }
-    categoryCache.set(category, mod);
+    chunkCache.set(chunkKey, mod);
     return mod;
   })()
     .catch((error: unknown) => {
       console.warn(
-        `Failed to load study tool category "${category}"`,
+        `Failed to load study tool chunk "${moduleName}"`,
         error instanceof Error ? error.name : "error",
       );
-      pendingLoads.delete(category);
       throw error;
     })
     .finally(() => {
-      pendingLoads.delete(category);
+      pendingChunkLoads.delete(chunkKey);
     });
 
-  pendingLoads.set(category, loadPromise);
+  pendingChunkLoads.set(chunkKey, loadPromise);
   return loadPromise;
 }
 
-export function clearStudyToolCategoryCache(): void {
-  categoryCache.clear();
-  pendingLoads.clear();
+export function getCachedStudyToolChunkForTool(
+  toolId: StudyToolId,
+): StudyToolCategoryModule | null {
+  const chunkKey = studyToolChunkForTool(toolId);
+  return chunkCache.get(chunkKey) ?? null;
+}
+
+export function loadStudyToolChunkForTool(
+  toolId: StudyToolId,
+): Promise<StudyToolCategoryModule> {
+  const chunkKey = studyToolChunkForTool(toolId);
+  return loadChunk(chunkKey);
+}
+
+export function clearStudyToolChunkCache(): void {
+  chunkCache.clear();
+  pendingChunkLoads.clear();
 }

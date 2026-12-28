@@ -1,6 +1,6 @@
 # Molecular Biology Scope Crosswalk
 
-This crosswalk covers `molecular-biology` version `0.3.0` (14 proposed weeks, 17 modules/lessons, 118 public practice items including +2 AST-allowlisted `symbolic` and +2 fixed-axis `graph` items added on 2026-12-25 across Modules 5 and 11, preserving 30 seeded variants, 80 retrieval cards, and 6 Case studio self-checks; Wave 6I quantitative deepening of modules 01–12 updated 2026-12-20). It is an AI-assisted comparison against official public MIT OpenCourseWare and OpenStax Biology 2e comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or clinical validation.
+This crosswalk covers `molecular-biology` version `0.4.0` (14 proposed weeks, 17 modules/lessons, 120 public practice items including +2 AST-allowlisted `symbolic` and +2 fixed-axis `graph` items added on 2026-12-25 across Modules 5 and 11 and +2 multi-criterion `structured` analytic-rubric items added on 2026-12-26 across Lessons 14 and 16, preserving 30 seeded variants, 80 retrieval cards, and 6 Case studio self-checks; Wave 6I quantitative deepening of modules 01–12 updated 2026-12-20). It is an AI-assisted comparison against official public MIT OpenCourseWare and OpenStax Biology 2e comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or clinical validation.
 
 ## Comparator boundaries
 

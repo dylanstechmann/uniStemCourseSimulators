@@ -328,6 +328,7 @@ describe("lesson note saving", () => {
       {
         id: "dilution",
         category: "foundational",
+        chunk: "foundational",
         title: "Dilution",
         description: "Dilution calculator.",
         courseIds: ["tools-only-course"],

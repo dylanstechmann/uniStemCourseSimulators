@@ -15,7 +15,10 @@ import type {
 
 beforeAll(async () => {
   await Promise.all([
+    import("./components/AccountPanel"),
     import("./components/CourseWorkspace"),
+    import("./components/DailyReviewHub"),
+    import("./components/MyLearningView"),
     import("./components/StudyTools"),
     import("./components/BenchPractice"),
     import("./components/MathMarkdown"),
@@ -1721,6 +1724,10 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
           new_cards: 0,
           scheduled_cards: 5,
           total_cards: 12,
+          attempted_questions: 3,
+          total_questions: 15,
+          next_lesson_id: "biophysics-5",
+          next_lesson_title: "Membrane potentials",
         },
       ],
     });
@@ -1960,6 +1967,10 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
         new_cards: number;
         scheduled_cards: number;
         total_cards: number;
+        attempted_questions: number;
+        total_questions: number;
+        next_lesson_id: string | null;
+        next_lesson_title: string | null;
       }[];
     }) => void;
     const userBSummaryPromise = new Promise<{
@@ -1971,6 +1982,10 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
         new_cards: number;
         scheduled_cards: number;
         total_cards: number;
+        attempted_questions: number;
+        total_questions: number;
+        next_lesson_id: string | null;
+        next_lesson_title: string | null;
       }[];
     }>((resolve) => {
       resolveUserBSummary = resolve;
@@ -1988,6 +2003,10 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
             new_cards: 0,
             scheduled_cards: 5,
             total_cards: 10,
+            attempted_questions: 4,
+            total_questions: 12,
+            next_lesson_id: "biophysics-10",
+            next_lesson_title: "Polymer mechanics",
           },
         ],
       })
@@ -2043,6 +2062,10 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
             new_cards: 8,
             scheduled_cards: 0,
             total_cards: 8,
+            attempted_questions: 0,
+            total_questions: 12,
+            next_lesson_id: "biophysics-2",
+            next_lesson_title: "Thermal fluctuations",
           },
         ],
       });
@@ -2222,5 +2245,140 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
     expect(
       screen.getByRole("heading", { name: dlsProtocol.title }),
     ).toBeInTheDocument();
+  });
+
+  it("routes #/review to DailyReviewHub and highlights Daily review in the sidebar navigation", async () => {
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: { id: "guest-review", email: null, is_guest: true },
+      csrf_token: "token",
+    });
+    vi.spyOn(api, "courses").mockResolvedValue([]);
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    vi.spyOn(api, "curriculum").mockResolvedValue({
+      schema_version: "1.0",
+      description: "Test map",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+    });
+    vi.spyOn(api, "enrollments").mockResolvedValue([]);
+    vi.spyOn(api, "bookmarks").mockResolvedValue([]);
+    vi.spyOn(api, "dailyReviewQueue").mockResolvedValue({
+      policy_version: "retrieval-schedule-v1",
+      policy: "Self-rated spaced retrieval.",
+      generated_at: "2026-12-26T12:00:00Z",
+      counts: { due: 0, new: 0, upcoming: 0 },
+      limit: 40,
+      due: [],
+      new: [],
+      limitations: "Ratings schedule study timing only.",
+    });
+
+    window.location.hash = "/review";
+    render(<App />);
+
+    expect(
+      await screen.findByRole("heading", { name: "Daily review", level: 1 }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Daily review" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+  });
+
+  it("clears stale learningSummary counts when a subsequent learningSummary fetch fails on revisit", async () => {
+    const user = userEvent.setup();
+    const bioCourse: Course = {
+      id: "biophysics",
+      title: "Biophysics",
+      description: "Mechanics and transport in living systems.",
+      domain: "Life sciences",
+      level: "Year 3",
+      maturity: "partial",
+      version: "0.3.0",
+      lesson_count: 10,
+      limitations: [],
+      prerequisites: {
+        course_ids: [],
+        recommended_course_ids: [],
+        concurrent_course_ids: [],
+        knowledge: [],
+        statement: "",
+      },
+      outcomes: [],
+      lesson_objectives: [],
+      modules: [],
+      weeks: [],
+      syllabus_markdown: "Biophysics syllabus.",
+      license: "CC-BY-4.0",
+      review_status: "unreviewed",
+      assessment_policy: {},
+    };
+
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: { id: "guest-stale", email: null, is_guest: true },
+      csrf_token: "token",
+    });
+    vi.spyOn(api, "courses").mockResolvedValue([bioCourse]);
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    vi.spyOn(api, "curriculum").mockResolvedValue({
+      schema_version: "1.0",
+      description: "Test map",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+    });
+    vi.spyOn(api, "enrollments").mockResolvedValue([
+      {
+        course_id: "biophysics",
+        content_version: "0.3.0",
+        created_at: "2026-01-01T00:00:00Z",
+      },
+    ]);
+    vi.spyOn(api, "bookmarks").mockResolvedValue([]);
+    vi.spyOn(api, "learningSummary")
+      .mockResolvedValueOnce({
+        courses: [
+          {
+            course_id: "biophysics",
+            completed_lessons: 4,
+            total_lessons: 10,
+            due_cards: 7,
+            new_cards: 0,
+            scheduled_cards: 5,
+            total_cards: 12,
+            attempted_questions: 3,
+            total_questions: 15,
+            next_lesson_id: "biophysics-5",
+            next_lesson_title: "Membrane potentials",
+          },
+        ],
+      })
+      .mockRejectedValueOnce(new ApiError("Service unavailable", 503));
+
+    window.location.hash = "/learning";
+    render(<App />);
+
+    expect(await screen.findByText("7 cards due")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Start daily review (7 due)" }),
+    ).toBeInTheDocument();
+
+    // Navigate away and back to trigger a second summary fetch that rejects
+    await user.click(screen.getByRole("link", { name: "Course catalog" }));
+    await screen.findByRole("heading", { name: "Course catalog" });
+
+    await user.click(screen.getByRole("link", { name: /My learning/ }));
+    expect(
+      await screen.findByText(
+        "Per-course reading and review counts are temporarily unavailable.",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("7 cards due")).toBeNull();
+    expect(
+      screen.queryByRole("link", { name: "Start daily review (7 due)" }),
+    ).toBeNull();
+    expect(screen.queryByText("4 / 10 lessons marked read")).toBeNull();
   });
 });

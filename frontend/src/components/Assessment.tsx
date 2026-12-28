@@ -1,7 +1,14 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { errorMessage } from "../api";
+import {
+  checkSymbolicExpressionSyntax,
+  countLexicalSignificantFigures,
+  isNumericUnitRequired,
+  normalizeNumericInput,
+} from "../questionValidation";
 import type { Appeal, Attempt, Question } from "../types";
 import { FeedbackView } from "./FeedbackView";
+import { SignificantFigureCounter } from "./SignificantFigureCounter";
 
 function fileAsBase64(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -24,82 +31,18 @@ function fileAsBase64(file: File): Promise<string> {
   });
 }
 
-const SUPERSCRIPT_DIGITS: Record<string, string> = {
-  "⁰": "0",
-  "¹": "1",
-  "²": "2",
-  "³": "3",
-  "⁴": "4",
-  "⁵": "5",
-  "⁶": "6",
-  "⁷": "7",
-  "⁸": "8",
-  "⁹": "9",
-  "⁻": "-",
-  "⁺": "+",
-};
-
-function plainExponent(exponent: string): string {
-  return Array.from(
-    exponent,
-    (character) => SUPERSCRIPT_DIGITS[character] ?? character,
-  ).join("");
-}
-
-function combineStackedPowers(text: string): string {
-  let combined = text;
-  for (let pass = 0; pass < 8; pass += 1) {
-    const next = combined.replace(
-      /e([+-]?\d+)e([+-]?\d+)/g,
-      (_match, first: string, second: string) =>
-        `e${Number(first) + Number(second)}`,
-    );
-    if (next === combined) break;
-    combined = next;
-  }
-  return combined;
-}
-
-function normalizeNumericInput(text: string): string {
-  const normalized = text
-    .replace(/[\u00a0\u202f]/g, " ")
-    .replace(/[\u2212\u2013\u2014]/g, "-")
-    .replace(
-      /(?<=[\d.])\s*[×xX*·⋅]\s*10(?!\d)(?:\s*(?:(?:\^|\*\*)\s*([+-]?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)))?/g,
-      (_match, caret: string | undefined, superscript: string | undefined) =>
-        `e${plainExponent(caret ?? superscript ?? "1")}`,
-    )
-    .replace(
-      /(?<=[\d.])\s+10(?!\d)\s*(?:(?:\^|\*\*)\s*([+-]?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+))/g,
-      (_match, caret: string | undefined, superscript: string | undefined) =>
-        `e${plainExponent(caret ?? superscript ?? "")}`,
-    )
-    .replace(
-      /^([+-]?)10(?!\d)\s*(?:(?:\^|\*\*)\s*([+-]?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+))/,
-      (
-        _match,
-        sign: string,
-        caret: string | undefined,
-        superscript: string | undefined,
-      ) => `${sign}1e${plainExponent(caret ?? superscript ?? "")}`,
-    )
-    .replace(
-      /(?<=[\d.])\s*[×xX*·⋅]\s*10(?!\d)(?:\s*(?:(?:\^|\*\*)\s*([+-]?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)|([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)))?/g,
-      (_match, caret: string | undefined, superscript: string | undefined) =>
-        `e${plainExponent(caret ?? superscript ?? "1")}`,
-    );
-  return combineStackedPowers(normalized);
-}
-
 function GraphResponse({
   question,
   values,
+  showAllValidation,
   onChange,
 }: {
   question: Question;
   values: Record<string, { x: string; y: string }>;
+  showAllValidation: boolean;
   onChange: (pointId: string, coordinate: "x" | "y", value: string) => void;
 }) {
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
   const graph = question.graph_spec;
   if (!graph) return null;
   const width = 640;
@@ -306,22 +249,52 @@ function GraphResponse({
             <div className="input-grid">
               {(["x", "y"] as const).map((coordinate) => {
                 const axis = coordinate === "x" ? xAxis : yAxis;
+                const fieldKey = `${point.id}_${coordinate}`;
                 const inputId = `${question.id}-${point.id}-${coordinate}`;
+                const errorId = `${inputId}-bounds-error`;
+                const rawCoordinate = values[point.id]?.[coordinate] ?? "";
+                const trimmedCoordinate = rawCoordinate.trim();
+                let boundsError: string | null = null;
+                if (trimmedCoordinate !== "") {
+                  const parsed = Number(trimmedCoordinate);
+                  if (!Number.isFinite(parsed)) {
+                    boundsError = `Enter a finite coordinate between ${formatted(axis.minimum)} and ${formatted(axis.maximum)}.`;
+                  } else if (parsed < axis.minimum || parsed > axis.maximum) {
+                    boundsError = `Value ${formatted(parsed)} is outside the ${axis.label} axis bounds (${formatted(axis.minimum)} to ${formatted(axis.maximum)}).`;
+                  }
+                }
+                const showBoundsError =
+                  Boolean(boundsError) &&
+                  (showAllValidation || Boolean(touched[fieldKey]));
                 return (
                   <div key={coordinate}>
                     <label htmlFor={inputId}>{axis.label} coordinate</label>
                     <input
                       id={inputId}
-                      name={`${point.id}_${coordinate}`}
+                      name={fieldKey}
                       type="number"
                       inputMode="decimal"
                       step="any"
-                      value={values[point.id]?.[coordinate] ?? ""}
+                      value={rawCoordinate}
                       onChange={(event) =>
                         onChange(point.id, coordinate, event.target.value)
                       }
+                      onBlur={() =>
+                        setTouched((previous) =>
+                          previous[fieldKey]
+                            ? previous
+                            : { ...previous, [fieldKey]: true },
+                        )
+                      }
+                      aria-invalid={showBoundsError ? "true" : "false"}
+                      aria-describedby={showBoundsError ? errorId : undefined}
                       autoComplete="off"
                     />
+                    {showBoundsError && boundsError ? (
+                      <small id={errorId} className="field-error">
+                        Error: {boundsError}
+                      </small>
+                    ) : null}
                   </div>
                 );
               })}
@@ -369,6 +342,58 @@ export function Assessment({
   const [appealBusy, setAppealBusy] = useState(false);
   const [appealError, setAppealError] = useState("");
   const [error, setError] = useState("");
+  const [symbolicInteracted, setSymbolicInteracted] = useState(false);
+  const [graphSubmitted, setGraphSubmitted] = useState(false);
+  const symbolicInputRef = useRef<HTMLInputElement>(null);
+  const chipsGroupRef = useRef<HTMLDivElement | null>(null);
+  const pendingCaretRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (pendingCaretRef.current === null) return;
+    const caret = pendingCaretRef.current;
+    pendingCaretRef.current = null;
+    const input = symbolicInputRef.current;
+    if (input) {
+      input.focus();
+      try {
+        input.setSelectionRange(caret, caret);
+      } catch {
+        // Ignore selection range errors on unsupported inputs.
+      }
+    }
+  }, [value]);
+
+  function insertSymbolicVariable(variable: string) {
+    const input = symbolicInputRef.current;
+    const start = input?.selectionStart ?? value.length;
+    const end = input?.selectionEnd ?? value.length;
+    const nextValue = `${value.slice(0, start)}${variable}${value.slice(end)}`;
+    const nextCaret = start + variable.length;
+    if (nextValue === value) {
+      input?.focus();
+      try {
+        input?.setSelectionRange(nextCaret, nextCaret);
+      } catch {
+        // Ignore selection range errors on unsupported inputs.
+      }
+      return;
+    }
+    pendingCaretRef.current = nextCaret;
+    setValue(nextValue);
+    input?.focus();
+  }
+
+  const unitRequired = isNumericUnitRequired(question);
+
+  const symbolicWarning =
+    question.type === "symbolic" && symbolicInteracted
+      ? checkSymbolicExpressionSyntax(value, question.symbolic_variables)
+      : null;
+
+  const numericSigFigs =
+    question.type === "numeric" && question.significant_figures
+      ? countLexicalSignificantFigures(value)
+      : null;
   const graphResponse = Object.fromEntries(
     Object.entries(graphResponses)
       .flatMap(([pointId, point]) => [
@@ -388,9 +413,12 @@ export function Assessment({
       setError("Select at least one option before submitting.");
       return;
     }
-    if (question.type === "symbolic" && !value.trim()) {
-      setError("Enter an algebraic expression before submitting.");
-      return;
+    if (question.type === "symbolic") {
+      setSymbolicInteracted(true);
+      if (!value.trim()) {
+        setError("Enter an algebraic expression before submitting.");
+        return;
+      }
     }
     if (
       question.type === "numeric" &&
@@ -399,7 +427,7 @@ export function Assessment({
       setError("Enter a finite numerical value.");
       return;
     }
-    if (question.type === "numeric" && question.unit && !unit.trim()) {
+    if (question.type === "numeric" && unitRequired && !unit.trim()) {
       setError("Enter the unit for this quantity.");
       return;
     }
@@ -430,9 +458,12 @@ export function Assessment({
       setError("Enter or select at least one field before submitting.");
       return;
     }
-    if (question.type === "graph" && Object.keys(graphResponse).length === 0) {
-      setError("Enter at least one graph coordinate before submitting.");
-      return;
+    if (question.type === "graph") {
+      setGraphSubmitted(true);
+      if (Object.keys(graphResponse).length === 0) {
+        setError("Enter at least one graph coordinate before submitting.");
+        return;
+      }
     }
     setBusy(true);
     try {
@@ -590,9 +621,17 @@ export function Assessment({
                           ? `Include a unit compatible with ${field.unit}.`
                           : "This field has no separate unit; enter the value only."}
                       </small>{" "}
-                      <span className="muted" aria-live="polite">
+                      <span className="muted">
                         ({(fieldResponses[field.id] ?? "").length}/1000)
                       </span>
+                      {field.significant_figures ? (
+                        <SignificantFigureCounter
+                          count={countLexicalSignificantFigures(
+                            fieldResponses[field.id] ?? "",
+                            true,
+                          )}
+                        />
+                      ) : null}
                     </div>
                   ) : (
                     <div>
@@ -626,6 +665,7 @@ export function Assessment({
             <GraphResponse
               question={question}
               values={graphResponses}
+              showAllValidation={graphSubmitted}
               onChange={(pointId, coordinate, coordinateValue) =>
                 setGraphResponses((previous) => ({
                   ...previous,
@@ -657,9 +697,10 @@ export function Assessment({
                       : undefined
                   }
                 />{" "}
-                <span className="muted" aria-live="polite">
-                  ({value.length}/1000)
-                </span>
+                <span className="muted">({value.length}/1000)</span>
+                {numericSigFigs !== null ? (
+                  <SignificantFigureCounter count={numericSigFigs} />
+                ) : null}
                 {question.significant_figures ? (
                   <small id={`${question.id}-precision-help`}>
                     Report exactly {question.significant_figures} significant
@@ -670,19 +711,24 @@ export function Assessment({
               </div>
               {question.unit ? (
                 <div>
-                  <label htmlFor={`${question.id}-unit`}>Unit</label>
+                  <label htmlFor={`${question.id}-unit`}>
+                    {unitRequired
+                      ? "Unit"
+                      : `Unit (optional — expected: ${question.unit})`}
+                  </label>
                   <input
                     id={`${question.id}-unit`}
                     name="unit"
                     value={unit}
                     onChange={(event) => setUnit(event.target.value)}
-                    required
+                    required={unitRequired}
                     autoComplete="off"
                     aria-describedby={`${question.id}-unit-help`}
                   />
                   <small id={`${question.id}-unit-help`}>
-                    Enter a unit explicitly. The grader checks the unit as well
-                    as the value.
+                    {unitRequired
+                      ? "Enter a unit explicitly. The grader checks the unit as well as the value."
+                      : `Unit is optional for this item (expected: ${question.unit}). Leave blank to submit the numerical value alone, or include a compatible unit.`}
                   </small>
                 </div>
               ) : (
@@ -717,20 +763,70 @@ export function Assessment({
               <label htmlFor={`${question.id}-value`}>
                 Algebraic expression
               </label>
+              {question.symbolic_variables &&
+              question.symbolic_variables.length > 0 ? (
+                <div
+                  ref={chipsGroupRef}
+                  className="variable-chips"
+                  role="group"
+                  aria-label="Insert declared variables"
+                >
+                  <span className="muted variable-chips-label">
+                    Declared variables (click to insert):
+                  </span>
+                  {question.symbolic_variables.map((variable) => (
+                    <button
+                      key={variable}
+                      type="button"
+                      className="variable-chip"
+                      title={`Insert ${variable}`}
+                      onMouseDown={(event) => event.preventDefault()}
+                      onClick={() => insertSymbolicVariable(variable)}
+                    >
+                      {variable}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
               <input
+                ref={symbolicInputRef}
                 id={`${question.id}-value`}
                 name="value"
                 type="text"
                 inputMode="text"
                 value={value}
                 onChange={(event) => setValue(event.target.value)}
+                onBlur={(event) => {
+                  if (
+                    event.relatedTarget instanceof Node &&
+                    chipsGroupRef.current?.contains(event.relatedTarget)
+                  ) {
+                    return;
+                  }
+                  if (value.trim() !== "") {
+                    setSymbolicInteracted(true);
+                  }
+                }}
                 required
                 maxLength={256}
                 autoComplete="off"
                 autoCapitalize="off"
                 spellCheck={false}
-                aria-describedby={`${question.id}-expression-help`}
+                aria-invalid={symbolicWarning ? "true" : "false"}
+                aria-describedby={
+                  symbolicWarning
+                    ? `${question.id}-expression-help ${question.id}-expression-warning`
+                    : `${question.id}-expression-help`
+                }
               />
+              {symbolicWarning ? (
+                <p
+                  id={`${question.id}-expression-warning`}
+                  className="field-warning"
+                >
+                  Warning: {symbolicWarning}
+                </p>
+              ) : null}
               <small id={`${question.id}-expression-help`}>
                 Use explicit multiplication (2*x) and ^ or ** for powers.
                 Arithmetic expressions only; function calls are not supported.

@@ -1335,6 +1335,134 @@ export function buildAutonomousCurve(
       };
     }
 
+    case "control-lqr-kalman-mpc-horizon": {
+      if (
+        v.inputB === 0 ||
+        v.measC === 0 ||
+        !Number.isInteger(v.horizonN) ||
+        v.horizonN < 4
+      )
+        return null;
+      const solveDare = (a: number, g: number, q: number, r: number) => {
+        const g2 = g * g;
+        const beta = r * (1 - a * a) - q * g2;
+        if (!Number.isFinite(g2) || g2 <= 0 || !Number.isFinite(beta))
+          return Number.NaN;
+        if (q === 0) return beta < 0 ? -beta / g2 : 0;
+        const disc = beta * beta + 4 * g2 * q * r;
+        if (!Number.isFinite(disc) || disc < 0) return Number.NaN;
+        const root = Math.sqrt(disc);
+        return beta <= 0
+          ? (-beta + root) / (2 * g2)
+          : (2 * q * r) / (beta + root);
+      };
+      const evalClosedLoop = (q: number, r: number) => {
+        const s = solveDare(v.plantA, v.inputB, q, r);
+        const den = r + v.inputB * v.inputB * s;
+        if (!Number.isFinite(s) || !Number.isFinite(den) || den <= 0)
+          return null;
+        return {
+          s,
+          k: (v.plantA * v.inputB * s) / den,
+          aCl: (v.plantA * r) / den,
+        };
+      };
+      const active = evalClosedLoop(v.qWeight, v.rWeight);
+      const fast = evalClosedLoop(v.qWeight * 10, v.rWeight);
+      const slow = evalClosedLoop(v.qWeight * 0.1, v.rWeight);
+      const pPrior = solveDare(v.plantA, v.measC, v.procVarW, v.measVarV);
+      const denomKal = v.measVarV + v.measC * v.measC * pPrior;
+      if (
+        !active ||
+        !fast ||
+        !slow ||
+        !Number.isFinite(pPrior) ||
+        !Number.isFinite(denomKal) ||
+        denomKal <= 0
+      )
+        return null;
+      const lKal = (v.measC * pPrior) / denomKal;
+      const pPost = (v.measVarV * pPrior) / denomKal;
+
+      const activePts: CurvePoint[] = [];
+      const fastPts: CurvePoint[] = [];
+      const slowPts: CurvePoint[] = [];
+      for (let k = 0; k <= v.horizonN; k += 1) {
+        const yA = v.x0 * active.aCl ** k;
+        const yF = v.x0 * fast.aCl ** k;
+        const yS = v.x0 * slow.aCl ** k;
+        if (
+          !Number.isFinite(yA) ||
+          !Number.isFinite(yF) ||
+          !Number.isFinite(yS)
+        )
+          return null;
+        activePts.push({ x: k, y: yA });
+        fastPts.push({ x: k, y: yF });
+        slowPts.push({ x: k, y: yS });
+      }
+      const allY = [...activePts, ...fastPts, ...slowPts].map((pt) => pt.y);
+      const rawMin = Math.min(0, ...allY);
+      const rawMax = Math.max(0, ...allY);
+      const pad = Math.max((rawMax - rawMin) * 0.12, 0.25);
+      const yMin = rawMin - pad;
+      const yMax = rawMax + pad;
+      const xN = activePts[activePts.length - 1].y;
+      const idxs = sampleIndices(activePts.length);
+      return {
+        title: "Closed-loop LQR state-error decay x_k vs. step k (Q/R tuning)",
+        caption: `DARE LQR places closed-loop pole at a_cl = ${fmtSci(active.aCl)} (K = ${fmtSci(active.k)}), driving x₀ = ${fmtSci(v.x0)} to x_${v.horizonN} = ${fmtSci(xN)}. Higher Q/R (10×) tightens the pole to ${fmtSci(fast.aCl)}; lower Q/R (0.1×) relaxes it to ${fmtSci(slow.aCl)}. Paired Kalman filter: L = ${fmtSci(lKal)}, P⁺ = ${fmtSci(pPost)}. Synthetic teaching model only.`,
+        xLabel: "Discrete step k",
+        yLabel: "Closed-loop state error x_k",
+        xMin: 0,
+        xMax: v.horizonN,
+        yMin,
+        yMax,
+        zeroLineY: true,
+        series: [
+          {
+            label: `Active Q/R = ${fmtSci(v.qWeight / v.rWeight)} (a_cl = ${fmtSci(active.aCl)})`,
+            tone: "primary",
+            style: "solid",
+            points: activePts,
+          },
+          {
+            label: `Aggressive 10× Q/R (a_cl = ${fmtSci(fast.aCl)})`,
+            tone: "secondary",
+            style: "dashed",
+            points: fastPts,
+          },
+          {
+            label: `Conservative 0.1× Q/R (a_cl = ${fmtSci(slow.aCl)})`,
+            tone: "tertiary",
+            style: "dotted",
+            points: slowPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Initial state x₀ = ${fmtSci(v.x0)}`,
+            x: 0,
+            y: v.x0,
+            tone: "accent",
+          },
+          {
+            label: `Horizon k = ${v.horizonN} (x_N = ${fmtSci(xN)})`,
+            x: v.horizonN,
+            y: xN,
+            tone: "secondary",
+          },
+        ],
+        tableHeaders: ["Step k", "Active x_k", "10× Q/R x_k", "0.1× Q/R x_k"],
+        tableRows: idxs.map((idx) => [
+          fmtSci(activePts[idx].x),
+          fmtSci(activePts[idx].y),
+          fmtSci(fastPts[idx].y),
+          fmtSci(slowPts[idx].y),
+        ]),
+      };
+    }
+
     default:
       return null;
   }

@@ -22,7 +22,13 @@ A **permeating cryoprotectant** crosses the cell membrane and distributes betwee
 
 A **non-permeating cryoprotectant** remains predominantly extracellular. Examples discussed by Murray and Gibson include trehalose, poly(vinyl pyrrolidone) and hydroxyethyl starch. These materials can alter extracellular ice behaviour, solution properties and osmotic stresses. They are not inert “external DMSO equivalents”: their mechanisms differ, some are used in combination with permeating agents, and suitability is cell- and process-specific. Liquid nitrogen is the storage refrigerant, not a cryoprotectant.
 
-The simulator uses a simple **10% v/v DMSO** teaching formulation. That number is consistent with one general option on Thermo Fisher's freezing page, but the exact medium, density and procedure here are simulation choices, not a reproduced product protocol or a universal recommendation. No serum-containing, serum-free or commercial formulation is implied to be interchangeable.
+The simulator uses a simple **10% v/v DMSO** teaching formulation. That number is consistent with one general option on Thermo Fisher's freezing page, but the exact medium, density and procedure here are simulation choices, not a reproduced product protocol or a universal recommendation. No serum-containing, serum-free or commercial formulation is implied to be interchangeable. In ideal-solution osmolarity scaling, adding volume fraction $\phi_{\text{DMSO}}$ of DMSO (density $\rho_{\text{DMSO}} \approx 1.10\ \text{g/mL}$, molar mass $M_{\text{DMSO}} = 78.13\ \text{g/mol}$) elevates solute osmolarity well above basal medium, while controlled cooling keeps $|dT/dt|$ near $1.0\,^\circ\text{C/min}$ to balance dehydration and intracellular-ice timescales:
+
+$$
+\Delta\Pi_{\text{DMSO}} \approx \frac{\phi_{\text{DMSO}}\, \rho_{\text{DMSO}}}{M_{\text{DMSO}}} \times 10^{6}\ \text{mOsm/L}, \qquad \left|\frac{dT}{dt}\right| = \frac{|\Delta T|}{\Delta t} \approx 1.0\,^\circ\text{C/min}
+$$
+
+At $\phi_{\text{DMSO}} = 0.10$, the ideal molar increment is roughly $1.41 \times 10^{3}\ \text{mOsm/L}$ above basal medium ($\sim 290\ \text{mOsm/kg}$), illustrating why abrupt warm addition or abrupt post-thaw dilution creates steep osmotic stress.
 
 ### Cold, dropwise DMSO handling
 
@@ -59,6 +65,12 @@ Four vials each contain **2.50 × 10⁶ viable cells in 1.00 mL**, so the batch 
 
   base medium = 4.00 − 0.400 = **3.60 mL**
 
+Written symbolically for harvest concentration $C_{\text{harvest}}$, harvest volume $V_{\text{harvest}}$, per-vial viable load $N_{\text{vial}}$, and final freezing volume $V_{\text{final}}$:
+
+$$
+N_{\text{vials}} = \frac{C_{\text{harvest}}\, V_{\text{harvest}}}{N_{\text{vial}}}, \qquad V_{\text{DMSO}} = \phi_{\text{DMSO}}\, V_{\text{final}}, \qquad V_{\text{base}} = (1 - \phi_{\text{DMSO}})\, V_{\text{final}}
+$$
+
 The calculation uses final volume, not “add 0.400 mL to 4.00 mL”; the latter would produce 4.40 mL and 9.09% v/v. The simulator checks component conservation, four equal aliquots and the viable-cell target. In a real procedure, losses, dead volume and the selected resuspension sequence must be reconciled rather than silently ignored.
 
 ## Thaw, dilute, remove DMSO and recount
@@ -80,6 +92,16 @@ For the worked recovery panel, suppose the post-thaw count reports **92.0% viabi
   viable concentration in 2.00 mL = 2.421053 × 10⁶/2.00 = **1.210526 × 10⁶ cells/mL**
 
   recovery relative to initially viable cells = 2.421053/2.50 × 100 = **96.8421%**
+
+In compact symbolic form for initial DMSO fraction $\phi_0$, vial volume $V_{\text{vial}}$, dilution medium volume $V_{\text{med}}$, solute-removal fraction $f_{\text{rem}}$, resuspension volume $V_{\text{resusp}}$, and pre-/post-thaw viabilities $v_{\text{pre}}$ and $v_{\text{post}}$:
+
+$$
+\phi_{\text{dil}} = \phi_0 \frac{V_{\text{vial}}}{V_{\text{vial}} + V_{\text{med}}}, \qquad \phi_{\text{res}} = \frac{(1 - f_{\text{rem}})\,\phi_0\, V_{\text{vial}}}{V_{\text{resusp}}} \times 100\%
+$$
+
+$$
+N_{\text{rec}} = N_{\text{viable},0}\,\frac{v_{\text{post}}}{v_{\text{pre}}}, \qquad C_{\text{rec}} = \frac{N_{\text{rec}}}{V_{\text{resusp}}}
+$$
 
 The 92/95 ratio is necessary because 95% was viability, not a statement that every cell in the vial was viable. In the simulator, a seeded baseline of 92% or 93% varies the panel, and incorrect handling multiplies synthetic factors. These transformations are not measured survival curves, heat-transfer calculations or predictions of attachment, growth, phenotype or sterility.
 

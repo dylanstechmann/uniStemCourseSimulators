@@ -5656,6 +5656,285 @@
           "2026-12-24 (0.4.0): Original synthetic nuclear engineering interactive graph item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "nuclear-engineering-5:six-factor-keff-reactivity-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion six-factor criticality and reactivity-margin audit for a synthetic bare homogeneous cylindrical thermal teaching core with eta = 1.760, f = 0.780, p = 0.850, epsilon = 1.040, thermal diffusion area L^2 = 26.0 cm^2, Fermi age tau_th = 44.0 cm^2 (M^2 = L^2 + tau_th = 70.0 cm^2), extrapolated radius R_tilde = 54.0 cm, extrapolated height H_tilde = 108.0 cm (nu_0 = 2.4048), and effective delayed-neutron fraction beta_eff = 0.00650.",
+      "response_fields": [
+        {
+          "id": "four_factor_and_material_buckling",
+          "type": "single_choice",
+          "prompt": "What are the infinite multiplication factor k_inf = eta * f * p * epsilon and the modified one-group material buckling B_m^2 = (k_inf - 1) / M^2?",
+          "options": [
+            "k_inf = 1.1669 and B_m^2 = 2.384 x 10^-3 cm^-2 (omitting epsilon = 1.040)",
+            "k_inf = 1.2136 and B_m^2 = 3.051 x 10^-3 cm^-2",
+            "k_inf = 1.2136 and B_m^2 = 8.214 x 10^-3 cm^-2 (using L^2 alone in the denominator)",
+            "k_inf = 1.3728 and B_m^2 = 5.326 x 10^-3 cm^-2 (omitting resonance escape p = 0.850)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "six_factor_nonleakage_and_keff",
+          "type": "single_choice",
+          "prompt": "For the bare cylinder (R_tilde = 54.0 cm, H_tilde = 108.0 cm), compute geometric buckling B_g^2 = (nu_0 / R_tilde)^2 + (pi / H_tilde)^2, fast/thermal non-leakage factors P_FNL = 1/(1 + tau_th B_g^2) and P_TNL = 1/(1 + L^2 B_g^2), and compare six-factor k_eff = k_inf * P_FNL * P_TNL against modified one-group k_eff,1g = k_inf / (1 + M^2 B_g^2).",
+          "options": [
+            "B_g^2 = 2.829 x 10^-3 cm^-2, P_FNL = 0.8893, P_TNL = 0.9315, giving six-factor k_eff = 1.00525, which sits strictly below modified one-group k_eff,1g = 1.01293 because the L^2 * tau_th * B_g^4 cross-term increases total leakage",
+            "B_g^2 = 2.829 x 10^-3 cm^-2, P_FNL = 0.9315, P_TNL = 0.8893, giving six-factor k_eff = 1.01293 identically equal to modified one-group k_eff,1g",
+            "B_g^2 = 3.675 x 10^-3 cm^-2, P_FNL = 0.8608, P_TNL = 0.9128, giving subcritical six-factor k_eff = 0.9536",
+            "B_g^2 = 1.983 x 10^-3 cm^-2 (radial term only), giving six-factor k_eff = 1.0615"
+          ],
+          "points": 1
+        },
+        {
+          "id": "reactivity_margin_and_optimal_geometry",
+          "type": "single_choice",
+          "prompt": "Convert six-factor k_eff = 1.00525 into reactivity rho = (k_eff - 1)/k_eff in pcm and dollars (beta_eff = 0.00650), and compute the minimum-volume critical bare cylinder dimensions H_opt = sqrt(3)*pi/B_m and R_opt = sqrt(3/2)*nu_0/B_m for B_m^2 = 3.051 x 10^-3 cm^-2.",
+          "options": [
+            "rho = +1277 pcm (+$1.96, prompt-supercritical) under six-factor closure; H_opt = 108.0 cm and R_opt = 54.0 cm",
+            "rho = +525.0 pcm (+$0.808, using k_eff - 1 without dividing by k_eff); H_opt = 56.88 cm and R_opt = 43.54 cm",
+            "rho = +522.2 pcm (+$0.803, delayed-supercritical and sub-prompt-critical, whereas one-group k_eff,1g = 1.01293 falsely yields +1277 pcm = +$1.96); minimum-volume critical dimensions are H_opt = 98.51 cm and R_opt = 53.32 cm",
+            "rho = -522.2 pcm (-$0.803, subcritical shutdown margin); H_opt = 113.8 cm and R_opt = 61.58 cm"
+          ],
+          "points": 1
+        },
+        {
+          "id": "diffusion_breakdown_and_nonlicensing_scope",
+          "type": "single_choice",
+          "prompt": "Which physical modeling limit invalidates this bare homogeneous diffusion six-factor audit in real cores, and what scope boundary remains mandatory?",
+          "options": [
+            "Matching B_m^2 = B_g^2 in bare diffusion automatically validates heterogeneous fuel-pin self-shielding and qualifies a core for NRC regulatory licensing",
+            "Adding a neutron reflector increases geometric buckling B_g^2 and requires a larger critical core radius",
+            "Fick's-law diffusion remains exact within one mean free path of black control absorbers and vacuum boundaries",
+            "Bare homogeneous diffusion omits heterogeneous pin-cell resonance self-shielding, reflector neutron return (reflector savings), and transport boundary corrections near strong absorbers; this synthetic calculation is strictly formative-only and excludes NRC or international licensing, operational reactor startup/shutdown control procedures, and enrichment engineering"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "nuclear-engineering-5-objective-1",
+        "nuclear-engineering-5-objective-2",
+        "nuclear-engineering-5-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "four_factor_and_material_buckling",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "six_factor_nonleakage_and_keff",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "reactivity_margin_and_optimal_geometry",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "diffusion_breakdown_and_nonlicensing_scope",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "four_factor_and_material_buckling",
+            "criterion": "Computes four-factor k_inf and modified one-group material buckling B_m^2 = (k_inf - 1)/M^2.",
+            "points": 1,
+            "evidence": [
+              "k_inf = 1.760 * 0.780 * 0.850 * 1.040 = 1.2136",
+              "M^2 = 26.0 + 44.0 = 70.0 cm^2",
+              "B_m^2 = 0.21356 / 70.0 = 3.051 x 10^-3 cm^-2"
+            ]
+          },
+          {
+            "id": "six_factor_nonleakage_and_keff",
+            "criterion": "Evaluates cylindrical B_g^2, separate fast/thermal non-leakage factors, and six-factor vs. one-group k_eff.",
+            "points": 1,
+            "evidence": [
+              "B_g^2 = (2.4048/54.0)^2 + (pi/108.0)^2 = 2.829 x 10^-3 cm^-2",
+              "P_FNL = 0.8893, P_TNL = 0.9315, k_eff = 1.00525",
+              "k_eff < k_eff,1g = 1.01293 due to L^2 * tau_th * B_g^4 cross-term"
+            ]
+          },
+          {
+            "id": "reactivity_margin_and_optimal_geometry",
+            "criterion": "Converts six-factor k_eff into reactivity in pcm and dollars and sizes the minimum-volume critical cylinder.",
+            "points": 1,
+            "evidence": [
+              "rho = (1.00525 - 1)/1.00525 = +522.2 pcm = +$0.803 (sub-prompt-critical)",
+              "H_opt = sqrt(3)*pi / B_m = 98.51 cm",
+              "R_opt = sqrt(3/2)*nu_0 / B_m = 53.32 cm"
+            ]
+          },
+          {
+            "id": "diffusion_breakdown_and_nonlicensing_scope",
+            "criterion": "Identifies homogeneous diffusion breakdown regimes and enforces non-licensing, non-operational scope.",
+            "points": 1,
+            "evidence": [
+              "omits pin-cell heterogeneity, reflector return, and transport boundary layers",
+              "excludes NRC/international licensing, operational control procedures, and enrichment design"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute k_inf = eta*f*p*epsilon, B_m^2 = (k_inf - 1)/M^2, B_g^2 = (nu_0/R)^2 + (pi/H)^2, P_FNL = 1/(1 + tau_th*B_g^2), P_TNL = 1/(1 + L^2*B_g^2), rho = (k_eff - 1)/k_eff, and H_opt = sqrt(3)*pi/B_m.",
+        "solution": "k_inf = 1.2136 and B_m^2 = 3.051 x 10^-3 cm^-2. With B_g^2 = 2.829 x 10^-3 cm^-2, P_FNL = 0.8893 and P_TNL = 0.9315 yield six-factor k_eff = 1.00525 (+522.2 pcm = +$0.803, delayed-supercritical), whereas modified one-group omits L^2*tau_th*B_g^4 and overpredicts k_eff,1g = 1.01293 (+$1.96). Minimum-volume critical dimensions are H_opt = 98.51 cm and R_opt = 53.32 cm, strictly within unreviewed synthetic non-licensing scope.",
+        "lesson_ids": [
+          "nuclear-engineering-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic nuclear engineering multi-criterion structured analytic-rubric item authored on 2026-12-26 for Wave 19D-3B; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-15:kinetics-decay-heat-cooling-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion coupled point-kinetics and shutdown decay-heat cooling audit for a synthetic 600.0 MWth teaching core operated continuously for T_0 = 250.0 days (2.160 x 10^7 s) with effective one-group delayed-neutron parameters beta_eff = 0.00650, lambda_bar = 0.0800 s^-1, and prompt generation time Lambda = 4.00 x 10^-5 s. Evaluate a positive sub-prompt-critical reactivity step rho_+ = +260 pcm, a negative shutdown step rho_- = -3250 pcm (-$5.00), and Way-Wigner decay-heat rejection over t_s in [60.0 s, 3600 s] into a passive sensible liquid-water sink (c_p = 4.20 kJ/(kg*K), allowable Delta T_sink = 50.0 K).",
+      "response_fields": [
+        {
+          "id": "positive_step_prompt_jump_and_period",
+          "type": "single_choice",
+          "prompt": "For the positive reactivity step rho_+ = +260 pcm (+$0.400), what are the prompt-jump power ratio n(0^+)/n_0 = beta_eff/(beta_eff - rho_+) and the asymptotic reactor period T = 1/omega_0 from the one-group inhour quadratic?",
+          "options": [
+            "n(0^+)/n_0 = 1.667 and asymptotic period T = 18.78 s (closely matching prompt-jump T_approx = (beta_eff - rho_+)/(lambda_bar * rho_+) = 18.75 s)",
+            "n(0^+)/n_0 = 0.714 and asymptotic period T = 43.75 s (using beta_eff + rho_+ in the denominator)",
+            "n(0^+)/n_0 = 2.500 and asymptotic period T = 0.0154 s (prompt-neutron period Lambda/rho_+)",
+            "n(0^+)/n_0 = 1.667 and asymptotic period T = 5.00 s (omitting the beta_eff - rho_+ factor)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "negative_step_drop_and_asymptotic_decay",
+          "type": "single_choice",
+          "prompt": "Following a negative shutdown reactivity step rho_- = -3250 pcm (-$5.00), what are the prompt-drop ratio n(0^+)/n_0 and the asymptotic negative neutronic decay period T_shut?",
+          "options": [
+            "n(0^+)/n_0 = 0.000 and T_shut = -0.00123 s because negative reactivity extinguishes fission power instantaneously",
+            "n(0^+)/n_0 = 0.200 and T_shut = -12.50 s exactly (ignoring the beta_eff numerator term in T_shut)",
+            "n(0^+)/n_0 = 0.1667 (1/6 of initial neutron power) and T_shut = -15.00 s, bounded near -1/lambda_bar = -12.50 s by delayed-neutron precursor decay",
+            "n(0^+)/n_0 = 0.600 and T_shut = -31.25 s"
+          ],
+          "points": 1
+        },
+        {
+          "id": "way_wigner_decay_power_and_sink_mass",
+          "type": "single_choice",
+          "prompt": "Using the Way-Wigner relation P_d(t_s, T_0) = 0.0622 * P_0 * [t_s^-0.2 - (t_s + T_0)^-0.2], what are the decay power at t_s = 60.0 s and t_s = 3600 s, the integrated decay energy E_d over [60.0 s, 3600 s], and the minimum passive sensible water mass m_w for Delta T_sink = 50.0 K?",
+          "options": [
+            "P_d(60 s) = 37.32 MW, P_d(3600 s) = 7.25 MW, E_d = 49.8 GJ, requiring m_w = 237.1 metric tonnes",
+            "P_d(60 s) = 15.18 MW (2.53% P_0), P_d(3600 s) = 5.98 MW (1.00% P_0), E_d = 26.91 GJ, requiring at least m_w = 128.1 metric tonnes of water",
+            "P_d(60 s) = 16.45 MW, P_d(3600 s) = 7.25 MW, E_d = 31.40 GJ, requiring m_w = 149.5 metric tonnes (omitting the finite irradiation term (t_s + T_0)^-0.2)",
+            "P_d(60 s) = 15.18 MW, P_d(3600 s) = 5.98 MW, E_d = 26.91 MJ, requiring only m_w = 0.128 metric tonnes (MW-to-GJ unit error)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "asymptotic_breakdown_and_scope_gate",
+          "type": "single_choice",
+          "prompt": "Which asymptotic model-breakdown diagnostics and scope boundaries govern this coupled kinetics and decay-heat cooling audit?",
+          "options": [
+            "The prompt-jump formula remains accurate for rho >= beta_eff, and Way-Wigner captures actinide U-239/Np-239 decay heat down to t_s = 0.01 s",
+            "Sizing a 128.1-tonne sensible water tank with Way-Wigner satisfies regulatory safety-case licensing and certifies plant shutdown cooling operations",
+            "As rho -> 0 the inhour period approaches zero, and negative reactivity steps eliminate fission-product beta/gamma decay heat after 100 s",
+            "Prompt-jump breaks down as rho -> beta_eff (where omega_0 -> sqrt(lambda_bar*beta_eff/Lambda) and prompt excursions govern), Way-Wigner t^-0.2 is restricted to roughly 10 s <= t_s <= 10^7 s while omitting actinide decay and six-group precursor stiffness, and this synthetic audit excludes NRC licensing, operational reactor shutdown procedures, and biological dosimetry"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "nuclear-engineering-15-objective-1",
+        "nuclear-engineering-15-objective-2",
+        "nuclear-engineering-15-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "positive_step_prompt_jump_and_period",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "negative_step_drop_and_asymptotic_decay",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "way_wigner_decay_power_and_sink_mass",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "asymptotic_breakdown_and_scope_gate",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "positive_step_prompt_jump_and_period",
+            "criterion": "Evaluates sub-prompt-critical prompt-jump ratio and exact one-group inhour asymptotic period.",
+            "points": 1,
+            "evidence": [
+              "n(0^+)/n_0 = 0.00650 / (0.00650 - 0.00260) = 1.667",
+              "exact quadratic root gives T = 1/omega_0 = 18.78 s vs prompt-jump 18.75 s"
+            ]
+          },
+          {
+            "id": "negative_step_drop_and_asymptotic_decay",
+            "criterion": "Quantifies prompt drop and delayed-precursor-limited negative shutdown period.",
+            "points": 1,
+            "evidence": [
+              "n(0^+)/n_0 = 0.00650 / (0.00650 + 0.03250) = 0.1667",
+              "T_shut = -15.00 s bounded near -1/lambda_bar = -12.50 s"
+            ]
+          },
+          {
+            "id": "way_wigner_decay_power_and_sink_mass",
+            "criterion": "Integrates Way-Wigner decay power over [60 s, 3600 s] and sizes passive sensible water inventory.",
+            "points": 1,
+            "evidence": [
+              "P_d(60 s) = 15.18 MW and P_d(3600 s) = 5.98 MW",
+              "E_d = 26.91 GJ yielding m_w = 26.91e9 / (4200 * 50) = 128.1 metric tonnes"
+            ]
+          },
+          {
+            "id": "asymptotic_breakdown_and_scope_gate",
+            "criterion": "Diagnoses prompt-critical and Way-Wigner domain limits while enforcing non-operational scope.",
+            "points": 1,
+            "evidence": [
+              "prompt-jump singular at rho = beta_eff; Way-Wigner valid roughly 10 s to 10^7 s",
+              "excludes NRC licensing, operational shutdown procedures, and biological dosimetry"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate beta_eff/(beta_eff - rho) and the one-group inhour quadratic for both steps, then integrate 0.0622*P_0*[t^-0.2 - (t+T_0)^-0.2] over [60 s, 3600 s] and divide E_d by c_p*Delta T_sink.",
+        "solution": "For rho_+ = +260 pcm, n(0^+)/n_0 = 1.667 and T = 18.78 s; for rho_- = -3250 pcm, n(0^+)/n_0 = 0.1667 and T_shut = -15.00 s (precursor-limited near -12.50 s). Way-Wigner gives P_d(60 s) = 15.18 MW, P_d(3600 s) = 5.98 MW, E_d = 26.91 GJ, and m_w = 128.1 metric tonnes of sensible water, strictly within synthetic non-operational teaching limits.",
+        "lesson_ids": [
+          "nuclear-engineering-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic nuclear engineering multi-criterion structured analytic-rubric item authored on 2026-12-26 for Wave 19D-3B; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
     }
   ]
 }

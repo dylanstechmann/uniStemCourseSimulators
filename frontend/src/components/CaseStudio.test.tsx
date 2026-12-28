@@ -4,7 +4,6 @@ import {
   render,
   screen,
   waitFor,
-  within,
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -219,7 +218,10 @@ describe("case studio", () => {
 
       expect(copyBtn).toHaveAttribute("data-copied", "");
       expect(copyBtn).toBeEnabled();
-      const status = within(copyControl).getByRole("status");
+      const status = copyControl.querySelector(".copy-status") as HTMLElement;
+      expect(status).toHaveAttribute("aria-live", "polite");
+      expect(status).toHaveAttribute("aria-atomic", "true");
+      expect(status.querySelector('[role="status"], [aria-live]')).toBeNull();
       expect(copyBtn.contains(status)).toBe(false);
       expect(status.textContent).toBe("Copied response");
 
@@ -230,14 +232,13 @@ describe("case studio", () => {
       await act(async () => {
         fireEvent.click(copyBtn);
       });
-      expect(within(copyControl).getByRole("status").textContent).toBe(
-        "Copied response\u00A0",
-      );
+      expect(status.textContent).toBe("Copied response\u00A0");
 
       act(() => {
         vi.advanceTimersByTime(2000);
       });
-      expect(within(copyControl).queryByRole("status")).toBeNull();
+      expect(status.textContent).toBe("");
+      expect(status).toHaveAttribute("data-state", "idle");
       expect(copyBtn).not.toHaveAttribute("data-copied");
 
       // Clipboard rejection shows failed state without disabling button
@@ -247,9 +248,7 @@ describe("case studio", () => {
       });
       expect(copyBtn).toHaveAttribute("data-failed", "");
       expect(copyBtn).toBeEnabled();
-      expect(within(copyControl).getByRole("status").textContent).toBe(
-        "Copy failed",
-      );
+      expect(status.textContent).toBe("Copy failed");
     } finally {
       Object.defineProperty(navigator, "clipboard", {
         configurable: true,
@@ -258,8 +257,7 @@ describe("case studio", () => {
     }
   });
 
-  it("downloads draft Markdown cleanly with placeholder text for empty responses and revokes Blob URL", async () => {
-    const user = userEvent.setup();
+  it("downloads draft Markdown cleanly with placeholder text for empty responses and defers Blob URL revocation", async () => {
     const createObjectURL = vi.fn().mockReturnValue("blob:mock-case-draft");
     const revokeObjectURL = vi.fn();
     const originalCreateObjectURL = URL.createObjectURL;
@@ -293,12 +291,30 @@ describe("case studio", () => {
         ".copy-control",
       ) as HTMLElement;
       expect(downloadBtn).toHaveAttribute("type", "button");
-      await user.click(downloadBtn);
+
+      vi.useFakeTimers();
+      act(() => {
+        fireEvent.click(downloadBtn);
+      });
 
       expect(createObjectURL).toHaveBeenCalledTimes(1);
       expect(anchorClick).toHaveBeenCalledTimes(1);
-      expect(revokeObjectURL).toHaveBeenCalledWith("blob:mock-case-draft");
+      expect(revokeObjectURL).not.toHaveBeenCalled();
       expect(capturedDownload).toBe("cell-biology-cell-biology:case-draft.md");
+
+      const status = downloadControl.querySelector(
+        ".copy-status",
+      ) as HTMLElement;
+      expect(status).toHaveAttribute("aria-live", "polite");
+      expect(status).toHaveAttribute("aria-atomic", "true");
+      expect(status.querySelector('[role="status"], [aria-live]')).toBeNull();
+      expect(status.textContent).toBe("Downloaded draft as Markdown.");
+
+      act(() => {
+        vi.advanceTimersByTime(10_000);
+      });
+      expect(revokeObjectURL).toHaveBeenCalledWith("blob:mock-case-draft");
+      vi.useRealTimers();
 
       const blob = createObjectURL.mock.calls[0][0] as Blob;
       expect(blob).toBeInstanceOf(Blob);
@@ -314,12 +330,42 @@ describe("case studio", () => {
       expect(md).toContain(
         "Ungraded self-check draft — not a score or mastery record",
       );
-      expect(within(downloadControl).getByRole("status").textContent).toBe(
-        "Downloaded draft as Markdown.",
+    } finally {
+      vi.useRealTimers();
+      URL.createObjectURL = originalCreateObjectURL;
+      URL.revokeObjectURL = originalRevokeObjectURL;
+    }
+  });
+
+  it("reports failed download status when URL.createObjectURL throws during draft Markdown download", () => {
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const originalCreateObjectURL = URL.createObjectURL;
+    URL.createObjectURL = vi.fn(() => {
+      throw new Error("Blob URL creation blocked");
+    });
+
+    try {
+      render(<CaseStudio course={course} enrolled={false} enabled={false} />);
+      const downloadBtn = screen.getByRole("button", {
+        name: "Download draft (.md)",
+      });
+      const downloadControl = downloadBtn.closest(
+        ".copy-control",
+      ) as HTMLElement;
+
+      fireEvent.click(downloadBtn);
+
+      const status = downloadControl.querySelector(
+        ".copy-status",
+      ) as HTMLElement;
+      expect(status).toHaveAttribute("data-state", "failed");
+      expect(status.textContent).toBe("Download failed");
+      expect(warnSpy).toHaveBeenCalledWith(
+        "Case draft Markdown download failed (cell-biology-cell-biology:case-draft.md)",
+        "Error",
       );
     } finally {
       URL.createObjectURL = originalCreateObjectURL;
-      URL.revokeObjectURL = originalRevokeObjectURL;
     }
   });
 });

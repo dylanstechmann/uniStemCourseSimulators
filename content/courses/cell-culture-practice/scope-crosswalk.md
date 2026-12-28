@@ -1,12 +1,12 @@
 # Cell Culture Practice scope and source crosswalk
 
-This crosswalk covers version 0.6.0, an eight-lesson partial package. It was compiled with AI assistance on 2026-10-31, updated on 2026-11-16, and updated on 2026-12-25 (Wave 18D: +2 AST-allowlisted symbolic items in Lesson 4 and +2 fixed-axis interactive graph items in Lessons 2 and 3; 96 → 100 public practice items, 122 → 132 practice points). It is an agent-run comparison, not a review by the owner, a laboratory professional or any institution. Topic alignment establishes no equivalence, credit or endorsement.
+This crosswalk covers version 0.7.0, an eight-lesson partial package. It was compiled with AI assistance on 2026-10-31, updated on 2026-11-16, updated on 2026-12-25 (Wave 18D: +2 AST-allowlisted symbolic items in Lesson 4 and +2 fixed-axis interactive graph items in Lessons 2 and 3; 96 → 100 public practice items, 122 → 132 practice points), and updated on 2026-12-26 (Wave 19D: upgraded `accessibility.math_format` to `latex-with-text-alternative` and enriched all eight lesson readings with multi-line KaTeX display derivations and inline equations alongside preserved plain-text alternatives). It is an agent-run comparison, not a review by the owner, a laboratory professional or any institution. Topic alignment establishes no equivalence, credit or endorsement.
 
 ## Planned topics and their status
 
 The eight topics come from the layer-2 outline in the repository's wet-lab layer outlines. Status labels: **covered** means a local reading develops the topic with worked examples and practice; **absent** means no local instruction; **deferred** means absent by plan until a later batch.
 
-| Outline lesson | Status in 0.6.0 | Notes |
+| Outline lesson | Status in 0.7.0 | Notes |
 | --- | --- | --- |
 | 1. Aseptic technique | **Covered** | [Lesson 1](modules/01-aseptic-technique.md) with 12 items, 4 cards, a case and the [aseptic medium-change simulation](#/bench/aseptic-medium-change-with-hidden-contamination); cabinet certification and spill response remain in Laboratory Safety and Biosafety |
 | 2. Media, supplements and reagent preparation | **Covered** | [Lesson 2](modules/02-media-supplements-and-reagent-preparation.md) with 13 items (including 1 interactive graph item), 4 cards, a case and the [supplemented-medium simulation](#/bench/filter-sterilize-and-qc-a-supplemented-medium); all formulation values and QC windows are simulation choices, not laboratory acceptance criteria |

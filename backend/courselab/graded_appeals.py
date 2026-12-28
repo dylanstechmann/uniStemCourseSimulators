@@ -39,28 +39,9 @@ def graded_submission_history(course_id: str, request: Request, db: DB):
     )
     if not plan:
         return []
-    rows = list(
-        db.scalars(
-            select(GradedSubmission)
-            .where(
-                GradedSubmission.enrollment_id == enrollment.id,
-                GradedSubmission.plan_id == plan.id,
-            )
-            .order_by(GradedSubmission.submitted_at, GradedSubmission.id)
-        )
+    return request.app.state.graded_views.submission_views(
+        db, enrollment.id, plan.id, course_id
     )
-    by_instance = {
-        item.id: item
-        for item in db.scalars(
-            select(AssessmentInstance).where(AssessmentInstance.plan_id == plan.id)
-        )
-    }
-    views = request.app.state.graded_views
-    return [
-        views.submission_view(row, by_instance[row.assessment_instance_id], course_id, db)
-        for row in rows
-        if row.assessment_instance_id in by_instance
-    ]
 
 
 @router.post("/api/v1/graded-submissions/{submission_id}/appeals", status_code=201)
@@ -107,28 +88,7 @@ def create_graded_submission_appeal(
 @router.get("/api/v1/graded-appeals", response_model=list[GradedSubmissionAppealResponse])
 def learner_graded_submission_appeals(request: Request, db: DB):
     user, _ = require_identity(request, db)
-    appeals = db.scalars(
-        select(GradedSubmissionAppeal)
-        .where(GradedSubmissionAppeal.user_id == user.id)
-        .order_by(GradedSubmissionAppeal.created_at, GradedSubmissionAppeal.id)
-    )
-    records = []
-    for appeal in appeals:
-        submission = db.get(GradedSubmission, appeal.submission_id)
-        instance = db.get(AssessmentInstance, submission.assessment_instance_id) if submission else None
-        enrollment = db.get(Enrollment, submission.enrollment_id) if submission else None
-        review = db.scalar(
-            select(GradedSubmissionAppealReview).where(
-                GradedSubmissionAppealReview.appeal_id == appeal.id
-            )
-        )
-        if submission and instance and enrollment:
-            records.append(
-                request.app.state.graded_views.appeal_view(
-                    appeal, submission, instance, enrollment.course_id, review
-                )
-            )
-    return records
+    return request.app.state.graded_views.learner_appeal_views(db, user.id)
 
 
 @router.get(
@@ -144,27 +104,12 @@ def instructor_graded_submission_appeals(
     reviewer = require_reviewer(request, db)
     if status not in {"open", "reviewed", "all"}:
         raise HTTPException(422, "Status must be open, reviewed, or all")
-    review_exists = select(GradedSubmissionAppealReview.id).where(
-        GradedSubmissionAppealReview.appeal_id == GradedSubmissionAppeal.id
-    ).exists()
-    statement = (
-        select(GradedSubmissionAppeal)
-        .where(GradedSubmissionAppeal.user_id != reviewer.id)
-        .order_by(GradedSubmissionAppeal.created_at, GradedSubmissionAppeal.id)
+    return request.app.state.graded_views.instructor_appeal_records(
+        db,
+        reviewer_id=reviewer.id,
+        status=status,
+        limit=limit,
     )
-    if status == "open":
-        statement = statement.where(~review_exists)
-    elif status == "reviewed":
-        statement = statement.where(review_exists)
-    appeals = db.scalars(statement.limit(limit))
-    records = []
-    for appeal in appeals:
-        submission = db.get(GradedSubmission, appeal.submission_id)
-        if submission:
-            records.append(
-                request.app.state.graded_views.instructor_appeal_record(appeal, submission, db)
-            )
-    return records
 
 
 @router.post("/api/v1/instructor/graded-appeals/{appeal_id}/review")
@@ -221,4 +166,12 @@ def review_graded_submission_appeal(
         db.rollback()
         raise HTTPException(409, "This appeal already has a recorded review") from exc
     db.refresh(review)
-    return request.app.state.graded_views.instructor_appeal_record(appeal, submission, db)
+    return request.app.state.graded_views.instructor_appeal_record(
+        appeal,
+        submission,
+        db,
+        enrollment=enrollment,
+        instance=instance,
+        plan=plan,
+        review=review,
+    )

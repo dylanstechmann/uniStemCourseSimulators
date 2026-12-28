@@ -6355,6 +6355,282 @@
           "2026-12-23 (0.3.0): Original synthetic fluid mechanics interactive graph item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "fluid-mechanics-9:boundary-layer-reynolds-drag-regime-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion external boundary-layer Reynolds-number and drag-regime classification audit for a synthetic smooth flat plate (length L = 2.00 m, width W = 1.50 m, single side evaluated) in uniform air flow (rho = 1.20 kg/m^3, nu = 1.50 x 10^-5 m^2/s) at freestream speed U_inf = 15.0 m/s with quiet-freestream transition Re_x,cr = 5.00 x 10^5. Inspect upstream station x_1 = 0.300 m and trailing edge x = L = 2.00 m, comparing piecewise mixed drag C_D,f,mix = 0.074/Re_L^(1/5) - 1742/Re_L against fully turbulent 1/7-power C_D,f,turb = 0.074/Re_L^(1/5) and Blasius laminar C_D,f,lam = 1.328/sqrt(Re_L).",
+      "response_fields": [
+        {
+          "id": "reynolds_regime_and_transition",
+          "type": "single_choice",
+          "prompt": "Compute local Reynolds numbers Re_x1 and Re_L and the transition location x_cr = nu * Re_x,cr / U_inf to classify the boundary-layer regime.",
+          "options": [
+            "Re_x1 = 3.00 x 10^5 (laminar), Re_L = 2.00 x 10^6, and x_cr = 0.500 m (25% of chord), placing the plate in the mixed laminar-to-turbulent regime",
+            "Re_x1 = 3.00 x 10^5, Re_L = 2.00 x 10^6, and x_cr = 0.250 m, so station x_1 = 0.300 m is already turbulent",
+            "Re_x1 = 2.00 x 10^5 and Re_L = 4.00 x 10^5 < Re_x,cr, keeping the entire plate fully laminar",
+            "Re_x1 = 6.00 x 10^5 and Re_L = 4.00 x 10^6, making the entire plate turbulent from x_1 onward"
+          ],
+          "points": 1
+        },
+        {
+          "id": "blasius_thicknesses_and_shape_factor",
+          "type": "single_choice",
+          "prompt": "At laminar station x_1 = 0.300 m (Re_x1 = 3.00 x 10^5), what are the Blasius thickness delta, displacement thickness delta*, momentum thickness theta, and shape factor H = delta* / theta?",
+          "options": [
+            "delta = 8.92 mm, delta* = 3.07 mm, theta = 1.18 mm, and H = 2.59 (using turbulent 0.37/Re_x^(1/5) scaling)",
+            "delta = 2.74 mm, delta* = 0.364 mm, theta = 0.943 mm, and H = 0.386 (inverting delta* and theta)",
+            "delta = 2.74 mm, delta* = 0.943 mm, theta = 0.364 mm, and H = 2.59",
+            "delta = 1.37 mm, delta* = 0.943 mm, theta = 0.364 mm, and H = 1.35"
+          ],
+          "points": 1
+        },
+        {
+          "id": "mixed_vs_turbulent_drag_force",
+          "type": "single_choice",
+          "prompt": "With dynamic pressure q_inf = 0.5*rho*U_inf^2 = 135.0 Pa and one-sided plate area A = 3.00 m^2, compare single-sided mixed-regime friction drag against fully turbulent and laminar-extrapolation estimates at Re_L = 2.00 x 10^6.",
+          "options": [
+            "C_D,f,mix = 0.00406 and F_D,mix = 1.646 N, identical to the fully turbulent estimate because laminar drag is negligible",
+            "C_D,f,mix = 0.00319 giving F_D,mix = 1.293 N, whereas a fully turbulent correlation overpredicts F_D,turb = 1.646 N (C_D = 0.00406) and invalid laminar extrapolation severely underpredicts F_D,lam = 0.380 N (C_D = 0.000939)",
+            "C_D,f,mix = 0.00259 giving F_D,mix = 1.050 N, and F_D,lam = 0.761 N",
+            "C_D,f,mix = 0.00319 giving F_D,mix = 2.587 N for one side (doubling one-sided area by mistake)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "separation_curvature_drag_crisis_scope",
+          "type": "single_choice",
+          "prompt": "How do wall curvature mu*(d^2 u/dy^2)|_(y=0) = dp/dx and turbulence govern boundary-layer separation and bluff-body drag regimes, and what scope boundary applies?",
+          "options": [
+            "An adverse pressure gradient (dp/dx > 0) forces positive wall curvature and an inflection point, driving laminar layers (H = 2.59) toward separation (du/dy = 0); fuller turbulent profiles (H ~ 1.3-1.4) resist separation longer, narrowing wakes and causing the bluff-body drag crisis even though local skin friction rises; this synthetic audit excludes aircraft airworthiness qualification, CFD certification, and clinical hemodynamic diagnosis",
+            "A favorable pressure gradient (dp/dx < 0) creates an inflection point and triggers immediate boundary-layer detachment",
+            "Transitioning a bluff-body boundary layer to turbulence widens the wake and doubles pressure form drag",
+            "Confirming H = 2.59 on a flat plate validates 3D swept-wing stall margins and flight airworthiness certification"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "fluid-mechanics-9-objective-1",
+        "fluid-mechanics-9-objective-2",
+        "fluid-mechanics-9-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "reynolds_regime_and_transition",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "blasius_thicknesses_and_shape_factor",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "mixed_vs_turbulent_drag_force",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "separation_curvature_drag_crisis_scope",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "reynolds_regime_and_transition",
+            "criterion": "Evaluates local/plate Reynolds numbers and transition location to classify mixed boundary-layer flow.",
+            "points": 1,
+            "evidence": [
+              "Re_x1 = 3.00 x 10^5 < 5.00 x 10^5 (laminar); Re_L = 2.00 x 10^6",
+              "x_cr = 1.50e-5 * 5.00e5 / 15.0 = 0.500 m (mixed regime)"
+            ]
+          },
+          {
+            "id": "blasius_thicknesses_and_shape_factor",
+            "criterion": "Computes Blasius laminar integral thicknesses and exact shape factor H = 2.59.",
+            "points": 1,
+            "evidence": [
+              "delta = 2.74 mm, delta* = 0.943 mm, theta = 0.364 mm at x_1 = 0.300 m",
+              "H = delta*/theta = 2.59"
+            ]
+          },
+          {
+            "id": "mixed_vs_turbulent_drag_force",
+            "criterion": "Quantifies single-sided mixed-regime skin friction drag vs. turbulent and laminar bounds.",
+            "points": 1,
+            "evidence": [
+              "C_D,f,mix = 0.00406 - 0.000871 = 0.00319; F_D,mix = 1.293 N",
+              "F_D,turb = 1.646 N (overestimate); F_D,lam = 0.380 N (invalid extrapolation)"
+            ]
+          },
+          {
+            "id": "separation_curvature_drag_crisis_scope",
+            "criterion": "Links wall curvature dp/dx > 0 to separation and bluff-body drag crisis within non-operational scope.",
+            "points": 1,
+            "evidence": [
+              "dp/dx > 0 produces inflection point; fuller turbulent H ~ 1.3-1.4 delays separation",
+              "excludes aircraft airworthiness, CFD certification, and clinical hemodynamics"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute Re_x = U_inf*x/nu, x_cr = nu*Re_x,cr/U_inf, Blasius thicknesses at x_1, and F_D = 0.5*rho*U_inf^2*(L*W)*C_D,f for mixed, turbulent, and laminar regimes.",
+        "solution": "Re_x1 = 3.00 x 10^5 (laminar) and Re_L = 2.00 x 10^6 with x_cr = 0.500 m classify the plate as mixed flow. At x_1 = 0.300 m, Blasius gives delta = 2.74 mm, delta* = 0.943 mm, theta = 0.364 mm, and H = 2.59. One-sided mixed drag is F_D,mix = 1.293 N (C_D = 0.00319), between F_D,lam = 0.380 N and F_D,turb = 1.646 N. Adverse dp/dx > 0 induces separation curvature while turbulent fullness delays wake detachment, strictly within synthetic non-airworthiness scope.",
+        "lesson_ids": [
+          "fluid-mechanics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic fluid mechanics multi-criterion structured analytic-rubric item authored on 2026-12-26 for Wave 19D-3B; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "fluid-mechanics-14:darcy-weisbach-pump-npsh-margin-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion Darcy-Weisbach pumping-head, NPSH cavitation, shaft-power, and water-hammer audit for a synthetic water-pumping loop (rho = 998 kg/m^3, g = 9.81 m/s^2, p_atm = 101,325 Pa, p_v(20 C) = 2338 Pa, wave speed a_wave = 1200 m/s). Static lift Delta z = 14.0 m; discharge pipe D = 0.100 m, L = 120.0 m, Darcy friction f = 0.0200, minor losses sum K_L = 5.00; centrifugal pump curve H_p(Q) = 42.0 - 15,000*Q^2 m (eta_p = 0.780, NPSH_R = 4.20 m); suction line has static suction lift z_s = 3.60 m and suction friction loss h_L,s = 2.10 m.",
+      "response_fields": [
+        {
+          "id": "darcy_weisbach_operating_point",
+          "type": "single_choice",
+          "prompt": "Compute system quadratic resistance K_sys = (f*L/D + sum K_L)/(2*g*A^2), steady operating discharge Q* = sqrt((H_0 - Delta z)/(a + K_sys)), operating head H*, and pipe velocity V* = Q*/A.",
+          "options": [
+            "K_sys = 19,830 s^2/m^5 (omitting sum K_L = 5.00), Q* = 0.02835 m^3/s, H* = 29.94 m, V* = 3.61 m/s",
+            "K_sys = 23,962 s^2/m^5, Q* = 0.02681 m^3/s, H* = 31.22 m, and V* = 3.413 m/s",
+            "K_sys = 23,962 s^2/m^5, Q* = 0.03284 m^3/s, H* = 25.82 m, and V* = 4.18 m/s (omitting static lift Delta z = 14.0 m)",
+            "K_sys = 23,962 s^2/m^5, Q* = 0.03418 m^3/s, H* = 42.0 m, and V* = 4.35 m/s (omitting pump curve slope a = 15,000)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "npsh_cavitation_margin_audit",
+          "type": "single_choice",
+          "prompt": "Evaluate NPSH_A = (p_atm - p_v)/(rho*g) - z_s - h_L,s at 20 C (p_v = 2338 Pa) vs. warm operation at 50 C (p_v = 12,350 Pa) against NPSH_R = 4.20 m.",
+          "options": [
+            "At 20 C, NPSH_A = 4.411 m (margin +0.211 m >= 0, passes cold); warming to 50 C cuts NPSH_A to 3.388 m (margin -0.812 m < 0, triggering cavitation risk)",
+            "At 20 C, NPSH_A = 10.11 m (omitting z_s and h_L,s), and warming to 50 C keeps NPSH_A = 9.09 m well above 4.20 m",
+            "At 20 C, NPSH_A = 6.511 m (omitting suction friction h_L,s = 2.10 m); at 50 C, NPSH_A = 5.488 m (passes both temperatures)",
+            "At 20 C, NPSH_A = 3.388 m (cavitates cold); warming to 50 C raises NPSH_A to 4.411 m"
+          ],
+          "points": 1
+        },
+        {
+          "id": "shaft_power_and_joukowsky_surge",
+          "type": "single_choice",
+          "prompt": "At operating point Q* = 0.02681 m^3/s, H* = 31.22 m, V* = 3.413 m/s, what are shaft input power P_shaft = rho*g*Q*H*/eta_p, acoustic reflection time t_crit = 2*L/a_wave, and rapid-closure Joukowsky surge Delta p_surge = rho*a_wave*V*?",
+          "options": [
+            "P_shaft = 8.19 kW (hydraulic power without dividing by eta_p = 0.780), t_crit = 0.200 s, Delta p_surge = 4.088 MPa",
+            "P_shaft = 10.51 kW, t_crit = 0.100 s (L/a_wave instead of 2L/a_wave), Delta p_surge = 2.044 MPa",
+            "P_shaft = 10.51 kW, t_crit = 0.200 s, and rapid closure (t_c < 0.200 s) creates Delta p_surge = 4.088 MPa (exceeding an illustrative 3.50 MPa synthetic surge ceiling)",
+            "P_shaft = 6.39 kW (multiplying by eta_p instead of dividing), t_crit = 0.200 s, Delta p_surge = 4.088 MPa"
+          ],
+          "points": 1
+        },
+        {
+          "id": "coupled_levers_and_nonoperational_scope",
+          "type": "single_choice",
+          "prompt": "Which engineering lever cleanly separates suction cavitation relief from discharge head coupling, and what scope boundary remains mandatory?",
+          "options": [
+            "Throttling a discharge valve increases Q* and raises NPSH_A simultaneously",
+            "Lowering the pump elevation (reducing z_s, or using flooded suction z_s < 0) raises NPSH_A directly without altering discharge friction K_sys, whereas enlarging pipe diameter D couples K_sys, Q*, V*, and surge simultaneously; this synthetic loop excludes PE hydraulic stamping, ASME/API piping code certification, dam/spillway licensing, and clinical hemodynamic guidance",
+            "Raising pump efficiency eta_p from 0.78 to 0.85 reduces Joukowsky water-hammer pressure Delta p_surge proportionally",
+            "Passing NPSH_A > NPSH_R in steady synthetic algebra certifies industrial pressure-piping operation and eliminates transient valve-closure analysis"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "fluid-mechanics-14-objective-1",
+        "fluid-mechanics-14-objective-2",
+        "fluid-mechanics-14-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "darcy_weisbach_operating_point",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "npsh_cavitation_margin_audit",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "shaft_power_and_joukowsky_surge",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "coupled_levers_and_nonoperational_scope",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "darcy_weisbach_operating_point",
+            "criterion": "Builds Darcy-Weisbach plus minor-loss K_sys and solves pump-system intersection Q*, H*, V*.",
+            "points": 1,
+            "evidence": [
+              "f*L/D + sum K_L = 24.0 + 5.0 = 29.0; K_sys = 23,962 s^2/m^5",
+              "Q* = 0.02681 m^3/s, H* = 31.22 m, V* = 3.413 m/s"
+            ]
+          },
+          {
+            "id": "npsh_cavitation_margin_audit",
+            "criterion": "Evaluates NPSH_A at 20 C vs. 50 C against NPSH_R to diagnose thermal cavitation onset.",
+            "points": 1,
+            "evidence": [
+              "NPSH_A(20 C) = 10.111 - 3.60 - 2.10 = 4.411 m (margin +0.211 m)",
+              "NPSH_A(50 C) = 9.088 - 3.60 - 2.10 = 3.388 m (margin -0.812 m, cavitates)"
+            ]
+          },
+          {
+            "id": "shaft_power_and_joukowsky_surge",
+            "criterion": "Computes shaft input power, acoustic reflection time 2L/a_wave, and Joukowsky surge pressure.",
+            "points": 1,
+            "evidence": [
+              "P_shaft = 998*9.81*0.02681*31.22 / (0.780*1000) = 10.51 kW",
+              "2L/a_wave = 0.200 s; Delta p_surge = 998*1200*3.413 = 4.088 MPa"
+            ]
+          },
+          {
+            "id": "coupled_levers_and_nonoperational_scope",
+            "criterion": "Distinguishes decoupled suction-elevation relief from coupled diameter changes and enforces non-operational scope.",
+            "points": 1,
+            "evidence": [
+              "reducing z_s improves NPSH_A without shifting discharge K_sys",
+              "excludes PE stamping, ASME/API piping certification, and clinical hemodynamics"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate K_sys = (f*L/D + sum K_L)/(2*g*A^2), Q* = sqrt((H_0 - Delta z)/(a + K_sys)), NPSH_A = (p_atm - p_v)/(rho*g) - z_s - h_L,s, P_shaft = rho*g*Q*H*/eta_p, and Delta p_surge = rho*a_wave*V*.",
+        "solution": "K_sys = 23,962 s^2/m^5 intersects the pump curve at Q* = 0.02681 m^3/s, H* = 31.22 m, and V* = 3.413 m/s. Cold NPSH_A(20 C) = 4.411 m barely clears NPSH_R = 4.20 m (+0.211 m), while 50 C vapor pressure drops NPSH_A to 3.388 m (-0.812 m, cavitation). P_shaft = 10.51 kW and rapid closure (t_c < 0.200 s) yields Delta p_surge = 4.088 MPa. Lowering z_s decouples suction relief from discharge losses, strictly within synthetic non-certification scope.",
+        "lesson_ids": [
+          "fluid-mechanics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic fluid mechanics multi-criterion structured analytic-rubric item authored on 2026-12-26 for Wave 19D-3B; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
     }
   ]
 }

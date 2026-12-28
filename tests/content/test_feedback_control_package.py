@@ -1,4 +1,4 @@
-"""Feedback Control Systems 0.3.0 package validation, provenance, CSV & independent recalculations."""
+"""Feedback Control Systems 0.4.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from tests.content._symbolic_graph_helpers import assert_structured_rubric_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/feedback-control"
@@ -421,7 +422,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_feedback_control_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.4.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -433,8 +434,13 @@ def test_feedback_control_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["circuits-1"]
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 120 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
+    for assessment in MANIFEST["assessments"]:
+        if assessment["question_ids"]:
+            assert assessment["points"] == sum(
+                BANK[qid]["points"] for qid in assessment["question_ids"]
+            ), assessment["id"]
     assert {qid for qid, q in BANK.items() if q["type"] == "symbolic"} == {
         f"{CID}-1:symbolic-unity-closed-loop-tf",
         f"{CID}-3:symbolic-step-tracking-error",
@@ -442,6 +448,10 @@ def test_feedback_control_package_structure_provenance_and_exclusions():
     assert {qid for qid, q in BANK.items() if q["type"] == "graph"} == {
         f"{CID}-2:first-order-step-graph",
         f"{CID}-5:real-pole-locus-graph",
+    }
+    assert {qid for qid, q in BANK.items() if q["type"] == "structured"} == {
+        f"{CID}-7:lead-lag-phase-margin-budget-structured",
+        f"{CID}-10:sensitivity-peak-waterbed-diagnostic-structured",
     }
 
     actual_numeric_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}
@@ -706,3 +716,13 @@ def test_feedback_control_graph_items_grade(qid: str):
     assert res_ok.correct and res_ok.score == pytest.approx(item["points"]), qid
     res_bad = grade(item, AttemptRequest(response=wrong))
     assert not res_bad.correct and res_bad.score == 0, qid
+
+
+def test_feedback_control_structured_items_grade():
+    assert_structured_rubric_items(
+        BANK,
+        (
+            f"{CID}-7:lead-lag-phase-margin-budget-structured",
+            f"{CID}-10:sensitivity-peak-waterbed-diagnostic-structured",
+        ),
+    )

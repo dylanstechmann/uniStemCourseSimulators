@@ -1,4 +1,4 @@
-"""Nuclear Thermal-Hydraulics, Shielding & Fuel Materials 0.4.0 package validation, provenance, CSV & independent recalculations."""
+"""Nuclear Thermal-Hydraulics, Shielding & Fuel Materials 0.5.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from tests.content._symbolic_graph_helpers import assert_structured_rubric_items
 
 ROOT = Path(__file__).resolve().parents[2]
 CID = "nuclear-thermal-hydraulics-materials"
@@ -511,7 +512,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_nthm_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.4.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.5.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -525,9 +526,13 @@ def test_nthm_package_structure_provenance_and_exclusions():
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 120 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(q["type"] == "symbolic" for q in BANK.values()) >= 2
     assert sum(q["type"] == "graph" for q in BANK.values()) >= 2
+    assert {qid for qid, q in BANK.items() if q["type"] == "structured"} == {
+        f"{CID}-5:dnbr-chf-thermal-margin-audit-structured",
+        f"{CID}-10:cladding-hoop-stress-dpa-swelling-budget-structured",
+    }
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
     for assessment in MANIFEST["assessments"]:
         if assessment["question_ids"]:
@@ -829,3 +834,13 @@ def test_nthm_symbolic_and_graph_items_grade():
         bad = {**{f"{p['id']}_x": str(p["x"] + 100) for p in pts}, **{f"{p['id']}_y": str(p["y"] + 100) for p in pts}}
         assert grade(item, AttemptRequest(response=good)).correct, qid
         assert grade(item, AttemptRequest(response=bad)).score == 0, qid
+
+
+def test_nthm_structured_items_grade():
+    assert_structured_rubric_items(
+        BANK,
+        (
+            f"{CID}-5:dnbr-chf-thermal-margin-audit-structured",
+            f"{CID}-10:cladding-hoop-stress-dpa-swelling-budget-structured",
+        ),
+    )

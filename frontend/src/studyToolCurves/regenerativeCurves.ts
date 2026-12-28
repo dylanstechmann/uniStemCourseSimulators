@@ -1463,6 +1463,115 @@ export function buildRegenerativeCurve(
       };
     }
 
+    case "cryo-vitrification-warming-osmotic": {
+      if (v.vB >= 1) return null;
+      const rhoCp = 2.5;
+      const vRel = v.vB + (1 - v.vB) * (v.m0Osm / v.mExtOsm);
+      const coolMargin = v.coolRateCMin / v.ccrCMin;
+      const warmRate = (60 * v.sarWcm3) / rhoCp;
+      const warmMargin = warmRate / v.cwrCMin;
+      const qCwr = (rhoCp * v.cwrCMin) / 60;
+      const activeDt =
+        (v.sarWcm3 * v.radiusMm * v.radiusMm) / (6 * v.kGlassWmK);
+      const rLimit40 = Math.sqrt((240 * v.kGlassWmK) / v.sarWcm3);
+      if (
+        !Number.isFinite(vRel) ||
+        !Number.isFinite(coolMargin) ||
+        !Number.isFinite(warmMargin) ||
+        !Number.isFinite(activeDt) ||
+        !Number.isFinite(rLimit40) ||
+        rLimit40 <= 0
+      )
+        return null;
+
+      const xMax = Math.max(
+        v.radiusMm * 1.8,
+        Math.min(rLimit40 * 1.4, v.radiusMm * 4),
+        2,
+      );
+      if (!Number.isFinite(xMax) || xMax <= 0) return null;
+      const nPts = 50;
+      const rSet = new Set<number>([0, xMax, v.radiusMm]);
+      if (rLimit40 <= xMax) rSet.add(rLimit40);
+      for (let i = 1; i < nPts; i += 1) rSet.add((i / nPts) * xMax);
+      const rGrid = Array.from(rSet).sort((a, b) => a - b);
+      const activePts: CurvePoint[] = [];
+      const cwrPts: CurvePoint[] = [];
+      for (const r of rGrid) {
+        const dtA = (v.sarWcm3 * r * r) / (6 * v.kGlassWmK);
+        const dtC = (qCwr * r * r) / (6 * v.kGlassWmK);
+        if (!Number.isFinite(dtA) || !Number.isFinite(dtC)) return null;
+        activePts.push({ x: r, y: dtA });
+        cwrPts.push({ x: r, y: dtC });
+      }
+      const limitPts: CurvePoint[] = [
+        { x: 0, y: 40 },
+        { x: xMax, y: 40 },
+      ];
+      const yMax =
+        Math.max(
+          45,
+          activePts[activePts.length - 1].y,
+          cwrPts[cwrPts.length - 1].y,
+          activeDt,
+        ) * 1.08;
+      if (!Number.isFinite(yMax) || yMax <= 0) return null;
+      const markers: CurveMarker[] = [
+        {
+          label: `Active R = ${fmtSci(v.radiusMm)} mm (ΔT = ${fmtSci(activeDt)} K)`,
+          x: v.radiusMm,
+          y: activeDt,
+          tone: "accent",
+        },
+      ];
+      if (rLimit40 <= xMax) {
+        markers.push({
+          label: `40 K screening radius R_40 = ${fmtSci(rLimit40)} mm`,
+          x: rLimit40,
+          y: 40,
+          tone: "secondary",
+        });
+      }
+      const idxs = sampleIndices(activePts.length);
+      return {
+        title: "Spherical conduction thermal gradient ΔT vs. sample radius R",
+        caption: `Quadratic ΔT ∝ R² drives core-to-surface stress at large radius. Active R = ${fmtSci(v.radiusMm)} mm yields ΔT_rad = ${fmtSci(activeDt)} K (B_w = ${fmtSci(warmRate)} °C/min, warming margin ${fmtSci(warmMargin)}×, cooling margin ${fmtSci(coolMargin)}×) with Boyle–van ’t Hoff V/V₀ = ${fmtSci(vRel)}. Synthetic teaching model only.`,
+        xLabel: "Sample sphere radius R (mm)",
+        yLabel: "Conduction gradient ΔT (K)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: `Active gradient ΔT_rad(R) (q_v = ${fmtSci(v.sarWcm3)} W/cm³)`,
+            tone: "primary",
+            style: "solid",
+            points: activePts,
+          },
+          {
+            label: `Boundary-warming CWR floor (CWR = ${fmtSci(v.cwrCMin)} °C/min)`,
+            tone: "secondary",
+            style: "dashed",
+            points: cwrPts,
+          },
+          {
+            label: "Synthetic glassy-fracture screening bound (40 K)",
+            tone: "tertiary",
+            style: "dotted",
+            points: limitPts,
+          },
+        ],
+        markers,
+        tableHeaders: ["Radius R (mm)", "Active ΔT (K)", "CWR floor ΔT (K)"],
+        tableRows: idxs.map((idx) => [
+          fmtSci(activePts[idx].x),
+          fmtSci(activePts[idx].y),
+          fmtSci(cwrPts[idx].y),
+        ]),
+      };
+    }
+
     default:
       return null;
   }

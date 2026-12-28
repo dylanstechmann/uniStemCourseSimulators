@@ -1,6 +1,6 @@
 # Biophysics
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.4.0.**
 
 Quantitative physical biology connecting statistical thermodynamics, diffusion, polymer elasticity, ionic electrostatics, membrane mechanics, ion-channel transport, molecular motors, reaction-diffusion gradients, optical/single-molecule spectroscopy, and nonequilibrium bounds across synthetic models.
 
@@ -34,13 +34,13 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 9 | [Reaction-Diffusion Coupling, Peclet & Damkohler Numbers & Morphogen Decay Lengths](modules/09-reaction-diffusion-peclet-damkohler.md) | 7 | 5 |
 | 10 | [Optical Physics in Biology: Abbe Diffraction Limit, Shot-Noise SNR, Beer-Lambert & FRET](modules/10-optical-biophysics-abbe-fret.md) | 7 | 5 |
 | 11 | [Single-Molecule Force & Fluctuation Spectroscopy: Optical Traps, MSD & FCS](modules/11-single-molecule-traps-msd-fcs.md) | 7 | 5 |
-| 12 | [Virtual Lab: Single-Molecule Optical Trap, FRET Histogram & Force-Rupture Reconciliation](labs/biophysics-single-molecule-lab.md) | 6 | 4 |
+| 12 | [Virtual Lab: Single-Molecule Optical Trap, FRET Histogram & Force-Rupture Reconciliation](labs/biophysics-single-molecule-lab.md) | 7 | 4 |
 | 13 | [Nonequilibrium Steady States, Entropy Production & Fluctuation-Dissipation Bounds](modules/12-nonequilibrium-fluctuation-dissipation.md); [Integrative Biophysical Assay Design & Multi-Scale Model Reconciliation Project Guide (Optional, Ungraded)](assignments/biophysics-assay-project-guide.md) | 13 | 9 |
-| 14 | [Cumulative Quantitative Synthesis: Multi-Scale Physical Limits in a Synthetic Assembly](modules/13-cumulative-quantitative-synthesis.md); [Case Analysis: Model Discrimination & Experimental Identifiability in Synthetic Assemblies](modules/14-model-discrimination-case-analysis.md) | 12 | 8 |
+| 14 | [Cumulative Quantitative Synthesis: Multi-Scale Physical Limits in a Synthetic Assembly](modules/13-cumulative-quantitative-synthesis.md); [Case Analysis: Model Discrimination & Experimental Identifiability in Synthetic Assemblies](modules/14-model-discrimination-case-analysis.md) | 13 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 16 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative regime tables, and model-breakdown diagnostics), 112 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice), 76 retrieval cards, 1 synthetic single-molecule CSV lab (`labs/biophysics-single-molecule-lab.md`), 1 optional integrative assay project guide (`assignments/biophysics-assay-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.0, formative-only): 16 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative regime tables, and model-breakdown diagnostics), 114 public practice items (numeric, symbolic, interactive graph, structured analytic-rubric, data interpretation, multiple-select, and single-choice), 76 retrieval cards, 1 synthetic single-molecule CSV lab (`labs/biophysics-single-molecule-lab.md`), 1 optional integrative assay project guide (`assignments/biophysics-assay-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

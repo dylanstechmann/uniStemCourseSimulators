@@ -1,0 +1,444 @@
+{
+  "schema_version": "1.0",
+  "id": "robotics-kalman-imu-and-compliance-triage",
+  "version": "0.1.0",
+  "title": "Desktop 2-DOF robot Kalman IMU, encoder latency & compliance triage",
+  "layer": 2,
+  "summary": "Triage a synthetic desktop 2-DOF lab-arm estimator and impedance-control loop: verify E-stop and torque clamp scope, check static zero-velocity IMU gyro bias, audit Kalman innovation NIS whiteness, sweep encoder step latency and phase lag, probe compliant contact-force chatter, audit closed-loop tracking RMS margin, park the arm at home with 0.0 N·m torque, and classify nominal vs. IMU gyro bias drift, encoder latency lag, or stiffness contact chatter.",
+  "scenario": "A synthetic desktop 2-DOF educational robot arm using a Kalman IMU/encoder state estimator and Cartesian impedance controller has logged a tracking-RMS or contact-stability alert during lab bring-up. Strictly a synthetic educational robotics model — non-operational, NOT ISO 10218 or ISO/TS 15066 industrial collaborative-robot safety certification, and NOT physical actuator firmware deployment. Verify E-stop interlocks and the 1.5 N·m torque clamp first, check static IMU gyro bias (±0.25 °/s, drift ≤ 0.40 °/min), audit Kalman innovation NIS whiteness (≤ 1.80, |mean innov| ≤ 0.35°) inside 100–400 Hz, sweep encoder step latency (≤ 12 ms, phase lag ≤ 18°) inside 10–30°, probe compliant contact-force chatter (ripple ≤ 1.2 N, ζ ≥ 0.45) inside 150–450 N/m, audit closed-loop tracking RMS (≤ 0.80°), engage E-stop and park the arm at 0.0 N·m safe standby, and submit your diagnosis and disposition.",
+  "guided_steps": [
+    "Verify the hardware E-stop chain, workspace boundary, 1.5 N·m actuator torque clamp, and non-operational educational scope before enabling servo loops.",
+    "Run the static zero-velocity IMU gyro bias check (|bias| ≤ 0.25 °/s, drift ≤ 0.40 °/min) with the desktop arm stationary.",
+    "Audit Kalman filter innovation NIS whiteness (≤ 1.80, |mean innov| ≤ 0.35°) inside the rated 100–400 Hz estimator rate window (e.g. 200 Hz).",
+    "Sweep optical encoder step latency (≤ 12 ms) and crossover phase lag (≤ 18°) inside the linear 10–30° step window (e.g. 20°).",
+    "Probe compliant contact force ripple (≤ 1.2 N) and contact damping ζ (≥ 0.45) inside the safe 150–450 N/m virtual stiffness window (e.g. 300 N/m).",
+    "Audit closed-loop joint tracking RMS error (≤ 0.80°) and actuator torque headroom (≥ 25%).",
+    "Home the desktop 2-DOF arm smoothly to cradle, disable motor torques (0.0 N·m), and engage E-stop safe standby before submitting.",
+    "Submit whether the estimator and compliance loop are nominal or exhibit IMU gyro bias drift, encoder latency lag, or stiffness contact chatter, with the matching corrective action."
+  ],
+  "parameters": [
+    {
+      "name": "torque_clamp_nm",
+      "value": 1.5,
+      "unit": "N*m",
+      "label": "Desktop 2-DOF actuator software torque clamp",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Low-torque synthetic desktop teaching clamp."
+      }
+    },
+    {
+      "name": "gyro_bias_limit_deg_s",
+      "value": 0.25,
+      "unit": "deg/s",
+      "label": "Maximum acceptable static zero-velocity IMU gyro bias |ω_bias|",
+      "source": {
+        "kind": "cited",
+        "source_id": "ocrm-mit-16-322",
+        "location": "Inertial sensor bias observability and static zero-rate calibration"
+      }
+    },
+    {
+      "name": "gyro_drift_limit_deg_min",
+      "value": 0.4,
+      "unit": "deg/min",
+      "label": "Maximum acceptable IMU gyro bias random-walk drift",
+      "source": {
+        "kind": "cited",
+        "source_id": "ocrm-mit-16-322",
+        "location": "Stochastic gyro bias drift modeling in Kalman state estimation"
+      }
+    },
+    {
+      "name": "sample_min_hz",
+      "value": 100.0,
+      "unit": "Hz",
+      "label": "Minimum rated Kalman estimator loop sample frequency",
+      "source": {
+        "kind": "cited",
+        "source_id": "ocrm-mit-16-322",
+        "location": "Discrete-time Kalman filter sampling and innovation covariance consistency"
+      }
+    },
+    {
+      "name": "sample_max_hz",
+      "value": 400.0,
+      "unit": "Hz",
+      "label": "Maximum rated Kalman estimator loop sample frequency before bus jitter",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic real-time serial bus ceiling."
+      }
+    },
+    {
+      "name": "nis_limit",
+      "value": 1.8,
+      "unit": "dimensionless",
+      "label": "Maximum acceptable mean Normalized Innovation Squared (NIS) for 1-DOF whiteness",
+      "source": {
+        "kind": "cited",
+        "source_id": "ocrm-mit-16-322",
+        "location": "Kalman filter innovation whiteness and chi-square NIS consistency test"
+      }
+    },
+    {
+      "name": "mean_innov_limit_deg",
+      "value": 0.35,
+      "unit": "deg",
+      "label": "Maximum acceptable Kalman mean innovation bias |ν_bar|",
+      "source": {
+        "kind": "cited",
+        "source_id": "ocrm-mit-16-322",
+        "location": "Zero-mean innovation sequence requirement for unbiased state estimators"
+      }
+    },
+    {
+      "name": "step_min_deg",
+      "value": 10.0,
+      "unit": "deg",
+      "label": "Minimum small-signal joint step amplitude for encoder delay measurement",
+      "source": {
+        "kind": "cited",
+        "source_id": "ocrm-mit-2-12",
+        "location": "Joint-encoder step-response identification above quantization floor"
+      }
+    },
+    {
+      "name": "step_max_deg",
+      "value": 30.0,
+      "unit": "deg",
+      "label": "Maximum small-signal joint step amplitude before torque-slew saturation",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Linear small-signal step ceiling avoiding actuator slew limiting."
+      }
+    },
+    {
+      "name": "encoder_latency_limit_ms",
+      "value": 12.0,
+      "unit": "ms",
+      "label": "Maximum acceptable optical encoder feedback transport delay",
+      "source": {
+        "kind": "cited",
+        "source_id": "ocrm-mit-16-323",
+        "location": "Loop transport delay impact on phase margin and LQG stability"
+      }
+    },
+    {
+      "name": "phase_lag_limit_deg",
+      "value": 18.0,
+      "unit": "deg",
+      "label": "Maximum acceptable crossover phase lag from feedback latency",
+      "source": {
+        "kind": "cited",
+        "source_id": "ocrm-mit-16-323",
+        "location": "Feedback phase-margin erosion from sensor transport delay"
+      }
+    },
+    {
+      "name": "stiffness_min_n_m",
+      "value": 150.0,
+      "unit": "N/m",
+      "label": "Minimum virtual Cartesian stiffness for compliant contact probing",
+      "source": {
+        "kind": "cited",
+        "source_id": "ocrm-mit-6-832",
+        "location": "Impedance control virtual stiffness bounds for stable contact regulation"
+      }
+    },
+    {
+      "name": "stiffness_max_n_m",
+      "value": 450.0,
+      "unit": "N/m",
+      "label": "Maximum safe virtual Cartesian stiffness before coupled contact chatter",
+      "source": {
+        "kind": "cited",
+        "source_id": "ocrm-mit-6-832",
+        "location": "Environment-coupled stiffness stability ceiling and contact passivity"
+      }
+    },
+    {
+      "name": "force_ripple_limit_n",
+      "value": 1.2,
+      "unit": "N",
+      "label": "Maximum acceptable steady compliant contact force ripple",
+      "source": {
+        "kind": "cited",
+        "source_id": "ocrm-mit-2-12",
+        "location": "Compliant force-control stability and contact chatter bounds"
+      }
+    },
+    {
+      "name": "contact_damping_min",
+      "value": 0.45,
+      "unit": "dimensionless",
+      "label": "Minimum acceptable compliant contact damping ratio ζ",
+      "source": {
+        "kind": "cited",
+        "source_id": "ocrm-mit-6-832",
+        "location": "Impedance damping ratio required to suppress contact bounce"
+      }
+    },
+    {
+      "name": "tracking_rms_limit_deg",
+      "value": 0.8,
+      "unit": "deg",
+      "label": "Maximum acceptable closed-loop joint tracking RMS error",
+      "source": {
+        "kind": "cited",
+        "source_id": "ocrm-mit-2-12",
+        "location": "Manipulator closed-loop joint trajectory tracking tolerances"
+      }
+    },
+    {
+      "name": "torque_margin_min_pct",
+      "value": 25.0,
+      "unit": "%",
+      "label": "Minimum acceptable actuator torque headroom margin",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic desktop actuator headroom guard."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_estop_and_torque_limits",
+      "label": "Verify E-stop, torque clamp & scope",
+      "params": []
+    },
+    {
+      "name": "run_static_imu_gyro_bias_check",
+      "label": "Run static zero-velocity IMU gyro bias check",
+      "params": []
+    },
+    {
+      "name": "run_kalman_innovation_nis_audit",
+      "label": "Audit Kalman innovation NIS whiteness",
+      "params": [
+        {
+          "name": "sample_hz",
+          "label": "Estimator loop sample frequency",
+          "type": "number",
+          "min": 20.0,
+          "max": 1000.0,
+          "unit": "Hz"
+        }
+      ]
+    },
+    {
+      "name": "sweep_encoder_step_latency",
+      "label": "Sweep optical encoder step latency & phase lag",
+      "params": [
+        {
+          "name": "step_deg",
+          "label": "Joint step command amplitude",
+          "type": "number",
+          "min": 2.0,
+          "max": 60.0,
+          "unit": "deg"
+        }
+      ]
+    },
+    {
+      "name": "probe_compliant_contact_force",
+      "label": "Probe compliant contact force chatter",
+      "params": [
+        {
+          "name": "stiffness_n_m",
+          "label": "Virtual Cartesian contact stiffness",
+          "type": "number",
+          "min": 20.0,
+          "max": 1200.0,
+          "unit": "N/m"
+        }
+      ]
+    },
+    {
+      "name": "audit_joint_tracking_rms_margin",
+      "label": "Audit closed-loop joint tracking RMS & torque margin",
+      "params": []
+    },
+    {
+      "name": "engage_estop_and_park_arm_home",
+      "label": "Park arm at home cradle & disable torque (E-stop)",
+      "params": []
+    },
+    {
+      "name": "submit_robotics_triage",
+      "label": "Submit robotics estimator & compliance diagnosis",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Primary estimator or compliance loop condition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "nominal",
+              "label": "Nominal IMU gyro bias, white Kalman NIS, low encoder latency, and damped contact"
+            },
+            {
+              "value": "imu-gyro-bias-drift",
+              "label": "IMU gyro bias drift (non-zero static gyro rate & growing Kalman innovation bias)"
+            },
+            {
+              "value": "encoder-latency-lag",
+              "label": "Encoder latency lag (delay > 12 ms & phase lag > 18° while static gyro bias nominal)"
+            },
+            {
+              "value": "stiffness-contact-chatter",
+              "label": "Stiffness contact chatter (sustained force oscillation > 1.2 N, low ζ while NIS nominal)"
+            }
+          ]
+        },
+        {
+          "name": "corrective_action",
+          "label": "Corrective action & disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "confirm-estimator-and-compliance-loop-ready-for-lab-exercises",
+              "label": "Confirm estimator and impedance loop pass QA and release for teaching lab exercises"
+            },
+            {
+              "value": "recalibrate-imu-gyro-bias-and-enable-online-bias-state-augmentation",
+              "label": "Recalibrate static IMU gyro bias and enable online gyro-bias state augmentation in KF"
+            },
+            {
+              "value": "fix-encoder-dma-buffering-delay-and-reverify-step-phase-margin",
+              "label": "Fix encoder DMA/queue buffering latency and re-verify step delay and phase margin"
+            },
+            {
+              "value": "lower-cartesian-contact-stiffness-and-add-impedance-damping",
+              "label": "Lower Cartesian virtual contact stiffness and increase impedance damping ratio ζ"
+            },
+            {
+              "value": "disable-kalman-filter-and-increase-contact-stiffness",
+              "label": "Bypass Kalman estimation and raise stiffness above stability limits without remediation"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "estop-and-torque-limits-verified",
+      "severity": "critical",
+      "description": "Verify E-stop chain, workspace bounds, 1.5 N·m torque clamp, and non-operational scope before enabling servos.",
+      "rationale": "Robotic test benches must verify hardware E-stop and torque bounding prior to closed-loop motion.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Mandatory desktop robotics safety precondition."
+      }
+    },
+    {
+      "id": "static-imu-gyro-bias-checked",
+      "severity": "critical",
+      "description": "Check static zero-velocity IMU gyro bias (±0.25 °/s) and drift (≤ 0.40 °/min).",
+      "rationale": "Static zero-rate telemetry directly reveals uncompensated gyro bias before dynamic motion confounds the signature.",
+      "source": {
+        "kind": "cited",
+        "source_id": "ocrm-mit-16-322",
+        "location": "Static gyro zero-bias calibration and observability"
+      }
+    },
+    {
+      "id": "kalman-innovation-nis-audited",
+      "severity": "critical",
+      "description": "Audit Kalman innovation NIS whiteness (≤ 1.80) and mean innovation (±0.35°) inside 100–400 Hz.",
+      "rationale": "Evaluating NIS within the rated loop rate separates true estimator bias drift from discretization or bus-jitter artifacts.",
+      "source": {
+        "kind": "cited",
+        "source_id": "ocrm-mit-16-322",
+        "location": "Kalman innovation whiteness and chi-square NIS audit"
+      }
+    },
+    {
+      "id": "encoder-step-latency-swept",
+      "severity": "critical",
+      "description": "Sweep optical encoder step latency (≤ 12 ms) and phase lag (≤ 18°) inside 10–30°.",
+      "rationale": "Small-signal step sweeps isolate sensor transport delay from torque slew saturation.",
+      "source": {
+        "kind": "cited",
+        "source_id": "ocrm-mit-16-323",
+        "location": "Transport-delay phase-margin degradation diagnostics"
+      }
+    },
+    {
+      "id": "compliant-contact-force-probed",
+      "severity": "critical",
+      "description": "Probe compliant contact force ripple (≤ 1.2 N) and damping ζ (≥ 0.45) inside 150–450 N/m.",
+      "rationale": "Testing inside the rated stiffness band separates intrinsic impedance chatter from operator-commanded over-stiffness.",
+      "source": {
+        "kind": "cited",
+        "source_id": "ocrm-mit-6-832",
+        "location": "Environment-coupled impedance contact stability testing"
+      }
+    },
+    {
+      "id": "joint-tracking-rms-audited",
+      "severity": "major",
+      "description": "Audit closed-loop joint tracking RMS error (≤ 0.80°) and actuator torque headroom (≥ 25%).",
+      "rationale": "Confirming torque headroom rules out actuator saturation as the cause of tracking degradation.",
+      "source": {
+        "kind": "cited",
+        "source_id": "ocrm-mit-2-12",
+        "location": "Closed-loop manipulator tracking and actuator headroom audit"
+      }
+    },
+    {
+      "id": "arm-parked-and-torque-disabled",
+      "severity": "critical",
+      "description": "Park the desktop arm at home cradle, disable motor torques (0.0 N·m), and engage E-stop before submitting.",
+      "rationale": "Disabling servo torque prevents unexpected joint motion during firmware or gain reconfiguration.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Safe robotics teardown gate."
+      }
+    },
+    {
+      "id": "robotics-fault-classified",
+      "severity": "major",
+      "description": "Classify the hidden estimator/compliance state (nominal, IMU bias drift, encoder latency, or contact chatter) accurately.",
+      "rationale": "Distinguishing estimation bias, feedback transport lag, and contact stiffness instability directs the proper fix.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Multi-diagnostic synthesis checkpoint."
+      }
+    },
+    {
+      "id": "corrective-action-matched",
+      "severity": "critical",
+      "description": "Select the matching corrective action after completing all safe diagnostics and safe E-stop park.",
+      "rationale": "Bypassing estimation or raising stiffness on a chattering contact loop worsens instability and hardware risk.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Critical safe-disposition gate."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "ocrm-mit-16-322",
+      "use": "Stochastic estimation reference for Kalman innovation sequences, chi-square NIS whiteness, and IMU gyro-bias observability."
+    },
+    {
+      "source_id": "ocrm-mit-16-323",
+      "use": "Optimal-control reference for LQG separation, feedback transport delay, and phase-margin loss."
+    },
+    {
+      "source_id": "ocrm-mit-6-832",
+      "use": "Robotics-control reference for Cartesian impedance stiffness bounds, contact passivity, and damping stability."
+    },
+    {
+      "source_id": "ocrm-mit-2-12",
+      "use": "Manipulator-control reference for encoder step-response identification, tracking RMS tolerances, and compliant contact force regulation."
+    }
+  ],
+  "limitations": [
+    "Strictly a synthetic educational desktop 2-DOF robotics model — non-operational, NOT ISO 10218 or ISO/TS 15066 industrial collaborative-robot safety certification, and NOT physical actuator firmware deployment.",
+    "Uses compact analytical innovation-whiteness, second-order delayed step-response, and damped contact-oscillation equations rather than full multi-body rigid/flexible physics or real-time RTOS bus simulation.",
+    "Real physical robot bring-up requires certified E-stop hardware, guarded workspaces, torque/speed-limited commissioning, and qualified robotics supervision."
+  ]
+}

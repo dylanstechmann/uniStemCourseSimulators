@@ -6385,6 +6385,282 @@
           "Original synthetic heat and mass transfer formative graph item developed with AI assistance for Wave 13 (0.3.0); no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "heat-mass-transfer-3:biot-lumped-vs-heisler-transient-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion transient conduction audit comparing two synthetic symmetrically cooled plane slabs of half-thickness L = 0.050 m (total thickness 2L = 0.100 m, characteristic length L_c = V/A_s = L), both initially uniform at T_i = 600.0 K and quenched in fluid at T_inf = 300.0 K with h = 200.0 W/(m^2*K), evaluated at t = 500.0 s. Slab A (high-k alloy): k_A = 160.0 W/(m*K), rho_A*c_p,A = 3.20 x 10^6 J/(m^3*K). Slab B (ceramic): k_B = 10.0 W/(m*K), rho_B*c_p,B = 2.50 x 10^6 J/(m^3*K) (alpha_B = 4.00 x 10^-6 m^2/s), where Bi = 1.000 has exact first plane-wall eigenvalue zeta_1 = 0.86033 rad (zeta_1 * tan(zeta_1) = 1.000) and amplitude C_1 = 1.1191.",
+      "response_fields": [
+        {
+          "id": "biot_regime_classification",
+          "type": "single_choice",
+          "prompt": "Compute Biot numbers Bi = h*L_c/k for Slab A and Slab B and classify whether the lumped-capacitance criterion (Bi < 0.1) holds.",
+          "options": [
+            "Bi_A = 0.125 and Bi_B = 2.000 (using full thickness 2L instead of half-thickness L_c = L), rejecting lumped capacitance for both slabs",
+            "Bi_A = 0.0625 (< 0.1, lumped-capacitance valid) and Bi_B = 1.000 (>= 0.1, internal conduction resistance equals convective resistance; spatial Heisler eigenmode model required)",
+            "Bi_A = 0.0625 and Bi_B = 0.100, so both slabs satisfy the lumped-capacitance criterion",
+            "Bi_A = 16.0 and Bi_B = 1.000 (inverting k/(h*L)), requiring Heisler modeling for Slab A"
+          ],
+          "points": 1
+        },
+        {
+          "id": "lumped_capacitance_slab_a",
+          "type": "single_choice",
+          "prompt": "For Slab A (Bi_A = 0.0625), what are the lumped thermal time constant tau_t,A = rho_A*c_p,A*L_c/h and slab temperature T_A(500 s)?",
+          "options": [
+            "tau_t,A = 800.0 s and T_A(500 s) = 460.6 K",
+            "tau_t,A = 1600.0 s and T_A(500 s) = 519.5 K (using full thickness 2L = 0.100 m)",
+            "tau_t,A = 800.0 s and T_A(500 s) = 321.1 K (evaluating T_i*exp(-t/tau) without T_inf baseline)",
+            "tau_t,A = 400.0 s and T_A(500 s) = 386.0 K"
+          ],
+          "points": 1
+        },
+        {
+          "id": "heisler_centerline_and_surface_slab_b",
+          "type": "single_choice",
+          "prompt": "For Slab B at t = 500.0 s, compute Fourier number Fo_B = alpha_B*t/L^2, one-term Heisler centerline temperature T_B,0 = T_inf + (T_i - T_inf)*C_1*exp(-zeta_1^2*Fo_B), surface temperature T_B,s = T_inf + (T_B,0 - T_inf)*cos(zeta_1), and the centerline error caused by misapplying lumped capacitance.",
+          "options": [
+            "Fo_B = 0.200 (borderline), T_B,0 = 589.2 K, T_B,s = 488.7 K, and lumped capacitance overpredicts centerline temperature by 50 K",
+            "Fo_B = 0.800 (> 0.2, one-term valid), T_B,0 = 466.0 K (omitting C_1 = 1.1191), and T_B,s = 408.2 K",
+            "Fo_B = 0.800 (> 0.2, one-term valid), T_B,0 = 485.7 K, and T_B,s = 421.1 K (64.6 K internal drop; misapplying lumped capacitance predicts 434.8 K, underpredicting centerline temperature by 50.9 K)",
+            "Fo_B = 0.800 (> 0.2), T_B,0 = 485.7 K, and T_B,s = 485.7 K because cos(zeta_1) = 1 at the surface"
+          ],
+          "points": 1
+        },
+        {
+          "id": "short_time_semi_infinite_and_scope_gate",
+          "type": "single_choice",
+          "prompt": "How should transient conduction be modeled at very short times (Fo << 0.2), how does Biot differ from Nusselt, and what scope boundary applies?",
+          "options": [
+            "One-term Heisler becomes more accurate as Fo -> 0 because higher Sturm-Liouville modes vanish instantaneously",
+            "Biot and Nusselt both use fluid conductivity k_fluid, and passing a synthetic Heisler check qualifies clinical thermal-ablation planning",
+            "For Fo << 0.2, the thermal penetration depth sqrt(alpha*t) << L leaves the centerline undisturbed so semi-infinite erfc/effusivity modeling (or multi-term series) replaces one-term Heisler; Biot uses k_solid whereas Nusselt uses k_fluid; this synthetic audit excludes clinical hyperthermia/ablation dosing, medical-device FDA/EMA regulatory clearance, and ASME pressure-vessel certification",
+            "Semi-infinite erfc remains valid even when Fo > 1 because centerline symmetry does not affect surface heat flux"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "heat-mass-transfer-3-objective-1",
+        "heat-mass-transfer-3-objective-2",
+        "heat-mass-transfer-3-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "biot_regime_classification",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "lumped_capacitance_slab_a",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "heisler_centerline_and_surface_slab_b",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "short_time_semi_infinite_and_scope_gate",
+            "type": "single_choice",
+            "answer": 2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "biot_regime_classification",
+            "criterion": "Evaluates Bi = h*L_c/k with L_c = L to separate valid lumped capacitance from spatial Heisler regimes.",
+            "points": 1,
+            "evidence": [
+              "Bi_A = 200*0.050/160 = 0.0625 < 0.1 (lumped valid)",
+              "Bi_B = 200*0.050/10 = 1.000 >= 0.1 (spatial eigenmode required)"
+            ]
+          },
+          {
+            "id": "lumped_capacitance_slab_a",
+            "criterion": "Computes Slab A lumped time constant tau_t,A and exponential quench temperature.",
+            "points": 1,
+            "evidence": [
+              "tau_t,A = 3.20e6 * 0.050 / 200 = 800.0 s",
+              "T_A(500 s) = 300 + 300*exp(-500/800) = 460.6 K"
+            ]
+          },
+          {
+            "id": "heisler_centerline_and_surface_slab_b",
+            "criterion": "Applies one-term Heisler (Fo_B > 0.2) to resolve centerline/surface gradient and lumped-model bias.",
+            "points": 1,
+            "evidence": [
+              "Fo_B = 4.00e-6 * 500 / 0.050^2 = 0.800 > 0.2",
+              "T_B,0 = 485.7 K, T_B,s = 421.1 K (64.6 K drop; lumped 434.8 K underpredicts centerline by 50.9 K)"
+            ]
+          },
+          {
+            "id": "short_time_semi_infinite_and_scope_gate",
+            "criterion": "Identifies Fo << 0.2 semi-infinite erfc regime, Bi vs. Nu distinction, and non-clinical/non-ASME scope.",
+            "points": 1,
+            "evidence": [
+              "Fo << 0.2 requires semi-infinite erfc/effusivity; Bi uses k_solid vs Nu using k_fluid",
+              "excludes clinical thermal-ablation/hyperthermia dosing, FDA/EMA, and ASME certification"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use L_c = L = 0.050 m for Bi = h*L_c/k and tau_t = rho*c_p*L_c/h, then compute Fo_B = alpha_B*t/L^2, T_B,0 = T_inf + (T_i - T_inf)*C_1*exp(-zeta_1^2*Fo_B), and T_B,s = T_inf + (T_B,0 - T_inf)*cos(zeta_1).",
+        "solution": "Bi_A = 0.0625 (< 0.1) validates lumped cooling for Slab A (tau_t,A = 800.0 s, T_A = 460.6 K), whereas Bi_B = 1.000 requires Heisler analysis for Slab B: at Fo_B = 0.800 > 0.2, T_B,0 = 485.7 K and T_B,s = 421.1 K (64.6 K internal gradient; lumped capacitance gives 434.8 K, missing centerline heat retention by 50.9 K). Short times (Fo << 0.2) require semi-infinite erfc scaling, strictly within non-clinical synthetic teaching scope.",
+        "lesson_ids": [
+          "heat-mass-transfer-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic heat and mass transfer multi-criterion structured analytic-rubric item authored on 2026-12-26 for Wave 19D-3B; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "heat-mass-transfer-8:ntu-effectiveness-fouling-budget-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion NTU-effectiveness and fouling thermal-resistance budget for a synthetic thin-wall counterflow heat exchanger (heat-transfer area A = 10.0 m^2, negligible wall conduction resistance R''_w ≈ 0, equal inner and outer reference area A) with clean convective coefficients h_i = 2000 W/(m^2*K) and h_o = 1000 W/(m^2*K), hot-stream capacity rate C_h = 3000 W/K entering at T_h,i = 440.0 K, and cold-stream capacity rate C_c = 6000 W/K entering at T_c,i = 300.0 K. Compare clean operation against fouled service adding combined fouling resistance R''_f,tot = 5.00 x 10^-4 m^2*K/W.",
+      "response_fields": [
+        {
+          "id": "clean_vs_fouled_ua_budget",
+          "type": "single_choice",
+          "prompt": "Compute clean overall coefficient U_clean = (1/h_i + 1/h_o)^-1, fouled overall coefficient U_foul = (1/U_clean + R''_f,tot)^-1, conductance UA, and the fraction of total fouled thermal resistance caused by fouling.",
+          "options": [
+            "U_clean = 666.7 W/(m^2*K) (UA_clean = 6667 W/K), U_foul = 500.0 W/(m^2*K) (UA_foul = 5000 W/K), representing an exact 25.0% conductance drop with fouling contributing 25.0% of total fouled resistance",
+            "U_clean = 3000 W/(m^2*K) and U_foul = 1200 W/(m^2*K) (adding h_i + h_o in parallel instead of series resistances)",
+            "U_clean = 666.7 W/(m^2*K) and U_foul = 500.0 W/(m^2*K), representing a 33.3% drop in UA with fouling contributing 33.3% of total fouled resistance",
+            "U_clean = 666.7 W/(m^2*K) and U_foul = 666.7 W/(m^2*K) because R''_f,tot = 5.00 x 10^-4 is negligible compared with 1/h_o"
+          ],
+          "points": 1
+        },
+        {
+          "id": "ntu_effectiveness_and_duty_loss",
+          "type": "single_choice",
+          "prompt": "With C_min = 3000 W/K and C_r = C_min/C_max = 0.500, evaluate clean vs. fouled NTU = UA/C_min, counterflow effectiveness eps_cf = [1 - exp(-NTU*(1 - C_r))] / [1 - C_r*exp(-NTU*(1 - C_r))], and heat duty q = eps_cf * C_min * (T_h,i - T_c,i).",
+          "options": [
+            "Clean: NTU = 2.222, eps_cf = 0.8030, q = 337.3 kW; Fouled: NTU = 1.667, eps_cf = 0.6023, q = 252.9 kW (25.0% duty drop matching the 25.0% UA drop)",
+            "Clean: NTU = 1.111, eps_cf = 0.602, q = 252.8 kW (dividing UA by C_max = 6000 W/K instead of C_min)",
+            "Clean: NTU = 2.222, eps_cf = 0.8030, q = 337.3 kW; Fouled: NTU = 1.667, eps_cf = 0.7224, q = 303.4 kW (only a 10.0% duty loss from a 25.0% UA drop due to sublinear effectiveness saturation)",
+            "Clean: NTU = 2.222, eps_cf = 0.6897, q = 289.7 kW; Fouled: NTU = 1.667, eps_cf = 0.6250, q = 262.5 kW (using balanced C_r = 1 formula NTU/(1 + NTU))"
+          ],
+          "points": 1
+        },
+        {
+          "id": "area_oversizing_and_parallel_comparison",
+          "type": "single_choice",
+          "prompt": "What heat-transfer area A_req restores clean NTU = 2.222 under fouled U_foul = 500.0 W/(m^2*K), and how does a fouled parallel-flow unit (eps_pf = [1 - exp(-NTU*(1 + C_r))]/(1 + C_r)) perform at NTU_foul = 1.667?",
+          "options": [
+            "A_req = 12.50 m^2 (+25.0% area), and parallel flow matches counterflow at eps_pf = 0.7224",
+            "A_req = 13.33 m^2 (oversizing ratio U_clean/U_foul = 1.333, i.e., +33.3% area); at NTU_foul = 1.667, parallel flow drops to eps_pf = 0.6119 (q = 257.0 kW) and can never exceed the asymptote 1/(1 + C_r) = 0.6667",
+            "A_req = 13.33 m^2 (+33.3% area); parallel flow achieves eps_pf = 0.785 because its (1 + C_r) exponent decays faster",
+            "A_req = 11.11 m^2 (+11.1% area, scaled only by the 10.0% duty loss); parallel flow achieves eps_pf = 0.6119"
+          ],
+          "points": 1
+        },
+        {
+          "id": "lmtd_vs_ntu_domain_and_scope_gate",
+          "type": "single_choice",
+          "prompt": "Why is epsilon-NTU preferred over LMTD for rating this fouled exchanger, what physical confounder does constant R''_f omit, and what scope boundary applies?",
+          "options": [
+            "LMTD gives exact rating duties from inlet temperatures alone without knowing outlet temperatures, and uniform R''_f captures pressure-drop blockage identically",
+            "Sizing a 13.33 m^2 exchanger with constant R''_f certifies industrial ASME boiler and pressure-vessel qualification",
+            "Epsilon-NTU is valid only when C_r = 0 (phase change) and cannot handle balanced C_r = 1 exchangers",
+            "Epsilon-NTU rates outlet temperatures and duty directly from inlet conditions without iterative trial-and-error (whereas LMTD requires outlet temperatures or iteration, plus F < 1 for multi-pass shells); constant R''_f ignores spatial fouling deposition, flow-area constriction, and pumping pressure-drop rise; this synthetic audit excludes ASME boiler/pressure-vessel certification, operational plant commissioning, and clinical thermal dosing"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "heat-mass-transfer-8-objective-1",
+        "heat-mass-transfer-8-objective-2",
+        "heat-mass-transfer-8-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "clean_vs_fouled_ua_budget",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "ntu_effectiveness_and_duty_loss",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "area_oversizing_and_parallel_comparison",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "lmtd_vs_ntu_domain_and_scope_gate",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "clean_vs_fouled_ua_budget",
+            "criterion": "Builds series convective and fouling resistance budget for clean vs. fouled U and UA.",
+            "points": 1,
+            "evidence": [
+              "1/U_clean = 0.0005 + 0.0010 = 0.0015 -> U_clean = 666.7 W/(m^2*K)",
+              "1/U_foul = 0.0020 -> U_foul = 500.0 W/(m^2*K) (-25.0% UA; fouling = 25.0% of resistance)"
+            ]
+          },
+          {
+            "id": "ntu_effectiveness_and_duty_loss",
+            "criterion": "Computes clean and fouled NTU, counterflow effectiveness, and sublinear duty degradation.",
+            "points": 1,
+            "evidence": [
+              "Clean: NTU = 2.222, eps_cf = 0.8030, q = 337.3 kW",
+              "Fouled: NTU = 1.667, eps_cf = 0.7224, q = 303.4 kW (-10.0% duty)"
+            ]
+          },
+          {
+            "id": "area_oversizing_and_parallel_comparison",
+            "criterion": "Sizes fouling area oversizing factor and contrasts fouled counterflow vs. parallel-flow ceiling.",
+            "points": 1,
+            "evidence": [
+              "A_req = 10.0 * (666.67 / 500.0) = 13.33 m^2 (+33.3%)",
+              "eps_pf(1.667, 0.5) = 0.6119 (q = 257.0 kW) capped below 1/(1 + C_r) = 0.6667"
+            ]
+          },
+          {
+            "id": "lmtd_vs_ntu_domain_and_scope_gate",
+            "criterion": "Explains direct epsilon-NTU rating advantage, fouling pressure-drop confounders, and non-ASME scope.",
+            "points": 1,
+            "evidence": [
+              "epsilon-NTU avoids iterative outlet guessing; constant R''_f omits flow constriction and Delta p",
+              "excludes ASME boiler/pressure-vessel certification, commissioning, and clinical dosing"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Sum series resistances 1/h_i + 1/h_o + R''_f,tot, compute NTU = UA/C_min with C_min = 3000 W/K and C_r = 0.500, compare counterflow vs. parallel-flow effectiveness, and scale A_req = A*(U_clean/U_foul).",
+        "solution": "Clean U_clean = 666.7 W/(m^2*K) drops 25.0% to U_foul = 500.0 W/(m^2*K) (fouling = 25.0% of total resistance). NTU falls from 2.222 to 1.667, reducing counterflow effectiveness from 0.8030 to 0.7224 and duty from 337.3 to 303.4 kW (-10.0%). Restoring clean NTU requires A_req = 13.33 m^2 (+33.3%); parallel flow at NTU = 1.667 yields only eps_pf = 0.6119 (257.0 kW, capped at 0.6667), strictly within non-certification synthetic scope.",
+        "lesson_ids": [
+          "heat-mass-transfer-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic heat and mass transfer multi-criterion structured analytic-rubric item authored on 2026-12-26 for Wave 19D-3B; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
     }
   ]
 }

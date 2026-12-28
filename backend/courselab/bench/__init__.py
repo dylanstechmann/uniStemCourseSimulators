@@ -19,6 +19,7 @@ from .bioprinting_check import ScaffoldBioprintingCheck
 from .bioreactor_do_cascade import BioreactorDissolvedOxygenCascade
 from .bsc import BiosafetyCabinetSession
 from .calorimetry_gas_triage import CalorimetryGasTriageModel
+from .catalytic_packed_bed_triage import CatalyticPackedBedTriageModel
 from .cell_count import HemocytometerCount
 from .cleanroom_hepa_cascade_triage import CleanroomHepaCascadeTriageModel
 from .concrete_rebar_qa_triage import ConcreteRebarQaTriageModel
@@ -37,6 +38,7 @@ from .gamma_mca_deadtime_triage import GammaMcaDeadtimeTriageModel
 from .hplc_column_triage import HplcColumnTriage
 from .hpsc_maintenance import HpscMaintenance
 from .liquid_handler_calibration import AutonomousLiquidHandlerCalibration
+from .mass_spec_esi_triage import MassSpecEsiTriageModel
 from .media_prep import SupplementedMediumPreparation
 from .microfluidic_droplet_triage import MicrofluidicDropletTriageModel
 from .microgrid_relay_triage import MicrogridRelayTriageModel
@@ -47,6 +49,9 @@ from .passaging import AdherentPassage
 from .pipette import PipetteVerification
 from .plate_count import AerobicPlateCount
 from .power_converter_buck_triage import PowerConverterBuckTriageModel
+from .robotics_kalman_compliance_triage import (
+    RoboticsKalmanComplianceTriageModel,
+)
 from .semiconductor_mosfet_photodiode_triage import (
     SemiconductorMosfetPhotodiodeTriageModel,
 )
@@ -73,6 +78,8 @@ MODELS: dict[str, type[ProtocolModel]] = {
         BatteryEisCapacityTriageModel, CleanroomHepaCascadeTriageModel,
         SemiconductorMosfetPhotodiodeTriageModel, WaterRoUvTriageModel,
         PowerConverterBuckTriageModel, BiomedicalImagingPhantomTriageModel,
+        CatalyticPackedBedTriageModel, MassSpecEsiTriageModel,
+        RoboticsKalmanComplianceTriageModel,
     )
 }
 

@@ -5759,6 +5759,290 @@
           "2026-12-25 (0.3.0): Original synthetic embedded systems interactive graph formative item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "embedded-systems-8:adc-nyquist-dma-isr-jitter-budget-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion mixed-signal and streaming acquisition audit for a synthetic 12-bit SAR ADC (SQNR_ideal = 74.01 dB) sampling at f_s = 100.0 kHz with a 2nd-order Butterworth anti-aliasing filter at f_c = 10.0 kHz, a desired f_in = 20.0 kHz signal tone, an out-of-band interference spur at f_tone = 72.0 kHz, source-plus-switch resistance R_src + R_sw = 4.50 kOhm + 500 Ohm = 5.00 kOhm charging C_sh = 10.0 pF, and 256-sample circular ping-pong DMA half-buffers.",
+      "response_fields": [
+        {
+          "id": "nyquist_antialias_budget",
+          "type": "single_choice",
+          "prompt": "Where does the 72.0 kHz interference spur fold in the f_s = 100.0 kHz Nyquist baseband, and how much attenuation does the 2nd-order Butterworth filter (f_c = 10.0 kHz) provide at 72.0 kHz?",
+          "options": [
+            "It aliases to f_alias = |100.0 - 72.0| = 28.0 kHz with -34.29 dB attenuation (-20 log10(sqrt(1 + 7.2^4))), falling well short of a -60 dB alias-rejection floor",
+            "It aliases to 22.0 kHz with -72.0 dB attenuation, exceeding a -60 dB alias ceiling",
+            "It does not alias because 72.0 kHz is below f_s = 100.0 kHz",
+            "It aliases to 28.0 kHz with -17.15 dB attenuation (1st-order roll-off)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "isr_vs_trgo_dma_jitter",
+          "type": "single_choice",
+          "prompt": "Compare triggering conversions from a software ISR suffering worst-case NVIC/DMA-stall release jitter sigma_j = 50.0 ns against hardware timer TRGO + DMA with sigma_j = 0.500 ns on the f_in = 20.0 kHz input tone.",
+          "options": [
+            "Software ISR jitter yields SNR_j = 64.04 dB (ENOB = 10.34 bits), while TRGO + DMA reaches 94.04 dB",
+            "Both trigger paths maintain 12.0-bit ENOB because 50.0 ns is far smaller than the 10.0 us sample period",
+            "Software ISR jitter collapses SNR_j to 44.04 dB (ENOB = 7.02 bits), whereas hardware TRGO + DMA lifts SNR_j to 84.04 dB and preserves combined 12-bit SNR_tot = 73.60 dB (ENOB = 11.93 bits)",
+            "TRGO + DMA yields SNR_j = 84.04 dB, pushing combined 12-bit ENOB up to 13.67 bits"
+          ],
+          "points": 1
+        },
+        {
+          "id": "sh_settling_and_dma_deadline",
+          "type": "single_choice",
+          "prompt": "What minimum acquisition time t_acq_min ensures 1/2 LSB settling on the 12-bit S/H network (tau = 50.0 ns), and what worst-case half-buffer CPU deadline T_half governs the 256-sample ping-pong DMA stream at 100.0 kSPS?",
+          "options": [
+            "t_acq_min = 346.6 ns (10 ln 2 * tau) and T_half = 5.12 ms",
+            "t_acq_min = 450.5 ns (13 ln 2 * tau) and T_half = 256 / 100,000 = 2.56 ms (requiring t_lat_max + t_cpu_eff < 2.56 ms to prevent overrun)",
+            "t_acq_min = 50.0 ns (1 tau) and T_half = 2.56 ms",
+            "t_acq_min = 600.0 ns (12 tau) and T_half = 1.28 ms"
+          ],
+          "points": 1
+        },
+        {
+          "id": "coherency_confounders_and_scope",
+          "type": "single_choice",
+          "prompt": "Which hardware confounder diagnosis and non-operational scope statement accurately govern this mixed-signal DMA acquisition budget?",
+          "options": [
+            "On write-back D-cache cores, cleaning (not invalidating) RX DMA buffers before CPU reads prevents stale data, and passing ENOB >= 11.5 certifies medical instrumentation",
+            "PWM ripple on VREF+ affects only offset error and leaves full-scale SNR unchanged",
+            "Using a coherent integer ratio f_s = 4 f_in guarantees white uniform quantization noise across all FFT bins",
+            "Omitting post-DMA D-cache invalidation (or 32-byte line alignment) on RX buffers causes stale reads/false sharing, while VREF+ ripple modulates every SAR code ratiometrically; this synthetic teaching budget confers no ISO 26262, DO-178C, medical-device regulatory clearance, or EMC compliance certification"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "embedded-systems-8-objective-1",
+        "embedded-systems-8-objective-2",
+        "embedded-systems-8-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "nyquist_antialias_budget",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "isr_vs_trgo_dma_jitter",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "sh_settling_and_dma_deadline",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "coherency_confounders_and_scope",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "nyquist_antialias_budget",
+            "criterion": "Computes Nyquist alias frequency and exact 2nd-order Butterworth stopband attenuation.",
+            "points": 1,
+            "evidence": [
+              "f_alias = |100.0 - 72.0| = 28.0 kHz",
+              "atten = -20 log10(sqrt(1 + (72/10)^4)) = -34.29 dB",
+              "-34.29 dB fails a -60 dB stopband target"
+            ]
+          },
+          {
+            "id": "isr_vs_trgo_dma_jitter",
+            "criterion": "Quantifies ISR-jitter ENOB collapse versus hardware TRGO + DMA combined SNR.",
+            "points": 1,
+            "evidence": [
+              "SNR_j(50 ns) = -20 log10(2 pi * 20 kHz * 50 ns) = 44.04 dB (ENOB 7.02)",
+              "SNR_j(0.5 ns) = 84.04 dB",
+              "SNR_tot = -10 log10(10^-7.4008 + 10^-8.4036) = 73.60 dB (ENOB 11.93)"
+            ]
+          },
+          {
+            "id": "sh_settling_and_dma_deadline",
+            "criterion": "Computes 12-bit 1/2-LSB S/H settling time and ping-pong DMA half-buffer deadline.",
+            "points": 1,
+            "evidence": [
+              "tau = 5000 Ohm * 10 pF = 50.0 ns",
+              "t_acq_min = 13 ln(2) * 50.0 ns = 450.5 ns",
+              "T_half = 256 / 100,000 = 2.56 ms"
+            ]
+          },
+          {
+            "id": "coherency_confounders_and_scope",
+            "criterion": "Diagnoses D-cache RX coherency and VREF+ ripple confounders within non-operational scope.",
+            "points": 1,
+            "evidence": [
+              "RX DMA requires post-transfer D-cache invalidation and line alignment",
+              "VREF+ ripple modulates SAR codes ratiometrically",
+              "synthetic model with no ISO 26262, DO-178C, or medical clearance"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute f_alias = |f_s - f_tone|, 2nd-order Butterworth attenuation -20 log10(sqrt(1 + (f/f_c)^4)), SNR_j = -20 log10(2 pi f_in sigma_j), t_acq_min = (N+1) ln(2) tau, and T_half = B / R_s.",
+        "solution": "The 72.0 kHz tone aliases to 28.0 kHz with -34.29 dB attenuation (< 60 dB target); 50.0 ns ISR jitter collapses SNR_j to 44.04 dB (7.02 ENOB) whereas 0.500 ns TRGO+DMA achieves 84.04 dB and combined 12-bit SNR_tot = 73.60 dB (11.93 ENOB); S/H settling requires 450.5 ns and ping-pong DMA deadline is T_half = 2.56 ms; RX D-cache invalidation and clean VREF+ remain essential within strictly non-operational synthetic scope.",
+        "lesson_ids": [
+          "embedded-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic embedded systems multi-criterion structured analytic-rubric item authored on 2026-12-26 for Wave 19D-2; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-12:watchdog-failsafe-margin-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion fault-containment timing and reliability audit for a synthetic windowed watchdog (WWDG) clocked by an independent RC oscillator (f_nom = 40.0 kHz, symmetric corner tolerance delta = +/-25%, giving f_min = 30.0 kHz and f_max = 50.0 kHz) with counter bounds N_open = 600 and N_close = 2500, firmware refresh interval T_kick in [24.0 ms, 42.0 ms], 32-bit SRAM SECDED ECC, and a synthetic dual-channel 1oo2 monitor (lambda = 2.00 * 10^-5 h^-1, proof interval T_p = 1000 h, common-cause factor beta = 0.10).",
+      "response_fields": [
+        {
+          "id": "wwdg_corner_bounds",
+          "type": "single_choice",
+          "prompt": "Across worst-case slow (30.0 kHz) and fast (50.0 kHz) watchdog oscillator corners, what are the guaranteed valid window bounds (t_open_max, t_close_min) and the early/late timing margins for T_kick in [24.0 ms, 42.0 ms]?",
+          "options": [
+            "t_open_max = 15.00 ms and t_close_min = 62.50 ms (evaluated at nominal 40.0 kHz)",
+            "t_open_max = 12.00 ms and t_close_min = 83.33 ms (swapping slow and fast corners)",
+            "t_open_max = 20.00 ms and t_close_min = 50.00 ms, leaving +4.00 ms early margin above 20.00 ms and +8.00 ms late margin below 50.00 ms with zero nuisance resets",
+            "t_open_max = 25.00 ms and t_close_min = 40.00 ms, causing false resets at both edges"
+          ],
+          "points": 1
+        },
+        {
+          "id": "wwdg_window_ratio_collapse",
+          "type": "single_choice",
+          "prompt": "Using the exact feasibility ratio bound N_close/N_open > (T_max/T_min) * (1 + delta)/(1 - delta), what minimum counter ratio is required, and what happens if firmware tightens N_close/N_open from 4.17 down to 2.50?",
+          "options": [
+            "Minimum ratio is (42.0/24.0) * (1.25/0.75) = 2.917: the baseline 2500/600 = 4.167 passes, whereas tightening to 2.50 < 2.917 collapses the feasible window and guarantees nuisance resets across opposite PVT corners",
+            "Minimum ratio is 42.0/24.0 = 1.750 because f_nom cancels delta completely, so 2.50 passes safely",
+            "Minimum ratio is (1.25/0.75) = 1.667, so any ratio above 2.00 prevents false resets",
+            "Minimum ratio is 5.000, so even the baseline 4.167 configuration fails feasibility"
+          ],
+          "points": 1
+        },
+        {
+          "id": "secded_and_ccf_floor",
+          "type": "single_choice",
+          "prompt": "How many SECDED ECC check bits protect a k = 32-bit SRAM word (d_min = 4), and how does the synthetic 1oo2 common-cause failure term beta*lambda*T_p/2 compare against the independent quadratic term ((1 - beta)*lambda*T_p)^2 / 3?",
+          "options": [
+            "6 ECC check bits (38-bit word), and independent failures dominate CCF by 10x",
+            "5 ECC check bits (37-bit word), and both 1oo2 terms are equal at 0.00050",
+            "8 ECC check bits (40-bit word), and CCF contributes zero once two channels are duplicated",
+            "7 ECC check bits (6 Hamming + 1 overall parity, 39-bit stored word), and the CCF floor (0.00100) dominates the independent term (0.000108) by 9.26x, proving why diverse clocks and power rails matter"
+          ],
+          "points": 1
+        },
+        {
+          "id": "watchdog_antipattern_and_scope",
+          "type": "single_choice",
+          "prompt": "Why is refreshing the WWDG inside a periodic SysTick timer ISR a severe fault-containment anti-pattern, and what certification boundary applies?",
+          "options": [
+            "Because SysTick cannot write MMIO registers without cache flushes, whereas task-level kicks grant ISO 26262 ASIL-D compliance",
+            "Because a SysTick ISR keeps kicking the watchdog even while foreground RTOS tasks are deadlocked (requiring task execution-checkpoint tokens verified by a supervisor instead); these textbook models carry no ISO 26262, DO-178C, IEC 61508, or medical-device regulatory clearance",
+            "Because SysTick interrupts run at lower priority than background tasks, and adding SECDED eliminates the need for memory scrubbing",
+            "Because kicking inside SysTick automatically detects runaway fast foreground loops without needing a windowed counter"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "embedded-systems-12-objective-1",
+        "embedded-systems-12-objective-2",
+        "embedded-systems-12-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "wwdg_corner_bounds",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "wwdg_window_ratio_collapse",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "secded_and_ccf_floor",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "watchdog_antipattern_and_scope",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "wwdg_corner_bounds",
+            "criterion": "Computes worst-case slow/fast RC watchdog window bounds and early/late kick margins.",
+            "points": 1,
+            "evidence": [
+              "t_open_max = 600 / 30,000 = 20.00 ms",
+              "t_close_min = 2500 / 50,000 = 50.00 ms",
+              "margins: 24.0 - 20.0 = +4.00 ms early, 50.0 - 42.0 = +8.00 ms late"
+            ]
+          },
+          {
+            "id": "wwdg_window_ratio_collapse",
+            "criterion": "Applies exact WWDG counter-ratio inequality to diagnose PVT window collapse.",
+            "points": 1,
+            "evidence": [
+              "(T_max/T_min)*(1+delta)/(1-delta) = 1.75 * 1.6667 = 2.917",
+              "baseline 2500/600 = 4.167 > 2.917 passes",
+              "tightened 2.50 < 2.917 collapses feasibility across PVT corners"
+            ]
+          },
+          {
+            "id": "secded_and_ccf_floor",
+            "criterion": "Sizes 32-bit SECDED ECC and quantifies 1oo2 CCF floor dominance over independent failure.",
+            "points": 1,
+            "evidence": [
+              "2^6 = 64 >= 32 + 6 + 1 = 39 -> 6 + 1 = 7 SECDED bits (39-bit word)",
+              "PFD_ccf = 0.10 * 0.020 / 2 = 0.00100",
+              "PFD_ind = (0.018)^2 / 3 = 0.000108 (CCF is 9.26x larger)"
+            ]
+          },
+          {
+            "id": "watchdog_antipattern_and_scope",
+            "criterion": "Diagnoses SysTick watchdog anti-pattern and upholds non-operational certification scope.",
+            "points": 1,
+            "evidence": [
+              "SysTick ISR keeps kicking during foreground deadlock",
+              "requires supervised task checkpoint tokens",
+              "textbook models carry no ISO 26262, DO-178C, or IEC 61508 clearance"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use slow corner f_min for t_open_max and fast corner f_max for t_close_min, check N_close/N_open > (T_max/T_min)(1+delta)/(1-delta), solve 2^r >= 32 + r + 1 plus 1 overall parity bit, and compare beta*lambda*T_p/2 against ((1-beta)*lambda*T_p)^2/3.",
+        "solution": "Slow/fast RC corners give t_open_max = 20.00 ms and t_close_min = 50.00 ms (+4.00 ms early and +8.00 ms late margin); minimum counter ratio is 2.917 so 4.167 passes while 2.50 fails across PVT corners; 32-bit SECDED needs 7 check bits (39-bit word) and 1oo2 CCF (0.00100) is 9.26x larger than independent PFD (0.000108); never kick WWDG blindly from SysTick, and keep all models strictly within non-operational educational scope.",
+        "lesson_ids": [
+          "embedded-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic embedded systems multi-criterion structured analytic-rubric item authored on 2026-12-26 for Wave 19D-2; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
     }
   ]
 }

@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { api, ApiError, errorMessage } from "../api";
+import { downloadTextFile } from "../downloadFile";
 import type { CaseDraft, CaseStudy, Course } from "../types";
 
 function buildCaseDraftMarkdown({
@@ -76,7 +77,10 @@ function CaseEditor({
     state: "idle" | "copied" | "failed";
     message: string;
   }>({ state: "idle", message: "" });
-  const [downloadStatus, setDownloadStatus] = useState("");
+  const [downloadFeedback, setDownloadFeedback] = useState<{
+    state: "idle" | "downloaded" | "failed";
+    message: string;
+  }>({ state: "idle", message: "" });
   const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastCopyMessageRef = useRef("");
   const lastDownloadMessageRef = useRef("");
@@ -135,26 +139,21 @@ function CaseEditor({
       response,
       checked,
     });
-    const blob = new Blob([markdown], {
-      type: "text/markdown;charset=utf-8",
-    });
-    const url = URL.createObjectURL(blob);
-    try {
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `${courseId}-${study.id}-draft.md`;
-      document.body.append(link);
-      link.click();
-      link.remove();
-    } finally {
-      URL.revokeObjectURL(url);
-    }
-    let nextMessage = "Downloaded draft as Markdown.";
+    const ok = downloadTextFile(
+      `${courseId}-${study.id}-draft.md`,
+      markdown,
+      "text/markdown;charset=utf-8",
+      "Case draft Markdown download failed",
+    );
+    let nextMessage = ok ? "Downloaded draft as Markdown." : "Download failed";
     if (nextMessage === lastDownloadMessageRef.current) {
       nextMessage += "\u00A0";
     }
     lastDownloadMessageRef.current = nextMessage;
-    setDownloadStatus(nextMessage);
+    setDownloadFeedback({
+      state: ok ? "downloaded" : "failed",
+      message: nextMessage,
+    });
   }
 
   async function save(event: React.FormEvent) {
@@ -163,7 +162,7 @@ function CaseEditor({
     setBusy(true);
     setError("");
     setMessage("");
-    setDownloadStatus("");
+    setDownloadFeedback({ state: "idle", message: "" });
     if (copyTimerRef.current !== null) {
       clearTimeout(copyTimerRef.current);
       copyTimerRef.current = null;
@@ -300,9 +299,7 @@ function CaseEditor({
               aria-atomic="true"
               data-state={copyFeedback.state}
             >
-              {copyFeedback.message ? (
-                <span role="status">{copyFeedback.message}</span>
-              ) : null}
+              {copyFeedback.message}
             </span>
           </span>
           <span className="copy-control">
@@ -313,11 +310,9 @@ function CaseEditor({
               className="copy-status"
               aria-live="polite"
               aria-atomic="true"
-              data-state={downloadStatus ? "copied" : "idle"}
+              data-state={downloadFeedback.state}
             >
-              {downloadStatus ? (
-                <span role="status">{downloadStatus}</span>
-              ) : null}
+              {downloadFeedback.message}
             </span>
           </span>
         </div>

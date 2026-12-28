@@ -145,4 +145,12 @@ export const STUDY_TOOL_EQUATIONS: Record<StudyToolId, string> = {
     "φ = R√(k/D_eff); η = (3/φ²)(φ coth φ − 1); Φ_WP = r_obs R²/(D_eff C_s); t_void = L/u; t_st = (L/u)(1 + β)",
   "epigenetics-methylation-gompertz-clock":
     "β_bulk = f₁ β₁ + (1 − f₁) β₂; Δβ = β_bulk − β₁; β(n) = β₀ p_mⁿ; MRDT = ln(2)/γ",
+  "cryo-vitrification-warming-osmotic":
+    "V/V₀ = V_b + (1 − V_b)(M₀/M); S_c = B_c/CCR; B_w = 60 q_v/(ρ c_p); S_w = B_w/CWR; ΔT_rad = q_v R²/(6 k)",
+  "mass-spec-quadrupole-tof-resolution":
+    "t = L√(m/(2 z e V)); q = 4 z e V_rf/(m r₀² Ω²); R = m/Δm; δ_ppm = 10⁶(m_obs − m_true)/m_true",
+  "control-lqr-kalman-mpc-horizon":
+    "S = Q + a²S − a²b²S²/(R + b²S); K = a b S/(R + b²S); a_cl = a − bK; L = c P⁻/(c²P⁻ + V); P⁺ = (1 − L c)P⁻",
+  "plasma-lawson-vacuum-conductance":
+    "λ_D = √(ε₀ k_B T_e/(n_e e²)); n T τ_E vs 3.0×10²¹ keV·s/m³; S_eff = S_p C/(S_p + C); P(t) = P_∞ + (P₀ − P_∞)exp(−(S_eff/V)t)",
 };

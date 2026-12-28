@@ -1,6 +1,6 @@
 # Analog Electronics
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.4.0.**
 
 First-principles quantitative analog electronics linking semiconductor $p$-$n$ junction electrostatics and Shockley diode incremental resistance, rectifier ripple filtering and Zener regulation, BJT DC bias stabilization and hybrid-$\pi$ small-signal stages, MOSFET square-law saturation and cascode amplification, current mirrors and active loads, differential pairs with CMRR and offset analysis, transition frequency $f_T$ and Miller open-circuit time constants, Class A/B/AB output efficiency and thermal limits, negative feedback topologies and phase-margin compensation, op-amp GBW/slew/noise nonidealities, and multi-constraint sensor analog front-end design across synthetic models.
 
@@ -34,13 +34,13 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 9 | [High-Frequency Transistor Models, f_T, Miller Effect, and Open-Circuit Time Constants](modules/09-high-frequency-miller-poles-ft.md) | 7 | 5 |
 | 10 | [Multistage Coupling, Class A/B/AB Output Stages, and Thermal Dissipation Limits](modules/10-multistage-amplifiers-output-stages.md) | 7 | 5 |
 | 11 | [Feedback Topologies, Blackman Impedance Formula, and Phase Margin Compensation](modules/11-feedback-topologies-loop-gain-stability.md) | 8 | 5 |
-| 12 | [Op-Amp Nonidealities: Finite GBW, Slew Rate, Offset/Bias Currents, and Electronic Noise](modules/12-op-amp-nonidealities-slew-noise.md); [Virtual Lab: Synthetic Amplifier Bias, Miller Bandwidth, and Output Noise Reconciliation](labs/amplifier-frequency-noise-lab.md) | 14 | 9 |
+| 12 | [Op-Amp Nonidealities: Finite GBW, Slew Rate, Offset/Bias Currents, and Electronic Noise](modules/12-op-amp-nonidealities-slew-noise.md); [Virtual Lab: Synthetic Amplifier Bias, Miller Bandwidth, and Output Noise Reconciliation](labs/amplifier-frequency-noise-lab.md) | 15 | 9 |
 | 13 | [Coupled Analog Front-End Trade-Offs: Headroom, Gain-Bandwidth, Noise, and Stability](modules/13-coupled-afe-gain-noise-headroom-tradeoffs.md); [Low-Noise Sensor Analog Front-End Design Audit Project Guide (Optional, Ungraded)](assignments/sensor-afe-design-project-guide.md) | 12 | 8 |
-| 14 | [Cumulative Quantitative Synthesis: End-to-End Signal Chain Limits in a Synthetic Analog Front End](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Small-Signal, Bandwidth, and Noise Model Identifiability in Analog Circuits](modules/15-model-identifiability-case-analysis.md) | 12 | 8 |
+| 14 | [Cumulative Quantitative Synthesis: End-to-End Signal Chain Limits in a Synthetic Analog Front End](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Small-Signal, Bandwidth, and Noise Model Identifiability in Analog Circuits](modules/15-model-identifiability-case-analysis.md) | 13 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and hardware-confounder diagnostics), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, with 17 seeded `authored-variants-v1` variants across key quantitative items), 80 retrieval cards, 1 synthetic CSV amplifier bias/bandwidth/noise virtual lab (`labs/amplifier-frequency-noise-lab.md`), 1 optional sensor AFE design project guide (`assignments/sensor-afe-design-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and hardware-confounder diagnostics), 120 public practice items (numeric, symbolic, interactive graph, data interpretation, multi-criterion structured analytic-rubric, multiple-select, and single-choice, including 2 multi-criterion structured analytic-rubric items added in 0.4.0 covering op-amp GBW/slew/noise budgeting and differential-pair CMRR / Miller phase-margin compensation audits, with 17 seeded `authored-variants-v1` variants across key quantitative items), 80 retrieval cards, 1 synthetic CSV amplifier bias/bandwidth/noise virtual lab (`labs/amplifier-frequency-noise-lab.md`), 1 optional sensor AFE design project guide (`assignments/sensor-afe-design-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

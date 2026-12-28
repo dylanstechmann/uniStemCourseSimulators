@@ -565,7 +565,6 @@ export function CourseCatalog({
           <div
             className="sr-only track-action-status"
             role="status"
-            aria-live="polite"
             aria-atomic="true"
           >
             {trackAnnouncement}

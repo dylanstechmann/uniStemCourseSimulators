@@ -2337,7 +2337,7 @@ describe("catalog maturity and filtering", () => {
       ".track-action-status",
     ) as HTMLElement;
     expect(actionStatus).toHaveAttribute("role", "status");
-    expect(actionStatus).toHaveAttribute("aria-live", "polite");
+    expect(actionStatus).not.toHaveAttribute("aria-live");
 
     // Re-render with live toggle handler that preserves itself
     const togglePin = (id: string) => {

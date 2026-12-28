@@ -34,6 +34,12 @@ The source gives approximate scaling of 2 mL wash per 10 cm² and 0.5 mL dissoci
 
   dissociation-reagent volume = 75/10 × 0.5 = **3.75 mL**
 
+Written in general area-scaled form for vessel surface area $A_{\text{flask}}$ (with $A_{\text{flask}} = 75\ \text{cm}^2$ and a two-volume neutralization ratio $V_{\text{neut}} = 2 V_{\text{dissoc}} = 7.5\ \text{mL}$):
+
+$$
+V_{\text{wash}} = \frac{A_{\text{flask}}}{10\ \text{cm}^2} \times 2\ \text{mL}, \qquad V_{\text{dissoc}} = \frac{A_{\text{flask}}}{10\ \text{cm}^2} \times 0.5\ \text{mL}, \qquad V_{\text{neut}} = 2\, V_{\text{dissoc}}
+$$
+
 Those exact flask volumes are declared simulation choices derived from the linked general protocol, not a reproduced manufacturer SOP. The model also fixes a **2 min** default incubation, checks detachment before neutralization, and treats **1–5 min** as its teaching bound. The source instead describes an approximately two-minute start followed by short checks because actual dissociation varies by cell line. In the model, at least **90% detachment** is required before proceeding, and exposure beyond five minutes lowers synthetic viability. This simple penalty demonstrates why “longer is better” is false; it is not a kinetic or physical cell-damage model.
 
 When detachment is sufficient, complete growth medium is added to stop or dilute the dissociation activity as appropriate for the reagent system. The simulation requires **7.5 mL**, twice its 3.75 mL reagent volume, following the general source's two-volume relationship. Missing or inadequate neutralization lowers the model's viability. It then models collection at **200 × g for 5 min**, followed by resuspension in **6.0 mL**. The source gives 200 × g for 5–10 min while stressing cell-type dependence. Resuspend gently until the sample is representative; unresolved clumps and settling can bias the count even when the arithmetic is correct.
@@ -49,6 +55,12 @@ The arithmetic is the same conservation relationship used for adherent seeding. 
 For seeding, interpret C₂V₂ as the **total number of viable cells wanted in a new vessel**, not necessarily a concentration. If C₁ is viable cells/mL in the harvested suspension and N_target is viable cells wanted per flask,
 
   V_cell suspension per flask = N_target / C₁.
+
+With seeding surface density $\rho_{\text{target}}$ across vessel area $A_{\text{flask}}$ (so $N_{\text{target}} = \rho_{\text{target}} A_{\text{flask}}$) and $M$ identical flasks of final volume $V_{\text{final}}$, the dilution conservation equations give:
+
+$$
+V_{\text{cells}} = \frac{N_{\text{target}}}{C_1} = \frac{\rho_{\text{target}} A_{\text{flask}}}{C_1}, \qquad V_{\text{fresh}} = V_{\text{final}} - V_{\text{cells}}, \qquad V_{\text{cells,total}} = M\, V_{\text{cells}}
+$$
 
 Fresh medium is then the final culture volume minus the cell-suspension volume. Do not add a full final volume of medium to the inoculum: that makes the final volume too large. For several identical flasks, calculate the per-flask inoculum first, then multiply both cells and volume by the flask count. Check that the plan is feasible: the inoculum must fit within the final volume and the harvested suspension must contain enough viable cells.
 
@@ -79,6 +91,16 @@ If a harvest contains 8.0 × 10⁶ viable cells and 2.0 × 10⁶ are seeded in t
 **Passage number** counts subculture events; it is not the number of cell doublings. Population doubling level uses the starting and final cell numbers for an interval:
 
   PDL increment = log₁₀(Nf/N0) / log₁₀ 2 = log₂(Nf/N0).
+
+In LaTeX, together with the yield-based split denominator $S = N_{\text{harvest}} / N_{\text{seeded}}$ (split ratio $1{:}S$), cumulative $\text{PDL}$, and exponential doubling time $t_d$ across growth duration $\Delta t$:
+
+$$
+S = \frac{N_{\text{harvest}}}{N_{\text{seeded}}}, \qquad \Delta\text{PDL} = \log_2\!\left(\frac{N_f}{N_0}\right) = \frac{\log_{10}(N_f / N_0)}{\log_{10} 2}, \qquad \text{PDL}_{\text{new}} = \text{PDL}_{\text{prev}} + \Delta\text{PDL}
+$$
+
+$$
+t_d = \frac{\Delta t}{\Delta\text{PDL}} = \frac{\Delta t \ln 2}{\ln(N_f / N_0)}
+$$
 
 For the simulation's previous interval, N0 = 1.815 × 10⁶ viable cells and Nf = 7.26 × 10⁶ viable cells, so Nf/N0 = 4 and the increment is log₂4 = **2.00**. If the previous cumulative PDL was 18.00, the new value is 18.00 + 2.00 = **20.00**. This model deliberately uses viable-cell yield for its synthetic PDL exercise; a laboratory must state its own counting convention and account for any cells discarded during intermediate steps. A ratio below one gives a negative increment and signals that the interval cannot be described as exponential expansion without investigation.
 

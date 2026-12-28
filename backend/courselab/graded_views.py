@@ -5,8 +5,9 @@ import binascii
 import hashlib
 import json
 import math
+from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import and_, or_, select
 from sqlalchemy.orm import Session
 
 from .assessment import canonical_digest
@@ -25,6 +26,9 @@ from .grading import question_spec_digest
 from .schemas import AttemptRequest
 from .serialization import timestamp
 from .variants import resolve_variant
+
+_UNSET: Any = object()
+_ARCHIVE_KEY_CHUNK_SIZE = 100
 
 
 class GradedSubmissionViews:
@@ -67,19 +71,24 @@ class GradedSubmissionViews:
         instance: AssessmentInstance,
         course_id: str,
         db: Session,
+        *,
+        appeal: GradedSubmissionAppeal | None = _UNSET,
+        review: GradedSubmissionAppealReview | None = _UNSET,
     ) -> dict:
-        appeal = db.scalar(
-            select(GradedSubmissionAppeal).where(GradedSubmissionAppeal.submission_id == item.id)
-        )
-        review = (
-            db.scalar(
-                select(GradedSubmissionAppealReview).where(
-                    GradedSubmissionAppealReview.appeal_id == appeal.id
-                )
+        if appeal is _UNSET:
+            appeal = db.scalar(
+                select(GradedSubmissionAppeal).where(GradedSubmissionAppeal.submission_id == item.id)
             )
-            if appeal
-            else None
-        )
+        if review is _UNSET:
+            review = (
+                db.scalar(
+                    select(GradedSubmissionAppealReview).where(
+                        GradedSubmissionAppealReview.appeal_id == appeal.id
+                    )
+                )
+                if appeal
+                else None
+            )
         effective_score = (
             float(review.override_score)
             if review and review.decision == "adjusted"
@@ -109,6 +118,8 @@ class GradedSubmissionViews:
         enrollment: Enrollment,
         plan: AssessmentPlan,
         instance: AssessmentInstance,
+        *,
+        archive: AssessmentSourceArchive | None = _UNSET,
     ) -> list[dict] | None:
         """Return exact answer-free question specs only while every saved digest matches."""
         try:
@@ -122,14 +133,15 @@ class GradedSubmissionViews:
                 or enrollment.content_version != submission.content_version
             ):
                 return None
-            archive = db.scalar(
-                select(AssessmentSourceArchive).where(
-                    AssessmentSourceArchive.course_id == enrollment.course_id,
-                    AssessmentSourceArchive.content_version == submission.content_version,
-                    AssessmentSourceArchive.assessment_id == instance.assessment_id,
-                    AssessmentSourceArchive.source_sha256 == instance.source_sha256,
+            if archive is _UNSET:
+                archive = db.scalar(
+                    select(AssessmentSourceArchive).where(
+                        AssessmentSourceArchive.course_id == enrollment.course_id,
+                        AssessmentSourceArchive.content_version == submission.content_version,
+                        AssessmentSourceArchive.assessment_id == instance.assessment_id,
+                        AssessmentSourceArchive.source_sha256 == instance.source_sha256,
+                    )
                 )
-            )
             if archive is None:
                 return None
             source_bytes = bytes(archive.source_bytes)
@@ -214,19 +226,36 @@ class GradedSubmissionViews:
             return None
 
     def instructor_appeal_record(
-        self, appeal: GradedSubmissionAppeal, submission: GradedSubmission, db: Session
+        self,
+        appeal: GradedSubmissionAppeal,
+        submission: GradedSubmission,
+        db: Session,
+        *,
+        enrollment: Enrollment | None = _UNSET,
+        instance: AssessmentInstance | None = _UNSET,
+        plan: AssessmentPlan | None = _UNSET,
+        review: GradedSubmissionAppealReview | None = _UNSET,
+        learner: User | None = _UNSET,
+        archive: AssessmentSourceArchive | None = _UNSET,
     ) -> dict:
-        enrollment = db.get(Enrollment, submission.enrollment_id)
-        instance = db.get(AssessmentInstance, submission.assessment_instance_id)
-        plan = db.get(AssessmentPlan, submission.plan_id)
-        review = db.scalar(
-            select(GradedSubmissionAppealReview).where(
-                GradedSubmissionAppealReview.appeal_id == appeal.id
+        if enrollment is _UNSET:
+            enrollment = db.get(Enrollment, submission.enrollment_id)
+        if instance is _UNSET:
+            instance = db.get(AssessmentInstance, submission.assessment_instance_id)
+        if plan is _UNSET:
+            plan = db.get(AssessmentPlan, submission.plan_id)
+        if review is _UNSET:
+            review = db.scalar(
+                select(GradedSubmissionAppealReview).where(
+                    GradedSubmissionAppealReview.appeal_id == appeal.id
+                )
             )
-        )
-        learner = db.get(User, appeal.user_id)
+        if learner is _UNSET:
+            learner = db.get(User, appeal.user_id)
         questions = (
-            self.verified_review_questions(db, submission, enrollment, plan, instance)
+            self.verified_review_questions(
+                db, submission, enrollment, plan, instance, archive=archive
+            )
             if enrollment and plan and instance
             else None
         )
@@ -301,3 +330,249 @@ class GradedSubmissionViews:
             "automatic_results": submission.results_json,
             "specification_pinned": bool(submission.question_spec_sha256),
         }
+
+    def submission_views(
+        self,
+        db: Session,
+        enrollment_id: str,
+        plan_id: str,
+        course_id: str,
+    ) -> list[dict]:
+        """Load one enrollment plan's graded submissions with appeals/reviews in one query."""
+        query = (
+            select(
+                GradedSubmission,
+                AssessmentInstance,
+                GradedSubmissionAppeal,
+                GradedSubmissionAppealReview,
+            )
+            .join(
+                AssessmentInstance,
+                and_(
+                    AssessmentInstance.id == GradedSubmission.assessment_instance_id,
+                    AssessmentInstance.plan_id == plan_id,
+                ),
+            )
+            .outerjoin(
+                GradedSubmissionAppeal,
+                GradedSubmissionAppeal.submission_id == GradedSubmission.id,
+            )
+            .outerjoin(
+                GradedSubmissionAppealReview,
+                GradedSubmissionAppealReview.appeal_id == GradedSubmissionAppeal.id,
+            )
+            .where(
+                GradedSubmission.enrollment_id == enrollment_id,
+                GradedSubmission.plan_id == plan_id,
+            )
+            .order_by(GradedSubmission.submitted_at, GradedSubmission.id)
+        )
+        return [
+            self.submission_view(
+                submission,
+                instance,
+                course_id,
+                db,
+                appeal=appeal,
+                review=review,
+            )
+            for submission, instance, appeal, review in db.execute(query)
+        ]
+
+    def learner_submission_views(self, db: Session, user_id: str) -> list[dict]:
+        """Load all graded submissions for a learner across enrollments in one query."""
+        query = (
+            select(
+                GradedSubmission,
+                AssessmentInstance,
+                Enrollment,
+                GradedSubmissionAppeal,
+                GradedSubmissionAppealReview,
+            )
+            .join(Enrollment, Enrollment.id == GradedSubmission.enrollment_id)
+            .join(
+                AssessmentInstance,
+                AssessmentInstance.id == GradedSubmission.assessment_instance_id,
+            )
+            .outerjoin(
+                GradedSubmissionAppeal,
+                GradedSubmissionAppeal.submission_id == GradedSubmission.id,
+            )
+            .outerjoin(
+                GradedSubmissionAppealReview,
+                GradedSubmissionAppealReview.appeal_id == GradedSubmissionAppeal.id,
+            )
+            .where(Enrollment.user_id == user_id)
+            .order_by(GradedSubmission.submitted_at, GradedSubmission.id)
+        )
+        return [
+            self.submission_view(
+                submission,
+                instance,
+                enrollment.course_id,
+                db,
+                appeal=appeal,
+                review=review,
+            )
+            for submission, instance, enrollment, appeal, review in db.execute(query)
+        ]
+
+    def learner_appeal_views(self, db: Session, user_id: str) -> list[dict]:
+        """Load all graded-submission appeals for a learner in a single joined query."""
+        query = (
+            select(
+                GradedSubmissionAppeal,
+                GradedSubmission,
+                AssessmentInstance,
+                Enrollment,
+                GradedSubmissionAppealReview,
+            )
+            .join(
+                GradedSubmission,
+                GradedSubmission.id == GradedSubmissionAppeal.submission_id,
+            )
+            .join(
+                AssessmentInstance,
+                AssessmentInstance.id == GradedSubmission.assessment_instance_id,
+            )
+            .join(
+                Enrollment,
+                Enrollment.id == GradedSubmission.enrollment_id,
+            )
+            .outerjoin(
+                GradedSubmissionAppealReview,
+                GradedSubmissionAppealReview.appeal_id == GradedSubmissionAppeal.id,
+            )
+            .where(GradedSubmissionAppeal.user_id == user_id)
+            .order_by(GradedSubmissionAppeal.created_at, GradedSubmissionAppeal.id)
+        )
+        return [
+            self.appeal_view(
+                appeal, submission, instance, enrollment.course_id, review
+            )
+            for appeal, submission, instance, enrollment, review in db.execute(query)
+        ]
+
+    def _load_archives_by_keys(
+        self,
+        db: Session,
+        archive_keys: list[tuple[str, str, str, str]],
+    ) -> dict[tuple[str, str, str, str], AssessmentSourceArchive]:
+        """Batch-load unique source archives in bounded composite-key chunks."""
+        if not archive_keys:
+            return {}
+        archives_by_key: dict[tuple[str, str, str, str], AssessmentSourceArchive] = {}
+        for start in range(0, len(archive_keys), _ARCHIVE_KEY_CHUNK_SIZE):
+            chunk = archive_keys[start : start + _ARCHIVE_KEY_CHUNK_SIZE]
+            for item in db.scalars(
+                select(AssessmentSourceArchive).where(
+                    or_(
+                        *[
+                            and_(
+                                AssessmentSourceArchive.course_id == cid,
+                                AssessmentSourceArchive.content_version == cver,
+                                AssessmentSourceArchive.assessment_id == aid,
+                                AssessmentSourceArchive.source_sha256 == sha,
+                            )
+                            for cid, cver, aid, sha in chunk
+                        ]
+                    )
+                )
+            ):
+                archives_by_key[
+                    (
+                        item.course_id,
+                        item.content_version,
+                        item.assessment_id,
+                        item.source_sha256,
+                    )
+                ] = item
+        return archives_by_key
+
+    def instructor_appeal_records(
+        self,
+        db: Session,
+        *,
+        reviewer_id: str,
+        status: str,
+        limit: int,
+    ) -> list[dict]:
+        """Hydrate instructor graded-appeal review records in O(1) bounded queries."""
+        statement = (
+            select(
+                GradedSubmissionAppeal,
+                GradedSubmission,
+                Enrollment,
+                AssessmentInstance,
+                AssessmentPlan,
+                GradedSubmissionAppealReview,
+                User,
+            )
+            .join(
+                GradedSubmission,
+                GradedSubmission.id == GradedSubmissionAppeal.submission_id,
+            )
+            .outerjoin(Enrollment, Enrollment.id == GradedSubmission.enrollment_id)
+            .outerjoin(
+                AssessmentInstance,
+                AssessmentInstance.id == GradedSubmission.assessment_instance_id,
+            )
+            .outerjoin(AssessmentPlan, AssessmentPlan.id == GradedSubmission.plan_id)
+            .outerjoin(
+                GradedSubmissionAppealReview,
+                GradedSubmissionAppealReview.appeal_id == GradedSubmissionAppeal.id,
+            )
+            .outerjoin(User, User.id == GradedSubmissionAppeal.user_id)
+            .where(GradedSubmissionAppeal.user_id != reviewer_id)
+            .order_by(GradedSubmissionAppeal.created_at, GradedSubmissionAppeal.id)
+        )
+        if status == "open":
+            statement = statement.where(GradedSubmissionAppealReview.id.is_(None))
+        elif status == "reviewed":
+            statement = statement.where(GradedSubmissionAppealReview.id.is_not(None))
+        rows = list(db.execute(statement.limit(limit)))
+        if not rows:
+            return []
+
+        archive_keys = sorted(
+            {
+                (
+                    enrollment.course_id,
+                    submission.content_version,
+                    instance.assessment_id,
+                    instance.source_sha256,
+                )
+                for _appeal, submission, enrollment, instance, _plan, _review, _learner in rows
+                if enrollment is not None and instance is not None
+            }
+        )
+        archives_by_key = self._load_archives_by_keys(db, archive_keys)
+
+        records = []
+        for appeal, submission, enrollment, instance, plan, review, learner in rows:
+            archive = (
+                archives_by_key.get(
+                    (
+                        enrollment.course_id,
+                        submission.content_version,
+                        instance.assessment_id,
+                        instance.source_sha256,
+                    )
+                )
+                if enrollment is not None and instance is not None
+                else None
+            )
+            records.append(
+                self.instructor_appeal_record(
+                    appeal,
+                    submission,
+                    db,
+                    enrollment=enrollment,
+                    instance=instance,
+                    plan=plan,
+                    review=review,
+                    learner=learner,
+                    archive=archive,
+                )
+            )
+        return records

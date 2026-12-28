@@ -105,6 +105,17 @@ export function MyLearningView({
     (entry) => entry.updateAvailable,
   ).length;
   const showVersionAlert = needsVersionReview || outdatedCount > 0;
+  const { totalDue, totalNew } = useMemo(() => {
+    let due = 0;
+    let fresh = 0;
+    for (const { course } of enrolledEntries) {
+      const summary = learningSummary[course.id];
+      if (!summary) continue;
+      due += summary.due_cards;
+      fresh += summary.new_cards;
+    }
+    return { totalDue: due, totalNew: fresh };
+  }, [enrolledEntries, learningSummary]);
   const activeTrackProgress = useMemo(() => {
     return degreeTracks
       .map((track) => {
@@ -271,7 +282,6 @@ export function MyLearningView({
           <div
             className="copy-status learning-track-status"
             role="status"
-            aria-live="polite"
             aria-atomic="true"
             data-state={trackStatus.state}
           >
@@ -434,6 +444,22 @@ export function MyLearningView({
         aria-labelledby="enrolled-courses-heading"
       >
         <h2 id="enrolled-courses-heading">Enrolled courses</h2>
+        {(totalDue > 0 || totalNew > 0) && (
+          <div className="learning-review-cta">
+            <a className="learning-review-cta-link" href="#/review">
+              {totalDue > 0
+                ? `Start daily review (${totalDue} due)`
+                : "Open daily review"}
+            </a>
+            <span className="muted">
+              {totalDue > 0 && totalNew > 0
+                ? `${totalDue} due now · ${totalNew} not yet reviewed across enrolled courses.`
+                : totalDue > 0
+                  ? `${totalDue} ${totalDue === 1 ? "card" : "cards"} due across enrolled courses.`
+                  : `${totalNew} new ${totalNew === 1 ? "card" : "cards"} ready across enrolled courses.`}
+            </span>
+          </div>
+        )}
         {summaryUnavailable && enrolledEntries.length > 0 && (
           <p className="muted" role="status">
             Per-course reading and review counts are temporarily unavailable.
@@ -489,6 +515,25 @@ export function MyLearningView({
                         max={Math.max(courseSummary.total_lessons, 1)}
                         aria-label={`${course.title}: ${courseSummary.completed_lessons} / ${courseSummary.total_lessons} lessons marked read`}
                       />
+                      {courseSummary.total_questions > 0 && (
+                        <p className="muted learning-practice-progress">
+                          {courseSummary.attempted_questions} /{" "}
+                          {courseSummary.total_questions} practice items
+                          attempted
+                        </p>
+                      )}
+                      {courseSummary.next_lesson_id &&
+                        courseSummary.next_lesson_title && (
+                          <div className="learning-continue-row">
+                            <a
+                              className="learning-continue-link"
+                              href={`${courseHref}/lesson/${encodeURIComponent(courseSummary.next_lesson_id)}`}
+                            >
+                              Continue reading:{" "}
+                              {courseSummary.next_lesson_title}
+                            </a>
+                          </div>
+                        )}
                       {courseSummary.total_cards > 0 &&
                         (() => {
                           const dueCards = courseSummary.due_cards;

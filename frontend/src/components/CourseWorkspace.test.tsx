@@ -1,4 +1,5 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { api } from "../api";
 import type {
@@ -1184,5 +1185,547 @@ describe("course schedule activity deep links", () => {
         name: /Filter bench practice to Biophysics/,
       }),
     ).toHaveAttribute("href", "#/bench?course=biophysics");
+  });
+
+  it("splits enrolled learner-state fetches by active view (2 on overview, 4 on lesson, gradebook bundle only on gradebook)", async () => {
+    const user = userEvent.setup();
+    const courseWithLesson: Course = {
+      ...course,
+      modules: [
+        {
+          id: "mod-1",
+          title: "Module 1",
+          source_ids: [],
+          lessons: [
+            { id: "l1", title: "Lesson One", learning_objective_ids: [] },
+          ],
+        },
+      ],
+    };
+    const lessonWithQuestion: Lesson = {
+      id: "l1",
+      title: "Lesson One",
+      markdown: "Lesson body text.",
+      learning_objective_ids: [],
+      source_ids: [],
+      worked_example: "",
+      questions: [
+        {
+          id: "q1",
+          type: "single_choice",
+          prompt: "Pick the first option.",
+          options: ["Option A", "Option B"],
+          points: 1,
+          learning_objective_ids: [],
+          assessment_role: "formative",
+        },
+      ],
+      retrieval_cards: [],
+    };
+    vi.spyOn(api, "course").mockResolvedValue(courseWithLesson);
+    vi.spyOn(api, "lesson").mockResolvedValue(lessonWithQuestion);
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    const progressSpy = vi.spyOn(api, "progress").mockResolvedValue([]);
+    const reviewSpy = vi
+      .spyOn(api, "reviewQueue")
+      .mockResolvedValue(reviewQueue);
+    const notesSpy = vi.spyOn(api, "notes").mockResolvedValue([]);
+    const attemptsSpy = vi.spyOn(api, "attempts").mockResolvedValue([]);
+    const gradebookSpy = vi
+      .spyOn(api, "gradebook")
+      .mockResolvedValue(gradebook);
+    const planSpy = vi
+      .spyOn(api, "assessmentPlan")
+      .mockResolvedValue(assessmentPlan);
+    const submissionsSpy = vi
+      .spyOn(api, "gradedSubmissions")
+      .mockResolvedValue([]);
+    vi.spyOn(api, "attempt").mockResolvedValue({
+      id: "att-1",
+      course_id: courseWithLesson.id,
+      question_id: "q1",
+      content_version: courseWithLesson.version,
+      response: { response: 0 },
+      score: 1,
+      effective_score: 1,
+      max_score: 1,
+      appeal: null,
+      result: {
+        score: 1,
+        max_score: 1,
+        correct: true,
+        assessment_role: "formative",
+        grading_policy_version: "practice-v1",
+        feedback: {
+          diagnosis: "correct_result_reasoning_not_assessed",
+          misconception: null,
+          next_step: "Continue.",
+          lesson_id: "l1",
+          reasoning_assessed: false,
+          provisional: false,
+        },
+      },
+      objective_ids: [],
+      created_at: "2026-12-26T12:00:00Z",
+    });
+
+    // 1. Course overview fetches ONLY progress + reviewQueue (2 requests)
+    const { rerender } = render(
+      <CourseWorkspace
+        id={courseWithLesson.id}
+        showGradebook={false}
+        enrollmentVersion={courseWithLesson.version}
+        catalog={[courseWithLesson]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    await screen.findByRole("progressbar");
+    expect(progressSpy).toHaveBeenCalledTimes(1);
+    expect(reviewSpy).toHaveBeenCalledTimes(1);
+    expect(notesSpy).not.toHaveBeenCalled();
+    expect(attemptsSpy).not.toHaveBeenCalled();
+    expect(gradebookSpy).not.toHaveBeenCalled();
+    expect(planSpy).not.toHaveBeenCalled();
+    expect(submissionsSpy).not.toHaveBeenCalled();
+
+    // 2. Lesson view adds ONLY notes + attempts (4 total), and submitting does not fetch gradebook
+    rerender(
+      <CourseWorkspace
+        id={courseWithLesson.id}
+        lessonId="l1"
+        showGradebook={false}
+        enrollmentVersion={courseWithLesson.version}
+        catalog={[courseWithLesson]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    await screen.findByRole("heading", { name: "Lesson One" });
+    expect(notesSpy).toHaveBeenCalledTimes(1);
+    expect(attemptsSpy).toHaveBeenCalledTimes(1);
+    expect(gradebookSpy).not.toHaveBeenCalled();
+    expect(planSpy).not.toHaveBeenCalled();
+    expect(submissionsSpy).not.toHaveBeenCalled();
+
+    await user.click(screen.getByLabelText("Option A"));
+    await user.click(
+      screen.getByRole("button", { name: "Submit practice response" }),
+    );
+    await screen.findByText(/1 \/ 1 practice points/);
+    expect(gradebookSpy).not.toHaveBeenCalled();
+
+    // 3. Navigating to Gradebook fetches gradebook + assessmentPlan + gradedSubmissions fresh
+    rerender(
+      <CourseWorkspace
+        id={courseWithLesson.id}
+        showGradebook
+        enrollmentVersion={courseWithLesson.version}
+        catalog={[courseWithLesson]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    expect(
+      await screen.findByText(gradebook.limitations, {}, { timeout: 5000 }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Practice gradebook" }),
+    ).toBeInTheDocument();
+    expect(gradebookSpy).toHaveBeenCalledTimes(1);
+    expect(planSpy).toHaveBeenCalledTimes(1);
+    expect(submissionsSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows an accessible gradebookError alert with Retry instead of getting stuck loading when gradebook fetch fails", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(api, "course").mockResolvedValue(course);
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "reviewQueue").mockResolvedValue(reviewQueue);
+    vi.spyOn(api, "progress").mockResolvedValue([]);
+    vi.spyOn(api, "attempts").mockResolvedValue([]);
+    const gradebookSpy = vi
+      .spyOn(api, "gradebook")
+      .mockRejectedValueOnce(new Error("Gradebook service unavailable"))
+      .mockResolvedValueOnce(gradebook);
+    vi.spyOn(api, "assessmentPlan").mockResolvedValue(assessmentPlan);
+    vi.spyOn(api, "gradedSubmissions").mockResolvedValue([]);
+
+    render(
+      <CourseWorkspace
+        id={course.id}
+        showGradebook
+        enrollmentVersion={course.version}
+        catalog={[course]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Gradebook service unavailable");
+    expect(screen.queryByText("Loading saved practice evidence…")).toBeNull();
+
+    await user.click(within(alert).getByRole("button", { name: "Retry" }));
+    expect(
+      await screen.findByText(gradebook.limitations, {}, { timeout: 5000 }),
+    ).toBeInTheDocument();
+    expect(gradebookSpy).toHaveBeenCalledTimes(2);
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("clears stale top-level error when re-entering lesson fetches", async () => {
+    const courseWithLesson: Course = {
+      ...course,
+      modules: [
+        {
+          id: "mod-1",
+          title: "Module 1",
+          source_ids: [],
+          lessons: [
+            { id: "l1", title: "Lesson One", learning_objective_ids: [] },
+          ],
+        },
+      ],
+    };
+    const lessonOne: Lesson = {
+      id: "l1",
+      title: "Lesson One",
+      markdown: "Body text.",
+      learning_objective_ids: [],
+      source_ids: [],
+      worked_example: "",
+      questions: [],
+      retrieval_cards: [],
+    };
+    vi.spyOn(api, "course").mockResolvedValue(courseWithLesson);
+    vi.spyOn(api, "lesson").mockResolvedValue(lessonOne);
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "reviewQueue").mockResolvedValue(reviewQueue);
+    vi.spyOn(api, "progress").mockResolvedValue([]);
+    vi.spyOn(api, "attempts").mockResolvedValue([]);
+    vi.spyOn(api, "notes")
+      .mockRejectedValueOnce(new Error("Notes temporarily unavailable"))
+      .mockResolvedValueOnce([]);
+
+    const { rerender } = render(
+      <CourseWorkspace
+        id={courseWithLesson.id}
+        lessonId="l1"
+        showGradebook={false}
+        enrollmentVersion={courseWithLesson.version}
+        catalog={[courseWithLesson]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Notes temporarily unavailable",
+    );
+
+    // Leave lesson view, then re-enter -> stale top-level error clears and notes succeed
+    rerender(
+      <CourseWorkspace
+        id={courseWithLesson.id}
+        showGradebook={false}
+        enrollmentVersion={courseWithLesson.version}
+        catalog={[courseWithLesson]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    rerender(
+      <CourseWorkspace
+        id={courseWithLesson.id}
+        lessonId="l1"
+        showGradebook={false}
+        enrollmentVersion={courseWithLesson.version}
+        catalog={[courseWithLesson]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    await screen.findByRole("heading", { name: "Lesson One" });
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("clears stale gradebook data and shows gradebookError with Retry when revisiting Practice gradebook during a failed refetch", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(api, "course").mockResolvedValue(course);
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "reviewQueue").mockResolvedValue(reviewQueue);
+    vi.spyOn(api, "progress").mockResolvedValue([]);
+    vi.spyOn(api, "attempts").mockResolvedValue([]);
+
+    let resolveInitialGradebook!: (value: Gradebook) => void;
+    const initialGradebookPromise = new Promise<Gradebook>((resolve) => {
+      resolveInitialGradebook = resolve;
+    });
+    const gradebookSpy = vi
+      .spyOn(api, "gradebook")
+      .mockReturnValueOnce(initialGradebookPromise)
+      .mockRejectedValueOnce(new Error("Gradebook refetch failed"))
+      .mockResolvedValueOnce(gradebook);
+    vi.spyOn(api, "assessmentPlan").mockResolvedValue(assessmentPlan);
+    vi.spyOn(api, "gradedSubmissions").mockResolvedValue([]);
+
+    const { rerender } = render(
+      <CourseWorkspace
+        id={course.id}
+        showGradebook
+        enrollmentVersion={course.version}
+        catalog={[course]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    // Loading state uses accessible role="status"
+    const loadingEvidence = await screen.findByText(
+      "Loading saved practice evidence…",
+    );
+    expect(loadingEvidence).toHaveAttribute("role", "status");
+
+    await act(async () => {
+      resolveInitialGradebook(gradebook);
+      await initialGradebookPromise;
+    });
+
+    expect(
+      await screen.findByText(gradebook.limitations, {}, { timeout: 5000 }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Control-selection practice")).toBeInTheDocument();
+
+    // Leave Practice gradebook, then revisit when api.gradebook rejects
+    rerender(
+      <CourseWorkspace
+        id={course.id}
+        showGradebook={false}
+        enrollmentVersion={course.version}
+        catalog={[course]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    rerender(
+      <CourseWorkspace
+        id={course.id}
+        showGradebook
+        enrollmentVersion={course.version}
+        catalog={[course]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    // Stale gradebook & assessment plan are cleared and gradebookError + Retry are shown
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Gradebook refetch failed");
+    expect(screen.queryByText(gradebook.limitations)).toBeNull();
+    expect(screen.queryByText("Control-selection practice")).toBeNull();
+
+    await user.click(within(alert).getByRole("button", { name: "Retry" }));
+    expect(
+      await screen.findByText(gradebook.limitations, {}, { timeout: 5000 }),
+    ).toBeInTheDocument();
+    expect(gradebookSpy).toHaveBeenCalledTimes(3);
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("shows dedicated lessonError alert instead of getting stuck loading even when api.course resolves afterwards", async () => {
+    const courseWithLessons: Course = {
+      ...course,
+      modules: [
+        {
+          id: "mod-1",
+          title: "Module 1",
+          source_ids: [],
+          lessons: [
+            { id: "l1", title: "Lesson One", learning_objective_ids: [] },
+            { id: "l2", title: "Lesson Two", learning_objective_ids: [] },
+          ],
+        },
+      ],
+    };
+    const lessonTwo: Lesson = {
+      id: "l2",
+      title: "Lesson Two",
+      markdown: "Recovered lesson body.",
+      learning_objective_ids: [],
+      source_ids: [],
+      worked_example: "",
+      questions: [],
+      retrieval_cards: [],
+    };
+
+    let resolveCourse!: (value: Course) => void;
+    const coursePromise = new Promise<Course>((resolve) => {
+      resolveCourse = resolve;
+    });
+    vi.spyOn(api, "course").mockReturnValueOnce(coursePromise);
+    vi.spyOn(api, "lesson")
+      .mockRejectedValueOnce(new Error("Lesson package unavailable"))
+      .mockResolvedValueOnce(lessonTwo);
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "reviewQueue").mockResolvedValue(reviewQueue);
+    vi.spyOn(api, "progress").mockResolvedValue([]);
+    vi.spyOn(api, "notes").mockResolvedValue([]);
+    vi.spyOn(api, "attempts").mockResolvedValue([]);
+
+    const { rerender } = render(
+      <CourseWorkspace
+        id={courseWithLessons.id}
+        lessonId="l1"
+        showGradebook={false}
+        enrollmentVersion={courseWithLessons.version}
+        catalog={[courseWithLessons]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    // Let api.lesson reject BEFORE api.course resolves
+    await act(async () => {
+      await Promise.resolve();
+    });
+    await act(async () => {
+      resolveCourse(courseWithLessons);
+      await coursePromise;
+    });
+
+    // Concurrent isCurrentEnrolled/needsNotes/needsAttempts effects must NOT wipe lessonError
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Lesson package unavailable");
+    expect(screen.queryByText("Loading lesson…")).toBeNull();
+    expect(
+      screen.getByRole("heading", { name: "Lesson unavailable" }),
+    ).toBeInTheDocument();
+
+    // Navigating to a valid lesson clears lessonError and loads the lesson
+    rerender(
+      <CourseWorkspace
+        id={courseWithLessons.id}
+        lessonId="l2"
+        showGradebook={false}
+        enrollmentVersion={courseWithLessons.version}
+        catalog={[courseWithLessons]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    expect(
+      await screen.findByRole("heading", { name: "Lesson Two" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("preserves courseError instead of hanging on Loading course across sub-route changes", async () => {
+    vi.spyOn(api, "course").mockRejectedValueOnce(
+      new Error("Course service temporarily unavailable"),
+    );
+    vi.spyOn(api, "lesson").mockRejectedValueOnce(new Error("Lesson offline"));
+
+    const { rerender } = render(
+      <CourseWorkspace
+        id={course.id}
+        lessonId="l1"
+        showGradebook={false}
+        catalog={[course]}
+        enrolled={false}
+        hasSession={false}
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Course service temporarily unavailable",
+    );
+
+    // Switching sub-routes on the same mounted CourseWorkspace must NOT clear courseError
+    rerender(
+      <CourseWorkspace
+        id={course.id}
+        showGradebook={false}
+        catalog={[course]}
+        enrolled={false}
+        hasSession={false}
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Course service temporarily unavailable",
+    );
+    expect(screen.queryByText("Loading course…")).toBeNull();
   });
 });

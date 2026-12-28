@@ -2,12 +2,71 @@ import { useState } from "react";
 import { errorMessage } from "../api";
 import type { CardRating, CardReviewResult, CardSchedule } from "../types";
 
-const RATINGS: { value: CardRating; label: string; hint: string }[] = [
-  { value: "again", label: "Again", hint: "I could not recall the answer" },
-  { value: "hard", label: "Hard", hint: "I recalled it with real effort" },
-  { value: "good", label: "Good", hint: "I recalled it after a short pause" },
-  { value: "easy", label: "Easy", hint: "I recalled it immediately" },
+const RATINGS: {
+  value: CardRating;
+  shortcut: string;
+  label: string;
+  hint: string;
+}[] = [
+  {
+    value: "again",
+    shortcut: "1",
+    label: "Again",
+    hint: "I could not recall the answer",
+  },
+  {
+    value: "hard",
+    shortcut: "2",
+    label: "Hard",
+    hint: "I recalled it with real effort",
+  },
+  {
+    value: "good",
+    shortcut: "3",
+    label: "Good",
+    hint: "I recalled it after a short pause",
+  },
+  {
+    value: "easy",
+    shortcut: "4",
+    label: "Easy",
+    hint: "I recalled it immediately",
+  },
 ];
+
+export const RATING_SHORTCUTS: Record<string, CardRating> = Object.fromEntries(
+  RATINGS.map((item) => [item.shortcut, item.value]),
+) as Record<string, CardRating>;
+
+function isEditableTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof HTMLElement)) return false;
+  const tag = target.tagName.toLowerCase();
+  return (
+    tag === "input" ||
+    tag === "textarea" ||
+    tag === "select" ||
+    target.isContentEditable ||
+    Boolean(target.closest("[contenteditable='true'], [contenteditable='']"))
+  );
+}
+
+export function isShortcutBlockedTarget(
+  target: EventTarget | null,
+  key?: string,
+): boolean {
+  if (
+    typeof document !== "undefined" &&
+    Boolean(document.querySelector("dialog[open], [aria-modal='true']"))
+  ) {
+    return true;
+  }
+  if (isEditableTarget(target)) return true;
+  if (key === " " || key === "Space") {
+    if (!(target instanceof HTMLElement)) return false;
+    return Boolean(target.closest("a, button, summary"));
+  }
+  return false;
+}
 
 function plural(value: number, unit: string) {
   const rounded = Math.round(value * 10) / 10;
@@ -35,28 +94,41 @@ export function CardRatingControls({
   schedule,
   enabled,
   onRate,
+  showShortcuts = false,
+  suppressFeedback = false,
 }: {
   cardId: string;
   schedule?: CardSchedule | null;
   enabled: boolean;
-  onRate: (rating: CardRating) => Promise<CardReviewResult>;
+  onRate: (rating: CardRating) => Promise<CardReviewResult | void>;
+  showShortcuts?: boolean;
+  suppressFeedback?: boolean;
 }) {
-  const [busy, setBusy] = useState(false);
+  const [internalBusy, setInternalBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
+
   async function rate(rating: CardRating) {
-    setBusy(true);
-    setError("");
-    setStatus("");
+    if (!enabled || internalBusy) return;
+    setInternalBusy(true);
+    if (!suppressFeedback) {
+      setError("");
+      setStatus("");
+    }
     try {
       const result = await onRate(rating);
-      setStatus(`Saved “${rating}”. ${describeSchedule(result.schedule)}`);
-    } catch (error) {
-      setError(errorMessage(error));
+      if (!suppressFeedback && result) {
+        setStatus(`Saved “${rating}”. ${describeSchedule(result.schedule)}`);
+      }
+    } catch (reason) {
+      if (!suppressFeedback) {
+        setError(errorMessage(reason));
+      }
     } finally {
-      setBusy(false);
+      setInternalBusy(false);
     }
   }
+
   return (
     <div
       className="card-rating"
@@ -74,18 +146,24 @@ export function CardRatingControls({
             type="button"
             title={item.hint}
             aria-label={`${item.label}: ${item.hint}`}
-            disabled={!enabled || busy}
-            onClick={() => rate(item.value)}
+            disabled={!enabled || internalBusy}
+            onClick={() => void rate(item.value)}
           >
             {item.label}
+            {showShortcuts && (
+              <>
+                {" "}
+                <kbd aria-hidden="true">{item.shortcut}</kbd>
+              </>
+            )}
           </button>
         ))}
       </div>
       {schedule && !status && (
         <p className="muted">{describeSchedule(schedule)}</p>
       )}
-      {status && <p role="status">{status}</p>}
-      {error && (
+      {!suppressFeedback && status && <p role="status">{status}</p>}
+      {!suppressFeedback && error && (
         <p role="alert" className="error">
           {error}
         </p>

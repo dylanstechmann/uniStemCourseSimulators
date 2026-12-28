@@ -1,0 +1,1779 @@
+{
+  "schema_version": "1.0",
+  "id": "plasma-physics-fusion-vacuum-cryogenic-systems",
+  "title": "Plasma Physics, Magnetic Confinement, High-Vacuum & Cryogenic Engineering Systems",
+  "description": "Upper-division and introductory graduate-level plasma physics, magnetic confinement magnetohydrodynamics (MHD), fusion power balance, high- and ultra-high-vacuum (HV/UHV) engineering, and superconducting cryogenic magnet systems positioned strictly above physics-em, thermodynamics, differential-equations, and statistical-quantum-physics: Debye shielding (λ_D), plasma parameter (N_D), and electron plasma frequency (ω_pe); single-particle Larmor gyration, E×B, grad-B, and curvature drifts; adiabatic invariants (μ, J, Φ), magnetic mirrors, loss cones, and tokamak banana orbits; two-fluid and ideal MHD, frozen-in flux, magnetic pressure and tension, and Alfvén speed; cylindrical θ/Z-pinch, Grad–Shafranov balance, plasma β, and safety factor q_95; ideal/resistive MHD stability (energy principle, Kruskal–Shafranov kink, Troyon β_N, Greenwald density, FKR tearing); cold-plasma wave cutoffs, hybrid resonances, and Spitzer parallel resistivity; D–T fusion reactivity, bremsstrahlung, Lawson triple product, and alpha heating fraction; Bohm sheaths, floating potential, divertor radiative heat flux, and unclassified tritium-breeding energy/mass accounting; Knudsen vacuum regimes, free-molecular conductance, series pumping speed, outgassing pump-down ODEs, turbomolecular compression, cryopumps, and gas-species-corrected ionization gauges; NbTi, Nb₃Sn, and REBCO superconducting quench margins, MLI radiative shields, and 4.2 K versus 20 K Carnot cryoplant loads; synthetic virtual-lab CSV reconciliation; open-hardware UHV/PVD and cryocooler BOM economics in synthetic unitless currency (CU) with GUM uncertainty budgets; optional five-link synthetic capstone audit; cumulative B⁴/impurity/cryo upset synthesis; and multi-diagnostic identifiability case analysis. Original, unreviewed, and formative-only.",
+  "domain": "Nuclear & Energy Engineering",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.2.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-26 (0.2.0): Initial AI-assisted original personal hobby/learning open-source STEM course package for Plasma Physics, Magnetic Confinement, High-Vacuum & Cryogenic Engineering Systems across 14 proposed weeks (17 modules/lessons, 51 lesson objectives mapped to 6 course outcomes, 118 practice items including 17 seeded authored-variants-v1 numeric items, 2 AST-allowlisted SymPy symbolic items, and 2 interactive fixed-axis coordinate-graph items, 80 retrieval cards, 3 synthetic virtual-lab CSVs, optional synthetic five-link compact tokamak–UHV–cryogenic capstone audit with rehearsal/candidate CSVs and separate worked example, and 6 Case studio self-assessments). Strictly unclassified synthetic-original textbook models containing zero nuclear/NRC reactor licensing basis, zero tritium-handling procedures, zero ASME BPVC pressure-vessel or vacuum-vessel stamping, zero high-voltage/RF/magnetic-field/cryogen-ODH operational safety clearance, zero PE stamping, zero academic credit, and zero HR credentialing; link-only third-party references with zero imported external prose, figures, problems, or datasets."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "physics-em",
+      "thermodynamics",
+      "differential-equations",
+      "statistical-quantum-physics"
+    ],
+    "recommended_course_ids": [
+      "fluid-mechanics",
+      "heat-mass-transfer",
+      "materials-science"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Maxwell's equations, Lorentz force, static fields, and plane electromagnetic waves (or completion of physics-em)",
+      "Ideal-gas laws, entropy, Second Law, and Carnot cycles (or completion of thermodynamics)",
+      "Linear first/second-order ODEs, eigenvalues, and boundary-value problems (or completion of differential-equations)",
+      "Maxwell–Boltzmann distributions, kinetic gas theory, and quantum tunneling basics (or completion of statistical-quantum-physics)"
+    ],
+    "statement": "Recommended sequence: Electromagnetism (physics-em), Thermodynamics (thermodynamics), Differential Equations (differential-equations), and Statistical & Quantum Physics (statistical-quantum-physics); recommended Fluid Mechanics, Heat and Mass Transfer, and Materials Science. These project-planned dependencies do not establish university admission, credit transfer, professional licensure, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-1",
+      "description": "Quantify collective plasma parameters (λ_D, N_D, ω_pe), single-particle guiding-center drifts (Larmor, E×B, grad-B, curvature), and adiabatic invariants (μ, J, Φ) governing magnetic mirrors, loss cones, and tokamak trapped-particle banana orbits.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-2",
+      "description": "Derive and apply two-fluid and ideal MHD conservation laws, frozen-in flux, magnetic pressure and tension, pinch and Grad–Shafranov equilibria (β, q_95), ideal/resistive MHD stability boundaries (Kruskal–Shafranov, Troyon β_N, Greenwald density, FKR tearing), and cold-plasma wave cutoffs, hybrid resonances, and Spitzer resistivity.",
+      "bloom": "apply"
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-3",
+      "description": "Evaluate D–T fusion reactivity, bremsstrahlung radiation, alpha self-heating fractions, Lawson triple products, energy gain Q, Bohm sheath entry speeds, floating sheath potentials, divertor radiative heat flux limits, and unclassified tritium burn-rate and blanket energy budgets.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-4",
+      "description": "Size high- and ultra-high-vacuum systems across viscous and free-molecular Knudsen regimes, series conductance and pump-down ODEs, turbomolecular compression ratios, cryopump capacities, and gas-species-corrected ionization gauges, alongside superconducting magnet (NbTi, Nb₃Sn, REBCO) temperature margins, adiabatic quench heating, MLI radiative shielding, Carnot cryoplant power, and open-hardware BOM lifecycle economics in synthetic unitless currency (CU).",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-5",
+      "description": "Reconcile synthetic Debye/MHD beta scaling, Lawson energy-balance, and UHV outgassing virtual-lab CSV datasets under physical regime gating and strict missing-data governance, and construct GUM quadrature uncertainty budgets and variance-share rankings for plasma and vacuum diagnostics.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-6",
+      "description": "Synthesize and audit a five-link synthetic magnetic-confinement, UHV, and cryogenic system, quantifying B⁴ scaling, impurity-dilution and cryostat upsets, and multi-diagnostic identifiability while strictly separating unclassified educational screening from nuclear/NRC licensing, ASME pressure/vacuum-vessel stamping, high-voltage/cryogen-safety authorization, PE stamping, academic credit, and HR credentialing.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-1-objective-1",
+      "description": "Derive and calculate electron Debye shielding length λ_D and enforce macroscopic quasineutrality (L ≫ λ_D).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-1-objective-2",
+      "description": "Evaluate collective plasma parameter N_D and Coulomb coupling parameter Γ across density and temperature regimes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-1-objective-3",
+      "description": "Compute electron plasma oscillation frequency (ω_pe, f_pe) and thermal speed (v_th,e) and verify λ_D · ω_pe = v_th,e / sqrt(2).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-2-objective-1",
+      "description": "Compute ion and electron cyclotron frequencies (ω_c, f_c) and Larmor gyroradii (r_L) in uniform magnetic fields.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-2-objective-2",
+      "description": "Derive and calculate charge-independent E × B drift velocity and explain why it produces zero net plasma current.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-2-objective-3",
+      "description": "Derive and evaluate charge-dependent grad-B, curvature, and polarization drifts and prove why purely toroidal fields fail to confine plasma.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-3-objective-1",
+      "description": "Apply conservation of magnetic moment μ = W_perp / B and axial mirror force to compute reflection fields and loss-cone pitch angles.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-3-objective-2",
+      "description": "Compute isotropic trapped-particle fractions across linear magnetic mirrors (sqrt(1 − 1/R_m)) and circular tokamaks (sqrt(2ε / (1 + ε))).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-3-objective-3",
+      "description": "Calculate tokamak trapped banana orbit radial width Δ_b ≈ q · r_L / sqrt(ε) and rank adiabatic invariants (μ, J, Φ) by timescale.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-1"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-4-objective-1",
+      "description": "Derive two-fluid diamagnetic drift v_*s and single-fluid resistive and ideal MHD momentum and Ohm's law equations.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-4-objective-2",
+      "description": "Compute magnetic Reynolds number R_m and resistive diffusion time τ_R to evaluate Alfvén's frozen-in flux theorem.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-4-objective-3",
+      "description": "Decompose J × B into isotropic magnetic pressure B² / (2μ₀) and curvature tension and calculate shear Alfvén speed v_A.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-5-objective-1",
+      "description": "Solve static MHD radial force balance for cylindrical θ-pinch diamagnetic depression and Bennett Z-pinch equilibrium current.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-5-objective-2",
+      "description": "Compute plasma beta (β = 2μ₀ p / B²) and interpret axisymmetric Grad–Shafranov flux surfaces and outward Shafranov shift.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-5-objective-3",
+      "description": "Calculate cylindrical q(a) and elongated tokamak safety factor q_95 and explain helical short-circuiting of toroidal charge separation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-6-objective-1",
+      "description": "Apply the ideal MHD energy principle (δW < 0) to distinguish current-driven kink modes from outboard bad-curvature ballooning modes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-6-objective-2",
+      "description": "Evaluate Kruskal–Shafranov current bounds, Troyon normalized beta β_N, and empirical Greenwald density limits n_G.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-6-objective-3",
+      "description": "Compute Furth–Killeen–Rosenbluth (FKR) resistive tearing growth times (τ_A · S^(3/5)) and explain rational-surface magnetic islands.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-7-objective-1",
+      "description": "Derive cold-plasma O-mode wave dispersion and calculate cutoff electron density n_c(f) for reflectometry and ECRH access.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-7-objective-2",
+      "description": "Compute upper hybrid (ω_UH) and lower hybrid (ω_LH) plasma resonance frequencies for RF heating and current drive.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-7-objective-3",
+      "description": "Evaluate Spitzer parallel resistivity (η_par ∝ Z_eff ln(Λ) / T_e^(3/2)) and explain why pure ohmic heating stalls below fusion ignition.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-2"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-8-objective-1",
+      "description": "Compute volumetric D–T fusion power density, 20% alpha heating power, and quadratic low-Z impurity dilution penalties (f_DT²).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-3"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-8-objective-2",
+      "description": "Evaluate bremsstrahlung radiation loss P_Br, clean D–T ideal ignition temperature, and Lawson triple product n_e · T · τ_E.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-3"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-8-objective-3",
+      "description": "Derive and calculate fusion energy gain Q and alpha self-heating fraction f_α = Q / (Q + 5) across breakeven, burning, and ignition.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-3"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-9-objective-1",
+      "description": "Derive the Bohm sheath entrance criterion (u_0 ≥ c_s) and floating wall potential φ_f for collisionless electrostatic plasma sheaths.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-3"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-9-objective-2",
+      "description": "Compute steady divertor heat flux q_div and minimum radiative detachment fractions to protect actively cooled targets and cut sputtering.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-3"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-9-objective-3",
+      "description": "Perform unclassified daily D–T tritium burn-mass and lithium-blanket energy multiplication bookkeeping.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-3"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-10-objective-1",
+      "description": "Calculate gas mean free path λ_mfp and Knudsen number Kn to classify viscous, transitional, and free-molecular vacuum regimes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-10-objective-2",
+      "description": "Compute Knudsen free-molecular pipe conductance (C ∝ d³ / L) and series effective pumping speed S_eff = S_p · C / (S_p + C).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-10-objective-3",
+      "description": "Solve the linear vacuum pump-down ODE for time constant τ_vac and outgassing-limited UHV base pressure P_base.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-11-objective-1",
+      "description": "Calculate rotary-vane and dry-scroll roughing crossover evacuation times across the viscous pressure band.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-11-objective-2",
+      "description": "Evaluate exponential molar-mass turbomolecular compression ratios K_0(H₂), foreline back-diffusion floors, and cryopump regeneration lifetimes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-11-objective-3",
+      "description": "Apply gas-species relative sensitivity corrections (P_true = P_ind / R_g) on ionization gauges and contrast against capacitance manometers.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-12-objective-1",
+      "description": "Compare critical surfaces (T_c, B_c2, J_c) and temperature margins ΔT_marg of NbTi, Nb₃Sn, and REBCO superconducting magnets.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-12-objective-2",
+      "description": "Compute quench dump-resistor time constant τ_dump = L / R_dump, terminal voltage trade-offs, and adiabatic hot-spot energy density e_quench.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-12-objective-3",
+      "description": "Calculate MLI radiative heat flux across floating shields and contrast Carnot cryoplant wall-plug electrical power at 4.2 K versus 20 K.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-13-objective-1",
+      "description": "Reconcile synthetic Debye/beta CSV runs (DB1–DB6) while isolating fast-ion anisotropy (DB5) and preserving blank dropout (DB4).",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-13-objective-2",
+      "description": "Verify synthetic Lawson energy-balance CSV closure (LB1–LB6) while gating out tungsten line-radiation collapse (LB5) and blank dropout (LB4).",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-13-objective-3",
+      "description": "Audit synthetic UHV pump-down CSV runs (VP1–VP6) while diagnosing the ConFlat flange air leak (VP5) and preserving blank dropout (VP4).",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-5"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-14-objective-1",
+      "description": "Apply Capital Recovery Factor CRF(r, N), Levelized Cost per Experimental Shot (LCES), breakeven shot volume, and cryocooler payback in synthetic CU.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-14-objective-2",
+      "description": "Construct first-order GUM quadrature uncertainty budgets for toroidal plasma beta β_t and free-molecular pipe conductance C_tube.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-5",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-14-objective-3",
+      "description": "Rank fractional variance shares to prioritize diagnostic calibration and enforce synthetic CU and non-ASME safety boundaries.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-4",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-5",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-15-objective-1",
+      "description": "Implement the five-link compact tokamak, UHV torus, and superconducting cryogenic systems audit pipeline with exact SI conversions.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-15-objective-2",
+      "description": "Reconcile rehearsal designs (R_TOK_1, R_TOK_2) and screen evaluation candidates (P_TOK_1–P_TOK_4) independently across all five synthetic thresholds.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-15-objective-3",
+      "description": "Strictly separate unclassified educational screening from NRC reactor licensing, tritium handling, ASME vessel stamping, HV/cryogen safety approval, PE stamping, credit, and HR credentialing.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-16-objective-1",
+      "description": "Derive and quantify high-field B_0⁴ compact fusion power density leverage across MHD stability and plant power balance.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-5",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-16-objective-2",
+      "description": "Quantify coupled impurity-influx and 4.2 K cryostat MLI screen flips around R_TOK_1 and compute the confinement restoration floor τ_E,min.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-5",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-16-objective-3",
+      "description": "Distinguish 0D steady algebraic conservation conclusions from unverified 3D gyrokinetic turbulence, ELM/disruption transients, and regulatory licensing.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-17-objective-1",
+      "description": "Prove sensitivity Jacobian rank deficiency when a single scalar P_aux jump cannot separate confinement degradation (τ_E) from impurity dilution (Z_eff).",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-5",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-17-objective-2",
+      "description": "Design orthogonal 14.1 MeV neutron and bremsstrahlung diagnostics and compute discrimination Signal-to-Noise Ratios against the 3σ bar.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-17-objective-3",
+      "description": "Report conservative worst-case divertor and plant power bounds under unresolved diagnostic ambiguity and execute a complete non-operational safety and scope audit.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Plasma state, quasineutrality, Debye shielding, plasma parameter & plasma frequency",
+        "lesson_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-1"
+        ],
+        "assessment_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Single-particle motion: Larmor gyration, E×B, grad-B & curvature drifts",
+        "lesson_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-2"
+        ],
+        "assessment_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Adiabatic invariants, magnetic mirrors, loss cone & trapped-particle banana orbits",
+        "lesson_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-3"
+        ],
+        "assessment_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Two-fluid plasma equations, ideal MHD, frozen-in flux, magnetic pressure & tension",
+        "lesson_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-4"
+        ],
+        "assessment_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "MHD equilibrium: θ/Z-pinch, Grad–Shafranov balance, plasma β & safety factor q(r)",
+        "lesson_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-5"
+        ],
+        "assessment_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Ideal & resistive MHD stability: energy principle, kink limit, Troyon β_N & tearing modes",
+        "lesson_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-6"
+        ],
+        "assessment_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Plasma waves, cold-plasma dispersion, resonances, Coulomb collisions & Spitzer resistivity",
+        "lesson_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-7"
+        ],
+        "assessment_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Fusion power balance: D–T/D–D reactivity, bremsstrahlung, Lawson triple product & Q-factor",
+        "lesson_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-8"
+        ],
+        "assessment_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Plasma-wall interactions, Bohm sheath, divertor heat flux & sputtering/tritium energy budgets",
+        "lesson_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-9"
+        ],
+        "assessment_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "High- & ultra-high-vacuum physics: Knudsen number, conductance, outgassing & pump-down ODEs",
+        "lesson_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-10"
+        ],
+        "assessment_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Vacuum pumping & metrology: roughing, turbomolecular compression, cryopumps & ion gauges",
+        "lesson_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-11"
+        ],
+        "assessment_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Superconducting magnets, quench margin & cryostat MLI plus synthetic virtual lab",
+        "lesson_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-12",
+          "plasma-physics-fusion-vacuum-cryogenic-systems-13"
+        ],
+        "assessment_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-12-practice",
+          "plasma-physics-fusion-vacuum-cryogenic-systems-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Open-hardware vacuum/cryo/PVD BOM economics plus capstone project guide",
+        "lesson_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-14",
+          "plasma-physics-fusion-vacuum-cryogenic-systems-15"
+        ],
+        "assessment_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-14-practice",
+          "plasma-physics-fusion-vacuum-cryogenic-systems-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative B⁴/confinement/vacuum/cryo synthesis, diagnostic identifiability case & capstone",
+        "lesson_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-16",
+          "plasma-physics-fusion-vacuum-cryogenic-systems-17"
+        ],
+        "assessment_ids": [
+          "plasma-physics-fusion-vacuum-cryogenic-systems-16-practice",
+          "plasma-physics-fusion-vacuum-cryogenic-systems-17-practice",
+          "plasma-physics-fusion-vacuum-cryogenic-systems-integrative-project",
+          "plasma-physics-fusion-vacuum-cryogenic-systems-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, synthetic virtual lab, and optional capstone durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-module-1",
+      "title": "Plasma State, Quasineutrality, Debye Shielding, Plasma Parameter & Plasma Frequency",
+      "source_ids": [
+        "ppfv-mit-22-611j",
+        "ppfv-mit-22-611j-syl",
+        "ppfv-doe-fes",
+        "ppfv-nist-asd"
+      ],
+      "lessons": [
+        {
+          "id": "plasma-physics-fusion-vacuum-cryogenic-systems-1",
+          "title": "Plasma State, Quasineutrality, Debye Shielding, Plasma Parameter & Plasma Frequency",
+          "reading": "modules/01-plasma-state-debye-shielding-plasma-frequency.md",
+          "worked_example": "A synthetic tokamak core at n_e = 1.00 × 10²⁰ m⁻³ and T_e = 10.0 keV exhibits electron Debye length λ_D = 74.34 μm (halving to 37.17 μm when density quadruples) and plasma frequency f_pe = 89.79 GHz; a 4.00 eV laboratory RF argon discharge at 1.00 × 10¹⁶ m⁻³ yields λ_D = 148.7 μm and collective parameter N_D = 137,673 (halving as density quadruples), while a 9.00 eV plasma shows thermal electron speed v_th,e = 1779 km/s.",
+          "objectives": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-1-objective-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-1-objective-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-1-objective-3"
+          ],
+          "question_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-1:debye-length-tokamak",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-1:plasma-parameter-nd",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-1:electron-plasma-frequency-ghz",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-1:electron-thermal-speed-km-s",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-1:debye-density-quadrupling-audit",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-1:plasma-criteria-select",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-1:weakly-coupled-gamma-choice"
+          ],
+          "card_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-1-card-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-1-card-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-1-card-3",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-1-card-4",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-1-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-module-2",
+      "title": "Single-Particle Motion in Magnetic Fields: Larmor Gyration, E×B, Grad-B & Curvature Drifts",
+      "source_ids": [
+        "ppfv-mit-22-611j",
+        "ppfv-mit-22-611j-syl"
+      ],
+      "lessons": [
+        {
+          "id": "plasma-physics-fusion-vacuum-cryogenic-systems-2",
+          "title": "Single-Particle Motion in Magnetic Fields: Larmor Gyration, E×B, Grad-B & Curvature Drifts",
+          "reading": "modules/02-single-particle-motion-larmor-exb-gradb-drifts.md",
+          "worked_example": "Inside a 5.00 T toroidal magnetic field at major radius R = 3.00 m, a 10.0 keV deuteron gyrates at f_cD = 38.13 MHz with Larmor radius r_LD = 4.086 mm (while a 3.52 MeV fusion alpha at 9.00 T stays localized within r_Lα = 30.09 mm), drifts charge-independently at v_E = 5.000 km/s under E = 25.0 kV/m, and experiences constructive vertical grad-B plus curvature drift v_D = 2.000 km/s when W_perp = W_par = 10.0 keV.",
+          "objectives": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-2-objective-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-2-objective-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-2-objective-3"
+          ],
+          "question_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-2:deuteron-cyclotron-freq-mhz",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-2:deuteron-larmor-radius-mm",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-2:exb-drift-speed-km-s",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-2:toroidal-gradb-curv-drift-km-s",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-2:symbolic-combined-toroidal-drift",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-2:alpha-larmor-confinement-audit",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-2:single-particle-drifts-select",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-2:pure-toroidal-failure-choice"
+          ],
+          "card_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-2-card-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-2-card-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-2-card-3",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-2-card-4",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-2-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-module-3",
+      "title": "Adiabatic Invariants, Magnetic Mirrors, Loss Cone & Trapped-Particle Banana Orbits",
+      "source_ids": [
+        "ppfv-mit-22-611j"
+      ],
+      "lessons": [
+        {
+          "id": "plasma-physics-fusion-vacuum-cryogenic-systems-3",
+          "title": "Adiabatic Invariants, Magnetic Mirrors, Loss Cone & Trapped-Particle Banana Orbits",
+          "reading": "modules/03-adiabatic-invariants-magnetic-mirrors-banana-orbits.md",
+          "worked_example": "A linear magnetic mirror with R_m = 4.00 establishes a 30.00-degree pitch loss cone (widening to 45.00 degrees at R_m = 2.00) and traps 89.44% of an isotropic source at R_m = 5.00; a midplane ion at B_0 = 1.50 T and 30.0 degrees requires B_ref = 6.00 T and escapes a 5.00 T throat, while a tokamak flux surface (ε = 0.250, q = 2.00, r_L = 4.00 mm) traps 63.25% of particles in 16.00 mm banana orbits.",
+          "objectives": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-3-objective-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-3-objective-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-3-objective-3"
+          ],
+          "question_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-3:mirror-loss-cone-angle-deg",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-3:mirror-trapped-fraction-pct",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-3:tokamak-trapped-fraction-pct",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-3:banana-orbit-width-mm",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-3:mirror-reflection-field-audit",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-3:adiabatic-invariants-select",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-3:invariant-timescale-choice"
+          ],
+          "card_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-3-card-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-3-card-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-3-card-3",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-3-card-4",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-3-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-module-4",
+      "title": "Two-Fluid Plasma Equations, Ideal MHD, Frozen-In Flux Theorem, Magnetic Pressure & Tension",
+      "source_ids": [
+        "ppfv-mit-22-611j",
+        "ppfv-mit-22-615",
+        "ppfv-mit-22-615-syl"
+      ],
+      "lessons": [
+        {
+          "id": "plasma-physics-fusion-vacuum-cryogenic-systems-4",
+          "title": "Two-Fluid Plasma Equations, Ideal MHD, Frozen-In Flux Theorem, Magnetic Pressure & Tension",
+          "reading": "modules/04-two-fluid-ideal-mhd-frozen-in-flux-magnetic-pressure.md",
+          "worked_example": "A 10.0 T toroidal magnet exerts isotropic magnetic pressure p_B = 39.79 MPa (climbing quadratically to 57.30 MPa at 12.0 T); a 1.00 × 10²⁰ m⁻³ deuterium plasma at 5.00 T supports shear Alfvén speed v_A = 7713 km/s and electron diamagnetic drift v_de = 4.993 km/s at |dp_e/dr| = 4.00 × 10⁵ Pa/m, while global resistive time τ_R = 25.13 s and R_m = 1.257 million confirm Alfvén frozen-in flux.",
+          "objectives": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-4-objective-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-4-objective-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-4-objective-3"
+          ],
+          "question_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-4:magnetic-pressure-mpa",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-4:alfven-speed-km-s",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-4:resistive-diffusion-time-s",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-4:diamagnetic-drift-km-s",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-4:graph-magnetic-pressure-vs-bfield",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-4:magnetic-reynolds-number-audit",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-4:ideal-mhd-select",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-4:diamagnetic-fluid-vs-gc-choice"
+          ],
+          "card_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-4-card-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-4-card-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-4-card-3",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-4-card-4",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-4-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-module-5",
+      "title": "MHD Equilibrium: Cylindrical θ/Z-Pinch, Grad–Shafranov Balance, Plasma β & Safety Factor q(r)",
+      "source_ids": [
+        "ppfv-mit-22-611j",
+        "ppfv-mit-22-615",
+        "ppfv-mit-22-615-syl"
+      ],
+      "lessons": [
+        {
+          "id": "plasma-physics-fusion-vacuum-cryogenic-systems-5",
+          "title": "MHD Equilibrium: Cylindrical θ/Z-Pinch, Grad–Shafranov Balance, Plasma β & Safety Factor q(r)",
+          "reading": "modules/05-mhd-equilibrium-pinches-grad-shafranov-beta-safety-factor.md",
+          "worked_example": "A straight θ-pinch confining p = 0.600 MPa inside external field B_0 = 2.00 T runs at β = 37.70% and depresses internal axial field diamagnetically to B_in = 1.579 T; a 1.00 keV Bennett Z-pinch at line density 1.00 × 10²⁰ m⁻¹ requires axial current I = 0.8005 MA, while elongating R_TOK_1 to κ = 1.80 boosts cylindrical safety factor 1.650 by 2.12× to kink-stable q_95 = 3.498.",
+          "objectives": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-5-objective-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-5-objective-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-5-objective-3"
+          ],
+          "question_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-5:theta-pinch-beta-pct",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-5:bennett-zpinch-current-ma",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-5:cylindrical-safety-factor-qa",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-5:shaped-tokamak-q95",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-5:symbolic-plasma-beta-pressure-ratio",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-5:diamagnetic-field-depression-audit",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-5:mhd-equilibrium-select",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-5:tokamak-torus-topology-choice"
+          ],
+          "card_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-5-card-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-5-card-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-5-card-3",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-5-card-4",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-5-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-module-6",
+      "title": "Ideal & Resistive MHD Stability: Energy Principle, Kruskal–Shafranov Kink Limit, Troyon β_N & Tearing Modes",
+      "source_ids": [
+        "ppfv-mit-22-611j",
+        "ppfv-mit-22-611j-syl",
+        "ppfv-mit-22-615"
+      ],
+      "lessons": [
+        {
+          "id": "plasma-physics-fusion-vacuum-cryogenic-systems-6",
+          "title": "Ideal & Resistive MHD Stability: Energy Principle, Kruskal–Shafranov Kink Limit, Troyon β_N & Tearing Modes",
+          "reading": "modules/06-ideal-resistive-mhd-stability-kink-troyon-tearing.md",
+          "worked_example": "A circular tokamak (R_0 = 3.00 m, a = 1.00 m, B_0 = 6.00 T) caps Kruskal–Shafranov stable current at 3.333 MA for q_min = 3.00; R_TOK_1 (a = 1.10 m, B_0 = 9.00 T, I_p = 10.0 MA) sustains no-wall Troyon ceiling β_t,max = 2.828% and Greenwald density n_G = 2.631 × 10²⁰ m⁻³, whereas R_TOK_2 violates Troyon at β_N = 3.271, and resistive FKR tearing at S = 10⁶ grows on τ_tear = 0.7962 ms.",
+          "objectives": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-6-objective-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-6-objective-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-6-objective-3"
+          ],
+          "question_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-6:kruskal-shafranov-max-current-ma",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-6:troyon-beta-limit-pct",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-6:greenwald-density-limit",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-6:fkr-tearing-growth-time-ms",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-6:troyon-normalized-beta-audit",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-6:mhd-stability-select",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-6:energy-principle-line-bending-choice"
+          ],
+          "card_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-6-card-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-6-card-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-6-card-3",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-6-card-4",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-6-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-module-7",
+      "title": "Plasma Waves, Cold-Plasma Dispersion, Cyclotron/Hybrid Resonances, Coulomb Collisions & Spitzer Resistivity",
+      "source_ids": [
+        "ppfv-mit-22-611j",
+        "ppfv-mit-22-611j-syl",
+        "ppfv-doe-fes",
+        "ppfv-nist-asd"
+      ],
+      "lessons": [
+        {
+          "id": "plasma-physics-fusion-vacuum-cryogenic-systems-7",
+          "title": "Plasma Waves, Cold-Plasma Dispersion, Cyclotron/Hybrid Resonances, Coulomb Collisions & Spitzer Resistivity",
+          "reading": "modules/07-plasma-waves-resonances-coulomb-collisions-spitzer.md",
+          "worked_example": "A 140.0 GHz O-mode ECRH beam penetrates up to cutoff density n_c = 2.430 × 10²⁰ m⁻³ (rising to 3.583 × 10²⁰ m⁻³ at 170.0 GHz), while f_pe = 90.0 GHz and f_ce = 120.0 GHz yield upper hybrid resonance f_UH = 150.0 GHz; at T_e = 10.0 keV (Z_eff = 1.50, ln Λ = 17.0), Spitzer parallel resistivity falls to 1.326 nΩ·m and ohmic heating drops 31.62× relative to 1.00 keV, mandating auxiliary heating.",
+          "objectives": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-7-objective-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-7-objective-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-7-objective-3"
+          ],
+          "question_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-7:omode-cutoff-density",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-7:upper-hybrid-frequency-ghz",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-7:spitzer-resistivity-nohm-m",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-7:ohmic-power-density-ratio",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-7:spitzer-temp-scaling-audit",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-7:waves-collisions-select",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-7:omode-group-velocity-choice"
+          ],
+          "card_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-7-card-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-7-card-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-7-card-3",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-7-card-4",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-7-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-module-8",
+      "title": "Fusion Power Balance: D–T / D–D Reactivity, Bremsstrahlung Radiation, Lawson Triple Product & Q-Factor",
+      "source_ids": [
+        "ppfv-mit-22-615",
+        "ppfv-mit-22-615-syl",
+        "ppfv-doe-fes",
+        "ppfv-nist-asd"
+      ],
+      "lessons": [
+        {
+          "id": "plasma-physics-fusion-vacuum-cryogenic-systems-8",
+          "title": "Fusion Power Balance: D–T / D–D Reactivity, Bremsstrahlung Radiation, Lawson Triple Product & Q-Factor",
+          "reading": "modules/08-fusion-power-balance-reactivity-bremsstrahlung-lawson.md",
+          "worked_example": "Pure 50/50 D–T at n_e = 1.80 × 10²⁰ m⁻³ and reactivity 2.40 × 10⁻²² m³/s generates volumetric fusion power density 5.482 MW/m³; across V_p = 140.0 m³ at 14.0 keV and Z_eff = 1.50, bremsstrahlung radiates 13.62 MW and τ_E = 1.18 s delivers Lawson triple product 2.974 × 10²¹ keV·s/m³, while Q = 10.0 supplies 66.67% alpha heating and Z_eff = 2.00 cuts fusion power 36.0% while doubling bremsstrahlung.",
+          "objectives": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-8-objective-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-8-objective-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-8-objective-3"
+          ],
+          "question_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-8:dt-fusion-power-density",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-8:bremsstrahlung-power-mw",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-8:lawson-triple-product",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-8:alpha-heating-fraction-pct",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-8:impurity-dilution-fusion-penalty-audit",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-8:fusion-power-balance-select",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-8:ideal-ignition-temp-choice"
+          ],
+          "card_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-8-card-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-8-card-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-8-card-3",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-8-card-4",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-8-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-module-9",
+      "title": "Plasma-Wall Interactions, Bohm Sheath Criterion, Divertor Heat Flux & Sputtering/Tritium-Breeding Energy Budgets",
+      "source_ids": [
+        "ppfv-doe-fes",
+        "ppfv-nist-asd",
+        "ppfv-nist-vacuum"
+      ],
+      "lessons": [
+        {
+          "id": "plasma-physics-fusion-vacuum-cryogenic-systems-9",
+          "title": "Plasma-Wall Interactions, Bohm Sheath Criterion, Divertor Heat Flux & Sputtering/Tritium-Breeding Energy Budgets",
+          "reading": "modules/09-plasma-wall-interactions-bohm-sheath-divertor-tritium.md",
+          "worked_example": "In a 50.0 eV deuterium edge plasma, ions enter the Debye sheath at Bohm acoustic speed c_s = 48.95 km/s and strike a floating wall biased to −159.3 V; radiating 60.0% of 150.0 MW exhaust across a 10.0 m² divertor holds surface load to 6.000 MW/m² (with 60.0% detachment required at 200 MW on 8.0 m²), while unclassified 500 MW D–T operation burns 76.72 g of tritium daily.",
+          "objectives": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-9-objective-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-9-objective-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-9-objective-3"
+          ],
+          "question_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-9:bohm-ion-sound-speed-km-s",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-9:floating-sheath-potential-v",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-9:divertor-heat-flux",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-9:daily-tritium-burn-mass-g",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-9:divertor-detachment-rad-frac-audit",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-9:sheath-divertor-tritium-select",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-9:floating-wall-sign-choice"
+          ],
+          "card_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-9-card-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-9-card-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-9-card-3",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-9-card-4",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-9-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-module-10",
+      "title": "High- & Ultra-High-Vacuum Physics: Knudsen Number, Viscous vs. Molecular Conductance, Outgassing & Pump-Down ODEs",
+      "source_ids": [
+        "ppfv-nist-vacuum"
+      ],
+      "lessons": [
+        {
+          "id": "plasma-physics-fusion-vacuum-cryogenic-systems-10",
+          "title": "High- & Ultra-High-Vacuum Physics: Knudsen Number, Viscous vs. Molecular Conductance, Outgassing & Pump-Down ODEs",
+          "reading": "modules/10-high-ultra-high-vacuum-knudsen-conductance-pumpdown.md",
+          "worked_example": "Room-temperature nitrogen at 0.100 Pa inside a 0.100 m vacuum pipe yields Knudsen number Kn = 0.6809 (free-molecular regime) and long-tube conductance C_tube = 124.6 L/s over L = 1.00 m; connecting a 600 L/s pump behind a 300 L/s duct caps effective speed at 200.0 L/s, while baked 316L steel (6.00 m², 0.200 μPa·m/s) at 240 L/s reaches 5.000 μPa and ideal 4-decade volume pump-down takes 9.210 s.",
+          "objectives": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-10-objective-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-10-objective-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-10-objective-3"
+          ],
+          "question_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-10:knudsen-number-nitrogen",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-10:molecular-tube-conductance-l-s",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-10:series-effective-pumping-speed-l-s",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-10:uhv-outgassing-base-pressure",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-10:pumpdown-decades-time-audit",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-10:uhv-conductance-select",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-10:duct-bottleneck-choice"
+          ],
+          "card_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-10-card-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-10-card-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-10-card-3",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-10-card-4",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-10-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-module-11",
+      "title": "Vacuum Pumping & Metrology: Rotary/Scroll Roughing, Turbomolecular Compression Ratios, Cryopumps & Ionization Gauges",
+      "source_ids": [
+        "ppfv-nist-vacuum"
+      ],
+      "lessons": [
+        {
+          "id": "plasma-physics-fusion-vacuum-cryogenic-systems-11",
+          "title": "Vacuum Pumping & Metrology: Rotary/Scroll Roughing, Turbomolecular Compression Ratios, Cryopumps & Ionization Gauges",
+          "reading": "modules/11-vacuum-pumping-turbomolecular-cryopumps-ion-gauges.md",
+          "worked_example": "A dry scroll pump (10.0 L/s) roughs a 600 L vessel to 10.0 Pa crossover in 9.210 min, a turbomolecular stack with K_0(H₂) = 5.00 × 10⁴ at 2.00 Pa foreline floors chamber H₂ at 40.0 μPa, a 15 K charcoal cryopump (1.80 × 10⁵ Pa·L) runs 100.0 h at 0.500 Pa·L/s before regeneration, and nitrogen-calibrated ion-gauge readings of 1.80 μPa (He) or 4.60 μPa (D₂) both correct to 10.00 μPa true pressure.",
+          "objectives": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-11-objective-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-11-objective-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-11-objective-3"
+          ],
+          "question_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-11:turbo-h2-backpressure-limit",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-11:roughing-pump-crossover-time-min",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-11:cryopump-regeneration-hours",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-11:ion-gauge-helium-correction",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-11:graph-uhv-pumpdown-pressure-vs-duct",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-11:ion-gauge-deuterium-audit",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-11:vacuum-pumps-gauges-select",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-11:turbo-h2-residual-choice"
+          ],
+          "card_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-11-card-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-11-card-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-11-card-3",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-11-card-4",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-11-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-module-12",
+      "title": "Superconducting Magnets (NbTi, Nb₃Sn, REBCO), Quench Enthalpy Margin & 4.2 K / 20 K Cryostat MLI Heat Loads",
+      "source_ids": [
+        "ppfv-doe-fes",
+        "ppfv-nist-vacuum"
+      ],
+      "lessons": [
+        {
+          "id": "plasma-physics-fusion-vacuum-cryogenic-systems-12",
+          "title": "Superconducting Magnets (NbTi, Nb₃Sn, REBCO), Quench Enthalpy Margin & 4.2 K / 20 K Cryostat MLI Heat Loads",
+          "reading": "modules/12-superconducting-magnets-quench-margin-cryostat-mli.md",
+          "worked_example": "A 20 K REBCO winding pack (J_wp = 110 A/mm², ρ_Cu = 1.00 nΩ·m, t_dump = 12.0 s) limits adiabatic quench hot-spot energy to 145.2 J/cm³ (versus 312.3 J/cm³ at 155 A/mm²), a 12.0 H coil across 0.800 Ω decays in τ_dump = 15.0 s, 30 floating MLI shields across 300 to 77 K cut radiative load to 0.4426 W/m², and removing 56,000 W demands 3.136 MW at 20 K versus 19.72 MW at 4.2 K.",
+          "objectives": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-12-objective-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-12-objective-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-12-objective-3"
+          ],
+          "question_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-12:adiabatic-quench-energy-density",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-12:quench-dump-time-constant-s",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-12:mli-radiative-heat-flux",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-12:carnot-cryoplant-power-mw",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-12:carnot-4k-vs-20k-penalty-audit",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-12:superconducting-cryo-select",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-12:thermal-shield-t4-choice"
+          ],
+          "card_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-12-card-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-12-card-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-12-card-3",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-12-card-4",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-12-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-module-13",
+      "title": "Virtual Lab: Debye/MHD Beta Scaling, Lawson Energy Balance & UHV Pump-Down Reconciliation",
+      "source_ids": [
+        "ppfv-mit-22-611j",
+        "ppfv-mit-22-615",
+        "ppfv-nist-asd",
+        "ppfv-nist-vacuum"
+      ],
+      "lessons": [
+        {
+          "id": "plasma-physics-fusion-vacuum-cryogenic-systems-13",
+          "title": "Virtual Lab: Debye/MHD Beta Scaling, Lawson Energy Balance & UHV Pump-Down Reconciliation",
+          "reading": "modules/13-virtual-lab-debye-beta-lawson-uhv-reconciliation.md",
+          "worked_example": "Reconciling all three synthetic-original virtual-lab CSVs confirms clean thermal closure on DB1–DB3 and DB6 (3.020%), clean Lawson Q closure on LB1–LB3 and LB6 (32.011), and clean UHV outgassing closure on VP1–VP3 and VP6 (5.000 μPa), while preserving blank dropouts DB4, LB4, and VP4 without zero-filling and isolating DB5 (+45.0% fast-ion beta), LB5 (−41.4% tungsten radiation Q drop), and VP5 (+180.0% ConFlat air leak).",
+          "objectives": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-13-objective-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-13-objective-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-13-objective-3"
+          ],
+          "question_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-13:lab-db6-thermal-beta-pct",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-13:lab-vp6-base-pressure",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-13:lab-lb5-radiation-deficit-audit",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-13:lab-reconciliation-structured",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-13:lab-diagnostics-select",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-13:lab-vp5-leak-rate-choice"
+          ],
+          "card_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-13-card-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-13-card-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-13-card-3",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-module-14",
+      "title": "Open-Hardware Research Vacuum Chambers, Cryocooler Thermal Shields & Lab-Scale Plasma/PVD BOM Economics",
+      "source_ids": [
+        "ppfv-doe-fes",
+        "ppfv-nist-vacuum"
+      ],
+      "lessons": [
+        {
+          "id": "plasma-physics-fusion-vacuum-cryogenic-systems-14",
+          "title": "Open-Hardware Research Vacuum Chambers, Cryocooler Thermal Shields & Lab-Scale Plasma/PVD BOM Economics",
+          "reading": "modules/14-open-hardware-vacuum-cryocooler-pvd-bom-economics.md",
+          "worked_example": "Amortizing a 36,000 CU open-hardware ConFlat UHV/PVD BOM at r = 6.0% over 8 years yields C_ann = 5797.3 CU/yr (LCES = 50.0 CU/shot at 200 shots/yr versus 100 CU/shot foundry outsourcing, breaking even at 82.4 shots/yr), an 18,000 CU cryocooler pays back in 2.40 years, and first-order GUM quadrature on β_t gives 6.557% combined uncertainty with Thomson temperature T driving 58.14% of total variance.",
+          "objectives": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-14-objective-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-14-objective-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-14-objective-3"
+          ],
+          "question_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-14:crf-annualized-uhv-rig",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-14:gum-beta-quadrature-uncertainty",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-14:gum-beta-temp-variance-share-audit",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-14:bom-economics-structured",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-14:econ-uncertainty-select",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-14:tube-diameter-elasticity-choice"
+          ],
+          "card_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-14-card-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-14-card-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-14-card-3",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-module-15",
+      "title": "Capstone Project Guide: Synthetic Compact Tokamak, UHV Torus & Superconducting Cryogenic Systems Audit",
+      "source_ids": [
+        "ppfv-mit-22-611j",
+        "ppfv-mit-22-611j-syl",
+        "ppfv-mit-22-615",
+        "ppfv-doe-fes"
+      ],
+      "lessons": [
+        {
+          "id": "plasma-physics-fusion-vacuum-cryogenic-systems-15",
+          "title": "Capstone Project Guide: Synthetic Compact Tokamak, UHV Torus & Superconducting Cryogenic Systems Audit",
+          "reading": "assignments/capstone-plasma-vacuum-audit-guide.md",
+          "worked_example": "Auditing rehearsal tokamak R_TOK_1 across all five coupled links yields q_95 = 3.498, β_N = 2.480, Q_fus = 18.84, q_div = 4.854 MW/m², P_base = 7.583 μPa, e_quench = 145.2 J/cm³, P_cryo = 3.136 MW, f_recirc = 28.76%, P_net = 210.6 MW, and SLEC = 74.54 CU/(MW·h) (all five screens pass), whereas R_TOK_2 fails three links and P_TOK_2 emerges as the sole all-pass evaluation candidate.",
+          "objectives": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-15-objective-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-15-objective-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-15-objective-3"
+          ],
+          "question_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-15:capstone-rtok1-qfus",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-15:capstone-rtok1-recirc-pct",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-15:capstone-ptok4-cryo-audit",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-15:capstone-audit-structured",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-15:capstone-select",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-15:capstone-rtok2-failure-choice"
+          ],
+          "card_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-15-card-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-15-card-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-15-card-3",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-module-16",
+      "title": "Cumulative Synthesis: Confinement Q, Magnet Field B⁴ Scaling, Vacuum Throughput & Cryogenic Power Balance",
+      "source_ids": [
+        "ppfv-mit-22-611j",
+        "ppfv-mit-22-615",
+        "ppfv-mit-22-615-syl",
+        "ppfv-nist-vacuum"
+      ],
+      "lessons": [
+        {
+          "id": "plasma-physics-fusion-vacuum-cryogenic-systems-16",
+          "title": "Cumulative Synthesis: Confinement Q, Magnet Field B⁴ Scaling, Vacuum Throughput & Cryogenic Power Balance",
+          "reading": "modules/15-cumulative-synthesis-confinement-b4-vacuum-cryo.md",
+          "worked_example": "Raising toroidal magnetic field +20% (7.50 to 9.00 T) at fixed β_t multiplies fusion power density by B_0⁴ = 2.074×; perturbing R_TOK_1 with a Z_eff = 2.20 impurity influx collapses Q_fus from 18.84 to 5.908 and drives f_recirc to 73.47% (demanding τ_E,min = 1.501 s to restore Q = 10), while shifting the cryostat to 4.2 K with 20 W/m² MLI spikes P_cryo to 22.89 MW and trips f_recirc to 35.45%.",
+          "objectives": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-16-objective-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-16-objective-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-16-objective-3"
+          ],
+          "question_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-16:synthesis-impurity-upset-qfus",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-16:synthesis-b4-power-leverage",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-16:synthesis-impurity-tau-restore-audit",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-16:synthesis-pareto-structured",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-16:synthesis-select",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-16:synthesis-recirc-cliff-choice"
+          ],
+          "card_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-16-card-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-16-card-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-16-card-3",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-16-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-module-17",
+      "title": "Case Analysis: Diagnostic Uncertainty, Impurity Dilution vs. Confinement Loss & Operational/Safety Scope Boundaries",
+      "source_ids": [
+        "ppfv-mit-22-611j",
+        "ppfv-mit-22-615",
+        "ppfv-doe-fes"
+      ],
+      "lessons": [
+        {
+          "id": "plasma-physics-fusion-vacuum-cryogenic-systems-17",
+          "title": "Case Analysis: Diagnostic Uncertainty, Impurity Dilution vs. Confinement Loss & Operational/Safety Scope Boundaries",
+          "reading": "modules/16-case-analysis-diagnostic-uncertainty-impurity-confinement-audit.md",
+          "worked_example": "A +42.6 MW auxiliary-power surge on R_TOK_1 (P_aux = 76.03 MW) leaves pure confinement loss Model M1 (τ_E = 0.9130 s, q_div = 6.274 MW/m²) and impurity dilution Model M2 (Z_eff = 2.20, P_fus = 449.2 MW, Q = 5.908) strictly non-identifiable at Jacobian rank 1; adding orthogonal 14.1 MeV neutron (7.230σ) and bremsstrahlung (5.368σ) monitors restores rank 2 decisively while enforcing conservative safety bounds.",
+          "objectives": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-17-objective-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-17-objective-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-17-objective-3"
+          ],
+          "question_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-17:case-m1-degraded-tau-e",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-17:case-neutron-disc-snr",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-17:case-brem-disc-snr-audit",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-17:case-identifiability-structured",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-17:case-identifiability-select",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-17:case-conservative-bound-choice"
+          ],
+          "card_ids": [
+            "plasma-physics-fusion-vacuum-cryogenic-systems-17-card-1",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-17-card-2",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-17-card-3",
+            "plasma-physics-fusion-vacuum-cryogenic-systems-17-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Plasma State, Quasineutrality, Debye Shielding, Plasma Parameter & Plasma Frequency practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-1-objective-1",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-1-objective-2",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-1-objective-3",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-1"
+      ],
+      "question_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-1:debye-length-tokamak",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-1:plasma-parameter-nd",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-1:electron-plasma-frequency-ghz",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-1:electron-thermal-speed-km-s",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-1:debye-density-quadrupling-audit",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-1:plasma-criteria-select",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-1:weakly-coupled-gamma-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Single-Particle Motion in Magnetic Fields: Larmor Gyration, E×B, Grad-B & Curvature Drifts practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-2-objective-1",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-2-objective-2",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-2-objective-3",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-1"
+      ],
+      "question_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-2:deuteron-cyclotron-freq-mhz",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-2:deuteron-larmor-radius-mm",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-2:exb-drift-speed-km-s",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-2:toroidal-gradb-curv-drift-km-s",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-2:symbolic-combined-toroidal-drift",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-2:alpha-larmor-confinement-audit",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-2:single-particle-drifts-select",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-2:pure-toroidal-failure-choice"
+      ],
+      "points": 11
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Adiabatic Invariants, Magnetic Mirrors, Loss Cone & Trapped-Particle Banana Orbits practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-3-objective-1",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-3-objective-2",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-3-objective-3",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-1"
+      ],
+      "question_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-3:mirror-loss-cone-angle-deg",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-3:mirror-trapped-fraction-pct",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-3:tokamak-trapped-fraction-pct",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-3:banana-orbit-width-mm",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-3:mirror-reflection-field-audit",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-3:adiabatic-invariants-select",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-3:invariant-timescale-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Two-Fluid Plasma Equations, Ideal MHD, Frozen-In Flux Theorem, Magnetic Pressure & Tension practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-4-objective-1",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-4-objective-2",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-4-objective-3",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-2"
+      ],
+      "question_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-4:magnetic-pressure-mpa",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-4:alfven-speed-km-s",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-4:resistive-diffusion-time-s",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-4:diamagnetic-drift-km-s",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-4:graph-magnetic-pressure-vs-bfield",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-4:magnetic-reynolds-number-audit",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-4:ideal-mhd-select",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-4:diamagnetic-fluid-vs-gc-choice"
+      ],
+      "points": 12
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "MHD Equilibrium: Cylindrical θ/Z-Pinch, Grad–Shafranov Balance, Plasma β & Safety Factor q(r) practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-5-objective-1",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-5-objective-2",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-5-objective-3",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-2"
+      ],
+      "question_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-5:theta-pinch-beta-pct",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-5:bennett-zpinch-current-ma",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-5:cylindrical-safety-factor-qa",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-5:shaped-tokamak-q95",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-5:symbolic-plasma-beta-pressure-ratio",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-5:diamagnetic-field-depression-audit",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-5:mhd-equilibrium-select",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-5:tokamak-torus-topology-choice"
+      ],
+      "points": 11
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Ideal & Resistive MHD Stability: Energy Principle, Kruskal–Shafranov Kink Limit, Troyon β_N & Tearing Modes practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-6-objective-1",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-6-objective-2",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-6-objective-3",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-2"
+      ],
+      "question_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-6:kruskal-shafranov-max-current-ma",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-6:troyon-beta-limit-pct",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-6:greenwald-density-limit",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-6:fkr-tearing-growth-time-ms",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-6:troyon-normalized-beta-audit",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-6:mhd-stability-select",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-6:energy-principle-line-bending-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Plasma Waves, Cold-Plasma Dispersion, Cyclotron/Hybrid Resonances, Coulomb Collisions & Spitzer Resistivity practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-7-objective-1",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-7-objective-2",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-7-objective-3",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-2"
+      ],
+      "question_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-7:omode-cutoff-density",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-7:upper-hybrid-frequency-ghz",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-7:spitzer-resistivity-nohm-m",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-7:ohmic-power-density-ratio",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-7:spitzer-temp-scaling-audit",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-7:waves-collisions-select",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-7:omode-group-velocity-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Fusion Power Balance: D–T / D–D Reactivity, Bremsstrahlung Radiation, Lawson Triple Product & Q-Factor practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-8-objective-1",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-8-objective-2",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-8-objective-3",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-3"
+      ],
+      "question_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-8:dt-fusion-power-density",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-8:bremsstrahlung-power-mw",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-8:lawson-triple-product",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-8:alpha-heating-fraction-pct",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-8:impurity-dilution-fusion-penalty-audit",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-8:fusion-power-balance-select",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-8:ideal-ignition-temp-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Plasma-Wall Interactions, Bohm Sheath Criterion, Divertor Heat Flux & Sputtering/Tritium-Breeding Energy Budgets practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-9-objective-1",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-9-objective-2",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-9-objective-3",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-3"
+      ],
+      "question_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-9:bohm-ion-sound-speed-km-s",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-9:floating-sheath-potential-v",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-9:divertor-heat-flux",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-9:daily-tritium-burn-mass-g",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-9:divertor-detachment-rad-frac-audit",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-9:sheath-divertor-tritium-select",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-9:floating-wall-sign-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "High- & Ultra-High-Vacuum Physics: Knudsen Number, Viscous vs. Molecular Conductance, Outgassing & Pump-Down ODEs practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-10-objective-1",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-10-objective-2",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-10-objective-3",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-4"
+      ],
+      "question_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-10:knudsen-number-nitrogen",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-10:molecular-tube-conductance-l-s",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-10:series-effective-pumping-speed-l-s",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-10:uhv-outgassing-base-pressure",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-10:pumpdown-decades-time-audit",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-10:uhv-conductance-select",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-10:duct-bottleneck-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Vacuum Pumping & Metrology: Rotary/Scroll Roughing, Turbomolecular Compression Ratios, Cryopumps & Ionization Gauges practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-11-objective-1",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-11-objective-2",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-11-objective-3",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-4"
+      ],
+      "question_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-11:turbo-h2-backpressure-limit",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-11:roughing-pump-crossover-time-min",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-11:cryopump-regeneration-hours",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-11:ion-gauge-helium-correction",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-11:graph-uhv-pumpdown-pressure-vs-duct",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-11:ion-gauge-deuterium-audit",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-11:vacuum-pumps-gauges-select",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-11:turbo-h2-residual-choice"
+      ],
+      "points": 12
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Superconducting Magnets (NbTi, Nb₃Sn, REBCO), Quench Enthalpy Margin & 4.2 K / 20 K Cryostat MLI Heat Loads practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-12-objective-1",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-12-objective-2",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-12-objective-3",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-4"
+      ],
+      "question_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-12:adiabatic-quench-energy-density",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-12:quench-dump-time-constant-s",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-12:mli-radiative-heat-flux",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-12:carnot-cryoplant-power-mw",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-12:carnot-4k-vs-20k-penalty-audit",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-12:superconducting-cryo-select",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-12:thermal-shield-t4-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-13-lab",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Virtual Lab: Debye/MHD Beta Scaling, Lawson Energy Balance & UHV Pump-Down Reconciliation (open practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-13-objective-1",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-13-objective-2",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-13-objective-3",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-5"
+      ],
+      "question_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-13:lab-db6-thermal-beta-pct",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-13:lab-vp6-base-pressure",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-13:lab-lb5-radiation-deficit-audit",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-13:lab-reconciliation-structured",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-13:lab-diagnostics-select",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-13:lab-vp5-leak-rate-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Open-Hardware Research Vacuum Chambers, Cryocooler Thermal Shields & Lab-Scale Plasma/PVD BOM Economics practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-14-objective-1",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-14-objective-2",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-14-objective-3",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-4",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-5",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-6"
+      ],
+      "question_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-14:crf-annualized-uhv-rig",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-14:gum-beta-quadrature-uncertainty",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-14:gum-beta-temp-variance-share-audit",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-14:bom-economics-structured",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-14:econ-uncertainty-select",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-14:tube-diameter-elasticity-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone rehearsal: synthetic compact tokamak, UHV torus & superconducting cryogenic systems audit (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-15-objective-1",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-15-objective-2",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-15-objective-3",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-6"
+      ],
+      "question_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-15:capstone-rtok1-qfus",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-15:capstone-rtok1-recirc-pct",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-15:capstone-ptok4-cryo-audit",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-15:capstone-audit-structured",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-15:capstone-select",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-15:capstone-rtok2-failure-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Synthesis: Confinement Q, Magnet Field B⁴ Scaling, Vacuum Throughput & Cryogenic Power Balance practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-16-objective-1",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-16-objective-2",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-16-objective-3",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-5",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-6"
+      ],
+      "question_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-16:synthesis-impurity-upset-qfus",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-16:synthesis-b4-power-leverage",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-16:synthesis-impurity-tau-restore-audit",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-16:synthesis-pareto-structured",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-16:synthesis-select",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-16:synthesis-recirc-cliff-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Diagnostic Uncertainty, Impurity Dilution vs. Confinement Loss & Operational/Safety Scope Boundaries practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-17-objective-1",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-17-objective-2",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-17-objective-3",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-5",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-outcome-6"
+      ],
+      "question_ids": [
+        "plasma-physics-fusion-vacuum-cryogenic-systems-17:case-m1-degraded-tau-e",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-17:case-neutron-disc-snr",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-17:case-brem-disc-snr-audit",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-17:case-identifiability-structured",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-17:case-identifiability-select",
+        "plasma-physics-fusion-vacuum-cryogenic-systems-17:case-conservative-bound-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Synthetic compact tokamak, UHV torus & superconducting cryogenic audit milestones M1–M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "plasma-physics-fusion-vacuum-cryogenic-systems-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Diagnostic uncertainty, impurity dilution vs. confinement loss & operational/safety scope audit case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/debye-beta-scaling-synthetic.csv",
+    "labs/lawson-energy-balance-synthetic.csv",
+    "labs/uhv-pumpdown-outgassing-synthetic.csv",
+    "assignments/capstone-rehearsal.csv",
+    "assignments/capstone-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-26",
+      "summary": "Initial AI-assisted original Plasma Physics, Magnetic Confinement, High-Vacuum & Cryogenic Engineering Systems course package across 14 proposed weeks (17 modules/lessons, 118 practice items with 17 seeded variants, 2 symbolic items, 2 interactive graph items, 80 retrieval cards, 5 synthetic CSV tables, optional five-link tokamak–UHV–cryogenic capstone audit with separate worked example, and 6 Case studio self-checks). Remains partial, unreviewed, formative-only, strictly unclassified educational modeling with no NRC reactor licensing, tritium-handling procedures, ASME pressure/vacuum-vessel stamping, high-voltage/RF/magnetic/cryogen-ODH operational safety clearance, PE stamp, academic credit, or HR credentialing."
+    }
+  ],
+  "limitations": [
+    "This personal hobby and learning open-source STEM package is an AI-assisted, unreviewed, formative-only educational simulation (version 0.2.0); it provides no university academic credit, degree equivalency, or HR credentialing.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All plasma shots, fusion burn points, vacuum pump-down curves, superconducting magnet coils, and capstone candidates are strictly unclassified synthetic-original educational models rather than measured facility data.",
+    "Contains no nuclear or fusion reactor licensing (NRC) basis, no tritium-handling or radiological-safety procedures, no ASME BPVC pressure-vessel or vacuum-vessel mechanical design stamping, no high-voltage, RF-radiation, strong-magnetic-field, or liquid-cryogen oxygen-deficiency hazard (ODH)/quench-venting operational safety authorization, and no Professional Engineer (PE) design stamp.",
+    "Full 3D nonlinear gyrokinetic turbulence simulations, 3D free-boundary Grad–Shafranov equilibrium solvers, Monte Carlo 3D neutronics transport codes, nonlinear transient magnet quench FEM solvers, and live commercial capital quotes are not implemented.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances.",
+    "Open-hardware UHV/PVD chamber, cryocooler, and plant SLEC budgets use arbitrary synthetic unitless currency (CU) rather than live vendor quotes or regional utility tariffs."
+  ],
+  "intentionally_omitted": [
+    "Nuclear or fusion reactor licensing (NRC) documentation, tritium-handling or radiological-safety procedures, and any weapons or proliferation content.",
+    "ASME BPVC Section VIII pressure-vessel or vacuum-vessel mechanical stamping, high-voltage/RF/strong-magnetic-field/cryogen-ODH operational safety authorization, and Professional Engineer (PE) design stamps.",
+    "Summative graded examinations, protected assessment keys, academic credit, HR credentialing, and qualified human subject-matter review."
+  ]
+}

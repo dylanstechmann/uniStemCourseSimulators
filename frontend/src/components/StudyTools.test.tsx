@@ -9,24 +9,37 @@ import {
 import userEvent from "@testing-library/user-event";
 import katex from "katex";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { studyToolCategories, studyTools } from "../studyTools";
-import type { StudyToolCategory } from "../studyToolCatalog";
+import { studyTools } from "../studyTools";
+import type { StudyToolId } from "../studyToolCatalog";
 import {
-  clearStudyToolCategoryCache,
-  loadStudyToolCategory,
+  clearStudyToolChunkCache,
+  getCachedStudyToolChunkForTool,
+  loadStudyToolChunkForTool,
 } from "../studyTools/categoryLoader";
 import type { StudyToolCategoryModule } from "../studyTools/shared";
 import type { CourseSummary, DegreeTrack } from "../types";
 import { serializeCurveCsv } from "./StudyToolChart";
 import { StudyTools } from "./StudyTools";
 
+const CHUNK_REPRESENTATIVE_TOOL_IDS: StudyToolId[] = [
+  "dilution",
+  "wlc-polymer-force",
+  "workspace-overlap",
+  "habitat-ledger",
+  "reactor-six-factor",
+];
+
+function preloadAllStudyToolChunks() {
+  return Promise.all(
+    CHUNK_REPRESENTATIVE_TOOL_IDS.map((id) => loadStudyToolChunkForTool(id)),
+  );
+}
+
 const categoryLoaderOverrides = vi.hoisted(() => ({
   nextLoad: null as
     | ((
-        category: StudyToolCategory,
-        actual: (
-          category: StudyToolCategory,
-        ) => Promise<StudyToolCategoryModule>,
+        toolId: StudyToolId,
+        actual: (toolId: StudyToolId) => Promise<StudyToolCategoryModule>,
       ) => Promise<StudyToolCategoryModule>)
     | null,
 }));
@@ -36,23 +49,20 @@ vi.mock("../studyTools/categoryLoader", async (importOriginal) => {
     await importOriginal<typeof import("../studyTools/categoryLoader")>();
   return {
     ...actual,
-    loadStudyToolCategory: (category: StudyToolCategory) => {
+    loadStudyToolChunkForTool: (toolId: StudyToolId) => {
       if (categoryLoaderOverrides.nextLoad) {
         return categoryLoaderOverrides.nextLoad(
-          category,
-          actual.loadStudyToolCategory,
+          toolId,
+          actual.loadStudyToolChunkForTool,
         );
       }
-      return actual.loadStudyToolCategory(category);
+      return actual.loadStudyToolChunkForTool(toolId);
     },
   };
 });
 
 beforeAll(async () => {
-  await Promise.all([
-    import("./MathMarkdown"),
-    ...studyToolCategories.map((cat) => loadStudyToolCategory(cat.id)),
-  ]);
+  await Promise.all([import("./MathMarkdown"), preloadAllStudyToolChunks()]);
 }, 60_000);
 
 function getResultStatus(): HTMLElement {
@@ -554,11 +564,11 @@ describe("materials and chemical engineering tools", () => {
       name: "Filter calculators by track",
     });
     expect(filterGroup).toBeInTheDocument();
-    const allBtn = screen.getByRole("button", { name: /All tools \(75\)/ });
+    const allBtn = screen.getByRole("button", { name: /All tools \(79\)/ });
     expect(allBtn).toHaveAttribute("aria-pressed", "true");
 
     const regenBtn = screen.getByRole("button", {
-      name: /Regenerative & Bioengineering \(16\)/,
+      name: /Regenerative & Bioengineering \(17\)/,
     });
     await user.click(regenBtn);
     expect(regenBtn).toHaveAttribute("aria-pressed", "true");
@@ -578,7 +588,7 @@ describe("materials and chemical engineering tools", () => {
     );
 
     const nuclearBtn = screen.getByRole("button", {
-      name: /Facilities, Energy & Nuclear \(26\)/,
+      name: /Facilities, Energy & Nuclear \(27\)/,
     });
     await user.click(nuclearBtn);
     expect(
@@ -586,7 +596,7 @@ describe("materials and chemical engineering tools", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        /Showing 26 calculators in Facilities, Energy & Nuclear/,
+        /Showing 27 calculators in Facilities, Energy & Nuclear/,
       ),
     ).toBeInTheDocument();
   });
@@ -618,8 +628,8 @@ describe("materials and chemical engineering tools", () => {
     ).toBeInTheDocument();
   });
 
-  it("provides valid KaTeX equationTex for all 75 study tools and renders KaTeX equations cleanly", async () => {
-    expect(studyTools).toHaveLength(75);
+  it("provides valid KaTeX equationTex for all 79 study tools and renders KaTeX equations cleanly", async () => {
+    expect(studyTools).toHaveLength(79);
     for (const tool of studyTools) {
       expect(tool.equationTex.trim().length).toBeGreaterThan(0);
       const html = katex.renderToString(tool.equationTex, {
@@ -752,7 +762,10 @@ describe("materials and chemical engineering tools", () => {
       expect(writeText).toHaveBeenCalledWith(dilutionTool.equationTex);
       expect(copyBtn).toBeEnabled();
 
-      const status = within(equationBox).getByRole("status");
+      const status = equationBox.querySelector(".copy-status") as HTMLElement;
+      expect(status).toHaveAttribute("aria-live", "polite");
+      expect(status).toHaveAttribute("aria-atomic", "true");
+      expect(status.querySelector('[role="status"], [aria-live]')).toBeNull();
       expect(copyBtn.contains(status)).toBe(false);
       expect(status.textContent).toBe("Copied LaTeX");
 
@@ -775,7 +788,8 @@ describe("materials and chemical engineering tools", () => {
       act(() => {
         vi.advanceTimersByTime(900);
       });
-      expect(within(equationBox).queryByRole("status")).toBeNull();
+      expect(status.textContent).toBe("");
+      expect(status).toHaveAttribute("data-state", "idle");
 
       // Failure path when clipboard rejects
       writeText.mockRejectedValueOnce(new Error("Clipboard denied"));
@@ -783,9 +797,7 @@ describe("materials and chemical engineering tools", () => {
         fireEvent.click(copyBtn);
       });
       expect(copyBtn).toBeEnabled();
-      expect(within(equationBox).getByRole("status").textContent).toBe(
-        "Copy failed",
-      );
+      expect(status.textContent).toBe("Copy failed");
     } finally {
       Object.defineProperty(navigator, "clipboard", {
         configurable: true,
@@ -872,23 +884,28 @@ describe("materials and chemical engineering tools", () => {
       expect(copiedUrl).toContain("ppfd=200");
       expect(copiedUrl).toContain("photoperiod=16");
       expect(copyBtn).toHaveAttribute("data-copied", "");
-      expect(within(copyControl).getByRole("status").textContent).toBe(
-        "Copied preset link",
-      );
+      const presetStatus = copyControl.querySelector(
+        ".copy-status",
+      ) as HTMLElement;
+      expect(presetStatus).toHaveAttribute("aria-live", "polite");
+      expect(presetStatus).toHaveAttribute("aria-atomic", "true");
+      expect(
+        presetStatus.querySelector('[role="status"], [aria-live]'),
+      ).toBeNull();
+      expect(presetStatus.textContent).toBe("Copied preset link");
 
       act(() => {
         vi.advanceTimersByTime(2000);
       });
-      expect(within(copyControl).queryByRole("status")).toBeNull();
+      expect(presetStatus.textContent).toBe("");
+      expect(presetStatus).toHaveAttribute("data-state", "idle");
 
       writeText.mockRejectedValueOnce(new Error("Denied"));
       await act(async () => {
         fireEvent.click(copyBtn);
       });
       expect(copyBtn).toHaveAttribute("data-failed", "");
-      expect(within(copyControl).getByRole("status").textContent).toBe(
-        "Copy failed",
-      );
+      expect(presetStatus.textContent).toBe("Copy failed");
     } finally {
       Object.defineProperty(navigator, "clipboard", {
         configurable: true,
@@ -1043,7 +1060,7 @@ describe("materials and chemical engineering tools", () => {
   });
 
   it("lazy-loads a cold category chunk with heading hierarchy + status role and switches synchronously within the cached category", async () => {
-    clearStudyToolCategoryCache();
+    clearStudyToolChunkCache();
     try {
       const { rerender } = render(
         <StudyTools toolId="dilution" courses={[]} />,
@@ -1068,10 +1085,29 @@ describe("materials and chemical engineering tools", () => {
         screen.getByRole("heading", { name: "Buffer pH", level: 2 }),
       ).toBeInTheDocument();
       expect(screen.queryByText(/Loading Buffer pH calculator/)).toBeNull();
-    } finally {
-      await Promise.all(
-        studyToolCategories.map((cat) => loadStudyToolCategory(cat.id)),
+
+      // Opening a facilities-core tool loads only facilities-core, not facilities-energy-nuclear
+      rerender(<StudyTools toolId="habitat-ledger" courses={[]} />);
+      expect(
+        await screen.findByRole("button", { name: "Calculate" }),
+      ).toBeInTheDocument();
+      expect(getCachedStudyToolChunkForTool("habitat-ledger")).not.toBeNull();
+      expect(
+        getCachedStudyToolChunkForTool("plasma-lawson-vacuum-conductance"),
+      ).toBeNull();
+
+      // Switching to a facilities-energy-nuclear tool loads its separate sub-chunk on demand
+      rerender(
+        <StudyTools toolId="plasma-lawson-vacuum-conductance" courses={[]} />,
       );
+      expect(
+        await screen.findByRole("button", { name: "Calculate" }),
+      ).toBeInTheDocument();
+      expect(
+        getCachedStudyToolChunkForTool("plasma-lawson-vacuum-conductance"),
+      ).not.toBeNull();
+    } finally {
+      await preloadAllStudyToolChunks();
     }
   });
 
@@ -1080,18 +1116,18 @@ describe("materials and chemical engineering tools", () => {
     const consoleError = vi
       .spyOn(console, "error")
       .mockImplementation(() => {});
-    clearStudyToolCategoryCache();
+    clearStudyToolChunkCache();
     try {
       // 1. Chunk load rejection -> clean user-facing alert + Reload page + Retry recovery
       let attempts = 0;
-      categoryLoaderOverrides.nextLoad = (cat, actual) => {
+      categoryLoaderOverrides.nextLoad = (id, actual) => {
         attempts += 1;
         if (attempts === 1) {
           return Promise.reject(
             new Error("TypeError: Failed to fetch dynamically imported module"),
           );
         }
-        return actual(cat);
+        return actual(id);
       };
 
       const firstRender = render(<StudyTools toolId="dilution" courses={[]} />);
@@ -1118,16 +1154,16 @@ describe("materials and chemical engineering tools", () => {
       firstRender.unmount();
 
       // 2. Mid-load category switch ignores stale rejection from previous category
-      clearStudyToolCategoryCache();
+      clearStudyToolChunkCache();
       let rejectFoundational!: (err: Error) => void;
       const foundationalPromise = new Promise<StudyToolCategoryModule>(
         (_resolve, reject) => {
           rejectFoundational = reject;
         },
       );
-      categoryLoaderOverrides.nextLoad = (cat, actual) => {
-        if (cat === "foundational") return foundationalPromise;
-        return actual(cat);
+      categoryLoaderOverrides.nextLoad = (id, actual) => {
+        if (id === "dilution") return foundationalPromise;
+        return actual(id);
       };
 
       const { rerender, unmount } = render(
@@ -1147,10 +1183,10 @@ describe("materials and chemical engineering tools", () => {
       expect(screen.queryByRole("alert")).toBeNull();
       unmount();
 
-      // 3. activeCategoryModule loaded without selectedTool -> role="alert" + console.error (not stuck aria-busy)
-      clearStudyToolCategoryCache();
-      categoryLoaderOverrides.nextLoad = async (cat) => ({
-        category: cat,
+      // 3. activeChunkModule loaded without selectedTool -> role="alert" + single console.error using module name (not stuck aria-busy)
+      clearStudyToolChunkCache();
+      categoryLoaderOverrides.nextLoad = async () => ({
+        category: "foundational",
         specs: [],
         calculate: () => [],
         buildCurve: () => null,
@@ -1161,15 +1197,16 @@ describe("materials and chemical engineering tools", () => {
       expect(
         missingAlert.closest("section.study-calculator"),
       ).not.toHaveAttribute("aria-busy", "true");
-      expect(consoleError).toHaveBeenCalledWith(
-        expect.stringContaining('Study tool "dilution" was not found'),
-      );
+      await waitFor(() => {
+        expect(consoleError).toHaveBeenCalledTimes(1);
+        expect(consoleError).toHaveBeenCalledWith(
+          'Study tool "dilution" was not found in loaded chunk "foundationalTools".',
+        );
+      });
     } finally {
       categoryLoaderOverrides.nextLoad = null;
-      clearStudyToolCategoryCache();
-      await Promise.all(
-        studyToolCategories.map((cat) => loadStudyToolCategory(cat.id)),
-      );
+      clearStudyToolChunkCache();
+      await preloadAllStudyToolChunks();
     }
   });
 

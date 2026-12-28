@@ -1,0 +1,9 @@
+event_id,data_status,panel_id,true_a1,true_a2,raw_ch1,raw_ch2,comp_a1,comp_a2,unmix_residual,qc_status,notes
+CYT_01,synthetic-original,SynCyto-L3,200.0,1000.0,400.0,1060.0,200.0,1000.0,0.009,ok,low-a1 high-a2 population matching spillover M = [[1.00 0.20] [0.30 1.00]]
+CYT_02,synthetic-original,SynCyto-L3,400.0,800.0,560.0,920.0,400.0,800.0,0.011,ok,moderate double-positive population with exact 2x2 matrix inversion
+CYT_03,synthetic-original,SynCyto-L3,600.0,1000.0,800.0,1180.0,600.0,1000.0,0.012,ok,balanced double-positive synthetic bead population
+CYT_04,synthetic-original,SynCyto-L3,800.0,1200.0,1040.0,1440.0,800.0,1200.0,0.010,ok,checkpoint row matching comp_a1 = (1040 - 0.20*1440)/0.94 = 800.0 and comp_a2 = 1200.0
+CYT_05,synthetic-original,SynCyto-L3,1200.0,600.0,1320.0,960.0,1200.0,600.0,0.014,ok,high-a1 population confirming inverse spillover accuracy across opposite quadrant
+CYT_06,synthetic-original,SynCyto-L3,1500.0,1500.0,1800.0,1950.0,1500.0,1500.0,0.013,ok,bright double-positive reference population within linear PMT range
+CYT_07,synthetic-original,SynCyto-L3,500.0,500.0,890.0,970.0,,,0.210,unmodeled-autofluorescence,broad cellular autofluorescence drives 3rd-detector unmixing residual to 0.210 (> 10x ok baseline); quarantine from 2-fluorophore inversion
+CYT_08,synthetic-original,SynCyto-L3,2500.0,900.0,,1650.0,,,0.015,detector-pmt-saturated,raw_ch1 clipped at ADC ceiling and left blank; preserve blank without imputing zero fluorescence

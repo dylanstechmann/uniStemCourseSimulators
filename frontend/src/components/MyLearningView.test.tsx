@@ -661,9 +661,10 @@ describe("MyLearningView personal study dashboard", () => {
       await user.click(pinBtn);
       expect(onTogglePinTrack).toHaveBeenCalledWith("track-regen");
 
-      // Single persistent live region for Download study plan (.md)
+      // Single persistent live region for Download study plan (.md) without redundant aria-live
       const statusRegions = within(tracksSection).getAllByRole("status");
       expect(statusRegions).toHaveLength(1);
+      expect(statusRegions[0]).not.toHaveAttribute("aria-live");
       expect(
         statusRegions[0].querySelector('[aria-live], [role="status"]'),
       ).toBeNull();
@@ -954,6 +955,10 @@ describe("MyLearningView personal study dashboard", () => {
             new_cards: 0,
             scheduled_cards: 6,
             total_cards: 20,
+            attempted_questions: 5,
+            total_questions: 24,
+            next_lesson_id: "cell-biology-4",
+            next_lesson_title: "Membrane trafficking",
           },
           biophysics: {
             course_id: "biophysics",
@@ -963,6 +968,10 @@ describe("MyLearningView personal study dashboard", () => {
             new_cards: 0,
             scheduled_cards: 10,
             total_cards: 10,
+            attempted_questions: 8,
+            total_questions: 16,
+            next_lesson_id: null,
+            next_lesson_title: null,
           },
           circuits: {
             course_id: "circuits",
@@ -972,6 +981,10 @@ describe("MyLearningView personal study dashboard", () => {
             new_cards: 0,
             scheduled_cards: 0,
             total_cards: 0,
+            attempted_questions: 0,
+            total_questions: 0,
+            next_lesson_id: "circuits-2",
+            next_lesson_title: "Node-voltage analysis",
           },
           thermodynamics: {
             course_id: "thermodynamics",
@@ -981,6 +994,10 @@ describe("MyLearningView personal study dashboard", () => {
             new_cards: 12,
             scheduled_cards: 0,
             total_cards: 12,
+            attempted_questions: 1,
+            total_questions: 10,
+            next_lesson_id: "thermodynamics-3",
+            next_lesson_title: "Carnot cycles",
           },
           optics: {
             course_id: "optics",
@@ -990,6 +1007,10 @@ describe("MyLearningView personal study dashboard", () => {
             new_cards: 4,
             scheduled_cards: 2,
             total_cards: 7,
+            attempted_questions: 2,
+            total_questions: 8,
+            next_lesson_id: "optics-2",
+            next_lesson_title: "Thin-lens imaging",
           },
         }}
         bookmarks={[]}
@@ -1002,17 +1023,32 @@ describe("MyLearningView personal study dashboard", () => {
       .getByRole("heading", { name: "Enrolled courses", level: 2 })
       .closest("section")!;
 
+    // Start daily review CTA reflects aggregated due count (14 + 1 = 15 due)
+    expect(
+      within(enrolledSection).getByRole("link", {
+        name: "Start daily review (15 due)",
+      }),
+    ).toHaveAttribute("href", "#/review");
+
     // Strictly one link matches the course title (badge is a non-interactive <span>, no collision)
     const cellLinks = within(enrolledSection).getAllByRole("link", {
       name: /Foundations of Cell/,
     });
     expect(cellLinks).toHaveLength(1);
 
-    // 1. Course with due cards only shows native <progress>, is-due <span>, and Review queue link
+    // 1. Course with due cards only shows native <progress>, practice attempts, Continue reading link, is-due <span>, and Review queue link
     const cellCard = cellLinks[0].closest("article")!;
     expect(
       within(cellCard).getByText("3 / 14 lessons marked read"),
     ).toBeInTheDocument();
+    expect(
+      within(cellCard).getByText("5 / 24 practice items attempted"),
+    ).toBeInTheDocument();
+    expect(
+      within(cellCard).getByRole("link", {
+        name: "Continue reading: Membrane trafficking",
+      }),
+    ).toHaveAttribute("href", "#/course/cell-biology/lesson/cell-biology-4");
     const cellBar = within(cellCard).getByRole("progressbar", {
       name: "Foundations of Cell and Molecular Biology: 3 / 14 lessons marked read",
     });
@@ -1044,6 +1080,14 @@ describe("MyLearningView personal study dashboard", () => {
     expect(
       within(circuitsCard).getByText("1 / 10 lessons marked read"),
     ).toBeInTheDocument();
+    expect(
+      within(circuitsCard).queryByText(/practice items attempted/),
+    ).toBeNull();
+    expect(
+      within(circuitsCard).getByRole("link", {
+        name: "Continue reading: Node-voltage analysis",
+      }),
+    ).toHaveAttribute("href", "#/course/circuits/lesson/circuits-2");
     expect(
       within(circuitsCard).queryByText(/cards due|new card|caught up/i),
     ).toBeNull();
@@ -1112,5 +1156,68 @@ describe("MyLearningView personal study dashboard", () => {
         "Per-course reading and review counts are temporarily unavailable.",
       ),
     ).toBeNull();
+  });
+
+  it("shows Open daily review CTA when only new cards exist and hides CTA when all cards are caught up", () => {
+    const enrollments: Enrollment[] = [
+      {
+        course_id: "cell-biology",
+        content_version: "0.4.0",
+        created_at: "2026-01-01T00:00:00Z",
+      },
+    ];
+    const { rerender } = render(
+      <MyLearningView
+        courses={courses}
+        enrollments={enrollments}
+        learningSummary={{
+          "cell-biology": {
+            course_id: "cell-biology",
+            completed_lessons: 0,
+            total_lessons: 14,
+            due_cards: 0,
+            new_cards: 6,
+            scheduled_cards: 0,
+            total_cards: 6,
+            attempted_questions: 0,
+            total_questions: 10,
+            next_lesson_id: "cell-biology-1",
+            next_lesson_title: "What counts as evidence",
+          },
+        }}
+        bookmarks={[]}
+        hasSession
+        needsVersionReview={false}
+      />,
+    );
+    expect(
+      screen.getByRole("link", { name: "Open daily review" }),
+    ).toHaveAttribute("href", "#/review");
+
+    rerender(
+      <MyLearningView
+        courses={courses}
+        enrollments={enrollments}
+        learningSummary={{
+          "cell-biology": {
+            course_id: "cell-biology",
+            completed_lessons: 14,
+            total_lessons: 14,
+            due_cards: 0,
+            new_cards: 0,
+            scheduled_cards: 6,
+            total_cards: 6,
+            attempted_questions: 10,
+            total_questions: 10,
+            next_lesson_id: null,
+            next_lesson_title: null,
+          },
+        }}
+        bookmarks={[]}
+        hasSession
+        needsVersionReview={false}
+      />,
+    );
+    expect(screen.queryByRole("link", { name: /daily review/i })).toBeNull();
   });
 });

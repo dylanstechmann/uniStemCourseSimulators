@@ -15,10 +15,12 @@ from collections import OrderedDict
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
+from typing import TypeVar
 from urllib.parse import quote, unquote, urlsplit
 
 from pydantic import ValidationError
 
+from .grading import numeric_unit_required
 from .retrieval import card_digest
 from .schemas import (
     CourseSummary,
@@ -44,11 +46,35 @@ class ContentInvalid(ValueError):
     pass
 
 
+_CacheValueT = TypeVar("_CacheValueT")
+
+
+@dataclass(frozen=True)
+class CachedRetrievalCard:
+    id: str
+    lesson_id: str
+    lesson_title: str
+    front: str
+    back: str
+    learning_objective_ids: tuple[str, ...]
+    digest: str
+
+
+@dataclass(frozen=True)
+class CourseRetrievalDeck:
+    version: str
+    title: str
+    cards: tuple[CachedRetrievalCard, ...]
+
+
 @dataclass(frozen=True)
 class CourseSummaryMetadata:
     version: str
+    title: str
+    lessons: tuple[tuple[str, str], ...]
     authored_lesson_ids: frozenset[str]
     card_digests: tuple[tuple[str, str], ...]
+    published_question_ids: frozenset[str]
 
 
 class ContentRepository:
@@ -71,6 +97,10 @@ class ContentRepository:
         self._cache_lock = threading.RLock()
         self._question_cache: OrderedDict[tuple, list[dict]] = OrderedDict()
         self._manifest_cache: dict[str, tuple[tuple[int, int], dict]] = {}
+        self._retrieval_deck_cache: dict[
+            str,
+            tuple[tuple[tuple[str, int, int], ...], CourseRetrievalDeck],
+        ] = {}
         self._summary_cache: dict[
             str,
             tuple[tuple[tuple[str, int, int], ...], CourseSummaryMetadata],
@@ -637,14 +667,21 @@ class ContentRepository:
             if cached is not None:
                 self._question_cache.move_to_end(key)
                 return list(cached)
-        package = json.loads(self._read(course_id, reference))
-        if package.get("course_id") != course_id:
+        try:
+            package = json.loads(self._read(course_id, reference))
+        except json.JSONDecodeError as exc:
+            raise ContentInvalid("Question-bank package is invalid JSON") from exc
+        if not isinstance(package, dict) or package.get("course_id") != course_id:
             raise ContentInvalid("Question-bank course mismatch")
+        raw_questions = package.get("questions")
+        if not isinstance(raw_questions, list):
+            raise ContentInvalid("Question-bank package is invalid")
         # Fail closed: the unrestricted retry route only serves the explicitly
         # public seed practice bank. Restricted/untagged records are not gradeable
         # or readable through this repository interface.
-        questions = [question for question in package["questions"]
-                     if question.get("visibility") == "public-practice-authoring"]
+        questions = [question for question in raw_questions
+                     if isinstance(question, dict)
+                     and question.get("visibility") == "public-practice-authoring"]
         with self._cache_lock:
             stale_keys = [
                 existing_key
@@ -672,7 +709,11 @@ class ContentRepository:
         if not isinstance(reference, str):
             raise ContentInvalid("Unsafe retrieval-card reference")
         try:
-            package = json.loads(self._read(course_id, reference))
+            raw_text = self._read(course_id, reference)
+        except ContentMissing as exc:
+            raise ContentInvalid("Retrieval-card package is missing") from exc
+        try:
+            package = json.loads(raw_text)
         except json.JSONDecodeError as exc:
             raise ContentInvalid("Retrieval-card package is invalid JSON") from exc
         if not isinstance(package, dict) or package.get("course_id") != course_id:
@@ -716,107 +757,230 @@ class ContentRepository:
                     })
         return published
 
+    def _build_cached_retrieval_cards(
+        self, course_id: str, manifest: dict
+    ) -> tuple[CachedRetrievalCard, ...]:
+        raw_cards = self._course_retrieval_cards_from_manifest(course_id, manifest)
+        return tuple(
+            CachedRetrievalCard(
+                id=card["id"],
+                lesson_id=card["lesson_id"],
+                lesson_title=card["lesson_title"],
+                front=card["front"],
+                back=card["back"],
+                learning_objective_ids=tuple(card["learning_objective_ids"]),
+                digest=card_digest(course_id, card),
+            )
+            for card in raw_cards
+        )
+
+    def _stat_signature_matches(
+        self, course_id: str, manifest_entry: tuple[str, int, int], cached_sig: tuple[tuple[str, int, int], ...]
+    ) -> bool:
+        if not cached_sig or cached_sig[0] != manifest_entry:
+            return False
+        for rel_path, expected_mtime_ns, expected_size in cached_sig[1:]:
+            try:
+                dep_stat = self._file(course_id, rel_path).stat()
+            except (ContentMissing, ContentInvalid, OSError):
+                return False
+            if (dep_stat.st_mtime_ns, dep_stat.st_size) != (expected_mtime_ns, expected_size):
+                return False
+        return True
+
+    @staticmethod
+    def _validated_manifest_identity(manifest: dict) -> tuple[str, str]:
+        version = manifest["version"]
+        if not isinstance(version, str) or not version:
+            raise ContentInvalid("Course manifest version is invalid")
+        title = manifest["title"]
+        if not isinstance(title, str) or not title:
+            raise ContentInvalid("Course manifest title is invalid")
+        return version, title
+
+    def _lookup_stat_cache(
+        self,
+        course_id: str,
+        cache: dict[str, tuple[tuple[tuple[str, int, int], ...], _CacheValueT]],
+    ) -> tuple[tuple[str, int, int], _CacheValueT | None]:
+        manifest_stat = self._file(course_id, "course.json").stat()
+        manifest_entry = ("course.json", manifest_stat.st_mtime_ns, manifest_stat.st_size)
+        with self._cache_lock:
+            cached = cache.get(course_id)
+        if cached is not None and self._stat_signature_matches(course_id, manifest_entry, cached[0]):
+            return manifest_entry, cached[1]
+        return manifest_entry, None
+
+    def _stat_manifest_dependency(
+        self,
+        course_id: str,
+        manifest: dict,
+        key: str,
+        missing_message: str,
+        *,
+        default: str | None = None,
+        unsafe_message: str | None = None,
+    ) -> tuple[str, int, int] | None:
+        ref = manifest.get(key) if default is None else manifest.get(key, default)
+        if default is None and not ref:
+            return None
+        if not isinstance(ref, str) or not ref or "\\" in ref:
+            raise ContentInvalid(unsafe_message or f"Unsafe {key} reference")
+        try:
+            dep_stat = self._file(course_id, ref).stat()
+        except ContentMissing as exc:
+            raise ContentInvalid(missing_message) from exc
+        return (ref, dep_stat.st_mtime_ns, dep_stat.st_size)
+
+    def _build_course_retrieval_deck(
+        self, course_id: str, manifest: dict
+    ) -> CourseRetrievalDeck:
+        try:
+            version, title = self._validated_manifest_identity(manifest)
+            cards = self._build_cached_retrieval_cards(course_id, manifest)
+        except (KeyError, TypeError) as exc:
+            raise ContentInvalid("Course retrieval deck metadata is invalid") from exc
+        return CourseRetrievalDeck(version=version, title=title, cards=cards)
+
+    def course_retrieval_deck(self, course_id: str) -> CourseRetrievalDeck:
+        """Return an immutable deck (version, title, cached cards) keyed only on manifest + cards.
+
+        Backed by a stat-keyed cache over ``course.json`` and ``retrieval_cards`` without ever
+        reading ``practice.json`` or touching ``_question_cache``. Bypasses the cache in
+        ``package_snapshot`` mode.
+        """
+        if self.package_snapshot is not None:
+            return self._build_course_retrieval_deck(course_id, self.manifest(course_id))
+
+        manifest_entry, cached_deck = self._lookup_stat_cache(course_id, self._retrieval_deck_cache)
+        if cached_deck is not None:
+            return cached_deck
+
+        manifest = self.manifest(course_id)
+        sig_entries: list[tuple[str, int, int]] = [manifest_entry]
+        cards_entry = self._stat_manifest_dependency(
+            course_id,
+            manifest,
+            "retrieval_cards",
+            "Retrieval-card package is missing",
+            unsafe_message="Unsafe retrieval-card reference",
+        )
+        if cards_entry is not None:
+            sig_entries.append(cards_entry)
+
+        deck = self._build_course_retrieval_deck(course_id, manifest)
+        with self._cache_lock:
+            self._retrieval_deck_cache[course_id] = (tuple(sig_entries), deck)
+        return deck
+
+    def course_retrieval_cards_cached(self, course_id: str) -> tuple[CachedRetrievalCard, ...]:
+        """Return an immutable tuple of lesson-assigned retrieval cards with precomputed digests.
+
+        Backed by the ``course_retrieval_deck`` stat-keyed cache over ``course.json`` and
+        ``retrieval_cards`` so cache hits perform zero JSON parses, zero copies, and zero
+        SHA-256 recomputations. Bypasses the cache in ``package_snapshot`` mode.
+        """
+        return self.course_retrieval_deck(course_id).cards
+
     def _build_summary_metadata(
         self, course_id: str, manifest: dict
     ) -> CourseSummaryMetadata:
         try:
-            version = manifest["version"]
-            if not isinstance(version, str) or not version:
-                raise ContentInvalid("Course manifest version is invalid")
+            version, title = self._validated_manifest_identity(manifest)
             modules = manifest["modules"]
             if not isinstance(modules, list):
                 raise ContentInvalid("Course manifest modules are invalid")
-            authored_lesson_ids = frozenset(
-                lesson["id"]
-                for module in modules
-                for lesson in module["lessons"]
+            lessons_list: list[tuple[str, str]] = []
+            for module in modules:
+                for lesson in module["lessons"]:
+                    lesson_id = lesson["id"]
+                    lesson_title = lesson["title"]
+                    if not isinstance(lesson_id, str) or not isinstance(lesson_title, str):
+                        raise ContentInvalid("Course lesson metadata is invalid")
+                    lessons_list.append((lesson_id, lesson_title))
+            lessons = tuple(lessons_list)
+            authored_lesson_ids = frozenset(lesson_id for lesson_id, _ in lessons)
+            cards = (
+                self._build_cached_retrieval_cards(course_id, manifest)
+                if self.package_snapshot is not None
+                else self.course_retrieval_cards_cached(course_id)
             )
-            cards = self._course_retrieval_cards_from_manifest(course_id, manifest)
-            card_digests = tuple(
-                (card["id"], card_digest(course_id, card)) for card in cards
+            card_digests = tuple((card.id, card.digest) for card in cards)
+            try:
+                published_questions = self.questions(course_id)
+            except ContentMissing as exc:
+                raise ContentInvalid("Practice question-bank package is missing") from exc
+            published_question_ids = frozenset(
+                question["id"]
+                for question in published_questions
+                if isinstance(question.get("id"), str)
             )
         except (KeyError, TypeError) as exc:
             raise ContentInvalid("Course summary metadata is invalid") from exc
         return CourseSummaryMetadata(
             version=version,
+            title=title,
+            lessons=lessons,
             authored_lesson_ids=authored_lesson_ids,
             card_digests=card_digests,
+            published_question_ids=published_question_ids,
         )
 
     def course_summary_metadata(self, course_id: str) -> CourseSummaryMetadata:
-        """Return immutable version, authored lesson IDs, and card digests for a course.
+        """Return immutable version, title, lessons, card digests, and published question IDs.
 
-        Backed by a stat-keyed cache over ``course.json`` and every file read by
-        ``course_retrieval_cards()`` so cache hits perform zero JSON parses,
-        zero ``copy.deepcopy`` calls, and zero SHA-256 recomputations.
+        Backed by a stat-keyed cache over ``course.json``, ``retrieval_cards``, and the
+        practice question bank so cache hits perform zero JSON parses, zero
+        ``copy.deepcopy`` calls, and zero SHA-256 recomputations.
         """
         if self.package_snapshot is not None:
-            manifest = self.manifest(course_id)
-            return self._build_summary_metadata(course_id, manifest)
+            return self._build_summary_metadata(course_id, self.manifest(course_id))
 
-        manifest_stat = self._file(course_id, "course.json").stat()
-        manifest_entry = ("course.json", manifest_stat.st_mtime_ns, manifest_stat.st_size)
-
-        with self._cache_lock:
-            cached = self._summary_cache.get(course_id)
-
-        if cached is not None:
-            cached_sig, cached_metadata = cached
-            if cached_sig and cached_sig[0] == manifest_entry:
-                if len(cached_sig) == 1:
-                    return cached_metadata
-                all_match = True
-                for rel_path, expected_mtime_ns, expected_size in cached_sig[1:]:
-                    try:
-                        dep_stat = self._file(course_id, rel_path).stat()
-                    except (ContentMissing, ContentInvalid, OSError):
-                        all_match = False
-                        break
-                    if (dep_stat.st_mtime_ns, dep_stat.st_size) != (
-                        expected_mtime_ns,
-                        expected_size,
-                    ):
-                        all_match = False
-                        break
-                if all_match:
-                    return cached_metadata
+        manifest_entry, cached_metadata = self._lookup_stat_cache(course_id, self._summary_cache)
+        if cached_metadata is not None:
+            return cached_metadata
 
         manifest = self.manifest(course_id)
         sig_entries: list[tuple[str, int, int]] = [manifest_entry]
-        cards_ref = manifest.get("retrieval_cards")
-        if cards_ref:
-            if not isinstance(cards_ref, str):
-                raise ContentInvalid("Unsafe retrieval-card reference")
-            cards_stat = self._file(course_id, cards_ref).stat()
-            sig_entries.append((cards_ref, cards_stat.st_mtime_ns, cards_stat.st_size))
+        cards_entry = self._stat_manifest_dependency(
+            course_id,
+            manifest,
+            "retrieval_cards",
+            "Retrieval-card package is missing",
+            unsafe_message="Unsafe retrieval-card reference",
+        )
+        if cards_entry is not None:
+            sig_entries.append(cards_entry)
+
+        practice_entry = self._stat_manifest_dependency(
+            course_id,
+            manifest,
+            "practice_question_bank",
+            "Practice question-bank package is missing",
+            default="question-banks/practice.json",
+            unsafe_message="Unsafe practice question-bank reference",
+        )
+        if practice_entry is not None:
+            sig_entries.append(practice_entry)
 
         metadata = self._build_summary_metadata(course_id, manifest)
-        sig = tuple(sig_entries)
         with self._cache_lock:
-            self._summary_cache[course_id] = (sig, metadata)
+            self._summary_cache[course_id] = (tuple(sig_entries), metadata)
         return metadata
 
     def retrieval_cards(self, course_id: str, lesson_id: str) -> list[PublicRetrievalCard]:
         """Publish only the learner-facing fields for cards assigned to this lesson."""
-        manifest = self.manifest(course_id)
-        _, lesson = self.lesson_record(course_id, lesson_id)
-        cards_by_id = self._cards_by_id(course_id, manifest)
-        selected = []
-        for card_id in lesson.get("card_ids", []):
-            card = self._assigned_card(cards_by_id, card_id, lesson_id)
-            selected.append(PublicRetrievalCard(
-                id=card["id"], front=card["front"], back=card["back"],
-                learning_objective_ids=card.get("objective_ids", []),
-            ))
-        return selected
-
-    def course_retrieval_cards(self, course_id: str) -> list[dict]:
-        """Every lesson-assigned card in syllabus order, with learner-visible fields only.
-
-        Cards that no lesson assigns are not published, matching the lesson DTO boundary.
-        """
-        manifest = self.manifest(course_id)
-        return self._course_retrieval_cards_from_manifest(course_id, manifest)
+        self.lesson_record(course_id, lesson_id)
+        return [
+            PublicRetrievalCard(
+                id=card.id,
+                front=card.front,
+                back=card.back,
+                learning_objective_ids=list(card.learning_objective_ids),
+            )
+            for card in self.course_retrieval_cards_cached(course_id)
+            if card.lesson_id == lesson_id
+        ]
 
     def public_question(
         self, question: dict, variant_id: str | None = None, variant_token: str | None = None
@@ -827,13 +991,21 @@ class ContentRepository:
                 return None
             return field.get("significant_figures")
 
+        spec = question.get("solution_spec") or {}
+        unit = spec.get("unit")
+        unit_required = (
+            numeric_unit_required(spec)
+            if question["type"] == "numeric" and isinstance(unit, str) and bool(unit.strip())
+            else None
+        )
+
         return PublicQuestion(
             id=question["id"], type=question["type"], prompt=question["prompt"],
-            options=question.get("options", []), unit=question.get("solution_spec", {}).get("unit"),
-            significant_figures=question.get("solution_spec", {}).get("significant_figures"),
+            options=question.get("options", []), unit=unit, unit_required=unit_required,
+            significant_figures=spec.get("significant_figures"),
             points=question.get("points", 1), learning_objective_ids=question.get("objective_ids", []),
             selection="multiple" if question["type"] == "multiple_select" else "single",
-            partial_credit_policy=(question.get("solution_spec", {}).get("partial_credit")
+            partial_credit_policy=(spec.get("partial_credit")
                                    if question["type"] == "multiple_select" else None),
             response_fields=[
                 {
@@ -877,6 +1049,10 @@ class ContentRepository:
             max_upload_bytes=(
                 question.get("solution_spec", {}).get("max_bytes")
                 if question["type"] == "file_upload" else None
+            ),
+            symbolic_variables=(
+                [str(v) for v in (question.get("solution_spec") or {}).get("variables", [])]
+                if question["type"] == "symbolic" else []
             ),
             variant_id=variant_id, variant_token=variant_token,
         )

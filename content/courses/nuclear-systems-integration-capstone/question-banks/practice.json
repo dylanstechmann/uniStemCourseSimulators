@@ -33,6 +33,52 @@
         "modifications": [
           "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic mission needs 60 MWe at 0.36 conversion efficiency for 45.0 days. Calculate the required thermal energy in TJ. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 648.0000000000001,
+              "unit": "",
+              "tolerance": 3.2400000000000007,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide electrical power by conversion efficiency to get thermal power, then multiply by duration in seconds and convert to TJ.",
+              "solution": "P_th = 60/0.36 = 166.67 MW; E = 166.67 MW * 45 d * 86400 s/d = 6.480×10¹⁴ J = 648.0 TJ.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-1"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic mission needs 75 MWe at 0.42 conversion efficiency for 21.0 days. Calculate the required thermal energy in TJ. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 324.00000000000006,
+              "unit": "",
+              "tolerance": 1.6200000000000003,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert electrical power to thermal power with P_th = P_e/eta, then integrate over 21.0 days in seconds.",
+              "solution": "P_th = 75/0.42 = 178.57 MW; E = 178.57 MW * 21 d * 86400 s/d = 3.240×10¹⁴ J = 324.0 TJ.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -64,6 +110,52 @@
         "kind": "original",
         "modifications": [
           "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A 150 MWt single-phase coolant loop has cp = 5.2 kJ/(kg*K) and a 40.0 K temperature rise. Calculate the screening mass flow in kg/s. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 721.1538461538462,
+              "unit": "kg/s",
+              "tolerance": 3.605769230769231,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use m_dot = P_th/(cp*Delta T) with consistent SI units.",
+              "solution": "m_dot = 1.50×10⁸/(5200*40) = 721.2 kg/s.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-1"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A 90 MWt single-phase coolant loop has cp = 5.0 kJ/(kg*K) and a 36.0 K temperature rise. Calculate the screening mass flow in kg/s. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 500.0,
+              "unit": "kg/s",
+              "tolerance": 2.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide thermal power in watts by specific heat in J/(kg*K) times the temperature rise.",
+              "solution": "m_dot = 9.00×10⁷/(5000*36) = 500.0 kg/s.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-1"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },
@@ -265,6 +357,52 @@
         "modifications": [
           "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic core has eta=1.92, f=0.75, p=0.80, epsilon=1.04, fast non-leakage 0.96 and thermal non-leakage 0.97. Calculate k_eff. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 1.115652096,
+              "unit": "",
+              "tolerance": 0.0055782604800000005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute k_inf = eta*f*p*epsilon and multiply by both non-leakage probabilities.",
+              "solution": "k_inf = 1.92*0.75*0.80*1.04 = 1.1981; k_eff = 1.1981*0.96*0.97 = 1.1157.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-2"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic core has eta=1.82, f=0.70, p=0.80, epsilon=1.03, fast non-leakage 0.95 and thermal non-leakage 0.96. Calculate k_eff. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.957395712,
+              "unit": "",
+              "tolerance": 0.00478697856,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply all four infinite-medium factors and both non-leakage factors.",
+              "solution": "k_inf = 1.82*0.70*0.80*1.03 = 1.0498; k_eff = 1.0498*0.95*0.96 = 0.9574.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -297,6 +435,52 @@
         "modifications": [
           "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic core has k_eff = 1.0040. Calculate its reactivity in pcm. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 398.4063745019924,
+              "unit": "",
+              "tolerance": 1.992031872509962,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply rho = (k_eff - 1)/k_eff and multiply by 1×10⁵ for pcm.",
+              "solution": "rho = 0.0040/1.0040 = 0.0039841; in pcm this is 398.41 pcm.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-2"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic core has k_eff = 1.0018. Calculate its reactivity in pcm. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 179.67658215212856,
+              "unit": "",
+              "tolerance": 0.8983829107606428,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute (k_eff - 1)/k_eff first, then convert to pcm by multiplying by 1×10⁵.",
+              "solution": "rho = 0.0018/1.0018 = 0.0017968; in pcm this is 179.68 pcm.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -328,6 +512,52 @@
         "kind": "original",
         "modifications": [
           "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic core produces 1,260,000 MWd of thermal energy from 35.0 t of heavy metal. Calculate the average burnup in MWd/kgHM. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 36.0,
+              "unit": "",
+              "tolerance": 0.18,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert tonnes of heavy metal to kilograms (1 t = 1000 kg) before dividing thermal energy in MWd.",
+              "solution": "BU = 1,260,000 MWd / 35,000 kgHM = 36.0 MWd/kgHM.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-2"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic core produces 1,080,000 MWd of thermal energy from 24.0 t of heavy metal. Calculate the average burnup in MWd/kgHM. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 45.0,
+              "unit": "",
+              "tolerance": 0.225,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide total thermal energy in MWd by heavy-metal mass in kgHM.",
+              "solution": "BU = 1,080,000 MWd / 24,000 kgHM = 45.0 MWd/kgHM.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-2"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },
@@ -513,6 +743,52 @@
         "modifications": [
           "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A fuel pin has a linear heat rate of 22.0 kW/m and a diameter of 10.0 mm. Calculate the average surface heat flux in MW/m^2. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.7002817496043395,
+              "unit": "",
+              "tolerance": 0.0035014087480216977,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide linear heat rate q-prime in W/m by circumference pi*D in metres, then convert to MW/m^2.",
+              "solution": "q-double-prime = 22000/(pi*0.010) = 7.0028×10⁵ W/m^2 = 0.70028 MW/m^2.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-3"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A fuel pin has a linear heat rate of 15.0 kW/m and a diameter of 8.5 mm. Calculate the average surface heat flux in MW/m^2. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.5617233285596306,
+              "unit": "",
+              "tolerance": 0.002808616642798153,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert pin diameter from mm to m and evaluate q-prime/(pi*D) in MW/m^2.",
+              "solution": "q-double-prime = 15000/(pi*0.0085) = 5.6172×10⁵ W/m^2 = 0.56172 MW/m^2.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -545,6 +821,52 @@
         "modifications": [
           "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic channel receives 65.0 kW and carries 0.400 kg/s of coolant with cp = 5.2 kJ/(kg*K). Calculate the bulk temperature rise in K. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 31.25,
+              "unit": "K",
+              "tolerance": 0.15625,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use Delta T = P/(m_dot*cp) with consistent kW and kJ/(kg*K) units.",
+              "solution": "Delta T = 65.0/(0.400*5.2) = 31.25 K.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-3"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic channel receives 42.0 kW and carries 0.320 kg/s of coolant with cp = 5.6 kJ/(kg*K). Calculate the bulk temperature rise in K. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 23.4375,
+              "unit": "K",
+              "tolerance": 0.1171875,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide channel thermal power by mass flow rate times specific heat.",
+              "solution": "Delta T = 42.0/(0.320*5.6) = 23.44 K.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -576,6 +898,52 @@
         "kind": "original",
         "modifications": [
           "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A 2400 MWt core operated for 180 days. Using the finite-irradiation Way-Wigner screen 0.0622*(t^-0.2 - (t+T)^-0.2), calculate the decay-heat fraction at 0.50 day after shutdown as a percent. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.5091232638340055,
+              "unit": "%",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert both cooling time t and irradiation duration T to seconds before evaluating t^-0.2 - (t+T)^-0.2.",
+              "solution": "t = 43,200 s, T = 1.5552×10⁷ s; fraction = 0.0050912 = 0.5091%.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-3"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A 1800 MWt core operated for 500 days. Using the finite-irradiation Way-Wigner screen 0.0622*(t^-0.2 - (t+T)^-0.2), calculate the decay-heat fraction at 2.0 days after shutdown as a percent. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.3728982259263482,
+              "unit": "%",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Express t = 2.0 days and T = 500 days in seconds, then multiply the dimensionless fraction by 100.",
+              "solution": "t = 172,800 s, T = 4.320×10⁷ s; fraction = 0.0037290 = 0.3729%.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-3"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },
@@ -744,6 +1112,52 @@
         "modifications": [
           "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic pin has q-prime=15.0 kW/m, coolant 295 C, r_co=4.75 mm, r_ci=4.20 mm, k_clad=16 W/(m*K), h_gap=6500 W/(m^2*K), r_f=4.10 mm, k_f=3.6 W/(m*K), and h_film=30000 W/(m^2*K). Calculate the centerline temperature in C. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 751.2681140847671,
+              "unit": "",
+              "tolerance": 3.756340570423836,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Sum the film, cladding, gap, and fuel radial temperature rises and add them to the 295 C coolant temperature.",
+              "solution": "Rises are 16.75, 18.36, 89.58 and 331.57 K; T_cl = 751.27 C.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-4"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic pin has q-prime=21.0 kW/m, coolant 285 C, r_co=4.75 mm, r_ci=4.20 mm, k_clad=16 W/(m*K), h_gap=5500 W/(m^2*K), r_f=4.10 mm, k_f=3.4 W/(m*K), and h_film=28000 W/(m^2*K). Calculate the centerline temperature in C. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 975.5590156379458,
+              "unit": "",
+              "tolerance": 4.877795078189729,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute each cylindrical series resistance drop at q-prime = 21,000 W/m and add to the 285 C bulk coolant.",
+              "solution": "Rises are 25.13, 25.71, 148.22 and 491.51 K; T_cl = 975.56 C.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -776,6 +1190,52 @@
         "modifications": [
           "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "For a pin with q-prime=21.0 kW/m, fuel radius 4.20 mm and gap conductance 5000 W/(m^2*K), calculate the gap temperature rise in K. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 159.15494309189538,
+              "unit": "K",
+              "tolerance": 0.7957747154594769,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate Delta T_gap = q-prime/(2*pi*r_f*h_gap) with r_f in metres and q-prime in W/m.",
+              "solution": "Delta T_gap = 21000/(2*pi*0.0042*5000) = 159.15 K.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-4"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "For a pin with q-prime=15.0 kW/m, fuel radius 4.00 mm and gap conductance 7500 W/(m^2*K), calculate the gap temperature rise in K. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 79.57747154594766,
+              "unit": "K",
+              "tolerance": 0.3978873577297383,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use Delta T_gap = q-prime/(2*pi*r_f*h_gap) with consistent SI units.",
+              "solution": "Delta T_gap = 15000/(2*pi*0.0040*7500) = 79.58 K.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -807,6 +1267,52 @@
         "kind": "original",
         "modifications": [
           "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic cladding receives a fluence of 2.5×10²² n/cm^2 with an effective displacement cross section of 2800 barns. Calculate the displacement-per-atom proxy. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 69.99999999999999,
+              "unit": "",
+              "tolerance": 0.3499999999999999,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert barns to cm^2 using 1 barn = 1×10⁻²⁴ cm^2 and multiply by fast fluence.",
+              "solution": "dpa = 2.5×10²² * 2800 * 1×10⁻²⁴ = 70.0.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-4"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic cladding receives a fluence of 1.6×10²² n/cm^2 with an effective displacement cross section of 2500 barns. Calculate the displacement-per-atom proxy. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 40.0,
+              "unit": "",
+              "tolerance": 0.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply fluence in n/cm^2 by displacement cross section converted from barns to cm^2.",
+              "solution": "dpa = 1.6×10²² * 2500 * 1×10⁻²⁴ = 40.0.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-4"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },
@@ -992,6 +1498,52 @@
         "modifications": [
           "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A two-layer synthetic shield has 3.0 cm at mu=0.20 cm^-1 and B=1.04, then 2.0 cm at mu=0.25 cm^-1 and B=1.02. Calculate the product-form transmission. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.3531096455869228,
+              "unit": "",
+              "tolerance": 0.0017655482279346141,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate B1*exp(-mu1*x1) * B2*exp(-mu2*x2) for the two shield layers.",
+              "solution": "T = 1.04*exp(-0.60)*1.02*exp(-0.50) = 0.353110.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-5"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A two-layer synthetic shield has 6.0 cm at mu=0.22 cm^-1 and B=1.08, then 3.0 cm at mu=0.24 cm^-1 and B=1.03. Calculate the product-form transmission. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.14464393798116099,
+              "unit": "",
+              "tolerance": 0.0007232196899058049,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply the two slab transmissions B*exp(-mu*x) in product form.",
+              "solution": "T = 1.08*exp(-1.32)*1.03*exp(-0.72) = 0.144644.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1023,6 +1575,52 @@
         "kind": "original",
         "modifications": [
           "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic detector records a net 2.10 cps. The efficiency is 0.30, emission probability is 0.80, and the two-layer transmission is 0.320. Calculate the inferred activity in Bq. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 27.343750000000004,
+              "unit": "Bq",
+              "tolerance": 0.13671875000000003,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Invert the count-rate equation: A = n / (eps * P_gamma * T).",
+              "solution": "A = 2.10/(0.30*0.80*0.320) = 27.3438 Bq.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-5"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic detector records a net 1.35 cps. The efficiency is 0.30, emission probability is 0.90, and the two-layer transmission is 0.320. Calculate the inferred activity in Bq. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 15.625,
+              "unit": "Bq",
+              "tolerance": 0.078125,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide net count rate in cps by efficiency, emission probability, and shield transmission.",
+              "solution": "A = 1.35/(0.30*0.90*0.320) = 15.6250 Bq.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-5"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },
@@ -1240,6 +1838,52 @@
         "modifications": [
           "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic separation ledger has feed 1200 kg at 0.0071, product at 0.040 and tails at 0.0020. Calculate the product mass in kg. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 161.05263157894737,
+              "unit": "kg",
+              "tolerance": 0.8052631578947369,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply the binary isotope mass balance P = F*(x_f - x_w)/(x_p - x_w).",
+              "solution": "P = 1200*(0.0071-0.0020)/(0.040-0.0020) = 161.0526 kg.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-6"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic separation ledger has feed 750 kg at 0.0071, product at 0.050 and tails at 0.0025. Calculate the product mass in kg. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 72.63157894736841,
+              "unit": "kg",
+              "tolerance": 0.36315789473684207,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use P = F*(x_f - x_w)/(x_p - x_w) with mass fractions in consistent decimal form.",
+              "solution": "P = 750*(0.0071-0.0025)/(0.050-0.0025) = 72.6316 kg.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1303,6 +1947,52 @@
         "kind": "original",
         "modifications": [
           "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic fuel batch has 40.0 MWd/kgHM burnup and 25.0 t of heavy metal. Calculate the total burnup energy in PJ. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 86.4,
+              "unit": "",
+              "tolerance": 0.43200000000000005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply burnup by heavy-metal mass in kgHM, convert MWd to joules with 8.64×10¹⁰ J/MWd, and divide by 1×10¹⁵.",
+              "solution": "1,000,000 MWd * 8.64×10¹⁰ J/MWd = 8.640×10¹⁶ J = 86.40 PJ.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-6"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic fuel batch has 45.0 MWd/kgHM burnup and 24.0 t of heavy metal. Calculate the total burnup energy in PJ. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 93.312,
+              "unit": "",
+              "tolerance": 0.46656,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert 24.0 t to 24,000 kgHM, multiply by 45.0 MWd/kgHM, and convert MWd to PJ.",
+              "solution": "1,080,000 MWd * 8.64×10¹⁰ J/MWd = 9.331×10¹⁶ J = 93.31 PJ.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-6"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },
@@ -1519,6 +2209,52 @@
         "kind": "original",
         "modifications": [
           "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic audit candidate has 3.0 cm at mu=0.22 cm^-1 and B=1.06 followed by 1.5 cm at mu=0.20 cm^-1 and B=1.02. Calculate the product-form transmission. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.41398378831629107,
+              "unit": "",
+              "tolerance": 0.002069918941581455,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute each layer's B*exp(-mu*x) and take the product.",
+              "solution": "T = 1.06*exp(-0.66)*1.02*exp(-0.30) = 0.413984.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-7"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic audit candidate has 1.5 cm at mu=0.16 cm^-1 and B=1.04 followed by 1.0 cm at mu=0.20 cm^-1 and B=1.02. Calculate the product-form transmission. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.6831938354849965,
+              "unit": "",
+              "tolerance": 0.0034159691774249823,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply both layer transmission factors B1*exp(-mu1*x1)*B2*exp(-mu2*x2).",
+              "solution": "T = 1.04*exp(-0.24)*1.02*exp(-0.20) = 0.683194.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-7"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },
@@ -1818,6 +2554,52 @@
         "kind": "original",
         "modifications": [
           "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic activity screen has a 1.950 Bq margin and an activity standard uncertainty of 0.325 Bq. Calculate the screening z-score margin/u. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 6.0,
+              "unit": "",
+              "tolerance": 0.03,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide the screening margin in Bq by the combined standard uncertainty in Bq.",
+              "solution": "z = 1.950/0.325 = 6.000.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-8"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic activity screen has a 1.440 Bq margin and an activity standard uncertainty of 0.450 Bq. Calculate the screening z-score margin/u. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 3.1999999999999997,
+              "unit": "",
+              "tolerance": 0.016,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute the dimensionless ratio margin/u.",
+              "solution": "z = 1.440/0.450 = 3.200.",
+              "lesson_ids": [
+                "nuclear-systems-integration-capstone-8"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },

@@ -951,3 +951,39 @@ def test_csv_upload_rejects_inconsistent_rubric_and_authored_check_targets():
     question["solution_spec"]["validation_spec"]["checks"][0]["unit_required"] = True
     with pytest.raises(GradingUnavailable, match="CSV numeric cell specifications"):
         grade(question, upload_request("condition,replicate_count,mean_signal\n"))
+
+
+def test_numeric_grading_strips_blank_and_whitespace_field_units():
+    optional_unit_q = numeric(unit_required=False)
+    required_unit_q = numeric(unit_required=True)
+    # Empty or whitespace unit field must not conflict with a valid inline unit
+    assert grade(optional_unit_q, AttemptRequest(response="80 μmol/min", unit="")).correct
+    assert grade(optional_unit_q, AttemptRequest(response="80 μmol/min", unit="   ")).correct
+    # Whitespace unit field must preserve scaled inline conversion and still reject incompatible inline units
+    assert grade(optional_unit_q, AttemptRequest(response="0.08 mmol/min", unit="   ")).correct
+    wrong_inline = grade(optional_unit_q, AttemptRequest(response="80 kg", unit="   "))
+    assert not wrong_inline.correct and wrong_inline.feedback.diagnosis == "unit_mistake"
+    # Required-unit questions still accept a valid inline unit when the separate field unit is whitespace
+    assert grade(required_unit_q, AttemptRequest(response="80 μmol/min", unit="   ")).correct
+    # Whitespace unit field on a plain numeric optional-unit answer must still inherit authored unit
+    assert grade(optional_unit_q, AttemptRequest(response="80", unit="   ")).correct
+
+    # Whitespace unit field must NOT bypass unit_required=True on dimensionless authored units like rad
+    rad_q = {
+        "id": "rad-item",
+        "type": "numeric",
+        "prompt": "Compute phase angle in rad.",
+        "points": 1,
+        "objective_ids": ["obj"],
+        "solution_spec": {
+            "answer": 1.5,
+            "unit": "rad",
+            "tolerance": 0.05,
+            "unit_required": True,
+        },
+        "feedback": {"hint": "Include rad.", "lesson_ids": ["l1"], "misconception_ids": []},
+    }
+    blank_rad = grade(rad_q, AttemptRequest(response="1.5", unit="   "))
+    assert not blank_rad.correct and blank_rad.feedback.diagnosis == "unit_mistake"
+    valid_rad = grade(rad_q, AttemptRequest(response="1.5", unit=" rad "))
+    assert valid_rad.correct

@@ -1,0 +1,11 @@
+calibrant_id,data_status,instrument_id,theo_mz,rep_1_t_us,rep_2_t_us,rep_3_t_us,model_t_us,cal_mz,mass_error_ppm,qc_status,notes
+TOF_01,synthetic-original,SynTOF-L1,100.0000,8.4998,8.5000,8.5002,8.5000,100.0000,0.00,ok,low-mass calibrant matching t = 0.5000 + 0.8000*sqrt(m/z)
+TOF_02,synthetic-original,SynTOF-L1,225.0000,12.4998,12.5000,12.5002,12.5000,225.0000,0.00,ok,calibrant at sqrt(m/z) = 15.0 matching exact quadratic time-of-flight axis
+TOF_03,synthetic-original,SynTOF-L1,400.0000,16.4998,16.5000,16.5002,16.5000,400.0000,0.00,ok,mid-low calibrant at sqrt(m/z) = 20.0 matching model_t_us = 16.5000
+TOF_04,synthetic-original,SynTOF-L1,625.0000,20.4998,20.5000,20.5002,20.5000,625.0000,0.00,ok,mid-range calibrant at sqrt(m/z) = 25.0 matching model_t_us = 20.5000
+TOF_05,synthetic-original,SynTOF-L1,900.0000,24.4998,24.5000,24.5002,24.5000,900.0000,0.00,ok,checkpoint row at m/z = 900.0 matching model_t_us = 24.5000 and 0.00 ppm error
+TOF_06,synthetic-original,SynTOF-L1,1225.0000,28.4998,28.5000,28.5002,28.5000,1225.0000,0.00,ok,upper-mid calibrant at sqrt(m/z) = 35.0 matching model_t_us = 28.5000
+TOF_07,synthetic-original,SynTOF-L1,1600.0000,32.4998,32.5000,32.5002,32.5000,1600.0000,0.00,ok,high-mass checkpoint calibrant at m/z = 1600.0 matching model_t_us = 32.5000
+TOF_08,synthetic-original,SynTOF-L1,2025.0000,36.4998,36.5000,36.5002,36.5000,2025.0000,0.00,ok,upper-range calibrant at sqrt(m/z) = 45.0 matching model_t_us = 36.5000
+TOF_09,synthetic-original,SynTOF-L1,1024.0000,26.1000,,,26.1000,1024.0000,0.00,missing-replicates,missing rep_2_t_us and rep_3_t_us entries; preserve blanks and never zero-fill
+TOF_10,synthetic-original,SynTOF-L1,900.0000,24.5046,24.5048,24.5050,,,,detector-saturation-shift,TDC dead-time pulse pileup shifts arrival centroid late by +4.8 ns (+400 ppm apparent mass bias); quarantine from calibration fit

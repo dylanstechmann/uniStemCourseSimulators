@@ -33,7 +33,11 @@ Use a repeatable daily observation routine:
 3. Mark and selectively remove the displayed differentiated areas when the local procedure calls for manual removal, avoiding unnecessary damage to neighbouring colonies.
 4. Record what was removed and any residual or recurrent pattern. Manual removal is a local maintenance action, not proof that the culture is genetically stable, uncontaminated or functionally pluripotent.
 
-**Worked example: residual differentiated area.** A synthetic 240 mm² colony panel contains 18 mm² judged differentiated. The initial fraction is 18/240 × 100 = 7.50%. Manual removal addresses 15 mm², leaving 3 mm². Residual differentiated area = (18 − 15)/240 × 100 = **1.25%**, not 5.00% and not zero merely because most of the affected area was removed.
+**Worked example: residual differentiated area.** A synthetic 240 mm² colony panel contains 18 mm² judged differentiated. The initial fraction is 18/240 × 100 = 7.50%. Manual removal addresses 15 mm², leaving 3 mm². Residual differentiated area = (18 − 15)/240 × 100 = **1.25%**, not 5.00% and not zero merely because most of the affected area was removed. Symbolically, for total panel area $A_{\text{panel}}$, initial differentiated area $A_{\text{diff}}$, and removed area $A_{\text{rem}}$:
+
+$$
+f_{\text{diff,init}} = \frac{A_{\text{diff}}}{A_{\text{panel}}} \times 100\%, \qquad f_{\text{diff,res}} = \frac{A_{\text{diff}} - A_{\text{rem}}}{A_{\text{panel}}} \times 100\%
+$$
 
 ## 3. Feeding, observation and density are linked decisions
 
@@ -51,7 +55,11 @@ The ordinary adherent-line habit of making a single-cell suspension is not the d
 
 Prepare the destination matrix before the clump passage, distribute the suspension evenly, and record the method and allocation. Counting clumps for this exercise is an arithmetic panel, not an estimate of cell number, viability or future colony formation.
 
-**Worked example: clump allocation.** A synthetic harvest panel contains 156 small clumps for six destination wells. An even allocation is 156/6 = **26 clumps per well**. Twelve wells at 26 clumps per well would require 312 clumps and is impossible with the displayed panel. The simulator's 2–3 triturations and six-well allocation are teaching choices, not a transferable reagent protocol.
+**Worked example: clump allocation.** A synthetic harvest panel contains 156 small clumps for six destination wells. An even allocation is 156/6 = **26 clumps per well**. Twelve wells at 26 clumps per well would require 312 clumps and is impossible with the displayed panel. The simulator's 2–3 triturations and six-well allocation are teaching choices, not a transferable reagent protocol. Summarizing the synthetic three-day density schedule ($d_0 = 42\%$, daily step $\Delta d = 18\%$), even clump allocation across $W$ destination wells, and periodic QC interval $\Delta P_{\text{QC}}$:
+
+$$
+d_k = d_0 + (k - 1)\,\Delta d, \qquad n_{\text{well}} = \frac{N_{\text{clumps}}}{W}, \qquad P_{\text{next}} = P_{\text{prev}} + \Delta P_{\text{QC}}
+$$
 
 ## 5. Intake QC controls release from quarantine
 

@@ -1,4 +1,4 @@
-"""Cell Culture Practice 0.6.0: independent keys, sourced statements, simulator agreement and partial scope.
+"""Cell Culture Practice 0.7.0: independent keys, sourced statements, simulator agreement and partial scope.
 
 Lesson 1 keys are exact source-based integers; lesson 4 numeric keys are recomputed from dilution, chamber
 geometry and Poisson counting. Phases A/B preserve exact medium, passage, cryopreservation and contamination keys.
@@ -302,7 +302,7 @@ def test_honest_partial_scope_and_policy():
         "cell-culture-practice-1", "cell-culture-practice-4", "cell-culture-practice-2", "cell-culture-practice-3",
         "cell-culture-practice-5", "cell-culture-practice-6", "cell-culture-practice-7", "cell-culture-practice-8"]
     assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]) == (
-        "0.6.0", "partial", {"status": "unreviewed", "reviewed_version": None, "reviewers": []})
+        "0.7.0", "partial", {"status": "unreviewed", "reviewed_version": None, "reviewers": []})
     assert MANIFEST["grading_policy"]["mode"] == "formative-only" and not MANIFEST["grading_policy"]["categories"]
     assert [a["mode"] for a in MANIFEST["assessments"]] == ["practice"] * 8
     assert MANIFEST["duration"]["instructional_weeks"] == 8
@@ -538,7 +538,9 @@ def test_phase_b_history_is_preserved_in_the_joint_release():
     assert len(history) == 1
     stated(history[0]["summary"], "lessons 5 and 6 jointly in Phase B", "72 items and 92 practice points",
            "24 cards and six cases", "Partial, unreviewed and formative-only")
-    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.6.0"]
+    assert [entry["version"] for entry in MANIFEST["history"]] == [
+        "0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0"
+    ]
 
 
 @pytest.mark.parametrize("bank", [CRYOPRESERVATION_BANK, CONTAMINATION_BANK])
@@ -931,7 +933,7 @@ def test_records_reading_case_sources_and_no_simulator_boundary():
     assert "#/bench/" not in json.dumps(module)
     stated(RECORDS_READING, "no bench protocol and no simulator model")
     protocol_files = list((ROOT / "content/bench/protocols").glob("*.json"))
-    assert len(protocol_files) == 41
+    assert len(protocol_files) == 44
     assert all("records" not in path.name and "traceability" not in path.name for path in protocol_files)
     case = next(case for case in CASES if case["id"] == "cell-culture-practice-8:case")
     stated(case["rubric"][0]["criterion"], "log₂(2.40/0.60) = 2", "12.0")
@@ -1034,3 +1036,23 @@ def test_cell_culture_practice_symbolic_and_graph_items_grade():
             "cell-culture-practice-3:graph-seed-inoculum-vs-target-cells",
         ),
     )
+
+
+def test_cell_culture_practice_katex_math_format_and_display_blocks():
+    assert MANIFEST["accessibility"]["math_format"] == "latex-with-text-alternative"
+    display_block = re.compile(r"(?m)^\$\$\n[\s\S]+?\n\$\$$")
+    inline_math = re.compile(r"(?<!\$)\$(?!\$)[^$\n]+\$(?!\$)")
+    readings = {
+        "01-aseptic-technique.md": ASEPTIC_READING,
+        "02-media-supplements-and-reagent-preparation.md": MEDIA_READING,
+        "03-passaging-adherent-and-suspension-cells.md": PASSAGE_READING,
+        "04-counting-cells-and-viability.md": COUNTING_READING,
+        "05-cryopreservation-and-thawing.md": CRYOPRESERVATION_READING,
+        "06-contamination-mycoplasma-and-authentication.md": CONTAMINATION_READING,
+        "07-human-pluripotent-stem-cells.md": HPSC_READING,
+        "08-records-and-traceability.md": RECORDS_READING,
+    }
+    for name, text in readings.items():
+        assert text.count("$$") >= 4 and text.count("$$") % 2 == 0, name
+        assert len(display_block.findall(text)) >= 2, name
+        assert inline_math.search(text), name

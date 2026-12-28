@@ -1,6 +1,6 @@
 # Embedded Systems
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.4.0.**
 
 First-principles quantitative embedded systems engineering connecting memory-mapped I/O (`volatile` semantics, alignment, atomic `BSRR`), clock-tree PLL synthesis and timer/PWM resolution, NVIC interrupt preemption latency and critical-section jitter, DMA bus offload and lock-free SPSC ring buffers, UART baud-rate drift, SPI setup/hold and I2C open-drain pull-up sizing, CAN bit timing and bit-stuffing arbitration, SAR ADC quantization/aperture-jitter/settling, fixed-point Q-format scaling and control delay, RTOS Rate Monotonic (RMS/RTA) and EDF/IPCP schedulability, windowed watchdogs/CRC/SECDED fault containment, low-power duty cycling, and end-to-end WCET/power audit trade-offs across synthetic models.
 
@@ -30,17 +30,17 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 5 | [Asynchronous Serial Communication: UART Framing, Baud-Rate Tolerance & Clock Drift](modules/05-uart-framing-baud-drift.md) | 8 | 5 |
 | 6 | [Synchronous & Wired-AND Buses: SPI Timing Margins and I2C Open-Drain Pull-Ups](modules/06-spi-timing-i2c-pullups.md) | 7 | 5 |
 | 7 | [Real-Time Field Buses: CAN Bit Timing, Bit-Stuffing Overhead & Non-Destructive Arbitration](modules/07-can-bit-timing-arbitration.md) | 7 | 5 |
-| 8 | [Mixed-Signal Front Ends: SAR ADC Quantization, Aperture Jitter, ENOB & DAC Reconstruction](modules/08-adc-quantization-aperture-jitter.md) | 7 | 5 |
+| 8 | [Mixed-Signal Front Ends: SAR ADC Quantization, Aperture Jitter, ENOB & DAC Reconstruction](modules/08-adc-quantization-aperture-jitter.md) | 8 | 5 |
 | 9 | [Fixed-Point Arithmetic, Q-Format Scaling, Saturation & Digital Control Loop Timing](modules/09-fixed-point-q-format-control.md) | 7 | 5 |
 | 10 | [Real-Time Scheduling I: Cyclic Executives, Rate Monotonic (RMS) & Response-Time Analysis](modules/10-rtos-rms-response-time.md) | 7 | 5 |
 | 11 | [Real-Time Scheduling II: EDF Schedulability, Sporadic Servers & Priority Inheritance/Ceiling](modules/11-rtos-edf-priority-inheritance.md) | 7 | 5 |
-| 12 | [Fault Containment: Windowed Watchdogs, CRC Error Detection & Memory Parity/ECC](modules/12-watchdogs-crc-fault-containment.md); [Virtual Lab: Synthetic Firmware Timing, Bus Framing & ADC Trace Reconciliation](labs/embedded-firmware-traces-lab.md) | 13 | 9 |
+| 12 | [Fault Containment: Windowed Watchdogs, CRC Error Detection & Memory Parity/ECC](modules/12-watchdogs-crc-fault-containment.md); [Virtual Lab: Synthetic Firmware Timing, Bus Framing & ADC Trace Reconciliation](labs/embedded-firmware-traces-lab.md) | 14 | 9 |
 | 13 | [Low-Power Duty Cycling, Sleep State Transitions & Battery Lifetime Budgets](modules/13-low-power-duty-cycling-energy.md); [Coupled Embedded Node Timing, Power & Reliability Audit Project Guide (Optional, Ungraded)](assignments/embedded-node-audit-project-guide.md) | 12 | 8 |
 | 14 | [Cumulative Quantitative Synthesis: End-to-End WCET, Jitter & Energy Budgeting](modules/14-cumulative-wcet-jitter-synthesis.md); [Case Analysis: Timing Degeneracy, Missing-Channel Risks & Model Identifiability](modules/15-timing-identifiability-case-analysis.md) | 12 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and hardware/timing confounder diagnostics), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, including 2 symbolic and 2 interactive graph items added in 0.3.0, with 17 seeded `authored-variants-v1` variants preserved across baseline numeric items plus 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV firmware timing/bus/ADC virtual lab (`labs/embedded-firmware-traces-lab.md`), 1 optional coupled embedded-node audit project guide (`assignments/embedded-node-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries (expanded with quantitative RMS-vs-EDF, priority-inversion vs. DMA/cache jitter, and ADC/fixed-point noise-budget identifiability checks). All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and hardware/timing confounder diagnostics), 120 public practice items (numeric, symbolic, interactive graph, data interpretation, multi-criterion structured analytic-rubric, multiple-select, and single-choice, including 2 symbolic and 2 interactive graph items added in 0.3.0 and 2 multi-criterion structured analytic-rubric items added in 0.4.0 covering ADC Nyquist/DMA/ISR jitter budgeting and windowed watchdog fail-safe timing margins, with 17 seeded `authored-variants-v1` variants preserved across baseline numeric items plus 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV firmware timing/bus/ADC virtual lab (`labs/embedded-firmware-traces-lab.md`), 1 optional coupled embedded-node audit project guide (`assignments/embedded-node-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries (expanded with quantitative RMS-vs-EDF, priority-inversion vs. DMA/cache jitter, and ADC/fixed-point noise-budget identifiability checks). All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

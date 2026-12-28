@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { api, errorMessage } from "../api";
+import { downloadTextFile } from "../downloadFile";
 import { clearPinnedTrackIds } from "../pinnedTracks";
 import type { ResolvedTheme, ThemePreference } from "../theme";
 import type { Session } from "../types";
@@ -81,15 +82,17 @@ export function AccountPanel({
     setError("");
     try {
       const data = await api.exportData();
-      const url = URL.createObjectURL(
-        new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }),
+      const ok = downloadTextFile(
+        "uni-stem-course-simulators-learner-data.json",
+        JSON.stringify(data, null, 2),
+        "application/json",
+        "Learner data export download failed",
       );
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = "uni-stem-course-simulators-learner-data.json";
-      link.click();
-      URL.revokeObjectURL(url);
-      setMessage("Learner data exported. Keep the downloaded file private.");
+      if (ok) {
+        setMessage("Learner data exported. Keep the downloaded file private.");
+      } else {
+        setError("Unable to start the learner data download in this browser.");
+      }
     } catch (error) {
       setError(errorMessage(error));
     } finally {

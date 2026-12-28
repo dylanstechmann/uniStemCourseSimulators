@@ -40,6 +40,16 @@ const WORKSPACE_SHORTCUTS: QuickJumpItem[] = [
       "my learning dashboard enrolled progress due cards bookmarks workspace",
   },
   {
+    key: "workspace:review",
+    kind: "Workspace",
+    title: "Daily review",
+    subtitle: "Cross-course spaced retrieval cards across your enrollments",
+    href: "#/review",
+    titleLower: "daily review",
+    haystack:
+      "daily review cards flashcards spaced retrieval queue cross-course workspace",
+  },
+  {
     key: "workspace:notes",
     kind: "Workspace",
     title: "My notes",

@@ -625,6 +625,7 @@ describe("bench practice", () => {
       expect(copyBtn).toBeEnabled();
 
       const status = screen.getByRole("status");
+      expect(status).not.toHaveAttribute("aria-live");
       expect(copyBtn.contains(status)).toBe(false);
       expect(status.textContent).toBe("Copied seed");
 
@@ -735,9 +736,15 @@ describe("bench practice", () => {
       expect(writeText).toHaveBeenCalledWith(
         `${window.location.origin}${window.location.pathname}#/bench/${encodeURIComponent(protocol.id)}?seed=777&mode=practice`,
       );
-      expect(within(copyControl).getByRole("status").textContent).toBe(
-        "Copied replay link",
-      );
+      const replayStatus = copyControl.querySelector(
+        ".copy-status",
+      ) as HTMLElement;
+      expect(replayStatus).toHaveAttribute("aria-live", "polite");
+      expect(replayStatus).toHaveAttribute("aria-atomic", "true");
+      expect(
+        replayStatus.querySelector('[role="status"], [aria-live]'),
+      ).toBeNull();
+      expect(replayStatus.textContent).toBe("Copied replay link");
 
       // Invalid seed and mode fall back gracefully to blank seed + guided mode
       rerender(
@@ -845,9 +852,15 @@ describe("bench practice", () => {
       );
       expect(md).toContain("Hidden seal leak of 2%.");
       expect(md).toContain("Fit a new tip");
-      expect(within(copyControl).getByRole("status").textContent).toBe(
-        "Copied debrief",
-      );
+      const debriefStatus = copyControl.querySelector(
+        ".copy-status",
+      ) as HTMLElement;
+      expect(debriefStatus).toHaveAttribute("aria-live", "polite");
+      expect(debriefStatus).toHaveAttribute("aria-atomic", "true");
+      expect(
+        debriefStatus.querySelector('[role="status"], [aria-live]'),
+      ).toBeNull();
+      expect(debriefStatus.textContent).toBe("Copied debrief");
 
       // Download JSON debrief
       let capturedDownload = "";
@@ -863,13 +876,59 @@ describe("bench practice", () => {
           return originalAppend(...nodes);
         });
 
-      await user.click(
-        screen.getByRole("button", { name: "Download debrief (.json)" }),
-      );
+      const downloadBtn = screen.getByRole("button", {
+        name: "Download debrief (.json)",
+      });
+      const downloadControl = downloadBtn.closest(
+        ".copy-control",
+      ) as HTMLElement;
+      expect(downloadControl).not.toBeNull();
+      const downloadStatus = downloadControl.querySelector(
+        ".copy-status",
+      ) as HTMLElement;
+      expect(downloadStatus).toHaveAttribute("aria-live", "polite");
+      expect(downloadStatus).toHaveAttribute("aria-atomic", "true");
+      expect(downloadStatus).toHaveAttribute("data-state", "idle");
+
+      vi.useFakeTimers();
+      act(() => {
+        fireEvent.click(downloadBtn);
+      });
       expect(createObjectURL).toHaveBeenCalledTimes(1);
       const blob = createObjectURL.mock.calls[0][0] as Blob;
       expect(blob).toBeInstanceOf(Blob);
       expect(blob.type).toContain("application/json");
+      expect(capturedDownload).toBe(`${protocol.id}-seed-31415-debrief.json`);
+      expect(anchorClick).toHaveBeenCalledTimes(1);
+      expect(downloadBtn).toHaveAttribute("data-downloaded", "");
+      expect(downloadStatus).toHaveAttribute("data-state", "downloaded");
+      expect(downloadStatus.textContent).toBe("Downloaded debrief JSON.");
+      expect(revokeObjectURL).not.toHaveBeenCalled();
+
+      // Repeat click appends \u00A0 for VoiceOver live-region dedup
+      act(() => {
+        fireEvent.click(downloadBtn);
+      });
+      expect(downloadStatus.textContent).toBe("Downloaded debrief JSON.\u00A0");
+
+      // Failure path when URL.createObjectURL throws announces Download failed
+      const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+      createObjectURL.mockImplementationOnce(() => {
+        throw new Error("Blob blocked");
+      });
+      act(() => {
+        fireEvent.click(downloadBtn);
+      });
+      expect(downloadBtn).toHaveAttribute("data-failed", "");
+      expect(downloadStatus).toHaveAttribute("data-state", "failed");
+      expect(downloadStatus.textContent).toBe("Download failed");
+      warnSpy.mockRestore();
+
+      act(() => {
+        vi.advanceTimersByTime(10_000);
+      });
+      expect(revokeObjectURL).toHaveBeenCalledWith("blob:mock-debrief");
+      vi.useRealTimers();
       const jsonText = await new Promise<string>((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => resolve(String(reader.result));
@@ -882,11 +941,9 @@ describe("bench practice", () => {
       expect(parsed.run.mode).toBe("practice");
       expect(parsed.debrief.revealed).toEqual(["Hidden seal leak of 2%."]);
       expect(parsed.disclaimer).toMatch(/Formative practice only/);
-      expect(capturedDownload).toBe(`${protocol.id}-seed-31415-debrief.json`);
-      expect(anchorClick).toHaveBeenCalledTimes(1);
-      expect(revokeObjectURL).toHaveBeenCalledWith("blob:mock-debrief");
       appendSpy.mockRestore();
     } finally {
+      vi.useRealTimers();
       Object.defineProperty(navigator, "clipboard", {
         configurable: true,
         value: originalClipboard,

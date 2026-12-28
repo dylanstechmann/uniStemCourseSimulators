@@ -1,6 +1,6 @@
 # Fluid Mechanics Scope Crosswalk
 
-This crosswalk covers `fluid-mechanics` version `0.2.0` (14 proposed weeks, 17 modules/lessons, with Wave 6F quantitative deepening across core modules 1–12 adding first-principles KaTeX proofs, scaling/regime tables, experimental-confounder diagnostics, 12 derivation-level numeric items, 12 retrieval cards, and an expanded multi-regime Case studio rubric). It is an AI-assisted comparison against official public MIT OpenCourseWare, OpenStax, Engineering LibreTexts, and NIST comparator/reference pages checked on 2026-12-14 and updated for 0.2.0 on 2026-12-19. It does not constitute scientific review, university equivalency, accreditation, or engineering licensing qualification.
+This crosswalk covers `fluid-mechanics` version `0.4.0` (14 proposed weeks, 17 modules/lessons, 120 public practice items including 2 multi-criterion structured analytic-rubric items added in 0.4.0, with Wave 6F quantitative deepening across core modules 1–12 adding first-principles KaTeX proofs, scaling/regime tables, experimental-confounder diagnostics, 12 derivation-level numeric items, 12 retrieval cards, and an expanded multi-regime Case studio rubric). It is an AI-assisted comparison against official public MIT OpenCourseWare, OpenStax, Engineering LibreTexts, and NIST comparator/reference pages checked on 2026-12-14 and updated for 0.4.0 on 2026-12-26. It does not constitute scientific review, university equivalency, accreditation, or engineering licensing qualification.
 
 ## Comparator boundaries
 

@@ -98,6 +98,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "cell-culture-practice",
       "cell-culture-stem-cell-lab",
       "stem-cell-biology",
+      "cryobiology-biopreservation-low-temperature-biophysics",
     ],
   },
   {
@@ -180,6 +181,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "nuclear-thermal-hydraulics-materials",
       "radiation-detection-measurement",
       "nuclear-systems-integration-capstone",
+      "plasma-physics-fusion-vacuum-cryogenic-systems",
       "lab-biosafety",
     ],
   },
@@ -244,6 +246,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
     courseIds: [
       "nuclear-thermal-hydraulics-materials",
       "nuclear-engineering",
+      "plasma-physics-fusion-vacuum-cryogenic-systems",
       "heat-mass-transfer",
       "fluid-mechanics",
       "thermodynamics",
@@ -510,6 +513,44 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "radiation-detection-measurement",
       "biophysics",
       "biomedical-engineering-design",
+    ],
+  },
+  {
+    id: "catalytic-packed-bed-rtd-and-selectivity-triage",
+    title: "Catalytic packed-bed RTD, pore-diffusion & selectivity triage",
+    category: "facilities-nuclear",
+    courseIds: [
+      "chemical-reaction-engineering-catalysis-separations",
+      "chemical-process-design-scale-up",
+      "chemical-engineering-foundations",
+      "heat-mass-transfer",
+      "physical-chemistry",
+    ],
+  },
+  {
+    id: "mass-spec-esi-tuning-and-mass-calibration-triage",
+    title: "ESI-TOF mass-spec tuning, mass calibration & vacuum triage",
+    category: "core-science",
+    courseIds: [
+      "mass-spectrometry-proteomics-bioanalytical-instrumentation",
+      "analytical-chemistry",
+      "biochemistry",
+      "epigenetics-multiomics-aging-biomarkers",
+      "cryobiology-biopreservation-low-temperature-biophysics",
+      "plasma-physics-fusion-vacuum-cryogenic-systems",
+    ],
+  },
+  {
+    id: "robotics-kalman-imu-and-compliance-triage",
+    title:
+      "Desktop 2-DOF robot Kalman IMU, encoder latency & compliance triage",
+    category: "automation-electronics-biofab",
+    courseIds: [
+      "optimal-control-state-estimation-robot-manipulation",
+      "computer-vision-perception-autonomous-robotics",
+      "robotics-mechatronics",
+      "feedback-control",
+      "autonomous-labs-automation",
     ],
   },
 ];

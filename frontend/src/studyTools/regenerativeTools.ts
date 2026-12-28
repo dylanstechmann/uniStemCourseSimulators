@@ -806,6 +806,78 @@ const categorySpecs: StudyToolSpec[] = [
       },
     ],
   },
+  {
+    id: "cryo-vitrification-warming-osmotic",
+    equationTex:
+      "\\begin{gathered} \\frac{V}{V_0} = V_b + (1 - V_b)\\frac{M_0}{M}, \\quad S_c = \\frac{B_c}{\\mathrm{CCR}}, \\quad B_w = \\frac{60\\,\\dot{q}_v}{\\rho c_p} \\\\ S_w = \\frac{B_w}{\\mathrm{CWR}}, \\quad \\Delta T_{\\mathrm{rad}} = \\frac{\\dot{q}_v R^2}{6 k} \\; (\\rho c_p = 2.5\\,\\mathrm{J/(cm^3\\cdot K)}) \\end{gathered}",
+    assumptions:
+      "Ideal Boyle–van ’t Hoff osmotic equilibrium for non-permeating solutes (V_b < 1), lumped critical cooling/warming rate ratios, and quasi-steady spherical heat-conduction gradient with fixed aqueous-CPA volumetric heat capacity ρc_p = 2.5 J/(cm³·K) against a synthetic 40 K glassy-fracture screening reference. Limitations: omits coupled Kedem–Katchalsky CPA permeation, temperature-dependent viscosity/conductivity, latent-heat Stefan fronts, and thermo-mechanical stress concentration. Synthetic cryobiology teaching model only — non-operational, not clinical preservation, organ-transplant, or FDA/AATB tissue-bank certification.",
+    fields: [
+      {
+        id: "vB",
+        label: "Osmotically inactive fraction V_b (0–1)",
+        initial: "0.25",
+        minimum: 0,
+        maximum: 1,
+      },
+      {
+        id: "m0Osm",
+        label: "Isotonic osmolality M₀ (mOsm/kg)",
+        initial: "300",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "mExtOsm",
+        label: "External osmolality M (mOsm/kg)",
+        initial: "900",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "coolRateCMin",
+        label: "Applied cooling rate B_c (°C/min)",
+        initial: "120",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "ccrCMin",
+        label: "CPA critical cooling rate CCR (°C/min)",
+        initial: "25",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "cwrCMin",
+        label: "CPA critical warming rate CWR (°C/min)",
+        initial: "60",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "sarWcm3",
+        label: "Volumetric nanowarming power q_v (W/cm³)",
+        initial: "4.0",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "radiusMm",
+        label: "Sample sphere radius R (mm)",
+        initial: "5.0",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "kGlassWmK",
+        label: "Vitrified conductivity k (W/(m·K))",
+        initial: "0.5",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+    ],
+  },
 ];
 
 export const specs: StudyTool[] = hydrateCategoryTools(
@@ -1470,6 +1542,58 @@ export function calculate(
           label: "Gompertz Mortality Rate Doubling Time (MRDT)",
           value: mrdtYr,
           unit: "yr",
+        },
+      ];
+      break;
+    }
+    case "cryo-vitrification-warming-osmotic": {
+      if (values.vB >= 1) {
+        throw new Error(
+          "Osmotically inactive volume fraction V_b must be strictly less than 1.",
+        );
+      }
+      const rhoCp = 2.5;
+      const vRel =
+        values.vB + (1 - values.vB) * (values.m0Osm / values.mExtOsm);
+      const deltaVPct = (vRel - 1) * 100;
+      const coolMargin = values.coolRateCMin / values.ccrCMin;
+      const warmRateCMin = (60 * values.sarWcm3) / rhoCp;
+      const warmMargin = warmRateCMin / values.cwrCMin;
+      const deltaTRad =
+        (values.sarWcm3 * values.radiusMm * values.radiusMm) /
+        (6 * values.kGlassWmK);
+      const rLimit40Mm = Math.sqrt((240 * values.kGlassWmK) / values.sarWcm3);
+      result = [
+        {
+          label: "Relative equilibrium cell volume V/V₀",
+          value: vRel,
+          unit: "",
+        },
+        { label: "Osmotic volume change ΔV/V₀", value: deltaVPct, unit: "%" },
+        {
+          label: "Cooling vitrification margin B_c/CCR",
+          value: coolMargin,
+          unit: "×",
+        },
+        {
+          label: "Adiabatic nanowarming rate B_w",
+          value: warmRateCMin,
+          unit: "°C/min",
+        },
+        {
+          label: "Warming vitrification margin B_w/CWR",
+          value: warmMargin,
+          unit: "×",
+        },
+        {
+          label: "Spherical conduction gradient ΔT_rad",
+          value: deltaTRad,
+          unit: "K",
+        },
+        {
+          label: "Radius at 40 K screening gradient R_40",
+          value: rLimit40Mm,
+          unit: "mm",
         },
       ];
       break;

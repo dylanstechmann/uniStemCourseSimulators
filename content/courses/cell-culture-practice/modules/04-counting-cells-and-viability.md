@@ -24,6 +24,12 @@ The dye is usually added to the sample before loading, which dilutes it. The **d
 
   dilution factor = (V_sample + V_dye) / V_sample.
 
+When a pre-dilution factor $D_{\text{pre}}$ precedes a dye-mixing step $D_{\text{dye}}$, the factors multiply:
+
+$$
+D_{\text{dye}} = \frac{V_{\text{sample}} + V_{\text{dye}}}{V_{\text{sample}}}, \qquad D_{\text{total}} = D_{\text{pre}} \times D_{\text{dye}}
+$$
+
 Equal volumes (10 µL cells + 10 µL trypan blue) give (10 + 10)/10 = 2. Twenty microlitres of cells with 30 µL of dye give 50/20 = 2.5, not 30/20 = 1.5 and not "1:1.5". When a dense suspension is first diluted in medium, the factors multiply: 100 µL into 900 µL of medium is a factor of 10, and a subsequent equal-volume dye step makes the overall factor 10 × 2 = 20. Record each step and its volumes, not only the final factor.
 
 ## The chamber: geometry and volume
@@ -60,6 +66,12 @@ With an Improved-Neubauer chamber and one large square per chamber,
 
   viability (%) = unstained / (unstained + stained) × 100.
 
+Using chamber square volume $V_{\text{sq}} = 1\ \text{mm} \times 1\ \text{mm} \times 0.1\ \text{mm} = 10^{-4}\ \text{mL}$ across $M$ counted large squares with total included unstained count $N_{\text{live}} = \sum_{j=1}^{M} n_{\text{live},j}$ and stained count $N_{\text{dead}}$:
+
+$$
+C_{\text{viable}} = \frac{N_{\text{live}}}{M\, V_{\text{sq}}}\, D = \bar{n}_{\text{live}} \times 10^{4}\ \text{mL}^{-1} \times D, \qquad \text{Viability (\%)} = \frac{N_{\text{live}}}{N_{\text{live}} + N_{\text{dead}}} \times 100
+$$
+
 Total cells per mL use the mean of all included cells instead. The dilution factor cancels in the viability ratio because stained and unstained cells were diluted together, which is also how Strober presents the calculation.
 
 **Worked example 1: two chambers, twofold dilution.** Ten microlitres of a mixed suspension are combined with 10 µL of trypan blue (dilution factor 2). After the boundary rule, chamber A holds 41 unstained and 5 stained cells in its large square, and chamber B 47 unstained and 7 stained.
@@ -82,6 +94,12 @@ Eight large squares were counted, so the mean unstained count per square is 245/
 Even a perfectly mixed suspension does not place the same number of cells over every square. Student showed that, when cells are distributed at random, the count per square follows what is now called the Poisson distribution, for which the variance equals the mean. He then gave the standard deviation of a mean count over M squares as √(m/M), where m is the mean per square. Since the total number counted is N = mM, the relative standard deviation is √(m/M)/m = 1/√N. As a percentage:
 
   relative counting uncertainty ≈ 100/√N %.
+
+In Poisson counting statistics where variance equals the mean ($\sigma_N^2 = N$, so $\sigma_N = \sqrt{N}$), the relative standard deviation, required square count $M_{\text{req}}$ at mean count $\bar{n}$ per square for target uncertainty $\text{RSD}_{\text{target}}$, and two-chamber disagreement statistic $z_{\text{ch}}$ for counts $a$ and $b$ are:
+
+$$
+\sigma_N = \sqrt{N}, \qquad \text{RSD (\%)} = \frac{\sigma_N}{N} \times 100 = \frac{100}{\sqrt{N}}\%, \qquad M_{\text{req}} = \frac{1}{\bar{n}}\left(\frac{100}{\text{RSD}_{\text{target}}}\right)^2, \qquad z_{\text{ch}} = \frac{|a - b|}{\sqrt{a + b}}
+$$
 
 A count of 100 cells carries about 10%; 400 cells about 5%. Precision improves with the number of cells counted, not with the number of chambers as such. Apply N to the quantity you report. For a total-cell concentration, N is all included cells: 281 in worked example 2, giving 5.97%. For the viable concentration alone, N is the unstained count, 245, giving 6.39%. The bench simulation asks for the total-count value, 100/√(all included cells), as its instructions say.
 

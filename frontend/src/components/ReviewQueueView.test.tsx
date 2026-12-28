@@ -1,7 +1,14 @@
-import { render, screen, within } from "@testing-library/react";
+import { useState } from "react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import type { CardSchedule, ReviewQueue, ReviewQueueCard } from "../types";
+import type {
+  CardRating,
+  CardReviewResult,
+  CardSchedule,
+  ReviewQueue,
+  ReviewQueueCard,
+} from "../types";
 import { describeSchedule } from "./CardRatingControls";
 import { ReviewQueueView } from "./ReviewQueueView";
 
@@ -277,5 +284,265 @@ describe("spaced retrieval review queue", () => {
     await user.keyboard("3");
     await user.keyboard("4");
     expect(onRate).not.toHaveBeenCalled();
+  });
+
+  it("blocks Space and 1–4 shortcuts during IME composition and when a modal dialog is open, and handles focus on Hide answer cleanly", async () => {
+    const user = userEvent.setup();
+    const onRate = vi.fn().mockResolvedValue({
+      card_id: "due-card",
+      lesson_id: "cell-biology-1",
+      rating: "good",
+      schedule: schedule({ interval_days: 6, review_count: 2 }),
+    });
+    const { container } = render(
+      <div>
+        <dialog aria-label="Quick jump">Quick jump modal</dialog>
+        <ReviewQueueView
+          courseId="cell-biology"
+          queue={queue()}
+          enabled
+          onRate={onRate}
+        />
+      </div>,
+    );
+
+    const dialog = container.querySelector("dialog") as HTMLDialogElement;
+    await user.click(screen.getByRole("button", { name: "Focus mode" }));
+
+    // isComposing: true blocks Space before reveal
+    fireEvent.keyDown(window, { key: " ", isComposing: true });
+    expect(screen.queryByText("Back of due-card")).toBeNull();
+
+    // Open <dialog open> blocks Space before reveal
+    dialog.setAttribute("open", "");
+    fireEvent.keyDown(window, { key: " " });
+    expect(screen.queryByText("Back of due-card")).toBeNull();
+    dialog.removeAttribute("open");
+
+    // Reveal answer by clicking Reveal answer -> focus stays on Hide answer button
+    await user.click(screen.getByRole("button", { name: "Reveal answer" }));
+    const hideButton = screen.getByRole("button", { name: "Hide answer" });
+    expect(hideButton).toHaveFocus();
+    expect(screen.getByText("Back of due-card")).toBeInTheDocument();
+
+    // isComposing: true blocks 1–4 after reveal
+    fireEvent.keyDown(window, { key: "3", isComposing: true });
+    expect(onRate).not.toHaveBeenCalled();
+
+    // Open <dialog open> blocks 1–4 after reveal
+    dialog.setAttribute("open", "");
+    fireEvent.keyDown(window, { key: "3" });
+    expect(onRate).not.toHaveBeenCalled();
+    dialog.removeAttribute("open");
+
+    // Space keydown while focused on Hide answer button does NOT double-toggle
+    hideButton.focus();
+    fireEvent.keyDown(hideButton, { key: " " });
+    expect(screen.getByText("Back of due-card")).toBeInTheDocument();
+    expect(hideButton).toHaveAttribute("aria-expanded", "true");
+
+    // Pressing "3" while focused on Hide answer button rates the card immediately
+    await user.keyboard("3");
+    expect(onRate).toHaveBeenCalledTimes(1);
+    expect(onRate).toHaveBeenCalledWith("due-card", "good");
+  });
+
+  it("shares a single focusBusyRef guard between rating button clicks and 1–4 shortcuts so click + key while pending invokes onRate only once", async () => {
+    const user = userEvent.setup();
+    let resolveRate!: (result: CardReviewResult) => void;
+    const pendingRate = new Promise<CardReviewResult>((resolve) => {
+      resolveRate = resolve;
+    });
+    const onRate = vi.fn().mockReturnValueOnce(pendingRate);
+
+    render(
+      <ReviewQueueView
+        courseId="cell-biology"
+        queue={queue()}
+        enabled
+        onRate={onRate}
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Focus mode" }));
+    await user.click(screen.getByRole("button", { name: "Reveal answer" }));
+
+    // Click Good button, then immediately press "3" while onRate is still pending
+    const goodBtn = screen.getByRole("button", { name: /^Good:/ });
+    fireEvent.click(goodBtn);
+    fireEvent.keyDown(window, { key: "3" });
+    expect(onRate).toHaveBeenCalledTimes(1);
+    expect(onRate).toHaveBeenCalledWith("due-card", "good");
+
+    // All rating buttons are disabled while pending
+    for (const btn of within(
+      screen.getByRole("group", { name: "Rate your recall for card due-card" }),
+    ).getAllByRole("button")) {
+      expect(btn).toBeDisabled();
+    }
+
+    await act(async () => {
+      resolveRate({
+        card_id: "due-card",
+        lesson_id: "cell-biology-1",
+        rating: "good",
+        schedule: schedule({ interval_days: 6, review_count: 2 }),
+      });
+      await pendingRate;
+    });
+
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      /Saved “good”\. Next review in 6 days/,
+    );
+  });
+
+  it("restores focus to the next card heading and then section heading on last card while keeping polite status mounted", async () => {
+    const user = userEvent.setup();
+    const rateSpy = vi.fn<(cardId: string, rating: CardRating) => void>();
+
+    function StatefulReviewHarness() {
+      const [currentQueue, setCurrentQueue] = useState<ReviewQueue>(() =>
+        queue(),
+      );
+
+      async function handleRate(
+        cardId: string,
+        rating: CardRating,
+      ): Promise<CardReviewResult> {
+        rateSpy(cardId, rating);
+        const nextSchedule = schedule({
+          interval_days: rating === "easy" ? 10 : 6,
+          last_rating: rating,
+          review_count: 2,
+        });
+        setCurrentQueue((prev) => {
+          const nextDue = prev.due.filter((c) => c.card_id !== cardId);
+          const nextNew = prev.new.filter((c) => c.card_id !== cardId);
+          return {
+            ...prev,
+            counts: {
+              due: nextDue.length,
+              new: nextNew.length,
+              upcoming: prev.counts.upcoming + 1,
+            },
+            due: nextDue,
+            new: nextNew,
+          };
+        });
+        return {
+          card_id: cardId,
+          lesson_id: "cell-biology-1",
+          rating,
+          schedule: nextSchedule,
+        };
+      }
+
+      return (
+        <ReviewQueueView
+          courseId="cell-biology"
+          queue={currentQueue}
+          enabled
+          onRate={handleRate}
+        />
+      );
+    }
+
+    render(<StatefulReviewHarness />);
+
+    await user.click(screen.getByRole("button", { name: "Focus mode" }));
+    await user.click(screen.getByRole("button", { name: "Reveal answer" }));
+
+    // Click rating button on card 1 -> focus moves to card 2 heading and status announces
+    await user.click(screen.getByRole("button", { name: /^Good:/ }));
+    const nextHeading = await screen.findByRole("heading", {
+      name: "Front of new-card",
+      level: 3,
+    });
+    expect(nextHeading).toHaveFocus();
+    expect(document.activeElement).not.toBe(document.body);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      /Saved “good”\. Next review in 6 days/,
+    );
+
+    // Rate the last card -> Focus card unmounts, focus moves to section heading, status remains visible
+    await user.keyboard(" ");
+    expect(screen.getByText("Back of new-card")).toBeInTheDocument();
+    await user.keyboard("4");
+
+    const sectionHeading = await screen.findByRole("heading", {
+      name: "Spaced retrieval review",
+      level: 2,
+    });
+    expect(sectionHeading).toHaveFocus();
+    expect(document.activeElement).not.toBe(document.body);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      /Saved “easy”\. Next review in 10 days/,
+    );
+    expect(rateSpy).toHaveBeenCalledTimes(2);
+  });
+
+  it("handles Focus mode rating rejection by clearing stale status, showing an alert, keeping card revealed, and allowing retry", async () => {
+    const user = userEvent.setup();
+    const goodSchedule = schedule({
+      last_rating: "good",
+      interval_days: 6,
+      review_count: 2,
+    });
+    const onRate = vi
+      .fn<(cardId: string, rating: CardRating) => Promise<CardReviewResult>>()
+      .mockResolvedValueOnce({
+        card_id: "due-card",
+        lesson_id: "cell-biology-1",
+        rating: "good",
+        schedule: goodSchedule,
+      })
+      .mockRejectedValueOnce(new Error("Review server temporarily unavailable"))
+      .mockResolvedValueOnce({
+        card_id: "due-card",
+        lesson_id: "cell-biology-1",
+        rating: "easy",
+        schedule: schedule({
+          last_rating: "easy",
+          interval_days: 10,
+          review_count: 3,
+        }),
+      });
+
+    render(
+      <ReviewQueueView
+        courseId="cell-biology"
+        queue={queue()}
+        enabled
+        onRate={onRate}
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Focus mode" }));
+    await user.click(screen.getByRole("button", { name: "Reveal answer" }));
+
+    // 1. Seed a saved status message first
+    await user.click(screen.getByRole("button", { name: /^Good:/ }));
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      /Saved “good”\. Next review in 6 days/,
+    );
+
+    // 2. Next rating rejects -> stale status clears, alert appears, card stays revealed & enabled
+    await user.click(screen.getByRole("button", { name: "Reveal answer" }));
+    await user.click(screen.getByRole("button", { name: /^Hard:/ }));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Review server temporarily unavailable",
+    );
+    expect(screen.getByRole("status")).toHaveTextContent("");
+    expect(screen.getByText("Back of due-card")).toBeInTheDocument();
+    const easyBtn = screen.getByRole("button", { name: /^Easy:/ });
+    expect(easyBtn).toBeEnabled();
+
+    // 3. Retry via keyboard shortcut succeeds cleanly (proving focusBusyRef reset in finally)
+    await user.keyboard("4");
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      /Saved “easy”\. Next review in 10 days/,
+    );
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(onRate).toHaveBeenCalledTimes(3);
   });
 });

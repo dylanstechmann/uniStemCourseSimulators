@@ -1,8 +1,8 @@
 """Validation and structural tests for promoted Wave 2/3 catalog nodes, parallel plan docs, and validator error codes.
 
-Canonical live totals (22 tracks / 98 courses / 75 tools / 41 benches), JSON Schema validation,
+Canonical live totals (24 tracks / 102 courses / 79 tools / 44 benches), JSON Schema validation,
 track_group partitioning, disjoint stages, global DAG acyclicity, and non-credential disclaimers
-live in tests/content/test_wave18_degree_tracks.py.
+live in tests/content/test_wave19_degree_tracks.py.
 """
 
 from __future__ import annotations
@@ -42,6 +42,8 @@ EXPECTED_TRACK_IDS = {
     "track-water-environmental-regenerative-infrastructure",
     "track-biomedical-imaging-quantitative-diagnostics",
     "track-geroscience-epigenetics-longevity-systems",
+    "track-bioanalytical-proteomics-cryopreservation",
+    "track-plasma-fusion-vacuum-cryogenic-engineering",
 }
 
 WAVE3_PROMOTED_AND_NEW_IDS = {

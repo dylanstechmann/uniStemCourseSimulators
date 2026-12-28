@@ -5749,6 +5749,230 @@
           "2026-12-23 (0.3.0): Original synthetic biophysics interactive graph item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "biophysics-12:single-molecule-calibration-audit-structured",
+      "type": "structured",
+      "prompt": "Complete the three-criterion quantitative reconciliation audit across labs/single-molecule-traces.csv (records SM01–SM06, k_B T = 4.114 pN·nm, 1 mPa·s = 10⁻⁹ pN·s/nm²).",
+      "response_fields": [
+        {
+          "id": "sm04_drift_ratio",
+          "type": "single_choice",
+          "prompt": "In record SM04 (trap_var_nm2 = 102.85 nm², f_c = 1897.4 Hz, a = 500 nm, η = 0.89 mPa·s), how do the independent stiffness estimates k_equip = k_B T / <Δx²> and k_PSD = 2π γ f_c compare, and what artifact does the ratio diagnose?",
+          "options": [
+            "k_equip = 0.1000 pN/nm exceeds k_PSD = 0.0400 pN/nm by 2.50×, indicating camera motion-blur attenuation",
+            "k_equip = 0.0400 pN/nm is 2.50× below k_PSD = 0.1000 pN/nm, diagnosing excess low-frequency drift or compliance variance inflating <Δx²>",
+            "k_equip = 0.0400 pN/nm equals k_PSD = 0.0400 pN/nm once Stokes drag is halved",
+            "Both k_equip and k_PSD equal 0.0500 pN/nm, proving SM04 is calibration-consistent"
+          ],
+          "points": 1
+        },
+        {
+          "id": "sm05_missing_fret_policy",
+          "type": "single_choice",
+          "prompt": "Record SM05 lists trap_var_nm2 = 51.425 nm² and f_c = 1517.9 Hz with blank donor_photons and acceptor_photons (evidence_status = fret-channel-unrecorded). Which quantitative reconciliation action preserves data integrity?",
+          "options": [
+            "Impute I_D = 500 and I_A = 500 from SM04 so E = 0.500 and r = 5.40 nm can be averaged into the cohort",
+            "Substitute I_D = 0 and I_A = 0 to compute E = 0.000 and discard SM05's calibrated trap stiffness",
+            "Retain SM05's consistent trap stiffness (k_equip = k_PSD = 0.0800 pN/nm) and Bell lifetime (2.110 s) while leaving FRET efficiency and distance explicitly unrecorded",
+            "Delete the entire SM05 row from the CSV because any missing optical channel invalidates mechanical measurements"
+          ],
+          "points": 1
+        },
+        {
+          "id": "sm02_bell_timescale_check",
+          "type": "single_choice",
+          "prompt": "For record SM02 (f_c = 1897.4 Hz, k_0 = 0.050 s⁻¹, x‡ = 0.80 nm, F = 10.0 pN), what are the trap relaxation time τ_trap = 1/(2π f_c) and Bell rupture lifetime τ(F), and is temporal aliasing avoided?",
+          "options": [
+            "τ_trap = 0.0839 ms and τ(F) = 2.861 s (ratio ≈ 3.41 × 10⁴), confirming bead equilibration vastly outpaces bond rupture without aliasing",
+            "τ_trap = 8.39 ms and τ(F) = 0.350 s, placing bead relaxation on the same timescale as bond rupture",
+            "τ_trap = 0.0839 ms and τ(F) = 20.0 s because applied force F = 10.0 pN does not alter Bell off-rate",
+            "τ_trap = 1.897 s and τ(F) = 2.861 s, causing severe low-pass aliasing of rupture events"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "biophysics-12-objective-1",
+        "biophysics-12-objective-2",
+        "biophysics-12-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "sm04_drift_ratio",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "sm05_missing_fret_policy",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "sm02_bell_timescale_check",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "sm04_drift_ratio",
+            "criterion": "Quantifies the 2.50× SM04 equipartition-vs-PSD stiffness mismatch and attributes it to excess low-frequency variance.",
+            "points": 1,
+            "evidence": [
+              "k_equip = 0.0400 pN/nm vs k_PSD = 0.1000 pN/nm",
+              "2.50× low-frequency drift or compliance excess"
+            ]
+          },
+          {
+            "id": "sm05_missing_fret_policy",
+            "criterion": "Preserves SM05's blank FRET channel without imputation while retaining valid trap and Bell channels.",
+            "points": 1,
+            "evidence": [
+              "k_equip = k_PSD = 0.0800 pN/nm and τ = 2.110 s retained",
+              "FRET E and r kept explicitly unrecorded"
+            ]
+          },
+          {
+            "id": "sm02_bell_timescale_check",
+            "criterion": "Verifies four-decade timescale separation between SM02 trap relaxation and Bell rupture lifetime.",
+            "points": 1,
+            "evidence": [
+              "τ_trap = 0.0839 ms vs τ(F) = 2.861 s",
+              "ratio ≈ 3.41 × 10⁴ avoids temporal aliasing"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare k_equip and k_PSD in SM04, avoid imputing blank SM05 photon counts, and compute τ_trap = 1/(2π f_c) against 1/k_off(F) in SM02.",
+        "solution": "In SM04, k_equip = 0.0400 pN/nm sits 2.50× below k_PSD = 0.1000 pN/nm due to excess low-frequency variance. In SM05, trap stiffness (0.0800 pN/nm) and Bell lifetime (2.110 s) remain valid while blank FRET channels stay unrecorded. In SM02, τ_trap = 0.0839 ms is 3.41 × 10⁴ times faster than τ(F) = 2.861 s, avoiding temporal aliasing.",
+        "lesson_ids": [
+          "biophysics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-26 (0.4.0): Original synthetic biophysics multi-criterion structured analytic-rubric item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-15:identifiability-discrimination-audit-structured",
+      "type": "structured",
+      "prompt": "Complete the three-criterion quantitative model-discrimination and identifiability audit for synthetic membrane-tether and active-fluctuation assemblies.",
+      "response_fields": [
+        {
+          "id": "tether_degeneracy_break",
+          "type": "single_choice",
+          "prompt": "Two Helfrich models—M1 (κ_b = 40.0 pN·nm, σ = 0.080 pN/nm) and M2 (κ_b = 160.0 pN·nm, σ = 0.020 pN/nm)—both predict tether force F_t = 2π √(2 κ_b σ) = 15.90 pN. What independent observable resolves M1 vs. M2 and by what exact ratio?",
+          "options": [
+            "Averaging 100 repeated force-only pulls at fixed tension reduces σ_F 10-fold and separates κ_b from σ without measuring geometry",
+            "Measuring tether radius gives R_t^(1) = 15.81 nm vs. R_t^(2) = 31.62 nm, a 2.00× separation",
+            "Measuring tether radius R_t = √(κ_b / (2σ)) yields 15.81 nm for M1 vs. 63.25 nm for M2, breaking the κ_b σ product degeneracy by a 4.00× factor",
+            "Tether force alone distinguishes M1 (15.90 pN) from M2 (31.80 pN) because F_t scales linearly with κ_b"
+          ],
+          "points": 1
+        },
+        {
+          "id": "active_fdt_violation",
+          "type": "single_choice",
+          "prompt": "At bath temperature T = 298.0 K and frequency ω = 10.0 rad/s, a synthetic tether exhibits positional PSD S_x(ω) = 8.228 × 10⁻²² m²·s and dissipative susceptibility χ''(ω) = 0.500 m/N. What effective temperature T_eff = ω S_x(ω) / (2 k_B χ''(ω)) results, and what physical conclusion follows?",
+          "options": [
+            "T_eff = 596 K (T_eff / T = 2.00 > 1), proving a violation of the equilibrium fluctuation-dissipation theorem driven by non-thermal active forces",
+            "T_eff = 298 K (T_eff / T = 1.00), confirming passive thermal equilibrium governed solely by bending modulus κ_b",
+            "T_eff = 149 K (T_eff / T = 0.50), implying passive cooling of the solvent bath below room temperature",
+            "T_eff cannot be computed from S_x(ω) and χ''(ω) without first knowing the membrane packing parameter"
+          ],
+          "points": 1
+        },
+        {
+          "id": "nonclinical_scope_gate",
+          "type": "single_choice",
+          "prompt": "Even after orthogonal radius, ALEX stoichiometry, and FDT checks uniquely discriminate competing synthetic biophysical models, which scope boundary remains mandatory across this course?",
+          "options": [
+            "Unique mathematical identifiability automatically validates clinical diagnostic thresholds and FDA/EMA clearance",
+            "All models and datasets remain unreviewed, formative-only synthetic abstractions excluding clinical diagnosis, human dosing, FDA/EMA pathways, and wet-lab calibration procedures",
+            "Passing synthetic model discrimination verifies wet-lab optical-trap alignment and laser safety compliance",
+            "A 4× radius separation establishes university course equivalency and summative academic credit"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "biophysics-15-objective-1",
+        "biophysics-15-objective-2",
+        "biophysics-15-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tether_degeneracy_break",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "active_fdt_violation",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "nonclinical_scope_gate",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "tether_degeneracy_break",
+            "criterion": "Resolves the Helfrich κ_b σ force degeneracy via tether radius R_t = √(κ_b/(2σ)) with exact 4.00× separation.",
+            "points": 1,
+            "evidence": [
+              "R_t^(1) = 15.81 nm vs R_t^(2) = 63.25 nm",
+              "4.00× orthogonal geometric separation"
+            ]
+          },
+          {
+            "id": "active_fdt_violation",
+            "criterion": "Computes T_eff = 596 K (T_eff/T = 2.00) and diagnoses active nonequilibrium FDT violation.",
+            "points": 1,
+            "evidence": [
+              "T_eff = ω S_x / (2 k_B χ'') = 596 K",
+              "T_eff / T = 2.00 > 1 rejects passive equilibrium"
+            ]
+          },
+          {
+            "id": "nonclinical_scope_gate",
+            "criterion": "Enforces unreviewed, formative-only, non-clinical, non-dosing, and non-wet-lab scope boundaries.",
+            "points": 1,
+            "evidence": [
+              "synthetic abstractions only",
+              "excludes clinical diagnosis, FDA/EMA, and wet-lab protocols"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute R_t = √(κ_b/(2σ)) for both models, evaluate T_eff = ω S_x / (2 k_B χ''), and apply the non-clinical scope boundary.",
+        "solution": "M1 gives R_t = 15.81 nm whereas M2 gives R_t = 63.25 nm (a 4.00× ratio breaking the κ_b σ force degeneracy). The spectral ratio yields T_eff = 596 K = 2.00 T, rejecting passive equilibrium. All conclusions stay strictly synthetic, unreviewed, formative-only, and non-clinical.",
+        "lesson_ids": [
+          "biophysics-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-26 (0.4.0): Original synthetic biophysics multi-criterion structured analytic-rubric item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

@@ -682,6 +682,76 @@ const categorySpecs: StudyToolSpec[] = [
       },
     ],
   },
+  {
+    id: "mass-spec-quadrupole-tof-resolution",
+    equationTex:
+      "\\begin{gathered} t = L\\sqrt{\\frac{m}{2 z e V}}, \\quad q = \\frac{4 z e V_{\\mathrm{rf}}}{m r_0^2 \\Omega^2} \\; (\\Omega = 2\\pi f_{\\mathrm{rf}}) \\\\ R = \\frac{m}{\\Delta m}, \\quad \\delta_{\\mathrm{ppm}} = \\frac{m_{\\mathrm{obs}} - m_{\\mathrm{true}}}{m_{\\mathrm{true}}} \\times 10^6 \\end{gathered}",
+    assumptions:
+      "Ideal collision-free linear time-of-flight drift (CODATA u = 1.660539×10⁻²⁷ kg, e = 1.602177×10⁻¹⁹ C) paired with an ideal hyperbolic RF-only quadrupole stability check (a = 0, RF-only low-mass cutoff at Mathieu q = 0.908), FWHM resolving power R = m/Δm, and signed ppm mass accuracy. Limitations: neglects initial spatial/kinetic energy spread, reflectron turnaround, fringing fields, space charge, and isotopic fine structure. Synthetic bioanalytical teaching model only — non-operational, not clinical proteomics validation, analytical method certification, or instrument calibration.",
+    fields: [
+      {
+        id: "massDa",
+        label: "Ion mass m (Da)",
+        initial: "1000",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "chargeZ",
+        label: "Ion charge state z (integer ≥ 1)",
+        initial: "2",
+        minimum: 1,
+        maximum: 100,
+      },
+      {
+        id: "flightLenM",
+        label: "TOF field-free drift length L (m)",
+        initial: "1.5",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "accelVoltV",
+        label: "TOF accelerating voltage V (V)",
+        initial: "20000",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "rfVoltV",
+        label: "Quadrupole RF zero-to-peak voltage V_rf (V)",
+        initial: "400",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "rodRadiusMm",
+        label: "Quadrupole field radius r₀ (mm)",
+        initial: "4.0",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "rfFreqMhz",
+        label: "Quadrupole RF drive frequency f_rf (MHz)",
+        initial: "1.0",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "peakWidthDa",
+        label: "Peak width FWHM Δm (Da)",
+        initial: "0.05",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "massErrorMda",
+        label: "Signed mass error m_obs − m_true (mDa)",
+        initial: "2.0",
+      },
+    ],
+  },
 ];
 
 export const specs: StudyTool[] = hydrateCategoryTools(
@@ -1225,6 +1295,62 @@ export function calculate(
         { label: "Thin-lens image distance si", value: si, unit: "mm" },
         { label: "Lateral magnification M = −si/so", value: mag, unit: "×" },
         { label: "Fluorescence shot+read SNR", value: snr, unit: "" },
+      ];
+      break;
+    }
+    case "mass-spec-quadrupole-tof-resolution": {
+      if (!Number.isInteger(values.chargeZ)) {
+        throw new Error(
+          "Ion charge state z must be an integer between 1 and 100.",
+        );
+      }
+      const uKg = 1.6605390666e-27;
+      const elemCharge = 1.602176634e-19;
+      const qLimit = 0.908;
+      const mz = values.massDa / values.chargeZ;
+      const mzKgPerC = (mz * uKg) / elemCharge;
+      const tofArg = mzKgPerC / (2 * values.accelVoltV);
+      if (!Number.isFinite(tofArg) || tofArg <= 0) {
+        throw new Error(
+          "TOF flight-time ratio m/(2 z e V) underflows or exceeds the calculator’s numeric range.",
+        );
+      }
+      const tofUs = values.flightLenM * Math.sqrt(tofArg) * 1e6;
+      const r0Omega =
+        values.rodRadiusMm * 1e-3 * (2 * Math.PI * values.rfFreqMhz * 1e6);
+      const r0OmegaSq = r0Omega * r0Omega;
+      const qDenom = mzKgPerC * r0OmegaSq;
+      if (!Number.isFinite(qDenom) || qDenom <= 0) {
+        throw new Error(
+          "Quadrupole Mathieu denominator m r₀² Ω² underflows or exceeds the calculator’s numeric range.",
+        );
+      }
+      const mathieuQ = (4 * values.rfVoltV) / qDenom;
+      const rfStable = mathieuQ < qLimit ? 1 : 0;
+      const mzCutoff =
+        (4 * values.rfVoltV * elemCharge) / (qLimit * uKg * r0OmegaSq);
+      const resolvingPower = values.massDa / values.peakWidthDa;
+      const ppmError = (1000 * values.massErrorMda) / values.massDa;
+      result = [
+        { label: "Mass-to-charge ratio m/z", value: mz, unit: "Th" },
+        { label: "Linear TOF drift time t", value: tofUs, unit: "μs" },
+        { label: "Quadrupole Mathieu parameter q", value: mathieuQ, unit: "" },
+        {
+          label: "RF-only stability (1 = q < 0.908, 0 = unstable)",
+          value: rfStable,
+          unit: "",
+        },
+        {
+          label: "RF-only low-mass cutoff (m/z)_min",
+          value: mzCutoff,
+          unit: "Th",
+        },
+        {
+          label: "FWHM resolving power R = m/Δm",
+          value: resolvingPower,
+          unit: "",
+        },
+        { label: "Relative mass error", value: ppmError, unit: "ppm" },
       ];
       break;
     }

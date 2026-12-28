@@ -5605,6 +5605,290 @@
           "Original synthetic robotics-mechatronics formative graph item developed with AI assistance for Wave 13 (0.3.0); no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "robotics-mechatronics-11:impedance-damping-passivity-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion physical interaction and discrete passivity audit for a synthetic 1-DOF digital Cartesian impedance loop (M_d = 2.00 kg, K_d = 500 N/m, B_d = 63.25 N*s/m tuned for free-space zeta_free = 1.00, physical viscous damping b_phys = 2.50 N*s/m, ZOH sample period T_s = 0.0040 s at 250 Hz) contacting an elastic surface (K_e = 1500 N/m) with virtual penetration x_0 - x_e_surf = 0.020 m.",
+      "response_fields": [
+        {
+          "id": "series_contact_force",
+          "type": "single_choice",
+          "prompt": "Using series-spring static equilibrium against K_e = 1500 N/m, what are the steady-state contact force F_ss and elastic surface deflection Delta x_e?",
+          "options": [
+            "F_ss = 10.00 N and surface deflection Delta x_e = 6.67 mm",
+            "F_ss = 7.50 N (with K_eq = 375 N/m) and surface deflection Delta x_e = 5.00 mm",
+            "F_ss = 30.00 N and surface deflection Delta x_e = 20.00 mm",
+            "F_ss = 40.00 N and surface deflection Delta x_e = 26.67 mm"
+          ],
+          "points": 1
+        },
+        {
+          "id": "contact_damping_collapse",
+          "type": "single_choice",
+          "prompt": "Although the robot is critically damped in free air (zeta_free = 1.00), what happens to the transient contact damping ratio zeta_contact once the end-effector engages the K_e = 1500 N/m workpiece?",
+          "options": [
+            "zeta_contact doubles to 2.00 because K_e acts as extra damping",
+            "zeta_contact stays locked at 1.00 because M_d and B_d did not change",
+            "zeta_contact drops to 0.250 because stiffness adds inversely in transient motion",
+            "zeta_contact drops by sqrt(K_d/(K_d + K_e)) = 0.500 to zeta_contact = 0.500 (inducing ~16.3% underdamped contact overshoot)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "discrete_zoh_passivity_limit",
+          "type": "single_choice",
+          "prompt": "Evaluate the Colgate-Schenkel discrete ZOH stiffness energy-leakage term K_d T_s / 2 at T_s = 0.0040 s and diagnose the passivity margin against physical damping b_phys = 2.50 N*s/m and digital damping B_d = 63.25 N*s/m.",
+          "options": [
+            "K_d T_s / 2 = 1.00 N*s/m: low-frequency dissipation (b_phys + B_d = 65.75 > 1.00) passes, yet strict worst-case non-collocated ZOH passivity (b_phys > K_d T_s / 2 + |B_d| = 64.25 N*s/m) is violated, warning of high-frequency buzz if velocity lag is unmitigated",
+            "K_d T_s / 2 = 2.00 N*s/m and both low-frequency and worst-case ZOH passivity criteria pass unconditionally",
+            "K_d T_s / 2 = 125.0 N*s/m, violating even low-frequency passivity at 250 Hz",
+            "Digital ZOH discretization preserves continuous Hogan passivity automatically for any positive K_d and B_d"
+          ],
+          "points": 1
+        },
+        {
+          "id": "hybrid_selection_and_scope",
+          "type": "single_choice",
+          "prompt": "How does Raibert-Craig hybrid control prevent conflicting force and motion commands on a rigid surface, and what safety scope governs this analysis?",
+          "options": [
+            "By setting S = I_6 so force and motion loops both command the surface normal simultaneously, certifying collaborative operation",
+            "By replacing the Jacobian transpose with the undamped pseudoinverse near contact singularities, granting UL 1740 clearance",
+            "By enforcing orthogonal binary selection projectors S(I_6 - S) = 0 so force commands act only along constrained normals while motion commands act along free tangents; this synthetic interaction audit provides no ISO/TS 15066 power-and-force limiting certification, ISO 10218 safeguarding approval, or clinical surgical clearance",
+            "By raising virtual stiffness K_d(t) abruptly while compressed to dissipate energy without an energy tank"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "robotics-mechatronics-11-objective-1",
+        "robotics-mechatronics-11-objective-2",
+        "robotics-mechatronics-11-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "series_contact_force",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "contact_damping_collapse",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "discrete_zoh_passivity_limit",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "hybrid_selection_and_scope",
+            "type": "single_choice",
+            "answer": 2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "series_contact_force",
+            "criterion": "Computes steady-state series-spring contact force and surface deflection.",
+            "points": 1,
+            "evidence": [
+              "K_eq = (500 * 1500) / (500 + 1500) = 375 N/m",
+              "F_ss = 375 * 0.020 = 7.50 N",
+              "Delta x_e = 7.50 / 1500 = 5.00 mm"
+            ]
+          },
+          {
+            "id": "contact_damping_collapse",
+            "criterion": "Quantifies transient contact damping collapse under parallel stiffness K_d + K_e.",
+            "points": 1,
+            "evidence": [
+              "K_d + K_e = 2000 N/m = 4 * K_d",
+              "zeta_contact = 63.25 / (2 * sqrt(2.00 * 2000)) = 0.500",
+              "16.3% underdamped contact overshoot"
+            ]
+          },
+          {
+            "id": "discrete_zoh_passivity_limit",
+            "criterion": "Applies Colgate-Schenkel ZOH passivity term and distinguishes low-frequency vs worst-case criteria.",
+            "points": 1,
+            "evidence": [
+              "K_d T_s / 2 = 500 * 0.0040 / 2 = 1.00 N*s/m",
+              "b_phys + B_d = 65.75 > 1.00 passes low-frequency dissipation",
+              "b_phys = 2.50 < 64.25 violates worst-case non-collocated ZOH passivity"
+            ]
+          },
+          {
+            "id": "hybrid_selection_and_scope",
+            "criterion": "Verifies Raibert-Craig orthogonal projection and non-operational robot safety boundaries.",
+            "points": 1,
+            "evidence": [
+              "orthogonal projectors S(I_6 - S) = 0",
+              "separates constrained force normals from free motion tangents",
+              "no ISO/TS 15066, ISO 10218, or clinical clearance"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check series stiffness K_eq = K_d K_e/(K_d + K_e), parallel contact stiffness K_d + K_e in zeta_contact, ZOH leakage term K_d T_s / 2 against b_phys and |B_d|, and Raibert-Craig orthogonality S(I_6 - S) = 0.",
+        "solution": "Series equilibrium gives K_eq = 375 N/m, F_ss = 7.50 N, and Delta x_e = 5.00 mm; parallel contact stiffness 2000 N/m halves damping to zeta_contact = 0.500 (~16.3% overshoot); ZOH leakage K_d T_s / 2 = 1.00 N*s/m clears low-frequency dissipation (65.75 > 1.00) but fails worst-case non-collocated passivity (2.50 < 64.25 N*s/m); Raibert-Craig enforces S(I_6 - S) = 0 strictly within non-operational teaching scope.",
+        "lesson_ids": [
+          "robotics-mechatronics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic robotics and mechatronics multi-criterion structured analytic-rubric item authored on 2026-12-26 for Wave 19D-2; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-14:manipulability-torque-saturation-budget-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion coupled kinematic-manipulability and drive-saturation trade-off audit for a synthetic planar 2R arm (L_1 = 0.500 m, L_2 = 0.400 m) comparing q_2 = 60.0 deg vs. q_2 = 15.0 deg, driven by a geared servo axis (J_m = 2.00 * 10^-4 kg*m^2, J_L = 0.320 kg*m^2, eta = 0.900, tau_grav = 27.0 N*m, ddq_L = 8.00 rad/s^2, dq_L = 3.50 rad/s, K_t = K_e = 0.250 N*m/A, R_a = 0.800 Ohm, bus limit V_bus = 48.0 V, motor peak torque limit tau_m_max = 1.50 N*m).",
+      "response_fields": [
+        {
+          "id": "manipulability_collapse",
+          "type": "single_choice",
+          "prompt": "How does Yoshikawa manipulability w = L_1 L_2 |sin q_2| change when extending the 2R elbow from q_2 = 60.0 deg to near-singular q_2 = 15.0 deg?",
+          "options": [
+            "w drops 3.35x from 0.1732 m^2 at 60.0 deg down to 0.0518 m^2 at 15.0 deg, amplifying inverse joint velocities dq = J^-1 dx along radial commands",
+            "w rises from 0.1000 m^2 to 0.1932 m^2 because reach approaches L_1 + L_2 = 0.900 m",
+            "w stays constant at L_1 L_2 = 0.200 m^2 independent of elbow angle q_2",
+            "w drops from 0.450 m^2 to 0.225 m^2 (a 2.0x change)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "gear_ratio_torque_ceiling",
+          "type": "single_choice",
+          "prompt": "At baseline gear ratio N = 25.0, what are the reflected inertia mismatch ratio gamma_J = J_L/(N^2 J_m) and peak motor shaft torque tau_m?",
+          "options": [
+            "gamma_J = 0.529 and tau_m = 0.685 N*m (violates inertia matching)",
+            "gamma_J = 6.40 and tau_m = 2.05 N*m (exceeds the 1.50 N*m motor ceiling)",
+            "gamma_J = 2.56 (<= 4.00) and tau_m = 0.0400 + 29.56/22.50 = 1.354 N*m (<= 1.50 N*m peak torque ceiling)",
+            "gamma_J = 2.56 and tau_m = 1.182 N*m (omitting rotor inertia J_m N ddq_L and gear efficiency eta)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "voltage_saturation_bottleneck",
+          "type": "single_choice",
+          "prompt": "To cut peak winding copper loss from 23.46 W at N = 25.0 down to 6.01 W, a designer raises gear ratio to N = 55.0. What happens to required terminal bus voltage V_req = (tau_m/K_t) R_a + K_e N dq_L relative to V_bus = 48.0 V?",
+          "options": [
+            "V_req falls from 26.21 V at N = 25.0 to 18.40 V at N = 55.0 because motor current drops",
+            "V_req rises from 26.21 V at N = 25.0 to 50.32 V at N = 55.0 (48.13 V back-EMF alone plus 2.19 V IR drop), violating the 48.0 V bus ceiling despite lowering tau_m to 0.685 N*m",
+            "V_req stays fixed at 36.0 V because lower IR drop exactly cancels higher back-EMF",
+            "V_req rises to 44.50 V at N = 55.0, clearing the 48.0 V ceiling with 3.50 V margin"
+          ],
+          "points": 1
+        },
+        {
+          "id": "confounder_and_scope",
+          "type": "single_choice",
+          "prompt": "How do posture-dependent manipulability collapse and actuator saturation couple physically, and what non-operational scope applies?",
+          "options": [
+            "Near-singular posture drops force motor back-EMF to zero, removing voltage saturation permanently",
+            "Clearing all five algebraic drive inequalities certifies safe industrial cell operation under ISO 10218",
+            "Increasing link length L_1 shrinks gravitational torque linearly while improving bus voltage margin",
+            "Near q_2 -> 0, collapsing |det J| forces dq = J^-1 dx to spike during radial Cartesian tracking, driving K_e N dq directly into bus-voltage saturation; this synthetic algebraic audit omits PWM dead-time/backlash and confers no ISO 10218, ISO/TS 15066, or CE/UL safety certification"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "robotics-mechatronics-14-objective-1",
+        "robotics-mechatronics-14-objective-2",
+        "robotics-mechatronics-14-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "manipulability_collapse",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "gear_ratio_torque_ceiling",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "voltage_saturation_bottleneck",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "confounder_and_scope",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "manipulability_collapse",
+            "criterion": "Computes exact 2R Yoshikawa manipulability collapse near workspace extension.",
+            "points": 1,
+            "evidence": [
+              "w(60 deg) = 0.200 * 0.8660 = 0.1732 m^2",
+              "w(15 deg) = 0.200 * 0.2588 = 0.0518 m^2",
+              "3.35x drop amplifies radial joint speed demand"
+            ]
+          },
+          {
+            "id": "gear_ratio_torque_ceiling",
+            "criterion": "Evaluates inertia mismatch ratio and coupled peak motor shaft torque at N = 25.",
+            "points": 1,
+            "evidence": [
+              "gamma_J = 0.320 / (625 * 0.0002) = 2.56",
+              "tau_m = 0.0400 + (27.0 + 2.56)/(25 * 0.90) = 1.354 N*m",
+              "clears tau_m_max = 1.50 N*m"
+            ]
+          },
+          {
+            "id": "voltage_saturation_bottleneck",
+            "criterion": "Diagnoses back-EMF bus-voltage saturation trade-off when raising gear ratio N.",
+            "points": 1,
+            "evidence": [
+              "at N = 25: V_req = 4.33 + 21.88 = 26.21 V",
+              "at N = 55: V_bemf = 48.13 V, V_req = 50.32 V > 48.0 V",
+              "thermal improvement triggers bus-voltage saturation bottleneck"
+            ]
+          },
+          {
+            "id": "confounder_and_scope",
+            "criterion": "Links Jacobian singularity speed spike to back-EMF saturation and enforces non-operational scope.",
+            "points": 1,
+            "evidence": [
+              "near-singular q_2 -> 0 spikes dq = J^-1 dx",
+              "elevated dq drives K_e N dq into V_bus saturation",
+              "synthetic model with no ISO 10218 or ISO/TS 15066 certification"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate w = L_1 L_2 |sin q_2|, compute gamma_J and tau_m at N = 25, compare V_req = (tau_m/K_t) R_a + K_e N dq_L at N = 25 vs N = 55 against 48.0 V, and trace how near-singular velocity spikes couple into back-EMF.",
+        "solution": "Manipulability drops 3.35x from 0.1732 m^2 (60 deg) to 0.0518 m^2 (15 deg); at N = 25.0, gamma_J = 2.56, tau_m = 1.354 N*m <= 1.50 N*m, and V_req = 26.21 V <= 48.0 V; raising N to 55.0 cuts P_cu_pk to 6.01 W but pushes back-EMF to 48.13 V and V_req = 50.32 V > 48.0 V; near-singular radial tracking further spikes K_e N dq, strictly within non-operational synthetic educational scope.",
+        "lesson_ids": [
+          "robotics-mechatronics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic robotics and mechatronics multi-criterion structured analytic-rubric item authored on 2026-12-26 for Wave 19D-2; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
     }
   ]
 }

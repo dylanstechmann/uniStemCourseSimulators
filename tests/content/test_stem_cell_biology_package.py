@@ -1,4 +1,4 @@
-"""Stem Cell Biology 0.3.0 package validation, link-only provenance, CSV & independent recalculations."""
+"""Stem Cell Biology 0.4.0 package validation, link-only provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -15,7 +15,10 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
-from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
+from tests.content._symbolic_graph_helpers import (
+    assert_structured_rubric_items,
+    assert_symbolic_and_graph_items,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/stem-cell-biology"
@@ -390,15 +393,16 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_stem_cell_biology_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.4.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
     assert len(MANIFEST["modules"]) == 16 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 48
-    assert len(BANK) == 112 and len(CARDS) == 76 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 76 and len(CASES) == 6
     assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
     assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 2
     for assessment in MANIFEST["assessments"]:
         if assessment["question_ids"]:
             assert assessment["points"] == sum(
@@ -573,5 +577,15 @@ def test_stem_cell_biology_symbolic_and_graph_items_grade():
         (
             f"{CID}-2:graph-critical-clone-survival-vs-time",
             f"{CID}-9:graph-yap-nc-ratio-vs-matrix-stiffness",
+        ),
+    )
+
+
+def test_stem_cell_biology_structured_items_grade_full_partial_and_wrong():
+    assert_structured_rubric_items(
+        BANK,
+        (
+            f"{CID}-12:clonal-kinetics-audit-structured",
+            f"{CID}-15:potency-artifact-audit-structured",
         ),
     )
