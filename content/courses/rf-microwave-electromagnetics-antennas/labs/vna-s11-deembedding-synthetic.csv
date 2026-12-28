@@ -1,0 +1,7 @@
+run_id,data_status,z0_ohm,r_load_ohm,x_load_ohm,alpha_np_m,cable_len_m,gamma_load_mag,measured_gamma_in,notes
+VN1,synthetic-original,50.0,100.0,0.0,0.10,1.00,0.3333,0.2729,complete resistive baseline confirming round-trip coax attenuation factor exp(-2*alpha*L)
+VN2,synthetic-original,50.0,150.0,0.0,0.05,2.00,0.5000,0.4094,complete higher-VSWR baseline confirming length-attenuation product invariance
+VN3,synthetic-original,50.0,50.0,50.0,0.15,1.00,0.4472,0.3313,complete reactive load baseline confirming complex reflection magnitude de-embedding
+VN4,synthetic-original,50.0,75.0,25.0,0.10,1.00,0.2774,,missing VNA reflection sweep due to SOLT open-standard torque dropout; do not impute
+VN5,synthetic-original,50.0,75.0,0.0,0.10,1.00,0.2000,0.4421,severe unmodeled loose SMA connector pin-gap reflection (+170.0% excess over nominal 0.1637 prediction); clean cable de-embedding invalid
+VN6,synthetic-original,50.0,150.0,50.0,0.10,1.00,0.5423,0.4440,complete high-impedance reactive verification run confirming |Gamma_in| = 0.4440

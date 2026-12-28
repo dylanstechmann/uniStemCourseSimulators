@@ -1,0 +1,7 @@
+run_id,data_status,r_grid,f_fine_MPa,f_med_MPa,f_coarse_MPa,F_s,p_obs,measured_gci_pct,notes
+MG1,synthetic-original,2.00,102.80,101.60,96.80,1.25,2.000,0.4864,complete monotonic second-order cold-plate baseline confirming R_conv = 0.250 and GCI = 0.4864%
+MG2,synthetic-original,2.00,89.87,88.97,85.37,1.25,2.000,0.4173,complete refined high-conductivity channel calibration confirming monotonic second-order convergence
+MG3,synthetic-original,1.50,148.50,146.70,142.65,1.25,2.000,1.2121,complete non-integer grid ratio r = 1.50 benchmark verifying general Richardson power-law scaling
+MG4,synthetic-original,2.00,120.40,118.80,112.40,1.25,2.000,,missing fine-mesh GCI entry due to MPI checkpoint I/O timeout; do not impute
+MG5,synthetic-original,2.00,216.00,192.00,180.00,1.25,-1.000,4.6300,unmodeled re-entrant sharp corner stress singularity producing divergent refinement R_conv = 2.00 > 1; smooth asymptotic GCI model invalid
+MG6,synthetic-original,2.00,164.00,161.50,151.50,1.25,2.000,0.6352,complete high-load verification triplet confirming GCI = 0.6352%

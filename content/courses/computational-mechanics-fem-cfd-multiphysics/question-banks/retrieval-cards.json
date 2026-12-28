@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "computational-mechanics-fem-cfd-multiphysics",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-1-card-1",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-1",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-1-objective-1"
+      ],
+      "front": "How does converting a 1D PDE from strong form to weak form change differentiability requirements?",
+      "back": "Integration by parts moves one derivative onto the test function, lowering required regularity from C² to the Sobolev space H¹ so piecewise-linear hat functions with inter-element kinks are admissible."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-1-card-2",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-1",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-1-objective-1"
+      ],
+      "front": "Contrast essential (Dirichlet) and natural (Neumann/Robin) boundary conditions in variational FEM.",
+      "back": "Essential conditions constrain primary variables (u, T) directly in the trial space S (with v = 0 in V); natural conditions constrain fluxes/tractions and enter automatically through the integration-by-parts boundary term."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-1-card-3",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-1",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-1-objective-2"
+      ],
+      "front": "State Galerkin orthogonality and the resulting Pythagorean energy identity for conforming FEM.",
+      "back": "For error e = u − u_h, a(u − u_h, v_h) = 0 for all v_h in V_h, implying ||e||_E² = a(u, u) − a(u_h, u_h) ≥ 0 so conforming displacement FEM underestimates exact strain energy (too stiff)."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-1-card-4",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-1",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-1-objective-2"
+      ],
+      "front": "What optimality guarantee does Céa's lemma provide for symmetric coercive elliptic problems?",
+      "back": "Out of all functions v_h in the discrete subspace V_h, the Bubnov–Galerkin solution u_h achieves the strict minimum possible energy-norm error ||u − u_h||_E."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-1-card-5",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-1",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-1-objective-3"
+      ],
+      "front": "State the optimal smooth H¹ and L² convergence rates for degree-p Lagrange finite elements.",
+      "back": "On smooth elliptic problems, ||u − u_h||_H1 decays as O(h^p) while Aubin–Nitsche duality lifts ||u − u_h||_L2 one full order faster to O(h^(p+1))."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-2-card-1",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-2",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-2-objective-1"
+      ],
+      "front": "Why does an unconstrained 2-node 1D bar element stiffness matrix have rank 1 instead of rank 2?",
+      "back": "A uniform rigid-body translation u₁ = u₂ = c produces zero axial strain and zero stored energy, so [1, 1]ᵀ lies in the null space of k^(e) = (EA/L)[[1, −1], [−1, 1]]."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-2-card-2",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-2",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-2-objective-1"
+      ],
+      "front": "Write the equivalent tip axial stiffness of two 1D bar elements connected in series.",
+      "back": "Compliances add in series: 1/k_eq = L₁/(E A₁) + L₂/(E A₂), yielding k_eq = (E A₁ A₂) / (A₁ L₂ + A₂ L₁)."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-2-card-3",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-2",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-2-objective-1"
+      ],
+      "front": "Write the global x-direction diagonal stiffness k_xx of a 2D truss bar inclined at angle θ.",
+      "back": "Rotating local stiffness EA/L via Tᵀ k_loc T yields k_xx = (EA / L) cos²(θ), k_yy = (EA / L) sin²(θ), and coupling k_xy = (EA / L) cos(θ) sin(θ)."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-2-card-4",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-2",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-2-objective-2"
+      ],
+      "front": "Why do consistent nodal loads outperform naive equal lumping on linearly varying distributed forces?",
+      "back": "Integrating N_i(x) q(x) preserves exact virtual work and resultant centroid location (assigning q₀L/6 and q₀L/3 for q(x) = q₀ x/L) without introducing O(h) moment bias."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-2-card-5",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-2",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-2-objective-3"
+      ],
+      "front": "Compare exact symmetric elimination against the penalty method for Dirichlet boundary enforcement.",
+      "back": "Symmetric elimination shifts column products K_ij g_j to the RHS and enforces u_j = g_j to machine precision with optimal conditioning, whereas penalty springs leak O(k/k_p) error and inflate κ(K) linearly with k_p."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-3-card-1",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-3",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-3-objective-1"
+      ],
+      "front": "Why is the 3-node linear triangle called the Constant Strain Triangle (CST)?",
+      "back": "Its barycentric shape functions N_i(x, y) are strictly linear in x and y, making spatial derivatives ∂N_i/∂x and ∂N_i/∂y—and therefore strain and stress—spatially constant across the entire triangle."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-3-card-2",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-3",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-3-objective-2"
+      ],
+      "front": "Define an isoparametric finite element and explain why it passes the constant-strain patch test.",
+      "back": "An isoparametric element uses the exact same parent shape functions N_i(ξ, η) to interpolate both physical coordinates (x, y) and field variables (u, v), guaranteeing partition of unity and exact linear fields on convex quads."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-3-card-3",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-3",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-3-objective-2"
+      ],
+      "front": "What geometric failure occurs when det(J) ≤ 0 anywhere inside a Q4 isoparametric element?",
+      "back": "The parent-to-physical mapping folds over itself (concave or inverted quad), making J⁻¹ singular and injecting non-physical negative eigenvalues into the global stiffness matrix."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-3-card-4",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-3",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-3-objective-3"
+      ],
+      "front": "State the exact polynomial integration degree of an n-point 1D Gauss–Legendre quadrature rule.",
+      "back": "Because n abscissas and n weights supply 2n degrees of freedom, n-point 1D Gauss–Legendre quadrature integrates every polynomial up to degree 2n − 1 exactly."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-3-card-5",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-3",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-3-objective-3"
+      ],
+      "front": "What are hourglass modes in a 1 × 1 reduced-integration Q4 elasticity element?",
+      "back": "Sampling strain only at (ξ, η) = (0, 0) drops matrix rank from 5 to 3, creating two non-rigid keystone deformation modes with identically zero strain energy that cause wild mesh zigzags without stabilization."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-4-card-1",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-4",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-4-objective-1"
+      ],
+      "front": "Contrast physical geometry and out-of-plane equations for plane stress versus plane strain.",
+      "back": "Plane stress models thin plates (σ_zz = 0, free ε_zz = −ν(ε_xx+ε_yy)/(1−ν)); plane strain models long thick constrained prisms (ε_zz = 0, induced σ_zz = ν(σ_xx+σ_yy) and stiffer D₁₁)."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-4-card-2",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-4",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-4-objective-2"
+      ],
+      "front": "Explain Barlow superconvergence and why analysts must inspect unaveraged FEA stress jumps.",
+      "back": "Continuous C⁰ displacement FEA has discontinuous inter-element stresses; stresses are one order more accurate at Barlow interior Gauss points, and large unaveraged nodal stress jumps directly reveal mesh under-resolution."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-4-card-3",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-4",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-4-objective-3"
+      ],
+      "front": "State the Bathe–Hughes Q4 pure-bending deflection recovery formula and its aspect-ratio scaling.",
+      "back": "R_Q4 = (1 − ν²) / [1 + ((1 − ν)/2)(a/b)²]; bilinear shape functions generate parasitic shear strain γ_xy = −κx whose energy grows quadratically with (a/b)², collapsing recovery below 10% at a/b = 5."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-4-card-4",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-4",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-4-objective-3"
+      ],
+      "front": "Explain why displacement-only linear Q4 and T3 elements suffer volumetric locking as ν approaches 0.5.",
+      "back": "The Lamé ratio λ/G = 2ν/(1 − 2ν) diverges toward infinity, over-constraining pointwise ∇·u = 0 at Gauss points relative to free nodal DOFs and freezing displacements with noisy pressure spikes."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-4-card-5",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-4",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-4-objective-3"
+      ],
+      "front": "Name three proven numerical remedies for shear locking and volumetric locking in solid FEA.",
+      "back": "Upgrade to quadratic Q8/Q9 elements, apply Selective Reduced Integration (SRI / B-bar) using 1-point quadrature only on shear/volumetric terms, or adopt inf–sup-stable mixed u–p elements (such as Q2–P1 Taylor–Hood)."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-5-card-1",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-5",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-5-objective-1"
+      ],
+      "front": "How does elliptic stiffness matrix condition number scale with mesh spacing h for 2nd- and 4th-order PDEs?",
+      "back": "Spectral condition number κ₂(K) scales as O(h⁻²) for second-order elasticity/conduction (4× per halving) and O(h⁻⁴) for fourth-order beam/plate bending (16× per halving)."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-5-card-2",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-5",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-5-objective-1"
+      ],
+      "front": "Compare Conjugate Gradient (CG) and GMRES matrix requirements and 3D memory scaling.",
+      "back": "Both Krylov methods need only O(N) sparse matrix–vector storage (avoiding 3D direct-solver O(N^(4/3)) fill-in); CG requires strictly SPD matrices with short 3-term recurrences, while GMRES handles general nonsymmetric CFD matrices."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-5-card-3",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-5",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-5-objective-2"
+      ],
+      "front": "How does Conjugate Gradient worst-case iteration count depend on condition number κ?",
+      "back": "From ||e_k||_K / ||e_0||_K ≤ 2[(sqrt(κ)−1)/(sqrt(κ)+1)]^k, iterations grow as O(sqrt(κ)) ∝ h⁻¹ without preconditioning."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-5-card-4",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-5",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-5-objective-2"
+      ],
+      "front": "Why does Algebraic Multigrid (AMG) preconditioning achieve near-linear O(N) scalability in 3D?",
+      "back": "AMG builds an algebraic hierarchy of coarser matrix levels where smooth long-wavelength errors become locally oscillatory and damp quickly, keeping κ(M_AMG⁻¹ K) = O(1) independent of mesh spacing h."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-5-card-5",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-5",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-5-objective-3"
+      ],
+      "front": "Compare consistent versus lumped mass matrices in modal FEA and note linear buckling conservatism.",
+      "back": "Consistent mass yields strict Rayleigh–Ritz upper bounds on natural frequencies (ω_C ≥ ω_exact), while diagonal lumped mass simplifies explicit dynamics; linear eigenvalue buckling always gives an unconservative upper bound ignoring imperfections and plasticity."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-6-card-1",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-6",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-6-objective-1"
+      ],
+      "front": "Why does the Finite Volume Method guarantee exact discrete conservation across unstructured grids?",
+      "back": "Integrating via the Gauss divergence theorem expresses cell balances strictly as face fluxes; each interior face uses one shared flux with opposite normal signs (+S_f, −S_f), telescoping to exact zero internal cancellation."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-6-card-2",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-6",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-6-objective-2"
+      ],
+      "front": "Write the over-relaxed non-orthogonal face decomposition and explain why θ_no above 70 degrees is dangerous.",
+      "back": "S_f = E_f + T_f with |E_f| = A_f / cos(θ_no) (implicit) and |T_f| = A_f tan(θ_no) (explicit deferred); above 70°–80°, tan(θ_no) explodes and destabilizes iterations without non-orthogonal correctors."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-6-card-3",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-6",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-6-objective-3"
+      ],
+      "front": "Define equiangle skewness S for unstructured CFD cells and state typical quality ceilings.",
+      "back": "S = max((θ_max − θ_e)/(180 − θ_e), (θ_e − θ_min)/θ_e) where θ_e is 60° (triangles) or 90° (quads); healthy CFD meshes maintain S_max ≤ 0.80 and mean S < 0.30."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-6-card-4",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-6",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-6-objective-3"
+      ],
+      "front": "Write the total height of N geometric boundary-layer inflation layers starting at Δy₁ with growth ratio g.",
+      "back": "Summing the finite geometric series gives H = Δy₁ (g^N − 1) / (g − 1), typically keeping g between 1.10 and 1.25 to preserve spatial accuracy."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-6-card-5",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-6",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-6-objective-1"
+      ],
+      "front": "How does a nonzero global mass-flow imbalance arise in a conservative finite-volume CFD simulation?",
+      "back": "Although the FVM discretization is strictly conservative at the exact discrete fixed point, incomplete iterative convergence of pressure–velocity coupling leaves residual mass mismatch between inlets and outlets."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-7-card-1",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-7",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-7-objective-1"
+      ],
+      "front": "Define the cell Peclet number Pe and state the exact boundedness limit for 1D central differencing.",
+      "back": "Pe = u Δx / α = ρ u Δx / Γ measures cell-scale advection over diffusion; central differencing loses positivity (a_E < 0) and erupts into spatial wiggles whenever |Pe| > 2."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-7-card-2",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-7",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-7-objective-2"
+      ],
+      "front": "Write the modified-equation 1D numerical diffusivity of first-order upwind (FOU) advection.",
+      "back": "Taylor expansion shows FOU solves u φ' = (α + u Δx / 2) φ'', injecting artificial numerical diffusivity Γ_num = u Δx / 2 so total diffusivity inflates by factor (1 + Pe / 2)."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-7-card-3",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-7",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-7-objective-2"
+      ],
+      "front": "When does 2D skew-flow false diffusion vanish and when does it peak on a square grid?",
+      "back": "In de Vahl Davis–Mallinson's formula proportional to sin(2θ), cross-stream false diffusion vanishes when streamlines align with grid lines (θ = 0° or 90°) and peaks at θ = 45° with Γ_false = U Δx / (2 sqrt(2))."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-7-card-4",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-7",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-7-objective-3"
+      ],
+      "front": "State Godunov's order-barrier theorem and explain how TVD flux limiters bypass it.",
+      "back": "Godunov proved no linear monotone advection scheme can exceed 1st order; nonlinear TVD limiters ψ(r) adapt to local gradient ratios r, preserving 2nd-order smooth accuracy while dropping to monotone FOU at extrema (r ≤ 0)."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-7-card-5",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-7",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-7-objective-3"
+      ],
+      "front": "Why should first-order upwind never be trusted for final production CFD heat-transfer or wake results?",
+      "back": "Smooth residuals hide massive O(Δx) artificial numerical diffusion that smears boundary layers, depresses peak temperatures/Nusselt numbers, and blurs recirculation zones."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-8-card-1",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-8",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-8-objective-1"
+      ],
+      "front": "Why is explicit Forward-Time Centered-Space (FTCS) advection unconditionally unstable?",
+      "back": "von Neumann analysis yields |G(θ)|² = 1 + CFL² sin²(θ) > 1 for every CFL > 0 and sin(θ) ≠ 0, causing Fourier errors to amplify exponentially at any positive time step."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-8-card-2",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-8",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-8-objective-1"
+      ],
+      "front": "State the explicit upwind CFL stability condition and its causal physical meaning.",
+      "back": "CFL = c Δt / Δx ≤ 1 ensures the discrete stencil encloses the physical characteristic origin x_j − c Δt so waves cannot leapfrog more than one cell per explicit time step."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-8-card-3",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-8",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-8-objective-2"
+      ],
+      "front": "State the d-dimensional explicit FTCS diffusion stability limit and its 3D refinement cost penalty.",
+      "back": "Fo = α Δt / Δx² ≤ 1/(2d) (1/2 in 1D, 1/4 in 2D, 1/6 in 3D); halving Δx cuts Δt by 4× and raises 3D cells 8×, escalating explicit compute cost 32× per refinement."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-8-card-4",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-8",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-8-objective-3"
+      ],
+      "front": "Contrast A-stability and L-stability between implicit Backward Euler and Crank–Nicolson at high Fo.",
+      "back": "Both are unconditionally A-stable (|G| ≤ 1), but Backward Euler is L-stable (G(π) = 1/(1+4Fo) → 0, damping stiff noise monotonically) whereas Crank–Nicolson has G(π) = (1−2Fo)/(1+2Fo) → −1, causing alternating ringing."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-8-card-5",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-8",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-8-objective-3"
+      ],
+      "front": "Why does unconditional implicit A-stability never guarantee temporal accuracy automatically?",
+      "back": "Stability only prevents numerical blow-up; Δt must still stay small enough to resolve the dominant physical vortex-shedding, thermal-ramp, or structural vibration periods."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-9-card-1",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-9",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-9-objective-1"
+      ],
+      "front": "Why do naive central pressure differences on a collocated grid suffer odd–even pressure checkerboarding?",
+      "back": "Because (p_{i+1} − p_{i−1})/(2Δx) cancels p_i identically, an alternating sawtooth pressure [100, 0, 100, 0] produces zero discrete pressure gradient at every cell center."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-9-card-2",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-9",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-9-objective-1"
+      ],
+      "front": "How does Rhie–Chow momentum interpolation eliminate checkerboards on unstructured collocated grids?",
+      "back": "It adds −(ΔV/a_P)_f [(∂p/∂x)_f^compact − avg(∂p/∂x)_cell] to face velocity, vanishing for smooth linear pressure gradients (preserving 2nd-order accuracy) while damping alternating pressure modes strongly."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-9-card-3",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-9",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-9-objective-2"
+      ],
+      "front": "What approximation defines SIMPLE, why is pressure under-relaxation needed, and does it alter the converged answer?",
+      "back": "SIMPLE drops neighbor velocity corrections Σ a_nb u'_nb so p' over-predicts pressure changes (requiring α_p ≈ 0.3, α_u + α_p ≈ 1), yet at convergence u' → 0 and p' → 0 identically with zero steady error."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-9-card-4",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-9",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-9-objective-3"
+      ],
+      "front": "How does transient PISO differ structurally from steady SIMPLE?",
+      "back": "PISO performs one momentum predictor followed by two pressure-correction Poisson solves per time step, restoring Σ a_nb u'_nb in the second corrector for time-accurate O(Δt³) splitting without under-relaxation."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-9-card-5",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-9",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-9-objective-2"
+      ],
+      "front": "What drives the right-hand side of the SIMPLE pressure-correction Poisson equation?",
+      "back": "The discrete cell continuity mass-imbalance source b_P = Σ ρ A_f u*_f computed from the intermediate momentum-predictor velocity field u*."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-10-card-1",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-10",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-10-objective-1"
+      ],
+      "front": "State the Boussinesq hypothesis and the standard k–ε eddy-viscosity formula.",
+      "back": "Boussinesq models Reynolds stresses linearly via mean strain rate and isotropic turbulent kinematic viscosity ν_t; standard k–ε evaluates ν_t = C_μ k² / ε with C_μ = 0.090."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-10-card-2",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-10",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-10-objective-2"
+      ],
+      "front": "Define dimensionless wall distance y⁺ and list the viscous sublayer, buffer layer, and log-law ranges.",
+      "back": "y⁺ = ρ u_τ y / μ with u_τ = sqrt(τ_w / ρ); viscous sublayer is y⁺ < 5 (u⁺ = y⁺), buffer layer is 5 < y⁺ < 30 (avoid placing first cell here!), and log law is 30 < y⁺ < 300."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-10-card-3",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-10",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-10-objective-2"
+      ],
+      "front": "Compare near-wall y⁺ meshing targets for wall-function k–ε versus wall-resolved k–ω SST.",
+      "back": "Standard wall-function k–ε targets 30 ≤ y⁺ ≤ 100 inside the log law, whereas wall-resolved k–ω SST integrates straight through the viscous sublayer requiring y⁺ ≤ 1.0."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-10-card-4",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-10",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-10-objective-3"
+      ],
+      "front": "Write Kolmogorov length scale η and the 3D spatial grid-count scalings of DNS, WRLES, and WMLES.",
+      "back": "η = L Re^(−3/4); 3D cell counts scale as O(Re^(9/4)) for DNS (177.8× per Re decade), O(Re^(13/7)) for wall-resolved LES, and O(Re¹) for wall-modeled LES."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-10-card-5",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-10",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-10-objective-1"
+      ],
+      "front": "Why can mesh refinement alone never eliminate RANS turbulence modeling error?",
+      "back": "Refining h toward zero eliminates numerical discretization error only; structural assumptions like isotropic Boussinesq eddy viscosity persist as epistemic model error requiring physical validation."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-11-card-1",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-11",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-11-objective-1"
+      ],
+      "front": "State the two interface continuity conditions and the wall Biot number in Conjugate Heat Transfer (CHT).",
+      "back": "At the fluid–solid interface, T_s = T_f and −k_s ∂T_s/∂n = h(T_int − T_b); wall Biot number Bi = h t_w / k_s compares internal solid conductive resistance against external fluid convective resistance."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-11-card-2",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-11",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-11-objective-2"
+      ],
+      "front": "Write the Duhamel–Neumann thermo-elastic stress magnitudes for 1D, 2D biaxial, and 3D confined solids.",
+      "back": "Fully constrained heating ΔT induces E α ΔT (1D rod), E α ΔT / (1 − ν) (2D constrained plate), and E α ΔT / (1 − 2ν) (3D hydrostatic confinement), whereas free uniform heating induces zero stress."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-11-card-3",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-11",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-11-objective-3"
+      ],
+      "front": "How does fluid added mass shift the natural frequency of a submerged elastic cylinder?",
+      "back": "Accelerating entrained fluid adds hydrodynamic mass m_a (= ρ_f π R² L for a cylinder) to structural mass m_s, lowering wet frequency to f_wet = f_dry / sqrt(1 + m_a / m_s)."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-11-card-4",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-11",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-11-objective-3"
+      ],
+      "front": "State the Causin–Gerbeau–Nobile added-mass instability criterion for explicit partitioned FSI.",
+      "back": "Explicit staggered incompressible FSI is unconditionally unstable for ANY Δt whenever fluid added mass exceeds structural mass (m_a / m_s > 1), demanding tight implicit sub-iteration or monolithic coupling."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-11-card-5",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-11",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-11-objective-3"
+      ],
+      "front": "Define reduced velocity U_r for cross-flow vortex-induced vibration (VIV) and its lock-in range.",
+      "back": "U_r = U / (f_n D); resonant VIV lock-in occurs when Strouhal vortex-shedding frequency matches structural natural frequency around U_r ≈ 1/St ≈ 4.5–8.0."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-12-card-1",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-12",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-12-objective-1"
+      ],
+      "front": "Contrast Code Verification, Solution Verification, and Physical Validation in ASME V&V 20.",
+      "back": "Code verification audits bug-free PDE implementation via MMS; solution verification quantifies discretization/iterative error on a target mesh via GCI; validation compares verified outputs with independent experiments."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-12-card-2",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-12",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-12-objective-1"
+      ],
+      "front": "Explain how the Method of Manufactured Solutions (MMS) works without needing an exact physical solution.",
+      "back": "Select a smooth analytical function u_M, apply the PDE operator to compute manufactured source f_M = L(u_M) and BCs, run the code on refined grids, and confirm error decays strictly at formal order O(h^p)."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-12-card-3",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-12",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-12-objective-2"
+      ],
+      "front": "How does three-grid convergence ratio R_conv = (f₂ − f₁)/(f₃ − f₂) classify mesh refinement behavior?",
+      "back": "0 < R_conv < 1 signals monotonic convergence (Richardson/GCI valid); R_conv < 0 signals oscillatory convergence; R_conv ≥ 1 signals divergent refinement or a geometric corner singularity (GCI invalid)."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-12-card-4",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-12",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-12-objective-2"
+      ],
+      "front": "Write the observed order p_obs and Richardson extrapolated value f_ext for constant grid ratio r_g.",
+      "back": "p_obs = ln(|(f₃ − f₂)/(f₂ − f₁)|) / ln(r_g) and f_ext = f₁ + (f₁ − f₂) / (r_g^p_obs − 1)."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-12-card-5",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-12",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-12-objective-3"
+      ],
+      "front": "Write Roache's fine-grid Grid Convergence Index (GCI_fine) and state the safety factor F_s rules.",
+      "back": "GCI_fine (%) = 100 · F_s |f₁ − f₂| / [|f₁| (r_g^p_obs − 1)], using F_s = 1.25 for verified three-grid studies and F_s = 3.0 for unverified two-grid studies."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-13-card-1",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-13",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-13-objective-1"
+      ],
+      "front": "How must missing CSV rows MG4, CP4, and TE4 be governed during virtual-lab reconciliation?",
+      "back": "Keep all missing sensor/solver cells strictly blank (NaN) without zero-filling; any formula evaluated at those inputs must be explicitly labeled as an unverified analytical interpolation."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-13-card-2",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-13",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-13-objective-1"
+      ],
+      "front": "What physical defect breaks smooth Richardson GCI in Virtual Lab row MG5?",
+      "back": "MG5 models an unfilleted sharp re-entrant corner stress singularity (180 → 192 → 216 MPa, R_conv = 2.00 > 1, p_obs = −1), where continuum stress is infinite and smooth GCI is invalid."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-13-card-3",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-13",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-13-objective-2"
+      ],
+      "front": "What numerical stability limit is violated in Virtual Lab breakdown row CP5?",
+      "back": "CP5 runs at CFL = 1.35 > 1.0 and CFL + 2 Fo = 2.10 > 1.0, violating explicit upwind stability and causing a +160% dispersive apparent-diffusivity blow-up."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-13-card-4",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-13",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-13-objective-3"
+      ],
+      "front": "What element defect causes the +150% stress over-prediction in Virtual Lab row TE5?",
+      "back": "TE5 meshes a near-incompressible polymer (ν = 0.495, λ/G = 99) with displacement-only linear Q4 elements, triggering severe volumetric locking cured by mixed u–p or SRI elements."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-14-card-1",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-14",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-14-objective-1"
+      ],
+      "front": "Write the Capital Recovery Factor CRF(r, N_yr) and Levelized Cost Per Simulation (LCPS) formula.",
+      "back": "CRF = r(1+r)^N / [(1+r)^N − 1]; LCPS = (C_hw · CRF + C_lic)/N_cases + N_nodes · t_wall · c_op in synthetic unitless currency (CU/case)."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-14-card-2",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-14",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-14-objective-1"
+      ],
+      "front": "Identify the primary hardware bottleneck of sparse FEA/CFD Krylov solvers on Linux workstations.",
+      "back": "Sparse matrix–vector products in CG/GMRES/AMG are memory-bandwidth bound rather than peak-flop bound, making multi-channel DRAM bandwidth critical alongside zero-license MPI scaling."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-14-card-3",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-14",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-14-objective-2"
+      ],
+      "front": "Write first-order GUM combined relative uncertainty and fractional variance share for a power-law metric.",
+      "back": "u_r(y) = sqrt(Σ (s_i u_r,i)²) and fractional variance share w_i (%) = 100 (s_i u_r,i)² / Σ (s_j u_r,j)², directing validation effort toward the dominant squared uncertainty driver."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-14-card-4",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-14",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-14-objective-3"
+      ],
+      "front": "In the thermo-elastic budget u_r(E)=2%, u_r(α)=3%, u_r(ΔT)=6%, which input dominates stress variance?",
+      "back": "Combined u_r(σ_th) = sqrt(4+9+36) = 7.00%, and ΔT alone drives 36/49 = 73.5% of total variance, making CHT thermal validation far more impactful than tighter E testing."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-15-card-1",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-15",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-15-objective-1"
+      ],
+      "front": "List the five independent verification screens in the Week 13 coupled multiphysics capstone audit.",
+      "back": "1. cfd_numerics (y⁺ ≤ 1, CFL ≤ 0.8, S_max ≤ 0.8); 2. cht_thermal (T_int ≤ 365 K, T_max ≤ 420 K); 3. thermo_structural (SF_y ≥ 1.5, R_FE ≥ 90%); 4. vv_gci (0<R<1, p≥1.5, GCI≤2.5%); 5. compute_econ (t_wall ≤ 8 h, LCPS ≤ 120)."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-15-card-2",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-15",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-15-objective-2"
+      ],
+      "front": "Why does evaluation candidate P_MP_1 fail despite having the lowest LCPS and fastest runtime?",
+      "back": "P_MP_1 uses elongated 5:1 full-integration linear Q4 elements that collapse bending recovery to R_FE = 9.56% (< 90%), exposing a severe parasitic shear-locking trap."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-15-card-3",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-15",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-15-objective-2"
+      ],
+      "front": "Contrast why P_MP_2 passes all five capstone screens while P_MP_4 fails compute_econ.",
+      "back": "P_MP_2 pairs wall-resolved SST, high-k walls, locking-free Q8 FEA, and AMG open-source solving (LCPS 53.06); P_MP_4 has clean physics yet blows walltime (13.6 h) and budget (434.5 CU) on an unpreconditioned commercial solver."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-15-card-4",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-15",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-15-objective-3"
+      ],
+      "front": "State the explicit non-PE and non-safety-certification scope boundary of the capstone audit.",
+      "back": "All capstone CSVs are synthetic-original unreviewed educational screens conferring zero PE stamping, zero ASME BPVC/nuclear qualification, zero FAA/EASA flight certification, zero credit, and zero HR credentialing."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-16-card-1",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-16",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-16-objective-1"
+      ],
+      "front": "Write the 3D uniform mesh-refinement walltime multiplier and compare AMG against unpreconditioned solvers.",
+      "back": "Halving 3D mesh spacing multiplies DOFs 8× and walltime by 8^γ: 10.93× for AMG (γ = 1.15) versus 34.30× for unpreconditioned/direct solvers (γ = 1.70), a 3.14× steeper penalty."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-16-card-2",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-16",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-16-objective-2"
+      ],
+      "front": "Explain how a channel fouling upset on R_MP_1 triggers a coupled two-link failure across CHT and FEA.",
+      "back": "Raising q'' to 280 kW/m² while fouling h to 2400 W/(m²·K) spikes T_int to 421.7 K (cht_thermal fail) and doubles ΔT_mean to 131.3 K, inflating σ_th,m so SF_y falls to 1.143 (thermo_structural fail)."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-16-card-3",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-16",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-16-objective-2"
+      ],
+      "front": "How do you compute the minimum convection floor h_min to restore R_MP_1 after a heat-flux surge?",
+      "back": "Enforce T_int ≤ 365 K via h_min = q'' / (365 − T_b) = 280,000 / 60 = 4666.7 W/(m²·K), which simultaneously reduces ΔT_mean enough to restore SF_y = 1.758 ≥ 1.50."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-16-card-4",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-16",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-16-objective-3"
+      ],
+      "front": "What physical failure mechanisms lie outside steady 1D/algebraic multiphysics synthesis?",
+      "back": "3D turbulent corner hot spots, subcooled nucleate boiling dryout, cyclic Coffin–Manson low-cycle thermal fatigue ratcheting, brazed-joint fracture mechanics, and physical qualification testing."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-17-card-1",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-17",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-17-objective-1"
+      ],
+      "front": "Why does a single-mesh Q4 deflection shortfall leave physical stiffening and shear locking non-identifiable?",
+      "back": "One scalar deflection output for two unknowns (β_K, λ_lock) forms a 1 × 2 sensitivity Jacobian of rank 1 < 2, creating an infinite null-space contour that tighter CG tolerance never resolves."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-17-card-2",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-17",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-17-objective-2"
+      ],
+      "front": "How do orthogonal p-refinement (Q4 to Q8) and h-refinement (halving aspect ratio) restore rank 2?",
+      "back": "Quadratic Q8 removes parasitic shear (∂w_Q8/∂λ_lock = 0, giving SNR = 7.76σ) and halving r_AR changes locking while leaving physical stiffness invariant (SNR = 5.90σ), lifting Jacobian rank to 2."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-17-card-3",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-17",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-17-objective-2"
+      ],
+      "front": "How should an engineer bound structural design margins before verification probes settle M1 versus M2?",
+      "back": "Protect the conservative worst-case envelope across BOTH hypotheses simultaneously: design for M2's full 1.000 mm compliance AND verify M1's clamped bolt-flange root moments."
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics-17-card-4",
+      "lesson_id": "computational-mechanics-fem-cfd-multiphysics-17",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-17-objective-3"
+      ],
+      "front": "Why does passing p-refinement and GCI verification never replace licensed engineering sign-off or physical testing?",
+      "back": "Numerical verification eliminates discretization and locking artifacts only; it cannot validate real boundary conditions, weld defects, or fatigue curves and confers zero PE, ASME BPVC, or FAA/EASA certification."
+    }
+  ]
+}

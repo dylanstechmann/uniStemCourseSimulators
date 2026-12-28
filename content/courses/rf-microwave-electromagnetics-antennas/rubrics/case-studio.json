@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "course_id": "rf-microwave-electromagnetics-antennas",
+  "cases": [
+    {
+      "id": "rf-microwave-electromagnetics-antennas:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 13). Implement the five-link S-band RF front-end, waveguide, LNA, linearity, EMI shielding, and bench economics audit pipeline for assignments/capstone-rehearsal.csv and assignments/capstone-candidates.csv: compute |Γ_L|, VSWR_L, L_pre, Q_L, B_3dB, f_c,10, and r_mode; A_e, P_r,ant, F_cas, T_sys, N_sys, and SNR_out; IIP3_ant and voltage dynamic range SFDR_V; δ_s, S_eff, E_int, and PCB Faraday loop EMF V_loop; and CRF, C_ann, and LCER in synthetic CU. Document exact SI unit conversions and synthetic-original provenance.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-15-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I converted all inputs consistently to SI units (f_0 and B_rx from kHz to Hz, waveguide/slot dimensions from mm to m, loop area from cm² to m², and IIP3 from μJ/s to W) and implemented all five coupled links.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified pre-LNA loss coupling L_pre = exp(2αL)/(1−|Γ_L|²) into both Friis noise factor F_cas and antenna-referred IIP3_ant, sky-temperature T_sys, aperture shielding S_eff, and LCER in synthetic CU.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I preserved synthetic-original provenance tags and explicitly documented standardized physical constants and linearized modeling idealizations.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 13). Reconcile rehearsal designs R_RF_1 and R_RF_2 across all five synthetic teaching screens and verify numerical agreement with assignments/capstone-worked-example.md. Explain physically why R_RF_2 clears linearity_sfdr and bench_econ while failing match_resonator, friis_noise_snr, and emi_shielding.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-15-objective-1",
+        "rf-microwave-electromagnetics-antennas-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced every intermediate SI output for R_RF_1 and R_RF_2 within rounding against assignments/capstone-worked-example.md.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I reported explicit per-link pass/fail flags across all five screens without collapsing failures into an opaque composite score.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I traced R_RF_2's failures directly to its mismatched lossy coax (VSWR = 2.797, L_pre = 2.256), noisy low-gain LNA (F_cas = 5.301, SNR = 236.0), and wide 8.0 mm seam slot / 2.0 cm² PCB loop (S_eff = 6.25, V_loop = 20.13 mV).",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link screening table for evaluation candidates P_RF_1 through P_RF_4, confirm P_RF_2 as the unique all-pass design, propagate independent GUM quadrature uncertainties into Friis received power P_r ∝ P_t · G_t · G_r / R², and diagnose each failing candidate's physical bottleneck.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-15-objective-2",
+        "rf-microwave-electromagnetics-antennas-14-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I calculated all five links accurately for P_RF_1 through P_RF_4 and confirmed P_RF_2 (VSWR = 1.208, F_cas = 1.635, SNR = 1152, IIP3_ant = 3429 μJ/s, SFDR_V = 9059, S_eff = 50.0, LCER = 33.71 CU/run) as the unique all-pass candidate.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I propagated independent GUM uncertainties into Friis P_r (8.485% combined) and verified range R (s_R = −2.0) as the dominant 50.0% variance driver.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I distinguished P_RF_1's high-gain LNA mixer-overload trap (IIP3_ant = 559.5 μJ/s, SFDR_V = 5231) from P_RF_3's overmoded 100 mm waveguide / narrowband coax loss and P_RF_4's split-plane EMI and 32,000 CU BOM excess.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 13). Execute a coupled sensitivity and diagnostic identifiability audit around R_RF_1: perturb R_RF_1 under coax moisture ingress (α: 0.060 → 0.400 m⁻¹) and enclosure EMI gasket degradation (ℓ_slot: 1.50 → 10.0 mm), solve for maximum pre-LNA loss ceiling L_pre,max = 1.563, and prove why a scalar VNA reflection jump |Γ_m| = 0.450 leaves calibration drift e_00 and DUT parasitic detuning |Γ_a| structurally non-identifiable without orthogonal probes.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-15-objective-2",
+        "rf-microwave-electromagnetics-antennas-16-objective-2",
+        "rf-microwave-electromagnetics-antennas-17-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I quantified the α = 0.400 m⁻¹ coax upset (L_pre = 3.435, F_cas = 5.496, SNR collapsing to 226.8) and 10 mm slot upset (S_eff = 4.997, V_loop spiking 6.67× to 6.292 mV).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I derived the pre-LNA loss budget L_pre,max = 1.563 (1.94 dB) and explained the G_1 noise-figure versus cascaded-IIP3 Pareto window.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I proved rank-1 Jacobian deficiency of scalar |Γ_m| and sized orthogonal 50 Ω verification-load (8.33σ) and directional-coupler (6.50σ) diagnostics.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Write a concise non-regulatory safety and scope memo: document at least two physical idealizations in the five-link analytical RF model (such as free-space Friis omitting multipath/atmospheric fading, 1D half-wave slot omitting enclosure cavity resonances, or scalar cascaded IIP3 omitting phase-coherent intermodulation and LO phase noise), propose an analytical bounding check for each, and explicitly disclaim FCC/ITU RF transmitter authorization, medical-MRI SAR safety (IEC 60601-2-33 / FDA), CISPR/MIL-STD-461/CE regulatory EMC certification, RF burn / non-ionizing exposure clearance, PE stamping, academic credit, and HR credentialing.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I documented at least two explicit physical idealizations in the five-link analytical RF/microwave/EMC screening model.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed a concrete educational analytical bounding calculation for each idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed FCC/ITU transmitter authorization, medical-MRI SAR/FDA safety, CISPR/MIL-STD/CE regulatory EMC compliance, RF exposure clearance, PE stamping, academic credit, and HR credentialing.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas:case",
+      "prompt": "During S-band RF coil and front-end checkout on a benchtop VNA, scalar input reflection magnitude jumps abruptly from nominal 0.200 to |Γ_m| = 0.450 (VSWR = 2.636) — explained identically by Model M1 (VNA 1-port directivity calibration drift: e_00 = +0.250 while true DUT stays healthy at |Γ_a| = 0.200, reflected power 4.00%) and Model M2 (true DUT connector/coil parasitic detuning: e_00 = 0 while |Γ_a| shifts to 0.450, reflected power jumping to 20.25% and degrading cascaded receiver noise factor). Prove via sensitivity Jacobian rank why scalar |Γ_m| monitoring is structurally degenerate, compute discrimination SNRs for a precision 50 Ω verification load (σ_Γ = 0.030) and an independent directional-coupler reflected-power sensor (σ_ref = 2.50 pp), report conservative RF drive-power protection bounds prior to resolution, and complete a strict non-regulatory RF/medical-MRI/EMC scope audit.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-13-objective-2",
+        "rf-microwave-electromagnetics-antennas-16-objective-3",
+        "rf-microwave-electromagnetics-antennas-17-objective-1",
+        "rf-microwave-electromagnetics-antennas-17-objective-2",
+        "rf-microwave-electromagnetics-antennas-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I proved Jacobian rank deficiency (rank 1 < 2) for scalar |Γ_m| = e_00 + |Γ_a| and verified both M1 (e_00 = 0.250, |Γ_a| = 0.200) and M2 (e_00 = 0, |Γ_a| = 0.450) produce |Γ_m| = 0.450.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I calculated orthogonal discrimination SNRs for the precision 50 Ω verification load (8.333σ) and directional power coupler (6.500σ), both clearing the 3σ bar.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I explained why running both orthogonal probes catches simultaneous mixed faults (VNA drift plus partial DUT parasitic detuning).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I bounded worst-case PA reverse power (M2's 20.25% reflected fraction) prior to verification and explicitly disclaimed FCC/ITU RF licensing, medical-MRI SAR safety, CISPR/MIL-STD/CE EMC compliance, PE stamping, academic credit, and HR credentialing.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

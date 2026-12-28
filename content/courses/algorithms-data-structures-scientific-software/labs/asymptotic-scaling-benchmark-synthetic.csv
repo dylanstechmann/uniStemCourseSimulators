@@ -1,0 +1,7 @@
+run_id,data_status,n_keys,log2_n,work_ksteps,mode,t_ms,ops_ratio,notes
+A1,synthetic-original,2048,11,22.00,uniform,5.500,1.000,clean uniform random key benchmark establishing linear scaling in n log2 n
+A2,synthetic-original,4096,12,48.00,uniform,12.000,1.000,clean uniform random key benchmark at 4096 keys
+A3,synthetic-original,8192,13,104.00,uniform,26.000,1.000,clean uniform random key benchmark at nominal 8192 keys
+A4,synthetic-original,16384,14,224.00,uniform,,,dropped profiling telemetry packet during benchmark sweep; leave blank and do not impute
+A5,synthetic-original,32768,15,480.00,uniform,120.000,1.000,clean uniform random key benchmark at 32768 keys
+A6,synthetic-original,8192,13,104.00,adversarial_sorted_pivot,416.000,16.000,deterministic last-element pivot breakdown on presorted input degrading to quadratic scaling 16x slower than clean A3

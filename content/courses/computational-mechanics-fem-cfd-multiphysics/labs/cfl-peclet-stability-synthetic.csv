@@ -1,0 +1,7 @@
+run_id,data_status,u_m_s,dx_mm,dt_ms,alpha_m2_s,cfl,peclet,measured_gamma_eff_m2_s,notes
+CP1,synthetic-original,0.20,2.00,2.00,0.00040,0.200,1.000,0.000600,complete stable low-Peclet upwind run confirming effective diffusivity alpha + 0.5*u*dx
+CP2,synthetic-original,0.40,2.00,1.50,0.00050,0.300,1.600,0.000900,complete moderate-Peclet stable run confirming CFL + 2*Fo = 0.675 <= 1.0
+CP3,synthetic-original,0.50,4.00,2.00,0.00100,0.250,2.000,0.002000,complete boundary Pe = 2.00 calibration confirming exact numerical false diffusion doubling
+CP4,synthetic-original,0.30,3.00,2.00,0.00060,0.200,1.500,,missing transient effective-diffusivity log due to telemetry ring-buffer overflow; do not impute
+CP5,synthetic-original,0.90,2.00,3.00,0.00050,1.350,3.600,0.003640,explicit CFL violation (CFL = 1.35 > 1.0 and CFL + 2*Fo = 2.10) triggering dispersive blow-up (+160.0% anomalous apparent diffusivity); stable upwind model invalid
+CP6,synthetic-original,0.60,5.00,2.00,0.00150,0.240,2.000,0.003000,complete coarse-grid verification run confirming Gamma_eff = 0.003000 m^2/s

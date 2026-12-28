@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "course_id": "computational-mechanics-fem-cfd-multiphysics",
+  "cases": [
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 13). Implement the five-link coupled fluid–thermal–structural multiphysics verification audit pipeline for assignments/capstone-rehearsal.csv and assignments/capstone-candidates.csv: compute Re, u_τ, y⁺, and CFL; Bi, T_int, T_max, ΔT_grad, and ΔT_mean; σ_th,m, σ_th,b, σ_p, σ_vM, SF_y, and Bathe–Hughes Q4/Q8 recovery R_FE; R_conv, p_obs, f_ext, and Roache GCI_fine; and t_wall, CRF, C_fix, C_run, and LCPS. Document exact SI unit conversions and synthetic-original provenance.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-15-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I converted all inputs consistently to SI units (Δy₁ in μm, Δx/t_w/L_s in mm, Δt in ms, q'' in kW/m², α in ppm/K, stresses in MPa) and implemented all five coupled screening links.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified y⁺, CFL, Bi, T_int, T_max, σ_vM, Q4/Q8 locking recovery R_FE, three-grid p_obs/f_ext/GCI_fine, parallel t_wall, and LCPS in synthetic CU.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I preserved synthetic-original provenance tags and documented all 1D/algebraic idealizations explicitly.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 13). Reconcile rehearsal workflows R_MP_1 and R_MP_2 across all five synthetic teaching screens and confirm numerical agreement with assignments/capstone-worked-example.md. Explain physically why R_MP_2 passes thermo_structural and vv_gci while failing cfd_numerics, cht_thermal, and compute_econ.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-15-objective-1",
+        "computational-mechanics-fem-cfd-multiphysics-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced every intermediate SI output for R_MP_1 and R_MP_2 within rounding against assignments/capstone-worked-example.md.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I reported explicit per-link pass/fail results across all five screens without collapsing failures into an opaque weighted average.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I traced R_MP_2's failures directly to its coarse wall mesh and time step (y⁺ = 2.36, CFL = 1.40), high flux/low h interface boiling breach (T_int = 375.0 K), and unpreconditioned commercial license cost (LCPS = 258.64 CU/case).",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link screening table for evaluation candidates P_MP_1 through P_MP_4, confirm P_MP_2 as the unique all-pass design, propagate independent GUM quadrature uncertainties into thermo-elastic stress σ_th ∝ E·α·ΔT/(1 − ν), and diagnose each failing candidate's physical or numerical root cause.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-15-objective-2",
+        "computational-mechanics-fem-cfd-multiphysics-14-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I calculated all five links accurately for P_MP_1 through P_MP_4 and confirmed P_MP_2 (Q8 + wall-resolved SST + AMG open-source cluster, LCPS = 53.06 CU/case) as the sole all-pass workflow.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I propagated independent GUM uncertainties into σ_th (7.000% combined) and verified ΔT as the dominant 73.47% variance driver.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I distinguished P_MP_1's 5:1 linear Q4 shear-locking trap (R_FE = 9.56%) from P_MP_3's skewed/over-stressed/unconverged triple failure and P_MP_4's unpreconditioned proprietary solver budget blow-up.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 13). Execute a coupled sensitivity and locking-identifiability audit around R_MP_1: perturb R_MP_1 under a heat-flux and fouling upset (q'' = 280 kW/m², h = 2400 W/(m²·K)) and a 3D 2× uniform mesh refinement (N_DOF: 1.20 → 9.60 M), compute exact cooling restoration floor h_min and 8^γ walltime multipliers, and prove why a single-mesh Q4 deflection shortfall leaves physical stiffening and shear locking non-identifiable without orthogonal p- and h-refinement probes.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-15-objective-2",
+        "computational-mechanics-fem-cfd-multiphysics-16-objective-2",
+        "computational-mechanics-fem-cfd-multiphysics-17-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I quantified the fouling upset (T_int = 421.7 K, σ_vM = 183.7 MPa, SF_y = 1.143, requiring h_min = 4666.7 W/(m²·K) to restore both thermal and structural screens) and 3D refinement walltime surge (23.78 h, LCPS = 237.8 CU/case).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I derived the 3D r_g^(3γ) walltime scaling law contrasting AMG (10.93×) against unpreconditioned solvers (34.30×, 3.14× steeper).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I proved rank-1 Jacobian deficiency of single-mesh Q4 output and evaluated orthogonal p-refinement (7.76σ) and h-refinement (5.90σ) SNRs.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Write a concise non-PE and non-safety-certification scope memo: document at least two physical idealizations in the five-link algebraic verification model (such as 1D uniform CHT omitting 3D manifold corner hot spots and boiling dryout, linear thermo-elastic superposition omitting cyclic Coffin–Manson thermal ratcheting, or smooth GCI omitting re-entrant fillet singularities), propose a concrete analytical bounding check for each, and explicitly disclaim Professional Engineer (PE) stamping, ASME BPVC Section III/VIII or nuclear qualification, FAA/EASA flight-hardware certification, academic credit, and HR credentialing.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I documented at least two explicit physical idealizations in the five-link algebraic multiphysics model.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed a concrete non-operational analytical bounding calculation for each idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed Professional Engineer (PE) stamping, ASME BPVC/nuclear qualification, FAA/EASA flight certification, academic credit, and HR credentialing.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "computational-mechanics-fem-cfd-multiphysics:case",
+      "prompt": "During a structural review of a thin-walled aluminum cooling-channel bracket (ν = 0.30, nominal Euler–Bernoulli reference deflection w₀ = 1.000 mm), a single-mesh linear Q4 FEA run at aspect ratio r_AR = 2.00 reports w_obs = 0.3792 mm — explained identically by Model M1 (real physical bolted-flange stiffening K_eff = 2.637 K₀ on a converged mesh, concentrating clamping root moments) and Model M2 (full-integration linear Q4 parasitic shear locking at r_AR = 2.00 on nominal stiffness K₀, dangerously under-predicting real deflection by 62.1%). Prove via sensitivity Jacobian rank why single-mesh FEA is structurally degenerate even at 10⁻¹⁴ CG tolerance, compute orthogonal discrimination SNRs for Probe 1 (Q4 → Q8 p-refinement, σ_p = 0.080 mm) and Probe 2 (streamwise h-refinement r_AR: 2.00 → 1.00, σ_h = 0.050 mm), report conservative worst-case bounds across both hypotheses prior to probe completion, and execute a strict non-PE / non-ASME / non-FAA-EASA safety-certification scope audit.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computational-mechanics-fem-cfd-multiphysics-13-objective-3",
+        "computational-mechanics-fem-cfd-multiphysics-16-objective-3",
+        "computational-mechanics-fem-cfd-multiphysics-17-objective-1",
+        "computational-mechanics-fem-cfd-multiphysics-17-objective-2",
+        "computational-mechanics-fem-cfd-multiphysics-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I proved rank-1 Jacobian deficiency (1 < 2) of single-mesh deflection w_obs = 0.3792 mm for (β_K, λ_lock) and verified K_app/K₀ = 2.637-fold apparent stiffening.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I calculated orthogonal discrimination SNRs for Q4 → Q8 p-refinement (7.760σ) and r_AR: 2 → 1 h-refinement (5.898σ), both clearing the 3σ decision bar.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I explained why running both probes detects mixed simultaneous faults (partial physical stiffening plus partial locking).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I bounded worst-case margins conservatively across both hypotheses (M2's 1.000 mm compliance and M1's clamped flange-bolt moments) and explicitly disclaimed PE stamping, ASME BPVC/nuclear qualification, FAA/EASA flight certification, academic credit, and HR credentialing.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}
