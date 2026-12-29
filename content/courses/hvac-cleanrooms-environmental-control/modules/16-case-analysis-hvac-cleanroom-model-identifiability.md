@@ -75,11 +75,11 @@ Quantify model discrimination and conservative winter heating bounds between tur
 3. **Evaluating orthogonal diagnostic probes at $\Delta P = 15.0\ \mathrm{Pa}$ and $\Delta P = 100.0\ \mathrm{Pa}$:**
    - **Low-pressure probe ($\Delta P = 15.0\ \mathrm{Pa}$):**
      $$
-     Q_1(15) = 0.5000\left(\frac{15}{50}\right)^{0.50} = 0.27386\ \mathrm{m^3/s}, \qquad Q_2(15) = 0.5000\left(\frac{15}{50}\right)^{0.80} = 0.19089\ \mathrm{m^3/s}.
+     Q_1(15) = 0.5000\left(\frac{15}{50}\right)^{0.50} = 0.27386\ \mathrm{m^3/s}, \qquad Q_2(15) = 0.5000\left(\frac{15}{50}\right)^{0.80} = 0.19084\ \mathrm{m^3/s}.
      $$
-     Absolute separation is $|0.19089 - 0.27386| = 0.08297\ \mathrm{m^3/s}$ ($-30.3\%$ relative to M1), yielding discrimination SNR:
+     Absolute separation is $|0.19084 - 0.27386| = 0.08302\ \mathrm{m^3/s}$ ($-30.3\%$ relative to M1), yielding discrimination SNR:
      $$
-     \mathrm{SNR}_{\mathrm{disc}}(15\ \mathrm{Pa}) = \frac{0.08297}{0.015} = 5.53\sigma > 3.0\sigma \quad (\text{cleanly resolved!}).
+     \mathrm{SNR}_{\mathrm{disc}}(15\ \mathrm{Pa}) = \frac{0.08302}{0.015} = 5.53\sigma > 3.0\sigma \quad (\text{cleanly resolved!}).
      $$
    - **High-pressure probe ($\Delta P = 100.0\ \mathrm{Pa}$):**
      $$

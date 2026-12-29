@@ -1,6 +1,6 @@
 # Calculus III scope crosswalk
 
-This crosswalk compares the local package, version 0.7.0 (unchanged in scope through version 0.8.0), with two openly published undergraduate multivariable-calculus courses: MIT OpenCourseWare 18.02SC Multivariable Calculus, Fall 2010 ([syllabus](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/syllabus/), Units 1–4), and Harvard Math 21a Multivariable Calculus, taught by Oliver Knill in Summer 2003 ([syllabus and lecture plan](https://abel.math.harvard.edu/~knill/teaching/summer2003/syllabus.html)). It was compiled with AI assistance on 2026-10-28 from each comparator's public part, session and lecture titles and from the local readings and practice. It is an agent-run comparison, not a review by the owner or by a mathematics instructor. It does not compare lecture content, problem sets, exams or workload, and topic alignment establishes no equivalence, credit or endorsement.
+This crosswalk compares the local package, version 0.7.0 (unchanged in scope through version 0.8.1), with two openly published undergraduate multivariable-calculus courses: MIT OpenCourseWare 18.02SC Multivariable Calculus, Fall 2010 ([syllabus](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/syllabus/), Units 1–4), and Harvard Math 21a Multivariable Calculus, taught by Oliver Knill in Summer 2003 ([syllabus and lecture plan](https://abel.math.harvard.edu/~knill/teaching/summer2003/syllabus.html)). It was compiled with AI assistance on 2026-10-28 from each comparator's public part, session and lecture titles and from the local readings and practice. It is an agent-run comparison, not a review by the owner or by a mathematics instructor. It does not compare lecture content, problem sets, exams or workload, and topic alignment establishes no equivalence, credit or endorsement.
 
 Two format notes bear on the comparison. The Harvard offering is a seven-week summer course with 22 meetings, so its pace and depth are not those of a 14-week semester. For MIT, the syllabus page lists units and parts; session titles were read for Unit 1 Part C, Unit 3 Part A and Unit 4 Part A, and the other rows compare at part level. Status labels: **covered** means a local reading develops the topic with a worked example and practice; **shallow** means the topic appears only in passing or as a tool inside another topic; **absent** means no local instruction; **elsewhere** means another local course teaches it. Local numbers are lesson IDs (calculus-3-N), and each links to its reading.
 
@@ -41,7 +41,7 @@ The curves lesson had traced length and a helix but stated that curvature was ou
 
 ## What 0.8.0 changed (Wave 11 KaTeX upgrade)
 
-Version 0.8.0 upgrades all 19 core reading modules (`modules/*.md`) to multi-line display (`212` blocks) and inline (`1,626` expressions) KaTeX derivations with no change to topic scope, lesson roster, practice items, answer keys or comparator status rows.
+Version 0.8.1 upgrades all 19 core reading modules (`modules/*.md`) to multi-line display (`212` blocks) and inline (`1,626` expressions) KaTeX derivations with no change to topic scope, lesson roster, practice items, answer keys or comparator status rows.
 
 ## Remaining gaps
 

@@ -1,6 +1,6 @@
 # Signals and Systems
 
-**Maturity: partial. Version: 0.4.0.**
+**Maturity: partial. Version: 0.4.1.**
 
 First-principles quantitative continuous- and discrete-time signals and linear time-invariant systems linking signal energy/power and transformations, linearity/time-invariance/causality and impulse sifting, continuous-time convolution and BIBO stability, discrete-time convolution and difference equations, CTFS/CTFT/DTFS/DTFT Fourier representations and Parseval's theorem, DFT/FFT complexity and spectral windowing, Nyquist sampling and aliasing with zero-order hold reconstruction, bilateral/unilateral Laplace and Z-transforms (ROC and pole–zero stability), continuous/discrete filter frequency response and group delay, and coupled signal-chain trade-offs across synthetic models.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.4.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and practical signal-chain confounder diagnostics), 120 public practice items (numeric, symbolic, interactive graph, structured analytic-rubric, data interpretation, multiple-select, and single-choice, including 2 multi-criterion structured analytic-rubric items added in 0.4.0 covering Nyquist sampling / aliasing / ZOH reconstruction and coupled anti-aliasing / latency / FFT budgets, alongside 2 symbolic and 2 interactive graph items, 17 seeded `authored-variants-v1` variants preserved across baseline numeric items, and 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV spectral/aliasing virtual lab (`labs/signals-spectral-aliasing-lab.md`), 1 optional signal-chain audit project guide (`assignments/signal-chain-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.1, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and practical signal-chain confounder diagnostics), 120 public practice items (numeric, symbolic, interactive graph, structured analytic-rubric, data interpretation, multiple-select, and single-choice, including 2 multi-criterion structured analytic-rubric items added in 0.4.0 covering Nyquist sampling / aliasing / ZOH reconstruction and coupled anti-aliasing / latency / FFT budgets, alongside 2 symbolic and 2 interactive graph items, 17 seeded `authored-variants-v1` variants preserved across baseline numeric items, and 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV spectral/aliasing virtual lab (`labs/signals-spectral-aliasing-lab.md`), 1 optional signal-chain audit project guide (`assignments/signal-chain-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

@@ -1,6 +1,6 @@
 # Instrumentation and Sensors
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.3.1.**
 
 First-principles quantitative engineering of physical and chemical measurement chains linking static calibration curves and GUM Type A/B uncertainty propagation, first- and second-order sensor dynamics, resistive Wheatstone bridges, RTDs, NTC thermistors, Seebeck thermocouples, differential capacitive and piezoelectric charge transducers, photodiode transimpedance amplifiers, Nernst potentiometric and amperometric electrochemical probes, three-op-amp instrumentation amplifiers, thermal/shot/$1/f$ noise budgets, lock-in modulation and anti-aliasing filters, ADC ENOB and aperture jitter, weighted least-squares (WLS) calibration, and end-to-end sensor-DAQ identifiability across synthetic models. Original, unreviewed, and formative-only.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and model-breakdown/hardware-confounder diagnostics), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, with 17 seeded `authored-variants-v1` variants), 80 retrieval cards, 1 synthetic CSV multi-channel trace virtual lab (`labs/sensor-channel-trace-lab.md`), 1 optional sensor-DAQ audit project guide (`assignments/sensor-daq-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 zero-point Case studio entries. All checks are ungraded formative practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.1, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and model-breakdown/hardware-confounder diagnostics), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, with 17 seeded `authored-variants-v1` variants), 80 retrieval cards, 1 synthetic CSV multi-channel trace virtual lab (`labs/sensor-channel-trace-lab.md`), 1 optional sensor-DAQ audit project guide (`assignments/sensor-daq-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 zero-point Case studio entries. All checks are ungraded formative practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

@@ -1,6 +1,6 @@
 # Numerical Methods for Scientific Computing
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.3.1.**
 
 First-principles quantitative numerical analysis linking IEEE-754 floating-point arithmetic, backward error and problem conditioning, bracketing/fixed-point/Newton/secant root finding, LU/Cholesky/QR/SVD direct solvers, Jacobi/Gauss-Seidel/CG/QR eigenvalue iterations, Lagrange/Newton/Chebyshev polynomial interpolation, cubic splines, Richardson differentiation and Gauss-Legendre quadrature, explicit/adaptive Runge-Kutta and stiff A/L-stable BDF ODE integrators, multivariate Newton/BFGS optimization, FFT aliasing and spectral differentiation, and finite-difference PDE stability across synthetic models.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and floating-point/solver confounder diagnostics), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, with 34 seeded `authored-variants-v1` variants preserved across baseline numeric items plus 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV solver-trace virtual lab (`labs/numerical-solver-traces-lab.md`), 1 optional coupled PDE/solver audit project guide (`assignments/pde-solver-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.1, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and floating-point/solver confounder diagnostics), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, with 34 seeded `authored-variants-v1` variants preserved across baseline numeric items plus 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV solver-trace virtual lab (`labs/numerical-solver-traces-lab.md`), 1 optional coupled PDE/solver audit project guide (`assignments/pde-solver-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

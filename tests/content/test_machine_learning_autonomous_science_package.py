@@ -89,7 +89,7 @@ def calc(family: str, p: list) -> float:
     if family == "gd_steps_factor":
         L, mu, factor = p
         rho = (L - mu) / (L + mu)
-        return float(math.ceil(math.log(1.0 / factor) / math.log(1.0 / rho)))
+        return float(math.ceil(math.log(factor) / math.log(1.0 / rho)))
     if family == "sgd_noise_floor":
         L, mu, eta, sig_g2, B = p
         return (L * eta * sig_g2) / (2.0 * mu * B)
@@ -369,7 +369,7 @@ def test_package_structure_provenance_sources_and_disclaimers():
     assert MANIFEST["title"] == "Machine Learning, Optimization & Active Experimentation for Science & Labs"
     assert MANIFEST["domain"] == "Computing"
     assert MANIFEST["level"] == "Year 4"
-    assert MANIFEST["version"] == "0.2.0"
+    assert MANIFEST["version"] == "0.2.1"
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["license"] == "CC-BY-4.0"
     assert MANIFEST["review"]["status"] == "unreviewed"

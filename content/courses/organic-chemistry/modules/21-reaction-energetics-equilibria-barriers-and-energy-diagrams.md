@@ -102,7 +102,7 @@ Because it lowers the forward and reverse barriers by the same amount, it leaves
 
 **Step 2: rate-determining step.** TS₁ is the highest point, so ionization is rate-determining and rate = k[RX].
 
-**Step 3: rate constant.** k = 6.21 × 10¹² × e^(−96/2.48) = 9.2 × 10⁻⁵ s⁻¹, so the half-life is ln 2/k ≈ 7500 s, about 2.1 hours.
+**Step 3: rate constant.** k = 6.21 × 10¹² × e^(−96/2.4777) = 9.25 × 10⁻⁵ s⁻¹, so the half-life is ln 2/k ≈ 7500 s, about 2.1 hours.
 
 **Step 4: Hammond estimate.** The barrier falls by 0.70 × 30 = 21 kJ/mol to 75 kJ/mol, the rate rises about 4800 times, and the half-life falls to about 1.6 s.
 

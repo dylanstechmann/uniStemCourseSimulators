@@ -6,7 +6,7 @@
   "domain": "Nanomedicine",
   "level": "Year 4",
   "maturity": "partial",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -769,7 +769,7 @@
             "nanomedicine-4-objective-2",
             "nanomedicine-4-objective-3"
           ],
-          "worked_example": "For synthetic PEG2k (M_w = 2000 g/mol, M_0 = 44 g/mol, N = 45.45 monomers, monomer size a = 0.35 nm), good-solvent Flory radius is R_F = 0.35 × 45.45^0.6 = 3.458 nm. At sparse grafting σ = 0.040 chains/nm², anchor spacing D = σ^(-1/2) = 5.00 nm > R_F (mushroom regime). At dense grafting σ = 0.36 chains/nm², D = 1.667 nm < R_F (brush regime) with Alexander–de Gennes thickness L_brush ≈ 45.45 × 0.35 × (0.35/1.667)^(2/3) = 5.62 nm.",
+          "worked_example": "For synthetic PEG2k (M_w = 2000 g/mol, M_0 = 44 g/mol, N = 45.45 monomers, monomer size a = 0.35 nm), good-solvent Flory radius is R_F = 0.35 × 45.45^0.6 = 3.456 nm. At sparse grafting σ = 0.040 chains/nm², anchor spacing D = σ^(-1/2) = 5.00 nm > R_F (mushroom regime). At dense grafting σ = 0.36 chains/nm², D = 1.667 nm < R_F (brush regime) with Alexander–de Gennes thickness L_brush ≈ 45.45 × 0.35 × (0.35/1.667)^(2/3) = 5.62 nm.",
           "question_ids": [
             "nanomedicine-4:flory-peg5k",
             "nanomedicine-4:anchor-spacing",
@@ -1226,7 +1226,7 @@
             "nanomedicine-15-objective-2",
             "nanomedicine-15-objective-3"
           ],
-          "worked_example": "Auditing synthetic Lot NM-FAIL-09: feed 20.0 mg minus (11.0 mg encapsulated + 4.0 mg filtrate) exposes a 5.0 mg (25.0%) mass deficit (MBR = 75.0%), PEG2k at σ = 0.0625 nm⁻² has D = 4.00 nm > R_F = 3.458 nm (mushroom, not brush), and C_1(t) = 40 exp(-2.0 t) + 10 exp(-0.20 t) integrates to AUC = 20 + 50 = 70.0 µg·h/mL rather than 50/2.2.",
+          "worked_example": "Auditing synthetic Lot NM-FAIL-09: feed 20.0 mg minus (11.0 mg encapsulated + 4.0 mg filtrate) exposes a 5.0 mg (25.0%) mass deficit (MBR = 75.0%), PEG2k at σ = 0.0625 nm⁻² has D = 4.00 nm > R_F = 3.456 nm (mushroom, not brush), and C_1(t) = 40 exp(-2.0 t) + 10 exp(-0.20 t) integrates to AUC = 20 + 50 = 70.0 µg·h/mL rather than 50/2.2.",
           "question_ids": [
             "nanomedicine-15:fail09-mbr",
             "nanomedicine-15:fail09-dl",
@@ -1732,6 +1732,11 @@
       "version": "0.3.0",
       "date": "2026-12-23",
       "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (116 -> 120 items) across Lessons 1, 2, 5, and 11 while preserving partial maturity, unreviewed status, formative-only grading, and strict non-clinical/non-GMP exclusions."
+    },
+    {
+      "version": "0.3.1",
+      "date": "2026-12-28",
+      "summary": "Catalog-wide worked-solution arithmetic, rounding, drafting-text, hint, and numeric-tolerance integrity pass verified by tools/worked_arithmetic_audit.py. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [

@@ -636,6 +636,86 @@ describe("formative assessment submission", () => {
       ),
     ).toBeInTheDocument();
   });
+  it("renders authored rounding guidance for top-level insufficient_precision diagnoses instead of raw enum text", async () => {
+    const submit = vi.fn().mockResolvedValue({
+      ...attempt,
+      score: 0,
+      effective_score: 0,
+      result: {
+        ...attempt.result,
+        score: 0,
+        correct: false,
+        feedback: {
+          ...attempt.result.feedback,
+          diagnosis: "insufficient_precision",
+          next_step: "Keep at least three significant digits before rounding.",
+        },
+      },
+    });
+    render(<Assessment question={numericQuestion} enabled onSubmit={submit} />);
+    await userEvent.type(screen.getByLabelText("Numerical value"), "80");
+    await userEvent.type(screen.getByLabelText("Unit"), "µmol/min");
+    await userEvent.click(
+      screen.getByRole("button", { name: "Submit practice response" }),
+    );
+    expect(
+      await screen.findByText(
+        "Your rounded value is consistent with the expected answer, but more digits are needed to fall within the accepted tolerance.",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/insufficient precision/i)).toBeNull();
+  });
+  it("renders authored rounding guidance for fielded component insufficient_precision diagnoses instead of raw enum text", () => {
+    const fieldedAttempt: Attempt = {
+      ...attempt,
+      question_id: dataInterpretationQuestion.id,
+      score: 1,
+      effective_score: 1,
+      max_score: 2,
+      result: {
+        ...attempt.result,
+        score: 1,
+        max_score: 2,
+        correct: false,
+        feedback: {
+          ...attempt.result.feedback,
+          diagnosis: "data_interpretation_partial",
+          next_step: "Keep more digits in the numerical difference.",
+          components: [
+            {
+              field_id: "difference",
+              label: "Treatment minus control",
+              score: 0,
+              max_score: 1,
+              diagnosis: "insufficient_precision",
+            },
+            {
+              field_id: "conclusion",
+              label: "Supported conclusion",
+              score: 1,
+              max_score: 1,
+              diagnosis: "correct_result_reasoning_not_assessed",
+            },
+          ],
+        },
+      },
+    };
+    render(
+      <Assessment
+        question={dataInterpretationQuestion}
+        enabled
+        previousAttempt={fieldedAttempt}
+        onSubmit={vi.fn()}
+      />,
+    );
+    const fieldList = screen.getByRole("list", { name: "Field-level scoring" });
+    expect(
+      within(fieldList).getByText(
+        /Your rounded value is consistent with the expected answer, but more digits are needed to fall within the accepted tolerance\./,
+      ),
+    ).toBeInTheDocument();
+    expect(within(fieldList).queryByText(/insufficient precision/i)).toBeNull();
+  });
   it("prevents submission when not enrolled", () => {
     const submit = vi.fn();
     render(

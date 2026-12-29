@@ -114,7 +114,7 @@ Evaluate five benchmark complexity and recurrence problems matching our Module 1
 
 3. **Strassen recursive leaf-count speedup at $n = 64 = 2^6$ ($k = 6$ levels):**
    $$
-   \frac{8^6}{7^6} = \left(\frac{8}{7}\right)^6 = \frac{262{,}144}{117{,}649} = 2.2289\text{-fold}.
+   \frac{8^6}{7^6} = \left(\frac{8}{7}\right)^6 = \frac{262{,}144}{117{,}649} = 2.2282\text{-fold}.
    $$
 
 4. **Comparison-sorting information-theoretic lower bound for $n = 8$ keys:**

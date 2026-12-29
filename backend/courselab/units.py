@@ -22,6 +22,16 @@ class UnitParseError(ValueError):
 # luminous intensity. Scales are relative to SI base units.
 DIMENSION_COUNT = 7
 ZERO_DIMENSIONS = (0,) * DIMENSION_COUNT
+MAX_SCALE_BITS = 256
+MAX_PAREN_DEPTH = 4
+
+
+def _check_scale(scale: Fraction) -> None:
+    if (
+        scale.numerator.bit_length() > MAX_SCALE_BITS
+        or scale.denominator.bit_length() > MAX_SCALE_BITS
+    ):
+        raise UnitParseError("Unit scale exceeds the supported range")
 
 
 @dataclass(frozen=True)
@@ -147,6 +157,7 @@ class _Parser:
         if "".join(self.tokens) != normalized or len(self.tokens) > 48:
             raise UnitParseError("Malformed unit expression")
         self.position = 0
+        self.paren_depth = 0
 
     def peek(self) -> str | None:
         return self.tokens[self.position] if self.position < len(self.tokens) else None
@@ -166,19 +177,29 @@ class _Parser:
             if result.context is not None or other.context is not None:
                 raise UnitParseError("Contextual units cannot be composed or converted")
             if operator == "/":
-                result = Unit(result.scale / other.scale, tuple(a - b for a, b in zip(result.dimensions, other.dimensions)))
+                scale = result.scale / other.scale
+                dimensions = tuple(a - b for a, b in zip(result.dimensions, other.dimensions))
             else:
-                result = Unit(result.scale * other.scale, tuple(a + b for a, b in zip(result.dimensions, other.dimensions)))
+                scale = result.scale * other.scale
+                dimensions = tuple(a + b for a, b in zip(result.dimensions, other.dimensions))
+            _check_scale(scale)
+            result = Unit(scale, dimensions)
             if any(abs(power) > 24 for power in result.dimensions):
                 raise UnitParseError("Unit dimensions exceed the supported range")
         return result
 
     def factor(self) -> Unit:
         if self.peek() == "(":
+            self.paren_depth += 1
+            if self.paren_depth > MAX_PAREN_DEPTH:
+                raise UnitParseError("Unit nesting depth exceeds the supported range")
             self.take()
-            result = self.expression()
-            if self.take() != ")":
-                raise UnitParseError("Unbalanced unit parentheses")
+            try:
+                result = self.expression()
+                if self.take() != ")":
+                    raise UnitParseError("Unbalanced unit parentheses")
+            finally:
+                self.paren_depth -= 1
         else:
             symbol = self.take()
             if symbol not in _ATOMS:
@@ -197,7 +218,15 @@ class _Parser:
             exponent = sign * int(token)
             if abs(exponent) > 12:
                 raise UnitParseError("Unit exponent exceeds the supported range")
-            result = Unit(result.scale**exponent, tuple(power * exponent for power in result.dimensions))
+            if (
+                max(result.scale.numerator.bit_length(), result.scale.denominator.bit_length())
+                * abs(exponent)
+                > MAX_SCALE_BITS
+            ):
+                raise UnitParseError("Unit scale exceeds the supported range")
+            scale = result.scale**exponent
+            _check_scale(scale)
+            result = Unit(scale, tuple(power * exponent for power in result.dimensions))
             if any(abs(power) > 24 for power in result.dimensions):
                 raise UnitParseError("Unit dimensions exceed the supported range")
         return result

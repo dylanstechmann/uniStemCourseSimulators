@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useId, useMemo, useState } from "react";
+import { Suspense, useEffect, useId, useMemo, useRef, useState } from "react";
 import { api, errorMessage } from "../api";
 import { benchProtocolsForCourse } from "../benchCatalog";
 import {
@@ -121,11 +121,18 @@ export function CourseWorkspace({
   >(null);
   const [reviewQueue, setReviewQueue] = useState<ReviewQueue | null>(null);
   const [reviewError, setReviewError] = useState("");
+  const [reviewErrorAttempt, setReviewErrorAttempt] = useState(0);
+  const [reviewRetrying, setReviewRetrying] = useState(false);
+  const [reviewFocusToken, setReviewFocusToken] = useState(0);
   const [gradebookError, setGradebookError] = useState("");
   const [gradebookRetryKey, setGradebookRetryKey] = useState(0);
   const [courseError, setCourseError] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const courseEpochRef = useRef(0);
+  const rateSeqRef = useRef(0);
+  const reviewRetryingRef = useRef(false);
+  const reviewRetryButtonRef = useRef<HTMLButtonElement>(null);
   const readingProgressLabelId = useId();
   useEffect(() => {
     let active = true;
@@ -198,6 +205,11 @@ export function CourseWorkspace({
 
   useEffect(() => {
     let active = true;
+    const epoch = ++courseEpochRef.current;
+    const seq = ++rateSeqRef.current;
+    reviewRetryingRef.current = false;
+    setReviewRetrying(false);
+    setReviewFocusToken(0);
     if (!isCurrentEnrolled) {
       setProgress([]);
       setNotes([]);
@@ -208,16 +220,34 @@ export function CourseWorkspace({
       setGradedSubmissions([]);
       setReviewQueue(null);
       setReviewError("");
-      return;
+      return () => {
+        active = false;
+        reviewRetryingRef.current = false;
+        courseEpochRef.current += 1;
+      };
     }
     setReviewError("");
     api
       .reviewQueue(id)
       .then((queue) => {
-        if (active) setReviewQueue(queue);
+        if (
+          active &&
+          courseEpochRef.current === epoch &&
+          rateSeqRef.current === seq
+        ) {
+          setReviewQueue(queue);
+          setReviewError("");
+        }
       })
       .catch((error) => {
-        if (active) setReviewError(errorMessage(error));
+        if (
+          active &&
+          courseEpochRef.current === epoch &&
+          rateSeqRef.current === seq
+        ) {
+          setReviewError(errorMessage(error));
+          setReviewErrorAttempt((count) => count + 1);
+        }
       });
     api
       .progress(id)
@@ -229,6 +259,8 @@ export function CourseWorkspace({
       });
     return () => {
       active = false;
+      reviewRetryingRef.current = false;
+      courseEpochRef.current += 1;
     };
   }, [id, isCurrentEnrolled, course?.version]);
 
@@ -409,13 +441,56 @@ export function CourseWorkspace({
     );
     return appeal;
   }
-  async function rateCard(cardId: string, rating: CardRating) {
-    const result = await api.reviewCard(id, cardId, rating);
+  async function retryReviewQueue() {
+    if (!isCurrentEnrolled || reviewRetryingRef.current) return;
+    const epoch = courseEpochRef.current;
+    const seq = ++rateSeqRef.current;
+    reviewRetryingRef.current = true;
+    setReviewRetrying(true);
     try {
-      setReviewQueue(await api.reviewQueue(id));
-      setReviewError("");
+      const nextQueue = await api.reviewQueue(id);
+      if (courseEpochRef.current === epoch && rateSeqRef.current === seq) {
+        const active = document.activeElement;
+        const shouldRestoreFocus =
+          !active ||
+          active === document.body ||
+          active === reviewRetryButtonRef.current;
+        setReviewQueue(nextQueue);
+        setReviewError("");
+        if (shouldRestoreFocus) {
+          setReviewFocusToken((count) => count + 1);
+        }
+      }
     } catch (error) {
-      setReviewError(errorMessage(error));
+      if (courseEpochRef.current === epoch && rateSeqRef.current === seq) {
+        setReviewError(errorMessage(error));
+        setReviewErrorAttempt((count) => count + 1);
+      }
+    } finally {
+      if (courseEpochRef.current === epoch) {
+        reviewRetryingRef.current = false;
+        setReviewRetrying(false);
+      }
+    }
+  }
+  async function rateCard(cardId: string, rating: CardRating) {
+    const epoch = courseEpochRef.current;
+    const result = await api.reviewCard(id, cardId, rating);
+    if (courseEpochRef.current !== epoch) {
+      return result;
+    }
+    const seq = ++rateSeqRef.current;
+    try {
+      const nextQueue = await api.reviewQueue(id);
+      if (courseEpochRef.current === epoch && rateSeqRef.current === seq) {
+        setReviewQueue(nextQueue);
+        setReviewError("");
+      }
+    } catch (error) {
+      if (courseEpochRef.current === epoch && rateSeqRef.current === seq) {
+        setReviewError(errorMessage(error));
+        setReviewErrorAttempt((count) => count + 1);
+      }
     }
     return result;
   }
@@ -496,16 +571,15 @@ export function CourseWorkspace({
     return ids.length ? (
       <ul className="course-prereq-list">
         {ids.map((prerequisite) => {
+          const node = nodesById.get(prerequisite);
           const catalogEntry = catalogById.get(prerequisite);
-          const title =
-            catalogEntry?.title ||
-            nodesById.get(prerequisite)?.title ||
-            prerequisite;
+          const title = catalogEntry?.title || node?.title || prerequisite;
+          const linkTarget = catalogEntry ? prerequisite : node?.package_id;
           const satisfied = enrolledCourseIdSet.has(prerequisite);
           return (
             <li key={prerequisite} className="course-prereq-item">
-              {catalogEntry ? (
-                <a href={`#/course/${encodeURIComponent(prerequisite)}`}>
+              {linkTarget ? (
+                <a href={`#/course/${encodeURIComponent(linkTarget)}`}>
                   {title}
                 </a>
               ) : (
@@ -1101,26 +1175,59 @@ export function CourseWorkspace({
             )
           ) : showReview ? (
             enrolled && !needsVersionReview && reviewQueue ? (
-              <ChunkErrorBoundary
-                key={`review:${course.id}`}
-                label="review queue"
-              >
-                <Suspense fallback={<p role="status">Loading review queue…</p>}>
-                  <ReviewQueueView
-                    courseId={id}
-                    queue={reviewQueue}
-                    enabled={enrolled && !needsVersionReview}
-                    onRate={rateCard}
-                  />
-                </Suspense>
-              </ChunkErrorBoundary>
+              <>
+                {reviewError && (
+                  <div className="error review-queue-error">
+                    <p key={reviewErrorAttempt} role="alert">
+                      Could not refresh the review queue (cards shown below may
+                      be out of date): {reviewError}
+                    </p>
+                    <button
+                      ref={reviewRetryButtonRef}
+                      type="button"
+                      aria-disabled={reviewRetrying}
+                      onClick={() => void retryReviewQueue()}
+                    >
+                      {reviewRetrying ? "Retrying…" : "Retry loading queue"}
+                    </button>
+                  </div>
+                )}
+                <ChunkErrorBoundary
+                  key={`review:${course.id}`}
+                  label="review queue"
+                >
+                  <Suspense
+                    fallback={<p role="status">Loading review queue…</p>}
+                  >
+                    <ReviewQueueView
+                      courseId={id}
+                      queue={reviewQueue}
+                      enabled={enrolled && !needsVersionReview}
+                      onRate={rateCard}
+                      focusHeadingToken={reviewFocusToken}
+                    />
+                  </Suspense>
+                </ChunkErrorBoundary>
+              </>
             ) : (
               <section className="card">
                 <h2>Spaced retrieval review</h2>
                 {reviewError ? (
-                  <p role="alert" className="error">
-                    {reviewError}
-                  </p>
+                  <div className="error review-queue-error">
+                    <p key={reviewErrorAttempt} role="alert">
+                      {reviewError}
+                    </p>
+                    {enrolled && !needsVersionReview && (
+                      <button
+                        ref={reviewRetryButtonRef}
+                        type="button"
+                        aria-disabled={reviewRetrying}
+                        onClick={() => void retryReviewQueue()}
+                      >
+                        {reviewRetrying ? "Retrying…" : "Retry loading queue"}
+                      </button>
+                    )}
+                  </div>
                 ) : (
                   <p>
                     {needsVersionReview
@@ -1309,13 +1416,12 @@ export function CourseWorkspace({
                 </ul>
                 <h3>Required course dependencies</h3>
                 {prerequisites(course.prerequisites.course_ids, true)}
-                {prerequisiteChain.length > 0 && (
+                {prerequisiteChain.length > 1 && (
                   <details className="prereq-chain">
                     <summary>
                       Prerequisite path ({totalPrereqChainCourses}{" "}
                       {totalPrereqChainCourses === 1 ? "course" : "courses"}{" "}
-                      across {prerequisiteChain.length}{" "}
-                      {prerequisiteChain.length === 1 ? "tier" : "tiers"})
+                      across {prerequisiteChain.length} tiers)
                     </summary>
                     <p className="muted">
                       Transitive required prerequisites ordered from earliest
@@ -1323,63 +1429,23 @@ export function CourseWorkspace({
                       only; not university equivalency).
                     </p>
                     <ol className="prereq-chain-tiers">
-                      {prerequisiteChain.map((tier) => (
-                        <li key={tier.depth} className="prereq-chain-tier">
-                          <p className="prereq-chain-tier-label">
-                            <strong>
-                              {tier.depth === 1
-                                ? "Direct prerequisites (Tier 1)"
-                                : `Foundational tier (Depth ${tier.depth})`}
-                            </strong>
-                          </p>
-                          <ul className="course-prereq-list">
-                            {tier.courseIds.map((prereqId) => {
-                              const node = nodesById.get(prereqId);
-                              const catalogEntry = catalogById.get(prereqId);
-                              const title =
-                                catalogEntry?.title || node?.title || prereqId;
-                              const linkTarget = catalogEntry
-                                ? prereqId
-                                : node?.package_id;
-                              const isEnrolled =
-                                enrolledCourseIdSet.has(prereqId);
-                              return (
-                                <li
-                                  key={prereqId}
-                                  className="course-prereq-item"
-                                >
-                                  {linkTarget ? (
-                                    <a
-                                      href={`#/course/${encodeURIComponent(linkTarget)}`}
-                                    >
-                                      {title}
-                                    </a>
-                                  ) : (
-                                    <span>{title}</span>
-                                  )}
-                                  {hasSession && (
-                                    <span
-                                      className={`course-prereq-status-chip ${
-                                        isEnrolled
-                                          ? "is-satisfied"
-                                          : "is-pending"
-                                      }`}
-                                      data-satisfied={
-                                        isEnrolled ? "true" : "false"
-                                      }
-                                    >
-                                      <span aria-hidden="true">
-                                        {isEnrolled ? "✓" : "○"}
-                                      </span>{" "}
-                                      {isEnrolled ? "Enrolled" : "Not started"}
-                                    </span>
-                                  )}
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        </li>
-                      ))}
+                      {prerequisiteChain.map((tier, index) => {
+                        const totalSteps = prerequisiteChain.length;
+                        const stepLabel =
+                          index === 0
+                            ? `Step 1 of ${totalSteps} — Earliest foundations`
+                            : index === totalSteps - 1
+                              ? `Step ${totalSteps} of ${totalSteps} — Immediate prerequisites`
+                              : `Step ${index + 1} of ${totalSteps} — Intermediate prerequisites`;
+                        return (
+                          <li key={tier.depth} className="prereq-chain-tier">
+                            <p className="prereq-chain-tier-label">
+                              <strong>{stepLabel}</strong>
+                            </p>
+                            {prerequisites(tier.courseIds, true)}
+                          </li>
+                        );
+                      })}
                     </ol>
                   </details>
                 )}

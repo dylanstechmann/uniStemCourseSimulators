@@ -2,11 +2,11 @@
 
 This identifies a public package, not approval of course depth or release.
 
-- **Course package:** `organic-chemistry` 0.8.0
-- **Public package archive SHA-256:** `9cd36defac1b62ea7070e262ba12d58bcdd5d7708b852c1ae47631a3cce79f7c`
-- **Manifest SHA-256:** `eebc9551189a5b131ea4558214e43d978f66083d9b7dacc0d7a63d711fcdde5b`
-- **Archive inventory:** 35 files, 640,670 bytes
-- **Calculated:** 2026-12-22
+- **Course package:** `organic-chemistry` 0.8.1
+- **Public package archive SHA-256:** `053a5d84300bd27952c8199a61ddfc73b70a9cc7946b9622ab628a5437157154`
+- **Manifest SHA-256:** `7a9bd49e6add2984cba6a435e869fea961f7b830b23c3fa52598705adee2d2ef`
+- **Archive inventory:** 35 files, 640,916 bytes
+- **Calculated:** 2026-12-28
 - **Reproduce:** `python tools/course_package_digest.py --course-id organic-chemistry`
 
-All 19 reading modules now include first-principles KaTeX display and inline derivations (formal charge, index of hydrogen deficiency, Henderson–Hasselbalch and free-energy pKa relations, Boltzmann conformer weights and cyclohexane A-values, optical rotation and enantiomeric excess, Eyring/Hammond and kinetic-versus-thermodynamic selectivity, SN1/SN2/E1/E2/E1cB/Curtin–Hammett rate laws, Hückel 4n+2 and EAS/SNAr/benzyne energetics, carbonyl/enolate equilibria, multistep multiplicative yield, and IR Hooke's law and 1H NMR chemical-shift/J-coupling equations). Twenty-three existing numeric practice items now include deterministic `authored-variants-v1` seeded alternates (`alternate-1`) without altering base prompts or answer keys. Accessibility `math_format` is updated to `latex-with-text-alternative`. The package remains partial, unreviewed and formative-only; the previous 0.7.0 snapshot is preserved.
+Version 0.8.1 applies catalog-wide worked-solution arithmetic, rounding, prompt-precision, and numeric-tolerance fixes verified by `tools/worked_arithmetic_audit.py` while keeping the package partial, unreviewed and formative-only; the previous [0.8.0 snapshot](ORGANIC_CHEMISTRY_REVIEW_SNAPSHOT-0.8.0.md) is preserved verbatim.

@@ -12,7 +12,7 @@
         "chemical-engineering-foundations-1-objective-1"
       ],
       "feedback": {
-        "hint": "Multiply by 3600 s/h: 2.",
+        "hint": "One hour contains 3600 s, so multiply the per-second flow by 3600.",
         "solution": "Multiply by 3600 s/h: 2.5 × 3600 = 9000 kg/h. This unit conversion does not change the stream.",
         "lesson_ids": [
           "chemical-engineering-foundations-1"
@@ -44,7 +44,7 @@
         "chemical-engineering-foundations-1-objective-2"
       ],
       "feedback": {
-        "hint": "At steady state with no accumulation, outlet = 40 + 60 = 100 kg/h.",
+        "hint": "At steady state nothing accumulates in the mixer, so the outlet flow equals the sum of the inlet flows.",
         "solution": "At steady state with no accumulation, outlet = 40 + 60 = 100 kg/h.",
         "lesson_ids": [
           "chemical-engineering-foundations-1"
@@ -76,7 +76,7 @@
         "chemical-engineering-foundations-1-objective-3"
       ],
       "feedback": {
-        "hint": "Degrees of freedom = independent unknowns − independent equations = 3 − 2 = 1.",
+        "hint": "Subtract the number of independent equations from the number of independent unknowns.",
         "solution": "Degrees of freedom = independent unknowns − independent equations = 3 − 2 = 1.",
         "lesson_ids": [
           "chemical-engineering-foundations-1"
@@ -216,7 +216,7 @@
         "chemical-engineering-foundations-2-objective-1"
       ],
       "feedback": {
-        "hint": "Conversion = (80 − 20)/80 × 100 = 75%.",
+        "hint": "Conversion is the A that reacted divided by the A that was fed. The amount reacted is the feed minus what leaves unreacted.",
         "solution": "Conversion = (80 − 20)/80 × 100 = 75%; the unreacted fraction is 25%.",
         "lesson_ids": [
           "chemical-engineering-foundations-2"
@@ -248,7 +248,7 @@
         "chemical-engineering-foundations-2-objective-2"
       ],
       "feedback": {
-        "hint": "B selectivity = 36/(36+24) × 100 = 60%.",
+        "hint": "Divide the B formed by the total A reacted, not by the A fed.",
         "solution": "B selectivity = 36/(36+24) × 100 = 60%; the denominator is A reacted, not A fed.",
         "lesson_ids": [
           "chemical-engineering-foundations-2"
@@ -280,7 +280,7 @@
         "chemical-engineering-foundations-2-objective-3"
       ],
       "feedback": {
-        "hint": "Yield on feed = 36/80 × 100 = 45%.",
+        "hint": "Divide the B formed by the A fed to the process, not by the A that reacted.",
         "solution": "Yield on feed = 36/80 × 100 = 45%. This differs from the 60% selectivity on A reacted.",
         "lesson_ids": [
           "chemical-engineering-foundations-2"
@@ -420,7 +420,7 @@
         "chemical-engineering-foundations-3-objective-1"
       ],
       "feedback": {
-        "hint": "Q sensible = ṁcp(Tout − Tin) = 5 × 2 × (20 − 8) = 120 kW under the declared constant-cp model.",
+        "hint": "Use Q = ṁ cp (T_out − T_in). With kg/s and kJ/(kg·K), the result is already in kW.",
         "solution": "Q sensible = ṁcp(Tout − Tin) = 5 × 2 × (20 − 8) = 120 kW under the declared constant-cp model.",
         "lesson_ids": [
           "chemical-engineering-foundations-3"
@@ -452,7 +452,7 @@
         "chemical-engineering-foundations-3-objective-2"
       ],
       "feedback": {
-        "hint": "Rachford–Rice gives 0.",
+        "hint": "Write the sum with one term for A and one for B (z_B = 1 − z_A), set it to zero and clear both denominators. The equation left over is linear in V.",
         "solution": "Rachford–Rice gives 0.9/(1+1.5V) − 0.24/(1−0.6V) = 0, hence V = 0.66/0.90 = 0.7333333.",
         "lesson_ids": [
           "chemical-engineering-foundations-3"
@@ -469,7 +469,7 @@
       "solution_spec": {
         "answer": 0.7333333333333333,
         "unit": "",
-        "tolerance": 1e-09,
+        "tolerance": 5e-05,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -501,7 +501,7 @@
       "solution_spec": {
         "answer": 0.7142857142857143,
         "unit": "",
-        "tolerance": 1e-09,
+        "tolerance": 5e-05,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -624,7 +624,7 @@
         "chemical-engineering-foundations-4-objective-1"
       ],
       "feedback": {
-        "hint": "Continuity gives v = Q/A = 0.",
+        "hint": "Continuity gives the average speed as volumetric flow divided by flow area.",
         "solution": "Continuity gives v = Q/A = 0.020/0.005 = 4 m/s for the declared uniform-average model.",
         "lesson_ids": [
           "chemical-engineering-foundations-4"
@@ -688,7 +688,7 @@
         "chemical-engineering-foundations-4-objective-3"
       ],
       "feedback": {
-        "hint": "LMTD = (40 − 20)/ln(40/20) = 20/ln(2) = 28.",
+        "hint": "LMTD = (ΔT₁ − ΔT₂) / ln(ΔT₁/ΔT₂), using the natural logarithm of the ratio of the two terminal differences.",
         "solution": "LMTD = (40 − 20)/ln(40/20) = 20/ln(2) = 28.8539008 K; the arithmetic mean 30 K is not the logarithmic mean.",
         "lesson_ids": [
           "chemical-engineering-foundations-4"
@@ -705,7 +705,7 @@
       "solution_spec": {
         "answer": 28.85390081777927,
         "unit": "",
-        "tolerance": 2.885390081777927e-08,
+        "tolerance": 0.005,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -828,7 +828,7 @@
         "chemical-engineering-foundations-5-objective-1"
       ],
       "feedback": {
-        "hint": "X = 1 − exp(−0.",
+        "hint": "Compute the product kt first. The exponential gives the fraction of A that remains, and conversion is one minus that fraction.",
         "solution": "X = 1 − exp(−0.2×10) = 1 − exp(−2) = 0.8646647. The remaining fraction is exp(−2).",
         "lesson_ids": [
           "chemical-engineering-foundations-5"
@@ -845,7 +845,7 @@
       "solution_spec": {
         "answer": 0.8646647167633873,
         "unit": "",
-        "tolerance": 1e-09,
+        "tolerance": 5e-05,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -860,7 +860,7 @@
         "chemical-engineering-foundations-5-objective-2"
       ],
       "feedback": {
-        "hint": "For the stated CSTR, kτ = 1 and X = 1/(1+1) = 0.",
+        "hint": "Compute kτ first, then use the well-mixed expression in the prompt rather than the exponential plug-flow one.",
         "solution": "For the stated CSTR, kτ = 1 and X = 1/(1+1) = 0.5. Do not substitute the PFR expression.",
         "lesson_ids": [
           "chemical-engineering-foundations-5"
@@ -892,7 +892,7 @@
         "chemical-engineering-foundations-5-objective-3"
       ],
       "feedback": {
-        "hint": "For the stated PFR, X = 1 − exp(−0.",
+        "hint": "Compute kτ first. In plug flow the unreacted fraction decays exponentially with kτ, and conversion is one minus that fraction.",
         "solution": "For the stated PFR, X = 1 − exp(−0.2×5) = 1 − exp(−1) = 0.6321206.",
         "lesson_ids": [
           "chemical-engineering-foundations-5"
@@ -909,7 +909,7 @@
       "solution_spec": {
         "answer": 0.6321205588285577,
         "unit": "",
-        "tolerance": 1e-09,
+        "tolerance": 5e-05,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -1032,7 +1032,7 @@
         "chemical-engineering-foundations-6-objective-1"
       ],
       "feedback": {
-        "hint": "Recovery = A in desired product/A in feed × 100 = 80/100 × 100 = 80%.",
+        "hint": "Recovery compares the A in the desired product with the A in the feed.",
         "solution": "Recovery = A in desired product/A in feed × 100 = 80/100 × 100 = 80%.",
         "lesson_ids": [
           "chemical-engineering-foundations-6"
@@ -1064,7 +1064,7 @@
         "chemical-engineering-foundations-6-objective-2"
       ],
       "feedback": {
-        "hint": "A purity = 80/(80+15+5) × 100 = 80%.",
+        "hint": "Purity uses only the product stream: divide A by the total product flow, including B and S.",
         "solution": "A purity = 80/(80+15+5) × 100 = 80%; S belongs in the total-flow denominator.",
         "lesson_ids": [
           "chemical-engineering-foundations-6"
@@ -1096,7 +1096,7 @@
         "chemical-engineering-foundations-6-objective-3"
       ],
       "feedback": {
-        "hint": "KR = 6, so extracted fraction = 6/(1+6) × 100 = 85.",
+        "hint": "Compute the extraction factor KR first, then divide it by 1 + KR.",
         "solution": "KR = 6, so extracted fraction = 6/(1+6) × 100 = 85.7142857%; the unextracted fraction is 1/7.",
         "lesson_ids": [
           "chemical-engineering-foundations-6"
@@ -1113,7 +1113,7 @@
       "solution_spec": {
         "answer": 85.71428571428571,
         "unit": "",
-        "tolerance": 8.571428571428572e-08,
+        "tolerance": 0.005,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -1236,7 +1236,7 @@
         "chemical-engineering-foundations-7-objective-1"
       ],
       "feedback": {
-        "hint": "Steady component closure gives product A = 20 + 18 = 38 kg/h.",
+        "hint": "Add the A flows of the two feeds. The reconciled value comes from the component balance, not from the measured field.",
         "solution": "Steady component closure gives product A = 20 + 18 = 38 kg/h; the synthetic measured field 41 is not the reconciled value.",
         "lesson_ids": [
           "chemical-engineering-foundations-7"
@@ -1268,7 +1268,7 @@
         "chemical-engineering-foundations-7-objective-2"
       ],
       "feedback": {
-        "hint": "Residual = measured − reconciled = 102 − 100 = 2 kg/h.",
+        "hint": "Subtract the reconciled value from the measured value, in that order.",
         "solution": "Residual = measured − reconciled = 102 − 100 = 2 kg/h. The residual is not itself a flow measurement.",
         "lesson_ids": [
           "chemical-engineering-foundations-7"
@@ -1300,7 +1300,7 @@
         "chemical-engineering-foundations-7-objective-3"
       ],
       "feedback": {
-        "hint": "Reconciled product B = 12 + 35 = 47 kg/h.",
+        "hint": "Apply the steady balance for component B across both feeds. The blank measured field is unknown, not zero.",
         "solution": "Reconciled product B = 12 + 35 = 47 kg/h. The blank measurement remains unknown; the balance-derived value is separately labelled.",
         "lesson_ids": [
           "chemical-engineering-foundations-7"
@@ -1440,7 +1440,7 @@
         "chemical-engineering-foundations-8-objective-1"
       ],
       "feedback": {
-        "hint": "Recovered B = 42 × 0.",
+        "hint": "Multiply the B formed by the declared recovery fraction.",
         "solution": "Recovered B = 42 × 0.90 = 37.8 kg/h; the unrecovered amount is 4.2 kg/h.",
         "lesson_ids": [
           "chemical-engineering-foundations-project-guide"
@@ -1472,7 +1472,7 @@
         "chemical-engineering-foundations-8-objective-2"
       ],
       "feedback": {
-        "hint": "B selectivity = 48/(48+24) × 100 = 66.",
+        "hint": "On the one-to-one basis, the A reacted equals B formed plus S formed. Divide the B formed by that sum.",
         "solution": "B selectivity = 48/(48+24) × 100 = 66.6666667%; 48/120 would instead be a feed-based formation percentage.",
         "lesson_ids": [
           "chemical-engineering-foundations-project-guide"
@@ -1489,7 +1489,7 @@
       "solution_spec": {
         "answer": 66.66666666666667,
         "unit": "",
-        "tolerance": 6.666666666666668e-08,
+        "tolerance": 0.005,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -1504,7 +1504,7 @@
         "chemical-engineering-foundations-8-objective-3"
       ],
       "feedback": {
-        "hint": "Overall recovered-B yield = 24/90 × 100 = 26.",
+        "hint": "Use recovered B, not B formed, in the numerator and the A fed in the denominator.",
         "solution": "Overall recovered-B yield = 24/90 × 100 = 26.6666667%; using B formed rather than recovered would give a different quantity.",
         "lesson_ids": [
           "chemical-engineering-foundations-project-guide"
@@ -1521,7 +1521,7 @@
       "solution_spec": {
         "answer": 26.666666666666668,
         "unit": "",
-        "tolerance": 2.666666666666667e-08,
+        "tolerance": 0.005,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -1661,7 +1661,7 @@
       "solution_spec": {
         "answer": 1.5683121855,
         "unit": "",
-        "tolerance": 1.5683121854901686e-06,
+        "tolerance": 0.0005,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -1676,7 +1676,7 @@
             "solution_spec": {
               "answer": 1.63231622,
               "unit": "",
-              "tolerance": 1.6323162199553787e-06,
+              "tolerance": 0.0005,
               "unit_required": false,
               "significant_figures": null,
               "dimensions": null
@@ -1777,7 +1777,7 @@
       "solution_spec": {
         "answer": 83.3333333333,
         "unit": "",
-        "tolerance": 8.333333333333333e-05,
+        "tolerance": 0.005,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -1943,7 +1943,7 @@
       "solution_spec": {
         "answer": 19.6349540849,
         "unit": "",
-        "tolerance": 1.9634954084936207e-05,
+        "tolerance": 0.005,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -1958,7 +1958,7 @@
             "solution_spec": {
               "answer": 42.4115008235,
               "unit": "",
-              "tolerance": 4.241150082346221e-05,
+              "tolerance": 0.005,
               "unit_required": false,
               "significant_figures": null,
               "dimensions": null
@@ -2016,7 +2016,7 @@
             "solution_spec": {
               "answer": 61.59375,
               "unit": "",
-              "tolerance": 6.159375e-05,
+              "tolerance": 0.005,
               "unit_required": false,
               "significant_figures": null,
               "dimensions": null
@@ -2059,7 +2059,7 @@
       "solution_spec": {
         "answer": 0.5282817877,
         "unit": "",
-        "tolerance": 1e-06,
+        "tolerance": 5e-05,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -2074,14 +2074,14 @@
             "solution_spec": {
               "answer": 0.4866685291,
               "unit": "",
-              "tolerance": 1e-06,
+              "tolerance": 5e-05,
               "unit_required": false,
               "significant_figures": null,
               "dimensions": null
             },
             "feedback": {
               "hint": "Evaluate [2 / (γ + 1)]^[γ / (γ − 1)] at γ = 1.67.",
-              "solution": "P* / P₀ = (2 / 2.67)^(1.67 / 0.67) = 0.486689.",
+              "solution": "P* / P₀ = (2 / 2.67)^(1.67 / 0.67) = 0.486669.",
               "lesson_ids": [
                 "chemical-engineering-foundations-10"
               ],
@@ -2282,7 +2282,7 @@
       "solution_spec": {
         "answer": 360.6530659713,
         "unit": "",
-        "tolerance": 0.00036065306597126334,
+        "tolerance": 0.05,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -2297,7 +2297,7 @@
             "solution_spec": {
               "answer": 386.8336290532,
               "unit": "",
-              "tolerance": 0.00038683362905316367,
+              "tolerance": 0.05,
               "unit_required": false,
               "significant_figures": null,
               "dimensions": null
@@ -2512,7 +2512,7 @@
       "solution_spec": {
         "answer": 4.6209812037,
         "unit": "",
-        "tolerance": 4.620981203732967e-06,
+        "tolerance": 0.0005,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -2527,7 +2527,7 @@
             "solution_spec": {
               "answer": 2.7465307217,
               "unit": "",
-              "tolerance": 2.746530721670274e-06,
+              "tolerance": 0.0005,
               "unit_required": false,
               "significant_figures": null,
               "dimensions": null
@@ -2908,7 +2908,7 @@
       "solution_spec": {
         "answer": 87.6923076923,
         "unit": "",
-        "tolerance": 8.76923076923077e-05,
+        "tolerance": 0.005,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -2923,7 +2923,7 @@
             "solution_spec": {
               "answer": 93.3333333333,
               "unit": "",
-              "tolerance": 9.333333333333333e-05,
+              "tolerance": 0.005,
               "unit_required": false,
               "significant_figures": null,
               "dimensions": null
@@ -3073,7 +3073,7 @@
       "solution_spec": {
         "answer": 5.2642411177,
         "unit": "",
-        "tolerance": 5.264241117657115e-06,
+        "tolerance": 0.0005,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -3131,7 +3131,7 @@
       "solution_spec": {
         "answer": 0.242535625,
         "unit": "",
-        "tolerance": 1e-06,
+        "tolerance": 5e-05,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -3146,7 +3146,7 @@
             "solution_spec": {
               "answer": 0.316227766,
               "unit": "",
-              "tolerance": 1e-06,
+              "tolerance": 5e-05,
               "unit_required": false,
               "significant_figures": null,
               "dimensions": null

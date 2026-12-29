@@ -94,11 +94,11 @@ Consider an orthogonal tube-end turning experiment on a synthetic low-carbon ste
    $$
    Substituting $r_c = 0.500$ and $\alpha = 10.0^\circ$ ($\cos 10^\circ = 0.98481$, $\sin 10^\circ = 0.17365$) yields
    $$
-   \tan\phi = \frac{0.500(0.98481)}{1 - 0.500(0.17365)} = \frac{0.49240}{0.91318} = 0.53922 \implies \phi = 28.34^\circ.
+   \tan\phi = \frac{0.500(0.98481)}{1 - 0.500(0.17365)} = \frac{0.49240}{0.91318} = 0.53922 \implies \phi = 28.33^\circ.
    $$
-   The chip slides along the rake face at $V_c = r_c V = 60.0\ \mathrm{m/min}$, while primary shear velocity is $V_s = 120.0 \cos 10^\circ / \cos(18.34^\circ) = 124.5\ \mathrm{m/min}$. Total primary-zone shear strain is
+   The chip slides along the rake face at $V_c = r_c V = 60.0\ \mathrm{m/min}$, while primary shear velocity is $V_s = 120.0 \cos 10^\circ / \cos(18.33^\circ) = 124.5\ \mathrm{m/min}$. Total primary-zone shear strain is
    $$
-   \gamma_s = \cot(28.34^\circ) + \tan(18.34^\circ) = 1.854 + 0.331 = 2.186.
+   \gamma_s = \cot(28.33^\circ) + \tan(18.33^\circ) = 1.855 + 0.331 = 2.186.
    $$
 
 2. **Tool-chip friction, shear stress, and specific cutting energy:**
@@ -106,9 +106,9 @@ Consider an orthogonal tube-end turning experiment on a synthetic low-carbon ste
    $$
    \mu_f = \frac{420.0 + 960.0(0.17633)}{960.0 - 420.0(0.17633)} = \frac{589.27}{885.94} = 0.6651 \implies \beta = \arctan(0.6651) = 33.63^\circ.
    $$
-   Resolving onto the shear plane ($\cos 28.34^\circ = 0.88019$, $\sin 28.34^\circ = 0.47462$) gives $F_s = 960.0(0.88019) - 420.0(0.47462) = 645.7\ \mathrm{N}$ across shear area $A_s = (3.00 \times 0.200)/0.47462 = 1.264\ \mathrm{mm^2}$, yielding dynamic shear stress
+   Resolving onto the shear plane (with the unrounded angle, $\cos\phi = 0.88019$ and $\sin\phi = 0.47462$) gives $F_s = 960.0(0.88019) - 420.0(0.47462) = 645.6\ \mathrm{N}$ across shear area $A_s = (3.00 \times 0.200)/0.47462 = 1.2642\ \mathrm{mm^2}$, yielding dynamic shear stress
    $$
-   \tau_s = \frac{645.7}{1.264} = 510.7\ \mathrm{MPa}.
+   \tau_s = \frac{645.64}{1.2642} = 510.7\ \mathrm{MPa}.
    $$
    Specific cutting energy and cutting power are
    $$
@@ -120,7 +120,7 @@ Consider an orthogonal tube-end turning experiment on a synthetic low-carbon ste
    $$
    \phi_M = 45.0^\circ + \frac{10.0^\circ}{2} - \frac{33.63^\circ}{2} = 33.19^\circ.
    $$
-   Merchant's ideal equation predicts $\phi_M = 33.19^\circ$, about $4.85^\circ$ higher than the observed $28.34^\circ$—a classic empirical discrepancy caused by assuming $\tau_s$ is independent of normal stress, strain hardening, and sticking-friction zone length along the rake face.
+   Merchant's ideal equation predicts $\phi_M = 33.19^\circ$, about $4.9^\circ$ higher than the observed $28.33^\circ$—a classic empirical discrepancy caused by assuming $\tau_s$ is independent of normal stress, strain hardening, and sticking-friction zone length along the rake face.
 
 ## Regimes and model breakdown
 

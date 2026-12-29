@@ -1162,6 +1162,25 @@ describe("Wave 20C-1 new course study tool curves", () => {
     expect(computeBound).not.toBeNull();
     expect(computeBound!.caption).toContain("compute-bound");
 
+    // Near-saturation rhoActive = 0.995 is not clamped at 0.99 and keeps all markers inside [xMin, xMax]
+    const nearSaturation = buildStudyToolCurve(tool, {
+      ...input,
+      arrivalRate: "9.95",
+      serviceRate: "10",
+    });
+    expect(nearSaturation).not.toBeNull();
+    expect(nearSaturation!.xMax).toBeGreaterThan(0.99);
+    expect(nearSaturation!.xMax).toBeCloseTo(0.995, 12);
+    expect(nearSaturation!.xMax).toBeGreaterThanOrEqual(9.95 / 10);
+    for (const marker of nearSaturation!.markers) {
+      expect(marker.x).toBeGreaterThanOrEqual(nearSaturation!.xMin);
+      expect(marker.x).toBeLessThanOrEqual(nearSaturation!.xMax);
+      if (marker.y !== undefined) {
+        expect(marker.y).toBeGreaterThanOrEqual(nearSaturation!.yMin);
+        expect(marker.y).toBeLessThanOrEqual(nearSaturation!.yMax);
+      }
+    }
+
     expect(
       buildStudyToolCurve(tool, { ...input, arrivalRate: "10" }),
     ).toBeNull();
@@ -1192,6 +1211,23 @@ describe("Wave 20C-1 new course study tool curves", () => {
     });
     expect(matched).not.toBeNull();
     expect(matched!.caption).toContain("perfect match");
+
+    // Very small normalized load rNormActive = 0.0002 is not clamped at 0.001 and keeps all markers inside [xMin, xMax]
+    const tinyLoad = buildStudyToolCurve(tool, {
+      ...input,
+      rLoadOhm: "0.01",
+      z0Ohm: "50",
+    });
+    expect(tinyLoad).not.toBeNull();
+    expect(tinyLoad!.xMin).toBeLessThanOrEqual(0.0002);
+    for (const marker of tinyLoad!.markers) {
+      expect(marker.x).toBeGreaterThanOrEqual(tinyLoad!.xMin);
+      expect(marker.x).toBeLessThanOrEqual(tinyLoad!.xMax);
+      if (marker.y !== undefined) {
+        expect(marker.y).toBeGreaterThanOrEqual(tinyLoad!.yMin);
+        expect(marker.y).toBeLessThanOrEqual(tinyLoad!.yMax);
+      }
+    }
 
     expect(buildStudyToolCurve(tool, { ...input, rLoadOhm: "0" })).toBeNull();
   });

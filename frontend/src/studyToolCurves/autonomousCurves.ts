@@ -1401,7 +1401,7 @@ export function buildAutonomousCurve(
       )
         return null;
 
-      const xMax = Math.max(0.9, Math.min(0.99, rhoActive));
+      const xMax = Math.max(0.9, rhoActive);
       const nPts = 52;
       const rhoSet = new Set<number>([0, xMax, rhoActive]);
       if (0.8 <= xMax) rhoSet.add(0.8);

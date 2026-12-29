@@ -132,7 +132,7 @@ NUMERIC_KEYS = {
 
 
 def test_structure_assessment_and_generated_schemas():
-    assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("0.16.0", "partial", "unreviewed")
+    assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("0.16.1", "partial", "unreviewed")
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert len(MANIFEST["modules"]) == 16 and len(LESSONS) == 23
     assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 2, 1, 4, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1]

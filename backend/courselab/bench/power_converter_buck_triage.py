@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import copy
 import math
 import random
 
@@ -41,6 +40,10 @@ INDUCTOR_WAVEFORM_POINTS = 24
 
 class PowerConverterBuckTriageModel(ProtocolModel):
     protocol_id = "power-converter-buck-thermal-and-gate-drive-triage"
+    latest_only_readout_fields = {
+        "capture_gate_drive_deadtime": "gate_waveform",
+        "capture_inductor_ripple": "inductor_waveform",
+    }
 
     def checkpoint_ids(self) -> list[str]:
         return [
@@ -934,32 +937,6 @@ class PowerConverterBuckTriageModel(ProtocolModel):
             f"Selected corrective action '{action}' (expected '{expected_action}'; requires complete diagnostics and safe 0 V bus park).",
         )
         return results
-
-    def present_view(self, view: dict) -> dict:
-        """Return a deep presentation copy keeping waveform arrays only on the latest sweeps."""
-        copied = copy.deepcopy(view)
-        log = copied.get("log")
-        if not isinstance(log, list):
-            return copied
-        last_gate_idx: int | None = None
-        last_ripple_idx: int | None = None
-        for idx, entry in enumerate(log):
-            name = entry.get("name")
-            if name == "capture_gate_drive_deadtime":
-                last_gate_idx = idx
-            elif name == "capture_inductor_ripple":
-                last_ripple_idx = idx
-        for idx, entry in enumerate(log):
-            name = entry.get("name")
-            if name == "capture_gate_drive_deadtime" and idx != last_gate_idx:
-                for event in entry.get("events", []):
-                    if event.get("kind") == "readout" and isinstance(event.get("data"), dict):
-                        event["data"].pop("gate_waveform", None)
-            elif name == "capture_inductor_ripple" and idx != last_ripple_idx:
-                for event in entry.get("events", []):
-                    if event.get("kind") == "readout" and isinstance(event.get("data"), dict):
-                        event["data"].pop("inductor_waveform", None)
-        return copied
 
     def reveal(self, state: dict) -> list[str]:
         h = state["hidden"]

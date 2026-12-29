@@ -1,6 +1,6 @@
 # Biotherapeutic Manufacturing
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.3.1.**
 
 Quantitative bioprocess engineering linking recombinant expression kinetics ($q_p$, IVCD), fed-batch and perfusion cell-retention balances, gas–liquid $k_La$/OTR and Kolmogorov shear scaling, disc-stack $\Sigma$-factor centrifugation, depth filtration $V_{\max}$ sizing, UF/DF tangential-flow concentration polarization and diafiltration washout, Langmuir and Van Deemter chromatography, dynamic binding capacity breakthrough and Kozeny–Carman pressure drop, conceptual LRV clearance mass balances, CQA yield/ppm accounting, buffer and single-use resource scaling, QbD $C_{pk}$ capability boundaries, and coupled purification-train trade-offs across synthetic models.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (modules 01–12 deepened to university first-principles bioprocess KaTeX derivation rigor with quantitative scaling tables and process-confounder analyses), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, with 17 seeded `authored-variants-v1` variants across numeric items), 80 retrieval cards, 1 synthetic CSV downstream purification-train virtual lab (`labs/downstream-train-lab.md`), 1 optional purification-train audit project guide (`assignments/purification-train-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative-only practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.1, formative-only): 17 modules/lessons (modules 01–12 deepened to university first-principles bioprocess KaTeX derivation rigor with quantitative scaling tables and process-confounder analyses), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, with 17 seeded `authored-variants-v1` variants across numeric items), 80 retrieval cards, 1 synthetic CSV downstream purification-train virtual lab (`labs/downstream-train-lab.md`), 1 optional purification-train audit project guide (`assignments/purification-train-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative-only practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

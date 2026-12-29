@@ -357,7 +357,7 @@ def test_package_structure_sources_objectives_and_biosafety_disclaimers():
     assert MANIFEST["title"] == "Synthetic Biology, Genetic Circuits & Genome Engineering"
     assert MANIFEST["domain"] == "Bioengineering"
     assert MANIFEST["level"] == "Year 4"
-    assert MANIFEST["version"] == "0.2.0"
+    assert MANIFEST["version"] == "0.2.1"
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["license"] == "CC-BY-4.0"
     assert MANIFEST["review"]["status"] == "unreviewed"

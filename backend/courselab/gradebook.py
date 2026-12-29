@@ -7,11 +7,8 @@ from sqlalchemy import select
 
 from .assessment import calculate_weighted_grade
 from .db import (
-    Appeal,
-    AppealReview,
     AssessmentInstance,
     AssessmentPlan,
-    Attempt,
     GradedSubmission,
     GradedSubmissionAppeal,
     GradedSubmissionAppealReview,
@@ -25,6 +22,7 @@ from .evidence import (
     POLICY_VERSION,
     objective_evidence,
 )
+from .evidence_queries import load_course_attempts_with_overrides
 from .schemas import GradebookResponse
 from .serialization import timestamp
 
@@ -37,29 +35,9 @@ def gradebook(course_id: str, request: Request, db: DB):
     content = request.app.state.content
     enrollment = require_enrollment(db, user, course_id, content)
     questions = content.questions(course_id)
-    rows = list(
-        db.scalars(
-            select(Attempt)
-            .where(
-                Attempt.user_id == user.id,
-                Attempt.course_id == course_id,
-                Attempt.content_version == enrollment.content_version,
-            )
-            .order_by(Attempt.created_at, Attempt.id)
-        )
+    rows, score_overrides = load_course_attempts_with_overrides(
+        db, user.id, course_id, enrollment.content_version
     )
-    reviewed = db.execute(
-        select(Appeal.attempt_id, AppealReview.override_score)
-        .join(AppealReview, AppealReview.appeal_id == Appeal.id)
-        .join(Attempt, Attempt.id == Appeal.attempt_id)
-        .where(
-            Attempt.user_id == user.id,
-            Attempt.course_id == course_id,
-            Attempt.content_version == enrollment.content_version,
-            AppealReview.decision == "adjusted",
-        )
-    )
-    score_overrides = {attempt_id: float(score) for attempt_id, score in reviewed}
     best = {}
     for item in rows:
         effective_score = score_overrides.get(item.id, float(item.score))

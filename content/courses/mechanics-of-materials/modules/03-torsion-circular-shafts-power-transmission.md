@@ -92,8 +92,8 @@ At $R/t = 20$, slitting the tube drops torsional stiffness by a factor of $1200$
 
 Consider a synthetic hollow steel shaft ($G = 78.0\text{ GPa}$, $L = 2.00\text{ m}$, $r_o = 36.0\text{ mm}$, $r_i = 24.0\text{ mm}$) transmitting $\mathcal{P} = 150.0\text{ kW}$ at $1200\text{ rpm}$ ($\omega = 40\pi = 125.664\text{ rad/s}$):
 
-1. **Torque and polar moment:** $T = \frac{150{,}000}{125.664} = 1193.7\text{ N}\cdot\text{m}$, and $J = \frac{\pi}{2}(0.036^4 - 0.024^4) = 2.1173 \times 10^{-6}\text{ m}^4$.
-2. **Peak shear stress and twist:** $\tau_{\max} = \frac{1193.7 \times 0.036}{2.1173 \times 10^{-6}} = 20.30\text{ MPa}$, and $\phi = \frac{1193.7 \times 2.00}{7.80 \times 10^{10} \times 2.1173 \times 10^{-6}} = 0.01446\text{ rad}$ ($0.828^\circ$).
+1. **Torque and polar moment:** $T = \frac{150{,}000}{125.664} = 1193.7\text{ N}\cdot\text{m}$, and $J = \frac{\pi}{2}(0.036^4 - 0.024^4) = 2.1172 \times 10^{-6}\text{ m}^4$.
+2. **Peak shear stress and twist:** $\tau_{\max} = \frac{1193.7 \times 0.036}{2.1172 \times 10^{-6}} = 20.30\text{ MPa}$, and $\phi = \frac{1193.7 \times 2.00}{7.80 \times 10^{10} \times 2.1172 \times 10^{-6}} = 0.01446\text{ rad}$ ($0.828^\circ$).
 3. **Closed vs. slit square box:** A closed square tube ($a_m = 100\text{ mm}$, $t = 3.0\text{ mm}$, $A_m = 0.0100\text{ m}^2$) carrying $T = 1193.7\text{ N}\cdot\text{m}$ develops $\tau = \frac{1193.7}{2(0.0030)(0.0100)} = 19.90\text{ MPa}$ and $J_{\text{closed}} = \frac{4(0.0100)^2}{0.400/0.003} = 3.00 \times 10^{-6}\text{ m}^4$. Slitting one wall reduces $J_{\text{open}} = \frac{1}{3}(0.400)(0.003)^3 = 3.60 \times 10^{-9}\text{ m}^4$ (an $833\times$ stiffness drop) and raises shear stress to $995\text{ MPa}$, far beyond elastic yield.
 
 ## 7. Model Breakdown & Experimental Confounders

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import copy
 import math
 import random
 
@@ -41,6 +40,10 @@ EMI_SPECTRUM_POINTS = 24
 
 class RfVnaEmiTriageModel(ProtocolModel):
     protocol_id = "rf-vna-s11-matching-and-emi-triage"
+    latest_only_readout_fields = {
+        "sweep_s11_vswr_stub_match": "s11_sweep",
+        "scan_enclosure_emi_ground_loop": "emi_spectrum",
+    }
 
     def checkpoint_ids(self) -> list[str]:
         return [
@@ -876,32 +879,6 @@ class RfVnaEmiTriageModel(ProtocolModel):
             f"Selected corrective action '{action}' (expected '{expected_action}'; requires complete RF VNA/EMI diagnostics and RF-OFF standby park).",
         )
         return results
-
-    def present_view(self, view: dict) -> dict:
-        """Keep bulky 24-pt S₁₁ sweep and EMI spectrum arrays only on the latest sweeps."""
-        copied = copy.deepcopy(view)
-        log = copied.get("log")
-        if not isinstance(log, list):
-            return copied
-        last_s11_idx: int | None = None
-        last_emi_idx: int | None = None
-        for idx, entry in enumerate(log):
-            name = entry.get("name")
-            if name == "sweep_s11_vswr_stub_match":
-                last_s11_idx = idx
-            elif name == "scan_enclosure_emi_ground_loop":
-                last_emi_idx = idx
-        for idx, entry in enumerate(log):
-            name = entry.get("name")
-            if name == "sweep_s11_vswr_stub_match" and idx != last_s11_idx:
-                for event in entry.get("events", []):
-                    if event.get("kind") == "readout" and isinstance(event.get("data"), dict):
-                        event["data"].pop("s11_sweep", None)
-            elif name == "scan_enclosure_emi_ground_loop" and idx != last_emi_idx:
-                for event in entry.get("events", []):
-                    if event.get("kind") == "readout" and isinstance(event.get("data"), dict):
-                        event["data"].pop("emi_spectrum", None)
-        return copied
 
     def reveal(self, state: dict) -> list[str]:
         h = state["hidden"]

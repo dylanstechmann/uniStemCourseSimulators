@@ -89,16 +89,18 @@ def means(rows: list[dict[str, str]], environment: str) -> dict[str, float]:
 
 
 def test_manifest_version_history_lesson_23_placement_objectives_and_assessment() -> None:
-    assert MANIFEST["version"] == "0.16.0"
+    assert MANIFEST["version"] == "0.16.1"
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert [entry["version"] for entry in MANIFEST["history"]] == [
         "0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.4.1", "0.5.0", "0.6.0", "0.6.1",
         "0.7.0", "0.8.0", "0.9.0", "0.10.0", "0.11.0", "0.12.0", "0.13.0",
         "0.14.0", "0.15.0", "0.16.0",
+        "0.16.1",
     ]
-    assert "lineage" in MANIFEST["history"][-1]["summary"].lower()
-    assert "intensity" in MANIFEST["history"][-1]["summary"].lower()
+    history_by_version = {entry["version"]: entry for entry in MANIFEST["history"]}
+    assert "lineage" in history_by_version["0.16.0"]["summary"].lower()
+    assert "intensity" in history_by_version["0.16.0"]["summary"].lower()
 
     all_lessons = [lesson for module in MANIFEST["modules"] for lesson in module["lessons"]]
     ids = [lesson["id"] for lesson in all_lessons]
@@ -151,12 +153,12 @@ def test_manifest_version_history_lesson_23_placement_objectives_and_assessment(
     assert any("mixed models" in item for item in MANIFEST["intentionally_omitted"])
 
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.16.0." in syllabus
+    assert "Version: 0.16.1." in syllabus
     assert "138 items worth 161 practice points and 69 cards" in syllabus
     assert "twenty-three lesson routes in sixteen thematic blocks" in syllabus
     assert "C>A>B>D" in syllabus
     crosswalk = (COURSE / "scope-crosswalk.md").read_text(encoding="utf-8")
-    assert "version 0.16.0" in crosswalk and "twenty-three-route" in crosswalk
+    assert "version 0.16.1" in crosswalk and "twenty-three-route" in crosswalk
     assert "Lesson 23" in crosswalk
 
 

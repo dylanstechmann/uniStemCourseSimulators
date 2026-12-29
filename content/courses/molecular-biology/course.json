@@ -6,7 +6,7 @@
   "domain": "Life sciences",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -1100,7 +1100,7 @@
             "molecular-biology-13-objective-2",
             "molecular-biology-13-objective-3"
           ],
-          "worked_example": "In SynthAssay-13A, a target amplicon with E_target = 0.680 and dCq = +7.00 (ideal reference dCq = 0) yields Pfaffl fold-change 1.68^(-7.00) = 0.02652, whereas naive 2^(-7.00) = 0.007813 underestimates expression by 3.39-fold.",
+          "worked_example": "In SynthAssay-13A, a target amplicon with E_target = 0.680 and dCq = +7.00 (ideal reference dCq = 0) yields Pfaffl fold-change 1.68^(-7.00) = 0.02647, whereas naive 2^(-7.00) = 0.007813 underestimates expression by 3.39-fold.",
           "question_ids": [
             "molecular-biology-13:qpcr-eff-from-slope",
             "molecular-biology-13:chip-enrichment",
@@ -1135,7 +1135,7 @@
             "molecular-biology-14-objective-2",
             "molecular-biology-14-objective-3"
           ],
-          "worked_example": "In record MB01 of transcription-perturbation-traces.csv, Kd(0) = 0.500 nM gives f_tx = 1/(1 + 20/0.50) = 0.02439, matching Pfaffl qPCR 1.98^(-5.32) = 0.02639 and RNA-seq TPM ratio 10.0/400.0 = 0.0250.",
+          "worked_example": "In record MB01 of transcription-perturbation-traces.csv, Kd(0) = 0.500 nM gives f_tx = 1/(1 + 20/0.50) = 0.02439, matching Pfaffl qPCR 1.98^(-5.32) = 0.02641 and RNA-seq TPM ratio 10.0/400.0 = 0.0250.",
           "question_ids": [
             "molecular-biology-14:mb02-crispri-ftx",
             "molecular-biology-14:mb06-pfaffl-fc",
@@ -1757,6 +1757,11 @@
       "version": "0.4.0",
       "date": "2026-12-26",
       "summary": "Added 2 multi-criterion structured analytic-rubric items (3 points each) across Lessons 14 and 16 (118 -> 120 public practice items), auditing Pfaffl-vs-Livak qPCR reconciliation, CRISPRi mismatch thermodynamics, batch/missing-channel hygiene, TPM compositionality, and decay-vs-synthesis causality. Remains partial, unreviewed, and formative-only with null workload."
+    },
+    {
+      "version": "0.4.1",
+      "date": "2026-12-28",
+      "summary": "Catalog-wide worked-solution arithmetic, rounding, drafting-text, hint, and numeric-tolerance integrity pass verified by tools/worked_arithmetic_audit.py. Remains partial, unreviewed, and formative-only."
     }
   ]
 }

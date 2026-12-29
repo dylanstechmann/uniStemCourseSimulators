@@ -71,7 +71,7 @@ Similarly, a pure time delay $e^{-s\tau_d}$ introduces exact phase erosion $-\om
 ## 4. Worked Example: Synthetic Sensitivity Peak, Waterbed Bound, and Delay Ceiling
 
 Consider a synthetic loop with minimum Nyquist distance $d_{\min} = 0.550$, gain crossover $\omega_{gc} = 6.00\text{ rad/s}$, and delay-free phase margin $\mathrm{PM}_0 = 54.0^\circ$.
-- **Sensitivity peak and guaranteed margins:** $M_s = 1/0.550 = 1.8182$, guaranteeing $\mathrm{GM} \ge \frac{1.8182}{0.8182} = 2.222$ and $\mathrm{PM} \ge 2\arcsin\!\left(\frac{1}{2 \times 1.8182}\right) = 31.90^\circ$.
+- **Sensitivity peak and guaranteed margins:** $M_s = 1/0.550 = 1.8182$, guaranteeing $\mathrm{GM} \ge \frac{1.8182}{0.8182} = 2.222$ and $\mathrm{PM} \ge 2\arcsin\!\left(\frac{1}{2 \times 1.8182}\right) = 31.92^\circ$.
 - **Small-gain robustness:** At a frequency where $|T(j\omega)| = 1.25$, multiplicative uncertainty $W_m = 0.60$ clears $|T|W_m = 0.75 < 1$, whereas $W_m = 0.85$ violates $1.25 \times 0.85 = 1.0625 > 1$.
 - **Delay limit:** $\tau_{\max} = \frac{54.0 \times \pi/180}{6.00} = 0.1571\text{ s}$; adding $\tau_d = 0.050\text{ s}$ lowers $\mathrm{PM}$ to $54.0 - \frac{180}{\pi}(6.00)(0.050) = 36.81^\circ$.
 - **Waterbed floor:** If an open-loop unstable plant with pole $p = 2.00\text{ rad/s}$ requires $|S| \le 0.100$ over $[0, 4.00]\text{ rad/s}$ and rolls off by $\omega_2 = 24.0\text{ rad/s}$, Bode's integral forces $M_s \ge \exp\!\left(\frac{2\pi + 4.00\ln 10}{20.0}\right) = 2.170$, proving that $M_s \le 2.0$ is mathematically unattainable without relaxing $\epsilon$ or expanding $\omega_2$.

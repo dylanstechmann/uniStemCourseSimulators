@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import copy
 import math
 import random
 
@@ -44,6 +43,10 @@ RGA_CHANNELS = (
 
 class UhvRgaCryostatTriageModel(ProtocolModel):
     protocol_id = "uhv-pumpdown-rga-leak-and-cryostat-triage"
+    latest_only_readout_fields = {
+        "run_roughing_turbo_crossover": "pumpdown_curve",
+        "scan_rga_residual_gas_spectrum": "rga_spectrum",
+    }
 
     def checkpoint_ids(self) -> list[str]:
         return [
@@ -949,32 +952,6 @@ class UhvRgaCryostatTriageModel(ProtocolModel):
             f"Selected corrective action '{action}' (expected '{expected_action}'; requires complete UHV/RGA/cryostat diagnostics and safe standby park).",
         )
         return results
-
-    def present_view(self, view: dict) -> dict:
-        """Keep bulky 24-pt pumpdown and RGA spectrum arrays only on the latest sweeps."""
-        copied = copy.deepcopy(view)
-        log = copied.get("log")
-        if not isinstance(log, list):
-            return copied
-        last_cross_idx: int | None = None
-        last_rga_idx: int | None = None
-        for idx, entry in enumerate(log):
-            name = entry.get("name")
-            if name == "run_roughing_turbo_crossover":
-                last_cross_idx = idx
-            elif name == "scan_rga_residual_gas_spectrum":
-                last_rga_idx = idx
-        for idx, entry in enumerate(log):
-            name = entry.get("name")
-            if name == "run_roughing_turbo_crossover" and idx != last_cross_idx:
-                for event in entry.get("events", []):
-                    if event.get("kind") == "readout" and isinstance(event.get("data"), dict):
-                        event["data"].pop("pumpdown_curve", None)
-            elif name == "scan_rga_residual_gas_spectrum" and idx != last_rga_idx:
-                for event in entry.get("events", []):
-                    if event.get("kind") == "readout" and isinstance(event.get("data"), dict):
-                        event["data"].pop("rga_spectrum", None)
-        return copied
 
     def reveal(self, state: dict) -> list[str]:
         h = state["hidden"]

@@ -102,7 +102,7 @@ Evaluate three quantitative benchmarks across synthetic photon and phonon models
    $$P_{\text{rad}} = \frac{U_{\text{rad}}}{3 V} = \frac{7.6603 \times 10^{-7}}{6.00 \times 10^{-4}} = 1.2767 \times 10^{-3}\text{ Pa} = 1.277\text{ mPa}.$$
 2. **Low-$T$ Debye molar heat capacity ($1.00\text{ mol}$ insulator, $\Theta_D = 300\text{ K}$, $T = 10.0\text{ K}$):**
    With $T/\Theta_D = 1/30$:
-   $$C_{V,\text{Debye}} = \frac{12\pi^4}{5}(8.31446)\left(\frac{1}{30}\right)^3 = \frac{1943.79}{27000} = 0.07199\text{ J/(mol}\cdot\text{K)}.$$
+   $$C_{V,\text{Debye}} = \frac{12\pi^4}{5}(8.31446)\left(\frac{1}{30}\right)^3 = \frac{1943.77}{27000} = 0.07199\text{ J/(mol}\cdot\text{K)}.$$
 3. **Debye temperature from 3D acoustic mode counting ($n = 5.00 \times 10^{28}\text{ m}^{-3}$, $v_s = 3200\text{ m/s}$):**
    Computing the spherical cutoff wavevector $k_D = (6\pi^2 n)^{1/3} = (6\pi^2 \times 5.00 \times 10^{28})^{1/3} = 1.4360 \times 10^{10}\text{ m}^{-1}$ gives $\omega_D = v_s k_D = 4.5951 \times 10^{13}\text{ rad/s}$ and:
    $$\Theta_D = \frac{\hbar \omega_D}{k_B} = \frac{(1.054572 \times 10^{-34})(4.5951 \times 10^{13})}{1.380649 \times 10^{-23}} = 350.98\text{ K}.$$

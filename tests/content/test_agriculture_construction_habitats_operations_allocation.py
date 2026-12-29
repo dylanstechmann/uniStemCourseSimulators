@@ -98,7 +98,7 @@ def load_csv(rel_path: str) -> list[dict[str, str]]:
 
 
 def test_manifest_version_history_lesson_18_and_assessment() -> None:
-    assert MANIFEST["version"] == "0.16.0"
+    assert MANIFEST["version"] == "0.16.1"
     assert [entry["version"] for entry in MANIFEST["history"]] == [
         "0.1.0",
         "0.2.0",
@@ -118,9 +118,11 @@ def test_manifest_version_history_lesson_18_and_assessment() -> None:
         "0.14.0",
         "0.15.0",
         "0.16.0",
+        "0.16.1",
     ]
-    assert "operations allocation" in MANIFEST["history"][-6]["summary"].lower()
-    assert "sustainability" in MANIFEST["history"][-6]["summary"].lower()
+    history_by_version = {entry["version"]: entry for entry in MANIFEST["history"]}
+    assert "operations allocation" in history_by_version["0.11.0"]["summary"].lower()
+    assert "sustainability" in history_by_version["0.11.0"]["summary"].lower()
     for rel_path in (
         SITE_SUMMARY_RESOURCE,
         HUMANOID_GAPS_RESOURCE,
@@ -170,7 +172,7 @@ def test_manifest_version_history_lesson_18_and_assessment() -> None:
     assert week["assessment_ids"] == [f"{CID}-18-practice"]
 
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.16.0." in syllabus
+    assert "Version: 0.16.1." in syllabus
     assert "138 items worth 161 practice points and 69 cards" in syllabus
     assert "operations allocation and humanoid skill-gap" in syllabus.lower()
 

@@ -44,7 +44,7 @@ Taking the fifth root with $v \sim a^3$ yields the **good-solvent Flory radius**
 
 $$R_F \sim a N^{3/5}.$$
 
-(In an ideal $\theta$-solvent where monomer-monomer attraction cancels hard-core repulsion, $v = 0$ and the Gaussian scaling $R_\theta = a N^{1/2}$ is recovered; because $N^{3/5} > N^{1/2}$, hydrated PEG swells substantially above its ideal-chain dimension.) For $\text{PEG2k}$ ($N = 45.45$, $a = 0.35\text{ nm}$), $R_F = 0.35 \times (45.45)^{3/5} = 3.458\text{ nm}$; for $\text{PEG5k}$ ($N = 113.64$), $R_F = 0.35 \times (113.64)^{3/5} = 5.989\text{ nm}$.
+(In an ideal $\theta$-solvent where monomer-monomer attraction cancels hard-core repulsion, $v = 0$ and the Gaussian scaling $R_\theta = a N^{1/2}$ is recovered; because $N^{3/5} > N^{1/2}$, hydrated PEG swells substantially above its ideal-chain dimension.) For $\text{PEG2k}$ ($N = 45.45$, $a = 0.35\text{ nm}$), $R_F = 0.35 \times (45.45)^{3/5} = 3.456\text{ nm}$; for $\text{PEG5k}$ ($N = 113.64$), $R_F = 0.35 \times (113.64)^{3/5} = 5.989\text{ nm}$.
 
 ### Alexander–de Gennes brush height ($L_b \sim N a (a/D)^{2/3}$) and mushroom-to-brush crossover
 
@@ -70,7 +70,7 @@ Finally, note the geometric relation between the two common overlap metrics: $\s
 
 ## Worked calculation
 
-Compare synthetic $\text{PEG2k}$ ($N = 45.45$, $a = 0.35\text{ nm}$, $R_F = 3.458\text{ nm}$) at sparse grafting $\sigma = 0.040\text{ chains/nm}^2$ versus dense grafting $\sigma = 0.36\text{ chains/nm}^2$:
+Compare synthetic $\text{PEG2k}$ ($N = 45.45$, $a = 0.35\text{ nm}$, $R_F = 3.456\text{ nm}$) at sparse grafting $\sigma = 0.040\text{ chains/nm}^2$ versus dense grafting $\sigma = 0.36\text{ chains/nm}^2$:
 - **Sparse grafting ($\sigma = 0.040\text{ nm}^{-2}$):** $D = (0.040)^{-1/2} = 5.00\text{ nm}$, giving $D/R_F = 1.45 > 1$ and $\sigma \pi R_F^2 = 1.50$. Chains sit in the **mushroom** regime; inter-anchor gaps allow serum albumin or complement proteins to access the bare core.
 - **Dense grafting ($\sigma = 0.36\text{ nm}^{-2}$):** $D = (0.36)^{-1/2} = 1.667\text{ nm}$, giving $D/R_F = 0.482 < 0.5$ (dense **brush**). The Alexander–de Gennes thickness is:
 

@@ -71,7 +71,7 @@ def test_transport_review_snapshot_matches_public_package():
     prior_snapshot = (ROOT / "docs/TRANSPORT_REVIEW_SNAPSHOT-0.7.0.md").read_text(encoding="utf-8")
 
     assert actual["course_id"] == "transport"
-    assert actual["content_version"] == "0.8.0"
+    assert actual["content_version"] == "0.8.1"
     assert "`transport` 0.7.0" in prior_snapshot
     assert "6c5c7a05f712cb2534144d2316410188856cf581ecb12908198ec2d39d609e3f" in prior_snapshot
     assert re.search(

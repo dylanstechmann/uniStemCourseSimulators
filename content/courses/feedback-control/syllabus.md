@@ -1,6 +1,6 @@
 # Feedback Control Systems
 
-**Maturity: partial. Version: 0.4.0.**
+**Maturity: partial. Version: 0.4.1.**
 
 First-principles quantitative feedback control theory linking physical electromechanical and thermal plant modeling, Jacobian linearization, block-diagram reduction and Mason's gain formula, second-order transient response and RHP-zero undershoot proofs, steady-state error constants and disturbance rejection, Routh-Hurwitz stability and internal stability, root-locus synthesis, filtered PID control with back-calculation anti-windup and IMC tuning, lead/lag compensation, Bode gain and phase margins, Nyquist encirclements, sensitivity $S(s)/T(s)$ waterbed limits and pure time-delay bounds, state-space controllability/observability, Ackermann pole placement and Luenberger observers, Zero-Order Hold/Tustin discrete control, and multi-constraint compensator trade-offs across synthetic models.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.4.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and physical-confounder diagnostics), 120 public practice items (with 17 seeded `authored-variants-v1` variants preserved across baseline numeric items, 12 derivation-level numeric items, 2 bounded rational-expression symbolic items, 2 interactive SVG graph items, and 2 multi-criterion structured analytic-rubric items added in 0.4.0 covering lead-lag phase-margin budgeting and sensitivity peak $M_s$ / Bode waterbed diagnostics), 80 retrieval cards, 1 synthetic CSV loop-identification virtual lab (`labs/loop-response-identification-lab.md`), 1 optional multi-constraint compensator audit project guide (`assignments/compensator-design-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 zero-point Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.1, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and physical-confounder diagnostics), 120 public practice items (with 17 seeded `authored-variants-v1` variants preserved across baseline numeric items, 12 derivation-level numeric items, 2 bounded rational-expression symbolic items, 2 interactive SVG graph items, and 2 multi-criterion structured analytic-rubric items added in 0.4.0 covering lead-lag phase-margin budgeting and sensitivity peak $M_s$ / Bode waterbed diagnostics), 80 retrieval cards, 1 synthetic CSV loop-identification virtual lab (`labs/loop-response-identification-lab.md`), 1 optional multi-constraint compensator audit project guide (`assignments/compensator-design-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 zero-point Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

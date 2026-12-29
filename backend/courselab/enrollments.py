@@ -5,21 +5,19 @@ from collections import defaultdict
 from datetime import datetime
 
 from fastapi import APIRouter, HTTPException, Request
-from sqlalchemy import and_, func, or_, select
+from sqlalchemy import func, select
 
 from .assessment import effective_protection
 from .db import (
-    Appeal,
-    AppealReview,
     AssessmentInstance,
-    Attempt,
     Enrollment,
     GradedSubmission,
     Progress,
     now,
 )
 from .dependencies import DB, require_csrf, require_enrollment, require_identity
-from .evidence import objective_evidence
+from .evidence import objective_statuses_from_best_scores
+from .evidence_queries import best_attempts_by_course_and_question
 from .retrieval_queries import latest_card_reviews_by_digest, load_current_enrollments
 from .schemas import AssessmentPlanResponse, EnrollmentRequest, LearningSummaryResponse
 from .serialization import timestamp
@@ -28,26 +26,6 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 _PROGRESS_CHUNK_SIZE = 500
-_ATTEMPT_PAIR_CHUNK_SIZE = 250
-
-
-class _AttemptEvidenceRow:
-    __slots__ = ("id", "question_id", "score", "max_score", "objective_ids", "result")
-
-    def __init__(
-        self,
-        attempt_id: str,
-        question_id: str,
-        score: float,
-        max_score: float,
-        objective_ids: list[str] | None,
-    ):
-        self.id = attempt_id
-        self.question_id = question_id
-        self.score = score
-        self.max_score = max_score
-        self.objective_ids = objective_ids or []
-        self.result: dict = {}
 
 
 @router.post("/api/v1/enrollments", status_code=201)
@@ -189,64 +167,13 @@ def learning_summary(request: Request, db: DB):
         for row in latest_card_reviews_by_digest(db, user.id, eligible_ids)
     }
 
-    # Single batched query for attempts + adjusted appeal overrides pinned to each course's current version.
-    attempted_by_course: dict[str, set[str]] = defaultdict(set)
-    attempt_rows_by_course: dict[str, list[_AttemptEvidenceRow]] = defaultdict(list)
-    score_overrides_by_course: dict[str, dict[str, float]] = defaultdict(dict)
-    for start in range(0, len(eligible), _ATTEMPT_PAIR_CHUNK_SIZE):
-        pair_chunk = eligible[start : start + _ATTEMPT_PAIR_CHUNK_SIZE]
-        for (
-            attempt_id,
-            course_id,
-            question_id,
-            score,
-            max_score,
-            objective_ids,
-            override_score,
-        ) in db.execute(
-            select(
-                Attempt.id,
-                Attempt.course_id,
-                Attempt.question_id,
-                Attempt.score,
-                Attempt.max_score,
-                Attempt.objective_ids,
-                AppealReview.override_score,
-            )
-            .outerjoin(Appeal, Appeal.attempt_id == Attempt.id)
-            .outerjoin(
-                AppealReview,
-                and_(
-                    AppealReview.appeal_id == Appeal.id,
-                    AppealReview.decision == "adjusted",
-                ),
-            )
-            .where(
-                Attempt.user_id == user.id,
-                or_(
-                    *[
-                        and_(
-                            Attempt.course_id == course_id,
-                            Attempt.content_version == metadata.version,
-                        )
-                        for course_id, metadata in pair_chunk
-                    ]
-                ),
-            )
-            .order_by(Attempt.created_at, Attempt.id)
-        ):
-            attempted_by_course[course_id].add(question_id)
-            attempt_rows_by_course[course_id].append(
-                _AttemptEvidenceRow(
-                    attempt_id=attempt_id,
-                    question_id=question_id,
-                    score=score,
-                    max_score=max_score,
-                    objective_ids=objective_ids,
-                )
-            )
-            if override_score is not None:
-                score_overrides_by_course[course_id][attempt_id] = float(override_score)
+    # Single windowed query collapsing version-pinned attempts + adjusted appeal overrides
+    # to the best effective score per (course_id, question_id, objective_ids snapshot).
+    best_attempts_by_course = best_attempts_by_course_and_question(
+        db,
+        user.id,
+        [(course_id, metadata.version) for course_id, metadata in eligible],
+    )
 
     reference_time = now()
     summaries = []
@@ -275,26 +202,20 @@ def learning_summary(request: Request, db: DB):
             else:
                 scheduled_cards += 1
 
-        attempted_questions = len(
-            attempted_by_course.get(course_id, set()) & metadata.published_question_ids
-        )
+        best_attempts = best_attempts_by_course.get(course_id, {})
+        attempted_questions = len(best_attempts.keys() & metadata.published_question_ids)
         total_questions = len(metadata.published_question_ids)
 
-        objective_questions = [
-            {"id": qid, "points": points, "objective_ids": obj_ids}
-            for qid, points, obj_ids in metadata.question_objective_specs
-        ]
-        evidence_map = objective_evidence(
-            objective_questions,
-            attempt_rows_by_course.get(course_id, []),
-            score_overrides_by_course.get(course_id),
-            list(metadata.authored_objective_ids),
+        objective_statuses = objective_statuses_from_best_scores(
+            [(qid, obj_ids) for qid, _, obj_ids in metadata.question_objective_specs],
+            best_attempts,
+            metadata.authored_objective_ids,
         )
-        total_objectives = len(evidence_map)
+        total_objectives = len(objective_statuses)
         provisional_mastered_objectives = sum(
             1
-            for item in evidence_map.values()
-            if item["status"] == "provisional_practice_mastery"
+            for status in objective_statuses.values()
+            if status == "provisional_practice_mastery"
         )
 
         summaries.append(

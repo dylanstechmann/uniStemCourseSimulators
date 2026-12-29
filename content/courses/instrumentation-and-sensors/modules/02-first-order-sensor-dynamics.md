@@ -80,7 +80,7 @@ Suppose a stainless-sheathed probe has $V = 2.50 \times 10^{-8}\text{ m}^3$, $A 
 1. **Biot-number check:** $L_c = V/A = 6.25 \times 10^{-4}\text{ m}$, so $\text{Bi} = (250 \times 6.25 \times 10^{-4})/16.0 = 0.00977 \ll 0.1$, validating the lumped model.
 2. **Time constant:** $\tau = \frac{7900 \times 500 \times 2.50 \times 10^{-8}}{250 \times 4.00 \times 10^{-5}} = 9.875\text{ s}$.
 3. **Step settling and rise time:** Stepping from $293.15\text{ K}$ to $353.15\text{ K}$, $98\%$ completion requires $t_{98} = -\tau\ln(0.02) = 38.63\text{ s}$, with 10%–90% rise time $t_r = 9.875\ln(9) = 21.70\text{ s}$.
-4. **Bandwidth and sinusoid:** $f_{-3\text{dB}} = 1/(2\pi \times 9.875) = 0.01612\text{ Hz}$ ($2\%$ flat band $0.00327\text{ Hz}$). At $0.010\text{ Hz}$ ($\omega\tau = 0.6205$), $|H|/K = 1/\sqrt{1 + 0.6205^2} = 0.8498$ and $\phi = -31.8^\circ$.
+4. **Bandwidth and sinusoid:** $f_{-3\text{dB}} = 1/(2\pi \times 9.875) = 0.01612\text{ Hz}$ ($2\%$ flat band $0.00327\text{ Hz}$). At $0.010\text{ Hz}$ ($\omega\tau = 0.6205$), $|H|/K = 1/\sqrt{1 + 0.6205^2} = 0.8497$ and $\phi = -31.8^\circ$.
 5. **Ramp error:** Under a $\dot{u}_0 = 0.200\text{ K/s}$ ramp, $e_{\text{ss}} = 1.975\text{ K}$, reaching $e(15.0\text{ s}) = 1.975(1 - e^{-15/9.875}) = 1.543\text{ K}$ at $t = 15.0\text{ s}$.
 
 ## Model Breakdown & Hardware Confounders

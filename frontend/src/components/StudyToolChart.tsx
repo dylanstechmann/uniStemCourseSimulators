@@ -1,6 +1,11 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { memo, useEffect, useId, useMemo, useRef, useState } from "react";
 import { downloadTextFile } from "../downloadFile";
-import type { CurveSeries, StudyToolCurve } from "../studyToolCurves/shared";
+import { sanitizeSpreadsheetCell } from "../spreadsheetSanitize";
+import {
+  curvesShareAxes,
+  type CurveSeries,
+  type StudyToolCurve,
+} from "../studyToolCurves/shared";
 
 const WIDTH = 640;
 const HEIGHT = 260;
@@ -15,33 +20,100 @@ const TONE_COLOR: Record<string, string> = {
   accent: "var(--warn-ink)",
 };
 
-const PLAIN_NUMERIC_CELL = /^-?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
+const BASELINE_DASH_PATTERNS = [
+  "3 3",
+  "9 3 2 3",
+  "1.5 3.5",
+  "12 3 2 3 2 3",
+] as const;
 
-function sanitizeCsvFormulaCell(raw: string): string {
-  const trimmedStart = raw.replace(/^[ \t\r\n]+/, "");
-  const first = raw[0];
-  const trimmedFirst = trimmedStart[0];
-  const startsWithUnsafeControl = first === "\t" || first === "\r";
-  const startsWithFormulaTrigger =
-    first === "=" ||
-    first === "+" ||
-    first === "@" ||
-    (first === "-" && !PLAIN_NUMERIC_CELL.test(raw)) ||
-    trimmedFirst === "=" ||
-    trimmedFirst === "+" ||
-    trimmedFirst === "@" ||
-    (trimmedFirst === "-" && !PLAIN_NUMERIC_CELL.test(trimmedStart));
-  if (startsWithUnsafeControl || startsWithFormulaTrigger) {
-    return `'${raw}`;
+const BASELINE_STYLE_LABELS = [
+  "short-dashed",
+  "dash-dotted",
+  "fine-dotted",
+  "long-dash double-dotted",
+] as const;
+
+type BaselineMarkerShape = "circle" | "square" | "diamond" | "triangle";
+
+const BASELINE_MARKER_SHAPES: readonly BaselineMarkerShape[] = [
+  "circle",
+  "square",
+  "diamond",
+  "triangle",
+];
+
+function baselineDashFor(index: number): string {
+  return BASELINE_DASH_PATTERNS[index % BASELINE_DASH_PATTERNS.length];
+}
+
+function baselineMarkerShapeFor(index: number): BaselineMarkerShape {
+  return BASELINE_MARKER_SHAPES[index % BASELINE_MARKER_SHAPES.length];
+}
+
+function baselineMarkerIndices(length: number): number[] {
+  if (length <= 0) return [];
+  if (length <= 4) return Array.from({ length }, (_, i) => i);
+  return [1, 2, 3, 4].map((step) => Math.round((step * (length - 1)) / 5));
+}
+
+function renderBaselineMarker(
+  shape: BaselineMarkerShape,
+  cx: number,
+  cy: number,
+  key: string,
+  size = 3.2,
+) {
+  const common = {
+    fill: "var(--graph-bg)",
+    stroke: "var(--graph-baseline)",
+    strokeWidth: "1.5",
+    "data-series": "baseline-marker",
+    "data-baseline-shape": shape,
+  } as const;
+  if (shape === "square") {
+    return (
+      <rect
+        key={key}
+        x={cx - size}
+        y={cy - size}
+        width={size * 2}
+        height={size * 2}
+        {...common}
+      />
+    );
   }
-  return raw;
+  if (shape === "diamond") {
+    const d = size + 0.8;
+    return (
+      <polygon
+        key={key}
+        points={`${cx},${cy - d} ${cx + d},${cy} ${cx},${cy + d} ${cx - d},${cy}`}
+        {...common}
+      />
+    );
+  }
+  if (shape === "triangle") {
+    const h = size + 0.8;
+    return (
+      <polygon
+        key={key}
+        points={`${cx},${cy - h} ${cx + h},${cy + size} ${cx - h},${cy + size}`}
+        {...common}
+      />
+    );
+  }
+  return <circle key={key} cx={cx} cy={cy} r={size} {...common} />;
 }
 
 export function serializeCurveCsv(
   curve: Pick<StudyToolCurve, "tableHeaders" | "tableRows">,
 ): string {
   const formatCell = (value: string): string => {
-    const safe = sanitizeCsvFormulaCell(value);
+    const safe = sanitizeSpreadsheetCell(value, {
+      allowSignedNumber: true,
+      allowSignedKatex: false,
+    });
     if (/[",\r\n]/.test(safe)) {
       return `"${safe.replace(/"/g, '""')}"`;
     }
@@ -69,37 +141,20 @@ function fmtTick(n: number): string {
   return Number(n.toPrecision(3)).toString();
 }
 
-export type StudyToolCurveWithUnits = StudyToolCurve & {
-  xUnit?: string;
-  yUnit?: string;
-};
-
-export function curvesShareAxes(
-  a: StudyToolCurveWithUnits,
-  b: StudyToolCurveWithUnits,
-): boolean {
-  return (
-    a.xLabel === b.xLabel &&
-    a.yLabel === b.yLabel &&
-    a.xUnit === b.xUnit &&
-    a.yUnit === b.yUnit
-  );
-}
-
-export function StudyToolChart({
+export const StudyToolChart = memo(function StudyToolChart({
   toolId,
   curve,
   baselineCurve = null,
 }: {
   toolId: string;
-  curve: StudyToolCurveWithUnits | null;
-  baselineCurve?: StudyToolCurveWithUnits | null;
+  curve: StudyToolCurve | null;
+  baselineCurve?: StudyToolCurve | null;
 }) {
   if (!curve) return null;
   return (
     <CurveFigure toolId={toolId} curve={curve} baselineCurve={baselineCurve} />
   );
-}
+});
 
 function CurveFigure({
   toolId,
@@ -107,8 +162,8 @@ function CurveFigure({
   baselineCurve,
 }: {
   toolId: string;
-  curve: StudyToolCurveWithUnits;
-  baselineCurve: StudyToolCurveWithUnits | null;
+  curve: StudyToolCurve;
+  baselineCurve: StudyToolCurve | null;
 }) {
   const [feedback, setFeedback] = useState<{
     state: "idle" | "downloaded" | "failed";
@@ -160,28 +215,31 @@ function CurveFigure({
       ? baselineCurve
       : null;
 
-  let xMin = curve.xMin;
-  let xMax = curve.xMax;
-  let yMin = curve.yMin;
-  let yMax = curve.yMax;
-  if (activeBaseline) {
-    xMin = Math.min(xMin, activeBaseline.xMin);
-    xMax = Math.max(xMax, activeBaseline.xMax);
-    yMin = Math.min(yMin, activeBaseline.yMin);
-    yMax = Math.max(yMax, activeBaseline.yMax);
-    for (const series of [...curve.series, ...activeBaseline.series]) {
-      for (const point of series.points) {
-        if (Number.isFinite(point.x)) {
-          if (point.x < xMin) xMin = point.x;
-          if (point.x > xMax) xMax = point.x;
-        }
-        if (Number.isFinite(point.y)) {
-          if (point.y < yMin) yMin = point.y;
-          if (point.y > yMax) yMax = point.y;
+  const { xMin, xMax, yMin, yMax } = useMemo(() => {
+    let nextXMin = curve.xMin;
+    let nextXMax = curve.xMax;
+    let nextYMin = curve.yMin;
+    let nextYMax = curve.yMax;
+    if (activeBaseline) {
+      nextXMin = Math.min(nextXMin, activeBaseline.xMin);
+      nextXMax = Math.max(nextXMax, activeBaseline.xMax);
+      nextYMin = Math.min(nextYMin, activeBaseline.yMin);
+      nextYMax = Math.max(nextYMax, activeBaseline.yMax);
+      for (const series of [...curve.series, ...activeBaseline.series]) {
+        for (const point of series.points) {
+          if (Number.isFinite(point.x)) {
+            if (point.x < nextXMin) nextXMin = point.x;
+            if (point.x > nextXMax) nextXMax = point.x;
+          }
+          if (Number.isFinite(point.y)) {
+            if (point.y < nextYMin) nextYMin = point.y;
+            if (point.y > nextYMax) nextYMax = point.y;
+          }
         }
       }
     }
-  }
+    return { xMin: nextXMin, xMax: nextXMax, yMin: nextYMin, yMax: nextYMax };
+  }, [curve, activeBaseline]);
 
   const xSpan = Math.max(xMax - xMin, 1e-12);
   const ySpan = Math.max(yMax - yMin, 1e-12);
@@ -195,10 +253,25 @@ function CurveFigure({
   const titleId = `chart-title-${toolId}-${instanceId}`;
   const descId = `chart-desc-${toolId}-${instanceId}`;
   const tableCaptionId = `chart-table-${toolId}-${instanceId}`;
-  const currentSeriesLabels = curve.series.map((s) => s.label).join(", ");
+  const multiSeriesBaseline = (activeBaseline?.series.length ?? 0) > 1;
+  const currentSeriesSummary = curve.series
+    .map((s) => `${s.label} (${s.style ?? "solid"})`)
+    .join(", ");
+  const baselineSeriesSummary = activeBaseline
+    ? activeBaseline.series
+        .map((s, idx) => {
+          const styleWord =
+            BASELINE_STYLE_LABELS[idx % BASELINE_STYLE_LABELS.length];
+          const markerNote = multiSeriesBaseline
+            ? ` with hollow ${baselineMarkerShapeFor(idx)} markers`
+            : "";
+          return `${s.label} (${styleWord}${markerNote})`;
+        })
+        .join(", ")
+    : "";
   const svgDescription = activeBaseline
-    ? `${curve.caption} Compares current series (${currentSeriesLabels}, solid) against pinned baseline (${activeBaseline.series.map((s) => s.label).join(", ")}, dashed) over shared axes ${curve.xLabel} from ${fmtTick(xMin)} to ${fmtTick(xMax)} and ${curve.yLabel} from ${fmtTick(yMin)} to ${fmtTick(yMax)}.`
-    : `${curve.caption} Plots ${curve.yLabel} versus ${curve.xLabel} from ${fmtTick(xMin)} to ${fmtTick(xMax)} for series: ${currentSeriesLabels}.`;
+    ? `${curve.caption} Compares current series (${currentSeriesSummary}) against pinned baseline (${baselineSeriesSummary}) over shared axes ${curve.xLabel} from ${fmtTick(xMin)} to ${fmtTick(xMax)} and ${curve.yLabel} from ${fmtTick(yMin)} to ${fmtTick(yMax)}.`
+    : `${curve.caption} Plots ${curve.yLabel} versus ${curve.xLabel} from ${fmtTick(xMin)} to ${fmtTick(xMax)} for series: ${currentSeriesSummary}.`;
   return (
     <figure className="study-tool-chart">
       <div className="chart-header">
@@ -213,17 +286,43 @@ function CurveFigure({
               {activeBaseline ? `Current (${series.label})` : series.label}
             </li>
           ))}
-          {activeBaseline && (
-            <li key="pinned-baseline">
-              <span
-                className="legend-swatch legend-baseline legend-dashed"
-                aria-hidden="true"
-              />
-              {activeBaseline.series.length === 1
-                ? `Pinned baseline (${activeBaseline.series[0].label})`
-                : "Pinned baseline"}
-            </li>
-          )}
+          {activeBaseline?.series.map((series, idx) => {
+            const dashPattern = baselineDashFor(idx);
+            const markerShape = baselineMarkerShapeFor(idx);
+            return (
+              <li key={`pinned-baseline-${series.label}-${idx}`}>
+                <svg
+                  className="legend-swatch legend-baseline legend-dashed"
+                  width="28"
+                  height="12"
+                  viewBox="0 0 28 12"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <line
+                    x1="0"
+                    y1="6"
+                    x2="28"
+                    y2="6"
+                    stroke="var(--graph-baseline)"
+                    strokeWidth="2.2"
+                    strokeDasharray={dashPattern}
+                  />
+                  {multiSeriesBaseline &&
+                    renderBaselineMarker(
+                      markerShape,
+                      14,
+                      6,
+                      `legend-marker-${idx}`,
+                      2.6,
+                    )}
+                </svg>
+                {multiSeriesBaseline
+                  ? `Pinned baseline: ${series.label}`
+                  : `Pinned baseline (${series.label})`}
+              </li>
+            );
+          })}
         </ul>
       </div>
       <svg
@@ -330,19 +429,40 @@ function CurveFigure({
             </g>
           );
         })}
-        {activeBaseline?.series.map((series, idx) => (
-          <polyline
-            key={`baseline-${series.label}-${idx}`}
-            data-series="baseline"
-            fill="none"
-            stroke="var(--graph-baseline)"
-            strokeWidth="2.2"
-            strokeDasharray="6 4"
-            points={series.points
-              .map((p) => `${mapX(p.x).toFixed(1)},${mapY(p.y).toFixed(1)}`)
-              .join(" ")}
-          />
-        ))}
+        {activeBaseline?.series.map((series, idx) => {
+          const dashPattern = baselineDashFor(idx);
+          const markerShape = baselineMarkerShapeFor(idx);
+          const sampleIdxs = multiSeriesBaseline
+            ? baselineMarkerIndices(series.points.length)
+            : [];
+          return (
+            <g
+              key={`baseline-${series.label}-${idx}`}
+              data-baseline-index={idx}
+            >
+              <polyline
+                data-series="baseline"
+                data-baseline-index={idx}
+                fill="none"
+                stroke="var(--graph-baseline)"
+                strokeWidth="2.2"
+                strokeDasharray={dashPattern}
+                points={series.points
+                  .map((p) => `${mapX(p.x).toFixed(1)},${mapY(p.y).toFixed(1)}`)
+                  .join(" ")}
+              />
+              {sampleIdxs.map((ptIdx) => {
+                const pt = series.points[ptIdx];
+                return renderBaselineMarker(
+                  markerShape,
+                  mapX(pt.x),
+                  mapY(pt.y),
+                  `bm-${idx}-${ptIdx}`,
+                );
+              })}
+            </g>
+          );
+        })}
         {curve.series.map((series) => {
           const color = TONE_COLOR[series.tone];
           if (series.style === "points") {

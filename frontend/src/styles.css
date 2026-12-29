@@ -516,10 +516,11 @@ button {
   font-weight: 650;
   min-height: 44px;
 }
-button:hover {
+button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--wash);
 }
-button:disabled {
+button:disabled,
+button[aria-disabled="true"] {
   cursor: not-allowed;
   opacity: 0.55;
 }
@@ -528,7 +529,7 @@ button.primary {
   border-color: var(--primary-bg);
   color: var(--primary-ink);
 }
-button.primary:hover {
+button.primary:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--primary-hover);
   border-color: var(--primary-hover);
 }
@@ -801,6 +802,18 @@ ol {
   border: 1px solid var(--error-border);
   background: var(--error-bg);
   border-radius: 8px;
+}
+.error.review-queue-error {
+  margin-bottom: 23px;
+}
+.card > .error.review-queue-error:last-child {
+  margin-bottom: 0;
+}
+.error.review-queue-error p {
+  margin: 0 0 12px;
+}
+.error.review-queue-error p:last-child {
+  margin-bottom: 0;
 }
 .muted {
   color: var(--muted);
@@ -3154,6 +3167,14 @@ footer {
 
 .legend-baseline {
   border-color: var(--graph-baseline);
+}
+
+svg.legend-swatch.legend-baseline {
+  width: 1.75rem;
+  height: 0.75rem;
+  border-top: 0;
+  overflow: visible;
+  flex-shrink: 0;
 }
 
 .legend-dashed {

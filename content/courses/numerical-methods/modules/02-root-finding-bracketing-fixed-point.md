@@ -113,9 +113,9 @@ Consider solving $f(x) = x^3 + x - 3 = 0$ on $[a_0, b_0] = [1.0, 2.0]$:
    - $g_2'(x) = -\frac{1}{3}(3 - x)^{-2/3}$; at $r \approx 1.2134$, $g_2'(r) \approx -0.2264$, so $|g_2'(r)| < 1$ and $g_2$ converges with oscillatory linear contraction factor $\approx 0.2264$.
 3. **Aitken $\Delta^2$ step:** Starting from $x_0 = 1.2000$:
    - $x_1 = (3 - 1.2000)^{1/3} = 1.2164404$,
-   - $x_2 = (3 - 1.2164404)^{1/3} = 1.2127229$,
-   - $\Delta x_0 = +0.0164404$, $\Delta x_1 = -0.0037175$, $\Delta^2 x_0 = -0.0201579$,
-   - $\hat{x}_0 = 1.2000 - \frac{(0.0164404)^2}{-0.0201579} = 1.2134085$, matching the true root $r \approx 1.2134117$ to $3.2 \times 10^{-6}$ in a single extrapolation.
+   - $x_2 = (3 - 1.2164404)^{1/3} = 1.2127256$,
+   - $\Delta x_0 = +0.0164404$, $\Delta x_1 = -0.0037148$, $\Delta^2 x_0 = -0.0201552$,
+   - $\hat{x}_0 = 1.2000 - \frac{(0.0164404)^2}{-0.0201552} = 1.2134103$, matching the true root $r \approx 1.2134117$ to $1.4 \times 10^{-6}$ in a single extrapolation.
 
 ## 7. Model Breakdown & Floating-Point/Solver Confounders
 

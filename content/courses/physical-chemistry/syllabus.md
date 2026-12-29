@@ -1,6 +1,6 @@
 # Physical Chemistry
 
-**Maturity: partial. Version: 0.4.0.**
+**Maturity: partial. Version: 0.4.1.**
 
 University-level quantitative physical chemistry connecting real-gas virial/cubic equations of state and fugacity, First/Second/Third Laws, Maxwell relations, phase and reaction equilibrium, Debye–Huckel electrolyte theory, quantum postulates and model systems (particle-in-a-box, harmonic oscillator, tunneling, rigid rotor, hydrogen atom), variational/perturbation approximations, LCAO-MO and Huckel $\pi$-theory, molecular spectroscopy, statistical partition functions, kinetic theory, and Eyring/Lindemann chemical kinetics across synthetic models.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.4.0, formative-only): 17 modules/lessons (modules 01–12 deepened in 0.2.0 with first-principles KaTeX derivations, quantitative regime-scaling tables, and experimental confounders), 120 public practice items (numeric, symbolic, interactive graph, four-criterion structured analytic-rubric, data interpretation, multiple-select, and single-choice, including 34 seeded `authored-variants-v1` variants across numeric items and 2 four-criterion structured analytic-rubric audits added in version 0.4.0), 80 retrieval cards, 1 synthetic CSV thermo-spectro-kinetic virtual lab (`labs/pchem-spectro-thermo-lab.md`), 1 optional reaction-channel audit project guide (`assignments/pchem-reaction-channel-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.1, formative-only): 17 modules/lessons (modules 01–12 deepened in 0.2.0 with first-principles KaTeX derivations, quantitative regime-scaling tables, and experimental confounders), 120 public practice items (numeric, symbolic, interactive graph, four-criterion structured analytic-rubric, data interpretation, multiple-select, and single-choice, including 34 seeded `authored-variants-v1` variants across numeric items and 2 four-criterion structured analytic-rubric audits added in version 0.4.1), 80 retrieval cards, 1 synthetic CSV thermo-spectro-kinetic virtual lab (`labs/pchem-spectro-thermo-lab.md`), 1 optional reaction-channel audit project guide (`assignments/pchem-reaction-channel-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

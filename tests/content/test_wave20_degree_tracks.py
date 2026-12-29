@@ -67,18 +67,18 @@ WAVE20_NEW_COURSES = {
 }
 
 WAVE20D_BUMPED_VERSIONS = {
-    "chemical-engineering-foundations": "0.5.0",
-    "chemical-process-design-scale-up": "0.5.0",
+    "chemical-engineering-foundations": "0.5.1",
+    "chemical-process-design-scale-up": "0.5.1",
     "developmental-biology": "0.4.0",
     "digital-electronics": "0.4.0",
     "gene-therapy": "0.4.0",
-    "materials-science": "0.5.0",
-    "mechanics-of-materials": "0.4.0",
-    "medicinal-chemistry": "0.4.0",
-    "pharmacology": "0.4.0",
-    "physical-chemistry": "0.4.0",
-    "signals-and-systems": "0.4.0",
-    "statistical-quantum-physics": "0.4.0",
+    "materials-science": "0.5.1",
+    "mechanics-of-materials": "0.4.1",
+    "medicinal-chemistry": "0.4.1",
+    "pharmacology": "0.4.1",
+    "physical-chemistry": "0.4.1",
+    "signals-and-systems": "0.4.1",
+    "statistical-quantum-physics": "0.4.1",
 }
 
 WAVE20_EXPECTED_PROJECT_IDS = {
@@ -155,7 +155,7 @@ def test_all_106_authored_courses_covered_zero_catalog_only_and_wave20_placement
     assert curriculum["catalog_only"] == []
 
     for cid in WAVE20_NEW_COURSES:
-        assert courses[cid]["version"] == "0.2.0", (cid, courses[cid]["version"])
+        assert courses[cid]["version"] == "0.2.1", (cid, courses[cid]["version"])
     for cid, expected_ver in WAVE20D_BUMPED_VERSIONS.items():
         assert courses[cid]["version"] == expected_ver, (cid, courses[cid]["version"], expected_ver)
 
@@ -448,8 +448,8 @@ def test_degree_tracks_markdown_matches_wave20_counts_tracks_and_all_versions():
         assert cited_versions.get(cid) == {expected_ver}, (cid, cited_versions.get(cid), expected_ver)
 
     for cid in WAVE20_NEW_COURSES:
-        assert courses[cid]["version"] == "0.2.0"
-        assert cited_versions.get(cid) == {"0.2.0"}, (cid, cited_versions.get(cid))
+        assert courses[cid]["version"] == "0.2.1"
+        assert cited_versions.get(cid) == {"0.2.1"}, (cid, cited_versions.get(cid))
 
     # Confirm all 26 track sections in docs/DEGREE_TRACKS.md match curriculum-map.json staged course counts
     for track in curriculum["degree_tracks"]:

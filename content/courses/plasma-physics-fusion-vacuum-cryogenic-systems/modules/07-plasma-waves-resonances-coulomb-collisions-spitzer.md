@@ -73,10 +73,10 @@ Evaluate cold-plasma wave accessibility, hybrid resonance frequency, Spitzer res
 1. **O-mode cutoff density for $140.0\ \mathrm{GHz}$ ECRH gyrotron launch:**
 
 $$
-n_c(140.0\ \mathrm{GHz}) = \frac{4\pi^2\,(8.85419 \times 10^{-12})(9.10938 \times 10^{-31})}{(1.60218 \times 10^{-19})^2}\,(140.0 \times 10^9)^2 = 2.430 \times 10^{20}\ \mathrm{m^{-3}}.
+n_c(140.0\ \mathrm{GHz}) = \frac{4\pi^2\,(8.85419 \times 10^{-12})(9.10938 \times 10^{-31})}{(1.60218 \times 10^{-19})^2}\,(140.0 \times 10^9)^2 = 2.431 \times 10^{20}\ \mathrm{m^{-3}}.
 $$
 
-   In a compact tokamak core running at $n_e = 1.80 \times 10^{20}\ \mathrm{m^{-3}} < 2.430 \times 10^{20}\ \mathrm{m^{-3}}$, a $140.0\ \mathrm{GHz}$ O-mode beam penetrates cleanly to the core! Upgrading the gyrotron frequency to $170.0\ \mathrm{GHz}$ boosts cutoff density quadratically by $(170/140)^2 = 1.474\times$ to $n_c = 3.583 \times 10^{20}\ \mathrm{m^{-3}}$.
+   In a compact tokamak core running at $n_e = 1.80 \times 10^{20}\ \mathrm{m^{-3}} < 2.431 \times 10^{20}\ \mathrm{m^{-3}}$, a $140.0\ \mathrm{GHz}$ O-mode beam penetrates cleanly to the core! Upgrading the gyrotron frequency to $170.0\ \mathrm{GHz}$ boosts cutoff density quadratically by $(170/140)^2 = 1.474\times$ to $n_c = 3.585 \times 10^{20}\ \mathrm{m^{-3}}$.
 
 2. **Upper hybrid resonance frequency ($f_{pe} = 90.0\ \mathrm{GHz}$, $f_{ce} = 120.0\ \mathrm{GHz}$):**
 

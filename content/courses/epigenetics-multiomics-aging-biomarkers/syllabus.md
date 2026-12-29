@@ -1,6 +1,6 @@
 # Epigenetics, Chromatin Dynamics, Single-Cell Multi-Omics & Quantitative Aging Biomarkers
 
-Version: 0.2.0.
+Version: 0.2.1.
 
 ## Course description
 
@@ -8,7 +8,7 @@ University-level life-sciences and quantitative epigenomics course covering nucl
 
 ## Status and scope
 
-This is a personal hobby and learning open-source STEM course package developed with substantial AI assistance (`maturity: partial`, version 0.2.0, `review: unreviewed`, `mode: formative-only`) and confers no university credit, credential, certificate, or semester equivalency. All five CSV datasets are `synthetic-original`; all seven third-party MIT OpenCourseWare, NHGRI, NIA, and NCBI Bookshelf URLs are strictly link-only comparators and references with zero external prose, figures, problems, or datasets imported. Every chromatin domain (`SynNuc-1`, `SynChrom-2`), CpG epimutation locus (`SynMeth-3`, `SynMeth-L1`), bisulfite/ATAC/multi-omics/spatial panel (`SynBS-4`, `SynATAC-5`, `SynMO-6`, `SynSpat-7`), deconvolution matrix (`SynDeconv-8`, `SynDeconv-P1`), synthetic aging clock (`SynClock-9`), demographic survival cohort (`SynSurv-10`, `SynSurv-C1`), senescence ODE (`SynSen-11`), partial-reprogramming dynamical model (`SynReprog-12`), and targeted amplicon BOM (`SynAmp-14`) is a strictly benign, abstract computational teaching abstraction. This package is strictly non-clinical and non-diagnostic, makes zero human dosing, clinical diagnostic, or therapeutic longevity claims, and contains zero actionable wet-lab molecular biology, bisulfite-treatment, reprogramming-vector, or biohazard protocols.
+This is a personal hobby and learning open-source STEM course package developed with substantial AI assistance (`maturity: partial`, version 0.2.1, `review: unreviewed`, `mode: formative-only`) and confers no university credit, credential, certificate, or semester equivalency. All five CSV datasets are `synthetic-original`; all seven third-party MIT OpenCourseWare, NHGRI, NIA, and NCBI Bookshelf URLs are strictly link-only comparators and references with zero external prose, figures, problems, or datasets imported. Every chromatin domain (`SynNuc-1`, `SynChrom-2`), CpG epimutation locus (`SynMeth-3`, `SynMeth-L1`), bisulfite/ATAC/multi-omics/spatial panel (`SynBS-4`, `SynATAC-5`, `SynMO-6`, `SynSpat-7`), deconvolution matrix (`SynDeconv-8`, `SynDeconv-P1`), synthetic aging clock (`SynClock-9`), demographic survival cohort (`SynSurv-10`, `SynSurv-C1`), senescence ODE (`SynSen-11`), partial-reprogramming dynamical model (`SynReprog-12`), and targeted amplicon BOM (`SynAmp-14`) is a strictly benign, abstract computational teaching abstraction. This package is strictly non-clinical and non-diagnostic, makes zero human dosing, clinical diagnostic, or therapeutic longevity claims, and contains zero actionable wet-lab molecular biology, bisulfite-treatment, reprogramming-vector, or biohazard protocols.
 
 ## Prerequisites
 

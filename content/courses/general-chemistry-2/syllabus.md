@@ -1,6 +1,6 @@
 # General Chemistry II
 
-**Maturity: partial. Version: 0.8.0.** Personal hobby and learning project with substantial AI assistance; no institutional credit or university equivalence.
+**Maturity: partial. Version: 0.8.1.** Personal hobby and learning project with substantial AI assistance; no institutional credit or university equivalence.
 
 Original instruction develops entropy and the second law, equilibrium, kinetic inference, electrochemical amount accounting and coordination models through declared synthetic examples.
 
@@ -62,4 +62,4 @@ MIT OCW 5.111SC Fall 2014 is one integrated undergraduate comparator for these l
 
 The 0.6.0 expansion checks actual acid, ligand and coordination readings against the [5.111SC Fall 2014 syllabus](https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/pages/syllabus/) and selected coordination/exchange strands in the [5.112 Fall 2005 calendar](https://ocw.mit.edu/courses/5-112-principles-of-chemical-science-fall-2005/pages/calendar/). For 0.7.0, [5.111SC Lecture 16](https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/pages/unit-iii-thermodynamics-chemical-equilibrium/lecture-16/), [UCI Chem 1B Lectures 7–9](https://ocw.uci.edu/courses/chem_1b_general_chemistry.html), and OpenStax Chemistry 2e sections [16.2](https://openstax.org/books/chemistry-2e/pages/16-2-entropy) and [16.3](https://openstax.org/books/chemistry-2e/pages/16-3-the-second-and-third-laws-of-thermodynamics) were checked link-only. OpenStax Chemistry 2e 19.3 was rechecked as link-only concept support. New explanations, derivations, problems and analytic tables are original; no source asset was imported. The local I/II split remains partial and does not claim two-course equivalence.
 
-Version 0.8.0 (Wave 11) upgrades all 19 core reading modules in `modules/*.md` to full multi-line KaTeX display derivations and consistent inline LaTeX notation while preserving all lesson IDs, learning objectives, worked numerical values, question banks, retrieval cards, rubrics, and link-only references.
+Version 0.8.1 (Wave 11) upgrades all 19 core reading modules in `modules/*.md` to full multi-line KaTeX display derivations and consistent inline LaTeX notation while preserving all lesson IDs, learning objectives, worked numerical values, question banks, retrieval cards, rubrics, and link-only references.

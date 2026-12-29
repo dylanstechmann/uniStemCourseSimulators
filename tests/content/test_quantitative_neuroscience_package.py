@@ -390,7 +390,7 @@ def test_package_structure_sources_objectives_and_non_clinical_scope():
     assert MANIFEST["title"] == "Quantitative Neuroscience, Neural Engineering & Brain Aging Biophysics"
     assert MANIFEST["domain"] == "Biomedical Engineering"
     assert MANIFEST["level"] == "Year 4"
-    assert MANIFEST["version"] == "0.2.0"
+    assert MANIFEST["version"] == "0.2.1"
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["license"] == "CC-BY-4.0"
     assert MANIFEST["accessibility"]["math_format"] == "latex-with-text-alternative"
@@ -414,7 +414,7 @@ def test_package_structure_sources_objectives_and_non_clinical_scope():
     assert len(all_files) == 30
 
     syllabus_text = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.2.0." in syllabus_text
+    assert "Version: 0.2.1." in syllabus_text
     for prereq_id in (
         "physiology",
         "biophysics",

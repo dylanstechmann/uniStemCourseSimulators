@@ -1350,4 +1350,241 @@ describe("DailyReviewHub cross-course spaced retrieval", () => {
       });
     }
   });
+
+  it("places persistent status inside the active queue card below the toolbar and explains capped-batch, finished-batch, and upcoming-only export scope via aria-describedby", async () => {
+    const user = userEvent.setup();
+    const capturedBlobs: Blob[] = [];
+    const originalCreate = URL.createObjectURL;
+    const originalRevoke = URL.revokeObjectURL;
+    const createObjectURL = vi.fn((blob: Blob) => {
+      capturedBlobs.push(blob);
+      return `blob:capped-${capturedBlobs.length}`;
+    });
+    const revokeObjectURL = vi.fn();
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    Object.defineProperty(URL, "createObjectURL", {
+      configurable: true,
+      value: createObjectURL,
+    });
+    Object.defineProperty(URL, "revokeObjectURL", {
+      configurable: true,
+      value: revokeObjectURL,
+    });
+
+    const readBlob = (blob: Blob) =>
+      new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsText(blob);
+      });
+
+    vi.spyOn(api, "dailyReviewQueue")
+      .mockResolvedValueOnce(
+        makeQueue({
+          counts: { due: 1, new: 119, upcoming: 8 },
+          limit: 1,
+          due: [
+            makeCard(
+              "cryobiology",
+              "Cryobiology & Biopreservation",
+              "cryo-due-1",
+              { schedule: makeSchedule({ due: true }) },
+            ),
+          ],
+          new: [],
+        }),
+      )
+      .mockResolvedValueOnce(
+        makeQueue({
+          counts: { due: 0, new: 0, upcoming: 7 },
+          due: [],
+          new: [],
+        }),
+      );
+    vi.spyOn(api, "reviewCard").mockResolvedValueOnce({
+      card_id: "cryo-due-1",
+      lesson_id: "cryobiology-1",
+      rating: "good",
+      schedule: makeSchedule({ due: false, interval_days: 6, review_count: 2 }),
+    });
+
+    try {
+      const { container } = render(
+        <DailyReviewHub
+          hasSession
+          courses={courses}
+          enrollments={enrollments}
+          curriculum={curriculum}
+        />,
+      );
+
+      expect(
+        await screen.findByText("Question for cryo-due-1"),
+      ).toBeInTheDocument();
+
+      // Persistent status region sits inside the Active review queue card directly below the toolbar
+      const queueCard = screen
+        .getByRole("heading", { name: "Active review queue", level: 2 })
+        .closest("section") as HTMLElement;
+      const toolbar = queueCard.querySelector(
+        ".review-focus-toolbar",
+      ) as HTMLElement;
+      const liveStatus = queueCard.querySelector(
+        ".review-hub-status",
+      ) as HTMLElement;
+      expect(toolbar).not.toBeNull();
+      expect(liveStatus).not.toBeNull();
+      expect(
+        toolbar.compareDocumentPosition(liveStatus) &
+          Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+
+      // Capped batch export buttons link to helper note clarifying batch scope + scheduled-later location
+      const tsvBtn = screen.getByRole("button", {
+        name: "Export cards (.tsv)",
+      });
+      const jsonBtn = screen.getByRole("button", {
+        name: "Export queue (.json)",
+      });
+      const scopeNoteId = tsvBtn.getAttribute("aria-describedby");
+      expect(scopeNoteId).toBeTruthy();
+      expect(jsonBtn).toHaveAttribute("aria-describedby", scopeNoteId!);
+      const scopeNote = container.querySelector(`#${CSS.escape(scopeNoteId!)}`);
+      expect(scopeNote).toHaveTextContent(
+        /1 active card loaded in this batch \(120 total active remaining\).*Scheduled-later cards can be exported from each course’s Review queue\./,
+      );
+
+      // Exporting the capped batch records the capped active-batch scope label
+      await user.click(jsonBtn);
+      expect(capturedBlobs).toHaveLength(1);
+      const exportedPayload = JSON.parse(await readBlob(capturedBlobs[0])) as {
+        scope_label: string;
+        card_count: number;
+      };
+      expect(exportedPayload.card_count).toBe(1);
+      expect(exportedPayload.scope_label).toContain(
+        "— active batch (1 of 120 active)",
+      );
+
+      // Rate cryo-due-1 as Good -> activeEntries === 0, totalActive === 119, upcoming === 9
+      // Finished batch takes precedence over upcoming > 0 in exportScopeNote
+      await user.click(screen.getByRole("button", { name: "Reveal answer" }));
+      await user.click(screen.getByRole("button", { name: /^Good:/ }));
+      expect(
+        await screen.findByText(
+          /Batch complete\. 119 more cards remain in your queue\./,
+        ),
+      ).toBeInTheDocument();
+      const finishedBatchTsv = screen.getByRole("button", {
+        name: "Export cards (.tsv)",
+      });
+      const finishedBatchJson = screen.getByRole("button", {
+        name: "Export queue (.json)",
+      });
+      expect(finishedBatchTsv).toBeDisabled();
+      expect(finishedBatchJson).toBeDisabled();
+      const finishedNoteId = finishedBatchTsv.getAttribute("aria-describedby");
+      expect(finishedNoteId).toBeTruthy();
+      expect(finishedBatchJson).toHaveAttribute(
+        "aria-describedby",
+        finishedNoteId!,
+      );
+      const finishedNote = container.querySelector(
+        `#${CSS.escape(finishedNoteId!)}`,
+      );
+      expect(finishedNote).toHaveTextContent(
+        /Current batch is finished \(119 more active cards remain\)\. Load the next batch to export remaining active cards\./,
+      );
+      expect(finishedNote).not.toHaveTextContent(
+        /all active cards are caught up/,
+      );
+
+      // Switch filter to an upcoming-only queue -> export disabled with explicit nearby explanation linked via aria-describedby
+      await user.selectOptions(
+        screen.getByRole("combobox", { name: "Course" }),
+        "mass-spec",
+      );
+      expect(
+        await screen.findByText(/All active cards in this view are caught up/),
+      ).toBeInTheDocument();
+      const disabledTsv = screen.getByRole("button", {
+        name: "Export cards (.tsv)",
+      });
+      const disabledJson = screen.getByRole("button", {
+        name: "Export queue (.json)",
+      });
+      expect(disabledTsv).toBeDisabled();
+      expect(disabledJson).toBeDisabled();
+      const upcomingNoteId = disabledTsv.getAttribute("aria-describedby");
+      expect(upcomingNoteId).toBeTruthy();
+      expect(disabledJson).toHaveAttribute("aria-describedby", upcomingNoteId!);
+      const upcomingNote = container.querySelector(
+        `#${CSS.escape(upcomingNoteId!)}`,
+      );
+      expect(upcomingNote).toHaveTextContent(
+        /Export is unavailable here because all active cards are caught up\. Export 7 scheduled-later cards from each course’s Review queue\./,
+      );
+    } finally {
+      Object.defineProperty(URL, "createObjectURL", {
+        configurable: true,
+        value: originalCreate,
+      });
+      Object.defineProperty(URL, "revokeObjectURL", {
+        configurable: true,
+        value: originalRevoke,
+      });
+    }
+  });
+
+  it("renders list-mode rating errors inline inside the matching card details and clears stale errors when toggling Focus mode", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(api, "dailyReviewQueue").mockResolvedValue(makeQueue());
+    vi.spyOn(api, "reviewCard").mockRejectedValueOnce(
+      new Error("Could not save rating for ms-new-1."),
+    );
+
+    render(
+      <DailyReviewHub
+        hasSession
+        courses={courses}
+        enrollments={enrollments}
+        curriculum={curriculum}
+      />,
+    );
+
+    expect(
+      await screen.findByText("Question for cryo-due-1"),
+    ).toBeInTheDocument();
+
+    // Switch to List mode
+    const focusToggle = screen.getByRole("button", { name: "Focus mode" });
+    await user.click(focusToggle);
+    expect(focusToggle).toHaveAttribute("aria-pressed", "false");
+
+    const list = screen.getByRole("list", { name: "Active retrieval cards" });
+    const [firstItem, secondItem] = within(list).getAllByRole("listitem");
+    const firstDetails = firstItem.querySelector("details") as HTMLElement;
+    const secondDetails = secondItem.querySelector("details") as HTMLElement;
+
+    // Reveal second card and trigger a failed rating
+    await user.click(within(secondItem).getByText("Reveal answer"));
+    await user.click(
+      within(secondItem).getByRole("button", { name: /^Hard:/ }),
+    );
+
+    // Inline alert renders inside the matching card's <details> with no duplicate top-level alert
+    const inlineAlert = await within(secondDetails).findByRole("alert");
+    expect(inlineAlert).toHaveTextContent(
+      "Could not save rating for ms-new-1.",
+    );
+    expect(inlineAlert).toHaveClass("error");
+    expect(within(firstDetails).queryByRole("alert")).toBeNull();
+    expect(screen.getAllByRole("alert")).toHaveLength(1);
+
+    // Toggling Focus mode back on clears stale rating errors
+    await user.click(focusToggle);
+    expect(focusToggle).toHaveAttribute("aria-pressed", "true");
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
 });

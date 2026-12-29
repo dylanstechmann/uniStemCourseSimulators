@@ -1,6 +1,6 @@
 # Molecular Biology
 
-**Maturity: partial. Version: 0.4.0.**
+**Maturity: partial. Version: 0.4.1.**
 
 Quantitative molecular biology connecting nucleic acid hybridization thermodynamics and supercoiling, chromatin nucleosome occupancy, DNA replication and repair kinetics, statistical-mechanical transcription control, pre-mRNA splicing and mRNA decay, non-coding RNA RISC turnover, ribosome kinetic proofreading, gene regulatory networks, stochastic expression bursting, non-clinical CRISPR-Cas targeting energetics, and quantitative assay reconciliation across synthetic models.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.4.0, formative-only): 17 modules/lessons (modules 01–12 deepened to MIT 7.28 / Phillips–Kondev–Theriot–Garcia first-principles KaTeX derivation depth with quantitative scaling tables and experimental confounders), 120 public practice items (numeric, AST-allowlisted symbolic, fixed-axis interactive graph, structured analytic-rubric, data interpretation, multiple-select, and single-choice items, including 12 derivation-level numeric items, 2 multi-criterion structured items, and 30 preserved seeded `authored-variants-v1` variants), 80 retrieval cards, 1 synthetic transcriptional/CRISPRi CSV virtual lab (`labs/molecular-biology-perturbation-lab.md`), 1 optional integrative gene-circuit audit project guide (`assignments/gene-circuit-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries (including deepened quantitative identifiability checks in `molecular-biology:case`). All checks are ungraded practice (`formative-only`) with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.1, formative-only): 17 modules/lessons (modules 01–12 deepened to MIT 7.28 / Phillips–Kondev–Theriot–Garcia first-principles KaTeX derivation depth with quantitative scaling tables and experimental confounders), 120 public practice items (numeric, AST-allowlisted symbolic, fixed-axis interactive graph, structured analytic-rubric, data interpretation, multiple-select, and single-choice items, including 12 derivation-level numeric items, 2 multi-criterion structured items, and 30 preserved seeded `authored-variants-v1` variants), 80 retrieval cards, 1 synthetic transcriptional/CRISPRi CSV virtual lab (`labs/molecular-biology-perturbation-lab.md`), 1 optional integrative gene-circuit audit project guide (`assignments/gene-circuit-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries (including deepened quantitative identifiability checks in `molecular-biology:case`). All checks are ungraded practice (`formative-only`) with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

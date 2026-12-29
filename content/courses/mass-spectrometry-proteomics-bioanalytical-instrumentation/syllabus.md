@@ -1,6 +1,6 @@
 # Mass Spectrometry, Proteomics, Metabolomics & Open Bioanalytical Instrumentation
 
-Version: 0.2.0.
+Version: 0.2.1.
 
 ## Course description
 
@@ -8,7 +8,7 @@ University-level analytical chemistry and bioengineering course scoped above fou
 
 ## Status and scope
 
-This is a personal hobby and learning open-source STEM course package developed with substantial AI assistance (`maturity: partial`, version 0.2.0, `review: unreviewed`, `mode: formative-only`) and confers no university credit, credential, certificate, or semester equivalency. All five CSV datasets are `synthetic-original`; all seven third-party MIT OpenCourseWare, NIST, and NCBI Bookshelf URLs are strictly link-only comparators and references with zero external prose, figures, problems, or datasets imported. Every synthetic instrument model (`SynMS-1`, `SynIon-2`, `SynQuad-3`, `SynTOF-4`, `SynTrap-5`, `SynLC-6`, `SynFrag-7`, `SynProt-8`, `SynQuant-9`, `SynMetab-10`, `SynCyto-11`, `SynDet-12`, `SynTOF-L1`, `SynQuant-L2`, `SynCyto-L3`, `SynHW-14`, `SynSynth-15`, `SynCase-16`) is a strictly benign, abstract computational teaching abstraction. This package is strictly non-clinical, non-diagnostic, non-forensic, and non-regulatory: it makes zero CLIA/CAP/IVD, forensic toxicology, or FDA/EMA/ICH M10 bioanalytical validation claims and contains zero actionable wet-lab extraction, biohazard, or high-voltage hardware construction protocols.
+This is a personal hobby and learning open-source STEM course package developed with substantial AI assistance (`maturity: partial`, version 0.2.1, `review: unreviewed`, `mode: formative-only`) and confers no university credit, credential, certificate, or semester equivalency. All five CSV datasets are `synthetic-original`; all seven third-party MIT OpenCourseWare, NIST, and NCBI Bookshelf URLs are strictly link-only comparators and references with zero external prose, figures, problems, or datasets imported. Every synthetic instrument model (`SynMS-1`, `SynIon-2`, `SynQuad-3`, `SynTOF-4`, `SynTrap-5`, `SynLC-6`, `SynFrag-7`, `SynProt-8`, `SynQuant-9`, `SynMetab-10`, `SynCyto-11`, `SynDet-12`, `SynTOF-L1`, `SynQuant-L2`, `SynCyto-L3`, `SynHW-14`, `SynSynth-15`, `SynCase-16`) is a strictly benign, abstract computational teaching abstraction. This package is strictly non-clinical, non-diagnostic, non-forensic, and non-regulatory: it makes zero CLIA/CAP/IVD, forensic toxicology, or FDA/EMA/ICH M10 bioanalytical validation claims and contains zero actionable wet-lab extraction, biohazard, or high-voltage hardware construction protocols.
 
 ## Prerequisites
 

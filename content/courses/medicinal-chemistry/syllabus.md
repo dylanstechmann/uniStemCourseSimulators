@@ -1,6 +1,6 @@
 # Medicinal Chemistry
 
-**Maturity: partial. Version: 0.4.0.**
+**Maturity: partial. Version: 0.4.1.**
 
 First-principles quantitative medicinal chemistry connecting noncovalent target–ligand binding thermodynamics ($K_d$, $\Delta G^\circ$, enthalpy–entropy compensation), ligand efficiency metrics ($\text{LE}$, $\text{LLE}$, $\text{BEI}$), Cheng–Prusoff $K_i$ and tight-binding Morrison assay conversions, target residence time ($\tau = 1/k_{\text{off}}$), acid–base ionization ($\text{p}K_a$), pH-dependent lipophilicity ($\log D_{7.4}$), topological polar surface area ($\text{TPSA}$), stereochemical eudismic recognition and macrocyclic preorganization, bioisosterism and Hammett $\sigma$–$\rho$ linear free-energy relationships, Hansch/Free–Wilson QSAR and matched molecular pairs, covalent $k_{\text{inact}}/K_I$ inhibition, sequential prodrug linker kinetics, Phase I/II metabolic clearance ($CL_{\text{int,u}}$, well-stirred $E_H$) and structural alerts (PAINS, reactive metabolites, hERG), PAMPA/efflux permeability ($P_e$, $ER$, $K_{p,uu}$), and coupled multi-parameter optimization (MPO) across synthetic nonclinical models.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.4.0, formative-only): 17 modules/lessons (modules 01–12 deepened to upper-division first-principles derivation rigor in version 0.2.0), 120 public practice items (numeric, symbolic, interactive graph, structured analytic-rubric, data interpretation, multiple-select, and single-choice, including 34 seeded `authored-variants-v1` variants plus 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV SAR–ADME trace virtual lab (`labs/medicinal-sar-adme-lab.md`), 1 optional ligand MPO audit project guide (`assignments/ligand-mpo-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.1, formative-only): 17 modules/lessons (modules 01–12 deepened to upper-division first-principles derivation rigor in version 0.2.0), 120 public practice items (numeric, symbolic, interactive graph, structured analytic-rubric, data interpretation, multiple-select, and single-choice, including 34 seeded `authored-variants-v1` variants plus 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV SAR–ADME trace virtual lab (`labs/medicinal-sar-adme-lab.md`), 1 optional ligand MPO audit project guide (`assignments/ligand-mpo-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

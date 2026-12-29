@@ -1,6 +1,6 @@
 # Electrical Circuits II
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.3.1.**
 
 First-principles quantitative AC and dynamic circuit analysis linking complex phasor nodal/mesh matrices, AC Thévenin/Norton port theorems and orthogonal multi-frequency RMS superposition, Boucherot complex power conservation and constrained vs. conjugate maximum power transfer, balanced three-phase Y/$\Delta$ networks and two-wattmeter power proofs, Faraday coupled-coil flux linkages and positive-definite magnetic energy bounds, ideal/Steinmetz practical transformers and autotransformer VA rating boost, second-order $RLC$ transients and logarithmic decrement, unilateral Laplace-domain circuits with Heaviside residue inversion and IVT/FVT proofs, rational transfer functions with pole-zero vector geometry and Hurwitz stability, Bode magnitude/phase asymptotes with exact quadratic peaking and maximum phase slope, series/parallel resonance with loaded vs. unloaded tank $Q_L$, passive $LC$ vs. active Sallen-Key Butterworth filters with gain sensitivity and finite-GBW distortion, two-port $Z/Y/h/ABCD$ matrices with Tellegen reciprocity and image impedance, and Fourier-series periodic steady-state response across synthetic models.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (with first-principles derivations, scaling tables, and bench confounders across Modules 01–12), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, including 12 derivation-level numeric items added in 0.2.0 and 17 seeded `authored-variants-v1` variants across numeric items), 80 retrieval cards, 1 synthetic CSV AC/resonance/Bode virtual lab (`labs/circuits-2-bench-traces-lab.md`), 1 optional coupled power-transformer-filter project guide (`assignments/filter-power-network-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded, formative-only practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.1, formative-only): 17 modules/lessons (with first-principles derivations, scaling tables, and bench confounders across Modules 01–12), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, including 12 derivation-level numeric items added in 0.2.0 and 17 seeded `authored-variants-v1` variants across numeric items), 80 retrieval cards, 1 synthetic CSV AC/resonance/Bode virtual lab (`labs/circuits-2-bench-traces-lab.md`), 1 optional coupled power-transformer-filter project guide (`assignments/filter-power-network-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded, formative-only practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

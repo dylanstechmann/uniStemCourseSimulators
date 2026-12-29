@@ -38,8 +38,8 @@ A synthetic compressor ($M_{\text{tot}} = 50.0\text{ kg}$, unbalance $m_e e = 0.
 1. **Frequency ratio:** $\omega_n = \sqrt{18{,}000 / 50.0} = 18.974\text{ rad/s}$, so $r = 45.0 / 18.974 = 2.3717 > \sqrt{2}$.
 2. **Denominator:** $\sqrt{(1 - 2.3717^2)^2 + (2 \times 0.12 \times 2.3717)^2} = \sqrt{(-4.6250)^2 + 0.5692^2} = 4.6599$.
 3. **Amplitude and transmissibility:**
-   $$X = \frac{(0.0200 / 50.0)(2.3717)^2}{4.6599} = 4.828 \times 10^{-4}\text{ m} = 0.4828\text{ mm}, \qquad T_R = \frac{\sqrt{1 + 0.5692^2}}{4.6599} = 0.2470.$$
-   Transmitted force is $F_T = (0.0200 \times 45.0^2)(0.2470) = 40.50 \times 0.2470 = 10.00\text{ N}$.
+   $$X = \frac{(0.0200 / 50.0)(2.3717)^2}{4.6599} = 4.828 \times 10^{-4}\text{ m} = 0.4828\text{ mm}, \qquad T_R = \frac{\sqrt{1 + 0.5692^2}}{4.6599} = 0.2469.$$
+   Transmitted force is $F_T = (0.0200 \times 45.0^2)(0.2469) = 40.50 \times 0.2469 = 10.00\text{ N}$.
 
 ## 5. Model Assumptions and Scope Boundaries
 

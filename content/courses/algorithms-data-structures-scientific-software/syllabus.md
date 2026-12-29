@@ -1,6 +1,6 @@
 # Algorithms, Data Structures, Concurrency & Scientific Software Engineering
 
-Version: 0.2.0.
+Version: 0.2.1.
 
 ## Course description
 

@@ -32,9 +32,9 @@ Inputs: $E_{\mathrm{nameplate}} = 400.0\ \mathrm{kW\cdot h}$, $\mathrm{DoD}_{\ma
   $$
   \Delta T_{\mathrm{ss}} = \frac{1992.44}{220.0} = 9.06\ \mathrm{K} \quad (\text{pass}, \le 15.0\ \mathrm{K}).
   $$
-- **End-of-life retention and synthetic LCOS:** $\mathrm{SOH}_{\mathrm{pred}} = 100 - 0.25\sqrt{3600} = 85.00\%$ (pass, $\ge 80.0\%$), average retention $\overline{\mathrm{SOH}} = 0.9250$, lifetime delivered AC energy $E_{\mathrm{life}} = 3600 \times 400.0 \times 0.85 \times 0.94 \times 0.9250 = 1{,}064{,}332.8\ \mathrm{kW\cdot h}$, and
+- **End-of-life retention and synthetic LCOS:** $\mathrm{SOH}_{\mathrm{pred}} = 100 - 0.25\sqrt{3600} = 85.00\%$ (pass, $\ge 80.0\%$), average retention $\overline{\mathrm{SOH}} = 0.9250$, lifetime delivered AC energy $E_{\mathrm{life}} = 3600 \times 400.0 \times 0.85 \times 0.94 \times 0.9250 = 1{,}064{,}268\ \mathrm{kW\cdot h}$, and
   $$
-  \mathrm{LCOS} = \frac{220{,}000}{1{,}064{,}332.8} = 0.2067\ \mathrm{CU/(kW\cdot h)} \quad (\text{pass}, \le 0.350).
+  \mathrm{LCOS} = \frac{220{,}000}{1{,}064{,}268} = 0.2067\ \mathrm{CU/(kW\cdot h)} \quad (\text{pass}, \le 0.350).
   $$
 
 `R_ESS_1` satisfies all five synthetic teaching screens with comfortable margins.

@@ -34,7 +34,7 @@ $$
 C_{\mathrm{ap}} = \frac{1}{4}\,\bar{v}\,A_{\mathrm{ap}} = \frac{\pi}{16}\,\bar{v}\,d^2, \qquad \bar{v} = \sqrt{\frac{8\,R_g\,T}{\pi\,M}}.
 $$
 
-For room-temperature $\mathrm{N_2}$ ($M = 0.02801\ \mathrm{kg/mol}$, $T = 300\ \mathrm{K}$), $\bar{v} = 476.0\ \mathrm{m/s}$, giving $C_{\mathrm{ap}} \approx 11.9\ \mathrm{L/(s\cdot cm^2)}$! Now attach a long circular pipe of length $L \gg d$ to that aperture. Because molecules strike the pipe walls diffusely and re-emit isotropically (cosine law), Martin Knudsen proved that the transmission probability down a long pipe is $W_{\mathrm{trans}} = \frac{4 d}{3 L}$. Multiplying $C_{\mathrm{ap}} \times W_{\mathrm{trans}}$ yields the fundamental **Knudsen long-tube free-molecular conductance**:
+For room-temperature $\mathrm{N_2}$ ($M = 0.02801\ \mathrm{kg/mol}$, $T = 300\ \mathrm{K}$), $\bar{v} = 476.2\ \mathrm{m/s}$, giving $C_{\mathrm{ap}} \approx 11.9\ \mathrm{L/(s\cdot cm^2)}$! Now attach a long circular pipe of length $L \gg d$ to that aperture. Because molecules strike the pipe walls diffusely and re-emit isotropically (cosine law), Martin Knudsen proved that the transmission probability down a long pipe is $W_{\mathrm{trans}} = \frac{4 d}{3 L}$. Multiplying $C_{\mathrm{ap}} \times W_{\mathrm{trans}}$ yields the fundamental **Knudsen long-tube free-molecular conductance**:
 
 $$
 C_{\mathrm{tube}} = C_{\mathrm{ap}}\left(\frac{4\,d}{3\,L}\right) = \frac{\pi}{12}\,\bar{v}\,\frac{d^3}{L}.
@@ -88,10 +88,10 @@ $$
    placing flow strictly inside the **free-molecular regime**! Dropping pressure one decade further to $P = 0.0100\ \mathrm{Pa}$ boosts $\mathrm{Kn}$ $10\times$ to $6.809$.
 
 2. **Free-molecular cylindrical tube conductance ($d = 0.100\ \mathrm{m}$, $L = 1.00\ \mathrm{m}$, $\mathrm{N_2}$ at $300\ \mathrm{K}$):**
-   - Mean thermal speed $\bar{v} = \sqrt{8(8.3145)(300.0) / (\pi \times 0.02801)} = 476.0\ \mathrm{m/s}$.
+   - Mean thermal speed $\bar{v} = \sqrt{8(8.3145)(300.0) / (\pi \times 0.02801)} = 476.2\ \mathrm{m/s}$.
 
 $$
-C_{\mathrm{tube}} = \frac{\pi}{12}\,(476.0)\,\frac{(0.100)^3}{1.00} = 0.1246\ \mathrm{m^3/s} = 124.6\ \mathrm{L/s}.
+C_{\mathrm{tube}} = \frac{\pi}{12}\,(476.2)\,\frac{(0.100)^3}{1.00} = 0.1247\ \mathrm{m^3/s} = 124.7\ \mathrm{L/s}.
 $$
 
 3. **Series effective pumping speed ($S_p = 600.0\ \mathrm{L/s}$ pump behind $C = 300.0\ \mathrm{L/s}$ duct):**

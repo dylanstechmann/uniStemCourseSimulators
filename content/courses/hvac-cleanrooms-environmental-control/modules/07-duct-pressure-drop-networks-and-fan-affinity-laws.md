@@ -38,7 +38,7 @@ $$
 \Delta P_{\mathrm{sys}}(Q) = \sum_i \left(f_i \frac{L_i}{D_{h,i}} + \sum_j K_{ij}\right)\frac{\rho}{2 A_i^2}\,Q^2 = K_{\mathrm{sys}}\,Q^2.
 $$
 
-Wait—note an important cleanroom distinction! While turbulent ducts, elbows, and dampers follow $\Delta P \propto Q^2$, viscous creeping flow inside fibrous **HEPA filter media** follows Darcy's linear law $\Delta P_{\mathrm{HEPA}} \propto Q^1$! Real cleanroom system curves therefore combine a linear HEPA term and a quadratic duct term ($\Delta P_{\mathrm{sys}} = R_{\mathrm{lin}} Q + K_{\mathrm{quad}} Q^2$). In duct-dominated networks (or clean-duct fan-law baselines), the quadratic parabola $\Delta P = K_{\mathrm{sys}} Q^2$ governs scaling.
+Cleanrooms add one distinction. Turbulent ducts, elbows, and dampers follow $\Delta P \propto Q^2$, but the slow viscous flow inside fibrous **HEPA filter media** follows Darcy's linear law $\Delta P_{\mathrm{HEPA}} \propto Q$. Real cleanroom system curves therefore combine a linear HEPA term and a quadratic duct term ($\Delta P_{\mathrm{sys}} = R_{\mathrm{lin}} Q + K_{\mathrm{quad}} Q^2$). In duct-dominated networks (or clean-duct fan-law baselines), the quadratic parabola $\Delta P = K_{\mathrm{sys}} Q^2$ governs scaling.
 
 ## Derivation: fan power and the cubic fan affinity laws ($P \propto Q^3$)
 

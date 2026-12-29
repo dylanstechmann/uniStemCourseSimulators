@@ -38,7 +38,7 @@ Download [structural-geotech-traces.csv](/api/v1/courses/structural-design-site-
 
 For `SG01` (`Station-NW-1`, `north-wing`):
 - **Bearing capacity:** $q_u = 1.3(18.0)(25.13) + (18.5)(1.20)(12.72) + 0.4(18.5)(2.40)(9.70) = 588.04 + 282.38 + 172.27 = 1042.70\text{ kPa}$, giving $FS_b = 1042.70 / 260.0 = 4.010$.
-- **Consolidation and piezometer check:** $\Delta H = \frac{3000}{1.85}(0.24)\log_{10}(145/100) = 62.94\text{ mm}$, and $U_{z,\text{pred}} = \sqrt{4(0.120)/\pi} = 0.3909$, matching `measured_pore_dissipation_ratio = 0.391`.
+- **Consolidation and piezometer check:** $\Delta H = \frac{3000}{1.85}(0.24)\log_{10}(145/100) = 62.80\text{ mm}$, and $U_{z,\text{pred}} = \sqrt{4(0.120)/\pi} = 0.3909$, matching `measured_pore_dissipation_ratio = 0.391`.
 - **Retaining wall and runoff:** $P_a = 0.5(0.333)(19.0)(4.20)^2 = 55.80\text{ kN/m}$ with $FS_{SL} = 185.0(0.520)/55.80 = 1.724$, and $Q_p = 0.65(72.0)(1.80)/360 = 0.2340\text{ m}^3/\text{s}$.
 
 ## 5. Analysis Sequence and Self-Check

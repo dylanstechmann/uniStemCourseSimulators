@@ -1,4 +1,12 @@
-import { Fragment, useEffect, useId, useMemo, useRef, useState } from "react";
+import {
+  Fragment,
+  memo,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { benchCatalog } from "../benchCatalog";
 import {
   getTrackCourseIds,
@@ -6,6 +14,7 @@ import {
   getTrackStages,
   isAuthoredCurriculumNode,
 } from "../curriculumGraph";
+import { prefersReducedMotion } from "../motion";
 import { studyToolCatalog } from "../studyToolCatalog";
 import type {
   CourseSummary,
@@ -17,14 +26,6 @@ import { MaturityBadge } from "./MaturityBadge";
 import { TrackActions } from "./TrackActions";
 
 type TrackGroup = "all" | "mission" | "discipline" | "pinned";
-
-function prefersReducedMotion(): boolean {
-  return (
-    typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-}
 
 export interface DegreeTrackExplorerProps {
   tracks: DegreeTrack[];
@@ -39,7 +40,7 @@ export interface DegreeTrackExplorerProps {
   onTogglePinTrack?: (trackId: string) => void;
 }
 
-export function DegreeTrackExplorer({
+export const DegreeTrackExplorer = memo(function DegreeTrackExplorer({
   tracks,
   nodes,
   coursesById,
@@ -885,4 +886,4 @@ export function DegreeTrackExplorer({
       )}
     </section>
   );
-}
+});

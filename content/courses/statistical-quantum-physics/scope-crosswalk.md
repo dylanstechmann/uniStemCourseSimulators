@@ -1,6 +1,6 @@
 # Statistical Mechanics & Quantum Physics Scope Crosswalk
 
-This crosswalk covers `statistical-quantum-physics` version `0.4.0` (14 proposed weeks, 17 modules/lessons, 120 public practice items including 2 multi-criterion structured analytic-rubric items added in 0.4.0 on 2026-12-28; Wave 6I quantitative deepening of core modules 01–12 completed on 2026-12-20). It is an AI-assisted comparison against official public MIT OpenCourseWare, OpenStax, NIST CODATA, and Physics LibreTexts comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or metrology qualification, and remains unreviewed and formative-only.
+This crosswalk covers `statistical-quantum-physics` version `0.4.1` (14 proposed weeks, 17 modules/lessons, 120 public practice items including 2 multi-criterion structured analytic-rubric items added in 0.4.0 on 2026-12-28; Wave 6I quantitative deepening of core modules 01–12 completed on 2026-12-20). It is an AI-assisted comparison against official public MIT OpenCourseWare, OpenStax, NIST CODATA, and Physics LibreTexts comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or metrology qualification, and remains unreviewed and formative-only.
 
 ## Comparator boundaries
 

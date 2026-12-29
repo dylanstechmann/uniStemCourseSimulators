@@ -113,7 +113,7 @@ Thus the leaflet asymmetry $x - 1/2$ decays as $e^{-2kt}$ and halves every $t_{1
 $$
 \begin{aligned}
 \text{Hydropathy }(16\text{ score }+1,\; 3\text{ score }0): &\quad \bar{H}_{19} = \frac{16}{19} = 0.842 > 0.5, \\
-\text{Helix length:} &\quad L_{\mathrm{helix}} = 19 \times 0.15\;\mathrm{nm} = 2.85\;\mathrm{nm} \approx 3.0\;\mathrm{nm\ core}, \\
+\text{Helix length:} &\quad L_{\mathrm{helix}} = 19 \times 0.15\;\mathrm{nm} = 2.85\;\mathrm{nm} \;(\text{close to the }3.0\;\mathrm{nm}\text{ core}), \\
 \text{FRAP mobile fraction:} &\quad M_f = \frac{760 - 200}{1000 - 200} = \frac{560}{800} = 0.70 \;(70\%\text{ mobile},\; 30\%\text{ immobile}), \\
 \text{Lateral diffusion }(t = 10\;\mathrm{s}): &\quad \langle r^2 \rangle = 4 \times 0.10 \times 10 = 4.0\;\mu\mathrm{m}^2 \implies r_{\mathrm{rms}} = \sqrt{4.0} = 2.0\;\mu\mathrm{m}.
 \end{aligned}

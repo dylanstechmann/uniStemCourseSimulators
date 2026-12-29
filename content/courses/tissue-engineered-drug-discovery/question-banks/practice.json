@@ -1027,7 +1027,7 @@
       },
       "feedback": {
         "hint": "Convert Q to m^3/s (3.00×10⁻¹⁰ m^3/s) and divide by w * D.",
-        "solution": "Pe_h = 3.00×10⁻¹⁰ / (5.00×10⁻⁴ * 5.00×10⁻¹⁰) = 1200.0000.",
+        "solution": "Pe_h = 3.00×10⁻¹⁰ / (5.00×10⁻⁴ * 5.00×10⁻¹⁰) = 1200.",
         "lesson_ids": [
           "tissue-engineered-drug-discovery-4"
         ],
@@ -1044,7 +1044,7 @@
     {
       "id": "tissue-engineered-drug-discovery-4:microchannel-hydro-table",
       "type": "data_interpretation",
-      "prompt": "For the synthetic microchannel above (w = 500 um, h = 100 um, L_ch = 25.0 mm, Q = 18.0 uL/min, rho = 1000 kg/m^3, mu = 8.00×10⁻⁴ Pa*s, Pe_h = 1.20), compute Reynolds number, pressure drop, and Taylor-Aris dispersion enhancement. Enter numeric fields as bare numbers.",
+      "prompt": "For the synthetic microchannel above (w = 500 um, h = 100 um, L_ch = 25.0 mm, Q = 18.0 uL/min, rho = 1000 kg/m^3, mu = 8.00×10⁻⁴ Pa*s, Pe_h = 1200), compute the Reynolds number, the pressure drop, and the Taylor-Aris dispersion ratio that this flow would reach in a channel much longer than the mixing length Pe_h * h. Enter numeric fields as bare numbers.",
       "points": 4,
       "objective_ids": [
         "tissue-engineered-drug-discovery-4-objective-3"
@@ -1111,7 +1111,7 @@
             "type": "numeric",
             "answer": 6858.142857142857,
             "unit": "",
-            "tolerance": 0.002,
+            "tolerance": 5.0,
             "unit_required": false,
             "significant_figures": null,
             "dimensions": null
@@ -1125,7 +1125,7 @@
       },
       "feedback": {
         "hint": "Check Re = 2*rho*Q/(mu*(w+h)), Delta P = 12*mu*L_ch*Q/(w*h^3), and h^-2 vs h^-3 scaling.",
-        "solution": "Re = 1.250, Delta P = 144.0 Pa, D_TA/D = 6858.14286; tau_w ~ h^-2 and Delta P ~ h^-3.",
+        "solution": "Re = 1.250, Delta P = 144.0 Pa, D_TA/D = 1 + 1200^2/210 = 6858 in a channel much longer than Pe_h * h = 120 mm (this 25.0 mm channel is far too short to reach it); tau_w ~ h^-2 and Delta P ~ h^-3.",
         "lesson_ids": [
           "tissue-engineered-drug-discovery-4"
         ],
@@ -1252,9 +1252,9 @@
         "tissue-engineered-drug-discovery-4-objective-2"
       ],
       "solution_spec": {
-        "answer": 2499.9999999999995,
+        "answer": 2500.0,
         "unit": "mm",
-        "tolerance": 0.02,
+        "tolerance": 5.0,
         "unit_required": true,
         "significant_figures": null,
         "dimensions": {
@@ -1263,7 +1263,7 @@
       },
       "feedback": {
         "hint": "Convert Q = 30.0 uL/min to 5.00 × 10^-10 m^3/s, compute Pe_h = Q / (w × D), and multiply by h = 0.120 mm.",
-        "solution": "Pe_h = (5.00 × 10^-10) / (4.00 × 10^-4 × 6.00 × 10^-11) = 20.833; L_mix = 20.833 × 0.120 mm = 2.500 mm.",
+        "solution": "Pe_h = (5.00 × 10^-10) / (4.00 × 10^-4 × 6.00 × 10^-11) = 20,833; L_mix = 20,833 × 0.120 mm = 2500 mm (2.50 m). No chip is that long, so the macromolecule never mixes across the channel height by diffusion alone.",
         "lesson_ids": [
           "tissue-engineered-drug-discovery-4"
         ],

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import copy
 import math
 import random
 
@@ -35,6 +34,10 @@ AXIAL_PROFILE_POINTS = 24
 
 class CatalyticPackedBedTriageModel(ProtocolModel):
     protocol_id = "catalytic-packed-bed-rtd-and-selectivity-triage"
+    latest_only_readout_fields = {
+        "inject_inert_dye_rtd_pulse": "rtd_curve",
+        "run_surrogate_conversion_selectivity_test": "axial_profile",
+    }
 
     def checkpoint_ids(self) -> list[str]:
         return [
@@ -878,32 +881,6 @@ class CatalyticPackedBedTriageModel(ProtocolModel):
             f"Selected corrective action '{action}' (expected '{expected_action}'; requires complete packed-bed diagnostics and safe flush/park).",
         )
         return results
-
-    def present_view(self, view: dict) -> dict:
-        """Keep bulky RTD and axial-profile arrays only on the latest sweeps."""
-        copied = copy.deepcopy(view)
-        log = copied.get("log")
-        if not isinstance(log, list):
-            return copied
-        last_rtd_idx: int | None = None
-        last_conv_idx: int | None = None
-        for idx, entry in enumerate(log):
-            name = entry.get("name")
-            if name == "inject_inert_dye_rtd_pulse":
-                last_rtd_idx = idx
-            elif name == "run_surrogate_conversion_selectivity_test":
-                last_conv_idx = idx
-        for idx, entry in enumerate(log):
-            name = entry.get("name")
-            if name == "inject_inert_dye_rtd_pulse" and idx != last_rtd_idx:
-                for event in entry.get("events", []):
-                    if event.get("kind") == "readout" and isinstance(event.get("data"), dict):
-                        event["data"].pop("rtd_curve", None)
-            elif name == "run_surrogate_conversion_selectivity_test" and idx != last_conv_idx:
-                for event in entry.get("events", []):
-                    if event.get("kind") == "readout" and isinstance(event.get("data"), dict):
-                        event["data"].pop("axial_profile", None)
-        return copied
 
     def reveal(self, state: dict) -> list[str]:
         h = state["hidden"]

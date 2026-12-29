@@ -257,6 +257,46 @@ def test_private_assessment_keys_are_read_from_mount_and_never_returned(guest, a
     assert submitted.status_code == 201 and submitted.json()["score"] == 2
 
 
+def test_graded_assessment_suppresses_insufficient_precision_oracle(guest, app, content_root):
+    private_root = app.state.settings.private_assessments_root
+    _configure_graded_homework(content_root, private_root=private_root)
+    key_file = private_root / "courses" / "test-course" / "assignments" / "homework-1.json"
+    numeric_question = {
+        "id": "graded-num",
+        "type": "numeric",
+        "prompt": "Compute the dimensionless ratio.",
+        "points": 2,
+        "objective_ids": ["objective"],
+        "solution_spec": {
+            "answer": 1.4142156862745099,
+            "unit": "",
+            "tolerance": 1e-6,
+            "unit_required": False,
+        },
+        "feedback": {"hint": "Keep full intermediate precision.", "lesson_ids": ["lesson-one"]},
+    }
+    key_file.write_text(
+        json.dumps({"course_id": "test-course", "questions": [numeric_question]}),
+        encoding="utf-8",
+    )
+    manifest_path = content_root / "courses" / "test-course" / "course.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["assessments"][0]["question_ids"] = ["graded-num"]
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    assert guest.post("/api/v1/enrollments", json={"course_id": "test-course"}).status_code == 201
+    submitted = guest.post(
+        "/api/v1/assessments/test-course/homework-1/submissions",
+        json={"responses": {"graded-num": {"response": "1.41"}}},
+    )
+    assert submitted.status_code == 201
+    payload = submitted.json()
+    assert payload["score"] == 0
+    feedback = payload["results"][0]["feedback"]
+    assert feedback["diagnosis"] == "numerical_mismatch"
+    assert "more digits" not in feedback["next_step"].lower()
+
+
 def test_graded_assignment_accepts_authored_colon_and_dot_question_ids(guest, app, content_root):
     # Regression (found by the protected-assignment browser QA): content ids may contain ":" and ".",
     # but graded submissions accepted only [a-z0-9_-] keys, so an assignment authored with the usual

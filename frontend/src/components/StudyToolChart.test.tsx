@@ -3,14 +3,20 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { downloadTextFile } from "../downloadFile";
 import {
   curvesShareAxes,
-  serializeCurveCsv,
-  StudyToolChart,
-  type StudyToolCurveWithUnits,
-} from "./StudyToolChart";
+  type StudyToolCurve,
+} from "../studyToolCurves/shared";
+import { serializeCurveCsv, StudyToolChart } from "./StudyToolChart";
 
-function makeCurve(
-  overrides: Partial<StudyToolCurveWithUnits> = {},
-): StudyToolCurveWithUnits {
+function readBlob(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsText(blob);
+  });
+}
+
+function makeCurve(overrides: Partial<StudyToolCurve> = {}): StudyToolCurve {
   return {
     title: "Synthetic Response Curve",
     caption: "Sampled synthetic relationship for CSV export testing.",
@@ -47,14 +53,21 @@ afterEach(() => {
 });
 
 describe("serializeCurveCsv", () => {
-  it("preserves negative scientific notation while neutralizing formula prefixes and quoting multiline cells", () => {
+  it("preserves negative scientific notation while neutralizing formula prefixes, leading +, quote-wrapped triggers, and quoting multiline cells", () => {
     const csv = serializeCurveCsv({
       tableHeaders: ["label", "value"],
       tableRows: [
         ["small-neg", "-2.98e-8"],
+        ["frac-neg", "-.5"],
         ["large-neg", "-1.5E+3"],
+        ["leading-plus", "+3.14"],
         ["formula-eq", " =SUM(A1)"],
         ["formula-minus", " -A1"],
+        [
+          "quoted-formula",
+          '"=HYPERLINK(""https://attacker.example"",""Open"")"',
+        ],
+        ["single-quoted-formula", "  '=CMD()"],
         ["cr-formula", "\r=1"],
         ["multiline", "line 1\nline 2"],
       ],
@@ -64,9 +77,13 @@ describe("serializeCurveCsv", () => {
       [
         "label,value",
         "small-neg,-2.98e-8",
+        "frac-neg,-.5",
         "large-neg,-1.5E+3",
+        "leading-plus,'+3.14",
         "formula-eq,' =SUM(A1)",
         "formula-minus,' -A1",
+        'quoted-formula,"\'""=HYPERLINK(""""https://attacker.example"""",""""Open"""")"""',
+        "single-quoted-formula,'  '=CMD()",
         'cr-formula,"\'\r=1"',
         'multiline,"line 1\nline 2"',
       ].join("\r\n") + "\r\n";
@@ -218,7 +235,7 @@ describe("downloadTextFile", () => {
 });
 
 describe("StudyToolChart baseline overlay and shared axis scaling", () => {
-  it("overlays a dashed baseline polyline, expands shared X/Y domain without clipping, updates legend and SVG <desc>, and keeps CSV export on active curve", () => {
+  it("overlays a dashed baseline polyline, expands shared X/Y domain without clipping, updates legend and SVG <desc>, and keeps CSV export on active curve", async () => {
     const createObjectURL = vi.fn((blob: Blob) => {
       createdBlobs.push(blob);
       return "blob:baseline-csv";
@@ -292,7 +309,7 @@ describe("StudyToolChart baseline overlay and shared axis scaling", () => {
         />,
       );
 
-      // Dashed baseline polyline rendered with theme token and stroke-dasharray="6 4"
+      // Dashed baseline polyline rendered with theme token and distinct short-dash pattern
       const baselinePolyline = container.querySelector(
         'polyline[data-series="baseline"]',
       );
@@ -301,7 +318,7 @@ describe("StudyToolChart baseline overlay and shared axis scaling", () => {
         "stroke",
         "var(--graph-baseline)",
       );
-      expect(baselinePolyline).toHaveAttribute("stroke-dasharray", "6 4");
+      expect(baselinePolyline).toHaveAttribute("stroke-dasharray", "3 3");
 
       // Both polylines stay strictly within plot box [66..616] x [22..216]
       const currentPolyline = container.querySelector(
@@ -354,6 +371,13 @@ describe("StudyToolChart baseline overlay and shared axis scaling", () => {
       });
       expect(clickSpy).toHaveBeenCalledTimes(1);
       expect(createdBlobs).toHaveLength(1);
+      const csvText = await readBlob(createdBlobs[0]);
+      expect(csvText).toContain("x,active_y");
+      expect(csvText).toContain("0,2");
+      expect(csvText).toContain("10,10");
+      expect(csvText).not.toContain("baseline_y");
+      expect(csvText).not.toContain("-5");
+      expect(csvText).not.toContain("25");
     } finally {
       Object.defineProperty(URL, "createObjectURL", {
         configurable: true,
@@ -364,6 +388,104 @@ describe("StudyToolChart baseline overlay and shared axis scaling", () => {
         value: originalRevoke,
       });
     }
+  });
+
+  it("differentiates multi-series baseline overlays with distinct dash patterns, hollow markers, per-series legend entries, and accurate <desc> styles", () => {
+    const currentCurve = makeCurve({
+      series: [
+        {
+          label: "Response W(ρ)",
+          tone: "primary",
+          style: "solid",
+          points: [
+            { x: 0, y: 0.1 },
+            { x: 5, y: 0.5 },
+            { x: 10, y: 1.0 },
+          ],
+        },
+        {
+          label: "Queue wait Wq(ρ)",
+          tone: "secondary",
+          style: "dashed",
+          points: [
+            { x: 0, y: 0 },
+            { x: 5, y: 0.4 },
+            { x: 10, y: 0.9 },
+          ],
+        },
+        {
+          label: "Service floor",
+          tone: "tertiary",
+          style: "dotted",
+          points: [
+            { x: 0, y: 0.1 },
+            { x: 5, y: 0.1 },
+            { x: 10, y: 0.1 },
+          ],
+        },
+      ],
+    });
+    const baselineCurve = makeCurve({
+      series: currentCurve.series.map((s) => ({
+        ...s,
+        points: s.points.map((pt) => ({ x: pt.x, y: pt.y * 0.8 })),
+      })),
+    });
+
+    const { container } = render(
+      <StudyToolChart
+        toolId="multi-series-tool"
+        curve={currentCurve}
+        baselineCurve={baselineCurve}
+      />,
+    );
+
+    const baselinePolylines = Array.from(
+      container.querySelectorAll('polyline[data-series="baseline"]'),
+    );
+    expect(baselinePolylines).toHaveLength(3);
+    const dashPatterns = baselinePolylines.map((el) =>
+      el.getAttribute("stroke-dasharray"),
+    );
+    expect(dashPatterns).toEqual(["3 3", "9 3 2 3", "1.5 3.5"]);
+    expect(dashPatterns).not.toContain("7 5");
+
+    // Distinct hollow marker shapes render for multi-series baseline overlays
+    const chartSvg = screen.getByRole("img", {
+      name: "Synthetic Response Curve",
+    });
+    const markerShapes = new Set(
+      Array.from(
+        chartSvg.querySelectorAll('[data-series="baseline-marker"]'),
+      ).map((el) => el.getAttribute("data-baseline-shape")),
+    );
+    expect(markerShapes).toEqual(new Set(["circle", "square", "diamond"]));
+
+    // Legend renders one per-series baseline entry with matching dash swatches
+    const legend = screen.getByRole("list", { name: "Plot series" });
+    expect(
+      within(legend).getByText("Pinned baseline: Response W(ρ)"),
+    ).toBeInTheDocument();
+    expect(
+      within(legend).getByText("Pinned baseline: Queue wait Wq(ρ)"),
+    ).toBeInTheDocument();
+    expect(
+      within(legend).getByText("Pinned baseline: Service floor"),
+    ).toBeInTheDocument();
+    const legendBaselineDashes = Array.from(
+      legend.querySelectorAll("svg.legend-baseline line"),
+    ).map((el) => el.getAttribute("stroke-dasharray"));
+    expect(legendBaselineDashes).toEqual(["3 3", "9 3 2 3", "1.5 3.5"]);
+
+    // SVG <desc> accurately reports each series's real style (solid, dashed, dotted)
+    const descId = chartSvg.getAttribute("aria-describedby")!;
+    const descEl = container.querySelector(`#${CSS.escape(descId)}`);
+    expect(descEl).toHaveTextContent(
+      /Response W\(ρ\) \(solid\), Queue wait Wq\(ρ\) \(dashed\), Service floor \(dotted\)/,
+    );
+    expect(descEl).toHaveTextContent(/short-dashed with hollow circle markers/);
+    expect(descEl).toHaveTextContent(/dash-dotted with hollow square markers/);
+    expect(descEl).toHaveTextContent(/fine-dotted with hollow diamond markers/);
   });
 
   it("ignores baselineCurve when xLabel, yLabel, xUnit, or yUnit differs", () => {

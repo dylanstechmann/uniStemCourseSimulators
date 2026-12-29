@@ -82,16 +82,22 @@ def _normalize_numeric_text(text: str) -> str:
         + plain_exponent(match["caret_exponent"] or match["superscript"] or "1"),
         normalized,
     )
+    def _combine_stacked_power(match: re.Match[str]) -> str:
+        if len(match["first"]) > 6 or len(match["second"]) > 6:
+            return match.group(0)
+        return f"e{int(match['first']) + int(match['second'])}"
+
     for _ in range(8):
-        combined = STACKED_POWER.sub(
-            lambda match: f"e{int(match['first']) + int(match['second'])}", normalized
-        )
+        combined = STACKED_POWER.sub(_combine_stacked_power, normalized)
         if combined == normalized:
             break
         normalized = combined
     return normalized
 
 
+# "practice-v11" preserves question_spec_digest continuity for open appeals and
+# permits additive feedback-only diagnosis/next_step refinements that do not
+# alter `correct` or `score`.
 GRADING_POLICY_VERSION = "practice-v11"
 MAX_CSV_UPLOAD_COLUMNS = 20
 MAX_CSV_UPLOAD_ROWS = 50
@@ -101,7 +107,13 @@ class GradingUnavailable(ValueError):
     """An authored requirement is not implemented; do not award a silent grade."""
 
 
-def _grade_fielded_response(question: dict, request: AttemptRequest, points: float) -> GradeResult:
+def _grade_fielded_response(
+    question: dict,
+    request: AttemptRequest,
+    points: float,
+    *,
+    allow_precision_hint: bool = True,
+) -> GradeResult:
     """Grade explicit fields and, for structured items, their analytic rubric."""
     structured = question.get("type") == "structured"
     fields = question.get("response_fields")
@@ -236,7 +248,11 @@ def _grade_fielded_response(question: dict, request: AttemptRequest, points: flo
                 "solution_spec": {key: value for key, value in field_spec.items() if key not in {"id", "type"}},
                 "feedback": {"hint": authored_feedback.get("hint"), "lesson_ids": lesson_ids},
             }
-            child_result = grade(child_question, AttemptRequest(response=response[field_id]))
+            child_result = grade(
+                child_question,
+                AttemptRequest(response=response[field_id]),
+                allow_precision_hint=allow_precision_hint,
+            )
             score += child_result.score
             components.append(FeedbackComponent(
                 field_id=field_id,
@@ -259,7 +275,7 @@ def _grade_fielded_response(question: dict, request: AttemptRequest, points: flo
             else:
                 diagnosis = next((item for item in (
                     "unit_mistake", "malformed_response", "numerical_mismatch",
-                    "significant_figures_mistake", "incorrect_selection",
+                    "insufficient_precision", "significant_figures_mistake", "incorrect_selection",
                 ) if item in child_diagnoses), "data_interpretation_incorrect")
 
     authored = question.get("feedback", {})
@@ -287,7 +303,13 @@ def _grade_fielded_response(question: dict, request: AttemptRequest, points: flo
     )
 
 
-def _grade_csv_upload(question: dict, request: AttemptRequest, points: float) -> GradeResult:
+def _grade_csv_upload(
+    question: dict,
+    request: AttemptRequest,
+    points: float,
+    *,
+    allow_precision_hint: bool = True,
+) -> GradeResult:
     """Parse bounded UTF-8 CSV as inert data and grade authored numeric cells."""
     spec = question.get("solution_spec", {})
     validation = spec.get("validation_spec")
@@ -444,7 +466,11 @@ def _grade_csv_upload(question: dict, request: AttemptRequest, points: float) ->
             },
             "feedback": {"hint": authored_feedback.get("hint"), "lesson_ids": lesson_ids},
         }
-        child_result = grade(child_question, AttemptRequest(response=value))
+        child_result = grade(
+            child_question,
+            AttemptRequest(response=value),
+            allow_precision_hint=allow_precision_hint,
+        )
         component_score = child_result.score
         score += component_score
         components.append(FeedbackComponent(
@@ -490,7 +516,13 @@ def _csv_upload_result(
     )
 
 
-def _grade_graph_response(question: dict, request: AttemptRequest, points: float) -> GradeResult:
+def _grade_graph_response(
+    question: dict,
+    request: AttemptRequest,
+    points: float,
+    *,
+    allow_precision_hint: bool = True,
+) -> GradeResult:
     """Grade learner-entered coordinates against a bounded, authored scatter plot."""
     graph = question.get("graph_spec")
     answer_spec = question.get("solution_spec", {})
@@ -653,7 +685,11 @@ def _grade_graph_response(question: dict, request: AttemptRequest, points: float
                 },
                 "feedback": {"hint": feedback.get("hint"), "lesson_ids": lesson_ids},
             }
-            result = grade(child_question, AttemptRequest(response=value))
+            result = grade(
+                child_question,
+                AttemptRequest(response=value),
+                allow_precision_hint=allow_precision_hint,
+            )
             score += result.score
             components.append(FeedbackComponent(
                 field_id=component_id, label=criterion["criterion"],
@@ -732,7 +768,12 @@ def numeric_unit_required(spec: dict[str, Any]) -> bool:
     return bool(spec.get("unit_required", False))
 
 
-def grade(question: dict, request: AttemptRequest) -> GradeResult:
+def grade(
+    question: dict,
+    request: AttemptRequest,
+    *,
+    allow_precision_hint: bool = True,
+) -> GradeResult:
     spec = question["solution_spec"]
     if question.get("randomization") is not None:
         raise GradingUnavailable("Randomized question generation is not enabled")
@@ -743,11 +784,17 @@ def grade(question: dict, request: AttemptRequest) -> GradeResult:
     if not math.isfinite(points) or points <= 0:
         raise ValueError("Question points must be positive and finite")
     if question["type"] in {"data_interpretation", "structured"}:
-        return _grade_fielded_response(question, request, points)
+        return _grade_fielded_response(
+            question, request, points, allow_precision_hint=allow_precision_hint
+        )
     if question["type"] == "graph":
-        return _grade_graph_response(question, request, points)
+        return _grade_graph_response(
+            question, request, points, allow_precision_hint=allow_precision_hint
+        )
     if question["type"] == "file_upload":
-        return _grade_csv_upload(question, request, points)
+        return _grade_csv_upload(
+            question, request, points, allow_precision_hint=allow_precision_hint
+        )
     if question["type"] == "multiple_select":
         if not isinstance(request.response, list):
             diagnosis = "malformed_response"
@@ -795,46 +842,48 @@ def grade(question: dict, request: AttemptRequest) -> GradeResult:
             type(significant_figures) is not int or not 1 <= significant_figures <= 12
         ):
             raise GradingUnavailable("significant_figures must be an integer from 1 through 12")
-        normalized = _normalize_numeric_text(str(request.response).strip())
-        match = NUMBER.fullmatch(normalized)
-        if not match:
+        raw_text = str(request.response).strip()
+        if len(raw_text) > 256:
             diagnosis = "malformed_response"
         else:
-            field_unit_text = request.unit.strip() if request.unit is not None else ""
-            inline_unit_text = match[2].strip()
-            supplied_unit = field_unit_text or inline_unit_text
-            authored_unit = spec.get("unit") or ""
-            try:
-                expected = parse_unit(authored_unit)
-            except UnitParseError as exc:
-                raise GradingUnavailable(f"Authored unit is unsupported: {authored_unit}") from exc
-            if spec.get("dimensions") is not None:
+            normalized = _normalize_numeric_text(raw_text)
+            match = NUMBER.fullmatch(normalized)
+            if not match:
+                diagnosis = "malformed_response"
+            else:
+                field_unit_text = request.unit.strip() if request.unit is not None else ""
+                inline_unit_text = match[2].strip()
+                supplied_unit = field_unit_text or inline_unit_text
+                authored_unit = spec.get("unit") or ""
                 try:
-                    authored_dimensions = dimensions_from_spec(spec["dimensions"])
+                    expected = parse_unit(authored_unit)
                 except UnitParseError as exc:
-                    raise GradingUnavailable("Authored dimensions are invalid or unsupported") from exc
-                if authored_dimensions != expected.dimensions:
-                    raise GradingUnavailable("Authored dimensions do not match the authored unit")
-            try:
-                if field_unit_text and inline_unit_text:
-                    field_unit = parse_unit(field_unit_text)
-                    inline_unit = parse_unit(inline_unit_text)
-                    if field_unit != inline_unit:
-                        diagnosis = "unit_mistake"
-                        supplied = None
-                    else:
-                        supplied = field_unit
-                else:
-                    supplied = parse_unit(supplied_unit) if supplied_unit else expected
-                if supplied is None:
-                    pass
-                elif numeric_unit_required(spec) and authored_unit and not supplied_unit:
-                    diagnosis = "unit_mistake"
-                elif supplied.dimensions != expected.dimensions or supplied.context != expected.context:
-                    diagnosis = "unit_mistake"
-                else:
+                    raise GradingUnavailable(f"Authored unit is unsupported: {authored_unit}") from exc
+                if spec.get("dimensions") is not None:
                     try:
-                        value = Decimal(match[1])
+                        authored_dimensions = dimensions_from_spec(spec["dimensions"])
+                    except UnitParseError as exc:
+                        raise GradingUnavailable("Authored dimensions are invalid or unsupported") from exc
+                    if authored_dimensions != expected.dimensions:
+                        raise GradingUnavailable("Authored dimensions do not match the authored unit")
+                try:
+                    if field_unit_text and inline_unit_text:
+                        field_unit = parse_unit(field_unit_text)
+                        inline_unit = parse_unit(inline_unit_text)
+                        if field_unit != inline_unit:
+                            diagnosis = "unit_mistake"
+                            supplied = None
+                        else:
+                            supplied = field_unit
+                    else:
+                        supplied = parse_unit(supplied_unit) if supplied_unit else expected
+                    if supplied is None:
+                        pass
+                    elif numeric_unit_required(spec) and authored_unit and not supplied_unit:
+                        diagnosis = "unit_mistake"
+                    elif supplied.dimensions != expected.dimensions or supplied.context != expected.context:
+                        diagnosis = "unit_mistake"
+                    else:
                         answer = Decimal(str(spec["answer"]))
                         tolerance = Decimal(str(spec.get("tolerance", 0)))
                         relative_tolerance = Decimal(str(spec.get("relative_tolerance") or 0))
@@ -844,37 +893,67 @@ def grade(question: dict, request: AttemptRequest) -> GradeResult:
                             or relative_tolerance > 1
                         ):
                             raise ValueError("relative_tolerance must be finite and between 0 and 1")
-                        if (
-                            not value.is_finite()
-                            or not answer.is_finite()
-                            or not tolerance.is_finite()
-                            or tolerance < 0
-                            or len(match[1]) > 128
-                            or abs(value.adjusted()) > 100
-                            or abs(answer.adjusted()) > 100
-                            or (tolerance != 0 and abs(tolerance.adjusted()) > 100)
-                        ):
+                        if len(match[1]) > 128:
                             diagnosis = "malformed_response"
                         else:
-                            # Convert the learner's number and the authored absolute
-                            # tolerance into the question's authored unit. This
-                            # policy adds relative tolerance × |key| to the absolute
-                            # tolerance, so it remains meaningful for a zero key.
-                            value_in_expected_unit = Fraction(value) * supplied.scale / expected.scale
-                            allowed_error = Fraction(tolerance) + Fraction(relative_tolerance) * abs(Fraction(answer))
-                            correct = abs(value_in_expected_unit - Fraction(answer)) <= allowed_error
-                            diagnosis = "correct_result" if correct else "numerical_mismatch"
-                            if correct and significant_figures is not None:
-                                if count_significant_figures(match[1]) != significant_figures:
-                                    correct = False
-                                    diagnosis = "significant_figures_mistake"
-                    except DecimalException:
-                        diagnosis = "malformed_response"
-            except UnitParseError:
-                # Unknown or malformed learner units cannot receive credit.
-                diagnosis = "unit_mistake"
-            except DecimalException:
-                diagnosis = "malformed_response"
+                            try:
+                                value = Decimal(match[1])
+                                if (
+                                    not value.is_finite()
+                                    or not answer.is_finite()
+                                    or not tolerance.is_finite()
+                                    or tolerance < 0
+                                    or abs(value.adjusted()) > 100
+                                    or abs(answer.adjusted()) > 100
+                                    or (tolerance != 0 and abs(tolerance.adjusted()) > 100)
+                                ):
+                                    diagnosis = "malformed_response"
+                                else:
+                                    # Convert the learner's number and the authored absolute
+                                    # tolerance into the question's authored unit. This
+                                    # policy adds relative tolerance × |key| to the absolute
+                                    # tolerance, so it remains meaningful for a zero key.
+                                    scale_ratio = supplied.scale / expected.scale
+                                    value_in_expected_unit = Fraction(value) * scale_ratio
+                                    allowed_error = Fraction(tolerance) + Fraction(relative_tolerance) * abs(Fraction(answer))
+                                    correct = abs(value_in_expected_unit - Fraction(answer)) <= allowed_error
+                                    diagnosis = "correct_result" if correct else "numerical_mismatch"
+                                    typed_sig_figs = count_significant_figures(match[1])
+                                    if (
+                                        allow_precision_hint
+                                        and not correct
+                                        and value != 0
+                                        and typed_sig_figs >= 2
+                                        and (
+                                            significant_figures is None
+                                            or typed_sig_figs < significant_figures
+                                        )
+                                    ):
+                                        ulp = (
+                                            Fraction(Decimal(10) ** (value.adjusted() - typed_sig_figs + 1))
+                                            * scale_ratio
+                                        )
+                                        half_ulp = ulp * Fraction(1, 2)
+                                        is_power_of_ten = value.copy_abs() == Decimal(10) ** value.adjusted()
+                                        toward_zero_half = half_ulp / 10 if is_power_of_ten else half_ulp
+                                        diff = Fraction(answer) - value_in_expected_unit
+                                        if value > 0:
+                                            within_rounding = -toward_zero_half <= diff <= half_ulp
+                                        else:
+                                            within_rounding = -half_ulp <= diff <= toward_zero_half
+                                        if within_rounding:
+                                            diagnosis = "insufficient_precision"
+                                    if correct and significant_figures is not None:
+                                        if typed_sig_figs != significant_figures:
+                                            correct = False
+                                            diagnosis = "significant_figures_mistake"
+                            except (DecimalException, ValueError):
+                                diagnosis = "malformed_response"
+                except UnitParseError:
+                    # Unknown or malformed learner units cannot receive credit.
+                    diagnosis = "unit_mistake"
+                except DecimalException:
+                    diagnosis = "malformed_response"
     elif question["type"] == "symbolic":
         try:
             symbols, expected = prepare_answer(
@@ -905,7 +984,8 @@ def grade(question: dict, request: AttemptRequest) -> GradeResult:
             misconception=None, lesson_id=lesson_ids[0] if lesson_ids else None,
             next_step=("Explain why the result follows from the mechanism; this check did not assess reasoning."
                        if correct else "Check that the units are dimensionally compatible and convert the quantity into the requested unit."
-                       if diagnosis == "unit_mistake" else "Report exactly the requested number of significant figures; use a decimal point or scientific notation to make trailing zeros explicit."
+                       if diagnosis == "unit_mistake" else "Keep more digits from your calculation and round only at the final step before submitting again."
+                       if diagnosis == "insufficient_precision" else "Report exactly the requested number of significant figures; use a decimal point or scientific notation to make trailing zeros explicit."
                        if diagnosis == "significant_figures_mistake" else "Check the algebraic form, signs, powers, and declared variables; this practice check accepts equivalent rational expressions."
                        if diagnosis == "symbolic_mismatch" else "Revisit the linked lesson and check your assumptions before another attempt."),
         ),

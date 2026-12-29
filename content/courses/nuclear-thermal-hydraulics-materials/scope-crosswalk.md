@@ -1,6 +1,6 @@
 # Nuclear Thermal-Hydraulics, Shielding & Fuel Materials Scope Crosswalk
 
-This crosswalk covers `nuclear-thermal-hydraulics-materials` version `0.5.0` (14 proposed weeks, 17 modules/lessons, 120 public practice items including 2 multi-criterion structured analytic-rubric items added in 0.5.0 and 2026-12-19 first-principles quantitative deepening across core modules 01–12). It is an AI-assisted comparison against official public MIT OpenCourseWare, U.S. DOE Technical Standards, and NIST reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or nuclear safety/regulatory qualification.
+This crosswalk covers `nuclear-thermal-hydraulics-materials` version `0.5.1` (14 proposed weeks, 17 modules/lessons, 120 public practice items including 2 multi-criterion structured analytic-rubric items added in 0.5.0 and 2026-12-19 first-principles quantitative deepening across core modules 01–12). It is an AI-assisted comparison against official public MIT OpenCourseWare, U.S. DOE Technical Standards, and NIST reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or nuclear safety/regulatory qualification.
 
 ## Comparator boundaries
 

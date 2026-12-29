@@ -73,7 +73,7 @@ Consider synthetic linear chromosome `SynthChrom-3A` ($G = 1.20 \times 10^8\text
 
 1. **Minimum S-phase duration and Okazaki cycle balance:**
    $$T_{\text{rep, min}} = \frac{1.20 \times 10^8}{2(2000)(1500)} = 20.0\text{ min}, \qquad \tau_{\text{Ok}} = \frac{180}{1500} = 0.120\text{ min} = 7.20\text{ s}.$$
-   At $v_{\text{lag}} = 2400\text{ bp/min}$, extension requires $180/2400 = 4.50\text{ s}$, leaving $\tau_{\text{oh}} = 2.70\text{ s}$ for priming and clamp loading (peak transient ssDNA loop $L_{\text{loop,peak}} = (1500/60)(2.70) = 67.5\text{ nt}$).
+   At $v_{\text{lag}} = 2400\text{ bp/min}$, extension requires $180/2400 = 0.0750\text{ min} = 4.50\text{ s}$, leaving $\tau_{\text{oh}} = 2.70\text{ s}$ for priming and clamp loading (peak transient ssDNA loop $L_{\text{loop,peak}} = (1500/60)(2.70) = 67.5\text{ nt}$).
 2. **Proofreading partitioning and genome error count:** With $f_{\text{pol}} = \epsilon_{\text{ins}} = 2.0 \times 10^{-5}$, $k_{\text{ext,mm}} = 0.25\text{ s}^{-1}$, and $k_{\text{exo,mm}} = 24.75\text{ s}^{-1}$:
    $$f_{\text{exo}} = \frac{0.25}{0.25 + 24.75} = 1.0 \times 10^{-2}, \qquad f_{\text{err}} = 2.0 \times 10^{-7}.$$
    Adding MMR ($\epsilon_{\text{MMR}} = 2.0 \times 10^{-3}$) gives $\epsilon_{\text{net}} = 4.0 \times 10^{-10}\text{ errors/bp}$, or $1.20 \times 10^8 \times 4.0 \times 10^{-10} = 0.048\text{ errors/division}$.

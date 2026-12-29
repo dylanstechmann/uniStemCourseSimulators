@@ -1,6 +1,6 @@
 # Mechanical Design
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.3.1.**
 
 First-principles quantitative mechanical design linking 3D load paths and principal stresses, static failure criteria (von Mises, Tresca, Coulomb–Mohr), LEFM and Paris crack growth, Marin/Goodman/Miner fatigue, DE-Goodman shafts and Rayleigh critical speeds, power screws and bolted joints, fillet welds, helical springs, rolling and hydrodynamic bearings, AGMA gear bending/contact stress, clutches and brakes, tolerance stack-ups, and coupled drivetrain trade-offs across synthetic models.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and field/tribology confounder diagnostics), 118 public practice items worth 191 practice points (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, with 17 seeded `authored-variants-v1` variants preserved across baseline numeric items plus 12 derivation-level numeric items, 2 symbolic rational-expression checks, and 2 interactive SVG coordinate-graph checks added in version 0.3.0), 80 retrieval cards, 1 synthetic CSV reliability virtual lab (`labs/mechanical-reliability-lab.md`), 1 optional coupled drivetrain audit project guide (`assignments/drivetrain-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.1, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and field/tribology confounder diagnostics), 118 public practice items worth 191 practice points (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, with 17 seeded `authored-variants-v1` variants preserved across baseline numeric items plus 12 derivation-level numeric items, 2 symbolic rational-expression checks, and 2 interactive SVG coordinate-graph checks added in version 0.3.1), 80 retrieval cards, 1 synthetic CSV reliability virtual lab (`labs/mechanical-reliability-lab.md`), 1 optional coupled drivetrain audit project guide (`assignments/drivetrain-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

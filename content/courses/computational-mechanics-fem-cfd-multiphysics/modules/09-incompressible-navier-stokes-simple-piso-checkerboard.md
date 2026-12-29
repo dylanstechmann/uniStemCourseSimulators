@@ -109,7 +109,7 @@ $$
    - With momentum under-relaxation set at $\alpha_u = 0.70$, the Patankar–Perić heuristic selects $\alpha_p = 1 - \alpha_u = 0.30$ to balance momentum lag against pressure-correction overshoot.
 
 3. **Rhie–Chow collocated checkerboard velocity dissipation:**
-   Inspect a 1D collocated mesh ($\Delta x = 0.010\ \mathrm{m}$) carrying a pure alternating pressure checkerboard $p = [100, 0, 100, 0]\ \mathrm{Pa}$ with momentum coefficient ratio $(\Delta V / a_P)_f = 5.00 \times 10^{-5}\ \mathrm{m^2\cdot s/kg}$. At every cell center, the central gradient $(p_{i+1} - p_{i-1})/(2\Delta x) = 0$, so $\overline{\nabla p}_f = 0$, whereas the compact face difference at face $e$ between $p_P = 100\ \mathrm{Pa}$ and $p_E = 0\ \mathrm{Pa}$ is $(p_E - p_P)/\Delta x = -10{,}000\ \mathrm{Pa/m}$:
+   Inspect a 1D collocated mesh ($\Delta x = 0.010\ \mathrm{m}$) carrying a pure alternating pressure checkerboard $p = [100, 0, 100, 0]\ \mathrm{Pa}$ with momentum coefficient ratio $(\Delta V / a_P)_f = 5.00 \times 10^{-5}\ \mathrm{m^3\cdot s/kg}$. At every cell center, the central gradient $(p_{i+1} - p_{i-1})/(2\Delta x) = 0$, so $\overline{\nabla p}_f = 0$, whereas the compact face difference at face $e$ between $p_P = 100\ \mathrm{Pa}$ and $p_E = 0\ \mathrm{Pa}$ is $(p_E - p_P)/\Delta x = -10{,}000\ \mathrm{Pa/m}$:
 
 $$
 \left|\Delta u_{\mathrm{RC}}\right| = \left(\frac{\Delta V}{a_P}\right)_f \left|\frac{p_E - p_P}{\Delta x} - 0\right| = (5.00 \times 10^{-5})(10{,}000) = 0.500\ \mathrm{m/s}!

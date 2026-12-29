@@ -26,10 +26,14 @@ Let us audit every coupled subsystem quantitatively:
 2. **Initial and day-28 modulus:**
    $$E_{\text{scaf},0} = 1800 \times (0.20)^2 = 72.0\text{ kPa}.$$
    At $t = 28.0\text{ d}$, $E_{\text{scaf}}(28) = 72.0 e^{-1.12} = 23.49\text{ kPa}$ and $E_{\text{neo}}(28) = 55.0 (1 - e^{-1.40}) = 41.44\text{ kPa}$, giving $E_{\text{net}}(28) = 64.93\text{ kPa}$.
-3. **Channel wall shear:** With $r_c = 0.030\text{ mm}$ and $Q_{\text{ch}} = 1.333\text{ mm}^3/\text{s}$? Wait—at $0.030\text{ mm}$, $r_c^3 = 2.7 \times 10^{-5}\text{ mm}^3$, which would yield extreme shear! Let us check the exact flow per channel: $Q_H = 8.00\text{ mL/min} = 133.3\text{ mm}^3/\text{s}$; across $N_{\text{ch}} = 100$ channels, $Q_{\text{ch}} = 1.333\text{ mm}^3/\text{s}$ gives $\tau_w = \frac{4 \times 0.85 \times 1.333 \times 10^{-3}}{\pi (0.030)^3} = 53.45\text{ Pa}$—far above the $1.20\text{ Pa}$ endothelial detachment limit! Raising channel radius to $r_c = 0.150\text{ mm}$ ($150\ \mu\text{m}$) drops $\tau_w$ by $(0.150 / 0.030)^3 = 125\times$ to $0.4276\text{ Pa}$, restoring physiological shear while keeping $Q_H = 8.00\text{ mL/min}$!
+3. **Channel wall shear:** The module flow $Q_H = 8.00\text{ mL/min} = 133.3\text{ mm}^3/\text{s}$ divides across $N_{\text{ch}} = 100$ channels, so each carries $Q_{\text{ch}} = 1.333\text{ mm}^3/\text{s}$. At $r_c = 0.030\text{ mm}$ this gives $\tau_w = \frac{4 \times 0.85 \times 1.333 \times 10^{-3}}{\pi (0.030)^3} = 53.45\text{ Pa}$, far above the $1.20\text{ Pa}$ endothelial detachment limit. Raising channel radius to $r_c = 0.150\text{ mm}$ ($150\ \mu\text{m}$) lowers $\tau_w$ by $(0.150 / 0.030)^3 = 125\times$ to $0.4276\text{ Pa}$ at the same $Q_H = 8.00\text{ mL/min}$.
+
+   That change cannot be made alone: a $150\ \mu\text{m}$ channel is wider than the original $R_K = 120\ \mu\text{m}$ tissue cylinder. Keeping the same $90\ \mu\text{m}$ of tissue around each channel moves the cylinder boundary to $R_K = 240\ \mu\text{m}$, so the oxygen check must be repeated:
+   $$\Delta C = \frac{0.020}{4 \times 1800} \left[2(240^2)\ln(1.60) - (240^2 - 150^2)\right] = 0.0529\text{ mol/m}^3.$$
+   The boundary oxygen becomes $0.200 - 0.0529 = 0.1471\text{ mol/m}^3$, still well above $C_{\text{crit}}$. The cost is space: each channel and its tissue now occupy $(240/120)^2 = 4$ times the original cross-section.
 4. **Hepatic clearance:** Under the well-stirred bound, $CL_{H,\text{WS}} = \frac{8.00 \times 16.0}{8.00 + 16.0} = 5.333\text{ mL/min}$ ($E_H = 0.6667$).
 
-Look how that multi-scale audit caught a hidden design contradiction: a $30\ \mu\text{m}$ channel radius looked favorable for Krogh oxygen spacing, yet carrying $1/100$ of the hepatic perfusion flow created lethal $53.5\text{ Pa}$ wall shear! Only coupled multi-scale checking prevents local optimization from causing systemic construct failure.
+The audit exposed a design conflict: a $30\ \mu\text{m}$ channel radius suits Krogh oxygen spacing, yet carrying $1/100$ of the hepatic perfusion flow it produces a damaging $53.4\text{ Pa}$ of wall shear. Correcting the shear then changes the spacing and the oxygen profile. Changing one variable without rechecking the others would have missed both effects.
 
 ## 4. Model Boundaries and Final Scope Reminder
 

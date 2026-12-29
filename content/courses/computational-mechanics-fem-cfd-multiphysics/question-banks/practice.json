@@ -1504,22 +1504,22 @@
     {
       "id": "computational-mechanics-fem-cfd-multiphysics-5:cantilever-buckling-load-kn",
       "type": "numeric",
-      "prompt": "Using the 1-element consistent geometric-stiffness formula P_cr,FEM = 2.50 EI / L², compute the linear eigenvalue critical buckling load in kN of a cantilever column with EI = 400,000 N·m² and L = 2.00 m. Enter the numerical value only.",
+      "prompt": "Using the 1-element consistent geometric-stiffness formula P_cr,FEM = 2.486 EI / L², compute the linear eigenvalue critical buckling load in kN of a cantilever column with EI = 400,000 N·m² and L = 2.00 m. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "computational-mechanics-fem-cfd-multiphysics-5-objective-3"
       ],
       "solution_spec": {
-        "answer": 250.0,
+        "answer": 248.6,
         "unit": "kN",
-        "tolerance": 1.5,
+        "tolerance": 0.5,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
       },
       "feedback": {
-        "hint": "Compute 2.50 × 400,000 / 4.00 in N and divide by 1000 for kN.",
-        "solution": "P_cr,FEM = 250,000 N = 250.0 kN (+1.32% above exact Euler π²EI/(4L²) = 246.7 kN).",
+        "hint": "Compute 2.486 × 400,000 / 4.00 in N and divide by 1000 for kN.",
+        "solution": "P_cr,FEM = 2.486 × 400,000 / 4.00 = 248,600 N = 248.6 kN (+0.75% above exact Euler π²EI/(4L²) = 246.7 kN).",
         "lesson_ids": [
           "computational-mechanics-fem-cfd-multiphysics-5"
         ],
@@ -1623,8 +1623,8 @@
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       },
       "feedback": {
-        "hint": "Recall whether linear elastic eigenvalue buckling is conservative or an unconservative upper bound.",
-        "solution": "Statements 0, 1, and 2 are true; statement 3 is false because linear buckling ignores imperfections and plasticity, yielding an unconservative upper bound.",
+        "hint": "Recall which real effects a linear elastic eigenvalue buckling analysis leaves out.",
+        "solution": "Statements 0, 1, and 2 are true; statement 3 is false because linear buckling ignores imperfections and plasticity, so it usually overestimates the collapse load of columns and thin shells.",
         "lesson_ids": [
           "computational-mechanics-fem-cfd-multiphysics-5"
         ],
@@ -2684,7 +2684,7 @@
     {
       "id": "computational-mechanics-fem-cfd-multiphysics-9:rhie-chow-checkerboard-vel",
       "type": "numeric",
-      "prompt": "A 1D collocated grid (Δx = 0.010 m) carries a pure checkerboard pressure field p = [100, 0, 100, 0] Pa (zero central cell-center gradients everywhere) with Rhie–Chow coefficient (ΔV / a_P)_f = 5.00 × 10⁻⁵ m²·s/kg. Compute the magnitude of the Rhie–Chow face velocity dissipation |Δu_RC| = (ΔV / a_P)_f |(p_E − p_P) / Δx − 0| in m/s. Enter the numerical value only.",
+      "prompt": "A 1D collocated grid (Δx = 0.010 m) carries a pure checkerboard pressure field p = [100, 0, 100, 0] Pa (zero central cell-center gradients everywhere) with Rhie–Chow coefficient (ΔV / a_P)_f = 5.00 × 10⁻⁵ m³·s/kg. Compute the magnitude of the Rhie–Chow face velocity dissipation |Δu_RC| = (ΔV / a_P)_f |(p_E − p_P) / Δx − 0| in m/s. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "computational-mechanics-fem-cfd-multiphysics-9-objective-1"

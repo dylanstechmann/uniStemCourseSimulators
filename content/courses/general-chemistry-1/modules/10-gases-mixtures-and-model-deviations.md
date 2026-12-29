@@ -55,7 +55,7 @@ $$
 For a stipulated $M = 0.028\ \mathrm{kg/mol}$ and $T = 300\ \mathrm{K}$:
 
 $$
-u_{\mathrm{rms}} = \sqrt{\frac{3(8.314\ \mathrm{J\cdot mol^{-1}\cdot K^{-1}})(300\ \mathrm{K})}{0.028\ \mathrm{kg/mol}}} \approx 516.93\ \mathrm{m/s}.
+u_{\mathrm{rms}} = \sqrt{\frac{3(8.314\ \mathrm{J\cdot mol^{-1}\cdot K^{-1}})(300\ \mathrm{K})}{0.028\ \mathrm{kg/mol}}} \approx 516.95\ \mathrm{m/s}.
 $$
 
 Substituting $28$ without converting grams to kilograms would produce a speed too small by $\sqrt{1000} \approx 31.6$.
@@ -84,7 +84,7 @@ Real-gas deviations become important in some high-density or low-temperature reg
 
 ## Worked example
 
-Convert $5.00\ \mathrm{L}$ to $0.00500\ \mathrm{m}^3$, evaluate $PV = nRT$ and obtain $124.71\ \mathrm{kPa}$. Divide the specified $\mathrm{A}$ amount $0.10\ \mathrm{mol}$ by total $0.25\ \mathrm{mol}$ to obtain mole fraction $y_{\mathrm{A}} = 0.4$, then multiply by total pressure for $p_{\mathrm{A}} = 49.884\ \mathrm{kPa}$. Independently compare the supplied $135.0\ \mathrm{kPa}$ reading to ideal pressure and obtain $Z \approx 1.082512$. Finally use $M = 0.028\ \mathrm{kg/mol}$ in the RMS formula for approximately $516.93\ \mathrm{m/s}$. Pressure, composition, deviation and molecular speed are related quantities but answer different questions.
+Convert $5.00\ \mathrm{L}$ to $0.00500\ \mathrm{m}^3$, evaluate $PV = nRT$ and obtain $124.71\ \mathrm{kPa}$. Divide the specified $\mathrm{A}$ amount $0.10\ \mathrm{mol}$ by total $0.25\ \mathrm{mol}$ to obtain mole fraction $y_{\mathrm{A}} = 0.4$, then multiply by total pressure for $p_{\mathrm{A}} = 49.884\ \mathrm{kPa}$. Independently compare the supplied $135.0\ \mathrm{kPa}$ reading to ideal pressure and obtain $Z \approx 1.082512$. Finally use $M = 0.028\ \mathrm{kg/mol}$ in the RMS formula for approximately $516.95\ \mathrm{m/s}$. Pressure, composition, deviation and molecular speed are related quantities but answer different questions.
 
 ## Common mistakes and checks
 

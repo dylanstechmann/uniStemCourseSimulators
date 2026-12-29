@@ -33,6 +33,8 @@ const diagnoses: Record<string, string> = {
     "The file could not be scored. Check the required UTF-8 CSV format, header, and unique row labels.",
   missing_response: "No response was submitted for this field.",
   numerical_mismatch: "The numerical result is outside the accepted tolerance.",
+  insufficient_precision:
+    "Your rounded value is consistent with the expected answer, but more digits are needed to fall within the accepted tolerance.",
   significant_figures_mistake:
     "The value is within tolerance, but its written precision does not match the required significant figures.",
   unit_mistake: "The supplied unit is inconsistent with the expected quantity.",

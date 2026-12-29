@@ -1,6 +1,6 @@
 # Analytical Chemistry
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.3.1.**
 
 Quantitative chemical measurement and instrumentation science covering figures of merit, uncertainty propagation, regression and standard-addition calibration, wet-chemical equilibria, molecular and atomic spectroscopy, mass spectrometry, chromatographic and electrophoretic separations, electroanalysis, particulate sampling QA/QC, and analytical-claim identifiability across synthetic models.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 16 modules/lessons, 112 public practice items (numeric, symbolic, interactive graph, data interpretation, structured, multiple-select, and single-choice; 16 seeded authored variants), 76 retrieval cards, 1 synthetic calibration/chromatography CSV virtual lab (`labs/analytical-calibration-chromatography-lab.md`), 1 optional method-screening project guide (`assignments/method-validation-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries (including the deepened 4-probe `analytical-chemistry:case` identifiability rubric). All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.1, formative-only): 16 modules/lessons, 112 public practice items (numeric, symbolic, interactive graph, data interpretation, structured, multiple-select, and single-choice; 16 seeded authored variants), 76 retrieval cards, 1 synthetic calibration/chromatography CSV virtual lab (`labs/analytical-calibration-chromatography-lab.md`), 1 optional method-screening project guide (`assignments/method-validation-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries (including the deepened 4-probe `analytical-chemistry:case` identifiability rubric). All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

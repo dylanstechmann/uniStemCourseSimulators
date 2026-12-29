@@ -90,15 +90,15 @@ Physically, when axial stress exceeds the proportional limit $\sigma_{\text{prop
 Consider a synthetic rectangular steel strut ($b = 50.0\text{ mm}$, $h = 80.0\text{ mm}$, $L = 3.00\text{ m}$, fixed–pinned $K = 0.70$, $E = 200.0\text{ GPa}$, $\sigma_y = 350.0\text{ MPa}$) carrying compressive load $P = 160.0\text{ kN}$ at weak-axis eccentricity $e = 10.0\text{ mm}$:
 
 1. **Weak-axis section properties:** $A = 4000\text{ mm}^2$, $I_{\min} = \frac{80(50)^3}{12} = 8.3333 \times 10^5\text{ mm}^4$, $r_{\min} = \frac{50}{\sqrt{12}} = 14.434\text{ mm}$, $c = 25.0\text{ mm}$.
-2. **Slenderness, transition threshold, and Euler load:** $\lambda = \frac{0.70 \times 3000}{14.434} = 145.49$, well above both $\lambda_c = \pi\sqrt{200{,}000 / 350} = 75.10$ and the Johnson tangency point $\lambda_t = \sqrt{2\pi^2(200{,}000)/350} = 106.20$ (slender elastic regime governs). Thus:
+2. **Slenderness, transition threshold, and Euler load:** $\lambda = \frac{0.70 \times 3000}{14.434} = 145.49$, well above both $\lambda_c = \pi\sqrt{200{,}000 / 350} = 75.10$ and the Johnson tangency point $\lambda_t = \sqrt{2\pi^2(200{,}000)/350} = 106.21$ (slender elastic regime governs). Thus:
    $$P_{\text{cr}} = \frac{\pi^2 (2.00 \times 10^{11})(8.3333 \times 10^{-7})}{(0.70 \times 3.00)^2} = 373.00\text{ kN}.$$
-3. **Secant extreme-fiber stress:** Argument $\theta = \frac{0.70 \times 3.00}{2 \times 0.014434}\sqrt{\frac{160{,}000}{2.00 \times 10^{11} \times 0.004}} = 1.0288\text{ rad}$, giving $\sec(1.0288) = 1.9374$, dimensionless eccentricity ratio $e c / r^2 = 1.200$, and:
-   $$\sigma_{\max} = 40.00\left[1 + 1.200(1.9374)\right] = 133.05\text{ MPa}.$$
+3. **Secant extreme-fiber stress:** Argument $\theta = \frac{0.70 \times 3.00}{2 \times 0.014434}\sqrt{\frac{160{,}000}{2.00 \times 10^{11} \times 0.004}} = 1.0288\text{ rad}$, giving $\sec(1.0288) = 1.9385$, dimensionless eccentricity ratio $e c / r^2 = 1.200$, and:
+   $$\sigma_{\max} = 40.00\left[1 + 1.200(1.9385)\right] = 133.05\text{ MPa}.$$
    Notice that linear bending $P/A + P e c / I$ without $P$–$\Delta$ amplification would predict only $40.0(1 + 1.20) = 88.0\text{ MPa}$—underestimating peak stress by $34\%$!
 
 ## 6. Model Breakdown & Experimental Confounders
 
-1. **Support-fixity compliance ($K_{\text{eff}} > K_{\text{ideal}}$):** Clamped laboratory grips always exhibit finite rotational stiffness; a nominal fixed–fixed strut ($K = 0.50$) operating at actual $K_{\text{eff}} = 0.65$ suffers a $(0.50/0.65)^2 = 41\%$ drop in critical buckling load, easily mistaken for modulus error unless $E$ is measured independently.
+1. **Support-fixity compliance ($K_{\text{eff}} > K_{\text{ideal}}$):** Clamped laboratory grips always exhibit finite rotational stiffness; a nominal fixed–fixed strut ($K = 0.50$) operating at actual $K_{\text{eff}} = 0.65$ suffers a $1 - (0.50/0.65)^2 = 41\%$ drop in critical buckling load, easily mistaken for modulus error unless $E$ is measured independently.
 2. **Initial out-of-straightness and Southwell-plot separation:** Manufacturing bow $v_0\sin(\pi x/L)$ amplifies deflection as $v_{\max} = \frac{v_0}{P_{\text{cr}}/P - 1}$. Plotting measured $v_{\max} / P$ against $v_{\max}$ yields a straight **Southwell line** whose inverse slope recovers true $P_{\text{cr}}$ and whose intercept isolates initial crookedness $v_0$ without destroying the column!
 3. **Residual rolling stresses and premature inelastic tangent softening:** Hot-rolled steel I-sections lock in compressive flange-tip residual stresses up to $0.3\,\sigma_y$, causing flange tips to yield early and triggering Engesser tangent-modulus buckling well below the ideal Euler curve near $\lambda \approx \lambda_t$.
 4. **Local wall crippling and torsional–flexural buckling:** Thin-walled open channels, angles, or high-$R/t$ tubes can ripple locally in flanges/webs or twist while bending before reaching global Euler load $P_{\text{cr}}$.

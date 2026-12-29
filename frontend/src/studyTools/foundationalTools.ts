@@ -7,11 +7,11 @@
  * compact. This aggregator is imported only by the eager test barrel
  * `studyTools.ts`.
  */
+import { mergeCategorySubmodules } from "./categoryMerge";
 import { foundationalChemAnalyticalSubmodule } from "./foundationalChemAnalyticalTools";
 import { foundationalMathPhysicsSubmodule } from "./foundationalMathPhysicsTools";
-import { mergeFoundationalSubmodules } from "./foundationalMerge";
 
-export const foundationalCategoryModule = mergeFoundationalSubmodules([
-  foundationalMathPhysicsSubmodule,
-  foundationalChemAnalyticalSubmodule,
-]);
+export const foundationalCategoryModule = mergeCategorySubmodules(
+  "foundational",
+  [foundationalMathPhysicsSubmodule, foundationalChemAnalyticalSubmodule],
+);

@@ -80,11 +80,11 @@ with theoretical $C_{\text{CHF}} = \pi / 24 \approx 0.131$ (Zuber) and $0.149$ (
 ## 4. Worked Example: Vertical Plate Natural Convection and Laminar Condensation
 
 Consider a vertical plate ($L = 0.600\text{ m}$, $T_s = 360.0\text{ K}$) in quiescent ideal-gas air at $T_\infty = 300.0\text{ K}$ ($T_f = 330.0\text{ K}$, $\beta = 1/330.0\text{ K}^{-1}$, $\nu = 1.88 \times 10^{-5}\text{ m}^2/\text{s}$, $\alpha = 2.66 \times 10^{-5}\text{ m}^2/\text{s}$, $k_f = 0.0284\text{ W}/(\text{m}\cdot\text{K})$, $Pr = 0.707$, $g = 9.81\text{ m/s}^2$):
-- Rayleigh number: $Ra_L = \frac{9.81(1/330.0)(60.0)(0.600)^3}{1.88 \times 10^{-5} \times 2.66 \times 10^{-5}} = 7.702 \times 10^8 < 10^9$ (upper laminar range).
-- Laminar Churchill–Chu gives $\overline{Nu}_L = 0.68 + 0.670(7.702 \times 10^8)^{1/4}\left[1 + (0.492/0.707)^{9/16}\right]^{-4/9} = 87.22$, so $\bar{h}_L = \frac{87.22 \times 0.0284}{0.600} = 4.128\text{ W}/(\text{m}^2\cdot\text{K})$.
+- Rayleigh number: $Ra_L = \frac{9.81(1/330.0)(60.0)(0.600)^3}{1.88 \times 10^{-5} \times 2.66 \times 10^{-5}} = 7.704 \times 10^8 < 10^9$ (upper laminar range).
+- Laminar Churchill–Chu gives $\overline{Nu}_L = 0.68 + 0.670(7.704 \times 10^8)^{1/4}\left[1 + (0.492/0.707)^{9/16}\right]^{-4/9} = 86.31$, so $\bar{h}_L = \frac{86.31 \times 0.0284}{0.600} = 4.085\text{ W}/(\text{m}^2\cdot\text{K})$.
 
 For a horizontal tube ($D = 0.025\text{ m}$, $T_s = 353.0\text{ K}$) condensing synthetic vapor at $T_{\text{sat}} = 373.0\text{ K}$ ($\rho_l = 965\text{ kg/m}^3$, $\rho_v = 0.60\text{ kg/m}^3$, $h'_{fg} = 2.28 \times 10^6\text{ J/kg}$, $k_l = 0.675\text{ W}/(\text{m}\cdot\text{K})$, $\mu_l = 3.15 \times 10^{-4}\text{ Pa}\cdot\text{s}$):
-- $\bar{h}_D = 0.729\left[\frac{965(964.4)(9.81)(2.28 \times 10^6)(0.675)^3}{3.15 \times 10^{-4}(20.0)(0.025)}\right]^{1/4} = 11{,}698\text{ W}/(\text{m}^2\cdot\text{K})$—nearly $2800\times$ higher than natural convection in air.
+- $\bar{h}_D = 0.729\left[\frac{965(964.4)(9.81)(2.28 \times 10^6)(0.675)^3}{3.15 \times 10^{-4}(20.0)(0.025)}\right]^{1/4} = 10{,}351\text{ W}/(\text{m}^2\cdot\text{K})$—more than $2500\times$ higher than natural convection in air.
 
 ## 5. Model Breakdown and Experimental Confounders
 

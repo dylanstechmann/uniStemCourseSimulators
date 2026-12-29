@@ -324,7 +324,7 @@ def test_package_structure_sources_objectives_and_nonclinical_disclaimers():
     )
     assert MANIFEST["domain"] == "Life sciences"
     assert MANIFEST["level"] == "Year 4"
-    assert MANIFEST["version"] == "0.2.0"
+    assert MANIFEST["version"] == "0.2.1"
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["license"] == "CC-BY-4.0"
     assert MANIFEST["review"]["status"] == "unreviewed"

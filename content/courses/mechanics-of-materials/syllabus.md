@@ -1,6 +1,6 @@
 # Mechanics of Materials
 
-**Maturity: partial. Version: 0.4.0.**
+**Maturity: partial. Version: 0.4.1.**
 
 First-principles quantitative mechanics of materials connecting axial stress and strain, generalized Hooke's law, thermal and statically indeterminate bars, circular and thin-walled shaft torsion, shear-moment diagrams and Euler-Bernoulli flexure, Jourawski transverse shear and shear flow, composite and asymmetric bending, thin-walled pressure vessels and combined loading, Mohr's circle of stress and strain rosettes, beam deflection and Castigliano energy methods, Euler and eccentric secant column buckling, Tresca/von Mises/fatigue failure envelopes, and multi-constraint structural screening across synthetic models.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.4.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and experimental-confounder diagnostics), 120 public practice items (numeric, symbolic, interactive graph, structured analytic-rubric, data interpretation, multiple-select, and single-choice, including 2 multi-criterion structured analytic-rubric items added in 0.4.0 covering plane-stress Mohr's circle / 3D absolute shear and multiaxial yield / brittle Coulomb-Mohr / Goodman-Miner fatigue, alongside 2 symbolic and 2 interactive graph items, 18 seeded `authored-variants-v1` variants preserved across baseline numeric items, and 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV strain-rosette and buckling virtual lab (`labs/mechanics-rosette-buckling-lab.md`), 1 optional structural shaft-vessel-column audit project guide (`assignments/shaft-beam-pressure-project-guide.md`) with rehearsal and candidate CSVs, and 6 zero-point self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.1, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and experimental-confounder diagnostics), 120 public practice items (numeric, symbolic, interactive graph, structured analytic-rubric, data interpretation, multiple-select, and single-choice, including 2 multi-criterion structured analytic-rubric items added in 0.4.0 covering plane-stress Mohr's circle / 3D absolute shear and multiaxial yield / brittle Coulomb-Mohr / Goodman-Miner fatigue, alongside 2 symbolic and 2 interactive graph items, 18 seeded `authored-variants-v1` variants preserved across baseline numeric items, and 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV strain-rosette and buckling virtual lab (`labs/mechanics-rosette-buckling-lab.md`), 1 optional structural shaft-vessel-column audit project guide (`assignments/shaft-beam-pressure-project-guide.md`) with rehearsal and candidate CSVs, and 6 zero-point self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 
