@@ -1,14 +1,12 @@
 import type { BenchRun } from "../../types";
 import {
-  fillFor,
+  adaptiveThemeStroke,
   latestActionEntry,
   panelMap,
   panelRows,
   parseFirstNumber,
-  strokeFor,
   themeFill,
   themeInk,
-  themeStroke,
   type BadgeState,
   type StatusBadge,
 } from "./shared";
@@ -79,8 +77,8 @@ export function buildShieldingView(run: BenchRun) {
         width="255"
         height="112"
         rx="4"
-        fill="#eef3ef"
-        stroke="#44524a"
+        fill="var(--wash)"
+        stroke="var(--graph-axis)"
         strokeWidth="6"
       />
       <text
@@ -89,7 +87,7 @@ export function buildShieldingView(run: BenchRun) {
         textAnchor="middle"
         fontSize="12"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Synthetic shielded test bay
       </text>
@@ -101,8 +99,8 @@ export function buildShieldingView(run: BenchRun) {
         width="72"
         height="40"
         rx="4"
-        fill="#d9e3d9"
-        stroke="#1c2822"
+        fill="var(--paper)"
+        stroke="var(--graph-axis)"
         strokeWidth="1.5"
       />
       <text
@@ -111,11 +109,17 @@ export function buildShieldingView(run: BenchRun) {
         textAnchor="middle"
         fontSize="10"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Synthetic
       </text>
-      <text x="251" y="121" textAnchor="middle" fontSize="10" fill="#1c2822">
+      <text
+        x="251"
+        y="121"
+        textAnchor="middle"
+        fontSize="10"
+        fill="var(--graph-text)"
+      >
         source
       </text>
 
@@ -124,8 +128,8 @@ export function buildShieldingView(run: BenchRun) {
         <>
           <polygon
             points="287,98 398,74 398,146 287,122"
-            fill="#fdf2e3"
-            stroke="#7a4d0b"
+            fill="var(--warn-bg)"
+            stroke="var(--warn-ink)"
             strokeWidth="1.4"
             strokeDasharray="5 3"
           />
@@ -135,7 +139,7 @@ export function buildShieldingView(run: BenchRun) {
             textAnchor="middle"
             fontSize="11"
             fontWeight="700"
-            fill="#5d3605"
+            fill="var(--warn-ink)"
           >
             TEST-OPEN
           </text>
@@ -147,8 +151,8 @@ export function buildShieldingView(run: BenchRun) {
             y="92"
             width="12"
             height="36"
-            fill="#174b3a"
-            stroke="#103a2d"
+            fill="var(--pine)"
+            stroke="var(--ok-ink)"
           />
           <text
             x="344"
@@ -156,7 +160,7 @@ export function buildShieldingView(run: BenchRun) {
             textAnchor="middle"
             fontSize="11"
             fontWeight="700"
-            fill="#174b3a"
+            fill="var(--ok-ink)"
           >
             Shutter CLOSED
           </text>
@@ -169,8 +173,8 @@ export function buildShieldingView(run: BenchRun) {
         y="92"
         width="16"
         height="40"
-        fill={fillFor(interlockState)}
-        stroke={strokeFor(interlockState)}
+        fill={themeFill(interlockState)}
+        stroke={adaptiveThemeStroke(interlockState)}
         strokeWidth="2"
       />
       <rect
@@ -179,8 +183,8 @@ export function buildShieldingView(run: BenchRun) {
         width="114"
         height="68"
         rx="6"
-        fill={fillFor(interlockState)}
-        stroke={strokeFor(interlockState)}
+        fill={themeFill(interlockState)}
+        stroke={adaptiveThemeStroke(interlockState)}
         strokeWidth="1.5"
       />
       <text
@@ -189,7 +193,7 @@ export function buildShieldingView(run: BenchRun) {
         textAnchor="middle"
         fontSize="11"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Door interlock
       </text>
@@ -199,7 +203,7 @@ export function buildShieldingView(run: BenchRun) {
         textAnchor="middle"
         fontSize="11"
         fontWeight="700"
-        fill={strokeFor(interlockState)}
+        fill={themeInk(interlockState)}
       >
         {interlockState === "ok"
           ? "PASS (trips)"
@@ -207,7 +211,13 @@ export function buildShieldingView(run: BenchRun) {
             ? "FAIL (active!)"
             : "Not tested"}
       </text>
-      <text x="75" y="132" textAnchor="middle" fontSize="10" fill="#44524a">
+      <text
+        x="75"
+        y="132"
+        textAnchor="middle"
+        fontSize="10"
+        fill="var(--muted)"
+      >
         {bgLogged ? "Background logged" : "Background pending"}
       </text>
 
@@ -218,8 +228,8 @@ export function buildShieldingView(run: BenchRun) {
         width="114"
         height="42"
         rx="6"
-        fill={lockedOut ? "#e5f0e8" : "#f1f5f0"}
-        stroke={lockedOut ? "#174b3a" : "#87978d"}
+        fill={lockedOut ? "var(--ok-bg)" : "var(--wash)"}
+        stroke={lockedOut ? "var(--pine)" : "var(--graph-border)"}
         strokeWidth="1.5"
       />
       <text
@@ -228,7 +238,7 @@ export function buildShieldingView(run: BenchRun) {
         textAnchor="middle"
         fontSize="10"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Bay lock-out tag
       </text>
@@ -238,7 +248,7 @@ export function buildShieldingView(run: BenchRun) {
         textAnchor="middle"
         fontSize="10"
         fontWeight="700"
-        fill={lockedOut ? "#103a2d" : "#59685f"}
+        fill={lockedOut ? "var(--ok-ink)" : "var(--muted)"}
       >
         {lockedOut ? "APPLIED" : "Not applied"}
       </text>
@@ -261,8 +271,8 @@ export function buildShieldingView(run: BenchRun) {
               width="126"
               height="36"
               rx="6"
-              fill={fillFor(stState)}
-              stroke={strokeFor(stState)}
+              fill={themeFill(stState)}
+              stroke={adaptiveThemeStroke(stState)}
               strokeWidth={overLimit ? "2.2" : "1.4"}
               strokeDasharray={info ? undefined : "4 3"}
             />
@@ -272,7 +282,7 @@ export function buildShieldingView(run: BenchRun) {
               textAnchor="middle"
               fontSize="10.5"
               fontWeight="700"
-              fill="#1c2822"
+              fill="var(--graph-text)"
             >
               {st.label}
             </text>
@@ -282,7 +292,7 @@ export function buildShieldingView(run: BenchRun) {
               textAnchor="middle"
               fontSize="10"
               fontWeight="600"
-              fill={strokeFor(stState)}
+              fill={themeInk(stState)}
             >
               {info && info.rate !== null
                 ? `${info.rate.toFixed(3)} u/h${overLimit ? " HIGH!" : ""}`
@@ -293,10 +303,16 @@ export function buildShieldingView(run: BenchRun) {
       })}
 
       {/* Limit key */}
-      <text x="495" y="40" fontSize="10.5" fontWeight="600" fill="#44524a">
+      <text
+        x="495"
+        y="40"
+        fontSize="10.5"
+        fontWeight="600"
+        fill="var(--graph-text)"
+      >
         Limit: ≤ {limit} units/h
       </text>
-      <text x="495" y="56" fontSize="10" fill="#59685f">
+      <text x="495" y="56" fontSize="10" fill="var(--muted)">
         Meter: {meterRaw.split(" ")[0]}
       </text>
     </>
@@ -393,6 +409,13 @@ export function buildOpAmpView(run: BenchRun) {
     tracePts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
   }
 
+  const scopeState: BadgeState =
+    waveKind === "clean"
+      ? "ok"
+      : waveKind === "ringing" || waveKind === "saturated"
+        ? "alert"
+        : "neutral";
+
   const badges: StatusBadge[] = [
     {
       label: `PSU limit: ${limitMa} mA (${limitConfigured ? "set" : "default"})`,
@@ -408,12 +431,7 @@ export function buildOpAmpView(run: BenchRun) {
     },
     {
       label: `Scope: ${waveLabel}`,
-      state:
-        waveKind === "clean"
-          ? "ok"
-          : waveKind === "ringing" || waveKind === "saturated"
-            ? "alert"
-            : "neutral",
+      state: scopeState,
     },
   ];
 
@@ -426,8 +444,8 @@ export function buildOpAmpView(run: BenchRun) {
         width="156"
         height="156"
         rx="8"
-        fill={fillFor(psuState)}
-        stroke={strokeFor(psuState)}
+        fill={themeFill(psuState)}
+        stroke={adaptiveThemeStroke(psuState)}
         strokeWidth="1.8"
       />
       <text
@@ -436,29 +454,62 @@ export function buildOpAmpView(run: BenchRun) {
         textAnchor="middle"
         fontSize="12"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Dual ±12 V PSU
       </text>
-      <rect x="32" y="62" width="128" height="40" rx="4" fill="#1c2822" />
+      <rect
+        x="32"
+        y="62"
+        width="128"
+        height="40"
+        rx="4"
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(psuState)}
+        strokeWidth="1.2"
+      />
       <text
         x="96"
         y="80"
         textAnchor="middle"
         fontSize="12"
         fontWeight="700"
-        fill={ccClamp ? "#ffb4ad" : railsOn ? "#b6d978" : "#c7d4cc"}
+        fill={
+          ccClamp
+            ? "var(--alert-ink)"
+            : railsOn
+              ? "var(--ok-ink)"
+              : "var(--muted)"
+        }
       >
         {!railsOn ? "OUTPUT OFF" : ccClamp ? "CC CLAMP!" : "±12.0 V CV"}
       </text>
-      <text x="96" y="95" textAnchor="middle" fontSize="10" fill="#e5f0e8">
+      <text
+        x="96"
+        y="95"
+        textAnchor="middle"
+        fontSize="10"
+        fill="var(--graph-text)"
+      >
         Ilim: {limitMa} mA
       </text>
-      <text x="32" y="124" fontSize="10.5" fill="#1c2822" fontWeight="600">
+      <text
+        x="32"
+        y="124"
+        fontSize="10.5"
+        fill="var(--graph-text)"
+        fontWeight="600"
+      >
         Iq:{" "}
         {typeof iqVal === "number" ? `${iqVal.toFixed(2)} mA` : "not measured"}
       </text>
-      <text x="32" y="142" fontSize="10.5" fill="#1c2822" fontWeight="600">
+      <text
+        x="32"
+        y="142"
+        fontSize="10.5"
+        fill="var(--graph-text)"
+        fontWeight="600"
+      >
         DC out:{" "}
         {typeof dcVal === "number"
           ? `${dcVal >= 0 ? "+" : ""}${dcVal.toFixed(3)} V`
@@ -466,7 +517,7 @@ export function buildOpAmpView(run: BenchRun) {
             ? "probed"
             : "not probed"}
       </text>
-      <text x="32" y="164" fontSize="9.5" fill="#44524a">
+      <text x="32" y="164" fontSize="9.5" fill="var(--muted)">
         {dcText.includes("SATURATED")
           ? "Saturated at rail"
           : ccClamp
@@ -480,7 +531,7 @@ export function buildOpAmpView(run: BenchRun) {
         y1="72"
         x2="262"
         y2="72"
-        stroke={strokeFor(psuState)}
+        stroke={adaptiveThemeStroke(psuState)}
         strokeWidth="2"
         strokeDasharray={railsOn ? undefined : "5 4"}
       />
@@ -489,14 +540,26 @@ export function buildOpAmpView(run: BenchRun) {
         y1="146"
         x2="262"
         y2="146"
-        stroke={strokeFor(psuState)}
+        stroke={adaptiveThemeStroke(psuState)}
         strokeWidth="2"
         strokeDasharray={railsOn ? undefined : "5 4"}
       />
-      <text x="193" y="66" textAnchor="middle" fontSize="9.5" fill="#44524a">
+      <text
+        x="193"
+        y="66"
+        textAnchor="middle"
+        fontSize="9.5"
+        fill="var(--muted)"
+      >
         +12 V
       </text>
-      <text x="193" y="160" textAnchor="middle" fontSize="9.5" fill="#44524a">
+      <text
+        x="193"
+        y="160"
+        textAnchor="middle"
+        fontSize="9.5"
+        fill="var(--muted)"
+      >
         −12 V
       </text>
 
@@ -507,8 +570,8 @@ export function buildOpAmpView(run: BenchRun) {
         width="184"
         height="168"
         rx="8"
-        fill="#ffffff"
-        stroke="#87978d"
+        fill="var(--paper)"
+        stroke="var(--graph-border)"
         strokeWidth="1.3"
       />
       <text
@@ -517,28 +580,40 @@ export function buildOpAmpView(run: BenchRun) {
         textAnchor="middle"
         fontSize="11.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Op-Amp DUT (10×)
       </text>
       {/* Op-amp triangle */}
       <polygon
         points="266,76 266,142 336,109"
-        fill="#f1f5f0"
-        stroke="#174b3a"
+        fill="var(--wash)"
+        stroke="var(--pine)"
         strokeWidth="2"
       />
-      <text x="274" y="96" fontSize="13" fontWeight="700" fill="#1c2822">
+      <text
+        x="274"
+        y="96"
+        fontSize="13"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         −
       </text>
-      <text x="274" y="130" fontSize="13" fontWeight="700" fill="#1c2822">
+      <text
+        x="274"
+        y="130"
+        fontSize="13"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         +
       </text>
       {/* Feedback path */}
       <polyline
         points="250,92 250,62 356,62 356,109 336,109"
         fill="none"
-        stroke="#245582"
+        stroke="var(--legend-tertiary)"
         strokeWidth="1.6"
       />
       <rect
@@ -547,8 +622,8 @@ export function buildOpAmpView(run: BenchRun) {
         width="40"
         height="14"
         rx="2"
-        fill="#ffffff"
-        stroke="#245582"
+        fill="var(--paper)"
+        stroke="var(--legend-tertiary)"
       />
       <text
         x="304"
@@ -556,7 +631,7 @@ export function buildOpAmpView(run: BenchRun) {
         textAnchor="middle"
         fontSize="9"
         fontWeight="700"
-        fill="#245582"
+        fill="var(--avail-ink)"
       >
         Rf 90k
       </text>
@@ -566,7 +641,7 @@ export function buildOpAmpView(run: BenchRun) {
         y1="126"
         x2="266"
         y2="126"
-        stroke={sineOn ? "#174b3a" : "#87978d"}
+        stroke={sineOn ? "var(--pine)" : "var(--graph-border)"}
         strokeWidth="1.8"
       />
       <rect
@@ -575,8 +650,8 @@ export function buildOpAmpView(run: BenchRun) {
         width="168"
         height="26"
         rx="4"
-        fill={sineOn ? "#e5f0e8" : "#f1f5f0"}
-        stroke={sineOn ? "#174b3a" : "#bccabd"}
+        fill={sineOn ? "var(--ok-bg)" : "var(--wash)"}
+        stroke={sineOn ? "var(--pine)" : "var(--graph-border)"}
       />
       <text
         x="304"
@@ -584,7 +659,7 @@ export function buildOpAmpView(run: BenchRun) {
         textAnchor="middle"
         fontSize="10"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Gen: 1 kHz 100 mVpk ({sineOn ? "ACTIVE" : "OFF"})
       </text>
@@ -595,7 +670,7 @@ export function buildOpAmpView(run: BenchRun) {
         y1="109"
         x2="426"
         y2="109"
-        stroke="#174b3a"
+        stroke="var(--pine)"
         strokeWidth="2"
       />
 
@@ -606,8 +681,8 @@ export function buildOpAmpView(run: BenchRun) {
         width="196"
         height="168"
         rx="8"
-        fill="#1c2822"
-        stroke="#103a2d"
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(scopeState)}
         strokeWidth="1.8"
       />
       <text
@@ -616,7 +691,7 @@ export function buildOpAmpView(run: BenchRun) {
         textAnchor="middle"
         fontSize="11"
         fontWeight="700"
-        fill="#e5f0e8"
+        fill="var(--graph-text)"
       >
         Oscilloscope Output Trace
       </text>
@@ -626,8 +701,8 @@ export function buildOpAmpView(run: BenchRun) {
         width="172"
         height="100"
         rx="4"
-        fill="#10221c"
-        stroke="#3c5e50"
+        fill="var(--graph-bg)"
+        stroke="var(--graph-border)"
       />
       {/* Graticule */}
       <line
@@ -635,7 +710,7 @@ export function buildOpAmpView(run: BenchRun) {
         y1="98"
         x2="610"
         y2="98"
-        stroke="#2d4c40"
+        stroke="var(--graph-grid)"
         strokeDasharray="3 3"
       />
       <line
@@ -643,7 +718,7 @@ export function buildOpAmpView(run: BenchRun) {
         y1="48"
         x2="524"
         y2="148"
-        stroke="#2d4c40"
+        stroke="var(--graph-grid)"
         strokeDasharray="3 3"
       />
       <polyline
@@ -651,10 +726,10 @@ export function buildOpAmpView(run: BenchRun) {
         fill="none"
         stroke={
           waveKind === "ringing" || waveKind === "saturated"
-            ? "#ff9a92"
+            ? "var(--legend-secondary)"
             : waveKind === "clean"
-              ? "#b6d978"
-              : "#8aa397"
+              ? "var(--pine)"
+              : "var(--muted)"
         }
         strokeWidth={waveKind === "standby" ? "1.4" : "2.2"}
         strokeDasharray={waveKind === "standby" ? "5 4" : undefined}
@@ -665,7 +740,7 @@ export function buildOpAmpView(run: BenchRun) {
         textAnchor="middle"
         fontSize="10.5"
         fontWeight="600"
-        fill="#ffffff"
+        fill={themeInk(scopeState)}
       >
         {waveLabel}
       </text>
@@ -767,12 +842,19 @@ export function buildBioreactorView(run: BenchRun) {
         width="170"
         height="144"
         rx="18"
-        fill="#ffffff"
-        stroke="#44524a"
+        fill="var(--paper)"
+        stroke="var(--graph-axis)"
         strokeWidth="2.2"
       />
       {/* Liquid fill */}
-      <rect x="168" y="84" width="164" height="103" rx="14" fill="#e5f0e8" />
+      <rect
+        x="168"
+        y="84"
+        width="164"
+        height="103"
+        rx="14"
+        fill="var(--ok-bg)"
+      />
       {/* Impeller motor & shaft */}
       <rect
         x="228"
@@ -780,8 +862,8 @@ export function buildBioreactorView(run: BenchRun) {
         width="44"
         height="26"
         rx="4"
-        fill={shearEvent ? "#fbeae9" : "#d9e3d9"}
-        stroke={shearEvent ? "#9a3029" : "#1c2822"}
+        fill={shearEvent ? "var(--alert-bg)" : "var(--wash)"}
+        stroke={shearEvent ? "var(--legend-secondary)" : "var(--graph-axis)"}
         strokeWidth="1.5"
       />
       <text
@@ -790,7 +872,7 @@ export function buildBioreactorView(run: BenchRun) {
         textAnchor="middle"
         fontSize="10"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         {rpm} rpm
       </text>
@@ -799,10 +881,17 @@ export function buildBioreactorView(run: BenchRun) {
         y1="42"
         x2="250"
         y2="152"
-        stroke="#1c2822"
+        stroke="var(--graph-axis)"
         strokeWidth="3"
       />
-      <rect x="218" y="142" width="64" height="10" rx="2" fill="#44524a" />
+      <rect
+        x="218"
+        y="142"
+        width="64"
+        height="10"
+        rx="2"
+        fill="var(--graph-axis)"
+      />
 
       {/* Sparger ring & bubbles */}
       <line
@@ -810,7 +899,7 @@ export function buildBioreactorView(run: BenchRun) {
         y1="174"
         x2="285"
         y2="174"
-        stroke={strokeFor(bpState)}
+        stroke={adaptiveThemeStroke(bpState)}
         strokeWidth="4"
       />
       {Array.from({ length: bubbleCount }, (_, i) => {
@@ -822,8 +911,8 @@ export function buildBioreactorView(run: BenchRun) {
             cx={bx}
             cy={by}
             r="3"
-            fill="#ffffff"
-            stroke="#245582"
+            fill="var(--paper)"
+            stroke="var(--legend-tertiary)"
             strokeWidth="1"
           />
         );
@@ -833,7 +922,7 @@ export function buildBioreactorView(run: BenchRun) {
       <polyline
         points="22,174 165,174"
         fill="none"
-        stroke={strokeFor(bpState)}
+        stroke={adaptiveThemeStroke(bpState)}
         strokeWidth="2.5"
       />
       <rect
@@ -842,8 +931,8 @@ export function buildBioreactorView(run: BenchRun) {
         width="126"
         height="52"
         rx="6"
-        fill={fillFor(bpState)}
-        stroke={strokeFor(bpState)}
+        fill={themeFill(bpState)}
+        stroke={adaptiveThemeStroke(bpState)}
         strokeWidth="1.5"
       />
       <text
@@ -852,7 +941,7 @@ export function buildBioreactorView(run: BenchRun) {
         textAnchor="middle"
         fontSize="10.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Sparge inlet ({vvm.toFixed(3)} vvm)
       </text>
@@ -862,7 +951,7 @@ export function buildBioreactorView(run: BenchRun) {
         textAnchor="middle"
         fontSize="10"
         fontWeight="700"
-        fill={strokeFor(bpState)}
+        fill={themeInk(bpState)}
       >
         {typeof bpVal === "number"
           ? `ΔP = ${bpVal.toFixed(1)} kPa${bpElevated ? " HIGH!" : ""}`
@@ -876,8 +965,8 @@ export function buildBioreactorView(run: BenchRun) {
         width="126"
         height="64"
         rx="6"
-        fill={fillFor(calState)}
-        stroke={strokeFor(calState)}
+        fill={themeFill(calState)}
+        stroke={adaptiveThemeStroke(calState)}
         strokeWidth="1.5"
       />
       <text
@@ -886,14 +975,26 @@ export function buildBioreactorView(run: BenchRun) {
         textAnchor="middle"
         fontSize="10.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         DO Probe Status
       </text>
-      <text x="85" y="71" textAnchor="middle" fontSize="10" fill="#1c2822">
+      <text
+        x="85"
+        y="71"
+        textAnchor="middle"
+        fontSize="10"
+        fill="var(--graph-text)"
+      >
         Zero (N₂): {zeroCal ? "OK" : "Pending"}
       </text>
-      <text x="85" y="87" textAnchor="middle" fontSize="10" fill="#1c2822">
+      <text
+        x="85"
+        y="87"
+        textAnchor="middle"
+        fontSize="10"
+        fill="var(--graph-text)"
+      >
         Span (air): {spanCal ? "OK" : "Pending"}
       </text>
 
@@ -903,7 +1004,7 @@ export function buildBioreactorView(run: BenchRun) {
         y1="64"
         x2="194"
         y2="64"
-        stroke="#174b3a"
+        stroke="var(--pine)"
         strokeWidth="1.6"
       />
       <line
@@ -911,7 +1012,7 @@ export function buildBioreactorView(run: BenchRun) {
         y1="64"
         x2="194"
         y2="146"
-        stroke="#174b3a"
+        stroke="var(--pine)"
         strokeWidth="3"
       />
 
@@ -922,10 +1023,16 @@ export function buildBioreactorView(run: BenchRun) {
         width="258"
         height="170"
         rx="8"
-        fill="#ffffff"
-        stroke="#d9e3d9"
+        fill="var(--paper)"
+        stroke="var(--graph-border)"
       />
-      <text x="380" y="48" fontSize="11.5" fontWeight="700" fill="#1c2822">
+      <text
+        x="380"
+        y="48"
+        fontSize="11.5"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         Dissolved Oxygen Gauge
       </text>
       {/* Vertical bar frame y=62..182 (120px = 0..100%) */}
@@ -935,11 +1042,11 @@ export function buildBioreactorView(run: BenchRun) {
         width="38"
         height="120"
         rx="4"
-        fill="#f1f5f0"
-        stroke="#87978d"
+        fill="var(--wash)"
+        stroke="var(--graph-border)"
       />
       {/* 30–60% target band: y = 182 - 72 = 110, height = 36 */}
-      <rect x="385" y="110" width="36" height="36" fill="#d3e7d8" />
+      <rect x="385" y="110" width="36" height="36" fill="var(--pine-soft)" />
       {latestDo !== null && (
         <rect
           x="388"
@@ -947,21 +1054,33 @@ export function buildBioreactorView(run: BenchRun) {
           width="30"
           height={doBarHeight}
           rx="2"
-          fill={strokeFor(doState)}
+          fill={adaptiveThemeStroke(doState)}
         />
       )}
-      <text x="432" y="70" fontSize="9.5" fill="#59685f">
+      <text x="432" y="70" fontSize="9.5" fill="var(--muted)">
         100%
       </text>
-      <text x="432" y="128" fontSize="9.5" fontWeight="700" fill="#174b3a">
+      <text
+        x="432"
+        y="128"
+        fontSize="9.5"
+        fontWeight="700"
+        fill="var(--ok-ink)"
+      >
         30–60% band
       </text>
-      <text x="432" y="182" fontSize="9.5" fill="#59685f">
+      <text x="432" y="182" fontSize="9.5" fill="var(--muted)">
         0%
       </text>
 
       {/* Readouts summary */}
-      <text x="498" y="88" fontSize="10.5" fontWeight="700" fill="#1c2822">
+      <text
+        x="498"
+        y="88"
+        fontSize="10.5"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         Latest DO
       </text>
       <text
@@ -969,17 +1088,29 @@ export function buildBioreactorView(run: BenchRun) {
         y="106"
         fontSize="13"
         fontWeight="700"
-        fill={strokeFor(doState)}
+        fill={themeInk(doState)}
       >
         {latestDo !== null ? `${latestDo.toFixed(1)}%` : "—"}
       </text>
-      <text x="498" y="132" fontSize="10.5" fontWeight="700" fill="#1c2822">
+      <text
+        x="498"
+        y="132"
+        fontSize="10.5"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         Latest kLa
       </text>
-      <text x="498" y="150" fontSize="12" fontWeight="700" fill="#245582">
+      <text
+        x="498"
+        y="150"
+        fontSize="12"
+        fontWeight="700"
+        fill="var(--avail-ink)"
+      >
         {typeof klaVal === "number" ? `${klaVal.toFixed(2)} 1/h` : "not run"}
       </text>
-      <text x="498" y="176" fontSize="10" fill="#44524a">
+      <text x="498" y="176" fontSize="10" fill="var(--muted)">
         Viability: {latestVia !== null ? `${latestVia.toFixed(1)}%` : "—"}
       </text>
     </>
@@ -1073,8 +1204,10 @@ export function buildBioprinterView(run: BenchRun) {
         width="178"
         height="172"
         rx="8"
-        fill={pressureOver ? "#fbeae9" : "#ffffff"}
-        stroke={pressureOver ? "#9a3029" : "#87978d"}
+        fill={pressureOver ? "var(--alert-bg)" : "var(--paper)"}
+        stroke={
+          pressureOver ? "var(--legend-secondary)" : "var(--graph-border)"
+        }
         strokeWidth="1.6"
       />
       <text
@@ -1083,7 +1216,7 @@ export function buildBioprinterView(run: BenchRun) {
         textAnchor="middle"
         fontSize="11.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Pneumatic Extruder
       </text>
@@ -1094,22 +1227,31 @@ export function buildBioprinterView(run: BenchRun) {
         width="42"
         height="58"
         rx="4"
-        fill="#e5f0e8"
-        stroke="#174b3a"
+        fill="var(--ok-bg)"
+        stroke="var(--pine)"
         strokeWidth="1.8"
       />
-      <polygon points="94,116 120,116 111,138 103,138" fill="#44524a" />
+      <polygon
+        points="94,116 120,116 111,138 103,138"
+        fill="var(--graph-axis)"
+      />
       <text
         x="107"
         y="88"
         textAnchor="middle"
         fontSize="10"
         fontWeight="700"
-        fill="#103a2d"
+        fill="var(--ok-ink)"
       >
         {pressure} kPa
       </text>
-      <text x="107" y="102" textAnchor="middle" fontSize="9.5" fill="#44524a">
+      <text
+        x="107"
+        y="102"
+        textAnchor="middle"
+        fontSize="9.5"
+        fill="var(--muted)"
+      >
         limit ≤ {pressureLimit}
       </text>
       <text
@@ -1118,7 +1260,7 @@ export function buildBioprinterView(run: BenchRun) {
         textAnchor="middle"
         fontSize="10.5"
         fontWeight="600"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Travel: {speed} mm/s
       </text>
@@ -1127,7 +1269,7 @@ export function buildBioprinterView(run: BenchRun) {
         y="177"
         textAnchor="middle"
         fontSize="10"
-        fill={filamentDone ? "#174b3a" : "#59685f"}
+        fill={filamentDone ? "var(--ok-ink)" : "var(--muted)"}
       >
         Collapse test: {filamentDone ? "done" : "not run"}
       </text>
@@ -1139,8 +1281,8 @@ export function buildBioprinterView(run: BenchRun) {
         width="204"
         height="172"
         rx="8"
-        fill="#ffffff"
-        stroke={strokeFor(prState)}
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(prState)}
         strokeWidth="1.6"
       />
       <text
@@ -1149,7 +1291,7 @@ export function buildBioprinterView(run: BenchRun) {
         textAnchor="middle"
         fontSize="11.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         2-Layer Calibration Lattice
       </text>
@@ -1169,8 +1311,8 @@ export function buildBioprinterView(run: BenchRun) {
                   width={w}
                   height="22"
                   rx={poreRx}
-                  fill={fillFor(prState)}
-                  stroke={strokeFor(prState)}
+                  fill={themeFill(prState)}
+                  stroke={adaptiveThemeStroke(prState)}
                   strokeWidth="2.2"
                   strokeDasharray={jagged ? "5 2" : undefined}
                 />
@@ -1183,7 +1325,7 @@ export function buildBioprinterView(run: BenchRun) {
             textAnchor="middle"
             fontSize="10.5"
             fontWeight="700"
-            fill={strokeFor(prState)}
+            fill={themeInk(prState)}
           >
             {prMeasured && prNum !== null
               ? `Pr = ${prNum.toFixed(3)} (${prNum < 0.9 ? "slumped" : prNum > 1.1 ? "irregular" : "nominal 0.9–1.1"})`
@@ -1198,8 +1340,8 @@ export function buildBioprinterView(run: BenchRun) {
             width="120"
             height="86"
             rx="4"
-            fill="#f8faf7"
-            stroke="#87978d"
+            fill="var(--wash)"
+            stroke="var(--graph-border)"
             strokeDasharray="6 4"
           />
           <text
@@ -1207,7 +1349,7 @@ export function buildBioprinterView(run: BenchRun) {
             y="112"
             textAnchor="middle"
             fontSize="10.5"
-            fill="#59685f"
+            fill="var(--muted)"
           >
             No lattice printed yet
           </text>
@@ -1221,8 +1363,8 @@ export function buildBioprinterView(run: BenchRun) {
         width="182"
         height="172"
         rx="8"
-        fill={fillFor(uvState)}
-        stroke={strokeFor(uvState)}
+        fill={themeFill(uvState)}
+        stroke={adaptiveThemeStroke(uvState)}
         strokeWidth="1.6"
       />
       <text
@@ -1231,25 +1373,34 @@ export function buildBioprinterView(run: BenchRun) {
         textAnchor="middle"
         fontSize="11.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         365 nm UV Crosslink
       </text>
-      <rect x="478" y="58" width="106" height="22" rx="4" fill="#245582" />
+      <rect
+        x="478"
+        y="58"
+        width="106"
+        height="22"
+        rx="4"
+        fill="var(--avail-bg)"
+        stroke="var(--legend-tertiary)"
+        strokeWidth="1.2"
+      />
       <text
         x="531"
         y="73"
         textAnchor="middle"
         fontSize="10"
         fontWeight="700"
-        fill="#ffffff"
+        fill="var(--avail-ink)"
       >
         UV LED Array
       </text>
       {uvCured && (
         <polygon
           points="488,80 574,80 594,124 468,124"
-          fill="#d9e7f5"
+          fill="var(--avail-bg)"
           opacity="0.7"
         />
       )}
@@ -1259,7 +1410,7 @@ export function buildBioprinterView(run: BenchRun) {
         textAnchor="middle"
         fontSize="10.5"
         fontWeight="700"
-        fill={strokeFor(uvState)}
+        fill={themeInk(uvState)}
       >
         {typeof irrVal === "number"
           ? `${irrVal.toFixed(2)} mW/cm²`
@@ -1271,7 +1422,7 @@ export function buildBioprinterView(run: BenchRun) {
         textAnchor="middle"
         fontSize="10.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Delivered dose
       </text>
@@ -1281,7 +1432,13 @@ export function buildBioprinterView(run: BenchRun) {
         textAnchor="middle"
         fontSize="12"
         fontWeight="700"
-        fill={uvCured ? (uvDose >= 300 ? "#174b3a" : "#9a3029") : "#59685f"}
+        fill={
+          uvCured
+            ? uvDose >= 300
+              ? "var(--ok-ink)"
+              : "var(--alert-ink)"
+            : "var(--muted)"
+        }
       >
         {uvCured ? `${uvDose.toFixed(0)} mJ/cm²` : "Not cured"}
       </text>
@@ -1366,8 +1523,8 @@ export function buildLiquidHandlerView(run: BenchRun) {
         width="176"
         height="172"
         rx="8"
-        fill="#ffffff"
-        stroke={homed ? "#174b3a" : "#87978d"}
+        fill="var(--paper)"
+        stroke={homed ? "var(--pine)" : "var(--graph-border)"}
         strokeWidth="1.6"
       />
       <text
@@ -1376,20 +1533,27 @@ export function buildLiquidHandlerView(run: BenchRun) {
         textAnchor="middle"
         fontSize="11.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Syringe Gantry
       </text>
       {/* Gantry rail & syringe */}
-      <line x1="34" y1="58" x2="178" y2="58" stroke="#44524a" strokeWidth="3" />
+      <line
+        x1="34"
+        y1="58"
+        x2="178"
+        y2="58"
+        stroke="var(--graph-axis)"
+        strokeWidth="3"
+      />
       <rect
         x="86"
         y="54"
         width="40"
         height="54"
         rx="4"
-        fill="#e5f0e8"
-        stroke="#174b3a"
+        fill="var(--ok-bg)"
+        stroke="var(--pine)"
         strokeWidth="1.6"
       />
       <line
@@ -1397,7 +1561,7 @@ export function buildLiquidHandlerView(run: BenchRun) {
         y1="108"
         x2="106"
         y2="128"
-        stroke="#1c2822"
+        stroke="var(--graph-axis)"
         strokeWidth="2.5"
       />
       <text
@@ -1406,11 +1570,17 @@ export function buildLiquidHandlerView(run: BenchRun) {
         textAnchor="middle"
         fontSize="9.5"
         fontWeight="700"
-        fill="#103a2d"
+        fill="var(--ok-ink)"
       >
         {homed ? "HOMED" : "UNHOMED"}
       </text>
-      <text x="30" y="146" fontSize="10" fontWeight="600" fill="#1c2822">
+      <text
+        x="30"
+        y="146"
+        fontSize="10"
+        fontWeight="600"
+        fill="var(--graph-text)"
+      >
         Primes: {primes} · Water: {tempRaw}
       </text>
       <text
@@ -1418,14 +1588,14 @@ export function buildLiquidHandlerView(run: BenchRun) {
         y="164"
         fontSize="10"
         fontWeight="700"
-        fill={strokeFor(sealState)}
+        fill={themeInk(sealState)}
       >
         Seal:{" "}
         {sealChecked
           ? `${sealDrop.toFixed(2)} kPa${sealFail ? " LEAK!" : " OK"}`
           : "unchecked"}
       </text>
-      <text x="30" y="182" fontSize="9" fill="#44524a">
+      <text x="30" y="182" fontSize="9" fill="var(--muted)">
         {compRaw.slice(0, 34)}
       </text>
 
@@ -1436,8 +1606,8 @@ export function buildLiquidHandlerView(run: BenchRun) {
         width="140"
         height="134"
         rx="8"
-        fill={tared ? "#e5f0e8" : "#f1f5f0"}
-        stroke={tared ? "#174b3a" : "#87978d"}
+        fill={tared ? "var(--ok-bg)" : "var(--wash)"}
+        stroke={tared ? "var(--pine)" : "var(--graph-border)"}
         strokeWidth="1.6"
       />
       <text
@@ -1446,20 +1616,35 @@ export function buildLiquidHandlerView(run: BenchRun) {
         textAnchor="middle"
         fontSize="11"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Analytical Balance
       </text>
       {/* Weighing pan */}
-      <rect x="234" y="92" width="88" height="10" rx="3" fill="#44524a" />
-      <rect x="224" y="114" width="108" height="36" rx="4" fill="#1c2822" />
+      <rect
+        x="234"
+        y="92"
+        width="88"
+        height="10"
+        rx="3"
+        fill="var(--graph-axis)"
+      />
+      <rect
+        x="224"
+        y="114"
+        width="108"
+        height="36"
+        rx="4"
+        fill="var(--paper)"
+        stroke="var(--graph-border)"
+      />
       <text
         x="278"
         y="137"
         textAnchor="middle"
         fontSize="12"
         fontWeight="700"
-        fill="#b6d978"
+        fill="var(--ok-ink)"
       >
         {balRaw.split(" (")[0]}
       </text>
@@ -1469,11 +1654,17 @@ export function buildLiquidHandlerView(run: BenchRun) {
         textAnchor="middle"
         fontSize="10"
         fontWeight="600"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         {tared ? "Tared ready" : "Not tared"}
       </text>
-      <text x="278" y="186" textAnchor="middle" fontSize="9.5" fill="#44524a">
+      <text
+        x="278"
+        y="186"
+        textAnchor="middle"
+        fontSize="9.5"
+        fill="var(--muted)"
+      >
         {points.length} recent dispense(s)
       </text>
 
@@ -1484,8 +1675,8 @@ export function buildLiquidHandlerView(run: BenchRun) {
         width="260"
         height="172"
         rx="8"
-        fill="#ffffff"
-        stroke="#d9e3d9"
+        fill="var(--paper)"
+        stroke="var(--graph-border)"
       />
       <text
         x="492"
@@ -1493,7 +1684,7 @@ export function buildLiquidHandlerView(run: BenchRun) {
         textAnchor="middle"
         fontSize="11"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Recent Gravimetric Offset vs Target (%)
       </text>
@@ -1502,8 +1693,8 @@ export function buildLiquidHandlerView(run: BenchRun) {
         y="56"
         width={chartW}
         height="98"
-        fill="#fbfdfb"
-        stroke="#d9e3d9"
+        fill="var(--graph-bg)"
+        stroke="var(--graph-border)"
       />
       {/* ±2% acceptable reference band */}
       <rect
@@ -1511,20 +1702,20 @@ export function buildLiquidHandlerView(run: BenchRun) {
         y={mapPctY(2)}
         width={chartW - 2}
         height={mapPctY(-2) - mapPctY(2)}
-        fill="#e5f0e8"
+        fill="var(--ok-bg)"
       />
       <line
         x1={chartX}
         y1={chartMidY}
         x2={chartX + chartW}
         y2={chartMidY}
-        stroke="#59685f"
+        stroke="var(--graph-axis)"
         strokeDasharray="3 3"
       />
-      <text x={chartX + 4} y="67" fontSize="8.5" fill="#59685f">
+      <text x={chartX + 4} y="67" fontSize="8.5" fill="var(--muted)">
         +10%
       </text>
-      <text x={chartX + 4} y="150" fontSize="8.5" fill="#59685f">
+      <text x={chartX + 4} y="150" fontSize="8.5" fill="var(--muted)">
         −10%
       </text>
       {points.length > 0 ? (
@@ -1543,18 +1734,30 @@ export function buildLiquidHandlerView(run: BenchRun) {
               cx={px}
               cy={py}
               r="4.2"
-              fill={outOfBand ? "#9a3029" : "#174b3a"}
-              stroke="#ffffff"
+              fill={outOfBand ? "var(--legend-secondary)" : "var(--pine)"}
+              stroke="var(--graph-bg)"
               strokeWidth="1.2"
             />
           );
         })
       ) : (
-        <text x="492" y="109" textAnchor="middle" fontSize="10" fill="#59685f">
+        <text
+          x="492"
+          y="109"
+          textAnchor="middle"
+          fontSize="10"
+          fill="var(--muted)"
+        >
           Record dispenses to plot residuals
         </text>
       )}
-      <text x="492" y="176" textAnchor="middle" fontSize="9.5" fill="#44524a">
+      <text
+        x="492"
+        y="176"
+        textAnchor="middle"
+        fontSize="9.5"
+        fill="var(--muted)"
+      >
         Shaded band = ±2% nominal mass vs target µL
       </text>
     </>
@@ -1769,7 +1972,7 @@ export function buildGammaMcaView(run: BenchRun) {
 
   const traceStroke =
     calDrift || dtAlert
-      ? "var(--red)"
+      ? "var(--legend-secondary)"
       : spectrumKind === "check-source"
         ? "var(--legend-tertiary)"
         : "var(--pine)";
@@ -1858,7 +2061,7 @@ export function buildGammaMcaView(run: BenchRun) {
         height="94"
         rx="6"
         fill={themeFill(hvState)}
-        stroke={themeStroke(hvState)}
+        stroke={adaptiveThemeStroke(hvState)}
         strokeWidth="1.5"
       />
       <text
@@ -1930,7 +2133,7 @@ export function buildGammaMcaView(run: BenchRun) {
         height="94"
         rx="6"
         fill={themeFill(dtState)}
-        stroke={themeStroke(dtState)}
+        stroke={adaptiveThemeStroke(dtState)}
         strokeWidth="1.5"
       />
       <text
@@ -1959,7 +2162,7 @@ export function buildGammaMcaView(run: BenchRun) {
           width={Math.max(2, dtFillW)}
           height="12"
           rx="2"
-          fill={dtAlert ? "var(--red)" : "var(--pine)"}
+          fill={dtAlert ? "var(--legend-secondary)" : "var(--pine)"}
         />
       )}
       {/* 15% dead-time limit marker */}
@@ -2049,7 +2252,7 @@ export function buildGammaMcaView(run: BenchRun) {
         width={plotW}
         height={plotH}
         fill="var(--graph-bg)"
-        stroke="var(--graph-grid)"
+        stroke="var(--graph-border)"
         strokeWidth="1"
       />
       {[400, 800, 1200].map((ch) => (
@@ -2078,7 +2281,7 @@ export function buildGammaMcaView(run: BenchRun) {
         y1={plotY}
         x2={roiX1}
         y2={plotY + plotH}
-        stroke={calDrift ? "var(--red)" : "var(--pine)"}
+        stroke={calDrift ? "var(--legend-secondary)" : "var(--pine)"}
         strokeWidth="1.2"
         strokeDasharray="3 2"
       />
@@ -2087,7 +2290,7 @@ export function buildGammaMcaView(run: BenchRun) {
         y1={plotY}
         x2={roiX2}
         y2={plotY + plotH}
-        stroke={calDrift ? "var(--red)" : "var(--pine)"}
+        stroke={calDrift ? "var(--legend-secondary)" : "var(--pine)"}
         strokeWidth="1.2"
         strokeDasharray="3 2"
       />
@@ -2120,7 +2323,9 @@ export function buildGammaMcaView(run: BenchRun) {
                 y1={plotY + 13}
                 x2={chToX(activePeakCh)}
                 y2={plotY + plotH}
-                stroke={calDrift ? "var(--red)" : "var(--warn-ink)"}
+                stroke={
+                  calDrift ? "var(--legend-secondary)" : "var(--warn-ink)"
+                }
                 strokeWidth="1.2"
                 strokeDasharray="2 2"
               />
@@ -2216,7 +2421,7 @@ export function buildGammaMcaView(run: BenchRun) {
         height="52"
         rx="6"
         fill={themeFill(mdaState)}
-        stroke={themeStroke(mdaState)}
+        stroke={adaptiveThemeStroke(mdaState)}
         strokeWidth="1.5"
       />
       <text
@@ -2242,7 +2447,7 @@ export function buildGammaMcaView(run: BenchRun) {
         height="38"
         rx="5"
         fill="var(--paper)"
-        stroke={themeStroke(mdaState)}
+        stroke={adaptiveThemeStroke(mdaState)}
         strokeWidth="1.5"
       />
       <text

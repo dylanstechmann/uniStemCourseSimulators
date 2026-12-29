@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api, errorMessage } from "../api";
 import {
-  checkSymbolicExpressionSyntax,
   countLexicalSignificantFigures,
   isNumericUnitRequired,
 } from "../questionValidation";
@@ -12,14 +11,14 @@ import type {
   GradedSubmission,
   Question,
 } from "../types";
+import {
+  FileUploadInput,
+  GraphResponse,
+  SymbolicExpressionInput,
+  fileAsBase64,
+  normalizeObjectResponse,
+} from "./QuestionInputShared";
 import { SignificantFigureCounter } from "./SignificantFigureCounter";
-
-async function fileAsBase64(file: File): Promise<string> {
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  let binary = "";
-  for (const byte of bytes) binary += String.fromCharCode(byte);
-  return btoa(binary);
-}
 
 function textValue(answer: AssessmentAnswer | undefined) {
   return typeof answer?.response === "string" ? answer.response : "";
@@ -33,73 +32,120 @@ function objectValue(answer: AssessmentAnswer | undefined) {
     : {};
 }
 
+function normalizeGradedAnswer(
+  question: Question,
+  answer: AssessmentAnswer | undefined,
+): AssessmentAnswer | null {
+  const response = answer?.response;
+  if (response === undefined || response === "") return null;
+  if (typeof response === "string") {
+    const trimmed = response.trim();
+    if (!trimmed) return null;
+    if (question.type === "numeric") {
+      return {
+        response: trimmed,
+        unit: answer?.unit?.trim() || undefined,
+      };
+    }
+    return { response: trimmed };
+  }
+  if (Array.isArray(response)) {
+    return response.length > 0 ? { response } : null;
+  }
+  if (typeof response === "object") {
+    const cleaned = normalizeObjectResponse(response);
+    return Object.keys(cleaned).length > 0 ? { response: cleaned } : null;
+  }
+  return { response };
+}
+
+function focusQuestionControl(
+  question: Question,
+  target: "default" | "unit" = "default",
+) {
+  if (target === "unit") {
+    document.getElementById(`graded-${question.id}-unit`)?.focus();
+    return;
+  }
+  if (question.type === "numeric" || question.type === "symbolic") {
+    document.getElementById(`graded-${question.id}-answer`)?.focus();
+    return;
+  }
+  if (question.type === "file_upload") {
+    document.getElementById(`graded-${question.id}-file`)?.focus();
+    return;
+  }
+  if (
+    (question.type === "structured" ||
+      question.type === "data_interpretation") &&
+    question.response_fields?.length
+  ) {
+    document
+      .getElementById(`graded-${question.id}-${question.response_fields[0].id}`)
+      ?.focus();
+    return;
+  }
+  if (question.type === "graph" && question.graph_spec?.points.length) {
+    document
+      .getElementById(
+        `graded-${question.id}-${question.graph_spec.points[0].id}-x`,
+      )
+      ?.focus();
+    return;
+  }
+  document
+    .getElementById(`graded-question-${question.id}`)
+    ?.querySelector<HTMLElement>("input, select, textarea")
+    ?.focus();
+}
+
 function GradedQuestion({
   question,
+  questionNumber,
   answer,
+  fileError,
+  showAllValidation,
   disabled,
   onChange,
+  onFileChange,
+  onFileErrorChange,
 }: {
   question: Question;
+  questionNumber: number;
   answer?: AssessmentAnswer;
+  fileError: string;
+  showAllValidation: boolean;
   disabled: boolean;
   onChange: (value: AssessmentAnswer) => void;
+  onFileChange: (file: File | null) => void;
+  onFileErrorChange: (message: string) => void;
 }) {
-  const [symbolicInteracted, setSymbolicInteracted] = useState(false);
-  const symbolicInputRef = useRef<HTMLInputElement>(null);
-  const chipsGroupRef = useRef<HTMLDivElement | null>(null);
-  const pendingCaretRef = useRef<number | null>(null);
   const response = answer?.response;
   const checked = Array.isArray(response) ? response : [];
   const fields = objectValue(answer);
   const rawText = textValue(answer);
 
-  useEffect(() => {
-    if (pendingCaretRef.current === null) return;
-    const caret = pendingCaretRef.current;
-    pendingCaretRef.current = null;
-    const input = symbolicInputRef.current;
-    if (input) {
-      input.focus();
-      try {
-        input.setSelectionRange(caret, caret);
-      } catch {
-        // Ignore selection range errors on unsupported inputs.
-      }
-    }
-  }, [rawText]);
-
-  function insertSymbolicVariable(variable: string) {
-    const input = symbolicInputRef.current;
-    const start = input?.selectionStart ?? rawText.length;
-    const end = input?.selectionEnd ?? rawText.length;
-    const nextValue = `${rawText.slice(0, start)}${variable}${rawText.slice(end)}`;
-    const nextCaret = start + variable.length;
-    if (nextValue === rawText) {
-      input?.focus();
-      try {
-        input?.setSelectionRange(nextCaret, nextCaret);
-      } catch {
-        // Ignore selection range errors on unsupported inputs.
-      }
-      return;
-    }
-    pendingCaretRef.current = nextCaret;
-    onChange({ response: nextValue, unit: answer?.unit });
-    input?.focus();
-  }
-
-  const symbolicWarning =
-    question.type === "symbolic" && symbolicInteracted
-      ? checkSymbolicExpressionSyntax(rawText, question.symbolic_variables)
-      : null;
   const numericSigFigs =
     question.type === "numeric" && question.significant_figures
       ? countLexicalSignificantFigures(rawText, Boolean(question.unit))
       : null;
   const unitRequired = isNumericUnitRequired(question);
+  const showNumericAnswerError =
+    question.type === "numeric" && showAllValidation && !rawText.trim();
+  const showUnitError =
+    question.type === "numeric" &&
+    unitRequired &&
+    showAllValidation &&
+    !(answer?.unit ?? "").trim();
+
   return (
-    <fieldset className="assessment card" disabled={disabled}>
+    <fieldset
+      id={`graded-question-${question.id}`}
+      className="assessment card"
+      disabled={disabled}
+    >
       <legend>
+        <span className="muted">Question {questionNumber} · </span>
         {question.prompt}{" "}
         <span className="muted">· {question.points} points</span>
       </legend>
@@ -142,100 +188,34 @@ function GradedQuestion({
             ))}
           </div>
         </>
-      ) : question.type === "numeric" || question.type === "symbolic" ? (
+      ) : question.type === "numeric" ? (
         <div className="input-grid">
           <div>
             <label htmlFor={`graded-${question.id}-answer`}>
-              {question.type === "numeric" ? "Numerical answer" : "Expression"}
+              Numerical answer
             </label>
-            {question.type === "symbolic" &&
-            question.symbolic_variables &&
-            question.symbolic_variables.length > 0 ? (
-              <div
-                ref={chipsGroupRef}
-                className="variable-chips"
-                role="group"
-                aria-label="Insert declared variables"
-              >
-                <span className="muted variable-chips-label">
-                  Declared variables (click to insert):
-                </span>
-                {question.symbolic_variables.map((variable) => (
-                  <button
-                    key={variable}
-                    type="button"
-                    className="variable-chip"
-                    title={`Insert ${variable}`}
-                    onMouseDown={(event) => event.preventDefault()}
-                    onClick={() => insertSymbolicVariable(variable)}
-                  >
-                    {variable}
-                  </button>
-                ))}
-              </div>
-            ) : null}
             <input
-              ref={question.type === "symbolic" ? symbolicInputRef : undefined}
               id={`graded-${question.id}-answer`}
+              name={`graded-${question.id}-answer`}
               value={rawText}
               onChange={(event) =>
                 onChange({ response: event.target.value, unit: answer?.unit })
               }
-              onBlur={
-                question.type === "symbolic"
-                  ? (event) => {
-                      if (
-                        event.relatedTarget instanceof Node &&
-                        chipsGroupRef.current?.contains(event.relatedTarget)
-                      ) {
-                        return;
-                      }
-                      if (rawText.trim() !== "") {
-                        setSymbolicInteracted(true);
-                      }
-                    }
-                  : undefined
-              }
               maxLength={1000}
               autoComplete="off"
-              autoCapitalize={question.type === "symbolic" ? "off" : undefined}
               inputMode="text"
               spellCheck={false}
-              aria-invalid={
-                question.type === "symbolic"
-                  ? symbolicWarning
-                    ? "true"
-                    : "false"
-                  : undefined
-              }
+              aria-invalid={showNumericAnswerError ? "true" : "false"}
               aria-describedby={
-                question.type === "numeric" && question.significant_figures
+                question.significant_figures
                   ? `graded-${question.id}-precision-help`
-                  : question.type === "symbolic"
-                    ? symbolicWarning
-                      ? `graded-${question.id}-expression-help graded-${question.id}-expression-warning`
-                      : `graded-${question.id}-expression-help`
-                    : undefined
+                  : undefined
               }
             />
             {numericSigFigs !== null ? (
               <SignificantFigureCounter count={numericSigFigs} />
             ) : null}
-            {symbolicWarning ? (
-              <p
-                id={`graded-${question.id}-expression-warning`}
-                className="field-warning"
-              >
-                Warning: {symbolicWarning}
-              </p>
-            ) : null}
-            {question.type === "symbolic" ? (
-              <small id={`graded-${question.id}-expression-help`}>
-                Use explicit multiplication (2*x) and ^ or ** for powers.
-                Arithmetic expressions only; function calls are not supported.
-              </small>
-            ) : null}
-            {question.type === "numeric" && question.significant_figures ? (
+            {question.significant_figures ? (
               <small id={`graded-${question.id}-precision-help`}>
                 Report exactly {question.significant_figures} significant
                 figures.{" "}
@@ -247,7 +227,7 @@ function GradedQuestion({
               </small>
             ) : null}
           </div>
-          {question.type === "numeric" && question.unit && (
+          {question.unit && (
             <div>
               <label htmlFor={`graded-${question.id}-unit`}>
                 {unitRequired
@@ -256,6 +236,7 @@ function GradedQuestion({
               </label>
               <input
                 id={`graded-${question.id}-unit`}
+                name={`graded-${question.id}-unit`}
                 value={answer?.unit ?? ""}
                 onChange={(event) =>
                   onChange({
@@ -267,9 +248,33 @@ function GradedQuestion({
                 maxLength={100}
                 autoComplete="off"
                 placeholder={question.unit}
+                aria-invalid={showUnitError ? "true" : "false"}
+                aria-describedby={`graded-${question.id}-unit-help`}
               />
+              <small id={`graded-${question.id}-unit-help`}>
+                {unitRequired
+                  ? "Enter a unit explicitly. The grader checks the unit as well as the value."
+                  : `Unit is optional for this item (expected: ${question.unit}). Leave blank to submit the numerical value alone, or include a compatible unit.`}
+              </small>
             </div>
           )}
+        </div>
+      ) : question.type === "symbolic" ? (
+        <div className="input-grid">
+          <SymbolicExpressionInput
+            inputId={`graded-${question.id}-answer`}
+            helpId={`graded-${question.id}-expression-help`}
+            warningId={`graded-${question.id}-expression-warning`}
+            label="Expression"
+            name={`graded-${question.id}-answer`}
+            value={rawText}
+            variables={question.symbolic_variables}
+            maxLength={1000}
+            showValidation={showAllValidation}
+            onChange={(nextValue) =>
+              onChange({ response: nextValue, unit: answer?.unit })
+            }
+          />
         </div>
       ) : question.type === "structured" ||
         question.type === "data_interpretation" ? (
@@ -287,6 +292,7 @@ function GradedQuestion({
                   </label>
                   <input
                     id={`graded-${question.id}-${field.id}`}
+                    name={`graded-${question.id}-${field.id}`}
                     value={fields[field.id] ?? ""}
                     onChange={(event) =>
                       onChange({
@@ -316,7 +322,7 @@ function GradedQuestion({
                     <SignificantFigureCounter
                       count={countLexicalSignificantFigures(
                         fields[field.id] ?? "",
-                        true,
+                        Boolean(field.unit),
                       )}
                     />
                   ) : null}
@@ -328,6 +334,7 @@ function GradedQuestion({
                   </label>
                   <select
                     id={`graded-${question.id}-${field.id}`}
+                    name={`graded-${question.id}-${field.id}`}
                     value={fields[field.id] ?? ""}
                     onChange={(event) =>
                       onChange({
@@ -351,94 +358,33 @@ function GradedQuestion({
           ))}
         </div>
       ) : question.type === "graph" && question.graph_spec ? (
-        <div className="stack">
-          <p className="muted">
-            Enter the requested coordinates. Axes:{" "}
-            {question.graph_spec.x_axis.label};{" "}
-            {question.graph_spec.y_axis.label}.
-          </p>
-          <table>
-            <caption>Replicate measurements for the graph</caption>
-            <thead>
-              <tr>
-                <th scope="col">Group</th>
-                <th scope="col">{question.graph_spec.x_axis.label}</th>
-                <th scope="col">
-                  Replicate values · {question.graph_spec.y_axis.label}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {question.graph_spec.observations.map((observation) => (
-                <tr key={observation.id}>
-                  <th scope="row">
-                    {question.graph_spec?.points.find(
-                      (item) => item.id === observation.id,
-                    )?.label ?? observation.id}
-                  </th>
-                  <td>{observation.x}</td>
-                  <td>{observation.values.join(", ")}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <div className="input-grid">
-            {question.graph_spec.points.map((point) => (
-              <fieldset key={point.id}>
-                <legend>{point.label}</legend>
-                {(["x", "y"] as const).map((coordinate) => {
-                  const key = `${point.id}_${coordinate}`;
-                  const axis =
-                    coordinate === "x"
-                      ? question.graph_spec!.x_axis
-                      : question.graph_spec!.y_axis;
-                  return (
-                    <div key={coordinate}>
-                      <label htmlFor={`graded-${question.id}-${key}`}>
-                        {axis.label}
-                      </label>
-                      <input
-                        id={`graded-${question.id}-${key}`}
-                        inputMode="decimal"
-                        value={fields[key] ?? ""}
-                        onChange={(event) =>
-                          onChange({
-                            response: { ...fields, [key]: event.target.value },
-                          })
-                        }
-                      />
-                    </div>
-                  );
-                })}
-              </fieldset>
-            ))}
-          </div>
-        </div>
+        <GraphResponse
+          question={question}
+          idPrefix={`graded-${question.id}`}
+          values={fields}
+          showAllValidation={showAllValidation}
+          onChange={(pointId, coordinate, coordinateValue) =>
+            onChange({
+              response: {
+                ...fields,
+                [`${pointId}_${coordinate}`]: coordinateValue,
+              },
+            })
+          }
+        />
       ) : question.type === "file_upload" ? (
-        <div>
-          <label htmlFor={`graded-${question.id}-file`}>
-            Upload CSV analysis
-          </label>
-          <input
-            id={`graded-${question.id}-file`}
-            type="file"
-            accept={question.accepted_media_types?.join(",") || ".csv,text/csv"}
-            onChange={async (event) => {
-              const file = event.currentTarget.files?.[0];
-              if (!file) return;
-              if (file.size > (question.max_upload_bytes ?? 32768)) {
-                onChange({ response: "" });
-                return;
-              }
-              onChange({
-                response: { content_base64: await fileAsBase64(file) },
-              });
-            }}
-          />
-          {question.max_upload_bytes && (
-            <small>Maximum size: {question.max_upload_bytes} bytes.</small>
-          )}
-        </div>
+        <FileUploadInput
+          inputId={`graded-${question.id}-file`}
+          helpId={`graded-${question.id}-upload-help`}
+          errorId={`graded-${question.id}-upload-error`}
+          label="Upload CSV analysis"
+          name={`graded-${question.id}-file`}
+          acceptedMediaTypes={question.accepted_media_types}
+          maxUploadBytes={question.max_upload_bytes}
+          error={fileError}
+          onFileChange={onFileChange}
+          onErrorChange={onFileErrorChange}
+        />
       ) : (
         <p role="alert">
           This question type does not have a supported response form.
@@ -450,9 +396,13 @@ function GradedQuestion({
 
 function SubmissionFeedback({
   submission,
+  questionLabels,
+  focusHeading = false,
   onAppeal,
 }: {
   submission: GradedSubmission;
+  questionLabels?: ReadonlyMap<string, string>;
+  focusHeading?: boolean;
   onAppeal: (
     submissionId: string,
     reason: string,
@@ -461,9 +411,20 @@ function SubmissionFeedback({
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (focusHeading) {
+      headingRef.current?.focus();
+    }
+  }, [focusHeading]);
+
   async function requestReview(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (reason.trim().length < 20) return;
+    if (reason.trim().length < 20) {
+      setError("Explain what may need review in at least 20 characters.");
+      return;
+    }
     setBusy(true);
     setError("");
     try {
@@ -480,7 +441,7 @@ function SubmissionFeedback({
       className="notice"
       aria-label={`Attempt ${submission.attempt_number} results`}
     >
-      <h3>
+      <h3 ref={headingRef} tabIndex={-1}>
         Attempt {submission.attempt_number}: {submission.effective_score} /{" "}
         {submission.max_score} points
       </h3>
@@ -492,8 +453,10 @@ function SubmissionFeedback({
       <ul>
         {submission.results.map((result) => (
           <li key={result.question_id}>
-            <strong>{result.question_id}</strong>: {result.score} /{" "}
-            {result.max_score} ·{" "}
+            <strong>
+              {questionLabels?.get(result.question_id) ?? result.question_id}
+            </strong>
+            : {result.score} / {result.max_score} ·{" "}
             {result.feedback.diagnosis.replaceAll("_", " ")}.
             {result.feedback.hint && <span> Hint: {result.feedback.hint}</span>}
             <div>{result.feedback.next_step}</div>
@@ -522,25 +485,37 @@ function SubmissionFeedback({
           )}
         </div>
       ) : (
-        <form className="appeal-form" onSubmit={requestReview}>
+        <form className="appeal-form" onSubmit={requestReview} noValidate>
           <label htmlFor={`graded-${submission.id}-appeal-reason`}>
             Request human review
           </label>
           <textarea
             id={`graded-${submission.id}-appeal-reason`}
             value={reason}
-            onChange={(event) => setReason(event.target.value)}
+            onChange={(event) => {
+              setReason(event.target.value);
+              if (error) setError("");
+            }}
             minLength={20}
             maxLength={4000}
             rows={3}
             required
+            aria-invalid={error ? "true" : "false"}
+            aria-describedby={`graded-${submission.id}-appeal-help${error ? ` graded-${submission.id}-appeal-error` : ""}`}
             placeholder="Explain what the grader or rubric may have missed."
           />
-          <button type="submit" disabled={busy || reason.trim().length < 20}>
+          <small id={`graded-${submission.id}-appeal-help`}>
+            Enter at least 20 characters explaining what should be reviewed.
+          </small>
+          <button type="submit" disabled={busy}>
             {busy ? "Saving request…" : "Send for human review"}
           </button>
           {error && (
-            <p role="alert" className="error">
+            <p
+              id={`graded-${submission.id}-appeal-error`}
+              role="alert"
+              className="error"
+            >
               {error}
             </p>
           )}
@@ -555,6 +530,7 @@ export function GradedAssessment({
   assessmentId,
   enabled,
   history,
+  focusHeadingToken = 0,
   onSubmitted,
   onAppeal,
 }: {
@@ -562,6 +538,7 @@ export function GradedAssessment({
   assessmentId: string;
   enabled: boolean;
   history: GradedSubmission[];
+  focusHeadingToken?: number;
   onSubmitted: (submission: GradedSubmission) => Promise<void>;
   onAppeal: (
     submissionId: string,
@@ -572,15 +549,24 @@ export function GradedAssessment({
     null,
   );
   const [answers, setAnswers] = useState<Record<string, AssessmentAnswer>>({});
+  const [uploadFiles, setUploadFiles] = useState<Record<string, File | null>>(
+    {},
+  );
+  const [fileErrors, setFileErrors] = useState<Record<string, string>>({});
+  const [showAllValidation, setShowAllValidation] = useState(false);
+  const [attemptResetKey, setAttemptResetKey] = useState(0);
   const [localSubmissions, setLocalSubmissions] = useState<GradedSubmission[]>(
     [],
   );
+  const [lastSubmittedId, setLastSubmittedId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [submittedAssignmentToken, setSubmittedAssignmentToken] = useState<
     string | null
   >(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const handledFocusTokenRef = useRef(0);
 
   useEffect(() => {
     let active = true;
@@ -588,7 +574,12 @@ export function GradedAssessment({
     setError("");
     setAssessment(null);
     setAnswers({});
+    setUploadFiles({});
+    setFileErrors({});
+    setShowAllValidation(false);
+    setAttemptResetKey((value) => value + 1);
     setLocalSubmissions([]);
+    setLastSubmittedId(null);
     setSubmittedAssignmentToken(null);
     api
       .gradedAssessment(courseId, assessmentId)
@@ -605,6 +596,17 @@ export function GradedAssessment({
       active = false;
     };
   }, [courseId, assessmentId]);
+
+  useEffect(() => {
+    if (
+      focusHeadingToken > 0 &&
+      focusHeadingToken !== handledFocusTokenRef.current &&
+      !loading
+    ) {
+      handledFocusTokenRef.current = focusHeadingToken;
+      headingRef.current?.focus();
+    }
+  }, [focusHeadingToken, loading]);
 
   const assessmentHistory = [...history, ...localSubmissions]
     .filter((item) => item.assessment_id === assessmentId)
@@ -628,42 +630,54 @@ export function GradedAssessment({
     if (!assessment || !enabled || assessment.schedule_status !== "open")
       return;
     setError("");
-    const missing = assessment.questions.find((question) => {
-      const response = answers[question.id]?.response;
-      if (response === undefined || response === "") return true;
-      if (typeof response === "string" && !response.trim()) return true;
-      if (Array.isArray(response)) return response.length === 0;
-      if (typeof response === "object")
-        return Object.keys(response).length === 0;
-      return false;
-    });
-    if (missing) {
-      setError(`Enter a response for ${missing.id} before submitting.`);
-      return;
-    }
-    const missingUnit = assessment.questions.find(
-      (question) =>
+    setShowAllValidation(true);
+
+    const normalizedAnswers: Record<string, AssessmentAnswer> = {};
+    for (let index = 0; index < assessment.questions.length; index += 1) {
+      const question = assessment.questions[index];
+      const questionLabel = `Question ${index + 1}`;
+      if (question.type === "file_upload") {
+        if (fileErrors[question.id]) {
+          focusQuestionControl(question);
+          return;
+        }
+        if (!uploadFiles[question.id]) {
+          setFileErrors((previous) => ({
+            ...previous,
+            [question.id]: `Choose a CSV file for ${questionLabel} before submitting.`,
+          }));
+          focusQuestionControl(question);
+          return;
+        }
+        continue;
+      }
+      const normalized = normalizeGradedAnswer(question, answers[question.id]);
+      if (!normalized) {
+        setError(`Enter a response for ${questionLabel} before submitting.`);
+        focusQuestionControl(question);
+        return;
+      }
+      if (
         question.type === "numeric" &&
         isNumericUnitRequired(question) &&
-        !(answers[question.id]?.unit ?? "").trim(),
-    );
-    if (missingUnit) {
-      setError(`Enter the unit for ${missingUnit.id} before submitting.`);
-      return;
+        !(answers[question.id]?.unit ?? "").trim()
+      ) {
+        setError(`Enter the unit for ${questionLabel} before submitting.`);
+        focusQuestionControl(question, "unit");
+        return;
+      }
+      normalizedAnswers[question.id] = normalized;
     }
+
     setBusy(true);
     try {
-      const normalizedAnswers: Record<string, AssessmentAnswer> = {};
       for (const question of assessment.questions) {
-        const current = answers[question.id];
-        if (!current) continue;
-        if (question.type === "numeric") {
+        if (question.type === "file_upload") {
+          const file = uploadFiles[question.id];
+          if (!file) continue;
           normalizedAnswers[question.id] = {
-            ...current,
-            unit: current.unit?.trim() || undefined,
+            response: { content_base64: await fileAsBase64(file) },
           };
-        } else {
-          normalizedAnswers[question.id] = current;
         }
       }
       const submission = await api.submitGradedAssessment(
@@ -673,10 +687,15 @@ export function GradedAssessment({
         assessment.assignment_token,
       );
       setAnswers({});
+      setUploadFiles({});
+      setFileErrors({});
+      setShowAllValidation(false);
+      setAttemptResetKey((value) => value + 1);
       if (assessment.assignment_token) {
         setSubmittedAssignmentToken(assessment.assignment_token);
       }
       setLocalSubmissions((previous) => [...previous, submission]);
+      setLastSubmittedId(submission.id);
       // Count the saved attempt so the header and the attempt limit match the server.
       setAssessment((current) =>
         current
@@ -704,6 +723,10 @@ export function GradedAssessment({
       const next = await api.gradedAssessment(courseId, assessmentId);
       setAssessment(next);
       setAnswers({});
+      setUploadFiles({});
+      setFileErrors({});
+      setShowAllValidation(false);
+      setAttemptResetKey((value) => value + 1);
       setSubmittedAssignmentToken(null);
     } catch (loadError) {
       setError(errorMessage(loadError));
@@ -712,9 +735,17 @@ export function GradedAssessment({
     }
   }
 
+  const questionLabels = new Map(
+    (assessment?.questions ?? []).map(
+      (question, index) => [question.id, `Question ${index + 1}`] as const,
+    ),
+  );
+
   return (
     <section className="card stack" aria-label="Graded assignment">
-      <h2>{assessment?.title ?? "Graded assignment"}</h2>
+      <h2 ref={headingRef} tabIndex={-1}>
+        {assessment?.title ?? "Graded assignment"}
+      </h2>
       {loading ? (
         <p role="status">Loading protected assignment content…</p>
       ) : error && !assessment ? (
@@ -738,6 +769,8 @@ export function GradedAssessment({
             <SubmissionFeedback
               key={submission.id}
               submission={submission}
+              questionLabels={questionLabels}
+              focusHeading={submission.id === lastSubmittedId}
               onAppeal={onAppeal}
             />
           ))}
@@ -770,19 +803,34 @@ export function GradedAssessment({
           {assessment.schedule_status === "open" &&
             (!assessment.assignment_token ||
               submittedAssignmentToken !== assessment.assignment_token) && (
-              <form onSubmit={submit} className="stack">
+              <form onSubmit={submit} className="stack" noValidate>
                 <fieldset
                   disabled={!enabled || busy || limitReached}
                   className="stack"
                 >
                   <legend>Submit answers</legend>
-                  {assessment.questions.map((question) => (
+                  {assessment.questions.map((question, index) => (
                     <GradedQuestion
-                      key={question.id}
+                      key={`${question.id}-${attemptResetKey}`}
                       question={question}
+                      questionNumber={index + 1}
                       answer={answers[question.id]}
+                      fileError={fileErrors[question.id] ?? ""}
+                      showAllValidation={showAllValidation}
                       disabled={!enabled || busy || limitReached}
                       onChange={(answer) => setAnswer(question, answer)}
+                      onFileChange={(file) =>
+                        setUploadFiles((previous) => ({
+                          ...previous,
+                          [question.id]: file,
+                        }))
+                      }
+                      onFileErrorChange={(message) =>
+                        setFileErrors((previous) => ({
+                          ...previous,
+                          [question.id]: message,
+                        }))
+                      }
                     />
                   ))}
                   {error && (

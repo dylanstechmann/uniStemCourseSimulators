@@ -1820,4 +1820,65 @@ describe("materials and chemical engineering tools", () => {
       await preloadAllStudyToolChunks();
     }
   });
+
+  it("provides a skip link to the active calculator, moves focus on toolId switch, and clears zero-match filters with focus recovery", async () => {
+    const user = userEvent.setup();
+    window.location.hash = "#/tools/dilution";
+    const { rerender } = render(<StudyTools toolId="dilution" courses={[]} />);
+
+    const skipLink = screen.getByRole("link", {
+      name: "Skip to active calculator",
+    });
+    expect(skipLink).toHaveAttribute("href", "#active-study-tool");
+    const nav = screen.getByRole("navigation", {
+      name: "Scientific calculators",
+    });
+    expect(
+      Boolean(
+        skipLink.compareDocumentPosition(nav) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+      ),
+    ).toBe(true);
+
+    const activeHeading = screen.getByRole("heading", {
+      name: "Dilution",
+      level: 2,
+    });
+    expect(activeHeading).toHaveAttribute("id", "active-study-tool");
+    expect(activeHeading).toHaveAttribute("tabindex", "-1");
+
+    await user.click(skipLink);
+    expect(activeHeading).toHaveFocus();
+    expect(window.location.hash).toBe("#/tools/dilution");
+
+    // Switching toolId moves focus to the newly selected calculator heading
+    rerender(<StudyTools toolId="buffer" courses={[]} />);
+    const bufferHeading = screen.getByRole("heading", {
+      name: "Buffer pH",
+      level: 2,
+    });
+    expect(bufferHeading).toHaveFocus();
+
+    // Zero-match empty state offers "Clear filters" which resets search + category and focuses search
+    const searchInput = screen.getByRole("searchbox", {
+      name: "Search study tools",
+    });
+    await user.click(
+      screen.getByRole("button", { name: /Facilities, Energy & Nuclear/ }),
+    );
+    await user.type(searchInput, "zzz-no-calculator-match");
+    expect(screen.getByText(/No study tools match/)).toBeInTheDocument();
+
+    const clearButton = screen.getByRole("button", { name: "Clear filters" });
+    await user.click(clearButton);
+    expect(searchInput).toHaveValue("");
+    expect(searchInput).toHaveFocus();
+    expect(screen.getByRole("button", { name: /All tools/ })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(
+      screen.getByRole("navigation", { name: "Scientific calculators" }),
+    ).toBeInTheDocument();
+  });
 });

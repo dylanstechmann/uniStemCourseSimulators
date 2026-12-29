@@ -15,6 +15,7 @@ FAULTS = (
 )
 
 GRAVITY_M_S2 = 9.80665
+_TWO_PI_OVER_3 = 2.0 * math.pi / 3.0
 
 
 def damped_frequency_hz(f0_hz: float, zeta: float) -> float:
@@ -62,62 +63,74 @@ def solve_softening_sweep(
     """Upward-sweep harmonic balance for softening pendulum sin(theta) ≈ theta - theta^3/6.
 
     Solves u * [(1 - r^2 - u/8)^2 + (2*zeta*r)^2] = u_st for u = theta_rad^2,
-    tracking the stable upward-sweep response branch.
+    using the exact closed-form Cardano/Viète depressed-cubic solution with a
+    Newton-Raphson polish step while tracking the stable upward-sweep branch.
     Returns list of (freq_hz, amplitude_deg, phase_lag_deg).
     """
     u_st = math.radians(max(static_drive_deg, 1e-4)) ** 2
+    inv_f0 = 1.0 / max(f0_hz, 1e-6)
+    two_zeta = 2.0 * zeta
+    rad_to_deg = 180.0 / math.pi
     results: list[tuple[float, float, float]] = []
     prev_u = 0.0
+    sqrt = math.sqrt
+    cbrt = math.cbrt
+    cos = math.cos
+    acos = math.acos
+    atan2 = math.atan2
+    copysign = math.copysign
 
     for f_hz in freqs_hz:
-        r = f_hz / max(f0_hz, 1e-6)
+        r = f_hz * inv_f0
         a = 1.0 - r * r
-        b = (2.0 * zeta * r) ** 2
+        two_zeta_r = two_zeta * r
+        b = two_zeta_r * two_zeta_r
 
-        def poly(u: float) -> float:
-            return u * ((a - 0.125 * u) ** 2 + b) - u_st
+        # Monic cubic: u^3 - 16*a*u^2 + 64*(a^2 + b)*u - 64*u_st = 0.
+        # Shift u = y + (16/3)*a -> depressed cubic y^3 + p*y + q = 0.
+        shift = (16.0 / 3.0) * a
+        p_over_3 = (64.0 / 9.0) * (3.0 * b - a * a)
+        half_q = (512.0 / 27.0) * a * (a * a + 9.0 * b) - 32.0 * u_st
+        delta = half_q * half_q + p_over_3 * p_over_3 * p_over_3
 
-        u_max = max((u_st / max(b, 1e-6)) * 1.5, 4.0)
-        brackets = [0.0, u_max]
-        disc = a * a - 3.0 * b
-        if disc > 0.0 and a > 0.0:
-            root_disc = math.sqrt(disc)
-            u1 = (16.0 * a - 8.0 * root_disc) / 3.0
-            u2 = (16.0 * a + 8.0 * root_disc) / 3.0
-            if 0.0 < u1 < u_max:
-                brackets.append(u1)
-            if 0.0 < u2 < u_max:
-                brackets.append(u2)
-        brackets.sort()
-
-        roots: list[float] = []
-        for lo, hi in zip(brackets, brackets[1:]):
-            p_lo = poly(lo)
-            p_hi = poly(hi)
-            if p_lo == 0.0:
-                roots.append(lo)
-            elif p_lo * p_hi < 0.0:
-                left, right = lo, hi
-                f_left = p_lo
-                for _ in range(60):
-                    mid = 0.5 * (left + right)
-                    f_mid = poly(mid)
-                    if f_left * f_mid <= 0.0:
-                        right = mid
-                    else:
-                        left = mid
-                        f_left = f_mid
-                roots.append(0.5 * (left + right))
-
-        if not roots:
-            chosen = max(prev_u, 1e-12)
+        if delta > 0.0:
+            s = sqrt(delta)
+            big = cbrt(-half_q - copysign(s, half_q))
+            y = big - (p_over_3 / big) if big != 0.0 else 0.0
+            chosen = y + shift
         else:
-            stable = [roots[0]] if len(roots) == 1 else [roots[0], roots[-1]]
-            chosen = min(stable, key=lambda val: abs(val - prev_u)) if prev_u > 0.0 else stable[0]
+            neg_p3 = -p_over_3
+            if neg_p3 <= 0.0:
+                chosen = shift
+            else:
+                r_mag = sqrt(neg_p3)
+                cos_3phi = -half_q / (neg_p3 * r_mag)
+                if cos_3phi > 1.0:
+                    cos_3phi = 1.0
+                elif cos_3phi < -1.0:
+                    cos_3phi = -1.0
+                phi = acos(cos_3phi) / 3.0
+                two_r = 2.0 * r_mag
+                # Extreme real roots are the two stable branches; the middle root is unstable.
+                u_low = shift + two_r * cos(phi + _TWO_PI_OVER_3)
+                u_high = shift + two_r * cos(phi)
+                if prev_u > 0.0:
+                    chosen = u_low if abs(u_low - prev_u) <= abs(u_high - prev_u) else u_high
+                else:
+                    chosen = u_low
 
+        # One Newton polish step restores full float64 precision near fold bifurcations.
+        t = a - 0.125 * chosen
+        fu = chosen * (t * t + b) - u_st
+        dfu = t * t + b - 0.25 * chosen * t
+        if dfu > 1e-18:
+            chosen -= fu / dfu
+
+        if chosen <= 0.0:
+            chosen = 1e-12
         prev_u = chosen
-        amp_deg = math.degrees(math.sqrt(max(chosen, 0.0)))
-        phase_deg = -math.degrees(math.atan2(2.0 * zeta * r, a - 0.125 * chosen))
+        amp_deg = sqrt(chosen) * rad_to_deg
+        phase_deg = -atan2(two_zeta_r, a - 0.125 * chosen) * rad_to_deg
         results.append((f_hz, amp_deg, phase_deg))
 
     return results
@@ -170,6 +183,13 @@ def _analyze_sweep(
 
 class ForcedOscillatorTriageModel(ProtocolModel):
     protocol_id = "pendulum-gyro-and-forced-oscillator-triage"
+    latest_only_readout_fields = {
+        "run_frequency_sweep": "curve_samples",
+    }
+    expensive_action_limits = {
+        "run_frequency_sweep": 25,
+        "run_amplitude_linearity_check": 25,
+    }
 
     def checkpoint_ids(self) -> list[str]:
         return [

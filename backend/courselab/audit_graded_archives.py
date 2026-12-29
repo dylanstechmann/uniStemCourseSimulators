@@ -13,6 +13,7 @@ from collections.abc import Sequence
 from sqlalchemy import select
 from sqlalchemy.orm import sessionmaker
 
+from .assessment import digests_equal
 from .config import Settings
 from .db import (
     AssessmentInstance,
@@ -56,13 +57,12 @@ def audit_graded_archives(session_factory: sessionmaker) -> dict:
             elif (
                 plan.enrollment_id != enrollment.id
                 or plan.content_version != submission.content_version
-                or enrollment.content_version != submission.content_version
                 or instance.plan_id != plan.id
                 or plan.grading_mode != "graded-course"
                 or instance.mode != "graded"
             ):
                 status = "snapshot_link_mismatch"
-            elif instance.source_sha256 != submission.source_sha256:
+            elif not digests_equal(instance.source_sha256, submission.source_sha256):
                 status = "snapshot_source_digest_mismatch"
             else:
                 scope = (course_id, version, assessment_id)
@@ -91,7 +91,10 @@ def audit_graded_archives(session_factory: sessionmaker) -> dict:
                     else:
                         try:
                             archived_bytes = bytes(matching[0].source_bytes)
-                            intact = hashlib.sha256(archived_bytes).hexdigest() == matching[0].source_sha256
+                            intact = digests_equal(
+                                hashlib.sha256(archived_bytes).hexdigest(),
+                                matching[0].source_sha256,
+                            )
                         except (TypeError, ValueError):
                             intact = False
                         status = "source_archive_verified" if intact else "archive_bytes_corrupt"

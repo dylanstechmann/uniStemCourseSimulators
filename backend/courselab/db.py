@@ -195,7 +195,10 @@ class GradedAssessmentAssignment(Base):
 class GradedSubmissionAppeal(Base):
     """One immutable learner request for a human review of a graded submission."""
     __tablename__ = "graded_submission_appeals"
-    __table_args__ = (UniqueConstraint("submission_id", name="uq_graded_submission_appeal_submission"),)
+    __table_args__ = (
+        UniqueConstraint("submission_id", name="uq_graded_submission_appeal_submission"),
+        Index("ix_graded_submission_appeals_created_at_id", "created_at", "id"),
+    )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
     submission_id: Mapped[str] = mapped_column(
         ForeignKey("graded_submissions.id", ondelete="CASCADE"), index=True
@@ -318,6 +321,17 @@ class CardReview(Base):
 class Attempt(Base):
     """Attempts are append-only through the application; no update endpoint exists."""
     __tablename__ = "attempts"
+    __table_args__ = (
+        Index(
+            "ix_attempts_user_course_ver_q_created",
+            "user_id",
+            "course_id",
+            "content_version",
+            "question_id",
+            "created_at",
+            "id",
+        ),
+    )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
     course_id: Mapped[str] = mapped_column(String(100))
@@ -336,7 +350,10 @@ class Attempt(Base):
 class Appeal(Base):
     """Immutable learner request for a human review of a saved attempt."""
     __tablename__ = "appeals"
-    __table_args__ = (UniqueConstraint("attempt_id", name="uq_appeal_attempt"),)
+    __table_args__ = (
+        UniqueConstraint("attempt_id", name="uq_appeal_attempt"),
+        Index("ix_appeals_created_at_id", "created_at", "id"),
+    )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=identifier)
     attempt_id: Mapped[str] = mapped_column(ForeignKey("attempts.id", ondelete="CASCADE"), index=True)
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
@@ -374,7 +391,7 @@ class AppealReview(Base):
 
 def database(database_url: str):
     kwargs = {"connect_args": {"check_same_thread": False}} if database_url.startswith("sqlite") else {}
-    engine = create_engine(database_url, **kwargs)
+    engine = create_engine(database_url, hide_parameters=True, **kwargs)
     if database_url.startswith("sqlite"):
         from sqlalchemy import event
 

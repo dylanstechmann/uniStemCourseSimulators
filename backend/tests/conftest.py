@@ -1,4 +1,5 @@
 import json
+import os
 
 import pytest
 from fastapi.testclient import TestClient
@@ -154,14 +155,37 @@ def content_root(tmp_path):
     return root
 
 
+def _clear_database(engine) -> None:
+    """Clear all rows via DML only so tests run cleanly under least-privilege roles."""
+    with engine.begin() as connection:
+        for table in reversed(Base.metadata.sorted_tables):
+            connection.execute(table.delete())
+
+
 @pytest.fixture
 def app(tmp_path, content_root):
-    application = create_app(Settings(database_url=f"sqlite:///{tmp_path}/test.db", content_root=content_root,
-                                      private_assessments_root=tmp_path / "private-assessments",
-                                      cookie_secure=False, rate_limit=1000, auth_rate_limit=1000))
-    Base.metadata.create_all(application.state.engine)
-    yield application
-    application.state.engine.dispose()
+    test_database_url = os.getenv("TEST_DATABASE_URL")
+    database_url = test_database_url or f"sqlite:///{tmp_path}/test.db"
+    application = create_app(
+        Settings(
+            database_url=database_url,
+            content_root=content_root,
+            private_assessments_root=tmp_path / "private-assessments",
+            cookie_secure=False,
+            rate_limit=1000,
+            auth_rate_limit=1000,
+        )
+    )
+    if test_database_url:
+        _clear_database(application.state.engine)
+    else:
+        Base.metadata.create_all(application.state.engine)
+    try:
+        yield application
+    finally:
+        if test_database_url:
+            _clear_database(application.state.engine)
+        application.state.engine.dispose()
 
 
 @pytest.fixture

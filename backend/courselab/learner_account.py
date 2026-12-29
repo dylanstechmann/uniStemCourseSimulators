@@ -1,5 +1,7 @@
 """Learner data export and account deletion routes."""
 
+import logging
+
 from fastapi import APIRouter, Request, Response
 from sqlalchemy import delete, select, update
 
@@ -22,9 +24,11 @@ from .db import (
     now,
 )
 from .dependencies import COOKIE, DB, require_csrf, require_identity
+from .logging_config import user_audit_ref
 from .practice_attempts import attempt_views, learner_appeal_views
 from .serialization import timestamp
 
+logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
@@ -42,7 +46,11 @@ def export(request: Request, db: DB):
             for item in user_enrollments
         ],
         "attempts": attempt_views(db, user.id),
-        "graded_submissions": views.learner_submission_views(db, user.id),
+        "graded_submissions": views.learner_submission_views(
+            db,
+            user.id,
+            protection_override=request.app.state.settings.assessment_protection,
+        ),
         "appeals": learner_appeal_views(db, user.id),
         "graded_submission_appeals": views.learner_appeal_views(db, user.id),
         "progress": [
@@ -89,12 +97,14 @@ def export(request: Request, db: DB):
 def delete_learner(request: Request, response: Response, db: DB):
     identity = require_identity(request, db)
     require_csrf(request, identity)
+    user_id = identity[0].id
+    is_guest = identity[0].is_guest
     # Explicit child deletion also protects SQLite test deployments.
-    appeal_ids = select(Appeal.id).where(Appeal.user_id == identity[0].id)
+    appeal_ids = select(Appeal.id).where(Appeal.user_id == user_id)
     db.execute(delete(AppealReview).where(AppealReview.appeal_id.in_(appeal_ids)))
-    db.execute(delete(Appeal).where(Appeal.user_id == identity[0].id))
+    db.execute(delete(Appeal).where(Appeal.user_id == user_id))
     graded_appeal_ids = select(GradedSubmissionAppeal.id).where(
-        GradedSubmissionAppeal.user_id == identity[0].id
+        GradedSubmissionAppeal.user_id == user_id
     )
     db.execute(
         delete(GradedSubmissionAppealReview).where(
@@ -103,23 +113,28 @@ def delete_learner(request: Request, response: Response, db: DB):
     )
     db.execute(
         delete(GradedSubmissionAppeal).where(
-            GradedSubmissionAppeal.user_id == identity[0].id
+            GradedSubmissionAppeal.user_id == user_id
         )
     )
-    enrollment_ids = select(Enrollment.id).where(Enrollment.user_id == identity[0].id)
+    enrollment_ids = select(Enrollment.id).where(Enrollment.user_id == user_id)
     db.execute(delete(GradedSubmission).where(GradedSubmission.enrollment_id.in_(enrollment_ids)))
     db.execute(
         update(AppealReview)
-        .where(AppealReview.reviewer_user_id == identity[0].id)
+        .where(AppealReview.reviewer_user_id == user_id)
         .values(reviewer_user_id=None, reviewer_email="deleted instructor account")
     )
     db.execute(
         update(GradedSubmissionAppealReview)
-        .where(GradedSubmissionAppealReview.reviewer_user_id == identity[0].id)
+        .where(GradedSubmissionAppealReview.reviewer_user_id == user_id)
         .values(reviewer_user_id=None, reviewer_email="deleted instructor account")
     )
     for model in (SessionToken, Attempt, CardReview, CaseDraft, Bookmark, Note, Progress, Enrollment):
-        db.execute(delete(model).where(model.user_id == identity[0].id))
+        db.execute(delete(model).where(model.user_id == user_id))
     db.delete(identity[0])
     db.commit()
+    logger.info(
+        "learner_account_deleted user_id_hash=%s is_guest=%s",
+        user_audit_ref(user_id),
+        is_guest,
+    )
     response.delete_cookie(COOKIE, path="/api")

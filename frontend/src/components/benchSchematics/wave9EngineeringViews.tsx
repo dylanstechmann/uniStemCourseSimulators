@@ -1,49 +1,19 @@
 import type { BenchRun } from "../../types";
 import {
-  fillFor,
+  adaptiveThemeStroke,
+  booleanField,
   latestActionEntry,
+  numericField,
   panelMap,
   parseFirstNumber,
-  strokeFor,
+  parseRegexNumber,
+  stringField,
+  themeFill,
+  themeInk,
   type BadgeState,
   type SchematicView,
   type StatusBadge,
 } from "./shared";
-
-function numericField(
-  data: Record<string, unknown> | undefined,
-  key: string,
-): number | null {
-  const value = data?.[key];
-  return typeof value === "number" && Number.isFinite(value) ? value : null;
-}
-
-function booleanField(
-  data: Record<string, unknown> | undefined,
-  key: string,
-): boolean | null {
-  const value = data?.[key];
-  return typeof value === "boolean" ? value : null;
-}
-
-function stringField(
-  data: Record<string, unknown> | undefined,
-  key: string,
-): string | null {
-  const value = data?.[key];
-  return typeof value === "string" ? value : null;
-}
-
-function parseRegexNumber(
-  text: string | undefined,
-  pattern: RegExp,
-): number | null {
-  if (!text) return null;
-  const match = text.match(pattern);
-  if (!match || !match[1]) return null;
-  const parsed = Number(match[1]);
-  return Number.isFinite(parsed) ? parsed : null;
-}
 
 /* 1. DLS Nanoparticle Sizing & DLVO Stability Triage ------------------------ */
 
@@ -342,8 +312,10 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         width="178"
         height="188"
         rx="8"
-        fill="#ffffff"
-        stroke={strokeFor(dlsState === "alert" ? "alert" : stageState)}
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(
+          dlsState === "alert" ? "alert" : stageState,
+        )}
         strokeWidth="1.6"
       />
       <text
@@ -352,7 +324,7 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="11"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         173° Backscatter Optics
       </text>
@@ -364,8 +336,8 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         width="48"
         height="24"
         rx="4"
-        fill={laserActive ? "#fbeae9" : "#f1f5f0"}
-        stroke={laserActive ? "#9a3029" : "#59685f"}
+        fill={laserActive ? "var(--alert-bg)" : "var(--wash)"}
+        stroke={laserActive ? "var(--legend-secondary)" : "var(--graph-border)"}
         strokeWidth="1.4"
       />
       <text
@@ -374,7 +346,7 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9"
         fontWeight="700"
-        fill={laserActive ? "#9a3029" : "#44524a"}
+        fill={laserActive ? "var(--alert-ink)" : "var(--muted)"}
       >
         632.8 nm
       </text>
@@ -386,8 +358,8 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         width="16"
         height="26"
         rx="3"
-        fill={turbidAlert ? "#fbeae9" : "#eef3ef"}
-        stroke={turbidAlert ? "#9a3029" : "#59685f"}
+        fill={turbidAlert ? "var(--alert-bg)" : "var(--wash)"}
+        stroke={turbidAlert ? "var(--legend-secondary)" : "var(--graph-border)"}
         strokeWidth="1.3"
       />
       <text
@@ -396,7 +368,7 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="8"
         fontWeight="700"
-        fill={turbidAlert ? "#9a3029" : "#44524a"}
+        fill={turbidAlert ? "var(--alert-ink)" : "var(--muted)"}
       >
         AT
       </text>
@@ -407,7 +379,7 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         y1="58"
         x2="112"
         y2="58"
-        stroke={laserActive ? "#c23b2b" : "#87978d"}
+        stroke={laserActive ? "var(--legend-secondary)" : "var(--graph-border)"}
         strokeWidth={laserActive ? "2.2" : "1.4"}
         strokeDasharray={laserActive ? undefined : "3 3"}
       />
@@ -418,13 +390,13 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         y1="64"
         x2="74"
         y2="90"
-        stroke={laserActive ? "#245582" : "#87978d"}
+        stroke={laserActive ? "var(--legend-tertiary)" : "var(--graph-border)"}
         strokeWidth="1.6"
         strokeDasharray="3 2"
       />
       <polygon
         points="78,84 71,91 81,91"
-        fill={laserActive ? "#245582" : "#87978d"}
+        fill={laserActive ? "var(--legend-tertiary)" : "var(--graph-border)"}
       />
       <rect
         x="22"
@@ -432,8 +404,8 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         width="50"
         height="22"
         rx="4"
-        fill="#f1f5f0"
-        stroke="#44524a"
+        fill="var(--wash)"
+        stroke="var(--graph-axis)"
         strokeWidth="1.3"
       />
       <text
@@ -442,7 +414,7 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         APD 173°
       </text>
@@ -454,13 +426,13 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         width="54"
         height="60"
         rx="4"
-        fill={turbidAlert ? "#f2d6d4" : "#eef6f3"}
+        fill={turbidAlert ? "var(--alert-bg)" : "var(--ok-bg)"}
         stroke={
           turbidAlert || dustAlert
-            ? "#9a3029"
+            ? "var(--legend-secondary)"
             : cuvetteVerified
-              ? "#174b3a"
-              : "#59685f"
+              ? "var(--pine)"
+              : "var(--graph-border)"
         }
         strokeWidth="1.6"
       />
@@ -468,26 +440,26 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
       <path
         d="M114,56 Q139,60 164,56"
         fill="none"
-        stroke="#5a8a73"
+        stroke="var(--pine)"
         strokeWidth="1.2"
       />
       {/* Nominal nanoparticle specks */}
-      <circle cx="128" cy="70" r="2" fill="#245582" />
-      <circle cx="144" cy="76" r="2" fill="#245582" />
-      <circle cx="134" cy="88" r="2" fill="#245582" />
-      <circle cx="151" cy="92" r="2" fill="#245582" />
+      <circle cx="128" cy="70" r="2" fill="var(--legend-tertiary)" />
+      <circle cx="144" cy="76" r="2" fill="var(--legend-tertiary)" />
+      <circle cx="134" cy="88" r="2" fill="var(--legend-tertiary)" />
+      <circle cx="151" cy="92" r="2" fill="var(--legend-tertiary)" />
       {/* Visible-only fault particle overlays inside cuvette */}
       {dustAlert && !dustCleared && (
         <>
-          <circle cx="126" cy="82" r="4.6" fill="#9a3029" />
-          <circle cx="152" cy="68" r="4.2" fill="#9a3029" />
+          <circle cx="126" cy="82" r="4.6" fill="var(--legend-secondary)" />
+          <circle cx="152" cy="68" r="4.2" fill="var(--legend-secondary)" />
         </>
       )}
       {(tsAggregating || dlvoCollapseAlert) && (
         <>
-          <circle cx="136" cy="74" r="3.4" fill="#7a4d0b" />
-          <circle cx="141" cy="77" r="3.4" fill="#7a4d0b" />
-          <circle cx="137" cy="81" r="3.4" fill="#7a4d0b" />
+          <circle cx="136" cy="74" r="3.4" fill="var(--warn-ink)" />
+          <circle cx="141" cy="77" r="3.4" fill="var(--warn-ink)" />
+          <circle cx="137" cy="81" r="3.4" fill="var(--warn-ink)" />
         </>
       )}
 
@@ -498,8 +470,8 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         width="70"
         height="19"
         rx="3"
-        fill={fillFor(stageState)}
-        stroke={strokeFor(stageState)}
+        fill={themeFill(stageState)}
+        stroke={adaptiveThemeStroke(stageState)}
         strokeWidth="1.3"
       />
       <text
@@ -508,13 +480,19 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9.5"
         fontWeight="700"
-        fill={strokeFor(stageState)}
+        fill={themeInk(stageState)}
       >
         {tempC !== null ? `${tempC.toFixed(1)} °C` : "Ambient"}
       </text>
 
       {/* Optics telemetry lines */}
-      <text x="24" y="144" fontSize="9.5" fontWeight="600" fill="#1c2822">
+      <text
+        x="24"
+        y="144"
+        fontSize="9.5"
+        fontWeight="600"
+        fill="var(--graph-text)"
+      >
         Cuvette: {cuvetteVerified ? "Clear · n=1.333" : "Not checked"}
       </text>
       <text
@@ -522,14 +500,20 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         y="160"
         fontSize="9.5"
         fontWeight="700"
-        fill={turbidAlert ? "#9a3029" : dlsMeasured ? "#174b3a" : "#59685f"}
+        fill={
+          turbidAlert
+            ? "var(--alert-ink)"
+            : dlsMeasured
+              ? "var(--ok-ink)"
+              : "var(--muted)"
+        }
       >
         Atten:{" "}
         {attenuatorPct !== null
           ? `${attenuatorPct.toFixed(1)}%${attenuatorPct < 5 ? " (<5%!)" : ""}`
           : "—"}
       </text>
-      <text x="24" y="176" fontSize="9.5" fill="#44524a">
+      <text x="24" y="176" fontSize="9.5" fill="var(--muted)">
         Rate:{" "}
         {countRateKcps !== null ? `${countRateKcps.toFixed(0)} kcps` : "—"}
       </text>
@@ -538,7 +522,7 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         y="192"
         fontSize="9.5"
         fontWeight="600"
-        fill={strokeFor(standbyState)}
+        fill={themeInk(standbyState)}
       >
         Shutter:{" "}
         {standbyEngaged
@@ -548,15 +532,15 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
             : "Idle"}
       </text>
 
-      {/* Center: Dark Console for g2(τ) Autocorrelation & Size Distribution */}
+      {/* Center: Console for g2(τ) Autocorrelation & Size Distribution */}
       <rect
         x="200"
         y="16"
         width="254"
         height="188"
         rx="8"
-        fill="#1c2822"
-        stroke="#103a2d"
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(dlsState)}
         strokeWidth="1.8"
       />
       <text
@@ -565,7 +549,7 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="10.5"
         fontWeight="700"
-        fill="#e5f0e8"
+        fill="var(--graph-text)"
       >
         g2(τ)−1 Decay & Size Distribution
       </text>
@@ -577,25 +561,25 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         width="230"
         height="68"
         rx="4"
-        fill="#10221c"
-        stroke="#3c5e50"
+        fill="var(--graph-bg)"
+        stroke="var(--graph-border)"
       />
       <line
         x1="232"
         y1="60"
         x2="434"
         y2="60"
-        stroke={turbidAlert ? "#ff9a92" : "#2d4c40"}
+        stroke={turbidAlert ? "var(--legend-secondary)" : "var(--graph-grid)"}
         strokeDasharray="3 3"
       />
-      <line x1="232" y1="102" x2="434" y2="102" stroke="#3c5e50" />
-      <text x="215" y="63" fontSize="7.5" fill="#c7d4cc">
+      <line x1="232" y1="102" x2="434" y2="102" stroke="var(--graph-axis)" />
+      <text x="215" y="63" fontSize="7.5" fill="var(--muted)">
         .75
       </text>
-      <text x="215" y="104" fontSize="7.5" fill="#c7d4cc">
+      <text x="215" y="104" fontSize="7.5" fill="var(--muted)">
         0
       </text>
-      <text x="434" y="51" textAnchor="end" fontSize="8" fill="#8aa397">
+      <text x="434" y="51" textAnchor="end" fontSize="8" fill="var(--muted)">
         g2(τ)−1 vs log τ
       </text>
       {dlsMeasured ? (
@@ -604,15 +588,21 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
           fill="none"
           stroke={
             turbidAlert || dustAlert || tsAggregating
-              ? "#ff9a92"
+              ? "var(--legend-secondary)"
               : dlsBroadenedWarn
-                ? "#f3c97b"
-                : "#b6d978"
+                ? "var(--warn-ink)"
+                : "var(--pine)"
           }
           strokeWidth="2.1"
         />
       ) : (
-        <text x="327" y="78" textAnchor="middle" fontSize="9.5" fill="#c7d4cc">
+        <text
+          x="327"
+          y="78"
+          textAnchor="middle"
+          fontSize="9.5"
+          fill="var(--muted)"
+        >
           Measure primary DLS cumulants
         </text>
       )}
@@ -624,17 +614,23 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         width="230"
         height="58"
         rx="4"
-        fill="#10221c"
-        stroke="#3c5e50"
+        fill="var(--graph-bg)"
+        stroke="var(--graph-border)"
       />
-      <line x1="232" y1="164" x2="434" y2="164" stroke="#3c5e50" />
-      <text x="220" y="125" fontSize="8" fill="#8aa397">
+      <line x1="232" y1="164" x2="434" y2="164" stroke="var(--graph-axis)" />
+      <text x="220" y="125" fontSize="8" fill="var(--muted)">
         Intensity %
       </text>
-      <text x="305" y="125" textAnchor="middle" fontSize="8" fill="#8aa397">
+      <text
+        x="305"
+        y="125"
+        textAnchor="middle"
+        fontSize="8"
+        fill="var(--muted)"
+      >
         ~82 nm
       </text>
-      <text x="432" y="125" textAnchor="end" fontSize="8" fill="#8aa397">
+      <text x="432" y="125" textAnchor="end" fontSize="8" fill="var(--muted)">
         1 µm
       </text>
       <line
@@ -642,7 +638,7 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         y1="128"
         x2="305"
         y2="164"
-        stroke="#2d4c40"
+        stroke="var(--graph-grid)"
         strokeDasharray="2 3"
       />
       {dlsMeasured ? (
@@ -652,10 +648,10 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
             fill="none"
             stroke={
               turbidAlert || dustAlert || tsAggregating
-                ? "#ff9a92"
+                ? "var(--legend-secondary)"
                 : dlsBroadenedWarn
-                  ? "#f3c97b"
-                  : "#b6d978"
+                  ? "var(--warn-ink)"
+                  : "var(--pine)"
             }
             strokeWidth="2"
           />
@@ -666,7 +662,7 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
               textAnchor="middle"
               fontSize="8.5"
               fontWeight="700"
-              fill="#ff9a92"
+              fill="var(--alert-ink)"
             >
               {secondaryPeakNm !== null
                 ? `${secondaryPeakNm.toFixed(0)} nm`
@@ -680,26 +676,32 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
               textAnchor="middle"
               fontSize="8.5"
               fontWeight="700"
-              fill="#ff9a92"
+              fill="var(--alert-ink)"
             >
               Depressed
             </text>
           )}
         </>
       ) : (
-        <text x="327" y="147" textAnchor="middle" fontSize="9" fill="#8aa397">
+        <text
+          x="327"
+          y="147"
+          textAnchor="middle"
+          fontSize="9"
+          fill="var(--muted)"
+        >
           Size distribution awaiting scan
         </text>
       )}
 
-      {/* Footer readout inside dark console */}
+      {/* Footer readout inside console */}
       <text
         x="327"
         y="189"
         textAnchor="middle"
         fontSize="10"
         fontWeight="700"
-        fill="#ffffff"
+        fill="var(--graph-text)"
       >
         {dlsMeasured
           ? `Z-avg ${zAvgNm !== null ? `${zAvgNm.toFixed(1)} nm` : "—"} · PDI ${pdi !== null ? pdi.toFixed(3) : "—"} · β ${g2Intercept !== null ? g2Intercept.toFixed(2) : "—"}`
@@ -713,8 +715,8 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         width="164"
         height="188"
         rx="8"
-        fill="#ffffff"
-        stroke={strokeFor(
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(
           zetaState === "alert" || probeState === "alert" ? "alert" : zetaState,
         )}
         strokeWidth="1.6"
@@ -725,13 +727,19 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="10.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Zeta / DLVO & Probes
       </text>
 
       {/* Zeta |ζ| bar gauge */}
-      <text x="474" y="51" fontSize="9" fontWeight="700" fill="#1c2822">
+      <text
+        x="474"
+        y="51"
+        fontSize="9"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         |ζ| Barrier
       </text>
       <text
@@ -740,7 +748,7 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         textAnchor="end"
         fontSize="9"
         fontWeight="700"
-        fill={strokeFor(zetaState)}
+        fill={themeInk(zetaState)}
       >
         {zetaMv !== null ? `${zetaMv.toFixed(1)} mV` : "—"}
       </text>
@@ -750,8 +758,8 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         width="140"
         height="12"
         rx="3"
-        fill="#f1f5f0"
-        stroke="#87978d"
+        fill="var(--wash)"
+        stroke="var(--graph-border)"
       />
       {zetaBarW > 0 && (
         <rect
@@ -760,7 +768,7 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
           width={Math.max(3, zetaBarW - 2)}
           height="10"
           rx="2"
-          fill={strokeFor(zetaState)}
+          fill={adaptiveThemeStroke(zetaState)}
         />
       )}
       {/* 10 mV and 25 mV reference markers */}
@@ -769,7 +777,7 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         y1="54"
         x2="502"
         y2="70"
-        stroke="#9a3029"
+        stroke="var(--legend-secondary)"
         strokeWidth="1.2"
         strokeDasharray="2 2"
       />
@@ -778,20 +786,32 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         y1="54"
         x2="544"
         y2="70"
-        stroke="#174b3a"
+        stroke="var(--pine)"
         strokeWidth="1.3"
         strokeDasharray="2 2"
       />
-      <text x="502" y="79" textAnchor="middle" fontSize="7.5" fill="#59685f">
+      <text
+        x="502"
+        y="79"
+        textAnchor="middle"
+        fontSize="7.5"
+        fill="var(--muted)"
+      >
         10
       </text>
-      <text x="544" y="79" textAnchor="middle" fontSize="7.5" fill="#174b3a">
+      <text
+        x="544"
+        y="79"
+        textAnchor="middle"
+        fontSize="7.5"
+        fill="var(--ok-ink)"
+      >
         25 mV
       </text>
-      <text x="474" y="95" fontSize="9" fill="#44524a">
+      <text x="474" y="95" fontSize="9" fill="var(--muted)">
         Cond: {condMsCm !== null ? `${condMsCm.toFixed(2)} mS/cm` : "—"}
       </text>
-      <text x="474" y="109" fontSize="9" fill="#44524a">
+      <text x="474" y="109" fontSize="9" fill="var(--muted)">
         Debye κ⁻¹: {debyeNm !== null ? `${debyeNm.toFixed(2)} nm` : "—"}
       </text>
 
@@ -802,14 +822,14 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         width="144"
         height="24"
         rx="4"
-        fill={fillFor(
+        fill={themeFill(
           !dilutionRun
             ? "neutral"
             : multipleScatteringRelieved
               ? "alert"
               : "ok",
         )}
-        stroke={strokeFor(
+        stroke={adaptiveThemeStroke(
           !dilutionRun
             ? "neutral"
             : multipleScatteringRelieved
@@ -823,7 +843,7 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="8.8"
         fontWeight="700"
-        fill={strokeFor(
+        fill={themeInk(
           !dilutionRun
             ? "neutral"
             : multipleScatteringRelieved
@@ -844,10 +864,10 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         width="144"
         height="24"
         rx="4"
-        fill={fillFor(
+        fill={themeFill(
           !filtrationRun ? "neutral" : dustCleared ? "alert" : "ok",
         )}
-        stroke={strokeFor(
+        stroke={adaptiveThemeStroke(
           !filtrationRun ? "neutral" : dustCleared ? "alert" : "ok",
         )}
       />
@@ -857,7 +877,7 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="8.8"
         fontWeight="700"
-        fill={strokeFor(
+        fill={themeInk(
           !filtrationRun ? "neutral" : dustCleared ? "alert" : "ok",
         )}
       >
@@ -874,10 +894,10 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         width="144"
         height="24"
         rx="4"
-        fill={fillFor(
+        fill={themeFill(
           !timeSeriesRun ? "neutral" : tsAggregating ? "alert" : "ok",
         )}
-        stroke={strokeFor(
+        stroke={adaptiveThemeStroke(
           !timeSeriesRun ? "neutral" : tsAggregating ? "alert" : "ok",
         )}
       />
@@ -887,7 +907,7 @@ export function buildDlsColloidView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="8.8"
         fontWeight="700"
-        fill={strokeFor(
+        fill={themeInk(
           !timeSeriesRun ? "neutral" : tsAggregating ? "alert" : "ok",
         )}
       >
@@ -1154,6 +1174,7 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
     cx: number;
     cy: number;
     fill: string;
+    fillOpacity?: number;
     stroke: string;
     sw: number;
   }[] = [];
@@ -1167,45 +1188,42 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
       const isStdCol = c === 0 || c === 1;
       const isBlankWell = (r === 0 || r === 1) && c === 3;
 
-      let fill = "#eef3ef";
-      let stroke = "#87978d";
+      let fill = "var(--wash)";
+      let fillOpacity: number | undefined;
+      let stroke = "var(--graph-border)";
       let sw = 0.8;
 
       if (plateRead) {
         if (isStdCol) {
-          const shades = [
-            "#edf4ef",
-            "#d4e8dc",
-            "#b2d8c3",
-            "#82c1a2",
-            "#4ea37e",
-            "#2d825f",
-            "#1b6447",
-            "#134b35",
-          ];
-          fill = shades[r];
-          stroke = "#174b3a";
+          fill = "var(--pine)";
+          fillOpacity = Number((0.12 + r * 0.12).toFixed(2));
+          stroke = "var(--pine)";
         } else if (isBlankWell) {
-          fill = washFail || blankFail ? "#f5a9a4" : "#ffffff";
-          stroke = washFail || blankFail ? "#9a3029" : "#174b3a";
+          fill = washFail || blankFail ? "var(--alert-bg)" : "var(--paper)";
+          stroke =
+            washFail || blankFail ? "var(--legend-secondary)" : "var(--pine)";
           sw = washFail || blankFail ? 1.3 : 0.9;
         } else if (c >= 6 && c <= 8 && r >= 2 && r <= 5) {
-          fill = hookJump ? "#f6c9c5" : "#cfe4d6";
-          stroke = hookJump ? "#9a3029" : "#245582";
+          fill = hookJump ? "var(--alert-bg)" : "var(--avail-bg)";
+          stroke = hookJump
+            ? "var(--legend-secondary)"
+            : "var(--legend-tertiary)";
         }
       }
 
       if (edgeChecked) {
         if (isEdgeQc) {
-          fill = edgeFail ? "#e88b84" : "#b8dcbf";
-          stroke = edgeFail ? "#9a3029" : "#174b3a";
+          fill = edgeFail ? "var(--alert-bg)" : "var(--ok-bg)";
+          fillOpacity = undefined;
+          stroke = edgeFail ? "var(--legend-secondary)" : "var(--pine)";
           sw = 1.5;
         } else if (isCenterQc) {
-          fill = "#b8dcbf";
-          stroke = "#174b3a";
+          fill = "var(--ok-bg)";
+          fillOpacity = undefined;
+          stroke = "var(--pine)";
           sw = 1.4;
         } else if (edgeFail && isPerimeter) {
-          stroke = "#b5524b";
+          stroke = "var(--legend-secondary)";
           sw = 1.1;
         }
       }
@@ -1215,6 +1233,7 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
         cx,
         cy,
         fill,
+        fillOpacity,
         stroke,
         sw,
       });
@@ -1247,8 +1266,8 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
         width="186"
         height="188"
         rx="8"
-        fill="#ffffff"
-        stroke={strokeFor(edgeFail || washFail ? "alert" : prepState)}
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(edgeFail || washFail ? "alert" : prepState)}
         strokeWidth="1.6"
       />
       <text
@@ -1257,7 +1276,7 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="10.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         96-Well Plate Heatmap
       </text>
@@ -1267,23 +1286,53 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
         width="166"
         height="104"
         rx="5"
-        fill="#fbfdfb"
-        stroke={edgeFail ? "#9a3029" : "#87978d"}
+        fill="var(--graph-bg)"
+        stroke={edgeFail ? "var(--legend-secondary)" : "var(--graph-border)"}
         strokeWidth={edgeFail ? "1.8" : "1.2"}
       />
-      <text x="34" y="42" textAnchor="middle" fontSize="7.5" fill="#59685f">
+      <text
+        x="34"
+        y="42"
+        textAnchor="middle"
+        fontSize="7.5"
+        fill="var(--muted)"
+      >
         1
       </text>
-      <text x="100" y="42" textAnchor="middle" fontSize="7.5" fill="#59685f">
+      <text
+        x="100"
+        y="42"
+        textAnchor="middle"
+        fontSize="7.5"
+        fill="var(--muted)"
+      >
         6
       </text>
-      <text x="179" y="42" textAnchor="middle" fontSize="7.5" fill="#59685f">
+      <text
+        x="179"
+        y="42"
+        textAnchor="middle"
+        fontSize="7.5"
+        fill="var(--muted)"
+      >
         12
       </text>
-      <text x="20" y="58" textAnchor="middle" fontSize="7.5" fill="#59685f">
+      <text
+        x="20"
+        y="58"
+        textAnchor="middle"
+        fontSize="7.5"
+        fill="var(--muted)"
+      >
         A
       </text>
-      <text x="20" y="142" textAnchor="middle" fontSize="7.5" fill="#59685f">
+      <text
+        x="20"
+        y="142"
+        textAnchor="middle"
+        fontSize="7.5"
+        fill="var(--muted)"
+      >
         H
       </text>
       {wellCircles.map((w) => (
@@ -1293,6 +1342,7 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
           cy={w.cy}
           r="4.2"
           fill={w.fill}
+          fillOpacity={w.fillOpacity}
           stroke={w.stroke}
           strokeWidth={w.sw}
         />
@@ -1303,7 +1353,7 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9.5"
         fontWeight="700"
-        fill={strokeFor(edgeState)}
+        fill={themeInk(edgeState)}
       >
         {!edgeChecked
           ? layoutVerified
@@ -1313,7 +1363,13 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
             ? `Edge ${edgeDriftPct !== null ? `${edgeDriftPct >= 0 ? "+" : ""}${edgeDriftPct.toFixed(1)}%` : "+28%"} (CV ${edgeCvPct?.toFixed(1) ?? ">5"}%)`
             : `Uniform plate (CV ${edgeCvPct?.toFixed(1) ?? "<5"}%)`}
       </text>
-      <text x="107" y="185" textAnchor="middle" fontSize="8.8" fill="#44524a">
+      <text
+        x="107"
+        y="185"
+        textAnchor="middle"
+        fontSize="8.8"
+        fill="var(--muted)"
+      >
         {spikeChecked && spikeRecPct !== null
           ? `Spike rec: ${spikeRecPct.toFixed(1)}%`
           : closeoutLogged
@@ -1328,8 +1384,16 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
         width="230"
         height="188"
         rx="8"
-        fill="#1c2822"
-        stroke="#103a2d"
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(
+          hookJump || blankFail
+            ? "alert"
+            : r2Fail
+              ? "warn"
+              : plateRead
+                ? "ok"
+                : "neutral",
+        )}
         strokeWidth="1.8"
       />
       <text
@@ -1338,7 +1402,7 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="10.5"
         fontWeight="700"
-        fill="#e5f0e8"
+        fill="var(--graph-text)"
       >
         4PL Calibration Curve (OD450)
       </text>
@@ -1348,25 +1412,25 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
         width="192"
         height="112"
         rx="4"
-        fill="#10221c"
-        stroke="#3c5e50"
+        fill="var(--graph-bg)"
+        stroke="var(--graph-border)"
       />
-      <line x1="238" y1="148" x2="422" y2="148" stroke="#3c5e50" />
+      <line x1="238" y1="148" x2="422" y2="148" stroke="var(--graph-axis)" />
       <line
         x1="238"
         y1="98"
         x2="422"
         y2="98"
-        stroke="#2d4c40"
+        stroke="var(--graph-grid)"
         strokeDasharray="3 3"
       />
-      <text x="230" y="52" textAnchor="end" fontSize="7.5" fill="#c7d4cc">
+      <text x="230" y="52" textAnchor="end" fontSize="7.5" fill="var(--muted)">
         3.0
       </text>
-      <text x="230" y="101" textAnchor="end" fontSize="7.5" fill="#c7d4cc">
+      <text x="230" y="101" textAnchor="end" fontSize="7.5" fill="var(--muted)">
         1.5
       </text>
-      <text x="230" y="150" textAnchor="end" fontSize="7.5" fill="#c7d4cc">
+      <text x="230" y="150" textAnchor="end" fontSize="7.5" fill="var(--muted)">
         0.0
       </text>
       {plateRead ? (
@@ -1377,7 +1441,7 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
               y1={odToY(blankOd ?? 0.34)}
               x2="422"
               y2={odToY(blankOd ?? 0.34)}
-              stroke="#ff9a92"
+              stroke="var(--legend-secondary)"
               strokeWidth="1.4"
               strokeDasharray="4 2"
             />
@@ -1385,7 +1449,7 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
           <polyline
             points={fourPlPts.join(" ")}
             fill="none"
-            stroke={r2Fail || blankFail ? "#f3c97b" : "#b6d978"}
+            stroke={r2Fail || blankFail ? "var(--warn-ink)" : "var(--pine)"}
             strokeWidth="2.2"
           />
           {hookJump && (
@@ -1393,7 +1457,7 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
               <polyline
                 points={hookArmPts.join(" ")}
                 fill="none"
-                stroke="#ff9a92"
+                stroke="var(--legend-secondary)"
                 strokeWidth="2.2"
                 strokeDasharray="4 2"
               />
@@ -1401,7 +1465,7 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
                 cx="412"
                 cy={odToY(effNeatOd ?? 0.42)}
                 r="3.8"
-                fill="#ff9a92"
+                fill="var(--legend-secondary)"
               />
               <text
                 x="398"
@@ -1409,7 +1473,7 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
                 textAnchor="middle"
                 fontSize="8.5"
                 fontWeight="700"
-                fill="#ff9a92"
+                fill="var(--alert-ink)"
               >
                 HOOK ARM
               </text>
@@ -1420,8 +1484,8 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
               cx="352"
               cy={odToY(effNeatOd)}
               r="3.6"
-              fill="#8fb8de"
-              stroke="#ffffff"
+              fill="var(--legend-tertiary)"
+              stroke="var(--graph-bg)"
               strokeWidth="0.9"
             />
           )}
@@ -1431,7 +1495,7 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
           <polyline
             points={fourPlPts.join(" ")}
             fill="none"
-            stroke="#3c5e50"
+            stroke="var(--graph-border)"
             strokeWidth="1.4"
             strokeDasharray="4 4"
           />
@@ -1440,7 +1504,7 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
             y="102"
             textAnchor="middle"
             fontSize="9.5"
-            fill="#c7d4cc"
+            fill="var(--muted)"
           >
             Read OD450 to plot 4PL fit
           </text>
@@ -1452,13 +1516,19 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="10"
         fontWeight="700"
-        fill="#ffffff"
+        fill="var(--graph-text)"
       >
         {plateRead
           ? `R² ${fourPlR2 !== null ? fourPlR2.toFixed(4) : "—"} · Blank ${blankOd !== null ? blankOd.toFixed(3) : "—"}`
           : "Gate: R² ≥ 0.996 · Blank < 0.060"}
       </text>
-      <text x="323" y="191" textAnchor="middle" fontSize="9" fill="#c7d4cc">
+      <text
+        x="323"
+        y="191"
+        textAnchor="middle"
+        fontSize="9"
+        fill="var(--muted)"
+      >
         {plateRead && effNeatOd !== null
           ? `Neat OD450 = ${effNeatOd.toFixed(3)} · 8-pt (0–2000 pg/mL)`
           : "Dual-wavelength 450 − 570 nm"}
@@ -1471,8 +1541,8 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
         width="180"
         height="108"
         rx="8"
-        fill="#ffffff"
-        stroke={strokeFor(dilState)}
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(dilState)}
         strokeWidth="1.6"
       />
       <text
@@ -1481,11 +1551,11 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="10"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Serial Dilution OD450
       </text>
-      <line x1="462" y1="92" x2="610" y2="92" stroke="#87978d" />
+      <line x1="462" y1="92" x2="610" y2="92" stroke="var(--graph-axis)" />
       {[
         { label: "Neat", x: 474, od: effNeatOd, alert: hookJump },
         { label: "1:10", x: 522, od: effDil10Od, alert: hookJump },
@@ -1500,8 +1570,8 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
               width="28"
               height={barMaxH}
               rx="3"
-              fill="#f1f5f0"
-              stroke="#c7d4cc"
+              fill="var(--wash)"
+              stroke="var(--graph-border)"
             />
             {bh > 0 && (
               <rect
@@ -1510,7 +1580,7 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
                 width="26"
                 height={bh}
                 rx="2"
-                fill={bar.alert ? "#9a3029" : "#174b3a"}
+                fill={bar.alert ? "var(--legend-secondary)" : "var(--pine)"}
               />
             )}
             <text
@@ -1519,7 +1589,7 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
               textAnchor="middle"
               fontSize="8.5"
               fontWeight="600"
-              fill="#44524a"
+              fill="var(--muted)"
             >
               {bar.label}
             </text>
@@ -1533,7 +1603,7 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
           textAnchor="middle"
           fontSize="8.8"
           fontWeight="700"
-          fill="#9a3029"
+          fill="var(--alert-ink)"
         >
           HOOK JUMP ↑ (~{foldJump?.toFixed(0) ?? "100"}×)
         </text>
@@ -1545,7 +1615,7 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
           textAnchor="middle"
           fontSize="8.5"
           fontWeight={dilFloorFail ? "700" : "600"}
-          fill={strokeFor(dilState)}
+          fill={themeInk(dilState)}
         >
           {!dilChecked
             ? "Run 1:10 & 1:100 check"
@@ -1562,8 +1632,8 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
         width="180"
         height="74"
         rx="8"
-        fill={fillFor(washState)}
-        stroke={strokeFor(washState)}
+        fill={themeFill(washState)}
+        stroke={adaptiveThemeStroke(washState)}
         strokeWidth="1.6"
       />
       <text
@@ -1572,7 +1642,7 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="10"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Wash Residual & Blank
       </text>
@@ -1582,8 +1652,8 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
         width="148"
         height="12"
         rx="3"
-        fill="#ffffff"
-        stroke="#87978d"
+        fill="var(--paper)"
+        stroke="var(--graph-border)"
       />
       {washBarW > 0 && (
         <rect
@@ -1592,7 +1662,7 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
           width={Math.max(3, washBarW - 2)}
           height="10"
           rx="2"
-          fill={washFail ? "#9a3029" : "#174b3a"}
+          fill={washFail ? "var(--legend-secondary)" : "var(--pine)"}
         />
       )}
       <line
@@ -1600,7 +1670,7 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
         y1="151"
         x2="480"
         y2="167"
-        stroke="#1c2822"
+        stroke="var(--graph-axis)"
         strokeWidth="1.4"
         strokeDasharray="2 2"
       />
@@ -1610,7 +1680,7 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9"
         fontWeight="700"
-        fill={strokeFor(washState)}
+        fill={themeInk(washState)}
       >
         {!washChecked
           ? blankFail
@@ -1620,7 +1690,13 @@ export function buildElisaAssayView(run: BenchRun): SchematicView {
             ? `${washResidualUl !== null ? `${washResidualUl.toFixed(1)} µL` : "High"} · r=${neighborR !== null ? neighborR.toFixed(2) : "—"}`
             : `${washResidualUl !== null ? `${washResidualUl.toFixed(1)} µL` : "≤3 µL"} · Sub ${subBlankOd !== null ? subBlankOd.toFixed(3) : "clean"}`}
       </text>
-      <text x="536" y="195" textAnchor="middle" fontSize="8.5" fill="#44524a">
+      <text
+        x="536"
+        y="195"
+        textAnchor="middle"
+        fontSize="8.5"
+        fill="var(--muted)"
+      >
         {washChecked
           ? washFail
             ? "Neighbor conjugate bleed"
@@ -1872,8 +1948,8 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         width="258"
         height="188"
         rx="8"
-        fill="#ffffff"
-        stroke={strokeFor(
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(
           cyl1State === "alert" || planarityOffSpec ? "alert" : shieldPlanState,
         )}
         strokeWidth="1.6"
@@ -1884,27 +1960,48 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="10.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Hydraulic Compression Frame
       </text>
 
       {/* Press structural tie columns & crosshead */}
-      <rect x="30" y="44" width="128" height="10" rx="2" fill="#44524a" />
-      <rect x="34" y="54" width="8" height="114" fill="#59685f" />
-      <rect x="146" y="54" width="8" height="114" fill="#59685f" />
-      <rect x="30" y="164" width="128" height="12" rx="2" fill="#44524a" />
+      <rect
+        x="30"
+        y="44"
+        width="128"
+        height="10"
+        rx="2"
+        fill="var(--graph-axis)"
+      />
+      <rect x="34" y="54" width="8" height="114" fill="var(--graph-border)" />
+      <rect x="146" y="54" width="8" height="114" fill="var(--graph-border)" />
+      <rect
+        x="30"
+        y="164"
+        width="128"
+        height="12"
+        rx="2"
+        fill="var(--graph-axis)"
+      />
 
       {/* Hydraulic ram & upper bearing platen */}
-      <rect x="84" y="54" width="20" height="12" fill="#87978d" />
-      <rect x="64" y="66" width="60" height="6" rx="1" fill="#44524a" />
+      <rect x="84" y="54" width="20" height="12" fill="var(--graph-border)" />
+      <rect
+        x="64"
+        y="66"
+        width="60"
+        height="6"
+        rx="1"
+        fill="var(--graph-axis)"
+      />
 
       {/* Top elastomeric cap (visibly skewed ONLY if planarityOffSpec) */}
       {planarityOffSpec ? (
         <polygon
           points="68,72 120,76 120,81 68,77"
-          fill="#fbeae9"
-          stroke="#9a3029"
+          fill="var(--alert-bg)"
+          stroke="var(--legend-secondary)"
           strokeWidth="1.4"
         />
       ) : (
@@ -1913,8 +2010,8 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
           y="72"
           width="52"
           height="5"
-          fill="#d9e3d9"
-          stroke="#44524a"
+          fill="var(--wash)"
+          stroke="var(--graph-axis)"
           strokeWidth="1"
         />
       )}
@@ -1928,17 +2025,17 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         rx="2"
         fill={
           cyl1Eccentric || cyl1BelowTarget
-            ? "#f6e7e5"
+            ? "var(--alert-bg)"
             : cyl1Tested
-              ? "#e8f1eb"
-              : "#eaefeb"
+              ? "var(--ok-bg)"
+              : "var(--wash)"
         }
         stroke={
           cyl1Eccentric || cyl1BelowTarget
-            ? "#9a3029"
+            ? "var(--legend-secondary)"
             : cyl1Tested
-              ? "#174b3a"
-              : "#44524a"
+              ? "var(--pine)"
+              : "var(--graph-axis)"
         }
         strokeWidth="1.6"
       />
@@ -1948,8 +2045,8 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         y="159"
         width="52"
         height="5"
-        fill="#d9e3d9"
-        stroke="#44524a"
+        fill="var(--wash)"
+        stroke="var(--graph-axis)"
         strokeWidth="1"
       />
 
@@ -1960,13 +2057,13 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
             <polyline
               points="72,78 96,112 118,150"
               fill="none"
-              stroke="#9a3029"
+              stroke="var(--legend-secondary)"
               strokeWidth="2.1"
             />
             <polyline
               points="78,79 86,104 74,132"
               fill="none"
-              stroke="#9a3029"
+              stroke="var(--legend-secondary)"
               strokeWidth="1.5"
               strokeDasharray="3 2"
             />
@@ -1976,8 +2073,8 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
               width="42"
               height="13"
               rx="2"
-              fill="#ffffff"
-              fillOpacity="0.88"
+              fill="var(--paper)"
+              fillOpacity="0.92"
             />
             <text
               x="94"
@@ -1985,7 +2082,7 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
               textAnchor="middle"
               fontSize="8"
               fontWeight="700"
-              fill="#9a3029"
+              fill="var(--alert-ink)"
             >
               Type 4/5
             </text>
@@ -1995,13 +2092,17 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
             <polyline
               points="70,79 94,116 118,79"
               fill="none"
-              stroke={cyl1BelowTarget ? "#9a3029" : "#174b3a"}
+              stroke={
+                cyl1BelowTarget ? "var(--legend-secondary)" : "var(--pine)"
+              }
               strokeWidth="1.8"
             />
             <polyline
               points="70,157 94,120 118,157"
               fill="none"
-              stroke={cyl1BelowTarget ? "#9a3029" : "#174b3a"}
+              stroke={
+                cyl1BelowTarget ? "var(--legend-secondary)" : "var(--pine)"
+              }
               strokeWidth="1.8"
             />
             <rect
@@ -2010,8 +2111,8 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
               width="42"
               height="13"
               rx="2"
-              fill="#ffffff"
-              fillOpacity="0.88"
+              fill="var(--paper)"
+              fillOpacity="0.92"
             />
             <text
               x="94"
@@ -2019,7 +2120,7 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
               textAnchor="middle"
               fontSize="8"
               fontWeight="700"
-              fill={cyl1BelowTarget ? "#9a3029" : "#174b3a"}
+              fill={cyl1BelowTarget ? "var(--alert-ink)" : "var(--ok-ink)"}
             >
               Type 1/2
             </text>
@@ -2033,9 +2134,9 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         width="98"
         height="104"
         rx="4"
-        fill={shieldEngaged ? "#e5f0e8" : "none"}
+        fill={shieldEngaged ? "var(--ok-bg)" : "none"}
         fillOpacity={shieldEngaged ? "0.26" : "0"}
-        stroke={shieldEngaged ? "#174b3a" : "#87978d"}
+        stroke={shieldEngaged ? "var(--pine)" : "var(--graph-border)"}
         strokeWidth={shieldEngaged ? "1.6" : "1.2"}
         strokeDasharray={shieldEngaged ? undefined : "4 3"}
       />
@@ -2045,25 +2146,37 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9"
         fontWeight="700"
-        fill={shieldEngaged ? "#174b3a" : "#59685f"}
+        fill={shieldEngaged ? "var(--ok-ink)" : "var(--muted)"}
       >
         {shieldEngaged ? "Safety shield: CLOSED" : "Safety shield: open"}
       </text>
 
       {/* Press & Cylinder telemetry column */}
-      <text x="166" y="58" fontSize="9" fontWeight="700" fill="#1c2822">
+      <text
+        x="166"
+        y="58"
+        fontSize="9"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         Curing/Dims
       </text>
       <text
         x="166"
         y="71"
         fontSize="8.8"
-        fill={curingVerified ? "#174b3a" : "#59685f"}
+        fill={curingVerified ? "var(--ok-ink)" : "var(--muted)"}
       >
         {curingVerified ? "28d · 150×300" : "Not checked"}
       </text>
 
-      <text x="166" y="90" fontSize="9" fontWeight="700" fill="#1c2822">
+      <text
+        x="166"
+        y="90"
+        fontSize="9"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         Cyl #1 f&apos;c
       </text>
       <text
@@ -2071,12 +2184,18 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         y="103"
         fontSize="9.5"
         fontWeight="700"
-        fill={strokeFor(cyl1State)}
+        fill={themeInk(cyl1State)}
       >
         {cyl1Fc !== null ? `${cyl1Fc.toFixed(1)} MPa` : "Not run"}
       </text>
 
-      <text x="166" y="122" fontSize="9" fontWeight="700" fill="#1c2822">
+      <text
+        x="166"
+        y="122"
+        fontSize="9"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         Comp #2
       </text>
       <text
@@ -2084,12 +2203,24 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         y="135"
         fontSize="9.5"
         fontWeight="700"
-        fill={!compTested ? "#59685f" : compBelowTarget ? "#9a3029" : "#174b3a"}
+        fill={
+          !compTested
+            ? "var(--muted)"
+            : compBelowTarget
+              ? "var(--alert-ink)"
+              : "var(--ok-ink)"
+        }
       >
         {compFc !== null ? `${compFc.toFixed(1)} MPa` : "Not run"}
       </text>
 
-      <text x="166" y="154" fontSize="9" fontWeight="700" fill="#1c2822">
+      <text
+        x="166"
+        y="154"
+        fontSize="9"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         Batch w/c
       </text>
       <text
@@ -2097,7 +2228,13 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         y="167"
         fontSize="9"
         fontWeight="700"
-        fill={batchHighWc ? "#9a3029" : batchReviewed ? "#174b3a" : "#59685f"}
+        fill={
+          batchHighWc
+            ? "var(--alert-ink)"
+            : batchReviewed
+              ? "var(--ok-ink)"
+              : "var(--muted)"
+        }
       >
         {batchReviewed
           ? `${wcRatio !== null ? wcRatio.toFixed(2) : "—"} · ${slumpMm ?? "—"}mm`
@@ -2110,7 +2247,11 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         fontSize="8.8"
         fontWeight="700"
         fill={
-          pressHold ? "#7a4d0b" : pressDepressurized ? "#174b3a" : "#59685f"
+          pressHold
+            ? "var(--warn-ink)"
+            : pressDepressurized
+              ? "var(--ok-ink)"
+              : "var(--muted)"
         }
       >
         {pressHold
@@ -2127,8 +2268,8 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         width="344"
         height="188"
         rx="8"
-        fill="#ffffff"
-        stroke={strokeFor(
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(
           coverShallow || upvHoneycomb
             ? "alert"
             : upvModerate
@@ -2145,7 +2286,7 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="10.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Mock Slab Cross-Section · Cover & UPV (250 mm)
       </text>
@@ -2157,8 +2298,8 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         width="296"
         height="94"
         rx="4"
-        fill="#edf2ee"
-        stroke="#44524a"
+        fill="var(--wash)"
+        stroke="var(--graph-axis)"
         strokeWidth="1.5"
       />
       {/* 40 mm minimum cover durability line */}
@@ -2167,7 +2308,9 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         y1="76"
         x2="602"
         y2="76"
-        stroke={coverShallow ? "#9a3029" : "#245582"}
+        stroke={
+          coverShallow ? "var(--legend-secondary)" : "var(--legend-tertiary)"
+        }
         strokeWidth="1.2"
         strokeDasharray="4 3"
       />
@@ -2177,7 +2320,7 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         textAnchor="end"
         fontSize="8"
         fontWeight="700"
-        fill={coverShallow ? "#9a3029" : "#245582"}
+        fill={coverShallow ? "var(--alert-ink)" : "var(--avail-ink)"}
       >
         40 mm cover spec
       </text>
@@ -2189,9 +2332,13 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
           cx={bx}
           cy={rebarY}
           r="6"
-          fill={coverShallow ? "#fbeae9" : "#44524a"}
+          fill={coverShallow ? "var(--alert-bg)" : "var(--graph-axis)"}
           stroke={
-            coverShallow ? "#9a3029" : coverScanned ? "#174b3a" : "#1c2822"
+            coverShallow
+              ? "var(--legend-secondary)"
+              : coverScanned
+                ? "var(--pine)"
+                : "var(--graph-text)"
           }
           strokeWidth={coverShallow ? "2" : "1.4"}
         />
@@ -2205,7 +2352,7 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
             y1="52"
             x2="315"
             y2={rebarY - 6}
-            stroke={coverShallow ? "#9a3029" : "#174b3a"}
+            stroke={coverShallow ? "var(--legend-secondary)" : "var(--pine)"}
             strokeWidth="1.6"
           />
           <text
@@ -2213,7 +2360,7 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
             y={coverShallow ? "62" : "70"}
             fontSize="8"
             fontWeight="700"
-            fill={coverShallow ? "#9a3029" : "#174b3a"}
+            fill={coverShallow ? "var(--alert-ink)" : "var(--ok-ink)"}
           >
             {minCoverMm !== null ? `${minCoverMm.toFixed(0)}mm` : ""}
           </text>
@@ -2227,8 +2374,8 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         width="12"
         height="24"
         rx="2"
-        fill={fillFor(upvState)}
-        stroke={strokeFor(upvState)}
+        fill={themeFill(upvState)}
+        stroke={adaptiveThemeStroke(upvState)}
         strokeWidth="1.4"
       />
       <rect
@@ -2237,14 +2384,26 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         width="12"
         height="24"
         rx="2"
-        fill={fillFor(upvState)}
-        stroke={strokeFor(upvState)}
+        fill={themeFill(upvState)}
+        stroke={adaptiveThemeStroke(upvState)}
         strokeWidth="1.4"
       />
-      <text x="300" y="143" textAnchor="middle" fontSize="8" fill="#59685f">
+      <text
+        x="300"
+        y="143"
+        textAnchor="middle"
+        fontSize="8"
+        fill="var(--muted)"
+      >
         Tx
       </text>
-      <text x="608" y="143" textAnchor="middle" fontSize="8" fill="#59685f">
+      <text
+        x="608"
+        y="143"
+        textAnchor="middle"
+        fontSize="8"
+        fill="var(--muted)"
+      >
         Rx
       </text>
 
@@ -2257,19 +2416,43 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
             cy="120"
             rx="44"
             ry="18"
-            fill="#fbeae9"
-            stroke="#9a3029"
+            fill="var(--alert-bg)"
+            stroke="var(--legend-secondary)"
             strokeWidth="1.5"
             strokeDasharray="3 2"
           />
-          <circle cx="436" cy="118" r="4" fill="#ffffff" stroke="#9a3029" />
-          <circle cx="452" cy="124" r="5" fill="#ffffff" stroke="#9a3029" />
-          <circle cx="470" cy="116" r="4.2" fill="#ffffff" stroke="#9a3029" />
-          <circle cx="458" cy="112" r="3.2" fill="#ffffff" stroke="#9a3029" />
+          <circle
+            cx="436"
+            cy="118"
+            r="4"
+            fill="var(--paper)"
+            stroke="var(--legend-secondary)"
+          />
+          <circle
+            cx="452"
+            cy="124"
+            r="5"
+            fill="var(--paper)"
+            stroke="var(--legend-secondary)"
+          />
+          <circle
+            cx="470"
+            cy="116"
+            r="4.2"
+            fill="var(--paper)"
+            stroke="var(--legend-secondary)"
+          />
+          <circle
+            cx="458"
+            cy="112"
+            r="3.2"
+            fill="var(--paper)"
+            stroke="var(--legend-secondary)"
+          />
           <path
             d="M306,120 L404,120 Q454,96 504,120 L602,120"
             fill="none"
-            stroke="#9a3029"
+            stroke="var(--legend-secondary)"
             strokeWidth="1.8"
             strokeDasharray="4 3"
           />
@@ -2279,7 +2462,7 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
             textAnchor="middle"
             fontSize="8.5"
             fontWeight="700"
-            fill="#9a3029"
+            fill="var(--alert-ink)"
           >
             HONEYCOMB VOID (Zone B2)
           </text>
@@ -2290,7 +2473,9 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
           y1="120"
           x2="602"
           y2="120"
-          stroke={upvRun ? strokeFor(upvState) : "#87978d"}
+          stroke={
+            upvRun ? adaptiveThemeStroke(upvState) : "var(--graph-border)"
+          }
           strokeWidth={upvRun ? "2" : "1.3"}
           strokeDasharray={upvRun ? "8 4" : "3 4"}
         />
@@ -2303,8 +2488,8 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         width="150"
         height="38"
         rx="5"
-        fill={fillFor(coverState)}
-        stroke={strokeFor(coverState)}
+        fill={themeFill(coverState)}
+        stroke={adaptiveThemeStroke(coverState)}
       />
       <text
         x="373"
@@ -2312,7 +2497,7 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Rebar Cover Meter
       </text>
@@ -2322,7 +2507,7 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9.2"
         fontWeight="700"
-        fill={strokeFor(coverState)}
+        fill={themeInk(coverState)}
       >
         {!coverScanned
           ? "Not scanned"
@@ -2337,8 +2522,8 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         width="152"
         height="38"
         rx="5"
-        fill={fillFor(upvState)}
-        stroke={strokeFor(upvState)}
+        fill={themeFill(upvState)}
+        stroke={adaptiveThemeStroke(upvState)}
       />
       <text
         x="534"
@@ -2346,7 +2531,7 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         UPV Consolidation
       </text>
@@ -2356,7 +2541,7 @@ export function buildConcreteRebarView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9.2"
         fontWeight="700"
-        fill={strokeFor(upvState)}
+        fill={themeInk(upvState)}
       >
         {!upvRun
           ? "Not run"
@@ -2615,8 +2800,8 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         width="364"
         height="110"
         rx="8"
-        fill="#ffffff"
-        stroke={strokeFor(
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(
           breakerState === "alert" ||
             relayState === "alert" ||
             ctState === "alert"
@@ -2631,7 +2816,7 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="10.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Dual-Inverter 480 V AC Bus & 52-T Tie
       </text>
@@ -2643,8 +2828,8 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         width="84"
         height="52"
         rx="5"
-        fill={fillFor(vfChecked ? "ok" : "neutral")}
-        stroke={strokeFor(vfChecked ? "ok" : "neutral")}
+        fill={themeFill(vfChecked ? "ok" : "neutral")}
+        stroke={adaptiveThemeStroke(vfChecked ? "ok" : "neutral")}
         strokeWidth="1.5"
       />
       <text
@@ -2653,14 +2838,26 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Inverter A
       </text>
-      <text x="66" y="71" textAnchor="middle" fontSize="8.8" fill="#174b3a">
+      <text
+        x="66"
+        y="71"
+        textAnchor="middle"
+        fontSize="8.8"
+        fill="var(--ok-ink)"
+      >
         {busAV !== null ? `${busAV.toFixed(1)} V` : "Bus A"}
       </text>
-      <text x="66" y="84" textAnchor="middle" fontSize="8.5" fill="#44524a">
+      <text
+        x="66"
+        y="84"
+        textAnchor="middle"
+        fontSize="8.5"
+        fill="var(--muted)"
+      >
         {busAHZ !== null ? `${busAHZ.toFixed(2)} Hz` : "V/f pending"}
       </text>
 
@@ -2671,8 +2868,8 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         width="84"
         height="52"
         rx="5"
-        fill={fillFor(vfChecked ? "ok" : "neutral")}
-        stroke={strokeFor(vfChecked ? "ok" : "neutral")}
+        fill={themeFill(vfChecked ? "ok" : "neutral")}
+        stroke={adaptiveThemeStroke(vfChecked ? "ok" : "neutral")}
         strokeWidth="1.5"
       />
       <text
@@ -2681,14 +2878,26 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Inverter B
       </text>
-      <text x="326" y="71" textAnchor="middle" fontSize="8.8" fill="#174b3a">
+      <text
+        x="326"
+        y="71"
+        textAnchor="middle"
+        fontSize="8.8"
+        fill="var(--ok-ink)"
+      >
         {busBV !== null ? `${busBV.toFixed(1)} V` : "Bus B"}
       </text>
-      <text x="326" y="84" textAnchor="middle" fontSize="8.5" fill="#44524a">
+      <text
+        x="326"
+        y="84"
+        textAnchor="middle"
+        fontSize="8.5"
+        fill="var(--muted)"
+      >
         {busBHZ !== null ? `${busBHZ.toFixed(2)} Hz` : "V/f pending"}
       </text>
 
@@ -2698,7 +2907,7 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         y1="66"
         x2="168"
         y2="66"
-        stroke="#1c2822"
+        stroke="var(--graph-axis)"
         strokeWidth="2.4"
       />
       <line
@@ -2706,7 +2915,7 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         y1="66"
         x2="284"
         y2="66"
-        stroke="#1c2822"
+        stroke="var(--graph-axis)"
         strokeWidth="2.4"
       />
 
@@ -2715,12 +2924,12 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         cx="142"
         cy="66"
         r="9"
-        fill="#ffffff"
-        stroke={ctInspected ? "#174b3a" : "#59685f"}
+        fill="var(--paper)"
+        stroke={ctInspected ? "var(--pine)" : "var(--graph-border)"}
         strokeWidth="1.8"
       />
-      <circle cx="136" cy="59" r="2.2" fill="#174b3a" />
-      <text x="142" y="51" textAnchor="middle" fontSize="8" fill="#44524a">
+      <circle cx="136" cy="59" r="2.2" fill="var(--pine)" />
+      <text x="142" y="51" textAnchor="middle" fontSize="8" fill="var(--muted)">
         CT-A
       </text>
 
@@ -2729,15 +2938,21 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         cx="250"
         cy="66"
         r="9"
-        fill={ctInverted ? "#fbeae9" : "#ffffff"}
-        stroke={ctInverted ? "#9a3029" : ctInspected ? "#174b3a" : "#59685f"}
+        fill={ctInverted ? "var(--alert-bg)" : "var(--paper)"}
+        stroke={
+          ctInverted
+            ? "var(--legend-secondary)"
+            : ctInspected
+              ? "var(--pine)"
+              : "var(--graph-border)"
+        }
         strokeWidth="1.8"
       />
       <circle
         cx={ctInverted ? "244" : "256"}
         cy="59"
         r="2.4"
-        fill={ctInverted ? "#9a3029" : "#174b3a"}
+        fill={ctInverted ? "var(--legend-secondary)" : "var(--pine)"}
       />
       <text
         x="250"
@@ -2745,7 +2960,7 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="8"
         fontWeight={ctInverted ? "700" : "400"}
-        fill={ctInverted ? "#9a3029" : "#44524a"}
+        fill={ctInverted ? "var(--alert-ink)" : "var(--muted)"}
       >
         {ctInverted ? "CT-B 180°!" : "CT-B"}
       </text>
@@ -2757,8 +2972,8 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         width="56"
         height="32"
         rx="4"
-        fill={fillFor(breakerState)}
-        stroke={strokeFor(breakerState)}
+        fill={themeFill(breakerState)}
+        stroke={adaptiveThemeStroke(breakerState)}
         strokeWidth="1.6"
       />
       {breakerClosed ? (
@@ -2767,19 +2982,29 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
           y1="66"
           x2="218"
           y2="66"
-          stroke="#174b3a"
+          stroke="var(--pine)"
           strokeWidth="2.8"
         />
       ) : (
         <>
-          <circle cx="178" cy="66" r="2.4" fill={strokeFor(breakerState)} />
-          <circle cx="214" cy="66" r="2.4" fill={strokeFor(breakerState)} />
+          <circle
+            cx="178"
+            cy="66"
+            r="2.4"
+            fill={adaptiveThemeStroke(breakerState)}
+          />
+          <circle
+            cx="214"
+            cy="66"
+            r="2.4"
+            fill={adaptiveThemeStroke(breakerState)}
+          />
           <line
             x1="178"
             y1="66"
             x2="208"
             y2="55"
-            stroke={strokeFor(breakerState)}
+            stroke={adaptiveThemeStroke(breakerState)}
             strokeWidth="2.2"
           />
         </>
@@ -2790,7 +3015,7 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="8.2"
         fontWeight="700"
-        fill={strokeFor(breakerState)}
+        fill={themeInk(breakerState)}
       >
         {tripOutOfPhase || trip87b
           ? "52-T TRIP"
@@ -2803,13 +3028,13 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
       <polyline
         points="142,75 142,107 154,107"
         fill="none"
-        stroke={strokeFor(relayState)}
+        stroke={adaptiveThemeStroke(relayState)}
         strokeWidth="1.3"
       />
       <polyline
         points="250,75 250,107 238,107"
         fill="none"
-        stroke={strokeFor(ctInverted ? "alert" : relayState)}
+        stroke={adaptiveThemeStroke(ctInverted ? "alert" : relayState)}
         strokeWidth="1.3"
       />
       <rect
@@ -2818,8 +3043,8 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         width="84"
         height="24"
         rx="4"
-        fill={fillFor(relayState)}
-        stroke={strokeFor(relayState)}
+        fill={themeFill(relayState)}
+        stroke={adaptiveThemeStroke(relayState)}
         strokeWidth="1.4"
       />
       <text
@@ -2828,7 +3053,7 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="8.8"
         fontWeight="700"
-        fill={strokeFor(relayState)}
+        fill={themeInk(relayState)}
       >
         {!relayProbed && !trip87b
           ? "87B: standby"
@@ -2844,8 +3069,8 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         width="364"
         height="72"
         rx="8"
-        fill={fillFor(droopState)}
-        stroke={strokeFor(droopState)}
+        fill={themeFill(droopState)}
+        stroke={adaptiveThemeStroke(droopState)}
         strokeWidth="1.5"
       />
       <text
@@ -2854,7 +3079,7 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9.8"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Parallel Q–V Droop VAR Sharing (kVAR)
       </text>
@@ -2866,8 +3091,8 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         width="196"
         height="11"
         rx="2"
-        fill="#ffffff"
-        stroke="#87978d"
+        fill="var(--paper)"
+        stroke="var(--graph-border)"
       />
       <rect
         x="114"
@@ -2875,15 +3100,15 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         width="196"
         height="11"
         rx="2"
-        fill="#ffffff"
-        stroke="#87978d"
+        fill="var(--paper)"
+        stroke="var(--graph-border)"
       />
       <line
         x1={qZeroX}
         y1="152"
         x2={qZeroX}
         y2="183"
-        stroke="#1c2822"
+        stroke="var(--graph-axis)"
         strokeWidth="1.2"
       />
       <text
@@ -2892,7 +3117,7 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         textAnchor="end"
         fontSize="8.8"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Inv A (QA)
       </text>
@@ -2902,7 +3127,7 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         textAnchor="end"
         fontSize="8.8"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Inv B (QB)
       </text>
@@ -2914,7 +3139,7 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
           width={Math.max(3, Math.abs(qAPx))}
           height="9"
           rx="1.5"
-          fill={circVarAlert ? "#9a3029" : "#174b3a"}
+          fill={circVarAlert ? "var(--legend-secondary)" : "var(--pine)"}
         />
       )}
       {parallelActive && qBPx !== 0 && (
@@ -2924,7 +3149,7 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
           width={Math.max(3, Math.abs(qBPx))}
           height="9"
           rx="1.5"
-          fill={circVarAlert ? "#9a3029" : "#174b3a"}
+          fill={circVarAlert ? "var(--legend-secondary)" : "var(--pine)"}
         />
       )}
       <text
@@ -2932,7 +3157,7 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         y="163"
         fontSize="8.5"
         fontWeight="700"
-        fill={strokeFor(droopState)}
+        fill={themeInk(droopState)}
       >
         {parallelActive && qA !== null
           ? `${qA >= 0 ? "+" : ""}${qA.toFixed(1)}`
@@ -2943,7 +3168,7 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         y="179"
         fontSize="8.5"
         fontWeight="700"
-        fill={strokeFor(droopState)}
+        fill={themeInk(droopState)}
       >
         {parallelActive && qB !== null
           ? `${qB >= 0 ? "+" : ""}${qB.toFixed(1)}`
@@ -2955,7 +3180,7 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="8.8"
         fontWeight="700"
-        fill={strokeFor(droopState)}
+        fill={themeInk(droopState)}
       >
         {!droopAudited
           ? "Audit Q–V droop under parallel tie or standby"
@@ -2975,8 +3200,10 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         width="238"
         height="188"
         rx="8"
-        fill="#1c2822"
-        stroke="#103a2d"
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(
+          !syncChecked ? "neutral" : outOfSync ? "alert" : "ok",
+        )}
         strokeWidth="1.8"
       />
       <text
@@ -2985,7 +3212,7 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="10.5"
         fontWeight="700"
-        fill="#e5f0e8"
+        fill="var(--graph-text)"
       >
         Relay 25 Synchroscope (Δθ)
       </text>
@@ -2995,15 +3222,15 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         cx={dialCx}
         cy={dialCy}
         r={dialR}
-        fill="#10221c"
-        stroke="#3c5e50"
+        fill="var(--graph-bg)"
+        stroke="var(--graph-border)"
         strokeWidth="1.6"
       />
       {/* ±10° safe sync window wedge at 12 o'clock */}
       <path
         d={`M ${dialCx} ${dialCy} L ${(dialCx + dialR * Math.cos((-100 * Math.PI) / 180)).toFixed(1)} ${(dialCy + dialR * Math.sin((-100 * Math.PI) / 180)).toFixed(1)} A ${dialR} ${dialR} 0 0 1 ${(dialCx + dialR * Math.cos((-80 * Math.PI) / 180)).toFixed(1)} ${(dialCy + dialR * Math.sin((-80 * Math.PI) / 180)).toFixed(1)} Z`}
-        fill="#22553f"
-        fillOpacity="0.65"
+        fill="var(--ok-bg)"
+        fillOpacity="0.9"
       />
       {/* Reference tick labels */}
       <text
@@ -3012,7 +3239,7 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="8.5"
         fontWeight="700"
-        fill="#b6d978"
+        fill="var(--ok-ink)"
       >
         0° (±10°)
       </text>
@@ -3021,11 +3248,16 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         y={dialCy + 3}
         textAnchor="end"
         fontSize="8"
-        fill="#c7d4cc"
+        fill="var(--muted)"
       >
         −90°
       </text>
-      <text x={dialCx + dialR + 8} y={dialCy + 3} fontSize="8" fill="#c7d4cc">
+      <text
+        x={dialCx + dialR + 8}
+        y={dialCy + 3}
+        fontSize="8"
+        fill="var(--muted)"
+      >
         +90°
       </text>
       <line
@@ -3033,7 +3265,7 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         y1={dialCy - dialR}
         x2={dialCx}
         y2={dialCy - dialR + 8}
-        stroke="#b6d978"
+        stroke="var(--pine)"
         strokeWidth="1.5"
       />
 
@@ -3045,7 +3277,7 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
             y1={dialCy}
             x2={needleX.toFixed(1)}
             y2={needleY.toFixed(1)}
-            stroke={outOfSync ? "#ff9a92" : "#b6d978"}
+            stroke={outOfSync ? "var(--legend-secondary)" : "var(--pine)"}
             strokeWidth="2.8"
             strokeLinecap="round"
           />
@@ -3053,7 +3285,7 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
             cx={dialCx}
             cy={dialCy}
             r="4.5"
-            fill={outOfSync ? "#ff9a92" : "#b6d978"}
+            fill={outOfSync ? "var(--legend-secondary)" : "var(--pine)"}
           />
         </>
       ) : (
@@ -3063,11 +3295,11 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
             y1={dialCy}
             x2={dialCx}
             y2={dialCy - 36}
-            stroke="#8aa397"
+            stroke="var(--muted)"
             strokeWidth="1.6"
             strokeDasharray="4 3"
           />
-          <circle cx={dialCx} cy={dialCy} r="4" fill="#8aa397" />
+          <circle cx={dialCx} cy={dialCy} r="4" fill="var(--muted)" />
         </>
       )}
 
@@ -3077,7 +3309,13 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="10.5"
         fontWeight="700"
-        fill={outOfSync ? "#ff9a92" : syncChecked ? "#b6d978" : "#ffffff"}
+        fill={
+          outOfSync
+            ? "var(--alert-ink)"
+            : syncChecked
+              ? "var(--ok-ink)"
+              : "var(--graph-text)"
+        }
       >
         {!syncChecked
           ? "Δθ awaiting Relay 25 read"
@@ -3085,7 +3323,13 @@ export function buildMicrogridRelayView(run: BenchRun): SchematicView {
             ? `Δθ = ${deltaTheta !== null ? `${deltaTheta.toFixed(1)}°` : ">10°"} · OUT OF SYNC`
             : `Δθ = ${deltaTheta !== null ? `${deltaTheta.toFixed(1)}°` : "≤10°"} · IN SYNC`}
       </text>
-      <text x={dialCx} y="191" textAnchor="middle" fontSize="9" fill="#c7d4cc">
+      <text
+        x={dialCx}
+        y="191"
+        textAnchor="middle"
+        fontSize="9"
+        fill="var(--muted)"
+      >
         LOTO: {lotoVerified ? "verified" : "pending"} · Close cap ≤ 10°
       </text>
     </>
@@ -3409,8 +3653,10 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         width="178"
         height="188"
         rx="8"
-        fill="#ffffff"
-        stroke={strokeFor(strayLightAlert || denatured ? "alert" : setupState)}
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(
+          strayLightAlert || denatured ? "alert" : setupState,
+        )}
         strokeWidth="1.6"
       />
       <text
@@ -3419,7 +3665,7 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="10.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         340 nm UV-Vis Optics
       </text>
@@ -3431,8 +3677,8 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         width="40"
         height="30"
         rx="4"
-        fill={lampStandby ? "#f1f5f0" : "#fdf2e3"}
-        stroke={lampStandby ? "#87978d" : "#7a4d0b"}
+        fill={lampStandby ? "var(--wash)" : "var(--warn-bg)"}
+        stroke={lampStandby ? "var(--graph-border)" : "var(--warn-ink)"}
         strokeWidth="1.4"
       />
       <text
@@ -3441,11 +3687,11 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="8.5"
         fontWeight="700"
-        fill={lampStandby ? "#59685f" : "#7a4d0b"}
+        fill={lampStandby ? "var(--muted)" : "var(--warn-ink)"}
       >
         D2 Lamp
       </text>
-      <text x="42" y="73" textAnchor="middle" fontSize="8" fill="#59685f">
+      <text x="42" y="73" textAnchor="middle" fontSize="8" fill="var(--muted)">
         {lampStandby ? "OFF" : "340 nm"}
       </text>
 
@@ -3455,7 +3701,7 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         y1="63"
         x2="142"
         y2="63"
-        stroke={lampStandby ? "#87978d" : "#245582"}
+        stroke={lampStandby ? "var(--graph-border)" : "var(--legend-tertiary)"}
         strokeWidth={lampStandby ? "1.3" : "2.2"}
         strokeDasharray={lampStandby ? "3 3" : undefined}
       />
@@ -3465,7 +3711,7 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         <path
           d="M 62 56 Q 103 37 142 56"
           fill="none"
-          stroke="#9a3029"
+          stroke="var(--legend-secondary)"
           strokeWidth="1.6"
           strokeDasharray="3 2"
         />
@@ -3478,9 +3724,13 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         width="34"
         height="40"
         rx="3"
-        fill={strayLightAlert ? "#4d2a2a" : "#e8f3ee"}
+        fill={strayLightAlert ? "var(--alert-bg)" : "var(--ok-bg)"}
         stroke={
-          strayLightAlert ? "#9a3029" : blankZeroed ? "#174b3a" : "#59685f"
+          strayLightAlert
+            ? "var(--legend-secondary)"
+            : blankZeroed
+              ? "var(--pine)"
+              : "var(--graph-border)"
         }
         strokeWidth="1.6"
       />
@@ -3490,7 +3740,7 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="8.2"
         fontWeight="700"
-        fill={strayLightAlert ? "#ff9a92" : "#1c2822"}
+        fill={strayLightAlert ? "var(--alert-ink)" : "var(--graph-text)"}
       >
         1 cm
       </text>
@@ -3502,8 +3752,8 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         width="40"
         height="30"
         rx="4"
-        fill="#f1f5f0"
-        stroke="#44524a"
+        fill="var(--wash)"
+        stroke="var(--graph-axis)"
         strokeWidth="1.4"
       />
       <text
@@ -3512,7 +3762,7 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="8.8"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Det
       </text>
@@ -3524,8 +3774,10 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         width="60"
         height="20"
         rx="3"
-        fill={fillFor(denatured ? "alert" : tempEquil ? "ok" : "neutral")}
-        stroke={strokeFor(denatured ? "alert" : tempEquil ? "ok" : "neutral")}
+        fill={themeFill(denatured ? "alert" : tempEquil ? "ok" : "neutral")}
+        stroke={adaptiveThemeStroke(
+          denatured ? "alert" : tempEquil ? "ok" : "neutral",
+        )}
         strokeWidth="1.3"
       />
       <text
@@ -3534,7 +3786,7 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9"
         fontWeight="700"
-        fill={strokeFor(denatured ? "alert" : tempEquil ? "ok" : "neutral")}
+        fill={themeInk(denatured ? "alert" : tempEquil ? "ok" : "neutral")}
       >
         {tempC.toFixed(1)} °C
       </text>
@@ -3545,7 +3797,7 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         y="128"
         fontSize="9.2"
         fontWeight="700"
-        fill={blankZeroed ? "#174b3a" : "#59685f"}
+        fill={blankZeroed ? "var(--ok-ink)" : "var(--muted)"}
       >
         Blank: {blankZeroed ? "340 nm zeroed" : "Not zeroed"}
       </text>
@@ -3554,17 +3806,23 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         y="146"
         fontSize="9.2"
         fontWeight="700"
-        fill={strayLightAlert ? "#9a3029" : sweepRun ? "#174b3a" : "#59685f"}
+        fill={
+          strayLightAlert
+            ? "var(--alert-ink)"
+            : sweepRun
+              ? "var(--ok-ink)"
+              : "var(--muted)"
+        }
       >
         Peak A340:{" "}
         {maxA340 !== null
           ? `${maxA340.toFixed(2)} AU${maxA340 >= 1.95 ? "!" : ""}`
           : "—"}
       </text>
-      <text x="24" y="164" fontSize="9.2" fill="#44524a">
+      <text x="24" y="164" fontSize="9.2" fill="var(--muted)">
         Km_app: {appKm !== null ? `${appKm.toFixed(1)} µM` : "—"}
       </text>
-      <text x="24" y="182" fontSize="9.2" fill="#44524a">
+      <text x="24" y="182" fontSize="9.2" fill="var(--muted)">
         Vmax: {appVmax !== null ? `${appVmax.toFixed(1)} µM/m` : "—"}
       </text>
       <text
@@ -3572,20 +3830,28 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         y="196"
         fontSize="8.8"
         fontWeight="600"
-        fill={lampStandby ? "#174b3a" : "#59685f"}
+        fill={lampStandby ? "var(--ok-ink)" : "var(--muted)"}
       >
         {lampStandby ? "Lamp standby · rinsed" : "Lamp active"}
       </text>
 
-      {/* Center: Dark Console for M-M Sweep & 0-180 s Progress Curve */}
+      {/* Center: Console for M-M Sweep & 0-180 s Progress Curve */}
       <rect
         x="200"
         y="16"
         width="244"
         height="188"
         rx="8"
-        fill="#1c2822"
-        stroke="#103a2d"
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(
+          highAbsAlert || denatured || progressCurved
+            ? "alert"
+            : elevatedKm
+              ? "warn"
+              : sweepRun
+                ? "ok"
+                : "neutral",
+        )}
         strokeWidth="1.8"
       />
       <text
@@ -3594,7 +3860,7 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="10.5"
         fontWeight="700"
-        fill="#e5f0e8"
+        fill="var(--graph-text)"
       >
         Michaelis–Menten & Progress Trace
       </text>
@@ -3606,20 +3872,20 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         width="220"
         height="64"
         rx="4"
-        fill="#10221c"
-        stroke="#3c5e50"
+        fill="var(--graph-bg)"
+        stroke="var(--graph-border)"
       />
-      <line x1="224" y1="98" x2="424" y2="98" stroke="#3c5e50" />
-      <text x="218" y="51" fontSize="7.8" fill="#8aa397">
+      <line x1="224" y1="98" x2="424" y2="98" stroke="var(--graph-axis)" />
+      <text x="218" y="51" fontSize="7.8" fill="var(--muted)">
         v0
       </text>
-      <text x="424" y="51" textAnchor="end" fontSize="7.8" fill="#8aa397">
+      <text x="424" y="51" textAnchor="end" fontSize="7.8" fill="var(--muted)">
         v0([S]) 5–150 µM
       </text>
       <polyline
         points={refMmPts.join(" ")}
         fill="none"
-        stroke="#3c5e50"
+        stroke="var(--graph-border)"
         strokeWidth="1.2"
         strokeDasharray="3 3"
       />
@@ -3629,15 +3895,21 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
           fill="none"
           stroke={
             highAbsAlert || denatured
-              ? "#ff9a92"
+              ? "var(--legend-secondary)"
               : elevatedKm
-                ? "#f3c97b"
-                : "#b6d978"
+                ? "var(--warn-ink)"
+                : "var(--pine)"
           }
           strokeWidth="2.1"
         />
       ) : (
-        <text x="322" y="76" textAnchor="middle" fontSize="9" fill="#c7d4cc">
+        <text
+          x="322"
+          y="76"
+          textAnchor="middle"
+          fontSize="9"
+          fill="var(--muted)"
+        >
           Run 5-point substrate sweep
         </text>
       )}
@@ -3649,14 +3921,14 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         width="220"
         height="60"
         rx="4"
-        fill="#10221c"
-        stroke="#3c5e50"
+        fill="var(--graph-bg)"
+        stroke="var(--graph-border)"
       />
-      <line x1="224" y1="166" x2="424" y2="166" stroke="#3c5e50" />
-      <text x="218" y="123" fontSize="7.8" fill="#8aa397">
+      <line x1="224" y1="166" x2="424" y2="166" stroke="var(--graph-axis)" />
+      <text x="218" y="123" fontSize="7.8" fill="var(--muted)">
         [P]
       </text>
-      <text x="424" y="123" textAnchor="end" fontSize="7.8" fill="#8aa397">
+      <text x="424" y="123" textAnchor="end" fontSize="7.8" fill="var(--muted)">
         0–180 s (20 µM)
       </text>
       {progressChecked ? (
@@ -3666,14 +3938,14 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
             y1="166"
             x2="380"
             y2="124"
-            stroke="#3c5e50"
+            stroke="var(--graph-border)"
             strokeWidth="1.2"
             strokeDasharray="3 3"
           />
           <polyline
             points={progPts.join(" ")}
             fill="none"
-            stroke={progressCurved ? "#ff9a92" : "#b6d978"}
+            stroke={progressCurved ? "var(--legend-secondary)" : "var(--pine)"}
             strokeWidth="2.1"
           />
           {progressCurved && (
@@ -3683,14 +3955,20 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
               textAnchor="middle"
               fontSize="8.5"
               fontWeight="700"
-              fill="#ff9a92"
+              fill="var(--alert-ink)"
             >
               Curved tail
             </text>
           )}
         </>
       ) : (
-        <text x="322" y="146" textAnchor="middle" fontSize="9" fill="#8aa397">
+        <text
+          x="322"
+          y="146"
+          textAnchor="middle"
+          fontSize="9"
+          fill="var(--muted)"
+        >
           Inspect 0–180 s progress curve
         </text>
       )}
@@ -3702,7 +3980,7 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9.2"
         fontWeight="700"
-        fill="#ffffff"
+        fill="var(--graph-text)"
       >
         {progressChecked
           ? `R²(0–60s) ${r2_60?.toFixed(4) ?? "—"} · tail ${slopeRatio !== null ? `${(slopeRatio * 100).toFixed(0)}%` : "—"}${enzChecked && enzRecRatio !== null ? ` · 1:4E ${enzRecRatio.toFixed(2)}×` : ""}`
@@ -3718,8 +3996,8 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         width="174"
         height="92"
         rx="8"
-        fill="#ffffff"
-        stroke={strokeFor(beerState)}
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(beerState)}
         strokeWidth="1.6"
       />
       <text
@@ -3728,11 +4006,17 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9.8"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Beer–Lambert 2× Ratio
       </text>
-      <text x="460" y="54" fontSize="8.8" fontWeight="700" fill="#1c2822">
+      <text
+        x="460"
+        y="54"
+        fontSize="8.8"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         1.0 cm
       </text>
       <rect
@@ -3741,8 +4025,8 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         width={blTrackW}
         height="12"
         rx="3"
-        fill="#f1f5f0"
-        stroke="#87978d"
+        fill="var(--wash)"
+        stroke="var(--graph-border)"
       />
       {beerChecked && ratio1cm !== null && (
         <rect
@@ -3751,7 +4035,7 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
           width={Math.max(3, blBarW(ratio1cm) - 2)}
           height="10"
           rx="2"
-          fill={strayLightAlert ? "#9a3029" : "#174b3a"}
+          fill={strayLightAlert ? "var(--legend-secondary)" : "var(--pine)"}
         />
       )}
       <text
@@ -3760,12 +4044,18 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         textAnchor="end"
         fontSize="8.5"
         fontWeight="700"
-        fill={strokeFor(beerState)}
+        fill={themeInk(beerState)}
       >
         {ratio1cm !== null ? `${ratio1cm.toFixed(2)}×` : "—"}
       </text>
 
-      <text x="460" y="75" fontSize="8.8" fontWeight="700" fill="#1c2822">
+      <text
+        x="460"
+        y="75"
+        fontSize="8.8"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         0.2 cm
       </text>
       <rect
@@ -3774,8 +4064,8 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         width={blTrackW}
         height="12"
         rx="3"
-        fill="#f1f5f0"
-        stroke="#87978d"
+        fill="var(--wash)"
+        stroke="var(--graph-border)"
       />
       {beerChecked && ratio02cm !== null && (
         <rect
@@ -3784,7 +4074,7 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
           width={Math.max(3, blBarW(ratio02cm) - 2)}
           height="10"
           rx="2"
-          fill="#174b3a"
+          fill="var(--pine)"
         />
       )}
       <text
@@ -3793,7 +4083,7 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         textAnchor="end"
         fontSize="8.5"
         fontWeight="700"
-        fill={beerChecked ? "#174b3a" : "#59685f"}
+        fill={beerChecked ? "var(--ok-ink)" : "var(--muted)"}
       >
         {ratio02cm !== null ? `${ratio02cm.toFixed(2)}×` : "—"}
       </text>
@@ -3804,7 +4094,7 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         y1="42"
         x2="567"
         y2="80"
-        stroke="#1c2822"
+        stroke="var(--graph-axis)"
         strokeWidth="1.2"
         strokeDasharray="2 2"
       />
@@ -3814,7 +4104,7 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="8.5"
         fontWeight="700"
-        fill={strokeFor(beerState)}
+        fill={themeInk(beerState)}
       >
         {!beerChecked
           ? "Gate ≥ 1.85× (ideal 2.00×)"
@@ -3830,8 +4120,8 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         width="174"
         height="90"
         rx="8"
-        fill="#ffffff"
-        stroke={strokeFor(lbChecked ? lbState : "neutral")}
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(lbChecked ? lbState : "neutral")}
         strokeWidth="1.6"
       />
       <text
@@ -3840,7 +4130,7 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9.8"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Lineweaver–Burk (1/v vs 1/S)
       </text>
@@ -3851,7 +4141,7 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         y1="176"
         x2="612"
         y2="176"
-        stroke="#87978d"
+        stroke="var(--graph-border)"
         strokeWidth="1"
       />
       <line
@@ -3859,7 +4149,7 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         y1="136"
         x2="510"
         y2="180"
-        stroke="#87978d"
+        stroke="var(--graph-border)"
         strokeWidth="1"
       />
       {/* Reference uninhibited dashed line */}
@@ -3868,7 +4158,7 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         y1="176"
         x2="604"
         y2="149"
-        stroke="#87978d"
+        stroke="var(--graph-border)"
         strokeWidth="1.3"
         strokeDasharray="3 3"
       />
@@ -3880,17 +4170,17 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
               y1="176"
               x2="588"
               y2="136"
-              stroke="#9a3029"
+              stroke="var(--legend-secondary)"
               strokeWidth="2"
             />
-            <circle cx="510" cy="168" r="3" fill="#174b3a" />
+            <circle cx="510" cy="168" r="3" fill="var(--pine)" />
             <text
               x="568"
               y="170"
               textAnchor="middle"
               fontSize="8"
               fontWeight="700"
-              fill="#9a3029"
+              fill="var(--alert-ink)"
             >
               Shared 1/Vmax
             </text>
@@ -3902,17 +4192,17 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
               y1="164"
               x2="604"
               y2="138"
-              stroke="#9a3029"
+              stroke="var(--legend-secondary)"
               strokeWidth="2"
             />
-            <circle cx="510" cy="157" r="3" fill="#9a3029" />
+            <circle cx="510" cy="157" r="3" fill="var(--legend-secondary)" />
             <text
               x="568"
               y="170"
               textAnchor="middle"
               fontSize="8"
               fontWeight="700"
-              fill="#9a3029"
+              fill="var(--alert-ink)"
             >
               Shifted y-int
             </text>
@@ -3924,14 +4214,20 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
               y1="176"
               x2="604"
               y2="149"
-              stroke="#174b3a"
+              stroke="var(--pine)"
               strokeWidth="2"
             />
-            <circle cx="510" cy="168" r="3" fill="#174b3a" />
+            <circle cx="510" cy="168" r="3" fill="var(--pine)" />
           </>
         )
       ) : (
-        <text x="556" y="160" textAnchor="middle" fontSize="8.5" fill="#59685f">
+        <text
+          x="556"
+          y="160"
+          textAnchor="middle"
+          fontSize="8.5"
+          fill="var(--muted)"
+        >
           Not compared
         </text>
       )}
@@ -3942,7 +4238,7 @@ export function buildEnzymeUvVisView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="8.5"
         fontWeight="700"
-        fill={strokeFor(lbChecked ? lbState : "neutral")}
+        fill={themeInk(lbChecked ? lbState : "neutral")}
       >
         {lbChecked
           ? `y-int ${lbYRatio?.toFixed(2) ?? "—"}× · slope ${lbSlopeRatio?.toFixed(2) ?? "—"}×`

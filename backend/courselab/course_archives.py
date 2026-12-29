@@ -5,7 +5,9 @@ import io
 import json
 import re
 import stat
+import threading
 import zipfile
+from collections import OrderedDict
 from contextlib import contextmanager
 from typing import Iterator
 
@@ -14,6 +16,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from .assessment import digests_equal
 from .content import ContentInvalid, ContentMissing, ContentRepository
 from .db import CourseContentArchive
 
@@ -21,8 +24,19 @@ MAX_ARCHIVE_BYTES = 64 * 1024 * 1024
 
 
 class CourseContentArchiveService:
+    _MAX_ENSURE_CACHE_ENTRIES = 256
+    _MAX_READ_CACHE_ENTRIES = 8
+    _MAX_READ_CACHE_BYTES = 64 * 1024 * 1024
+
     def __init__(self, content: ContentRepository):
         self.content = content
+        self._cache_lock = threading.RLock()
+        self._ensure_cache: OrderedDict[
+            tuple[str, str], tuple[tuple[tuple[str, int, int, int, int], ...], str]
+        ] = OrderedDict()
+        self._read_cache: OrderedDict[tuple[str, str, str], dict[str, bytes]] = OrderedDict()
+        self._read_cache_entry_bytes: dict[tuple[str, str, str], int] = {}
+        self._read_cache_bytes: int = 0
 
     @staticmethod
     def build_archive(files: dict[str, bytes]) -> tuple[bytes, dict[str, str]]:
@@ -69,7 +83,7 @@ class CourseContentArchiveService:
         expected_archive_sha256: str,
         expected_file_hashes: dict,
     ) -> dict[str, bytes]:
-        if hashlib.sha256(archive_bytes).hexdigest() != expected_archive_sha256:
+        if not digests_equal(hashlib.sha256(archive_bytes).hexdigest(), expected_archive_sha256):
             raise ContentInvalid("Course content archive digest mismatch")
         if not isinstance(expected_file_hashes, dict):
             raise ContentInvalid("Course content archive manifest is invalid")
@@ -113,9 +127,44 @@ class CourseContentArchiveService:
             raise ContentInvalid("Archived course manifest ID mismatch")
         return files
 
+    def _package_stat_signature(self, course_id: str) -> tuple[tuple[str, int, int, int, int], ...]:
+        return self.content.package_stat_signature(course_id)
+
+    def _remember_ensure_cache(
+        self,
+        course_id: str,
+        content_version: str,
+        stat_sig: tuple[tuple[str, int, int, int, int], ...],
+        archive_sha256: str,
+    ) -> None:
+        key = (course_id, content_version)
+        with self._cache_lock:
+            self._ensure_cache[key] = (stat_sig, archive_sha256)
+            self._ensure_cache.move_to_end(key)
+            while len(self._ensure_cache) > self._MAX_ENSURE_CACHE_ENTRIES:
+                self._ensure_cache.popitem(last=False)
+
+    def _evict_ensure_cache(self, course_id: str, content_version: str) -> None:
+        with self._cache_lock:
+            self._ensure_cache.pop((course_id, content_version), None)
+
     def read_archived_course(
         self, db: Session, course_id: str, content_version: str
     ) -> dict[str, bytes]:
+        archive_sha256 = db.scalar(
+            select(CourseContentArchive.archive_sha256).where(
+                CourseContentArchive.course_id == course_id,
+                CourseContentArchive.content_version == content_version,
+            )
+        )
+        if archive_sha256 is None:
+            raise HTTPException(404, "Course content archive not found")
+        cache_key = (course_id, content_version, archive_sha256)
+        with self._cache_lock:
+            cached = self._read_cache.get(cache_key)
+            if cached is not None:
+                self._read_cache.move_to_end(cache_key)
+                return dict(cached)
         archived = db.scalar(
             select(CourseContentArchive).where(
                 CourseContentArchive.course_id == course_id,
@@ -125,7 +174,7 @@ class CourseContentArchiveService:
         if archived is None:
             raise HTTPException(404, "Course content archive not found")
         try:
-            return self.verify_archive(
+            files = self.verify_archive(
                 course_id,
                 bytes(archived.archive_bytes),
                 archived.archive_sha256,
@@ -133,6 +182,27 @@ class CourseContentArchiveService:
             )
         except ContentInvalid as exc:
             raise HTTPException(409, "The archived course content failed its integrity check") from exc
+        verified_key = (course_id, content_version, archived.archive_sha256)
+        entry_bytes = sum(len(payload) for payload in files.values())
+        with self._cache_lock:
+            if (
+                self._MAX_READ_CACHE_ENTRIES > 0
+                and entry_bytes <= self._MAX_READ_CACHE_BYTES
+            ):
+                if verified_key in self._read_cache:
+                    self._read_cache.pop(verified_key, None)
+                    self._read_cache_bytes -= self._read_cache_entry_bytes.pop(verified_key, 0)
+                while self._read_cache and (
+                    len(self._read_cache) >= self._MAX_READ_CACHE_ENTRIES
+                    or self._read_cache_bytes + entry_bytes > self._MAX_READ_CACHE_BYTES
+                ):
+                    evicted_key, _ = self._read_cache.popitem(last=False)
+                    self._read_cache_bytes -= self._read_cache_entry_bytes.pop(evicted_key, 0)
+                self._read_cache[verified_key] = dict(files)
+                self._read_cache_entry_bytes[verified_key] = entry_bytes
+                self._read_cache_bytes += entry_bytes
+                self._read_cache.move_to_end(verified_key)
+        return dict(files)
 
     @staticmethod
     def list_versions(db: Session, course_id: str) -> list[str]:
@@ -168,9 +238,36 @@ class CourseContentArchiveService:
         self, db: Session, course_id: str, content_version: str
     ) -> str:
         try:
+            stat_sig_before = self._package_stat_signature(course_id)
+        except (ContentInvalid, ContentMissing, OSError) as exc:
+            self._evict_ensure_cache(course_id, content_version)
+            raise HTTPException(409, "The course package cannot be archived") from exc
+
+        cache_key = (course_id, content_version)
+        with self._cache_lock:
+            cached = self._ensure_cache.get(cache_key)
+            if cached is not None and cached[0] == stat_sig_before:
+                self._ensure_cache.move_to_end(cache_key)
+            else:
+                cached = None
+
+        if cached is not None:
+            existing_sha256 = db.scalar(
+                select(CourseContentArchive.archive_sha256).where(
+                    CourseContentArchive.course_id == course_id,
+                    CourseContentArchive.content_version == content_version,
+                )
+            )
+            if existing_sha256 is not None and digests_equal(existing_sha256, cached[1]):
+                return cached[1]
+            self._evict_ensure_cache(course_id, content_version)
+
+        try:
             files = self.content.package_files(course_id)
             archive_bytes, file_hashes = self.build_archive(files)
+            stat_sig_after = self._package_stat_signature(course_id)
         except (ContentInvalid, ContentMissing, OSError) as exc:
+            self._evict_ensure_cache(course_id, content_version)
             raise HTTPException(409, "The course package cannot be archived") from exc
         archive_sha256 = hashlib.sha256(archive_bytes).hexdigest()
         existing = db.scalar(
@@ -188,17 +285,23 @@ class CourseContentArchiveService:
                     existing.files_sha256_json,
                 )
             except ContentInvalid as exc:
+                self._evict_ensure_cache(course_id, content_version)
                 raise HTTPException(
                     409, "The archived course content failed its integrity check"
                 ) from exc
             if (
-                existing.archive_sha256 != archive_sha256
+                not digests_equal(existing.archive_sha256, archive_sha256)
                 or bytes(existing.archive_bytes) != archive_bytes
                 or existing.files_sha256_json != file_hashes
                 or archived_files != files
             ):
+                self._evict_ensure_cache(course_id, content_version)
                 raise HTTPException(
                     409, "Course content changed without a course-version update"
+                )
+            if stat_sig_before == stat_sig_after:
+                self._remember_ensure_cache(
+                    course_id, content_version, stat_sig_after, archive_sha256
                 )
             return archive_sha256
         try:
@@ -221,6 +324,7 @@ class CourseContentArchiveService:
                 )
             )
             if archived is None:
+                self._evict_ensure_cache(course_id, content_version)
                 raise HTTPException(409, "The course content archive could not be verified")
             try:
                 archived_files = self.verify_archive(
@@ -230,16 +334,22 @@ class CourseContentArchiveService:
                     archived.files_sha256_json,
                 )
             except ContentInvalid as exc:
+                self._evict_ensure_cache(course_id, content_version)
                 raise HTTPException(
                     409, "The archived course content failed its integrity check"
                 ) from exc
             if (
-                archived.archive_sha256 != archive_sha256
+                not digests_equal(archived.archive_sha256, archive_sha256)
                 or bytes(archived.archive_bytes) != archive_bytes
                 or archived.files_sha256_json != file_hashes
                 or archived_files != files
             ):
+                self._evict_ensure_cache(course_id, content_version)
                 raise HTTPException(
                     409, "Course content changed without a course-version update"
                 )
+        if stat_sig_before == stat_sig_after:
+            self._remember_ensure_cache(
+                course_id, content_version, stat_sig_after, archive_sha256
+            )
         return archive_sha256

@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
+import secrets
 from datetime import datetime, timezone
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from typing import Any
@@ -28,6 +30,135 @@ def canonical_digest(value: Any) -> str:
     encoded = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False,
                          allow_nan=False).encode("utf-8")
     return hashlib.sha256(encoded).hexdigest()
+
+
+def digests_equal(left: str | None, right: str | None) -> bool:
+    """Compare two hex digests in constant time, failing closed on non-strings."""
+    if not isinstance(left, str) or not isinstance(right, str):
+        return False
+    return secrets.compare_digest(left.encode("utf-8"), right.encode("utf-8"))
+
+
+def load_verified_question_bank(
+    source_bytes: bytes,
+    *,
+    course_id: str,
+    expected_sha256: str,
+    question_ids: list[str],
+    expected_points: float | None = None,
+    require_public_practice: bool = False,
+    source_label: str = "assessment",
+) -> list[dict]:
+    """Verify pinned source bytes against their digest and extract ordered questions."""
+    actual_sha256 = hashlib.sha256(source_bytes).hexdigest()
+    if not digests_equal(actual_sha256, expected_sha256):
+        raise ValueError(
+            f"{source_label.capitalize()} content changed after this enrollment version was pinned"
+        )
+    try:
+        package = json.loads(source_bytes.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"The pinned {source_label} source is invalid") from exc
+    if (
+        not isinstance(package, dict)
+        or package.get("course_id") != course_id
+        or not isinstance(package.get("questions"), list)
+    ):
+        raise ValueError(f"The pinned {source_label} source has an invalid course mapping")
+    questions_by_id: dict[str, dict] = {}
+    for question in package["questions"]:
+        question_id = question.get("id") if isinstance(question, dict) else None
+        if not isinstance(question_id, str) or question_id in questions_by_id:
+            raise ValueError(f"The pinned {source_label} has invalid question identifiers")
+        questions_by_id[question_id] = question
+    if (
+        not isinstance(question_ids, list)
+        or not question_ids
+        or any(not isinstance(question_id, str) for question_id in question_ids)
+        or len(question_ids) != len(set(question_ids))
+        or any(question_id not in questions_by_id for question_id in question_ids)
+    ):
+        raise ValueError(f"The pinned {source_label} question mapping is invalid")
+    if require_public_practice and any(
+        questions_by_id[question_id].get("visibility") != "public-practice-authoring"
+        for question_id in question_ids
+    ):
+        raise ValueError(
+            "The practice assessment must reference only explicit public practice items"
+        )
+    questions = [questions_by_id[question_id] for question_id in question_ids]
+    if expected_points is not None:
+        try:
+            question_points = float(
+                sum((Decimal(str(question["points"])) for question in questions), Decimal(0))
+            )
+        except (InvalidOperation, KeyError, TypeError, ValueError) as exc:
+            raise ValueError(f"The pinned {source_label} point mapping is invalid") from exc
+        if not math.isfinite(question_points) or not math.isclose(
+            question_points, float(expected_points), rel_tol=0, abs_tol=1e-8
+        ):
+            raise ValueError(f"Question points do not match the pinned {source_label} total")
+    return questions
+
+
+def assessment_spec_digest(
+    questions: list[dict],
+    variant_map: dict[str, str | None] | None,
+    source_sha256: str,
+) -> str:
+    """Compute the canonical specification digest for a resolved graded question list."""
+    from .grading import question_spec_digest
+
+    variants = variant_map or {}
+    return canonical_digest(
+        {
+            "grader": [
+                question_spec_digest(question, variants.get(question["id"]))
+                for question in questions
+            ],
+            "source_sha256": source_sha256,
+        }
+    )
+
+
+def verify_assignment_binding(
+    assignment: Any,
+    *,
+    enrollment_id: str,
+    assessment_instance_id: str,
+    content_version: str,
+    source_sha256: str,
+    questions: list[dict],
+    expected_attempt_number: int | None = None,
+) -> tuple[list[dict], str]:
+    """Verify a persisted authored-form assignment and return resolved questions and digest."""
+    from .variants import VariantTokenError, resolve_variant
+
+    if (
+        assignment is None
+        or assignment.enrollment_id != enrollment_id
+        or assignment.assessment_instance_id != assessment_instance_id
+        or (
+            expected_attempt_number is not None
+            and assignment.attempt_number != expected_attempt_number
+        )
+        or assignment.content_version != content_version
+        or not digests_equal(assignment.source_sha256, source_sha256)
+        or not isinstance(assignment.variant_ids_json, dict)
+        or set(assignment.variant_ids_json) != {question["id"] for question in questions}
+    ):
+        raise ValueError("The saved authored-form assignment does not match this assessment")
+    try:
+        resolved = [
+            resolve_variant(question, assignment.variant_ids_json[question["id"]])
+            for question in questions
+        ]
+        digest = assessment_spec_digest(resolved, assignment.variant_ids_json, source_sha256)
+    except (VariantTokenError, KeyError, TypeError, ValueError) as exc:
+        raise ValueError("The saved authored-form assignment is invalid") from exc
+    if not digests_equal(digest, assignment.question_spec_sha256):
+        raise ValueError("The saved authored-form assignment failed verification")
+    return resolved, digest
 
 
 PROTECTION_VALUES = ("protected", "open")
@@ -167,6 +298,7 @@ def calculate_weighted_grade(
     policy: dict,
     attempts_by_assessment: dict[str, list[dict]],
     as_of: str | datetime,
+    protection_override: str = "course",
 ) -> dict:
     """Calculate an exact weighted percentage from scored assignments.
 
@@ -175,7 +307,7 @@ def calculate_weighted_grade(
     on time. Active category weights are normalized for the current-to-date
     percentage, while configured course weights remain unchanged in the plan.
     """
-    validate_assessment_configuration(assessments, policy)
+    validate_assessment_configuration(assessments, policy, protection_override)
     if policy["mode"] != "graded-course":
         raise ValueError("A formative-only course has no weighted course grade")
     current = utc_datetime(as_of)

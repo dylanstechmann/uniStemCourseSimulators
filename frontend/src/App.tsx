@@ -144,6 +144,8 @@ export default function App() {
   const effectiveTheme = resolveTheme(themePreference, systemTheme);
   const mainRef = useRef<HTMLElement>(null);
   const quickJumpRef = useRef<HTMLDialogElement>(null);
+  const hasMountedRef = useRef(false);
+  const prevRouteRef = useRef(route);
   const pinnedTrackIdsRef = useRef<string[]>(pinnedTrackIds);
   pinnedTrackIdsRef.current = pinnedTrackIds;
   const prevUserIdRef = useRef<string | null | undefined>(undefined);
@@ -194,6 +196,12 @@ export default function App() {
   useEffect(() => {
     applyThemeMeta(themePreference);
   }, [themePreference]);
+  useEffect(() => {
+    document.documentElement.classList.toggle("large-text", largeText);
+    return () => {
+      document.documentElement.classList.remove("large-text");
+    };
+  }, [largeText]);
   useEffect(
     () =>
       subscribeThemeChanges({
@@ -245,13 +253,12 @@ export default function App() {
     let active = true;
     setLoading(true);
     setStartupError("");
-    Promise.all([api.session(), api.courses(), api.sources(), api.curriculum()])
-      .then(([session, courses, sources, curriculum]) => {
+    Promise.all([api.session(), api.courses(), api.curriculum()])
+      .then(([session, courses, curriculum]) => {
         if (active) {
           setSession(session);
           setSessionReady(true);
           setCourses(courses);
-          setSources(sources);
           setCurriculum(curriculum);
         }
       })
@@ -260,6 +267,31 @@ export default function App() {
       })
       .finally(() => {
         if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [startupAttempt]);
+  useEffect(() => {
+    let active = true;
+    api
+      .sources()
+      .then((nextSources) => {
+        if (active) {
+          setSources(nextSources);
+        }
+      })
+      .catch((reason: unknown) => {
+        if (!active) return;
+        console.warn(
+          "Unable to load source registry",
+          reason instanceof ApiError
+            ? reason.status
+            : reason instanceof Error
+              ? reason.name
+              : "error",
+        );
+        setSources([]);
       });
     return () => {
       active = false;
@@ -293,10 +325,39 @@ export default function App() {
     };
   }, [session.user?.id, session.user?.is_guest]);
   useEffect(() => {
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      prevRouteRef.current = route;
+      return;
+    }
+    const prevRoute = prevRouteRef.current;
+    prevRouteRef.current = route;
+    const prevQIndex = prevRoute.indexOf("?");
+    const prevPathPart =
+      prevQIndex === -1 ? prevRoute : prevRoute.slice(0, prevQIndex);
+    const prevSegs = prevPathPart.split("/").filter(Boolean);
+
     const qIndex = route.indexOf("?");
     const pathPart = qIndex === -1 ? route : route.slice(0, qIndex);
     const queryPart = qIndex === -1 ? "" : route.slice(qIndex + 1);
     const segs = pathPart.split("/").filter(Boolean);
+    const isSameToolsSection = prevSegs[0] === "tools" && segs[0] === "tools";
+    const isSameBenchSection = prevSegs[0] === "bench" && segs[0] === "bench";
+    const isSameCourseGradebookAssessment =
+      prevSegs[0] === "course" &&
+      segs[0] === "course" &&
+      prevSegs[1] === segs[1] &&
+      prevSegs[2] === "gradebook" &&
+      segs[2] === "gradebook" &&
+      segs[3] === "assessment" &&
+      Boolean(segs[4]);
+    if (
+      isSameToolsSection ||
+      isSameBenchSection ||
+      isSameCourseGradebookAssessment
+    ) {
+      return;
+    }
     const isCatalogRoute =
       segs.length === 0 ||
       (segs[0] !== "course" &&

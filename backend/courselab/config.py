@@ -7,6 +7,38 @@ from pathlib import Path
 
 from sqlalchemy import URL
 
+_PLACEHOLDER_SECRET_MARKERS = (
+    "replace-with-",
+    "changeme",
+    "change-me",
+    "example-secret",
+    "your-secret",
+)
+
+
+def _parse_bool_env(name: str, default: bool) -> bool:
+    raw = os.getenv(name)
+    if raw is None:
+        return default
+    normalized = raw.strip().lower()
+    if normalized == "true":
+        return True
+    if normalized == "false":
+        return False
+    raise ValueError(f"{name} must be 'true' or 'false'")
+
+
+def _validate_variant_token_secret(value: str) -> bytes:
+    lowered = value.strip().lower()
+    if any(marker in lowered for marker in _PLACEHOLDER_SECRET_MARKERS):
+        raise ValueError(
+            "VARIANT_TOKEN_SECRET must not use a placeholder value; generate a random secret"
+        )
+    encoded = value.encode("utf-8")
+    if len(encoded) < 32:
+        raise ValueError("VARIANT_TOKEN_SECRET must contain at least 32 bytes")
+    return encoded
+
 
 @dataclass(frozen=True)
 class Settings:
@@ -41,8 +73,11 @@ class Settings:
                 database=os.getenv("DB_NAME", "courselab"),
             ).render_as_string(hide_password=False)
         variant_secret = os.getenv("VARIANT_TOKEN_SECRET") or None
-        if variant_secret is not None and len(variant_secret.encode("utf-8")) < 32:
-            raise ValueError("VARIANT_TOKEN_SECRET must contain at least 32 bytes")
+        variant_secret_bytes = (
+            _validate_variant_token_secret(variant_secret)
+            if variant_secret is not None
+            else secrets.token_bytes(32)
+        )
         private_assessments_root = os.getenv("PRIVATE_ASSESSMENTS_ROOT") or None
         assessment_protection = (os.getenv("ASSESSMENT_PROTECTION") or "course").strip().lower()
         if assessment_protection not in {"course", "protected", "open"}:
@@ -61,8 +96,6 @@ class Settings:
             ),
             rate_limit=int(os.getenv("RATE_LIMIT", "120")),
             auth_rate_limit=int(os.getenv("AUTH_RATE_LIMIT", "30")),
-            cookie_secure=os.getenv("COOKIE_SECURE", "true").lower() == "true",
-            variant_token_secret=(
-                variant_secret.encode("utf-8") if variant_secret is not None else secrets.token_bytes(32)
-            ),
+            cookie_secure=_parse_bool_env("COOKIE_SECURE", True),
+            variant_token_secret=variant_secret_bytes,
         )

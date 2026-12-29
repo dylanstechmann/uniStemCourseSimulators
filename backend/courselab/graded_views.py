@@ -2,15 +2,20 @@
 
 import base64
 import binascii
-import hashlib
 import json
 import math
+from decimal import Decimal
 from typing import Any
 
 from sqlalchemy import and_, or_, select
 from sqlalchemy.orm import Session
 
-from .assessment import canonical_digest
+from .assessment import (
+    assessment_spec_digest,
+    digests_equal,
+    effective_protection,
+    load_verified_question_bank,
+)
 from .content import ContentInvalid, ContentMissing, ContentRepository
 from .db import (
     AssessmentInstance,
@@ -21,14 +26,48 @@ from .db import (
     GradedSubmissionAppeal,
     GradedSubmissionAppealReview,
     User,
+    now,
 )
-from .grading import question_spec_digest
-from .schemas import AttemptRequest
+from .schemas import MAX_CSV_UPLOAD_BYTES, ReviewedAttemptResponse
 from .serialization import timestamp
 from .variants import resolve_variant
 
 _UNSET: Any = object()
 _ARCHIVE_KEY_CHUNK_SIZE = 100
+_MALFORMED_UPLOAD_NOTICE = "[Malformed or non-UTF-8 upload; raw bytes omitted]"
+
+
+def _should_redact_open_protected_feedback(
+    instance: AssessmentInstance,
+    plan: AssessmentPlan | None,
+    protection_override: str = "course",
+) -> bool:
+    """Return True when item hints/misconceptions must stay hidden for an open protected activity."""
+    if instance.mode != "graded" or plan is None:
+        return False
+    try:
+        protection = effective_protection(dict(plan.policy_json or {}), protection_override)
+    except ValueError:
+        return True
+    if protection != "protected":
+        return False
+    return instance.due_at is None or now() <= instance.due_at
+
+
+def _redact_results_feedback(results: list[dict]) -> list[dict]:
+    """Return a copy of per-question results with hints, misconceptions, and variant IDs suppressed."""
+    redacted: list[dict] = []
+    for entry in results:
+        item = dict(entry)
+        item["variant_id"] = None
+        feedback = item.get("feedback")
+        if isinstance(feedback, dict):
+            copied_feedback = dict(feedback)
+            copied_feedback["hint"] = None
+            copied_feedback["misconception"] = None
+            item["feedback"] = copied_feedback
+        redacted.append(item)
+    return redacted
 
 
 class GradedSubmissionViews:
@@ -74,6 +113,8 @@ class GradedSubmissionViews:
         *,
         appeal: GradedSubmissionAppeal | None = _UNSET,
         review: GradedSubmissionAppealReview | None = _UNSET,
+        plan: AssessmentPlan | None = _UNSET,
+        protection_override: str = "course",
     ) -> dict:
         if appeal is _UNSET:
             appeal = db.scalar(
@@ -89,10 +130,17 @@ class GradedSubmissionViews:
                 if appeal
                 else None
             )
+        if plan is _UNSET:
+            plan = db.get(AssessmentPlan, item.plan_id)
         effective_score = (
             float(review.override_score)
             if review and review.decision == "adjusted"
             else float(item.score)
+        )
+        results = (
+            _redact_results_feedback(item.results_json)
+            if _should_redact_open_protected_feedback(instance, plan, protection_override)
+            else item.results_json
         )
         return {
             "id": item.id,
@@ -101,7 +149,7 @@ class GradedSubmissionViews:
             "content_version": item.content_version,
             "attempt_number": item.attempt_number,
             "responses": item.responses_json,
-            "results": item.results_json,
+            "results": results,
             "score": float(item.score),
             "effective_score": effective_score,
             "max_score": float(item.max_score),
@@ -124,13 +172,15 @@ class GradedSubmissionViews:
         """Return exact answer-free question specs only while every saved digest matches."""
         try:
             if (
-                submission.plan_id != plan.id
+                submission.enrollment_id != enrollment.id
+                or submission.plan_id != plan.id
                 or submission.assessment_instance_id != instance.id
                 or instance.plan_id != plan.id
                 or plan.enrollment_id != enrollment.id
                 or plan.grading_mode != "graded-course"
                 or plan.content_version != submission.content_version
-                or enrollment.content_version != submission.content_version
+                or instance.mode != "graded"
+                or not digests_equal(instance.source_sha256, submission.source_sha256)
             ):
                 return None
             if archive is _UNSET:
@@ -144,41 +194,20 @@ class GradedSubmissionViews:
                 )
             if archive is None:
                 return None
-            source_bytes = bytes(archive.source_bytes)
-            source_sha256 = hashlib.sha256(source_bytes).hexdigest()
-            if (
-                source_sha256 != instance.source_sha256
-                or source_sha256 != submission.source_sha256
-                or instance.mode != "graded"
-                or instance.question_ids == []
-            ):
-                return None
-            package = json.loads(source_bytes.decode("utf-8"))
-            if (
-                package.get("course_id") != enrollment.course_id
-                or not isinstance(package.get("questions"), list)
-            ):
-                return None
-            by_id = {}
-            for question in package["questions"]:
-                question_id = question.get("id") if isinstance(question, dict) else None
-                if not isinstance(question_id, str) or question_id in by_id:
-                    return None
-                by_id[question_id] = question
-            question_ids = instance.question_ids
-            if (
-                not isinstance(question_ids, list)
-                or not question_ids
-                or len(question_ids) != len(set(question_ids))
-                or any(question_id not in by_id for question_id in question_ids)
-            ):
-                return None
-            source_questions = [by_id[question_id] for question_id in question_ids]
-            points = sum(float(question["points"]) for question in source_questions)
-            if not math.isclose(points, float(instance.points), rel_tol=0, abs_tol=1e-8):
-                return None
+            source_questions = load_verified_question_bank(
+                bytes(archive.source_bytes),
+                course_id=enrollment.course_id,
+                expected_sha256=instance.source_sha256,
+                question_ids=instance.question_ids,
+                expected_points=float(instance.points),
+                source_label="assessment",
+            )
+            points = float(
+                sum((Decimal(str(question["points"])) for question in source_questions), Decimal(0))
+            )
             if not math.isclose(points, float(submission.max_score), rel_tol=0, abs_tol=1e-8):
                 return None
+            question_ids = instance.question_ids
             results = submission.results_json
             if not isinstance(results, list) or len(results) != len(question_ids):
                 return None
@@ -197,18 +226,13 @@ class GradedSubmissionViews:
                     return None
                 questions.append(resolve_variant(question, variant_id))
                 variant_map[question["id"]] = variant_id
-            spec_digest = canonical_digest(
-                {
-                    "grader": [
-                        question_spec_digest(question, variant_map[question["id"]])
-                        for question in questions
-                    ],
-                    "source_sha256": instance.source_sha256,
-                }
-            )
-            if spec_digest != submission.question_spec_sha256:
+            spec_digest = assessment_spec_digest(questions, variant_map, instance.source_sha256)
+            if not digests_equal(spec_digest, submission.question_spec_sha256):
                 return None
-            if set(submission.responses_json) != set(question_ids):
+            if (
+                not isinstance(submission.responses_json, dict)
+                or set(submission.responses_json) != set(question_ids)
+            ):
                 return None
             return questions
         except (
@@ -274,21 +298,34 @@ class GradedSubmissionViews:
                     data = dict(raw_response)
                     value = data.get("response")
                     if question_by_id[question_id].get("type") == "file_upload":
-                        encoded = value.get("content_base64") if isinstance(value, dict) else None
-                        if not isinstance(encoded, str):
-                            raise ValueError("Missing saved CSV upload")
-                        decoded = base64.b64decode(encoded, validate=True).decode("utf-8-sig")
-                        value = {"content_text": decoded}
+                        encoded = (
+                            value["content_base64"]
+                            if isinstance(value, dict) and set(value) == {"content_base64"}
+                            else None
+                        )
+                        if isinstance(encoded, str):
+                            try:
+                                raw_bytes = base64.b64decode(encoded, validate=True)
+                                if len(raw_bytes) > MAX_CSV_UPLOAD_BYTES:
+                                    value = {"content_text": _MALFORMED_UPLOAD_NOTICE}
+                                else:
+                                    decoded = raw_bytes.decode("utf-8-sig")
+                                    if "\x00" in decoded:
+                                        value = {"content_text": _MALFORMED_UPLOAD_NOTICE}
+                                    else:
+                                        value = {"content_text": decoded}
+                            except (binascii.Error, UnicodeDecodeError, ValueError):
+                                value = {"content_text": _MALFORMED_UPLOAD_NOTICE}
+                        else:
+                            value = {"content_text": _MALFORMED_UPLOAD_NOTICE}
                     data["response"] = value
-                    public_responses[question_id] = AttemptRequest.model_validate(data).model_dump(
-                        exclude_none=True
-                    )
+                    public_responses[question_id] = ReviewedAttemptResponse.model_validate(
+                        data
+                    ).model_dump(exclude_none=True)
             except (
                 AttributeError,
-                binascii.Error,
                 KeyError,
                 TypeError,
-                UnicodeDecodeError,
                 ValueError,
             ):
                 questions = None
@@ -337,12 +374,16 @@ class GradedSubmissionViews:
         enrollment_id: str,
         plan_id: str,
         course_id: str,
+        *,
+        plan: AssessmentPlan | None = _UNSET,
+        protection_override: str = "course",
     ) -> list[dict]:
         """Load one enrollment plan's graded submissions with appeals/reviews in one query."""
         query = (
             select(
                 GradedSubmission,
                 AssessmentInstance,
+                AssessmentPlan,
                 GradedSubmissionAppeal,
                 GradedSubmissionAppealReview,
             )
@@ -353,6 +394,7 @@ class GradedSubmissionViews:
                     AssessmentInstance.plan_id == plan_id,
                 ),
             )
+            .join(AssessmentPlan, AssessmentPlan.id == GradedSubmission.plan_id)
             .outerjoin(
                 GradedSubmissionAppeal,
                 GradedSubmissionAppeal.submission_id == GradedSubmission.id,
@@ -375,16 +417,21 @@ class GradedSubmissionViews:
                 db,
                 appeal=appeal,
                 review=review,
+                plan=row_plan if plan is _UNSET else plan,
+                protection_override=protection_override,
             )
-            for submission, instance, appeal, review in db.execute(query)
+            for submission, instance, row_plan, appeal, review in db.execute(query)
         ]
 
-    def learner_submission_views(self, db: Session, user_id: str) -> list[dict]:
+    def learner_submission_views(
+        self, db: Session, user_id: str, *, protection_override: str = "course"
+    ) -> list[dict]:
         """Load all graded submissions for a learner across enrollments in one query."""
         query = (
             select(
                 GradedSubmission,
                 AssessmentInstance,
+                AssessmentPlan,
                 Enrollment,
                 GradedSubmissionAppeal,
                 GradedSubmissionAppealReview,
@@ -394,6 +441,7 @@ class GradedSubmissionViews:
                 AssessmentInstance,
                 AssessmentInstance.id == GradedSubmission.assessment_instance_id,
             )
+            .join(AssessmentPlan, AssessmentPlan.id == GradedSubmission.plan_id)
             .outerjoin(
                 GradedSubmissionAppeal,
                 GradedSubmissionAppeal.submission_id == GradedSubmission.id,
@@ -413,8 +461,10 @@ class GradedSubmissionViews:
                 db,
                 appeal=appeal,
                 review=review,
+                plan=plan,
+                protection_override=protection_override,
             )
-            for submission, instance, enrollment, appeal, review in db.execute(query)
+            for submission, instance, plan, enrollment, appeal, review in db.execute(query)
         ]
 
     def learner_appeal_views(self, db: Session, user_id: str) -> list[dict]:

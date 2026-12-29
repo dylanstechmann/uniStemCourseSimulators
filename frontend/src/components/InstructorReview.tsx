@@ -44,8 +44,13 @@ function ReviewCard({
   onReviewed: () => void;
 }) {
   const [decision, setDecision] = useState<"adjusted" | "upheld" | "declined">(
-    "upheld",
+    appeal.content_is_current ? "upheld" : "declined",
   );
+  useEffect(() => {
+    if (!appeal.content_is_current && decision !== "declined") {
+      setDecision("declined");
+    }
+  }, [appeal.content_is_current, decision]);
   const [score, setScore] = useState(appeal.original_score.toString());
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
@@ -287,8 +292,13 @@ function GradedReviewCard({
   onReviewed: () => void;
 }) {
   const [decision, setDecision] = useState<"adjusted" | "upheld" | "declined">(
-    "upheld",
+    appeal.specification_verified ? "upheld" : "declined",
   );
+  useEffect(() => {
+    if (!appeal.specification_verified && decision !== "declined") {
+      setDecision("declined");
+    }
+  }, [appeal.specification_verified, decision]);
   const [score, setScore] = useState(appeal.original_score.toString());
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);

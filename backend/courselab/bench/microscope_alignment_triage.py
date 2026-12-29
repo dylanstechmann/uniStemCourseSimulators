@@ -43,6 +43,10 @@ def _gaussian(x: float, mu: float, sigma: float) -> float:
 
 class FluorescenceMicroscopeTriageModel(ProtocolModel):
     protocol_id = "fluorescence-microscope-alignment-and-snr-triage"
+    latest_only_readout_fields = {
+        "run_exposure_gain_sweep": "intensity_bins",
+        "measure_bead_psf_fwhm": "intensity_bins",
+    }
 
     def checkpoint_ids(self) -> list[str]:
         return [

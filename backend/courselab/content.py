@@ -165,6 +165,50 @@ class ContentRepository:
             self._manifest_cache[course_id] = (sig, stored_copy)
         return item
 
+    def package_stat_signature(self, course_id: str) -> tuple[tuple[str, int, int, int, int], ...]:
+        """Compute a lightweight sorted (relative_path, size, mtime_ns, ctime_ns, ino) tuple."""
+        directory = self._file(course_id, "course.json").parent
+        entries: list[tuple[str, int, int, int, int]] = []
+        total_bytes = 0
+        has_manifest = False
+        for path in sorted(directory.rglob("*")):
+            if path.is_symlink():
+                raise ContentInvalid("Course packages cannot contain symbolic links")
+            if not path.is_file():
+                continue
+            resolved = path.resolve()
+            if not resolved.is_relative_to(directory):
+                raise ContentInvalid("Unsafe content package path")
+            relative = path.relative_to(directory).as_posix()
+            parts = relative.split("/")
+            if (
+                not relative
+                or "\\" in relative
+                or ":" in relative
+                or any(part in {"", ".", ".."} for part in parts)
+            ):
+                raise ContentInvalid("Unsafe content package path")
+            if "__pycache__" in parts or path.suffix == ".pyc":
+                continue
+            file_stat = path.stat()
+            total_bytes += file_stat.st_size
+            if len(entries) >= 10_000 or total_bytes > 64 * 1024 * 1024:
+                raise ContentInvalid("Course package exceeds the archive limit")
+            if relative == "course.json":
+                has_manifest = True
+            entries.append(
+                (
+                    relative,
+                    file_stat.st_size,
+                    file_stat.st_mtime_ns,
+                    file_stat.st_ctime_ns,
+                    file_stat.st_ino,
+                )
+            )
+        if not has_manifest:
+            raise ContentMissing("Course manifest not found")
+        return tuple(entries)
+
     def package_files(self, course_id: str) -> dict[str, bytes]:
         """Read every regular file in one public package without following links."""
         directory = self._file(course_id, "course.json").parent
@@ -1012,12 +1056,26 @@ class ContentRepository:
         self, question: dict, variant_id: str | None = None, variant_token: str | None = None
     ) -> PublicQuestion:
         """Build a whitelisted learner DTO; never return the authored grader spec."""
+        spec = question.get("solution_spec") or {}
+        raw_field_specs = spec.get("field_specs")
+        spec_by_id = (
+            {
+                item["id"]: item
+                for item in raw_field_specs
+                if isinstance(item, dict) and isinstance(item.get("id"), str)
+            }
+            if isinstance(raw_field_specs, list)
+            else {}
+        )
+
         def field_precision(field: dict) -> int | None:
             if field["type"] != "numeric":
                 return None
-            return field.get("significant_figures")
+            if field.get("significant_figures") is not None:
+                return field.get("significant_figures")
+            field_spec = spec_by_id.get(field["id"], {})
+            return field_spec.get("significant_figures")
 
-        spec = question.get("solution_spec") or {}
         unit = spec.get("unit")
         unit_required = (
             numeric_unit_required(spec)

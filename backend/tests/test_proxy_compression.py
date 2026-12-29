@@ -210,15 +210,37 @@ def test_caddyfile_breach_safe_compression_single_pass_and_log_redaction():
     proxy_body = _extract_block(caddyfile, r"^\s*reverse_proxy\s+web:80")
     assert re.search(r"^\s*header_up\s+-Accept-Encoding\s*$", proxy_body, flags=re.MULTILINE)
 
-    # Structured access log must redact sensitive headers (Cookie, Authorization, X-Csrf-Token).
-    log_body = _extract_block(caddyfile, r"^\s*log")
-    assert re.search(r"^\s*output\s+stdout\s*$", log_body, flags=re.MULTILINE)
-    filter_body = _extract_block(log_body, r"^\s*format\s+filter")
-    assert re.search(r"^\s*wrap\s+json\s*$", filter_body, flags=re.MULTILINE)
-    fields_body = _extract_block(filter_body, r"^\s*fields")
-    for header_name in ("Cookie", "Authorization", "X-Csrf-Token"):
-        assert re.search(
-            rf"^\s*request>headers>{re.escape(header_name)}\s+delete\s*$",
-            fields_body,
-            flags=re.MULTILINE,
-        ), f"Caddy log filter must delete request>headers>{header_name}"
+    # Structured access/error logs must redact sensitive headers (Cookie, Authorization, X-Csrf-Token),
+    # and Caddy requires any global options block `{ ... }` to precede snippets/sites with single-pass imports.
+    def _expand_single_pass_imports(text: str, block_start: int, body: str) -> str:
+        snippet_positions: dict[str, tuple[int, str]] = {}
+        for sm in re.finditer(r"(?m)^[ \t]*\(([A-Za-z0-9_-]+)\)[ \t]*\{", text):
+            snippet_positions[sm.group(1)] = (sm.start(), _extract_block(text, rf"^\s*\({re.escape(sm.group(1))}\)"))
+
+        def _replace(match: re.Match[str]) -> str:
+            snippet_name = match.group(1)
+            assert snippet_name in snippet_positions, f"Unknown Caddyfile snippet import: {snippet_name}"
+            defined_at, snippet_body = snippet_positions[snippet_name]
+            assert defined_at < block_start + match.start(), (
+                f"Caddyfile forward-references snippet ({snippet_name}) before declaration"
+            )
+            return snippet_body
+
+        return re.sub(r"^\s*import\s+([A-Za-z0-9_-]+)\s*$", _replace, body, flags=re.MULTILINE)
+
+    for header_pattern in (r"^\s*log\s+default", r"^\s*log\s*(?=\{)"):
+        hdr_match = re.search(header_pattern, caddyfile, flags=re.MULTILINE)
+        assert hdr_match is not None, f"Caddyfile missing block matching {header_pattern}"
+        log_body = _expand_single_pass_imports(
+            caddyfile, hdr_match.start(), _extract_block(caddyfile, header_pattern)
+        )
+        assert re.search(r"^\s*output\s+stdout\s*$", log_body, flags=re.MULTILINE)
+        filter_body = _extract_block(log_body, r"^\s*format\s+filter")
+        assert re.search(r"^\s*wrap\s+json\s*$", filter_body, flags=re.MULTILINE)
+        fields_body = _extract_block(filter_body, r"^\s*fields")
+        for header_name in ("Cookie", "Authorization", "X-Csrf-Token"):
+            assert re.search(
+                rf"^\s*request>headers>{re.escape(header_name)}\s+delete\s*$",
+                fields_body,
+                flags=re.MULTILINE,
+            ), f"Caddy log filter must delete request>headers>{header_name}"

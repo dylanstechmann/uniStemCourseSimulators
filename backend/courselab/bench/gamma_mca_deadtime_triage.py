@@ -46,6 +46,11 @@ def _roi_overlap_fraction(peak_ch: float, sigma_ch: float, low_ch: float, high_c
 
 class GammaMcaDeadtimeTriageModel(ProtocolModel):
     protocol_id = "gamma-spectroscopy-mca-deadtime-triage"
+    latest_only_readout_fields = {
+        "acquire_background_spectrum": "spectrum_bins",
+        "run_check_source_energy_cal": "spectrum_bins",
+        "measure_sample_spectrum": "spectrum_bins",
+    }
 
     def checkpoint_ids(self) -> list[str]:
         return [

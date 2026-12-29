@@ -1,5 +1,12 @@
-import { Component, Suspense, useState, type ReactNode } from "react";
-import { Canvas } from "@react-three/fiber";
+import {
+  Component,
+  Suspense,
+  useCallback,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
+import { Canvas, useThree } from "@react-three/fiber";
 import { ContactShadows, Html, OrbitControls } from "@react-three/drei";
 import type { BenchRun } from "../types";
 
@@ -24,6 +31,76 @@ export function pipetteSceneState(run: BenchRun) {
 }
 
 type SceneState = ReturnType<typeof pipetteSceneState>;
+type Position = [number, number, number];
+
+export type ViewAction =
+  "reset" | "zoom-in" | "zoom-out" | "rotate-left" | "rotate-right";
+
+type ViewCommand = { action: ViewAction; revision: number };
+
+const CAMERA_TARGET: Position = [0, 0.65, 0];
+const DEFAULT_CAMERA_POSITION: Position = [6.5, 5.2, 8.5];
+const MIN_CAMERA_DISTANCE = 5;
+const MAX_CAMERA_DISTANCE = 14;
+
+export function nextCameraPosition(
+  action: ViewAction,
+  current: Position = DEFAULT_CAMERA_POSITION,
+): Position {
+  if (action === "reset") return [...DEFAULT_CAMERA_POSITION];
+  if (action === "rotate-left" || action === "rotate-right") {
+    const angle = (action === "rotate-left" ? 1 : -1) * (Math.PI / 12);
+    const x = current[0] - CAMERA_TARGET[0];
+    const z = current[2] - CAMERA_TARGET[2];
+    return [
+      CAMERA_TARGET[0] + x * Math.cos(angle) - z * Math.sin(angle),
+      current[1],
+      CAMERA_TARGET[2] + x * Math.sin(angle) + z * Math.cos(angle),
+    ];
+  }
+  const offset: Position = [
+    current[0] - CAMERA_TARGET[0],
+    current[1] - CAMERA_TARGET[1],
+    current[2] - CAMERA_TARGET[2],
+  ];
+  const distance = Math.hypot(...offset);
+  if (distance === 0) return [...DEFAULT_CAMERA_POSITION];
+  const factor = action === "zoom-in" ? 0.82 : 1.22;
+  const boundedDistance = Math.min(
+    MAX_CAMERA_DISTANCE,
+    Math.max(MIN_CAMERA_DISTANCE, distance * factor),
+  );
+  const scale = boundedDistance / distance;
+  return CAMERA_TARGET.map(
+    (coordinate, index) => coordinate + offset[index] * scale,
+  ) as Position;
+}
+
+function CameraControls({ command }: { command: ViewCommand }) {
+  const camera = useThree((state) => state.camera);
+  const invalidate = useThree((state) => state.invalidate);
+  useEffect(() => {
+    const next = nextCameraPosition(command.action, [
+      camera.position.x,
+      camera.position.y,
+      camera.position.z,
+    ]);
+    camera.position.set(...next);
+    camera.lookAt(...CAMERA_TARGET);
+    invalidate();
+  }, [camera, invalidate, command]);
+  return (
+    <OrbitControls
+      makeDefault
+      target={CAMERA_TARGET}
+      enablePan={false}
+      minDistance={MIN_CAMERA_DISTANCE}
+      maxDistance={MAX_CAMERA_DISTANCE}
+      maxPolarAngle={Math.PI / 2.05}
+      enableDamping={false}
+    />
+  );
+}
 
 function Label({
   children,
@@ -198,7 +275,17 @@ function TipRack() {
   );
 }
 
-function BenchScene({ state }: { state: SceneState }) {
+function BenchScene({
+  state,
+  command,
+}: {
+  state: SceneState;
+  command: ViewCommand;
+}) {
+  const invalidate = useThree((scene) => scene.invalidate);
+  useEffect(() => {
+    invalidate();
+  }, [invalidate, state.description]);
   return (
     <>
       <ambientLight intensity={1.1} />
@@ -217,20 +304,14 @@ function BenchScene({ state }: { state: SceneState }) {
       <Reservoir state={state} />
       <TipRack />
       <ContactShadows
+        frames={1}
         position={[0, 0.01, 0]}
         opacity={0.3}
         scale={12}
         blur={2.5}
         far={5}
       />
-      <OrbitControls
-        makeDefault
-        target={[0, 0.65, 0]}
-        minDistance={5}
-        maxDistance={14}
-        maxPolarAngle={Math.PI / 2.05}
-        enableDamping={false}
-      />
+      <CameraControls command={command} />
     </>
   );
 }
@@ -251,55 +332,100 @@ class GraphicsBoundary extends Component<
   }
 }
 
+function WebglFallback({ onUnavailable }: { onUnavailable: () => void }) {
+  useEffect(() => {
+    onUnavailable();
+  }, [onUnavailable]);
+  return (
+    <p className="bench-3d-fallback" role="status">
+      WebGL is unavailable. Use the text description, bench-state tables and
+      action form below.
+    </p>
+  );
+}
+
 export default function PipetteBench3D({ run }: { run: BenchRun }) {
   const [failed, setFailed] = useState(false);
+  const handleUnavailable = useCallback(() => setFailed(true), []);
+  const [command, setCommand] = useState<ViewCommand>({
+    action: "reset",
+    revision: 0,
+  });
   const state = pipetteSceneState(run);
+  const updateView = (action: ViewCommand["action"]) =>
+    setCommand((current) => ({ action, revision: current.revision + 1 }));
   return (
     <section className="card bench-3d" aria-labelledby="bench-3d-title">
       <div className="bench-3d-heading">
         <div>
           <h3 id="bench-3d-title">Interactive 3D bench</h3>
           <p>
-            Drag to orbit. Scroll or pinch to zoom. Use the action form to
-            perform each step.
+            Drag to orbit, or use the rotate buttons. Scroll, pinch or use the
+            buttons to zoom. Use the action form to perform each step.
           </p>
         </div>
         <span className="bench-3d-badge">Visual model · not to scale</span>
       </div>
+      {!failed && (
+        <div
+          className="bench-3d-controls"
+          role="group"
+          aria-label="3D view controls"
+        >
+          <button type="button" onClick={() => updateView("rotate-left")}>
+            Rotate left
+          </button>
+          <button type="button" onClick={() => updateView("rotate-right")}>
+            Rotate right
+          </button>
+          <button type="button" onClick={() => updateView("zoom-in")}>
+            Zoom in
+          </button>
+          <button type="button" onClick={() => updateView("zoom-out")}>
+            Zoom out
+          </button>
+          <button type="button" onClick={() => updateView("reset")}>
+            Reset 3D view
+          </button>
+        </div>
+      )}
       {failed ? (
         <p role="status">
-          3D graphics are unavailable in this browser. All readings and actions
-          remain available below.
+          3D graphics are unavailable in this browser. Use the text description,
+          bench-state tables and action form below.
         </p>
       ) : (
-        <GraphicsBoundary onFailure={() => setFailed(true)}>
-          <div className="bench-3d-canvas">
+        <GraphicsBoundary onFailure={handleUnavailable}>
+          <div
+            className="bench-3d-canvas"
+            role="region"
+            aria-label="Interactive 3D micropipette bench illustration"
+            aria-describedby="pipette-3d-description"
+          >
             <Canvas
-              aria-label={state.description}
-              camera={{ position: [6.5, 5.2, 8.5], fov: 42 }}
+              frameloop="demand"
+              camera={{ position: DEFAULT_CAMERA_POSITION, fov: 42 }}
               dpr={[1, 1.5]}
-              fallback={
-                <p>
-                  WebGL is unavailable. Use the bench-state tables and action
-                  form below.
-                </p>
-              }
+              fallback={<WebglFallback onUnavailable={handleUnavailable} />}
               onCreated={({ gl }) => {
                 gl.domElement.addEventListener(
                   "webglcontextlost",
-                  () => setFailed(true),
+                  handleUnavailable,
                   { once: true },
                 );
               }}
             >
               <Suspense fallback={null}>
-                <BenchScene state={state} />
+                <BenchScene state={state} command={command} />
               </Suspense>
             </Canvas>
           </div>
         </GraphicsBoundary>
       )}
-      <p className="sr-only">{state.description}</p>
+      <details className="bench-3d-description">
+        <summary>3D scene text description</summary>
+        <p id="pipette-3d-description">{state.description}</p>
+      </details>
       <p className="muted">
         The illustration shows server-reported state. It does not measure
         technique, immersion depth, or physical competency.

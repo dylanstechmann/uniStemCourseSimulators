@@ -1,19 +1,23 @@
 """Instructor queue and audited decisions for formative learner appeals."""
 
+import logging
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from .assessment import digests_equal
 from .content import ContentInvalid, ContentMissing
 from .db import Appeal, AppealReview, Attempt, User
 from .dependencies import DB, require_reviewer
 from .grading import question_spec_digest
+from .logging_config import user_audit_ref
 from .practice_attempts import appeal_view
 from .schemas import AppealReviewRequest
 from .variants import VariantTokenError, resolve_variant
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1")
 _UNSET: Any = object()
 
@@ -30,7 +34,7 @@ def verified_review_question(content, attempt: Attempt) -> dict | None:
         variant_id = attempt.response.get("variant_id")
         resolved = resolve_variant(question, variant_id)
         digest = question_spec_digest(resolved, variant_id)
-        return resolved if digest == attempt.question_spec_sha256 else None
+        return resolved if digests_equal(digest, attempt.question_spec_sha256) else None
     except (ContentMissing, ContentInvalid, VariantTokenError, KeyError, TypeError, ValueError):
         return None
 
@@ -143,6 +147,15 @@ def review_appeal(
     )
     db.add(review)
     db.commit()
+    logger.info(
+        "formative_appeal_reviewed appeal_id=%s attempt_id=%s course_id=%s "
+        "decision=%s reviewer_id_hash=%s",
+        appeal.id,
+        attempt.id,
+        attempt.course_id,
+        body.decision,
+        user_audit_ref(reviewer.id),
+    )
     return instructor_appeal_record(
         request.app.state.content, appeal, attempt, db, review=review
     )

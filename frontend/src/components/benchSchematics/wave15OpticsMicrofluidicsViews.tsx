@@ -410,7 +410,7 @@ export function buildFluorescenceMicroscopeView(run: BenchRun): SchematicView {
         height="48"
         rx="5"
         fill={bleachAlert ? "var(--warn-bg)" : "var(--wash)"}
-        stroke={bleachAlert ? "var(--warn-border)" : "var(--graph-border)"}
+        stroke={bleachAlert ? "var(--warn-ink)" : "var(--graph-border)"}
         strokeWidth="1.4"
       />
       <text
@@ -475,7 +475,7 @@ export function buildFluorescenceMicroscopeView(run: BenchRun): SchematicView {
           cy="64"
           r="5"
           fill="var(--paper)"
-          stroke="var(--red)"
+          stroke="var(--legend-secondary)"
           strokeWidth="1.5"
         />
       )}
@@ -509,7 +509,9 @@ export function buildFluorescenceMicroscopeView(run: BenchRun): SchematicView {
         y1="74"
         x2="444"
         y2="48"
-        stroke={cubeAlert ? "var(--red)" : "var(--legend-tertiary)"}
+        stroke={
+          cubeAlert ? "var(--legend-secondary)" : "var(--legend-tertiary)"
+        }
         strokeWidth="1.6"
         strokeDasharray="3 2"
       />
@@ -638,7 +640,7 @@ export function buildFluorescenceMicroscopeView(run: BenchRun): SchematicView {
         y1={plotY}
         x2={plotX + plotW - 2}
         y2={plotY + plotH}
-        stroke="var(--red)"
+        stroke="var(--legend-secondary)"
         strokeWidth="1.3"
         strokeDasharray="2 2"
       />
@@ -654,7 +656,7 @@ export function buildFluorescenceMicroscopeView(run: BenchRun): SchematicView {
           const isTopClip = idx === intensityBins.length - 1 && clipAlert;
           const isLeakPedestal = cubeAlert && idx >= 5 && idx <= 13;
           const fill = isTopClip
-            ? "var(--red)"
+            ? "var(--legend-secondary)"
             : isLeakPedestal
               ? "var(--warn-ink)"
               : "var(--pine)";
@@ -790,7 +792,7 @@ export function buildFluorescenceMicroscopeView(run: BenchRun): SchematicView {
           snrVal === null
             ? "var(--graph-border)"
             : snrVal < 12
-              ? "var(--red)"
+              ? "var(--legend-secondary)"
               : "var(--pine)"
         }
         strokeWidth="1.3"
@@ -1159,7 +1161,9 @@ export function buildMicrofluidicDropletView(run: BenchRun): SchematicView {
         width="26"
         height="14"
         fill={overpressureAlert ? "var(--alert-bg)" : "var(--avail-bg)"}
-        stroke={overpressureAlert ? "var(--red)" : "var(--graph-axis)"}
+        stroke={
+          overpressureAlert ? "var(--legend-secondary)" : "var(--graph-axis)"
+        }
         strokeWidth="1.4"
       />
       {/* Downstream droplet viewing channel */}
@@ -1170,7 +1174,7 @@ export function buildMicrofluidicDropletView(run: BenchRun): SchematicView {
         height="36"
         rx="4"
         fill="var(--avail-bg)"
-        stroke={wettingAlert ? "var(--red)" : "var(--graph-axis)"}
+        stroke={wettingAlert ? "var(--legend-secondary)" : "var(--graph-axis)"}
         strokeWidth={wettingAlert ? "2" : "1.4"}
       />
 
@@ -1241,7 +1245,10 @@ export function buildMicrofluidicDropletView(run: BenchRun): SchematicView {
       {/* Visible particulate debris wedge inside orifice */}
       {overpressureAlert && (
         <>
-          <polygon points="144,62 156,66 151,74 142,72" fill="var(--red)" />
+          <polygon
+            points="144,62 156,66 151,74 142,72"
+            fill="var(--legend-secondary)"
+          />
           <text
             x="151"
             y="45"
@@ -1291,7 +1298,7 @@ export function buildMicrofluidicDropletView(run: BenchRun): SchematicView {
           const fill = cvPass
             ? "var(--pine)"
             : wettingAlert || overpressureAlert
-              ? "var(--red)"
+              ? "var(--legend-secondary)"
               : "var(--warn-ink)";
           return (
             <ellipse
@@ -1382,7 +1389,7 @@ export function buildMicrofluidicDropletView(run: BenchRun): SchematicView {
           rx="2"
           fill={
             overpressureAlert
-              ? "var(--red)"
+              ? "var(--legend-secondary)"
               : pulsationAlert || bubbleActive
                 ? "var(--warn-ink)"
                 : "var(--pine)"

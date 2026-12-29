@@ -1,309 +1,38 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { errorMessage } from "../api";
 import {
-  checkSymbolicExpressionSyntax,
   countLexicalSignificantFigures,
   isNumericUnitRequired,
   normalizeNumericInput,
 } from "../questionValidation";
 import type { Appeal, Attempt, Question } from "../types";
 import { FeedbackView } from "./FeedbackView";
+import {
+  FileUploadInput,
+  GraphResponse,
+  SymbolicExpressionInput,
+  fileAsBase64,
+  normalizeObjectResponse,
+} from "./QuestionInputShared";
 import { SignificantFigureCounter } from "./SignificantFigureCounter";
 
-function fileAsBase64(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result !== "string") {
-        reject(new Error("The selected file could not be read."));
-        return;
-      }
-      const separator = reader.result.indexOf(",");
-      if (separator < 0) {
-        reject(new Error("The selected file could not be encoded."));
-        return;
-      }
-      resolve(reader.result.slice(separator + 1));
-    };
-    reader.onerror = () =>
-      reject(reader.error ?? new Error("The selected file could not be read."));
-    reader.readAsDataURL(file);
-  });
-}
+// Mirrors NUMBER_WITH_UNIT_PATTERN in questionValidation.ts (including exponent
+// in group 1 so overflow values like `1e400 µmol/min` are rejected as non-finite).
+const NUMERIC_PREFIX_WITH_UNIT_PATTERN =
+  /^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(?:(?:[A-Za-zμµΩω°%]|1\/[A-Za-z])[A-Za-z0-9μµΩω°%·/⁻¹²³^*(). _-]*)?$/;
 
-function GraphResponse({
-  question,
-  values,
-  showAllValidation,
-  onChange,
-}: {
-  question: Question;
-  values: Record<string, { x: string; y: string }>;
-  showAllValidation: boolean;
-  onChange: (pointId: string, coordinate: "x" | "y", value: string) => void;
-}) {
-  const [touched, setTouched] = useState<Record<string, boolean>>({});
-  const graph = question.graph_spec;
-  if (!graph) return null;
-  const width = 640;
-  const height = 360;
-  const left = 76;
-  const right = 22;
-  const top = 22;
-  const bottom = 58;
-  const plotWidth = width - left - right;
-  const plotHeight = height - top - bottom;
-  const { x_axis: xAxis, y_axis: yAxis } = graph;
-  const xPosition = (value: number) =>
-    left +
-    ((value - xAxis.minimum) / (xAxis.maximum - xAxis.minimum)) * plotWidth;
-  const yPosition = (value: number) =>
-    top +
-    ((yAxis.maximum - value) / (yAxis.maximum - yAxis.minimum)) * plotHeight;
-  const xTicks = Array.from(
-    { length: 5 },
-    (_, index) => xAxis.minimum + ((xAxis.maximum - xAxis.minimum) * index) / 4,
-  );
-  const yTicks = Array.from(
-    { length: 5 },
-    (_, index) => yAxis.minimum + ((yAxis.maximum - yAxis.minimum) * index) / 4,
-  );
-  const formatted = (value: number) => Number(value.toPrecision(4)).toString();
-  const plotted = graph.points.flatMap((point) => {
-    const pair = values[point.id];
-    if (!pair?.x.trim() || !pair.y.trim()) return [];
-    const x = Number(pair.x);
-    const y = Number(pair.y);
-    if (
-      !Number.isFinite(x) ||
-      !Number.isFinite(y) ||
-      x < xAxis.minimum ||
-      x > xAxis.maximum ||
-      y < yAxis.minimum ||
-      y > yAxis.maximum
-    ) {
-      return [];
-    }
-    return [{ id: point.id, label: point.label, x, y }];
-  });
-  const plotDescription = graph.points
-    .map((point) => {
-      const pair = values[point.id];
-      if (!pair?.x.trim() || !pair.y.trim())
-        return `${point.label}: not plotted`;
-      const x = Number(pair.x);
-      const y = Number(pair.y);
-      if (!Number.isFinite(x) || !Number.isFinite(y)) {
-        return `${point.label}: enter finite coordinates`;
-      }
-      if (
-        x < xAxis.minimum ||
-        x > xAxis.maximum ||
-        y < yAxis.minimum ||
-        y > yAxis.maximum
-      ) {
-        return `${point.label}: coordinate is outside the displayed axes`;
-      }
-      return `${point.label}: x ${formatted(x)}, y ${formatted(y)}`;
-    })
-    .join("; ");
-
-  return (
-    <div className="graph-activity stack">
-      <p className="muted">
-        Calculate the mean for each row, then enter its x and mean-y coordinates
-        using the units shown on the axes. The plot updates as you type; each
-        coordinate receives separate credit.
-      </p>
-      <table className="graph-data-table">
-        <caption>Replicate measurements supplied for this graph</caption>
-        <thead>
-          <tr>
-            <th scope="col">Group</th>
-            <th scope="col">{xAxis.label}</th>
-            <th scope="col">Replicate values · {yAxis.label}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {graph.observations.map((observation) => (
-            <tr key={observation.id}>
-              <th scope="row">
-                {graph.points.find((point) => point.id === observation.id)
-                  ?.label ?? observation.id}
-              </th>
-              <td>{formatted(observation.x)}</td>
-              <td>{observation.values.map(formatted).join(", ")}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <figure className="graph-figure">
-        <svg
-          viewBox={`0 0 ${width} ${height}`}
-          role="img"
-          aria-label={`Graph preview. Horizontal axis: ${xAxis.label}, from ${formatted(xAxis.minimum)} to ${formatted(xAxis.maximum)}. Vertical axis: ${yAxis.label}, from ${formatted(yAxis.minimum)} to ${formatted(yAxis.maximum)}. ${plotDescription}.`}
-        >
-          <rect
-            x={left}
-            y={top}
-            width={plotWidth}
-            height={plotHeight}
-            className="graph-plot-background"
-          />
-          {xTicks.map((tick) => (
-            <g key={`x-${tick}`}>
-              <line
-                x1={xPosition(tick)}
-                y1={top}
-                x2={xPosition(tick)}
-                y2={top + plotHeight}
-                className="graph-grid-line"
-              />
-              <text
-                x={xPosition(tick)}
-                y={top + plotHeight + 20}
-                className="graph-tick-label"
-                textAnchor="middle"
-              >
-                {formatted(tick)}
-              </text>
-            </g>
-          ))}
-          {yTicks.map((tick) => (
-            <g key={`y-${tick}`}>
-              <line
-                x1={left}
-                y1={yPosition(tick)}
-                x2={left + plotWidth}
-                y2={yPosition(tick)}
-                className="graph-grid-line"
-              />
-              <text
-                x={left - 10}
-                y={yPosition(tick) + 4}
-                className="graph-tick-label"
-                textAnchor="end"
-              >
-                {formatted(tick)}
-              </text>
-            </g>
-          ))}
-          <line
-            x1={left}
-            y1={top + plotHeight}
-            x2={left + plotWidth}
-            y2={top + plotHeight}
-            className="graph-axis-line"
-          />
-          <line
-            x1={left}
-            y1={top}
-            x2={left}
-            y2={top + plotHeight}
-            className="graph-axis-line"
-          />
-          <text
-            x={left + plotWidth / 2}
-            y={height - 9}
-            className="graph-axis-label"
-            textAnchor="middle"
-          >
-            {xAxis.label}
-          </text>
-          <text
-            x={16}
-            y={top + plotHeight / 2}
-            className="graph-axis-label"
-            textAnchor="middle"
-            transform={`rotate(-90 16 ${top + plotHeight / 2})`}
-          >
-            {yAxis.label}
-          </text>
-          {plotted.map((point) => (
-            <g key={point.id}>
-              <circle
-                cx={xPosition(point.x)}
-                cy={yPosition(point.y)}
-                r={7}
-                className="graph-point-marker"
-              />
-              <text
-                x={xPosition(point.x) + 9}
-                y={yPosition(point.y) - 8}
-                className="graph-point-label"
-              >
-                {point.label}
-              </text>
-            </g>
-          ))}
-        </svg>
-        <figcaption>
-          Point preview. Axis limits are supplied by the exercise; this check
-          does not assess axis selection or scientific interpretation.
-        </figcaption>
-      </figure>
-      <div className="graph-point-entries">
-        {graph.points.map((point) => (
-          <fieldset className="graph-point-entry" key={point.id}>
-            <legend>{point.label}</legend>
-            <div className="input-grid">
-              {(["x", "y"] as const).map((coordinate) => {
-                const axis = coordinate === "x" ? xAxis : yAxis;
-                const fieldKey = `${point.id}_${coordinate}`;
-                const inputId = `${question.id}-${point.id}-${coordinate}`;
-                const errorId = `${inputId}-bounds-error`;
-                const rawCoordinate = values[point.id]?.[coordinate] ?? "";
-                const trimmedCoordinate = rawCoordinate.trim();
-                let boundsError: string | null = null;
-                if (trimmedCoordinate !== "") {
-                  const parsed = Number(trimmedCoordinate);
-                  if (!Number.isFinite(parsed)) {
-                    boundsError = `Enter a finite coordinate between ${formatted(axis.minimum)} and ${formatted(axis.maximum)}.`;
-                  } else if (parsed < axis.minimum || parsed > axis.maximum) {
-                    boundsError = `Value ${formatted(parsed)} is outside the ${axis.label} axis bounds (${formatted(axis.minimum)} to ${formatted(axis.maximum)}).`;
-                  }
-                }
-                const showBoundsError =
-                  Boolean(boundsError) &&
-                  (showAllValidation || Boolean(touched[fieldKey]));
-                return (
-                  <div key={coordinate}>
-                    <label htmlFor={inputId}>{axis.label} coordinate</label>
-                    <input
-                      id={inputId}
-                      name={fieldKey}
-                      type="number"
-                      inputMode="decimal"
-                      step="any"
-                      value={rawCoordinate}
-                      onChange={(event) =>
-                        onChange(point.id, coordinate, event.target.value)
-                      }
-                      onBlur={() =>
-                        setTouched((previous) =>
-                          previous[fieldKey]
-                            ? previous
-                            : { ...previous, [fieldKey]: true },
-                        )
-                      }
-                      aria-invalid={showBoundsError ? "true" : "false"}
-                      aria-describedby={showBoundsError ? errorId : undefined}
-                      autoComplete="off"
-                    />
-                    {showBoundsError && boundsError ? (
-                      <small id={errorId} className="field-error">
-                        Error: {boundsError}
-                      </small>
-                    ) : null}
-                  </div>
-                );
-              })}
-            </div>
-          </fieldset>
-        ))}
-      </div>
-    </div>
-  );
+function hasFiniteNumericValue(
+  raw: string,
+  allowTrailingUnit: boolean,
+): boolean {
+  const trimmed = raw.trim();
+  if (!trimmed) return false;
+  const normalized = normalizeNumericInput(trimmed);
+  if (!allowTrailingUnit) {
+    return Number.isFinite(Number(normalized));
+  }
+  const match = NUMERIC_PREFIX_WITH_UNIT_PATTERN.exec(normalized);
+  return match !== null && Number.isFinite(Number(match[1]));
 }
 
 export function Assessment({
@@ -332,136 +61,99 @@ export function Assessment({
   const [fieldResponses, setFieldResponses] = useState<Record<string, string>>(
     {},
   );
-  const [graphResponses, setGraphResponses] = useState<
-    Record<string, { x: string; y: string }>
-  >({});
+  const [graphResponses, setGraphResponses] = useState<Record<string, string>>(
+    {},
+  );
   const [uploadFile, setUploadFile] = useState<File | null>(null);
+  const [uploadError, setUploadError] = useState("");
   const [attempt, setAttempt] = useState<Attempt | undefined>();
   const [busy, setBusy] = useState(false);
   const [appealReason, setAppealReason] = useState("");
   const [appealBusy, setAppealBusy] = useState(false);
   const [appealError, setAppealError] = useState("");
   const [error, setError] = useState("");
-  const [symbolicInteracted, setSymbolicInteracted] = useState(false);
+  const [symbolicSubmitted, setSymbolicSubmitted] = useState(false);
   const [graphSubmitted, setGraphSubmitted] = useState(false);
-  const symbolicInputRef = useRef<HTMLInputElement>(null);
-  const chipsGroupRef = useRef<HTMLDivElement | null>(null);
-  const pendingCaretRef = useRef<number | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
-  useEffect(() => {
-    if (pendingCaretRef.current === null) return;
-    const caret = pendingCaretRef.current;
-    pendingCaretRef.current = null;
-    const input = symbolicInputRef.current;
-    if (input) {
-      input.focus();
-      try {
-        input.setSelectionRange(caret, caret);
-      } catch {
-        // Ignore selection range errors on unsupported inputs.
-      }
-    }
-  }, [value]);
+  function focusInputById(elementId: string) {
+    document.getElementById(elementId)?.focus();
+  }
 
-  function insertSymbolicVariable(variable: string) {
-    const input = symbolicInputRef.current;
-    const start = input?.selectionStart ?? value.length;
-    const end = input?.selectionEnd ?? value.length;
-    const nextValue = `${value.slice(0, start)}${variable}${value.slice(end)}`;
-    const nextCaret = start + variable.length;
-    if (nextValue === value) {
-      input?.focus();
-      try {
-        input?.setSelectionRange(nextCaret, nextCaret);
-      } catch {
-        // Ignore selection range errors on unsupported inputs.
-      }
-      return;
-    }
-    pendingCaretRef.current = nextCaret;
-    setValue(nextValue);
-    input?.focus();
+  function focusFirstControl() {
+    formRef.current
+      ?.querySelector<HTMLElement>("input, select, textarea")
+      ?.focus();
   }
 
   const unitRequired = isNumericUnitRequired(question);
 
-  const symbolicWarning =
-    question.type === "symbolic" && symbolicInteracted
-      ? checkSymbolicExpressionSyntax(value, question.symbolic_variables)
-      : null;
-
   const numericSigFigs =
     question.type === "numeric" && question.significant_figures
-      ? countLexicalSignificantFigures(value)
+      ? countLexicalSignificantFigures(value, Boolean(question.unit))
       : null;
-  const graphResponse = Object.fromEntries(
-    Object.entries(graphResponses)
-      .flatMap(([pointId, point]) => [
-        [`${pointId}_x`, point.x.trim()],
-        [`${pointId}_y`, point.y.trim()],
-      ])
-      .filter(([, coordinate]) => coordinate !== ""),
-  );
+  const graphResponse = normalizeObjectResponse(graphResponses);
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
     if (question.type === "single_choice" && choice === null) {
       setError("Select an answer before submitting.");
+      focusFirstControl();
       return;
     }
     if (question.type === "multiple_select" && selected.length === 0) {
       setError("Select at least one option before submitting.");
+      focusFirstControl();
       return;
     }
     if (question.type === "symbolic") {
-      setSymbolicInteracted(true);
+      setSymbolicSubmitted(true);
       if (!value.trim()) {
         setError("Enter an algebraic expression before submitting.");
+        focusInputById(`${question.id}-value`);
         return;
       }
     }
     if (
       question.type === "numeric" &&
-      (!value.trim() || !Number.isFinite(Number(normalizeNumericInput(value))))
+      !hasFiniteNumericValue(value, Boolean(question.unit))
     ) {
       setError("Enter a finite numerical value.");
+      focusInputById(`${question.id}-value`);
       return;
     }
     if (question.type === "numeric" && unitRequired && !unit.trim()) {
       setError("Enter the unit for this quantity.");
+      focusInputById(`${question.id}-unit`);
       return;
     }
-    if (question.type === "file_upload" && !uploadFile) {
-      setError("Choose a CSV file before submitting.");
-      return;
+    if (question.type === "file_upload") {
+      if (uploadError) {
+        focusInputById(`${question.id}-file`);
+        return;
+      }
+      if (!uploadFile) {
+        setUploadError("Choose a CSV file before submitting.");
+        focusInputById(`${question.id}-file`);
+        return;
+      }
     }
-    if (
-      question.type === "file_upload" &&
-      uploadFile &&
-      uploadFile.size > (question.max_upload_bytes ?? 32768)
-    ) {
-      setError(
-        `The selected file is larger than ${question.max_upload_bytes ?? 32768} bytes.`,
-      );
-      return;
-    }
-    const structuredResponse = Object.fromEntries(
-      Object.entries(fieldResponses)
-        .map(([fieldId, answer]) => [fieldId, answer.trim()])
-        .filter(([, answer]) => answer !== ""),
-    );
+    const structuredResponse = normalizeObjectResponse(fieldResponses);
     if (
       (question.type === "data_interpretation" ||
         question.type === "structured") &&
       Object.keys(structuredResponse).length === 0
     ) {
       setError("Enter or select at least one field before submitting.");
+      focusFirstControl();
       return;
     }
     if (question.type === "graph") {
       setGraphSubmitted(true);
       if (Object.keys(graphResponse).length === 0) {
         setError("Enter at least one graph coordinate before submitting.");
+        focusFirstControl();
         return;
       }
     }
@@ -532,7 +224,7 @@ export function Assessment({
       <span className="eyebrow">
         Formative practice · {question.points} points
       </span>
-      <form onSubmit={submit}>
+      <form ref={formRef} onSubmit={submit} noValidate>
         <fieldset disabled={!enabled || busy}>
           <legend>{question.prompt}</legend>
           {question.type === "single_choice" ? (
@@ -628,7 +320,7 @@ export function Assessment({
                         <SignificantFigureCounter
                           count={countLexicalSignificantFigures(
                             fieldResponses[field.id] ?? "",
-                            true,
+                            Boolean(field.unit),
                           )}
                         />
                       ) : null}
@@ -664,16 +356,13 @@ export function Assessment({
           ) : question.type === "graph" ? (
             <GraphResponse
               question={question}
+              idPrefix={question.id}
               values={graphResponses}
               showAllValidation={graphSubmitted}
               onChange={(pointId, coordinate, coordinateValue) =>
                 setGraphResponses((previous) => ({
                   ...previous,
-                  [pointId]: {
-                    x: previous[pointId]?.x ?? "",
-                    y: previous[pointId]?.y ?? "",
-                    [coordinate]: coordinateValue,
-                  },
+                  [`${pointId}_${coordinate}`]: coordinateValue,
                 }))
               }
             />
@@ -736,102 +425,32 @@ export function Assessment({
               )}
             </div>
           ) : question.type === "file_upload" ? (
-            <div>
-              <label htmlFor={`${question.id}-file`}>CSV file upload</label>
-              <input
-                id={`${question.id}-file`}
-                name="csv-file"
-                type="file"
-                accept={(question.accepted_media_types?.length
-                  ? question.accepted_media_types
-                  : ["text/csv"]
-                ).join(",")}
-                onChange={(event) =>
-                  setUploadFile(event.target.files?.[0] ?? null)
-                }
-                aria-required="true"
-                aria-describedby={`${question.id}-upload-help`}
-              />
-              <small id={`${question.id}-upload-help`}>
-                Upload UTF-8 CSV, up to {question.max_upload_bytes ?? 32768}{" "}
-                bytes. The file is parsed as data; uploaded content is never
-                executed.
-              </small>
-            </div>
+            <FileUploadInput
+              inputId={`${question.id}-file`}
+              helpId={`${question.id}-upload-help`}
+              errorId={`${question.id}-upload-error`}
+              label="CSV file upload"
+              name="csv-file"
+              acceptedMediaTypes={question.accepted_media_types}
+              maxUploadBytes={question.max_upload_bytes}
+              error={uploadError}
+              onFileChange={setUploadFile}
+              onErrorChange={setUploadError}
+            />
           ) : (
-            <div>
-              <label htmlFor={`${question.id}-value`}>
-                Algebraic expression
-              </label>
-              {question.symbolic_variables &&
-              question.symbolic_variables.length > 0 ? (
-                <div
-                  ref={chipsGroupRef}
-                  className="variable-chips"
-                  role="group"
-                  aria-label="Insert declared variables"
-                >
-                  <span className="muted variable-chips-label">
-                    Declared variables (click to insert):
-                  </span>
-                  {question.symbolic_variables.map((variable) => (
-                    <button
-                      key={variable}
-                      type="button"
-                      className="variable-chip"
-                      title={`Insert ${variable}`}
-                      onMouseDown={(event) => event.preventDefault()}
-                      onClick={() => insertSymbolicVariable(variable)}
-                    >
-                      {variable}
-                    </button>
-                  ))}
-                </div>
-              ) : null}
-              <input
-                ref={symbolicInputRef}
-                id={`${question.id}-value`}
-                name="value"
-                type="text"
-                inputMode="text"
-                value={value}
-                onChange={(event) => setValue(event.target.value)}
-                onBlur={(event) => {
-                  if (
-                    event.relatedTarget instanceof Node &&
-                    chipsGroupRef.current?.contains(event.relatedTarget)
-                  ) {
-                    return;
-                  }
-                  if (value.trim() !== "") {
-                    setSymbolicInteracted(true);
-                  }
-                }}
-                required
-                maxLength={256}
-                autoComplete="off"
-                autoCapitalize="off"
-                spellCheck={false}
-                aria-invalid={symbolicWarning ? "true" : "false"}
-                aria-describedby={
-                  symbolicWarning
-                    ? `${question.id}-expression-help ${question.id}-expression-warning`
-                    : `${question.id}-expression-help`
-                }
-              />
-              {symbolicWarning ? (
-                <p
-                  id={`${question.id}-expression-warning`}
-                  className="field-warning"
-                >
-                  Warning: {symbolicWarning}
-                </p>
-              ) : null}
-              <small id={`${question.id}-expression-help`}>
-                Use explicit multiplication (2*x) and ^ or ** for powers.
-                Arithmetic expressions only; function calls are not supported.
-              </small>
-            </div>
+            <SymbolicExpressionInput
+              inputId={`${question.id}-value`}
+              helpId={`${question.id}-expression-help`}
+              warningId={`${question.id}-expression-warning`}
+              label="Algebraic expression"
+              name="value"
+              value={value}
+              variables={question.symbolic_variables}
+              required
+              maxLength={256}
+              showValidation={symbolicSubmitted}
+              onChange={setValue}
+            />
           )}
           <button className="primary" type="submit">
             {busy ? "Submitting…" : "Submit practice response"}
@@ -873,7 +492,7 @@ export function Assessment({
               )}
             </section>
           ) : onAppeal ? (
-            <form className="appeal-form" onSubmit={requestReview}>
+            <form className="appeal-form" onSubmit={requestReview} noValidate>
               <h4>Request human review</h4>
               <p className="muted">
                 Explain the evidence or rubric issue. An instructor may adjust

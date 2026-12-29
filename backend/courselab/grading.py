@@ -6,8 +6,10 @@ import csv
 import hashlib
 import io
 import json
+import logging
 import math
 import re
+from collections.abc import Iterable
 from decimal import Decimal, DecimalException
 from fractions import Fraction
 from typing import Any
@@ -103,8 +105,22 @@ MAX_CSV_UPLOAD_COLUMNS = 20
 MAX_CSV_UPLOAD_ROWS = 50
 
 
+logger = logging.getLogger(__name__)
+
+
 class GradingUnavailable(ValueError):
     """An authored requirement is not implemented; do not award a silent grade."""
+
+
+def sum_bounded_scores(values: Iterable[float], maximum: float) -> float:
+    """Sum non-negative scores with Decimal precision and clamp/snap to maximum."""
+    total = sum((Decimal(str(value)) for value in values), Decimal(0))
+    if total <= 0:
+        return 0.0
+    result = float(total)
+    if math.isclose(result, maximum, rel_tol=0, abs_tol=1e-8):
+        return float(maximum)
+    return min(float(maximum), result)
 
 
 def _grade_fielded_response(
@@ -191,7 +207,7 @@ def _grade_fielded_response(
         ):
             raise GradingUnavailable("Structured response rubric points must match their response fields")
 
-    maximum = sum(float(field["points"]) for field in fields)
+    maximum = float(sum((Decimal(str(field["points"])) for field in fields), Decimal(0)))
     if not math.isclose(maximum, points, rel_tol=0, abs_tol=1e-8):
         raise GradingUnavailable("Structured response field points must sum to the question total")
 
@@ -253,13 +269,13 @@ def _grade_fielded_response(
                 AttemptRequest(response=response[field_id]),
                 allow_precision_hint=allow_precision_hint,
             )
-            score += child_result.score
             components.append(FeedbackComponent(
                 field_id=field_id,
                 label=rubric_by_id[field_id]["criterion"] if structured else field["prompt"],
                 score=child_result.score,
                 max_score=child_result.max_score, diagnosis=child_result.feedback.diagnosis,
             ))
+        score = sum_bounded_scores((component.score for component in components), points)
         correct = math.isclose(score, points, rel_tol=0, abs_tol=1e-8)
         if correct:
             diagnosis = "structured_rubric_complete" if structured else "correct_result_reasoning_not_assessed"
@@ -396,7 +412,7 @@ def _grade_csv_upload(
         rubric_by_id[criterion["id"]] = criterion
     if set(rubric_by_id) != set(checks_by_id):
         raise GradingUnavailable("Each CSV numeric check must map to one analytic criterion")
-    rubric_points = sum(float(item["points"]) for item in rubric)
+    rubric_points = float(sum((Decimal(str(item["points"])) for item in rubric), Decimal(0)))
     if not math.isclose(rubric_points, points, rel_tol=0, abs_tol=1e-8):
         raise GradingUnavailable("CSV rubric points must sum to the question total")
 
@@ -472,12 +488,12 @@ def _grade_csv_upload(
             allow_precision_hint=allow_precision_hint,
         )
         component_score = child_result.score
-        score += component_score
         components.append(FeedbackComponent(
             field_id=check["id"], label=criterion["criterion"],
             score=component_score, max_score=float(criterion["points"]),
             diagnosis=child_result.feedback.diagnosis,
         ))
+    score = sum_bounded_scores((component.score for component in components), points)
     correct = math.isclose(score, points, rel_tol=0, abs_tol=1e-8)
     diagnosis = (
         "csv_results_complete" if correct
@@ -651,7 +667,10 @@ def _grade_graph_response(
     if set(criteria_by_id) != expected_criteria:
         raise GradingUnavailable("Each graph coordinate must map to one analytic rubric criterion")
     if not math.isclose(
-        sum(float(item["points"]) for item in rubric), points, rel_tol=0, abs_tol=1e-8
+        float(sum((Decimal(str(item["points"])) for item in rubric), Decimal(0))),
+        points,
+        rel_tol=0,
+        abs_tol=1e-8,
     ):
         raise GradingUnavailable("Graph rubric points must sum to the question total")
 
@@ -690,7 +709,6 @@ def _grade_graph_response(
                 AttemptRequest(response=value),
                 allow_precision_hint=allow_precision_hint,
             )
-            score += result.score
             components.append(FeedbackComponent(
                 field_id=component_id, label=criterion["criterion"],
                 score=result.score, max_score=float(criterion["points"]),
@@ -698,9 +716,9 @@ def _grade_graph_response(
             ))
 
     # Many fractional coordinate criteria can accumulate binary floating-point
-    # noise (for example, thirty 0.2-point entries). Re-sum the components
-    # accurately before persisting and displaying the learner's total.
-    score = math.fsum(component.score for component in components)
+    # noise (for example, thirty 0.2-point entries). Sum with Decimal precision
+    # and clamp/snap to the question maximum before persisting and displaying.
+    score = sum_bounded_scores((component.score for component in components), points)
     complete = math.isclose(score, points, rel_tol=0, abs_tol=1e-8)
     diagnosis = "graph_coordinates_complete" if complete else "graph_coordinates_partial" if score else "graph_coordinates_incorrect"
     return _graph_result(question, points, score, diagnosis, components)
@@ -966,9 +984,14 @@ def grade(
             diagnosis = "correct_result" if correct else "symbolic_mismatch"
         except (SymbolicExpressionError, ArithmeticError, RecursionError, ValueError, TypeError):
             diagnosis = "malformed_response"
-        except Exception:
+        except Exception as exc:
             # SymPy errors fail closed. Learner-controlled expressions never turn
             # an internal symbolic limitation into a passing grade or API crash.
+            logger.warning(
+                "Unexpected symbolic grading error for question_id=%s: %s",
+                question.get("id"),
+                type(exc).__name__,
+            )
             diagnosis = "malformed_response"
     else:
         raise GradingUnavailable("Unsupported question type: not enabled for server grading")
