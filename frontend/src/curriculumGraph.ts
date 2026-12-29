@@ -119,133 +119,72 @@ export function computePrerequisiteClosure(
       indexById.set(node.id, index);
     }
   });
-
   if (!nodeById.has(courseId)) return [];
 
-  // 1. Collect all reachable prerequisite ancestors (excluding courseId and dangling IDs)
-  const reachable = new Set<string>();
-  const minDist = new Map<string, number>([[courseId, 0]]);
-  const bfsQueue: string[] = [courseId];
-
-  for (let head = 0; head < bfsQueue.length; head += 1) {
-    const currentId = bfsQueue[head];
-    const currentNode = nodeById.get(currentId);
-    const currentDist = minDist.get(currentId) ?? 0;
-    for (const prereqId of currentNode?.prerequisites?.course_ids ?? []) {
-      if (prereqId === courseId || !nodeById.has(prereqId)) continue;
-      if (!reachable.has(prereqId)) {
-        reachable.add(prereqId);
-        minDist.set(prereqId, currentDist + 1);
-        bfsQueue.push(prereqId);
-      }
-    }
-  }
-
-  if (reachable.size === 0) return [];
-
-  // 2. Build deduplicated induced subgraph over {courseId} U reachable
-  const subgraphIds = [courseId, ...reachable];
+  // 1. Single DFS collects reachable ancestors and prunes cycle-closing back-edges
+  //    so the resulting reachable subgraph is guaranteed to be a DAG.
+  const visited = new Set<string>();
+  const visiting = new Set<string>();
   const adjacency = new Map<string, string[]>();
   const inDegree = new Map<string, number>();
-  for (const id of subgraphIds) {
-    adjacency.set(id, []);
-    inDegree.set(id, 0);
-  }
 
-  for (const id of subgraphIds) {
-    const node = nodeById.get(id);
-    const uniqueTargets = new Set<string>();
-    for (const prereqId of node?.prerequisites?.course_ids ?? []) {
+  function dfs(id: string) {
+    visited.add(id);
+    visiting.add(id);
+    const targets: string[] = [];
+    const seenTargets = new Set<string>();
+
+    for (const prereqId of nodeById.get(id)?.prerequisites?.course_ids ?? []) {
       if (
         prereqId === courseId ||
         prereqId === id ||
-        !reachable.has(prereqId)
+        !nodeById.has(prereqId) ||
+        seenTargets.has(prereqId)
       ) {
         continue;
       }
-      if (!uniqueTargets.has(prereqId)) {
-        uniqueTargets.add(prereqId);
-        adjacency.get(id)!.push(prereqId);
-        inDegree.set(prereqId, (inDegree.get(prereqId) ?? 0) + 1);
+      seenTargets.add(prereqId);
+      if (visiting.has(prereqId)) {
+        continue;
+      }
+      targets.push(prereqId);
+      inDegree.set(prereqId, (inDegree.get(prereqId) ?? 0) + 1);
+      if (!visited.has(prereqId)) {
+        dfs(prereqId);
       }
     }
+
+    adjacency.set(id, targets);
+    visiting.delete(id);
   }
 
-  // 3. Longest-path depth via Kahn topological relaxation, breaking cycles deterministically
+  dfs(courseId);
+
+  if (visited.size <= 1) return [];
+
+  // 2. Standard Kahn's longest-path relaxation on the cycle-free reachable DAG
   const depth = new Map<string, number>([[courseId, 0]]);
-  const processed = new Set<string>();
-  const ready: string[] = [courseId];
-
-  const relax = (sourceId: string) => {
-    processed.add(sourceId);
-    const sourceDepth = depth.get(sourceId) ?? 0;
-    for (const targetId of adjacency.get(sourceId) ?? []) {
-      if (processed.has(targetId)) continue;
-      const candidateDepth = sourceDepth + 1;
-      if (candidateDepth > (depth.get(targetId) ?? 0)) {
-        depth.set(targetId, candidateDepth);
+  const ready = [courseId];
+  for (let head = 0; head < ready.length; head += 1) {
+    const id = ready[head];
+    const nextDepth = (depth.get(id) ?? 0) + 1;
+    for (const targetId of adjacency.get(id) ?? []) {
+      if (nextDepth > (depth.get(targetId) ?? 0)) {
+        depth.set(targetId, nextDepth);
       }
-      const nextInDegree = (inDegree.get(targetId) ?? 0) - 1;
-      inDegree.set(targetId, nextInDegree);
-      if (nextInDegree === 0) {
-        ready.push(targetId);
-      }
+      const remaining = (inDegree.get(targetId) ?? 0) - 1;
+      inDegree.set(targetId, remaining);
+      if (remaining === 0) ready.push(targetId);
     }
-  };
-
-  let readyHead = 0;
-  while (processed.size < subgraphIds.length) {
-    while (readyHead < ready.length) {
-      const nextId = ready[readyHead++];
-      if (!processed.has(nextId)) {
-        relax(nextId);
-      }
-    }
-
-    if (processed.size >= subgraphIds.length) break;
-
-    // Cycle detected among remaining reachable nodes: pick shallowest discovered frontier node
-    let bestId: string | null = null;
-    let bestDepth = Number.POSITIVE_INFINITY;
-    let bestMinDist = Number.POSITIVE_INFINITY;
-    let bestIndex = Number.POSITIVE_INFINITY;
-
-    for (const candidateId of reachable) {
-      if (processed.has(candidateId)) continue;
-      const candidateDepth = depth.get(candidateId);
-      if (candidateDepth === undefined) continue;
-      const candidateMinDist =
-        minDist.get(candidateId) ?? Number.POSITIVE_INFINITY;
-      const candidateIndex =
-        indexById.get(candidateId) ?? Number.POSITIVE_INFINITY;
-      if (
-        candidateDepth < bestDepth ||
-        (candidateDepth === bestDepth && candidateMinDist < bestMinDist) ||
-        (candidateDepth === bestDepth &&
-          candidateMinDist === bestMinDist &&
-          candidateIndex < bestIndex)
-      ) {
-        bestId = candidateId;
-        bestDepth = candidateDepth;
-        bestMinDist = candidateMinDist;
-        bestIndex = candidateIndex;
-      }
-    }
-
-    if (bestId === null) break;
-    relax(bestId);
   }
 
-  // 4. Group by depth (highest-depth foundations first down to depth 1) in catalog order
+  // 3. Group by depth (deepest foundations first) preserving catalog order within tiers
   const byDepth = new Map<number, string[]>();
-  for (const id of reachable) {
-    const nodeDepth = depth.get(id) ?? minDist.get(id) ?? 1;
+  for (const [id, nodeDepth] of depth) {
+    if (id === courseId) continue;
     const bucket = byDepth.get(nodeDepth);
-    if (bucket) {
-      bucket.push(id);
-    } else {
-      byDepth.set(nodeDepth, [id]);
-    }
+    if (bucket) bucket.push(id);
+    else byDepth.set(nodeDepth, [id]);
   }
 
   return [...byDepth.entries()]

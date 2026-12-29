@@ -1569,3 +1569,179 @@ test("Wave 19: Catalytic Packed-Bed, Mass Spec ESI & Robotics Kalman/IMU Bench P
     await darkModeBtn.click();
   }
 });
+
+test("Wave 20: Study Tool baseline curve comparison, multi-tier Course Overview prerequisite path disclosure, and My learning objective indicators pass WCAG AA", async ({
+  page,
+}) => {
+  try {
+    // 1. Study Tool baseline curve pinning, comparison table, and Clear baseline flow
+    await page.goto(
+      "/#/tools/wlc-polymer-force?temperature=310&persistenceLength=50&contourLength=1000&extension=750",
+    );
+    await expect(
+      page.getByRole("heading", {
+        name: "Worm-like chain (WLC) force",
+        exact: true,
+      }),
+    ).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator(".study-tool-svg")).toBeVisible();
+
+    await page
+      .getByRole("button", { name: "Pin baseline", exact: true })
+      .click();
+    await expect(page.locator(".baseline-pinned-note")).toContainText(
+      /Baseline pinned/,
+    );
+    await expect(
+      page.getByRole("button", { name: "Clear baseline", exact: true }),
+    ).toBeVisible();
+
+    const persistenceInput = page.getByRole("spinbutton", {
+      name: "Persistence length Lp (nm)",
+    });
+    await persistenceInput.fill("25");
+    await page.getByRole("button", { name: "Calculate", exact: true }).click();
+
+    const compareTable = page.locator(".baseline-compare-table");
+    await expect(compareTable).toBeVisible();
+    await expect(
+      compareTable.getByRole("columnheader", { name: "Pinned baseline" }),
+    ).toBeVisible();
+    await expect(
+      compareTable.getByRole("columnheader", { name: "Current" }),
+    ).toBeVisible();
+    await expect(page.locator(".chart-legend")).toContainText(
+      /Pinned baseline/,
+    );
+    await expectWcagAA(page);
+
+    await page
+      .getByRole("button", { name: "Clear baseline", exact: true })
+      .click();
+    await expect(compareTable).toBeHidden();
+    await expect(
+      page.getByRole("button", { name: "Pin baseline", exact: true }),
+    ).toBeVisible();
+
+    // 2. Start guest session, open multi-tier Course Overview prerequisite path disclosure, and verify forward step labels
+    await page.goto("/#/account");
+    await page
+      .getByRole("button", { name: "Start guest session", exact: true })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "Guest session", exact: true }),
+    ).toBeVisible({ timeout: 15_000 });
+
+    await page.goto("/#/course/quantitative-neuroscience-neural-engineering");
+    await expect(
+      page
+        .getByRole("heading", {
+          name: /Quantitative Neuroscience/,
+          level: 1,
+        })
+        .first(),
+    ).toBeVisible({ timeout: 15_000 });
+
+    const prereqChain = page.locator("details.prereq-chain");
+    await expect(prereqChain).toBeVisible();
+    await prereqChain.locator("summary").click();
+    await expect(prereqChain).toHaveJSProperty("open", true);
+    await expect(prereqChain).toContainText(
+      /Step 1 of \d+ — Earliest foundations/,
+    );
+    await expect(prereqChain).toContainText(
+      /Step \d+ of \d+ — Immediate prerequisites/,
+    );
+    await expect(prereqChain).toContainText("Not yet enrolled");
+
+    await page
+      .getByRole("button", { name: "Enroll in partial course", exact: true })
+      .click();
+    await expect(page.getByText("Enrolled", { exact: true })).toBeVisible({
+      timeout: 20_000,
+    });
+    await expectWcagAA(page);
+
+    // 3. Verify My learning renders objective practice indicators wording from live /api/v1/learning/summary
+    await page.getByRole("link", { name: /My learning/ }).click();
+    await expect(page).toHaveURL(/#\/learning$/);
+    const neuroCard = page.locator(".learning-course-card", {
+      hasText: "Quantitative Neuroscience",
+    });
+    await expect(neuroCard).toBeVisible({ timeout: 15_000 });
+    await expect(
+      neuroCard.getByText(
+        /\d+ \/ \d+ objective practice indicators met \(provisional\)/,
+      ),
+    ).toBeVisible({ timeout: 15_000 });
+    await expectWcagAA(page);
+  } finally {
+    await deleteGuestSession(page);
+  }
+});
+
+test("Wave 20: Cryopreservation Vitrification, UHV Pumpdown/RGA & RF VNA S11/EMI Bench Practice live /replay SVG schematics pass Light, Dark, and High-Contrast Dark WCAG AA", async ({
+  page,
+}) => {
+  const darkModeBtn = page.getByRole("button", {
+    name: "Dark mode",
+    exact: true,
+  });
+  const higherContrastBtn = page.getByRole("button", {
+    name: "Higher contrast",
+    exact: true,
+  });
+
+  const wave20BenchProtocols = [
+    {
+      id: "cryopreservation-vitrification-and-warming-triage",
+      seed: 21,
+    },
+    {
+      id: "uhv-pumpdown-rga-leak-and-cryostat-triage",
+      seed: 24,
+    },
+    {
+      id: "rf-vna-s11-matching-and-emi-triage",
+      seed: 27,
+    },
+  ];
+
+  for (const protocol of wave20BenchProtocols) {
+    await page.goto(
+      `/#/bench/${encodeURIComponent(protocol.id)}?seed=${protocol.seed}&mode=guided`,
+    );
+    const startRunBtn = page.getByRole("button", {
+      name: "Start run",
+      exact: true,
+    });
+    await expect(startRunBtn).toBeVisible({ timeout: 15_000 });
+    await expect(
+      page.getByRole("heading", { name: "Related courses" }),
+    ).toBeVisible();
+
+    await startRunBtn.click();
+    const schematicSvg = page.locator(".bench-schematic svg");
+    await expect(schematicSvg).toBeVisible({ timeout: 15_000 });
+    await expect(schematicSvg).toHaveAttribute("role", "img");
+    const svgBox = await schematicSvg.boundingBox();
+    expect(svgBox?.width ?? 0).toBeGreaterThan(100);
+    expect(svgBox?.height ?? 0).toBeGreaterThan(60);
+    await expect(schematicSvg.locator("text").first()).toBeVisible();
+
+    if ((await page.locator(".bench-action input").count()) === 0) {
+      await page.getByRole("button", { name: "Do it", exact: true }).click();
+      await expect(page.locator(".bench-log > li")).toHaveCount(1, {
+        timeout: 15_000,
+      });
+    }
+
+    await expectWcagAA(page);
+    await darkModeBtn.click();
+    await expectWcagAA(page);
+    await higherContrastBtn.click();
+    await expectWcagAA(page);
+    await higherContrastBtn.click();
+    await darkModeBtn.click();
+  }
+});

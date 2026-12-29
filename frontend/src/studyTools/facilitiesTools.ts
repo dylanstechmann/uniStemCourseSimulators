@@ -6,11 +6,11 @@
  * `categoryLoader.ts` so each lazy chunk stays compact.
  * This aggregator is imported only by the eager test barrel `studyTools.ts`.
  */
+import { mergeCategorySubmodules } from "./categoryMerge";
 import { facilitiesCoreSubmodule } from "./facilitiesCoreTools";
 import { facilitiesEnergyNuclearSubmodule } from "./facilitiesEnergyNuclearTools";
-import { mergeFacilitiesSubmodules } from "./facilitiesMerge";
 
-export const facilitiesCategoryModule = mergeFacilitiesSubmodules([
-  facilitiesCoreSubmodule,
-  facilitiesEnergyNuclearSubmodule,
-]);
+export const facilitiesCategoryModule = mergeCategorySubmodules(
+  "facilities-nuclear",
+  [facilitiesCoreSubmodule, facilitiesEnergyNuclearSubmodule],
+);

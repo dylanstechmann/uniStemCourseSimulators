@@ -1509,6 +1509,14 @@ describe("materials and chemical engineering tools", () => {
     });
 
     try {
+      const readBlob = (blob: Blob) =>
+        new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result));
+          reader.onerror = () => reject(reader.error);
+          reader.readAsText(blob);
+        });
+
       const { container, rerender } = render(
         <StudyTools
           toolId="wlc-polymer-force"
@@ -1525,8 +1533,15 @@ describe("materials and chemical engineering tools", () => {
       const pinBtn = screen.getByRole("button", { name: "Pin baseline" });
       expect(pinBtn).toHaveAttribute("type", "button");
 
-      // Pin baseline -> switches to Update baseline + Clear baseline; no delta table until values differ
+      const baselineStatus = container.querySelector(
+        "p.baseline-status[aria-live='polite'][aria-atomic='true']",
+      ) as HTMLElement;
+      expect(baselineStatus).not.toBeNull();
+      expect(baselineStatus.textContent).toBe("");
+
+      // Pin baseline -> switches to Update baseline + Clear baseline; announces via polite live region
       await user.click(pinBtn);
+      expect(baselineStatus.textContent).toBe("Baseline pinned.");
       expect(
         screen.getByRole("button", { name: "Update baseline" }),
       ).toBeInTheDocument();
@@ -1535,8 +1550,8 @@ describe("materials and chemical engineering tools", () => {
       ).toBeInTheDocument();
       expect(container.querySelector(".baseline-compare-table")).toBeNull();
       expect(
-        container.querySelector('polyline[data-series="baseline"]'),
-      ).not.toBeNull();
+        container.querySelectorAll('polyline[data-series="baseline"]'),
+      ).toHaveLength(2);
 
       // Modify persistence length Lp from 50 nm -> 25 nm and recalculate
       const lpInput = screen.getByRole("spinbutton", {
@@ -1551,19 +1566,28 @@ describe("materials and chemical engineering tools", () => {
 
       await user.click(screen.getByRole("button", { name: "Calculate" }));
 
-      // Dashed baseline overlay, legend, and SVG <desc> describe both series
-      const baselinePoly = container.querySelector(
-        'polyline[data-series="baseline"]',
+      // Multi-series baseline overlays use distinct dash patterns + hollow markers
+      const baselinePolys = Array.from(
+        container.querySelectorAll('polyline[data-series="baseline"]'),
       );
-      expect(baselinePoly).not.toBeNull();
-      expect(baselinePoly).toHaveAttribute("stroke-dasharray", "6 4");
-      expect(baselinePoly).toHaveAttribute("stroke", "var(--graph-baseline)");
+      expect(baselinePolys).toHaveLength(2);
+      expect(
+        baselinePolys.map((el) => el.getAttribute("stroke-dasharray")),
+      ).toEqual(["3 3", "9 3 2 3"]);
+      for (const poly of baselinePolys) {
+        expect(poly).toHaveAttribute("stroke", "var(--graph-baseline)");
+      }
 
       const legend = screen.getByRole("list", { name: "Plot series" });
       expect(
         within(legend).getByText(/Current \(WLC Marko–Siggia/),
       ).toBeInTheDocument();
-      expect(within(legend).getByText(/Pinned baseline/)).toBeInTheDocument();
+      expect(
+        within(legend).getByText(/Pinned baseline: WLC Marko–Siggia/),
+      ).toBeInTheDocument();
+      expect(
+        within(legend).getByText(/Pinned baseline: Low-force linear limit/),
+      ).toBeInTheDocument();
 
       const chartSvg = screen.getByRole("img", {
         name: "Worm-like chain force–extension curve",
@@ -1601,27 +1625,46 @@ describe("materials and chemical engineering tools", () => {
       expect(kuhnRow).toHaveTextContent("100 nm");
       expect(kuhnRow).toHaveTextContent("50 nm");
 
-      // CSV download works cleanly while a baseline is pinned
+      // CSV download exports ONLY the active Lp = 25 curve values (not the Lp = 50 baseline)
       await user.click(
         screen.getByRole("button", { name: "Download curve (.csv)" }),
       );
       expect(clickSpy).toHaveBeenCalledTimes(1);
       expect(createdBlobs).toHaveLength(1);
+      const activeCsv = await readBlob(createdBlobs[0]);
+      expect(activeCsv).toContain("z/Lc,WLC Force (pN),Linear limit (pN)");
+      // At Lp = 25 nm (300 K), z/Lc = 0.85 gives WLC Force 1.94 pN and linear limit 0.2112 pN
+      // (double the Lp = 50 nm pinned baseline values 0.9701 pN and 0.1056 pN)
+      expect(activeCsv).toContain("0.85,1.94,0.2112");
+      expect(activeCsv).not.toContain("0.9701");
+      expect(activeCsv).not.toContain("0.1056");
 
-      // Update baseline replaces snapshot so delta table clears until next differing calculation
+      // Update baseline replaces snapshot so delta table clears and announces update
       await user.click(screen.getByRole("button", { name: "Update baseline" }));
+      expect(baselineStatus.textContent).toBe("Baseline updated.");
       expect(container.querySelector(".baseline-compare-table")).toBeNull();
 
-      // Clear baseline button clears overlay and buttons
+      // Clear baseline button clears overlay, announces clear, and restores focus to Pin baseline
       await user.click(screen.getByRole("button", { name: "Clear baseline" }));
+      expect(baselineStatus.textContent).toBe("Pinned baseline cleared.");
       expect(
         container.querySelector('polyline[data-series="baseline"]'),
       ).toBeNull();
-      expect(
-        screen.getByRole("button", { name: "Pin baseline" }),
-      ).toBeInTheDocument();
+      const restoredPinBtn = screen.getByRole("button", {
+        name: "Pin baseline",
+      });
+      expect(restoredPinBtn).toHaveFocus();
+
+      // Clear baseline while editing (Pin baseline unmounted) restores focus to Calculate
+      await user.click(restoredPinBtn);
+      await user.clear(lpInput);
+      await user.type(lpInput, "40");
+      expect(screen.queryByRole("button", { name: "Pin baseline" })).toBeNull();
+      await user.click(screen.getByRole("button", { name: "Clear baseline" }));
+      expect(screen.getByRole("button", { name: "Calculate" })).toHaveFocus();
 
       // Reset example clears pinned baseline
+      await user.click(screen.getByRole("button", { name: "Calculate" }));
       await user.click(screen.getByRole("button", { name: "Pin baseline" }));
       expect(
         screen.getByRole("button", { name: "Clear baseline" }),
@@ -1660,7 +1703,7 @@ describe("materials and chemical engineering tools", () => {
         value: originalRevoke,
       });
     }
-  });
+  }, 15000);
 
   it("automatically clears pinned baseline when curve axis labels or units change", async () => {
     const user = userEvent.setup();
@@ -1729,7 +1772,7 @@ describe("materials and chemical engineering tools", () => {
       );
       await user.click(screen.getByRole("button", { name: "Calculate" }));
 
-      // Pinned baseline was automatically cleared because axes changed
+      // Pinned baseline was automatically cleared because axes changed and announced visibly + politely
       expect(
         screen.queryByRole("button", { name: "Clear baseline" }),
       ).toBeNull();
@@ -1740,6 +1783,37 @@ describe("materials and chemical engineering tools", () => {
         container.querySelector('polyline[data-series="baseline"]'),
       ).toBeNull();
       expect(container.querySelector(".baseline-compare-table")).toBeNull();
+      const baselineStatus = container.querySelector(
+        "p.baseline-status[aria-live='polite'][aria-atomic='true']",
+      ) as HTMLElement;
+      expect(baselineStatus).toHaveTextContent(
+        "Pinned baseline cleared because plot axes changed.",
+      );
+      expect(baselineStatus).not.toHaveClass("sr-only");
+      expect(baselineStatus).toHaveClass("muted", "baseline-pinned-note");
+
+      // Pinning a new baseline returns the live region to sr-only and announces the manual pin
+      await user.click(screen.getByRole("button", { name: "Pin baseline" }));
+      expect(baselineStatus).toHaveClass("sr-only");
+      expect(baselineStatus).not.toHaveClass("baseline-pinned-note");
+      expect(baselineStatus).toHaveTextContent("Baseline pinned.");
+
+      // Trigger another axis change -> notice becomes visible again, then clears on next input edit
+      await user.selectOptions(
+        screen.getByRole("combobox", { name: "RSS variation model" }),
+        "not-declared",
+      );
+      await user.click(screen.getByRole("button", { name: "Calculate" }));
+      expect(baselineStatus).toHaveTextContent(
+        "Pinned baseline cleared because plot axes changed.",
+      );
+      expect(baselineStatus).not.toHaveClass("sr-only");
+
+      const firstNumberInput = screen.getAllByRole("spinbutton")[0];
+      await user.clear(firstNumberInput);
+      await user.type(firstNumberInput, "5");
+      expect(baselineStatus).toHaveClass("sr-only");
+      expect(baselineStatus).toHaveTextContent("");
     } finally {
       categoryLoaderOverrides.nextLoad = null;
       clearStudyToolChunkCache();

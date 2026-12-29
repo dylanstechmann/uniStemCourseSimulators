@@ -738,7 +738,7 @@ export function buildFoundationalMathPhysicsCurve(
       const rNormActive = v.rLoadOhm / v.z0Ohm;
       const xNorm = v.xLoadOhm / v.z0Ohm;
       if (!Number.isFinite(rNormActive) || !Number.isFinite(xNorm)) return null;
-      const xMin = Math.min(0.1, Math.max(0.001, 0.5 * rNormActive));
+      const xMin = Math.min(0.1, rNormActive > 0 ? 0.5 * rNormActive : 0);
       const xMax = Math.max(4, rNormActive * 1.4);
       if (!Number.isFinite(xMax) || xMax <= xMin) return null;
 

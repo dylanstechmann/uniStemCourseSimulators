@@ -1,5 +1,8 @@
 import { downloadTextFile } from "./downloadFile";
+import { sanitizeSpreadsheetCell } from "./spreadsheetSanitize";
 import type { CardSchedule } from "./types";
+
+const LEADING_ANKI_DIRECTIVE_RE = /^([\s\u0085\uFEFF]*)#/;
 
 export const DEFAULT_FLASHCARD_LIMITATIONS =
   "Synthetic prototype flashcards (unreviewed, formative-only self-study material; ratings schedule timing and are not accredited coursework, mastery evidence, or a grade).";
@@ -33,44 +36,29 @@ export interface FlashcardJsonExport {
   cards: ExportableFlashcard[];
 }
 
-const SIGNED_NUMBER_RE = /^[+-]?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?$/;
-const SIGNED_KATEX_RE = /^[+-]?(?:\$(?!\$)[^$\r\n]+\$|\$\$[^$\r\n]+\$\$)$/;
-const FORMULA_TRIGGER_CHARS = new Set(["=", "+", "-", "@"]);
-
-export function sanitizeSpreadsheetCell(value: string): string {
-  if (!value) return value;
-  const first = value[0];
-  if (first === "\t" || first === "\r") {
-    return `'${value}`;
-  }
-
-  const trimmed = value.trim();
-  if (!trimmed) return value;
-
-  if (SIGNED_NUMBER_RE.test(trimmed) || SIGNED_KATEX_RE.test(trimmed)) {
-    return value;
-  }
-
-  if (trimmed.startsWith("$") && !FORMULA_TRIGGER_CHARS.has(first)) {
-    return value;
-  }
-
-  const trimmedFirst = trimmed[0];
-  if (
-    FORMULA_TRIGGER_CHARS.has(first) ||
-    FORMULA_TRIGGER_CHARS.has(trimmedFirst)
-  ) {
-    return `'${value}`;
-  }
-
-  return value;
+function escapeHtmlForAnki(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
-export function escapeTsvField(value: string): string {
-  return sanitizeSpreadsheetCell(value)
+export function escapeTsvField(
+  value: string,
+  options?: { isFirstColumn?: boolean },
+): string {
+  const normalized = sanitizeSpreadsheetCell(value, {
+    allowSignedNumber: true,
+    allowSignedKatex: true,
+  })
     .replace(/\r\n?/g, "\n")
-    .replace(/\t/g, " ")
-    .replace(/\n/g, "<br>");
+    .replace(/\t/g, " ");
+  const htmlSafe = escapeHtmlForAnki(normalized).replace(/\n/g, "<br>");
+  if (options?.isFirstColumn) {
+    return htmlSafe.replace(LEADING_ANKI_DIRECTIVE_RE, "$1&#35;");
+  }
+  return htmlSafe;
 }
 
 function slugifyTag(raw: string): string {
@@ -136,9 +124,8 @@ export function formatCardsAsAnkiTsv(
   ];
 
   for (const card of cards) {
-    lines.push(
-      `${escapeTsvField(card.front)}\t${escapeTsvField(card.back)}\t${formatCardTags(card)}`,
-    );
+    const row = `${escapeTsvField(card.front, { isFirstColumn: true })}\t${escapeTsvField(card.back)}\t${formatCardTags(card)}`;
+    lines.push(row.replace(LEADING_ANKI_DIRECTIVE_RE, "$1&#35;"));
   }
 
   return `${lines.join("\n")}\n`;

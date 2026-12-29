@@ -1051,7 +1051,7 @@ describe("MyLearningView personal study dashboard", () => {
       within(cellCard).getByText("5 / 24 practice items attempted"),
     ).toBeInTheDocument();
     const cellObjectives = within(cellCard).getByText(
-      "2 / 6 objectives (provisional practice indicator)",
+      "2 / 6 objective practice indicators met (provisional)",
     );
     expect(cellObjectives).toHaveClass("learning-objectives-meta");
     expect(
@@ -1081,7 +1081,7 @@ describe("MyLearningView personal study dashboard", () => {
     ).toBeInTheDocument();
     expect(
       within(bioCard).getByText(
-        "0 / 5 objectives (provisional practice indicator)",
+        "0 / 5 objective practice indicators met (provisional)",
       ),
     ).toBeInTheDocument();
     const bioBadge = within(bioCard).getByText("All scheduled cards caught up");
@@ -1099,7 +1099,7 @@ describe("MyLearningView personal study dashboard", () => {
       within(circuitsCard).queryByText(/practice items attempted/),
     ).toBeNull();
     expect(
-      within(circuitsCard).queryByText(/provisional practice indicator/),
+      within(circuitsCard).queryByText(/objective practice indicators met/),
     ).toBeNull();
     expect(
       within(circuitsCard).getByRole("link", {

@@ -706,4 +706,162 @@ describe("spaced retrieval review queue", () => {
       });
     }
   });
+
+  it("guards list-mode ratings against concurrent submissions, restores focus across remaining cards to the section heading, and displays per-card inline error alerts", async () => {
+    const user = userEvent.setup();
+    let resolveFirstRate!: (result: CardReviewResult) => void;
+    const pendingFirstRate = new Promise<CardReviewResult>((resolve) => {
+      resolveFirstRate = resolve;
+    });
+
+    const onRateSpy = vi.fn<(cardId: string, rating: CardRating) => void>();
+
+    function StatefulListHarness() {
+      const [currentQueue, setCurrentQueue] = useState<ReviewQueue>(() =>
+        queue(),
+      );
+      const [callCount, setCallCount] = useState(0);
+
+      async function handleRate(
+        cardId: string,
+        rating: CardRating,
+      ): Promise<CardReviewResult> {
+        onRateSpy(cardId, rating);
+        const callNumber = callCount + 1;
+        setCallCount(callNumber);
+        if (callNumber === 1) {
+          const result = await pendingFirstRate;
+          setCurrentQueue((prev) => {
+            const nextDue = prev.due.filter((c) => c.card_id !== cardId);
+            const nextNew = prev.new.filter((c) => c.card_id !== cardId);
+            return {
+              ...prev,
+              counts: {
+                due: nextDue.length,
+                new: nextNew.length,
+                upcoming: prev.counts.upcoming + 1,
+              },
+              due: nextDue,
+              new: nextNew,
+            };
+          });
+          return result;
+        }
+        if (callNumber === 2) {
+          throw new Error("Could not save list rating");
+        }
+        const result: CardReviewResult = {
+          card_id: cardId,
+          lesson_id: "cell-biology-1",
+          rating,
+          schedule: schedule({
+            last_rating: rating,
+            interval_days: 10,
+            review_count: 2,
+          }),
+        };
+        setCurrentQueue((prev) => {
+          const nextDue = prev.due.filter((c) => c.card_id !== cardId);
+          const nextNew = prev.new.filter((c) => c.card_id !== cardId);
+          return {
+            ...prev,
+            counts: {
+              due: nextDue.length,
+              new: nextNew.length,
+              upcoming: prev.counts.upcoming + 1,
+            },
+            due: nextDue,
+            new: nextNew,
+          };
+        });
+        return result;
+      }
+
+      return (
+        <ReviewQueueView
+          courseId="cell-biology"
+          queue={currentQueue}
+          enabled
+          onRate={handleRate}
+        />
+      );
+    }
+
+    render(<StatefulListHarness />);
+
+    // Reveal both cards in list mode
+    const revealSummaries = screen.getAllByText("Reveal answer");
+    await user.click(revealSummaries[0]);
+    await user.click(revealSummaries[1]);
+
+    const dueControls = screen.getByRole("group", {
+      name: "Rate your recall for card due-card",
+    });
+    const newControls = screen.getByRole("group", {
+      name: "Rate your recall for card new-card",
+    });
+
+    // Click Good on card 1 -> while pending, ALL list-mode rating buttons (including card 2) are disabled
+    fireEvent.click(
+      within(dueControls).getByRole("button", { name: /^Good:/ }),
+    );
+    for (const btn of [
+      ...within(dueControls).getAllByRole("button"),
+      ...within(newControls).getAllByRole("button"),
+    ]) {
+      expect(btn).toBeDisabled();
+    }
+    fireEvent.click(
+      within(newControls).getByRole("button", { name: /^Easy:/ }),
+    );
+    expect(onRateSpy).toHaveBeenCalledTimes(1);
+
+    // Resolve card 1 -> focus restores to remaining card's heading (h4)
+    await act(async () => {
+      resolveFirstRate({
+        card_id: "due-card",
+        lesson_id: "cell-biology-1",
+        rating: "good",
+        schedule: schedule({ interval_days: 6, review_count: 2 }),
+      });
+      await pendingFirstRate;
+    });
+
+    const nextListHeading = await screen.findByRole("heading", {
+      name: "Front of new-card",
+      level: 4,
+    });
+    expect(nextListHeading).toHaveFocus();
+    expect(document.activeElement).not.toBe(document.body);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      /Saved “good”\. Next review in 6 days/,
+    );
+
+    // Second call fails -> renders a single inline role="alert" directly inside the failed card
+    const remainingCardItem = nextListHeading.closest("li") as HTMLElement;
+    await user.click(
+      within(remainingCardItem).getByRole("button", { name: /^Hard:/ }),
+    );
+    const alerts = screen.getAllByRole("alert");
+    expect(alerts).toHaveLength(1);
+    expect(remainingCardItem).toContainElement(alerts[0]);
+    expect(alerts[0]).toHaveTextContent("Could not save list rating");
+    expect(screen.getByRole("status")).toHaveTextContent("");
+
+    // Retry on the last active card succeeds -> clears alert and moves focus to section heading
+    await user.click(
+      within(remainingCardItem).getByRole("button", { name: /^Easy:/ }),
+    );
+    expect(screen.queryByRole("alert")).toBeNull();
+    const sectionHeading = await screen.findByRole("heading", {
+      name: "Spaced retrieval review",
+      level: 2,
+    });
+    expect(sectionHeading).toHaveFocus();
+    expect(document.activeElement).not.toBe(document.body);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      /Saved “easy”\. Next review in 10 days/,
+    );
+    expect(onRateSpy).toHaveBeenCalledTimes(3);
+  });
 });

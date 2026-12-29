@@ -74,7 +74,11 @@ export function DailyReviewHub({
   const [statusState, setStatusState] = useState<"idle" | "saved" | "failed">(
     "idle",
   );
-  const [ratingError, setRatingError] = useState("");
+  const [focusRatingError, setFocusRatingError] = useState("");
+  const [listRatingError, setListRatingError] = useState<{
+    cardKey: string;
+    message: string;
+  } | null>(null);
   const [focusRestoreTick, setFocusRestoreTick] = useState(0);
 
   const lastStatusRef = useRef("");
@@ -93,6 +97,7 @@ export function DailyReviewHub({
   const progressLabelId = useId();
   const focusHeadingId = useId();
   const focusAnswerId = useId();
+  const exportScopeNoteId = useId();
 
   const courseById = useMemo(
     () => new Map(courses.map((course) => [course.id, course])),
@@ -167,12 +172,14 @@ export function DailyReviewHub({
       setRevealedCardKey(null);
       setStatusMessage("");
       setStatusState("idle");
-      setRatingError("");
+      setFocusRatingError("");
+      setListRatingError(null);
       return;
     }
 
     setError("");
-    setRatingError("");
+    setFocusRatingError("");
+    setListRatingError(null);
     setRevealedCardKey(null);
     setReviewedCount(0);
 
@@ -264,6 +271,17 @@ export function DailyReviewHub({
   const showFocusView = focusMode && !loading && !error && activeCard !== null;
   const isRevealed =
     activeCardIdKey !== null && revealedCardKey === activeCardIdKey;
+  const hasMatchingListErrorCard =
+    !showFocusView &&
+    listRatingError !== null &&
+    activeEntries.some(
+      (entry) => cardKey(entry.card) === listRatingError.cardKey,
+    );
+  const topLevelRatingError =
+    focusRatingError ||
+    (!hasMatchingListErrorCard && listRatingError
+      ? listRatingError.message
+      : "");
 
   const totalActive = summaryCounts.due + summaryCounts.new;
   const sessionTotal = reviewedCount + activeEntries.length;
@@ -305,6 +323,7 @@ export function DailyReviewHub({
       card: DailyReviewCard,
       rating: CardRating,
       cardIndex = 0,
+      mode: "focus" | "list" = "focus",
     ): Promise<CardReviewResult | void> => {
       if (ratingInFlightRef.current) return;
       ratingInFlightRef.current = true;
@@ -312,7 +331,8 @@ export function DailyReviewHub({
       setRatingBusy(true);
       setStatusMessage("");
       setStatusState("idle");
-      setRatingError("");
+      setFocusRatingError("");
+      setListRatingError(null);
       try {
         const result = await api.reviewCard(
           card.course_id,
@@ -370,7 +390,12 @@ export function DailyReviewHub({
         }
         setStatusMessage("");
         setStatusState("idle");
-        setRatingError(errorMessage(reason));
+        const message = errorMessage(reason);
+        if (mode === "list") {
+          setListRatingError({ cardKey: cardKey(card), message });
+        } else {
+          setFocusRatingError(message);
+        }
         return;
       } finally {
         if (queueEpochRef.current === rateEpoch) {
@@ -404,7 +429,7 @@ export function DailyReviewHub({
       if (!rating) return;
       if (!isRevealed || ratingBusy || ratingInFlightRef.current) return;
       event.preventDefault();
-      void handleRateCard(activeCard, rating, 0);
+      void handleRateCard(activeCard, rating, 0, "focus");
     }
 
     window.addEventListener("keydown", handleKeyDown);
@@ -455,37 +480,37 @@ export function DailyReviewHub({
       ? `daily-review-${selectedTrack.id}`
       : "daily-review";
 
-  function handleExportTsv() {
-    if (exportableCards.length === 0) return;
-    setRatingError("");
-    const ok = downloadFlashcardsTsv(exportFilenameBase, exportableCards, {
-      scope_label: exportScopeLabel,
-      limitations: buildFlashcardExportLimitations(queue?.limitations),
-    });
-    if (ok) {
-      const count = exportableCards.length;
-      setStatusState("saved");
-      announceStatus(
-        `Exported ${count} ${count === 1 ? "card" : "cards"} as Anki TSV.`,
-      );
-    } else {
-      setStatusState("failed");
-      announceStatus("Export failed.");
-    }
-  }
+  const exportScopeNote =
+    activeEntries.length > 0
+      ? isCappedBatch
+        ? `Export includes the ${activeEntries.length} active ${activeEntries.length === 1 ? "card" : "cards"} loaded in this batch (${totalActive} total active remaining). Scheduled-later cards can be exported from each course’s Review queue.`
+        : `Export includes the ${activeEntries.length} active ${activeEntries.length === 1 ? "card" : "cards"} shown here (due and not yet reviewed). Scheduled-later cards can be exported from each course’s Review queue.`
+      : totalActive > 0
+        ? `Current batch is finished (${totalActive} more active ${totalActive === 1 ? "card remains" : "cards remain"}). Load the next batch to export remaining active cards.${summaryCounts.upcoming > 0 ? " Scheduled-later cards can be exported from each course’s Review queue." : ""}`
+        : summaryCounts.upcoming > 0
+          ? `Export is unavailable here because all active cards are caught up. Export ${summaryCounts.upcoming === 1 ? "1 scheduled-later card" : `${summaryCounts.upcoming} scheduled-later cards`} from each course’s Review queue.`
+          : "";
 
-  function handleExportJson() {
+  function handleExport(format: "tsv" | "json") {
     if (exportableCards.length === 0) return;
-    setRatingError("");
-    const ok = downloadFlashcardsJson(exportFilenameBase, exportableCards, {
-      scope_label: exportScopeLabel,
+    setFocusRatingError("");
+    setListRatingError(null);
+    const metadata = {
+      scope_label: isCappedBatch
+        ? `${exportScopeLabel} — active batch (${exportableCards.length} of ${totalActive} active)`
+        : exportScopeLabel,
       limitations: buildFlashcardExportLimitations(queue?.limitations),
-    });
+    };
+    const ok =
+      format === "tsv"
+        ? downloadFlashcardsTsv(exportFilenameBase, exportableCards, metadata)
+        : downloadFlashcardsJson(exportFilenameBase, exportableCards, metadata);
     if (ok) {
       const count = exportableCards.length;
+      const formatLabel = format === "tsv" ? "Anki TSV" : "JSON";
       setStatusState("saved");
       announceStatus(
-        `Exported ${count} ${count === 1 ? "card" : "cards"} as JSON.`,
+        `Exported ${count} ${count === 1 ? "card" : "cards"} as ${formatLabel}.`,
       );
     } else {
       setStatusState("failed");
@@ -550,7 +575,8 @@ export function DailyReviewHub({
                       }
                       setStatusMessage("");
                       setStatusState("idle");
-                      setRatingError("");
+                      setFocusRatingError("");
+                      setListRatingError(null);
                     }}
                   >
                     <option value="">All degree tracks</option>
@@ -573,7 +599,8 @@ export function DailyReviewHub({
                     setSelectedCourseId(event.currentTarget.value);
                     setStatusMessage("");
                     setStatusState("idle");
-                    setRatingError("");
+                    setFocusRatingError("");
+                    setListRatingError(null);
                   }}
                 >
                   <option value="">All enrolled courses</option>
@@ -594,7 +621,8 @@ export function DailyReviewHub({
                       setSelectedCourseId("");
                       setStatusMessage("");
                       setStatusState("idle");
-                      setRatingError("");
+                      setFocusRatingError("");
+                      setListRatingError(null);
                       (
                         trackFilterRef.current ?? courseFilterRef.current
                       )?.focus();
@@ -664,20 +692,6 @@ export function DailyReviewHub({
                 </div>
               )}
 
-              <p
-                className="copy-status review-hub-status"
-                aria-live="polite"
-                aria-atomic="true"
-                data-state={statusState}
-              >
-                {statusMessage}
-              </p>
-              {ratingError && (
-                <p role="alert" className="error">
-                  {ratingError}
-                </p>
-              )}
-
               <section className="card" aria-labelledby="daily-review-heading">
                 <h2 id="daily-review-heading">Active review queue</h2>
                 <p className="notice">{queue.limitations}</p>
@@ -697,6 +711,10 @@ export function DailyReviewHub({
                         onClick={() => {
                           setFocusMode((previous) => !previous);
                           setRevealedCardKey(null);
+                          setStatusMessage("");
+                          setStatusState("idle");
+                          setFocusRatingError("");
+                          setListRatingError(null);
                         }}
                       >
                         Focus mode
@@ -711,18 +729,42 @@ export function DailyReviewHub({
                   <button
                     type="button"
                     disabled={exportableCards.length === 0}
-                    onClick={handleExportTsv}
+                    aria-describedby={
+                      exportScopeNote ? exportScopeNoteId : undefined
+                    }
+                    onClick={() => handleExport("tsv")}
                   >
                     Export cards (.tsv)
                   </button>
                   <button
                     type="button"
                     disabled={exportableCards.length === 0}
-                    onClick={handleExportJson}
+                    aria-describedby={
+                      exportScopeNote ? exportScopeNoteId : undefined
+                    }
+                    onClick={() => handleExport("json")}
                   >
                     Export queue (.json)
                   </button>
                 </div>
+                {exportScopeNote && (
+                  <p id={exportScopeNoteId} className="muted">
+                    {exportScopeNote}
+                  </p>
+                )}
+                <p
+                  className="copy-status review-hub-status"
+                  aria-live="polite"
+                  aria-atomic="true"
+                  data-state={statusState}
+                >
+                  {statusMessage}
+                </p>
+                {topLevelRatingError && (
+                  <p role="alert" className="error">
+                    {topLevelRatingError}
+                  </p>
+                )}
 
                 {activeEntries.length === 0 ? (
                   enrollments.length === 0 ? (
@@ -828,7 +870,7 @@ export function DailyReviewHub({
                           showShortcuts
                           suppressFeedback
                           onRate={(rating) =>
-                            handleRateCard(activeEntry.card, rating, 0)
+                            handleRateCard(activeEntry.card, rating, 0, "focus")
                           }
                         />
                       </div>
@@ -887,9 +929,14 @@ export function DailyReviewHub({
                               enabled={!ratingBusy}
                               suppressFeedback
                               onRate={(rating) =>
-                                handleRateCard(card, rating, index)
+                                handleRateCard(card, rating, index, "list")
                               }
                             />
+                            {listRatingError?.cardKey === key && (
+                              <p role="alert" className="error">
+                                {listRatingError.message}
+                              </p>
+                            )}
                           </details>
                         </li>
                       );

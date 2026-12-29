@@ -27,15 +27,39 @@ import {
 } from "./CardRatingControls";
 import { MarkdownReader } from "./MarkdownReader";
 
+const EXPORT_BUCKETS = ["due", "new", "upcoming"] as const;
+
+function toExportableCard(
+  courseId: string,
+  card: ReviewQueueCard,
+  bucket: (typeof EXPORT_BUCKETS)[number],
+): ExportableFlashcard {
+  return {
+    card_id: card.card_id,
+    course_id: courseId,
+    lesson_id: card.lesson_id,
+    lesson_title: card.lesson_title,
+    front: card.front,
+    back: card.back,
+    learning_objective_ids: card.learning_objective_ids,
+    bucket,
+    schedule: card.schedule,
+  };
+}
+
 function ReviewCard({
   courseId,
   card,
   enabled,
+  cardError,
+  headingRef,
   onRate,
 }: {
   courseId: string;
   card: ReviewQueueCard;
   enabled: boolean;
+  cardError?: string;
+  headingRef?: (el: HTMLHeadingElement | null) => void;
   onRate: (
     cardId: string,
     rating: CardRating,
@@ -43,7 +67,9 @@ function ReviewCard({
 }) {
   return (
     <li className="review-card">
-      <h4>{card.front}</h4>
+      <h4 ref={headingRef} tabIndex={-1}>
+        {card.front}
+      </h4>
       <p className="muted">
         From{" "}
         <a
@@ -64,6 +90,11 @@ function ReviewCard({
           suppressFeedback
           onRate={(rating) => onRate(card.card_id, rating)}
         />
+        {cardError && (
+          <p role="alert" className="error">
+            {cardError}
+          </p>
+        )}
       </details>
     </li>
   );
@@ -74,29 +105,47 @@ export function ReviewQueueView({
   queue,
   enabled,
   onRate,
+  focusHeadingToken,
 }: {
   courseId: string;
   queue: ReviewQueue;
   enabled: boolean;
   onRate: (cardId: string, rating: CardRating) => Promise<CardReviewResult>;
+  focusHeadingToken?: number;
 }) {
   const [focusMode, setFocusMode] = useState(false);
   const [revealedCardId, setRevealedCardId] = useState<string | null>(null);
-  const [focusBusy, setFocusBusy] = useState(false);
+  const [ratingBusy, setRatingBusy] = useState(false);
   const [focusStatus, setFocusStatus] = useState("");
   const [statusState, setStatusState] = useState<"idle" | "saved" | "failed">(
     "idle",
   );
   const [focusError, setFocusError] = useState("");
+  const [listError, setListError] = useState<{
+    cardId: string;
+    message: string;
+  } | null>(null);
   const [focusRestoreTick, setFocusRestoreTick] = useState(0);
-  const focusBusyRef = useRef(false);
+  const ratingBusyRef = useRef(false);
   const lastFocusStatusRef = useRef("");
   const focusHeadingRef = useRef<HTMLHeadingElement>(null);
   const sectionHeadingRef = useRef<HTMLHeadingElement>(null);
-  const pendingFocusRestoreRef = useRef(false);
+  const listHeadingRefs = useRef<Map<string, HTMLHeadingElement>>(new Map());
+  const pendingFocusIndexRef = useRef<number | null>(null);
   const prevShowFocusViewRef = useRef(false);
+  const lastFocusHeadingTokenRef = useRef(0);
   const progressLabelId = useId();
   const focusHeadingId = useId();
+
+  useEffect(() => {
+    if (
+      focusHeadingToken &&
+      focusHeadingToken !== lastFocusHeadingTokenRef.current
+    ) {
+      lastFocusHeadingTokenRef.current = focusHeadingToken;
+      sectionHeadingRef.current?.focus();
+    }
+  }, [focusHeadingToken]);
   const focusAnswerId = useId();
 
   const total = queue.counts.due + queue.counts.new + queue.counts.upcoming;
@@ -114,41 +163,10 @@ export function ReviewQueueView({
     [queue.due, queue.new],
   );
   const exportableCards = useMemo<ExportableFlashcard[]>(
-    () => [
-      ...queue.due.map((card) => ({
-        card_id: card.card_id,
-        course_id: courseId,
-        lesson_id: card.lesson_id,
-        lesson_title: card.lesson_title,
-        front: card.front,
-        back: card.back,
-        learning_objective_ids: card.learning_objective_ids,
-        bucket: "due" as const,
-        schedule: card.schedule,
-      })),
-      ...queue.new.map((card) => ({
-        card_id: card.card_id,
-        course_id: courseId,
-        lesson_id: card.lesson_id,
-        lesson_title: card.lesson_title,
-        front: card.front,
-        back: card.back,
-        learning_objective_ids: card.learning_objective_ids,
-        bucket: "new" as const,
-        schedule: card.schedule,
-      })),
-      ...queue.upcoming.map((card) => ({
-        card_id: card.card_id,
-        course_id: courseId,
-        lesson_id: card.lesson_id,
-        lesson_title: card.lesson_title,
-        front: card.front,
-        back: card.back,
-        learning_objective_ids: card.learning_objective_ids,
-        bucket: "upcoming" as const,
-        schedule: card.schedule,
-      })),
-    ],
+    () =>
+      EXPORT_BUCKETS.flatMap((bucket) =>
+        queue[bucket].map((card) => toExportableCard(courseId, card, bucket)),
+      ),
     [courseId, queue.due, queue.new, queue.upcoming],
   );
   const activeEntry = activeEntries[0] ?? null;
@@ -156,6 +174,13 @@ export function ReviewQueueView({
   const showFocusView = focusMode && activeCard !== null;
   const isRevealed =
     activeCard !== null && revealedCardId === activeCard.card_id;
+  const hasMatchingListErrorCard =
+    !showFocusView &&
+    listError !== null &&
+    activeEntries.some((entry) => entry.card.card_id === listError.cardId);
+  const topLevelError =
+    focusError ||
+    (!hasMatchingListErrorCard && listError ? listError.message : "");
 
   const announceFocusStatus = useCallback((rawMessage: string) => {
     let next = rawMessage;
@@ -171,16 +196,17 @@ export function ReviewQueueView({
       cardId: string,
       rating: CardRating,
     ): Promise<CardReviewResult | void> => {
-      if (!enabled || focusBusyRef.current) return;
-      focusBusyRef.current = true;
-      setFocusBusy(true);
+      if (!enabled || ratingBusyRef.current) return;
+      ratingBusyRef.current = true;
+      setRatingBusy(true);
       setFocusError("");
+      setListError(null);
       setFocusStatus("");
       setStatusState("idle");
       try {
         const result = await onRate(cardId, rating);
         setRevealedCardId(null);
-        pendingFocusRestoreRef.current = true;
+        pendingFocusIndexRef.current = 0;
         setFocusRestoreTick((tick) => tick + 1);
         setStatusState("saved");
         announceFocusStatus(
@@ -193,8 +219,8 @@ export function ReviewQueueView({
         setFocusError(errorMessage(reason));
         return;
       } finally {
-        focusBusyRef.current = false;
-        setFocusBusy(false);
+        ratingBusyRef.current = false;
+        setRatingBusy(false);
       }
     },
     [enabled, onRate, announceFocusStatus],
@@ -204,13 +230,19 @@ export function ReviewQueueView({
     async (
       cardId: string,
       rating: CardRating,
+      cardIndex: number,
     ): Promise<CardReviewResult | void> => {
-      if (!enabled) return;
+      if (!enabled || ratingBusyRef.current) return;
+      ratingBusyRef.current = true;
+      setRatingBusy(true);
       setFocusError("");
+      setListError(null);
       setFocusStatus("");
       setStatusState("idle");
       try {
         const result = await onRate(cardId, rating);
+        pendingFocusIndexRef.current = cardIndex;
+        setFocusRestoreTick((tick) => tick + 1);
         setStatusState("saved");
         announceFocusStatus(
           `Saved “${rating}”. ${describeSchedule(result.schedule)}`,
@@ -219,44 +251,34 @@ export function ReviewQueueView({
       } catch (reason) {
         setFocusStatus("");
         setStatusState("idle");
-        setFocusError(errorMessage(reason));
+        setListError({ cardId, message: errorMessage(reason) });
         return;
+      } finally {
+        ratingBusyRef.current = false;
+        setRatingBusy(false);
       }
     },
     [enabled, onRate, announceFocusStatus],
   );
 
-  function handleExportTsv() {
+  function handleExport(format: "tsv" | "json") {
     if (exportableCards.length === 0) return;
     setFocusError("");
-    const ok = downloadFlashcardsTsv(courseId, exportableCards, {
+    setListError(null);
+    const metadata = {
       scope_label: `Course: ${courseId}`,
       limitations: buildFlashcardExportLimitations(queue.limitations),
-    });
+    };
+    const ok =
+      format === "tsv"
+        ? downloadFlashcardsTsv(courseId, exportableCards, metadata)
+        : downloadFlashcardsJson(courseId, exportableCards, metadata);
     if (ok) {
       const count = exportableCards.length;
+      const formatLabel = format === "tsv" ? "Anki TSV" : "JSON";
       setStatusState("saved");
       announceFocusStatus(
-        `Exported ${count} ${count === 1 ? "card" : "cards"} as Anki TSV.`,
-      );
-    } else {
-      setStatusState("failed");
-      announceFocusStatus("Export failed.");
-    }
-  }
-
-  function handleExportJson() {
-    if (exportableCards.length === 0) return;
-    setFocusError("");
-    const ok = downloadFlashcardsJson(courseId, exportableCards, {
-      scope_label: `Course: ${courseId}`,
-      limitations: buildFlashcardExportLimitations(queue.limitations),
-    });
-    if (ok) {
-      const count = exportableCards.length;
-      setStatusState("saved");
-      announceFocusStatus(
-        `Exported ${count} ${count === 1 ? "card" : "cards"} as JSON.`,
+        `Exported ${count} ${count === 1 ? "card" : "cards"} as ${formatLabel}.`,
       );
     } else {
       setStatusState("failed");
@@ -272,15 +294,27 @@ export function ReviewQueueView({
       activeEntries.length === 0;
     prevShowFocusViewRef.current = showFocusView;
 
-    if (!pendingFocusRestoreRef.current && !leftFocusOnDepletion) return;
-    pendingFocusRestoreRef.current = false;
+    const pendingIndex = pendingFocusIndexRef.current;
+    if (pendingIndex === null && !leftFocusOnDepletion) return;
+    pendingFocusIndexRef.current = null;
 
     if (showFocusView) {
       focusHeadingRef.current?.focus();
-    } else {
-      sectionHeadingRef.current?.focus();
+      return;
     }
-  }, [focusRestoreTick, showFocusView, focusMode, activeEntries.length]);
+    if (activeEntries.length === 0 || leftFocusOnDepletion) {
+      sectionHeadingRef.current?.focus();
+      return;
+    }
+    if (pendingIndex !== null) {
+      const nextEntry =
+        activeEntries[Math.min(pendingIndex, activeEntries.length - 1)];
+      const nextHeading = nextEntry
+        ? listHeadingRefs.current.get(nextEntry.card.card_id)
+        : undefined;
+      (nextHeading ?? sectionHeadingRef.current)?.focus();
+    }
+  }, [focusRestoreTick, showFocusView, focusMode, activeEntries]);
 
   useEffect(() => {
     if (!showFocusView || !activeCard) return;
@@ -302,7 +336,8 @@ export function ReviewQueueView({
 
       const rating = RATING_SHORTCUTS[event.key];
       if (!rating) return;
-      if (!isRevealed || !enabled || focusBusy || focusBusyRef.current) return;
+      if (!isRevealed || !enabled || ratingBusy || ratingBusyRef.current)
+        return;
       event.preventDefault();
       void handleFocusRate(activeCard.card_id, rating);
     }
@@ -314,7 +349,7 @@ export function ReviewQueueView({
     activeCard,
     isRevealed,
     enabled,
-    focusBusy,
+    ratingBusy,
     handleFocusRate,
   ]);
 
@@ -363,6 +398,7 @@ export function ReviewQueueView({
                 setFocusStatus("");
                 setStatusState("idle");
                 setFocusError("");
+                setListError(null);
               }}
             >
               Focus mode
@@ -377,14 +413,14 @@ export function ReviewQueueView({
         <button
           type="button"
           disabled={exportableCards.length === 0}
-          onClick={handleExportTsv}
+          onClick={() => handleExport("tsv")}
         >
           Export cards (.tsv)
         </button>
         <button
           type="button"
           disabled={exportableCards.length === 0}
-          onClick={handleExportJson}
+          onClick={() => handleExport("json")}
         >
           Export queue (.json)
         </button>
@@ -398,9 +434,9 @@ export function ReviewQueueView({
       >
         {focusStatus}
       </p>
-      {focusError && (
+      {topLevelError && (
         <p role="alert" className="error">
-          {focusError}
+          {topLevelError}
         </p>
       )}
       {showFocusView && activeEntry ? (
@@ -443,7 +479,7 @@ export function ReviewQueueView({
                 key={activeEntry.card.card_id}
                 cardId={activeEntry.card.card_id}
                 schedule={activeEntry.card.schedule}
-                enabled={enabled && !focusBusy}
+                enabled={enabled && !ratingBusy}
                 showShortcuts
                 suppressFeedback
                 onRate={(rating) =>
@@ -464,13 +500,27 @@ export function ReviewQueueView({
             <p>No cards are due right now.</p>
           ) : (
             <ol aria-label="Cards due now">
-              {queue.due.map((card) => (
+              {queue.due.map((card, index) => (
                 <ReviewCard
                   key={card.card_id}
                   courseId={courseId}
                   card={card}
-                  enabled={enabled}
-                  onRate={handleListRate}
+                  enabled={enabled && !ratingBusy}
+                  cardError={
+                    listError?.cardId === card.card_id
+                      ? listError.message
+                      : undefined
+                  }
+                  headingRef={(el) => {
+                    if (el) {
+                      listHeadingRefs.current.set(card.card_id, el);
+                    } else {
+                      listHeadingRefs.current.delete(card.card_id);
+                    }
+                  }}
+                  onRate={(cardId, rating) =>
+                    handleListRate(cardId, rating, index)
+                  }
                 />
               ))}
             </ol>
@@ -480,13 +530,27 @@ export function ReviewQueueView({
             <p>Every published card in this package has a schedule.</p>
           ) : (
             <ol aria-label="Cards not yet reviewed">
-              {queue.new.map((card) => (
+              {queue.new.map((card, index) => (
                 <ReviewCard
                   key={card.card_id}
                   courseId={courseId}
                   card={card}
-                  enabled={enabled}
-                  onRate={handleListRate}
+                  enabled={enabled && !ratingBusy}
+                  cardError={
+                    listError?.cardId === card.card_id
+                      ? listError.message
+                      : undefined
+                  }
+                  headingRef={(el) => {
+                    if (el) {
+                      listHeadingRefs.current.set(card.card_id, el);
+                    } else {
+                      listHeadingRefs.current.delete(card.card_id);
+                    }
+                  }}
+                  onRate={(cardId, rating) =>
+                    handleListRate(cardId, rating, queue.due.length + index)
+                  }
                 />
               ))}
             </ol>

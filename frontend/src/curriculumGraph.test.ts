@@ -331,7 +331,7 @@ describe("getDownstreamUnlocks and isPrerequisitesEnrolled", () => {
   });
 });
 
-describe("computePrerequisiteClosure (Review Focus #2)", () => {
+describe("computePrerequisiteClosure", () => {
   const withPrereqs = (id: string, title: string, prereqs: string[]) =>
     makeNode({
       id,
@@ -410,6 +410,62 @@ describe("computePrerequisiteClosure (Review Focus #2)", () => {
       { depth: 3, courseIds: ["alpha"] },
       { depth: 2, courseIds: ["gamma"] },
       { depth: 1, courseIds: ["beta"] },
+    ]);
+  });
+
+  it("never inverts acyclic foundations downstream of prerequisite cycles ahead of nodes that depend on them", () => {
+    // Regression graph 1: C -> [A, D], A -> [B], B -> [A, D], D -> []
+    const graph1 = [
+      withPrereqs("d", "Foundation D", []),
+      withPrereqs("b", "Intermediate B", ["a", "d"]),
+      withPrereqs("a", "Immediate A", ["b"]),
+      withPrereqs("c", "Target C", ["a", "d"]),
+    ];
+    expect(computePrerequisiteClosure("c", graph1)).toEqual([
+      { depth: 3, courseIds: ["d"] },
+      { depth: 2, courseIds: ["b"] },
+      { depth: 1, courseIds: ["a"] },
+    ]);
+
+    // Same ordering invariant even when D appears before A on C's prerequisite list
+    const graph1Reversed = [
+      withPrereqs("d", "Foundation D", []),
+      withPrereqs("b", "Intermediate B", ["a", "d"]),
+      withPrereqs("a", "Immediate A", ["b"]),
+      withPrereqs("c", "Target C", ["d", "a"]),
+    ];
+    expect(computePrerequisiteClosure("c", graph1Reversed)).toEqual([
+      { depth: 3, courseIds: ["d"] },
+      { depth: 2, courseIds: ["b"] },
+      { depth: 1, courseIds: ["a"] },
+    ]);
+
+    // Regression graph 2: C -> [A, X], X -> [Y], Y -> [Z], Z -> [A], A -> [B], B -> [A, D], D -> []
+    const graph2 = [
+      withPrereqs("d", "Foundation D", []),
+      withPrereqs("b", "Cycle Node B", ["a", "d"]),
+      withPrereqs("a", "Cycle Node A", ["b"]),
+      withPrereqs("z", "Chain Node Z", ["a"]),
+      withPrereqs("y", "Chain Node Y", ["z"]),
+      withPrereqs("x", "Chain Node X", ["y"]),
+      withPrereqs("c", "Target C", ["a", "x"]),
+    ];
+    const tiers2 = computePrerequisiteClosure("c", graph2);
+    const depthByCourse = new Map<string, number>();
+    for (const tier of tiers2) {
+      for (const id of tier.courseIds) {
+        depthByCourse.set(id, tier.depth);
+      }
+    }
+    expect(depthByCourse.get("d")!).toBeGreaterThan(depthByCourse.get("b")!);
+    expect(depthByCourse.get("b")!).toBeGreaterThan(depthByCourse.get("a")!);
+    expect(tiers2).toEqual([
+      { depth: 6, courseIds: ["d"] },
+      { depth: 5, courseIds: ["b"] },
+      { depth: 4, courseIds: ["a"] },
+      { depth: 3, courseIds: ["z"] },
+      { depth: 2, courseIds: ["y"] },
+      { depth: 1, courseIds: ["x"] },
     ]);
   });
 

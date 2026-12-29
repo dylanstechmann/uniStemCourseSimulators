@@ -525,8 +525,8 @@ export function MyLearningView({
                       {(courseSummary.total_objectives ?? 0) > 0 && (
                         <p className="muted learning-objectives-meta">
                           {courseSummary.provisional_mastered_objectives ?? 0} /{" "}
-                          {courseSummary.total_objectives} objectives
-                          (provisional practice indicator)
+                          {courseSummary.total_objectives} objective practice
+                          indicators met (provisional)
                         </p>
                       )}
                       {courseSummary.next_lesson_id &&

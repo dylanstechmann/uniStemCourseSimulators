@@ -10,11 +10,9 @@ import {
   studyToolChunkModuleName,
 } from "./studyTools/categoryLoader";
 import {
-  mergeFacilitiesSubmodules,
+  mergeCategorySubmodules,
   StudyToolMergeError,
-} from "./studyTools/facilitiesMerge";
-import { mergeFoundationalSubmodules } from "./studyTools/foundationalMerge";
-import { mergeRegenerativeSubmodules } from "./studyTools/regenerativeMerge";
+} from "./studyTools/categoryMerge";
 import { studyToolCatalog } from "./studyToolCatalog";
 import { STUDY_TOOL_EQUATIONS } from "./studyToolSearchIndex";
 import {
@@ -2659,28 +2657,24 @@ describe("Wave 18C-1 new course study tools & equation search index", () => {
     const forbiddenBarrels = new Set([
       resolve(srcDir, "studyTools"),
       resolve(srcDir, "studyToolCurves"),
+      resolve(srcDir, "studyTools/categoryMerge"),
       resolve(srcDir, "studyTools/facilitiesTools"),
       resolve(srcDir, "studyToolCurves/facilitiesCurves"),
-      resolve(srcDir, "studyTools/facilitiesMerge"),
       resolve(srcDir, "studyTools/regenerativeTools"),
       resolve(srcDir, "studyToolCurves/regenerativeCurves"),
-      resolve(srcDir, "studyTools/regenerativeMerge"),
       resolve(srcDir, "studyTools/foundationalTools"),
       resolve(srcDir, "studyToolCurves/foundationalCurves"),
-      resolve(srcDir, "studyTools/foundationalMerge"),
     ]);
     const excludedFiles = new Set([
       resolve(srcDir, "studyTools.ts"),
       resolve(srcDir, "studyToolCurves.ts"),
+      resolve(srcDir, "studyTools/categoryMerge.ts"),
       resolve(srcDir, "studyTools/facilitiesTools.ts"),
       resolve(srcDir, "studyToolCurves/facilitiesCurves.ts"),
-      resolve(srcDir, "studyTools/facilitiesMerge.ts"),
       resolve(srcDir, "studyTools/regenerativeTools.ts"),
       resolve(srcDir, "studyToolCurves/regenerativeCurves.ts"),
-      resolve(srcDir, "studyTools/regenerativeMerge.ts"),
       resolve(srcDir, "studyTools/foundationalTools.ts"),
       resolve(srcDir, "studyToolCurves/foundationalCurves.ts"),
-      resolve(srcDir, "studyTools/foundationalMerge.ts"),
     ]);
     const directBarrelPattern =
       /^(?:\.\.?\/)+(?:studyTools|studyToolCurves)(?:\.[cm]?[jt]sx?)?$/;
@@ -2985,7 +2979,10 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
       loadStudyToolChunkForTool("habitat-ledger"),
       loadStudyToolChunkForTool("plasma-lawson-vacuum-conductance"),
     ]);
-    const mod = mergeFacilitiesSubmodules([coreMod, energyMod]);
+    const mod = mergeCategorySubmodules("facilities-nuclear", [
+      coreMod,
+      energyMod,
+    ]);
     const expectedIds = studyToolCatalog
       .filter((meta) => meta.category === "facilities-nuclear")
       .map((meta) => meta.id);
@@ -3057,7 +3054,7 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
     // Merge integrity error throws distinct StudyToolMergeError with static toolId
     let missingError: unknown;
     try {
-      mergeFacilitiesSubmodules([]);
+      mergeCategorySubmodules("facilities-nuclear", []);
     } catch (err) {
       missingError = err;
     }
@@ -3066,7 +3063,7 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
 
     let duplicateError: unknown;
     try {
-      mergeFacilitiesSubmodules([coreMod, coreMod]);
+      mergeCategorySubmodules("facilities-nuclear", [coreMod, coreMod]);
     } catch (err) {
       duplicateError = err;
     }
@@ -3380,7 +3377,10 @@ describe("Wave 20C-1 new course study tools & regenerative/foundational internal
     const deliveryMod = await loadStudyToolChunkForTool(
       "cryo-vitrification-warming-osmotic",
     );
-    const mergedRegen = mergeRegenerativeSubmodules([bioMod, deliveryMod]);
+    const mergedRegen = mergeCategorySubmodules("regenerative", [
+      bioMod,
+      deliveryMod,
+    ]);
     expect(mergedRegen.specs).toHaveLength(18);
     expect(mergedRegen.specs.map((s) => s.id)).toEqual(
       studyToolCatalog
@@ -3398,7 +3398,7 @@ describe("Wave 20C-1 new course study tools & regenerative/foundational internal
     );
     expect(getCachedStudyToolChunkForTool("dilution")).toBeNull();
     const chemAnalytMod = await loadStudyToolChunkForTool("dilution");
-    const mergedFound = mergeFoundationalSubmodules([
+    const mergedFound = mergeCategorySubmodules("foundational", [
       mathPhysMod,
       chemAnalytMod,
     ]);
@@ -3409,14 +3409,51 @@ describe("Wave 20C-1 new course study tools & regenerative/foundational internal
         .map((m) => m.id),
     );
 
-    // Merge error checks for regenerativeMerge and foundationalMerge
-    expect(() => mergeRegenerativeSubmodules([])).toThrow(StudyToolMergeError);
-    expect(() => mergeRegenerativeSubmodules([bioMod, bioMod])).toThrow(
+    // Merge error checks for missing specs, duplicates, and foreign sub.category / spec.category
+    expect(() => mergeCategorySubmodules("regenerative", [])).toThrow(
       StudyToolMergeError,
     );
-    expect(() => mergeFoundationalSubmodules([])).toThrow(StudyToolMergeError);
     expect(() =>
-      mergeFoundationalSubmodules([mathPhysMod, mathPhysMod]),
+      mergeCategorySubmodules("regenerative", [bioMod, bioMod]),
     ).toThrow(StudyToolMergeError);
+    expect(() => mergeCategorySubmodules("foundational", [])).toThrow(
+      StudyToolMergeError,
+    );
+    expect(() =>
+      mergeCategorySubmodules("foundational", [mathPhysMod, mathPhysMod]),
+    ).toThrow(StudyToolMergeError);
+
+    // Foreign sub.category mismatch throws StudyToolMergeError
+    let foreignSubError: unknown;
+    try {
+      mergeCategorySubmodules("regenerative", [mathPhysMod]);
+    } catch (err) {
+      foreignSubError = err;
+    }
+    expect(foreignSubError).toBeInstanceOf(StudyToolMergeError);
+    expect((foreignSubError as StudyToolMergeError).message).toMatch(
+      /Submodule category "foundational" does not match target category "regenerative"/,
+    );
+
+    // Foreign spec.category inside a matching-category submodule throws StudyToolMergeError
+    let foreignSpecError: unknown;
+    try {
+      mergeCategorySubmodules("regenerative", [
+        {
+          ...bioMod,
+          specs: [...bioMod.specs, chemAnalytMod.specs[0]],
+        },
+        deliveryMod,
+      ]);
+    } catch (err) {
+      foreignSpecError = err;
+    }
+    expect(foreignSpecError).toBeInstanceOf(StudyToolMergeError);
+    expect((foreignSpecError as StudyToolMergeError).toolId).toBe(
+      chemAnalytMod.specs[0].id,
+    );
+    expect((foreignSpecError as StudyToolMergeError).message).toMatch(
+      /belongs to category "foundational", expected "regenerative"/,
+    );
   });
 });

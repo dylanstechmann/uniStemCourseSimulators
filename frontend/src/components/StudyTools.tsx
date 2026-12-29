@@ -35,18 +35,17 @@ import type {
   StudyToolCategoryModule,
   StudyToolResult,
 } from "../studyTools/shared";
-import type { CourseSummary, DegreeTrack } from "../types";
-import { LazyMathMarkdown as MathMarkdown } from "./LazyMathMarkdown";
 import {
   curvesShareAxes,
-  StudyToolChart,
-  type StudyToolCurveWithUnits,
-} from "./StudyToolChart";
+  type StudyToolCurve,
+} from "../studyToolCurves/shared";
+import type { CourseSummary, DegreeTrack } from "../types";
+import { LazyMathMarkdown as MathMarkdown } from "./LazyMathMarkdown";
+import { StudyToolChart } from "./StudyToolChart";
 
 type PinnedBaseline = {
   toolId: StudyToolId;
-  label: string;
-  curve: StudyToolCurveWithUnits | null;
+  curve: StudyToolCurve | null;
   outputs: StudyToolResult;
   summary: string;
 };
@@ -935,7 +934,7 @@ export function StudyTools({
   );
 }
 
-function Calculator({
+const Calculator = memo(function Calculator({
   tool,
   categoryModule,
   initialQuery,
@@ -953,15 +952,15 @@ function Calculator({
   );
   const [error, setError] = useState(initialState.error);
   const [baseline, setBaseline] = useState<PinnedBaseline | null>(null);
+  const [baselineNotice, setBaselineNotice] = useState("");
+  const [baselineNoticeVisible, setBaselineNoticeVisible] = useState(false);
+  const lastBaselineNoticeRef = useRef("");
+  const pinButtonRef = useRef<HTMLButtonElement>(null);
+  const calculateButtonRef = useRef<HTMLButtonElement>(null);
+  const pendingClearFocusRef = useRef(false);
   const compareCaptionId = useId();
   const curve = useMemo(
-    () =>
-      result
-        ? (categoryModule.buildCurve(
-            tool,
-            input,
-          ) as StudyToolCurveWithUnits | null)
-        : null,
+    () => (result ? categoryModule.buildCurve(tool, input) : null),
     [result, categoryModule, tool, input],
   );
   const activeBaseline = useMemo(() => {
@@ -972,15 +971,31 @@ function Calculator({
     return baseline;
   }, [baseline, tool.id, curve]);
 
-  useEffect(() => {
-    if (
-      baseline &&
-      (baseline.toolId !== tool.id ||
-        (baseline.curve && curve && !curvesShareAxes(baseline.curve, curve)))
-    ) {
-      setBaseline(null);
+  function announceBaseline(message: string) {
+    let next = message;
+    if (next && next === lastBaselineNoticeRef.current) {
+      next += "\u00A0";
     }
-  }, [baseline, tool.id, curve]);
+    lastBaselineNoticeRef.current = next;
+    setBaselineNotice(next);
+  }
+
+  useEffect(() => {
+    if (baseline && !activeBaseline) {
+      const axisChanged = baseline.toolId === tool.id;
+      setBaseline(null);
+      if (axisChanged) {
+        setBaselineNoticeVisible(true);
+        announceBaseline("Pinned baseline cleared because plot axes changed.");
+      }
+    }
+  }, [baseline, activeBaseline, tool.id]);
+
+  useEffect(() => {
+    if (!pendingClearFocusRef.current || activeBaseline) return;
+    pendingClearFocusRef.current = false;
+    (pinButtonRef.current ?? calculateButtonRef.current)?.focus();
+  }, [activeBaseline]);
 
   const comparisonRows = useMemo(
     () =>
@@ -992,13 +1007,22 @@ function Calculator({
 
   function handlePinBaseline() {
     if (!result) return;
+    const isUpdate = activeBaseline !== null;
     setBaseline({
       toolId: tool.id,
-      label: "Pinned baseline",
       curve,
       outputs: result.map((item) => ({ ...item })),
       summary: summarizeToolInputs(tool, input),
     });
+    setBaselineNoticeVisible(false);
+    announceBaseline(isUpdate ? "Baseline updated." : "Baseline pinned.");
+  }
+
+  function handleClearBaseline() {
+    pendingClearFocusRef.current = true;
+    setBaseline(null);
+    setBaselineNoticeVisible(false);
+    announceBaseline("Pinned baseline cleared.");
   }
 
   return (
@@ -1043,6 +1067,11 @@ function Calculator({
                   }));
                   setResult(null);
                   setError("");
+                  if (baselineNoticeVisible) {
+                    setBaselineNoticeVisible(false);
+                    setBaselineNotice("");
+                    lastBaselineNoticeRef.current = "";
+                  }
                 }}
               />
             </label>
@@ -1060,6 +1089,11 @@ function Calculator({
                   }));
                   setResult(null);
                   setError("");
+                  if (baselineNoticeVisible) {
+                    setBaselineNoticeVisible(false);
+                    setBaselineNotice("");
+                    lastBaselineNoticeRef.current = "";
+                  }
                 }}
               >
                 {control.options.map((option) => (
@@ -1072,27 +1106,39 @@ function Calculator({
           ))}
         </div>
         <div className="actions">
-          <button className="primary" type="submit">
+          <button ref={calculateButtonRef} className="primary" type="submit">
             Calculate
           </button>
           <button
             type="button"
             onClick={() => {
+              const hadBaseline = baseline !== null;
               setInput(defaultToolInputs(tool));
               setResult(null);
               setError("");
               setBaseline(null);
+              setBaselineNoticeVisible(false);
+              if (hadBaseline) {
+                announceBaseline("Pinned baseline cleared.");
+              } else if (baselineNoticeVisible) {
+                setBaselineNotice("");
+                lastBaselineNoticeRef.current = "";
+              }
             }}
           >
             Reset example
           </button>
           {result && (
-            <button type="button" onClick={handlePinBaseline}>
+            <button
+              ref={pinButtonRef}
+              type="button"
+              onClick={handlePinBaseline}
+            >
               {activeBaseline ? "Update baseline" : "Pin baseline"}
             </button>
           )}
           {activeBaseline && (
-            <button type="button" onClick={() => setBaseline(null)}>
+            <button type="button" onClick={handleClearBaseline}>
               Clear baseline
             </button>
           )}
@@ -1124,6 +1170,17 @@ function Calculator({
               ) : null;
             })}
         </div>
+        <p
+          className={
+            baselineNoticeVisible
+              ? "muted baseline-pinned-note baseline-status"
+              : "sr-only baseline-status"
+          }
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          {baselineNotice}
+        </p>
         {activeBaseline && !comparisonRows && (
           <p className="muted baseline-pinned-note">
             Baseline pinned
@@ -1140,7 +1197,7 @@ function Calculator({
           >
             <table className="baseline-compare-table">
               <caption id={compareCaptionId}>
-                Comparison against {activeBaseline.label.toLowerCase()}
+                Comparison against pinned baseline
                 {activeBaseline.summary ? ` (${activeBaseline.summary})` : ""}
               </caption>
               <thead>
@@ -1177,4 +1234,4 @@ function Calculator({
       </p>
     </section>
   );
-}
+});

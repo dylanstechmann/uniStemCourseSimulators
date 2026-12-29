@@ -1,10 +1,18 @@
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { benchProtocolsForCourse } from "../benchCatalog";
 import {
   getTrackCourseIds,
   isAuthoredCurriculumNode,
   isPrerequisitesEnrolled,
 } from "../curriculumGraph";
+import { prefersReducedMotion } from "../motion";
 import { studyToolsForCourse } from "../studyToolCatalog";
 import type {
   CourseSummary,
@@ -17,14 +25,6 @@ import { DegreeTrackExplorer } from "./DegreeTrackExplorer";
 import { MaturityBadge } from "./MaturityBadge";
 
 const EMPTY_PINNED_TRACK_IDS: readonly string[] = [];
-
-function prefersReducedMotion(): boolean {
-  return (
-    typeof window !== "undefined" &&
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-}
 
 export function CourseCatalog({
   courses,
@@ -220,7 +220,7 @@ export function CourseCatalog({
     bookmarkedCourseIds,
     sortBy,
   ]);
-  function handleFilterToTrack(nextTrackId: string) {
+  const handleFilterToTrack = useCallback((nextTrackId: string) => {
     setTrackId(nextTrackId);
     const heading = catalogHeadingRef.current;
     if (heading) {
@@ -232,7 +232,7 @@ export function CourseCatalog({
       }
       heading.focus({ preventScroll: true });
     }
-  }
+  }, []);
   const activeCatalogFilterCount = [
     normalizedSearch !== "",
     domain !== "all",
