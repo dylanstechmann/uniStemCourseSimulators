@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api, errorMessage } from "../api";
 import type { Appeal, Attempt, PracticeAssessment } from "../types";
 import { Assessment } from "./Assessment";
@@ -8,6 +8,7 @@ export function PracticeAssessmentView({
   assessmentId,
   enabled,
   attempts,
+  focusHeadingToken = 0,
   onSubmit,
   onAppeal,
   onClose,
@@ -16,6 +17,7 @@ export function PracticeAssessmentView({
   assessmentId: string;
   enabled: boolean;
   attempts: Attempt[];
+  focusHeadingToken?: number;
   onSubmit: (
     questionId: string,
     response: string | number | number[] | Record<string, string>,
@@ -26,10 +28,14 @@ export function PracticeAssessmentView({
   onClose: () => void;
 }) {
   const [assessment, setAssessment] = useState<PracticeAssessment | null>(null);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const handledFocusTokenRef = useRef(0);
 
   useEffect(() => {
     let active = true;
+    setLoading(true);
     setAssessment(null);
     setError("");
     api
@@ -39,11 +45,25 @@ export function PracticeAssessmentView({
       })
       .catch((reason) => {
         if (active) setError(errorMessage(reason));
+      })
+      .finally(() => {
+        if (active) setLoading(false);
       });
     return () => {
       active = false;
     };
   }, [courseId, assessmentId]);
+
+  useEffect(() => {
+    if (
+      focusHeadingToken > 0 &&
+      focusHeadingToken !== handledFocusTokenRef.current &&
+      !loading
+    ) {
+      handledFocusTokenRef.current = focusHeadingToken;
+      headingRef.current?.focus();
+    }
+  }, [focusHeadingToken, loading]);
 
   return (
     <section
@@ -53,8 +73,9 @@ export function PracticeAssessmentView({
       <div className="section-heading">
         <div>
           <span className="eyebrow">Ungraded cumulative practice</span>
-          <h2 id="practice-set-title">
-            {assessment?.title ?? "Loading practice set…"}
+          <h2 id="practice-set-title" ref={headingRef} tabIndex={-1}>
+            {assessment?.title ??
+              (loading ? "Loading practice set…" : "Practice set")}
           </h2>
         </div>
         <button type="button" onClick={onClose}>

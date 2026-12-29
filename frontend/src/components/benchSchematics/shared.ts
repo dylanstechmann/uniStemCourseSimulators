@@ -66,6 +66,46 @@ export function parseFirstNumber(text: string | undefined): number | null {
   return match ? Number(match[0]) : null;
 }
 
+export function numericField(
+  data: Record<string, unknown> | undefined,
+  key: string,
+): number | null {
+  const value = data?.[key];
+  return typeof value === "number" && Number.isFinite(value) ? value : null;
+}
+
+export function booleanField(
+  data: Record<string, unknown> | undefined,
+  key: string,
+): boolean | null {
+  const value = data?.[key];
+  return typeof value === "boolean" ? value : null;
+}
+
+export function stringField(
+  data: Record<string, unknown> | undefined,
+  key: string,
+): string | null {
+  const value = data?.[key];
+  return typeof value === "string" ? value : null;
+}
+
+export function parseRegexNumber(
+  text: string | undefined,
+  pattern: RegExp,
+): number | null {
+  if (!text) return null;
+  const match = text.match(pattern);
+  if (!match || !match[1]) return null;
+  const parsed = Number(match[1]);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+export function truncate(text: string, maxLen: number): string {
+  if (text.length <= maxLen) return text;
+  return `${text.slice(0, maxLen - 1)}…`;
+}
+
 export function themeFill(state: BadgeState): string {
   if (state === "ok") return "var(--ok-bg)";
   if (state === "warn") return "var(--warn-bg)";
@@ -75,13 +115,15 @@ export function themeFill(state: BadgeState): string {
 
 export function themeStroke(state: BadgeState): string {
   if (state === "ok") return "var(--pine)";
-  if (state === "warn") return "var(--warn-border)";
-  if (state === "alert") return "var(--red)";
+  if (state === "warn") return "var(--warn-ink)";
+  if (state === "alert") return "var(--legend-secondary)";
   return "var(--graph-border)";
 }
 
 export function adaptiveThemeStroke(state: BadgeState): string {
-  return state === "alert" ? "var(--legend-secondary)" : themeStroke(state);
+  if (state === "alert") return "var(--legend-secondary)";
+  if (state === "warn") return "var(--warn-ink)";
+  return themeStroke(state);
 }
 
 export function themeInk(state: BadgeState): string {
@@ -89,18 +131,4 @@ export function themeInk(state: BadgeState): string {
   if (state === "warn") return "var(--warn-ink)";
   if (state === "alert") return "var(--alert-ink)";
   return "var(--muted)";
-}
-
-export function strokeFor(state: BadgeState): string {
-  if (state === "ok") return "#174b3a";
-  if (state === "warn") return "#7a4d0b";
-  if (state === "alert") return "#9a3029";
-  return "#59685f";
-}
-
-export function fillFor(state: BadgeState): string {
-  if (state === "ok") return "#e5f0e8";
-  if (state === "warn") return "#fdf2e3";
-  if (state === "alert") return "#fbeae9";
-  return "#f1f5f0";
 }

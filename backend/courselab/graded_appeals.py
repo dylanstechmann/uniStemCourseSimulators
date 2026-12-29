@@ -1,5 +1,7 @@
 """Learner history and human review routes for graded submissions."""
 
+import logging
+
 from fastapi import APIRouter, HTTPException, Query, Request
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -13,6 +15,7 @@ from .db import (
     GradedSubmissionAppealReview,
 )
 from .dependencies import DB, require_csrf, require_enrollment, require_identity, require_reviewer
+from .logging_config import user_audit_ref
 from .schemas import (
     AppealRequest,
     AppealReviewRequest,
@@ -21,6 +24,7 @@ from .schemas import (
     InstructorGradedSubmissionAppealResponse,
 )
 
+logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
@@ -40,7 +44,12 @@ def graded_submission_history(course_id: str, request: Request, db: DB):
     if not plan:
         return []
     return request.app.state.graded_views.submission_views(
-        db, enrollment.id, plan.id, course_id
+        db,
+        enrollment.id,
+        plan.id,
+        course_id,
+        plan=plan,
+        protection_override=request.app.state.settings.assessment_protection,
     )
 
 
@@ -166,6 +175,16 @@ def review_graded_submission_appeal(
         db.rollback()
         raise HTTPException(409, "This appeal already has a recorded review") from exc
     db.refresh(review)
+    logger.info(
+        "graded_appeal_reviewed appeal_id=%s submission_id=%s course_id=%s "
+        "assessment_id=%s decision=%s reviewer_id_hash=%s",
+        appeal.id,
+        submission.id,
+        enrollment.course_id,
+        instance.assessment_id,
+        body.decision,
+        user_audit_ref(reviewer.id),
+    )
     return request.app.state.graded_views.instructor_appeal_record(
         appeal,
         submission,

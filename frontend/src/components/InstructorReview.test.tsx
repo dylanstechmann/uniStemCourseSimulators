@@ -144,11 +144,11 @@ describe("instructor appeal review", () => {
       "The alternate response matches the question's stated control condition.",
       1,
     );
-    expect(list).toHaveBeenCalledTimes(2);
+    await waitFor(() => expect(list).toHaveBeenCalledTimes(2));
   });
 
   it("allows only a decline when the pinned question is unavailable", async () => {
-    vi.spyOn(api, "instructorAppeals").mockResolvedValue([
+    const list = vi.spyOn(api, "instructorAppeals").mockResolvedValue([
       {
         ...appeal,
         content_is_current: false,
@@ -158,20 +158,48 @@ describe("instructor appeal review", () => {
       },
     ]);
     vi.spyOn(api, "instructorGradedAppeals").mockResolvedValue([]);
+    const review = vi.spyOn(api, "reviewAppeal").mockResolvedValue({
+      ...appeal,
+      status: "declined",
+      decision: "declined",
+    });
+    const user = userEvent.setup();
     render(<InstructorReview />);
 
     expect(
       await screen.findByText(/unavailable or has changed/),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("radio", { name: "Adjust practice score" }),
-    ).toBeDisabled();
-    expect(
-      screen.getByRole("radio", { name: "Uphold automatic score" }),
-    ).toBeDisabled();
-    expect(
-      screen.getByRole("radio", { name: "Decline request" }),
-    ).toBeEnabled();
+    const adjustRadio = screen.getByRole("radio", {
+      name: "Adjust practice score",
+    });
+    const upholdRadio = screen.getByRole("radio", {
+      name: "Uphold automatic score",
+    });
+    const declineRadio = screen.getByRole("radio", {
+      name: "Decline request",
+    });
+    expect(adjustRadio).toBeDisabled();
+    expect(adjustRadio).not.toBeChecked();
+    expect(upholdRadio).toBeDisabled();
+    expect(upholdRadio).not.toBeChecked();
+    expect(declineRadio).toBeEnabled();
+    expect(declineRadio).toBeChecked();
+
+    await user.type(
+      screen.getByLabelText("Review note (visible to the learner)"),
+      "Original question content is no longer available for verification.",
+    );
+    await user.click(
+      screen.getByRole("button", { name: "Record review decision" }),
+    );
+
+    expect(review).toHaveBeenCalledWith(
+      "appeal-1",
+      "declined",
+      "Original question content is no longer available for verification.",
+      undefined,
+    );
+    await waitFor(() => expect(list).toHaveBeenCalledTimes(2));
   });
 
   it("shows graded responses and saves an instructor score adjustment", async () => {
@@ -226,7 +254,7 @@ describe("instructor appeal review", () => {
 
   it("only allows a decline for a graded appeal with unavailable saved content", async () => {
     vi.spyOn(api, "instructorAppeals").mockResolvedValue([]);
-    vi.spyOn(api, "instructorGradedAppeals").mockResolvedValue([
+    const list = vi.spyOn(api, "instructorGradedAppeals").mockResolvedValue([
       {
         ...gradedAppeal,
         specification_verified: false,
@@ -234,6 +262,12 @@ describe("instructor appeal review", () => {
         responses: {},
       },
     ]);
+    const review = vi.spyOn(api, "reviewGradedAppeal").mockResolvedValue({
+      ...gradedAppeal,
+      status: "declined",
+      decision: "declined",
+    });
+    const user = userEvent.setup();
     render(<InstructorReview />);
 
     expect(
@@ -241,14 +275,36 @@ describe("instructor appeal review", () => {
         /archived assignment source or grading digest cannot be verified/,
       ),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("radio", { name: "Adjust graded score" }),
-    ).toBeDisabled();
-    expect(
-      screen.getByRole("radio", { name: "Uphold automatic score" }),
-    ).toBeDisabled();
-    expect(
-      screen.getByRole("radio", { name: "Decline request" }),
-    ).toBeEnabled();
+    const adjustRadio = screen.getByRole("radio", {
+      name: "Adjust graded score",
+    });
+    const upholdRadio = screen.getByRole("radio", {
+      name: "Uphold automatic score",
+    });
+    const declineRadio = screen.getByRole("radio", {
+      name: "Decline request",
+    });
+    expect(adjustRadio).toBeDisabled();
+    expect(adjustRadio).not.toBeChecked();
+    expect(upholdRadio).toBeDisabled();
+    expect(upholdRadio).not.toBeChecked();
+    expect(declineRadio).toBeEnabled();
+    expect(declineRadio).toBeChecked();
+
+    await user.type(
+      screen.getByLabelText("Review note (visible to the learner)"),
+      "Archived grading specification cannot be verified for this attempt.",
+    );
+    await user.click(
+      screen.getByRole("button", { name: "Record review decision" }),
+    );
+
+    expect(review).toHaveBeenCalledWith(
+      "graded-appeal-1",
+      "declined",
+      "Archived grading specification cannot be verified for this attempt.",
+      undefined,
+    );
+    await waitFor(() => expect(list).toHaveBeenCalledTimes(2));
   });
 });

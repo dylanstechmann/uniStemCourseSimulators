@@ -7,6 +7,7 @@ import type {
   Course,
   CurriculumMap,
   Gradebook,
+  GradedSubmission,
   Lesson,
   ReviewQueue,
 } from "../types";
@@ -104,6 +105,7 @@ const reviewQueue: ReviewQueue = {
 describe("course schedule activity deep links", () => {
   afterEach(() => {
     vi.restoreAllMocks();
+    window.location.hash = "";
   });
   it("opens the matching practice activity from the enrollment-pinned plan", async () => {
     vi.spyOn(api, "course").mockResolvedValue(course);
@@ -1298,8 +1300,10 @@ describe("course schedule activity deep links", () => {
       />,
     );
     await screen.findByRole("progressbar");
-    expect(progressSpy).toHaveBeenCalledTimes(1);
-    expect(reviewSpy).toHaveBeenCalledTimes(1);
+    await waitFor(() => {
+      expect(progressSpy).toHaveBeenCalledTimes(1);
+      expect(reviewSpy).toHaveBeenCalledTimes(1);
+    });
     expect(notesSpy).not.toHaveBeenCalled();
     expect(attemptsSpy).not.toHaveBeenCalled();
     expect(gradebookSpy).not.toHaveBeenCalled();
@@ -1324,8 +1328,10 @@ describe("course schedule activity deep links", () => {
       />,
     );
     await screen.findByRole("heading", { name: "Lesson One" });
-    expect(notesSpy).toHaveBeenCalledTimes(1);
-    expect(attemptsSpy).toHaveBeenCalledTimes(1);
+    await waitFor(() => {
+      expect(notesSpy).toHaveBeenCalledTimes(1);
+      expect(attemptsSpy).toHaveBeenCalledTimes(1);
+    });
     expect(gradebookSpy).not.toHaveBeenCalled();
     expect(planSpy).not.toHaveBeenCalled();
     expect(submissionsSpy).not.toHaveBeenCalled();
@@ -2906,5 +2912,204 @@ describe("course schedule activity deep links", () => {
       await screen.findByText("Front of Course B card"),
     ).toBeInTheDocument();
     expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("keeps a graded assignment opened from the Assessment Plan mounted with score and feedback after submission refreshes the plan", async () => {
+    const user = userEvent.setup();
+    const initialPlan: AssessmentPlan = {
+      ...assessmentPlan,
+      grading_mode: "graded-course",
+      course_grade_status: "configured_no_submissions",
+      assessments: [
+        {
+          id: "homework-1",
+          title: "Control analysis",
+          type: "homework",
+          mode: "graded",
+          category_id: "homework",
+          week: 1,
+          points: 2,
+          item_count: 1,
+          objective_count: 1,
+          release_at: null,
+          due_at: null,
+          attempt_limit: 2,
+          attempt_scoring: "highest",
+          schedule_status: "open",
+        },
+      ],
+    };
+    const refreshedPlan: AssessmentPlan = {
+      ...initialPlan,
+      course_grade_status: "configured_with_submissions",
+    };
+    const savedSubmission: GradedSubmission = {
+      id: "submission-1",
+      course_id: course.id,
+      assessment_id: "homework-1",
+      content_version: course.version,
+      attempt_number: 1,
+      responses: { choice: { response: 0 } },
+      results: [
+        {
+          question_id: "choice",
+          score: 2,
+          max_score: 2,
+          feedback: {
+            diagnosis: "correct_result_reasoning_not_assessed",
+            hint: "Match delivery conditions.",
+            misconception: null,
+            next_step: "Compare the matched control with the treatment arm.",
+            lesson_id: "lesson-one",
+            reasoning_assessed: false,
+            provisional: false,
+          },
+        },
+      ],
+      score: 2,
+      effective_score: 2,
+      max_score: 2,
+      score_percent: 100,
+      effective_score_percent: 100,
+      submitted_at: "2026-10-06T12:00:00Z",
+      appeal: null,
+    };
+
+    vi.spyOn(api, "course").mockResolvedValue(course);
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "reviewQueue").mockResolvedValue(reviewQueue);
+    vi.spyOn(api, "progress").mockResolvedValue([]);
+    vi.spyOn(api, "attempts").mockResolvedValue([]);
+    vi.spyOn(api, "gradebook").mockResolvedValue(gradebook);
+    const planSpy = vi
+      .spyOn(api, "assessmentPlan")
+      .mockResolvedValueOnce(initialPlan)
+      .mockResolvedValue(refreshedPlan);
+    vi.spyOn(api, "gradedSubmissions")
+      .mockResolvedValueOnce([])
+      .mockResolvedValue([savedSubmission]);
+    vi.spyOn(api, "gradedAssessment").mockResolvedValue({
+      course_id: course.id,
+      assessment_id: "homework-1",
+      title: "Control analysis",
+      content_version: course.version,
+      points: 2,
+      attempts_used: 0,
+      attempt_limit: 2,
+      schedule_status: "open",
+      questions: [
+        {
+          id: "choice",
+          type: "single_choice",
+          prompt: "Select the matched control.",
+          options: ["Vehicle", "Active drug"],
+          points: 2,
+          learning_objective_ids: ["objective"],
+          assessment_role: "graded",
+        },
+      ],
+    });
+    vi.spyOn(api, "submitGradedAssessment").mockResolvedValue(savedSubmission);
+
+    const { rerender } = render(
+      <CourseWorkspace
+        id={course.id}
+        showGradebook
+        enrollmentVersion={course.version}
+        catalog={[course]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    const openButton = await screen.findByRole(
+      "button",
+      { name: "Open assignment" },
+      { timeout: 5000 },
+    );
+    await user.click(openButton);
+
+    expect(window.location.hash).toBe(
+      "#/course/cell-biology/gradebook/assessment/homework-1",
+    );
+
+    const assignmentRegion = await screen.findByRole("region", {
+      name: "Graded assignment",
+    });
+    expect(
+      await within(assignmentRegion).findByText("Select the matched control."),
+    ).toBeInTheDocument();
+
+    await user.click(
+      within(assignmentRegion).getByRole("radio", { name: "Vehicle" }),
+    );
+    await user.click(
+      within(assignmentRegion).getByRole("button", {
+        name: "Submit assignment",
+      }),
+    );
+
+    await waitFor(() => expect(planSpy).toHaveBeenCalledTimes(2));
+
+    // Even after refreshAfterGradedSubmission updates assessmentPlan while assessmentId prop
+    // remains undefined, GradedAssessment stays mounted with score, feedback, and appeal controls.
+    const persistedRegion = screen.getByRole("region", {
+      name: "Graded assignment",
+    });
+    expect(
+      await within(persistedRegion).findByRole("heading", {
+        name: "Attempt 1: 2 / 2 points",
+      }),
+    ).toBeInTheDocument();
+    expect(persistedRegion).toHaveTextContent(
+      "Compare the matched control with the treatment arm.",
+    );
+    expect(persistedRegion).toHaveTextContent("attempts used: 1 of 2");
+    expect(
+      within(persistedRegion).getByLabelText("Request human review"),
+    ).toBeInTheDocument();
+
+    // Leaving the gradebook clears the locally opened assignment cleanly
+    rerender(
+      <CourseWorkspace
+        id={course.id}
+        showGradebook={false}
+        enrollmentVersion={course.version}
+        catalog={[course]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    rerender(
+      <CourseWorkspace
+        id={course.id}
+        showGradebook
+        enrollmentVersion={course.version}
+        catalog={[course]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    expect(
+      await screen.findByRole("button", { name: "Open assignment" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("region", { name: "Graded assignment" }),
+    ).toBeNull();
   });
 });

@@ -1693,6 +1693,11 @@ def test_phase_b_models_are_registered_with_their_canonical_protocols(library):
 def test_default_presenter_is_identity_for_every_other_model(library):
     custom_presenters = {
         CRYO,
+        "pendulum-gyro-and-forced-oscillator-triage",
+        "gamma-spectroscopy-mca-deadtime-triage",
+        "battery-eis-and-capacity-fade-triage",
+        "fluorescence-microscope-alignment-and-snr-triage",
+        "enzyme-kinetics-and-uv-vis-unknown-triage",
         "semiconductor-mosfet-iv-and-photodiode-triage",
         "power-converter-buck-thermal-and-gate-drive-triage",
         "biomedical-imaging-phantom-ct-mri-snr-triage",

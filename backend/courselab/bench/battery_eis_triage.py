@@ -50,6 +50,9 @@ WARBURG_SIGMA_MOHM = 4.2
 
 class BatteryEisCapacityTriageModel(ProtocolModel):
     protocol_id = "battery-eis-and-capacity-fade-triage"
+    latest_only_readout_fields = {
+        "run_eis_sweep": "nyquist_points",
+    }
 
     def checkpoint_ids(self) -> list[str]:
         return [

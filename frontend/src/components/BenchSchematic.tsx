@@ -1,4 +1,5 @@
-import { lazy, Suspense, useId, type ComponentType } from "react";
+import { Suspense, useId, type ComponentType } from "react";
+import { retryableLazy } from "../retryableLazy";
 import type { BenchRun } from "../types";
 import {
   SCHEMATIC_GROUP_BY_PROTOCOL,
@@ -75,7 +76,7 @@ function makeGroupComponent(
   };
 }
 
-const HardwareSchematic = lazy(async () => {
+const HardwareSchematic = retryableLazy(async () => {
   const mod = await import("./benchSchematics/hardwareViews");
   return {
     default: makeGroupComponent({
@@ -90,7 +91,7 @@ const HardwareSchematic = lazy(async () => {
   };
 });
 
-const Wave7EngineeringSchematic = lazy(async () => {
+const Wave7EngineeringSchematic = retryableLazy(async () => {
   const mod = await import("./benchSchematics/wave7EngineeringViews");
   return {
     default: makeGroupComponent({
@@ -104,7 +105,7 @@ const Wave7EngineeringSchematic = lazy(async () => {
   };
 });
 
-const WetLabCoreSchematic = lazy(async () => {
+const WetLabCoreSchematic = retryableLazy(async () => {
   const mod = await import("./benchSchematics/wetLabCoreViews");
   return {
     default: makeGroupComponent({
@@ -119,7 +120,7 @@ const WetLabCoreSchematic = lazy(async () => {
   };
 });
 
-const WetLabCultureSchematic = lazy(async () => {
+const WetLabCultureSchematic = retryableLazy(async () => {
   const mod = await import("./benchSchematics/wetLabCultureViews");
   return {
     default: makeGroupComponent({
@@ -135,7 +136,7 @@ const WetLabCultureSchematic = lazy(async () => {
   };
 });
 
-const Wave9EngineeringSchematic = lazy(async () => {
+const Wave9EngineeringSchematic = retryableLazy(async () => {
   const mod = await import("./benchSchematics/wave9EngineeringViews");
   return {
     default: makeGroupComponent({
@@ -149,7 +150,7 @@ const Wave9EngineeringSchematic = lazy(async () => {
   };
 });
 
-const Wave10CoreScienceSchematic = lazy(async () => {
+const Wave10CoreScienceSchematic = retryableLazy(async () => {
   const mod = await import("./benchSchematics/wave10CoreScienceViews");
   return {
     default: makeGroupComponent({
@@ -166,7 +167,7 @@ const Wave10CoreScienceSchematic = lazy(async () => {
   };
 });
 
-const Wave15OpticsMicrofluidicsSchematic = lazy(async () => {
+const Wave15OpticsMicrofluidicsSchematic = retryableLazy(async () => {
   const mod = await import("./benchSchematics/wave15OpticsMicrofluidicsViews");
   return {
     default: makeGroupComponent({
@@ -178,7 +179,7 @@ const Wave15OpticsMicrofluidicsSchematic = lazy(async () => {
   };
 });
 
-const Wave16HardwareEnergySchematic = lazy(async () => {
+const Wave16HardwareEnergySchematic = retryableLazy(async () => {
   const mod = await import("./benchSchematics/wave16HardwareEnergyViews");
   return {
     default: makeGroupComponent({
@@ -189,7 +190,7 @@ const Wave16HardwareEnergySchematic = lazy(async () => {
   };
 });
 
-const Wave17MicrosystemsWaterSchematic = lazy(async () => {
+const Wave17MicrosystemsWaterSchematic = retryableLazy(async () => {
   const mod = await import("./benchSchematics/wave17MicrosystemsWaterViews");
   return {
     default: makeGroupComponent({
@@ -200,7 +201,7 @@ const Wave17MicrosystemsWaterSchematic = lazy(async () => {
   };
 });
 
-const Wave18PowerImagingSchematic = lazy(async () => {
+const Wave18PowerImagingSchematic = retryableLazy(async () => {
   const mod = await import("./benchSchematics/wave18PowerImagingViews");
   return {
     default: makeGroupComponent({
@@ -212,7 +213,7 @@ const Wave18PowerImagingSchematic = lazy(async () => {
   };
 });
 
-const Wave19AnalyticalControlSchematic = lazy(async () => {
+const Wave19AnalyticalControlSchematic = retryableLazy(async () => {
   const mod = await import("./benchSchematics/wave19AnalyticalControlViews");
   return {
     default: makeGroupComponent({
@@ -226,7 +227,7 @@ const Wave19AnalyticalControlSchematic = lazy(async () => {
   };
 });
 
-const Wave20FrontierHardwareSchematic = lazy(async () => {
+const Wave20FrontierHardwareSchematic = retryableLazy(async () => {
   const mod = await import("./benchSchematics/wave20FrontierHardwareViews");
   return {
     default: makeGroupComponent({

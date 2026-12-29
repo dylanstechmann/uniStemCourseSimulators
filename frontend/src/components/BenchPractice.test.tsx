@@ -1296,4 +1296,128 @@ describe("bench practice", () => {
     expect(screen.getByText("(clock 1.5 min)")).toBeInTheDocument();
     window.location.hash = "";
   });
+
+  it("provides a skip link to the active protocol, moves focus on protocolId switch, and clears zero-match filters with focus recovery", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(api, "benchProtocols").mockResolvedValue([
+      protocol,
+      asepticProtocol,
+    ]);
+    vi.spyOn(api, "benchProtocol").mockImplementation(async (id) =>
+      id === asepticProtocol.id ? asepticProtocol : protocol,
+    );
+
+    window.location.hash = `#/bench/${protocol.id}`;
+    const { rerender } = render(<BenchPractice protocolId={protocol.id} />);
+
+    const activeHeading = await screen.findByRole("heading", {
+      name: protocol.title,
+      level: 2,
+    });
+    expect(activeHeading).toHaveAttribute("id", "active-bench-protocol");
+    expect(activeHeading).toHaveAttribute("tabindex", "-1");
+
+    const skipLink = screen.getByRole("link", {
+      name: "Skip to active protocol",
+    });
+    expect(skipLink).toHaveAttribute("href", "#active-bench-protocol");
+    const nav = screen.getByRole("navigation", { name: "Bench protocols" });
+    expect(
+      Boolean(
+        skipLink.compareDocumentPosition(nav) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+      ),
+    ).toBe(true);
+
+    await user.click(skipLink);
+    expect(activeHeading).toHaveFocus();
+    expect(window.location.hash).toBe(`#/bench/${protocol.id}`);
+
+    // Switching protocolId moves focus to the newly loaded protocol heading
+    rerender(<BenchPractice protocolId={asepticProtocol.id} />);
+    const asepticHeading = await screen.findByRole("heading", {
+      name: asepticProtocol.title,
+      level: 2,
+    });
+    expect(asepticHeading).toHaveFocus();
+
+    // Zero-match empty state offers "Clear filters" which resets search + category and focuses search
+    const searchInput = screen.getByRole("searchbox", {
+      name: "Search bench protocols",
+    });
+    await user.click(
+      screen.getByRole("button", { name: /Cell Culture & Stem Cells/ }),
+    );
+    await user.type(searchInput, "zzz-no-protocol-match");
+    expect(screen.getByText(/No bench protocols match/)).toBeInTheDocument();
+
+    const clearButton = screen.getByRole("button", { name: "Clear filters" });
+    await user.click(clearButton);
+    expect(searchInput).toHaveValue("");
+    expect(searchInput).toHaveFocus();
+    expect(
+      screen.getByRole("button", { name: /All protocols/ }),
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(
+      screen.getByRole("navigation", { name: "Bench protocols" }),
+    ).toBeInTheDocument();
+    window.location.hash = "";
+  });
+
+  it("targets loading and error states with the Skip to active protocol link and focuses protocol errors on switch", async () => {
+    const user = userEvent.setup();
+    let resolveInitial!: (value: BenchProtocol) => void;
+    const initialPromise = new Promise<BenchProtocol>((resolve) => {
+      resolveInitial = resolve;
+    });
+
+    vi.spyOn(api, "benchProtocols").mockResolvedValue([
+      protocol,
+      asepticProtocol,
+    ]);
+    vi.spyOn(api, "benchProtocol").mockImplementation((id) => {
+      if (id === protocol.id) return initialPromise;
+      return Promise.reject(new ApiError("Protocol load failed", 503));
+    });
+
+    const { rerender } = render(<BenchPractice protocolId={protocol.id} />);
+
+    // While protocol is still loading, Skip to active protocol focuses the loading status immediately
+    const loadingStatus = await screen.findByText("Loading protocol…");
+    expect(loadingStatus).toHaveAttribute("id", "active-bench-protocol");
+    expect(loadingStatus).toHaveAttribute("tabindex", "-1");
+    await user.click(
+      screen.getByRole("link", { name: "Skip to active protocol" }),
+    );
+    expect(loadingStatus).toHaveFocus();
+
+    await act(async () => {
+      resolveInitial(protocol);
+      await initialPromise;
+    });
+    const loadedHeading = await screen.findByRole("heading", {
+      name: protocol.title,
+      level: 2,
+    });
+    await waitFor(() => expect(loadedHeading).toHaveFocus());
+
+    // Switching to a protocol whose fetch fails moves focus to the error alert and allows skip-link focus
+    rerender(<BenchPractice protocolId={asepticProtocol.id} />);
+    const errorAlert = await screen.findByRole("alert");
+    expect(errorAlert).toHaveTextContent("Protocol load failed");
+    expect(errorAlert).toHaveAttribute("id", "active-bench-protocol");
+    expect(errorAlert).toHaveAttribute("tabindex", "-1");
+    await waitFor(() => expect(errorAlert).toHaveFocus());
+
+    const searchInput = screen.getByRole("searchbox", {
+      name: "Search bench protocols",
+    });
+    await user.click(searchInput);
+    expect(searchInput).toHaveFocus();
+
+    await user.click(
+      screen.getByRole("link", { name: "Skip to active protocol" }),
+    );
+    expect(errorAlert).toHaveFocus();
+  });
 });

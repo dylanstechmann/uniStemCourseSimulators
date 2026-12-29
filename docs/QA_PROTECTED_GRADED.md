@@ -16,12 +16,17 @@ items are labelled QA fixtures, and every private solution contains a sentinel s
 
 `frontend/e2e/protected-graded.spec.ts` (Playwright, Chromium) then drives the real frontend and API:
 
-1. A guest enrolls and opens the course's assessment plan, which states that answers are protected.
-   The past-deadline and unreleased assignments cannot be opened.
+1. A registered learner creates an account, enrolls, and opens the course's assessment plan, which
+   states that answers are protected. The past-deadline and unreleased assignments cannot be opened.
+   A separate check verifies that guest sessions are refused protected graded question delivery and
+   submissions with HTTP `403` (registered account required).
 2. The open assignment passes an automated accessibility scan (axe, WCAG 2.1 A and AA rules).
 3. An incomplete submission is stopped in the browser and does not use an attempt.
 4. Attempt 1 (wrong control, a number without its unit, an overclaim) scores 0 of 6 with the expected
-   diagnoses ("incorrect result", "unit mistake", "incorrect selection").
+   diagnoses ("incorrect result", "unit mistake", "incorrect selection"). In `protected` mode,
+   delivered questions and open-window learner submission, history, and export responses return
+   `variant_id: null` and redact per-item `feedback.hint` and `feedback.misconception` (`null`)
+   while the assignment window is open (`due_at` unset or `now <= due_at`).
 5. Attempt 2 scores 6 of 6. The counter shows 2 of 2, the form closes, and the server refuses a third
    attempt (HTTP 409).
 6. The course grade follows the stated policy: the never-submitted, past-deadline assignment counts as
@@ -74,8 +79,12 @@ between test setups, not a product defect. CI runs that check against nginx.
 - Under the strict-deadline policy, a learner who enrolls after an assignment's deadline gets zero for
   it. That caused the 50% above. Excusing late enrollees, or setting deadlines per enrollment, would be
   a policy decision.
-- After a graded attempt, learners see each item's hint and diagnosis. The solution text is never
-  sent. If hints should stay hidden until the deadline, that would be a new setting.
+- After a graded attempt in `protected` mode, learners see each item's score and diagnosis, while
+  `variant_id`, `feedback.hint`, and `feedback.misconception` stay redacted (`null`) in learner
+  submission, history, and `/api/v1/learner/export` responses while the assignment window is open
+  (`due_at` unset or `now <= due_at`). Hints and misconceptions are revealed in learner views once
+  the deadline passes, instructor appeal review retains the full stored feedback and `variant_id`
+  for digest verification, and solution text is never sent.
 
 ## Not covered
 

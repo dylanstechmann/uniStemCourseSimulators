@@ -48,8 +48,12 @@ function watchForLeaks(page: Page) {
 }
 
 async function enrollInGradedGenetics(page: Page) {
+  const email = `qa-protected-${Date.now()}-${Math.random().toString(36).slice(2, 10)}@example.org`;
   await page.goto("/#/account");
-  await page.getByRole("button", { name: "Start guest session" }).click();
+  await page.getByLabel("Email address").fill(email);
+  await page.getByLabel("Password").fill("qa-protected-passphrase-123");
+  await page.getByRole("button", { name: "Create account" }).click();
+  await expect(page.getByText(email)).toBeVisible();
   await page.getByRole("link", { name: "Course catalog", exact: true }).click();
   await page.getByRole("link", { name: /Genetics & Genomics/ }).click();
   await page.getByRole("button", { name: "Enroll in partial course" }).click();
@@ -124,7 +128,8 @@ test("a learner completes a protected graded assignment without ever receiving i
   );
   await expect(assignment).toContainText("attempts used: 0 of 2");
 
-  // Attempt 1: wrong control, a number without its unit, and an overclaim.
+  // Attempt 1: leaving a required unit blank is stopped in the browser and costs no attempt;
+  // submitting a wrong control, wrong unit, and overclaim consumes Attempt 1 for 0 / 6 points.
   await assignment
     .getByRole("radio", {
       name: "Cells given twice the amount of the targeting guide.",
@@ -134,6 +139,12 @@ test("a learner completes a protected graded assignment without ever receiving i
   await assignment
     .getByRole("checkbox", { name: /removed all of the target protein/ })
     .check();
+  await assignment.getByRole("button", { name: "Submit assignment" }).click();
+  await expect(assignment.getByRole("alert")).toContainText(
+    "Enter the unit for Question 2 before submitting.",
+  );
+  await expect(assignment).toContainText("attempts used: 0 of 2");
+  await assignment.getByLabel("Unit").fill("mL");
   await assignment.getByRole("button", { name: "Submit assignment" }).click();
   const first = assignment.getByRole("region", { name: "Attempt 1 results" });
   await expect(first.getByRole("heading")).toContainText(
@@ -261,5 +272,47 @@ test("past-deadline and unreleased protected assignments refuse questions and su
   expect(exported.status).toBe(200);
   for (const marker of LEAK_MARKERS)
     expect(exported.text).not.toContain(marker);
+  expect(leaks).toEqual([]);
+});
+
+test("guest sessions are refused protected graded questions and submissions", async ({
+  page,
+}) => {
+  const leaks = watchForLeaks(page);
+  await page.goto("/#/account");
+  await page.getByRole("button", { name: "Start guest session" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Guest session", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Course catalog", exact: true }).click();
+  await page.getByRole("link", { name: /Genetics & Genomics/ }).click();
+  await page.getByRole("button", { name: "Enroll in partial course" }).click();
+  await page.getByRole("link", { name: "Practice gradebook" }).click();
+  await expect(
+    page.getByRole("region", { name: "Course assessment plan" }),
+  ).toBeVisible();
+
+  const questions = await apiCall(
+    page,
+    "/api/v1/assessments/genetics/qa-protected-open/questions",
+  );
+  expect(questions.status).toBe(403);
+  expect(questions.text).toMatch(/registered account/i);
+  const submission = await apiCall(
+    page,
+    "/api/v1/assessments/genetics/qa-protected-open/submissions",
+    "POST",
+    {
+      responses: {
+        "qa-protected-open:control-choice": { response: 1 },
+      },
+    },
+  );
+  expect(submission.status).toBe(403);
+  expect(submission.text).toMatch(/registered account/i);
+  for (const response of [questions, submission]) {
+    for (const marker of LEAK_MARKERS)
+      expect(response.text).not.toContain(marker);
+  }
   expect(leaks).toEqual([]);
 });

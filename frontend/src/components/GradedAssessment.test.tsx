@@ -115,6 +115,11 @@ describe("graded assignment submission", () => {
     expect(
       await screen.findByRole("heading", { name: /Attempt 1/ }),
     ).toBeInTheDocument();
+    const resultsRegion = screen.getByRole("region", {
+      name: "Attempt 1 results",
+    });
+    expect(within(resultsRegion).getByText("Question 1")).toBeInTheDocument();
+    expect(within(resultsRegion).queryByText("choice")).toBeNull();
     expect(
       screen.getByText(/correct result reasoning not assessed/),
     ).toBeInTheDocument();
@@ -531,14 +536,16 @@ describe("graded assignment submission", () => {
     // Blank and whitespace-only units must both be rejected on unit_required: true questions
     fireEvent.submit(firstRender.container.querySelector("form")!);
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "Enter the unit for numeric-req before submitting.",
+      "Enter the unit for Question 1 before submitting.",
     );
+    expect(screen.getByRole("alert")).not.toHaveTextContent("numeric-req");
+    expect(reqUnitInput).toHaveFocus();
     expect(api.submitGradedAssessment).not.toHaveBeenCalled();
 
     await user.type(reqUnitInput, "   ");
     fireEvent.submit(firstRender.container.querySelector("form")!);
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "Enter the unit for numeric-req before submitting.",
+      "Enter the unit for Question 1 before submitting.",
     );
     expect(api.submitGradedAssessment).not.toHaveBeenCalled();
 
@@ -673,5 +680,367 @@ describe("graded assignment submission", () => {
     await user.clear(fieldInput);
     await user.type(fieldInput, "1.20 34");
     expect(counter).toHaveTextContent(/0 significant figures detected/);
+  });
+
+  it("shows an inline alert, clears rejected filename, and resets stored upload state on oversized or cleared CSV uploads", async () => {
+    vi.mocked(api.gradedAssessment).mockResolvedValue({
+      ...assessment,
+      questions: [
+        {
+          id: "csv-q",
+          type: "file_upload",
+          prompt: "Upload your summary CSV table.",
+          options: [],
+          points: 2,
+          accepted_media_types: ["text/csv"],
+          max_upload_bytes: 10,
+          learning_objective_ids: ["objective"],
+          assessment_role: "graded",
+        },
+      ],
+    });
+    const user = userEvent.setup();
+    render(
+      <GradedAssessment
+        courseId="fixture-course"
+        assessmentId="homework-1"
+        enabled
+        history={[]}
+        onSubmitted={vi.fn(async () => undefined)}
+        onAppeal={vi.fn()}
+      />,
+    );
+
+    await screen.findByText("Upload your summary CSV table.");
+    const fileInput = screen.getByLabelText(
+      "Upload CSV analysis",
+    ) as HTMLInputElement;
+    expect(fileInput).toHaveAttribute("aria-invalid", "false");
+    expect(fileInput).toHaveAttribute(
+      "aria-describedby",
+      "graded-csv-q-upload-help",
+    );
+    expect(
+      document.getElementById("graded-csv-q-upload-help"),
+    ).toHaveTextContent("Maximum size: 10 bytes.");
+
+    // Select a valid CSV first, then replace it with an oversized file
+    await user.upload(
+      fileInput,
+      new File(["a,b\n1,2\n"], "ok.csv", { type: "text/csv" }),
+    );
+    expect(fileInput.files?.length).toBe(1);
+    expect(fileInput).toHaveAttribute("aria-invalid", "false");
+
+    await user.upload(
+      fileInput,
+      new File(["01234567890"], "too-big.csv", { type: "text/csv" }),
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "The selected file is larger than 10 bytes.",
+    );
+    expect(fileInput).toHaveAttribute("aria-invalid", "true");
+    expect(fileInput).toHaveAttribute(
+      "aria-describedby",
+      "graded-csv-q-upload-help graded-csv-q-upload-error",
+    );
+    expect(fileInput.value).toBe("");
+    expect(fileInput.files?.length ?? 0).toBe(0);
+
+    await user.click(screen.getByRole("button", { name: "Submit assignment" }));
+    expect(api.submitGradedAssessment).not.toHaveBeenCalled();
+    expect(fileInput).toHaveFocus();
+
+    // Selecting a valid CSV clears the inline error; then cancelling/emptying clears stored state
+    await user.upload(
+      fileInput,
+      new File(["a,b\n1,2\n"], "ok.csv", { type: "text/csv" }),
+    );
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(fileInput).toHaveAttribute("aria-invalid", "false");
+
+    fireEvent.change(fileInput, { target: { files: [] } });
+    await user.click(screen.getByRole("button", { name: "Submit assignment" }));
+    expect(api.submitGradedAssessment).not.toHaveBeenCalled();
+    expect(screen.getAllByRole("alert")).toHaveLength(1);
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Choose a CSV file for Question 1 before submitting.",
+    );
+    expect(screen.getByRole("alert")).not.toHaveTextContent("csv-q");
+    expect(fileInput).toHaveAttribute("aria-invalid", "true");
+    expect(fileInput).toHaveAttribute(
+      "aria-describedby",
+      "graded-csv-q-upload-help graded-csv-q-upload-error",
+    );
+    expect(fileInput).toHaveFocus();
+
+    // Uploading a valid CSV submits base64 payload and clears the file input via attemptResetKey
+    const csvContent = "a,b\n1,2\n";
+    const expectedBase64 = btoa(
+      Array.from(new TextEncoder().encode(csvContent), (byte) =>
+        String.fromCharCode(byte),
+      ).join(""),
+    );
+    vi.mocked(api.submitGradedAssessment).mockResolvedValueOnce({
+      ...submission,
+      responses: { "csv-q": { response: { content_base64: expectedBase64 } } },
+      results: [
+        {
+          ...submission.results[0],
+          question_id: "csv-q",
+        },
+      ],
+    });
+    await user.upload(
+      fileInput,
+      new File([csvContent], "ok.csv", { type: "text/csv" }),
+    );
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(fileInput).toHaveAttribute("aria-invalid", "false");
+
+    await user.click(screen.getByRole("button", { name: "Submit assignment" }));
+    await waitFor(() =>
+      expect(api.submitGradedAssessment).toHaveBeenCalledWith(
+        "fixture-course",
+        "homework-1",
+        { "csv-q": { response: { content_base64: expectedBase64 } } },
+        undefined,
+      ),
+    );
+    const resultsRegion = await screen.findByRole("region", {
+      name: "Attempt 1 results",
+    });
+    expect(within(resultsRegion).getByText("Question 1")).toBeInTheDocument();
+    expect(within(resultsRegion).queryByText("csv-q")).toBeNull();
+
+    const resetFileInput = screen.getByLabelText(
+      "Upload CSV analysis",
+    ) as HTMLInputElement;
+    expect(resetFileInput).not.toBe(fileInput);
+    expect(resetFileInput.value).toBe("");
+    expect(resetFileInput.files?.length ?? 0).toBe(0);
+  });
+
+  it("trims and strips cleared subfields instead of submitting empty keys and uses human-readable question labels", async () => {
+    vi.mocked(api.gradedAssessment).mockResolvedValue({
+      ...assessment,
+      questions: [
+        {
+          id: "internal_structured_key",
+          type: "data_interpretation",
+          prompt: "Compute the shift and select a conclusion.",
+          options: [],
+          points: 2,
+          learning_objective_ids: ["objective"],
+          assessment_role: "graded",
+          response_fields: [
+            {
+              id: "delta",
+              type: "numeric",
+              prompt: "Calculate the mean difference.",
+              options: [],
+              unit: "μM",
+              points: 1,
+            },
+            {
+              id: "conclusion",
+              type: "single_choice",
+              prompt: "Choose the supported conclusion.",
+              options: ["Descriptive shift only", "Universal proof"],
+              points: 1,
+            },
+          ],
+        },
+      ],
+    });
+    vi.mocked(api.submitGradedAssessment).mockResolvedValue(submission);
+    const user = userEvent.setup();
+    render(
+      <GradedAssessment
+        courseId="fixture-course"
+        assessmentId="homework-1"
+        enabled
+        history={[]}
+        onSubmitted={vi.fn(async () => undefined)}
+        onAppeal={vi.fn()}
+      />,
+    );
+
+    await screen.findByText("Compute the shift and select a conclusion.");
+    const deltaInput = screen.getByLabelText(/Calculate the mean difference/);
+    const conclusionSelect = screen.getByLabelText(
+      /Choose the supported conclusion/,
+    );
+
+    // Touch and clear delta to whitespace -> submitting must be blocked with Question 1 label (not internal ID)
+    await user.type(deltaInput, "4.0 μM");
+    await user.clear(deltaInput);
+    await user.type(deltaInput, "   ");
+    await user.click(screen.getByRole("button", { name: "Submit assignment" }));
+    expect(api.submitGradedAssessment).not.toHaveBeenCalled();
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Enter a response for Question 1 before submitting.",
+    );
+    expect(screen.getByRole("alert")).not.toHaveTextContent(
+      "internal_structured_key",
+    );
+
+    // Answering only conclusion while delta was touched & cleared omits delta instead of sending { delta: "" }
+    await user.selectOptions(conclusionSelect, "0");
+    await user.click(screen.getByRole("button", { name: "Submit assignment" }));
+    await waitFor(() =>
+      expect(api.submitGradedAssessment).toHaveBeenCalledWith(
+        "fixture-course",
+        "homework-1",
+        {
+          internal_structured_key: {
+            response: { conclusion: "0" },
+          },
+        },
+        undefined,
+      ),
+    );
+  });
+
+  it("renders interactive SVG preview and axis-bounds validation on graded graph questions and strips cleared coordinates", async () => {
+    vi.mocked(api.gradedAssessment).mockResolvedValue({
+      ...assessment,
+      questions: [
+        {
+          id: "dose-graph",
+          type: "graph",
+          prompt: "Plot the group means on the supplied axes.",
+          options: [],
+          points: 2,
+          learning_objective_ids: ["objective"],
+          assessment_role: "graded",
+          graph_spec: {
+            x_axis: { label: "Dose (μM)", minimum: 0, maximum: 1 },
+            y_axis: { label: "Mean response (units)", minimum: 0, maximum: 10 },
+            points: [
+              { id: "vehicle", label: "Vehicle" },
+              { id: "treatment", label: "Treatment" },
+            ],
+            observations: [
+              { id: "vehicle", x: 0, values: [4, 5, 6] },
+              { id: "treatment", x: 1, values: [8, 9, 10] },
+            ],
+          },
+        },
+      ],
+    });
+    vi.mocked(api.submitGradedAssessment).mockResolvedValue(submission);
+    const user = userEvent.setup();
+    render(
+      <GradedAssessment
+        courseId="fixture-course"
+        assessmentId="homework-1"
+        enabled
+        history={[]}
+        onSubmitted={vi.fn(async () => undefined)}
+        onAppeal={vi.fn()}
+      />,
+    );
+
+    await screen.findByText("Plot the group means on the supplied axes.");
+    expect(
+      screen.getByRole("table", {
+        name: "Replicate measurements supplied for this graph",
+      }),
+    ).toHaveTextContent("4, 5, 6");
+
+    const preview = screen.getByRole("img", { name: /Graph preview/ });
+    expect(preview).toHaveAttribute(
+      "aria-label",
+      expect.stringContaining("Vehicle: not plotted"),
+    );
+
+    const vehicle = within(screen.getByRole("group", { name: "Vehicle" }));
+    const vehicleX = vehicle.getByLabelText("Dose (μM) coordinate");
+    const vehicleY = vehicle.getByLabelText("Mean response (units) coordinate");
+
+    // Out-of-bounds value surfaces accessible bounds error after blur
+    await user.type(vehicleX, "5");
+    await user.tab();
+    expect(vehicleX).toHaveAttribute("aria-invalid", "true");
+    expect(vehicleX).toHaveAttribute(
+      "aria-describedby",
+      "graded-dose-graph-vehicle-x-bounds-error",
+    );
+    expect(
+      vehicle.getByText(/outside the Dose \(μM\) axis bounds \(0 to 1\)/),
+    ).toBeInTheDocument();
+
+    // Entering valid coordinates clears the error and updates the SVG preview
+    await user.clear(vehicleX);
+    await user.type(vehicleX, "0");
+    await user.type(vehicleY, "5");
+    expect(vehicleX).toHaveAttribute("aria-invalid", "false");
+    expect(preview).toHaveAttribute(
+      "aria-label",
+      expect.stringContaining("Vehicle: x 0, y 5"),
+    );
+
+    // Touching and clearing a treatment coordinate strips the empty key on submit
+    const treatment = within(screen.getByRole("group", { name: "Treatment" }));
+    const treatmentX = treatment.getByLabelText("Dose (μM) coordinate");
+    await user.type(treatmentX, "1");
+    await user.clear(treatmentX);
+
+    await user.click(screen.getByRole("button", { name: "Submit assignment" }));
+    await waitFor(() =>
+      expect(api.submitGradedAssessment).toHaveBeenCalledWith(
+        "fixture-course",
+        "homework-1",
+        {
+          "dose-graph": {
+            response: { vehicle_x: "0", vehicle_y: "5" },
+          },
+        },
+        undefined,
+      ),
+    );
+    const resultsHeading = await screen.findByRole("heading", {
+      name: /Attempt 1/,
+    });
+    expect(resultsHeading).toHaveFocus();
+  });
+
+  it("focuses the assignment heading whenever focusHeadingToken increments after load", async () => {
+    vi.mocked(api.gradedAssessment).mockResolvedValue(assessment);
+    const { rerender } = render(
+      <GradedAssessment
+        courseId="fixture-course"
+        assessmentId="homework-1"
+        enabled
+        history={[]}
+        focusHeadingToken={1}
+        onSubmitted={vi.fn(async () => undefined)}
+        onAppeal={vi.fn()}
+      />,
+    );
+
+    const heading = await screen.findByRole("heading", {
+      name: "Control analysis",
+      level: 2,
+    });
+    await waitFor(() => expect(heading).toHaveFocus());
+
+    const radio = screen.getByRole("radio", { name: "Vehicle" });
+    radio.focus();
+    expect(radio).toHaveFocus();
+
+    rerender(
+      <GradedAssessment
+        courseId="fixture-course"
+        assessmentId="homework-1"
+        enabled
+        history={[]}
+        focusHeadingToken={2}
+        onSubmitted={vi.fn(async () => undefined)}
+        onAppeal={vi.fn()}
+      />,
+    );
+    await waitFor(() => expect(heading).toHaveFocus());
   });
 });

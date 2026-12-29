@@ -538,12 +538,75 @@ class AssessmentSubmissionResponse(BaseModel):
     appeal: GradedSubmissionAppealResponse | None = None
 
 
+class ReviewedAttemptResponse(StrictModel):
+    """Outbound response DTO for instructor review of verified graded appeals."""
+
+    response: str | int | float | list[int] | dict[str, str] = Field(union_mode="left_to_right")
+    unit: str | None = Field(default=None, max_length=100)
+    variant_token: str | None = Field(default=None, max_length=2048)
+
+    @field_validator("response", mode="before")
+    @classmethod
+    def valid_type(cls, value):
+        if isinstance(value, dict):
+            if set(value) == {"content_text"}:
+                content = value["content_text"]
+                if not isinstance(content, str) or len(content) > MAX_CSV_UPLOAD_BYTES:
+                    raise ValueError(
+                        f"Decoded CSV review text must contain at most {MAX_CSV_UPLOAD_BYTES} characters"
+                    )
+                return value
+            if set(value) == {"content_base64"}:
+                content = value["content_base64"]
+                if (
+                    not isinstance(content, str)
+                    or not 1 <= len(content) <= MAX_CSV_UPLOAD_BASE64_CHARS
+                ):
+                    raise ValueError("CSV upload encoding must contain at most 32 KiB of data")
+                return value
+            if not 1 <= len(value) <= 40:
+                raise ValueError("Structured and graph responses must contain 1–40 fields")
+            if any(
+                not isinstance(key, str)
+                or not re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", key)
+                or not isinstance(item, str)
+                or not item.strip()
+                or len(item) > 1000
+                for key, item in value.items()
+            ):
+                raise ValueError(
+                    "Structured response fields must have valid IDs and nonempty text values"
+                )
+            return value
+        if isinstance(value, list):
+            if not 1 <= len(value) <= 100 or any(type(item) is not int for item in value):
+                raise ValueError("Selections must contain 1–100 integer option indexes")
+            if len(set(value)) != len(value):
+                raise ValueError("An option can only be selected once")
+            return value
+        if isinstance(value, bool) or not isinstance(value, (str, float, int)):
+            raise ValueError("Response must be text or a finite number")
+        return value
+
+    @field_validator("response")
+    @classmethod
+    def bounded_response(cls, value):
+        if isinstance(value, (dict, list)):
+            return value
+        if isinstance(value, str):
+            if not value.strip() or len(value) > 10000:
+                raise ValueError("Response must contain 1–10000 characters")
+        elif not math.isfinite(value):
+            raise ValueError("Response must be finite")
+        return value
+
+
 class InstructorGradedSubmissionAppealResponse(GradedSubmissionAppealResponse):
     learner: str
     specification_verified: bool
     assessment_title: str
     questions: list[PublicQuestion] | None
-    responses: dict[str, AttemptRequest]
+    responses: dict[str, ReviewedAttemptResponse]
     automatic_results: list[AssignmentQuestionResult]
     specification_pinned: bool
 

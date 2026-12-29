@@ -119,6 +119,8 @@ export function CourseWorkspace({
   const [activePracticeAssessmentId, setActivePracticeAssessmentId] = useState<
     string | null
   >(null);
+  const [gradedFocusToken, setGradedFocusToken] = useState(0);
+  const [practiceFocusToken, setPracticeFocusToken] = useState(0);
   const [reviewQueue, setReviewQueue] = useState<ReviewQueue | null>(null);
   const [reviewError, setReviewError] = useState("");
   const [reviewErrorAttempt, setReviewErrorAttempt] = useState(0);
@@ -324,10 +326,20 @@ export function CourseWorkspace({
       active = false;
     };
   }, [id, needsGradebook, course?.version, gradebookRetryKey]);
+  const previousAssessmentIdRef = useRef<string | undefined>(assessmentId);
   useEffect(() => {
-    if (!showGradebook || !assessmentId) {
+    const previousAssessmentId = previousAssessmentIdRef.current;
+    previousAssessmentIdRef.current = assessmentId;
+    if (!showGradebook) {
       setActiveGradedAssessmentId(null);
       setActivePracticeAssessmentId(null);
+      return;
+    }
+    if (!assessmentId) {
+      if (previousAssessmentId !== undefined) {
+        setActiveGradedAssessmentId(null);
+        setActivePracticeAssessmentId(null);
+      }
       return;
     }
     if (!assessmentPlan) return;
@@ -341,6 +353,41 @@ export function CourseWorkspace({
       selected?.mode === "practice" ? selected.id : null,
     );
   }, [assessmentId, assessmentPlan, showGradebook]);
+  const initialHydratedAssessmentIdRef = useRef<string | undefined>(
+    assessmentId,
+  );
+  const previousActiveGradedIdRef = useRef<string | null>(null);
+  useEffect(() => {
+    const previous = previousActiveGradedIdRef.current;
+    previousActiveGradedIdRef.current = activeGradedAssessmentId;
+    if (activeGradedAssessmentId && activeGradedAssessmentId !== previous) {
+      if (
+        previous === null &&
+        initialHydratedAssessmentIdRef.current === activeGradedAssessmentId
+      ) {
+        initialHydratedAssessmentIdRef.current = undefined;
+        return;
+      }
+      initialHydratedAssessmentIdRef.current = undefined;
+      setGradedFocusToken((count) => count + 1);
+    }
+  }, [activeGradedAssessmentId]);
+  const previousActivePracticeIdRef = useRef<string | null>(null);
+  useEffect(() => {
+    const previous = previousActivePracticeIdRef.current;
+    previousActivePracticeIdRef.current = activePracticeAssessmentId;
+    if (activePracticeAssessmentId && activePracticeAssessmentId !== previous) {
+      if (
+        previous === null &&
+        initialHydratedAssessmentIdRef.current === activePracticeAssessmentId
+      ) {
+        initialHydratedAssessmentIdRef.current = undefined;
+        return;
+      }
+      initialHydratedAssessmentIdRef.current = undefined;
+      setPracticeFocusToken((count) => count + 1);
+    }
+  }, [activePracticeAssessmentId]);
   async function enroll() {
     setBusy(true);
     setError("");
@@ -1102,13 +1149,27 @@ export function CourseWorkspace({
                   {assessmentPlan && (
                     <AssessmentPlanView
                       plan={assessmentPlan}
-                      onOpenAssessment={(assessmentId) => {
+                      onOpenAssessment={(targetId) => {
                         setActivePracticeAssessmentId(null);
-                        setActiveGradedAssessmentId(assessmentId);
+                        setActiveGradedAssessmentId(targetId);
+                        if (activeGradedAssessmentId === targetId) {
+                          setGradedFocusToken((count) => count + 1);
+                        }
+                        const nextHash = `${courseLink}/gradebook/assessment/${encodeURIComponent(targetId)}`;
+                        if (window.location.hash !== nextHash) {
+                          window.location.hash = nextHash;
+                        }
                       }}
-                      onOpenPractice={(assessmentId) => {
+                      onOpenPractice={(targetId) => {
                         setActiveGradedAssessmentId(null);
-                        setActivePracticeAssessmentId(assessmentId);
+                        setActivePracticeAssessmentId(targetId);
+                        if (activePracticeAssessmentId === targetId) {
+                          setPracticeFocusToken((count) => count + 1);
+                        }
+                        const nextHash = `${courseLink}/gradebook/assessment/${encodeURIComponent(targetId)}`;
+                        if (window.location.hash !== nextHash) {
+                          window.location.hash = nextHash;
+                        }
                       }}
                     />
                   )}
@@ -1119,6 +1180,7 @@ export function CourseWorkspace({
                       assessmentId={activeGradedAssessmentId}
                       enabled={enrolled && !needsVersionReview}
                       history={gradedSubmissions}
+                      focusHeadingToken={gradedFocusToken}
                       onSubmitted={refreshAfterGradedSubmission}
                       onAppeal={requestGradedAppeal}
                     />
@@ -1130,12 +1192,19 @@ export function CourseWorkspace({
                       assessmentId={activePracticeAssessmentId}
                       enabled={enrolled && !needsVersionReview}
                       attempts={attempts}
+                      focusHeadingToken={practiceFocusToken}
                       onSubmit={submit}
                       onAppeal={requestAppeal}
                       onClose={() => {
                         setActivePracticeAssessmentId(null);
-                        if (assessmentId) {
-                          window.location.hash = `${courseLink}/gradebook`;
+                        const gradebookHash = `${courseLink}/gradebook`;
+                        if (
+                          assessmentId ||
+                          window.location.hash.startsWith(
+                            `${gradebookHash}/assessment/`,
+                          )
+                        ) {
+                          window.location.hash = gradebookHash;
                         }
                       }}
                     />

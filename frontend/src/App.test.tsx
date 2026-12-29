@@ -1,4 +1,4 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import App from "./App";
@@ -42,10 +42,10 @@ describe("startup recovery", () => {
       user: null,
       csrf_token: null,
     });
-    vi.spyOn(api, "courses").mockResolvedValue([]);
-    vi.spyOn(api, "sources")
+    vi.spyOn(api, "courses")
       .mockRejectedValueOnce(new Error("Connection interrupted"))
       .mockResolvedValue([]);
+    vi.spyOn(api, "sources").mockResolvedValue([]);
     vi.spyOn(api, "curriculum").mockResolvedValue({
       schema_version: "1.0",
       description: "Test map",
@@ -75,6 +75,58 @@ describe("startup recovery", () => {
     expect(window.location.hash).toBe("#/tools/diffusion");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(screen.getByText("Public reader")).toBeInTheDocument();
+  });
+
+  it("renders immediately without blocking on api.sources() and degrades gracefully when sources fail", async () => {
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: null,
+      csrf_token: null,
+    });
+    vi.spyOn(api, "courses").mockResolvedValue([]);
+    vi.spyOn(api, "curriculum").mockResolvedValue({
+      schema_version: "1.0",
+      description: "Test map",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+    });
+    let rejectSources!: (reason: Error) => void;
+    const sourcesPromise = new Promise<never>((_resolve, reject) => {
+      rejectSources = reject;
+    });
+    vi.spyOn(api, "sources").mockReturnValue(sourcesPromise);
+
+    window.location.hash = "/tools/diffusion";
+    render(<App />);
+
+    // Platform renders while api.sources() is still pending
+    expect(
+      await screen.findByRole(
+        "heading",
+        { name: "Diffusion timescale" },
+        { timeout: 5000 },
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Public reader")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+
+    // Transient api.sources() failure degrades gracefully without blocking platform
+    await act(async () => {
+      rejectSources(new ApiError("Sources temporarily unavailable", 503));
+      await Promise.resolve();
+    });
+
+    expect(
+      screen.queryByRole("heading", {
+        name: "Unable to load the learning platform",
+      }),
+    ).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(
+      screen.getByRole("heading", { name: "Diffusion timescale" }),
+    ).toBeInTheDocument();
+    expect(warnSpy).toHaveBeenCalledWith("Unable to load source registry", 503);
   });
 });
 
@@ -515,7 +567,7 @@ describe("persisted accessibility reading preferences", () => {
     window.localStorage.setItem("unistem:pref:high-contrast", "true");
     mockPublicStartup();
 
-    const { container } = render(<App />);
+    const { container, unmount } = render(<App />);
     await screen.findByText("Public reader");
 
     expect(screen.getByRole("button", { name: "Larger text" })).toHaveAttribute(
@@ -528,6 +580,10 @@ describe("persisted accessibility reading preferences", () => {
     const shell = container.querySelector(".app-shell");
     expect(shell).toHaveClass("large-text");
     expect(shell).toHaveClass("high-contrast");
+    expect(document.documentElement).toHaveClass("large-text");
+
+    unmount();
+    expect(document.documentElement).not.toHaveClass("large-text");
   });
 
   it("persists reading preference toggles to localStorage on click", async () => {
@@ -543,6 +599,7 @@ describe("persisted accessibility reading preferences", () => {
     });
     expect(largerTextBtn).toHaveAttribute("aria-pressed", "false");
     expect(higherContrastBtn).toHaveAttribute("aria-pressed", "false");
+    expect(document.documentElement).not.toHaveClass("large-text");
 
     await user.click(largerTextBtn);
     await user.click(higherContrastBtn);
@@ -556,6 +613,7 @@ describe("persisted accessibility reading preferences", () => {
       "large-text",
       "high-contrast",
     );
+    expect(document.documentElement).toHaveClass("large-text");
 
     await user.click(largerTextBtn);
     await user.click(higherContrastBtn);
@@ -567,6 +625,7 @@ describe("persisted accessibility reading preferences", () => {
     expect(window.localStorage.getItem("unistem:pref:high-contrast")).toBe(
       "false",
     );
+    expect(document.documentElement).not.toHaveClass("large-text");
   });
 
   it("falls back gracefully without throwing when localStorage access fails", async () => {
@@ -2380,5 +2439,301 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
       screen.queryByRole("link", { name: "Start daily review (7 due)" }),
     ).toBeNull();
     expect(screen.queryByText("4 / 10 lessons marked read")).toBeNull();
+  });
+
+  it("preserves skip-link focus on initial mount and moves focus to active tool/protocol headings on in-page switches", async () => {
+    const user = userEvent.setup();
+    const pipetteProtocol = {
+      id: "micropipette-gravimetric-verification",
+      version: "0.1.0",
+      title: "Gravimetric verification of a 1000 µL micropipette",
+      layer: 0,
+      summary: "Check a pipette by weighing water.",
+      scenario: "Routine gravimetric verification.",
+      actions: [{ name: "fit_tip", label: "Fit tip", params: [] }],
+      limitations: ["Formative practice only."],
+      sources: [],
+    };
+    const asepticProtocol = {
+      ...pipetteProtocol,
+      id: "aseptic-medium-change-with-hidden-contamination",
+      title: "Aseptic medium change with hidden contamination",
+    };
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: null,
+      csrf_token: null,
+    });
+    vi.spyOn(api, "courses").mockResolvedValue([]);
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    vi.spyOn(api, "curriculum").mockResolvedValue({
+      schema_version: "1.0",
+      description: "Test map",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+    });
+    vi.spyOn(api, "benchProtocols").mockResolvedValue([
+      pipetteProtocol,
+      asepticProtocol,
+    ]);
+    vi.spyOn(api, "benchProtocol").mockImplementation(async (id) =>
+      id === asepticProtocol.id ? asepticProtocol : pipetteProtocol,
+    );
+
+    window.location.hash = "/tools/dilution";
+    render(<App />);
+
+    expect(
+      await screen.findByRole(
+        "heading",
+        { name: "Dilution", level: 2 },
+        { timeout: 5000 },
+      ),
+    ).toBeInTheDocument();
+    // Initial mount must not steal focus onto <main> ahead of the Skip Link
+    expect(screen.getByRole("main")).not.toHaveFocus();
+
+    // Switching calculators within #/tools/... focuses the new calculator heading instead of <main>
+    await user.click(screen.getByRole("link", { name: "Buffer pH" }));
+    const bufferHeading = await screen.findByRole("heading", {
+      name: "Buffer pH",
+      level: 2,
+    });
+    expect(bufferHeading).toHaveFocus();
+    expect(screen.getByRole("main")).not.toHaveFocus();
+
+    // Cross-section navigation to Bench practice moves focus to <main>
+    await user.click(screen.getByRole("link", { name: "Bench practice" }));
+    expect(
+      await screen.findByRole(
+        "heading",
+        { name: pipetteProtocol.title, level: 2 },
+        { timeout: 5000 },
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("main")).toHaveFocus();
+
+    // Switching protocols within #/bench/... focuses the new protocol heading instead of <main>
+    await user.click(screen.getByRole("link", { name: asepticProtocol.title }));
+    const asepticHeading = await screen.findByRole("heading", {
+      name: asepticProtocol.title,
+      level: 2,
+    });
+    expect(asepticHeading).toHaveFocus();
+    expect(screen.getByRole("main")).not.toHaveFocus();
+  });
+
+  it("preserves assessment heading focus on same-course gradebook transitions, browser back/forward, and restores main focus when closing back to gradebook", async () => {
+    const user = userEvent.setup();
+    const course: Course = {
+      id: "cell-biology",
+      title: "Foundations of Cell and Molecular Biology",
+      description: "Reason about cell experiments.",
+      domain: "Life sciences",
+      level: "Year 1",
+      maturity: "partial",
+      version: "0.35.0",
+      lesson_count: 0,
+      limitations: [],
+      prerequisites: {
+        course_ids: [],
+        recommended_course_ids: [],
+        concurrent_course_ids: [],
+        knowledge: [],
+        statement: "",
+      },
+      outcomes: [],
+      lesson_objectives: [],
+      modules: [],
+      weeks: [],
+      syllabus_markdown: "Test syllabus.",
+      license: "CC-BY-4.0",
+      review_status: "unreviewed",
+      assessment_policy: {},
+    };
+    const plan: AssessmentPlan = {
+      course_id: course.id,
+      content_version: course.version,
+      grading_mode: "graded-course",
+      course_grade_status: "configured_no_submissions",
+      categories: [],
+      category_aggregation: "points",
+      attempt_policy: "Up to two attempts.",
+      solution_release: "After submission.",
+      late_policy: "No deadlines.",
+      appeals: "Request a human review.",
+      assessments: [
+        {
+          id: "homework-1",
+          title: "Control analysis",
+          type: "homework",
+          mode: "graded",
+          category_id: "homework",
+          week: 1,
+          points: 2,
+          item_count: 1,
+          objective_count: 1,
+          release_at: null,
+          due_at: null,
+          attempt_limit: 2,
+          attempt_scoring: "highest",
+          schedule_status: "open",
+        },
+        {
+          id: "practice-one",
+          title: "Control-selection practice",
+          type: "practice",
+          mode: "practice",
+          category_id: null,
+          week: 1,
+          points: 1,
+          item_count: 1,
+          objective_count: 1,
+          release_at: null,
+          due_at: null,
+          attempt_limit: null,
+          attempt_scoring: "highest",
+          schedule_status: "practice",
+        },
+      ],
+    };
+    const gradebook: Gradebook = {
+      course_id: course.id,
+      assessment_role: "formative",
+      aggregation: "best result per question",
+      score: 0,
+      max_score: 0,
+      attempt_count: 0,
+      manual_override_count: 0,
+      objective_evidence_policy: {
+        version: "practice-evidence-v1",
+        minimum_distinct_items: 3,
+        minimum_item_coverage: 0.8,
+        minimum_performance: 0.8,
+      },
+      objective_evidence: {},
+      limitations: "Practice does not establish course completion.",
+    };
+    const reviewQueue: ReviewQueue = {
+      course_id: course.id,
+      content_version: course.version,
+      policy_version: "retrieval-schedule-v1",
+      policy: "Self-rated retrieval.",
+      generated_at: "2026-10-10T12:00:00Z",
+      counts: { due: 0, new: 0, upcoming: 0 },
+      due: [],
+      new: [],
+      upcoming: [],
+      limitations: "Self-ratings are not grades.",
+    };
+
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: { id: "learner-1", email: "a@example.org", is_guest: false },
+      csrf_token: "token",
+    });
+    vi.spyOn(api, "courses").mockResolvedValue([course]);
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    vi.spyOn(api, "curriculum").mockResolvedValue({
+      schema_version: "1.0",
+      description: "Test map",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+    });
+    vi.spyOn(api, "enrollments").mockResolvedValue([
+      {
+        course_id: course.id,
+        content_version: course.version,
+        created_at: "2026-10-10T12:00:00Z",
+      },
+    ]);
+    vi.spyOn(api, "bookmarks").mockResolvedValue([]);
+    vi.spyOn(api, "course").mockResolvedValue(course);
+    vi.spyOn(api, "progress").mockResolvedValue([]);
+    vi.spyOn(api, "notes").mockResolvedValue([]);
+    vi.spyOn(api, "attempts").mockResolvedValue([]);
+    vi.spyOn(api, "gradebook").mockResolvedValue(gradebook);
+    vi.spyOn(api, "assessmentPlan").mockResolvedValue(plan);
+    vi.spyOn(api, "gradedSubmissions").mockResolvedValue([]);
+    vi.spyOn(api, "reviewQueue").mockResolvedValue(reviewQueue);
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "gradedAssessment").mockResolvedValue({
+      course_id: course.id,
+      assessment_id: "homework-1",
+      title: "Control analysis",
+      content_version: course.version,
+      points: 2,
+      attempts_used: 0,
+      attempt_limit: 2,
+      schedule_status: "open",
+      questions: [],
+    });
+    vi.spyOn(api, "practiceAssessment").mockResolvedValue({
+      course_id: course.id,
+      assessment_id: "practice-one",
+      title: "Control-selection practice",
+      content_version: course.version,
+      points: 1,
+      questions: [],
+    });
+
+    window.location.hash = "/course/cell-biology/gradebook";
+    render(<App />);
+
+    // Opening a graded assignment from the gradebook focuses its h2 instead of <main>
+    const openAssignmentBtn = await screen.findByRole(
+      "button",
+      { name: "Open assignment" },
+      { timeout: 5000 },
+    );
+    await user.click(openAssignmentBtn);
+    const gradedHeading = await screen.findByRole("heading", {
+      name: "Control analysis",
+      level: 2,
+    });
+    await waitFor(() => expect(gradedHeading).toHaveFocus());
+    expect(screen.getByRole("main")).not.toHaveFocus();
+
+    // Opening a practice set from the gradebook focuses its h2 instead of <main>
+    await user.click(screen.getByRole("button", { name: "Open practice set" }));
+    const practiceHeading = await screen.findByRole("heading", {
+      name: "Control-selection practice",
+      level: 2,
+    });
+    await waitFor(() => expect(practiceHeading).toHaveFocus());
+    expect(screen.getByRole("main")).not.toHaveFocus();
+
+    // Browser Back/Forward hash navigation back to the graded assignment focuses its h2 instead of <main>
+    act(() => {
+      window.location.hash =
+        "/course/cell-biology/gradebook/assessment/homework-1";
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    });
+    const backGradedHeading = await screen.findByRole("heading", {
+      name: "Control analysis",
+      level: 2,
+    });
+    await waitFor(() => expect(backGradedHeading).toHaveFocus());
+    expect(screen.getByRole("main")).not.toHaveFocus();
+
+    // Browser Forward hash navigation to the practice set focuses its h2 instead of <main>
+    act(() => {
+      window.location.hash =
+        "/course/cell-biology/gradebook/assessment/practice-one";
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    });
+    const forwardPracticeHeading = await screen.findByRole("heading", {
+      name: "Control-selection practice",
+      level: 2,
+    });
+    await waitFor(() => expect(forwardPracticeHeading).toHaveFocus());
+    expect(screen.getByRole("main")).not.toHaveFocus();
+
+    // Closing back to .../gradebook restores focus to <main>
+    await user.click(
+      screen.getByRole("button", { name: "Close practice set" }),
+    );
+    expect(window.location.hash).toBe("#/course/cell-biology/gradebook");
+    await waitFor(() => expect(screen.getByRole("main")).toHaveFocus());
   });
 });

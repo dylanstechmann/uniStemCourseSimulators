@@ -9,6 +9,7 @@ import {
 } from "../benchCatalog";
 import type { BenchRun } from "../types";
 import BenchSchematic, { SCHEMATIC_PROTOCOLS } from "./BenchSchematic";
+import { SCHEMATIC_GROUP_BY_PROTOCOL } from "./benchSchematics/registry";
 
 function makeRun(
   protocol_id: string,
@@ -7045,5 +7046,48 @@ describe("BenchSchematic", () => {
         1,
       );
     }
+  });
+
+  it("enforces zero hardcoded hex colors, legacy fillFor/strokeFor helpers, and low-contrast tokens dynamically across all schematic modules", () => {
+    const schematicsDir = resolve(
+      process.cwd(),
+      "src/components/benchSchematics",
+    );
+    const schematicFiles = readdirSync(schematicsDir)
+      .filter((file) => /\.(?:ts|tsx)$/.test(file) && file !== "registry.ts")
+      .sort();
+    expect(schematicFiles.length).toBeGreaterThanOrEqual(13);
+    const hexColorPattern = /#[0-9a-fA-F]{3,8}\b/g;
+    const legacyHelperPattern = /\b(?:fillFor|strokeFor)\b/g;
+
+    for (const file of schematicFiles) {
+      const src = readFileSync(resolve(schematicsDir, file), "utf8");
+      expect(src.match(hexColorPattern) ?? [], `${file} hex literals`).toEqual(
+        [],
+      );
+      expect(
+        src.match(legacyHelperPattern) ?? [],
+        `${file} legacy fillFor/strokeFor`,
+      ).toEqual([]);
+      expect(src.includes("var(--red)"), `${file} avoids var(--red)`).toBe(
+        false,
+      );
+      expect(
+        src.includes("var(--warn-border)"),
+        `${file} avoids low-contrast var(--warn-border)`,
+      ).toBe(false);
+    }
+
+    const loaderSrc = readFileSync(
+      resolve(process.cwd(), "src/components/BenchSchematic.tsx"),
+      "utf8",
+    );
+    expect(loaderSrc.match(/\blazy\s*\(/g) ?? []).toEqual([]);
+    const expectedGroupCount = new Set(
+      Object.values(SCHEMATIC_GROUP_BY_PROTOCOL),
+    ).size;
+    expect((loaderSrc.match(/\bretryableLazy\s*\(/g) ?? []).length).toBe(
+      expectedGroupCount,
+    );
   });
 });

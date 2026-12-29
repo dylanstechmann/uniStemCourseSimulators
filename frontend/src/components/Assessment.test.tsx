@@ -1159,4 +1159,174 @@ describe("formative assessment submission", () => {
     );
     expect(submitRequired).not.toHaveBeenCalled();
   });
+
+  it("aligns trailing-unit significant-figure counting with unit-bearing vs dimensionless numeric questions and resets oversized CSV input", async () => {
+    const user = userEvent.setup();
+    const { unmount } = render(
+      <Assessment
+        question={{ ...numericQuestion, significant_figures: 2 }}
+        enabled
+        onSubmit={vi.fn()}
+      />,
+    );
+    const unitBearingInput = screen.getByLabelText("Numerical value");
+    await user.type(unitBearingInput, "4.0 µmol/min");
+    expect(
+      screen.getByText(/2 significant figures detected/),
+    ).toBeInTheDocument();
+    unmount();
+
+    const dimensionless = render(
+      <Assessment
+        question={{
+          ...numericQuestion,
+          unit: undefined,
+          significant_figures: 2,
+        }}
+        enabled
+        onSubmit={vi.fn()}
+      />,
+    );
+    await user.type(screen.getByLabelText("Numerical value"), "4.0 µmol/min");
+    expect(
+      screen.getByText(/0 significant figures detected/),
+    ).toBeInTheDocument();
+    dimensionless.unmount();
+
+    render(
+      <Assessment
+        question={{ ...fileUploadQuestion, max_upload_bytes: 4 }}
+        enabled
+        onSubmit={vi.fn()}
+      />,
+    );
+    const fileInput = screen.getByLabelText(
+      "CSV file upload",
+    ) as HTMLInputElement;
+    expect(
+      document.getElementById("csv-summary-upload-help"),
+    ).toHaveTextContent("Maximum size: 4 bytes.");
+    await user.upload(
+      fileInput,
+      new File(["12345"], "large.csv", { type: "text/csv" }),
+    );
+    expect(fileInput).toHaveAttribute("aria-invalid", "true");
+    expect(fileInput).toHaveAttribute(
+      "aria-describedby",
+      "csv-summary-upload-help csv-summary-upload-error",
+    );
+    expect(fileInput.value).toBe("");
+    expect(screen.getByRole("alert")).toHaveTextContent("larger than 4 bytes");
+  });
+
+  it("accepts inline trailing units on unit-bearing numeric items consistent with the sig-fig counter and renders custom alerts via noValidate", async () => {
+    const user = userEvent.setup();
+    const submitOptional = vi.fn().mockResolvedValue(attempt);
+    const { container, unmount } = render(
+      <Assessment
+        question={{
+          ...numericQuestion,
+          unit_required: false,
+          significant_figures: 2,
+        }}
+        enabled
+        onSubmit={submitOptional}
+        onAppeal={vi.fn()}
+      />,
+    );
+
+    const form = container.querySelector("form") as HTMLFormElement;
+    expect(form).toHaveAttribute("novalidate");
+
+    // Clicking Submit on an empty required field runs React validation (no native browser block)
+    await user.click(
+      screen.getByRole("button", { name: "Submit practice response" }),
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Enter a finite numerical value.",
+    );
+    expect(submitOptional).not.toHaveBeenCalled();
+
+    // Entering an inline unit ("4.0 µmol/min") matches the 2 sig-fig readout and submits cleanly
+    const valueInput = screen.getByLabelText("Numerical value");
+    await user.type(valueInput, "4.0 µmol/min");
+    expect(
+      screen.getByText(/2 significant figures detected/),
+    ).toBeInTheDocument();
+    await user.click(
+      screen.getByRole("button", { name: "Submit practice response" }),
+    );
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(submitOptional).toHaveBeenCalledWith("4.0 µmol/min", undefined);
+
+    // Appeal form also sets noValidate so short reasons trigger the accessible alert
+    const appealForm = container.querySelector(
+      "form.appeal-form",
+    ) as HTMLFormElement;
+    expect(appealForm).toHaveAttribute("novalidate");
+    await user.type(screen.getByLabelText("Reason for review"), "Too short");
+    await user.click(
+      screen.getByRole("button", { name: "Send for human review" }),
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      /at least 20 characters/,
+    );
+    unmount();
+
+    // Overflowing exponents and malformed multi-number strings are still rejected on unit-bearing items
+    const submitRequired = vi.fn().mockResolvedValue(attempt);
+    const second = render(
+      <Assessment
+        question={{ ...numericQuestion, significant_figures: 2 }}
+        enabled
+        onSubmit={submitRequired}
+      />,
+    );
+    await user.type(screen.getByLabelText("Numerical value"), "1e400 µmol/min");
+    await user.type(screen.getByLabelText("Unit"), "µmol/min");
+    await user.click(
+      screen.getByRole("button", { name: "Submit practice response" }),
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Enter a finite numerical value.",
+    );
+    expect(submitRequired).not.toHaveBeenCalled();
+
+    await user.clear(screen.getByLabelText("Numerical value"));
+    await user.type(screen.getByLabelText("Numerical value"), "1.20 34");
+    await user.click(
+      screen.getByRole("button", { name: "Submit practice response" }),
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Enter a finite numerical value.",
+    );
+    expect(submitRequired).not.toHaveBeenCalled();
+
+    // Valid inline-unit value with required unit box populated submits cleanly
+    await user.clear(screen.getByLabelText("Numerical value"));
+    await user.type(screen.getByLabelText("Numerical value"), "4.0 µmol/min");
+    await user.click(
+      screen.getByRole("button", { name: "Submit practice response" }),
+    );
+    expect(submitRequired).toHaveBeenCalledWith("4.0 µmol/min", "µmol/min");
+    second.unmount();
+
+    // Dimensionless numeric questions still reject trailing unit text
+    const submitDimensionless = vi.fn();
+    render(
+      <Assessment
+        question={{ ...numericQuestion, unit: undefined }}
+        enabled
+        onSubmit={submitDimensionless}
+      />,
+    );
+    await user.type(screen.getByLabelText("Numerical value"), "4.0 µmol/min");
+    await user.click(
+      screen.getByRole("button", { name: "Submit practice response" }),
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Enter a finite numerical value.",
+    );
+    expect(submitDimensionless).not.toHaveBeenCalled();
+  });
 });

@@ -56,7 +56,7 @@ jobs:
             -e DATABASE_PASSWORD_FILE=/run/smoke/admin-password \
             -e DB_HOST=db -e DB_NAME=courselab -e DB_USER=courselab \
             -e CONTENT_ROOT=/content -w /app uni-stem-course-simulators-api:ci \
-            alembic upgrade head
+            sh -ec 'alembic upgrade head && alembic check && alembic downgrade base && alembic upgrade head'
           docker run --rm --network courselab-ci-smoke --read-only \
             --tmpfs /tmp:size=128m,noexec,nosuid \
             -v "${GITHUB_WORKSPACE}/tools/smoke_archive_container.py:/smoke_archive_container.py:ro" \
@@ -66,23 +66,47 @@ jobs:
             -e CONTENT_ROOT -e COOKIE_SECURE -e ALLOWED_ORIGINS \
             -w /app uni-stem-course-simulators-api:ci \
             sh -ec 'PYTHONPATH=/app python /smoke_archive_container.py'
+          docker run --rm --network courselab-ci-smoke --read-only \
+            --tmpfs /tmp:size=256m,noexec,nosuid \
+            -v "${GITHUB_WORKSPACE}/backend/tests:/app/tests:ro" \
+            -v /tmp/courselab-smoke-runtime-password:/run/smoke/runtime-password:ro \
+            -e DATABASE_PASSWORD_FILE=/run/smoke/runtime-password \
+            -e DB_HOST=db -e DB_NAME=courselab -e DB_USER=courselab_app \
+            -e CONTENT_ROOT -e COOKIE_SECURE -e ALLOWED_ORIGINS \
+            -e PYTHONPATH=/app -w /app uni-stem-course-simulators-api:ci \
+            python -c 'import os, sys, pytest; from courselab.config import Settings; os.environ["TEST_DATABASE_URL"] = Settings.from_environment().database_url; sys.exit(pytest.main(["-q", "-o", "cache_dir=/tmp/pytest_cache", "tests/test_api.py", "tests/test_assessment_api.py", "tests/test_assessment_protection.py", "tests/test_course_archives.py", "tests/test_hardening_grading_archives.py"]))'
       - name: Verify the web image contains the built reader
         run: >-
           docker run --rm --network none uni-stem-course-simulators-web:ci
           sh -ec 'test -s /usr/share/nginx/html/index.html && grep -q "uniStemCourseSimulators" /usr/share/nginx/html/assets/index-*.js && grep -q "Archived package" /usr/share/nginx/html/assets/CourseWorkspace-*.js'
-      - name: Validate production Compose configuration
+      - name: Validate production Compose and Caddy configuration
         env:
           COURSELAB_DOMAIN: example.invalid
           VARIANT_TOKEN_SECRET: 01234567890123456789012345678901
           DB_PASSWORD_FILE: /tmp/courselab-smoke-admin
           DB_RUNTIME_PASSWORD_FILE: /tmp/courselab-smoke-runtime
-        run: docker compose -f compose.production.yaml config --quiet
+        run: |
+          docker compose -f compose.production.yaml config --quiet
+          docker run --rm -e COURSELAB_DOMAIN=example.invalid \
+            -v "${GITHUB_WORKSPACE}/deploy/Caddyfile:/etc/caddy/Caddyfile:ro" \
+            caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+      - if: failure()
+        name: Collect redacted PostgreSQL logs on failure
+        run: |
+          docker logs courselab-ci-postgres 2>&1 \
+            | sed -E "s/([?&]q=)[^&[:space:]\"']*/\1[REDACTED]/g; s|(postgres(ql)?(\+[a-z0-9_]+)?://[^:[:space:]]+:)[^@[:space:]]+@|\1[REDACTED]@|gi; s/(PASSWORD[[:space:]]*=[[:space:]]*[\"']?|PASSWORD[[:space:]]+')[^\"'[:space:]]+/\1[REDACTED]/gi" \
+            > /tmp/courselab-ci-postgres.log || true
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: postgres-validation-logs
+          path: /tmp/courselab-ci-postgres.log
       - if: always()
         name: Clean up disposable PostgreSQL
         run: |
           docker rm -f courselab-ci-postgres || true
           docker network rm courselab-ci-smoke || true
-          rm -f /tmp/courselab-smoke-admin-password /tmp/courselab-smoke-runtime-password
+          rm -f /tmp/courselab-smoke-admin-password /tmp/courselab-smoke-runtime-password /tmp/courselab-ci-postgres.log
   content-backend:
     runs-on: ubuntu-latest
     steps:
@@ -126,8 +150,24 @@ jobs:
         working-directory: frontend
       - run: npm run test:e2e
         working-directory: frontend
+      - name: Install backend runtime dependencies for protected E2E QA
+        run: pip install -r backend/requirements.txt
+      - name: Run protected graded assignment E2E QA
+        env:
+          E2E_PROTECTED_FIXTURE: "1"
+        run: bash tools/qa/run_protected_e2e.sh /tmp/courselab-protected-e2e
       - if: always()
-        run: docker compose logs --no-color > /tmp/courselab-compose.log
+        name: Collect redacted Compose and protected E2E logs
+        run: |
+          REDACT_SED="s/([?&]q=)[^&[:space:]\"']*/\1[REDACTED]/g; s|(postgres(ql)?(\+[a-z0-9_]+)?://[^:[:space:]]+:)[^@[:space:]]+@|\1[REDACTED]@|gi; s/(PASSWORD[[:space:]]*=[[:space:]]*[\"']?|PASSWORD[[:space:]]+')[^\"'[:space:]]+/\1[REDACTED]/gi"
+          docker compose logs --no-color \
+            | sed -E "$REDACT_SED" \
+            > /tmp/courselab-compose.log || true
+          for logfile in /tmp/courselab-protected-e2e/api.log /tmp/courselab-protected-e2e/web.log; do
+            if [ -f "$logfile" ]; then
+              sed -E "$REDACT_SED" "$logfile" > "${logfile}.redacted" && mv "${logfile}.redacted" "$logfile"
+            fi
+          done
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -136,5 +176,9 @@ jobs:
             frontend/playwright-report
             frontend/test-results
             /tmp/courselab-compose.log
+            /tmp/courselab-protected-e2e/api.log
+            /tmp/courselab-protected-e2e/web.log
       - if: always()
-        run: docker compose down
+        run: |
+          docker compose down
+          rm -rf /tmp/courselab-protected-e2e

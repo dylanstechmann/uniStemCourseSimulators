@@ -6,6 +6,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type RefObject,
 } from "react";
 import { getTrackCourseIds } from "../curriculumGraph";
 import {
@@ -416,6 +417,7 @@ export function StudyTools({
   const searchInputRef = useRef<HTMLInputElement>(null);
   const trackSelectRef = useRef<HTMLSelectElement>(null);
   const statusHeadingRef = useRef<HTMLHeadingElement>(null);
+  const activeHeadingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     if (lastAppliedCourseFilterRef.current === validCourseFilterProp) {
@@ -562,11 +564,18 @@ export function StudyTools({
     return requestedMeta?.id ?? studyToolCatalog[0].id;
   });
   const lastToolIdPropRef = useRef<string | undefined>(toolId);
+  const selectedToolIdRef = useRef<StudyToolId>(selectedToolId);
+  selectedToolIdRef.current = selectedToolId;
+  const [pendingFocusToolId, setPendingFocusToolId] =
+    useState<StudyToolId | null>(null);
 
   useEffect(() => {
     if (lastToolIdPropRef.current === toolId) return;
     lastToolIdPropRef.current = toolId;
     if (requestedMeta) {
+      if (selectedToolIdRef.current !== requestedMeta.id) {
+        setPendingFocusToolId(requestedMeta.id);
+      }
       setSelectedToolId(requestedMeta.id);
     }
   }, [toolId, requestedMeta]);
@@ -656,6 +665,45 @@ export function StudyTools({
       );
     }
   }, [missingSelectedTool, selectedMeta.id, selectedChunkKey]);
+
+  useEffect(() => {
+    if (pendingFocusToolId !== selectedMeta.id) return;
+    const heading = activeHeadingRef.current ?? statusHeadingRef.current;
+    if (heading) {
+      heading.focus();
+    }
+    if (selectedTool || activeLoadError || missingSelectedTool) {
+      setPendingFocusToolId(null);
+    }
+  }, [
+    pendingFocusToolId,
+    selectedMeta.id,
+    selectedTool,
+    activeLoadError,
+    missingSelectedTool,
+  ]);
+
+  function focusActiveToolHeading() {
+    const heading = activeHeadingRef.current ?? statusHeadingRef.current;
+    if (heading) {
+      heading.focus();
+      heading.scrollIntoView?.();
+    }
+  }
+
+  function handleClearFilters() {
+    setQuery("");
+    setCategory("all");
+    if (activeCourseFilter) {
+      setActiveCourseFilter(null);
+      removeHashQueryParam("course", "/tools", selectedMeta.id);
+    }
+    if (selectedTrack) {
+      setSelectedTrackId("all");
+      removeHashQueryParam("track", "/tools", selectedMeta.id);
+    }
+    searchInputRef.current?.focus();
+  }
 
   const activeCategoryLabel =
     category === "all"
@@ -790,41 +838,64 @@ export function StudyTools({
         </div>
       )}
       {visibleTools.length > 0 && (
-        <nav
-          className="tabs study-tool-navigation"
-          aria-label="Scientific calculators"
-        >
-          {visibleTools.map((tool) => {
-            const linkParams = new URLSearchParams();
-            if (activeCourseFilter) {
-              linkParams.set("course", activeCourseFilter);
-            }
-            if (selectedTrack) {
-              linkParams.set("track", selectedTrack.id);
-            }
-            const linkQuery = linkParams.toString();
-            return (
-              <a
-                key={tool.id}
-                href={`#/tools/${encodeURIComponent(tool.id)}${linkQuery ? `?${linkQuery}` : ""}`}
-                aria-current={selectedMeta.id === tool.id ? "page" : undefined}
-              >
-                {tool.title}
-              </a>
-            );
-          })}
-        </nav>
+        <>
+          <a
+            className="skip-inline-link"
+            href="#active-study-tool"
+            onClick={(event) => {
+              event.preventDefault();
+              focusActiveToolHeading();
+            }}
+          >
+            Skip to active calculator
+          </a>
+          <nav
+            className="tabs study-tool-navigation"
+            aria-label="Scientific calculators"
+          >
+            {visibleTools.map((tool) => {
+              const linkParams = new URLSearchParams();
+              if (activeCourseFilter) {
+                linkParams.set("course", activeCourseFilter);
+              }
+              if (selectedTrack) {
+                linkParams.set("track", selectedTrack.id);
+              }
+              const linkQuery = linkParams.toString();
+              return (
+                <a
+                  key={tool.id}
+                  href={`#/tools/${encodeURIComponent(tool.id)}${linkQuery ? `?${linkQuery}` : ""}`}
+                  aria-current={
+                    selectedMeta.id === tool.id ? "page" : undefined
+                  }
+                >
+                  {tool.title}
+                </a>
+              );
+            })}
+          </nav>
+        </>
       )}
       {visibleTools.length === 0 ? (
-        <p className="muted" role="status">
-          No study tools match{" "}
-          {normalizedQuery ? `“${query.trim()}”` : "the current filter"}
-          {activeCourseTitle ? ` in ${activeCourseTitle}` : ""}
-          {selectedTrack ? ` in ${selectedTrack.title}` : ""}
-          {category !== "all" ? ` in ${activeCategoryLabel}` : ""}. Clear the
-          search or switch tracks to browse all {studyToolCatalog.length}{" "}
-          calculators.
-        </p>
+        <div className="empty-filter-state">
+          <p className="muted" role="status">
+            No study tools match{" "}
+            {normalizedQuery ? `“${query.trim()}”` : "the current filter"}
+            {activeCourseTitle ? ` in ${activeCourseTitle}` : ""}
+            {selectedTrack ? ` in ${selectedTrack.title}` : ""}
+            {category !== "all" ? ` in ${activeCategoryLabel}` : ""}. Clear the
+            search or switch tracks to browse all {studyToolCatalog.length}{" "}
+            calculators.
+          </p>
+          <button
+            type="button"
+            className="catalog-clear-filters"
+            onClick={handleClearFilters}
+          >
+            Clear filters
+          </button>
+        </div>
       ) : !selectedInVisible ? (
         <p className="muted" role="status">
           Showing {visibleTools.length} calculator
@@ -842,17 +913,14 @@ export function StudyTools({
           tool={selectedTool}
           categoryModule={activeChunkModule}
           initialQuery={calculatorQuery}
+          headingRef={activeHeadingRef}
         />
       ) : missingSelectedTool ? (
         <section
           className="card study-calculator"
-          aria-labelledby={`tool-status-${selectedMeta.id}`}
+          aria-labelledby="active-study-tool"
         >
-          <h2
-            id={`tool-status-${selectedMeta.id}`}
-            ref={statusHeadingRef}
-            tabIndex={-1}
-          >
+          <h2 id="active-study-tool" ref={statusHeadingRef} tabIndex={-1}>
             {selectedMeta.title}
           </h2>
           <p role="alert" className="error">
@@ -868,14 +936,10 @@ export function StudyTools({
       ) : activeLoadError ? (
         <section
           className="card study-calculator"
-          aria-labelledby={`tool-status-${selectedMeta.id}`}
+          aria-labelledby="active-study-tool"
           aria-busy={isRetrying ? "true" : undefined}
         >
-          <h2
-            id={`tool-status-${selectedMeta.id}`}
-            ref={statusHeadingRef}
-            tabIndex={-1}
-          >
+          <h2 id="active-study-tool" ref={statusHeadingRef} tabIndex={-1}>
             {selectedMeta.title}
           </h2>
           <p role="alert" className="error">
@@ -907,9 +971,11 @@ export function StudyTools({
         <section
           className="card study-calculator"
           aria-busy="true"
-          aria-labelledby={`tool-status-${selectedMeta.id}`}
+          aria-labelledby="active-study-tool"
         >
-          <h2 id={`tool-status-${selectedMeta.id}`}>{selectedMeta.title}</h2>
+          <h2 id="active-study-tool" ref={statusHeadingRef} tabIndex={-1}>
+            {selectedMeta.title}
+          </h2>
           <p className="muted" role="status">
             Loading {selectedMeta.title} calculator…
           </p>
@@ -938,10 +1004,12 @@ const Calculator = memo(function Calculator({
   tool,
   categoryModule,
   initialQuery,
+  headingRef,
 }: {
   tool: StudyTool;
   categoryModule: StudyToolCategoryModule;
   initialQuery?: string;
+  headingRef?: RefObject<HTMLHeadingElement | null>;
 }) {
   const [initialState] = useState(() =>
     resolveInitialToolState(tool, categoryModule.calculate, initialQuery),
@@ -1028,9 +1096,11 @@ const Calculator = memo(function Calculator({
   return (
     <section
       className="card study-calculator"
-      aria-labelledby={`tool-${tool.id}`}
+      aria-labelledby="active-study-tool"
     >
-      <h2 id={`tool-${tool.id}`}>{tool.title}</h2>
+      <h2 id="active-study-tool" ref={headingRef} tabIndex={-1}>
+        {tool.title}
+      </h2>
       <p>{tool.description}</p>
       <ToolEquation equation={tool.equation} equationTex={tool.equationTex} />
       <form

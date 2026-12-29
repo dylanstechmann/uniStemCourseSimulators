@@ -1,15 +1,18 @@
 """Protected graded delivery, public practice delivery and submission routes."""
 
-import hashlib
-import json
 import math
-import secrets
+from decimal import Decimal
 
 from fastapi import APIRouter, HTTPException, Request
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
-from .assessment import canonical_digest
+from .assessment import (
+    digests_equal,
+    effective_protection,
+    load_verified_question_bank,
+    verify_assignment_binding,
+)
 from .content import ContentInvalid, ContentMissing
 from .db import (
     AssessmentInstance,
@@ -18,7 +21,7 @@ from .db import (
     now,
 )
 from .dependencies import DB, require_csrf, require_enrollment, require_identity
-from .grading import GradingUnavailable, grade, question_spec_digest
+from .grading import GradingUnavailable, grade, sum_bounded_scores
 from .schemas import (
     AssessmentQuestionsResponse,
     AssessmentSubmissionRequest,
@@ -29,7 +32,6 @@ from .variants import (
     VariantTokenError,
     assignment_form_ids,
     issue_variant_token,
-    resolve_variant,
 )
 
 router = APIRouter()
@@ -45,8 +47,11 @@ def graded_assessment_questions(course_id: str, assessment_id: str, request: Req
     enrollment = require_enrollment(db, user, course_id, content)
     manifest = content.manifest(course_id)
     graded_assessments = request.app.state.graded_assessments
-    _, instance, questions, attempts_used, _ = graded_assessments.load(
-        db, enrollment, manifest, assessment_id
+    plan, instance, questions, attempts_used, _ = graded_assessments.load(
+        db, enrollment, manifest, assessment_id, user=user
+    )
+    protection = effective_protection(
+        dict(plan.policy_json or {}), request.app.state.settings.assessment_protection
     )
     current = now()
     if instance.release_at and current < instance.release_at:
@@ -69,7 +74,11 @@ def graded_assessment_questions(course_id: str, assessment_id: str, request: Req
             .model_copy(
                 update={
                     "assessment_role": "graded",
-                    "variant_id": assignment_variants.get(question["id"]),
+                    "variant_id": (
+                        None
+                        if protection == "protected"
+                        else assignment_variants.get(question["id"])
+                    ),
                 }
             )
             .model_dump()
@@ -114,46 +123,18 @@ def practice_assessment_questions(course_id: str, assessment_id: str, request: R
         source_bytes = source_path.read_bytes()
     except (ContentInvalid, ContentMissing, OSError) as exc:
         raise HTTPException(409, "The pinned practice source is unavailable") from exc
-    source_sha256 = hashlib.sha256(source_bytes).hexdigest()
-    if not secrets.compare_digest(source_sha256, instance.source_sha256):
-        raise HTTPException(409, "Practice content changed after this enrollment version was pinned")
     try:
-        package = json.loads(source_bytes.decode("utf-8"))
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-        raise HTTPException(409, "The pinned practice source is invalid") from exc
-    if (
-        not isinstance(package, dict)
-        or package.get("course_id") != enrollment.course_id
-        or not isinstance(package.get("questions"), list)
-    ):
-        raise HTTPException(409, "The pinned practice source has an invalid course mapping")
-    questions_by_id = {}
-    for question in package["questions"]:
-        question_id = question.get("id") if isinstance(question, dict) else None
-        if not isinstance(question_id, str) or question_id in questions_by_id:
-            raise HTTPException(409, "The pinned practice bank has invalid question identifiers")
-        questions_by_id[question_id] = question
-    question_ids = instance.question_ids
-    if (
-        not isinstance(question_ids, list)
-        or any(not isinstance(question_id, str) for question_id in question_ids)
-        or len(question_ids) != len(set(question_ids))
-        or any(
-            question_id not in questions_by_id
-            or questions_by_id[question_id].get("visibility") != "public-practice-authoring"
-            for question_id in question_ids
+        questions = load_verified_question_bank(
+            source_bytes,
+            course_id=enrollment.course_id,
+            expected_sha256=instance.source_sha256,
+            question_ids=instance.question_ids,
+            expected_points=float(instance.points),
+            require_public_practice=True,
+            source_label="practice",
         )
-    ):
-        raise HTTPException(
-            409, "The practice assessment must reference only explicit public practice items"
-        )
-    questions = [questions_by_id[question_id] for question_id in question_ids]
-    try:
-        question_points = sum(float(question["points"]) for question in questions)
-    except (KeyError, TypeError, ValueError) as exc:
-        raise HTTPException(409, "The pinned practice point mapping is invalid") from exc
-    if not math.isclose(question_points, float(instance.points), rel_tol=0, abs_tol=1e-8):
-        raise HTTPException(409, "Question points do not match the pinned practice total")
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from exc
     public_questions = []
     for question in questions:
         try:
@@ -196,8 +177,9 @@ def submit_graded_assessment(
     manifest = content.manifest(course_id)
     graded_assessments = request.app.state.graded_assessments
     plan, instance, questions, attempts_used, spec_digest = graded_assessments.load(
-        db, enrollment, manifest, assessment_id
+        db, enrollment, manifest, assessment_id, user=identity[0]
     )
+    protection_override = request.app.state.settings.assessment_protection
     try:
         forms = assignment_form_ids(questions)
     except VariantTokenError as exc:
@@ -208,35 +190,19 @@ def submit_graded_assessment(
         if not body.assignment_token:
             raise HTTPException(409, "The assigned authored form token is required for this submission")
         assignment = db.get(GradedAssessmentAssignment, body.assignment_token)
-        if (
-            assignment is None
-            or assignment.enrollment_id != enrollment.id
-            or assignment.assessment_instance_id != instance.id
-            or assignment.content_version != enrollment.content_version
-            or assignment.source_sha256 != instance.source_sha256
-            or not isinstance(assignment.variant_ids_json, dict)
-            or set(assignment.variant_ids_json) != {question["id"] for question in questions}
-        ):
-            raise HTTPException(409, "The assigned authored form token is invalid for this learner and assessment")
+        try:
+            questions, spec_digest = verify_assignment_binding(
+                assignment,
+                enrollment_id=enrollment.id,
+                assessment_instance_id=instance.id,
+                content_version=enrollment.content_version,
+                source_sha256=instance.source_sha256,
+                questions=questions,
+            )
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from exc
         variant_map = assignment.variant_ids_json
         attempt_number = assignment.attempt_number
-        try:
-            questions = [
-                resolve_variant(question, variant_map[question["id"]]) for question in questions
-            ]
-            spec_digest = canonical_digest(
-                {
-                    "grader": [
-                        question_spec_digest(question, variant_map[question["id"]])
-                        for question in questions
-                    ],
-                    "source_sha256": instance.source_sha256,
-                }
-            )
-        except (VariantTokenError, TypeError, ValueError) as exc:
-            raise HTTPException(409, "The assigned authored form is invalid") from exc
-        if not secrets.compare_digest(spec_digest, assignment.question_spec_sha256):
-            raise HTTPException(409, "The assigned authored form failed verification")
 
         # A retry with the same opaque token returns the already-saved outcome, even
         # if it arrives after the deadline or the learner has used the last attempt.
@@ -249,11 +215,18 @@ def submit_graded_assessment(
         )
         if previous is not None:
             if (
-                previous.source_sha256 != assignment.source_sha256
-                or previous.question_spec_sha256 != assignment.question_spec_sha256
+                not digests_equal(previous.source_sha256, assignment.source_sha256)
+                or not digests_equal(previous.question_spec_sha256, assignment.question_spec_sha256)
             ):
                 raise HTTPException(409, "The saved submission does not match its authored-form assignment")
-            return request.app.state.graded_views.submission_view(previous, instance, course_id, db)
+            return request.app.state.graded_views.submission_view(
+                previous,
+                instance,
+                course_id,
+                db,
+                plan=plan,
+                protection_override=protection_override,
+            )
         if attempt_number != attempts_used + 1:
             raise HTTPException(409, "This authored-form assignment is no longer the current attempt")
     elif body.assignment_token:
@@ -272,13 +245,11 @@ def submit_graded_assessment(
 
     item_results = []
     normalized_responses = {}
-    earned = 0.0
     try:
         for question in questions:
             question_id = question["id"]
             answer = body.responses[question_id]
             result = grade(question, answer, allow_precision_hint=False)
-            earned += result.score
             normalized_responses[question_id] = answer.model_dump(exclude_none=True)
             item_results.append(
                 {
@@ -295,10 +266,12 @@ def submit_graded_assessment(
         ) from exc
 
     maximum = float(instance.points)
-    if not math.isclose(
-        sum(result["max_score"] for result in item_results), maximum, rel_tol=0, abs_tol=1e-8
-    ):
+    total_max = float(
+        sum((Decimal(str(result["max_score"])) for result in item_results), Decimal(0))
+    )
+    if not math.isclose(total_max, maximum, rel_tol=0, abs_tol=1e-8):
         raise HTTPException(409, "The assessment grading total does not match its pinned points")
+    earned = sum_bounded_scores((result["score"] for result in item_results), maximum)
     row = GradedSubmission(
         enrollment_id=enrollment.id,
         plan_id=plan.id,
@@ -326,12 +299,24 @@ def submit_graded_assessment(
                     GradedSubmission.attempt_number == attempt_number,
                 )
             )
-            if previous is not None and previous.question_spec_sha256 == spec_digest:
+            if previous is not None and digests_equal(previous.question_spec_sha256, spec_digest):
                 return request.app.state.graded_views.submission_view(
-                    previous, instance, course_id, db
+                    previous,
+                    instance,
+                    course_id,
+                    db,
+                    plan=plan,
+                    protection_override=protection_override,
                 )
         raise HTTPException(
             409, "A concurrent submission changed the attempt count; reload this assessment"
         ) from exc
     db.refresh(row)
-    return request.app.state.graded_views.submission_view(row, instance, course_id, db)
+    return request.app.state.graded_views.submission_view(
+        row,
+        instance,
+        course_id,
+        db,
+        plan=plan,
+        protection_override=protection_override,
+    )

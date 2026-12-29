@@ -112,6 +112,7 @@ def gradebook(course_id: str, request: Request, db: DB):
                 plan.policy_json,
                 dict(attempts_by_assessment),
                 now(),
+                protection_override=request.app.state.settings.assessment_protection,
             )
         except (KeyError, TypeError, ValueError) as exc:
             raise HTTPException(

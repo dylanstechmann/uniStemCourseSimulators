@@ -11,6 +11,7 @@ x-api: &api
     DB_USER: courselab_app
     CONTENT_ROOT: /content
     PRIVATE_ASSESSMENTS_ROOT: /run/private-assessments
+    ASSESSMENT_PROTECTION: ${ASSESSMENT_PROTECTION:-course}
     COOKIE_SECURE: "true"
     ALLOWED_ORIGINS: https://${COURSELAB_DOMAIN:?Set COURSELAB_DOMAIN}
     RATE_LIMIT: ${COURSELAB_RATE_LIMIT:-120}

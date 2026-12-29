@@ -582,7 +582,7 @@ export function buildBatteryEisCapacityView(run: BenchRun): SchematicView {
         y1="91"
         x2="610"
         y2="91"
-        stroke="var(--warn-border)"
+        stroke="var(--warn-ink)"
         strokeWidth="1"
         strokeDasharray="3 2"
       />
@@ -1086,7 +1086,7 @@ export function buildCleanroomHepaCascadeView(run: BenchRun): SchematicView {
           leakAlert
             ? "var(--legend-secondary)"
             : velAlert || (hepaDone && !scanSpeedValid)
-              ? "var(--warn-border)"
+              ? "var(--warn-ink)"
               : hepaDone
                 ? "var(--pine)"
                 : "var(--graph-border)"

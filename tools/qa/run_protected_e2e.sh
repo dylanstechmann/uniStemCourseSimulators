@@ -27,7 +27,7 @@ export COOKIE_SECURE=false
 export ALLOWED_ORIGINS="http://127.0.0.1:$WEB_PORT,http://localhost:$WEB_PORT"
 (cd "$REPO/backend" && "$PY" -B -m alembic upgrade head > "$WORK/migrate.log" 2>&1)
 
-(cd "$REPO/backend" && exec "$PY" -B -m uvicorn courselab.main:app --host 127.0.0.1 --port "$API_PORT") \
+(cd "$REPO/backend" && exec "$PY" -B -m uvicorn courselab.main:app --host 127.0.0.1 --port "$API_PORT" --no-access-log) \
   > "$WORK/api.log" 2>&1 &
 API_PID=$!
 (cd "$FRONTEND" && API_PROXY_TARGET="http://127.0.0.1:$API_PORT" \
@@ -35,10 +35,40 @@ API_PID=$!
 WEB_PID=$!
 trap 'kill "$API_PID" "$WEB_PID" 2>/dev/null || true' EXIT
 
+dump_logs() {
+  echo "--- API log ($WORK/api.log) ---" >&2
+  if [ -f "$WORK/api.log" ]; then
+    tail -n 60 "$WORK/api.log" | sed -E 's/([?&]q=)[^&[:space:]"'"'"']*/\1[REDACTED]/g' >&2 || true
+  fi
+  echo "--- Web log ($WORK/web.log) ---" >&2
+  if [ -f "$WORK/web.log" ]; then
+    tail -n 60 "$WORK/web.log" | sed -E 's/([?&]q=)[^&[:space:]"'"'"']*/\1[REDACTED]/g' >&2 || true
+  fi
+}
+
+ready=0
 for _ in $(seq 1 60); do
-  curl -fs "http://127.0.0.1:$WEB_PORT/api/v1/health" > /dev/null 2>&1 && break
+  if ! kill -0 "$API_PID" 2>/dev/null; then
+    echo "ERROR: API server (pid $API_PID) exited before becoming ready." >&2
+    dump_logs
+    exit 1
+  fi
+  if ! kill -0 "$WEB_PID" 2>/dev/null; then
+    echo "ERROR: Vite dev server (pid $WEB_PID) exited before becoming ready." >&2
+    dump_logs
+    exit 1
+  fi
+  if curl -fs --connect-timeout 2 --max-time 3 "http://127.0.0.1:$WEB_PORT/api/v1/health" > /dev/null 2>&1; then
+    ready=1
+    break
+  fi
   sleep 1
 done
+if [ "$ready" -ne 1 ]; then
+  echo "ERROR: Timed out waiting for http://127.0.0.1:$WEB_PORT/api/v1/health after 60s." >&2
+  dump_logs
+  exit 1
+fi
 cd "$FRONTEND"
 E2E_BASE_URL="http://127.0.0.1:$WEB_PORT" E2E_PROTECTED_FIXTURE=1 \
   node_modules/.bin/playwright test e2e/protected-graded.spec.ts --reporter=list

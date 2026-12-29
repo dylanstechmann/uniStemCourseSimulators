@@ -92,6 +92,7 @@ class ProtocolModel(ABC):
 
     protocol_id: str
     latest_only_readout_fields: Mapping[str, str] = {}
+    expensive_action_limits: Mapping[str, int] = {}
 
     def __init__(self, definition: dict):
         if definition["id"] != self.protocol_id:
@@ -117,6 +118,17 @@ class ProtocolModel(ABC):
                 f"{self.protocol_id}: latest_only_readout_fields references unknown "
                 f"action(s) {sorted(unknown_readout_actions)}"
             )
+        unknown_limited_actions = set(self.expensive_action_limits) - set(self.action_specs)
+        if unknown_limited_actions:
+            raise ProtocolInvalid(
+                f"{self.protocol_id}: expensive_action_limits references unknown "
+                f"action(s) {sorted(unknown_limited_actions)}"
+            )
+        for action_name, limit in self.expensive_action_limits.items():
+            if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
+                raise ProtocolInvalid(
+                    f"{self.protocol_id}: expensive_action_limits[{action_name!r}] must be a positive integer"
+                )
 
     @abstractmethod
     def start(self, rng: random.Random) -> dict:
@@ -227,18 +239,30 @@ def run_state(model: ProtocolModel, seed: int, mode: str, actions: list[dict]) -
     state.setdefault("clock", 0.0)
     state.setdefault("finished", False)
     log = []
+    action_counts: dict[str, int] = {}
     for index, action in enumerate(actions):
         if not isinstance(action, dict) or not isinstance(action.get("name"), str):
             raise ActionRejected(f"Action {index + 1} is malformed")
+        action_name = action["name"]
+        limit = model.expensive_action_limits.get(action_name)
+        if limit is not None:
+            next_count = action_counts.get(action_name, 0) + 1
+            if next_count > limit:
+                rejected = ActionRejected(
+                    f"Action {index + 1} ({action_name}): exceeded maximum of {limit} calls per run"
+                )
+                rejected.index = index
+                raise rejected
+            action_counts[action_name] = next_count
         try:
-            events = model.apply(state, action["name"], action.get("params", {}), rng)
+            events = model.apply(state, action_name, action.get("params", {}), rng)
         except ActionRejected as exc:
-            rejected = ActionRejected(f"Action {index + 1} ({action['name']}): {exc}")
+            rejected = ActionRejected(f"Action {index + 1} ({action_name}): {exc}")
             rejected.index = index
             raise rejected from None
         log.append({
-            "index": index, "name": action["name"],
-            "label": model.action_specs[action["name"]]["label"],
+            "index": index, "name": action_name,
+            "label": model.action_specs[action_name]["label"],
             "params": action.get("params", {}),
             "clock_minutes": round(state["clock"], 2),
             "events": [event.view() for event in events],

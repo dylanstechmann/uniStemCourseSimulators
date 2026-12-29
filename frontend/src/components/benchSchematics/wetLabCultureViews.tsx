@@ -1,20 +1,17 @@
 import type { BenchRun } from "../../types";
 import {
-  fillFor,
+  adaptiveThemeStroke,
   latestActionEntry,
   panelMap,
   panelRows,
   parseFirstNumber,
-  strokeFor,
+  themeFill,
+  themeInk,
+  truncate,
   type BadgeState,
   type SchematicView,
   type StatusBadge,
 } from "./shared";
-
-function truncate(text: string, maxLen: number): string {
-  if (text.length <= maxLen) return text;
-  return `${text.slice(0, maxLen - 1)}…`;
-}
 
 function summarizeIncubationRows(rows: [string, string][]): {
   lowDays: number;
@@ -342,7 +339,7 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
           y="124"
           textAnchor="middle"
           fontSize="9"
-          fill="#59685f"
+          fill="var(--muted)"
         >
           Empty zone
         </text>
@@ -363,14 +360,20 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
               y={96 + idx * 14}
               fontSize="9"
               fontWeight={it.open || alertColor ? "700" : "500"}
-              fill={alertColor ? "#9a3029" : it.unwiped ? "#7a4d0b" : "#1c2822"}
+              fill={
+                alertColor
+                  ? "var(--alert-ink)"
+                  : it.unwiped
+                    ? "var(--warn-ink)"
+                    : "var(--graph-text)"
+              }
             >
               • {truncate(`${shortAsepticItemLabel(it.name)}${tag}`, 19)}
             </text>
           );
         })}
         {items.length > 4 && (
-          <text x={baseX + 7} y="154" fontSize="9" fill="#44524a">
+          <text x={baseX + 7} y="154" fontSize="9" fill="var(--muted)">
             +{items.length - 4} more item(s)
           </text>
         )}
@@ -411,8 +414,8 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
         width="404"
         height="192"
         rx="8"
-        fill="#ffffff"
-        stroke="#44524a"
+        fill="var(--paper)"
+        stroke="var(--graph-axis)"
         strokeWidth="1.8"
       />
 
@@ -423,8 +426,8 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
         width="392"
         height="22"
         rx="4"
-        fill={fillFor(interiorState)}
-        stroke={strokeFor(interiorState)}
+        fill={themeFill(interiorState)}
+        stroke={adaptiveThemeStroke(interiorState)}
         strokeWidth="1.3"
       />
       <text
@@ -433,7 +436,7 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         {criticalZone} · Interior: {interiorShort} · UV: {uvRaw}
         {flameLit ? " · FLAME!" : ""}
@@ -446,8 +449,8 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
         width="392"
         height="14"
         rx="2"
-        fill={rearBlocked ? "#fbeae9" : "#eef3ef"}
-        stroke={rearBlocked ? "#9a3029" : "#87978d"}
+        fill={rearBlocked ? "var(--alert-bg)" : "var(--wash)"}
+        stroke={rearBlocked ? "var(--legend-secondary)" : "var(--graph-border)"}
         strokeWidth="1.1"
       />
       <text
@@ -456,7 +459,7 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9"
         fontWeight={rearBlocked ? "700" : "500"}
-        fill={rearBlocked ? "#9a3029" : "#44524a"}
+        fill={rearBlocked ? "var(--alert-ink)" : "var(--muted)"}
       >
         {rearBlocked
           ? "REAR GRILLE BLOCKED!"
@@ -470,8 +473,8 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
         width="126"
         height="104"
         rx="5"
-        fill="#f7fbf8"
-        stroke="#174b3a"
+        fill="var(--ok-bg)"
+        stroke="var(--pine)"
         strokeWidth="1.3"
       />
       <text
@@ -480,15 +483,22 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9.5"
         fontWeight="700"
-        fill="#174b3a"
+        fill="var(--ok-ink)"
       >
         Clean Side
       </text>
-      <line x1="28" y1="82" x2="142" y2="82" stroke="#d9e3d9" strokeWidth="1" />
+      <line
+        x1="28"
+        y1="82"
+        x2="142"
+        y2="82"
+        stroke="var(--graph-grid)"
+        strokeWidth="1"
+      />
       {renderZoneItems(cleanItems, 22)}
 
       {/* Clean -> Work Flow Arrow */}
-      <polygon points="149,70 149,78 155,74" fill="#44524a" />
+      <polygon points="149,70 149,78 155,74" fill="var(--graph-axis)" />
 
       {/* Zone 2: Work Centre */}
       <rect
@@ -497,8 +507,16 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
         width="126"
         height="104"
         rx="5"
-        fill={secondLineInside || faceDownCap ? "#fbeae9" : "#fbfdfb"}
-        stroke={secondLineInside || faceDownCap ? "#9a3029" : "#44524a"}
+        fill={
+          secondLineInside || faceDownCap
+            ? "var(--alert-bg)"
+            : "var(--graph-bg)"
+        }
+        stroke={
+          secondLineInside || faceDownCap
+            ? "var(--legend-secondary)"
+            : "var(--graph-axis)"
+        }
         strokeWidth="1.3"
       />
       <text
@@ -507,7 +525,7 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Work Centre
       </text>
@@ -516,13 +534,13 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
         y1="82"
         x2="275"
         y2="82"
-        stroke="#d9e3d9"
+        stroke="var(--graph-grid)"
         strokeWidth="1"
       />
       {renderZoneItems(workItems, 155)}
 
       {/* Work -> Dirty Flow Arrow */}
-      <polygon points="282,70 282,78 288,74" fill="#44524a" />
+      <polygon points="282,70 282,78 288,74" fill="var(--graph-axis)" />
 
       {/* Zone 3: Dirty Side */}
       <rect
@@ -531,8 +549,8 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
         width="126"
         height="104"
         rx="5"
-        fill={turbidOpenNow ? "#fbeae9" : "#fdf9f3"}
-        stroke={turbidOpenNow ? "#9a3029" : "#7a4d0b"}
+        fill={turbidOpenNow ? "var(--alert-bg)" : "var(--warn-bg)"}
+        stroke={turbidOpenNow ? "var(--legend-secondary)" : "var(--warn-ink)"}
         strokeWidth="1.3"
       />
       <text
@@ -541,7 +559,7 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9.5"
         fontWeight="700"
-        fill={turbidOpenNow ? "#9a3029" : "#7a4d0b"}
+        fill={turbidOpenNow ? "var(--alert-ink)" : "var(--warn-ink)"}
       >
         Dirty Side
       </text>
@@ -550,7 +568,7 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
         y1="82"
         x2="408"
         y2="82"
-        stroke="#e6dac8"
+        stroke="var(--graph-grid)"
         strokeWidth="1"
       />
       {renderZoneItems(dirtyItems, 288)}
@@ -562,8 +580,20 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
         width="392"
         height="26"
         rx="4"
-        fill={zoneAlert ? "#fbeae9" : zoneWarn ? "#fdf2e3" : "#eef3ef"}
-        stroke={zoneAlert ? "#9a3029" : zoneWarn ? "#7a4d0b" : "#87978d"}
+        fill={
+          zoneAlert
+            ? "var(--alert-bg)"
+            : zoneWarn
+              ? "var(--warn-bg)"
+              : "var(--wash)"
+        }
+        stroke={
+          zoneAlert
+            ? "var(--legend-secondary)"
+            : zoneWarn
+              ? "var(--warn-ink)"
+              : "var(--graph-border)"
+        }
         strokeWidth="1.3"
       />
       <text
@@ -572,7 +602,13 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9"
         fontWeight={zoneAlert || zoneWarn ? "700" : "500"}
-        fill={zoneAlert ? "#9a3029" : zoneWarn ? "#7a4d0b" : "#1c2822"}
+        fill={
+          zoneAlert
+            ? "var(--alert-ink)"
+            : zoneWarn
+              ? "var(--warn-ink)"
+              : "var(--graph-text)"
+        }
       >
         {zoneAlerts.length > 0
           ? `Alert: ${truncate(zoneAlerts.join(" · "), 52)}`
@@ -586,18 +622,24 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
         width="196"
         height="92"
         rx="7"
-        fill="#ffffff"
+        fill="var(--paper)"
         stroke={
           targetTurbidPostFinish ||
           abxAdded ||
           turbidOpenTrash ||
           wasteNoTreatment
-            ? "#9a3029"
-            : "#d9e3d9"
+            ? "var(--legend-secondary)"
+            : "var(--graph-border)"
         }
         strokeWidth="1.5"
       />
-      <text x="438" y="30" fontSize="10.5" fontWeight="700" fill="#1c2822">
+      <text
+        x="438"
+        y="30"
+        fontSize="10.5"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         Culture &amp; Waste Status
       </text>
       <text
@@ -607,15 +649,15 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
         fontWeight={targetTurbidPostFinish || abxAdded ? "700" : "500"}
         fill={
           targetTurbidPostFinish || abxAdded
-            ? "#9a3029"
+            ? "var(--alert-ink)"
             : targetClearPostFinish
-              ? "#174b3a"
-              : "#1c2822"
+              ? "var(--ok-ink)"
+              : "var(--graph-text)"
         }
       >
         Target: {targetDisplay}
       </text>
-      <text x="438" y="60" fontSize="9" fill="#44524a">
+      <text x="438" y="60" fontSize="9" fill="var(--muted)">
         Medium:{" "}
         {freshRaw
           ? truncate(`+${freshRaw}`, 24)
@@ -630,10 +672,10 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
         fontWeight={turbidOpenTrash ? "700" : "500"}
         fill={
           turbidOpenTrash
-            ? "#9a3029"
+            ? "var(--alert-ink)"
             : turbidDisposedSealed
-              ? "#174b3a"
-              : "#44524a"
+              ? "var(--ok-ink)"
+              : "var(--muted)"
         }
       >
         Turbid: {truncate(turbidRaw, 24)}
@@ -644,10 +686,10 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
         fontSize="9"
         fill={
           wasteNoTreatment
-            ? "#9a3029"
+            ? "var(--alert-ink)"
             : wasteDecontaminated
-              ? "#174b3a"
-              : "#44524a"
+              ? "var(--ok-ink)"
+              : "var(--muted)"
         }
       >
         Waste:{" "}
@@ -664,7 +706,7 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
             )
           : "none collected"}
       </text>
-      <text x="438" y="101" fontSize="9" fill="#44524a">
+      <text x="438" y="101" fontSize="9" fill="var(--muted)">
         Gloves:{" "}
         {glovesAgent === "sterile_alcohol70"
           ? "sterile 70% IPA"
@@ -680,21 +722,27 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
         width="196"
         height="92"
         rx="7"
-        fill={fillFor(
+        fill={themeFill(
           brothTurbidVisible || mycoPositiveVisible ? "alert" : sterilityState,
         )}
-        stroke={strokeFor(
+        stroke={adaptiveThemeStroke(
           brothTurbidVisible || mycoPositiveVisible ? "alert" : sterilityState,
         )}
         strokeWidth="1.5"
       />
-      <text x="438" y="130" fontSize="10.5" fontWeight="700" fill="#1c2822">
+      <text
+        x="438"
+        y="130"
+        fontSize="10.5"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         Sterility &amp; Mycoplasma
       </text>
-      <text x="438" y="146" fontSize="9" fill="#1c2822">
+      <text x="438" y="146" fontSize="9" fill="var(--graph-text)">
         Broth: {sampleCount} sample(s) · Valid: {validIncDays}/14 d
       </text>
-      <text x="438" y="161" fontSize="9" fill="#44524a">
+      <text x="438" y="161" fontSize="9" fill="var(--muted)">
         20–25 °C: {incSummary.lowDays} d · 30–35 °C: {incSummary.highDays} d
       </text>
       <text
@@ -704,10 +752,10 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
         fontWeight="700"
         fill={
           brothTurbidVisible
-            ? "#9a3029"
+            ? "var(--alert-ink)"
             : brothClearVisible
-              ? "#174b3a"
-              : "#44524a"
+              ? "var(--ok-ink)"
+              : "var(--muted)"
         }
       >
         {brothReadoutLabel}
@@ -717,7 +765,7 @@ export function buildAsepticChangeView(run: BenchRun): SchematicView {
         y="194"
         fontSize="9.5"
         fontWeight={mycoPositiveVisible ? "700" : "600"}
-        fill={strokeFor(mycoState)}
+        fill={themeInk(mycoState)}
       >
         {mycoReadoutLabel}
       </text>
@@ -974,8 +1022,8 @@ export function buildCultureDiagnosisView(run: BenchRun): SchematicView {
               width="116"
               height="140"
               rx="7"
-              fill="#ffffff"
-              stroke={strokeFor(f.cardState)}
+              fill="var(--paper)"
+              stroke={adaptiveThemeStroke(f.cardState)}
               strokeWidth={f.hasAbx ? "2" : "1.5"}
             />
             <text
@@ -983,7 +1031,7 @@ export function buildCultureDiagnosisView(run: BenchRun): SchematicView {
               y="29"
               fontSize="10.5"
               fontWeight="700"
-              fill="#1c2822"
+              fill="var(--graph-text)"
             >
               {f.flask}
             </text>
@@ -995,10 +1043,18 @@ export function buildCultureDiagnosisView(run: BenchRun): SchematicView {
               height="15"
               rx="4"
               fill={
-                f.quarantined ? "#e5f0e8" : f.inspected ? "#fdf2e3" : "#f1f5f0"
+                f.quarantined
+                  ? "var(--ok-bg)"
+                  : f.inspected
+                    ? "var(--warn-bg)"
+                    : "var(--wash)"
               }
               stroke={
-                f.quarantined ? "#174b3a" : f.inspected ? "#7a4d0b" : "#87978d"
+                f.quarantined
+                  ? "var(--pine)"
+                  : f.inspected
+                    ? "var(--warn-ink)"
+                    : "var(--graph-border)"
               }
               strokeWidth="1"
             />
@@ -1009,7 +1065,11 @@ export function buildCultureDiagnosisView(run: BenchRun): SchematicView {
               fontSize="9"
               fontWeight="700"
               fill={
-                f.quarantined ? "#174b3a" : f.inspected ? "#7a4d0b" : "#59685f"
+                f.quarantined
+                  ? "var(--ok-ink)"
+                  : f.inspected
+                    ? "var(--warn-ink)"
+                    : "var(--muted)"
               }
             >
               {f.quarantined ? "Quar." : f.inspected ? "Open" : "—"}
@@ -1024,17 +1084,17 @@ export function buildCultureDiagnosisView(run: BenchRun): SchematicView {
               rx="4"
               fill={
                 !f.inspected
-                  ? "#f1f5f0"
+                  ? "var(--wash)"
                   : f.visualLabel === "Clear medium"
-                    ? "#e8f1f8"
-                    : fillFor(f.visualState)
+                    ? "var(--avail-bg)"
+                    : themeFill(f.visualState)
               }
               stroke={
                 !f.inspected
-                  ? "#87978d"
+                  ? "var(--graph-border)"
                   : f.visualLabel === "Clear medium"
-                    ? "#245582"
-                    : strokeFor(f.visualState)
+                    ? "var(--legend-tertiary)"
+                    : adaptiveThemeStroke(f.visualState)
               }
               strokeWidth="1.1"
               strokeDasharray={!f.inspected ? "3 2" : undefined}
@@ -1047,17 +1107,17 @@ export function buildCultureDiagnosisView(run: BenchRun): SchematicView {
               fontWeight="700"
               fill={
                 !f.inspected
-                  ? "#44524a"
+                  ? "var(--muted)"
                   : f.visualLabel === "Clear medium"
-                    ? "#245582"
-                    : strokeFor(f.visualState)
+                    ? "var(--avail-ink)"
+                    : themeInk(f.visualState)
               }
             >
               {f.visualLabel}
             </text>
 
             {/* Revealed Record & Evidence Rows */}
-            <text x={x + 7} y="73" fontSize="9" fill="#44524a">
+            <text x={x + 7} y="73" fontSize="9" fill="var(--muted)">
               Rec: {f.recordId ? truncate(f.recordId, 11) : "pending"}
             </text>
             <text
@@ -1067,10 +1127,10 @@ export function buildCultureDiagnosisView(run: BenchRun): SchematicView {
               fontWeight={f.microbialPositive ? "700" : "500"}
               fill={
                 f.microbialPositive
-                  ? "#9a3029"
+                  ? "var(--alert-ink)"
                   : f.microbialTag.includes("neg")
-                    ? "#174b3a"
-                    : "#1c2822"
+                    ? "var(--ok-ink)"
+                    : "var(--graph-text)"
               }
             >
               {truncate(f.microbialTag, 16)}
@@ -1080,7 +1140,7 @@ export function buildCultureDiagnosisView(run: BenchRun): SchematicView {
               y="101"
               fontSize="9"
               fontWeight={f.strState === "alert" ? "700" : "500"}
-              fill={strokeFor(f.strState)}
+              fill={themeInk(f.strState)}
             >
               {truncate(f.strTag, 16)}
             </text>
@@ -1089,11 +1149,13 @@ export function buildCultureDiagnosisView(run: BenchRun): SchematicView {
               y="115"
               fontSize="9"
               fontWeight={f.dispRaw !== "pending" ? "600" : "400"}
-              fill={f.dispRaw !== "pending" ? "#1c2822" : "#59685f"}
+              fill={
+                f.dispRaw !== "pending" ? "var(--graph-text)" : "var(--muted)"
+              }
             >
               {truncate(`Disp: ${shortDisposition(f.dispRaw)}`, 17)}
             </text>
-            <text x={x + 7} y="129" fontSize="9" fill="#44524a">
+            <text x={x + 7} y="129" fontSize="9" fill="var(--muted)">
               {truncate(`Src: ${shortSource(f.srcRaw)}`, 17)}
             </text>
             <text
@@ -1103,10 +1165,10 @@ export function buildCultureDiagnosisView(run: BenchRun): SchematicView {
               fontWeight={f.hasAbx ? "700" : "500"}
               fill={
                 f.hasAbx
-                  ? "#9a3029"
+                  ? "var(--alert-ink)"
                   : f.dispRaw !== "pending" && f.srcRaw !== "pending"
-                    ? "#174b3a"
-                    : "#59685f"
+                    ? "var(--ok-ink)"
+                    : "var(--muted)"
               }
             >
               {f.hasAbx
@@ -1128,14 +1190,20 @@ export function buildCultureDiagnosisView(run: BenchRun): SchematicView {
         width="198"
         height="44"
         rx="6"
-        fill={fillFor(gateState)}
-        stroke={strokeFor(gateState)}
+        fill={themeFill(gateState)}
+        stroke={adaptiveThemeStroke(gateState)}
         strokeWidth="1.4"
       />
-      <text x="26" y="178" fontSize="9.5" fontWeight="700" fill="#1c2822">
+      <text
+        x="26"
+        y="178"
+        fontSize="9.5"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         Quarantine Gate ({quarantinedCount}/5)
       </text>
-      <text x="26" y="196" fontSize="9" fill={strokeFor(gateState)}>
+      <text x="26" y="196" fontSize="9" fill={themeInk(gateState)}>
         {allQuarantined
           ? "All 5 quarantined · tests unlocked"
           : "Inspect & quarantine all 5 first"}
@@ -1147,11 +1215,17 @@ export function buildCultureDiagnosisView(run: BenchRun): SchematicView {
         width="198"
         height="44"
         rx="6"
-        fill={fillFor(triageState)}
-        stroke={strokeFor(triageState)}
+        fill={themeFill(triageState)}
+        stroke={adaptiveThemeStroke(triageState)}
         strokeWidth="1.4"
       />
-      <text x="231" y="178" fontSize="9.5" fontWeight="700" fill="#1c2822">
+      <text
+        x="231"
+        y="178"
+        fontSize="9.5"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         Evidence &amp; Triage
       </text>
       <text
@@ -1159,7 +1233,7 @@ export function buildCultureDiagnosisView(run: BenchRun): SchematicView {
         y="196"
         fontSize="9"
         fontWeight={abxRows.length > 0 ? "700" : "500"}
-        fill={abxRows.length > 0 ? "#9a3029" : "#44524a"}
+        fill={abxRows.length > 0 ? "var(--alert-ink)" : "var(--muted)"}
       >
         {abxRows.length > 0
           ? `Antibiotic attempts: ${abxRows.length} (no release)`
@@ -1172,14 +1246,20 @@ export function buildCultureDiagnosisView(run: BenchRun): SchematicView {
         width="198"
         height="44"
         rx="6"
-        fill={fillFor(handoffState)}
-        stroke={strokeFor(handoffState)}
+        fill={themeFill(handoffState)}
+        stroke={adaptiveThemeStroke(handoffState)}
         strokeWidth="1.4"
       />
-      <text x="436" y="178" fontSize="9.5" fontWeight="700" fill="#1c2822">
+      <text
+        x="436"
+        y="178"
+        fontSize="9.5"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         Incident Handoff
       </text>
-      <text x="436" y="196" fontSize="9" fill={strokeFor(handoffState)}>
+      <text x="436" y="196" fontSize="9" fill={themeInk(handoffState)}>
         {handoffPresent
           ? truncate(
               `${handoffScope === "all_linked_flasks" ? "All 5 flasks" : "Partial scope"} · Decontam: ${handoffDecontam ? "yes" : "no"}`,
@@ -1351,8 +1431,8 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
           width={w}
           height={h}
           rx="4"
-          fill={fillFor(st)}
-          stroke={strokeFor(st)}
+          fill={themeFill(st)}
+          stroke={adaptiveThemeStroke(st)}
           strokeWidth="1.1"
         />
         <text
@@ -1360,7 +1440,7 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
           y={y + h / 2 + 3.5}
           fontSize="9"
           fontWeight="600"
-          fill="#1c2822"
+          fill="var(--graph-text)"
         >
           {label}
         </text>
@@ -1370,7 +1450,7 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
           textAnchor="end"
           fontSize="9"
           fontWeight="700"
-          fill={strokeFor(st)}
+          fill={themeInk(st)}
         >
           {done ? (detail ?? "yes") : "no"}
         </text>
@@ -1387,11 +1467,17 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         width="608"
         height="38"
         rx="7"
-        fill={returnedBeforeReport ? "#fbeae9" : "#ffffff"}
-        stroke={strokeFor(clockState)}
+        fill={returnedBeforeReport ? "var(--alert-bg)" : "var(--paper)"}
+        stroke={adaptiveThemeStroke(clockState)}
         strokeWidth="1.5"
       />
-      <text x="28" y="30" fontSize="11" fontWeight="700" fill="#1c2822">
+      <text
+        x="28"
+        y="30"
+        fontSize="11"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         Exposure First-Response Tracker
       </text>
       <text
@@ -1399,7 +1485,7 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         y="45"
         fontSize="9"
         fontWeight={returnedBeforeReport ? "700" : "500"}
-        fill={returnedBeforeReport ? "#9a3029" : "#44524a"}
+        fill={returnedBeforeReport ? "var(--alert-ink)" : "var(--muted)"}
       >
         {bannerStatus}
       </text>
@@ -1409,8 +1495,8 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         width="158"
         height="26"
         rx="5"
-        fill={fillFor(clockState)}
-        stroke={strokeFor(clockState)}
+        fill={themeFill(clockState)}
+        stroke={adaptiveThemeStroke(clockState)}
         strokeWidth="1.2"
       />
       <text
@@ -1419,7 +1505,7 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="10"
         fontWeight="700"
-        fill={strokeFor(clockState)}
+        fill={themeInk(clockState)}
       >
         Clock: {clockRaw}
       </text>
@@ -1431,8 +1517,8 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         width="144"
         height="126"
         rx="7"
-        fill="#ffffff"
-        stroke={strokeFor(deconState)}
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(deconState)}
         strokeWidth="1.5"
       />
       <text
@@ -1441,11 +1527,18 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="10"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         1. Decontaminate
       </text>
-      <line x1="24" y1="86" x2="152" y2="86" stroke="#d9e3d9" strokeWidth="1" />
+      <line
+        x1="24"
+        y1="86"
+        x2="152"
+        y2="86"
+        stroke="var(--graph-grid)"
+        strokeWidth="1"
+      />
       {renderCheckPill(
         24,
         94,
@@ -1470,7 +1563,7 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9"
         fontWeight="600"
-        fill={strokeFor(deconState)}
+        fill={themeInk(deconState)}
       >
         {decontaminated
           ? "Action recorded"
@@ -1485,10 +1578,10 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         y1="125"
         x2="170"
         y2="125"
-        stroke="#59685f"
+        stroke="var(--graph-axis)"
         strokeWidth="1.6"
       />
-      <polygon points="168,121 168,129 174,125" fill="#59685f" />
+      <polygon points="168,121 168,129 174,125" fill="var(--graph-axis)" />
 
       {/* Stage 2: Secure Material */}
       <rect
@@ -1497,8 +1590,8 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         width="132"
         height="126"
         rx="7"
-        fill="#ffffff"
-        stroke={strokeFor(secureState)}
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(secureState)}
         strokeWidth="1.5"
       />
       <text
@@ -1507,7 +1600,7 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="10"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         2. Secure Scene
       </text>
@@ -1516,7 +1609,7 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         y1="86"
         x2="298"
         y2="86"
-        stroke="#d9e3d9"
+        stroke="var(--graph-grid)"
         strokeWidth="1"
       />
       <rect
@@ -1525,8 +1618,8 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         width="112"
         height="48"
         rx="6"
-        fill={fillFor(secureState)}
-        stroke={strokeFor(secureState)}
+        fill={themeFill(secureState)}
+        stroke={adaptiveThemeStroke(secureState)}
         strokeWidth="1.2"
       />
       <text
@@ -1535,7 +1628,7 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9.5"
         fontWeight="600"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         Material secured
       </text>
@@ -1545,11 +1638,17 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="11"
         fontWeight="700"
-        fill={strokeFor(secureState)}
+        fill={themeInk(secureState)}
       >
         {secured ? "YES" : "NO"}
       </text>
-      <text x="240" y="176" textAnchor="middle" fontSize="9" fill="#44524a">
+      <text
+        x="240"
+        y="176"
+        textAnchor="middle"
+        fontSize="9"
+        fill="var(--muted)"
+      >
         Vessel, sharps &amp; area
       </text>
 
@@ -1559,10 +1658,10 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         y1="125"
         x2="316"
         y2="125"
-        stroke="#59685f"
+        stroke="var(--graph-axis)"
         strokeWidth="1.6"
       />
-      <polygon points="314,121 314,129 320,125" fill="#59685f" />
+      <polygon points="314,121 314,129 320,125" fill="var(--graph-axis)" />
 
       {/* Stage 3: Report & Occupational Health */}
       <rect
@@ -1571,8 +1670,8 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         width="144"
         height="126"
         rx="7"
-        fill="#ffffff"
-        stroke={strokeFor(reportState)}
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(reportState)}
         strokeWidth="1.5"
       />
       <text
@@ -1581,7 +1680,7 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="10"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         3. Report &amp; Eval
       </text>
@@ -1590,7 +1689,7 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         y1="86"
         x2="456"
         y2="86"
-        stroke="#d9e3d9"
+        stroke="var(--graph-grid)"
         strokeWidth="1"
       />
       {renderCheckPill(328, 94, 128, 28, "Supervisor told", supervisor)}
@@ -1601,7 +1700,7 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9"
         fontWeight={returnedBeforeReport ? "700" : "600"}
-        fill={strokeFor(reportState)}
+        fill={themeInk(reportState)}
       >
         {returnedBeforeReport
           ? "Returned w/o report!"
@@ -1616,10 +1715,10 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         y1="125"
         x2="474"
         y2="125"
-        stroke="#59685f"
+        stroke="var(--graph-axis)"
         strokeWidth="1.6"
       />
-      <polygon points="472,121 472,129 478,125" fill="#59685f" />
+      <polygon points="472,121 472,129 478,125" fill="var(--graph-axis)" />
 
       {/* Stage 4: Documentation */}
       <rect
@@ -1628,8 +1727,8 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         width="146"
         height="126"
         rx="7"
-        fill="#ffffff"
-        stroke={strokeFor(docState)}
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(docState)}
         strokeWidth="1.5"
       />
       <text
@@ -1638,7 +1737,7 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="10"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         4. Document ({docCount}/3)
       </text>
@@ -1647,18 +1746,30 @@ export function buildExposureResponseView(run: BenchRun): SchematicView {
         y1="86"
         x2="616"
         y2="86"
-        stroke="#d9e3d9"
+        stroke="var(--graph-grid)"
         strokeWidth="1"
       />
       {renderCheckPill(486, 93, 130, 23, "Route doc.", routeDoc)}
       {renderCheckPill(486, 121, 130, 23, "Source ID", sourceId)}
       {renderCheckPill(486, 149, 130, 23, "Incident rec.", incidentRec)}
-      <text x="551" y="183" textAnchor="middle" fontSize="9" fill="#44524a">
+      <text
+        x="551"
+        y="183"
+        textAnchor="middle"
+        fontSize="9"
+        fill="var(--muted)"
+      >
         Medical &amp; lab follow-up
       </text>
 
       {/* Footer Summary */}
-      <text x="320" y="204" textAnchor="middle" fontSize="9" fill="#44524a">
+      <text
+        x="320"
+        y="204"
+        textAnchor="middle"
+        fontSize="9"
+        fill="var(--muted)"
+      >
         &quot;Response so far&quot; items marked yes: {totalChecked}/8 ·
         Teaching drill only (not medical or institutional guidance)
       </text>
@@ -1969,8 +2080,8 @@ export function buildMediaPrepView(run: BenchRun): SchematicView {
             width="112"
             height="70"
             rx="7"
-            fill={fillFor(st.state)}
-            stroke={strokeFor(st.state)}
+            fill={themeFill(st.state)}
+            stroke={adaptiveThemeStroke(st.state)}
             strokeWidth="1.5"
           />
           <text
@@ -1979,7 +2090,7 @@ export function buildMediaPrepView(run: BenchRun): SchematicView {
             textAnchor="middle"
             fontSize="9"
             fontWeight="700"
-            fill="#59685f"
+            fill="var(--muted)"
           >
             {st.tag}
           </text>
@@ -1989,7 +2100,7 @@ export function buildMediaPrepView(run: BenchRun): SchematicView {
             textAnchor="middle"
             fontSize="10"
             fontWeight="700"
-            fill="#1c2822"
+            fill="var(--graph-text)"
           >
             {st.title}
           </text>
@@ -1999,7 +2110,7 @@ export function buildMediaPrepView(run: BenchRun): SchematicView {
             textAnchor="middle"
             fontSize="9.5"
             fontWeight="700"
-            fill={strokeFor(st.state)}
+            fill={themeInk(st.state)}
           >
             {st.status}
           </text>
@@ -2008,7 +2119,7 @@ export function buildMediaPrepView(run: BenchRun): SchematicView {
             y="74"
             textAnchor="middle"
             fontSize="9"
-            fill="#44524a"
+            fill="var(--muted)"
           >
             {st.sub}
           </text>
@@ -2019,12 +2130,12 @@ export function buildMediaPrepView(run: BenchRun): SchematicView {
                 y1="49"
                 x2={st.x + 122}
                 y2="49"
-                stroke={strokeFor(st.state)}
+                stroke={adaptiveThemeStroke(st.state)}
                 strokeWidth="1.5"
               />
               <polygon
                 points={`${st.x + 120},45.5 ${st.x + 120},52.5 ${st.x + 125},49`}
-                fill={strokeFor(st.state)}
+                fill={adaptiveThemeStroke(st.state)}
               />
             </>
           )}
@@ -2038,11 +2149,17 @@ export function buildMediaPrepView(run: BenchRun): SchematicView {
         width="198"
         height="110"
         rx="7"
-        fill="#ffffff"
-        stroke={strokeFor(preQcState)}
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(preQcState)}
         strokeWidth="1.4"
       />
-      <text x="26" y="112" fontSize="10" fontWeight="700" fill="#1c2822">
+      <text
+        x="26"
+        y="112"
+        fontSize="10"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         Composition &amp; Pre-QC
       </text>
       <rect
@@ -2051,8 +2168,8 @@ export function buildMediaPrepView(run: BenchRun): SchematicView {
         width="178"
         height="13"
         rx="3"
-        fill="#f1f5f0"
-        stroke="#87978d"
+        fill="var(--wash)"
+        stroke="var(--graph-border)"
       />
       {hasComp ? (
         <>
@@ -2062,14 +2179,14 @@ export function buildMediaPrepView(run: BenchRun): SchematicView {
             width={basalW}
             height="13"
             rx="2"
-            fill="#e5f0e8"
+            fill="var(--ok-bg)"
           />
           <rect
             x={26 + basalW}
             y="120"
             width={serumW}
             height="13"
-            fill="#fdf2e3"
+            fill="var(--warn-bg)"
           />
           <rect
             x={26 + basalW + serumW}
@@ -2077,15 +2194,21 @@ export function buildMediaPrepView(run: BenchRun): SchematicView {
             width={Math.min(glnW, Math.max(0, 178 - basalW - serumW))}
             height="13"
             rx="1"
-            fill="#245582"
+            fill="var(--legend-tertiary)"
           />
         </>
       ) : (
-        <text x="115" y="130" textAnchor="middle" fontSize="9" fill="#59685f">
+        <text
+          x="115"
+          y="130"
+          textAnchor="middle"
+          fontSize="9"
+          fill="var(--muted)"
+        >
           500 mL batch pending
         </text>
       )}
-      <text x="26" y="148" fontSize="9" fill="#1c2822">
+      <text x="26" y="148" fontSize="9" fill="var(--graph-text)">
         {hasComp
           ? `Basal ${basalMl ?? "?"} · Ser ${serumMl ?? "?"} · Gln ${glnMl ?? "?"} mL`
           : `Added: ${serumAddedLog ? "serum" : "—"} / ${glnAddedLog ? "glutamine" : "—"}`}
@@ -2097,12 +2220,12 @@ export function buildMediaPrepView(run: BenchRun): SchematicView {
         fontWeight={hasPreQc && !phInWindow ? "700" : "500"}
         fill={
           !hasPreQc
-            ? "#44524a"
+            ? "var(--muted)"
             : phVal === null
-              ? "#9a3029"
+              ? "var(--alert-ink)"
               : phInWindow
-                ? "#174b3a"
-                : "#7a4d0b"
+                ? "var(--ok-ink)"
+                : "var(--warn-ink)"
         }
       >
         pH: {phRaw} (7.10–7.30)
@@ -2114,17 +2237,17 @@ export function buildMediaPrepView(run: BenchRun): SchematicView {
         fontWeight={hasPreQc && !osmInWindow ? "700" : "500"}
         fill={
           !hasPreQc
-            ? "#44524a"
+            ? "var(--muted)"
             : osmVal === null
-              ? "#9a3029"
+              ? "var(--alert-ink)"
               : osmInWindow
-                ? "#174b3a"
-                : "#7a4d0b"
+                ? "var(--ok-ink)"
+                : "var(--warn-ink)"
         }
       >
         Osm: {truncate(osmRaw, 18)}
       </text>
-      <text x="26" y="196" fontSize="9" fill="#44524a">
+      <text x="26" y="196" fontSize="9" fill="var(--muted)">
         Supplies: {inspected ? "records verified" : "not inspected"}
       </text>
 
@@ -2135,14 +2258,20 @@ export function buildMediaPrepView(run: BenchRun): SchematicView {
         width="196"
         height="110"
         rx="7"
-        fill="#ffffff"
-        stroke={strokeFor(filterState)}
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(filterState)}
         strokeWidth="1.4"
       />
-      <text x="232" y="112" fontSize="10" fontWeight="700" fill="#1c2822">
+      <text
+        x="232"
+        y="112"
+        fontSize="10"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         Filtration &amp; Inventory
       </text>
-      <text x="232" y="128" fontSize="9" fill="#1c2822">
+      <text x="232" y="128" fontSize="9" fill="var(--graph-text)">
         Filter: {filterSpec ? truncate(filterSpec.split(";")[0], 22) : "none"}
       </text>
       <text
@@ -2152,10 +2281,10 @@ export function buildMediaPrepView(run: BenchRun): SchematicView {
         fontWeight={integrityVisualOnly || integrityPass ? "700" : "500"}
         fill={
           integrityVisualOnly
-            ? "#9a3029"
+            ? "var(--alert-ink)"
             : integrityPass
-              ? "#174b3a"
-              : "#44524a"
+              ? "var(--ok-ink)"
+              : "var(--muted)"
         }
       >
         Integrity: {truncate(integrityRaw.replace(/_/g, " "), 20)}
@@ -2165,7 +2294,7 @@ export function buildMediaPrepView(run: BenchRun): SchematicView {
         y="158"
         fontSize="9"
         fontWeight={receiverMismatchVisible ? "700" : "500"}
-        fill={receiverMismatchVisible ? "#9a3029" : "#44524a"}
+        fill={receiverMismatchVisible ? "var(--alert-ink)" : "var(--muted)"}
       >
         Receiver:{" "}
         {receiverRaw
@@ -2178,8 +2307,8 @@ export function buildMediaPrepView(run: BenchRun): SchematicView {
         width="176"
         height="12"
         rx="3"
-        fill="#f1f5f0"
-        stroke="#87978d"
+        fill="var(--wash)"
+        stroke="var(--graph-border)"
       />
       {isFiltered && (
         <>
@@ -2189,18 +2318,18 @@ export function buildMediaPrepView(run: BenchRun): SchematicView {
             width={aliqW}
             height="12"
             rx="2"
-            fill="#174b3a"
+            fill="var(--pine)"
           />
           <rect
             x={232 + aliqW}
             y="167"
             width={ctrlW}
             height="12"
-            fill="#245582"
+            fill="var(--legend-tertiary)"
           />
         </>
       )}
-      <text x="232" y="195" fontSize="9" fill="#44524a">
+      <text x="232" y="195" fontSize="9" fill="var(--muted)">
         {isFiltered
           ? `Aliq ${aliquotedMl} · Ctrl ${ctrlMl} · Rem ${unallocMl} mL`
           : "Filtrate accounting pending"}
@@ -2213,14 +2342,20 @@ export function buildMediaPrepView(run: BenchRun): SchematicView {
         width="198"
         height="110"
         rx="7"
-        fill="#ffffff"
-        stroke={strokeFor(storageState)}
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(storageState)}
         strokeWidth="1.4"
       />
-      <text x="436" y="112" fontSize="10" fontWeight="700" fill="#1c2822">
+      <text
+        x="436"
+        y="112"
+        fontSize="10"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         QC, Label &amp; Storage
       </text>
-      <text x="436" y="128" fontSize="9" fill="#1c2822">
+      <text x="436" y="128" fontSize="9" fill="var(--graph-text)">
         Incub: 20–25° {incSummary.lowDays}d · 30–35° {incSummary.highDays}d
       </text>
       <text
@@ -2230,10 +2365,10 @@ export function buildMediaPrepView(run: BenchRun): SchematicView {
         fontWeight={growthVisible || mycoPosVisible ? "700" : "500"}
         fill={
           growthVisible || mycoPosVisible
-            ? "#9a3029"
+            ? "var(--alert-ink)"
             : mycoNegVisible || Boolean(mycoEntry)
-              ? "#174b3a"
-              : "#44524a"
+              ? "var(--ok-ink)"
+              : "var(--muted)"
         }
       >
         {growthVisible
@@ -2246,13 +2381,13 @@ export function buildMediaPrepView(run: BenchRun): SchematicView {
                 ? "Mycoplasma: test submitted"
                 : "Mycoplasma: not submitted"}
       </text>
-      <text x="436" y="160" fontSize="9" fill="#44524a">
+      <text x="436" y="160" fontSize="9" fill="var(--muted)">
         Label:{" "}
         {hasLabel
           ? `${truncate(batchId, 16)} · ${lotsLinked ? "linked" : "unlinked"}`
           : "not recorded"}
       </text>
-      <text x="436" y="176" fontSize="9" fill="#44524a">
+      <text x="436" y="176" fontSize="9" fill="var(--muted)">
         Storage:{" "}
         {hasStorage
           ? `${storageTemp ?? "?"} °C · ${lightProtected ? "dark" : "in light"}`
@@ -2265,10 +2400,10 @@ export function buildMediaPrepView(run: BenchRun): SchematicView {
         fontWeight="700"
         fill={
           releasedEarly
-            ? "#9a3029"
+            ? "var(--alert-ink)"
             : releaseStatus === "quarantine_until_qc"
-              ? "#174b3a"
-              : "#59685f"
+              ? "var(--ok-ink)"
+              : "var(--muted)"
         }
       >
         Release:{" "}
@@ -2483,8 +2618,8 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         width="112"
         height="84"
         rx="7"
-        fill={fillFor(prepState)}
-        stroke={strokeFor(prepState)}
+        fill={themeFill(prepState)}
+        stroke={adaptiveThemeStroke(prepState)}
         strokeWidth="1.5"
       />
       <text
@@ -2493,14 +2628,20 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         1. Harvest &amp; 4 °C
       </text>
-      <text x="72" y="46" textAnchor="middle" fontSize="9" fill="#1c2822">
+      <text
+        x="72"
+        y="46"
+        textAnchor="middle"
+        fontSize="9"
+        fill="var(--graph-text)"
+      >
         Harvest: {harvestRecorded ? "recorded" : "pending"}
       </text>
-      <text x="72" y="62" textAnchor="middle" fontSize="9" fill="#44524a">
+      <text x="72" y="62" textAnchor="middle" fontSize="9" fill="var(--muted)">
         DMSO: {hasFreezeMed ? `${dmsoRaw} @ ${prepTempRaw}` : "pending"}
       </text>
       <text
@@ -2509,7 +2650,7 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9"
         fontWeight="700"
-        fill={strokeFor(prepState)}
+        fill={themeInk(prepState)}
       >
         {additionColdDrop
           ? "Cold dropwise"
@@ -2523,10 +2664,10 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         y1="56"
         x2="137"
         y2="56"
-        stroke="#59685f"
+        stroke="var(--graph-axis)"
         strokeWidth="1.5"
       />
-      <polygon points="135,52.5 135,59.5 140,56" fill="#59685f" />
+      <polygon points="135,52.5 135,59.5 140,56" fill="var(--graph-axis)" />
 
       {/* Node 2: Cryovials */}
       <rect
@@ -2535,8 +2676,8 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         width="112"
         height="84"
         rx="7"
-        fill={fillFor(vialState)}
-        stroke={strokeFor(vialState)}
+        fill={themeFill(vialState)}
+        stroke={adaptiveThemeStroke(vialState)}
         strokeWidth="1.5"
       />
       <text
@@ -2545,7 +2686,7 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         2. Cryovials
       </text>
@@ -2562,8 +2703,8 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
                   width="10"
                   height="22"
                   rx="3"
-                  fill="#ffffff"
-                  stroke="#174b3a"
+                  fill="var(--paper)"
+                  stroke="var(--pine)"
                   strokeWidth="1.2"
                 />
                 <rect
@@ -2572,7 +2713,7 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
                   width="6"
                   height="10"
                   rx="1"
-                  fill="#d9e7f5"
+                  fill="var(--avail-bg)"
                 />
               </g>
             );
@@ -2583,16 +2724,28 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
             textAnchor="middle"
             fontSize="9"
             fontWeight="700"
-            fill="#174b3a"
+            fill="var(--ok-ink)"
           >
             {vialCount} × {volPerVialRaw}
           </text>
-          <text x="196" y="88" textAnchor="middle" fontSize="9" fill="#44524a">
+          <text
+            x="196"
+            y="88"
+            textAnchor="middle"
+            fontSize="9"
+            fill="var(--muted)"
+          >
             No-loss aliquot
           </text>
         </g>
       ) : (
-        <text x="196" y="60" textAnchor="middle" fontSize="9" fill="#59685f">
+        <text
+          x="196"
+          y="60"
+          textAnchor="middle"
+          fontSize="9"
+          fill="var(--muted)"
+        >
           Vials pending
         </text>
       )}
@@ -2602,10 +2755,10 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         y1="56"
         x2="261"
         y2="56"
-        stroke="#59685f"
+        stroke="var(--graph-axis)"
         strokeWidth="1.5"
       />
-      <polygon points="259,52.5 259,59.5 264,56" fill="#59685f" />
+      <polygon points="259,52.5 259,59.5 264,56" fill="var(--graph-axis)" />
 
       {/* Node 3: Controlled Cooling */}
       <rect
@@ -2614,8 +2767,8 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         width="112"
         height="84"
         rx="7"
-        fill={fillFor(coolState)}
-        stroke={strokeFor(coolState)}
+        fill={themeFill(coolState)}
+        stroke={adaptiveThemeStroke(coolState)}
         strokeWidth="1.5"
       />
       <text
@@ -2624,7 +2777,7 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         3. −80 °C Cooling
       </text>
@@ -2634,7 +2787,7 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9"
         fontWeight="700"
-        fill={strokeFor(coolState)}
+        fill={themeInk(coolState)}
       >
         {!hasCooling
           ? "Pending"
@@ -2644,10 +2797,16 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
               ? "Controlled-rate"
               : "Passive box"}
       </text>
-      <text x="320" y="63" textAnchor="middle" fontSize="9" fill="#1c2822">
+      <text
+        x="320"
+        y="63"
+        textAnchor="middle"
+        fontSize="9"
+        fill="var(--graph-text)"
+      >
         {coolingRate !== null ? `${coolingRate} °C/min` : "1 °C/min target"}
       </text>
-      <text x="320" y="79" textAnchor="middle" fontSize="9" fill="#44524a">
+      <text x="320" y="79" textAnchor="middle" fontSize="9" fill="var(--muted)">
         {hasCooling ? truncate(holdRaw, 16) : "−80 °C hold"}
       </text>
 
@@ -2656,10 +2815,10 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         y1="56"
         x2="385"
         y2="56"
-        stroke="#59685f"
+        stroke="var(--graph-axis)"
         strokeWidth="1.5"
       />
-      <polygon points="383,52.5 383,59.5 388,56" fill="#59685f" />
+      <polygon points="383,52.5 383,59.5 388,56" fill="var(--graph-axis)" />
 
       {/* Node 4: LN2 Storage */}
       <rect
@@ -2668,8 +2827,8 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         width="112"
         height="84"
         rx="7"
-        fill={fillFor(storageState)}
-        stroke={strokeFor(storageState)}
+        fill={themeFill(storageState)}
+        stroke={adaptiveThemeStroke(storageState)}
         strokeWidth="1.5"
       />
       <text
@@ -2678,7 +2837,7 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         4. LN₂ Storage
       </text>
@@ -2688,7 +2847,7 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9.5"
         fontWeight="700"
-        fill={strokeFor(storageState)}
+        fill={themeInk(storageState)}
       >
         {phaseVapour
           ? "Vapour phase"
@@ -2696,12 +2855,18 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
             ? "LIQUID HAZARD!"
             : "Not stored"}
       </text>
-      <text x="444" y="64" textAnchor="middle" fontSize="9" fill="#1c2822">
+      <text
+        x="444"
+        y="64"
+        textAnchor="middle"
+        fontSize="9"
+        fill="var(--graph-text)"
+      >
         {hasLocation
           ? truncate(addressRaw.replace(/\s*\/\s*/g, "/"), 16)
           : "No address"}
       </text>
-      <text x="444" y="80" textAnchor="middle" fontSize="9" fill="#44524a">
+      <text x="444" y="80" textAnchor="middle" fontSize="9" fill="var(--muted)">
         {hasLocation
           ? truncate(tierRaw.replace(/_/g, " "), 16)
           : "Tier pending"}
@@ -2712,10 +2877,10 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         y1="56"
         x2="509"
         y2="56"
-        stroke="#59685f"
+        stroke="var(--graph-axis)"
         strokeWidth="1.5"
       />
-      <polygon points="507,52.5 507,59.5 512,56" fill="#59685f" />
+      <polygon points="507,52.5 507,59.5 512,56" fill="var(--graph-axis)" />
 
       {/* Node 5: Rapid Thaw & Wash */}
       <rect
@@ -2724,8 +2889,8 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         width="112"
         height="84"
         rx="7"
-        fill={fillFor(thawState)}
-        stroke={strokeFor(thawState)}
+        fill={themeFill(thawState)}
+        stroke={adaptiveThemeStroke(thawState)}
         strokeWidth="1.5"
       />
       <text
@@ -2734,7 +2899,7 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9.5"
         fontWeight="700"
-        fill="#1c2822"
+        fill="var(--graph-text)"
       >
         5. 37 °C Thaw
       </text>
@@ -2744,7 +2909,7 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9"
         fontWeight="700"
-        fill={strokeFor(thawState)}
+        fill={themeInk(thawState)}
       >
         {!hasThaw
           ? "Pending"
@@ -2752,7 +2917,13 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
             ? "Slow thaw!"
             : truncate(thawRaw.split(";")[0], 16)}
       </text>
-      <text x="568" y="62" textAnchor="middle" fontSize="9" fill="#1c2822">
+      <text
+        x="568"
+        y="62"
+        textAnchor="middle"
+        fontSize="9"
+        fill="var(--graph-text)"
+      >
         Dil:{" "}
         {dilutionRaw === "not recorded" ? "pending" : truncate(dilutionRaw, 12)}
       </text>
@@ -2762,7 +2933,9 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9"
         fontWeight={supernatantRemoved === false ? "700" : "500"}
-        fill={supernatantRemoved === false ? "#9a3029" : "#44524a"}
+        fill={
+          supernatantRemoved === false ? "var(--alert-ink)" : "var(--muted)"
+        }
       >
         {supernatantRemoved === false
           ? "DMSO NOT REM!"
@@ -2776,14 +2949,20 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         width="300"
         height="98"
         rx="7"
-        fill="#ffffff"
-        stroke={strokeFor(postViabState)}
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(postViabState)}
         strokeWidth="1.4"
       />
-      <text x="26" y="124" fontSize="10" fontWeight="700" fill="#1c2822">
+      <text
+        x="26"
+        y="124"
+        fontSize="10"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         Pre-Freeze vs. Post-Thaw Viability
       </text>
-      <text x="26" y="140" fontSize="9" fill="#1c2822">
+      <text x="26" y="140" fontSize="9" fill="var(--graph-text)">
         Pre-freeze: {preViabRaw} · 2.00 × 10⁶/mL (5.00 mL)
       </text>
       <rect
@@ -2792,17 +2971,24 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         width="276"
         height="11"
         rx="3"
-        fill="#f1f5f0"
-        stroke="#87978d"
+        fill="var(--wash)"
+        stroke="var(--graph-border)"
       />
-      <rect x="26" y="145" width={preBarW} height="11" rx="3" fill="#245582" />
+      <rect
+        x="26"
+        y="145"
+        width={preBarW}
+        height="11"
+        rx="3"
+        fill="var(--legend-tertiary)"
+      />
 
       <text
         x="26"
         y="172"
         fontSize="9"
         fontWeight={hasRecountPanel ? "700" : "500"}
-        fill={hasRecountPanel ? strokeFor(postViabState) : "#44524a"}
+        fill={hasRecountPanel ? themeInk(postViabState) : "var(--muted)"}
       >
         {hasRecountPanel
           ? `Post-thaw: ${postViabRaw ?? "?"} · Recovered: ${recoveredCellsRaw ?? "—"}`
@@ -2814,8 +3000,8 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         width="276"
         height="11"
         rx="3"
-        fill="#f1f5f0"
-        stroke="#87978d"
+        fill="var(--wash)"
+        stroke="var(--graph-border)"
       />
       {hasRecountPanel && postViabNum !== null && (
         <rect
@@ -2824,7 +3010,7 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
           width={postBarW}
           height="11"
           rx="3"
-          fill={postViabNum >= 80 ? "#174b3a" : "#9a3029"}
+          fill={postViabNum >= 80 ? "var(--pine)" : "var(--legend-secondary)"}
         />
       )}
 
@@ -2834,7 +3020,7 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         y1="142"
         x2={threshX}
         y2="192"
-        stroke="#7a4d0b"
+        stroke="var(--warn-ink)"
         strokeWidth="1.3"
         strokeDasharray="3 2"
       />
@@ -2844,11 +3030,11 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         textAnchor="middle"
         fontSize="9"
         fontWeight="700"
-        fill="#7a4d0b"
+        fill="var(--warn-ink)"
       >
         80%
       </text>
-      <text x="26" y="201" fontSize="9" fill="#44524a">
+      <text x="26" y="201" fontSize="9" fill="var(--muted)">
         Recount entered:{" "}
         {hasRecountPanel ? (recountEntered ? "yes" : "no") : "not ready"}
       </text>
@@ -2860,17 +3046,23 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         width="298"
         height="98"
         rx="7"
-        fill="#ffffff"
-        stroke={strokeFor(qcState)}
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(qcState)}
         strokeWidth="1.4"
       />
-      <text x="336" y="124" fontSize="10" fontWeight="700" fill="#1c2822">
+      <text
+        x="336"
+        y="124"
+        fontSize="10"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         Bank Provenance &amp; Quarantine QC
       </text>
-      <text x="336" y="142" fontSize="9" fill="#1c2822">
+      <text x="336" y="142" fontSize="9" fill="var(--graph-text)">
         Address: {truncate(addressRaw, 34)}
       </text>
-      <text x="336" y="158" fontSize="9" fill="#44524a">
+      <text x="336" y="158" fontSize="9" fill="var(--muted)">
         Tier: {tierRaw.replace(/_/g, " ")} · Forward:{" "}
         {truncate(forwardRaw.replace(/_/g, " "), 18)}
       </text>
@@ -2879,14 +3071,14 @@ export function buildCryopreservationView(run: BenchRun): SchematicView {
         y="175"
         fontSize="9.5"
         fontWeight="700"
-        fill={strokeFor(qcState)}
+        fill={themeInk(qcState)}
       >
         Disposition:{" "}
         {releasedToRoutine
           ? "RELEASED TO ROUTINE!"
           : dispRaw.replace(/_/g, " ")}
       </text>
-      <text x="336" y="193" fontSize="9" fill="#44524a">
+      <text x="336" y="193" fontSize="9" fill="var(--muted)">
         Sterility: {sterilityRaw.replace(/_/g, " ")} · Identity:{" "}
         {truncate(identityRaw.replace(/_/g, " "), 18)}
       </text>
@@ -3187,8 +3379,8 @@ export function buildPassagingView(run: BenchRun): SchematicView {
             width="112"
             height="70"
             rx="7"
-            fill={fillFor(st.state)}
-            stroke={strokeFor(st.state)}
+            fill={themeFill(st.state)}
+            stroke={adaptiveThemeStroke(st.state)}
             strokeWidth="1.5"
           />
           <text
@@ -3197,7 +3389,7 @@ export function buildPassagingView(run: BenchRun): SchematicView {
             textAnchor="middle"
             fontSize="9"
             fontWeight="700"
-            fill="#59685f"
+            fill="var(--muted)"
           >
             {st.tag}
           </text>
@@ -3207,7 +3399,7 @@ export function buildPassagingView(run: BenchRun): SchematicView {
             textAnchor="middle"
             fontSize="10"
             fontWeight="700"
-            fill="#1c2822"
+            fill="var(--graph-text)"
           >
             {st.title}
           </text>
@@ -3217,7 +3409,7 @@ export function buildPassagingView(run: BenchRun): SchematicView {
             textAnchor="middle"
             fontSize="9.5"
             fontWeight="700"
-            fill={strokeFor(st.state)}
+            fill={themeInk(st.state)}
           >
             {truncate(st.status, 15)}
           </text>
@@ -3226,7 +3418,7 @@ export function buildPassagingView(run: BenchRun): SchematicView {
             y="74"
             textAnchor="middle"
             fontSize="9"
-            fill="#44524a"
+            fill="var(--muted)"
           >
             {st.sub}
           </text>
@@ -3237,12 +3429,12 @@ export function buildPassagingView(run: BenchRun): SchematicView {
                 y1="49"
                 x2={st.x + 122}
                 y2="49"
-                stroke={strokeFor(st.state)}
+                stroke={adaptiveThemeStroke(st.state)}
                 strokeWidth="1.5"
               />
               <polygon
                 points={`${st.x + 120},45.5 ${st.x + 120},52.5 ${st.x + 125},49`}
-                fill={strokeFor(st.state)}
+                fill={adaptiveThemeStroke(st.state)}
               />
             </>
           )}
@@ -3256,11 +3448,17 @@ export function buildPassagingView(run: BenchRun): SchematicView {
         width="198"
         height="110"
         rx="7"
-        fill="#ffffff"
-        stroke={strokeFor(inspectState)}
+        fill="var(--paper)"
+        stroke={adaptiveThemeStroke(inspectState)}
         strokeWidth="1.4"
       />
-      <text x="26" y="112" fontSize="10" fontWeight="700" fill="#1c2822">
+      <text
+        x="26"
+        y="112"
+        fontSize="10"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         Confluence &amp; Harvest
       </text>
       {/* Confluence bar with 70–85% routine window */}
@@ -3270,15 +3468,15 @@ export function buildPassagingView(run: BenchRun): SchematicView {
         width="178"
         height="13"
         rx="3"
-        fill="#f1f5f0"
-        stroke="#87978d"
+        fill="var(--wash)"
+        stroke="var(--graph-border)"
       />
       <rect
         x={26 + 0.7 * 178}
         y="121"
         width={0.15 * 178}
         height="11"
-        fill="#d3e7d8"
+        fill="var(--pine-soft)"
       />
       {inspected && dispConfNum !== null ? (
         <rect
@@ -3287,20 +3485,28 @@ export function buildPassagingView(run: BenchRun): SchematicView {
           width={confBarW}
           height="13"
           rx="3"
-          fill={isOverconfluentVisible ? "#9a3029" : "#174b3a"}
+          fill={
+            isOverconfluentVisible ? "var(--legend-secondary)" : "var(--pine)"
+          }
           fillOpacity="0.82"
         />
       ) : (
-        <text x="115" y="130" textAnchor="middle" fontSize="9" fill="#59685f">
+        <text
+          x="115"
+          y="130"
+          textAnchor="middle"
+          fontSize="9"
+          fill="var(--muted)"
+        >
           Uninspected (70–85% band)
         </text>
       )}
-      <text x="26" y="148" fontSize="9" fill="#1c2822">
+      <text x="26" y="148" fontSize="9" fill="var(--graph-text)">
         {inspected
           ? `Disp: ${dispConfRaw} · Ent: ${entConfRaw ?? "—"}${confMismatch ? " (!)" : ""}`
           : "Inspect monolayer before decision"}
       </text>
-      <text x="26" y="164" fontSize="9" fill="#44524a">
+      <text x="26" y="164" fontSize="9" fill="var(--muted)">
         {refusedBranch
           ? "Over-confluent refusal recorded"
           : washRaw || reagentRaw
@@ -3316,14 +3522,18 @@ export function buildPassagingView(run: BenchRun): SchematicView {
         fontSize="9"
         fontWeight={detachLow ? "700" : "500"}
         fill={
-          detachLow ? "#9a3029" : actualDetach !== null ? "#174b3a" : "#44524a"
+          detachLow
+            ? "var(--alert-ink)"
+            : actualDetach !== null
+              ? "var(--ok-ink)"
+              : "var(--muted)"
         }
       >
         {actualDetach !== null
           ? `Detach: ${actualDetach}% disp (${enteredDetach ?? "?"}% ent)`
           : "Detachment: pending check"}
       </text>
-      <text x="26" y="196" fontSize="9" fill="#44524a">
+      <text x="26" y="196" fontSize="9" fill="var(--muted)">
         {neutrMl !== null
           ? `Neutr: ${neutrMl} mL · Resusp: ${resuspMl ?? "—"} mL`
           : "Neutralization & spin pending"}
@@ -3336,24 +3546,36 @@ export function buildPassagingView(run: BenchRun): SchematicView {
         width="196"
         height="110"
         rx="7"
-        fill={refusedBranch ? "#f8faf7" : "#ffffff"}
-        stroke={strokeFor(countState)}
+        fill={refusedBranch ? "var(--wash)" : "var(--paper)"}
+        stroke={adaptiveThemeStroke(countState)}
         strokeWidth="1.4"
       />
-      <text x="232" y="112" fontSize="10" fontWeight="700" fill="#1c2822">
+      <text
+        x="232"
+        y="112"
+        fontSize="10"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         Two-Chamber Viable Count
       </text>
-      <text x="232" y="129" fontSize="9" fill="#1c2822">
+      <text x="232" y="129" fontSize="9" fill="var(--graph-text)">
         Dilution: {dilutionRaw} · Rem:{" "}
         {remSuspMl !== null ? `${remSuspMl} mL` : "—"}
       </text>
-      <text x="232" y="145" fontSize="9" fill="#44524a">
+      <text x="232" y="145" fontSize="9" fill="var(--muted)">
         Ch A: {chARaw ? truncate(chARaw, 22) : "pending"}
       </text>
-      <text x="232" y="161" fontSize="9" fill="#44524a">
+      <text x="232" y="161" fontSize="9" fill="var(--muted)">
         Ch B: {chBRaw ? truncate(chBRaw, 22) : "pending"}
       </text>
-      <text x="232" y="178" fontSize="9" fontWeight="700" fill="#1c2822">
+      <text
+        x="232"
+        y="178"
+        fontSize="9"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         Conc: {recConcRaw ? truncate(recConcRaw, 22) : "pending"}
       </text>
       <text
@@ -3363,10 +3585,10 @@ export function buildPassagingView(run: BenchRun): SchematicView {
         fontWeight="700"
         fill={
           recViabNum === null
-            ? "#59685f"
+            ? "var(--muted)"
             : recViabNum >= 90
-              ? "#174b3a"
-              : "#9a3029"
+              ? "var(--ok-ink)"
+              : "var(--alert-ink)"
         }
       >
         Viability: {recViabRaw ?? "pending"} (≥90% target)
@@ -3379,19 +3601,25 @@ export function buildPassagingView(run: BenchRun): SchematicView {
         width="198"
         height="110"
         rx="7"
-        fill={refusedBranch ? "#f8faf7" : "#ffffff"}
-        stroke={strokeFor(seedPdlState)}
+        fill={refusedBranch ? "var(--wash)" : "var(--paper)"}
+        stroke={adaptiveThemeStroke(seedPdlState)}
         strokeWidth="1.4"
       />
-      <text x="436" y="112" fontSize="10" fontWeight="700" fill="#1c2822">
+      <text
+        x="436"
+        y="112"
+        fontSize="10"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
         Target Seeding &amp; PDL
       </text>
-      <text x="436" y="129" fontSize="9" fill="#1c2822">
+      <text x="436" y="129" fontSize="9" fill="var(--graph-text)">
         {hasPlan
           ? truncate(`${flasksRaw} × ${targetRaw}`, 28)
           : "Seeding plan: pending"}
       </text>
-      <text x="436" y="145" fontSize="9" fill="#44524a">
+      <text x="436" y="145" fontSize="9" fill="var(--muted)">
         {hasPlan
           ? truncate(
               `Inoc ${inocRaw.replace("/flask", "")} + Fresh ${freshMedRaw.replace("/flask", "")}`,
@@ -3404,11 +3632,17 @@ export function buildPassagingView(run: BenchRun): SchematicView {
         y="161"
         fontSize="9"
         fontWeight="700"
-        fill={seeded ? "#174b3a" : hasPlan ? "#7a4d0b" : "#59685f"}
+        fill={
+          seeded
+            ? "var(--ok-ink)"
+            : hasPlan
+              ? "var(--warn-ink)"
+              : "var(--muted)"
+        }
       >
         Seeded: {hasPlan ? (seeded ? "yes" : "no (plan only)") : "pending"}
       </text>
-      <text x="436" y="178" fontSize="9" fill="#1c2822">
+      <text x="436" y="178" fontSize="9" fill="var(--graph-text)">
         {hasPassageRec
           ? truncate(
               `P ${passageArrow} · ΔPDL ${pdlIncRaw} · Cum ${cumPdlRaw}`,
@@ -3416,7 +3650,7 @@ export function buildPassagingView(run: BenchRun): SchematicView {
             )
           : "Passage & PDL: pending"}
       </text>
-      <text x="436" y="195" fontSize="9" fill="#44524a">
+      <text x="436" y="195" fontSize="9" fill="var(--muted)">
         Incub:{" "}
         {incCondRaw ? truncate(incCondRaw, 23) : "pending (no growth pred.)"}
       </text>

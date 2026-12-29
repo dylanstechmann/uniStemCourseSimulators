@@ -105,6 +105,15 @@ def fit_michaelis_menten(substrates_um: list[float], velocities_um_min: list[flo
 
 class EnzymeUvVisTriageModel(ProtocolModel):
     protocol_id = "enzyme-kinetics-and-uv-vis-unknown-triage"
+    latest_only_readout_fields = {
+        "inspect_progress_curve_linearity": "trace_points",
+    }
+    expensive_action_limits = {
+        "run_substrate_velocity_sweep": 25,
+        "inspect_progress_curve_linearity": 25,
+        "run_beer_lambert_dilution_check": 25,
+        "run_enzyme_concentration_proportionality": 25,
+    }
 
     def checkpoint_ids(self) -> list[str]:
         return [

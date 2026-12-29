@@ -159,6 +159,12 @@ def simulate_afm_indentation(
 
 class AfmMechanobiologyTriageModel(ProtocolModel):
     protocol_id = "afm-indentation-and-cell-traction-triage"
+    expensive_action_limits = {
+        "measure_cell_gel_indentation": 25,
+        "run_depth_dependence_probe": 25,
+        "inspect_retract_hysteresis_and_bsa_passivation": 25,
+        "recalibrate_invols_on_glass": 25,
+    }
 
     def checkpoint_ids(self) -> list[str]:
         return [

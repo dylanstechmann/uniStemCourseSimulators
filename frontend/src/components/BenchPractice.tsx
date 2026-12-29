@@ -1,15 +1,17 @@
 import {
   Component,
-  lazy,
   Suspense,
+  useCallback,
   useEffect,
   useId,
   useMemo,
   useRef,
   useState,
   type ReactNode,
+  type RefObject,
 } from "react";
 import { api, errorMessage } from "../api";
+import { retryableLazy } from "../retryableLazy";
 import {
   benchCatalog,
   benchCategories,
@@ -38,9 +40,9 @@ import type {
   DegreeTrack,
 } from "../types";
 
-const PipetteBench3D = lazy(() => import("./PipetteBench3D"));
-const AsepticBench3D = lazy(() => import("./AsepticBench3D"));
-const BenchSchematic = lazy(() => import("./BenchSchematic"));
+const PipetteBench3D = retryableLazy(() => import("./PipetteBench3D"));
+const AsepticBench3D = retryableLazy(() => import("./AsepticBench3D"));
+const BenchSchematic = retryableLazy(() => import("./BenchSchematic"));
 
 type Mode = "guided" | "practice";
 
@@ -419,11 +421,20 @@ export function BenchPractice({
     initialMatchedTrack?.id,
   );
   const lastProtocolIdPropRef = useRef<string | undefined>(protocolId);
+  const selectedProtocolIdRef = useRef<string | null>(selectedProtocolId);
+  selectedProtocolIdRef.current = selectedProtocolId;
+  const [pendingFocusProtocolId, setPendingFocusProtocolId] = useState<
+    string | null
+  >(null);
   const [error, setError] = useState("");
   const searchId = useId();
   const trackSelectId = useId();
   const searchInputRef = useRef<HTMLInputElement>(null);
   const trackSelectRef = useRef<HTMLSelectElement>(null);
+  const activeHeadingRef = useRef<HTMLElement>(null);
+  const handleHeadingFocused = useCallback(() => {
+    setPendingFocusProtocolId(null);
+  }, []);
 
   useEffect(() => {
     if (lastAppliedCourseFilterRef.current === validCourseFilterProp) {
@@ -437,6 +448,12 @@ export function BenchPractice({
     if (lastProtocolIdPropRef.current === protocolId) return;
     lastProtocolIdPropRef.current = protocolId;
     if (protocolId) {
+      if (
+        selectedProtocolIdRef.current &&
+        selectedProtocolIdRef.current !== protocolId
+      ) {
+        setPendingFocusProtocolId(protocolId);
+      }
       setSelectedProtocolId(protocolId);
     }
   }, [protocolId]);
@@ -645,6 +662,29 @@ export function BenchPractice({
       ? "All protocols"
       : (benchCategories.find((item) => item.id === category)?.label ??
         category);
+
+  function focusActiveProtocolHeading() {
+    if (activeHeadingRef.current) {
+      activeHeadingRef.current.focus();
+      activeHeadingRef.current.scrollIntoView?.();
+    } else if (selected) {
+      setPendingFocusProtocolId(selected.id);
+    }
+  }
+
+  function handleClearFilters() {
+    setQuery("");
+    setCategory("all");
+    if (activeCourseFilter) {
+      setActiveCourseFilter(null);
+      removeHashQueryParam("course", "/bench", selected?.id);
+    }
+    if (selectedTrack) {
+      setSelectedTrackId("all");
+      removeHashQueryParam("track", "/bench", selected?.id);
+    }
+    searchInputRef.current?.focus();
+  }
   return (
     <>
       <span className="eyebrow">Rehearse · decide · debrief</span>
@@ -786,41 +826,62 @@ export function BenchPractice({
         </div>
       )}
       {visibleProtocols.length > 0 && (
-        <nav
-          className="tabs study-tool-navigation"
-          aria-label="Bench protocols"
-        >
-          {visibleProtocols.map((item) => {
-            const linkParams = new URLSearchParams();
-            if (activeCourseFilter) {
-              linkParams.set("course", activeCourseFilter);
-            }
-            if (selectedTrack) {
-              linkParams.set("track", selectedTrack.id);
-            }
-            const linkQuery = linkParams.toString();
-            return (
-              <a
-                key={item.id}
-                href={`#/bench/${encodeURIComponent(item.id)}${linkQuery ? `?${linkQuery}` : ""}`}
-                aria-current={selected?.id === item.id ? "page" : undefined}
-              >
-                {item.title}
-              </a>
-            );
-          })}
-        </nav>
+        <>
+          <a
+            className="skip-inline-link"
+            href="#active-bench-protocol"
+            onClick={(event) => {
+              event.preventDefault();
+              focusActiveProtocolHeading();
+            }}
+          >
+            Skip to active protocol
+          </a>
+          <nav
+            className="tabs study-tool-navigation"
+            aria-label="Bench protocols"
+          >
+            {visibleProtocols.map((item) => {
+              const linkParams = new URLSearchParams();
+              if (activeCourseFilter) {
+                linkParams.set("course", activeCourseFilter);
+              }
+              if (selectedTrack) {
+                linkParams.set("track", selectedTrack.id);
+              }
+              const linkQuery = linkParams.toString();
+              return (
+                <a
+                  key={item.id}
+                  href={`#/bench/${encodeURIComponent(item.id)}${linkQuery ? `?${linkQuery}` : ""}`}
+                  aria-current={selected?.id === item.id ? "page" : undefined}
+                >
+                  {item.title}
+                </a>
+              );
+            })}
+          </nav>
+        </>
       )}
       {protocols.length > 0 && visibleProtocols.length === 0 && (
-        <p className="muted" role="status">
-          No bench protocols match{" "}
-          {normalizedQuery ? `“${query.trim()}”` : "the current filter"}
-          {activeCourseTitle ? ` in ${activeCourseTitle}` : ""}
-          {selectedTrack ? ` in ${selectedTrack.title}` : ""}
-          {category !== "all" ? ` in ${activeCategoryLabel}` : ""}. Clear the
-          search or switch categories to browse all {protocols.length}{" "}
-          protocols.
-        </p>
+        <div className="empty-filter-state">
+          <p className="muted" role="status">
+            No bench protocols match{" "}
+            {normalizedQuery ? `“${query.trim()}”` : "the current filter"}
+            {activeCourseTitle ? ` in ${activeCourseTitle}` : ""}
+            {selectedTrack ? ` in ${selectedTrack.title}` : ""}
+            {category !== "all" ? ` in ${activeCategoryLabel}` : ""}. Clear the
+            search or switch categories to browse all {protocols.length}{" "}
+            protocols.
+          </p>
+          <button
+            type="button"
+            className="catalog-clear-filters"
+            onClick={handleClearFilters}
+          >
+            Clear filters
+          </button>
+        </div>
       )}
       {visibleProtocols.length > 0 && !selectedInVisible && selected && (
         <p className="muted" role="status">
@@ -838,6 +899,9 @@ export function BenchPractice({
           key={`${selected.id}:${runnerQuery}`}
           id={selected.id}
           initialQuery={runnerQuery}
+          headingRef={activeHeadingRef}
+          shouldFocusHeading={pendingFocusProtocolId === selected.id}
+          onHeadingFocused={handleHeadingFocused}
         />
       )}
       {selectedRelatedCourses.length > 0 && (
@@ -861,9 +925,15 @@ export function BenchPractice({
 function ProtocolRunner({
   id,
   initialQuery,
+  headingRef,
+  shouldFocusHeading,
+  onHeadingFocused,
 }: {
   id: string;
   initialQuery?: string;
+  headingRef?: RefObject<HTMLElement | null>;
+  shouldFocusHeading?: boolean;
+  onHeadingFocused?: () => void;
 }) {
   const [initialParams] = useState(() => parseInitialBenchQuery(initialQuery));
   const [protocol, setProtocol] = useState<BenchProtocol | null>(null);
@@ -880,13 +950,44 @@ function ProtocolRunner({
   const seedId = useId();
   const run = session?.run ?? null;
   const actions = session?.actions ?? [];
+  const assignHeadingRef = useCallback(
+    (node: HTMLElement | null) => {
+      if (headingRef) {
+        headingRef.current = node;
+      }
+    },
+    [headingRef],
+  );
 
   useEffect(() => {
+    let active = true;
     api
       .benchProtocol(id)
-      .then(setProtocol)
-      .catch((reason) => setError(errorMessage(reason)));
+      .then((data) => {
+        if (active) setProtocol(data);
+      })
+      .catch((reason) => {
+        if (active) setError(errorMessage(reason));
+      });
+    return () => {
+      active = false;
+    };
   }, [id]);
+
+  const loadingHadFocusRef = useRef(false);
+
+  useEffect(() => {
+    if (
+      (protocol || error) &&
+      (shouldFocusHeading || loadingHadFocusRef.current)
+    ) {
+      loadingHadFocusRef.current = false;
+      headingRef?.current?.focus();
+      if (shouldFocusHeading) {
+        onHeadingFocused?.();
+      }
+    }
+  }, [protocol, error, shouldFocusHeading, headingRef, onHeadingFocused]);
 
   async function submit(
     next: BenchAction[],
@@ -926,18 +1027,41 @@ function ProtocolRunner({
 
   if (!protocol) {
     return error ? (
-      <p className="error" role="alert">
+      <p
+        id="active-bench-protocol"
+        ref={assignHeadingRef}
+        tabIndex={-1}
+        className="error"
+        role="alert"
+      >
         {error}
       </p>
     ) : (
-      <p role="status">Loading protocol…</p>
+      <p
+        id="active-bench-protocol"
+        ref={assignHeadingRef}
+        tabIndex={-1}
+        role="status"
+        onFocus={() => {
+          loadingHadFocusRef.current = true;
+        }}
+        onBlur={(event) => {
+          if (event.currentTarget.isConnected) {
+            loadingHadFocusRef.current = false;
+          }
+        }}
+      >
+        Loading protocol…
+      </p>
     );
   }
 
   return (
-    <section className="bench" aria-labelledby="bench-title">
+    <section className="bench" aria-labelledby="active-bench-protocol">
       <div className="card">
-        <h2 id="bench-title">{protocol.title}</h2>
+        <h2 id="active-bench-protocol" ref={assignHeadingRef} tabIndex={-1}>
+          {protocol.title}
+        </h2>
         <p>{protocol.summary}</p>
         <p>
           <strong>Scenario.</strong> {protocol.scenario}
