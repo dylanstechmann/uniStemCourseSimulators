@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import copy
 import math
 import random
 
@@ -42,6 +41,10 @@ THERMAL_POINTS = 24
 
 class CryopreservationVitrificationTriageModel(ProtocolModel):
     protocol_id = "cryopreservation-vitrification-and-warming-triage"
+    latest_only_readout_fields = {
+        "run_cpa_equilibration_osmotic_probe": "osmotic_volume_curve",
+        "run_vitrification_cooling_warming_sweep": "thermal_trace",
+    }
 
     def checkpoint_ids(self) -> list[str]:
         return [
@@ -930,32 +933,6 @@ class CryopreservationVitrificationTriageModel(ProtocolModel):
             f"Selected corrective action '{action}' (expected '{expected_action}'; requires complete vitrification diagnostics and safe standby park).",
         )
         return results
-
-    def present_view(self, view: dict) -> dict:
-        """Keep bulky 24-pt osmotic and thermal trace arrays only on the latest sweeps."""
-        copied = copy.deepcopy(view)
-        log = copied.get("log")
-        if not isinstance(log, list):
-            return copied
-        last_cpa_idx: int | None = None
-        last_warm_idx: int | None = None
-        for idx, entry in enumerate(log):
-            name = entry.get("name")
-            if name == "run_cpa_equilibration_osmotic_probe":
-                last_cpa_idx = idx
-            elif name == "run_vitrification_cooling_warming_sweep":
-                last_warm_idx = idx
-        for idx, entry in enumerate(log):
-            name = entry.get("name")
-            if name == "run_cpa_equilibration_osmotic_probe" and idx != last_cpa_idx:
-                for event in entry.get("events", []):
-                    if event.get("kind") == "readout" and isinstance(event.get("data"), dict):
-                        event["data"].pop("osmotic_volume_curve", None)
-            elif name == "run_vitrification_cooling_warming_sweep" and idx != last_warm_idx:
-                for event in entry.get("events", []):
-                    if event.get("kind") == "readout" and isinstance(event.get("data"), dict):
-                        event["data"].pop("thermal_trace", None)
-        return copied
 
     def reveal(self, state: dict) -> list[str]:
         h = state["hidden"]

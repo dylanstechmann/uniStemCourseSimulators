@@ -7,6 +7,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from courselab import enrollments as enrollments_module
+from courselab import evidence_queries as evidence_queries_module
 from courselab import graded_views as graded_views_module
 from courselab import retrieval_queries as retrieval_queries_module
 from courselab import retrieval_routes as retrieval_routes_module
@@ -1866,7 +1867,7 @@ def test_chunked_batch_queries_match_unchunked_responses(app, guest, content_roo
 
         monkeypatch.setattr(retrieval_queries_module, "_COURSE_ID_CHUNK_SIZE", 1)
         monkeypatch.setattr(enrollments_module, "_PROGRESS_CHUNK_SIZE", 1)
-        monkeypatch.setattr(enrollments_module, "_ATTEMPT_PAIR_CHUNK_SIZE", 1)
+        monkeypatch.setattr(evidence_queries_module, "_ATTEMPT_PAIR_CHUNK_SIZE", 1)
         monkeypatch.setattr(graded_views_module, "_ARCHIVE_KEY_CHUNK_SIZE", 1)
 
         with count_sql(app.state.engine) as review_stmts:

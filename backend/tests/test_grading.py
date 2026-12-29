@@ -1,4 +1,5 @@
 import base64
+import time
 
 import pytest
 from pydantic import ValidationError
@@ -11,6 +12,7 @@ from courselab.grading import (
     question_spec_digest,
 )
 from courselab.schemas import AttemptRequest
+from courselab.units import UnitParseError, parse_unit
 
 
 def numeric(unit_required=True):
@@ -108,11 +110,22 @@ def test_significant_figure_requirement_is_checked_after_numeric_tolerance(respo
     ("1.41", 1.4142156862745099, 1e-6, "", "insufficient_precision"),
     ("1.414", 1.4142156862745099, 1e-6, "", "insufficient_precision"),
     ("1.4142", 1.4142156862745099, 1e-6, "", "insufficient_precision"),
+    ("1.410", 1.4142156862745099, 1e-6, "", "numerical_mismatch"),
     ("1.42", 1.4142156862745099, 1e-6, "", "numerical_mismatch"),
     ("1", 1.4142156862745099, 1e-6, "", "numerical_mismatch"),
     ("0", 0.001, 1e-6, "", "numerical_mismatch"),
+    ("-1.41", -1.4142156862745099, 1e-6, "", "insufficient_precision"),
+    ("1.4e3", 1414.2, 0.5, "", "insufficient_precision"),
     ("1400", 1414.2, 0.5, "", "insufficient_precision"),
     ("0.0014 mol/min", 1.414, 1e-4, "mmol/min", "insufficient_precision"),
+    ("1.0", 0.96, 1e-6, "", "numerical_mismatch"),
+    ("100.", 99.6, 1e-6, "", "numerical_mismatch"),
+    ("1.0", 0.996, 1e-6, "", "insufficient_precision"),
+    ("1.0", 1.04, 1e-6, "", "insufficient_precision"),
+    ("100.", 99.96, 1e-6, "", "insufficient_precision"),
+    ("-1.0", -0.96, 1e-6, "", "numerical_mismatch"),
+    ("-1.0", -0.996, 1e-6, "", "insufficient_precision"),
+    ("-1.0", -1.04, 1e-6, "", "insufficient_precision"),
 ])
 def test_insufficient_precision_diagnosis_is_feedback_only(response, answer, tolerance, unit, diagnosis):
     item = numeric()
@@ -126,6 +139,95 @@ def test_insufficient_precision_diagnosis_is_feedback_only(response, answer, tol
     assert result.feedback.diagnosis == diagnosis
     if diagnosis == "insufficient_precision":
         assert "more digits" in result.feedback.next_step.lower()
+
+
+def test_insufficient_precision_respects_significant_figures_and_allow_precision_hint():
+    item = numeric()
+    item["solution_spec"].update(
+        answer=1.414, tolerance=0.0001, unit="", unit_required=False, significant_figures=3
+    )
+    met_sig_figs = grade(item, AttemptRequest(response="1.41"))
+    assert met_sig_figs.correct is False
+    assert met_sig_figs.score == 0
+    assert met_sig_figs.feedback.diagnosis == "numerical_mismatch"
+
+    item["solution_spec"]["significant_figures"] = 4
+    fewer_sig_figs = grade(item, AttemptRequest(response="1.41"))
+    assert fewer_sig_figs.correct is False
+    assert fewer_sig_figs.feedback.diagnosis == "insufficient_precision"
+
+    suppressed = grade(item, AttemptRequest(response="1.41"), allow_precision_hint=False)
+    assert suppressed.correct is False
+    assert suppressed.score == 0
+    assert suppressed.feedback.diagnosis == "numerical_mismatch"
+    assert "more digits" not in suppressed.feedback.next_step.lower()
+
+
+@pytest.mark.parametrize(("response", "answer", "diagnosis"), [
+    ("100000000000000000000000000010", 10**29 + 6, "insufficient_precision"),
+    ("-100000000000000000000000000010", -(10**29 + 6), "insufficient_precision"),
+    ("1.0000000000000000000000000000e29", 10**29 - 4, "numerical_mismatch"),
+    ("-1.0000000000000000000000000000e29", -(10**29 - 4), "numerical_mismatch"),
+])
+def test_insufficient_precision_preserves_over_28_digit_values_with_copy_abs(
+    response, answer, diagnosis
+):
+    item = numeric(unit_required=False)
+    item["solution_spec"].update(answer=answer, tolerance=0, unit="", unit_required=False)
+    result = grade(item, AttemptRequest(response=response))
+    assert result.correct is False
+    assert result.score == 0
+    assert result.feedback.diagnosis == diagnosis
+
+
+def test_unit_parser_and_grader_reject_exponential_scale_and_nesting_dos():
+    adversarial_units = [
+        ("(((((eV/J)^9)^9)^9)^9)", "Unit nesting depth exceeds"),
+        ("((((eV/J)^9)^9)^9)", "Unit scale exceeds"),
+        ("(((%^9)^9)^9)", "Unit scale exceeds"),
+        ("eV*eV*eV", "Unit scale exceeds"),
+    ]
+    for expr, pattern in adversarial_units:
+        start = time.perf_counter()
+        with pytest.raises(UnitParseError, match=pattern):
+            parse_unit(expr)
+        elapsed_ms = (time.perf_counter() - start) * 1000
+        assert elapsed_ms < 500.0, f"{expr} took {elapsed_ms:.2f} ms"
+
+    # Positive boundary assertions: max nesting depth (4) and parallel parenthesized groups succeed.
+    assert parse_unit("((((m))))") == parse_unit("m")
+    assert parse_unit("(m)*(s)*(kg)*(A)*(K)") == parse_unit("m*s*kg*A*K")
+
+    for req in (
+        AttemptRequest(response="80", unit="(((((eV/J)^9)^9)^9)^9)"),
+        AttemptRequest(response="80", unit="(((%^9)^9)^9)"),
+        AttemptRequest(response="80 m*((((eV/J)^9)^9)^9)"),
+        AttemptRequest(response="80 m*(((%^9)^9)^9)"),
+    ):
+        start = time.perf_counter()
+        result = grade(numeric(), req)
+        elapsed_ms = (time.perf_counter() - start) * 1000
+        assert result.correct is False
+        assert result.score == 0
+        assert result.feedback.diagnosis == "unit_mistake"
+        assert elapsed_ms < 500.0, f"{req} took {elapsed_ms:.2f} ms"
+
+
+def test_huge_stacked_exponent_and_long_numeric_response_fail_closed():
+    huge_stacked = "1e" + "9" * 4301 + "e1"
+    assert _normalize_numeric_text(huge_stacked) == huge_stacked
+    short_oversized_stacked = "1e" + "9" * 7 + "e+1"
+    assert _normalize_numeric_text(short_oversized_stacked) == short_oversized_stacked
+    for response in (
+        huge_stacked,
+        short_oversized_stacked,
+        "1" + "0" * 200,
+        "1" + "0" * 260,
+    ):
+        result = grade(numeric(False), AttemptRequest(response=response))
+        assert result.correct is False
+        assert result.score == 0
+        assert result.feedback.diagnosis == "malformed_response"
 
 
 def power_item():
@@ -1011,3 +1113,87 @@ def test_numeric_grading_strips_blank_and_whitespace_field_units():
     assert not blank_rad.correct and blank_rad.feedback.diagnosis == "unit_mistake"
     valid_rad = grade(rad_q, AttemptRequest(response="1.5", unit=" rad "))
     assert valid_rad.correct
+
+
+def test_data_interpretation_insufficient_precision_precedence_partial_and_suppression():
+    item = data_interpretation()
+    item["solution_spec"]["field_specs"][0] = {
+        "id": "difference",
+        "type": "numeric",
+        "answer": 1.4142,
+        "unit": "μM",
+        "tolerance": 1e-5,
+        "unit_required": True,
+        "dimensions": {"length": -3, "amount": 1},
+    }
+
+    # Partial credit: conclusion correct, numeric field rounded too early.
+    partial = grade(item, AttemptRequest(response={"difference": "1.41 μM", "conclusion": "0"}))
+    assert partial.score == 1 and not partial.correct
+    assert partial.feedback.diagnosis == "data_interpretation_partial"
+    assert partial.feedback.components[0].diagnosis == "insufficient_precision"
+
+    # Zero credit: parent diagnosis inherits insufficient_precision over incorrect_result.
+    zero = grade(item, AttemptRequest(response={"difference": "1.41 μM", "conclusion": "1"}))
+    assert zero.score == 0 and not zero.correct
+    assert zero.feedback.diagnosis == "insufficient_precision"
+    assert zero.feedback.components[0].diagnosis == "insufficient_precision"
+
+    # Precedence: numerical_mismatch takes priority over insufficient_precision when both fail.
+    two_numeric = {
+        "type": "data_interpretation",
+        "points": 2,
+        "prompt": "Compute two independent concentrations.",
+        "response_fields": [
+            {"id": "first", "type": "numeric", "prompt": "First concentration.", "unit": "μM", "points": 1},
+            {"id": "second", "type": "numeric", "prompt": "Second concentration.", "unit": "μM", "points": 1},
+        ],
+        "solution_spec": {
+            "field_specs": [
+                {"id": "first", "type": "numeric", "answer": 1.4142, "unit": "μM", "tolerance": 1e-5, "unit_required": True},
+                {"id": "second", "type": "numeric", "answer": 5.0, "unit": "μM", "tolerance": 0.01, "unit_required": True},
+            ]
+        },
+        "feedback": {"hint": "Check both values.", "lesson_ids": ["data-summary"]},
+    }
+    precedence = grade(two_numeric, AttemptRequest(response={"first": "1.41 μM", "second": "9.0 μM"}))
+    assert precedence.score == 0
+    assert precedence.feedback.diagnosis == "numerical_mismatch"
+    assert [c.diagnosis for c in precedence.feedback.components] == [
+        "insufficient_precision",
+        "numerical_mismatch",
+    ]
+
+    # allow_precision_hint=False threads through fielded, CSV upload, and graph graders.
+    suppressed_di = grade(
+        item,
+        AttemptRequest(response={"difference": "1.41 μM", "conclusion": "1"}),
+        allow_precision_hint=False,
+    )
+    assert suppressed_di.feedback.diagnosis == "numerical_mismatch"
+    assert suppressed_di.feedback.components[0].diagnosis == "numerical_mismatch"
+
+    csv_item = csv_upload_question()
+    csv_item["solution_spec"]["validation_spec"]["checks"][1]["answer"] = 1.4142
+    csv_item["solution_spec"]["validation_spec"]["checks"][1]["tolerance"] = 1e-5
+    csv_text = "condition,replicate_count,mean_signal\nvehicle,4,1.41\ninhibitor,4,2.75\n"
+    assert grade(csv_item, upload_request(csv_text)).feedback.components[1].diagnosis == "insufficient_precision"
+    assert (
+        grade(csv_item, upload_request(csv_text), allow_precision_hint=False)
+        .feedback.components[1]
+        .diagnosis
+        == "numerical_mismatch"
+    )
+
+    g_item = graph_response()
+    g_item["solution_spec"]["points"][0]["y"] = 1.4142
+    g_item["solution_spec"]["points"][0]["y_tolerance"] = 1e-5
+    g_resp = correct_graph_response()
+    g_resp["vehicle_y"] = "1.41"
+    assert grade(g_item, AttemptRequest(response=g_resp)).feedback.components[1].diagnosis == "insufficient_precision"
+    assert (
+        grade(g_item, AttemptRequest(response=g_resp), allow_precision_hint=False)
+        .feedback.components[1]
+        .diagnosis
+        == "numerical_mismatch"
+    )

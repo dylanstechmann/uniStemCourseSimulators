@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import copy
 import math
 import random
 
@@ -34,6 +33,11 @@ TRACE_POINTS = 24
 
 class RoboticsKalmanComplianceTriageModel(ProtocolModel):
     protocol_id = "robotics-kalman-imu-and-compliance-triage"
+    latest_only_readout_fields = {
+        "run_kalman_innovation_nis_audit": "innovation_trace",
+        "sweep_encoder_step_latency": "step_response",
+        "probe_compliant_contact_force": "force_trace",
+    }
 
     def checkpoint_ids(self) -> list[str]:
         return [
@@ -903,39 +907,6 @@ class RoboticsKalmanComplianceTriageModel(ProtocolModel):
             f"Selected corrective action '{action}' (expected '{expected_action}'; requires complete estimator/compliance diagnostics and safe E-stop park).",
         )
         return results
-
-    def present_view(self, view: dict) -> dict:
-        """Keep bulky innovation, step-response, and force arrays only on the latest sweeps."""
-        copied = copy.deepcopy(view)
-        log = copied.get("log")
-        if not isinstance(log, list):
-            return copied
-        last_nis_idx: int | None = None
-        last_lat_idx: int | None = None
-        last_con_idx: int | None = None
-        for idx, entry in enumerate(log):
-            name = entry.get("name")
-            if name == "run_kalman_innovation_nis_audit":
-                last_nis_idx = idx
-            elif name == "sweep_encoder_step_latency":
-                last_lat_idx = idx
-            elif name == "probe_compliant_contact_force":
-                last_con_idx = idx
-        for idx, entry in enumerate(log):
-            name = entry.get("name")
-            if name == "run_kalman_innovation_nis_audit" and idx != last_nis_idx:
-                for event in entry.get("events", []):
-                    if event.get("kind") == "readout" and isinstance(event.get("data"), dict):
-                        event["data"].pop("innovation_trace", None)
-            elif name == "sweep_encoder_step_latency" and idx != last_lat_idx:
-                for event in entry.get("events", []):
-                    if event.get("kind") == "readout" and isinstance(event.get("data"), dict):
-                        event["data"].pop("step_response", None)
-            elif name == "probe_compliant_contact_force" and idx != last_con_idx:
-                for event in entry.get("events", []):
-                    if event.get("kind") == "readout" and isinstance(event.get("data"), dict):
-                        event["data"].pop("force_trace", None)
-        return copied
 
     def reveal(self, state: dict) -> list[str]:
         h = state["hidden"]

@@ -12,6 +12,7 @@ from __future__ import annotations
 import math
 import random
 from abc import ABC, abstractmethod
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -90,6 +91,7 @@ class ProtocolModel(ABC):
     """Physics, error models and checkpoint rules for one protocol definition."""
 
     protocol_id: str
+    latest_only_readout_fields: Mapping[str, str] = {}
 
     def __init__(self, definition: dict):
         if definition["id"] != self.protocol_id:
@@ -109,6 +111,12 @@ class ProtocolModel(ABC):
                 f"{self.protocol_id}: checkpoints in definition {sorted(declared)} "
                 f"do not match model {sorted(self.checkpoint_ids())}"
             )
+        unknown_readout_actions = set(self.latest_only_readout_fields) - set(self.action_specs)
+        if unknown_readout_actions:
+            raise ProtocolInvalid(
+                f"{self.protocol_id}: latest_only_readout_fields references unknown "
+                f"action(s) {sorted(unknown_readout_actions)}"
+            )
 
     @abstractmethod
     def start(self, rng: random.Random) -> dict:
@@ -127,7 +135,9 @@ class ProtocolModel(ABC):
         """Checkpoint id -> (met, detail). None means the checkpoint did not apply in this run."""
 
     def present_view(self, view: dict) -> dict:
-        """Default identity presentation hook; models may return a display copy."""
+        """Default identity presentation hook; models with readout pruning return a display copy."""
+        if self.latest_only_readout_fields:
+            return keep_latest_readout_fields(view, self.latest_only_readout_fields)
         return view
 
     def reveal(self, state: dict) -> list[str]:
@@ -234,6 +244,55 @@ def run_state(model: ProtocolModel, seed: int, mode: str, actions: list[dict]) -
             "events": [event.view() for event in events],
         })
     return state, log
+
+
+def keep_latest_readout_fields(view: dict, action_fields: Mapping[str, str]) -> dict:
+    """Return a shallow display copy keeping specified readout trace fields only on each action's latest entry."""
+    copied = dict(view)
+    log = view.get("log")
+    if not isinstance(log, list):
+        return copied
+
+    last_index_by_action: dict[str, int] = {}
+    for idx, entry in enumerate(log):
+        if isinstance(entry, dict):
+            name = entry.get("name")
+            if name in action_fields:
+                last_index_by_action[name] = idx
+
+    new_log = list(log)
+    for idx, entry in enumerate(log):
+        if not isinstance(entry, dict):
+            continue
+        name = entry.get("name")
+        if name not in action_fields or idx == last_index_by_action.get(name):
+            continue
+        stripped_key = action_fields[name]
+        events = entry.get("events")
+        if not isinstance(events, list):
+            continue
+        new_events = None
+        for ev_idx, event in enumerate(events):
+            if (
+                isinstance(event, dict)
+                and event.get("kind") == "readout"
+                and isinstance(event.get("data"), dict)
+                and stripped_key in event["data"]
+            ):
+                if new_events is None:
+                    new_events = list(events)
+                new_event = dict(event)
+                new_event["data"] = {
+                    k: v for k, v in event["data"].items() if k != stripped_key
+                }
+                new_events[ev_idx] = new_event
+        if new_events is not None:
+            new_entry = dict(entry)
+            new_entry["events"] = new_events
+            new_log[idx] = new_entry
+
+    copied["log"] = new_log
+    return copied
 
 
 def round_significant(value: float, digits: int) -> float:
