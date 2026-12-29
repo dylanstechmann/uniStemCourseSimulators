@@ -324,8 +324,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return JSONResponse({"detail": "Database service error; retry later"}, status_code=500)
 
     @app.get("/api/v1/health")
-    def health(db: DB):
-        db.execute(select(1))
+    def health(request: Request, db: DB):
+        try:
+            db.execute(select(1))
+        except SQLAlchemyError as exc:
+            logger.error(
+                "health_check_failed reason=database_unavailable error_type=%s",
+                type(exc).__name__,
+            )
+            return JSONResponse({"status": "unavailable"}, status_code=503)
+        if not request.app.state.content.content_root.is_dir():
+            logger.error("health_check_failed reason=content_root_unavailable")
+            return JSONResponse({"status": "unavailable"}, status_code=503)
         return {"status": "ok", "programming_runner": "disabled", "llm_feedback": "disabled"}
 
     return app

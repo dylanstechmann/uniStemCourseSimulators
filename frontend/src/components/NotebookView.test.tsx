@@ -67,7 +67,9 @@ describe("cross-course notebook", () => {
       "vehicle",
     );
     await waitFor(() =>
-      expect(request).toHaveBeenLastCalledWith("vehicle", undefined, 0),
+      expect(request).toHaveBeenLastCalledWith("vehicle", undefined, 0, {
+        signal: expect.any(AbortSignal),
+      }),
     );
   });
 
@@ -90,13 +92,18 @@ describe("cross-course notebook", () => {
     ).toBeInTheDocument();
     await user.type(search, "missing");
     await waitFor(() =>
-      expect(request).toHaveBeenLastCalledWith("missing", course.id, 0),
+      expect(request).toHaveBeenLastCalledWith("missing", course.id, 0, {
+        signal: expect.any(AbortSignal),
+      }),
     );
     await user.click(screen.getByRole("button", { name: "Clear filters" }));
+    expect(search).toHaveFocus();
     expect(await screen.findByText("1 saved note")).toBeInTheDocument();
     expect(search).toHaveValue("");
     expect(courseFilter).toHaveValue("");
-    expect(request).toHaveBeenLastCalledWith("", undefined, 0);
+    expect(request).toHaveBeenLastCalledWith("", undefined, 0, {
+      signal: expect.any(AbortSignal),
+    });
     expect(screen.queryByRole("button", { name: "Clear filters" })).toBeNull();
   });
 
@@ -110,7 +117,9 @@ describe("cross-course notebook", () => {
     const search = screen.getByRole("searchbox");
     await user.type(search, "   ");
     await waitFor(() =>
-      expect(request).toHaveBeenLastCalledWith("   ", undefined, 0),
+      expect(request).toHaveBeenLastCalledWith("   ", undefined, 0, {
+        signal: expect.any(AbortSignal),
+      }),
     );
     expect(screen.getByText("1 saved note")).toBeInTheDocument();
     expect(screen.queryByText(/No notes match/)).toBeNull();
@@ -156,9 +165,9 @@ describe("cross-course notebook", () => {
     expect(await screen.findByText("50 saved notes")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Lesson 50" })).toBeInTheDocument();
     expect(request.mock.calls).toEqual([
-      ["", undefined, 0],
-      ["", undefined, 50],
-      ["", undefined, 0],
+      ["", undefined, 0, { signal: expect.any(AbortSignal) }],
+      ["", undefined, 50, { signal: expect.any(AbortSignal) }],
+      ["", undefined, 0, { signal: expect.any(AbortSignal) }],
     ]);
   });
 
@@ -317,5 +326,51 @@ describe("cross-course notebook", () => {
     } finally {
       URL.createObjectURL = originalCreateObjectURL;
     }
+  });
+
+  it("clarifies Download visible notes when paginated, restores focus after pagination, and aborts superseded requests", async () => {
+    const user = userEvent.setup();
+    const firstPage = {
+      ...page,
+      items: Array.from({ length: page.limit }, (_, index) => ({
+        ...page.items[0],
+        lesson_id: `note-${index + 1}`,
+        lesson_title: `Lesson ${index + 1}`,
+      })),
+      total: 65,
+      offset: 0,
+    };
+    const secondPage = {
+      ...page,
+      items: Array.from({ length: 15 }, (_, index) => ({
+        ...page.items[0],
+        lesson_id: `note-${index + 51}`,
+        lesson_title: `Lesson ${index + 51}`,
+      })),
+      total: 65,
+      offset: 50,
+    };
+    const signals: AbortSignal[] = [];
+    vi.spyOn(api, "notebook").mockImplementation(
+      async (_q, _cid, offset, options) => {
+        if (options?.signal) signals.push(options.signal);
+        return offset === 50 ? secondPage : firstPage;
+      },
+    );
+
+    render(
+      <NotebookView hasSession courses={[course]} needsVersionReview={false} />,
+    );
+    expect(
+      await screen.findByRole("button", {
+        name: "Download visible notes (.md)",
+      }),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "More notes" }));
+    const countHeading = await screen.findByText("65 saved notes");
+    await waitFor(() => expect(countHeading).toHaveFocus());
+    expect(signals.length).toBeGreaterThanOrEqual(2);
+    expect(signals[0].aborted).toBe(true);
   });
 });

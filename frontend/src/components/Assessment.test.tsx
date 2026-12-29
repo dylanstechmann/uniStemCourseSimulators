@@ -1329,4 +1329,51 @@ describe("formative assessment submission", () => {
     );
     expect(submitDimensionless).not.toHaveBeenCalled();
   });
+
+  it("keeps a persistent aria-live wrapper around FeedbackView and accepts extended inline units (superscripts, dot operator, 1/μm, 1/Ω)", async () => {
+    const user = userEvent.setup();
+    const submit = vi.fn().mockResolvedValue(attempt);
+    const { container } = render(
+      <Assessment
+        question={{
+          ...numericQuestion,
+          unit: "W⋅m⁻²",
+          unit_required: false,
+          significant_figures: 3,
+        }}
+        enabled
+        onSubmit={submit}
+      />,
+    );
+
+    // Persistent polite live region exists BEFORE submission
+    const liveWrapper = container.querySelector('[aria-live="polite"]');
+    expect(liveWrapper).not.toBeNull();
+    expect(liveWrapper?.textContent).toBe("");
+
+    const input = screen.getByLabelText("Numerical value");
+    for (const sample of [
+      "5.00 W⋅m⁻²",
+      "1.20 1/μm",
+      "3.50 m⁴",
+      "2.00 1/Ω",
+      "4.50 m⁺²",
+    ]) {
+      await user.clear(input);
+      await user.type(input, sample);
+      expect(
+        screen.getByText(/3 significant figures detected/),
+      ).toBeInTheDocument();
+    }
+
+    await user.click(
+      screen.getByRole("button", { name: "Submit practice response" }),
+    );
+    expect(submit).toHaveBeenCalledWith("4.50 m⁺²", undefined);
+    await waitFor(() =>
+      expect(liveWrapper).toHaveTextContent(
+        "Correct result. Reasoning has not been assessed.",
+      ),
+    );
+  });
 });

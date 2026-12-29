@@ -1,4 +1,10 @@
-"""Wave 20B canonical structural, coverage, prerequisite, safety, validator, and documentation tests for 26 goal-driven degree tracks."""
+"""Wave 20B-specific structural, coverage, disclaimer, validator, and documentation regression tests.
+
+Global live catalog totals (28 tracks / 110 courses / 87 tools / 50 benches),
+prerequisite DAG acyclicity, track stage monotonicity, global non-credential disclaimers,
+raw exponent/float scans, and global version citations are consolidated in
+tests/content/test_wave21_degree_tracks.py.
+"""
 
 from __future__ import annotations
 
@@ -124,23 +130,23 @@ def test_wave20_twenty_six_degree_tracks_schema_order_and_track_group_partition(
     jsonschema.Draft202012Validator(schema).validate(curriculum)
 
     tracks = curriculum.get("degree_tracks", [])
-    assert len(tracks) == 26
+    assert len(tracks) >= 26
     track_ids = tuple(track["id"] for track in tracks)
-    assert track_ids == EXPECTED_ORDERED_TRACK_IDS
+    assert track_ids[: len(EXPECTED_ORDERED_TRACK_IDS)] == EXPECTED_ORDERED_TRACK_IDS
 
     mission_set = set(MISSION_TRACK_IDS)
     missions = [t for t in tracks if t.get("track_group") == "mission"]
     disciplines = [t for t in tracks if t.get("track_group") == "discipline"]
-    assert len(missions) == 4
-    assert len(disciplines) == 22
-    assert {t["id"] for t in missions} == mission_set
-    assert {t["id"] for t in disciplines} == ALL_DISCIPLINE_TRACK_IDS
+    assert len(missions) >= 4
+    assert len(disciplines) >= 22
+    assert mission_set <= {t["id"] for t in missions}
+    assert ALL_DISCIPLINE_TRACK_IDS <= {t["id"] for t in disciplines}
 
     mission_projects = sum(len(t["hands_on_projects"]) for t in missions)
     discipline_projects = sum(len(t["hands_on_projects"]) for t in disciplines)
-    assert mission_projects == 11
-    assert discipline_projects == 66
-    assert mission_projects + discipline_projects == 77
+    assert mission_projects >= 11
+    assert discipline_projects >= 66
+    assert mission_projects + discipline_projects >= 77
 
 
 def test_all_106_authored_courses_covered_zero_catalog_only_and_wave20_placement():
@@ -148,8 +154,8 @@ def test_all_106_authored_courses_covered_zero_catalog_only_and_wave20_placement
     courses = _load_courses()
     bench_protocols = list((ROOT / "content/bench/protocols").glob("*.json"))
 
-    assert len(courses) == 106
-    assert len(bench_protocols) == 47
+    assert len(courses) >= 106
+    assert len(bench_protocols) >= 47
     assert WAVE20_NEW_COURSES <= set(courses)
     assert all(courses[cid]["maturity"] == "partial" for cid in courses)
     assert curriculum["catalog_only"] == []
@@ -356,7 +362,7 @@ def test_wave20_non_credential_disclaimers_safety_scope_and_projects():
                     set(project["course_ids"]) - track_courses,
                 )
 
-    assert len(seen_project_ids) == 77
+    assert len(seen_project_ids) >= 77
 
     neuro_text = tracks_by_id["track-neuroscience-neural-engineering-brain-longevity"][
         "non_credential_disclaimer"
@@ -414,15 +420,6 @@ def test_degree_tracks_markdown_matches_wave20_counts_tracks_and_all_versions():
     courses = _load_courses()
 
     for expected in (
-        "106 authored partial course packages",
-        "26 goal-driven degree tracks",
-        "4 Interdisciplinary Mission Tracks",
-        "22 Focused Discipline Degrees",
-        "**77** open-source cost-reducing hands-on projects",
-        "**83** deterministic Study Tools",
-        "**47** stateful Bench Practice simulations",
-        "106/106",
-        "(106 Total)",
         "### 3.21 `track-neuroscience-neural-engineering-brain-longevity`",
         "### 3.22 `track-computational-engineering-rf-multiphysics-simulation`",
     ):

@@ -182,6 +182,45 @@ const categorySpecs: StudyToolSpec[] = [
       posField("kGlassWmK", "Vitrified conductivity k (W/(m·K))", "0.5"),
     ],
   },
+  {
+    id: "pkpd-two-compartment-emax",
+    equationTex:
+      "\\begin{gathered} k_{10} = \\frac{CL}{V_1}, \\quad k_{12} = \\frac{Q}{V_1}, \\quad k_{21} = \\frac{Q}{V_2}, \\quad \\alpha,\\beta = \\frac{(k_{10} + k_{12} + k_{21}) \\pm \\sqrt{\\Delta}}{2} \\\\ C_1(t) = A e^{-\\alpha t} + B e^{-\\beta t}, \\quad V_{ss} = V_1 + V_2, \\quad \\mathrm{AUC}_{0\\to\\infty} = \\frac{D}{CL}, \\quad E(t) = \\frac{E_{\\max}\\,C_1(t)^n}{EC_{50}^n + C_1(t)^n} \\end{gathered}",
+    assumptions:
+      "Exact linear two-compartment IV bolus pharmacokinetic solution (central elimination CL from V₁ and reversible intercompartmental clearance Q between V₁ and V₂, yielding exact macro exponents α > k₂₁ > β > 0 and steady-state volume V_ss = V₁ + V₂) coupled to an instantaneous direct-effect Hill E_max pharmacodynamic curve. Limitations: omits oral absorption lag and first-pass metabolism, Michaelis–Menten nonlinear clearance, plasma-protein binding shifts, effect-compartment hysteresis (k_e0), target-mediated drug disposition (TMDD), active metabolites, and inter-individual variability. Synthetic probe teaching model only — non-operational, NOT human clinical pharmacokinetics, therapeutic dosing, or medical guidance.",
+    fields: [
+      posField("doseMg", "Synthetic IV bolus dose D (mg)", "100"),
+      posField("v1L", "Central volume V₁ (L)", "10"),
+      posField("clLh", "Elimination clearance CL (L/h)", "2.5"),
+      posField("qLh", "Intercompartmental clearance Q (L/h)", "5.0"),
+      posField("v2L", "Peripheral volume V₂ (L)", "25"),
+      posField("eMaxPct", "Hill maximal effect E_max (%)", "100", 1000),
+      posField("ec50MgL", "Half-maximal concentration EC₅₀ (mg/L)", "2.0"),
+      boundedField("hillN", "Hill coefficient n", "1.5", 0.1, 10),
+      nonNegField("timeH", "Evaluation time t (h)", "6"),
+    ],
+  },
+  {
+    id: "hydrogel-flory-rehner-bioink-shear",
+    equationTex:
+      "\\begin{gathered} Q_v = \\frac{1}{v_{2,s}}, \\quad \\xi = v_{2,s}^{-1/3}\\, l \\sqrt{\\frac{2 C_n M_c}{M_r}}, \\quad C_d = \\max\\!\\left(0,\\; D_p \\ln\\frac{E}{E_c}\\right) \\\\ \\dot{\\gamma}_{w,\\mathrm{app}} = \\frac{4 Q}{\\pi R^3}, \\quad \\dot{\\gamma}_w = \\frac{3n + 1}{4n}\\,\\dot{\\gamma}_{w,\\mathrm{app}}, \\quad \\tau_w = K\\,\\dot{\\gamma}_w^{\\,n}, \\quad v_{\\mathrm{mean}} = \\frac{Q}{\\pi R^2} \\end{gathered}",
+    assumptions:
+      "Equilibrium Canal–Peppas hydrogel mesh size ξ = v₂,s^(−1/3)·l·√(2 C_n M_c / M_r) (using the two-backbone-bonds-per-repeat-unit convention and volumetric swelling ratio Q_v = 1/v₂,s), Jacobs Beer–Lambert DLP photopolymerization working curve C_d = max(0, D_p ln(E/E_c)) (zero cure below critical gelation exposure E_c), and steady fully developed isothermal laminar power-law (zero-yield-stress Herschel–Bulkley) capillary extrusion through a rigid cylindrical nozzle with Weissenberg–Rabinowitsch wall shear correction γ̇_w = ((3n + 1)/(4n))·(4Q/(πR³)). Limitations: omits Flory–Huggins χ(v₂,s) interaction solving, non-ideal dangling chain ends and entanglements, oxygen inhibition and radical diffusion blurring in DLP curing, finite bioink yield stress τ₀ and wall slip, extensional entry pressure drop in tapered nozzles, and cell-viability exposure-duration coupling. Synthetic polymer and biofabrication teaching model only — non-operational, not clinical bioprinting, implant qualification, or medical-device sterilization sign-off.",
+    fields: [
+      posField("v2s", "Swollen polymer volume fraction v₂,s (0–1)", "0.08", 1),
+      posField("mcGmol", "Crosslink molar mass M_c (g/mol)", "4400"),
+      posField("mrGmol", "Repeat-unit molar mass M_r (g/mol)", "44"),
+      posField("cN", "Flory characteristic ratio C_n", "4.0"),
+      posField("bondLengthNm", "Backbone bond length l (nm)", "0.146"),
+      posField("dpUm", "DLP penetration depth D_p (μm)", "120"),
+      posField("ecMjCm2", "Critical exposure E_c (mJ/cm²)", "12"),
+      posField("doseMjCm2", "Applied exposure dose E (mJ/cm²)", "30"),
+      posField("consistencyK", "Bioink consistency K (Pa·sⁿ)", "8.0"),
+      posField("flowIndexN", "Power-law flow index n (0 < n ≤ 2)", "0.45", 2),
+      posField("flowRateUlS", "Extrusion flow rate Q (μL/s)", "5.0"),
+      posField("nozzleRadiusUm", "Nozzle inner radius R (μm)", "200"),
+    ],
+  },
 ];
 
 const specs: StudyTool[] = hydrateCategoryTools("regenerative", categorySpecs);
@@ -450,6 +489,100 @@ function calculate(
         resultRow("Warming vitrification margin B_w/CWR", warmMargin, "×"),
         resultRow("Spherical conduction gradient ΔT_rad", deltaTRad, "K"),
         resultRow("Radius at 40 K screening gradient R_40", rLimit40Mm, "mm"),
+      ];
+      break;
+    }
+    case "pkpd-two-compartment-emax": {
+      const k10 = values.clLh / values.v1L;
+      const k12 = values.qLh / values.v1L;
+      const k21 = values.qLh / values.v2L;
+      const sumK = k10 + k12 + k21;
+      const prodK = k10 * k21;
+      const disc = (k10 - k21) * (k10 - k21) + k12 * (k12 + 2 * k10 + 2 * k21);
+      if (
+        !Number.isFinite(sumK) ||
+        !Number.isFinite(prodK) ||
+        !Number.isFinite(disc) ||
+        disc <= 0
+      ) {
+        throw new Error(
+          "Two-compartment rate constants exceed the calculator’s numeric range. Adjust CL, Q, V₁, or V₂.",
+        );
+      }
+      const alpha = 0.5 * (sumK + Math.sqrt(disc));
+      const beta = prodK / alpha;
+      const diff = alpha - beta;
+      if (
+        !Number.isFinite(alpha) ||
+        !Number.isFinite(beta) ||
+        beta <= 0 ||
+        !Number.isFinite(diff) ||
+        diff <= 0
+      ) {
+        throw new Error(
+          "Macro rate constants α and β underflow or overflow in double precision. Adjust CL, Q, V₁, or V₂.",
+        );
+      }
+      const c0 = values.doseMg / values.v1L;
+      const ampA = (c0 * (alpha - k21)) / diff;
+      const ampB = (c0 * (k21 - beta)) / diff;
+      const c1 =
+        ampA * Math.exp(-alpha * values.timeH) +
+        ampB * Math.exp(-beta * values.timeH);
+      let effectPct = 0;
+      if (c1 > 0) {
+        if (c1 >= values.ec50MgL) {
+          effectPct =
+            values.eMaxPct / (1 + (values.ec50MgL / c1) ** values.hillN);
+        } else {
+          const rn = (c1 / values.ec50MgL) ** values.hillN;
+          effectPct = (values.eMaxPct * rn) / (1 + rn);
+        }
+      }
+      const tHalfBeta = Math.LN2 / beta;
+      const vSs = values.v1L + values.v2L;
+      const aucInf = values.doseMg / values.clLh;
+      result = [
+        resultRow("Distribution macro rate constant α", alpha, "h⁻¹"),
+        resultRow("Terminal macro rate constant β", beta, "h⁻¹"),
+        resultRow("Terminal half-life t₁/₂,β", tHalfBeta, "h"),
+        resultRow("Steady-state volume V_ss = V₁ + V₂", vSs, "L"),
+        resultRow("Total exposure AUC₀→∞ = D/CL", aucInf, "mg·h/L"),
+        resultRow("Central concentration C₁(t)", c1, "mg/L"),
+        resultRow("Hill pharmacodynamic effect E(t)", effectPct, "%"),
+      ];
+      break;
+    }
+    case "hydrogel-flory-rehner-bioink-shear": {
+      const qv = 1 / values.v2s;
+      const chainRatio = (2 * values.cN * values.mcGmol) / values.mrGmol;
+      if (!Number.isFinite(chainRatio) || chainRatio <= 0) {
+        throw new Error(
+          "Hydrogel chain ratio 2·C_n·M_c/M_r exceeds the calculator’s numeric range.",
+        );
+      }
+      const meshSizeNm =
+        values.v2s ** (-1 / 3) * values.bondLengthNm * Math.sqrt(chainRatio);
+      const cureDepthUm =
+        values.doseMjCm2 > values.ecMjCm2
+          ? values.dpUm * Math.log(values.doseMjCm2 / values.ecMjCm2)
+          : 0;
+      const rM = values.nozzleRadiusUm * 1e-6;
+      const qM3S = values.flowRateUlS * 1e-9;
+      const meanVelMmS = (qM3S / (Math.PI * rM * rM)) * 1e3;
+      const gammaAppS = (4 * qM3S) / (Math.PI * rM * rM * rM);
+      const rabinowitsch =
+        (3 * values.flowIndexN + 1) / (4 * values.flowIndexN);
+      const gammaTrueS = rabinowitsch * gammaAppS;
+      const wallShearPa = values.consistencyK * gammaTrueS ** values.flowIndexN;
+      result = [
+        resultRow("Volumetric swelling ratio Q_v = 1/v₂,s", qv),
+        resultRow("Estimated hydrogel mesh size ξ", meshSizeNm, "nm"),
+        resultRow("Beer–Lambert DLP cure depth C_d", cureDepthUm, "μm"),
+        resultRow("Apparent wall shear rate γ̇_w,app", gammaAppS, "s⁻¹"),
+        resultRow("Rabinowitsch true wall shear rate γ̇_w", gammaTrueS, "s⁻¹"),
+        resultRow("Power-law nozzle wall shear stress τ_w", wallShearPa, "Pa"),
+        resultRow("Mean extrusion velocity v_mean", meanVelMmS, "mm/s"),
       ];
       break;
     }

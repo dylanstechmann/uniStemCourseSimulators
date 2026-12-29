@@ -102,4 +102,67 @@ describe("public cumulative practice set", () => {
       ),
     ).toBeTruthy();
   });
+
+  it("matches previousAttempt only when both content_version and variant_id match", async () => {
+    const variantPracticeSet: PracticeAssessment = {
+      ...practiceSet,
+      questions: [
+        {
+          ...practiceSet.questions[0],
+          variant_id: "variant-b",
+        },
+      ],
+    };
+    vi.mocked(api.practiceAssessment).mockResolvedValue(variantPracticeSet);
+
+    const wrongVersionAttempt: Attempt = {
+      ...attempt,
+      id: "att-old-ver",
+      content_version: "0.8.0",
+      response: { response: 0, variant_id: "variant-b" },
+    };
+    const wrongVariantAttempt: Attempt = {
+      ...attempt,
+      id: "att-wrong-var",
+      content_version: "0.9.1",
+      response: { response: 0, variant_id: "variant-a" },
+    };
+    const matchingAttempt: Attempt = {
+      ...attempt,
+      id: "att-match",
+      content_version: "0.9.1",
+      response: { response: 0, variant_id: "variant-b" },
+    };
+
+    const { rerender } = render(
+      <PracticeAssessmentView
+        courseId="cell-biology"
+        assessmentId="week-8-review"
+        enabled
+        attempts={[wrongVersionAttempt, wrongVariantAttempt]}
+        onSubmit={vi.fn()}
+        onAppeal={vi.fn()}
+        onClose={vi.fn()}
+      />,
+    );
+    await screen.findByRole("heading", { name: variantPracticeSet.title });
+    expect(
+      screen.queryByText("Correct result. Reasoning has not been assessed."),
+    ).toBeNull();
+
+    rerender(
+      <PracticeAssessmentView
+        courseId="cell-biology"
+        assessmentId="week-8-review"
+        enabled
+        attempts={[wrongVersionAttempt, wrongVariantAttempt, matchingAttempt]}
+        onSubmit={vi.fn()}
+        onAppeal={vi.fn()}
+        onClose={vi.fn()}
+      />,
+    );
+    expect(
+      screen.getByText("Correct result. Reasoning has not been assessed."),
+    ).toBeInTheDocument();
+  });
 });

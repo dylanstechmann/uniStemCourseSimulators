@@ -238,11 +238,13 @@ describe("course schedule activity deep links", () => {
     expect(archivedCourseRequest).toHaveBeenCalledWith(
       "cell-biology",
       "0.34.0",
+      { signal: expect.any(AbortSignal) },
     );
     expect(archivedLessonRequest).toHaveBeenCalledWith(
       "cell-biology",
       "0.34.0",
       "lesson-one",
+      { signal: expect.any(AbortSignal) },
     );
     expect(currentCourseRequest).not.toHaveBeenCalled();
     expect(progressRequest).not.toHaveBeenCalled();
@@ -3111,5 +3113,182 @@ describe("course schedule activity deep links", () => {
     expect(
       screen.queryByRole("region", { name: "Graded assignment" }),
     ).toBeNull();
+  });
+
+  it("demotes syllabus headings inside <h2>Syllabus</h2> so only one <h1> exists on the page and omits aria-pressed on action-verb bookmark button", async () => {
+    const courseWithH1Syllabus: Course = {
+      ...course,
+      syllabus_markdown:
+        "# Foundations of Cell and Molecular Biology\n\n## Weekly Overview\n\nDetailed syllabus notes.",
+    };
+    vi.spyOn(api, "course").mockResolvedValue(courseWithH1Syllabus);
+
+    const { container } = render(
+      <CourseWorkspace
+        id={course.id}
+        showGradebook={false}
+        catalog={[courseWithH1Syllabus]}
+        enrolled={false}
+        hasSession
+        bookmarked
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    await screen.findByText("Detailed syllabus notes.");
+    expect(container.querySelectorAll("h1")).toHaveLength(1);
+    expect(
+      screen.getByRole("heading", {
+        name: "Foundations of Cell and Molecular Biology",
+        level: 3,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Weekly Overview", level: 4 }),
+    ).toBeInTheDocument();
+    const bookmarkBtn = screen.getByRole("button", { name: "Remove bookmark" });
+    expect(bookmarkBtn).not.toHaveAttribute("aria-pressed");
+  });
+
+  it("keeps gradebook intact and refreshes it instead of wiping to null when switching to gradebook while a practice attempt is in flight", async () => {
+    const user = userEvent.setup();
+    const courseWithLesson: Course = {
+      ...course,
+      modules: [
+        {
+          id: "mod-1",
+          title: "Module 1",
+          source_ids: [],
+          lessons: [
+            { id: "l1", title: "Lesson One", learning_objective_ids: [] },
+          ],
+        },
+      ],
+    };
+    const lessonWithQuestion: Lesson = {
+      id: "l1",
+      title: "Lesson One",
+      markdown: "Lesson body text.",
+      learning_objective_ids: [],
+      source_ids: [],
+      worked_example: "",
+      questions: [
+        {
+          id: "q1",
+          type: "single_choice",
+          prompt: "Pick the first option.",
+          options: ["Option A", "Option B"],
+          points: 1,
+          learning_objective_ids: [],
+          assessment_role: "formative",
+        },
+      ],
+      retrieval_cards: [],
+    };
+    vi.spyOn(api, "course").mockResolvedValue(courseWithLesson);
+    vi.spyOn(api, "lesson").mockResolvedValue(lessonWithQuestion);
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "progress").mockResolvedValue([]);
+    vi.spyOn(api, "reviewQueue").mockResolvedValue(reviewQueue);
+    vi.spyOn(api, "notes").mockResolvedValue([]);
+    vi.spyOn(api, "attempts").mockResolvedValue([]);
+    const gradebookSpy = vi
+      .spyOn(api, "gradebook")
+      .mockResolvedValueOnce(gradebook)
+      .mockResolvedValueOnce({ ...gradebook, attempt_count: 1, score: 1 });
+    vi.spyOn(api, "assessmentPlan").mockResolvedValue(assessmentPlan);
+    vi.spyOn(api, "gradedSubmissions").mockResolvedValue([]);
+
+    let resolveAttempt!: (
+      value: Awaited<ReturnType<typeof api.attempt>>,
+    ) => void;
+    vi.spyOn(api, "attempt").mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          resolveAttempt = resolve;
+        }),
+    );
+
+    const { rerender } = render(
+      <CourseWorkspace
+        id={courseWithLesson.id}
+        lessonId="l1"
+        showGradebook={false}
+        enrollmentVersion={courseWithLesson.version}
+        catalog={[courseWithLesson]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    await screen.findByRole("heading", { name: "Lesson One" });
+    await user.click(screen.getByLabelText("Option A"));
+    await user.click(
+      screen.getByRole("button", { name: "Submit practice response" }),
+    );
+
+    // Switch to Practice gradebook while api.attempt is still in flight
+    rerender(
+      <CourseWorkspace
+        id={courseWithLesson.id}
+        showGradebook
+        enrollmentVersion={courseWithLesson.version}
+        catalog={[courseWithLesson]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    expect(
+      await screen.findByText(gradebook.limitations, {}, { timeout: 5000 }),
+    ).toBeInTheDocument();
+    expect(gradebookSpy).toHaveBeenCalledTimes(1);
+
+    // Resolving the earlier lesson attempt must NOT wipe gradebook to null; it refreshes cleanly
+    await act(async () => {
+      resolveAttempt({
+        id: "att-in-flight",
+        course_id: courseWithLesson.id,
+        question_id: "q1",
+        content_version: courseWithLesson.version,
+        response: { response: 0 },
+        score: 1,
+        effective_score: 1,
+        max_score: 1,
+        appeal: null,
+        result: {
+          score: 1,
+          max_score: 1,
+          correct: true,
+          assessment_role: "formative",
+          grading_policy_version: "practice-v1",
+          feedback: {
+            diagnosis: "correct_result_reasoning_not_assessed",
+            misconception: null,
+            next_step: "Continue.",
+            lesson_id: "l1",
+            reasoning_assessed: false,
+            provisional: false,
+          },
+        },
+        objective_ids: [],
+        created_at: "2026-12-26T12:00:00Z",
+      });
+    });
+
+    await waitFor(() => expect(gradebookSpy).toHaveBeenCalledTimes(2));
+    expect(screen.getByText(gradebook.limitations)).toBeInTheDocument();
   });
 });

@@ -2,8 +2,8 @@ import { useRef, useState, type FormEvent } from "react";
 import { errorMessage } from "../api";
 import {
   countLexicalSignificantFigures,
+  hasFiniteNumericValue,
   isNumericUnitRequired,
-  normalizeNumericInput,
 } from "../questionValidation";
 import type { Appeal, Attempt, Question } from "../types";
 import { FeedbackView } from "./FeedbackView";
@@ -15,25 +15,6 @@ import {
   normalizeObjectResponse,
 } from "./QuestionInputShared";
 import { SignificantFigureCounter } from "./SignificantFigureCounter";
-
-// Mirrors NUMBER_WITH_UNIT_PATTERN in questionValidation.ts (including exponent
-// in group 1 so overflow values like `1e400 µmol/min` are rejected as non-finite).
-const NUMERIC_PREFIX_WITH_UNIT_PATTERN =
-  /^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(?:(?:[A-Za-zμµΩω°%]|1\/[A-Za-z])[A-Za-z0-9μµΩω°%·/⁻¹²³^*(). _-]*)?$/;
-
-function hasFiniteNumericValue(
-  raw: string,
-  allowTrailingUnit: boolean,
-): boolean {
-  const trimmed = raw.trim();
-  if (!trimmed) return false;
-  const normalized = normalizeNumericInput(trimmed);
-  if (!allowTrailingUnit) {
-    return Number.isFinite(Number(normalized));
-  }
-  const match = NUMERIC_PREFIX_WITH_UNIT_PATTERN.exec(normalized);
-  return match !== null && Number.isFinite(Number(match[1]));
-}
 
 export function Assessment({
   question,
@@ -468,9 +449,11 @@ export function Assessment({
           </p>
         )}
       </form>
+      <div aria-live="polite">
+        {submittedAttempt ? <FeedbackView attempt={submittedAttempt} /> : null}
+      </div>
       {submittedAttempt && (
         <>
-          <FeedbackView attempt={submittedAttempt} />
           {appeal ? (
             <section className="appeal-status" aria-label="Human review status">
               <h4>Human review · {appeal.status}</h4>

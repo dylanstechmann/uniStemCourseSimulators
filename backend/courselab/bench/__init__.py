@@ -36,10 +36,12 @@ from .engine import ActionRejected, ProtocolInvalid, ProtocolModel, replay
 from .enzyme_uvvis_triage import EnzymeUvVisTriageModel
 from .experimental_audit_triage import ExperimentalAuditTriageModel
 from .exposure import ExposureResponse
+from .flow_cytometry_facs_triage import FlowCytometryFacsTriageModel
 from .forced_oscillator_triage import ForcedOscillatorTriageModel
 from .gamma_mca_deadtime_triage import GammaMcaDeadtimeTriageModel
 from .hplc_column_triage import HplcColumnTriage
 from .hpsc_maintenance import HpscMaintenance
+from .hydrogel_dlp_bioprinter_triage import HydrogelDlpBioprinterTriageModel
 from .liquid_handler_calibration import AutonomousLiquidHandlerCalibration
 from .mass_spec_esi_triage import MassSpecEsiTriageModel
 from .media_prep import SupplementedMediumPreparation
@@ -56,6 +58,7 @@ from .rf_vna_emi_triage import RfVnaEmiTriageModel
 from .robotics_kalman_compliance_triage import (
     RoboticsKalmanComplianceTriageModel,
 )
+from .rtos_can_watchdog_triage import RtosCanWatchdogTriageModel
 from .semiconductor_mosfet_photodiode_triage import (
     SemiconductorMosfetPhotodiodeTriageModel,
 )
@@ -87,6 +90,8 @@ MODELS: dict[str, type[ProtocolModel]] = {
         RoboticsKalmanComplianceTriageModel,
         CryopreservationVitrificationTriageModel,
         UhvRgaCryostatTriageModel, RfVnaEmiTriageModel,
+        FlowCytometryFacsTriageModel, HydrogelDlpBioprinterTriageModel,
+        RtosCanWatchdogTriageModel,
     )
 }
 

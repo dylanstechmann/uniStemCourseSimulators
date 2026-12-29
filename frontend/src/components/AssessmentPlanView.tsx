@@ -108,10 +108,12 @@ export function AssessmentPlanView({
                         onClick={() => onOpenAssessment?.(assessment.id)}
                         disabled={
                           !onOpenAssessment ||
-                          assessment.schedule_status !== "open"
+                          assessment.schedule_status === "upcoming"
                         }
                       >
-                        Open assignment
+                        {assessment.schedule_status === "closed"
+                          ? "View results"
+                          : "Open assignment"}
                       </button>
                     ) : assessment.mode === "practice" &&
                       assessment.item_count > 0 ? (

@@ -61,4 +61,73 @@ describe("hemocytometer field", () => {
       params: { cell_id: "A-0", classification: "exclude" },
     });
   });
+
+  it("exposes group roles, active chamber aria-pressed state, distinct focus rings, and honors disabled/finished state", async () => {
+    const user = userEvent.setup();
+    const onAct = vi.fn();
+    const twoChamberRun: BenchRun = {
+      ...run(),
+      panels: [
+        {
+          title: "Microscope field: chamber A",
+          rows: [
+            ["Chambers loaded", "A, B"],
+            ["Visible cells", field],
+          ],
+        },
+      ],
+    };
+    const { container, rerender } = render(
+      <HemocytometerField
+        run={twoChamberRun}
+        busy={false}
+        disabled={false}
+        onAct={onAct}
+      />,
+    );
+
+    const chamberGroup = screen.getByRole("group", {
+      name: "Loaded counting chambers",
+    });
+    expect(chamberGroup).toBeInTheDocument();
+    const classificationGroup = screen.getByRole("group", {
+      name: "Cell classification",
+    });
+    expect(classificationGroup).toBeInTheDocument();
+
+    const chamberA = screen.getByRole("button", { name: "Chamber A" });
+    const chamberB = screen.getByRole("button", { name: "Chamber B" });
+    expect(chamberA).toHaveAttribute("aria-pressed", "true");
+    expect(chamberB).toHaveAttribute("aria-pressed", "false");
+    expect(container.querySelectorAll(".chamber-cell-focus-ring")).toHaveLength(
+      3,
+    );
+
+    await user.click(screen.getByRole("button", { name: /Cell A-0,/ }));
+    expect(
+      screen.getByRole("button", { name: "Include unstained" }),
+    ).toBeEnabled();
+
+    // Disabling via disabled prop or finished run locks chamber and classification actions
+    rerender(
+      <HemocytometerField
+        run={{ ...twoChamberRun, finished: true }}
+        busy={false}
+        disabled
+        onAct={onAct}
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Chamber A" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Chamber B" })).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "Include unstained" }),
+    ).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "Include stained" }),
+    ).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "Exclude boundary" }),
+    ).toBeDisabled();
+    expect(onAct).not.toHaveBeenCalled();
+  });
 });

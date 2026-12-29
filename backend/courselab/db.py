@@ -16,6 +16,7 @@ from sqlalchemy import (
     create_engine,
     false,
 )
+from sqlalchemy.engine import make_url
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 
@@ -390,12 +391,31 @@ class AppealReview(Base):
 
 
 def database(database_url: str):
-    kwargs = {"connect_args": {"check_same_thread": False}} if database_url.startswith("sqlite") else {}
+    url = make_url(database_url)
+    is_sqlite = url.get_backend_name() == "sqlite"
+    if is_sqlite:
+        kwargs = {"connect_args": {"check_same_thread": False}}
+    else:
+        kwargs = {
+            "pool_pre_ping": True,
+            "pool_recycle": 1800,
+            "pool_size": 10,
+            "max_overflow": 20,
+        }
     engine = create_engine(database_url, hide_parameters=True, **kwargs)
-    if database_url.startswith("sqlite"):
+    if is_sqlite:
         from sqlalchemy import event
 
+        is_memory = not url.database or url.database == ":memory:" or ":memory:" in database_url
+
         @event.listens_for(engine, "connect")
-        def sqlite_foreign_keys(connection, _):
-            connection.execute("PRAGMA foreign_keys=ON")
+        def sqlite_pragmas(connection, _):
+            cursor = connection.cursor()
+            try:
+                cursor.execute("PRAGMA foreign_keys=ON")
+                if not is_memory:
+                    cursor.execute("PRAGMA journal_mode=WAL")
+                    cursor.execute("PRAGMA busy_timeout=5000")
+            finally:
+                cursor.close()
     return engine, sessionmaker(engine, expire_on_commit=False)

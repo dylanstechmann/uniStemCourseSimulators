@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "systems-pharmacology-pkpd-drug-metabolism",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "sppk-1-card-1",
+      "lesson_id": "sppk-1",
+      "objective_ids": [
+        "sppk-1-obj-1"
+      ],
+      "front": "State the relationship between clearance CL, apparent volume V_d, rate constant k_e, and half-life t_1/2 in a linear one-compartment IV bolus model.",
+      "back": "k_e = CL / V_d and t_1/2 = ln(2) / k_e = 0.693 V_d / CL; CL and V_d are the primary physiological parameters while k_e and t_1/2 are hybrid ratios."
+    },
+    {
+      "id": "sppk-1-card-2",
+      "lesson_id": "sppk-1",
+      "objective_ids": [
+        "sppk-1-obj-2"
+      ],
+      "front": "How does total area under the concentration-time curve AUC_0_inf depend on Dose, CL, and V_d after a linear IV bolus?",
+      "back": "AUC_0_inf = Dose / CL, completely independent of V_d because total eliminated mass integrates to CL times AUC."
+    },
+    {
+      "id": "sppk-1-card-3",
+      "lesson_id": "sppk-1",
+      "objective_ids": [
+        "sppk-1-obj-2"
+      ],
+      "front": "What percentage of a linear IV bolus dose is eliminated after 1, 3, and 5 half-lives?",
+      "back": "50% after 1 half-life, 87.5% after 3 half-lives, and 96.875% after 5 half-lives via 100(1 − 2^(−n))."
+    },
+    {
+      "id": "sppk-1-card-4",
+      "lesson_id": "sppk-1",
+      "objective_ids": [
+        "sppk-1-obj-3"
+      ],
+      "front": "What does an apparent distribution volume V_d much larger than total body water physically signify?",
+      "back": "Extensive partitioning or binding into extravascular tissues lowers plasma concentration relative to total body amount (V_d = A_body / C_plasma)."
+    },
+    {
+      "id": "sppk-1-card-5",
+      "lesson_id": "sppk-1",
+      "objective_ids": [
+        "sppk-1-obj-1"
+      ],
+      "front": "Distinguish first-order elimination from zero-order elimination in compartmental kinetics.",
+      "back": "First-order elimination clears a constant fraction per unit time (rate = CL × C); zero-order clears a constant mass per unit time regardless of C."
+    },
+    {
+      "id": "sppk-2-card-1",
+      "lesson_id": "sppk-2",
+      "objective_ids": [
+        "sppk-2-obj-1"
+      ],
+      "front": "Write the steady-state concentration C_ss and time-course equation C(t) for a constant-rate IV infusion R_0 starting from zero.",
+      "back": "C_ss = R_0 / CL and C(t) = (R_0 / CL)(1 − exp(−k_e t)), reaching 50% of C_ss in 1 half-life and 90% in ~3.32 half-lives."
+    },
+    {
+      "id": "sppk-2-card-2",
+      "lesson_id": "sppk-2",
+      "objective_ids": [
+        "sppk-2-obj-1"
+      ],
+      "front": "Does doubling a constant-rate infusion R_0 shorten the time required to reach 90% of steady state in a linear compartment?",
+      "back": "No; doubling R_0 doubles C_ss, but the fractional approach time depends solely on elimination half-life t_1/2."
+    },
+    {
+      "id": "sppk-2-card-3",
+      "lesson_id": "sppk-2",
+      "objective_ids": [
+        "sppk-2-obj-2"
+      ],
+      "front": "How is the theoretical IV loading bolus mass D_L sized to achieve target C_ss immediately in one compartment?",
+      "back": "D_L = C_ss × V_d = R_0 / k_e, filling the apparent distribution volume immediately while maintenance infusion R_0 = CL × C_ss holds steady state."
+    },
+    {
+      "id": "sppk-2-card-4",
+      "lesson_id": "sppk-2",
+      "objective_ids": [
+        "sppk-2-obj-3"
+      ],
+      "front": "State the linear multiple-bolus steady-state accumulation ratio R_ac for dosing interval tau.",
+      "back": "R_ac = 1 / (1 − exp(−k_e τ)); when τ = t_1/2, R_ac equals exactly 2.00."
+    },
+    {
+      "id": "sppk-2-card-5",
+      "lesson_id": "sppk-2",
+      "objective_ids": [
+        "sppk-2-obj-3"
+      ],
+      "front": "At linear steady state under repeated intermittent inputs every tau, how does AUC_0_tau,ss relate to single-dose AUC_0_inf?",
+      "back": "By linear superposition, steady-state exposure over one interval AUC_0_tau,ss equals single-dose AUC_0_inf = Dose / CL exactly."
+    },
+    {
+      "id": "sppk-3-card-1",
+      "lesson_id": "sppk-3",
+      "objective_ids": [
+        "sppk-3-obj-1"
+      ],
+      "front": "Write the Bateman equation formula for peak time t_max after first-order oral absorption when k_a differs from k_e.",
+      "back": "t_max = ln(k_a / k_e) / (k_a − k_e), which is independent of dose and F in strictly linear pharmacokinetics."
+    },
+    {
+      "id": "sppk-3-card-2",
+      "lesson_id": "sppk-3",
+      "objective_ids": [
+        "sppk-3-obj-1"
+      ],
+      "front": "What simple expression gives peak concentration C_max at t_max in a linear one-compartment Bateman model?",
+      "back": "Setting dC/dt = 0 simplifies the Bateman curve at t_max to C_max = (F Dose / V_d) exp(−k_e t_max)."
+    },
+    {
+      "id": "sppk-3-card-3",
+      "lesson_id": "sppk-3",
+      "objective_ids": [
+        "sppk-3-obj-2"
+      ],
+      "front": "Express overall oral bioavailability F as the product of sequential gut and hepatic survival terms.",
+      "back": "F = f_a × F_G × F_H, combining fraction absorbed across gut lumen, gut-wall metabolic survival, and first-pass hepatic survival."
+    },
+    {
+      "id": "sppk-3-card-4",
+      "lesson_id": "sppk-3",
+      "objective_ids": [
+        "sppk-3-obj-2"
+      ],
+      "front": "How is absolute oral bioavailability F computed from dose-normalized oral and IV AUC data?",
+      "back": "F = (AUC_PO / Dose_PO) / (AUC_IV / Dose_IV) assuming linear, time-invariant clearance across both routes."
+    },
+    {
+      "id": "sppk-3-card-5",
+      "lesson_id": "sppk-3",
+      "objective_ids": [
+        "sppk-3-obj-3"
+      ],
+      "front": "Define flip-flop kinetics and explain how to resolve the (k_a, k_e) swap ambiguity.",
+      "back": "Flip-flop occurs when k_a < k_e so slow absorption governs the terminal oral slope; an independent IV bolus reference breaks the swap symmetry."
+    },
+    {
+      "id": "sppk-4-card-1",
+      "lesson_id": "sppk-4",
+      "objective_ids": [
+        "sppk-4-obj-1"
+      ],
+      "front": "Write steady-state distribution volume V_ss for a linear two-compartment mammillary model.",
+      "back": "V_ss = V_1 + V_2 = V_1 (1 + k_12 / k_21) = V_1 + Q_12 / k_21, reflecting equal unbound concentrations across compartments at steady infusion."
+    },
+    {
+      "id": "sppk-4-card-2",
+      "lesson_id": "sppk-4",
+      "objective_ids": [
+        "sppk-4-obj-2"
+      ],
+      "front": "How do the bi-exponential hybrid rate constants alpha and beta relate to micro-rate constants k_10, k_12, and k_21?",
+      "back": "α + β = k_10 + k_12 + k_21 and α β = k_10 k_21, so both eigenvalues are hybrid functions of all three micro-rates."
+    },
+    {
+      "id": "sppk-4-card-3",
+      "lesson_id": "sppk-4",
+      "objective_ids": [
+        "sppk-4-obj-2"
+      ],
+      "front": "Write total exposure AUC_0_inf from a two-compartment IV bolus bi-exponential curve A exp(-alpha t) + B exp(-beta t).",
+      "back": "AUC_0_inf = A / α + B / β, and central volume is V_1 = Dose / (A + B)."
+    },
+    {
+      "id": "sppk-4-card-4",
+      "lesson_id": "sppk-4",
+      "objective_ids": [
+        "sppk-4-obj-3"
+      ],
+      "front": "State the universal ordering of V_1, V_ss, and V_beta in a two-compartment mammillary model with central elimination.",
+      "back": "V_1 < V_ss < V_β strictly whenever Q_12 > 0 and k_10 > 0, because terminal peripheral back-flux keeps C_2 > C_1 during β-decay."
+    },
+    {
+      "id": "sppk-4-card-5",
+      "lesson_id": "sppk-4",
+      "objective_ids": [
+        "sppk-4-obj-3"
+      ],
+      "front": "What happens to net intercompartmental flux during the early alpha phase versus the terminal beta phase after an IV bolus?",
+      "back": "Early α-phase drives net central-to-peripheral distribution (C_1 > C_2); terminal β-phase reverses to peripheral-to-central return (C_2 > C_1)."
+    },
+    {
+      "id": "sppk-5-card-1",
+      "lesson_id": "sppk-5",
+      "objective_ids": [
+        "sppk-5-obj-1"
+      ],
+      "front": "Compare the linear trapezoidal rule against the log-linear trapezoidal rule on a mono-exponentially decaying PK interval.",
+      "back": "Linear trapezoids overestimate convex exponential decay, whereas log-linear (C_1 − C_2)Δt / ln(C_1 / C_2) integrates exact mono-exponential decline."
+    },
+    {
+      "id": "sppk-5-card-2",
+      "lesson_id": "sppk-5",
+      "objective_ids": [
+        "sppk-5-obj-1"
+      ],
+      "front": "Why is linear-up / log-down trapezoidal integration the standard NCA convention?",
+      "back": "Linear integration handles ascending segments (including C = 0 where logarithms fail), while log-linear integration eliminates upward bias on descending limbs."
+    },
+    {
+      "id": "sppk-5-card-3",
+      "lesson_id": "sppk-5",
+      "objective_ids": [
+        "sppk-5-obj-2"
+      ],
+      "front": "Write the exponential tail extrapolation formulas for AUC_tail and AUMC_tail beyond t_last.",
+      "back": "AUC_tail = C_last / λ_z and AUMC_tail = (t_last C_last) / λ_z + C_last / λ_z², requiring terminal log-linearity."
+    },
+    {
+      "id": "sppk-5-card-4",
+      "lesson_id": "sppk-5",
+      "objective_ids": [
+        "sppk-5-obj-2"
+      ],
+      "front": "Define Mean Residence Time MRT_IV and show how it gives model-independent V_ss after an IV bolus.",
+      "back": "MRT_IV = AUMC_0_inf / AUC_0_inf, and V_ss = CL × MRT_IV = Dose × AUMC_0_inf / (AUC_0_inf)² for any central-elimination linear mammillary model."
+    },
+    {
+      "id": "sppk-5-card-5",
+      "lesson_id": "sppk-5",
+      "objective_ids": [
+        "sppk-5-obj-3"
+      ],
+      "front": "How does oral mean residence time MRT_PO relate to MRT_IV and mean absorption time MAT?",
+      "back": "MRT_PO = MRT_IV + MAT (where MAT = 1 / k_a for first-order absorption), so multiplying CL/F by MRT_PO overestimates V_ss."
+    },
+    {
+      "id": "sppk-6-card-1",
+      "lesson_id": "sppk-6",
+      "objective_ids": [
+        "sppk-6-obj-1"
+      ],
+      "front": "Write the concentration-dependent clearance CL(C) for single-pathway saturable Michaelis-Menten elimination.",
+      "back": "CL(C) = V_max / (K_m + C), approaching linear V_max / K_m when C << K_m and falling toward V_max / C as saturation sets in."
+    },
+    {
+      "id": "sppk-6-card-2",
+      "lesson_id": "sppk-6",
+      "objective_ids": [
+        "sppk-6-obj-2"
+      ],
+      "front": "State the steady-state concentration C_ss under constant infusion R_0 with Michaelis-Menten elimination and its stability ceiling.",
+      "back": "C_ss = K_m R_0 / (V_max − R_0), which explodes hyperbolically as R_0 approaches V_max and has no finite positive steady state for R_0 ≥ V_max."
+    },
+    {
+      "id": "sppk-6-card-3",
+      "lesson_id": "sppk-6",
+      "objective_ids": [
+        "sppk-6-obj-2"
+      ],
+      "front": "Why does a small +20% increase in input rate cause a massive supra-proportional jump in C_ss when R_0 is near V_max?",
+      "back": "Because the denominator (V_max − R_0) shrinks drastically near saturation, causing C_ss sensitivity to diverge."
+    },
+    {
+      "id": "sppk-6-card-4",
+      "lesson_id": "sppk-6",
+      "objective_ids": [
+        "sppk-6-obj-3"
+      ],
+      "front": "Write the exact analytical AUC_0_inf for a single IV bolus dose D cleared purely by Michaelis-Menten kinetics.",
+      "back": "AUC_0_inf = (D / V_max)(K_m + C_0 / 2) = (D / V_max)(K_m + D / (2 V_d)), displaying quadratic supra-proportional growth with dose."
+    },
+    {
+      "id": "sppk-6-card-5",
+      "lesson_id": "sppk-6",
+      "objective_ids": [
+        "sppk-6-obj-3"
+      ],
+      "front": "What semi-log curve shape distinguishes Michaelis-Menten saturation from two-compartment linear decay?",
+      "back": "Michaelis-Menten decay is concave downward (steepening as C falls below K_m), whereas two-compartment linear decay is concave upward."
+    },
+    {
+      "id": "sppk-7-card-1",
+      "lesson_id": "sppk-7",
+      "objective_ids": [
+        "sppk-7-obj-1"
+      ],
+      "front": "Write the well-stirred hepatic blood clearance equation and identify its low- and high-extraction limits.",
+      "back": "CL_H = Q_H f_u,b CL_int / (Q_H + f_u,b CL_int); it approaches f_u,b CL_int at low E_H (capacity-limited) and Q_H at high E_H (perfusion-limited)."
+    },
+    {
+      "id": "sppk-7-card-2",
+      "lesson_id": "sppk-7",
+      "objective_ids": [
+        "sppk-7-obj-2"
+      ],
+      "front": "Write the parallel-tube hepatic extraction ratio E_H,PT and state how it compares to the well-stirred ratio.",
+      "back": "E_H,PT = 1 − exp(−f_u,b CL_int / Q_H), which is strictly larger than well-stirred E_H,WS at all positive metabolic capacities."
+    },
+    {
+      "id": "sppk-7-card-3",
+      "lesson_id": "sppk-7",
+      "objective_ids": [
+        "sppk-7-obj-3"
+      ],
+      "front": "Why does hepatic blood flow Q_H cancel identically from oral blood exposure AUC_PO in the well-stirred model?",
+      "back": "Because F_H = Q_H / (Q_H + f_u,b CL_int) and CL_H = Q_H f_u,b CL_int / (Q_H + f_u,b CL_int), so AUC_PO = F_H Dose / CL_H = Dose / (f_u,b CL_int)."
+    },
+    {
+      "id": "sppk-7-card-4",
+      "lesson_id": "sppk-7",
+      "objective_ids": [
+        "sppk-7-obj-1"
+      ],
+      "front": "How do you convert hepatic plasma clearance CL_p to blood clearance CL_b using blood-to-plasma ratio R_B?",
+      "back": "By mass conservation CL_b C_b = CL_p C_p, giving CL_b = CL_p / R_B; comparing CL_p directly against blood flow Q_H causes large extraction errors when R_B ≠ 1."
+    },
+    {
+      "id": "sppk-7-card-5",
+      "lesson_id": "sppk-7",
+      "objective_ids": [
+        "sppk-7-obj-3"
+      ],
+      "front": "When does the passive well-stirred equation require replacement by the extended clearance model?",
+      "back": "When rate-limiting sinusoidal active uptake, sinusoidal efflux, or biliary canalicular efflux prevent passive unbound equilibration between blood and hepatocyte."
+    },
+    {
+      "id": "sppk-8-card-1",
+      "lesson_id": "sppk-8",
+      "objective_ids": [
+        "sppk-8-obj-1"
+      ],
+      "front": "Write the composite renal clearance equation combining filtration, active secretion, and fractional tubular reabsorption.",
+      "back": "CL_R = (f_u GFR + CL_sec)(1 − F_reab), bounded above by renal plasma flow when secretion is maximal and reabsorption is zero."
+    },
+    {
+      "id": "sppk-8-card-2",
+      "lesson_id": "sppk-8",
+      "objective_ids": [
+        "sppk-8-obj-2"
+      ],
+      "front": "How do you interpret a renal excretion ratio ER_R = CL_R / (f_u GFR) greater than 1 versus less than 1?",
+      "back": "ER_R > 1 proves net active tubular secretion exceeds reabsorption; ER_R < 1 shows net tubular reabsorption dominates filtration plus any secretion."
+    },
+    {
+      "id": "sppk-8-card-3",
+      "lesson_id": "sppk-8",
+      "objective_ids": [
+        "sppk-8-obj-3"
+      ],
+      "front": "How does raising tubular fluid pH affect passive reabsorption and renal clearance of a synthetic weak acid?",
+      "back": "Alkalinization ionizes a weak acid (f_un = 1 / (1 + 10^(pH − pK_a)) drops), trapping it in tubular urine, suppressing reabsorption, and increasing CL_R."
+    },
+    {
+      "id": "sppk-8-card-4",
+      "lesson_id": "sppk-8",
+      "objective_ids": [
+        "sppk-8-obj-3"
+      ],
+      "front": "How does lowering tubular fluid pH affect passive reabsorption and renal clearance of a synthetic weak base?",
+      "back": "Acidification protonates a weak base (f_un = 1 / (1 + 10^(pK_a − pH)) drops), suppressing passive back-diffusion and raising CL_R."
+    },
+    {
+      "id": "sppk-8-card-5",
+      "lesson_id": "sppk-8",
+      "objective_ids": [
+        "sppk-8-obj-2"
+      ],
+      "front": "What happens to renal clearance CL_R when saturable OAT/OCT active secretion operates far above transporter K_m?",
+      "back": "CL_sec declines toward zero as transporters saturate, causing total CL_R to fall asymptotically toward passive filtration f_u × GFR."
+    },
+    {
+      "id": "sppk-9-card-1",
+      "lesson_id": "sppk-9",
+      "objective_ids": [
+        "sppk-9-obj-1"
+      ],
+      "front": "Write the linear-regime Scatchard formula for plasma unbound fraction f_u given protein concentration P_tot and affinity K_d.",
+      "back": "When C_u << K_d, f_u = 1 / (1 + P_tot / K_d); high affinity (low K_d) or abundant binding protein yields low f_u."
+    },
+    {
+      "id": "sppk-9-card-2",
+      "lesson_id": "sppk-9",
+      "objective_ids": [
+        "sppk-9-obj-2"
+      ],
+      "front": "Write the Gillette plasma-tissue binding equation for apparent distribution volume V_d.",
+      "back": "V_d = V_p + V_t (f_u / f_u,t), showing that doubling plasma f_u expands V_d proportionally whenever tissue binding dominates."
+    },
+    {
+      "id": "sppk-9-card-3",
+      "lesson_id": "sppk-9",
+      "objective_ids": [
+        "sppk-9-obj-2"
+      ],
+      "front": "Distinguish total tissue partition K_p from unbound tissue partition K_p,uu.",
+      "back": "K_p = C_tissue / C_plasma mixes nonspecific binding with transport, whereas K_p,uu = K_p (f_u,tissue / f_u,plasma) = C_u,tissue / C_u,plasma isolates true active uptake (> 1) or efflux (< 1)."
+    },
+    {
+      "id": "sppk-9-card-4",
+      "lesson_id": "sppk-9",
+      "objective_ids": [
+        "sppk-9-obj-3"
+      ],
+      "front": "Why does plasma protein displacement leave steady-state unbound exposure C_u,ss unchanged for a low-extraction compound?",
+      "back": "Doubling f_u doubles total clearance CL_H ≈ f_u CL_int, which halves total C_ss,tot so C_u,ss = f_u C_ss,tot = R_0 / CL_int remains invariant."
+    },
+    {
+      "id": "sppk-9-card-5",
+      "lesson_id": "sppk-9",
+      "objective_ids": [
+        "sppk-9-obj-3"
+      ],
+      "front": "Under what IV condition CAN an abrupt increase in f_u raise unbound exposure AUC_u substantially?",
+      "back": "For a high-extraction IV compound (CL_H ≈ Q_H), total clearance cannot rise with f_u, so AUC_u = f_u Dose / Q_H increases nearly proportionally with f_u."
+    },
+    {
+      "id": "sppk-10-card-1",
+      "lesson_id": "sppk-10",
+      "objective_ids": [
+        "sppk-10-obj-1"
+      ],
+      "front": "Write the perfusion-limited PBPK organ ODE and its equilibration time constant tau_T.",
+      "back": "V_T dC_T/dt = Q_T (C_art − C_T / K_p,T), with characteristic equilibration time constant τ_T = V_T K_p,T / Q_T."
+    },
+    {
+      "id": "sppk-10-card-2",
+      "lesson_id": "sppk-10",
+      "objective_ids": [
+        "sppk-10-obj-2"
+      ],
+      "front": "How is whole-body steady-state distribution volume V_ss assembled from a PBPK organ table?",
+      "back": "V_ss = V_blood + Σ V_i K_p,i, summing blood volume and each organ's partition-weighted effective equilibrium volume."
+    },
+    {
+      "id": "sppk-10-card-3",
+      "lesson_id": "sppk-10",
+      "objective_ids": [
+        "sppk-10-obj-1"
+      ],
+      "front": "How is mixed venous return concentration C_ven computed across parallel systemic PBPK organs?",
+      "back": "C_ven = (Σ Q_i C_v,i) / Q_CO, weighting each parallel organ's venous exit concentration by its blood flow fraction Q_i / Q_CO."
+    },
+    {
+      "id": "sppk-10-card-4",
+      "lesson_id": "sppk-10",
+      "objective_ids": [
+        "sppk-10-obj-3"
+      ],
+      "front": "State the dimensionless PS / Q_T criterion separating perfusion-limited from permeability-limited PBPK organs.",
+      "back": "PS >> Q_T equilibrates capillary and tissue in one transit (perfusion-limited); PS << Q_T restricts entry across the membrane (permeability-limited)."
+    },
+    {
+      "id": "sppk-10-card-5",
+      "lesson_id": "sppk-10",
+      "objective_ids": [
+        "sppk-10-obj-2"
+      ],
+      "front": "Why does a high-K_p adipose compartment prolong terminal washout in whole-body PBPK simulations?",
+      "back": "Low adipose perfusion Q_T paired with large V_T K_p,T yields a long time constant τ_T = V_T K_p,T / Q_T, creating a slow back-release depot."
+    },
+    {
+      "id": "sppk-11-card-1",
+      "lesson_id": "sppk-11",
+      "objective_ids": [
+        "sppk-11-obj-1"
+      ],
+      "front": "State the Cheng-Prusoff relation between IC_50 and K_i for competitive reversible CYP inhibition at [S] = K_m.",
+      "back": "IC_50 = K_i (1 + [S] / K_m), so at [S] = K_m competitive K_i equals IC_50 / 2."
+    },
+    {
+      "id": "sppk-11-card-2",
+      "lesson_id": "sppk-11",
+      "objective_ids": [
+        "sppk-11-obj-2"
+      ],
+      "front": "Write the static reversible DDI exposure-ratio formula AUCR in terms of f_m and [I]_u / K_i.",
+      "back": "AUCR = 1 / (f_m / (1 + [I]_u / K_i) + (1 − f_m)), bounded above by 1 / (1 − f_m) under complete pathway block."
+    },
+    {
+      "id": "sppk-11-card-3",
+      "lesson_id": "sppk-11",
+      "objective_ids": [
+        "sppk-11-obj-3"
+      ],
+      "front": "Write the Kitz-Wilson pseudo-first-order inactivation rate k_obs for mechanism-based inhibition (MBI).",
+      "back": "k_obs = k_inact [I] / (K_I + [I]), where k_inact is maximal inactivation rate and K_I is the concentration yielding half-maximal inactivation."
+    },
+    {
+      "id": "sppk-11-card-4",
+      "lesson_id": "sppk-11",
+      "objective_ids": [
+        "sppk-11-obj-3"
+      ],
+      "front": "What fraction of active CYP enzyme remains at steady state under mechanism-based inactivation rate k_obs and endogenous turnover k_deg?",
+      "back": "Residual steady-state active enzyme fraction equals k_deg / (k_deg + k_obs), and post-washout recovery is gated by de novo synthesis half-life ln(2)/k_deg."
+    },
+    {
+      "id": "sppk-11-card-5",
+      "lesson_id": "sppk-11",
+      "objective_ids": [
+        "sppk-11-obj-1"
+      ],
+      "front": "Why can fatty-acid-free albumin (BSA) increase measured unbound CL_int,u in synthetic UGT microsomal incubations?",
+      "back": "BSA sequesters inhibitory unsaturated long-chain fatty acids released from microsomal membranes during incubation."
+    },
+    {
+      "id": "sppk-12-card-1",
+      "lesson_id": "sppk-12",
+      "objective_ids": [
+        "sppk-12-obj-1"
+      ],
+      "front": "Write the sigmoidal Hill E_max direct pharmacodynamic response equation with baseline E_0 and slope gamma.",
+      "back": "E(C) = E_0 + E_max C^γ / (EC_50^γ + C^γ), where EC_50 yields half-maximal effect increment and γ controls curve steepness."
+    },
+    {
+      "id": "sppk-12-card-2",
+      "lesson_id": "sppk-12",
+      "objective_ids": [
+        "sppk-12-obj-2"
+      ],
+      "front": "State the concentration span ratio EC_90 / EC_10 as a function of Hill coefficient gamma.",
+      "back": "EC_90 / EC_10 = 81^(1/γ), spanning 81-fold at γ = 1, 9-fold at γ = 2, and 3-fold at γ = 4."
+    },
+    {
+      "id": "sppk-12-card-3",
+      "lesson_id": "sppk-12",
+      "objective_ids": [
+        "sppk-12-obj-1"
+      ],
+      "front": "In the Black-Leff operational model, how does receptor reserve (transducer ratio tau_op) separate functional EC_50 from binding affinity K_d?",
+      "back": "EC_50 = K_d / (1 + τ_op), allowing high-reserve agonists to produce 50% maximal response at far below 50% receptor occupancy."
+    },
+    {
+      "id": "sppk-12-card-4",
+      "lesson_id": "sppk-12",
+      "objective_ids": [
+        "sppk-12-obj-3"
+      ],
+      "front": "Write the Gaddum-Schild dose-ratio equation and define pA_2 for a reversible competitive antagonist.",
+      "back": "DR = EC_50' / EC_50 = 1 + [B] / K_B, so log_10(DR − 1) = log_10([B]) − log_10(K_B) has slope 1 and x-intercept pA_2 = −log_10(K_B)."
+    },
+    {
+      "id": "sppk-12-card-5",
+      "lesson_id": "sppk-12",
+      "objective_ids": [
+        "sppk-12-obj-3"
+      ],
+      "front": "How does a non-competitive antagonist differ visually from a competitive antagonist on a log concentration-response curve?",
+      "back": "A competitive antagonist causes parallel rightward shifts with preserved E_max; a non-competitive antagonist depresses E_max once receptor reserve is exhausted."
+    },
+    {
+      "id": "sppk-13-card-1",
+      "lesson_id": "sppk-13",
+      "objective_ids": [
+        "sppk-13-obj-1"
+      ],
+      "front": "Write the Sheiner effect-compartment ODE linking plasma concentration C_p(t) to biophase concentration C_e(t).",
+      "back": "dC_e/dt = k_e0 (C_p − C_e) with negligible mass transfer and biophase equilibration half-life t_1/2,e0 = ln(2) / k_e0."
+    },
+    {
+      "id": "sppk-13-card-2",
+      "lesson_id": "sppk-13",
+      "objective_ids": [
+        "sppk-13-obj-2"
+      ],
+      "front": "Write the baseline steady-state biomarker level R_0 and ODE for Indirect Response Model I (inhibition of input).",
+      "back": "dR/dt = k_in (1 − I_max C / (IC_50 + C)) − k_out R, with zero-drug baseline steady state R_0 = k_in / k_out."
+    },
+    {
+      "id": "sppk-13-card-3",
+      "lesson_id": "sppk-13",
+      "objective_ids": [
+        "sppk-13-obj-2"
+      ],
+      "front": "How do Indirect Response Models I, II, III, and IV alter biomarker R(t) relative to baseline R_0?",
+      "back": "Models I (inhibit k_in) and IV (stimulate k_out) lower R(t) below R_0; Models II (inhibit k_out) and III (stimulate k_in) raise R(t) above R_0."
+    },
+    {
+      "id": "sppk-13-card-4",
+      "lesson_id": "sppk-13",
+      "objective_ids": [
+        "sppk-13-obj-3"
+      ],
+      "front": "Contrast counter-clockwise versus clockwise hysteresis loops when plotting effect E(t) against plasma concentration C_p(t).",
+      "back": "Counter-clockwise hysteresis indicates distribution or turnover delay (higher E on falling C_p); clockwise hysteresis indicates acute tolerance, desensitization, or mediator depletion."
+    },
+    {
+      "id": "sppk-13-card-5",
+      "lesson_id": "sppk-13",
+      "objective_ids": [
+        "sppk-13-obj-3"
+      ],
+      "front": "How does escalating dose differentiate a linear effect-compartment delay from an Indirect Response Model?",
+      "back": "Peak response time stays invariant to dose in a linear link model, whereas saturating doses delay peak excursion time in an Indirect Response Model."
+    },
+    {
+      "id": "sppk-14-card-1",
+      "lesson_id": "sppk-14",
+      "objective_ids": [
+        "sppk-14-obj-1"
+      ],
+      "front": "State canonical power-law allometric exponents for V_d, CL, and t_1/2 across synthetic species body weight W.",
+      "back": "Volume scales near isometric V_d ∝ W^(1.00), clearance near metabolic rate CL ∝ W^(0.75), and therefore half-life scales as t_1/2 ∝ W^(0.25)."
+    },
+    {
+      "id": "sppk-14-card-2",
+      "lesson_id": "sppk-14",
+      "objective_ids": [
+        "sppk-14-obj-1"
+      ],
+      "front": "Name three mechanistic reasons simple body-weight allometry fails in interspecies PK scaling.",
+      "back": "Species-divergent CYP/UGT enzyme orthologs, active hepatobiliary or renal transporters, and species differences in unbound fraction f_u."
+    },
+    {
+      "id": "sppk-14-card-3",
+      "lesson_id": "sppk-14",
+      "objective_ids": [
+        "sppk-14-obj-2"
+      ],
+      "front": "Express the normalized local sensitivity (elasticity) of well-stirred hepatic clearance CL_H to CL_int and to Q_H.",
+      "back": "(CL_int / CL_H)(∂CL_H / ∂CL_int) = 1 − E_H, while (Q_H / CL_H)(∂CL_H / ∂Q_H) = E_H; the two elasticities sum identically to 1."
+    },
+    {
+      "id": "sppk-14-card-4",
+      "lesson_id": "sppk-14",
+      "objective_ids": [
+        "sppk-14-obj-3"
+      ],
+      "front": "Why are individual F and CL structurally non-identifiable from oral plasma concentrations alone?",
+      "back": "All oral observations depend only on CL/F and V_d/F, giving a rank-deficient Jacobian (det F = 0) unless an orthogonal IV arm or mass-balance measurement is added."
+    },
+    {
+      "id": "sppk-14-card-5",
+      "lesson_id": "sppk-14",
+      "objective_ids": [
+        "sppk-14-obj-3"
+      ],
+      "front": "Distinguish structural non-identifiability from practical non-identifiability.",
+      "back": "Structural non-identifiability persists even with infinite noise-free data (det F = 0); practical non-identifiability arises from sparse sampling or noise making a nonsingular F ill-conditioned."
+    },
+    {
+      "id": "sppk-15-card-1",
+      "lesson_id": "sppk-15",
+      "objective_ids": [
+        "sppk-15-obj-1"
+      ],
+      "front": "Write the unbound microsomal intrinsic clearance equation correcting substrate depletion rate k_dep for protein and lipid binding.",
+      "back": "CL_int,u,mic = k_dep / (C_mic × f_u,inc), dividing apparent clearance by unbound incubation fraction f_u,inc to remove nonspecific lipid trapping."
+    },
+    {
+      "id": "sppk-15-card-2",
+      "lesson_id": "sppk-15",
+      "objective_ids": [
+        "sppk-15-obj-2"
+      ],
+      "front": "List the biological scaling factors that convert in vitro microsomal or hepatocyte CL_int,u to whole-liver CL_int,u.",
+      "back": "Microsomes scale by MPPGL (mg protein/g liver) × liver weight; hepatocytes scale by HPGL (10⁶ cells/g liver) × liver weight before entering a liver extraction model."
+    },
+    {
+      "id": "sppk-15-card-3",
+      "lesson_id": "sppk-15",
+      "objective_ids": [
+        "sppk-15-obj-2"
+      ],
+      "front": "When do suspended hepatocytes capture hepatic clearance mechanisms that liver microsomes miss?",
+      "back": "Hepatocytes retain intact sinusoidal uptake/efflux transporters (e.g., OATP) and cytosolic/Phase II enzymes (UGT, SULT, AO) absent or disrupted in microsomes."
+    },
+    {
+      "id": "sppk-15-card-4",
+      "lesson_id": "sppk-15",
+      "objective_ids": [
+        "sppk-15-obj-3"
+      ],
+      "front": "How is a synthetic unbound ADME/Tox off-target safety margin defined, and why must both terms be unbound?",
+      "back": "Margin = IC_50,off,u / C_max,u; comparing unbound quantities avoids 10- to 100-fold distortions caused by plasma and assay protein binding differences."
+    },
+    {
+      "id": "sppk-15-card-5",
+      "lesson_id": "sppk-15",
+      "objective_ids": [
+        "sppk-15-obj-3"
+      ],
+      "front": "Why do well-stirred IVIVE clearance predictions still carry 2- to 5-fold uncertainty in practice?",
+      "back": "In vitro enzyme activity loss, transporter-enzyme interplay, extrahepatic clearance, and binding measurement error require empirical bounding and non-regulatory caution."
+    },
+    {
+      "id": "sppk-16-card-1",
+      "lesson_id": "sppk-16",
+      "objective_ids": [
+        "sppk-16-obj-1"
+      ],
+      "front": "Why does a multi-parameter systems pharmacology audit use independent per-gate pass/fail criteria instead of one weighted average?",
+      "back": "Independent gating prevents high potency or low clearance from masking a fatal DDI fragility (high f_m) or narrow off-target safety margin."
+    },
+    {
+      "id": "sppk-16-card-2",
+      "lesson_id": "sppk-16",
+      "objective_ids": [
+        "sppk-16-obj-2"
+      ],
+      "front": "What single thermodynamic quantity unifies hepatic IVIVE, protein binding, PBPK partitioning, DDI ratios, and receptor PD?",
+      "back": "Unbound (free) compound concentration C_u(t) drives passive transport, enzyme turnover, transporter flux, and target/off-target binding across every scale."
+    },
+    {
+      "id": "sppk-16-card-3",
+      "lesson_id": "sppk-16",
+      "objective_ids": [
+        "sppk-16-obj-1"
+      ],
+      "front": "In the synthetic dossier data/adme-tox-dossier-synthetic.csv, why does Analogue_K22 fail despite 83.3% hepatic survival F_H?",
+      "back": "Single-pathway reliance f_m,cyp = 0.90 under [I]_u / K_i = 4.0 drives static DDI AUCR = 3.57-fold, exceeding the 2.0-fold synthetic ceiling."
+    },
+    {
+      "id": "sppk-16-card-4",
+      "lesson_id": "sppk-16",
+      "objective_ids": [
+        "sppk-16-obj-2"
+      ],
+      "front": "In the synthetic dossier, why does Candidate_D40 fail even though its PK, F_H, DDI AUCR, and target occupancy all clear their gates?",
+      "back": "Candidate_D40 has C_max,u = 80 nM against IC_50,off = 640 nM, yielding only an 8.0-fold unbound off-target margin below the 30-fold triage threshold."
+    },
+    {
+      "id": "sppk-16-card-5",
+      "lesson_id": "sppk-16",
+      "objective_ids": [
+        "sppk-16-obj-3"
+      ],
+      "front": "What strict scope boundary governs every compound dossier, PK/PD calculation, and ADME/Tox triage gate in this course?",
+      "back": "Every compound and parameter is a synthetic-original computational teaching model with zero clinical dosing schedules, medical advice, regulatory submission pathways, or credentialing claims."
+    }
+  ]
+}

@@ -535,11 +535,16 @@ describe("reader keyboard navigation", () => {
     expect(
       screen.getByText("Archived package · read-only"),
     ).toBeInTheDocument();
-    expect(archivedCourseRequest).toHaveBeenCalledWith("cell-biology", "0.1.0");
+    expect(archivedCourseRequest).toHaveBeenCalledWith(
+      "cell-biology",
+      "0.1.0",
+      { signal: expect.any(AbortSignal) },
+    );
     expect(archivedLessonRequest).toHaveBeenCalledWith(
       "cell-biology",
       "0.1.0",
       "lesson-one",
+      { signal: expect.any(AbortSignal) },
     );
     expect(currentCourseRequest).not.toHaveBeenCalled();
   });
@@ -2735,5 +2740,177 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
     );
     expect(window.location.hash).toBe("#/course/cell-biology/gradebook");
     await waitFor(() => expect(screen.getByRole("main")).toHaveFocus());
+  });
+});
+
+describe("Wave 21 route document titles and learner-data error recovery", () => {
+  it("sets descriptive per-route document.title across views and clears learner-data errors on retry or sign-out", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(api, "session")
+      .mockResolvedValueOnce({
+        user: { id: "u-1", email: "learner@example.org", is_guest: false },
+        csrf_token: "csrf-1",
+      })
+      .mockResolvedValueOnce({ user: null, csrf_token: null });
+    vi.spyOn(api, "courses").mockResolvedValue([
+      {
+        id: "cell-biology",
+        title: "Foundations of Cell Biology",
+        description: "Partial course.",
+        domain: "Life sciences",
+        level: "Year 1",
+        maturity: "partial",
+        version: "0.35.0",
+        lesson_count: 1,
+        limitations: [],
+      },
+    ]);
+    vi.spyOn(api, "curriculum").mockResolvedValue({
+      schema_version: "1.0",
+      description: "Test map",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [],
+    });
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    const enrollmentsSpy = vi
+      .spyOn(api, "enrollments")
+      .mockRejectedValueOnce(new Error("Enrollment store temporarily down"))
+      .mockResolvedValue([]);
+    vi.spyOn(api, "bookmarks").mockResolvedValue([]);
+    vi.spyOn(api, "logout").mockResolvedValue(undefined);
+
+    window.location.hash = "/courses";
+    render(<App />);
+
+    await waitFor(() =>
+      expect(document.title).toBe("Course catalog · uniStemCourseSimulators"),
+    );
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Enrollment store temporarily down");
+    const retryButton = within(alert).getByRole("button", { name: "Retry" });
+    await user.click(retryButton);
+    await waitFor(() => expect(enrollmentsSpy).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
+
+    // Navigate to account route -> updates document.title and signing out clears any top-level error
+    act(() => {
+      window.location.hash = "/account";
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    });
+    await waitFor(() =>
+      expect(document.title).toBe("Account and data · uniStemCourseSimulators"),
+    );
+    await user.click(
+      await screen.findByRole(
+        "button",
+        { name: "Sign out" },
+        { timeout: 5000 },
+      ),
+    );
+    await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
+
+    // Navigate across additional views -> unique descriptive titles
+    act(() => {
+      window.location.hash = "/learning";
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    });
+    await waitFor(() =>
+      expect(document.title).toBe("My learning · uniStemCourseSimulators"),
+    );
+
+    act(() => {
+      window.location.hash = "/tools";
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    });
+    await waitFor(() =>
+      expect(document.title).toBe("Study tools · uniStemCourseSimulators"),
+    );
+
+    act(() => {
+      window.location.hash = "/bench";
+      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    });
+    await waitFor(() =>
+      expect(document.title).toBe("Bench practice · uniStemCourseSimulators"),
+    );
+  });
+
+  it("toggles TrackActions filter back to all when clicking an active track filter", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: null,
+      csrf_token: null,
+    });
+    vi.spyOn(api, "courses").mockResolvedValue([
+      {
+        id: "cell-biology",
+        title: "Foundations of Cell Biology",
+        description: "Partial course.",
+        domain: "Life sciences",
+        level: "Year 1",
+        maturity: "partial",
+        version: "0.35.0",
+        lesson_count: 1,
+        limitations: [],
+      },
+      {
+        id: "circuits",
+        title: "Circuits I",
+        description: "Partial course.",
+        domain: "Engineering",
+        level: "Year 2",
+        maturity: "partial",
+        version: "0.1.0",
+        lesson_count: 1,
+        limitations: [],
+      },
+    ]);
+    vi.spyOn(api, "curriculum").mockResolvedValue({
+      schema_version: "1.0",
+      description: "Test map",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [
+        {
+          id: "track-bio",
+          title: "Biology Track",
+          goal: "Study cell biology.",
+          non_credential_disclaimer: "Self-study planning guide only.",
+          foundation_course_ids: ["cell-biology"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+      ],
+    });
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+
+    window.location.hash = "/courses";
+    render(<App />);
+
+    const tracksHeading = await screen.findByRole("heading", {
+      name: /Degree tracks/i,
+    });
+    const tracksSection = tracksHeading.closest("section") as HTMLElement;
+    await user.click(within(tracksSection).getByText("Biology Track"));
+    const filterButton = within(tracksSection).getByRole("button", {
+      name: "Filter catalog to this track",
+    });
+    expect(filterButton).toHaveAttribute("aria-pressed", "false");
+
+    await user.click(filterButton);
+    expect(filterButton).toHaveAttribute("aria-pressed", "true");
+    expect(screen.queryByRole("link", { name: "Circuits I" })).toBeNull();
+
+    // Clicking again toggles track filter back to "all"
+    await user.click(filterButton);
+    expect(filterButton).toHaveAttribute("aria-pressed", "false");
+    expect(
+      screen.getByRole("link", { name: "Circuits I" }),
+    ).toBeInTheDocument();
   });
 });

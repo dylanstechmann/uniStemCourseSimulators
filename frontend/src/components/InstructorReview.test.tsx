@@ -307,4 +307,90 @@ describe("instructor appeal review", () => {
     );
     await waitFor(() => expect(list).toHaveBeenCalledTimes(2));
   });
+
+  it("renders h3 review card headings, associates review note helper text via aria-describedby, retries after load errors, and ignores stale overlapping refreshes", async () => {
+    const user = userEvent.setup();
+    let resolveSlowRefresh!: (value: InstructorAppeal[]) => void;
+    const listPractice = vi
+      .spyOn(api, "instructorAppeals")
+      .mockRejectedValueOnce(new Error("Queue temporarily unreachable"))
+      .mockResolvedValueOnce([appeal])
+      .mockImplementationOnce(
+        () =>
+          new Promise<InstructorAppeal[]>((resolve) => {
+            resolveSlowRefresh = resolve;
+          }),
+      )
+      .mockResolvedValueOnce([]);
+    vi.spyOn(api, "instructorGradedAppeals").mockResolvedValue([gradedAppeal]);
+    vi.spyOn(api, "reviewAppeal").mockResolvedValue(appeal);
+    vi.spyOn(api, "reviewGradedAppeal").mockResolvedValue(gradedAppeal);
+
+    render(<InstructorReview />);
+
+    // Load failure displays error with Retry button
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Queue temporarily unreachable");
+    await user.click(screen.getByRole("button", { name: "Retry" }));
+
+    // ReviewCard uses h3 matching GradedReviewCard, and both associate helper text via aria-describedby
+    expect(
+      await screen.findByRole("heading", {
+        name: `Review request from ${appeal.learner}`,
+        level: 3,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        name: `${gradedAppeal.assessment_title} · request from ${gradedAppeal.learner}`,
+        level: 3,
+      }),
+    ).toBeInTheDocument();
+
+    const noteFields = screen.getAllByLabelText(
+      "Review note (visible to the learner)",
+    );
+    expect(noteFields).toHaveLength(2);
+    for (const field of noteFields) {
+      const describedBy = field.getAttribute("aria-describedby");
+      expect(describedBy).toBeTruthy();
+      expect(document.getElementById(describedBy!)).toHaveTextContent(
+        "At least 10 characters.",
+      );
+    }
+
+    // Trigger first review (starts slow refresh #3), then submit second review (triggers fast refresh #4 returning [])
+    await user.type(
+      noteFields[0],
+      "Reviewed practice control response carefully.",
+    );
+    await user.click(
+      screen.getAllByRole("button", { name: "Record review decision" })[0],
+    );
+    await waitFor(() => expect(listPractice).toHaveBeenCalledTimes(3));
+
+    await user.type(
+      noteFields[1],
+      "Reviewed graded assignment response carefully.",
+    );
+    await user.click(
+      screen.getAllByRole("button", { name: "Record review decision" })[1],
+    );
+    await waitFor(() => expect(listPractice).toHaveBeenCalledTimes(4));
+    expect(
+      screen.queryByRole("heading", {
+        name: `Review request from ${appeal.learner}`,
+      }),
+    ).toBeNull();
+
+    // Resolving the older slow refresh #3 must NOT restore the already-reviewed appeal
+    resolveSlowRefresh([appeal]);
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("heading", {
+          name: `Review request from ${appeal.learner}`,
+        }),
+      ).toBeNull();
+    });
+  });
 });

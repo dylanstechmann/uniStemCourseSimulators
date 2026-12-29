@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "course_id": "systems-pharmacology-pkpd-drug-metabolism",
+  "cases": [
+    {
+      "id": "sppk:project-m1-pk-balance",
+      "prompt": "Dossier milestone 1 (suggested week 5). Reconcile the synthetic replicate IV bolus traces in data/nca-plasma-replicates-synthetic.csv for Compound X-14 and Probe L-08 using both compartmental and model-independent NCA workflows (linear-up / log-down trapezoidal AUC, AUMC, MRT, CL, and V_ss), verify mass balance across single-bolus vs steady-state superposition, and document every idealizing assumption.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "sppk-1-obj-1",
+        "sppk-4-obj-1",
+        "sppk-5-obj-1",
+        "sppk-5-obj-2"
+      ],
+      "rubric": [
+        {
+          "id": "m1-c1",
+          "criterion": "I verified unit consistency across mg, L, h, mg*h/L, and mg*h^2/L for every compartmental and NCA calculation.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m1-c2",
+          "criterion": "I compared linear versus log-linear trapezoidal AUC bias on declining segments and verified V_ss = CL * MRT_IV.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m1-c3",
+          "criterion": "I tagged all inputs synthetic-original and explicitly noted single-route linearity and terminal-slope lambda_z limitations.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "sppk:project-m2-organ-pbpk",
+      "prompt": "Dossier milestone 2 (suggested week 10). Build the organ-level clearance and minimal PBPK balance for all four synthetic compounds in data/adme-tox-dossier-synthetic.csv (Compound_X14, Probe_L08, Analogue_K22, Candidate_D40): compute well-stirred vs parallel-tube hepatic extraction E_H, first-pass survival F_H, blood-vs-plasma R_B checks, renal filtration/pH-trapping boundaries, unbound partition K_p,uu, and adipose vs muscle equilibration time constants tau_T.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "sppk-7-obj-1",
+        "sppk-7-obj-2",
+        "sppk-9-obj-2",
+        "sppk-10-obj-1"
+      ],
+      "rubric": [
+        {
+          "id": "m2-c1",
+          "criterion": "I computed well-stirred CL_H and F_H accurately for all four dossier compounds and contrasted well-stirred versus parallel-tube F_H for high-E_H Probe_L08.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m2-c2",
+          "criterion": "I enforced closed circulatory flow conservation (sum Q_i = Q_CO) and applied the PS / Q_T criterion to separate perfusion- from permeability-limited organs.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m2-c3",
+          "criterion": "I separated plasma protein displacement effects on total C_ss versus unbound C_u,ss in low- vs high-extraction regimes.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "sppk:project-m3-ddi-pkpd",
+      "prompt": "Dossier milestone 3 (suggested week 13). Reconcile the synthetic CYP microsomal inhibition dataset data/cyp-inhibition-replicates-synthetic.csv (vehicle vs inhibitor_m19), compute static reversible DDI AUCR and mechanism-based inactivation enzyme recovery trajectories, and couple unbound exposure C_u(t) to direct Hill E_max / Schild antagonism and indirect-response biomarker turnover models.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "sppk-11-obj-1",
+        "sppk-11-obj-2",
+        "sppk-12-obj-2",
+        "sppk-13-obj-2"
+      ],
+      "rubric": [
+        {
+          "id": "m3-c1",
+          "criterion": "I reproduced replicate velocity means for vehicle and inhibitor_m19 and quantified f_m fragility across all four dossier compounds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m3-c2",
+          "criterion": "I distinguished reversible [I]_u/K_i inhibition from k_inact/K_I mechanism-based inactivation and k_deg protein-resynthesis washout.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m3-c3",
+          "criterion": "I diagnosed when slow biomarker k_out or biophase k_e0 produces counter-clockwise hysteresis requiring indirect-response or link ODEs rather than direct E_max.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "sppk:project-m4-ivive-identifiability",
+      "prompt": "Dossier milestone 4 (suggested week 14). Perform microsomal IVIVE scaling (f_u,inc correction, MPPGL, liver mass) for Compound_X14 to verify whole-liver CL_int,u = 300 L/h, run synthetic body-weight allometry with explicit breakdown diagnostics, and audit local sensitivity elasticities (1 - E_H vs E_H) and Fisher information identifiability (det F = 0 for oral-only F vs CL and single-point nucleation/kinetic degeneracy).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "sppk-14-obj-1",
+        "sppk-14-obj-3",
+        "sppk-15-obj-1",
+        "sppk-15-obj-2"
+      ],
+      "rubric": [
+        {
+          "id": "m4-c1",
+          "criterion": "I traced microsomal k_dep = 0.0250 1/min and f_u,inc = 0.500 through MPPGL = 40 mg/g and 1250 g nominal liver mass to CL_int,u = 300.0 L/h.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m4-c2",
+          "criterion": "I documented where empirical body-weight allometry and microsomal IVIVE fail (species orthologs, OATP transporters, Phase II pathways).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m4-c3",
+          "criterion": "I proved oral-only (F, CL) rank-1 structural non-identifiability and specified orthogonal IV or mass-balance probes to restore det F > 0.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "sppk:project-m5-scope-triage",
+      "prompt": "Dossier milestone 5 (suggested week 14). Complete the four-gate synthetic ADME/Tox design audit across data/adme-tox-dossier-synthetic.csv (F_H >= 40%, DDI AUCR <= 2.0-fold, target occupancy >= 75%, off-target margin >= 30-fold), confirm Compound_X14 as the unique all-pass synthetic lead, propose mechanistic redesigns for Probe_L08, Analogue_K22, and Candidate_D40, and write an explicit non-clinical, non-regulatory scope memo.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "sppk-15-obj-3",
+        "sppk-16-obj-1",
+        "sppk-16-obj-2",
+        "sppk-16-obj-3"
+      ],
+      "rubric": [
+        {
+          "id": "m5-c1",
+          "criterion": "I evaluated all four dossier candidates on every independent gate and confirmed Compound_X14 as the unique all-pass synthetic compound.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m5-c2",
+          "criterion": "I tied each failing candidate's remediation to its true physical bottleneck (L-08 high CL_int and f_m, K-22 single-CYP f_m = 0.90, D-40 narrow 8-fold off-target margin).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m5-c3",
+          "criterion": "I explicitly disclaimed human clinical dosing schedules, medical advice, patient prescribing, FDA/EMA regulatory pathways, commercialization, and academic credit.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "sppk:case",
+      "prompt": "Integrative Systems Pharmacology Case Studio: A synthetic oral lead (Analogue Z-99) shows flat oral plasma concentrations with an apparent 14 h terminal half-life, total oral clearance CL/F = 18 L/h, strong plasma protein binding (f_u = 0.02), and a delayed biomarker dip peaking 10 h after peak plasma levels. Without an IV arm, a junior analyst assumes long systemic half-life, proposes raising protein binding to boost total exposure, and fits a direct Hill E_max model to the 10 h biomarker nadir. Audit all four modeling flaws: (1) flip-flop absorption vs true elimination and oral (F, CL) structural non-identifiability; (2) unbound exposure invariance vs total concentration illusion when varying f_u; (3) indirect-response / effect-compartment hysteresis versus direct E_max misspecification; and (4) minimal orthogonal synthetic assay plan (IV reference, multi-dose escalation, f_u,inc-corrected IVIVE, and f_m CYP phenotyping) under strict non-clinical, non-regulatory teaching-model boundaries.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "sppk-3-obj-3",
+        "sppk-9-obj-3",
+        "sppk-13-obj-3",
+        "sppk-14-obj-3",
+        "sppk-16-obj-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-c1",
+          "criterion": "I diagnosed flip-flop swap ambiguity and oral-only (F, CL) structural non-identifiability and specified an IV reference arm to resolve true k_e, k_a, F, and CL.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-c2",
+          "criterion": "I refuted optimizing f_u alone by proving unbound exposure AUC_u = Dose / CL_int is invariant to f_u at low extraction.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-c3",
+          "criterion": "I diagnosed counter-clockwise hysteresis from the 10 h delayed biomarker nadir and specified a multi-dose escalation experiment to separate k_e0 link delay from k_in/k_out turnover.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-c4",
+          "criterion": "I scoped the entire audit strictly as a synthetic computational teaching exercise with zero human clinical dosing, medical advice, or regulatory submission claims.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

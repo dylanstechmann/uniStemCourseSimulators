@@ -26,7 +26,7 @@ from .units import UnitParseError, dimensions_from_spec, parse_unit
 
 NUMBER = re.compile(
     r"^([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)\s*"
-    r"((?:(?:[A-Za-zμµΩω°%]|1/[A-Za-z])[A-Za-z0-9μµΩω°%·/⁻¹²³^*(). _-]*)?)$"
+    r"((?:(?:[A-Za-zμµΩω°%]|1/[A-Za-zμµΩ])[A-Za-z0-9μµΩω°%·⋅/⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹^*(). _-]*)?)$"
 )
 DASHES = "\u2212\u2013\u2014"
 SUPERSCRIPT_EXPONENT = "[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+"

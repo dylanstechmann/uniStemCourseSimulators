@@ -197,7 +197,7 @@ export function TrackActions({
     <div className="track-actions">
       <button
         type="button"
-        onClick={() => onFilterToTrack(track.id)}
+        onClick={() => onFilterToTrack(isFilteredToTrack ? "all" : track.id)}
         aria-pressed={isFilteredToTrack}
       >
         Filter catalog to this track

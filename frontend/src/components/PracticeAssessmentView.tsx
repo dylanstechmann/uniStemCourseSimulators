@@ -104,7 +104,9 @@ export function PracticeAssessmentView({
           .find(
             (attempt) =>
               attempt.question_id === question.id &&
-              attempt.content_version === assessment.content_version,
+              attempt.content_version === assessment.content_version &&
+              (attempt.response.variant_id ?? null) ===
+                (question.variant_id ?? null),
           );
         return (
           <div key={question.id} className="practice-set-item">

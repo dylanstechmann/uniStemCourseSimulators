@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { api, errorMessage } from "../api";
+import { api, errorMessage, isAbortError } from "../api";
 import { downloadTextFile } from "../downloadFile";
 import type { CourseSummary, NotebookNote, NotebookPage } from "../types";
 
@@ -55,25 +55,29 @@ export function NotebookView({
     message: string;
   }>({ state: "idle", message: "" });
   const lastExportMessageRef = useRef("");
+  const queryInputRef = useRef<HTMLInputElement>(null);
+  const resultsCountRef = useRef<HTMLParagraphElement>(null);
+  const errorRetryButtonRef = useRef<HTMLButtonElement>(null);
+  const pendingPaginationFocusRef = useRef(false);
 
   useEffect(() => {
     setExportFeedback({ state: "idle", message: "" });
-    let active = true;
     if (!hasSession) {
       setPage(null);
       setLoading(false);
-      return () => {
-        active = false;
-      };
+      return;
     }
 
+    const controller = new AbortController();
     setLoading(true);
     setError("");
     const timer = window.setTimeout(() => {
       api
-        .notebook(query, courseId || undefined, offset)
+        .notebook(query, courseId || undefined, offset, {
+          signal: controller.signal,
+        })
         .then((result) => {
-          if (!active) return;
+          if (controller.signal.aborted) return;
           if (offset > 0 && result.items.length === 0) {
             // Notes may have changed since the learner opened the previous page.
             const lastPage = Math.max(
@@ -87,17 +91,27 @@ export function NotebookView({
           setLoading(false);
         })
         .catch((requestError) => {
-          if (!active) return;
+          if (controller.signal.aborted || isAbortError(requestError)) return;
           setError(errorMessage(requestError));
           setLoading(false);
         });
     }, 200);
 
     return () => {
-      active = false;
       window.clearTimeout(timer);
+      controller.abort();
     };
   }, [hasSession, query, courseId, offset, refreshKey]);
+
+  useEffect(() => {
+    if (loading || !pendingPaginationFocusRef.current) return;
+    pendingPaginationFocusRef.current = false;
+    if (error) {
+      errorRetryButtonRef.current?.focus();
+    } else {
+      resultsCountRef.current?.focus();
+    }
+  }, [loading, error, page]);
 
   function updateQuery(value: string) {
     setQuery(value);
@@ -170,6 +184,7 @@ export function NotebookView({
           <section className="card notebook-search" aria-label="Search notes">
             <label htmlFor="notebook-query">Search saved note text</label>
             <input
+              ref={queryInputRef}
               id="notebook-query"
               type="search"
               value={query}
@@ -197,6 +212,7 @@ export function NotebookView({
                   setQuery("");
                   setCourseId("");
                   setOffset(0);
+                  queryInputRef.current?.focus();
                 }}
               >
                 Clear filters
@@ -207,7 +223,11 @@ export function NotebookView({
           {error ? (
             <div className="error" role="alert">
               <p>{error}</p>
-              <button onClick={() => setRefreshKey((value) => value + 1)}>
+              <button
+                ref={errorRetryButtonRef}
+                type="button"
+                onClick={() => setRefreshKey((value) => value + 1)}
+              >
                 Try again
               </button>
             </div>
@@ -215,7 +235,12 @@ export function NotebookView({
           {!loading && !error ? (
             <>
               <div className="notebook-toolbar">
-                <p className="notebook-result-count" aria-live="polite">
+                <p
+                  ref={resultsCountRef}
+                  tabIndex={-1}
+                  className="notebook-result-count"
+                  aria-live="polite"
+                >
                   {hasFilters
                     ? `${total} matching ${total === 1 ? "note" : "notes"}`
                     : `${total} saved ${total === 1 ? "note" : "notes"}`}
@@ -223,7 +248,9 @@ export function NotebookView({
                 {items.length > 0 && (
                   <div className="notebook-actions">
                     <button type="button" onClick={handleDownloadNotes}>
-                      Download notes (.md)
+                      {total > items.length
+                        ? "Download visible notes (.md)"
+                        : "Download notes (.md)"}
                     </button>
                     <span
                       className="copy-status"
@@ -274,7 +301,11 @@ export function NotebookView({
               {total > pageSize ? (
                 <nav className="notebook-pagination" aria-label="Note results">
                   <button
-                    onClick={() => setOffset(Math.max(0, offset - pageSize))}
+                    type="button"
+                    onClick={() => {
+                      pendingPaginationFocusRef.current = true;
+                      setOffset(Math.max(0, offset - pageSize));
+                    }}
                     disabled={offset === 0}
                   >
                     Previous notes
@@ -284,7 +315,11 @@ export function NotebookView({
                     {total}
                   </span>
                   <button
-                    onClick={() => setOffset(offset + pageSize)}
+                    type="button"
+                    onClick={() => {
+                      pendingPaginationFocusRef.current = true;
+                      setOffset(offset + pageSize);
+                    }}
                     disabled={offset + pageSize >= total}
                   >
                     More notes

@@ -1,13 +1,17 @@
 """Authenticated learner progress, notes and bookmarks."""
 
-from fastapi import APIRouter, HTTPException, Query, Request
+import logging
+
+from fastapi import APIRouter, Query, Request
 from sqlalchemy import func, select
 
-from .db import Bookmark, Enrollment, Note, Progress, now
+from .db import Bookmark, Note, Progress, now
 from .dependencies import DB, require_csrf, require_enrollment, require_identity
+from .retrieval_queries import load_current_enrollments
 from .schemas import BookmarkRequest, NoteRequest, ProgressRequest
 from .serialization import timestamp
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1")
 
 
@@ -95,20 +99,21 @@ def notebook_notes(
 ):
     user, _ = require_identity(request, db)
     content = request.app.state.content
-    enrollments = db.scalars(select(Enrollment).where(Enrollment.user_id == user.id)).all()
-    enrollment_by_course = {item.course_id: item for item in enrollments}
+    metadata_by_course = {}
 
     if course_id is not None:
-        if course_id not in enrollment_by_course:
-            raise HTTPException(403, "Enroll in this course first")
         require_enrollment(db, user, course_id, content)
         course_ids = [course_id]
     else:
-        course_ids = [
-            item.course_id
-            for item in enrollments
-            if item.content_version == content.manifest(item.course_id)["version"]
-        ]
+        eligible = load_current_enrollments(
+            db,
+            user.id,
+            content.course_summary_metadata,
+            endpoint="notebook_notes",
+            log=logger,
+        )
+        metadata_by_course = dict(eligible)
+        course_ids = [enrolled_course_id for enrolled_course_id, _ in eligible]
 
     if not course_ids:
         return {"items": [], "total": 0, "offset": offset, "limit": limit}
@@ -132,11 +137,15 @@ def notebook_notes(
 
     course_labels = {}
     for selected_course_id in {item.course_id for item in records}:
-        manifest = content.manifest(selected_course_id)
-        lesson_titles = {
-            lesson["id"]: lesson["title"] for module in manifest["modules"] for lesson in module["lessons"]
-        }
-        course_labels[selected_course_id] = (manifest["title"], lesson_titles)
+        metadata = metadata_by_course.get(selected_course_id)
+        if metadata is not None:
+            course_labels[selected_course_id] = (metadata.title, dict(metadata.lessons))
+        else:
+            manifest = content.manifest(selected_course_id)
+            lesson_titles = {
+                lesson["id"]: lesson["title"] for module in manifest["modules"] for lesson in module["lessons"]
+            }
+            course_labels[selected_course_id] = (manifest["title"], lesson_titles)
 
     return {
         "items": [

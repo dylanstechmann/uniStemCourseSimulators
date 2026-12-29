@@ -184,23 +184,65 @@ export function extractLessonHeadings(
   }));
 }
 
-function createComponentsWithHeadingIds(
+type HeadingTag = "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+
+function shiftedHeadingTag(baseLevel: number, offset: number): HeadingTag {
+  const level = Math.min(6, Math.max(1, baseLevel + offset));
+  return `h${level}` as HeadingTag;
+}
+
+function createMarkdownComponents(
   sourceMarkdown: string,
   renderedMarkdown: string,
-  headingIdPrefix: string,
+  headingIdPrefix?: string,
+  headingOffset = 0,
 ): Components {
-  const sourceEntries = extractHeadingEntries(sourceMarkdown, headingIdPrefix);
-  const renderedEntries = extractHeadingEntries(
-    renderedMarkdown,
-    headingIdPrefix,
-  );
+  if (!headingIdPrefix && headingOffset === 0) {
+    return markdownComponents;
+  }
   const lineToId = new Map<number, string>();
-  renderedEntries.forEach((entry, index) => {
-    lineToId.set(entry.line, sourceEntries[index]?.id ?? entry.id);
-  });
-  return {
-    ...markdownComponents,
-    h2: ({ node, children, ...props }) => {
+  if (headingIdPrefix) {
+    const sourceEntries = extractHeadingEntries(
+      sourceMarkdown,
+      headingIdPrefix,
+    );
+    const renderedEntries = extractHeadingEntries(
+      renderedMarkdown,
+      headingIdPrefix,
+    );
+    renderedEntries.forEach((entry, index) => {
+      lineToId.set(entry.line, sourceEntries[index]?.id ?? entry.id);
+    });
+  }
+  const headingOverrides: Partial<Components> = {};
+  if (headingOffset !== 0) {
+    const levels: [HeadingTag, number][] = [
+      ["h1", 1],
+      ["h2", 2],
+      ["h3", 3],
+      ["h4", 4],
+      ["h5", 5],
+      ["h6", 6],
+    ];
+    for (const [sourceTag, baseLevel] of levels) {
+      const TargetTag = shiftedHeadingTag(baseLevel, headingOffset);
+      headingOverrides[sourceTag] = ({ node, children, ...props }) => {
+        const line =
+          sourceTag === "h2" ? node?.position?.start.line : undefined;
+        const id = line !== undefined ? lineToId.get(line) : undefined;
+        return (
+          <TargetTag
+            {...props}
+            id={id ?? props.id}
+            tabIndex={id ? -1 : props.tabIndex}
+          >
+            {children}
+          </TargetTag>
+        );
+      };
+    }
+  } else if (headingIdPrefix) {
+    headingOverrides.h2 = ({ node, children, ...props }) => {
       const line = node?.position?.start.line;
       const id = line !== undefined ? lineToId.get(line) : undefined;
       return (
@@ -208,7 +250,11 @@ function createComponentsWithHeadingIds(
           {children}
         </h2>
       );
-    },
+    };
+  }
+  return {
+    ...markdownComponents,
+    ...headingOverrides,
   };
 }
 
@@ -229,10 +275,15 @@ function PlainMarkdown({
 export function MarkdownReader({
   children,
   headingIdPrefix,
+  headingOffset,
+  demoteHeadings = false,
 }: {
   children: string;
   headingIdPrefix?: string;
+  headingOffset?: number;
+  demoteHeadings?: boolean;
 }) {
+  const effectiveOffset = headingOffset ?? (demoteHeadings ? 2 : 0);
   const hasMath = containsMath(children);
   const normalized = useMemo(
     () => (hasMath ? normalizeMathDelimiters(children) : children),
@@ -240,17 +291,23 @@ export function MarkdownReader({
   );
   const plainComponents = useMemo(
     () =>
-      headingIdPrefix
-        ? createComponentsWithHeadingIds(children, children, headingIdPrefix)
-        : markdownComponents,
-    [children, headingIdPrefix],
+      createMarkdownComponents(
+        children,
+        children,
+        headingIdPrefix,
+        effectiveOffset,
+      ),
+    [children, headingIdPrefix, effectiveOffset],
   );
   const mathComponents = useMemo(
     () =>
-      headingIdPrefix
-        ? createComponentsWithHeadingIds(children, normalized, headingIdPrefix)
-        : markdownComponents,
-    [children, normalized, headingIdPrefix],
+      createMarkdownComponents(
+        children,
+        normalized,
+        headingIdPrefix,
+        effectiveOffset,
+      ),
+    [children, normalized, headingIdPrefix, effectiveOffset],
   );
   return (
     <div className="markdown">

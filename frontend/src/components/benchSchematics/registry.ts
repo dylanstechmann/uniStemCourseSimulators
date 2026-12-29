@@ -10,7 +10,8 @@ export type SchematicGroup =
   | "wave17-microsystems-water"
   | "wave18-power-imaging"
   | "wave19-analytical-control"
-  | "wave20-frontier-hardware";
+  | "wave20-frontier-hardware"
+  | "wave21-frontier-labs";
 
 export const SCHEMATIC_GROUP_BY_PROTOCOL: Record<string, SchematicGroup> = {
   // Wave 4–5 & 14D hardware & engineering schematics (6)
@@ -76,6 +77,10 @@ export const SCHEMATIC_GROUP_BY_PROTOCOL: Record<string, SchematicGroup> = {
     "wave20-frontier-hardware",
   "uhv-pumpdown-rga-leak-and-cryostat-triage": "wave20-frontier-hardware",
   "rf-vna-s11-matching-and-emi-triage": "wave20-frontier-hardware",
+  // Wave 21C flow cytometry FACS, hydrogel DLP bioprinter & RTOS CAN watchdog schematics (3)
+  "flow-cytometry-facs-compensation-and-gating-triage": "wave21-frontier-labs",
+  "hydrogel-dlp-bioprinter-cure-depth-and-shear-triage": "wave21-frontier-labs",
+  "rtos-can-bus-watchdog-and-jitter-triage": "wave21-frontier-labs",
 };
 
 export const SCHEMATIC_PROTOCOLS = new Set(

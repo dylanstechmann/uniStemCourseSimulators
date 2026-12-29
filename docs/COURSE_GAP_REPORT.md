@@ -12,42 +12,43 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | analytical-chemistry | partial | 16 | 48 | 112 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
 | autonomous-labs-automation | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | biochemistry | partial | 48 | 106 | 317 | 182 | 0 | 0 | 0 | 6 | 0 | 0 |
-| bioethics | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| bioethics | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | biomaterials | partial | 26 | 69 | 162 | 101 | 0 | 0 | 0 | 4 | 0 | 0 |
-| biomedical-engineering-design | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| biomedical-engineering-design | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | biomedical-imaging-medical-physics-diagnostics | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | biophysics | partial | 16 | 48 | 114 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
 | bioreactors | partial | 24 | 65 | 132 | 82 | 0 | 0 | 0 | 4 | 0 | 0 |
-| biotherapeutic-manufacturing | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| biotherapeutic-manufacturing | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | calculus-1 | partial | 23 | 63 | 147 | 79 | 0 | 0 | 0 | 5 | 0 | 0 |
 | calculus-2 | partial | 24 | 63 | 146 | 79 | 0 | 0 | 0 | 5 | 0 | 0 |
 | calculus-3 | partial | 25 | 67 | 161 | 86 | 0 | 0 | 0 | 5 | 0 | 0 |
 | cell-biology | partial | 45 | 69 | 183 | 96 | 0 | 0 | 0 | 4 | 0 | 0 |
-| cell-culture-practice | partial | 8 | 40 | 100 | 32 | 0 | 0 | 0 | 10 | 0 | 0 |
-| cell-culture-stem-cell-lab | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| cell-culture-practice | partial | 8 | 40 | 102 | 32 | 0 | 0 | 0 | 10 | 0 | 0 |
+| cell-culture-stem-cell-lab | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | cellular-biomechanics | partial | 24 | 64 | 131 | 79 | 0 | 0 | 0 | 7 | 0 | 0 |
 | chemical-engineering-foundations | partial | 14 | 42 | 102 | 54 | 0 | 0 | 0 | 14 | 0 | 0 |
 | chemical-process-design-scale-up | partial | 14 | 42 | 102 | 54 | 0 | 0 | 0 | 14 | 0 | 0 |
 | chemical-reaction-engineering-catalysis-separations | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | circuits | partial | 29 | 84 | 158 | 99 | 0 | 0 | 0 | 5 | 0 | 0 |
-| circuits-1 | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
-| circuits-2 | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| circuits-1 | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| circuits-2 | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | computational-biology-bioinformatics | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | computational-mechanics-fem-cfd-multiphysics | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
-| computer-architecture-embedded-systems | partial | 16 | 48 | 112 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
+| computer-architecture-embedded-systems | partial | 16 | 48 | 114 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
 | computer-vision-perception-autonomous-robotics | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
-| construction-engineering | partial | 16 | 48 | 112 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
+| construction-engineering | partial | 16 | 48 | 114 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
 | cryobiology-biopreservation-low-temperature-biophysics | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | developmental-biology | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | differential-equations | partial | 25 | 68 | 152 | 86 | 0 | 0 | 0 | 4 | 0 | 0 |
 | digital-electronics | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
-| drug-discovery-translation | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
-| dynamics | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| drug-discovery-translation | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| dynamics | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | electrochemistry-batteries-energy-storage | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | embedded-systems | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
-| engineering-design-experimental-methods | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| engineering-design-experimental-methods | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | epigenetics-multiomics-aging-biomarkers | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | feedback-control | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| flow-cytometry-single-cell-spatial-omics | partial | 16 | 48 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | fluid-mechanics | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | gene-therapy | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | general-chemistry-1 | partial | 24 | 69 | 160 | 87 | 0 | 0 | 0 | 4 | 0 | 0 |
@@ -76,6 +77,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | nuclear-systems-integration-capstone | partial | 8 | 24 | 52 | 40 | 0 | 0 | 0 | 6 | 0 | 0 |
 | nuclear-thermal-hydraulics-materials | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | numerical-methods | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| operating-systems-realtime-distributed-lab-computing | partial | 16 | 48 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | optics-photonics-microscopy | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | optimal-control-state-estimation-robot-manipulation | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | organic-chemistry | partial | 23 | 68 | 155 | 84 | 0 | 0 | 0 | 4 | 0 | 0 |
@@ -86,6 +88,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | physics-mechanics | partial | 24 | 63 | 143 | 79 | 0 | 0 | 0 | 4 | 0 | 0 |
 | physiology | partial | 28 | 85 | 175 | 103 | 0 | 0 | 0 | 4 | 0 | 0 |
 | plasma-physics-fusion-vacuum-cryogenic-systems | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| polymer-science-hydrogels-biofabrication-3d-printing | partial | 16 | 48 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | power-electronics-motor-drives-actuation | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | power-systems-lab-energy | partial | 16 | 48 | 112 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
 | precalculus | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
@@ -108,12 +111,13 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | stem-cell-biology | partial | 16 | 48 | 114 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
 | structural-design-site-systems | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | synthetic-biology-genetic-circuits | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| systems-pharmacology-pkpd-drug-metabolism | partial | 16 | 48 | 121 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | thermodynamics | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | tissue-engineered-drug-discovery | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | transport | partial | 25 | 68 | 150 | 85 | 0 | 0 | 0 | 7 | 0 | 0 |
 | water-resources-closed-loop-environmental-engineering | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 
-Totals: 106 packages, 2009 lessons, 5831 objectives, 13342 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 652 course outcomes that no lesson objective links to, 0 that no assessment lists.
+Totals: 110 packages, 2073 lessons, 6023 objectives, 13847 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 676 course outcomes that no lesson objective links to, 0 that no assessment lists.
 
 Each assessment with items lists the course outcomes its own items assess (item, then its tagged lesson objective,
 then that objective's outcome links), and `tools/validate_content.py` rejects an outcome that none of the

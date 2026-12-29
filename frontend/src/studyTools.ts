@@ -2,17 +2,24 @@
  * Eager test and verification barrel for all study-tool category modules.
  *
  * WARNING: MUST NOT be imported by production UI modules. Importing this barrel
- * eagerly bundles all 83 study tool specifications and calculators into the
+ * eagerly bundles all 87 study tool specifications and calculators into the
  * initial chunk. Production code must use `studyToolCatalog.ts` for lightweight
  * metadata and `studyTools/categoryLoader.ts` for lazy per-category loading.
  */
 import { studyToolCatalog } from "./studyToolCatalog";
 import type { StudyToolId } from "./studyToolCatalog";
-import { autonomousCategoryModule } from "./studyTools/autonomousTools";
+import { autonomousComputingSubmodule } from "./studyTools/autonomousComputingTools";
+import { autonomousRoboticsSubmodule } from "./studyTools/autonomousRoboticsTools";
+import { mergeCategorySubmodules } from "./studyTools/categoryMerge";
 import { facilitiesCategoryModule } from "./studyTools/facilitiesTools";
 import { foundationalCategoryModule } from "./studyTools/foundationalTools";
 import { regenerativeCategoryModule } from "./studyTools/regenerativeTools";
 import type { StudyTool, StudyToolResult } from "./studyTools/shared";
+
+const autonomousCategoryModule = mergeCategorySubmodules("autonomous-labs", [
+  autonomousRoboticsSubmodule,
+  autonomousComputingSubmodule,
+]);
 
 export {
   studyToolCategories,

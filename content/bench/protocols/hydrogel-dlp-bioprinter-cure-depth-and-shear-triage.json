@@ -1,0 +1,450 @@
+{
+  "schema_version": "1.0",
+  "id": "hydrogel-dlp-bioprinter-cure-depth-and-shear-triage",
+  "version": "0.1.0",
+  "title": "Hydrogel DLP bioprinter cure-depth, working curve & nozzle shear triage",
+  "layer": 2,
+  "summary": "Triage a synthetic 405 nm digital light processing (DLP) hydrogel bioprinter and bioink dispensing station: verify UV eye-safety enclosure interlock and non-operational scope, measure build-plane UV irradiance, sweep the Beer-Lambert Jacobs working curve (Dp, Ec, Cd), inspect 300 µm perfusable microchannel patency and interlayer adhesion, evaluate Poiseuille nozzle wall shear stress and synthetic viability, audit inert headspace oxygen inhibition and surface tack, disable the UV engine safely, and isolate photoinitiator overcure channel occlusion, underexposed delamination, high-viscosity nozzle shear lysis, or oxygen-inhibition surface tack.",
+  "scenario": "A synthetic 405 nm DLP hydrogel biofabrication teaching bench printing 100 µm GelMA-surrogate layers with internal 300 µm perfusable channels has failed print-quality and surrogate-viability QA. Strictly a synthetic educational polymer-photopolymerization and biofabrication model — non-operational, NOT clinical implantable tissue engineering, NOT GMP biomanufacturing, and NOT institutional UV or chemical safety certification. Verify UV eye-safety interlock and scope first, measure 405 nm build-plane UV irradiance (9.5–15.0 mW/cm²), sweep the Beer-Lambert working curve inside 5.0–7.0 s/layer (target Cd 105–175 µm), inspect 300 µm channel patency (≥ 85%) and interlayer adhesion (≥ 85%), probe 25G bioink nozzle wall shear inside 6.0–14.0 µL/s (τw ≤ 120 Pa, viability ≥ 85%), audit headspace O₂ (≤ 2.5%) and surface tack (≤ 0.20) inside 1.0–3.0 L/min N₂ purge, disable the UV projector and park safely, and submit your diagnosis and corrective action.",
+  "guided_steps": [
+    "Verify 405 nm UV-blocking hood interlock, nitrile gloves, benign acellular hydrogel surrogate bioink, and non-operational educational scope.",
+    "Measure 405 nm DLP build-plane UV irradiance (9.5–15.0 mW/cm²) and field uniformity before running cure tests.",
+    "Sweep the Beer-Lambert Jacobs working curve (Dp, Ec, Cd) inside the rated 5.0–7.0 s/layer exposure window (e.g. 6.0 s) to confirm Cd falls in the 105–175 µm interlayer weld band.",
+    "Inspect dyed-PBS 300 µm microchannel patency (≥ 85%, occlusion ≤ 15%) and interlayer peel adhesion (≥ 85%) to distinguish stray overcure from delamination.",
+    "Measure 25G syringe-loading wall shear stress (≤ 120 Pa) and synthetic viability (≥ 85%) inside the rated 6.0–14.0 µL/s flow band (e.g. 10.0 µL/s).",
+    "Audit vat headspace oxygen (≤ 2.5%), surface tack index (≤ 0.20), and top-layer cure (≥ 85%) inside the rated 1.0–3.0 L/min N₂ purge window (e.g. 2.0 L/min).",
+    "Disable the 405 nm UV projector LED, raise the Z-stage, close the light-tight enclosure, and park the bioprinter in safe standby.",
+    "Submit whether the fault is photoinitiator overcure channel occlusion, underexposed delamination (low E/Ec), high-viscosity nozzle shear lysis, or oxygen-inhibition surface tack, with the matching corrective action."
+  ],
+  "parameters": [
+    {
+      "name": "irradiance_min_mw_cm2",
+      "value": 9.5,
+      "unit": "mW/cm2",
+      "label": "Minimum acceptable 405 nm DLP build-plane UV irradiance",
+      "source": {
+        "kind": "cited",
+        "source_id": "pshb-nist-bbd",
+        "location": "Additive biofabrication optical power calibration and dose traceability"
+      }
+    },
+    {
+      "name": "irradiance_max_mw_cm2",
+      "value": 15.0,
+      "unit": "mW/cm2",
+      "label": "Maximum acceptable 405 nm DLP build-plane UV irradiance",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Upper nominal optical power bound for teaching DLP engine."
+      }
+    },
+    {
+      "name": "exposure_min_s",
+      "value": 5.0,
+      "unit": "s",
+      "label": "Minimum rated per-layer DLP exposure dwell",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Lower nominal layer dwell ensuring weld depth on healthy resin."
+      }
+    },
+    {
+      "name": "exposure_max_s",
+      "value": 7.0,
+      "unit": "s",
+      "label": "Maximum rated per-layer DLP exposure dwell",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Upper nominal layer dwell avoiding Z-bleed overcure on healthy resin."
+      }
+    },
+    {
+      "name": "cure_depth_min_um",
+      "value": 105.0,
+      "unit": "um",
+      "label": "Minimum acceptable Jacobs cure depth Cd for 100 µm layer adhesion",
+      "source": {
+        "kind": "cited",
+        "source_id": "pshb-mit-3-063",
+        "location": "Photopolymer network gelation threshold and interlayer crosslinking depth"
+      }
+    },
+    {
+      "name": "cure_depth_max_um",
+      "value": 175.0,
+      "unit": "um",
+      "label": "Maximum acceptable Jacobs cure depth Cd before 300 µm channel Z-occlusion",
+      "source": {
+        "kind": "cited",
+        "source_id": "pshb-nist-bbd",
+        "location": "Beer-Lambert working-curve penetration depth Dp bounds for hollow microchannels"
+      }
+    },
+    {
+      "name": "patency_min_pct",
+      "value": 85.0,
+      "unit": "%",
+      "label": "Minimum acceptable perfusable 300 µm microchannel patency",
+      "source": {
+        "kind": "cited",
+        "source_id": "tissueEngineering",
+        "location": "Vascularized hydrogel scaffold channel perfusion requirements"
+      }
+    },
+    {
+      "name": "occlusion_limit_pct",
+      "value": 15.0,
+      "unit": "%",
+      "label": "Maximum acceptable microchannel lumen occlusion fraction",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic microchannel lumen occlusion ceiling."
+      }
+    },
+    {
+      "name": "adhesion_min_pct",
+      "value": 85.0,
+      "unit": "%",
+      "label": "Minimum acceptable interlayer peel adhesion score",
+      "source": {
+        "kind": "cited",
+        "source_id": "pshb-mit-3-051j",
+        "location": "Hydrogel mechanical integrity and laminated interface cohesion"
+      }
+    },
+    {
+      "name": "dispense_flow_min_ul_s",
+      "value": 6.0,
+      "unit": "uL/s",
+      "label": "Minimum rated syringe loading flow rate for hydrogel vat fill",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Lower nominal dispense flow rate."
+      }
+    },
+    {
+      "name": "dispense_flow_max_ul_s",
+      "value": 14.0,
+      "unit": "uL/s",
+      "label": "Maximum rated syringe loading flow rate avoiding nozzle shear stress",
+      "source": {
+        "kind": "cited",
+        "source_id": "pshb-mit-3-051j",
+        "location": "Biomaterial dispensing rheology and laminar shear ceilings"
+      }
+    },
+    {
+      "name": "wall_shear_limit_pa",
+      "value": 120.0,
+      "unit": "Pa",
+      "label": "Maximum acceptable Poiseuille nozzle wall shear stress τw",
+      "source": {
+        "kind": "cited",
+        "source_id": "tissueEngineering",
+        "location": "Cellular hydrodynamic shear stress threshold during hydrogel dispensing"
+      }
+    },
+    {
+      "name": "viability_min_pct",
+      "value": 85.0,
+      "unit": "%",
+      "label": "Minimum acceptable post-dispense synthetic cell-surrogate viability",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic surrogate viability benchmark."
+      }
+    },
+    {
+      "name": "purge_min_l_min",
+      "value": 1.0,
+      "unit": "L/min",
+      "label": "Minimum rated inert nitrogen headspace purge rate",
+      "source": {
+        "kind": "cited",
+        "source_id": "pshb-mit-3-063",
+        "location": "Free-radical polymerization oxygen quenching mitigation"
+      }
+    },
+    {
+      "name": "purge_max_l_min",
+      "value": 3.0,
+      "unit": "L/min",
+      "label": "Maximum rated inert nitrogen purge rate avoiding vat meniscus disturbance",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Upper nominal purge rate limiting vat ripples."
+      }
+    },
+    {
+      "name": "headspace_o2_limit_pct",
+      "value": 2.5,
+      "unit": "%",
+      "label": "Maximum acceptable vat headspace oxygen concentration",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic inert blanket oxygen cap."
+      }
+    },
+    {
+      "name": "surface_tack_limit",
+      "value": 0.2,
+      "unit": "index",
+      "label": "Maximum acceptable uncured top-surface tack index",
+      "source": {
+        "kind": "cited",
+        "source_id": "pshb-mit-3-063",
+        "location": "Oxygen-inhibited free-radical dead layer at polymer-air interface"
+      }
+    },
+    {
+      "name": "surface_cure_min_pct",
+      "value": 85.0,
+      "unit": "%",
+      "label": "Minimum acceptable top-surface double-bond conversion cure score",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic top-layer conversion floor."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_uv_eye_safety_and_scope",
+      "label": "Verify 405 nm UV interlock, gloves & scope",
+      "params": []
+    },
+    {
+      "name": "measure_dlp_uv_irradiance",
+      "label": "Measure 405 nm DLP build-plane UV irradiance",
+      "params": []
+    },
+    {
+      "name": "run_working_curve_cure_sweep",
+      "label": "Sweep Beer-Lambert working curve (Dp, Ec, Cd)",
+      "params": [
+        {
+          "name": "layer_exposure_s",
+          "label": "Per-layer UV exposure time",
+          "type": "number",
+          "min": 1.0,
+          "max": 15.0,
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "name": "inspect_perfusable_channel_patency",
+      "label": "Inspect 300 µm channel patency & interlayer adhesion",
+      "params": []
+    },
+    {
+      "name": "measure_nozzle_shear_viability",
+      "label": "Measure 25G nozzle wall shear & synthetic viability",
+      "params": [
+        {
+          "name": "dispense_flow_ul_s",
+          "label": "Syringe loading dispense flow rate",
+          "type": "number",
+          "min": 2.0,
+          "max": 40.0,
+          "unit": "uL/s"
+        }
+      ]
+    },
+    {
+      "name": "audit_surface_oxygen_inhibition",
+      "label": "Audit vat headspace O₂ & surface tack index",
+      "params": [
+        {
+          "name": "headspace_purge_l_min",
+          "label": "Inert N₂ headspace purge rate",
+          "type": "number",
+          "min": 0.0,
+          "max": 8.0,
+          "unit": "L/min"
+        }
+      ]
+    },
+    {
+      "name": "disable_uv_projector_and_park_bioprinter",
+      "label": "Disable 405 nm UV LED & park bioprinter safe",
+      "params": []
+    },
+    {
+      "name": "submit_dlp_bioprinter_triage",
+      "label": "Submit hydrogel DLP bioprinter diagnosis & corrective action",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Primary DLP bioprinter fault mode",
+          "type": "choice",
+          "options": [
+            {
+              "value": "photoinitiator-overcure-channel-occlusion",
+              "label": "Photoinitiator overcure channel occlusion (excessive Dp, Cd > 175 µm, occluded 300 µm lumen)"
+            },
+            {
+              "value": "underexposed-delamination-low-ec",
+              "label": "Underexposed delamination (low UV irradiance / E near Ec, Cd < 105 µm, poor layer adhesion)"
+            },
+            {
+              "value": "high-viscosity-nozzle-shear-lysis",
+              "label": "High-viscosity nozzle shear lysis (wall shear τw > 120 Pa, viability < 85%; cure depth nominal)"
+            },
+            {
+              "value": "oxygen-inhibition-surface-tack",
+              "label": "Oxygen-inhibition surface tack (headspace O₂ > 2.5%, surface tack > 0.20, low top-surface cure)"
+            }
+          ]
+        },
+        {
+          "name": "corrective_action",
+          "label": "Corrective action & disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "add-uv-photoabsorber-tartrazine-and-recalibrate-dp-working-curve",
+              "label": "Add biocompatible UV photoabsorber (e.g. tartrazine) to lower Dp and recalibrate Jacobs working curve"
+            },
+            {
+              "value": "increase-layer-exposure-dose-above-ec-and-reverify-interlayer-adhesion",
+              "label": "Restore DLP optical irradiance / increase layer dose above Ec and re-verify interlayer adhesion"
+            },
+            {
+              "value": "warm-bioink-or-widen-dispense-nozzle-to-keep-wall-shear-below-lysis-cap",
+              "label": "Warm GelMA bioink or switch to a wider-bore nozzle to keep wall shear below 120 Pa"
+            },
+            {
+              "value": "purge-vat-headspace-with-inert-nitrogen-or-apply-post-cure-barrier",
+              "label": "Restore inert nitrogen vat purge seal or oxygen-barrier cover and re-verify surface tack"
+            },
+            {
+              "value": "triple-uv-exposure-and-boost-dispense-pressure-without-recalibration",
+              "label": "Triple UV exposure time and boost syringe dispense pressure without working-curve calibration"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "uv-safety-and-scope-verified",
+      "severity": "critical",
+      "description": "Verify 405 nm UV-blocking hood interlock, gloves, benign synthetic hydrogel surrogate, and non-operational scope.",
+      "rationale": "Near-UV DLP light engines and uncured acrylate photoresins require enclosed eye protection, skin protection, and clear educational boundaries.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Mandatory UV photopolymerization safety gate."
+      }
+    },
+    {
+      "id": "dlp-uv-irradiance-measured",
+      "severity": "critical",
+      "description": "Measure 405 nm build-plane UV irradiance (9.5–15.0 mW/cm²) before working-curve interpretation.",
+      "rationale": "Optical engine attenuation directly reduces delivered energy dose E = I0 * t, driving cure depth below the 100 µm slice.",
+      "source": {
+        "kind": "cited",
+        "source_id": "pshb-nist-bbd",
+        "location": "DLP irradiance calibration prior to Beer-Lambert working-curve fitting"
+      }
+    },
+    {
+      "id": "working-curve-cure-depth-swept",
+      "severity": "critical",
+      "description": "Sweep Beer-Lambert working curve inside 5.0–7.0 s/layer to verify Cd lies within 105–175 µm.",
+      "rationale": "Testing inside the rated dwell window distinguishes resin Dp/Ec formulation or projector faults from operator over- or under-exposure.",
+      "source": {
+        "kind": "cited",
+        "source_id": "pshb-mit-3-063",
+        "location": "Jacobs Beer-Lambert cure-depth scaling with optical penetration depth Dp and critical dose Ec"
+      }
+    },
+    {
+      "id": "perfusable-channel-patency-inspected",
+      "severity": "critical",
+      "description": "Inspect 300 µm perfusable channel patency (≥ 85%) and interlayer adhesion (≥ 85%).",
+      "rationale": "Direct dyed-PBS perfusion separates Z-overcure lumen occlusion from underexposed interlayer delamination.",
+      "source": {
+        "kind": "cited",
+        "source_id": "tissueEngineering",
+        "location": "Perfusable microchannel fidelity and interlayer cohesion verification"
+      }
+    },
+    {
+      "id": "nozzle-shear-viability-measured",
+      "severity": "critical",
+      "description": "Measure 25G nozzle wall shear (≤ 120 Pa) and viability (≥ 85%) inside 6.0–14.0 µL/s.",
+      "rationale": "Testing inside the rated loading flow window isolates chilled high-viscosity bioink shear lysis from excessive operator dispense speed.",
+      "source": {
+        "kind": "cited",
+        "source_id": "pshb-mit-3-051j",
+        "location": "Poiseuille wall shear stress limits for hydrogel bioink dispensing"
+      }
+    },
+    {
+      "id": "oxygen-inhibition-surface-audited",
+      "severity": "major",
+      "description": "Audit vat headspace O₂ (≤ 2.5%) and surface tack index (≤ 0.20) inside 1.0–3.0 L/min N₂ purge.",
+      "rationale": "Atmospheric oxygen scavenges initiating radicals at the free surface, leaving a tacky uncured skin even when bulk cure depth passes.",
+      "source": {
+        "kind": "cited",
+        "source_id": "pshb-mit-3-063",
+        "location": "Oxygen radical scavenging and surface inhibition layer control"
+      }
+    },
+    {
+      "id": "bioprinter-uv-parked-safe",
+      "severity": "critical",
+      "description": "Disable the 405 nm UV projector LED, raise the Z-stage, and park the bioprinter in safe standby before submitting.",
+      "rationale": "Leaving UV illumination active cures the entire vat resin bath and presents near-UV eye hazards.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Safe DLP bioprinter shutdown gate."
+      }
+    },
+    {
+      "id": "bioprinter-fault-classified",
+      "severity": "major",
+      "description": "Classify the hidden DLP bioprinter fault (overcure occlusion, underexposed delamination, nozzle shear lysis, or O₂ surface tack) accurately.",
+      "rationale": "Each failure requires a specific formulation, optical, rheological, or atmospheric intervention.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Diagnostic synthesis across irradiance, working curve, patency, shear, and O₂ tack."
+      }
+    },
+    {
+      "id": "corrective-action-matched",
+      "severity": "critical",
+      "description": "Select the matching corrective action after completing all in-window diagnostics and safe UV park.",
+      "rationale": "Blindly boosting UV dose or dispense pressure worsens lumen occlusion or cell shear lysis.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Critical safe-disposition gate."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "pshb-mit-3-063",
+      "use": "Polymer physics reference for free-radical hydrogel crosslinking kinetics, gelation threshold, and oxygen inhibition."
+    },
+    {
+      "source_id": "pshb-mit-3-051j",
+      "use": "Biomaterials reference for hydrogel viscoelasticity, nozzle shear stress, and laminated scaffold integrity."
+    },
+    {
+      "source_id": "pshb-nist-bbd",
+      "use": "Additive biofabrication metrology reference for 405 nm DLP irradiance, Beer-Lambert working curves, and microchannel fidelity."
+    },
+    {
+      "source_id": "tissueEngineering",
+      "use": "Tissue-engineering reference for perfusable vascular channel patency and cell viability shear thresholds."
+    }
+  ],
+  "limitations": [
+    "Strictly a synthetic educational polymer-science and DLP hydrogel biofabrication model using acellular surrogates — non-operational, NOT clinical implantable tissue engineering, NOT GMP biomanufacturing, and NOT institutional UV/chemical safety certification.",
+    "Uses the analytical Beer-Lambert Jacobs working curve and laminar cylindrical Poiseuille wall shear equations rather than non-Newtonian Herschel-Bulkley CFD or reaction-diffusion photopolymerization PDEs.",
+    "Real hydrogel biofabrication requires institutional biosafety/chemical-hygiene approvals, certified UV enclosures, and validated sterile bioprinting SOPs."
+  ]
+}

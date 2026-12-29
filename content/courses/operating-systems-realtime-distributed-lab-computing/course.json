@@ -1,0 +1,1704 @@
+{
+  "schema_version": "1.0",
+  "id": "operating-systems-realtime-distributed-lab-computing",
+  "title": "Operating Systems, Real-Time Firmware & Distributed Lab Computing",
+  "description": "Upper-division and graduate operating systems, real-time firmware engineering, and distributed autonomous-laboratory computing spanning kernel privilege rings, KPTI/PCID trap overhead, and context-switch budgets; hierarchical multi-level virtual memory, hardware page walks, 2 MiB huge pages, and Copy-on-Write bursts; TLB Effective Access Time, Belady/LRU/CLOCK/FIFO page replacement, Working-Set thrashing, and POSIX mlockall with startup stack prefaulting; processes versus POSIX threads, static stack sizing, guard pages, and cooperative versus preemptive scheduling; spinlocks versus sleep mutexes, Mesa condition variables, and cache-line-padded acquire-release lock-free SPSC ring buffers; deadlock Coffman conditions, Resource-Allocation Graphs, Banker's safety, global lock hierarchies, and livelock backoff; fixed-priority Rate-Monotonic scheduling (Liu-Layland, hyperbolic bound, and Joseph-Pandya exact WCRT); dynamic EDF scheduling, Demand Bound Function, Constant Bandwidth Servers, and overload cascades; priority inversion, Priority Inheritance, Immediate Priority Ceiling Protocol, and blocking-aware RTA; interrupt latency anatomy, double-buffered DMA offload, WCET jitter decomposition, and telemetry CSV reconciliation; crash-consistent journaling, Write-Ahead Logging, group-commit fsync amortization, and SSD endurance; zero-copy shared-memory IPC, TCP Nagle traps, and CAN-FD dual-rate arbitration; IEEE 1588 PTP/NTP clock offset, path asymmetry, CLOCK_MONOTONIC, and Lamport/Vector clocks; crash versus Byzantine quorums and Raft leader/log safety; windowed hardware watchdogs, monotonic fencing tokens, and 2oo3 TMR voting; and an integrative five-stage autonomous-lab OS timing audit. Personal hobby/learning open-source STEM project developed with substantial AI assistance; original, unreviewed, formative-only, non-safety-critical, and strictly non-operational.",
+  "domain": "Computing",
+  "level": "Year 3–4 / Graduate",
+  "maturity": "partial",
+  "version": "0.2.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-29 (0.2.0): Initial AI-assisted original Operating Systems, Real-Time Firmware & Distributed Lab Computing course package across 14 proposed weeks (16 modules/lessons, 48 lesson objectives mapped to 6 course outcomes, 120 practice items including 18 seeded authored-variants-v1 numeric items, 5 four-criterion structured rubric items, 2 AST-allowlisted SymPy symbolic items, 2 fixed-axis coordinate-graph items, and 2 CSV file_upload items backed by synthetic datasets in data/, 80 retrieval cards with plain-text fronts, and 6 zero-point Case Studio prompts in case-rubrics.json). Personal hobby/learning STEM project; strictly non-operational and non-safety-critical with NO DO-178C airborne assurance, NO IEC 62304 medical-device software compliance, NO ISO 26262 automotive functional safety, NO IEC 61508 SIL certification, NO clinical or production autonomous-lab deployment authorization, no academic credit, and no HR credentialing; link-only third-party references with zero external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "programming",
+      "algorithms-data-structures-scientific-software",
+      "computer-architecture-embedded-systems",
+      "embedded-systems"
+    ],
+    "recommended_course_ids": [
+      "digital-electronics",
+      "signals-and-systems",
+      "feedback-control",
+      "autonomous-labs-automation"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Systems programming in C/C++ or Python, pointers, memory allocation, and testing (or completion of programming)",
+      "Asymptotic analysis, queues, graphs, memory hierarchy Roofline bounds, and concurrency fundamentals (or completion of algorithms-data-structures-scientific-software)",
+      "CPU pipelines, caches, virtual-to-physical memory hardware, interrupts, and memory-mapped I/O (or completion of computer-architecture-embedded-systems)",
+      "Microcontroller timers, peripheral registers, ADC/DMA basics, and bare-metal firmware loops (or completion of embedded-systems)"
+    ],
+    "statement": "Recommended sequence: Programming & Numerical Methods for Bioengineering (programming), Algorithms, Data Structures, Concurrency & Scientific Software Engineering (algorithms-data-structures-scientific-software), Computer Architecture & Embedded Systems (computer-architecture-embedded-systems), and Embedded Systems (embedded-systems); recommend Digital Electronics (digital-electronics), Signals and Systems (signals-and-systems), Feedback Control (feedback-control), and Autonomous Labs & Automation (autonomous-labs-automation). These project-planned dependencies do not establish university admission, credit transfer, DO-178C / IEC 62304 / ISO 26262 / IEC 61508 safety certification, or production deployment authorization."
+  },
+  "outcomes": [
+    {
+      "id": "osrd-outcome-1",
+      "description": "Analyze hardware privilege rings, kernel trap and syscall overhead, multi-level virtual memory translation, TLB Effective Access Time, page replacement policies, Working-Set thrashing, and POSIX memory locking (mlockall) with stack prefaulting for real-time control loops.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "osrd-outcome-2",
+      "description": "Design and verify concurrent process and POSIX thread architectures, static stack budgets with guard pages, sleep-mutex versus spinlock trade-offs, Mesa condition variables, lock-free acquire-release SPSC ring buffers, and deadlock/livelock prevention hierarchies.",
+      "bloom": "apply"
+    },
+    {
+      "id": "osrd-outcome-3",
+      "description": "Analyze real-time fixed-priority (Rate-Monotonic, Liu-Layland, hyperbolic, and Joseph-Pandya exact WCRT) and dynamic-priority (EDF, Demand Bound Function, Constant Bandwidth Server) schedulers, priority-inversion protocols (PIP and IPCP), interrupt latency, DMA offload, and WCET jitter decomposition.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "osrd-outcome-4",
+      "description": "Engineer crash-consistent telemetry storage (journaling, Write-Ahead Logging, group-commit fsync amortization, write amplification, and SSD endurance) alongside zero-copy shared-memory IPC, socket latency controls, and deterministic CAN-FD bus framing.",
+      "bloom": "apply"
+    },
+    {
+      "id": "osrd-outcome-5",
+      "description": "Evaluate distributed laboratory clock synchronization (NTP/PTP offset, path asymmetry, oscillator holdover, Lamport and Vector clocks), crash versus Byzantine quorums, Raft leader and log safety, windowed hardware watchdogs, monotonic fencing tokens, and 2oo3 voting reliability.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "osrd-outcome-6",
+      "description": "Integrate memory pinning, lock-free SPSC decoupling, IPCP/RTA response-time bounds, DMA/ISR jitter, crash-consistent WAL logging, CAN-FD framing, PTP alignment, Raft quorums, and autonomous watchdog interlocks in an end-to-end synthetic autonomous-lab OS timing audit while strictly disclaiming DO-178C, IEC 62304, ISO 26262, IEC 61508 certification, production deployment, and academic credit.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "osrd-1-obj-1",
+      "description": "Analyze hardware privilege rings (user vs. kernel mode), trap-frame saves, and system-call transition latency including Meltdown KPTI and hardware PCID tagging.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "osrd-outcome-1"
+      ]
+    },
+    {
+      "id": "osrd-1-obj-2",
+      "description": "Quantify direct and indirect context-switch CPU overhead (register/runqueue saves plus L1/TLB cold-start refill) relative to preemptive timer quanta.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "osrd-outcome-1"
+      ]
+    },
+    {
+      "id": "osrd-1-obj-3",
+      "description": "Evaluate system-call batching (readv and io_uring) speedups and latency budgets to prevent kernel crossings from starving real-time control loops.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "osrd-outcome-1"
+      ]
+    },
+    {
+      "id": "osrd-2-obj-1",
+      "description": "Decompose 39-bit (Sv39) and 48-bit (x86-64) virtual addresses into hierarchical page-table level indices and page offsets.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "osrd-outcome-1"
+      ]
+    },
+    {
+      "id": "osrd-2-obj-2",
+      "description": "Calculate hierarchical multi-level page-table memory footprints for sparse scientific processes versus infeasible flat page tables.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "osrd-outcome-1"
+      ]
+    },
+    {
+      "id": "osrd-2-obj-3",
+      "description": "Quantify multi-level hardware page-table walk latency, 2 MiB huge-page TLB-reach versus fragmentation trade-offs, and Copy-on-Write fork fault bursts.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "osrd-outcome-1"
+      ]
+    },
+    {
+      "id": "osrd-3-obj-1",
+      "description": "Derive and evaluate single-level t_t + (2 − h) t_m and multi-level TLB Effective Access Time (EAT) as functions of hit rate.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "osrd-outcome-1"
+      ]
+    },
+    {
+      "id": "osrd-3-obj-2",
+      "description": "Analyze Belady's OPT, LRU, CLOCK, and FIFO (including Belady's anomaly) alongside Working-Set thrashing memory deficits and admission control.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "osrd-outcome-1"
+      ]
+    },
+    {
+      "id": "osrd-3-obj-3",
+      "description": "Quantify major page-fault latency cliffs and apply POSIX mlockall(MCL_CURRENT | MCL_FUTURE) with startup stack prefaulting to eliminate control-loop faults.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "osrd-outcome-1"
+      ]
+    },
+    {
+      "id": "osrd-4-obj-1",
+      "description": "Contrast OS process fault isolation against POSIX thread shared address spaces, private stacks/registers, and spawn latency ratios.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "osrd-outcome-2"
+      ]
+    },
+    {
+      "id": "osrd-4-obj-2",
+      "description": "Compute resident thread-stack RAM budgets, worst-case static call-chain plus ISR stack allocations, high-water utilization, and MMU/MPU guard-page behavior.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "osrd-outcome-2"
+      ]
+    },
+    {
+      "id": "osrd-4-obj-3",
+      "description": "Compare cooperative coroutine reactors against preemptive RTOS threads in worst-case response wait and blocking-syscall starvation risk.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "osrd-outcome-2"
+      ]
+    },
+    {
+      "id": "osrd-5-obj-1",
+      "description": "Analyze atomic TAS/CAS mutual exclusion, sleep-mutex versus multi-core spinlock break-even hold times, and Mesa condition-variable while loops.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "osrd-outcome-2"
+      ]
+    },
+    {
+      "id": "osrd-5-obj-2",
+      "description": "Size wait-free power-of-two Single-Producer/Single-Consumer (SPSC) ring buffers for bursty sensor blackouts and compute backlog drain times.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "osrd-outcome-2"
+      ]
+    },
+    {
+      "id": "osrd-5-obj-3",
+      "description": "Apply acquire-release memory ordering and 64-byte cache-line padding separating head and tail indices to eliminate false sharing.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "osrd-outcome-2"
+      ]
+    },
+    {
+      "id": "osrd-6-obj-1",
+      "description": "Formalize all four Coffman necessary conditions and distinguish single-instance cycle sufficiency from multi-instance cycle necessity in Resource-Allocation Graphs.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "osrd-outcome-2"
+      ]
+    },
+    {
+      "id": "osrd-6-obj-2",
+      "description": "Execute Banker's safe-state resource release checks and prove how strict global ascending lock ordering eliminates AB-BA circular wait.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "osrd-outcome-2"
+      ]
+    },
+    {
+      "id": "osrd-6-obj-3",
+      "description": "Differentiate deadlock, livelock, and starvation, and quantify randomized backoff collision probabilities and deadlock timeout cycle losses.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "osrd-outcome-2"
+      ]
+    },
+    {
+      "id": "osrd-7-obj-1",
+      "description": "Compute periodic utilization U and apply both the Liu-Layland sufficient bound U_LL(n) and the sharper Bini-Buttazzo-Buttazzo hyperbolic bound.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "osrd-outcome-3"
+      ]
+    },
+    {
+      "id": "osrd-7-obj-2",
+      "description": "Solve Joseph-Pandya exact Worst-Case Response Time (WCRT) fixed-point recurrences at the critical instant for multi-task RMS sets.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "osrd-outcome-3"
+      ]
+    },
+    {
+      "id": "osrd-7-obj-3",
+      "description": "Distinguish sufficient utilization tests from exact RTA schedulability, harmonic 100% period sets, and Deadline-Monotonic optimality for constrained deadlines.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "osrd-outcome-3"
+      ]
+    },
+    {
+      "id": "osrd-8-obj-1",
+      "description": "Apply uniprocessor EDF's exact 100% implicit-deadline bound, hyperperiod LCM calculation, and Processor Demand Criterion dbf(t) <= t for constrained deadlines.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "osrd-outcome-3"
+      ]
+    },
+    {
+      "id": "osrd-8-obj-2",
+      "description": "Size Sporadic Server and Constant Bandwidth Server (CBS) execution budgets Q_s = U_s T_s for temporal isolation of aperiodic laboratory events.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "osrd-outcome-3"
+      ]
+    },
+    {
+      "id": "osrd-8-obj-3",
+      "description": "Contrast RMS graceful criticality shedding against unguarded EDF domino-effect overload cascades and design bounded-utilization admission control.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "osrd-outcome-3"
+      ]
+    },
+    {
+      "id": "osrd-9-obj-1",
+      "description": "Analyze unbounded priority inversion (Mars Pathfinder scenario) caused by medium-priority preemptions of a low-priority mutex holder.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "osrd-outcome-3"
+      ]
+    },
+    {
+      "id": "osrd-9-obj-2",
+      "description": "Contrast Priority Inheritance Protocol (PIP) chained blocking and deadlock exposure against Immediate Priority Ceiling Protocol (IPCP) single-blocking and deadlock immunity.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "osrd-outcome-3"
+      ]
+    },
+    {
+      "id": "osrd-9-obj-3",
+      "description": "Incorporate worst-case blocking time B_i into modified Liu-Layland utilization tests and Joseph-Pandya exact response-time recurrences.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "osrd-outcome-3"
+      ]
+    },
+    {
+      "id": "osrd-10-obj-1",
+      "description": "Decompose end-to-end interrupt latency into kernel IRQ masking, hardware dispatch, top-half ISR runtime, and bottom-half thread wakeup.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "osrd-outcome-3"
+      ]
+    },
+    {
+      "id": "osrd-10-obj-2",
+      "description": "Quantify CPU utilization savings from double-buffered DMA offload versus Programmed I/O interrupts and diagnose non-coherent DMA D-cache staleness.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "osrd-outcome-3"
+      ]
+    },
+    {
+      "id": "osrd-10-obj-3",
+      "description": "Evaluate peak-to-peak jitter, static versus measured WCET pessimism ratios, and reconcile data/rtos-jitter-telemetry-synthetic.csv via CSV summary verification.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "osrd-outcome-3"
+      ]
+    },
+    {
+      "id": "osrd-11-obj-1",
+      "description": "Analyze power-loss crash consistency across metadata journaling, ordered journaling, and Write-Ahead Logging (WAL) including POSIX write() versus fsync() barriers.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "osrd-outcome-4"
+      ]
+    },
+    {
+      "id": "osrd-11-obj-2",
+      "description": "Compute group-commit fsync() amortization, Write Amplification Factor (WAF), and continuous industrial SSD endurance hours.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "osrd-outcome-4"
+      ]
+    },
+    {
+      "id": "osrd-11-obj-3",
+      "description": "Reconcile WAL crash-replay timing and data/wal-fsync-quorum-telemetry-synthetic.csv while isolating real-time control threads from flash garbage-collection stalls.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "osrd-outcome-4"
+      ]
+    },
+    {
+      "id": "osrd-12-obj-1",
+      "description": "Compare double-copied kernel IPC (pipes and sockets) against zero-copy POSIX shared memory (shm_open + mmap) with SPSC descriptor rings.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "osrd-outcome-4"
+      ]
+    },
+    {
+      "id": "osrd-12-obj-2",
+      "description": "Calculate CAN-FD dual-bit-rate frame airtime, sustained bus utilization, non-destructive bitwise priority arbitration, and propagation-limited cable length.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "osrd-outcome-4"
+      ]
+    },
+    {
+      "id": "osrd-12-obj-3",
+      "description": "Diagnose TCP Nagle plus delayed-ACK latency inflation and select deterministic transports across vision, telemetry, and hard real-time actuation.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "osrd-outcome-4"
+      ]
+    },
+    {
+      "id": "osrd-13-obj-1",
+      "description": "Derive IEEE 1588 PTP and NTP four-timestamp clock offset ((t2 − t1) − (t4 − t3)) / 2, mean path delay, and asymmetric-path systematic offset bias.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "osrd-outcome-5"
+      ]
+    },
+    {
+      "id": "osrd-13-obj-2",
+      "description": "Compute crystal oscillator holdover drift windows and enforce CLOCK_MONOTONIC over CLOCK_REALTIME for control periods and watchdogs.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "osrd-outcome-5"
+      ]
+    },
+    {
+      "id": "osrd-13-obj-3",
+      "description": "Construct Lamport scalar clocks and Vector clocks to separate causal precedence from concurrent events across distributed lab nodes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "osrd-outcome-5"
+      ]
+    },
+    {
+      "id": "osrd-14-obj-1",
+      "description": "Prove majority quorum overlap, minimal crash-fault (2f + 1) versus Byzantine (3f + 1) sizing, read/write quorum intersection, and even-cluster pitfalls.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "osrd-outcome-5"
+      ]
+    },
+    {
+      "id": "osrd-14-obj-2",
+      "description": "Analyze Raft leader election, Election Restriction, current-term commit safety, ReadIndex reads, and election-timeout timing separation.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "osrd-outcome-5"
+      ]
+    },
+    {
+      "id": "osrd-14-obj-3",
+      "description": "Apply CAP (CP safety over AP split-brain) and FLP impossibility constraints to decouple distributed fleet coordination from local real-time control.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "osrd-outcome-5"
+      ]
+    },
+    {
+      "id": "osrd-15-obj-1",
+      "description": "Size standard and windowed hardware watchdog timers, fault-to-safe-state relay latency, and multi-task heartbeat barriers avoiding ISR-kick anti-patterns.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "osrd-outcome-5"
+      ]
+    },
+    {
+      "id": "osrd-15-obj-2",
+      "description": "Compute lease renewal safety windows and enforce downstream monotonic fencing tokens to defeat arbitrary leader pauses and split-brain actuation.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "osrd-outcome-5",
+        "osrd-outcome-6"
+      ]
+    },
+    {
+      "id": "osrd-15-obj-3",
+      "description": "Evaluate idealized 2oo3 Triple Modular Redundancy voting reliability alongside common-mode failure limits and strict non-safety-critical scope boundaries.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "osrd-outcome-5",
+        "osrd-outcome-6"
+      ]
+    },
+    {
+      "id": "osrd-16-obj-1",
+      "description": "Assemble a five-stage end-to-end autonomous-lab real-time control timing budget (DMA/ISR, IPCP RTA, CAN-FD, SPSC, PTP) and compute deadline slack margins.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "osrd-outcome-6"
+      ]
+    },
+    {
+      "id": "osrd-16-obj-2",
+      "description": "Quantify coupled failure cascades from dropping mlockall, injecting inline WAL fsync() p99.9 stalls, and spanning 155 ms Raft leader failover windows.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "osrd-outcome-6"
+      ]
+    },
+    {
+      "id": "osrd-16-obj-3",
+      "description": "Enforce rigorous educational, non-operational, and non-safety-critical scope boundaries explicitly disclaiming DO-178C, IEC 62304, ISO 26262, and IEC 61508.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "osrd-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Kernel isolation, privilege rings, traps, syscall overhead & context-switch budgets",
+        "lesson_ids": [
+          "osrd-1"
+        ],
+        "assessment_ids": [
+          "osrd-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Virtual memory, multi-level page tables, address-space layout & translation costs",
+        "lesson_ids": [
+          "osrd-2"
+        ],
+        "assessment_ids": [
+          "osrd-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "TLB Effective Access Time, page replacement, thrashing & mlockall memory pinning",
+        "lesson_ids": [
+          "osrd-3"
+        ],
+        "assessment_ids": [
+          "osrd-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Processes, POSIX threads, static stack sizing & cooperative vs preemptive concurrency",
+        "lesson_ids": [
+          "osrd-4"
+        ],
+        "assessment_ids": [
+          "osrd-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Mutexes, Mesa condition variables, spinlocks & lock-free acquire-release SPSC rings",
+        "lesson_ids": [
+          "osrd-5"
+        ],
+        "assessment_ids": [
+          "osrd-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Deadlock Coffman conditions, Resource-Allocation Graphs, lock ordering & livelock triage",
+        "lesson_ids": [
+          "osrd-6"
+        ],
+        "assessment_ids": [
+          "osrd-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Fixed-priority real-time scheduling: Rate-Monotonic, Liu-Layland & exact RTA",
+        "lesson_ids": [
+          "osrd-7"
+        ],
+        "assessment_ids": [
+          "osrd-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Dynamic scheduling (EDF), Demand Bound Function, CBS servers & overload cascades",
+        "lesson_ids": [
+          "osrd-8"
+        ],
+        "assessment_ids": [
+          "osrd-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Priority inversion, Priority Inheritance, Priority Ceiling Protocol & blocking budgets",
+        "lesson_ids": [
+          "osrd-9"
+        ],
+        "assessment_ids": [
+          "osrd-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Interrupt latency, DMA offload, WCET jitter decomposition & telemetry CSV lab",
+        "lesson_ids": [
+          "osrd-10"
+        ],
+        "assessment_ids": [
+          "osrd-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Crash-consistent WAL/fsync telemetry storage, zero-copy SHM IPC & CAN-FD bus framing",
+        "lesson_ids": [
+          "osrd-11",
+          "osrd-12"
+        ],
+        "assessment_ids": [
+          "osrd-11-practice",
+          "osrd-12-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Physical clock synchronization (NTP/PTP), CLOCK_MONOTONIC & Lamport/Vector clocks",
+        "lesson_ids": [
+          "osrd-13"
+        ],
+        "assessment_ids": [
+          "osrd-13-practice"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Distributed quorums, Raft leader/log safety, windowed watchdogs & fencing tokens",
+        "lesson_ids": [
+          "osrd-14",
+          "osrd-15"
+        ],
+        "assessment_ids": [
+          "osrd-14-practice",
+          "osrd-15-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Integrative autonomous-lab OS timing audit, Case Studio milestones & non-safety scope",
+        "lesson_ids": [
+          "osrd-16"
+        ],
+        "assessment_ids": [
+          "osrd-16-practice",
+          "osrd-integrative-project",
+          "osrd-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, synthetic CSV telemetry labs, and Case Studio self-check durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "operating-systems-realtime-distributed-lab-computing-module-1",
+      "title": "Kernel Isolation, Privilege Rings, Traps, Syscall Overhead & Context-Switch Budgets",
+      "source_ids": [
+        "osrd-mit-6-828",
+        "osrd-nist-isd"
+      ],
+      "lessons": [
+        {
+          "id": "osrd-1",
+          "title": "Kernel Isolation, Privilege Rings, Traps, Syscall Overhead & Context-Switch Budgets",
+          "reading": "modules/01-kernel-isolation-privilege-rings-traps-syscalls.md",
+          "worked_example": "Issuing 25.0 kHz individual syscalls at 1.60 μs consumes 4.00% CPU (7.00% at 40.0 kHz and 1.75 μs), direct plus indirect switch overhead of 25.0 μs uses 2.50% of a 1.00 ms quantum, batching 16 frames achieves 5.091-fold speedup, trap-frame save/restore takes 0.500 μs, and KPTI without PCID inflates syscall time 3.00-fold.",
+          "objectives": [
+            "osrd-1-obj-1",
+            "osrd-1-obj-2",
+            "osrd-1-obj-3"
+          ],
+          "question_ids": [
+            "osrd-1:syscall-cpu-fraction",
+            "osrd-1:context-switch-overhead-pct",
+            "osrd-1:syscall-batch-speedup",
+            "osrd-1:trap-frame-bandwidth-us",
+            "osrd-1:di-kpti-syscall-audit",
+            "osrd-1:kernel-isolation-select",
+            "osrd-1:syscall-vs-function-call"
+          ],
+          "card_ids": [
+            "osrd-1-card-1",
+            "osrd-1-card-2",
+            "osrd-1-card-3",
+            "osrd-1-card-4",
+            "osrd-1-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operating-systems-realtime-distributed-lab-computing-module-2",
+      "title": "Virtual Memory, Multi-Level Page Tables, Address-Space Layout & Translation Costs",
+      "source_ids": [
+        "osrd-mit-6-828",
+        "osrd-nist-dads"
+      ],
+      "lessons": [
+        {
+          "id": "osrd-2",
+          "title": "Virtual Memory, Multi-Level Page Tables, Address-Space Layout & Translation Costs",
+          "reading": "modules/02-virtual-memory-multilevel-page-tables-translation.md",
+          "worked_example": "With 4 KiB pages and 9-bit per-level indices, RISC-V Sv39 uses 3.0 levels and 48-bit x86-64 uses 4.0 levels; 8 allocated sparse tables occupy 32.0 KiB, a cold 4-level TLB miss takes 0.402 μs, 2 MiB huge pages expand TLB reach 512.0-fold, and 400 dirtied CoW fork pages cost 2.40 ms.",
+          "objectives": [
+            "osrd-2-obj-1",
+            "osrd-2-obj-2",
+            "osrd-2-obj-3"
+          ],
+          "question_ids": [
+            "osrd-2:page-offset-bits",
+            "osrd-2:sparse-multilevel-pt-kib",
+            "osrd-2:pt-walk-latency-us",
+            "osrd-2:hugepage-tlb-reach-ratio",
+            "osrd-2:di-cow-fork-overhead-audit",
+            "osrd-2:virtual-memory-select",
+            "osrd-2:internal-fragmentation-hugepage"
+          ],
+          "card_ids": [
+            "osrd-2-card-1",
+            "osrd-2-card-2",
+            "osrd-2-card-3",
+            "osrd-2-card-4",
+            "osrd-2-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operating-systems-realtime-distributed-lab-computing-module-3",
+      "title": "TLB Effective Access Time, Page Replacement, Thrashing & Memory-Locking (`mlock`) for Control Loops",
+      "source_ids": [
+        "osrd-mit-6-828",
+        "osrd-nist-dads",
+        "osrd-nist-isd"
+      ],
+      "lessons": [
+        {
+          "id": "osrd-3",
+          "title": "TLB Effective Access Time, Page Replacement, Thrashing & Memory-Locking (`mlock`) for Control Loops",
+          "reading": "modules/03-tlb-eat-page-replacement-thrashing-mlock.md",
+          "worked_example": "In 4-level paging with t_t = 0.002 μs and t_m = 0.060 μs, EAT is 0.0668 μs at 98.0% TLB hits (0.0740 μs at 95.0%), a 0.200% major NVMe fault rate inflates EAT to 0.4998 μs, 800 MiB working-set demand on 640 MiB RAM leaves 20.0% shortfall, 4-frame FIFO incurs 10.0 faults, and one 920 μs fault pushes a 320 μs loop to 1240 μs.",
+          "objectives": [
+            "osrd-3-obj-1",
+            "osrd-3-obj-2",
+            "osrd-3-obj-3"
+          ],
+          "question_ids": [
+            "osrd-3:tlb-eat-multilevel",
+            "osrd-3:page-fault-eat-cliff",
+            "osrd-3:working-set-thrashing-pct",
+            "osrd-3:fifo-vs-lru-fault-count",
+            "osrd-3:symbolic-tlb-eat",
+            "osrd-3:di-mlock-prefault-audit",
+            "osrd-3:tlb-replacement-select",
+            "osrd-3:thrashing-admission-control"
+          ],
+          "card_ids": [
+            "osrd-3-card-1",
+            "osrd-3-card-2",
+            "osrd-3-card-3",
+            "osrd-3-card-4",
+            "osrd-3-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operating-systems-realtime-distributed-lab-computing-module-4",
+      "title": "Processes, POSIX Threads, Stack Sizing & Cooperative vs Preemptive Concurrency",
+      "source_ids": [
+        "osrd-mit-6-828",
+        "osrd-nist-dads"
+      ],
+      "lessons": [
+        {
+          "id": "osrd-4",
+          "title": "Processes, POSIX Threads, Stack Sizing & Cooperative vs Preemptive Concurrency",
+          "reading": "modules/04-processes-posix-threads-stack-sizing-concurrency.md",
+          "worked_example": "Twelve 24.0 KiB pinned thread stacks plus a 16.0 KiB TCB pool consume 304.0 KiB resident RAM (352.0 KiB for sixteen 20.0 KiB stacks plus 32.0 KiB pool), 2400 bytes of call/ISR frames with 25.0% margin need 3000.0 bytes, five cooperative slices sum to 3.50 ms, thread spawn beats fork 15.0-fold, and 6144 of 8192 bytes hits 75.0% stack use.",
+          "objectives": [
+            "osrd-4-obj-1",
+            "osrd-4-obj-2",
+            "osrd-4-obj-3"
+          ],
+          "question_ids": [
+            "osrd-4:thread-stack-ram-budget",
+            "osrd-4:worst-case-call-stack-depth",
+            "osrd-4:cooperative-worst-wait-ms",
+            "osrd-4:process-vs-thread-spawn-speedup",
+            "osrd-4:di-stack-overflow-and-tcb-audit",
+            "osrd-4:processes-threads-select",
+            "osrd-4:cooperative-blocking-hazard"
+          ],
+          "card_ids": [
+            "osrd-4-card-1",
+            "osrd-4-card-2",
+            "osrd-4-card-3",
+            "osrd-4-card-4",
+            "osrd-4-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operating-systems-realtime-distributed-lab-computing-module-5",
+      "title": "Mutual Exclusion, Condition Variables, Spinlocks & Lock-Free Single-Producer/Single-Consumer Ring Buffers",
+      "source_ids": [
+        "osrd-mit-6-828",
+        "osrd-nist-dads",
+        "osrd-nist-isd"
+      ],
+      "lessons": [
+        {
+          "id": "osrd-5",
+          "title": "Mutual Exclusion, Condition Variables, Spinlocks & Lock-Free Single-Producer/Single-Consumer Ring Buffers",
+          "reading": "modules/05-mutexes-condvars-spinlocks-lockfree-spsc-ring-buffers.md",
+          "worked_example": "Sleep-mutex break-even equals 28.0 μs at 14.0 μs one-way switch time (19.0 μs at 9.50 μs), a 20.0 kHz burst over 12.0 ms deposits 240 samples requiring 256.0 power-of-two ring slots and draining in 20.0 ms at 12.0 kHz net drain, two padded 64-byte cache lines occupy 128.0 bytes, and eliminating false sharing yields 8.00-fold transfer speedup.",
+          "objectives": [
+            "osrd-5-obj-1",
+            "osrd-5-obj-2",
+            "osrd-5-obj-3"
+          ],
+          "question_ids": [
+            "osrd-5:spinlock-vs-mutex-crossover",
+            "osrd-5:spsc-ring-buffer-capacity",
+            "osrd-5:spsc-ring-drain-time-ms",
+            "osrd-5:false-sharing-padding-bytes",
+            "osrd-5:di-spsc-throughput-and-ordering-audit",
+            "osrd-5:sync-primitives-select",
+            "osrd-5:mesa-condvar-while-loop"
+          ],
+          "card_ids": [
+            "osrd-5-card-1",
+            "osrd-5-card-2",
+            "osrd-5-card-3",
+            "osrd-5-card-4",
+            "osrd-5-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operating-systems-realtime-distributed-lab-computing-module-6",
+      "title": "Deadlock Coffman Conditions, Resource-Allocation Graphs, Lock Ordering & Livelock Triage",
+      "source_ids": [
+        "osrd-mit-6-828",
+        "osrd-nist-dads"
+      ],
+      "lessons": [
+        {
+          "id": "osrd-6",
+          "title": "Deadlock Coffman Conditions, Resource-Allocation Graphs, Lock Ordering & Livelock Triage",
+          "reading": "modules/06-deadlock-coffman-rag-lock-ordering-livelock.md",
+          "worked_example": "In Banker's safe-state check, releasing T1 updates available Resource 0 from 3 to 5.0 units (4 to 7.0 in the alternate vector), 5 unordered mutexes expose 10.0 AB-BA lock pairs, 8 backoff slots give 12.5% retry collision probability, and a 50.0 ms deadlock timeout forfeits 10.0 control cycles on a 5.00 ms loop.",
+          "objectives": [
+            "osrd-6-obj-1",
+            "osrd-6-obj-2",
+            "osrd-6-obj-3"
+          ],
+          "question_ids": [
+            "osrd-6:bankers-remaining-need",
+            "osrd-6:lock-order-inversion-pairs",
+            "osrd-6:backoff-livelock-collision-prob",
+            "osrd-6:di-deadlock-rag-audit",
+            "osrd-6:structured-deadlock-livelock-triage",
+            "osrd-6:deadlock-select",
+            "osrd-6:single-vs-multi-instance-rag"
+          ],
+          "card_ids": [
+            "osrd-6-card-1",
+            "osrd-6-card-2",
+            "osrd-6-card-3",
+            "osrd-6-card-4",
+            "osrd-6-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operating-systems-realtime-distributed-lab-computing-module-7",
+      "title": "Real-Time Fixed-Priority Scheduling: Rate-Monotonic Analysis (Liu–Layland Bound & Exact Response-Time Recurrence)",
+      "source_ids": [
+        "osrd-mit-6-828",
+        "osrd-nist-dads",
+        "osrd-nist-isd"
+      ],
+      "lessons": [
+        {
+          "id": "osrd-7",
+          "title": "Real-Time Fixed-Priority Scheduling: Rate-Monotonic Analysis (Liu–Layland Bound & Exact Response-Time Recurrence)",
+          "reading": "modules/07-realtime-fixed-priority-rms-liu-layland-rta.md",
+          "worked_example": "Periodic task utilization sums to 75.0% (60.0% in variant), Liu-Layland bounds stand at 77.976% for n = 3 (75.683% for n = 4), exact RTA certifies tau_3 at 9.50 ms <= 10.0 ms despite 83.33% load, hyperbolic product hits 2.000, WCRT replicate means track (20, 4.5), (40, 6.0), and (60, 9.0) ms, and an unschedulable 91.25% set converges to 12.5 ms.",
+          "objectives": [
+            "osrd-7-obj-1",
+            "osrd-7-obj-2",
+            "osrd-7-obj-3"
+          ],
+          "question_ids": [
+            "osrd-7:rms-total-utilization",
+            "osrd-7:liu-layland-bound-n3",
+            "osrd-7:exact-rta-wcrt-task3",
+            "osrd-7:hyperbolic-bound-product",
+            "osrd-7:graph-rms-wcrt-vs-load",
+            "osrd-7:di-rms-critical-instant-audit",
+            "osrd-7:rms-select",
+            "osrd-7:dms-vs-rms-constrained-deadline"
+          ],
+          "card_ids": [
+            "osrd-7-card-1",
+            "osrd-7-card-2",
+            "osrd-7-card-3",
+            "osrd-7-card-4",
+            "osrd-7-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operating-systems-realtime-distributed-lab-computing-module-8",
+      "title": "Dynamic Scheduling (EDF), Sporadic Servers & Overload Degradation Modes",
+      "source_ids": [
+        "osrd-mit-6-828",
+        "osrd-nist-dads",
+        "osrd-nist-isd"
+      ],
+      "lessons": [
+        {
+          "id": "osrd-8",
+          "title": "Dynamic Scheduling (EDF), Sporadic Servers & Overload Degradation Modes",
+          "reading": "modules/08-dynamic-scheduling-edf-sporadic-servers-overload.md",
+          "worked_example": "Under single-core EDF, a 91.25% periodic set retains 8.75% CBS headroom (15.0% for an 85.0% set), constrained tasks yield dbf(10.0) = 7.00 ms <= 10.0 ms, a 12.0% server over 25.0 ms gets Q_s = 3.00 ms, hyperperiod lcm(4, 6, 15) equals 60.0 ms, and a 9.00 ms burst in 8.00 ms creates 1.00 ms excess overload.",
+          "objectives": [
+            "osrd-8-obj-1",
+            "osrd-8-obj-2",
+            "osrd-8-obj-3"
+          ],
+          "question_ids": [
+            "osrd-8:edf-headroom-utilization",
+            "osrd-8:dbf-constrained-deadline",
+            "osrd-8:cbs-server-budget-ms",
+            "osrd-8:edf-hyperperiod-lcm",
+            "osrd-8:di-edf-overload-domino-audit",
+            "osrd-8:edf-sporadic-select",
+            "osrd-8:edf-domino-mechanism"
+          ],
+          "card_ids": [
+            "osrd-8-card-1",
+            "osrd-8-card-2",
+            "osrd-8-card-3",
+            "osrd-8-card-4",
+            "osrd-8-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operating-systems-realtime-distributed-lab-computing-module-9",
+      "title": "Priority Inversion, Priority Inheritance, Priority Ceiling Protocol & Blocking-Time Budgets",
+      "source_ids": [
+        "osrd-mit-6-828",
+        "osrd-nist-dads",
+        "osrd-nist-isd"
+      ],
+      "lessons": [
+        {
+          "id": "osrd-9",
+          "title": "Priority Inversion, Priority Inheritance, Priority Ceiling Protocol & Blocking-Time Budgets",
+          "reading": "modules/09-priority-inversion-pip-pcp-blocking-budgets.md",
+          "worked_example": "Blocking-aware exact RTA converges to R_2 = 4.0 ms (5.0 ms in variant), three medium preemptions inflate a 0.40 ms lock hold into 6.00 ms unbounded inversion, IPCP filters ceiling-2 lock S_C to cap B_H at 0.65 ms, B_2 = 1.20 ms over 8.00 ms adds 15.0% utilization penalty, and switching from PIP to IPCP cuts chained blocking by 0.70 ms.",
+          "objectives": [
+            "osrd-9-obj-1",
+            "osrd-9-obj-2",
+            "osrd-9-obj-3"
+          ],
+          "question_ids": [
+            "osrd-9:rta-with-blocking-budget",
+            "osrd-9:unbounded-inversion-delay",
+            "osrd-9:pcp-blocking-bound",
+            "osrd-9:blocking-utilization-penalty",
+            "osrd-9:di-pip-vs-pcp-chained-blocking-audit",
+            "osrd-9:structured-priority-inversion-audit",
+            "osrd-9:priority-inversion-select",
+            "osrd-9:pip-deadlock-limitation"
+          ],
+          "card_ids": [
+            "osrd-9-card-1",
+            "osrd-9-card-2",
+            "osrd-9-card-3",
+            "osrd-9-card-4",
+            "osrd-9-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operating-systems-realtime-distributed-lab-computing-module-10",
+      "title": "Interrupt Latency, DMA Offload, Worst-Case Execution Time (WCET) & Jitter Decomposition",
+      "source_ids": [
+        "osrd-mit-6-828",
+        "osrd-nist-dads",
+        "osrd-nist-isd"
+      ],
+      "lessons": [
+        {
+          "id": "osrd-10",
+          "title": "Interrupt Latency, DMA Offload, Worst-Case Execution Time (WCET) & Jitter Decomposition",
+          "reading": "modules/10-interrupt-latency-dma-offload-wcet-jitter.md",
+          "worked_example": "Four interrupt stages sum to 32.0 μs (40.0 μs in variant), 50-sample DMA cuts 50 kHz ADC load by 19.5 pp (20.0% to 0.50%), piezo jitter spans 75.0 μs, static WCET margin is 1.30-fold, deterministic SRAM cuts jitter 19.0-fold, and data/rtos-jitter-telemetry-synthetic.csv averages 150.0, 60.0, and 18.0 μs latency (65.0, 28.0, and 4.0 μs jitter).",
+          "objectives": [
+            "osrd-10-obj-1",
+            "osrd-10-obj-2",
+            "osrd-10-obj-3"
+          ],
+          "question_ids": [
+            "osrd-10:interrupt-latency-budget-us",
+            "osrd-10:dma-cpu-savings-pct",
+            "osrd-10:control-loop-jitter-us",
+            "osrd-10:wcet-measurement-vs-static-margin",
+            "osrd-10:upload-isr-dma-jitter-summary",
+            "osrd-10:di-wcet-cache-jitter-audit",
+            "osrd-10:isr-dma-wcet-select",
+            "osrd-10:dma-cache-coherency-bug"
+          ],
+          "card_ids": [
+            "osrd-10-card-1",
+            "osrd-10-card-2",
+            "osrd-10-card-3",
+            "osrd-10-card-4",
+            "osrd-10-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operating-systems-realtime-distributed-lab-computing-module-11",
+      "title": "Deterministic Telemetry Storage: Journaling, Write-Ahead Logging, `fsync` Latency & Crash Consistency",
+      "source_ids": [
+        "osrd-mit-6-828",
+        "osrd-nist-dads",
+        "osrd-nist-isd"
+      ],
+      "lessons": [
+        {
+          "id": "osrd-11",
+          "title": "Deterministic Telemetry Storage: Journaling, Write-Ahead Logging, `fsync` Latency & Crash Consistency",
+          "reading": "modules/11-deterministic-telemetry-wal-fsync-crash-consistency.md",
+          "worked_example": "Batching 16 records amortizes a 400.0 μs fsync() to 25.0 μs/record (30.0 μs for 600.0 μs across 20 records), full data journaling hits 2.25-fold WAF, 360000 GB endurance at 72.0 GB/h lasts 5000.0 h, batch means plot (1, 400.0), (4, 100.0), and (16, 25.0) μs, WAL replay of 120 records takes 8.00 ms, and CSV modes average 0.40, 0.48, and 1.50 ms.",
+          "objectives": [
+            "osrd-11-obj-1",
+            "osrd-11-obj-2",
+            "osrd-11-obj-3"
+          ],
+          "question_ids": [
+            "osrd-11:group-commit-fsync-amortized",
+            "osrd-11:wal-write-amplification",
+            "osrd-11:ssd-endurance-years",
+            "osrd-11:graph-wal-fsync-latency-vs-batch",
+            "osrd-11:upload-wal-fsync-summary",
+            "osrd-11:di-crash-recovery-redo-audit",
+            "osrd-11:storage-crash-select",
+            "osrd-11:write-vs-fsync-durability"
+          ],
+          "card_ids": [
+            "osrd-11-card-1",
+            "osrd-11-card-2",
+            "osrd-11-card-3",
+            "osrd-11-card-4",
+            "osrd-11-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operating-systems-realtime-distributed-lab-computing-module-12",
+      "title": "Inter-Process Communication, Zero-Copy Shared Memory, Sockets & CAN-FD / Industrial Bus Framing",
+      "source_ids": [
+        "osrd-mit-6-828",
+        "osrd-nist-dads",
+        "osrd-nist-isd"
+      ],
+      "lessons": [
+        {
+          "id": "osrd-12",
+          "title": "Inter-Process Communication, Zero-Copy Shared Memory, Sockets & CAN-FD / Industrial Bus Framing",
+          "reading": "modules/12-ipc-zero-copy-shm-sockets-canfd-framing.md",
+          "worked_example": "Zero-copy mmap beats pipe transfer 40.0-fold on 2.00 MiB frames (80.0-fold on 4.00 MiB), a CAN-FD frame takes 60.0 + 140.0 = 200.0 μs airtime, 2000 frames/s yields 40.0% bus load, 500 ns round-trip propagation caps bus length at 50.0 m, and TCP Nagle + 40.0 ms delayed ACK inflates a 0.250 ms RTT 161.0-fold.",
+          "objectives": [
+            "osrd-12-obj-1",
+            "osrd-12-obj-2",
+            "osrd-12-obj-3"
+          ],
+          "question_ids": [
+            "osrd-12:zero-copy-shm-speedup",
+            "osrd-12:canfd-frame-airtime-us",
+            "osrd-12:canfd-bus-utilization-pct",
+            "osrd-12:can-non-destructive-arbitration",
+            "osrd-12:di-nagle-delayed-ack-audit",
+            "osrd-12:structured-ipc-bus-selection",
+            "osrd-12:ipc-canfd-select",
+            "osrd-12:can-arbitration-winner"
+          ],
+          "card_ids": [
+            "osrd-12-card-1",
+            "osrd-12-card-2",
+            "osrd-12-card-3",
+            "osrd-12-card-4",
+            "osrd-12-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operating-systems-realtime-distributed-lab-computing-module-13",
+      "title": "Clock Synchronization (NTP/PTP), Logical Clocks (Lamport/Vector) & Sensor Timestamp Alignment",
+      "source_ids": [
+        "osrd-mit-6-828",
+        "osrd-nist-dads",
+        "osrd-nist-isd"
+      ],
+      "lessons": [
+        {
+          "id": "osrd-13",
+          "title": "Clock Synchronization (NTP/PTP), Logical Clocks (Lamport/Vector) & Sensor Timestamp Alignment",
+          "reading": "modules/13-clock-sync-ntp-ptp-lamport-vector-timestamps.md",
+          "worked_example": "Symmetric PTP timestamps (100.0, 128.0, 200.0, 204.0 μs) yield offset 12.0 μs (14.0 μs in variant) and mean path delay 16.0 μs, asymmetric delays (22.0 vs. 10.0 μs) induce 6.00 μs static offset bias, 25.0 ppm quartz skew gives 20.0 s holdover for 500 μs error, and vector receive updates V_A[0] to 4.0.",
+          "objectives": [
+            "osrd-13-obj-1",
+            "osrd-13-obj-2",
+            "osrd-13-obj-3"
+          ],
+          "question_ids": [
+            "osrd-13:ptp-offset-and-delay",
+            "osrd-13:ptp-mean-path-delay",
+            "osrd-13:asymmetric-path-offset-error",
+            "osrd-13:oscillator-holdover-drift",
+            "osrd-13:symbolic-ptp-offset-delay",
+            "osrd-13:di-vector-clock-causality-audit",
+            "osrd-13:clock-sync-select",
+            "osrd-13:monotonic-vs-wall-clock"
+          ],
+          "card_ids": [
+            "osrd-13-card-1",
+            "osrd-13-card-2",
+            "osrd-13-card-3",
+            "osrd-13-card-4",
+            "osrd-13-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operating-systems-realtime-distributed-lab-computing-module-14",
+      "title": "Distributed Fault Tolerance: Quorums, Replicated State Machines & Raft Leader/Log Safety",
+      "source_ids": [
+        "osrd-mit-6-828",
+        "osrd-nist-dads",
+        "osrd-nist-isd"
+      ],
+      "lessons": [
+        {
+          "id": "osrd-14",
+          "title": "Distributed Fault Tolerance: Quorums, Replicated State Machines & Raft Leader/Log Safety",
+          "reading": "modules/14-distributed-fault-tolerance-quorums-rsm-raft.md",
+          "worked_example": "Tolerating f = 2 crash faults requires N = 5.0 nodes with majority quorum 3.0 (N = 7.0 for f = 3), an N = 7 store with W = 5 needs read quorum R = 3.0 for strict intersection, 150.0 ms election timeout over 2.50 ms broadcastTime provides 60.0-fold separation, and a 3-vs-2 partition stalls the minority leader safely.",
+          "objectives": [
+            "osrd-14-obj-1",
+            "osrd-14-obj-2",
+            "osrd-14-obj-3"
+          ],
+          "question_ids": [
+            "osrd-14:raft-quorum-size",
+            "osrd-14:read-write-quorum-overlap",
+            "osrd-14:raft-election-timeout-ratio",
+            "osrd-14:di-partition-availability-audit",
+            "osrd-14:structured-raft-quorum-audit",
+            "osrd-14:raft-quorum-select",
+            "osrd-14:even-cluster-sizing-pitfall"
+          ],
+          "card_ids": [
+            "osrd-14-card-1",
+            "osrd-14-card-2",
+            "osrd-14-card-3",
+            "osrd-14-card-4",
+            "osrd-14-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operating-systems-realtime-distributed-lab-computing-module-15",
+      "title": "Watchdog Timers, Safe-State Interlock Supervisors & Split-Brain Prevention in Autonomous Lab Fleets",
+      "source_ids": [
+        "osrd-mit-6-828",
+        "osrd-nist-dads",
+        "osrd-nist-isd"
+      ],
+      "lessons": [
+        {
+          "id": "osrd-15",
+          "title": "Watchdog Timers, Safe-State Interlock Supervisors & Split-Brain Prevention in Autonomous Lab Fleets",
+          "reading": "modules/15-watchdogs-safe-state-interlocks-split-brain.md",
+          "worked_example": "A 500.0 ms lease minus 48.0 ms pause/RTT and 2.00 ms drift yields a 450.0 ms safe window (360.0 ms for 400.0 ms lease), a 15.0 ms watchdog plus 6.50 ms relay trips safe state in 21.5 ms, [7.50, 12.50] ms bounds give a 5.00 ms kick window, independent 2oo3 at p = 0.900 reaches 97.20%, and epoch 41 trails watermark 44 by 3.0 epochs.",
+          "objectives": [
+            "osrd-15-obj-1",
+            "osrd-15-obj-2",
+            "osrd-15-obj-3"
+          ],
+          "question_ids": [
+            "osrd-15:lease-fencing-safety-margin",
+            "osrd-15:watchdog-fault-detection-time",
+            "osrd-15:windowed-watchdog-interval",
+            "osrd-15:tmr-2oo3-reliability-pct",
+            "osrd-15:di-fencing-token-split-brain-audit",
+            "osrd-15:watchdog-interlock-select",
+            "osrd-15:isr-watchdog-kick-antipattern"
+          ],
+          "card_ids": [
+            "osrd-15-card-1",
+            "osrd-15-card-2",
+            "osrd-15-card-3",
+            "osrd-15-card-4",
+            "osrd-15-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operating-systems-realtime-distributed-lab-computing-module-16",
+      "title": "Integrative Autonomous Lab Operating System & Real-Time Timing Budget Audit",
+      "source_ids": [
+        "osrd-mit-6-828",
+        "osrd-nist-dads",
+        "osrd-nist-isd"
+      ],
+      "lessons": [
+        {
+          "id": "osrd-16",
+          "title": "Integrative Autonomous Lab Operating System & Real-Time Timing Budget Audit — Project Guide",
+          "reading": "assignments/autonomous-lab-os-timing-audit-project-guide.md",
+          "worked_example": "Node A's five bounded stages sum to 3.75 ms with 25.0% slack against a 5.00 ms deadline (4.40 ms and 12.0% slack under higher load); removing mlockall injects a 1.85 ms page fault breaching to 5.60 ms, inline fsync() p99.9 pushes Node B to 7.95 ms, and a 155.0 ms Raft failover spans 31.0 local 5.00 ms control cycles.",
+          "objectives": [
+            "osrd-16-obj-1",
+            "osrd-16-obj-2",
+            "osrd-16-obj-3"
+          ],
+          "question_ids": [
+            "osrd-16:e2e-control-pipeline-budget-ms",
+            "osrd-16:e2e-deadline-margin-pct",
+            "osrd-16:unpinned-fault-budget-breach-ms",
+            "osrd-16:coupled-blocking-and-failover-ms",
+            "osrd-16:di-integrative-bottleneck-audit",
+            "osrd-16:structured-integrative-os-audit",
+            "osrd-16:integrative-audit-select",
+            "osrd-16:coupled-tail-latency-root-cause"
+          ],
+          "card_ids": [
+            "osrd-16-card-1",
+            "osrd-16-card-2",
+            "osrd-16-card-3",
+            "osrd-16-card-4",
+            "osrd-16-card-5"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "osrd-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Kernel Isolation, Privilege Rings, Traps, Syscall Overhead & Context-Switch Budgets practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "osrd-1-obj-1",
+        "osrd-1-obj-2",
+        "osrd-1-obj-3",
+        "osrd-outcome-1"
+      ],
+      "question_ids": [
+        "osrd-1:syscall-cpu-fraction",
+        "osrd-1:context-switch-overhead-pct",
+        "osrd-1:syscall-batch-speedup",
+        "osrd-1:trap-frame-bandwidth-us",
+        "osrd-1:di-kpti-syscall-audit",
+        "osrd-1:kernel-isolation-select",
+        "osrd-1:syscall-vs-function-call"
+      ],
+      "points": 9
+    },
+    {
+      "id": "osrd-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Virtual Memory, Multi-Level Page Tables, Address-Space Layout & Translation Costs practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "osrd-2-obj-1",
+        "osrd-2-obj-2",
+        "osrd-2-obj-3",
+        "osrd-outcome-1"
+      ],
+      "question_ids": [
+        "osrd-2:page-offset-bits",
+        "osrd-2:sparse-multilevel-pt-kib",
+        "osrd-2:pt-walk-latency-us",
+        "osrd-2:hugepage-tlb-reach-ratio",
+        "osrd-2:di-cow-fork-overhead-audit",
+        "osrd-2:virtual-memory-select",
+        "osrd-2:internal-fragmentation-hugepage"
+      ],
+      "points": 9
+    },
+    {
+      "id": "osrd-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "TLB Effective Access Time, Page Replacement, Thrashing & Memory-Locking (`mlock`) for Control Loops practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "osrd-3-obj-1",
+        "osrd-3-obj-2",
+        "osrd-3-obj-3",
+        "osrd-outcome-1"
+      ],
+      "question_ids": [
+        "osrd-3:tlb-eat-multilevel",
+        "osrd-3:page-fault-eat-cliff",
+        "osrd-3:working-set-thrashing-pct",
+        "osrd-3:fifo-vs-lru-fault-count",
+        "osrd-3:symbolic-tlb-eat",
+        "osrd-3:di-mlock-prefault-audit",
+        "osrd-3:tlb-replacement-select",
+        "osrd-3:thrashing-admission-control"
+      ],
+      "points": 11
+    },
+    {
+      "id": "osrd-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Processes, POSIX Threads, Stack Sizing & Cooperative vs Preemptive Concurrency practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "osrd-4-obj-1",
+        "osrd-4-obj-2",
+        "osrd-4-obj-3",
+        "osrd-outcome-2"
+      ],
+      "question_ids": [
+        "osrd-4:thread-stack-ram-budget",
+        "osrd-4:worst-case-call-stack-depth",
+        "osrd-4:cooperative-worst-wait-ms",
+        "osrd-4:process-vs-thread-spawn-speedup",
+        "osrd-4:di-stack-overflow-and-tcb-audit",
+        "osrd-4:processes-threads-select",
+        "osrd-4:cooperative-blocking-hazard"
+      ],
+      "points": 9
+    },
+    {
+      "id": "osrd-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Mutual Exclusion, Condition Variables, Spinlocks & Lock-Free Single-Producer/Single-Consumer Ring Buffers practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "osrd-5-obj-1",
+        "osrd-5-obj-2",
+        "osrd-5-obj-3",
+        "osrd-outcome-2"
+      ],
+      "question_ids": [
+        "osrd-5:spinlock-vs-mutex-crossover",
+        "osrd-5:spsc-ring-buffer-capacity",
+        "osrd-5:spsc-ring-drain-time-ms",
+        "osrd-5:false-sharing-padding-bytes",
+        "osrd-5:di-spsc-throughput-and-ordering-audit",
+        "osrd-5:sync-primitives-select",
+        "osrd-5:mesa-condvar-while-loop"
+      ],
+      "points": 9
+    },
+    {
+      "id": "osrd-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Deadlock Coffman Conditions, Resource-Allocation Graphs, Lock Ordering & Livelock Triage practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "osrd-6-obj-1",
+        "osrd-6-obj-2",
+        "osrd-6-obj-3",
+        "osrd-outcome-2"
+      ],
+      "question_ids": [
+        "osrd-6:bankers-remaining-need",
+        "osrd-6:lock-order-inversion-pairs",
+        "osrd-6:backoff-livelock-collision-prob",
+        "osrd-6:di-deadlock-rag-audit",
+        "osrd-6:structured-deadlock-livelock-triage",
+        "osrd-6:deadlock-select",
+        "osrd-6:single-vs-multi-instance-rag"
+      ],
+      "points": 12
+    },
+    {
+      "id": "osrd-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Real-Time Fixed-Priority Scheduling: Rate-Monotonic Analysis (Liu–Layland Bound & Exact Response-Time Recurrence) practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "osrd-7-obj-1",
+        "osrd-7-obj-2",
+        "osrd-7-obj-3",
+        "osrd-outcome-3"
+      ],
+      "question_ids": [
+        "osrd-7:rms-total-utilization",
+        "osrd-7:liu-layland-bound-n3",
+        "osrd-7:exact-rta-wcrt-task3",
+        "osrd-7:hyperbolic-bound-product",
+        "osrd-7:graph-rms-wcrt-vs-load",
+        "osrd-7:di-rms-critical-instant-audit",
+        "osrd-7:rms-select",
+        "osrd-7:dms-vs-rms-constrained-deadline"
+      ],
+      "points": 12
+    },
+    {
+      "id": "osrd-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Dynamic Scheduling (EDF), Sporadic Servers & Overload Degradation Modes practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "osrd-8-obj-1",
+        "osrd-8-obj-2",
+        "osrd-8-obj-3",
+        "osrd-outcome-3"
+      ],
+      "question_ids": [
+        "osrd-8:edf-headroom-utilization",
+        "osrd-8:dbf-constrained-deadline",
+        "osrd-8:cbs-server-budget-ms",
+        "osrd-8:edf-hyperperiod-lcm",
+        "osrd-8:di-edf-overload-domino-audit",
+        "osrd-8:edf-sporadic-select",
+        "osrd-8:edf-domino-mechanism"
+      ],
+      "points": 9
+    },
+    {
+      "id": "osrd-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Priority Inversion, Priority Inheritance, Priority Ceiling Protocol & Blocking-Time Budgets practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "osrd-9-obj-1",
+        "osrd-9-obj-2",
+        "osrd-9-obj-3",
+        "osrd-outcome-3"
+      ],
+      "question_ids": [
+        "osrd-9:rta-with-blocking-budget",
+        "osrd-9:unbounded-inversion-delay",
+        "osrd-9:pcp-blocking-bound",
+        "osrd-9:blocking-utilization-penalty",
+        "osrd-9:di-pip-vs-pcp-chained-blocking-audit",
+        "osrd-9:structured-priority-inversion-audit",
+        "osrd-9:priority-inversion-select",
+        "osrd-9:pip-deadlock-limitation"
+      ],
+      "points": 13
+    },
+    {
+      "id": "osrd-10-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Interrupt Latency, DMA Offload, Worst-Case Execution Time (WCET) & Jitter Decomposition data reconciliation",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "osrd-10-obj-1",
+        "osrd-10-obj-2",
+        "osrd-10-obj-3",
+        "osrd-outcome-3"
+      ],
+      "question_ids": [
+        "osrd-10:interrupt-latency-budget-us",
+        "osrd-10:dma-cpu-savings-pct",
+        "osrd-10:control-loop-jitter-us",
+        "osrd-10:wcet-measurement-vs-static-margin",
+        "osrd-10:upload-isr-dma-jitter-summary",
+        "osrd-10:di-wcet-cache-jitter-audit",
+        "osrd-10:isr-dma-wcet-select",
+        "osrd-10:dma-cache-coherency-bug"
+      ],
+      "points": 18
+    },
+    {
+      "id": "osrd-11-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Deterministic Telemetry Storage: Journaling, Write-Ahead Logging, `fsync` Latency & Crash Consistency data reconciliation",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "osrd-11-obj-1",
+        "osrd-11-obj-2",
+        "osrd-11-obj-3",
+        "osrd-outcome-4"
+      ],
+      "question_ids": [
+        "osrd-11:group-commit-fsync-amortized",
+        "osrd-11:wal-write-amplification",
+        "osrd-11:ssd-endurance-years",
+        "osrd-11:graph-wal-fsync-latency-vs-batch",
+        "osrd-11:upload-wal-fsync-summary",
+        "osrd-11:di-crash-recovery-redo-audit",
+        "osrd-11:storage-crash-select",
+        "osrd-11:write-vs-fsync-durability"
+      ],
+      "points": 20
+    },
+    {
+      "id": "osrd-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Inter-Process Communication, Zero-Copy Shared Memory, Sockets & CAN-FD / Industrial Bus Framing practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "osrd-12-obj-1",
+        "osrd-12-obj-2",
+        "osrd-12-obj-3",
+        "osrd-outcome-4"
+      ],
+      "question_ids": [
+        "osrd-12:zero-copy-shm-speedup",
+        "osrd-12:canfd-frame-airtime-us",
+        "osrd-12:canfd-bus-utilization-pct",
+        "osrd-12:can-non-destructive-arbitration",
+        "osrd-12:di-nagle-delayed-ack-audit",
+        "osrd-12:structured-ipc-bus-selection",
+        "osrd-12:ipc-canfd-select",
+        "osrd-12:can-arbitration-winner"
+      ],
+      "points": 13
+    },
+    {
+      "id": "osrd-13-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Clock Synchronization (NTP/PTP), Logical Clocks (Lamport/Vector) & Sensor Timestamp Alignment practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "osrd-13-obj-1",
+        "osrd-13-obj-2",
+        "osrd-13-obj-3",
+        "osrd-outcome-5"
+      ],
+      "question_ids": [
+        "osrd-13:ptp-offset-and-delay",
+        "osrd-13:ptp-mean-path-delay",
+        "osrd-13:asymmetric-path-offset-error",
+        "osrd-13:oscillator-holdover-drift",
+        "osrd-13:symbolic-ptp-offset-delay",
+        "osrd-13:di-vector-clock-causality-audit",
+        "osrd-13:clock-sync-select",
+        "osrd-13:monotonic-vs-wall-clock"
+      ],
+      "points": 11
+    },
+    {
+      "id": "osrd-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Distributed Fault Tolerance: Quorums, Replicated State Machines & Raft Leader/Log Safety practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "osrd-14-obj-1",
+        "osrd-14-obj-2",
+        "osrd-14-obj-3",
+        "osrd-outcome-5"
+      ],
+      "question_ids": [
+        "osrd-14:raft-quorum-size",
+        "osrd-14:read-write-quorum-overlap",
+        "osrd-14:raft-election-timeout-ratio",
+        "osrd-14:di-partition-availability-audit",
+        "osrd-14:structured-raft-quorum-audit",
+        "osrd-14:raft-quorum-select",
+        "osrd-14:even-cluster-sizing-pitfall"
+      ],
+      "points": 12
+    },
+    {
+      "id": "osrd-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Watchdog Timers, Safe-State Interlock Supervisors & Split-Brain Prevention in Autonomous Lab Fleets practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "osrd-15-obj-1",
+        "osrd-15-obj-2",
+        "osrd-15-obj-3",
+        "osrd-outcome-5",
+        "osrd-outcome-6"
+      ],
+      "question_ids": [
+        "osrd-15:lease-fencing-safety-margin",
+        "osrd-15:watchdog-fault-detection-time",
+        "osrd-15:windowed-watchdog-interval",
+        "osrd-15:tmr-2oo3-reliability-pct",
+        "osrd-15:di-fencing-token-split-brain-audit",
+        "osrd-15:watchdog-interlock-select",
+        "osrd-15:isr-watchdog-kick-antipattern"
+      ],
+      "points": 9
+    },
+    {
+      "id": "osrd-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Integrative Autonomous Lab Operating System & Real-Time Timing Budget Audit practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "osrd-16-obj-1",
+        "osrd-16-obj-2",
+        "osrd-16-obj-3",
+        "osrd-outcome-6"
+      ],
+      "question_ids": [
+        "osrd-16:e2e-control-pipeline-budget-ms",
+        "osrd-16:e2e-deadline-margin-pct",
+        "osrd-16:unpinned-fault-budget-breach-ms",
+        "osrd-16:coupled-blocking-and-failover-ms",
+        "osrd-16:di-integrative-bottleneck-audit",
+        "osrd-16:structured-integrative-os-audit",
+        "osrd-16:integrative-audit-select",
+        "osrd-16:coupled-tail-latency-root-cause"
+      ],
+      "points": 13
+    },
+    {
+      "id": "osrd-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Autonomous-lab OS timing budget and safety-scope audit milestones M1–M5 in Case Studio (optional self-check; ungraded)",
+      "path": "case-rubrics.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "osrd-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Tail-latency WAL fsync stall, stale-epoch split-brain & watchdog triage case self-check (ungraded)",
+      "path": "case-rubrics.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade, academic credit, or HR credential is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "case-rubrics.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "data/rtos-jitter-telemetry-synthetic.csv",
+    "data/wal-fsync-quorum-telemetry-synthetic.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-29",
+      "summary": "Initial AI-assisted original Operating Systems, Real-Time Firmware & Distributed Lab Computing course package across 14 proposed weeks (16 modules/lessons, 48 objectives, 120 practice items including 18 seeded variants, 5 four-criterion structured items, 2 symbolic items, 2 graph items, and 2 CSV file_upload items with synthetic datasets in data/, 80 retrieval cards, and 6 zero-point Case Studio prompts in case-rubrics.json). Remains partial, unreviewed, formative-only, non-safety-critical, and strictly non-operational (NO DO-178C, NO IEC 62304, NO ISO 26262, NO IEC 61508 certification, no academic credit, and no HR credentialing)."
+    }
+  ],
+  "limitations": [
+    "This package is a personal hobby/learning open-source STEM project developed with substantial AI assistance; it is an unreviewed, formative-only educational simulation (version 0.2.0) and provides no academic credit, university equivalency, or HR credentialing.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All syscall latencies, TLB/page-fault figures, RTA task sets, DMA jitter CSVs, WAL fsync/quorum CSVs, CAN-FD timing budgets, and watchdog/TMR models are original synthetic teaching models (synthetic-original) rather than vendor hardware qualification benchmarks or live production telemetry.",
+    "Strictly non-operational and non-safety-critical: this package provides NO DO-178C airborne software assurance, NO IEC 62304 medical-device software lifecycle compliance, NO ISO 26262 automotive functional safety, NO IEC 61508 SIL certification, and NO authorization for clinical, life-support, hazardous chemical/laser, industrial PLC/SCADA, or production autonomous-lab deployment.",
+    "Live Linux PREEMPT_RT kernels, bare-metal FreeRTOS/Zephyr boards, CAN-FD hardware transceivers, IEEE 1588 PTP grandmaster NICs, and multi-node Raft clusters are not executed inside this static content package.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances with complement-scaled < 100.0% guards on near-100% percentage items."
+  ],
+  "intentionally_omitted": [
+    "DO-178C airborne avionics software assurance, MC/DC coverage audits, and RTOS qualification artifacts.",
+    "IEC 62304 medical-device software lifecycle compliance, ISO 26262 automotive ASIL safety cases, and IEC 61508 SIL functional-safety certification.",
+    "Production kernel driver compilation, hardware-in-the-loop safety interlock wiring, and cryptographic network protocol penetration testing.",
+    "Summative graded examinations, protected assessment keys, academic credit, HR credentialing, and qualified human subject-matter review."
+  ]
+}

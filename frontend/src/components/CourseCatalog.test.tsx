@@ -405,7 +405,7 @@ describe("catalog maturity and filtering", () => {
       'search[aria-label="Filter courses"]',
     ) as HTMLElement | null;
     expect(searchLandmark).not.toBeNull();
-    expect(screen.getByText("5 study tools")).toBeInTheDocument();
+    expect(screen.getByText("6 study tools")).toBeInTheDocument();
     expect(screen.getByText("4 study tools")).toBeInTheDocument();
     await userEvent.selectOptions(
       within(searchLandmark!).getByLabelText("Level"),

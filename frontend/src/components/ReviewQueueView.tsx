@@ -27,12 +27,10 @@ import {
 } from "./CardRatingControls";
 import { MarkdownReader } from "./MarkdownReader";
 
-const EXPORT_BUCKETS = ["due", "new", "upcoming"] as const;
-
 function toExportableCard(
   courseId: string,
   card: ReviewQueueCard,
-  bucket: (typeof EXPORT_BUCKETS)[number],
+  bucket: "due" | "new" | "upcoming",
 ): ExportableFlashcard {
   return {
     card_id: card.card_id,
@@ -163,10 +161,13 @@ export function ReviewQueueView({
     [queue.due, queue.new],
   );
   const exportableCards = useMemo<ExportableFlashcard[]>(
-    () =>
-      EXPORT_BUCKETS.flatMap((bucket) =>
-        queue[bucket].map((card) => toExportableCard(courseId, card, bucket)),
+    () => [
+      ...queue.due.map((card) => toExportableCard(courseId, card, "due")),
+      ...queue.new.map((card) => toExportableCard(courseId, card, "new")),
+      ...queue.upcoming.map((card) =>
+        toExportableCard(courseId, card, "upcoming"),
       ),
+    ],
     [courseId, queue.due, queue.new, queue.upcoming],
   );
   const activeEntry = activeEntries[0] ?? null;

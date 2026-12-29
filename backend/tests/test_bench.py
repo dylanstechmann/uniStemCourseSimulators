@@ -67,7 +67,7 @@ def test_every_protocol_file_has_a_model_and_loads(library):
     models = library.models()
     assert set(models) == {path.stem for path in (CONTENT / "bench/protocols").glob("*.json")}
     assert set(models) == set(MODELS)
-    assert len(models) == 47
+    assert len(models) == 50
 
 
 def test_cited_sources_exist_in_registry(library):
@@ -1707,6 +1707,9 @@ def test_default_presenter_is_identity_for_every_other_model(library):
         "cryopreservation-vitrification-and-warming-triage",
         "uhv-pumpdown-rga-leak-and-cryostat-triage",
         "rf-vna-s11-matching-and-emi-triage",
+        "flow-cytometry-facs-compensation-and-gating-triage",
+        "hydrogel-dlp-bioprinter-cure-depth-and-shear-triage",
+        "rtos-can-bus-watchdog-and-jitter-triage",
     }
     for protocol_id in set(MODELS) - custom_presenters:
         model = library.get(protocol_id)
@@ -5101,6 +5104,37 @@ def test_wave20c_cryo_uhv_and_rf_api_checks(library, api):
             "transfer_points",
             13,
         ),
+        (
+            "flow-cytometry-facs-compensation-and-gating-triage",
+            [
+                act("verify_facs_biosafety_and_scope"),
+                act("check_sheath_fluidics_and_time_trace"),
+                act("run_cst_bead_qc_check", pmt_voltage_v=500.0),
+            ],
+            act("run_single_stain_compensation_sweep", fitc_to_pe_comp_pct=22.0),
+            "histogram_bins",
+            24,
+        ),
+        (
+            "hydrogel-dlp-bioprinter-cure-depth-and-shear-triage",
+            [
+                act("verify_uv_eye_safety_and_scope"),
+                act("measure_dlp_uv_irradiance"),
+            ],
+            act("run_working_curve_cure_sweep", layer_exposure_s=6.0),
+            "working_curve_points",
+            24,
+        ),
+        (
+            "rtos-can-bus-watchdog-and-jitter-triage",
+            [
+                act("verify_hil_bench_and_safe_scope"),
+                act("measure_can_bus_termination_ohms"),
+            ],
+            act("capture_rtos_jitter_and_isr_trace", tick_period_us=1000.0),
+            "trace_bins",
+            24,
+        ),
     ],
 )
 def test_wave20c_present_view_shallow_copy_does_not_mutate_input(
@@ -5136,6 +5170,160 @@ def test_protocol_model_rejects_invalid_action_in_latest_only_readout_fields(lib
 
     with pytest.raises(ProtocolInvalid, match="latest_only_readout_fields references unknown"):
         BadReadoutFieldsModel(base_model.definition)
+
+
+# Wave 21C: 48th, 49th & 50th bench protocols — Flow Cytometry FACS, Hydrogel DLP Bioprinter & RTOS CAN Watchdog API checks
+FACS_TRIAGE = "flow-cytometry-facs-compensation-and-gating-triage"
+DLP_BIOPRINTER_TRIAGE = "hydrogel-dlp-bioprinter-cure-depth-and-shear-triage"
+RTOS_CAN_TRIAGE = "rtos-can-bus-watchdog-and-jitter-triage"
+
+
+def test_wave21c_facs_dlp_and_rtos_api_checks(library, api):
+    resp = api.get("/api/v1/bench/protocols")
+    assert resp.status_code == 200
+    ids = {item["id"] for item in resp.json()}
+    assert ids == set(MODELS)
+    assert {FACS_TRIAGE, DLP_BIOPRINTER_TRIAGE, RTOS_CAN_TRIAGE}.issubset(ids)
+
+    # 1. Flow cytometry FACS compensation & gating triage
+    facs_detail = api.get(f"/api/v1/bench/protocols/{FACS_TRIAGE}").json()
+    assert facs_detail["id"] == FACS_TRIAGE
+    assert "checkpoints" not in facs_detail and "parameters" not in facs_detail and "guided_steps" not in facs_detail
+
+    facs_model = library.get(FACS_TRIAGE)
+    facs_seed = seed_where(facs_model, lambda h: h["fault"] == "uncompensated-fitc-pe-spillover")
+    facs_finished = api.post(
+        f"/api/v1/bench/protocols/{FACS_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": facs_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_facs_biosafety_and_scope"),
+                act("check_sheath_fluidics_and_time_trace"),
+                act("run_cst_bead_qc_check", pmt_voltage_v=500.0),
+                act("run_single_stain_compensation_sweep", fitc_to_pe_comp_pct=22.0),
+                act("acquire_gated_sample_events", sample_flow_ul_min=20.0),
+                act("audit_time_channel_and_gate_yield"),
+                act("flush_fluidics_and_park_cytometer_standby"),
+                act(
+                    "submit_facs_triage",
+                    finding="uncompensated-fitc-pe-spillover",
+                    corrective_action="acquire-single-stain-controls-and-apply-fitc-to-pe-compensation-matrix",
+                ),
+            ],
+        },
+    )
+    assert facs_finished.status_code == 200
+    facs_json = facs_finished.json()
+    assert facs_json["finished"] is True
+    assert facs_json["debrief"]["all_critical_met"] is True
+    assert all(v is True for v in checkpoint_map(facs_json).values())
+
+    # 2. Hydrogel DLP bioprinter cure-depth & shear triage
+    dlp_detail = api.get(f"/api/v1/bench/protocols/{DLP_BIOPRINTER_TRIAGE}").json()
+    assert dlp_detail["id"] == DLP_BIOPRINTER_TRIAGE
+    assert "checkpoints" not in dlp_detail and "parameters" not in dlp_detail and "guided_steps" not in dlp_detail
+
+    dlp_model = library.get(DLP_BIOPRINTER_TRIAGE)
+    dlp_seed = seed_where(dlp_model, lambda h: h["fault"] == "photoinitiator-overcure-channel-occlusion")
+    dlp_finished = api.post(
+        f"/api/v1/bench/protocols/{DLP_BIOPRINTER_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": dlp_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_uv_eye_safety_and_scope"),
+                act("measure_dlp_uv_irradiance"),
+                act("run_working_curve_cure_sweep", layer_exposure_s=6.0),
+                act("inspect_perfusable_channel_patency"),
+                act("measure_nozzle_shear_viability", dispense_flow_ul_s=10.0),
+                act("audit_surface_oxygen_inhibition", headspace_purge_l_min=2.0),
+                act("disable_uv_projector_and_park_bioprinter"),
+                act(
+                    "submit_dlp_bioprinter_triage",
+                    finding="photoinitiator-overcure-channel-occlusion",
+                    corrective_action="add-uv-photoabsorber-tartrazine-and-recalibrate-dp-working-curve",
+                ),
+            ],
+        },
+    )
+    assert dlp_finished.status_code == 200
+    dlp_json = dlp_finished.json()
+    assert dlp_json["finished"] is True
+    assert dlp_json["debrief"]["all_critical_met"] is True
+    assert all(v is True for v in checkpoint_map(dlp_json).values())
+
+    # 3. RTOS CAN bus watchdog & jitter triage
+    rtos_detail = api.get(f"/api/v1/bench/protocols/{RTOS_CAN_TRIAGE}").json()
+    assert rtos_detail["id"] == RTOS_CAN_TRIAGE
+    assert "checkpoints" not in rtos_detail and "parameters" not in rtos_detail and "guided_steps" not in rtos_detail
+
+    rtos_model = library.get(RTOS_CAN_TRIAGE)
+    rtos_seed = seed_where(rtos_model, lambda h: h["fault"] == "unbounded-priority-inversion")
+    rtos_finished = api.post(
+        f"/api/v1/bench/protocols/{RTOS_CAN_TRIAGE}/replay",
+        headers={"Origin": ORIGIN},
+        json={
+            "seed": rtos_seed,
+            "mode": "practice",
+            "actions": [
+                act("verify_hil_bench_and_safe_scope"),
+                act("measure_can_bus_termination_ohms"),
+                act("capture_rtos_jitter_and_isr_trace", tick_period_us=1000.0),
+                act("sweep_can_bus_error_frames", can_bitrate_kbps=500),
+                act("probe_watchdog_kick_margin", watchdog_window_ms=20.0),
+                act("audit_dma_ring_buffer_watermark", burst_frames=32),
+                act("disarm_hil_actuators_and_park_rtos_standby"),
+                act(
+                    "submit_rtos_can_triage",
+                    finding="unbounded-priority-inversion",
+                    corrective_action="enable-priority-inheritance-protocol-on-shared-mutex",
+                ),
+            ],
+        },
+    )
+    assert rtos_finished.status_code == 200
+    rtos_json = rtos_finished.json()
+    assert rtos_json["finished"] is True
+    assert rtos_json["debrief"]["all_critical_met"] is True
+    assert all(v is True for v in checkpoint_map(rtos_json).values())
+
+    # HTTP 422 prerequisite rejections with detail and rejected_index
+    for proto_id, seed_val, actions in (
+        (
+            FACS_TRIAGE,
+            facs_seed,
+            [
+                act("verify_facs_biosafety_and_scope"),
+                act("run_single_stain_compensation_sweep", fitc_to_pe_comp_pct=22.0),
+            ],
+        ),
+        (
+            DLP_BIOPRINTER_TRIAGE,
+            dlp_seed,
+            [
+                act("verify_uv_eye_safety_and_scope"),
+                act("run_working_curve_cure_sweep", layer_exposure_s=6.0),
+            ],
+        ),
+        (
+            RTOS_CAN_TRIAGE,
+            rtos_seed,
+            [
+                act("verify_hil_bench_and_safe_scope"),
+                act("capture_rtos_jitter_and_isr_trace", tick_period_us=1000.0),
+            ],
+        ),
+    ):
+        resp_422 = api.post(
+            f"/api/v1/bench/protocols/{proto_id}/replay",
+            headers={"Origin": ORIGIN},
+            json={"seed": seed_val, "mode": "practice", "actions": actions},
+        )
+        assert resp_422.status_code == 422
+        assert "detail" in resp_422.json() and resp_422.json()["rejected_index"] == 1
 
 
 

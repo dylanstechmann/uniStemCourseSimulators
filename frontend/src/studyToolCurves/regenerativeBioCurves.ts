@@ -801,6 +801,118 @@ export function buildRegenerativeBioCurve(
       };
     }
 
+    case "flow-cytometry-compensation-poisson": {
+      if (
+        v.negRsd <= 0 ||
+        v.spilloverFrac < 0 ||
+        v.spilloverFrac > 1 ||
+        v.lambda < 0 ||
+        v.lambda > 20 ||
+        v.totalDroplets < 1
+      )
+        return null;
+      const stainIndex = (v.posMfi - v.negMfi) / (2 * v.negRsd);
+      const compCh2 = v.rawCh2 - v.spilloverFrac * v.rawCh1;
+      const evalOcc = (lam: number) => {
+        const p0 = Math.exp(-lam);
+        const p1 = lam * p0;
+        const pOcc = -Math.expm1(-lam);
+        const pMulti =
+          lam < 1e-4
+            ? 0.5 * lam * lam * (1 - (2 * lam) / 3 + (lam * lam) / 4)
+            : Math.max(0, pOcc - p1);
+        const pMultiOcc =
+          lam === 0
+            ? 0
+            : lam < 1e-4
+              ? (0.5 * lam * (1 - (2 * lam) / 3 + (lam * lam) / 4)) /
+                (1 - 0.5 * lam + (lam * lam) / 6)
+              : pMulti / pOcc;
+        return {
+          p1Pct: p1 * 100,
+          pMultiPct: pMulti * 100,
+          pMultiOccPct: pMultiOcc * 100,
+        };
+      };
+      const active = evalOcc(v.lambda);
+      const expectedSinglets = (v.totalDroplets * active.p1Pct) / 100;
+      if (
+        !Number.isFinite(stainIndex) ||
+        !Number.isFinite(compCh2) ||
+        !Number.isFinite(expectedSinglets)
+      )
+        return null;
+
+      const xMax = Math.max(2.0, Math.min(20, v.lambda * 1.4));
+      const nPts = 52;
+      const lamSet = new Set<number>([0, 1, v.lambda, xMax]);
+      for (let i = 1; i < nPts; i += 1) {
+        lamSet.add((i / nPts) * xMax);
+      }
+      const lamGrid = Array.from(lamSet).sort((a, b) => a - b);
+      const singletPts: CurvePoint[] = [];
+      const multipletPts: CurvePoint[] = [];
+      const occMultipletPts: CurvePoint[] = [];
+      for (const lam of lamGrid) {
+        const stats = evalOcc(lam);
+        singletPts.push({ x: lam, y: stats.p1Pct });
+        multipletPts.push({ x: lam, y: stats.pMultiPct });
+        occMultipletPts.push({ x: lam, y: stats.pMultiOccPct });
+      }
+      const peakSingletPct = 100 * Math.exp(-1);
+      const idxs = sampleIndices(singletPts.length);
+      return {
+        title: "Poisson droplet singlet & multiplet fractions vs. loading λ",
+        caption: `At λ = ${fmtSci(v.lambda)} cells/droplet, singlets reach ${fmtSci(active.p1Pct)}% (${fmtSci(expectedSinglets)} cells) with occupied multiplet rate ${fmtSci(active.pMultiOccPct)}%; peak total singlets occur at λ = 1 (36.79%, where 41.8% of occupied droplets are multiplets). Paired cytometry checks: SI = ${fmtSci(stainIndex)}, I₂,comp = ${fmtSci(compCh2)} a.u. Synthetic teaching model only.`,
+        xLabel: "Droplet cell loading λ (cells/droplet)",
+        yLabel: "Droplet / occupied fraction (%)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax: 105,
+        series: [
+          curveSeries("Singlet fraction P(1) = λe^(−λ) (%)", singletPts),
+          curveSeries(
+            "Multiplet fraction P(≥2) = 1 − (1 + λ)e^(−λ) (%)",
+            multipletPts,
+            "secondary",
+            "dashed",
+          ),
+          curveSeries(
+            "Occupied multiplet rate P(≥2 | ≥1) (%)",
+            occMultipletPts,
+            "tertiary",
+            "dotted",
+          ),
+        ],
+        markers: [
+          curveMarker(
+            `Active λ = ${fmtSci(v.lambda)} (singlet ${fmtSci(active.p1Pct)}%, occ. multiplet ${fmtSci(active.pMultiOccPct)}%)`,
+            v.lambda,
+            active.p1Pct,
+          ),
+          curveMarker(
+            `Peak singlet λ = 1 (${fmtSci(peakSingletPct)}%)`,
+            1,
+            peakSingletPct,
+            "secondary",
+          ),
+        ],
+        tableHeaders: [
+          "Loading λ",
+          "Singlet P(1) (%)",
+          "Multiplet P(≥2) (%)",
+          "Occ. multiplet (%)",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmtSci(singletPts[idx].x),
+          fmtSci(singletPts[idx].y),
+          fmtSci(multipletPts[idx].y),
+          fmtSci(occMultipletPts[idx].y),
+        ]),
+      };
+    }
+
     default:
       return null;
   }

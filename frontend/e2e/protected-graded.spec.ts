@@ -102,8 +102,8 @@ test("a learner completes a protected graded assignment without ever receiving i
   await expect(
     page
       .getByRole("row", { name: /QA protected homework \(past deadline\)/ })
-      .getByRole("button", { name: "Open assignment" }),
-  ).toBeDisabled();
+      .getByRole("button", { name: "View results" }),
+  ).toBeEnabled();
   await expect(
     page
       .getByRole("row", { name: /QA protected homework \(not yet released\)/ })

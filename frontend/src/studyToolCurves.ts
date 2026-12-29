@@ -7,7 +7,8 @@
  * builders lazily per category.
  */
 import type { StudyTool } from "./studyTools/shared";
-import { buildAutonomousCurve } from "./studyToolCurves/autonomousCurves";
+import { buildAutonomousComputingCurve } from "./studyToolCurves/autonomousComputingCurves";
+import { buildAutonomousRoboticsCurve } from "./studyToolCurves/autonomousRoboticsCurves";
 import { buildFacilitiesCurve } from "./studyToolCurves/facilitiesCurves";
 import { buildFoundationalCurve } from "./studyToolCurves/foundationalCurves";
 import { buildRegenerativeCurve } from "./studyToolCurves/regenerativeCurves";
@@ -33,7 +34,10 @@ export function buildStudyToolCurve(
     case "regenerative":
       return buildRegenerativeCurve(tool, v);
     case "autonomous-labs":
-      return buildAutonomousCurve(tool, v, input);
+      return (
+        buildAutonomousRoboticsCurve(tool, v, input) ??
+        buildAutonomousComputingCurve(tool, v)
+      );
     case "facilities-nuclear":
       return buildFacilitiesCurve(tool, v, input);
     default:

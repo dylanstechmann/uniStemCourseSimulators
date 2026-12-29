@@ -3,6 +3,15 @@ import { api, ApiError, errorMessage } from "../api";
 import { downloadTextFile } from "../downloadFile";
 import type { CaseDraft, CaseStudy, Course } from "../types";
 
+function buildCaseDraftFilename(courseId: string, studyId: string): string {
+  const rawBase = studyId.startsWith(`${courseId}:`)
+    ? studyId
+    : `${courseId}-${studyId}`;
+  const safeBase =
+    rawBase.replace(/[^a-zA-Z0-9._-]+/g, "-").replace(/^-+|-+$/g, "") || "case";
+  return `${safeBase}-draft.md`;
+}
+
 function buildCaseDraftMarkdown({
   courseId,
   version,
@@ -140,7 +149,7 @@ function CaseEditor({
       checked,
     });
     const ok = downloadTextFile(
-      `${courseId}-${study.id}-draft.md`,
+      buildCaseDraftFilename(courseId, study.id),
       markdown,
       "text/markdown;charset=utf-8",
       "Case draft Markdown download failed",

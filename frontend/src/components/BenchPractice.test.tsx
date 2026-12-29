@@ -1420,4 +1420,83 @@ describe("bench practice", () => {
     );
     expect(errorAlert).toHaveFocus();
   });
+
+  it("guards concurrent replay submits while busy, aborts superseded benchProtocol loads, and wraps tables in scrollable regions", async () => {
+    const user = userEvent.setup();
+    const protocolSignals: AbortSignal[] = [];
+    vi.spyOn(api, "benchProtocols").mockResolvedValue([
+      protocol,
+      asepticProtocol,
+    ]);
+    vi.spyOn(api, "benchProtocol").mockImplementation(async (id, options) => {
+      if (options?.signal) protocolSignals.push(options.signal);
+      return id === asepticProtocol.id ? asepticProtocol : protocol;
+    });
+
+    let resolveSecondReplay!: (value: BenchRun) => void;
+    const replaySpy = vi
+      .spyOn(api, "benchReplay")
+      .mockResolvedValueOnce(run({ clock_minutes: 0.5 }))
+      .mockImplementationOnce(
+        () =>
+          new Promise<BenchRun>((resolve) => {
+            resolveSecondReplay = resolve;
+          }),
+      );
+
+    const { rerender } = render(<BenchPractice protocolId={protocol.id} />);
+    await user.click(await screen.findByRole("button", { name: "Start run" }));
+
+    // Panel table is wrapped in a keyboard-scrollable region
+    const panelRegion = await screen.findByRole("region", {
+      name: "Pipette bench state",
+    });
+    expect(panelRegion).toHaveClass("table-scroll");
+    expect(panelRegion).toHaveAttribute("tabindex", "0");
+
+    // Triggering Do it while a replay is in flight does not send duplicate replay requests
+    const doItButton = screen.getByRole("button", { name: "Do it" });
+    fireEvent.click(doItButton);
+    fireEvent.click(doItButton);
+    expect(replaySpy).toHaveBeenCalledTimes(2);
+
+    await act(async () => {
+      resolveSecondReplay(
+        run({
+          finished: true,
+          debrief: {
+            checkpoints: [
+              {
+                id: "cp-1",
+                severity: "critical",
+                description: "Verify volume.",
+                rationale: "Calibration check.",
+                source: { kind: "simulation-typical" },
+                met: true,
+                detail: "Verified.",
+              },
+            ],
+            missed: { critical: 0, major: 0, minor: 0 },
+            met_count: 1,
+            applicable_count: 1,
+            all_critical_met: true,
+            revealed: [],
+            note: "Formative practice only.",
+          },
+        }),
+      );
+    });
+
+    const debriefRegion = await screen.findByRole("region", {
+      name: "Debrief checkpoints",
+    });
+    expect(debriefRegion).toHaveClass("table-scroll");
+    expect(debriefRegion).toHaveAttribute("tabindex", "0");
+
+    // Switching protocols aborts the previous benchProtocol AbortSignal
+    rerender(<BenchPractice protocolId={asepticProtocol.id} />);
+    await screen.findByRole("heading", { name: asepticProtocol.title });
+    expect(protocolSignals.length).toBeGreaterThanOrEqual(2);
+    expect(protocolSignals[0].aborted).toBe(true);
+  });
 });

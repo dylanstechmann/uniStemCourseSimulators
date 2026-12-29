@@ -163,28 +163,40 @@ class AssessmentPlanService:
             policy_json=policy,
             snapshot_sha256=canonical_digest(snapshot),
         )
-        db.add(plan)
-        db.flush()
-        for item in normalized_assessments:
-            db.add(
-                AssessmentInstance(
-                    plan_id=plan.id,
-                    assessment_id=item["id"],
-                    assessment_type=item["type"],
-                    mode=item["mode"],
-                    title=item.get("title"),
-                    category_id=item.get("category_id"),
-                    week=item.get("week"),
-                    points=float(item["points"]),
-                    source_path=item["path"],
-                    source_sha256=item["_source_sha256"],
-                    objective_ids=item.get("objective_ids", []),
-                    question_ids=item.get("question_ids", []),
-                    release_at=utc_datetime(item.get("release_at")),
-                    due_at=utc_datetime(item.get("due_at")),
-                    attempt_limit=item.get("attempt_limit"),
-                    attempt_scoring=item["attempt_scoring"],
+        try:
+            with db.begin_nested():
+                db.add(plan)
+                db.flush()
+                for item in normalized_assessments:
+                    db.add(
+                        AssessmentInstance(
+                            plan_id=plan.id,
+                            assessment_id=item["id"],
+                            assessment_type=item["type"],
+                            mode=item["mode"],
+                            title=item.get("title"),
+                            category_id=item.get("category_id"),
+                            week=item.get("week"),
+                            points=float(item["points"]),
+                            source_path=item["path"],
+                            source_sha256=item["_source_sha256"],
+                            objective_ids=item.get("objective_ids", []),
+                            question_ids=item.get("question_ids", []),
+                            release_at=utc_datetime(item.get("release_at")),
+                            due_at=utc_datetime(item.get("due_at")),
+                            attempt_limit=item.get("attempt_limit"),
+                            attempt_scoring=item["attempt_scoring"],
+                        )
+                    )
+                db.flush()
+        except IntegrityError:
+            existing = db.scalar(
+                select(AssessmentPlan).where(
+                    AssessmentPlan.enrollment_id == enrollment.id,
+                    AssessmentPlan.content_version == enrollment.content_version,
                 )
             )
-        db.flush()
+            if existing is not None:
+                return existing
+            raise
         return plan

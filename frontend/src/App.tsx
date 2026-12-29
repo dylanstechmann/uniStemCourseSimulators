@@ -1,7 +1,9 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { api, ApiError, errorMessage } from "./api";
+import { benchCatalog } from "./benchCatalog";
 import { stripFilterQueryParams } from "./filterQuery";
 import { retryableLazy } from "./retryableLazy";
+import { studyToolCatalog } from "./studyToolCatalog";
 import type {
   CourseSummary,
   CurriculumMap,
@@ -126,6 +128,7 @@ export default function App() {
     readPinnedTrackIds(),
   );
   const [error, setError] = useState("");
+  const [learnerDataRetryKey, setLearnerDataRetryKey] = useState(0);
   const [startupError, setStartupError] = useState("");
   const [startupAttempt, setStartupAttempt] = useState(0);
   const [loading, setLoading] = useState(true);
@@ -297,15 +300,18 @@ export default function App() {
       active = false;
     };
   }, [startupAttempt]);
+  const hasUser = Boolean(session.user);
   useEffect(() => {
     setEnrollments([]);
     setBookmarks([]);
     setLearningSummary({});
     setSummaryUnavailable(false);
+    setError("");
   }, [session.user?.id]);
   useEffect(() => {
     let active = true;
-    if (!session.user) {
+    setError("");
+    if (!hasUser) {
       setEnrollments([]);
       setBookmarks([]);
       return;
@@ -323,7 +329,7 @@ export default function App() {
     return () => {
       active = false;
     };
-  }, [session.user?.id, session.user?.is_guest]);
+  }, [hasUser, session.user?.id, session.user?.is_guest, learnerDataRetryKey]);
   useEffect(() => {
     if (!hasMountedRef.current) {
       hasMountedRef.current = true;
@@ -432,7 +438,6 @@ export default function App() {
                   ? "review"
                   : "courses";
   const isLearningPage = page === "learning";
-  const hasUser = Boolean(session.user);
   const enrollmentCount = enrollments.length;
   useEffect(() => {
     if (!hasUser || enrollmentCount === 0) {
@@ -498,6 +503,71 @@ export default function App() {
       : undefined;
   const routeToolId = page === "tools" ? decode(segments[1]) : undefined;
   const routeProtocolId = page === "bench" ? decode(segments[1]) : undefined;
+  const showCourseGradebook = page === "course" && segments[2] === "gradebook";
+  const showCourseReview = page === "course" && segments[2] === "review";
+  const showCourseCases =
+    page === "course" && segments[lessonSegment] === "cases";
+  useEffect(() => {
+    const appName = "uniStemCourseSimulators";
+    if (startupError) {
+      document.title = `Unable to load · ${appName}`;
+      return;
+    }
+    if (page === "course" && courseId) {
+      const courseTitle =
+        courses.find((item) => item.id === courseId)?.title ?? courseId;
+      if (showCourseGradebook) {
+        document.title = `Practice gradebook · ${courseTitle} · ${appName}`;
+      } else if (showCourseReview) {
+        document.title = `Review queue · ${courseTitle} · ${appName}`;
+      } else if (showCourseCases) {
+        document.title = `Case studio · ${courseTitle} · ${appName}`;
+      } else if (lessonId) {
+        document.title = `Lesson · ${courseTitle} · ${appName}`;
+      } else {
+        document.title = `${courseTitle} · ${appName}`;
+      }
+      return;
+    }
+    if (page === "tools") {
+      const toolTitle = routeToolId
+        ? studyToolCatalog.find((item) => item.id === routeToolId)?.title
+        : undefined;
+      document.title = toolTitle
+        ? `${toolTitle} · Study tools · ${appName}`
+        : `Study tools · ${appName}`;
+      return;
+    }
+    if (page === "bench") {
+      const protocolTitle = routeProtocolId
+        ? benchCatalog.find((item) => item.id === routeProtocolId)?.title
+        : undefined;
+      document.title = protocolTitle
+        ? `${protocolTitle} · Bench practice · ${appName}`
+        : `Bench practice · ${appName}`;
+      return;
+    }
+    const pageTitles: Record<string, string> = {
+      account: "Account and data",
+      learning: "My learning",
+      review: "Daily review",
+      notebook: "My notes",
+      instructor: "Instructor review",
+      courses: "Course catalog",
+    };
+    document.title = `${pageTitles[page] ?? "Course catalog"} · ${appName}`;
+  }, [
+    startupError,
+    page,
+    courseId,
+    courses,
+    showCourseGradebook,
+    showCourseReview,
+    showCourseCases,
+    lessonId,
+    routeToolId,
+    routeProtocolId,
+  ]);
   const simulatorQuery =
     page === "tools" || page === "bench"
       ? stripFilterQueryParams(routeQuery)
@@ -673,9 +743,19 @@ export default function App() {
           className="page-content"
         >
           {error && (
-            <p className="error" role="alert">
-              {error}
-            </p>
+            <div className="error" role="alert">
+              <p>{error}</p>
+              {hasUser && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLearnerDataRetryKey((attempt) => attempt + 1)
+                  }
+                >
+                  Retry
+                </button>
+              )}
+            </div>
           )}
           {loading ? (
             <>

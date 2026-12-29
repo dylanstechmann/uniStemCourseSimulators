@@ -10,7 +10,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { api, errorMessage } from "../api";
+import { api, errorMessage, isAbortError } from "../api";
 import { retryableLazy } from "../retryableLazy";
 import {
   benchCatalog,
@@ -474,10 +474,20 @@ export function BenchPractice({
   }, [initialTrackId, degreeTracks]);
 
   useEffect(() => {
+    const controller = new AbortController();
     api
-      .benchProtocols()
-      .then(setProtocols)
-      .catch((reason) => setError(errorMessage(reason)));
+      .benchProtocols({ signal: controller.signal })
+      .then((items) => {
+        if (!controller.signal.aborted) setProtocols(items);
+      })
+      .catch((reason) => {
+        if (!controller.signal.aborted && !isAbortError(reason)) {
+          setError(errorMessage(reason));
+        }
+      });
+    return () => {
+      controller.abort();
+    };
   }, []);
   const courseIdsByProtocol = useMemo(
     () => new Map(benchCatalog.map((meta) => [meta.id, meta.courseIds])),
@@ -946,6 +956,8 @@ function ProtocolRunner({
   } | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const busyRef = useRef(false);
+  const requestSeqRef = useRef(0);
   const modeId = useId();
   const seedId = useId();
   const run = session?.run ?? null;
@@ -960,17 +972,21 @@ function ProtocolRunner({
   );
 
   useEffect(() => {
-    let active = true;
+    const controller = new AbortController();
     api
-      .benchProtocol(id)
+      .benchProtocol(id, { signal: controller.signal })
       .then((data) => {
-        if (active) setProtocol(data);
+        if (!controller.signal.aborted) setProtocol(data);
       })
       .catch((reason) => {
-        if (active) setError(errorMessage(reason));
+        if (!controller.signal.aborted && !isAbortError(reason)) {
+          setError(errorMessage(reason));
+        }
       });
     return () => {
-      active = false;
+      controller.abort();
+      requestSeqRef.current += 1;
+      busyRef.current = false;
     };
   }, [id]);
 
@@ -993,8 +1009,11 @@ function ProtocolRunner({
     next: BenchAction[],
     restart?: { seed: number; mode: Mode },
   ) {
+    if (busy || busyRef.current) return;
     const request = restart ?? run;
     if (!request) return;
+    const seq = ++requestSeqRef.current;
+    busyRef.current = true;
     setBusy(true);
     setError("");
     try {
@@ -1004,15 +1023,20 @@ function ProtocolRunner({
         request.mode,
         next,
       );
+      if (requestSeqRef.current !== seq) return;
       setSession((previous) => ({
         run: result,
         actions: next,
         generation: (previous?.generation ?? 0) + (restart ? 1 : 0),
       }));
     } catch (reason) {
+      if (requestSeqRef.current !== seq) return;
       setError(errorMessage(reason));
     } finally {
-      setBusy(false);
+      if (requestSeqRef.current === seq) {
+        busyRef.current = false;
+        setBusy(false);
+      }
     }
   }
 
@@ -1166,6 +1190,7 @@ function ProtocolRunner({
         <HemocytometerField
           run={run}
           busy={busy}
+          disabled={busy || run.finished}
           onAct={(action) => void submit([...actions, action])}
         />
       )}
@@ -1208,17 +1233,25 @@ function ProtocolRunner({
                 </span>
               </h3>
               {run.panels.map((panel) => (
-                <table key={panel.title} className="bench-panel">
-                  <caption>{panel.title}</caption>
-                  <tbody>
-                    {panel.rows.map(([label, value], index) => (
-                      <tr key={`${label}:${index}`}>
-                        <th scope="row">{label}</th>
-                        <td>{value}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                <div
+                  key={panel.title}
+                  className="table-scroll"
+                  role="region"
+                  aria-label={`${panel.title} bench state`}
+                  tabIndex={0}
+                >
+                  <table className="bench-panel">
+                    <caption>{panel.title}</caption>
+                    <tbody>
+                      {panel.rows.map(([label, value], index) => (
+                        <tr key={`${label}:${index}`}>
+                          <th scope="row">{label}</th>
+                          <td>{value}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               ))}
             </section>
           </div>
@@ -1523,35 +1556,42 @@ function Debrief({
           </ul>
         </>
       )}
-      <table className="bench-checkpoints">
-        <thead>
-          <tr>
-            <th scope="col">Checkpoint</th>
-            <th scope="col">Severity</th>
-            <th scope="col">Result</th>
-          </tr>
-        </thead>
-        <tbody>
-          {debrief.checkpoints.map((row) => (
-            <tr key={row.id} className={`bench-met-${String(row.met)}`}>
-              <td>
-                <strong>{row.description}</strong>
-                <br />
-                {row.detail}
-                <br />
-                <span className="muted">
-                  Why: {row.rationale}
-                  {row.source.kind === "cited"
-                    ? ` Source: ${row.source.source_id}, ${row.source.location}.`
-                    : " Source: a typical value or model chosen for this simulation."}
-                </span>
-              </td>
-              <td>{row.severity}</td>
-              <td>{label(row.met)}</td>
+      <div
+        className="table-scroll"
+        role="region"
+        aria-label="Debrief checkpoints"
+        tabIndex={0}
+      >
+        <table className="bench-checkpoints">
+          <thead>
+            <tr>
+              <th scope="col">Checkpoint</th>
+              <th scope="col">Severity</th>
+              <th scope="col">Result</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {debrief.checkpoints.map((row) => (
+              <tr key={row.id} className={`bench-met-${String(row.met)}`}>
+                <td>
+                  <strong>{row.description}</strong>
+                  <br />
+                  {row.detail}
+                  <br />
+                  <span className="muted">
+                    Why: {row.rationale}
+                    {row.source.kind === "cited"
+                      ? ` Source: ${row.source.source_id}, ${row.source.location}.`
+                      : " Source: a typical value or model chosen for this simulation."}
+                  </span>
+                </td>
+                <td>{row.severity}</td>
+                <td>{label(row.met)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <p className="muted">{debrief.note}</p>
     </section>
   );

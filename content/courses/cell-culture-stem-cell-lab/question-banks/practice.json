@@ -5776,6 +5776,230 @@
           "2026-12-25 (0.3.0): Original synthetic cell-culture and stem-cell lab concepts interactive graph formative item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-13:culture-qc-trace-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion synthetic culture-QC reconciliation audit across labs/culture-qc-traces.csv (records CC01–CC06, lot-alpha-series and lot-beta-series).",
+      "response_fields": [
+        {
+          "id": "cc04_pdl_doubling_mismatch",
+          "type": "single_choice",
+          "prompt": "In CC04 (N_0 = 25,000, N_f = 200,000 cells/cm^2, t_elapsed = 60.0 h, [HCO3-] = 24.0 mM, p_CO2 = 0.0469 atm), how does predicted doubling time compare with recorded_td_h = 31.500 h?",
+          "options": [
+            "t_d_pred = 31.500 h matches the log because 8-fold expansion equals 1.90 doublings",
+            "Delta_PDL = log2(8) = 3.00 yields t_d_pred = 20.000 h, exposing an 11.50 h mismatch in logged 31.500 h while pH (7.3319) and mycoplasma PPV (0.7481) reconcile",
+            "t_d_pred = 7.500 h (dividing 60.0 h by the 8-fold expansion ratio), flagging a 24.0 h mismatch",
+            "t_d_pred = 20.000 h reconciles, whereas mycoplasma PPV fails Bayes' rule"
+          ],
+          "points": 1
+        },
+        {
+          "id": "cc05_unrecorded_myco_and_valid_qc",
+          "type": "single_choice",
+          "prompt": "Record CC05 has blank myco_pcr_result and myco_ppv_recorded cells (evidence_status = qc-channel-unrecorded). Which data-handling decision is valid?",
+          "options": [
+            "Impute myco_ppv_recorded = 0.0000 to record zero contamination risk across lot-beta-series",
+            "Copy myco_ppv_recorded = 0.7481 from CC04 because both rows share prior pi = 0.030",
+            "Keep CC05's mycoplasma assay status explicitly unrecorded (never imputing 0.0) while retaining verified t_d = 23.000 h, pH = 7.3799, and R_max = 191.0 um (exceeding aggregate radius 170.0 um)",
+            "Delete CC05 completely because a missing PCR field invalidates growth and buffering checks"
+          ],
+          "points": 1
+        },
+        {
+          "id": "correlated_lot_series_provenance",
+          "type": "single_choice",
+          "prompt": "How should an auditor interpret lot-alpha-series (CC01–CC03) and lot-beta-series (CC04–CC06) and bound this virtual lab?",
+          "options": [
+            "Treat lot-alpha-series (26.0 mM bicarbonate) and lot-beta-series (24.0 mM bicarbonate) as correlated lineage/medium series rather than six independent biological replicates, and preserve unreviewed, formative-only synthetic scope with no wet-lab validation or lot-release authority",
+            "Pool CC01–CC06 as six independent biological donors to establish population pH reference intervals",
+            "Use CC01–CC03 normoxic radii as proof that real hPSC aggregates avoid hypoxic cores in vivo",
+            "Treat passing CC06 metrics as institutional biosafety clearance for stem-cell banking"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-13-objective-1",
+        "cell-culture-stem-cell-lab-13-objective-2",
+        "cell-culture-stem-cell-lab-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cc04_pdl_doubling_mismatch",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "cc05_unrecorded_myco_and_valid_qc",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "correlated_lot_series_provenance",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "cc04_pdl_doubling_mismatch",
+            "criterion": "Computes CC04 t_d_pred = 60.0/log2(8) = 20.000 h vs logged 31.500 h (11.50 h discrepancy) while verifying pH and PPV.",
+            "points": 1,
+            "evidence": [
+              "CC04 Delta_PDL = 3.00 -> t_d_pred = 20.000 h vs logged 31.500 h",
+              "CC04 pH = 7.3319 and mycoplasma PPV = 0.7481 reconcile"
+            ]
+          },
+          {
+            "id": "cc05_unrecorded_myco_and_valid_qc",
+            "criterion": "Preserves blank CC05 mycoplasma channels without zero-imputation while retaining valid doubling time, pH, and R_max.",
+            "points": 1,
+            "evidence": [
+              "CC05 mycoplasma PCR and PPV kept explicitly unrecorded (never 0.0)",
+              "CC05 t_d = 23.000 h, pH = 7.3799, and R_max = 191.0 um > 170.0 um retained"
+            ]
+          },
+          {
+            "id": "correlated_lot_series_provenance",
+            "criterion": "Separates correlated lot series from independent biological replicates and enforces non-operational synthetic scope.",
+            "points": 1,
+            "evidence": [
+              "lot-alpha-series and lot-beta-series share bicarbonate and stock lineage",
+              "No wet-lab validation, biosafety clearance, or lot-release authority"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use log2(N_f/N_0) for doubling time in CC04, never replace blank CC05 mycoplasma PPV with 0.0, and recognize correlated series provenance.",
+        "solution": "In CC04, Delta_PDL = log2(200000/25000) = 3.00 gives t_d_pred = 60.0/3.00 = 20.000 h against logged 31.500 h (11.50 h discrepancy), while pH = 7.3319 and PPV = 0.7481 match. In CC05, blank mycoplasma fields remain unrecorded rather than 0.0 while retaining t_d = 23.000 h, pH = 7.3799, and R_max = 191.0 um. Both lot series are correlated synthetic runs offering no wet-lab validation or release authority.",
+        "lesson_ids": [
+          "cell-culture-stem-cell-lab-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-16:assay-identifiability-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion model-discrimination and parameter-identifiability audit for synthetic stem-cell culture assays.",
+      "response_fields": [
+        {
+          "id": "growth_lag_time_series_break",
+          "type": "single_choice",
+          "prompt": "Growth hypotheses G1 (t_d = 20.0 h, t_lag = 12.0 h) and G2 (t_d = 24.0 h, t_lag = 0.0 h) both hit Delta_PDL = 3.00 (8.00-fold expansion) at t = 72.0 h. What does an intermediate sample at t = 36.0 h reveal?",
+          "options": [
+            "Both models still tie at Delta_PDL = 1.50 because 36.0 h is half of 72.0 h",
+            "G1 reaches Delta_PDL = 1.80 while G2 reaches 1.50 because shorter t_d always leads at early times",
+            "An intermediate point cannot separate t_d from t_lag without changing medium bicarbonate",
+            "G1 reaches Delta_PDL = 1.20 (2.297-fold) whereas G2 reaches Delta_PDL = 1.50 (2.828-fold), breaking the 72.0 h tie by 0.30 PDL"
+          ],
+          "points": 1
+        },
+        {
+          "id": "cryo_rate_and_flow_probes",
+          "type": "single_choice",
+          "prompt": "Cryo models C1 (alpha = 0.144, beta = 0.050) and C2 (alpha = 0.072, beta = 0.100) tie at B = 1.20 C/min (R_thaw = 0.8353). How do a B = 3.00 C/min probe and singlet-gated flow cytometry break the cryo and bulk-qPCR degeneracies?",
+          "options": [
+            "At B = 3.00 C/min, C1 gives R_thaw = 0.8204 vs C2 = 0.7233 (0.0971 separation), and singlet-gated flow cytometry separates uniform per-cell marker downregulation from bimodal lineage mixtures masked by bulk RT-qPCR",
+            "At B = 3.00 C/min, both models drop identically to 0.7233, while bulk RT-qPCR alone resolves bimodal mixtures",
+            "At B = 3.00 C/min, C2 outperforms C1 (0.8204 vs 0.7233) because higher beta lowers freezing injury",
+            "Cooling rate sweeps only identify alpha + beta, never alpha and beta separately"
+          ],
+          "points": 1
+        },
+        {
+          "id": "identifiability_vs_wetlab_boundary",
+          "type": "single_choice",
+          "prompt": "What strict boundary remains even after orthogonal time-series, multi-rate cryo, and single-cell probes uniquely identify synthetic assay parameters?",
+          "options": [
+            "Structural identifiability eliminates biological variability and replaces wet-lab assay qualification",
+            "Uniquely separating C1 from C2 authorizes freezing-protocol standardization for therapy banks",
+            "Algebraic identifiability in idealized synthetic models still faces measurement noise and unmodeled coupling, and confers no physical assay validation, biosafety authorization, or therapeutic decision readiness",
+            "Breaking bulk-qPCR degeneracy establishes institutional ethics approval for lineage work"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-16-objective-1",
+        "cell-culture-stem-cell-lab-16-objective-2",
+        "cell-culture-stem-cell-lab-16-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "growth_lag_time_series_break",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "cryo_rate_and_flow_probes",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "identifiability_vs_wetlab_boundary",
+            "type": "single_choice",
+            "answer": 2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "growth_lag_time_series_break",
+            "criterion": "Computes t = 36.0 h separation between G1 (1.20 PDL, 2.297-fold) and G2 (1.50 PDL, 2.828-fold) breaking the 72.0 h tie.",
+            "points": 1,
+            "evidence": [
+              "G1: (36 - 12)/20 = 1.20 PDL (2^1.20 = 2.297-fold)",
+              "G2: 36/24 = 1.50 PDL (2^1.50 = 2.828-fold); 0.30 PDL separation"
+            ]
+          },
+          {
+            "id": "cryo_rate_and_flow_probes",
+            "criterion": "Computes B = 3.00 C/min separation (C1 = 0.8204 vs C2 = 0.7233) and pairs singlet-gated flow cytometry to break bulk-qPCR mixture ambiguity.",
+            "points": 1,
+            "evidence": [
+              "C1: exp(-0.144/3 - 0.15) = 0.8204 vs C2: exp(-0.072/3 - 0.30) = 0.7233",
+              "Singlet-gated flow cytometry distinguishes graded per-cell shift from bimodal mixture"
+            ]
+          },
+          {
+            "id": "identifiability_vs_wetlab_boundary",
+            "criterion": "Separates noise-free mathematical identifiability from physical assay validation, biosafety authorization, and therapeutic readiness.",
+            "points": 1,
+            "evidence": [
+              "Synthetic algebraic recoverability omits experimental noise and unmodeled coupling",
+              "No physical assay validation, biosafety approval, or therapeutic authorization"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate Delta_PDL at t = 36.0 h for G1 and G2, evaluate exp(-alpha/B - beta*B) at B = 3.00 C/min for C1 and C2, and enforce non-operational wet-lab boundaries.",
+        "solution": "At t = 36.0 h, G1 reaches (36 - 12)/20 = 1.20 PDL (2.297-fold) while G2 reaches 36/24 = 1.50 PDL (2.828-fold), breaking their 72.0 h tie by 0.30 PDL. At B = 3.00 C/min, C1 yields R_thaw = 0.8204 vs C2 = 0.7233 (0.0971 gap), and singlet-gated flow cytometry resolves bimodal mixtures invisible to bulk qPCR. Algebraic identifiability remains strictly synthetic and confers no wet-lab validation, biosafety approval, or therapeutic readiness.",
+        "lesson_ids": [
+          "cell-culture-stem-cell-lab-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
     }
   ]
 }

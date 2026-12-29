@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useId, useMemo, useRef, useState } from "react";
-import { api, errorMessage } from "../api";
+import { api, errorMessage, isAbortError } from "../api";
 import { benchProtocolsForCourse } from "../benchCatalog";
 import {
   computePrerequisiteClosure,
@@ -133,65 +133,78 @@ export function CourseWorkspace({
   const [busy, setBusy] = useState(false);
   const courseEpochRef = useRef(0);
   const rateSeqRef = useRef(0);
+  const showGradebookRef = useRef(showGradebook);
+  showGradebookRef.current = showGradebook;
   const reviewRetryingRef = useRef(false);
   const reviewRetryButtonRef = useRef<HTMLButtonElement>(null);
   const readingProgressLabelId = useId();
   useEffect(() => {
-    let active = true;
+    const controller = new AbortController();
     setCourse(null);
     setCourseError("");
     setError("");
     setActiveGradedAssessmentId(null);
     setActivePracticeAssessmentId(null);
-    (archivedVersion ? api.archivedCourse(id, archivedVersion) : api.course(id))
+    (archivedVersion
+      ? api.archivedCourse(id, archivedVersion, { signal: controller.signal })
+      : api.course(id, { signal: controller.signal })
+    )
       .then((data) => {
-        if (active) setCourse(data);
+        if (!controller.signal.aborted) setCourse(data);
       })
       .catch((error) => {
-        if (active) setCourseError(errorMessage(error));
+        if (!controller.signal.aborted && !isAbortError(error)) {
+          setCourseError(errorMessage(error));
+        }
       });
     return () => {
-      active = false;
+      controller.abort();
     };
   }, [id, archivedVersion]);
   useEffect(() => {
-    let active = true;
     if (!enrolled || archivedVersion) {
       setArchivedVersions([]);
       return;
     }
+    const controller = new AbortController();
     api
-      .archivedCourseVersions(id)
+      .archivedCourseVersions(id, { signal: controller.signal })
       .then((versions) => {
-        if (active) setArchivedVersions(versions);
+        if (!controller.signal.aborted) setArchivedVersions(versions);
       })
-      .catch(() => {
-        if (active) setArchivedVersions([]);
+      .catch((error) => {
+        if (!controller.signal.aborted && !isAbortError(error)) {
+          setArchivedVersions([]);
+        }
       });
     return () => {
-      active = false;
+      controller.abort();
     };
   }, [id, enrolled, archivedVersion]);
   useEffect(() => {
     setError("");
   }, [id, archivedVersion, lessonId, showGradebook, showReview, showCases]);
   useEffect(() => {
-    let active = true;
     setLesson(null);
     setLessonError("");
-    if (lessonId)
-      (archivedVersion
-        ? api.archivedLesson(id, archivedVersion, lessonId)
-        : api.lesson(id, lessonId)
-      )
-        .then((data) => {
-          if (active) setLesson(data);
+    if (!lessonId) return;
+    const controller = new AbortController();
+    (archivedVersion
+      ? api.archivedLesson(id, archivedVersion, lessonId, {
+          signal: controller.signal,
         })
-        .catch((error) => {
-          if (active) setLessonError(errorMessage(error));
-        });
+      : api.lesson(id, lessonId, { signal: controller.signal })
+    )
+      .then((data) => {
+        if (!controller.signal.aborted) setLesson(data);
+      })
+      .catch((error) => {
+        if (!controller.signal.aborted && !isAbortError(error)) {
+          setLessonError(errorMessage(error));
+        }
+      });
     return () => {
-      active = false;
+      controller.abort();
     };
   }, [id, archivedVersion, lessonId]);
   const isCurrentEnrolled = Boolean(
@@ -206,7 +219,7 @@ export function CourseWorkspace({
   const needsGradebook = isCurrentEnrolled && showGradebook;
 
   useEffect(() => {
-    let active = true;
+    const controller = new AbortController();
     const epoch = ++courseEpochRef.current;
     const seq = ++rateSeqRef.current;
     reviewRetryingRef.current = false;
@@ -223,17 +236,17 @@ export function CourseWorkspace({
       setReviewQueue(null);
       setReviewError("");
       return () => {
-        active = false;
+        controller.abort();
         reviewRetryingRef.current = false;
         courseEpochRef.current += 1;
       };
     }
     setReviewError("");
     api
-      .reviewQueue(id)
+      .reviewQueue(id, { signal: controller.signal })
       .then((queue) => {
         if (
-          active &&
+          !controller.signal.aborted &&
           courseEpochRef.current === epoch &&
           rateSeqRef.current === seq
         ) {
@@ -243,7 +256,8 @@ export function CourseWorkspace({
       })
       .catch((error) => {
         if (
-          active &&
+          !controller.signal.aborted &&
+          !isAbortError(error) &&
           courseEpochRef.current === epoch &&
           rateSeqRef.current === seq
         ) {
@@ -252,70 +266,76 @@ export function CourseWorkspace({
         }
       });
     api
-      .progress(id)
+      .progress(id, { signal: controller.signal })
       .then((progressData) => {
-        if (active) setProgress(progressData);
+        if (!controller.signal.aborted) setProgress(progressData);
       })
       .catch((error) => {
-        if (active) setError(errorMessage(error));
+        if (!controller.signal.aborted && !isAbortError(error)) {
+          setError(errorMessage(error));
+        }
       });
     return () => {
-      active = false;
+      controller.abort();
       reviewRetryingRef.current = false;
       courseEpochRef.current += 1;
     };
   }, [id, isCurrentEnrolled, course?.version]);
 
   useEffect(() => {
-    let active = true;
     if (!needsNotes) return;
+    const controller = new AbortController();
     api
-      .notes(id)
+      .notes(id, { signal: controller.signal })
       .then((notesData) => {
-        if (active) setNotes(notesData);
+        if (!controller.signal.aborted) setNotes(notesData);
       })
       .catch((error) => {
-        if (active) setError(errorMessage(error));
+        if (!controller.signal.aborted && !isAbortError(error)) {
+          setError(errorMessage(error));
+        }
       });
     return () => {
-      active = false;
+      controller.abort();
     };
   }, [id, needsNotes, course?.version]);
 
   useEffect(() => {
-    let active = true;
     if (!needsAttempts) return;
+    const controller = new AbortController();
     api
-      .attempts(id)
+      .attempts(id, { signal: controller.signal })
       .then((attemptsData) => {
-        if (active) setAttempts(attemptsData);
+        if (!controller.signal.aborted) setAttempts(attemptsData);
       })
       .catch((error) => {
-        if (active) setError(errorMessage(error));
+        if (!controller.signal.aborted && !isAbortError(error)) {
+          setError(errorMessage(error));
+        }
       });
     return () => {
-      active = false;
+      controller.abort();
     };
   }, [id, needsAttempts, course?.version]);
 
   useEffect(() => {
-    let active = true;
     if (!needsGradebook) return;
+    const controller = new AbortController();
     setGradebookError("");
     Promise.all([
-      api.gradebook(id),
-      api.assessmentPlan(id),
-      api.gradedSubmissions(id),
+      api.gradebook(id, { signal: controller.signal }),
+      api.assessmentPlan(id, { signal: controller.signal }),
+      api.gradedSubmissions(id, { signal: controller.signal }),
     ])
       .then(([gradebookData, assessmentPlanData, gradedSubmissionsData]) => {
-        if (active) {
+        if (!controller.signal.aborted) {
           setGradebook(gradebookData);
           setAssessmentPlan(assessmentPlanData);
           setGradedSubmissions(gradedSubmissionsData);
         }
       })
       .catch((error) => {
-        if (active) {
+        if (!controller.signal.aborted && !isAbortError(error)) {
           setGradebook(null);
           setAssessmentPlan(null);
           setGradedSubmissions([]);
@@ -323,7 +343,7 @@ export function CourseWorkspace({
         }
       });
     return () => {
-      active = false;
+      controller.abort();
     };
   }, [id, needsGradebook, course?.version, gradebookRetryKey]);
   const previousAssessmentIdRef = useRef<string | undefined>(assessmentId);
@@ -427,6 +447,7 @@ export function CourseWorkspace({
     unit?: string,
     variantToken?: string | null,
   ) {
+    const epoch = courseEpochRef.current;
     const attempt = await api.attempt(
       id,
       question,
@@ -434,16 +455,23 @@ export function CourseWorkspace({
       unit,
       variantToken,
     );
+    if (courseEpochRef.current !== epoch) {
+      return attempt;
+    }
     setAttempts((previous) => [...previous, attempt]);
-    if (showGradebook) {
-      setGradebook(await api.gradebook(id));
+    if (showGradebookRef.current) {
+      setGradebookRetryKey((count) => count + 1);
     } else {
       setGradebook(null);
     }
     return attempt;
   }
   async function requestAppeal(attemptId: string, reason: string) {
+    const epoch = courseEpochRef.current;
     const appeal = await api.requestAppeal(attemptId, reason);
+    if (courseEpochRef.current !== epoch) {
+      return appeal;
+    }
     setAttempts((previous) =>
       previous.map((attempt) =>
         attempt.id === attemptId
@@ -451,8 +479,8 @@ export function CourseWorkspace({
           : attempt,
       ),
     );
-    if (showGradebook) {
-      setGradebook(await api.gradebook(id));
+    if (showGradebookRef.current) {
+      setGradebookRetryKey((count) => count + 1);
     } else {
       setGradebook(null);
     }
@@ -798,9 +826,9 @@ export function CourseWorkspace({
             )}
             {enrolled && <span className="tag">Enrolled</span>}
             <button
+              type="button"
               onClick={bookmark}
               disabled={!hasSession || busy}
-              aria-pressed={bookmarked}
             >
               {bookmarked ? "Remove bookmark" : "Bookmark course"}
             </button>
@@ -1071,6 +1099,7 @@ export function CourseWorkspace({
                 <LessonStudy
                   key={`${archivedVersion}:${lesson.id}`}
                   courseId={course.id}
+                  contentVersion={course.version}
                   lesson={lesson}
                   enabled={false}
                   disabledMessage={`Version ${archivedVersion} is archived and read-only.`}
@@ -1113,7 +1142,9 @@ export function CourseWorkspace({
                 />
                 <section className="card">
                   <h2>Syllabus</h2>
-                  <MarkdownReader>{course.syllabus_markdown}</MarkdownReader>
+                  <MarkdownReader headingOffset={2}>
+                    {course.syllabus_markdown}
+                  </MarkdownReader>
                   <h3>Prerequisite knowledge</h3>
                   <p>{course.prerequisites.statement}</p>
                   <ul>
@@ -1313,6 +1344,7 @@ export function CourseWorkspace({
               <LessonStudy
                 key={lesson.id}
                 courseId={course.id}
+                contentVersion={course.version}
                 lesson={lesson}
                 enabled={enrolled && !needsVersionReview}
                 disabledMessage={
@@ -1475,7 +1507,9 @@ export function CourseWorkspace({
               )}
               <section className="card">
                 <h2>Syllabus</h2>
-                <MarkdownReader>{course.syllabus_markdown}</MarkdownReader>
+                <MarkdownReader headingOffset={2}>
+                  {course.syllabus_markdown}
+                </MarkdownReader>
                 <h3>Prerequisite knowledge</h3>
                 <p>{course.prerequisites.statement}</p>
                 <ul>

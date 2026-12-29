@@ -148,11 +148,30 @@ export function checkSymbolicExpressionSyntax(
 }
 
 // Mirrors backend/courselab/grading.py NUMBER pattern so compact units
-// ("12.5%", "4.0μM", "37.0°C") and spaced units ("4.0 mmol/L", "1.20 1/s")
-// match while malformed multi-number strings ("1.20 34") return 0.
+// ("12.5%", "4.0μM", "37.0°C") and spaced units ("4.0 mmol/L", "1.20 1/s",
+// "5.0 W⋅m⁻²", "2.0 1/μm") match while malformed multi-number strings
+// ("1.20 34") return 0.
 const NUMBER_ONLY_PATTERN = /^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:[eE][+-]?\d+)?$/;
 const NUMBER_WITH_UNIT_PATTERN =
-  /^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:[eE][+-]?\d+)?\s*(?:(?:[A-Za-zμµΩω°%]|1\/[A-Za-z])[A-Za-z0-9μµΩω°%·/⁻¹²³^*(). _-]*)?$/;
+  /^([+-]?(?:\d+(?:\.\d*)?|\.\d+))(?:[eE][+-]?\d+)?\s*(?:(?:[A-Za-zμµΩω°%]|1\/[A-Za-zμµΩ])[A-Za-z0-9μµΩω°%·⋅/⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺^*(). _-]*)?$/;
+// Includes exponent in group 1 so overflow values like `1e400 µmol/min` are
+// rejected as non-finite while matching NUMBER_WITH_UNIT_PATTERN's unit syntax.
+const NUMERIC_PREFIX_WITH_UNIT_PATTERN =
+  /^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(?:(?:[A-Za-zμµΩω°%]|1\/[A-Za-zμµΩ])[A-Za-z0-9μµΩω°%·⋅/⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺^*(). _-]*)?$/;
+
+export function hasFiniteNumericValue(
+  raw: string,
+  allowTrailingUnit: boolean,
+): boolean {
+  const trimmed = raw.trim();
+  if (!trimmed) return false;
+  const normalized = normalizeNumericInput(trimmed);
+  if (!allowTrailingUnit) {
+    return Number.isFinite(Number(normalized));
+  }
+  const match = NUMERIC_PREFIX_WITH_UNIT_PATTERN.exec(normalized);
+  return match !== null && Number.isFinite(Number(match[1]));
+}
 
 export function countLexicalSignificantFigures(
   raw: string,

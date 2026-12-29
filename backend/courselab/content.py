@@ -80,7 +80,11 @@ class CourseSummaryMetadata:
 
 
 class ContentRepository:
-    _MAX_QUESTION_CACHE_ENTRIES = 32
+    _MAX_QUESTION_CACHE_ENTRIES = 256
+
+    @property
+    def content_root(self) -> Path:
+        return self.root
 
     def __init__(
         self,
@@ -135,7 +139,11 @@ class ContentRepository:
             raise ContentMissing("Content not found")
         return candidate
 
-    def manifest(self, course_id: str) -> dict:
+    def _manifest_readonly(self, course_id: str) -> dict:
+        """Return the cached course manifest without copying.
+
+        Internal callers must treat the returned dict and its nested objects as read-only.
+        """
         if self.package_snapshot is not None:
             try:
                 item = json.loads(self._read(course_id, "course.json"))
@@ -147,23 +155,25 @@ class ContentRepository:
         path = self._file(course_id, "course.json")
         stat = path.stat()
         sig = (stat.st_mtime_ns, stat.st_size)
-        cached_item: dict | None = None
         with self._cache_lock:
             cached = self._manifest_cache.get(course_id)
             if cached is not None and cached[0] == sig:
-                cached_item = cached[1]
-        if cached_item is not None:
-            return copy.deepcopy(cached_item)
+                return cached[1]
         try:
             item = json.loads(self._read(course_id, "course.json"))
         except json.JSONDecodeError as exc:
             raise ContentInvalid("Course manifest is invalid JSON") from exc
         if not isinstance(item, dict) or item.get("id") != course_id:
             raise ContentInvalid("Manifest ID mismatch")
-        stored_copy = copy.deepcopy(item)
         with self._cache_lock:
-            self._manifest_cache[course_id] = (sig, stored_copy)
+            self._manifest_cache[course_id] = (sig, item)
         return item
+
+    def manifest(self, course_id: str) -> dict:
+        item = self._manifest_readonly(course_id)
+        if self.package_snapshot is not None:
+            return item
+        return copy.deepcopy(item)
 
     def package_stat_signature(self, course_id: str) -> tuple[tuple[str, int, int, int, int], ...]:
         """Compute a lightweight sorted (relative_path, size, mtime_ns, ctime_ns, ino) tuple."""
@@ -326,13 +336,13 @@ class ContentRepository:
             items = []
             for path in sorted((self.root / "courses").glob("*/course.json")):
                 if path.is_file():
-                    items.append(self._summary(self.manifest(path.parent.name)))
+                    items.append(self._summary(self._manifest_readonly(path.parent.name)))
             return items
         sig = self._courses_signature()
         with self._cache_lock:
             if self._catalog_cache is not None and self._catalog_cache[0] == sig:
                 return [item.model_copy(deep=True) for item in self._catalog_cache[1]]
-        items = [self._summary(self.manifest(course_id)) for course_id, _, _ in sig]
+        items = [self._summary(self._manifest_readonly(course_id)) for course_id, _, _ in sig]
         with self._cache_lock:
             self._catalog_cache = (sig, [item.model_copy(deep=True) for item in items])
         return items
@@ -348,7 +358,7 @@ class ContentRepository:
             for path in sorted((self.root / "courses").glob("*/course.json")):
                 if not path.is_file():
                     continue
-                manifest = self.manifest(path.parent.name)
+                manifest = self._manifest_readonly(path.parent.name)
                 nodes.append({
                     "id": manifest["id"], "title": manifest["title"],
                     "domain": manifest["domain"], "level": manifest["level"],
@@ -374,7 +384,7 @@ class ContentRepository:
         source = json.loads(map_path.read_text(encoding="utf-8"))
         nodes = []
         for course_id, _, _ in courses_sig:
-            manifest = self.manifest(course_id)
+            manifest = self._manifest_readonly(course_id)
             nodes.append({
                 "id": manifest["id"], "title": manifest["title"],
                 "domain": manifest["domain"], "level": manifest["level"],
@@ -420,7 +430,7 @@ class ContentRepository:
         return items
 
     def course(self, course_id: str) -> PublicCourse:
-        manifest = self.manifest(course_id)
+        manifest = self._manifest_readonly(course_id)
         modules = [ModuleSummary(
             id=module["id"], title=module["title"], source_ids=module.get("source_ids", []),
             lessons=[LessonSummary(id=lesson["id"], title=lesson["title"],
@@ -499,7 +509,7 @@ class ContentRepository:
 
     def case_studies(self, course_id: str) -> list[PublicCaseStudy]:
         """Expose only authored, zero-point self-assessment prompts and checklists."""
-        manifest = self.manifest(course_id)
+        manifest = self._manifest_readonly(course_id)
         source_path = manifest.get("case_rubrics")
         if not source_path:
             return []
@@ -542,7 +552,7 @@ class ContentRepository:
         raise ContentMissing("Lesson not found")
 
     def _linked_markdown(self, course_id: str, source_path: str, markdown: str) -> str:
-        manifest = self.manifest(course_id)
+        manifest = self._manifest_readonly(course_id)
         learner_resources = self._learner_resource_paths(course_id, manifest)
         reading_to_id = {
             posixpath.normpath(item["reading"]): item["id"]
@@ -564,7 +574,7 @@ class ContentRepository:
             if other_id == course_id:
                 return None
             try:
-                other = self.manifest(other_id)
+                other = self._manifest_readonly(other_id)
             except (ContentMissing, ContentInvalid, OSError, ValueError):
                 return None
             for module in other.get("modules", []):
@@ -574,7 +584,8 @@ class ContentRepository:
             return None
 
         def rewrite_link(match: re.Match[str]) -> str:
-            raw_destination = match.group(1)
+            label = match.group(1)
+            raw_destination = match.group(2)
             destination_match = re.match(r"^(?:<([^>]*)>|([^\s]+))(.*)$", raw_destination)
             if destination_match is None:
                 return match.group(0)
@@ -597,10 +608,10 @@ class ContentRepository:
             target_id = reading_to_id.get(target_path)
             if target_id is not None:
                 target = f"{route_prefix}/lesson/{quote(target_id, safe='')}"
-                return f"]({target}{suffix})"
+                return f"[{label}]({target}{suffix})"
             other_course_lesson = cross_course_route(target_path)
             if other_course_lesson is not None:
-                return f"]({other_course_lesson}{suffix})"
+                return f"[{label}]({other_course_lesson}{suffix})"
             if target_path not in learner_resources:
                 return match.group(0)
             resource_prefix = f"/api/v1/courses/{quote(course_id, safe='')}"
@@ -609,7 +620,7 @@ class ContentRepository:
                     f"/versions/{quote(self.archived_version, safe='')}"
                 )
             target = f"{resource_prefix}/resources/{quote(target_path, safe='/')}"
-            return f"]({target}{suffix})"
+            return f"[{label}]({target}{suffix})"
 
         def unlink_unserved(match: re.Match[str]) -> str:
             # A link to a repository file that the application does not serve (a JSON source map, a
@@ -639,12 +650,12 @@ class ContentRepository:
             return text
 
         markdown = re.sub(r"(?<![!\\])\[([^\[\]\n]*)\]\(([^()\s]+)\)", unlink_unserved, markdown)
-        return re.sub(r"(?<!!)\]\(([^)]+)\)", rewrite_link, markdown)
+        return re.sub(r"(?<![!\\])\[([^\[\]\n]+)\]\(([^)]+)\)", rewrite_link, markdown)
 
     def _learner_resource_paths(
         self, course_id: str, manifest: dict | None = None
     ) -> set[str]:
-        manifest = manifest or self.manifest(course_id)
+        manifest = manifest or self._manifest_readonly(course_id)
         references = manifest.get("learner_resources", [])
         if (
             not isinstance(references, list)
@@ -675,7 +686,7 @@ class ContentRepository:
 
     def learner_resource(self, course_id: str, relative: str) -> bytes:
         """Return CSV files explicitly exposed as learner resources."""
-        manifest = self.manifest(course_id)
+        manifest = self._manifest_readonly(course_id)
         if (
             not relative.lower().endswith(".csv")
             or relative not in self._learner_resource_paths(course_id, manifest)
@@ -698,7 +709,7 @@ class ContentRepository:
         )
 
     def questions(self, course_id: str) -> list[dict]:
-        manifest = self.manifest(course_id)
+        manifest = self._manifest_readonly(course_id)
         reference = manifest.get("practice_question_bank", "question-banks/practice.json")
         if not isinstance(reference, str) or not reference or "\\" in reference:
             raise ContentInvalid("Unsafe practice question-bank reference")
@@ -896,13 +907,13 @@ class ContentRepository:
         ``package_snapshot`` mode.
         """
         if self.package_snapshot is not None:
-            return self._build_course_retrieval_deck(course_id, self.manifest(course_id))
+            return self._build_course_retrieval_deck(course_id, self._manifest_readonly(course_id))
 
         manifest_entry, cached_deck = self._lookup_stat_cache(course_id, self._retrieval_deck_cache)
         if cached_deck is not None:
             return cached_deck
 
-        manifest = self.manifest(course_id)
+        manifest = self._manifest_readonly(course_id)
         sig_entries: list[tuple[str, int, int]] = [manifest_entry]
         cards_entry = self._stat_manifest_dependency(
             course_id,
@@ -1004,13 +1015,13 @@ class ContentRepository:
         ``copy.deepcopy`` calls, and zero SHA-256 recomputations.
         """
         if self.package_snapshot is not None:
-            return self._build_summary_metadata(course_id, self.manifest(course_id))
+            return self._build_summary_metadata(course_id, self._manifest_readonly(course_id))
 
         manifest_entry, cached_metadata = self._lookup_stat_cache(course_id, self._summary_cache)
         if cached_metadata is not None:
             return cached_metadata
 
-        manifest = self.manifest(course_id)
+        manifest = self._manifest_readonly(course_id)
         sig_entries: list[tuple[str, int, int]] = [manifest_entry]
         cards_entry = self._stat_manifest_dependency(
             course_id,
@@ -1076,6 +1087,13 @@ class ContentRepository:
             field_spec = spec_by_id.get(field["id"], {})
             return field_spec.get("significant_figures")
 
+        def field_unit_required(field: dict) -> bool | None:
+            field_unit = field.get("unit")
+            if field["type"] != "numeric" or not isinstance(field_unit, str) or not field_unit.strip():
+                return None
+            field_spec = spec_by_id.get(field["id"], {})
+            return numeric_unit_required(field_spec)
+
         unit = spec.get("unit")
         unit_required = (
             numeric_unit_required(spec)
@@ -1095,6 +1113,7 @@ class ContentRepository:
                 {
                     "id": field["id"], "type": field["type"], "prompt": field["prompt"],
                     "options": field.get("options", []), "unit": field.get("unit"),
+                    "unit_required": field_unit_required(field),
                     "points": field["points"], "significant_figures": field_precision(field),
                 }
                 for field in question.get("response_fields", [])

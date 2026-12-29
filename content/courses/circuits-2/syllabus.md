@@ -1,6 +1,6 @@
 # Electrical Circuits II
 
-**Maturity: partial. Version: 0.3.1.**
+**Maturity: partial. Version: 0.4.0.**
 
 First-principles quantitative AC and dynamic circuit analysis linking complex phasor nodal/mesh matrices, AC Thévenin/Norton port theorems and orthogonal multi-frequency RMS superposition, Boucherot complex power conservation and constrained vs. conjugate maximum power transfer, balanced three-phase Y/$\Delta$ networks and two-wattmeter power proofs, Faraday coupled-coil flux linkages and positive-definite magnetic energy bounds, ideal/Steinmetz practical transformers and autotransformer VA rating boost, second-order $RLC$ transients and logarithmic decrement, unilateral Laplace-domain circuits with Heaviside residue inversion and IVT/FVT proofs, rational transfer functions with pole-zero vector geometry and Hurwitz stability, Bode magnitude/phase asymptotes with exact quadratic peaking and maximum phase slope, series/parallel resonance with loaded vs. unloaded tank $Q_L$, passive $LC$ vs. active Sallen-Key Butterworth filters with gain sensitivity and finite-GBW distortion, two-port $Z/Y/h/ABCD$ matrices with Tellegen reciprocity and image impedance, and Fourier-series periodic steady-state response across synthetic models.
 
@@ -34,13 +34,13 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 9 | [Bode Magnitude and Phase Plots: Asymptotes, Corner Corrections & RHP Zeros](modules/09-bode-magnitude-phase-asymptotes.md) | 7 | 5 |
 | 10 | [Series and Parallel Resonance, Quality Factor Q & Bandwidth Scaling](modules/10-series-parallel-resonance-q-factor.md) | 10 | 5 |
 | 11 | [Passive and Active Butterworth & Sallen-Key Filters](modules/11-passive-active-butterworth-sallen-key-filters.md) | 7 | 5 |
-| 12 | [Two-Port Networks: Z, Y, h, and ABCD Parameters, Reciprocity & Interconnections](modules/12-two-port-networks-z-y-h-abcd.md); [Virtual Lab: Synthetic Three-Phase Power, Series Resonance & Bode Trace Reconciliation](labs/circuits-2-bench-traces-lab.md) | 13 | 9 |
+| 12 | [Two-Port Networks: Z, Y, h, and ABCD Parameters, Reciprocity & Interconnections](modules/12-two-port-networks-z-y-h-abcd.md); [Virtual Lab: Synthetic Three-Phase Power, Series Resonance & Bode Trace Reconciliation](labs/circuits-2-bench-traces-lab.md) | 14 | 9 |
 | 13 | [Fourier Series & Periodic Steady-State Circuit Response](modules/13-fourier-series-periodic-steady-state.md); [Coupled Three-Phase, Transformer & Active-Filter Network Design Project Guide (Optional, Ungraded)](assignments/filter-power-network-project-guide.md) | 12 | 8 |
-| 14 | [Cumulative Quantitative Synthesis: Coupled AC Power, Transformer, Filter & Harmonic Limits](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Network Model Discrimination & Parameter Identifiability](modules/15-model-identifiability-case-analysis.md) | 12 | 8 |
+| 14 | [Cumulative Quantitative Synthesis: Coupled AC Power, Transformer, Filter & Harmonic Limits](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Network Model Discrimination & Parameter Identifiability](modules/15-model-identifiability-case-analysis.md) | 13 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.1, formative-only): 17 modules/lessons (with first-principles derivations, scaling tables, and bench confounders across Modules 01–12), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, including 12 derivation-level numeric items added in 0.2.0 and 17 seeded `authored-variants-v1` variants across numeric items), 80 retrieval cards, 1 synthetic CSV AC/resonance/Bode virtual lab (`labs/circuits-2-bench-traces-lab.md`), 1 optional coupled power-transformer-filter project guide (`assignments/filter-power-network-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded, formative-only practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.0, formative-only): 17 modules/lessons (with first-principles derivations, scaling tables, and bench confounders across Modules 01–12), 120 public practice items (including 2 three-criterion structured analytic-rubric items added in 0.4.0; numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, including 12 derivation-level numeric items added in 0.2.0 and 17 seeded `authored-variants-v1` variants across numeric items), 80 retrieval cards, 1 synthetic CSV AC/resonance/Bode virtual lab (`labs/circuits-2-bench-traces-lab.md`), 1 optional coupled power-transformer-filter project guide (`assignments/filter-power-network-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded, formative-only practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

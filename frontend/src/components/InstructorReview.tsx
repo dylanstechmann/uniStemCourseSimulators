@@ -1,5 +1,12 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { api, errorMessage } from "../api";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
+import { api, errorMessage, isAbortError } from "../api";
 import type {
   AssessmentAnswer,
   InstructorAppeal,
@@ -55,6 +62,8 @@ function ReviewCard({
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const noteId = useId();
+  const noteHelpId = useId();
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
@@ -83,7 +92,7 @@ function ReviewCard({
               ? appeal.question_id
               : `${appeal.question_id} · old version`}
           </span>
-          <h2>Review request from {appeal.learner}</h2>
+          <h3>Review request from {appeal.learner}</h3>
         </div>
         <span className="tag">
           {appeal.original_score} / {appeal.max_score} automatic
@@ -131,17 +140,17 @@ function ReviewCard({
           decline explaining this limitation can be recorded.
         </p>
       )}
-      <h3>Learner response</h3>
+      <h4>Learner response</h4>
       <p className="submitted-response">
         {responseText(
           appeal.response,
           appeal.content_is_current ? appeal.review_question : null,
         )}
       </p>
-      <h3>Automatic feedback</h3>
+      <h4>Automatic feedback</h4>
       <p>{appeal.automatic_feedback.feedback.diagnosis.replaceAll("_", " ")}</p>
       <p>{appeal.automatic_feedback.feedback.next_step}</p>
-      <h3>Request</h3>
+      <h4>Request</h4>
       <p>{appeal.reason}</p>
       <form className="review-form" onSubmit={submit}>
         <fieldset>
@@ -190,17 +199,20 @@ function ReviewCard({
             />
           </label>
         ) : null}
-        <label>
-          Review note (visible to the learner)
+        <div className="review-note-field">
+          <label htmlFor={noteId}>Review note (visible to the learner)</label>
+          <small id={noteHelpId}>At least 10 characters.</small>
           <textarea
+            id={noteId}
             value={note}
             onChange={(event) => setNote(event.target.value)}
             minLength={10}
             maxLength={4000}
             rows={3}
+            aria-describedby={noteHelpId}
             required
           />
-        </label>
+        </div>
         <button
           className="primary"
           type="submit"
@@ -225,25 +237,45 @@ export function InstructorReview() {
   >([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  async function load() {
+  const requestSeqRef = useRef(0);
+  const abortRef = useRef<AbortController | null>(null);
+  const load = useCallback(async () => {
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const seq = ++requestSeqRef.current;
     setLoading(true);
     setError("");
     try {
       const [practiceAppeals, assignmentAppeals] = await Promise.all([
-        api.instructorAppeals(),
-        api.instructorGradedAppeals(),
+        api.instructorAppeals("open", { signal: controller.signal }),
+        api.instructorGradedAppeals("open", { signal: controller.signal }),
       ]);
+      if (requestSeqRef.current !== seq || controller.signal.aborted) return;
       setAppeals(practiceAppeals);
       setGradedAppeals(assignmentAppeals);
     } catch (problem) {
+      if (
+        requestSeqRef.current !== seq ||
+        controller.signal.aborted ||
+        isAbortError(problem)
+      ) {
+        return;
+      }
       setError(errorMessage(problem));
     } finally {
-      setLoading(false);
+      if (requestSeqRef.current === seq) {
+        setLoading(false);
+      }
     }
-  }
+  }, []);
   useEffect(() => {
     void load();
-  }, []);
+    return () => {
+      requestSeqRef.current += 1;
+      abortRef.current?.abort();
+    };
+  }, [load]);
   return (
     <section className="instructor-review" aria-labelledby="review-title">
       <span className="eyebrow">Authorized instructor workspace</span>
@@ -253,9 +285,12 @@ export function InstructorReview() {
         adjustment is auditable; it does not represent university credit.
       </p>
       {error ? (
-        <p role="alert" className="error">
-          {error}
-        </p>
+        <div role="alert" className="error">
+          <p>{error}</p>
+          <button type="button" onClick={() => void load()}>
+            Retry
+          </button>
+        </div>
       ) : null}
       {loading ? <p role="status">Loading review requests…</p> : null}
       <h2>Formative practice</h2>
@@ -303,6 +338,8 @@ function GradedReviewCard({
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const noteId = useId();
+  const noteHelpId = useId();
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
@@ -459,17 +496,20 @@ function GradedReviewCard({
             />
           </label>
         ) : null}
-        <label>
-          Review note (visible to the learner)
+        <div className="review-note-field">
+          <label htmlFor={noteId}>Review note (visible to the learner)</label>
+          <small id={noteHelpId}>At least 10 characters.</small>
           <textarea
+            id={noteId}
             value={note}
             onChange={(event) => setNote(event.target.value)}
             minLength={10}
             maxLength={4000}
             rows={3}
+            aria-describedby={noteHelpId}
             required
           />
-        </label>
+        </div>
         <button
           className="primary"
           type="submit"

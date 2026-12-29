@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useRef } from "react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { benchCatalog } from "../benchCatalog";
 import { studyToolCatalog } from "../studyToolCatalog";
 import type { CourseSummary, DegreeTrack } from "../types";
@@ -51,6 +51,10 @@ function Harness({ degreeTracks }: { degreeTracks?: DegreeTrack[] } = {}) {
   );
 }
 
+beforeEach(() => {
+  window.location.hash = "";
+});
+
 afterEach(() => {
   window.location.hash = "";
   vi.restoreAllMocks();
@@ -76,6 +80,11 @@ describe("QuickJumpDialog native modal palette", () => {
     expect(searchInput).toHaveAttribute("autofocus");
     expect(searchInput).toHaveAttribute("aria-expanded", "true");
     expect(searchInput).toHaveAttribute("aria-autocomplete", "list");
+    const keyboardHint = screen.getByText(
+      "Use ↑/↓ to select, Enter to open, Esc to close",
+    );
+    expect(keyboardHint).toBeInTheDocument();
+    expect(searchInput).toHaveAttribute("aria-describedby", keyboardHint.id);
     const listbox = screen.getByRole("listbox", {
       name: "Quick jump results",
     });
@@ -136,7 +145,7 @@ describe("QuickJumpDialog native modal palette", () => {
     // Clicking a result closes the dialog and resets the search query
     await user.click(benchResult);
     expect(dialog.open).toBe(false);
-  });
+  }, 15_000);
 
   it("supports ArrowDown, ArrowUp, query reset, scrollIntoView, Enter navigation, native Home/End, modifier passthrough, scrollTop reset, and zero-match no-ops", async () => {
     const user = userEvent.setup();

@@ -5609,6 +5609,230 @@
           "2026-12-25 (0.3.0): Original synthetic computer architecture interactive graph formative item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "comp-arch-14:cache-dma-rta-trace-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion cache AMAT, framed peripheral bus, and real-time slack audit across labs/embedded-timing-traces.csv (records TRACE01–TRACE06).",
+      "response_fields": [
+        {
+          "id": "trace04_amat_bus_deadline_diagnosis",
+          "type": "single_choice",
+          "prompt": "For TRACE04 (100 MHz, L1 hit 1 cyc, MR_L1 = 0.10, L2 hit 10 cyc, MR_L2 = 0.30, DRAM 150 cyc, 4000 Hz x 120 wire bits on 500 kbit/s bus, rta_worst = 6.40 ms vs D = 5.00 ms), which quantitative reconciliation is exact?",
+          "options": [
+            "AMAT = 16.0 ns, U_bus = 51.2%, and Slack = +1.40 ms (schedulable with ample bus margin)",
+            "AMAT = 6.50 cycles = 65.0 ns, U_bus = 96.0% (480 / 500 kbit/s), and Slack = -1.40 ms, confirming coupled bus saturation and deadline overrun",
+            "AMAT = 5.50 cycles = 55.0 ns, U_bus = 96.0%, and Slack = +1.40 ms",
+            "AMAT = 6.50 cycles = 6.50 ns (confusing 100 MHz with 1 ns period) and U_bus = 48.0%"
+          ],
+          "points": 1
+        },
+        {
+          "id": "trace05_blank_l2_preservation",
+          "type": "single_choice",
+          "prompt": "Record TRACE05 has blank l2_local_miss_rate and mem_penalty_cycles cells (evidence_status = l2-telemetry-unrecorded). Which reconciliation policy preserves integrity?",
+          "options": [
+            "Substitute 0 for both blanks so AMAT evaluates cleanly to 1.48 cycles = 9.25 ns",
+            "Borrow TRACE01's L2 miss rate (0.20) and DRAM penalty (100 cycles) so AMAT can be averaged across all six rows",
+            "Delete TRACE05 completely because missing cache counters invalidate its bus and deadline telemetry",
+            "Keep TRACE05's L2 miss rate and AMAT explicitly unknown (never substituting 0, which would falsely yield 1.48 cycles) while retaining verified U_bus = 30.0%, framing efficiency 0.640, and Slack = +1.90 ms"
+          ],
+          "points": 1
+        },
+        {
+          "id": "correlated_nodes_and_noncert_limit",
+          "type": "single_choice",
+          "prompt": "How must an auditor treat TRACE01–TRACE06 provenance and the scope boundary of this timing lab?",
+          "options": [
+            "Treat TRACE01–TRACE06 as six distinct synthetic architectural configurations rather than n = 6 independent samples of one board (never averaging rta_worst_ms into confidence intervals), and affirm synthetic, unreviewed, formative-only scope with no silicon qualification or safety certification",
+            "Average rta_worst_ms across TRACE01–TRACE06 to certify mean response time under 5.0 ms",
+            "Treat positive slack on TRACE01–TRACE03 and TRACE06 as hardware WCET signoff for avionics deployment",
+            "Assume framing efficiency 0.640 proves DMA cache coherency on weakly ordered cores"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-14-objective-1",
+        "computer-architecture-embedded-systems-14-objective-2",
+        "computer-architecture-embedded-systems-14-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "trace04_amat_bus_deadline_diagnosis",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "trace05_blank_l2_preservation",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "correlated_nodes_and_noncert_limit",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "trace04_amat_bus_deadline_diagnosis",
+            "criterion": "Computes TRACE04 AMAT = 6.50 cycles (65.0 ns), U_bus = 96.0%, and Slack = -1.40 ms diagnosing coupled saturation and deadline miss.",
+            "points": 1,
+            "evidence": [
+              "AMAT = 1 + 0.10*(10 + 0.30*150) = 6.50 cycles; 6.50*10 ns = 65.0 ns",
+              "U_bus = 480/500 = 96.0%; Slack = 5.00 - 6.40 = -1.40 ms"
+            ]
+          },
+          {
+            "id": "trace05_blank_l2_preservation",
+            "criterion": "Preserves blank TRACE05 L2/DRAM counters as unknown without zero-imputation while retaining bus utilization, framing efficiency, and slack.",
+            "points": 1,
+            "evidence": [
+              "TRACE05 L2 miss rate and AMAT kept unknown (never imputed as 0 -> 1.48 cycles)",
+              "TRACE05 U_bus = 30.0%, eta_frame = 0.640, Slack = +1.90 ms retained"
+            ]
+          },
+          {
+            "id": "correlated_nodes_and_noncert_limit",
+            "criterion": "Rejects pooling six distinct synthetic configurations as independent samples and enforces non-certification boundaries.",
+            "points": 1,
+            "evidence": [
+              "TRACE01–TRACE06 are distinct scenarios, not n = 6 replicates of one board",
+              "No silicon qualification, board bring-up recipe, or safety certification"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute T_clk = 1000/f_MHz and AMAT on TRACE04, leave blank TRACE05 L2 fields unknown instead of 0, and never average six distinct synthetic node configurations as replicates.",
+        "solution": "In TRACE04, T_clk = 10.0 ns and AMAT = 1 + 0.10*(10 + 0.30*150) = 6.50 cycles = 65.0 ns, U_bus = 480/500 = 96.0%, and Slack = 5.00 - 6.40 = -1.40 ms. In TRACE05, blank L2/DRAM counters stay unknown rather than 0 (which would falsely give 1.48 cycles) while retaining U_bus = 30.0%, eta_frame = 0.640, and Slack = +1.90 ms. TRACE01–TRACE06 are distinct synthetic configurations providing no silicon qualification or safety certification.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-15:wcet-pcp-dma-failure-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion cross-layer WCET, priority-inversion, and DMA memory-ordering failure audit for synthetic node FaultNode-X15.",
+      "response_fields": [
+        {
+          "id": "cpi_thrash_rta_and_dvfs_floor",
+          "type": "single_choice",
+          "prompt": "On FaultNode-X15 (nominal U = 0.620, exact R_3 = 8.00 ms at 100 MHz, periods 4, 10, 20 ms), 1.40x CPI thrashing raises U' = 0.868 (R_3' = 17.36 ms). What happens under a 60 MHz DVFS step, and what is the minimum safe clock f_min?",
+          "options": [
+            "At 60 MHz, utilization stays at 0.868 and R_3' remains 17.36 ms because DVFS does not scale CPU compute cycles",
+            "At 60 MHz, U'' = 0.521 (lower clock reduces utilization), so any clock down to 40 MHz passes",
+            "At 60 MHz, U'' = 1.447 > 1.00 guarantees deadline failure; sustaining schedulability requires f_min = 86.8 MHz (where exact R_3 = 20.0 ms matches the U = 1 floor only because 4 and 10 both divide 20 ms)",
+            "At 60 MHz, U'' = 1.000 exactly, so 60 MHz is the minimum safe clock"
+          ],
+          "points": 1
+        },
+        {
+          "id": "pcp_and_dma_barrier_diagnosis",
+          "type": "single_choice",
+          "prompt": "How do unbounded priority inversion on mutex M_spi (C_1 = 0.80, B_1 = 0.60, C_2 = 2.00 ms) and a volatile-only DMA status poll cause failures across hardware-software boundaries?",
+          "options": [
+            "Without Priority Ceiling Protocol, tau_2 preempting tau_3 while M_spi is held inflates tau_1's response from 1.40 ms to 3.40 ms; independently, volatile alone omits D-cache invalidation and hardware memory barriers (DMB/fence r,r), permitting stale L1 reads",
+            "Marking dma_done volatile forces automatic L1 D-cache invalidation and prevents priority inversion simultaneously",
+            "Priority Ceiling Protocol doubles blocking B_1 to 1.20 ms while volatile guarantees full ARM/RISC-V memory ordering",
+            "Priority inversion occurs only when U > 1.00, and DMA stale reads vanish whenever bus utilization is under 50%"
+          ],
+          "points": 1
+        },
+        {
+          "id": "noncertification_architecture_boundary",
+          "type": "single_choice",
+          "prompt": "After auditing FaultNode-X15's dynamic burst energy (E_dyn = 1080 uJ), RTA clock floor, PCP blocking, and DMA barriers, which scope boundary applies?",
+          "options": [
+            "Passing exact RTA and adding a DMB instruction satisfies ISO 26262 ASIL-D compliance",
+            "Computing E_dyn = 1080 uJ replaces oscilloscope power-rail characterization on physical silicon",
+            "Resolving FaultNode-X15 failures establishes a production vendor firmware recipe",
+            "This cumulative synthesis models idealized synthetic timing, ordering, and power budgets only—conferring no ISO 26262, DO-178C, or IEC 61508 safety certification, hardware signoff, or vendor firmware recipe"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-15-objective-1",
+        "computer-architecture-embedded-systems-15-objective-2",
+        "computer-architecture-embedded-systems-15-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cpi_thrash_rta_and_dvfs_floor",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "pcp_and_dma_barrier_diagnosis",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "noncertification_architecture_boundary",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "cpi_thrash_rta_and_dvfs_floor",
+            "criterion": "Quantifies 60 MHz overload (U'' = 1.447) and exact minimum clock f_min = 86.8 MHz, noting harmonic period divisibility.",
+            "points": 1,
+            "evidence": [
+              "U'' = 0.868*(100/60) = 1.447 > 1.00 (deadline failure)",
+              "f_min = 0.868*100 = 86.8 MHz (R_3 = 17.36*(100/86.8) = 20.0 ms; harmonic periods)"
+            ]
+          },
+          {
+            "id": "pcp_and_dma_barrier_diagnosis",
+            "criterion": "Diagnoses priority-inversion inflation (1.40 -> 3.40 ms without PCP) and explains why volatile-only code fails DMA cache/ordering coherency.",
+            "points": 1,
+            "evidence": [
+              "Without PCP, tau_2 intervention inflates tau_1 from 0.80 + 0.60 = 1.40 ms to 3.40 ms",
+              "volatile lacks D-cache invalidation and hardware DMB/fence ordering"
+            ]
+          },
+          {
+            "id": "noncertification_architecture_boundary",
+            "criterion": "Enforces strict non-certification scope excluding ISO 26262, DO-178C, IEC 61508, and operational board signoff.",
+            "points": 1,
+            "evidence": [
+              "Synthetic timing, ordering, and energy model (E_dyn = 1080 uJ) only",
+              "No ISO 26262, DO-178C, IEC 61508 certification or vendor recipe"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Scale U' = 0.868 inversely with clock frequency for DVFS, add C_2 = 2.00 ms to see priority inversion without PCP, separate volatile from D-cache/hardware fences, and state non-certification limits.",
+        "solution": "Under 1.40x CPI thrashing (U' = 0.868, R_3' = 17.36 ms at 100 MHz), dropping to 60 MHz raises utilization to U'' = 1.447 > 1.00, while keeping U <= 1.00 and R_3 <= 20.0 ms requires f_min = 86.8 MHz (matching only because 4 and 10 divide 20 ms). Without PCP, tau_2 preempting tau_3 inflates tau_1 from 1.40 ms to 3.40 ms, and volatile-only DMA polling fails without D-cache invalidation plus DMB/fence barriers. All checks remain synthetic and confer no ISO 26262, DO-178C, or IEC 61508 certification.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
     }
   ]
 }

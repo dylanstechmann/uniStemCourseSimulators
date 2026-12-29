@@ -12,7 +12,8 @@ const CHUNK_MODULE_NAMES: Record<StudyToolChunkKey, string> = {
   "foundational-chem-analytical": "foundationalChemAnalyticalTools",
   "regenerative-bio": "regenerativeBioTools",
   "regenerative-delivery-tissue": "regenerativeDeliveryTissueTools",
-  "autonomous-labs": "autonomousTools",
+  "autonomous-robotics": "autonomousRoboticsTools",
+  "autonomous-computing": "autonomousComputingTools",
   "facilities-core": "facilitiesCoreTools",
   "facilities-energy-nuclear": "facilitiesEnergyNuclearTools",
 };
@@ -72,8 +73,13 @@ function loadChunk(
         mod = (await import("./regenerativeDeliveryTissueTools"))
           .regenerativeDeliveryTissueSubmodule;
         break;
-      case "autonomous-labs":
-        mod = (await import("./autonomousTools")).autonomousCategoryModule;
+      case "autonomous-robotics":
+        mod = (await import("./autonomousRoboticsTools"))
+          .autonomousRoboticsSubmodule;
+        break;
+      case "autonomous-computing":
+        mod = (await import("./autonomousComputingTools"))
+          .autonomousComputingSubmodule;
         break;
       case "facilities-core":
         mod = (await import("./facilitiesCoreTools")).facilitiesCoreSubmodule;
