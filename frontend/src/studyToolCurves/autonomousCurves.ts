@@ -1,11 +1,28 @@
 import type { StudyTool } from "../studyTools/shared";
-import { fmt, fmtSci, sampleIndices } from "./shared";
+import { curveMarker, curveSeries, fmt, fmtSci, sampleIndices } from "./shared";
 import type {
   CurveMarker,
   CurvePoint,
   CurveSeries,
   StudyToolCurve,
 } from "./shared";
+
+export function solveScalarDare(
+  a: number,
+  g: number,
+  q: number,
+  r: number,
+): number {
+  const g2 = g * g;
+  const beta = r * (1 - a * a) - q * g2;
+  if (!Number.isFinite(g2) || g2 <= 0 || !Number.isFinite(beta))
+    return Number.NaN;
+  if (q === 0) return beta < 0 ? -beta / g2 : 0;
+  const disc = beta * beta + 4 * g2 * q * r;
+  if (!Number.isFinite(disc) || disc < 0) return Number.NaN;
+  const root = Math.sqrt(disc);
+  return beta <= 0 ? (-beta + root) / (2 * g2) : (2 * q * r) / (beta + root);
+}
 
 export function buildAutonomousCurve(
   tool: StudyTool,
@@ -54,21 +71,16 @@ export function buildAutonomousCurve(
       ];
       const yMax = Math.max(1.15, ...stepPts.map((p) => p.y)) * 1.08;
       const markers: CurveMarker[] = [
-        {
-          label: `2% settling ts ≈ ${fmt(ts)} s`,
-          x: ts,
-          y: evalY(ts),
-          tone: "secondary",
-        },
+        curveMarker(
+          `2% settling ts ≈ ${fmt(ts)} s`,
+          ts,
+          evalY(ts),
+          "secondary",
+        ),
       ];
       if (z < 1) {
         const tp = Math.PI / (wn * Math.sqrt(1 - z * z));
-        markers.unshift({
-          label: `Peak tp = ${fmt(tp)} s`,
-          x: tp,
-          y: evalY(tp),
-          tone: "accent",
-        });
+        markers.unshift(curveMarker(`Peak tp = ${fmt(tp)} s`, tp, evalY(tp)));
       }
       const idxs = sampleIndices(stepPts.length);
       return {
@@ -82,18 +94,8 @@ export function buildAutonomousCurve(
         yMin: 0,
         yMax,
         series: [
-          {
-            label: "Step response y(t)",
-            tone: "primary",
-            style: "solid",
-            points: stepPts,
-          },
-          {
-            label: "Unit reference (1.0)",
-            tone: "tertiary",
-            style: "dashed",
-            points: refLine,
-          },
+          curveSeries("Step response y(t)", stepPts),
+          curveSeries("Unit reference (1.0)", refLine, "tertiary", "dashed"),
         ],
         markers,
         tableHeaders: ["Time t (s)", "Output y(t)"],
@@ -142,27 +144,19 @@ export function buildAutonomousCurve(
         xMax: logMax,
         yMin: 0,
         yMax: cap * 1.05,
-        series: [
-          {
-            label: "|Z(f)| (clipped at display cap)",
-            tone: "primary",
-            style: "solid",
-            points: zPts,
-          },
-        ],
+        series: [curveSeries("|Z(f)| (clipped at display cap)", zPts)],
         markers: [
-          {
-            label: `Active f = ${fmt(v.frequency)} Hz`,
-            x: logFAct,
-            y: Math.min(cap, zActive),
-            tone: "accent",
-          },
-          {
-            label: `Resonance f0 = ${fmt(f0)} Hz`,
-            x: logF0,
-            y: v.resistance,
-            tone: "secondary",
-          },
+          curveMarker(
+            `Active f = ${fmt(v.frequency)} Hz`,
+            logFAct,
+            Math.min(cap, zActive),
+          ),
+          curveMarker(
+            `Resonance f0 = ${fmt(f0)} Hz`,
+            logF0,
+            v.resistance,
+            "secondary",
+          ),
         ],
         tableHeaders: ["log₁₀(f/Hz)", "f (Hz)", "|Z| (Ω)"],
         tableRows: idxs.map((idx) => [
@@ -191,7 +185,6 @@ export function buildAutonomousCurve(
         const errPts: CurvePoint[] = [];
         const halfPts: CurvePoint[] = [];
         const lsbScale = Math.pow(2, v.bits);
-        // Plot log10 residual error in LSBs so 12..24-bit decays stay legible
         const minLog = -1.5;
         const maxLog = Math.log10(lsbScale);
         for (let i = 0; i <= n; i += 1) {
@@ -215,26 +208,20 @@ export function buildAutonomousCurve(
           yMax: maxLog * 1.05,
           zeroLineY: true,
           series: [
-            {
-              label: "S&H settling error log₁₀(2^N·e^(−t/τ))",
-              tone: "primary",
-              style: "solid",
-              points: errPts,
-            },
-            {
-              label: "0.5 LSB target (−0.301)",
-              tone: "secondary",
-              style: "dashed",
-              points: halfPts,
-            },
+            curveSeries("S&H settling error log₁₀(2^N·e^(−t/τ))", errPts),
+            curveSeries(
+              "0.5 LSB target (−0.301)",
+              halfPts,
+              "secondary",
+              "dashed",
+            ),
           ],
           markers: [
-            {
-              label: `t₁/₂LSB = ${fmt(tHalfLsb)} μs`,
-              x: tHalfLsb,
-              y: Math.log10(0.5),
-              tone: "accent",
-            },
+            curveMarker(
+              `t₁/₂LSB = ${fmt(tHalfLsb)} μs`,
+              tHalfLsb,
+              Math.log10(0.5),
+            ),
           ],
           tableHeaders: ["Time t (μs)", "log₁₀(Error/LSB)", "Error (LSB)"],
           tableRows: idxs.map((idx) => [
@@ -244,7 +231,6 @@ export function buildAutonomousCurve(
           ]),
         };
       }
-      // Fallback when τ = 0: plot SQNR vs resolution N = 4..24 bits
       const sqnrPts: CurvePoint[] = [];
       for (let bits = 4; bits <= 24; bits += 1) {
         sqnrPts.push({ x: bits, y: 6.0206 * bits + 1.7609 });
@@ -260,21 +246,13 @@ export function buildAutonomousCurve(
         xMax: 24,
         yMin: 20,
         yMax: 155,
-        series: [
-          {
-            label: "Ideal SQNR = 6.02N + 1.76 dB",
-            tone: "primary",
-            style: "solid",
-            points: sqnrPts,
-          },
-        ],
+        series: [curveSeries("Ideal SQNR = 6.02N + 1.76 dB", sqnrPts)],
         markers: [
-          {
-            label: `Active N = ${v.bits} bits (${fmt(sqnrActive)} dB)`,
-            x: v.bits,
-            y: sqnrActive,
-            tone: "accent",
-          },
+          curveMarker(
+            `Active N = ${v.bits} bits (${fmt(sqnrActive)} dB)`,
+            v.bits,
+            sqnrActive,
+          ),
         ],
         tableHeaders: ["Bits N", "Ideal SQNR (dB)"],
         tableRows: idxs.map((idx) => [
@@ -319,39 +297,35 @@ export function buildAutonomousCurve(
       const clippedOl = olPts.filter((p) => p.y <= yMax && p.y >= yMin);
       const idxs = sampleIndices(clPts.length);
       const markers: CurveMarker[] = [
-        {
-          label: `f−3dB = ${fmt(f3dbKhz)} kHz`,
-          x: Math.log10(f3dbKhz),
-          y: gain0Db - 3.01,
-          tone: "accent",
-        },
+        curveMarker(
+          `f−3dB = ${fmt(f3dbKhz)} kHz`,
+          Math.log10(f3dbKhz),
+          gain0Db - 3.01,
+        ),
       ];
       const logFp = Math.log10(fFpKhz);
       if (logFp >= logMin && logFp <= logMax) {
         const magAtFp =
           20 * Math.log10(signalGain / Math.hypot(1, fFpKhz / f3dbKhz));
-        markers.push({
-          label: `Slew-rate fFP = ${fmt(fFpKhz)} kHz`,
-          x: logFp,
-          y: magAtFp,
-          tone: "tertiary",
-        });
+        markers.push(
+          curveMarker(
+            `Slew-rate fFP = ${fmt(fFpKhz)} kHz`,
+            logFp,
+            magAtFp,
+            "tertiary",
+          ),
+        );
       }
       const series: CurveSeries[] = [
-        {
-          label: "Closed-loop |ACL(f)| (dB)",
-          tone: "primary",
-          style: "solid",
-          points: clPts,
-        },
+        curveSeries("Closed-loop |ACL(f)| (dB)", clPts),
         ...(clippedOl.length >= 2
           ? [
-              {
-                label: "Open-loop GBW ceiling (dB)",
-                tone: "secondary" as const,
-                style: "dashed" as const,
-                points: clippedOl,
-              },
+              curveSeries(
+                "Open-loop GBW ceiling (dB)",
+                clippedOl,
+                "secondary",
+                "dashed",
+              ),
             ]
           : []),
       ];
@@ -435,27 +409,19 @@ export function buildAutonomousCurve(
         xMax,
         yMin: 0,
         yMax,
-        series: [
-          {
-            label: "Dynamic power Pdyn(f) (mW)",
-            tone: "primary",
-            style: "solid",
-            points: pPts,
-          },
-        ],
+        series: [curveSeries("Dynamic power Pdyn(f) (mW)", pPts)],
         markers: [
-          {
-            label: `Active target fclk = ${fmt(fClkMhz)} MHz (${fmt(pClk)} mW)`,
-            x: fClkMhz,
-            y: pClk,
-            tone: "accent",
-          },
-          {
-            label: `Max timing-clean fmax = ${fmt(fMaxMhz)} MHz (${fmt(pMaxClean)} mW)`,
-            x: fMaxMhz,
-            y: pMaxClean,
-            tone: "secondary",
-          },
+          curveMarker(
+            `Active target fclk = ${fmt(fClkMhz)} MHz (${fmt(pClk)} mW)`,
+            fClkMhz,
+            pClk,
+          ),
+          curveMarker(
+            `Max timing-clean fmax = ${fmt(fMaxMhz)} MHz (${fmt(pMaxClean)} mW)`,
+            fMaxMhz,
+            pMaxClean,
+            "secondary",
+          ),
         ],
         tableHeaders: [
           "Clock frequency f (MHz)",
@@ -526,27 +492,28 @@ export function buildAutonomousCurve(
       }));
 
       const markers: CurveMarker[] = [
-        {
-          label: `Task A start = ${fmt(v.startA)} min`,
-          x: v.startA,
-          y: 1,
-          tone: "primary",
-        },
-        {
-          label: `Task B start = ${fmt(v.startB)} min`,
-          x: v.startB,
-          y: 0.85,
-          tone: "tertiary",
-        },
+        curveMarker(
+          `Task A start = ${fmt(v.startA)} min`,
+          v.startA,
+          1,
+          "primary",
+        ),
+        curveMarker(
+          `Task B start = ${fmt(v.startB)} min`,
+          v.startB,
+          0.85,
+          "tertiary",
+        ),
       ];
       if (overlap > 0) {
         const ovMid = (ovStart + ovEnd) / 2;
-        markers.push({
-          label: `Conflict midpoint = ${fmt(ovMid)} min (${fmt(overlap)} min)`,
-          x: ovMid,
-          y: 2,
-          tone: "accent",
-        });
+        markers.push(
+          curveMarker(
+            `Conflict midpoint = ${fmt(ovMid)} min (${fmt(overlap)} min)`,
+            ovMid,
+            2,
+          ),
+        );
       }
 
       const tableTimeSet = new Set<number>(coreBreaks);
@@ -570,24 +537,19 @@ export function buildAutonomousCurve(
         yMin: 0,
         yMax: 2.3,
         series: [
-          {
-            label: "Task A occupancy (0/1)",
-            tone: "primary",
-            style: "solid",
-            points: taskAPts,
-          },
-          {
-            label: "Task B occupancy (0/0.85)",
-            tone: "tertiary",
-            style: "dashed",
-            points: taskBPts,
-          },
-          {
-            label: "Simultaneous conflict (0/2)",
-            tone: "secondary",
-            style: "dotted",
-            points: conflictPts,
-          },
+          curveSeries("Task A occupancy (0/1)", taskAPts),
+          curveSeries(
+            "Task B occupancy (0/0.85)",
+            taskBPts,
+            "tertiary",
+            "dashed",
+          ),
+          curveSeries(
+            "Simultaneous conflict (0/2)",
+            conflictPts,
+            "secondary",
+            "dotted",
+          ),
         ],
         markers,
         tableHeaders: [
@@ -638,32 +600,16 @@ export function buildAutonomousCurve(
         yMin: 0,
         yMax: peakDet * 1.12,
         series: [
-          {
-            label: "Manipulability |det(J)| = L₁L₂|sin θ₂|",
-            tone: "primary",
-            style: "solid",
-            points: manipPts,
-          },
+          curveSeries("Manipulability |det(J)| = L₁L₂|sin θ₂|", manipPts),
         ],
         markers: [
-          {
-            label: `Active |θ₂| = ${fmt(absTheta2)}° (|det J| = ${fmt(detActive)} m²)`,
-            x: absTheta2,
-            y: detActive,
-            tone: "accent",
-          },
-          {
-            label: "Extended singularity (θ₂ = 0°)",
-            x: 0,
-            y: 0,
-            tone: "secondary",
-          },
-          {
-            label: "Folded singularity (θ₂ = 180°)",
-            x: 180,
-            y: 0,
-            tone: "secondary",
-          },
+          curveMarker(
+            `Active |θ₂| = ${fmt(absTheta2)}° (|det J| = ${fmt(detActive)} m²)`,
+            absTheta2,
+            detActive,
+          ),
+          curveMarker("Extended singularity (θ₂ = 0°)", 0, 0, "secondary"),
+          curveMarker("Folded singularity (θ₂ = 180°)", 180, 0, "secondary"),
         ],
         tableHeaders: ["Elbow |θ₂| (°)", "|det(J)| (m²)", "% of peak L₁L₂"],
         tableRows: idxs.map((idx) => [
@@ -730,32 +676,26 @@ export function buildAutonomousCurve(
         yMin: 0,
         yMax: v.peakGflops * 1.12,
         series: [
-          {
-            label: "Roofline min(Ppeak, I·Bmem)",
-            tone: "primary",
-            style: "solid",
-            points: roofPts,
-          },
-          {
-            label: `Peak compute ceiling Ppeak = ${fmt(v.peakGflops)} GFLOP/s`,
-            tone: "secondary",
-            style: "dashed",
-            points: ceilPts,
-          },
+          curveSeries("Roofline min(Ppeak, I·Bmem)", roofPts),
+          curveSeries(
+            `Peak compute ceiling Ppeak = ${fmt(v.peakGflops)} GFLOP/s`,
+            ceilPts,
+            "secondary",
+            "dashed",
+          ),
         ],
         markers: [
-          {
-            label: `Active I = ${fmt(v.intensity)} FLOP/B (${fmt(attainable)} GFLOP/s)`,
-            x: v.intensity,
-            y: attainable,
-            tone: "accent",
-          },
-          {
-            label: `Ridge point I* = ${fmt(ridgeI)} FLOP/B`,
-            x: ridgeI,
-            y: v.peakGflops,
-            tone: "secondary",
-          },
+          curveMarker(
+            `Active I = ${fmt(v.intensity)} FLOP/B (${fmt(attainable)} GFLOP/s)`,
+            v.intensity,
+            attainable,
+          ),
+          curveMarker(
+            `Ridge point I* = ${fmt(ridgeI)} FLOP/B`,
+            ridgeI,
+            v.peakGflops,
+            "secondary",
+          ),
         ],
         tableHeaders: [
           "Intensity I (FLOP/B)",
@@ -867,38 +807,32 @@ export function buildAutonomousCurve(
         yMax,
         zeroLineY: true,
         series: [
-          {
-            label: "UCB(x) = μ(x) + κσ(x)",
-            tone: "primary",
-            style: "solid",
-            points: ucbPts,
-          },
-          {
-            label: "Surrogate posterior mean μ(x)",
-            tone: "secondary",
-            style: "dashed",
-            points: meanPts,
-          },
-          {
-            label: "Lower confidence bound μ(x) − κσ(x)",
-            tone: "tertiary",
-            style: "dotted",
-            points: lowerPts,
-          },
+          curveSeries("UCB(x) = μ(x) + κσ(x)", ucbPts),
+          curveSeries(
+            "Surrogate posterior mean μ(x)",
+            meanPts,
+            "secondary",
+            "dashed",
+          ),
+          curveSeries(
+            "Lower confidence bound μ(x) − κσ(x)",
+            lowerPts,
+            "tertiary",
+            "dotted",
+          ),
         ],
         markers: [
-          {
-            label: `Argmax UCB x* = ${fmtSci(xArgmax)} (UCB = ${fmtSci(ucbArgmax)})`,
-            x: xArgmax,
-            y: ucbArgmax,
-            tone: "accent",
-          },
-          {
-            label: `Mean peak xμ = ${fmtSci(xMeanMax)} (μ = ${fmtSci(meanMax)})`,
-            x: xMeanMax,
-            y: meanMax,
-            tone: "secondary",
-          },
+          curveMarker(
+            `Argmax UCB x* = ${fmtSci(xArgmax)} (UCB = ${fmtSci(ucbArgmax)})`,
+            xArgmax,
+            ucbArgmax,
+          ),
+          curveMarker(
+            `Mean peak xμ = ${fmtSci(xMeanMax)} (μ = ${fmtSci(meanMax)})`,
+            xMeanMax,
+            meanMax,
+            "secondary",
+          ),
         ],
         tableHeaders: ["Design x", "Mean μ(x)", "UCB μ + κσ", "Lower μ − κσ"],
         tableRows: idxs.map((idx) => [
@@ -941,23 +875,24 @@ export function buildAutonomousCurve(
       const yMax = Math.max(taylorPts[0].y, refPts[0].y, tActive) * 1.08;
       if (!Number.isFinite(yMax) || yMax <= 0) return null;
       const markers: CurveMarker[] = [
-        {
-          label: `Active V = ${fmtSci(v.V)} m/min (T_life = ${fmtSci(tActive)} min)`,
-          x: v.V,
-          y: tActive,
-          tone: "accent",
-        },
+        curveMarker(
+          `Active V = ${fmtSci(v.V)} m/min (T_life = ${fmtSci(tActive)} min)`,
+          v.V,
+          tActive,
+        ),
       ];
       const vPlus20 = 1.2 * v.V;
       if (vPlus20 <= xMax) {
         const tPlus20 = (v.cTaylor / vPlus20) ** (1 / v.nTaylor);
         if (Number.isFinite(tPlus20)) {
-          markers.push({
-            label: `+20% speed (${fmtSci(vPlus20)} m/min → ${fmtSci(tPlus20)} min)`,
-            x: vPlus20,
-            y: tPlus20,
-            tone: "secondary",
-          });
+          markers.push(
+            curveMarker(
+              `+20% speed (${fmtSci(vPlus20)} m/min → ${fmtSci(tPlus20)} min)`,
+              vPlus20,
+              tPlus20,
+              "secondary",
+            ),
+          );
         }
       }
       const idxs = sampleIndices(taylorPts.length);
@@ -971,18 +906,16 @@ export function buildAutonomousCurve(
         yMin: 0,
         yMax,
         series: [
-          {
-            label: `Taylor life T(V) = (C/V)^(1/n) (n = ${fmtSci(v.nTaylor)})`,
-            tone: "primary",
-            style: "solid",
-            points: taylorPts,
-          },
-          {
-            label: "Inverse-linear reference T_active·(V_active/V) (n = 1)",
-            tone: "secondary",
-            style: "dashed",
-            points: refPts,
-          },
+          curveSeries(
+            `Taylor life T(V) = (C/V)^(1/n) (n = ${fmtSci(v.nTaylor)})`,
+            taylorPts,
+          ),
+          curveSeries(
+            "Inverse-linear reference T_active·(V_active/V) (n = 1)",
+            refPts,
+            "secondary",
+            "dashed",
+          ),
         ],
         markers,
         tableHeaders: [
@@ -1055,32 +988,29 @@ export function buildAutonomousCurve(
         yMin: 0,
         yMax,
         series: [
-          {
-            label: `Active transfer I_D(V_GS) (k_n = ${fmtSci(v.kN)} mA/V²)`,
-            tone: "primary",
-            style: "solid",
-            points: idPts,
-          },
-          {
-            label: `Half-sizing reference (0.5·k_n = ${fmtSci(0.5 * v.kN)} mA/V²)`,
-            tone: "secondary",
-            style: "dashed",
-            points: halfKnPts,
-          },
+          curveSeries(
+            `Active transfer I_D(V_GS) (k_n = ${fmtSci(v.kN)} mA/V²)`,
+            idPts,
+          ),
+          curveSeries(
+            `Half-sizing reference (0.5·k_n = ${fmtSci(0.5 * v.kN)} mA/V²)`,
+            halfKnPts,
+            "secondary",
+            "dashed",
+          ),
         ],
         markers: [
-          {
-            label: `Active V_GS = ${fmtSci(v.vGs)} V (I_D = ${fmtSci(iDActive)} mA)`,
-            x: v.vGs,
-            y: iDActive,
-            tone: "accent",
-          },
-          {
-            label: `Threshold V_th = ${fmtSci(v.vTh)} V`,
-            x: v.vTh,
-            y: 0,
-            tone: "secondary",
-          },
+          curveMarker(
+            `Active V_GS = ${fmtSci(v.vGs)} V (I_D = ${fmtSci(iDActive)} mA)`,
+            v.vGs,
+            iDActive,
+          ),
+          curveMarker(
+            `Threshold V_th = ${fmtSci(v.vTh)} V`,
+            v.vTh,
+            0,
+            "secondary",
+          ),
         ],
         tableHeaders: [
           "Gate voltage V_GS (V)",
@@ -1159,32 +1089,29 @@ export function buildAutonomousCurve(
         yMin: 0,
         yMax,
         series: [
-          {
-            label: `Active baseline B = ${fmtSci(v.baselineMm)} mm (δz ∝ z²)`,
-            tone: "primary",
-            style: "solid",
-            points: dzPts,
-          },
-          {
-            label: `Double-baseline reference 2B = ${fmtSci(2 * v.baselineMm)} mm`,
-            tone: "secondary",
-            style: "dashed",
-            points: doubleBasePts,
-          },
+          curveSeries(
+            `Active baseline B = ${fmtSci(v.baselineMm)} mm (δz ∝ z²)`,
+            dzPts,
+          ),
+          curveSeries(
+            `Double-baseline reference 2B = ${fmtSci(2 * v.baselineMm)} mm`,
+            doubleBasePts,
+            "secondary",
+            "dashed",
+          ),
         ],
         markers: [
-          {
-            label: `Active z = ${fmtSci(v.depthM)} m (δz = ${fmtSci(dzActive)} mm)`,
-            x: v.depthM,
-            y: dzActive,
-            tone: "accent",
-          },
-          {
-            label: `2× standoff z = ${fmtSci(xMax)} m (δz = ${fmtSci(dzMax)} mm)`,
-            x: xMax,
-            y: dzMax,
-            tone: "secondary",
-          },
+          curveMarker(
+            `Active z = ${fmtSci(v.depthM)} m (δz = ${fmtSci(dzActive)} mm)`,
+            v.depthM,
+            dzActive,
+          ),
+          curveMarker(
+            `2× standoff z = ${fmtSci(xMax)} m (δz = ${fmtSci(dzMax)} mm)`,
+            xMax,
+            dzMax,
+            "secondary",
+          ),
         ],
         tableHeaders: [
           "Standoff z (m)",
@@ -1228,7 +1155,6 @@ export function buildAutonomousCurve(
       )
         return null;
 
-      // Solve a*I^2 + b*I = (tJMaxC - ambientC) for exact thermal crossing current I_lim
       const quadA = duty * rdsOnOhm * v.rThetaJaCW;
       const quadB = 0.5 * v.vinV * swDuty * v.rThetaJaCW;
       const deltaTAvail = v.tJMaxC - v.ambientC;
@@ -1278,20 +1204,21 @@ export function buildAutonomousCurve(
       if (!Number.isFinite(yMax) || yMax <= yMin) return null;
 
       const markers: CurveMarker[] = [
-        {
-          label: `Active I_out = ${fmtSci(v.ioutA)} A (T_J = ${fmtSci(tJActive)} °C)`,
-          x: v.ioutA,
-          y: tJActive,
-          tone: "accent",
-        },
+        curveMarker(
+          `Active I_out = ${fmtSci(v.ioutA)} A (T_J = ${fmtSci(tJActive)} °C)`,
+          v.ioutA,
+          tJActive,
+        ),
       ];
       if (iLimit !== null && iLimit <= xMax) {
-        markers.push({
-          label: `T_J,max limit I_lim = ${fmtSci(iLimit)} A (${fmtSci(v.tJMaxC)} °C)`,
-          x: iLimit,
-          y: v.tJMaxC,
-          tone: "secondary",
-        });
+        markers.push(
+          curveMarker(
+            `T_J,max limit I_lim = ${fmtSci(iLimit)} A (${fmtSci(v.tJMaxC)} °C)`,
+            iLimit,
+            v.tJMaxC,
+            "secondary",
+          ),
+        );
       }
       const modeText =
         ccmMarginA > 0
@@ -1308,18 +1235,16 @@ export function buildAutonomousCurve(
         yMin,
         yMax,
         series: [
-          {
-            label: `MOSFET junction temperature T_J(I_out) (R_θJA = ${fmtSci(v.rThetaJaCW)} °C/W)`,
-            tone: "primary",
-            style: "solid",
-            points: tjPts,
-          },
-          {
-            label: `Maximum junction limit T_J,max = ${fmtSci(v.tJMaxC)} °C`,
-            tone: "secondary",
-            style: "dashed",
-            points: limitLine,
-          },
+          curveSeries(
+            `MOSFET junction temperature T_J(I_out) (R_θJA = ${fmtSci(v.rThetaJaCW)} °C/W)`,
+            tjPts,
+          ),
+          curveSeries(
+            `Maximum junction limit T_J,max = ${fmtSci(v.tJMaxC)} °C`,
+            limitLine,
+            "secondary",
+            "dashed",
+          ),
         ],
         markers,
         tableHeaders: [
@@ -1343,21 +1268,8 @@ export function buildAutonomousCurve(
         v.horizonN < 4
       )
         return null;
-      const solveDare = (a: number, g: number, q: number, r: number) => {
-        const g2 = g * g;
-        const beta = r * (1 - a * a) - q * g2;
-        if (!Number.isFinite(g2) || g2 <= 0 || !Number.isFinite(beta))
-          return Number.NaN;
-        if (q === 0) return beta < 0 ? -beta / g2 : 0;
-        const disc = beta * beta + 4 * g2 * q * r;
-        if (!Number.isFinite(disc) || disc < 0) return Number.NaN;
-        const root = Math.sqrt(disc);
-        return beta <= 0
-          ? (-beta + root) / (2 * g2)
-          : (2 * q * r) / (beta + root);
-      };
       const evalClosedLoop = (q: number, r: number) => {
-        const s = solveDare(v.plantA, v.inputB, q, r);
+        const s = solveScalarDare(v.plantA, v.inputB, q, r);
         const den = r + v.inputB * v.inputB * s;
         if (!Number.isFinite(s) || !Number.isFinite(den) || den <= 0)
           return null;
@@ -1370,7 +1282,7 @@ export function buildAutonomousCurve(
       const active = evalClosedLoop(v.qWeight, v.rWeight);
       const fast = evalClosedLoop(v.qWeight * 10, v.rWeight);
       const slow = evalClosedLoop(v.qWeight * 0.1, v.rWeight);
-      const pPrior = solveDare(v.plantA, v.measC, v.procVarW, v.measVarV);
+      const pPrior = solveScalarDare(v.plantA, v.measC, v.procVarW, v.measVarV);
       const denomKal = v.measVarV + v.measC * v.measC * pPrior;
       if (
         !active ||
@@ -1420,38 +1332,31 @@ export function buildAutonomousCurve(
         yMax,
         zeroLineY: true,
         series: [
-          {
-            label: `Active Q/R = ${fmtSci(v.qWeight / v.rWeight)} (a_cl = ${fmtSci(active.aCl)})`,
-            tone: "primary",
-            style: "solid",
-            points: activePts,
-          },
-          {
-            label: `Aggressive 10× Q/R (a_cl = ${fmtSci(fast.aCl)})`,
-            tone: "secondary",
-            style: "dashed",
-            points: fastPts,
-          },
-          {
-            label: `Conservative 0.1× Q/R (a_cl = ${fmtSci(slow.aCl)})`,
-            tone: "tertiary",
-            style: "dotted",
-            points: slowPts,
-          },
+          curveSeries(
+            `Active Q/R = ${fmtSci(v.qWeight / v.rWeight)} (a_cl = ${fmtSci(active.aCl)})`,
+            activePts,
+          ),
+          curveSeries(
+            `Aggressive 10× Q/R (a_cl = ${fmtSci(fast.aCl)})`,
+            fastPts,
+            "secondary",
+            "dashed",
+          ),
+          curveSeries(
+            `Conservative 0.1× Q/R (a_cl = ${fmtSci(slow.aCl)})`,
+            slowPts,
+            "tertiary",
+            "dotted",
+          ),
         ],
         markers: [
-          {
-            label: `Initial state x₀ = ${fmtSci(v.x0)}`,
-            x: 0,
-            y: v.x0,
-            tone: "accent",
-          },
-          {
-            label: `Horizon k = ${v.horizonN} (x_N = ${fmtSci(xN)})`,
-            x: v.horizonN,
-            y: xN,
-            tone: "secondary",
-          },
+          curveMarker(`Initial state x₀ = ${fmtSci(v.x0)}`, 0, v.x0),
+          curveMarker(
+            `Horizon k = ${v.horizonN} (x_N = ${fmtSci(xN)})`,
+            v.horizonN,
+            xN,
+            "secondary",
+          ),
         ],
         tableHeaders: ["Step k", "Active x_k", "10× Q/R x_k", "0.1× Q/R x_k"],
         tableRows: idxs.map((idx) => [
@@ -1459,6 +1364,127 @@ export function buildAutonomousCurve(
           fmtSci(activePts[idx].y),
           fmtSci(fastPts[idx].y),
           fmtSci(slowPts[idx].y),
+        ]),
+      };
+    }
+
+    case "algo-complexity-amdahl-roofline-queue": {
+      if (
+        !Number.isInteger(v.workers) ||
+        v.workers < 1 ||
+        v.arrivalRate >= v.serviceRate
+      )
+        return null;
+      const slack = v.serviceRate - v.arrivalRate;
+      const rhoActive = v.arrivalRate / v.serviceRate;
+      if (
+        !Number.isFinite(slack) ||
+        slack <= 0 ||
+        !Number.isFinite(rhoActive) ||
+        rhoActive >= 1
+      )
+        return null;
+      const wActive = 1 / slack;
+      const wqActive = rhoActive / slack;
+      const lActive = v.arrivalRate / slack;
+      const serviceFloor = 1 / v.serviceRate;
+      const speedup = 1 / (1 - v.parallelFrac + v.parallelFrac / v.workers);
+      const ridgeI = v.peakGflops / v.memBwGbs;
+      const attainable = Math.min(v.peakGflops, v.arithIntensity * v.memBwGbs);
+      if (
+        !Number.isFinite(wActive) ||
+        !Number.isFinite(wqActive) ||
+        !Number.isFinite(lActive) ||
+        !Number.isFinite(serviceFloor) ||
+        !Number.isFinite(ridgeI) ||
+        !Number.isFinite(attainable)
+      )
+        return null;
+
+      const xMax = Math.max(0.9, rhoActive);
+      const nPts = 52;
+      const rhoSet = new Set<number>([0, xMax, rhoActive]);
+      if (0.8 <= xMax) rhoSet.add(0.8);
+      for (let i = 1; i < nPts; i += 1) rhoSet.add((i / nPts) * xMax);
+      const rhoGrid = Array.from(rhoSet).sort((a, b) => a - b);
+
+      const wPts: CurvePoint[] = [];
+      const wqPts: CurvePoint[] = [];
+      const lVals: number[] = [];
+      for (const rho of rhoGrid) {
+        const w = 1 / (v.serviceRate * (1 - rho));
+        const wq = rho / (v.serviceRate * (1 - rho));
+        const l = rho / (1 - rho);
+        if (!Number.isFinite(w) || !Number.isFinite(wq) || !Number.isFinite(l))
+          return null;
+        wPts.push({ x: rho, y: w });
+        wqPts.push({ x: rho, y: wq });
+        lVals.push(l);
+      }
+      const floorPts: CurvePoint[] = [
+        { x: 0, y: serviceFloor },
+        { x: xMax, y: serviceFloor },
+      ];
+      const yMax =
+        Math.max(wPts[wPts.length - 1].y, wActive, serviceFloor) * 1.08;
+      if (!Number.isFinite(yMax) || yMax <= 0) return null;
+
+      const markers: CurveMarker[] = [
+        curveMarker(
+          `Active ρ = ${fmtSci(rhoActive)} (W = ${fmtSci(wActive)} h, L = ${fmtSci(lActive)})`,
+          rhoActive,
+          wActive,
+        ),
+      ];
+      if (0.8 <= xMax) {
+        markers.push(
+          curveMarker(
+            `80% utilization knee ρ = 0.8 (W = ${fmtSci(5 * serviceFloor)} h)`,
+            0.8,
+            5 * serviceFloor,
+            "secondary",
+          ),
+        );
+      }
+      const regime =
+        v.arithIntensity < ridgeI ? "memory-bound" : "compute-bound";
+      const idxs = sampleIndices(wPts.length);
+      return {
+        title: "M/M/1 autonomous-lab mean response time W vs. utilization ρ",
+        caption: `Queue response W = 1/(μ(1 − ρ)) grows steeply as ρ → 1: active ρ = ${fmtSci(rhoActive)} gives W = ${fmtSci(wActive)} h (W_q = ${fmtSci(wqActive)} h, L = ${fmtSci(lActive)} jobs). Paired scaling: Amdahl S(${v.workers}) = ${fmtSci(speedup)}×; roofline ${fmtSci(attainable)} GFLOP/s (${regime}, I* = ${fmtSci(ridgeI)} FLOP/B). Synthetic teaching model only.`,
+        xLabel: "Server utilization ρ = λ/μ",
+        yLabel: "Mean time in system / queue (h)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax,
+        series: [
+          curveSeries("Mean response time W(ρ) = 1/(μ(1 − ρ))", wPts),
+          curveSeries(
+            "Mean queueing wait W_q(ρ) = ρ/(μ(1 − ρ))",
+            wqPts,
+            "secondary",
+            "dashed",
+          ),
+          curveSeries(
+            `Service-time floor 1/μ = ${fmtSci(serviceFloor)} h`,
+            floorPts,
+            "tertiary",
+            "dotted",
+          ),
+        ],
+        markers,
+        tableHeaders: [
+          "Utilization ρ",
+          "Response W (h)",
+          "Queue wait W_q (h)",
+          "Mean jobs L",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmtSci(wPts[idx].x),
+          fmtSci(wPts[idx].y),
+          fmtSci(wqPts[idx].y),
+          fmtSci(lVals[idx]),
         ]),
       };
     }

@@ -774,7 +774,7 @@
       },
       "feedback": {
         "hint": "Convolve h_1 and h_2 to get 8*(exp(-2t) - exp(-5t))*u(t).",
-        "solution": "h_eq(0.5) = 2.2063; steady-state = 2.40; L1 convolution preserves finite L1 norm.",
+        "solution": "h_eq(0.5) = 8*(exp(-1) - exp(-2.5)) = 2.2864; steady-state = 2.40; L1 convolution preserves finite L1 norm.",
         "lesson_ids": [
           "signals-and-systems-3"
         ],
@@ -5566,6 +5566,282 @@
         "kind": "original",
         "modifications": [
           "2026-12-24 (0.3.0): Original synthetic signals and systems interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-9:nyquist-aliasing-zoh-reconstruction-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion Nyquist sampling, frequency-folding aliasing, and zero-order-hold (ZOH) reconstruction audit for a synthetic continuous-time two-tone signal x(t) = 3*cos(2*pi*240*t) + 2*cos(2*pi*1150*t) (frequencies in Hz) uniformly sampled without an anti-aliasing pre-filter at f_s = 1600 Hz (T_s = 0.625 ms), followed by ZOH DAC reconstruction with normalized aperture response H_ZOH(f)/T_s = sinc(f*T_s)*exp(-j*pi*f*T_s), where sinc(u) = sin(pi*u)/(pi*u).",
+      "response_fields": [
+        {
+          "id": "nyquist_rate_and_undersampling_check",
+          "type": "single_choice",
+          "prompt": "Determine the baseband Nyquist rate for x(t) and classify which spectral components lie inside or outside the Nyquist interval [0, f_s/2] at f_s = 1600 Hz.",
+          "options": [
+            "Nyquist rate is 1150 Hz, so sampling at f_s = 1600 Hz satisfies Nyquist with zero aliasing",
+            "Nyquist rate is 2*f_max = 2300 Hz; because f_s = 1600 Hz < 2300 Hz (foldover edge f_s/2 = 800 Hz), the 240 Hz tone is properly sampled while the 1150 Hz tone is undersampled and aliases",
+            "Nyquist rate is 2*(1150 - 240) = 1820 Hz, so both the 240 Hz and 1150 Hz tones alias",
+            "Nyquist rate is 480 Hz because the 240 Hz tone has larger amplitude (3 > 2), so f_s = 1600 Hz prevents aliasing"
+          ],
+          "points": 1
+        },
+        {
+          "id": "aliased_frequency_folding",
+          "type": "single_choice",
+          "prompt": "Compute the baseband folded frequencies in [0, 800 Hz] present in the discrete-time spectrum after sampling at f_s = 1600 Hz.",
+          "options": [
+            "240 Hz and 350 Hz (subtracting f_s/2 = 800 Hz from 1150 Hz instead of folding across f_s)",
+            "240 Hz and 690 Hz (computing 1150 - 2*240 + 20)",
+            "240 Hz and 1150 Hz (digital sampling preserves all frequencies below f_s = 1600 Hz without folding)",
+            "240 Hz (unchanged) and |1150 - 1600| = 450 Hz (the 1150 Hz tone folds to 450 Hz and is indistinguishable from a true 450 Hz baseband tone)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "zoh_sinc_droop_and_delay",
+          "type": "single_choice",
+          "prompt": "For ZOH reconstruction at f_s = 1600 Hz (T_s = 0.625 ms), compute the constant ZOH phase/group delay tau_ZOH and the magnitude aperture droop in dB at f = 400 Hz (f/f_s = 0.25) and at the Nyquist edge f = 800 Hz (f/f_s = 0.50).",
+          "options": [
+            "tau_ZOH = T_s/2 = 0.3125 ms; sinc(0.25) = 0.9003 gives 0.912 dB droop at 400 Hz, and sinc(0.50) = 2/pi = 0.6366 gives 3.922 dB droop at 800 Hz",
+            "tau_ZOH = T_s = 0.625 ms; droop is 0.456 dB at 400 Hz and 1.961 dB at 800 Hz (using 10*log10 instead of 20*log10)",
+            "tau_ZOH = 0 ms (ideal zero-phase hold); droop is 0.912 dB at 400 Hz and 3.922 dB at 800 Hz",
+            "tau_ZOH = 0.3125 ms; droop is 3.922 dB at 400 Hz and infinite (spectral null) at 800 Hz"
+          ],
+          "points": 1
+        },
+        {
+          "id": "antialiasing_precondition_and_scope",
+          "type": "single_choice",
+          "prompt": "Which remediation correctly separates anti-aliasing from ZOH droop compensation, and what non-operational scope boundary applies?",
+          "options": [
+            "Applying a sharp digital low-pass filter at 800 Hz after the ADC removes the aliased 450 Hz image from the 1150 Hz tone cleanly",
+            "Raising f_s to 1800 Hz eliminates aliasing of the 1150 Hz tone while reducing ZOH delay to zero",
+            "Aliasing is irreversible post-ADC and requires an analog anti-aliasing low-pass filter before sampling (or raising f_s > 2300 Hz), whereas ZOH sinc droop can be compensated by digital inverse-sinc pre-equalization; this synthetic model excludes FCC RF spectrum licensing or regulatory certification, clinical ECG/EEG diagnostic interpretation, and hardware PCB qualification",
+            "Verifying sinc(f*T_s) droop in this synthetic model qualifies medical-device ADC front ends and FCC compliance testing"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "signals-and-systems-9-objective-1",
+        "signals-and-systems-9-objective-2",
+        "signals-and-systems-9-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "nyquist_rate_and_undersampling_check",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "aliased_frequency_folding",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "zoh_sinc_droop_and_delay",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "antialiasing_precondition_and_scope",
+            "type": "single_choice",
+            "answer": 2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "nyquist_rate_and_undersampling_check",
+            "criterion": "Computes Nyquist rate 2*f_max = 2300 Hz and identifies undersampling of the 1150 Hz tone at f_s = 1600 Hz.",
+            "points": 1,
+            "evidence": [
+              "f_max = 1150 Hz -> Nyquist rate = 2300 Hz > f_s = 1600 Hz",
+              "240 Hz <= 800 Hz stays in-band; 1150 Hz > 800 Hz aliases"
+            ]
+          },
+          {
+            "id": "aliased_frequency_folding",
+            "criterion": "Applies exact frequency folding |f_0 - round(f_0/f_s)*f_s| to map 1150 Hz to 450 Hz.",
+            "points": 1,
+            "evidence": [
+              "f_alias = |1150 - 1*1600| = 450 Hz in [0, 800 Hz]",
+              "baseband discrete spectrum shows 240 Hz and aliased 450 Hz"
+            ]
+          },
+          {
+            "id": "zoh_sinc_droop_and_delay",
+            "criterion": "Computes ZOH half-sample delay T_s/2 and sinc magnitude droop in dB at f_s/4 and f_s/2.",
+            "points": 1,
+            "evidence": [
+              "tau_ZOH = T_s/2 = 0.3125 ms",
+              "droop(400 Hz) = -20*log10(0.9003) = 0.912 dB; droop(800 Hz) = -20*log10(2/pi) = 3.922 dB"
+            ]
+          },
+          {
+            "id": "antialiasing_precondition_and_scope",
+            "criterion": "Distinguishes pre-ADC anti-aliasing from post-sampling equalization and enforces non-FCC / non-clinical scope.",
+            "points": 1,
+            "evidence": [
+              "analog pre-filter or f_s > 2300 Hz prevents aliasing; inverse-sinc compensates ZOH droop",
+              "excludes FCC spectrum certification, clinical ECG/EEG diagnosis, and hardware PCB qualification"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check 2*f_max against f_s, fold via |f_0 - round(f_0/f_s)*f_s|, and evaluate tau_ZOH = T_s/2 and -20*log10(sin(pi*f/f_s)/(pi*f/f_s)).",
+        "solution": "The Nyquist rate is 2300 Hz, so sampling at 1600 Hz keeps 240 Hz intact while folding 1150 Hz to |1150 - 1600| = 450 Hz. ZOH reconstruction introduces constant delay T_s/2 = 0.3125 ms and sinc attenuation of 0.912 dB at 400 Hz and 3.922 dB at 800 Hz. Aliasing must be blocked before the ADC, whereas ZOH droop can be pre-equalized digitally, strictly within synthetic non-FCC / non-clinical scope.",
+        "lesson_ids": [
+          "signals-and-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic signals and systems multi-criterion structured analytic-rubric item authored on 2026-12-28 for Wave 20D-3; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-14:coupled-antialiasing-delay-fft-budget-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion coupled signal-chain audit for a synthetic data-acquisition front end: passband edge f_pb = 300 Hz, 4th-order analog Butterworth anti-aliasing filter (N = 4, cutoff f_c = 450 Hz), uniform ADC sample rate f_s = 2400 Hz, odd-length symmetric linear-phase FIR filter (M_tap = 21 taps), and FFT block size N_FFT = 512. Synthetic feasibility ceilings: passband droop D_pb <= 0.50 dB, first-image anti-aliasing attenuation A_AA >= 45.0 dB at f_img = f_s - f_pb, total chain latency tau_tot = tau_BW,DC + tau_ZOH + tau_FIR <= 5.00 ms, and DFT bin spacing Delta f <= 5.00 Hz.",
+      "response_fields": [
+        {
+          "id": "butterworth_droop_and_image_rejection",
+          "type": "single_choice",
+          "prompt": "Compute Butterworth passband droop D_pb at f_pb = 300 Hz and first-image anti-aliasing attenuation A_AA at f_img = f_s - f_pb = 2100 Hz using A(f) = 10*log10(1 + (f/f_c)^(2*N)).",
+          "options": [
+            "D_pb = 0.783 dB (fails) and A_AA = 26.77 dB (fails) using exponent N = 4 instead of 2*N = 8",
+            "D_pb = 0.166 dB (passes) and A_AA = 34.08 dB (fails, evaluating attenuation at f_s/2 = 1200 Hz instead of f_img = f_s - f_pb = 2100 Hz)",
+            "D_pb = 0.166 dB (<= 0.50 dB, passes) and A_AA = 53.52 dB at f_img = 2100 Hz (>= 45.0 dB, passes)",
+            "D_pb = 3.01 dB (at f_pb = 300 Hz) and A_AA = 53.52 dB (passes)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "coupled_chain_latency_budget",
+          "type": "single_choice",
+          "prompt": "Evaluate analog Butterworth DC group delay tau_BW = 1/(2*pi*f_c*sin(pi/(2*N))), ZOH delay tau_ZOH = 0.5/f_s, symmetric FIR delay tau_FIR = (M_tap - 1)/(2*f_s), and total chain latency tau_tot against the 5.00 ms cap.",
+          "options": [
+            "tau_BW = 0.924 ms, tau_ZOH = 0.208 ms, and tau_FIR = 4.167 ms sum to tau_tot = 5.299 ms, which fails the 5.00 ms cap (dominated by the 21-tap FIR delay at 78.6% of total latency)",
+            "tau_BW = 0.924 ms, tau_ZOH = 0 ms, and tau_FIR = 4.167 ms sum to tau_tot = 5.091 ms (omitting ZOH delay)",
+            "tau_BW = 0.924 ms, tau_ZOH = 0.208 ms, and tau_FIR = 3.333 ms sum to tau_tot = 4.466 ms (passes the 5.00 ms cap)",
+            "tau_BW = 0.924 ms, tau_ZOH = 0.417 ms, and tau_FIR = 8.750 ms (using M_tap/f_s instead of (M_tap - 1)/(2*f_s)) sum to tau_tot = 10.09 ms"
+          ],
+          "points": 1
+        },
+        {
+          "id": "fft_bin_spacing_and_hann_resolution",
+          "type": "single_choice",
+          "prompt": "Compute DFT bin spacing Delta f = f_s / N_FFT, record duration T_rec = N_FFT / f_s, and Hann-windowed null-to-null main-lobe width (4*Delta f) with coherent gain 0.50.",
+          "options": [
+            "Delta f = 2.344 Hz (dividing f_s/2 by N_FFT), T_rec = 213.3 ms, and Hann main-lobe width = 9.375 Hz",
+            "Delta f = 4.688 Hz (<= 5.00 Hz, passes), T_rec = 213.3 ms, and Hann main-lobe width = 18.75 Hz (trading 2× wider main lobe vs. rectangular window for stronger sidelobe suppression)",
+            "Delta f = 4.688 Hz, T_rec = 426.7 ms, and Hann main-lobe width = 4.688 Hz (ignoring window broadening)",
+            "Delta f = 9.375 Hz (fails 5.00 Hz cap), T_rec = 106.7 ms, and Hann main-lobe width = 37.50 Hz"
+          ],
+          "points": 1
+        },
+        {
+          "id": "decoupled_remediation_and_scope",
+          "type": "single_choice",
+          "prompt": "Which single parameter edit resolves the latency violation without disturbing D_pb, A_AA, or Delta f, and what model limit and scope boundary apply?",
+          "options": [
+            "Lowering f_s from 2400 Hz to 1800 Hz cuts FIR delay and raises A_AA simultaneously",
+            "Reducing Butterworth cutoff f_c from 450 Hz to 350 Hz cuts tau_BW and lowers passband droop D_pb simultaneously",
+            "Confirming tau_tot <= 5.00 ms with the DC-delay Butterworth formula certifies RF compliance, clinical monitoring alarms, and real-time embedded hardware latency",
+            "Trimming the symmetric FIR from M_tap = 21 to M_tap = 17 lowers tau_FIR to 3.333 ms and tau_tot to 4.466 ms (<= 5.00 ms) without changing D_pb, A_AA, or Delta f; note that DC Butterworth delay understates peak group delay near f_c, and this synthetic audit excludes FCC spectrum certification, clinical ECG/EEG monitoring, military radar design, and PCB/silicon sign-off"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "signals-and-systems-14-objective-1",
+        "signals-and-systems-14-objective-2",
+        "signals-and-systems-14-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "butterworth_droop_and_image_rejection",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "coupled_chain_latency_budget",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "fft_bin_spacing_and_hann_resolution",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "decoupled_remediation_and_scope",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "butterworth_droop_and_image_rejection",
+            "criterion": "Evaluates 4th-order Butterworth passband droop at 300 Hz and first-image rejection at f_s - f_pb = 2100 Hz.",
+            "points": 1,
+            "evidence": [
+              "D_pb = 10*log10(1 + (300/450)^8) = 0.166 dB <= 0.50 dB",
+              "A_AA = 10*log10(1 + (2100/450)^8) = 53.52 dB >= 45.0 dB"
+            ]
+          },
+          {
+            "id": "coupled_chain_latency_budget",
+            "criterion": "Sums analog Butterworth, ZOH, and symmetric FIR group delays to identify the 5.299 ms latency breach.",
+            "points": 1,
+            "evidence": [
+              "tau_BW = 0.924 ms, tau_ZOH = 0.208 ms, tau_FIR = 10/2400 = 4.167 ms",
+              "tau_tot = 5.299 ms > 5.00 ms cap (FIR contributes 78.6%)"
+            ]
+          },
+          {
+            "id": "fft_bin_spacing_and_hann_resolution",
+            "criterion": "Calculates DFT bin spacing, window duration, and Hann spectral main-lobe width.",
+            "points": 1,
+            "evidence": [
+              "Delta f = 2400/512 = 4.688 Hz <= 5.00 Hz; T_rec = 213.3 ms",
+              "Hann main-lobe width = 4*Delta f = 18.75 Hz"
+            ]
+          },
+          {
+            "id": "decoupled_remediation_and_scope",
+            "criterion": "Selects decoupled M_tap reduction (21 -> 17), flags Butterworth DC-delay approximation limit, and states non-FCC/non-clinical exclusions.",
+            "points": 1,
+            "evidence": [
+              "M_tap = 17 reduces tau_FIR to 3.333 ms and tau_tot to 4.466 ms without altering D_pb, A_AA, or Delta f",
+              "notes peak group delay near f_c and excludes FCC, clinical monitoring, radar, and PCB sign-off"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute D_pb and A_AA with exponent 2*N = 8 at f_pb = 300 Hz and f_img = f_s - f_pb = 2100 Hz; sum tau_BW + 0.5/f_s + (M_tap - 1)/(2*f_s); and check Delta f = f_s/N_FFT.",
+        "solution": "The front end passes D_pb = 0.166 dB, A_AA = 53.52 dB, and Delta f = 4.688 Hz (Hann main-lobe 18.75 Hz), but fails latency at tau_tot = 0.924 + 0.208 + 4.167 = 5.299 ms (> 5.00 ms). Trimming M_tap from 21 to 17 cleanly cuts tau_tot to 4.466 ms without changing D_pb, A_AA, or Delta f, while remembering that DC Butterworth delay understates peaking near f_c and that this synthetic model excludes FCC, clinical, and hardware sign-off claims.",
+        "lesson_ids": [
+          "signals-and-systems-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic signals and systems multi-criterion structured analytic-rubric item authored on 2026-12-28 for Wave 20D-3; no third-party prose, figures, problems, or datasets imported."
         ]
       }
     }

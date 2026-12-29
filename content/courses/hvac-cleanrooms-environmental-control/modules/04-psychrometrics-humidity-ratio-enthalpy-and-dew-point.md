@@ -65,30 +65,30 @@ Evaluate indoor air inside a synthetic cleanroom laboratory held at $T = 22.0\ ^
 1. **Indoor cleanroom state ($22.0\ ^\circ\mathrm{C}$, $50\%$ RH):**
    - Saturation vapor pressure:
      $$
-     p_{\mathrm{sat}}(22.0) = 610.94\,\exp\!\left(\frac{17.625 \times 22.0}{22.0 + 243.04}\right) = 610.94\,\exp(1.46299) = 2639.0\ \mathrm{Pa}.
+     p_{\mathrm{sat}}(22.0) = 610.94\,\exp\!\left(\frac{17.625 \times 22.0}{22.0 + 243.04}\right) = 610.94\,\exp(1.46299) = 2638.6\ \mathrm{Pa}.
      $$
-   - Actual vapor pressure: $p_v = 0.50 \times 2639.0 = 1319.5\ \mathrm{Pa}$.
+   - Actual vapor pressure: $p_v = 0.50 \times 2638.6 = 1319.3\ \mathrm{Pa}$.
    - Humidity ratio:
      $$
-     W_i = 0.62198 \times \frac{1319.5}{101{,}325 - 1319.5} = 0.008206\ \mathrm{kg/kg} = 8.206\ \mathrm{g/kg}.
+     W_i = 0.62198 \times \frac{1319.3}{101{,}325 - 1319.3} = 0.008205\ \mathrm{kg/kg} = 8.205\ \mathrm{g/kg}.
      $$
    - Specific enthalpy:
      $$
-     h_i = 1.006(22.0) + 0.008206\,[2501 + 1.86(22.0)] = 22.132 + 20.859 = 42.99\ \mathrm{kJ/kg}.
+     h_i = 1.006(22.0) + 0.008205\,[2501 + 1.86(22.0)] = 22.132 + 20.856 = 42.99\ \mathrm{kJ/kg}.
      $$
-   - Dew point: $\gamma = \ln(1319.5 / 610.94) = 0.77001$, so
+   - Dew point: $\gamma = \ln(1319.3 / 610.94) = 0.76985$, so
      $$
-     T_{\mathrm{dp},i} = \frac{243.04 \times 0.77001}{17.625 - 0.77001} = 11.10\ ^\circ\mathrm{C}.
+     T_{\mathrm{dp},i} = \frac{243.04 \times 0.76985}{17.625 - 0.76985} = 11.10\ ^\circ\mathrm{C}.
      $$
    Any uninsulated chilled-water supply pipe at $7.0\ ^\circ\mathrm{C}$ or poorly insulated window frame dropping below $11.1\ ^\circ\mathrm{C}$ in winter will sweat liquid water immediately.
 
 2. **Outdoor summer state ($32.0\ ^\circ\mathrm{C}$, $65\%$ RH):**
-   - $p_{\mathrm{sat}}(32.0) = 610.94\,\exp(564.0 / 275.04) = 4755.5\ \mathrm{Pa}$, so $p_{v,o} = 0.65 \times 4755.5 = 3091.1\ \mathrm{Pa}$.
-   - Humidity ratio: $W_o = 0.62198 \times 3091.1 / (101{,}325 - 3091.1) = 19.572\ \mathrm{g/kg}$.
-   - Specific enthalpy: $h_o = 1.006(32.0) + 0.019572\,[2501 + 1.86(32.0)] = 32.192 + 50.115 = 82.31\ \mathrm{kJ/kg}$.
-   - Outdoor dew point: $\gamma_o = \ln(3091.1 / 610.94) = 1.6213$, giving $T_{\mathrm{dp},o} = 24.62\ ^\circ\mathrm{C}$.
+   - $p_{\mathrm{sat}}(32.0) = 610.94\,\exp(564.0 / 275.04) = 4748.6\ \mathrm{Pa}$, so $p_{v,o} = 0.65 \times 4748.6 = 3086.6\ \mathrm{Pa}$.
+   - Humidity ratio: $W_o = 0.62198 \times 3086.6 / (101{,}325 - 3086.6) = 19.542\ \mathrm{g/kg}$.
+   - Specific enthalpy: $h_o = 1.006(32.0) + 0.019542\,[2501 + 1.86(32.0)] = 32.192 + 50.038 = 82.23\ \mathrm{kJ/kg}$.
+   - Outdoor dew point: $\gamma_o = \ln(3086.6 / 610.94) = 1.6198$, giving $T_{\mathrm{dp},o} = 24.60\ ^\circ\mathrm{C}$.
 
-3. **Enthalpy contrast for ventilation make-up air:** Cooling outdoor air from $(32\ ^\circ\mathrm{C}, 65\%\ \mathrm{RH})$ down to indoor state $(22\ ^\circ\mathrm{C}, 50\%\ \mathrm{RH})$ removes $\Delta h = 82.31 - 42.99 = 39.32\ \mathrm{kJ/kg}$ total energy—of which only $10.06\ \mathrm{kJ/kg}$ ($25.6\%$) is sensible temperature drop while $29.26\ \mathrm{kJ/kg}$ ($74.4\%$) is latent moisture removal!
+3. **Enthalpy contrast for ventilation make-up air:** Cooling outdoor air from $(32\ ^\circ\mathrm{C}, 65\%\ \mathrm{RH})$ down to indoor state $(22\ ^\circ\mathrm{C}, 50\%\ \mathrm{RH})$ removes $\Delta h = 82.23 - 42.99 = 39.24\ \mathrm{kJ/kg}$ total energy—of which only $10.06\ \mathrm{kJ/kg}$ ($25.6\%$) is sensible temperature drop while $29.18\ \mathrm{kJ/kg}$ ($74.4\%$) is latent moisture removal!
 
 ## Regimes, assumptions, and accuracy boundaries
 

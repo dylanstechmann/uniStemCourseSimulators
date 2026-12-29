@@ -74,11 +74,11 @@ If the inlet is 290 °C, the bulk outlet is 315.97 °C. A CHF proxy of 2.0 MW/m�
 
 For decay heat, take $P_0=3000$ MWt, $T_{\text{irr}}=365$ days, and $t=1$ day after shutdown. Convert both times to seconds: $t=86400$ s and $T_{\text{irr}}=3.1536\times10^7$ s. Then
 
-$$t^{-0.2}=86400^{-0.2}=0.1029,$$
+$$t^{-0.2}=86400^{-0.2}=0.10297,$$
 
-$$(t+T_{\text{irr}})^{-0.2}=(3.16224\times10^7)^{-0.2}=0.0316.$$
+$$(t+T_{\text{irr}})^{-0.2}=(3.16224\times10^7)^{-0.2}=0.03162.$$
 
-The decay-heat fraction is $0.0622(0.1029-0.0316)=0.004438$, so the decay power is about 13.31 MWt. The one-day integrated energy is obtained from the antiderivative; it is a useful check on a numerical integral but is not reproduced here as a single rounded number because the interval endpoints matter.
+The decay-heat fraction is $0.0622(0.10297-0.03162)=0.004438$, so the decay power is about 13.31 MWt. The one-day integrated energy is obtained from the antiderivative; it is a useful check on a numerical integral but is not reproduced here as a single rounded number because the interval endpoints matter.
 
 ## Limits and review questions
 

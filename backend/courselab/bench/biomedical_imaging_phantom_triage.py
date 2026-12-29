@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import copy
 import math
 import random
 
@@ -37,6 +36,10 @@ US_ECHO_POINTS = 24
 
 class BiomedicalImagingPhantomTriageModel(ProtocolModel):
     protocol_id = "biomedical-imaging-phantom-ct-mri-snr-triage"
+    latest_only_readout_fields = {
+        "measure_mri_b0_shim_homogeneity": "b0_spectrum",
+        "acquire_ultrasound_coupling_scan": "echo_profile",
+    }
 
     def checkpoint_ids(self) -> list[str]:
         return [
@@ -932,32 +935,6 @@ class BiomedicalImagingPhantomTriageModel(ProtocolModel):
             f"Selected corrective action '{action}' (expected '{expected_action}'; requires complete phantom QA diagnostics and safe standby park).",
         )
         return results
-
-    def present_view(self, view: dict) -> dict:
-        """Return a deep presentation copy keeping spectrum/profile arrays only on the latest scans."""
-        copied = copy.deepcopy(view)
-        log = copied.get("log")
-        if not isinstance(log, list):
-            return copied
-        last_b0_idx: int | None = None
-        last_us_idx: int | None = None
-        for idx, entry in enumerate(log):
-            name = entry.get("name")
-            if name == "measure_mri_b0_shim_homogeneity":
-                last_b0_idx = idx
-            elif name == "acquire_ultrasound_coupling_scan":
-                last_us_idx = idx
-        for idx, entry in enumerate(log):
-            name = entry.get("name")
-            if name == "measure_mri_b0_shim_homogeneity" and idx != last_b0_idx:
-                for event in entry.get("events", []):
-                    if event.get("kind") == "readout" and isinstance(event.get("data"), dict):
-                        event["data"].pop("b0_spectrum", None)
-            elif name == "acquire_ultrasound_coupling_scan" and idx != last_us_idx:
-                for event in entry.get("events", []):
-                    if event.get("kind") == "readout" and isinstance(event.get("data"), dict):
-                        event["data"].pop("echo_profile", None)
-        return copied
 
     def reveal(self, state: dict) -> list[str]:
         h = state["hidden"]

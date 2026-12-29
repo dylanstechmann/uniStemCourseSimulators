@@ -6,7 +6,7 @@
   "domain": "Mechanical engineering",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.3.0",
+  "version": "0.4.1",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -16,7 +16,8 @@
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Mechanics of Materials course package across 14 proposed weeks (17 modules/lessons, 102 practice items with seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV strain-rosette and column-buckling virtual lab, 1 optional combined shaft-beam-vessel project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
       "2026-12-21 (0.2.0): Wave 6K quantitative deepening across core reading modules 01-12 (first-principles KaTeX derivations, quantitative scaling/regime tables, and experimental-confounder subsections), +12 derivation-level numeric practice items (102 -> 114, preserving 18 authored-variants-v1 variants), +12 retrieval cards (68 -> 80), and deepened Case studio identifiability criteria covering strain-rosette thermal drift, thin-vs-thick-wall pressure-vessel error, and secant-eccentricity vs tangent-modulus buckling. Remains partial, unreviewed, and formative-only.",
-      "2026-12-24 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on prismatic axial elongation and Euler-Bernoulli bending normal stress; 2 interactive SVG coordinate-graph checks on linear axial load-elongation compliance and cubic cantilever deflection scaling; 114 -> 118 items) while preserving partial, unreviewed, formative-only status and non-certification scope exclusions."
+      "2026-12-24 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on prismatic axial elongation and Euler-Bernoulli bending normal stress; 2 interactive SVG coordinate-graph checks on linear axial load-elongation compliance and cubic cantilever deflection scaling; 114 -> 118 items) while preserving partial, unreviewed, formative-only status and non-certification scope exclusions.",
+      "2026-12-28 (0.4.0): Wave 20D-3 added 2 original multi-criterion structured analytic-rubric items (4 points each; 118 -> 120 total public practice items, 18 variants preserved) on plane-stress Mohr's circle / 3D absolute shear auditing (Lesson 8) and multiaxial yield / brittle Coulomb-Mohr / Goodman-Miner fatigue auditing (Lesson 14) while preserving partial, unreviewed, formative-only status and strict non-certification scope exclusions."
     ]
   },
   "prerequisites": {
@@ -925,7 +926,8 @@
             "mechanics-of-materials-8:mohr-stress-select",
             "mechanics-of-materials-8:stress-tensor-invariants",
             "mechanics-of-materials-8:two-theta-sign-convention",
-            "mechanics-of-materials-8:principal-plane-angle-deg"
+            "mechanics-of-materials-8:principal-plane-angle-deg",
+            "mechanics-of-materials-8:plane-stress-mohr-3d-shear-audit-structured"
           ],
           "card_ids": [
             "mechanics-of-materials-8-card-1",
@@ -1147,7 +1149,8 @@
             "mechanics-of-materials-14:failure-theories-table",
             "mechanics-of-materials-14:failure-criteria-select",
             "mechanics-of-materials-14:palmgren-miner-rule",
-            "mechanics-of-materials-14:brittle-maximum-normal"
+            "mechanics-of-materials-14:brittle-maximum-normal",
+            "mechanics-of-materials-14:multiaxial-yield-goodman-fatigue-audit-structured"
           ],
           "card_ids": [
             "mechanics-of-materials-14-card-1",
@@ -1457,9 +1460,10 @@
         "mechanics-of-materials-8:mohr-stress-select",
         "mechanics-of-materials-8:stress-tensor-invariants",
         "mechanics-of-materials-8:two-theta-sign-convention",
-        "mechanics-of-materials-8:principal-plane-angle-deg"
+        "mechanics-of-materials-8:principal-plane-angle-deg",
+        "mechanics-of-materials-8:plane-stress-mohr-3d-shear-audit-structured"
       ],
-      "points": 11
+      "points": 15
     },
     {
       "id": "mechanics-of-materials-9-practice",
@@ -1600,9 +1604,10 @@
         "mechanics-of-materials-14:failure-theories-table",
         "mechanics-of-materials-14:failure-criteria-select",
         "mechanics-of-materials-14:palmgren-miner-rule",
-        "mechanics-of-materials-14:brittle-maximum-normal"
+        "mechanics-of-materials-14:brittle-maximum-normal",
+        "mechanics-of-materials-14:multiaxial-yield-goodman-fatigue-audit-structured"
       ],
-      "points": 11
+      "points": 15
     },
     {
       "id": "mechanics-of-materials-project-rehearsal-practice",
@@ -1744,10 +1749,20 @@
       "version": "0.3.0",
       "date": "2026-12-24",
       "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 1, 2, 4, and 10. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-28",
+      "summary": "Wave 20D-3 added 2 multi-criterion structured analytic-rubric items (4 points each; 118 -> 120 total practice items, 18 variants preserved) on plane-stress Mohr's circle / 3D absolute shear (Lesson 8) and multiaxial yield / brittle Coulomb-Mohr / Goodman-Miner fatigue (Lesson 14). Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.4.1",
+      "date": "2026-12-28",
+      "summary": "Catalog-wide worked-solution arithmetic, rounding, drafting-text, hint, and numeric-tolerance integrity pass verified by tools/worked_arithmetic_audit.py. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.4.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All bars, shafts, beams, columns, pressure vessels, rosette readings, and combined-loading candidates are synthetic teaching models rather than certified material tests.",
     "ASME Boiler and Pressure Vessel Code certification, AISC/Eurocode structural stamping, PE engineering licensure sign-offs, nondestructive inspection qualification, and construction authorization are explicitly out of scope.",

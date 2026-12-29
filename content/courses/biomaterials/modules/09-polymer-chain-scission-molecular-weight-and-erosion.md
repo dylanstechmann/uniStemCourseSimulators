@@ -91,7 +91,7 @@ No single measurement tells the whole story, and rate constants measured in buff
 
 **Step 2: molar mass.** 1/Mn = 1/60000 + 0.0119/58, so Mn = 4498 g/mol (4.5 kDa), a fall of 93%.
 
-**Step 3: onset of mass loss.** p_crit = 58 × (1/4000 − 1/60000) = 0.0135, so t_c = −ln(1 − 0.0135)/0.0004 = 34.1 days.
+**Step 3: onset of mass loss.** p_crit = 58 × (1/4000 − 1/60000) = 0.01353, so t_c = −ln(1 − 0.01353)/0.0004 = 34.1 days.
 
 **Step 4: reading the result.** Chain length has already fallen by 93% at day 30, yet no mass has been lost; mass loss begins at about day 34.
 

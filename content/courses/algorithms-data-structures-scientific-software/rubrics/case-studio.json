@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "course_id": "algorithms-data-structures-scientific-software",
+  "cases": [
+    {
+      "id": "algorithms-data-structures-scientific-software:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 13). Build the five-link synthetic autonomous-lab scientific software pipeline audit for assignments/capstone-rehearsal.csv and assignments/capstone-candidates.csv: compute algorithmic front-end latency t_alg and frame utilization u_frame, Roofline attained throughput P_att, single-core kernel time t_kern, and Roofline utilization eta_roof, coupled parallel makespan T_par, end-to-end latency T_e2e, and parallel efficiency eta_par, Bloom false-positive rate p_fp and resident RAM M_tot, and 3-year synthetic TCO C_TCO with automated property-test coverage rho_cov. Document all unit conversions and synthetic-original provenance.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-15-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I converted GFLOP/GFLOP/s runtimes from seconds to milliseconds (x 1000), enforced Roofline min(B I, P_peak) saturation, and converted Bloom filter bits to decimal megabytes (/ 8000000) accurately.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified both dual-sided thresholds independently in all five links and propagated Link 1 t_alg and Link 2 t_kern cleanly into Link 3 batch work W_batch = k_stage t_kern and end-to-end T_e2e = t_alg + T_par.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I tagged all records synthetic-original and documented idealizing assumptions (static Brent mean makespan, ideal single-node Roofline, independent Bloom hashing, and synthetic CU budgets).",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 13). Reconcile rehearsal pipelines R_PIPE_1 and R_PIPE_2 against all five synthetic screens and verify numerical agreement with assignments/capstone-worked-example.md. Explain quantitatively why R_PIPE_2 passes probabilistic_memory yet fails algorithmic_latency, roofline_memory, parallel_schedule, and software_economics simultaneously.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-15-objective-1",
+        "algorithms-data-structures-scientific-software-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced all five-link outputs for R_PIPE_1 (t_alg = 18.00 ms, t_kern = 24.00 ms, T_e2e = 54.00 ms, p_fp = 0.8194%, C_TCO = 780.0 CU) and R_PIPE_2 (t_alg = 28.00 ms, t_kern = 50.00 ms, T_e2e = 93.00 ms, C_TCO = 1020.0 CU) against the worked example.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I reported five separate per-link boolean pass/fail flags without collapsing independent software bottlenecks into one weighted composite score.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I traced R_PIPE_2's four failures directly to slow front-end constants, low 120 GFLOP/s Roofline throughput cascading into T_e2e = 93.00 ms, 240 CU proprietary licensing, and weak 82.0% test coverage.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link screening ledger for evaluation pipelines P_PIPE_1 through P_PIPE_4, confirm P_PIPE_2 as the unique all-pass design, and diagnose each failing candidate's bottlenecks (including P_PIPE_3 clearing C_TCO <= 900 CU and RAM <= 512 MB yet failing p_fp = 4.665% and rho_cov = 84.0%, and P_PIPE_4 clearing T_e2e = 59.75 ms yet failing parallel efficiency 28.74%, RAM 530 MB, and TCO 1010 CU).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-15-objective-2",
+        "algorithms-data-structures-scientific-software-14-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I evaluated all five links for P_PIPE_1 through P_PIPE_4 and confirmed P_PIPE_2 (T_e2e = 46.50 ms, C_TCO = 820.0 CU, rho_cov = 95.0%) as the unique all-pass pipeline.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I distinguished P_PIPE_1's cascading latency/Roofline failures (63.30 ms on 8 cores), P_PIPE_3's Bloom/coverage dual failures, and P_PIPE_4's efficiency/RAM/license failures.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I ran sensitivity checks on arithmetic intensity I, critical-path span T_inf, stream cardinality n_items, and licensing cost C_lic.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 13). Execute a coupled latency, memory, and correctness sensitivity audit around baseline R_PIPE_1: perturb cache blocking (I: 5.0 -> 2.5 and 3.2 ops/byte), roadmap edge density (2x E = 8000), and Bloom stream load (2x keys n = 16000000), identify cross-link cascades, and explain why a single timing reading at (x_0 = 2.00 k, P_0 = 4) cannot separate adversarial hash collisions from mutex contention.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-15-objective-2",
+        "algorithms-data-structures-scientific-software-16-objective-2",
+        "algorithms-data-structures-scientific-software-17-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I quantified how unblocking to I = 2.5 doubles t_kern to 48.0 ms and cascades T_e2e to 78.00 ms (67.50 ms at I = 3.2), and how 2x edge density pushes T_e2e to 64.00 ms with an irreducible 44.0 ms serial floor.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I traced the nonlinear Bloom filter false-positive explosion (0.8194% -> 13.78%, 16.8x surge) under 2x stream load.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I diagnosed rank-1 (a_hash, b_lock) degeneracy at fixed (x_0, P_0) and specified orthogonal Probes A and B plus TSan/deterministic replay for rare races.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Write the scope and non-safety-critical software limitations memo: document at least two architectural or modeling idealizations (for example, static Brent mean makespan omitting p99.9 GC/OS tail latency, single-node Roofline omitting TLB/NUMA cliffs, independent-hash Bloom model omitting adversarial HashDoS, or synthetic CU TCO omitting formal V&V tool qualification), propose an analytical bounding check for each, and explicitly disclaim DO-178C, IEC 62304, ISO 26262, IEC 61508 safety-critical certification, clinical or production deployment authorization, academic credit, and HR credentialing.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I documented at least two explicit algorithmic, hardware, concurrency, or economic idealizations in the five-link synthetic software pipeline audit.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I formulated a concrete analytical bounding check for each idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed DO-178C, IEC 62304, ISO 26262, and IEC 61508 safety-critical certification, clinical/production deployment authorization, academic credit, and HR credentialing.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software:case",
+      "prompt": "During an autonomous-lab integration rehearsal at batch size x_0 = 2.00 k records and P_0 = 4 threads, a synthetic ingestion stage regresses to mean latency T_obs = 28.00 ms (timing noise sigma_T = 0.250 ms)—identically matched by adversarial hash-collision Model M1 (a_hash = 6.00 ms/k^2, b_lock = 1.00 ms/thread) and mutex-contention Model M2 (a_hash = 1.00 ms/k^2, b_lock = 6.00 ms/thread)—while a companion TOCTOU data race triggers with p_race = 0.020 per run. Prove via Jacobian rank why repeated trials at (2.00 k, 4) leave (a_hash, b_lock) unidentifiable; compute M1-vs.-M2 separation SNR at orthogonal Probe A (x_1 = 3.00 k, P_0 = 4 -> 100.0 sigma) and Probe B (x_0 = 2.00 k, P_1 = 1 -> 60.0 sigma); compute 50-run miss risk (36.4%) and 200-run catch probability (98.241%) for the 2.0% race alongside ThreadSanitizer verification; enforce conservative dual defenses before probes run; and uphold strict non-safety-critical disclaimers (NO DO-178C, NO IEC 62304, NO ISO 26262, NO IEC 61508).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-13-objective-3",
+        "algorithms-data-structures-scientific-software-16-objective-3",
+        "algorithms-data-structures-scientific-software-17-objective-1",
+        "algorithms-data-structures-scientific-software-17-objective-2",
+        "algorithms-data-structures-scientific-software-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I proved rank-1 Jacobian degeneracy J_1 = [4.00, 4.00] for single-point latency T = a_hash x_0^2 + b_lock P_0 across arbitrary repeat counts.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I computed exact M1 vs. M2 separation at Probe A (58.0 vs. 33.0 ms, 100.0 sigma) and Probe B (25.0 vs. 10.0 ms, 60.0 sigma) against sigma_T = 0.250 ms, plus 98.241% 200-run catch rate for p_race = 0.020.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I specified orthogonal Probes A and B plus ThreadSanitizer / deterministic schedule replay while flagging GC pauses, NUMA socket cliffs, and thermal throttling confounders.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I enforced conservative dual worst-case defenses (keyed randomized SipHash/tree fallback AND lock-free sharding/padding) and explicitly disclaimed DO-178C, IEC 62304, ISO 26262, IEC 61508, production authorization, and academic credit.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

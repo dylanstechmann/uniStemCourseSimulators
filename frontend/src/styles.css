@@ -102,6 +102,8 @@
   --graph-axis-dark: #a3bdb0;
   --graph-text-light: #263c30;
   --graph-text-dark: #e0ece5;
+  --graph-baseline-light: #6d3588;
+  --graph-baseline-dark: #d49cff;
   --legend-secondary-light: #9a3029;
   --legend-secondary-dark: #f08078;
   --legend-tertiary-light: #245582;
@@ -161,6 +163,7 @@
   --graph-grid: var(--graph-grid-light);
   --graph-axis: var(--graph-axis-light);
   --graph-text: var(--graph-text-light);
+  --graph-baseline: var(--graph-baseline-light);
   --legend-secondary: var(--legend-secondary-light);
   --legend-tertiary: var(--legend-tertiary-light);
   --backdrop: var(--backdrop-light);
@@ -227,6 +230,7 @@
     --graph-grid: var(--graph-grid-dark);
     --graph-axis: var(--graph-axis-dark);
     --graph-text: var(--graph-text-dark);
+    --graph-baseline: var(--graph-baseline-dark);
     --legend-secondary: var(--legend-secondary-dark);
     --legend-tertiary: var(--legend-tertiary-dark);
     --backdrop: var(--backdrop-dark);
@@ -294,6 +298,7 @@
     --graph-grid: var(--graph-grid-dark);
     --graph-axis: var(--graph-axis-dark);
     --graph-text: var(--graph-text-dark);
+    --graph-baseline: var(--graph-baseline-dark);
     --legend-secondary: var(--legend-secondary-dark);
     --legend-tertiary: var(--legend-tertiary-dark);
     --backdrop: var(--backdrop-dark);
@@ -351,6 +356,7 @@
     --graph-grid: var(--graph-grid-light);
     --graph-axis: var(--graph-axis-light);
     --graph-text: var(--graph-text-light);
+    --graph-baseline: var(--graph-baseline-light);
     --legend-secondary: var(--legend-secondary-light);
     --legend-tertiary: var(--legend-tertiary-light);
     --backdrop: var(--backdrop-light);
@@ -452,6 +458,10 @@
     --graph-grid: light-dark(var(--graph-grid-light), var(--graph-grid-dark));
     --graph-axis: light-dark(var(--graph-axis-light), var(--graph-axis-dark));
     --graph-text: light-dark(var(--graph-text-light), var(--graph-text-dark));
+    --graph-baseline: light-dark(
+      var(--graph-baseline-light),
+      var(--graph-baseline-dark)
+    );
     --legend-secondary: light-dark(
       var(--legend-secondary-light),
       var(--legend-secondary-dark)
@@ -506,10 +516,11 @@ button {
   font-weight: 650;
   min-height: 44px;
 }
-button:hover {
+button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--wash);
 }
-button:disabled {
+button:disabled,
+button[aria-disabled="true"] {
   cursor: not-allowed;
   opacity: 0.55;
 }
@@ -518,7 +529,7 @@ button.primary {
   border-color: var(--primary-bg);
   color: var(--primary-ink);
 }
-button.primary:hover {
+button.primary:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--primary-hover);
   border-color: var(--primary-hover);
 }
@@ -791,6 +802,18 @@ ol {
   border: 1px solid var(--error-border);
   background: var(--error-bg);
   border-radius: 8px;
+}
+.error.review-queue-error {
+  margin-bottom: 23px;
+}
+.card > .error.review-queue-error:last-child {
+  margin-bottom: 0;
+}
+.error.review-queue-error p {
+  margin: 0 0 12px;
+}
+.error.review-queue-error p:last-child {
+  margin-bottom: 0;
 }
 .muted {
   color: var(--muted);
@@ -2164,6 +2187,8 @@ footer {
   --hc-alert-bg-dark: #451715;
   --hc-alert-ink-light: #661712;
   --hc-alert-ink-dark: #ffd6d2;
+  --hc-graph-baseline-light: #531f73;
+  --hc-graph-baseline-dark: #e2b8ff;
 
   --paper: var(--hc-paper-light);
   --white: var(--hc-white-light);
@@ -2201,6 +2226,7 @@ footer {
   --graph-grid: var(--hc-line-light);
   --graph-axis: var(--hc-ink-light);
   --graph-text: var(--hc-ink-light);
+  --graph-baseline: var(--hc-graph-baseline-light);
   background: var(--paper);
   color: var(--ink);
   min-height: 100vh;
@@ -2243,6 +2269,7 @@ footer {
     --graph-grid: var(--hc-line-dark);
     --graph-axis: var(--hc-ink-dark);
     --graph-text: var(--hc-ink-dark);
+    --graph-baseline: var(--hc-graph-baseline-dark);
   }
 }
 @supports not (color: light-dark(white, black)) {
@@ -2283,6 +2310,7 @@ footer {
     --graph-grid: var(--hc-line-dark);
     --graph-axis: var(--hc-ink-dark);
     --graph-text: var(--hc-ink-dark);
+    --graph-baseline: var(--hc-graph-baseline-dark);
   }
   :root:has(> head > meta[name="color-scheme"][content="light"])
     .high-contrast {
@@ -2322,6 +2350,7 @@ footer {
     --graph-grid: var(--hc-line-light);
     --graph-axis: var(--hc-ink-light);
     --graph-text: var(--hc-ink-light);
+    --graph-baseline: var(--hc-graph-baseline-light);
   }
 }
 @supports (color: light-dark(white, black)) {
@@ -2404,6 +2433,10 @@ footer {
     --graph-grid: light-dark(var(--hc-line-light), var(--hc-line-dark));
     --graph-axis: light-dark(var(--hc-ink-light), var(--hc-ink-dark));
     --graph-text: light-dark(var(--hc-ink-light), var(--hc-ink-dark));
+    --graph-baseline: light-dark(
+      var(--hc-graph-baseline-light),
+      var(--hc-graph-baseline-dark)
+    );
   }
 }
 .appeal-form,
@@ -3132,6 +3165,18 @@ footer {
   border-color: var(--legend-tertiary);
 }
 
+.legend-baseline {
+  border-color: var(--graph-baseline);
+}
+
+svg.legend-swatch.legend-baseline {
+  width: 1.75rem;
+  height: 0.75rem;
+  border-top: 0;
+  overflow: visible;
+  flex-shrink: 0;
+}
+
 .legend-dashed {
   border-top-style: dashed;
 }
@@ -3198,6 +3243,96 @@ footer {
 
 .chart-table-disclosure .table-scroll {
   margin: 0.65rem 0 0;
+}
+
+.baseline-pinned-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.88rem;
+}
+
+.baseline-compare {
+  margin: 1rem 0 0;
+  max-inline-size: 100%;
+}
+
+.baseline-compare-table {
+  font-variant-numeric: tabular-nums;
+}
+
+.baseline-compare-table caption {
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.baseline-compare-table th,
+.baseline-compare-table td {
+  padding: 0.55rem 0.8rem;
+}
+
+.baseline-compare-table tbody th {
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--white);
+}
+
+.prereq-chain {
+  margin: 0.75rem 0 0;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--wash);
+}
+
+.prereq-chain > summary {
+  cursor: pointer;
+  font-weight: 650;
+  font-size: 0.9rem;
+  color: var(--pine-dark);
+  min-block-size: 36px;
+  display: list-item;
+  padding: 2px 0;
+}
+
+.prereq-chain ol,
+.prereq-chain ul {
+  margin: 0.55rem 0 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.prereq-chain .prereq-chain-tiers {
+  list-style: none;
+  padding-left: 0;
+  gap: 0.65rem;
+}
+
+.prereq-chain-tier {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.prereq-chain-tier:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.prereq-chain-tier-label {
+  margin: 0 0 0.35rem;
+  font-size: 0.86rem;
+  color: var(--pine-dark);
+}
+
+.prereq-chain li {
+  font-size: 0.9rem;
+}
+
+@media (pointer: coarse) {
+  .prereq-chain > summary {
+    min-block-size: 44px;
+    min-height: 44px;
+  }
 }
 
 .bench-schematic {
@@ -3461,7 +3596,10 @@ footer {
 .high-contrast .quick-jump-result.is-active,
 .high-contrast .variable-chip,
 .high-contrast .learning-review-cta-link,
-.high-contrast .learning-continue-link {
+.high-contrast .learning-continue-link,
+.high-contrast .prereq-chain,
+.high-contrast .baseline-compare-table th,
+.high-contrast .baseline-compare-table td {
   border-color: var(--ink);
 }
 
@@ -3782,7 +3920,8 @@ footer {
   color: var(--primary-ink);
 }
 
-.learning-practice-progress {
+.learning-practice-progress,
+.learning-objectives-meta {
   margin: 2px 0 0;
   font-size: 0.84rem;
 }
@@ -4110,6 +4249,7 @@ dialog::backdrop {
     --line: #999999;
     --pine: #174b3a;
     --pine-dark: #103a2d;
+    --graph-baseline: #531f73;
   }
 
   .sidebar,

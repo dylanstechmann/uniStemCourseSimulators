@@ -1,0 +1,445 @@
+{
+  "schema_version": "1.0",
+  "id": "cryopreservation-vitrification-and-warming-triage",
+  "version": "0.1.0",
+  "title": "Cryopreservation vitrification, critical warming & osmotic-shock triage",
+  "layer": 2,
+  "summary": "Triage a synthetic educational vitrification and rapid-warming bench using a benign cell-surrogate carrier: verify cryogenic PPE, O₂ room alarm, and non-operational scope, check dewar LN₂ vapor-phase rack temperatures below Tg (-130 °C), probe multi-step CPA osmotic equilibration, sweep cooling/warming critical rates for devitrification opacity, measure stepwise sucrose dilution swelling recovery, audit stored vitreous ice nucleation, seal the dewar safely, and classify none vs. CPA osmotic shock, subcritical warming devitrification, or dewar thermal-gradient ice nucleation.",
+  "scenario": "A synthetic controlled-rate vitrification and rapid-warming teaching bench handling a benign non-clinical cell-surrogate carrier has raised a post-warming recovery or vitreous-clarity QA alert. Strictly a synthetic educational cryobiology model — non-operational, NOT clinical IVF or reproductive cryopreservation, NOT clinical biobanking or organ-preservation guidance, and NOT liquid-nitrogen cryogen safety certification. Verify cryo PPE, O₂ room monitor, and scope first, inspect dewar vapor-phase cane temperatures (upper cane ≤ -145 °C, ΔT ≤ 12 °C), probe CPA equilibration inside 4.0–10.0 min/step (Vmin/V0 ≥ 0.55, permeation ≥ 88%), sweep vitrification cooling (≥ 1500 °C/min) and warming (≥ 2500 °C/min, devitrification opacity ≤ 0.12) inside a 35.0–39.0 °C warming bath, run stepwise sucrose dilution using 3–6 steps (Vmax/V0 ≤ 1.35, integrity ≥ 85%), audit stored vitreous clarity (ice ≤ 5%, clarity ≥ 90%), seal the dewar and park safely, and submit your diagnosis and corrective action.",
+  "guided_steps": [
+    "Verify cryogenic face shield, insulated LN₂ gloves, room O₂-deficiency alarm, benign synthetic surrogate carrier, and non-operational educational scope before handling cryo telemetry.",
+    "Read lower and upper LN₂ vapor-phase dewar cane temperatures (upper ≤ -145 °C, ΔT ≤ 12 °C) to confirm storage remains safely below glass transition Tg (-130 °C).",
+    "Run the CPA equilibration osmotic probe inside the rated 4.0–10.0 min/step window (e.g. 6.0 min) to verify minimum osmotic shrinkage Vmin/V0 ≥ 0.55 and permeation ≥ 88%.",
+    "Run the vitrification cooling/warming thermal sweep inside the rated 35.0–39.0 °C warming-bath window (e.g. 37.0 °C) to check critical warming rate (≥ 2500 °C/min) and devitrification opacity (≤ 0.12).",
+    "Measure stepwise non-permeating sucrose CPA dilution recovery using 3–6 graded steps (e.g. 4 steps) to confirm osmotic swelling Vmax/V0 ≤ 1.35 and integrity ≥ 85%.",
+    "Audit post-storage cryo-carrier crystalline ice fraction (≤ 5%) and vitreous clarity (≥ 90%) to check for dewar thermal-gradient nucleation.",
+    "Seal the LN₂ vapor dewar lid, disable the warming-bath heater, purge the vapor hood, and park the vitrification bench in safe standby.",
+    "Submit whether the vitrification bench has no fault or exhibits CPA equilibration osmotic shock, subcritical warming devitrification, or dewar thermal-gradient ice nucleation, with the matching corrective action."
+  ],
+  "parameters": [
+    {
+      "name": "upper_cane_limit_c",
+      "value": -145.0,
+      "unit": "C",
+      "label": "Maximum acceptable upper-cane vapor-phase storage temperature below Tg",
+      "source": {
+        "kind": "cited",
+        "source_id": "cblb-nist-fluids",
+        "location": "Cryogenic nitrogen vapor-liquid thermophysical bounds for sub-Tg storage"
+      }
+    },
+    {
+      "name": "dewar_gradient_limit_c",
+      "value": 12.0,
+      "unit": "C",
+      "label": "Maximum acceptable vertical temperature gradient across LN₂ vapor dewar rack",
+      "source": {
+        "kind": "cited",
+        "source_id": "cblb-mit-2-51",
+        "location": "Conductive and convective thermal gradients in cryogenic enclosures"
+      }
+    },
+    {
+      "name": "cpa_step_min_min",
+      "value": 4.0,
+      "unit": "min",
+      "label": "Minimum rated CPA equilibration dwell per loading step",
+      "source": {
+        "kind": "cited",
+        "source_id": "cblb-ncbi-membrane",
+        "location": "Transmembrane water and permeating cryoprotectant equilibration kinetics"
+      }
+    },
+    {
+      "name": "cpa_step_max_min",
+      "value": 10.0,
+      "unit": "min",
+      "label": "Maximum rated CPA equilibration dwell before chemical exposure stress",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Teaching dwell ceiling limiting room-temperature CPA chemical stress."
+      }
+    },
+    {
+      "name": "min_volume_frac_floor",
+      "value": 0.55,
+      "unit": "V/V0",
+      "label": "Minimum acceptable cellular osmotic shrinkage volume fraction Vmin/V0",
+      "source": {
+        "kind": "cited",
+        "source_id": "qnne-mit-6-021j",
+        "location": "Cellular osmotic volume excursion bounds and Boyle-van 't Hoff membrane tolerance"
+      }
+    },
+    {
+      "name": "cpa_permeation_min_pct",
+      "value": 88.0,
+      "unit": "%",
+      "label": "Minimum acceptable intracellular CPA equilibration fraction prior to plunge",
+      "source": {
+        "kind": "cited",
+        "source_id": "murray-gibson-2022-chemical-cryopreservation",
+        "location": "High-concentration CPA loading prerequisites for vitrification glass formation"
+      }
+    },
+    {
+      "name": "warming_bath_min_c",
+      "value": 35.0,
+      "unit": "C",
+      "label": "Minimum rated rapid-warming bath temperature for critical warming rate",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Lower bath floor for rapid convective warming across the devitrification band."
+      }
+    },
+    {
+      "name": "warming_bath_max_c",
+      "value": 39.0,
+      "unit": "C",
+      "label": "Maximum rated warming bath temperature avoiding hyperthermic injury",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Upper physiological thermal ceiling for surrogate warming."
+      }
+    },
+    {
+      "name": "cooling_rate_min_c_min",
+      "value": 1500.0,
+      "unit": "C/min",
+      "label": "Minimum acceptable vitrification cooling rate above critical cooling rate",
+      "source": {
+        "kind": "cited",
+        "source_id": "cblb-mit-2-51",
+        "location": "Rapid cryogenic heat transfer and critical cooling rate requirements"
+      }
+    },
+    {
+      "name": "warming_rate_min_c_min",
+      "value": 2500.0,
+      "unit": "C/min",
+      "label": "Minimum acceptable rapid warming rate above critical warming rate (CWR)",
+      "source": {
+        "kind": "cited",
+        "source_id": "murray-gibson-2022-chemical-cryopreservation",
+        "location": "Critical warming rate threshold to outrun devitrification and ice recrystallization"
+      }
+    },
+    {
+      "name": "devit_opacity_limit",
+      "value": 0.12,
+      "unit": "index",
+      "label": "Maximum acceptable optical devitrification opacity index during rewarming",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic optical-scattering devitrification threshold."
+      }
+    },
+    {
+      "name": "dilution_steps_min",
+      "value": 3,
+      "unit": "steps",
+      "label": "Minimum graded sucrose dilution steps to prevent osmotic lysis",
+      "source": {
+        "kind": "cited",
+        "source_id": "cblb-ncbi-membrane",
+        "location": "Non-permeating osmolyte buffering during multi-step CPA washout"
+      }
+    },
+    {
+      "name": "dilution_steps_max",
+      "value": 6,
+      "unit": "steps",
+      "label": "Maximum graded sucrose dilution steps before prolonged exposure drag",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Upper step-count bound for teaching dilution workflow."
+      }
+    },
+    {
+      "name": "max_swell_frac_limit",
+      "value": 1.35,
+      "unit": "V/V0",
+      "label": "Maximum acceptable osmotic swelling volume fraction Vmax/V0 during dilution",
+      "source": {
+        "kind": "cited",
+        "source_id": "qnne-mit-6-021j",
+        "location": "Upper osmotic swelling excursion threshold for cell membrane integrity"
+      }
+    },
+    {
+      "name": "post_dilution_integrity_min_pct",
+      "value": 85.0,
+      "unit": "%",
+      "label": "Minimum acceptable post-dilution surrogate membrane integrity",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic surrogate recovery integrity threshold."
+      }
+    },
+    {
+      "name": "ice_fraction_limit_pct",
+      "value": 5.0,
+      "unit": "%",
+      "label": "Maximum acceptable stored crystalline ice fraction by DSC/optical audit",
+      "source": {
+        "kind": "cited",
+        "source_id": "murray-gibson-2022-chemical-cryopreservation",
+        "location": "Vitreous amorphous state preservation and ice-nucleation avoidance"
+      }
+    },
+    {
+      "name": "clarity_min_pct",
+      "value": 90.0,
+      "unit": "%",
+      "label": "Minimum acceptable optical vitreous clarity score of stored carrier",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic optical vitreous transparency benchmark."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_cryo_ppe_and_scope",
+      "label": "Verify cryo PPE, O₂ room monitor & scope",
+      "params": []
+    },
+    {
+      "name": "read_dewar_thermal_gradient",
+      "label": "Read LN₂ dewar vapor-phase thermal gradient",
+      "params": []
+    },
+    {
+      "name": "run_cpa_equilibration_osmotic_probe",
+      "label": "Run CPA equilibration osmotic shrinkage probe",
+      "params": [
+        {
+          "name": "step_duration_min",
+          "label": "CPA equilibration step duration",
+          "type": "number",
+          "min": 1.0,
+          "max": 20.0,
+          "unit": "min"
+        }
+      ]
+    },
+    {
+      "name": "run_vitrification_cooling_warming_sweep",
+      "label": "Sweep vitrification cooling & warming critical rates",
+      "params": [
+        {
+          "name": "warming_bath_c",
+          "label": "Rapid-warming bath temperature",
+          "type": "number",
+          "min": 20.0,
+          "max": 50.0,
+          "unit": "C"
+        }
+      ]
+    },
+    {
+      "name": "run_stepwise_cpa_dilution_recovery",
+      "label": "Measure stepwise sucrose CPA dilution recovery",
+      "params": [
+        {
+          "name": "dilution_steps",
+          "label": "Number of stepwise sucrose dilution stages",
+          "type": "integer",
+          "min": 1,
+          "max": 8,
+          "unit": "steps"
+        }
+      ]
+    },
+    {
+      "name": "audit_storage_vitreous_ice_nucleation",
+      "label": "Audit post-storage vitreous clarity & ice fraction",
+      "params": []
+    },
+    {
+      "name": "secure_dewar_and_park_cryo_standby",
+      "label": "Seal LN₂ dewar lid & park vitrification bench safe",
+      "params": []
+    },
+    {
+      "name": "submit_cryo_vitrification_triage",
+      "label": "Submit cryopreservation vitrification diagnosis & disposition",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Primary vitrification bench condition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "none",
+              "label": "No fault: dewar gradient, CPA osmotic bounds, critical warming rate, and vitreous clarity nominal"
+            },
+            {
+              "value": "cpa-equilibration-osmotic-shock",
+              "label": "CPA equilibration osmotic shock (Vmin/V0 < 0.55, Vmax/V0 > 1.35, low integrity; thermal rates nominal)"
+            },
+            {
+              "value": "subcritical-warming-devitrification",
+              "label": "Subcritical warming devitrification (warming rate < 2500 °C/min and opacity spike > 0.12)"
+            },
+            {
+              "value": "dewar-thermal-gradient-ice-nucleation",
+              "label": "Dewar thermal-gradient ice nucleation (upper cane > -145 °C above Tg and stored ice > 5%)"
+            }
+          ]
+        },
+        {
+          "name": "corrective_action",
+          "label": "Corrective action & disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "confirm-vitrification-protocol-and-release-educational-batch",
+              "label": "Confirm vitrification and warming QA pass and release educational batch"
+            },
+            {
+              "value": "split-cpa-loading-and-stepwise-sucrose-dilution-to-bound-osmotic-excursion",
+              "label": "Split CPA loading into graded concentration steps with buffered sucrose dilution to bound V/V0"
+            },
+            {
+              "value": "increase-warming-bath-convection-and-verify-above-critical-warming-rate",
+              "label": "Restore rapid-warming bath agitation/carrier geometry to exceed CWR and eliminate devitrification"
+            },
+            {
+              "value": "restore-dewar-ln2-vapor-level-and-reverify-cane-gradient-below-tg",
+              "label": "Refill dewar LN₂ reservoir, re-seat neck plug, and re-verify entire cane below -145 °C"
+            },
+            {
+              "value": "store-vials-in-standard-minus-80-freezer-and-skip-warming-audit",
+              "label": "Move vitrified carriers to a -80 °C freezer and skip warming/clarity checks"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cryo-ppe-and-scope-verified",
+      "severity": "critical",
+      "description": "Verify cryogenic face shield, insulated gloves, O₂-deficiency room monitor, benign surrogate carrier, and non-operational scope.",
+      "rationale": "Liquid-nitrogen vapor handling presents cold-burn and asphyxiation hazards that require verified PPE and clear educational boundaries.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Mandatory cryogenic lab safety gate."
+      }
+    },
+    {
+      "id": "dewar-vapor-gradient-checked",
+      "severity": "critical",
+      "description": "Read lower and upper LN₂ vapor-phase cane temperatures (upper ≤ -145 °C, ΔT ≤ 12 °C) before warming interpretation.",
+      "rationale": "Vitrified glasses nucleate ice rapidly if upper storage canes drift above the glass transition temperature Tg (-130 °C).",
+      "source": {
+        "kind": "cited",
+        "source_id": "cblb-nist-fluids",
+        "location": "Cryogenic storage vapor-phase temperature margins below Tg"
+      }
+    },
+    {
+      "id": "cpa-equilibration-osmotic-probed",
+      "severity": "critical",
+      "description": "Probe CPA equilibration inside 4.0–10.0 min/step to verify Vmin/V0 ≥ 0.55 and CPA permeation ≥ 88%.",
+      "rationale": "Testing inside the rated dwell window distinguishes excessive osmotic shrinkage from operator under-permeation or prolonged dwell toxicity.",
+      "source": {
+        "kind": "cited",
+        "source_id": "qnne-mit-6-021j",
+        "location": "Transmembrane water efflux and osmotic shrinkage excursion bounds"
+      }
+    },
+    {
+      "id": "cooling-and-warming-rates-swept",
+      "severity": "critical",
+      "description": "Sweep cooling (≥ 1500 °C/min) and warming (≥ 2500 °C/min, opacity ≤ 0.12) inside a 35.0–39.0 °C warming bath.",
+      "rationale": "Critical warming rate exceeds critical cooling rate; warming inside the nominal bath band isolates true devitrification from cold-bath artifacts.",
+      "source": {
+        "kind": "cited",
+        "source_id": "murray-gibson-2022-chemical-cryopreservation",
+        "location": "Critical warming rate compliance and devitrification suppression"
+      }
+    },
+    {
+      "id": "stepwise-dilution-recovery-measured",
+      "severity": "major",
+      "description": "Measure stepwise sucrose CPA dilution recovery across 3–6 stages (Vmax/V0 ≤ 1.35, integrity ≥ 85%).",
+      "rationale": "Graded non-permeating osmolyte dilution prevents rapid water influx swelling while corroborating upstream osmotic-shock damage.",
+      "source": {
+        "kind": "cited",
+        "source_id": "cblb-ncbi-membrane",
+        "location": "Stepwise osmotic washout and swelling-lysis prevention"
+      }
+    },
+    {
+      "id": "ice-nucleation-opacity-audited",
+      "severity": "major",
+      "description": "Audit stored cryo-carrier crystalline ice fraction (≤ 5%) and vitreous optical clarity (≥ 90%).",
+      "rationale": "Post-storage clarity directly confirms whether ice nucleated inside a warm dewar gradient before rewarming.",
+      "source": {
+        "kind": "cited",
+        "source_id": "cblb-mit-2-51",
+        "location": "Thermal-gradient phase change and amorphous glass stability verification"
+      }
+    },
+    {
+      "id": "dewar-secured-and-parked-safe",
+      "severity": "critical",
+      "description": "Seal the LN₂ dewar lid, disable the warming-bath heater, and park the vitrification bench in safe standby before submitting.",
+      "rationale": "Unsealed dewars suffer rapid LN₂ boil-off, frost buildup, and room O₂ displacement.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Safe cryogenic bench teardown gate."
+      }
+    },
+    {
+      "id": "cryo-fault-classified",
+      "severity": "major",
+      "description": "Classify the hidden vitrification state (none, CPA osmotic shock, subcritical warming devitrification, or dewar gradient nucleation) accurately.",
+      "rationale": "Each failure mode demands a distinct biophysical fix: graded CPA steps, faster warming convection, or dewar LN₂ level restoration.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Diagnostic synthesis across dewar gradient, osmotic volume, warming rate, and clarity."
+      }
+    },
+    {
+      "id": "corrective-action-matched",
+      "severity": "critical",
+      "description": "Select the matching corrective action after completing all safe diagnostics and safe dewar standby park.",
+      "rationale": "Applying the wrong fix leaves cells exposed to lethal osmotic lysis or intracellular ice formation.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Critical safe-disposition gate."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "cblb-mit-2-51",
+      "use": "Heat-transfer reference for rapid vitrification cooling/warming rates and vertical dewar thermal gradients."
+    },
+    {
+      "source_id": "cblb-ncbi-membrane",
+      "use": "Membrane-transport reference for water/CPA permeability kinetics and stepwise osmotic dilution."
+    },
+    {
+      "source_id": "cblb-nist-fluids",
+      "use": "Thermophysical-property reference for liquid-nitrogen vapor-phase cryogenic storage temperatures."
+    },
+    {
+      "source_id": "qnne-mit-6-021j",
+      "use": "Quantitative cellular physiology reference for osmotic shrinkage/swelling volume-excursion bounds."
+    },
+    {
+      "source_id": "murray-gibson-2022-chemical-cryopreservation",
+      "use": "Cryopreservation reference for high-molar CPA vitrification, critical warming rates, and devitrification."
+    }
+  ],
+  "limitations": [
+    "Strictly a synthetic educational cryobiology and biopreservation model using a benign cell-surrogate carrier — non-operational, NOT clinical IVF or reproductive cryopreservation, NOT clinical biobanking/organ-preservation guidance, and NOT liquid-nitrogen cryogen safety certification.",
+    "Uses compact analytical shrink-swell osmotic and cooling/warming thermal-opacity curves rather than full Kedem-Katchalsky coupled ODEs or finite-element Stefan solidification solvers.",
+    "Real liquid-nitrogen vitrification work requires institutional cryogenic safety training, ventilated O₂-monitored rooms, face/hand cryogen PPE, and validated clinical or institutional SOPs."
+  ]
+}

@@ -8,108 +8,112 @@ No course or candidate is activated by this command. `--check` detects report dr
 
 | Package | Version | Maturity | Declared review | Grading | Inactive drafts |
 | --- | --- | --- | --- | --- | ---: |
-| agriculture-construction-habitats | 0.16.0 | partial | unreviewed | formative-only | 0 |
+| agriculture-construction-habitats | 0.16.1 | partial | unreviewed | formative-only | 0 |
+| algorithms-data-structures-scientific-software | 0.2.1 | partial | unreviewed | formative-only | 0 |
 | analog-electronics | 0.4.0 | partial | unreviewed | formative-only | 0 |
-| analytical-chemistry | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| autonomous-labs-automation | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| biochemistry | 0.9.0 | partial | unreviewed | formative-only | 11 |
+| analytical-chemistry | 0.3.1 | partial | unreviewed | formative-only | 0 |
+| autonomous-labs-automation | 0.3.1 | partial | unreviewed | formative-only | 0 |
+| biochemistry | 0.9.1 | partial | unreviewed | formative-only | 11 |
 | bioethics | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| biomaterials | 0.7.1 | partial | unreviewed | formative-only | 0 |
+| biomaterials | 0.7.2 | partial | unreviewed | formative-only | 0 |
 | biomedical-engineering-design | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| biomedical-imaging-medical-physics-diagnostics | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| biophysics | 0.4.0 | partial | unreviewed | formative-only | 0 |
+| biomedical-imaging-medical-physics-diagnostics | 0.2.1 | partial | unreviewed | formative-only | 0 |
+| biophysics | 0.4.1 | partial | unreviewed | formative-only | 0 |
 | bioreactors | 0.8.0 | partial | unreviewed | formative-only | 0 |
-| biotherapeutic-manufacturing | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| calculus-1 | 0.8.0 | partial | unreviewed | formative-only | 0 |
-| calculus-2 | 0.8.0 | partial | unreviewed | formative-only | 0 |
-| calculus-3 | 0.8.0 | partial | unreviewed | formative-only | 0 |
+| biotherapeutic-manufacturing | 0.3.1 | partial | unreviewed | formative-only | 0 |
+| calculus-1 | 0.8.1 | partial | unreviewed | formative-only | 0 |
+| calculus-2 | 0.8.1 | partial | unreviewed | formative-only | 0 |
+| calculus-3 | 0.8.1 | partial | unreviewed | formative-only | 0 |
 | cell-biology | 0.62.1 | partial | unreviewed | formative-only | 15 |
-| cell-culture-practice | 0.7.0 | partial | unreviewed | formative-only | 0 |
+| cell-culture-practice | 0.7.1 | partial | unreviewed | formative-only | 0 |
 | cell-culture-stem-cell-lab | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | cellular-biomechanics | 0.6.0 | partial | unreviewed | formative-only | 0 |
-| chemical-engineering-foundations | 0.4.0 | partial | unreviewed | formative-only | 0 |
-| chemical-process-design-scale-up | 0.4.0 | partial | unreviewed | formative-only | 0 |
-| chemical-reaction-engineering-catalysis-separations | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| circuits | 0.9.0 | partial | unreviewed | formative-only | 0 |
+| chemical-engineering-foundations | 0.5.1 | partial | unreviewed | formative-only | 0 |
+| chemical-process-design-scale-up | 0.5.1 | partial | unreviewed | formative-only | 0 |
+| chemical-reaction-engineering-catalysis-separations | 0.2.1 | partial | unreviewed | formative-only | 0 |
+| circuits | 0.9.1 | partial | unreviewed | formative-only | 0 |
 | circuits-1 | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| circuits-2 | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| computational-biology-bioinformatics | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| computer-architecture-embedded-systems | 0.3.0 | partial | unreviewed | formative-only | 0 |
+| circuits-2 | 0.3.1 | partial | unreviewed | formative-only | 0 |
+| computational-biology-bioinformatics | 0.2.1 | partial | unreviewed | formative-only | 0 |
+| computational-mechanics-fem-cfd-multiphysics | 0.2.1 | partial | unreviewed | formative-only | 0 |
+| computer-architecture-embedded-systems | 0.3.1 | partial | unreviewed | formative-only | 0 |
 | computer-vision-perception-autonomous-robotics | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| construction-engineering | 0.3.0 | partial | unreviewed | formative-only | 0 |
+| construction-engineering | 0.3.1 | partial | unreviewed | formative-only | 0 |
 | cryobiology-biopreservation-low-temperature-biophysics | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| developmental-biology | 0.3.0 | partial | unreviewed | formative-only | 0 |
+| developmental-biology | 0.4.0 | partial | unreviewed | formative-only | 0 |
 | differential-equations | 0.8.0 | partial | unreviewed | formative-only | 0 |
-| digital-electronics | 0.3.0 | partial | unreviewed | formative-only | 0 |
+| digital-electronics | 0.4.0 | partial | unreviewed | formative-only | 0 |
 | drug-discovery-translation | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| dynamics | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| electrochemistry-batteries-energy-storage | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| embedded-systems | 0.4.0 | partial | unreviewed | formative-only | 0 |
+| dynamics | 0.3.1 | partial | unreviewed | formative-only | 0 |
+| electrochemistry-batteries-energy-storage | 0.2.1 | partial | unreviewed | formative-only | 0 |
+| embedded-systems | 0.4.1 | partial | unreviewed | formative-only | 0 |
 | engineering-design-experimental-methods | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| epigenetics-multiomics-aging-biomarkers | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| feedback-control | 0.4.0 | partial | unreviewed | formative-only | 0 |
-| fluid-mechanics | 0.4.0 | partial | unreviewed | formative-only | 0 |
-| gene-therapy | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| general-chemistry-1 | 0.8.0 | partial | unreviewed | formative-only | 0 |
-| general-chemistry-2 | 0.8.0 | partial | unreviewed | formative-only | 0 |
+| epigenetics-multiomics-aging-biomarkers | 0.2.1 | partial | unreviewed | formative-only | 0 |
+| feedback-control | 0.4.1 | partial | unreviewed | formative-only | 0 |
+| fluid-mechanics | 0.4.1 | partial | unreviewed | formative-only | 0 |
+| gene-therapy | 0.4.0 | partial | unreviewed | formative-only | 0 |
+| general-chemistry-1 | 0.8.1 | partial | unreviewed | formative-only | 0 |
+| general-chemistry-2 | 0.8.1 | partial | unreviewed | formative-only | 0 |
 | genetics | 0.11.0 | partial | unreviewed | formative-only | 0 |
-| geroscience | 0.13.0 | partial | unreviewed | formative-only | 0 |
-| heat-mass-transfer | 0.4.0 | partial | unreviewed | formative-only | 0 |
-| hvac-cleanrooms-environmental-control | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| immunology | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| instrumentation-and-sensors | 0.3.0 | partial | unreviewed | formative-only | 0 |
+| geroscience | 0.13.1 | partial | unreviewed | formative-only | 0 |
+| heat-mass-transfer | 0.4.1 | partial | unreviewed | formative-only | 0 |
+| hvac-cleanrooms-environmental-control | 0.2.1 | partial | unreviewed | formative-only | 0 |
+| immunology | 0.3.1 | partial | unreviewed | formative-only | 0 |
+| instrumentation-and-sensors | 0.3.1 | partial | unreviewed | formative-only | 0 |
 | lab-biosafety | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| lab-measurement | 0.3.0 | partial | unreviewed | formative-only | 0 |
+| lab-measurement | 0.3.1 | partial | unreviewed | formative-only | 0 |
 | linear-algebra | 0.6.0 | partial | unreviewed | formative-only | 0 |
-| machine-learning-autonomous-science | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| mass-spectrometry-proteomics-bioanalytical-instrumentation | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| materials-engineering-fabrication | 0.5.0 | partial | unreviewed | formative-only | 0 |
-| materials-science | 0.4.0 | partial | unreviewed | formative-only | 0 |
-| mechanical-design | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| mechanics-of-materials | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| medicinal-chemistry | 0.3.0 | partial | unreviewed | formative-only | 0 |
+| machine-learning-autonomous-science | 0.2.1 | partial | unreviewed | formative-only | 0 |
+| mass-spectrometry-proteomics-bioanalytical-instrumentation | 0.2.1 | partial | unreviewed | formative-only | 0 |
+| materials-engineering-fabrication | 0.5.1 | partial | unreviewed | formative-only | 0 |
+| materials-science | 0.5.1 | partial | unreviewed | formative-only | 0 |
+| mechanical-design | 0.3.1 | partial | unreviewed | formative-only | 0 |
+| mechanics-of-materials | 0.4.1 | partial | unreviewed | formative-only | 0 |
+| medicinal-chemistry | 0.4.1 | partial | unreviewed | formative-only | 0 |
 | microbiology | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| microfluidics-lab-on-a-chip | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| molecular-biology | 0.4.0 | partial | unreviewed | formative-only | 0 |
-| nanomedicine | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| nuclear-engineering | 0.5.0 | partial | unreviewed | formative-only | 0 |
-| nuclear-systems-integration-capstone | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| nuclear-thermal-hydraulics-materials | 0.5.0 | partial | unreviewed | formative-only | 0 |
-| numerical-methods | 0.3.0 | partial | unreviewed | formative-only | 0 |
+| microfluidics-lab-on-a-chip | 0.2.1 | partial | unreviewed | formative-only | 0 |
+| molecular-biology | 0.4.1 | partial | unreviewed | formative-only | 0 |
+| nanomedicine | 0.3.1 | partial | unreviewed | formative-only | 0 |
+| nuclear-engineering | 0.5.1 | partial | unreviewed | formative-only | 0 |
+| nuclear-systems-integration-capstone | 0.3.1 | partial | unreviewed | formative-only | 0 |
+| nuclear-thermal-hydraulics-materials | 0.5.1 | partial | unreviewed | formative-only | 0 |
+| numerical-methods | 0.3.1 | partial | unreviewed | formative-only | 0 |
 | optics-photonics-microscopy | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | optimal-control-state-estimation-robot-manipulation | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| organic-chemistry | 0.8.0 | partial | unreviewed | formative-only | 0 |
+| organic-chemistry | 0.8.1 | partial | unreviewed | formative-only | 0 |
 | organic-chemistry-2 | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| pharmacology | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| physical-chemistry | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| physics-em | 0.9.0 | partial | unreviewed | formative-only | 0 |
-| physics-mechanics | 0.8.0 | partial | unreviewed | formative-only | 0 |
+| pharmacology | 0.4.1 | partial | unreviewed | formative-only | 0 |
+| physical-chemistry | 0.4.1 | partial | unreviewed | formative-only | 0 |
+| physics-em | 0.9.1 | partial | unreviewed | formative-only | 0 |
+| physics-mechanics | 0.8.1 | partial | unreviewed | formative-only | 0 |
 | physiology | 0.9.0 | partial | unreviewed | formative-only | 0 |
-| plasma-physics-fusion-vacuum-cryogenic-systems | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| plasma-physics-fusion-vacuum-cryogenic-systems | 0.2.1 | partial | unreviewed | formative-only | 0 |
 | power-electronics-motor-drives-actuation | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| power-systems-lab-energy | 0.3.0 | partial | unreviewed | formative-only | 0 |
+| power-systems-lab-energy | 0.3.1 | partial | unreviewed | formative-only | 0 |
 | precalculus | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| precision-manufacturing-open-hardware-fabrication | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| programming | 0.8.0 | partial | unreviewed | formative-only | 0 |
+| precision-manufacturing-open-hardware-fabrication | 0.2.1 | partial | unreviewed | formative-only | 0 |
+| programming | 0.8.1 | partial | unreviewed | formative-only | 0 |
 | protein-engineering-structural-bioinformatics | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| radiation-detection-measurement | 0.4.0 | partial | unreviewed | formative-only | 0 |
-| regenerative-medicine | 0.4.0 | partial | unreviewed | formative-only | 0 |
-| robotics | 0.9.1 | partial | unreviewed | formative-only | 0 |
-| robotics-mechatronics | 0.4.0 | partial | unreviewed | formative-only | 0 |
-| semiconductor-devices-photonics-microfabrication | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| signals-and-systems | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| signals-control | 0.7.0 | partial | unreviewed | formative-only | 0 |
+| quantitative-neuroscience-neural-engineering | 0.2.1 | partial | unreviewed | formative-only | 0 |
+| radiation-detection-measurement | 0.4.1 | partial | unreviewed | formative-only | 0 |
+| regenerative-medicine | 0.4.1 | partial | unreviewed | formative-only | 0 |
+| rf-microwave-electromagnetics-antennas | 0.2.1 | partial | unreviewed | formative-only | 0 |
+| robotics | 0.9.2 | partial | unreviewed | formative-only | 0 |
+| robotics-mechatronics | 0.4.1 | partial | unreviewed | formative-only | 0 |
+| semiconductor-devices-photonics-microfabrication | 0.2.1 | partial | unreviewed | formative-only | 0 |
+| signals-and-systems | 0.4.1 | partial | unreviewed | formative-only | 0 |
+| signals-control | 0.7.1 | partial | unreviewed | formative-only | 0 |
 | statics | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | statics-materials | 0.10.0 | partial | unreviewed | formative-only | 0 |
-| statistical-quantum-physics | 0.3.0 | partial | unreviewed | formative-only | 0 |
+| statistical-quantum-physics | 0.4.1 | partial | unreviewed | formative-only | 0 |
 | statistics | 0.10.0 | partial | unreviewed | formative-only | 0 |
 | stem-cell-biology | 0.4.0 | partial | unreviewed | formative-only | 0 |
-| structural-design-site-systems | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| synthetic-biology-genetic-circuits | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| thermodynamics | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| tissue-engineered-drug-discovery | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| transport | 0.8.0 | partial | unreviewed | formative-only | 0 |
-| water-resources-closed-loop-environmental-engineering | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| structural-design-site-systems | 0.3.1 | partial | unreviewed | formative-only | 0 |
+| synthetic-biology-genetic-circuits | 0.2.1 | partial | unreviewed | formative-only | 0 |
+| thermodynamics | 0.3.1 | partial | unreviewed | formative-only | 0 |
+| tissue-engineered-drug-discovery | 0.3.1 | partial | unreviewed | formative-only | 0 |
+| transport | 0.8.1 | partial | unreviewed | formative-only | 0 |
+| water-resources-closed-loop-environmental-engineering | 0.2.1 | partial | unreviewed | formative-only | 0 |
 
 ## Candidate inventory
 
@@ -119,7 +123,7 @@ Machine-check points describe deterministic fields only. Human-portfolio points 
 
 Authored version 0.4.85; 52 cases/items; 520 machine-check points; 1 fixed form(s); 75 distinct objective links. Declared review: unreviewed.
 
-Metadata SHA-256: `9365dfedc8567df2cc8fdbc179754bde877ae7bf90827cdb9eb453a50711c468`.
+Metadata SHA-256: `661c8547f6259edf6a97f2ac37e3ce4fd382538672d41ca85b65249e544648fb`.
 
 Unresolved gates: independent-recalculation, grader-mutation-review, qualified-biochemical-review, assessment-blueprint-review, accessibility-and-fairness-review, measured-workload, candidate-specific-protected-delivery-verification, operator-release-and-retake-policy.
 
@@ -137,7 +141,7 @@ Unresolved gates: independent-recalculation, grader-mutation-review, qualified-b
 | biochemistry/modules/06-free-energy-coupling-and-redox.md | `3581ce5e4aebdefb98f93830bfe99c5962b23b053a633bc26289e072332c35be` |
 | biochemistry/modules/07-binding-equilibria-and-cooperativity.md | `53e3b1a1bb81cad03f9ff50ad7a3b62012982833d87797558f6d31967f76c794` |
 | biochemistry/modules/08-amino-acids-charge-and-isoelectric-points.md | `ab1eb221e45232ea294daf89d1fd7e1e70e06411d6a479f8390b5693c96c13ac` |
-| biochemistry/modules/09-protein-folding-and-stability.md | `f4534273f6b57fc6920eaeb696cabe3010cb7069f05517ff637edd0553dd8318` |
+| biochemistry/modules/09-protein-folding-and-stability.md | `a88e412889e85ff6646d17e47f802ae76f93e27c8bb9a85ae29cf449a857cab1` |
 | biochemistry/modules/10-glycolysis-energy-charge-and-amp-signal.md | `21229a8f364278dd5b9544d58848bf8d40a6bd7ac04a75d3ce1360c549ed5e78` |
 | biochemistry/modules/11-mitochondrial-bioenergetics-and-atp-yield.md | `63095c6c570e8893dbcad7de7657d21b6f2726e6774c121835f76e4ab15d8bfd` |
 | biochemistry/modules/12-flux-control-and-layers-of-regulation.md | `ed77271103ca62b2b00134973ce2f843d46bfd7ec673dc2ad8a7f22eebcfb4ae` |
@@ -176,7 +180,7 @@ Unresolved gates: independent-recalculation, grader-mutation-review, qualified-b
 
 Authored version 0.4.85; 7 cases/items; 70 machine-check points; 1 fixed form(s); 10 distinct objective links. Declared review: unreviewed.
 
-Metadata SHA-256: `0faccc52c8dbc63c69977dbd9ba6f0050dbef7044a9c5bd599d1fbd0f6abe7bd`.
+Metadata SHA-256: `550ca3494f037d1230d7ec136cb4ed543ce8f37d6f1e9d16a173208c3d6df1c9`.
 
 Unresolved gates: independent-recalculation, grader-mutation-review, qualified-biochemical-review, assessment-blueprint-review, accessibility-and-fairness-review, measured-workload, candidate-specific-protected-delivery-verification, operator-release-and-retake-policy.
 
@@ -186,7 +190,7 @@ Unresolved gates: independent-recalculation, grader-mutation-review, qualified-b
 | biochemistry/assessment-specs/homework-02-candidate.md | `0f364504d8b880bd94173cbcc2ce460e4b26f6840e3350ce459889b590148e7f` |
 | biochemistry/labs/02-protein-purification-from-fractionation-data.md | `3db95014530f7357e4122e2e30c2290621da3561d122c4be135e1c1b24e567c6` |
 | biochemistry/modules/07-binding-equilibria-and-cooperativity.md | `53e3b1a1bb81cad03f9ff50ad7a3b62012982833d87797558f6d31967f76c794` |
-| biochemistry/modules/09-protein-folding-and-stability.md | `f4534273f6b57fc6920eaeb696cabe3010cb7069f05517ff637edd0553dd8318` |
+| biochemistry/modules/09-protein-folding-and-stability.md | `a88e412889e85ff6646d17e47f802ae76f93e27c8bb9a85ae29cf449a857cab1` |
 | biochemistry/modules/14-protein-purification-and-activity-data.md | `12545fc79c0725c030d301a3026a8957f6b0cb4281667439bd8314a9da5c42c3` |
 
 ### biochemistry-homework-03-candidate-v1
@@ -290,7 +294,7 @@ Unresolved gates: independent-recalculation, grader-mutation-review, qualified-b
 
 Authored version 0.4.85; 12 cases/items; 120 machine-check points; 1 fixed form(s); 29 distinct objective links. Declared review: unreviewed.
 
-Metadata SHA-256: `4c7ac9c271408d49a3e655540d669393b8509b00beca7183102c7b30d428c1a7`.
+Metadata SHA-256: `21cc90f3f018e021a9593cf5b25b1527be3edd1bc1a8ab5ce5664f258278d41e`.
 
 Unresolved gates: independent-recalculation, grader-mutation-review, qualified-biochemical-review, assessment-blueprint-review, accessibility-and-fairness-review, measured-workload, candidate-specific-protected-delivery-verification, operator-release-and-retake-policy.
 
@@ -305,7 +309,7 @@ Unresolved gates: independent-recalculation, grader-mutation-review, qualified-b
 | biochemistry/modules/05-enzyme-kinetics-from-data-and-inhibition-modes.md | `b790b6fd94ba2863cd2bbb3c70bf98e52a00dedffdc9d520ef94923b23ae2607` |
 | biochemistry/modules/07-binding-equilibria-and-cooperativity.md | `53e3b1a1bb81cad03f9ff50ad7a3b62012982833d87797558f6d31967f76c794` |
 | biochemistry/modules/08-amino-acids-charge-and-isoelectric-points.md | `ab1eb221e45232ea294daf89d1fd7e1e70e06411d6a479f8390b5693c96c13ac` |
-| biochemistry/modules/09-protein-folding-and-stability.md | `f4534273f6b57fc6920eaeb696cabe3010cb7069f05517ff637edd0553dd8318` |
+| biochemistry/modules/09-protein-folding-and-stability.md | `a88e412889e85ff6646d17e47f802ae76f93e27c8bb9a85ae29cf449a857cab1` |
 | biochemistry/modules/14-protein-purification-and-activity-data.md | `12545fc79c0725c030d301a3026a8957f6b0cb4281667439bd8314a9da5c42c3` |
 | biochemistry/modules/20-amino-nitrogen-and-urea-cycle.md | `02156bc2a7c29b0293c1b8aa2b93deb5ad65a73174c8b2255f12780ffa71e85f` |
 | biochemistry/modules/21-amino-acid-carbon-skeletons.md | `9a614377f2816059b93195ba5c8ff6728fa0da52b58db60aac1f8be8371b2105` |
@@ -314,7 +318,7 @@ Unresolved gates: independent-recalculation, grader-mutation-review, qualified-b
 
 Authored version 0.4.85; 5 cases/items; 100 proposed human-review points; 1 fixed form(s); 8 distinct objective links. Declared review: unreviewed.
 
-Metadata SHA-256: `fcae1b22ccab391e00e3efbc25d2e95b3c89b9fe087a4c586a545a8553598806`.
+Metadata SHA-256: `66ca1dc4837958843114ea35cc76af9c8ece74ebb156adacec5b74a40b41d645`.
 
 Unresolved gates: independent-recalculation, human-rubric-mutation-and-calibration-review, qualified-biochemical-review, assessment-blueprint-review, accessibility-and-fairness-review, measured-workload, candidate-specific-protected-delivery-verification, operator-release-and-retake-policy.
 
@@ -326,7 +330,7 @@ Unresolved gates: independent-recalculation, human-rubric-mutation-and-calibrati
 | biochemistry/modules/01-protein-structure-and-molecular-recognition.md | `739251d7d9fd5a5c0f0c5eb1bce5f92c682f3e909f996ec520c7939f9d3e4afe` |
 | biochemistry/modules/07-binding-equilibria-and-cooperativity.md | `53e3b1a1bb81cad03f9ff50ad7a3b62012982833d87797558f6d31967f76c794` |
 | biochemistry/modules/08-amino-acids-charge-and-isoelectric-points.md | `ab1eb221e45232ea294daf89d1fd7e1e70e06411d6a479f8390b5693c96c13ac` |
-| biochemistry/modules/09-protein-folding-and-stability.md | `f4534273f6b57fc6920eaeb696cabe3010cb7069f05517ff637edd0553dd8318` |
+| biochemistry/modules/09-protein-folding-and-stability.md | `a88e412889e85ff6646d17e47f802ae76f93e27c8bb9a85ae29cf449a857cab1` |
 
 ### cell-biology-final-review-v1
 

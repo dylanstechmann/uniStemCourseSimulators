@@ -66,14 +66,14 @@ Every $10$-year step between `SURV_01` and `SURV_06` advances $\ln h(t)$ by exac
 Verify three core numerical checkpoints across all three virtual-lab tables:
 
 1. **CpG epimutation drift checkpoints (`CPG_05` and `CPG_06`):**
-   - At `CPG_05` ($n = 40$ divisions, $0.975^{40} = 0.363236$):
+   - At `CPG_05` ($n = 40$ divisions, $0.975^{40} = 0.363232$):
 
 $$\begin{aligned}
-m_{40} &= 0.200 + 0.700(0.363236) = 0.454265 \quad (45.43\%), \\
+m_{40} &= 0.200 + 0.700(0.363232) = 0.454263 \quad (45.43\%), \\
 \bar{\beta}_{\mathrm{CPG\_05}} &= \frac{0.4513 + 0.4543 + 0.4573}{3} = 0.4543, \qquad H(0.4543) = 0.9940\ \text{bits}.
 \end{aligned}$$
 
-   - At `CPG_06` ($n = 60$ divisions, $0.975^{60} = 0.218923$): $m_{60} = 0.200 + 0.700(0.218923) = 0.353246$ ($35.32\%$), matching triplicates $(0.3502, 0.3532, 0.3562)$ and $H = 0.9369\ \text{bits}$.
+   - At `CPG_06` ($n = 60$ divisions, $0.975^{60} = 0.218916$): $m_{60} = 0.200 + 0.700(0.218916) = 0.353241$ ($35.32\%$), matching triplicates $(0.3502, 0.3532, 0.3562)$ and $H = 0.9369\ \text{bits}$.
    - `CPG_09` retains `rep_1_beta = 0.3974` with two blanks preserved; `CPG_10` is quarantined due to $88\%$ incomplete bisulfite conversion inflating apparent $\beta$ upward to $0.3450$.
 
 2. **Bulk deconvolution checkpoint (`DEC_05`):**

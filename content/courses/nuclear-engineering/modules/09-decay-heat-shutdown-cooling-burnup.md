@@ -78,13 +78,13 @@ Consider a synthetic thermal core operating at $P_0 = 1500\text{ MW}_{\text{th}}
    $$B = \frac{1500\text{ MW} \times 300\text{ d}}{45.0\text{ tHM}} = 10{,}000\text{ MWd/tHM} = 10.0\text{ GWd/tHM}.$$
    At $E_R = 200\text{ MeV}$, total energy $E_{\text{tot}} = 1500 \times 10^6 \times 2.592 \times 10^7 = 3.888 \times 10^{16}\text{ J}$ corresponds to $1.213 \times 10^{27}$ fissions ($\approx 1.07\%\text{ FIMA}$), consuming roughly $473\text{ kg}$ of fissioned mass (plus $\alpha$ fraction via radiative capture).
 2. **Way–Wigner decay power at $t_s = 100\text{ s}$ and $t_s = 3600\text{ s}$ ($1\text{ h}$):**
-   - At $t_s = 100\text{ s}$: $100^{-0.2} = 0.39811$, $(100 + 2.592 \times 10^7)^{-0.2} = 0.03293$, so:
-     $$P_d(100\text{ s}) = 1500 \times 0.0622 \times (0.39811 - 0.03293) = 1500 \times 0.02271 = 34.07\text{ MW}.$$
-   - At $t_s = 3600\text{ s}$: $3600^{-0.2} = 0.19434$, $(3600 + 2.592 \times 10^7)^{-0.2} = 0.03293$, so:
-     $$P_d(3600\text{ s}) = 1500 \times 0.0622 \times (0.19434 - 0.03293) = 1500 \times 0.01004 = 15.06\text{ MW}.$$
+   - At $t_s = 100\text{ s}$: $100^{-0.2} = 0.39811$, $(100 + 2.592 \times 10^7)^{-0.2} = 0.03291$, so:
+     $$P_d(100\text{ s}) = 1500 \times 0.0622 \times (0.39811 - 0.03291) = 1500 \times 0.022715 = 34.07\text{ MW}.$$
+   - At $t_s = 3600\text{ s}$: $3600^{-0.2} = 0.19442$, $(3600 + 2.592 \times 10^7)^{-0.2} = 0.03290$, so:
+     $$P_d(3600\text{ s}) = 1500 \times 0.0622 \times (0.19442 - 0.03290) = 1500 \times 0.010046 = 15.07\text{ MW}.$$
 3. **Cumulative decay energy from $t_1 = 100\text{ s}$ to $t_2 = 3600\text{ s}$:**
    $$E_d = 0.07775 \times 1500\text{ MW} \left[\left(3600^{0.8} - 100^{0.8}\right) - \left((2.59236 \times 10^7)^{0.8} - (2.59201 \times 10^7)^{0.8}\right)\right].$$
-   Evaluating $3600^{0.8} - 100^{0.8} = 700.0 - 39.81 = 660.19\text{ s}^{0.8}$ and subtracting the finite-$T_0$ term ($92.0\text{ s}^{0.8}$) yields $568.2\text{ s}^{0.8}$, so $E_d = 116.625 \times 568.2 = 66{,}270\text{ MJ} = 66.27\text{ GJ}$.
+   Evaluating $3600^{0.8} - 100^{0.8} = 699.91 - 39.81 = 660.10\text{ s}^{0.8}$ and subtracting the finite-$T_0$ term ($92.14\text{ s}^{0.8}$) yields $567.96\text{ s}^{0.8}$, so $E_d = 116.625 \times 567.96 = 66{,}238\text{ MJ} = 66.24\text{ GJ}$.
 
 ## 5. Model Breakdown & Engineering Confounders
 

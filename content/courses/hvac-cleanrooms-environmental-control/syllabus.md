@@ -1,6 +1,6 @@
 # Building Thermal Envelopes, HVAC, Cleanrooms & Lab Environmental Control
 
-Version: 0.2.0.
+Version: 0.2.1.
 
 ## Course description
 

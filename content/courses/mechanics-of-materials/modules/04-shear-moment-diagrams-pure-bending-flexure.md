@@ -94,8 +94,8 @@ Consider a synthetic inverted U-channel beam formed from one top horizontal flan
    Webs: $A_w = 2(20 \times 100) = 4000\text{ mm}^2$ at $y_w = 50\text{ mm}$. Flange: $A_f = 140 \times 20 = 2800\text{ mm}^2$ at $y_f = 110\text{ mm}$.
    $$\bar{y} = \frac{4000(50) + 2800(110)}{6800} = \frac{508{,}000}{6800} = 74.706\text{ mm}.$$
 2. **Second moment of area about the neutral axis:**
-   $$I = 2\left[\frac{20(100)^3}{12} + 2000(50 - 74.706)^2\right] + \left[\frac{140(20)^3}{12} + 2800(110 - 74.706)^2\right] = 9.3490 \times 10^6\text{ mm}^4.$$
-3. **Extreme-fiber elastic stresses:** Bottom fiber ($y_{\text{bot}} = -74.706\text{ mm}$, tension): $\sigma_{\text{bot}} = +\frac{16.0 \times 10^6 \times 74.706}{9.3490 \times 10^6} = +127.85\text{ MPa}$. Top fiber ($y_{\text{top}} = 120 - 74.706 = +45.294\text{ mm}$, compression): $\sigma_{\text{top}} = -\frac{16.0 \times 10^6 \times 45.294}{9.3490 \times 10^6} = -77.52\text{ MPa}$. Note also that the equal-area PNA lies higher, at $y_{\text{PNA}} = 3400 / 40 = 85.0\text{ mm}$ above the base ($10.3\text{ mm}$ above the elastic centroid).
+   $$I = 2\left[\frac{20(100)^3}{12} + 2000(50 - 74.706)^2\right] + \left[\frac{140(20)^3}{12} + 2800(110 - 74.706)^2\right] = 9.3561 \times 10^6\text{ mm}^4.$$
+3. **Extreme-fiber elastic stresses:** Bottom fiber ($y_{\text{bot}} = -74.706\text{ mm}$, tension): $\sigma_{\text{bot}} = +\frac{16.0 \times 10^6 \times 74.706}{9.3561 \times 10^6} = +127.76\text{ MPa}$. Top fiber ($y_{\text{top}} = 120 - 74.706 = +45.294\text{ mm}$, compression): $\sigma_{\text{top}} = -\frac{16.0 \times 10^6 \times 45.294}{9.3561 \times 10^6} = -77.46\text{ MPa}$. Note also that the equal-area PNA lies higher, at $y_{\text{PNA}} = 3400 / 40 = 85.0\text{ mm}$ above the base ($10.3\text{ mm}$ above the elastic centroid).
 
 ## 7. Model Breakdown & Experimental Confounders
 

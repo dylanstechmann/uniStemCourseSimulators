@@ -5943,6 +5943,282 @@
           "2026-12-25 (0.3.0): Original synthetic gene therapy interactive graph item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "gene-therapy-13:vector-trace-reconciliation-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion quantitative reconciliation audit across labs/vector-assay-traces.csv (synthetic records GT01–GT06 spanning lot-alpha-sweep and lot-beta-sweep, with Beer–Lambert capsid constants R_E = 0.600, R_F = 1.350, α = 1.250, and off-target detection threshold p_0 = 0.001).",
+      "response_fields": [
+        {
+          "id": "gt04_qpcr_efficiency_mismatch",
+          "type": "single_choice",
+          "prompt": "In record GT04 (qpcr_slope = -3.584963, qpcr_cq_ref = 20.0, qpcr_cq_sample = 17.5, measured_qpcr_fold_vs_ref = 11.956), what are the slope-derived amplification efficiency E = 10^(-1/slope) - 1, efficiency-corrected fold ratio R_pred = (1 + E)^ΔCq, and discrepancy?",
+          "options": [
+            "E = 1.000 (100.0%) and R_pred = 5.657, showing measured_qpcr_fold_vs_ref = 11.956 is 2.11× high under ideal doubling",
+            "E = 0.9008 (90.08%) and R_pred = 4.981, showing measured_qpcr_fold_vs_ref = 11.956 sits 2.40× above the efficiency-corrected prediction and diagnosing uncalibrated matrix drift or non-specific amplification",
+            "E = 0.9008 (90.08%) and R_pred = 11.956, confirming GT04 is calibration-consistent across both ddPCR and qPCR channels",
+            "E = 0.8000 (80.0%) and R_pred = 4.347, showing the qPCR discrepancy arises solely from ddPCR negative-droplet undercounting"
+          ],
+          "points": 1
+        },
+        {
+          "id": "gt03_uv_full_capsid_deconvolution",
+          "type": "single_choice",
+          "prompt": "For record GT03 (uv_a260 = 1.260, uv_a280 = 1.000, R_obs = 1.260), how does the exact Beer–Lambert full-capsid fraction f_full = (R_obs - 0.600) / [(R_obs - 0.600) + 1.250(1.350 - R_obs)] compare against naive linear interpolation f_lin = (R_obs - 0.600)/(1.350 - 0.600)?",
+          "options": [
+            "f_full = 0.8800 (88.00%) equals f_lin = 0.8800 because empty and full capsids share identical 280 nm extinction coefficients (α = 1.000)",
+            "f_full = 0.8800 (88.00%) exceeds f_lin = 0.8544 (85.44%) by 2.56 percentage points because α = 1.250 lowers full-capsid 280 nm extinction",
+            "f_full = 0.8544 (85.44%) sits 2.56 percentage points below naive linear f_lin = 0.8800 (88.00%) because α = 1.250 weights full-capsid 280 nm extinction higher than empty capsids",
+            "f_full = 0.7771 (77.71%) sits 10.29 percentage points below f_lin = 0.8800 because encapsidated DNA suppresses 260 nm absorbance"
+          ],
+          "points": 1
+        },
+        {
+          "id": "gt05_blank_channel_and_sweep_provenance",
+          "type": "single_choice",
+          "prompt": "Record GT05 (lot-beta-sweep, ddpcr_negative_droplets = 8130 of 20000, uv_a260 = 1.080, uv_a280 = 1.000, ngs_total_reads = 4000) leaves ngs_alt_reads blank (evidence_status = offtarget-channel-unrecorded). Which reconciliation action preserves analytical validity and sweep provenance?",
+          "options": [
+            "Retain GT05's calibrated ddPCR titer (λ̂ = 0.9002 copies/droplet), UV purity (f_full = 0.5872), and nominal 0.1% detection power (98.17%), keep ngs_alt_reads explicitly unrecorded without zero-imputation, and treat lot-alpha-sweep and lot-beta-sweep as correlated sweeps rather than 6 independent lots",
+            "Substitute ngs_alt_reads = 0 so GT05 certifies 0.00% off-target VAF and pool GT01–GT06 as n = 6 independent biological replicates",
+            "Delete the entire GT05 row including its valid ddPCR and UV channels, and copy GT04's VAF (0.125%) into summary tables",
+            "Impute ngs_alt_reads = 4.5 from the average of GT04 and GT06 because all three belong to lot-beta-sweep"
+          ],
+          "points": 1
+        },
+        {
+          "id": "synthetic_scope_and_nonoperational_boundary",
+          "type": "single_choice",
+          "prompt": "After reconciling ddPCR, qPCR, UV purity, and NGS depth across synthetic records GT01–GT06, what physical modeling limit and course scope boundary remain strictly binding?",
+          "options": [
+            "Exact ddPCR and UV reconciliation across GT01–GT06 certifies GMP manufacturing lot release and satisfies regulatory CMC qualification",
+            "Achieving 98.17% binomial power at 4000 reads guarantees zero genome-wide off-target structural rearrangements without UMI error modeling",
+            "Matching Beer–Lambert deconvolution validates wet-lab chromatography polishing parameters and clinical infusion schedules",
+            "These deterministic synthetic traces omit droplet rain, UV scatter, and PCR dropout; all calculations remain unreviewed, formative-only teaching abstractions strictly excluding clinical translation, human dosing, GMP product release, FDA/EMA regulatory submissions, and wet-lab viral manufacturing procedures"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "gene-therapy-13-objective-1",
+        "gene-therapy-13-objective-2",
+        "gene-therapy-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "gt04_qpcr_efficiency_mismatch",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "gt03_uv_full_capsid_deconvolution",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "gt05_blank_channel_and_sweep_provenance",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "synthetic_scope_and_nonoperational_boundary",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "gt04_qpcr_efficiency_mismatch",
+            "criterion": "Recomputes GT04 qPCR amplification efficiency and flags the 2.40× measured-vs-predicted discrepancy.",
+            "points": 1,
+            "evidence": [
+              "E = 10^(1/3.584963) - 1 = 0.9008 and R_pred = 1.9008^2.5 = 4.981",
+              "measured 11.956 sits 2.40× above R_pred, diagnosing matrix drift or non-specific amplification"
+            ]
+          },
+          {
+            "id": "gt03_uv_full_capsid_deconvolution",
+            "criterion": "Contrasts exact Beer–Lambert f_full against naive linear interpolation in GT03.",
+            "points": 1,
+            "evidence": [
+              "f_full = 0.660 / (0.660 + 1.250 × 0.090) = 0.8544 (85.44%)",
+              "naive linear f_lin = 0.8800 overestimates purity by 2.56 percentage points"
+            ]
+          },
+          {
+            "id": "gt05_blank_channel_and_sweep_provenance",
+            "criterion": "Preserves valid GT05 ddPCR/UV/power metrics, keeps blank ngs_alt_reads unrecorded, and respects correlated sweeps.",
+            "points": 1,
+            "evidence": [
+              "GT05 λ̂ = 0.9002 copies/droplet, f_full = 0.5872, P_det(0.1%) = 98.17% retained",
+              "blank ngs_alt_reads never imputed as 0; lot-alpha and lot-beta sweeps are correlated"
+            ]
+          },
+          {
+            "id": "synthetic_scope_and_nonoperational_boundary",
+            "criterion": "States synthetic physical omissions and enforces non-clinical, non-dosing, non-GMP, non-operational boundaries.",
+            "points": 1,
+            "evidence": [
+              "synthetic traces omit droplet rain, UV scatter, and PCR dropout",
+              "excludes clinical translation, human dosing, GMP release, FDA/EMA filings, and wet-lab manufacturing"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute E and (1+E)^2.5 for GT04, compare Beer–Lambert α = 1.250 against linear interpolation for GT03, retain GT05's valid channels without imputing blank ngs_alt_reads, and enforce the synthetic non-clinical boundary.",
+        "solution": "GT04 gives E = 0.9008 and R_pred = 4.981 vs. measured 11.956 (2.40× bias). GT03 yields exact f_full = 0.8544 vs. naive linear 0.8800 (-2.56 pp). GT05 retains λ̂ = 0.9002, f_full = 0.5872, and 98.17% nominal power while keeping ngs_alt_reads unrecorded across correlated lot sweeps. All records remain synthetic, unreviewed, formative-only teaching models excluding clinical, dosing, regulatory, or wet-lab operational claims.",
+        "lesson_ids": [
+          "gene-therapy-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-28 (0.4.0): Original synthetic gene-therapy four-criterion structured analytic-rubric item authored with AI assistance for Wave 20D-1; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "gene-therapy-16:vcn-uv-identifiability-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion quantitative model-identifiability audit comparing synthetic transduction models M_P (homogeneous Poisson) and M_NB (overdispersed Negative Binomial, shape r = 2.00) matched at bulk ddPCR λ = 2.00 copies/cell, alongside UV A_260/A_280 free-DNA confounding (R_E = 0.600, R_F = 1.350, α = 1.250).",
+      "response_fields": [
+        {
+          "id": "bulk_vcn_single_cell_separation",
+          "type": "single_choice",
+          "prompt": "Both M_P (Poisson) and M_NB (Negative Binomial, r = 2.00) yield identical bulk ddPCR mean λ = 2.00 copies/cell. What orthogonal single-cell transduced fractions F_trans = 1 - P(0) and positive-cell copy numbers VCN_pos = λ / F_trans separate them?",
+          "options": [
+            "Both models share F_trans = 86.47% and VCN_pos = 2.313 because equal bulk mean fixes the zero-copy fraction",
+            "M_P yields F_trans = 75.00% (VCN_pos = 2.667) whereas M_NB yields F_trans = 86.47% (VCN_pos = 2.313), showing overdispersion boosts transduced fraction",
+            "M_P yields F_trans = 86.47% (VCN_pos = 2.313) whereas M_NB yields F_trans = 75.00% (VCN_pos = 2.667), an 11.47 percentage-point gap revealing higher per-cell copy burden under overdispersion",
+            "M_P yields F_trans = 63.21% (VCN_pos = 3.164) whereas M_NB yields F_trans = 50.00% (VCN_pos = 4.000)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "moi_titration_tail_divergence",
+          "type": "single_choice",
+          "prompt": "Doubling input MOI to raise bulk mean from λ = 2.00 to λ = 4.00 shifts untransduced fraction P(0) differently in M_P (e^-λ) versus M_NB ((1 + λ/r)^-r, r = 2.00). What exact reduction factors P_0(2.00)/P_0(4.00) break the bulk-VCN degeneracy?",
+          "options": [
+            "M_P drops 7.39× (13.53% to 1.83%, factor e^2) whereas M_NB drops only 2.25× (25.00% to 11.11%, factor 9/4), cleanly separating exponential vs. heavy-tailed power-law decay",
+            "Both M_P and M_NB drop exactly 4.00× because doubling MOI squares the survival probability in every discrete count model",
+            "M_P drops 2.25× (25.00% to 11.11%) whereas M_NB drops 7.39× (13.53% to 1.83%) due to variance inflation",
+            "Doubling MOI leaves P(0) unchanged at 25.00% in M_NB once λ exceeds shape parameter r = 2.00"
+          ],
+          "points": 1
+        },
+        {
+          "id": "uv_free_dna_orthogonal_probe",
+          "type": "single_choice",
+          "prompt": "A synthetic capsid aliquot reads raw UV ratio R_obs = 1.230 (apparent f_full = 0.8077 under pure empty/full mixing). After nuclease pre-treatment digests unencapsidated host-cell DNA (R_DNA = 1.800), R_obs falls to 1.050. What is the nuclease-corrected f_full, and what orthogonal physical assay resolves intact capsids from free nucleic acid?",
+          "options": [
+            "Nuclease-corrected f_full = 0.6000 (60.00%, a 20.77 pp overestimate), resolved orthogonally by single-point ΔCq qPCR without a standard curve",
+            "Nuclease-corrected f_full = 0.5455 (54.55%, exposing a 26.22 pp impurity overestimate), resolved orthogonally by analytical ultracentrifugation or mass photometry separating full (5.19 MDa) vs. empty (3.74 MDa) capsid peaks from free DNA",
+            "Nuclease-corrected f_full = 0.8077 remains unchanged because unencapsidated DNA does not absorb at 260 nm",
+            "Nuclease-corrected f_full = 0.4500 (45.00%), resolved orthogonally by increasing sample path length in the same UV cuvette"
+          ],
+          "points": 1
+        },
+        {
+          "id": "identifiability_nonclinical_boundary",
+          "type": "single_choice",
+          "prompt": "When paired F_trans, MOI titration, nuclease digestion, and mass photometry uniquely separate competing synthetic vector models, which epistemic and scope boundary remains strictly mandatory?",
+          "options": [
+            "Parametric identifiability in synthetic models directly qualifies clinical biomarkers and supports regulatory IND/BLA submissions",
+            "Breaking bulk-VCN degeneracy eliminates fluorescence spillover, extraction variance, and biological reporter lag in wet-lab flow cytometry",
+            "Separating empty from full capsids by mass photometry establishes human administration schedules and university academic credit",
+            "Orthogonal identifiability proofs establish distinguishability only within idealized synthetic equations (subject in practice to spillover, droplet rain, and recovery variance) and remain strictly unreviewed, formative-only abstractions excluding clinical biomarker qualification, human dosing, regulatory filings, and wet-lab procedures"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "gene-therapy-16-objective-1",
+        "gene-therapy-16-objective-2",
+        "gene-therapy-16-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "bulk_vcn_single_cell_separation",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "moi_titration_tail_divergence",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "uv_free_dna_orthogonal_probe",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "identifiability_nonclinical_boundary",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "bulk_vcn_single_cell_separation",
+            "criterion": "Separates Poisson M_P and Negative Binomial M_NB at matched λ = 2.00 via F_trans and VCN_pos.",
+            "points": 1,
+            "evidence": [
+              "M_P: F_trans = 1 - e^-2 = 86.47%, VCN_pos = 2.313",
+              "M_NB (r = 2): F_trans = 1 - 2^-2 = 75.00%, VCN_pos = 2.667 (11.47 pp gap)"
+            ]
+          },
+          {
+            "id": "moi_titration_tail_divergence",
+            "criterion": "Computes exact P(0) decay ratios under doubled MOI (λ = 2.00 to 4.00) for M_P vs. M_NB.",
+            "points": 1,
+            "evidence": [
+              "M_P drops by e^2 = 7.39× (13.53% to 1.83%)",
+              "M_NB drops by 9/4 = 2.25× (25.00% to 11.11%)"
+            ]
+          },
+          {
+            "id": "uv_free_dna_orthogonal_probe",
+            "criterion": "Recomputes nuclease-corrected f_full at R_obs = 1.050 and selects AUC/mass photometry to separate free DNA.",
+            "points": 1,
+            "evidence": [
+              "f_full(1.050) = 0.450 / (0.450 + 1.250 × 0.300) = 0.5455 (26.22 pp below 0.8077)",
+              "AUC or mass photometry resolves 5.19 MDa full vs. 3.74 MDa empty capsids from free DNA"
+            ]
+          },
+          {
+            "id": "identifiability_nonclinical_boundary",
+            "criterion": "Separates mathematical model identifiability from real-assay artifacts and clinical, dosing, or regulatory claims.",
+            "points": 1,
+            "evidence": [
+              "idealized parametric distinguishability omits spillover, droplet rain, and recovery variance",
+              "excludes clinical qualification, human dosing, FDA/EMA filings, and wet-lab procedures"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate 1 - e^-λ vs. 1 - (1 + λ/2)^-2 at λ = 2 and λ = 4, recompute f_full at R_obs = 1.050, and distinguish idealized identifiability from clinical/regulatory claims.",
+        "solution": "At λ = 2.00, M_P gives F_trans = 86.47% (VCN_pos = 2.313) vs. M_NB 75.00% (VCN_pos = 2.667). Doubling λ to 4.00 cuts P(0) by 7.39× in M_P vs. 2.25× in M_NB. Nuclease digestion drops R_obs from 1.230 to 1.050, lowering f_full from 80.77% to 54.55% (-26.22 pp), corroborated orthogonally by AUC or mass photometry. All conclusions remain strictly synthetic, unreviewed, formative-only, and non-clinical.",
+        "lesson_ids": [
+          "gene-therapy-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-28 (0.4.0): Original synthetic gene-therapy four-criterion structured analytic-rubric item authored with AI assistance for Wave 20D-1; no external dataset imported."
+        ]
+      }
     }
   ]
 }

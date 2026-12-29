@@ -1403,7 +1403,7 @@
       },
       "feedback": {
         "hint": "Use P_2 = P_1 * exp(-(Delta_vap H_m / R)*(1/T_2 - 1/T_1)) with Delta_vap H_m in J/mol.",
-        "solution": "ln(P_2/25.0) = -(40000/8.31446)*(1/350 - 1/320) = 1.2896, so P_2 = 90.70 kPa.",
+        "solution": "ln(P_2/25.0) = -(40000/8.31446)*(1/350 - 1/320) = 1.2886, so P_2 = 90.70 kPa.",
         "lesson_ids": [
           "physical-chemistry-5"
         ],
@@ -2711,8 +2711,8 @@
         "dimensions": null
       },
       "feedback": {
-        "hint": "Compute V_0 - E = 1.50 eV = 2.4033×10⁻¹⁹ J, kappa = 6.2746×10⁹ m⁻¹, kappa · a = 1.2549, sinh(1.2549) = 1.6114, and V_0² / (4 E (V_0 - E)) = 1.0208.",
-        "solution": "With kappa · a = 1.2549 and sinh²(kappa · a) = 2.5968, T_exact = 1 / (1 + 1.0208 × 2.5968) = 0.2740 (versus the thick-barrier overshoot 0.3186).",
+        "hint": "Compute V_0 - E = 1.50 eV = 2.4033×10⁻¹⁹ J, kappa = 6.2746×10⁹ m⁻¹, kappa · a = 1.2549, sinh(1.2549) = 1.6112, and V_0² / (4 E (V_0 - E)) = 1.0208.",
+        "solution": "With kappa · a = 1.2549 and sinh²(kappa · a) = 2.5959, T_exact = 1 / (1 + 1.0208 × 2.5959) = 0.2740 (versus the thick-barrier overshoot 0.3186).",
         "lesson_ids": [
           "physical-chemistry-8"
         ],
@@ -6091,6 +6091,282 @@
         "kind": "original",
         "modifications": [
           "2026-12-24 (0.3.0): Original synthetic physical chemistry interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-13:thermo-spectro-eyring-reconciliation-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion quantitative reconciliation audit across labs/pchem-thermo-spectro-traces.csv (records PC01–PC06; R = 8.31446 J/(mol·K), k_B/h = 2.08366 × 10¹⁰ s⁻¹·K⁻¹).",
+      "response_fields": [
+        {
+          "id": "pc04_clausius_and_morse_consistency",
+          "type": "single_choice",
+          "prompt": "In record PC04 (Synthetic-System-B1: T₁ = 320.0 K, P₁ = 50.0 kPa, T₂ = 360.0 K, Δ_vap H = 42.0 kJ/mol, ν̃_e = 2100.0 cm⁻¹, ν̃_e x_e = 16.0 cm⁻¹), how do predicted Clausius–Clapeyron P₂ and Morse fundamental ν̃₀₁ = ν̃_e − 2ν̃_e x_e compare with recorded values (288.88 kPa and 2068.0 cm⁻¹)?",
+          "options": [
+            "P₂,pred = 8.65 kPa (reversing the sign of 1/T₂ − 1/T₁) and ν̃₀₁,pred = 2084.0 cm⁻¹ (subtracting ν̃_e x_e instead of 2ν̃_e x_e)",
+            "P₂,pred = 288.88 kPa matches, but ν̃₀₁,pred = 2132.0 cm⁻¹ disagrees by +64 cm⁻¹",
+            "P₂,pred = 288.88 kPa and ν̃₀₁,pred = 2068.0 cm⁻¹ both match the recorded PC04 thermodynamic and spectroscopic channels cleanly",
+            "Both channels mismatch recorded PC04 by a factor of 4.00×, confirming systematic temperature-sensor error"
+          ],
+          "points": 1
+        },
+        {
+          "id": "pc04_eyring_mismatch_diagnosis",
+          "type": "single_choice",
+          "prompt": "For PC04 at T₂ = 360.0 K (ΔH‡ = 45.0 kJ/mol, ΔS‡ = −30.0 J/(mol·K)), compare predicted Eyring TST rate k_TST,pred (κ = 1) against recorded measured_k_eyring_s1 = 1.5027 × 10⁴ s⁻¹, and identify the physical diagnosis.",
+          "options": [
+            "k_TST,pred = 6.0106 × 10⁴ s⁻¹, giving k_meas / k_pred = 0.250 (exact 4.00× shortfall), diagnosing a non-unit transmission factor κ = 0.25 or unmodeled pre-equilibrium without altering verified thermodynamic or spectroscopic parameters",
+            "k_TST,pred = 1.5027 × 10⁴ s⁻¹, proving PC04 has zero kinetic discrepancy and κ = 1.00",
+            "k_TST,pred = 2.404 × 10⁵ s⁻¹ (ratio 0.0625), requiring Δ_vap H to be doubled to reconcile kinetics",
+            "k_TST,pred = 6.0106 × 10⁴ s⁻¹ exceeds measured rate only because ΔS‡ was entered in J/(mol·K) instead of kJ/(mol·K)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "pc05_missing_spectro_and_sweep_correlation",
+          "type": "single_choice",
+          "prompt": "Record PC05 (spectro-sweep) has recorded measured_p2_kpa = 506.37 kPa and measured_k_eyring_s1 = 1.1424 × 10⁵ s⁻¹, but blank measured_nu_01_cm1 (spectro-channel-unrecorded). Which reconciliation and provenance rule is correct?",
+          "options": [
+            "Substitute measured_nu_01_cm1 = 0 cm⁻¹ so PC05 can stay in regression fits across all 6 independent observations",
+            "Copy 2068.0 cm⁻¹ from PC04 into PC05 because both belong to spectro-sweep",
+            "Discard PC05 completely and pool PC01–PC03 as three independent random samples for confidence intervals",
+            "Retain PC05's verified vapor-pressure and Eyring kinetic channels while flagging measured_nu_01_cm1 explicitly as unrecorded (never zero or copied), and disclose that thermo-sweep (PC01–PC03) and spectro-sweep (PC04–PC06) are correlated temperature sweeps rather than independent replicates"
+          ],
+          "points": 1
+        },
+        {
+          "id": "lab_nonoperational_scope_gate",
+          "type": "single_choice",
+          "prompt": "Which non-operational and scope-exclusion boundary governs the completed virtual lab reconciliation of pchem-thermo-spectro-traces.csv?",
+          "options": [
+            "Reconciling PC01–PC06 validates laboratory calorimeter calibration and industrial reactor scale-up parameters",
+            "All traces are deterministic synthetic-original teaching outputs in an unreviewed, formative-only course; they exclude experimental noise modeling, wet-lab synthesis procedures, industrial process qualification, FDA/EMA regulatory approval pathways, and human dosing calculations",
+            "Diagnosing κ = 0.25 in PC04 establishes regulatory kinetic stability evidence for drug commercialization",
+            "Matching Clausius–Clapeyron slopes across three sweep points awards summative laboratory certification and university credit"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "physical-chemistry-13-objective-1",
+        "physical-chemistry-13-objective-2",
+        "physical-chemistry-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "pc04_clausius_and_morse_consistency",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "pc04_eyring_mismatch_diagnosis",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "pc05_missing_spectro_and_sweep_correlation",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "lab_nonoperational_scope_gate",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "pc04_clausius_and_morse_consistency",
+            "criterion": "Recomputes PC04 Clausius–Clapeyron P₂ = 288.88 kPa and Morse fundamental ν̃₀₁ = 2068.0 cm⁻¹, confirming both channels match the recorded trace.",
+            "points": 1,
+            "evidence": [
+              "P₂,pred = 50.0 exp[−(42000/R)(1/360 − 1/320)] = 288.88 kPa",
+              "ν̃₀₁,pred = 2100.0 − 2(16.0) = 2068.0 cm⁻¹"
+            ]
+          },
+          {
+            "id": "pc04_eyring_mismatch_diagnosis",
+            "criterion": "Computes PC04 k_TST,pred = 6.0106 × 10⁴ s⁻¹, isolates k_meas/k_pred = 0.250 (4.00× shortfall), and diagnoses κ = 0.25 or pre-equilibrium shift.",
+            "points": 1,
+            "evidence": [
+              "k_TST,pred = 6.0106 × 10⁴ s⁻¹ vs measured 1.5027 × 10⁴ s⁻¹",
+              "Ratio 0.250 diagnoses κ = 0.25 or pre-equilibrium without altering verified P₂/ν̃₀₁"
+            ]
+          },
+          {
+            "id": "pc05_missing_spectro_and_sweep_correlation",
+            "criterion": "Preserves PC05's valid thermo/kinetic channels while leaving measured_nu_01_cm1 unrecorded and disclosing correlated sweep provenance.",
+            "points": 1,
+            "evidence": [
+              "PC05 blank ν̃₀₁ stays spectro-channel-unrecorded (never 0 or imputed)",
+              "thermo-sweep and spectro-sweep are correlated sweeps, not independent replicates"
+            ]
+          },
+          {
+            "id": "lab_nonoperational_scope_gate",
+            "criterion": "Enforces unreviewed, formative-only, synthetic-original boundaries excluding wet-lab synthesis procedures, industrial qualification, FDA/EMA pathways, and human dosing.",
+            "points": 1,
+            "evidence": [
+              "Deterministic synthetic teaching traces only",
+              "Excludes wet-lab procedures, plant qualification, FDA/EMA approval, and human dosing"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check PC04's Clausius–Clapeyron and Morse channels first, compare k_meas against k_TST,pred at 360 K, keep PC05's blank wavenumber unrecorded without treating sweeps as independent replicates, and enforce scope exclusions.",
+        "solution": "In PC04, P₂,pred = 288.88 kPa and ν̃₀₁ = 2068.0 cm⁻¹ match recorded channels, while k_TST,pred = 6.0106 × 10⁴ s⁻¹ exceeds recorded 1.5027 × 10⁴ s⁻¹ by exactly 4.00× (k_meas/k_pred = 0.250, consistent with κ = 0.25 or pre-equilibrium). PC05 retains its valid thermo and kinetic entries while keeping measured_nu_01_cm1 explicitly unrecorded across correlated temperature sweeps. All data remain synthetic, unreviewed, and formative-only, excluding wet-lab procedures, plant qualification, FDA/EMA pathways, and human dosing.",
+        "lesson_ids": [
+          "physical-chemistry-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-28 (0.4.0): Wave 20D-2 original synthetic physical chemistry four-criterion structured analytic-rubric item authored with AI assistance; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-16:identifiability-discrimination-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion mathematical model-discrimination and parameter-identifiability audit across synthetic Eyring kinetic, Morse vibrational, virial real-gas, and Lindemann unimolecular models (R = 8.31446 J/(mol·K)).",
+      "response_fields": [
+        {
+          "id": "eyring_compensation_degeneracy_break",
+          "type": "single_choice",
+          "prompt": "Two synthetic Eyring models—M1 (ΔH‡ = 80.0 kJ/mol, ΔS‡ = −40.0 J/(mol·K)) and M2 (ΔH‡ = 88.0 kJ/mol, ΔS‡ = −20.0 J/(mol·K))—are evaluated at T₀ = 400.0 K and T₁ = 500.0 K. How do ΔG‡ and k_TST compare across both temperatures?",
+          "options": [
+            "M1 and M2 already differ by 1.618× at 400.0 K because ΔH‡ differs by 8.0 kJ/mol",
+            "At 400.0 K both share ΔG‡ = 96.0 kJ/mol and identical k_TST = 2.426 s⁻¹ (exact enthalpy–entropy compensation); raising temperature to 500.0 K shifts M1 to 372.5 s⁻¹ (ΔG‡ = 100.0 kJ/mol) and M2 to 602.6 s⁻¹ (ΔG‡ = 98.0 kJ/mol), separating M2/M1 = exp(2000/(R × 500)) = 1.618×",
+            "At 500.0 K both models remain strictly degenerate because ΔH‡ − T ΔS‡ is independent of temperature",
+            "At 500.0 K, M1 exceeds M2 by 1.618× because its smaller ΔH‡ always produces the larger high-temperature rate"
+          ],
+          "points": 1
+        },
+        {
+          "id": "morse_overtone_and_birge_sponer",
+          "type": "single_choice",
+          "prompt": "Harmonic model H1 (ν̃_e = 2000.0 cm⁻¹, ν̃_e x_e = 0) and Morse model M2 (ν̃_e = 2030.0 cm⁻¹, ν̃_e x_e = 15.0 cm⁻¹) match the exact same fundamental ν̃₀₁ = 2000.0 cm⁻¹. What first overtone ν̃₀₂ = 2ν̃_e − 6ν̃_e x_e breaks degeneracy, and what Morse equilibrium dissociation depth D_e = ν̃_e² / (4 ν̃_e x_e) does M2 imply?",
+          "options": [
+            "Both predict ν̃₀₂ = 4000.0 cm⁻¹, so only rotational microwave lines can detect vibrational anharmonicity",
+            "M2 predicts ν̃₀₂ = 3985.0 cm⁻¹ (15.0 cm⁻¹ red-shift using −3ν̃_e x_e) and D_e = 135.3 cm⁻¹",
+            "M2 predicts ν̃₀₂ = 4030.0 cm⁻¹ (blue-shifted above H1) and D_e = 68,682 cm⁻¹, proving Birge–Sponer extrapolation is exact for every real molecule",
+            "H1 predicts ν̃₀₂ = 4000.0 cm⁻¹ whereas M2 predicts ν̃₀₂ = 3970.0 cm⁻¹ (30.0 cm⁻¹ red-shift breaking degeneracy), and M2 implies D_e = 2030.0²/(4 × 15.0) = 68,682 cm⁻¹ (821.6 kJ/mol), noting Birge–Sponer extrapolation can overestimate real wells near dissociation"
+          ],
+          "points": 1
+        },
+        {
+          "id": "virial_and_lindemann_orthogonal_probes",
+          "type": "single_choice",
+          "prompt": "A synthetic gas gives B(300.0 K) = −100.0 cm³/mol at one temperature, and a unimolecular reaction gives k_uni = 3.00 × 10⁻⁴ s⁻¹ at one bath concentration [M] = 0.0200 M. Which orthogonal experimental probes break BOTH single-point degeneracies?",
+          "options": [
+            "Measure B(T) = b − a/(RT) across temperature (separating excluded-volume intercept b from attractive slope −a/R) and sweep bath concentration [M] to plot 1/k_uni = 1/k_∞ + 1/(k₁[M]) versus 1/[M] (separating high-pressure intercept 1/k_∞ from low-pressure activation slope 1/k₁)",
+            "Repeat both measurements ten times at the exact same T = 300.0 K and [M] = 0.0200 M to shrink standard error and uniquely identify (a, b) and (k₁, k_∞)",
+            "Measure compressibility Z across pressure at fixed T = 300.0 K only, and measure k_uni across catalyst mass at fixed [M] = 0.0200 M",
+            "Neither pair can ever be separated because a, b, k₁, and k_∞ are universal physical constants"
+          ],
+          "points": 1
+        },
+        {
+          "id": "identifiability_scope_exclusion_boundary",
+          "type": "single_choice",
+          "prompt": "Even after orthogonal multi-temperature, overtone-spectroscopic, and bath-pressure probes uniquely identify parameters in these analytical equations, which course scope boundary remains mandatory?",
+          "options": [
+            "Unique analytical parameter identifiability automatically qualifies industrial chemical reactor commissioning and regulatory approval",
+            "Breaking Eyring and Lindemann degeneracies validates clinical pharmacokinetic dosing models and FDA/EMA submissions",
+            "Mathematical parameter identifiability across idealized analytical models remains unreviewed and formative-only, strictly excluding experimental Bayesian noise certification, chemical plant commissioning, FDA/EMA regulatory approval, drug commercialization, human dosing, and hazardous wet-lab synthesis procedures",
+            "Separating ν̃_e and ν̃_e x_e establishes university course equivalency and summative academic credit"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "physical-chemistry-16-objective-1",
+        "physical-chemistry-16-objective-2",
+        "physical-chemistry-16-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "eyring_compensation_degeneracy_break",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "morse_overtone_and_birge_sponer",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "virial_and_lindemann_orthogonal_probes",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "identifiability_scope_exclusion_boundary",
+            "type": "single_choice",
+            "answer": 2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "eyring_compensation_degeneracy_break",
+            "criterion": "Identifies exact 400.0 K Eyring compensation (ΔG‡ = 96.0 kJ/mol, k_TST = 2.426 s⁻¹) and computes 500.0 K separation M2/M1 = 1.618× (602.6 vs 372.5 s⁻¹).",
+            "points": 1,
+            "evidence": [
+              "400 K: both M1 and M2 give ΔG‡ = 96.0 kJ/mol, k_TST = 2.426 s⁻¹",
+              "500 K: M2 = 602.6 s⁻¹ vs M1 = 372.5 s⁻¹ (ratio exp(2000/(500 R)) = 1.618×)"
+            ]
+          },
+          {
+            "id": "morse_overtone_and_birge_sponer",
+            "criterion": "Separates H1 (4000.0 cm⁻¹) vs M2 (3970.0 cm⁻¹; 30.0 cm⁻¹ red-shift) at the first overtone and evaluates D_e = 68,682 cm⁻¹ (821.6 kJ/mol) with Birge–Sponer caveat.",
+            "points": 1,
+            "evidence": [
+              "ν̃₀₂(M2) = 2(2030.0) − 6(15.0) = 3970.0 cm⁻¹ (30.0 cm⁻¹ below H1)",
+              "D_e = 2030.0² / (4 × 15.0) = 68,682 cm⁻¹ = 821.6 kJ/mol"
+            ]
+          },
+          {
+            "id": "virial_and_lindemann_orthogonal_probes",
+            "criterion": "Specifies temperature-swept B(T) vs 1/T and bath-pressure-swept 1/k_uni vs 1/[M] to separate (b, −a/R) and (1/k_∞, 1/k₁).",
+            "points": 1,
+            "evidence": [
+              "B(T) = b − a/(RT) across T breaks single-temperature (a, b) degeneracy",
+              "1/k_uni = 1/k_∞ + 1/(k₁[M]) across [M] separates k_∞ and k₁"
+            ]
+          },
+          {
+            "id": "identifiability_scope_exclusion_boundary",
+            "criterion": "Enforces unreviewed, formative-only boundaries separating analytical identifiability from plant commissioning, FDA/EMA approval, human dosing, and wet-lab procedures.",
+            "points": 1,
+            "evidence": [
+              "Idealized analytical identifiability only; unreviewed and formative-only",
+              "Excludes plant commissioning, FDA/EMA pathways, commercialization, human dosing, and wet-lab synthesis"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate ΔG‡ = ΔH‡ − T ΔS‡ at 400 K and 500 K, apply ν̃₀₂ = 2ν̃_e − 6ν̃_e x_e and D_e = ν̃_e²/(4 ν̃_e x_e), choose orthogonal T and [M] sweeps rather than repeated single-point runs, and preserve scope exclusions.",
+        "solution": "M1 and M2 are strictly degenerate at 400.0 K (ΔG‡ = 96.0 kJ/mol, k_TST = 2.426 s⁻¹) but split by 1.618× at 500.0 K (602.6 vs 372.5 s⁻¹). Morse M2 shifts the first overtone 30.0 cm⁻¹ below harmonic H1 (3970.0 vs 4000.0 cm⁻¹) with D_e = 68,682 cm⁻¹ (821.6 kJ/mol). Sweeping T for B(T) and [M] for 1/k_uni breaks virial and Lindemann degeneracies. All results remain unreviewed, formative-only analytical models excluding plant commissioning, FDA/EMA approval, commercialization, human dosing, and wet-lab procedures.",
+        "lesson_ids": [
+          "physical-chemistry-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-28 (0.4.0): Wave 20D-2 original synthetic physical chemistry four-criterion structured analytic-rubric item authored with AI assistance; no external problem, code or dataset imported."
         ]
       }
     }

@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "rf-microwave-electromagnetics-antennas",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "rf-microwave-electromagnetics-antennas-1-card-1",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-1",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-1-objective-1"
+      ],
+      "front": "When does a wire or PCB trace require distributed transmission-line modeling instead of lumped circuit analysis?",
+      "back": "Whenever physical length is a significant fraction (roughly one-tenth or more) of the guided wavelength λ_g = v_p / f, so voltage and current phases vary across the conductor."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-1-card-2",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-1",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-1-objective-1"
+      ],
+      "front": "Write the lossless transmission-line characteristic impedance Z_0 and phase velocity v_p in terms of L' and C'.",
+      "back": "Z_0 = sqrt(L' / C') and v_p = 1 / sqrt(L' · C'); for a uniform non-magnetic TEM dielectric, v_p = c / sqrt(ε_r)."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-1-card-3",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-1",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-1-objective-2"
+      ],
+      "front": "Define the complex propagation constant γ = α + jβ and state the physical role of α and β.",
+      "back": "α (Np/m, i.e., m⁻¹) governs exponential amplitude attenuation exp(−αz), while β = 2π/λ_g (rad/m) governs spatial phase advance exp(−jβz)."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-1-card-4",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-1",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-1-objective-3"
+      ],
+      "front": "State the low-loss perturbation formula for transmission-line attenuation constant α.",
+      "back": "When R' ≪ ωL' and G' ≪ ωC', α ≈ R' / (2 Z_0) + G' Z_0 / 2, separating series conductor loss from shunt dielectric loss."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-1-card-5",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-1",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-1-objective-2"
+      ],
+      "front": "What is the Heaviside distortionless condition on a lossy transmission line?",
+      "back": "R' / L' = G' / C', which makes characteristic impedance Z_0 purely real and phase velocity v_p = 1 / sqrt(L'C') independent of frequency."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-2-card-1",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-2",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-2-objective-1"
+      ],
+      "front": "Write the voltage reflection coefficient Γ_L and Voltage Standing-Wave Ratio (VSWR) at a load Z_L.",
+      "back": "Γ_L = (Z_L − Z_0) / (Z_L + Z_0) and VSWR = (1 + |Γ_L|) / (1 − |Γ_L|), ranging from 1 (perfect match) to infinity (open/short/pure reactance)."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-2-card-2",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-2",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-2-objective-2"
+      ],
+      "front": "How are reflected power fraction, transmitted power fraction, and Return Loss (in dB) related to |Γ|?",
+      "back": "Reflected fraction is |Γ|², transmitted fraction on a lossless line is 1 − |Γ|², and Return Loss is RL = −20 log10(|Γ|) > 0 for passive loads."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-2-card-3",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-2",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-2-objective-2"
+      ],
+      "front": "What input impedance Z_in appears looking into a lossless transmission line of length λ_g / 4 versus λ_g / 2?",
+      "back": "A quarter-wave section inverts impedance to Z_in = Z_0² / Z_L, while a half-wave section repeats Z_in = Z_L identically."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-2-card-4",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-2",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-2-objective-3"
+      ],
+      "front": "State the characteristic impedance Z_Q required for a single-section quarter-wave transformer matching Z_0 to real load R_L.",
+      "back": "Z_Q = sqrt(Z_0 · R_L), the geometric mean of source and load resistances, over physical length ℓ = λ_g / 4."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-2-card-5",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-2",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-2-objective-3"
+      ],
+      "front": "Why is a single-section quarter-wave transformer narrowband for large impedance step ratios?",
+      "back": "Off-center frequency shifts electrical length βℓ away from π/2, introducing input reactance whose slope grows steeper as R_L / Z_0 increases."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-3-card-1",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-3",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-3-objective-1"
+      ],
+      "front": "How is normalized impedance z = Z / Z_0 mapped onto the complex reflection plane of a Smith chart?",
+      "back": "Through the Möbius transformation Γ = (z − 1) / (z + 1), placing all passive loads (r ≥ 0) inside the unit disk |Γ| ≤ 1."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-3-card-2",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-3",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-3-objective-1"
+      ],
+      "front": "Geometrically, how do you convert normalized impedance z into normalized admittance y = 1/z on a Smith chart?",
+      "back": "Rotate 180 degrees through the chart center (negating Γ to −Γ), equivalent to moving λ_g / 4 along a lossless transmission line."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-3-card-3",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-3",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-3-objective-2"
+      ],
+      "front": "Which direction does moving from the load toward the generator rotate a point on the Smith chart, and how far is one full circle?",
+      "back": "Clockwise at constant radius |Γ| on a lossless line (since Γ(d) = Γ_L exp(−j 2βd)), completing 360 degrees every half-wavelength λ_g / 2."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-3-card-4",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-3",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-3-objective-2"
+      ],
+      "front": "How does a single-stub shunt tuner achieve a match to Z_0 on the admittance Smith chart?",
+      "back": "Move along the main line at constant |Γ| until reaching the g = 1 circle (y = 1 ± j b), then attach a shunt reactive stub with susceptance ∓ j b to land at y = 1."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-3-card-5",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-3",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-3-objective-3"
+      ],
+      "front": "Compare the input susceptance formulas for lossless short-circuited and open-circuited shunt stubs of electrical length βℓ.",
+      "back": "Short-circuited stub: y_sc = −j cot(βℓ); open-circuited stub: y_oc = +j tan(βℓ); both sweep all pure susceptances over half a wavelength."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-4-card-1",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-4",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-4-objective-1"
+      ],
+      "front": "Where must the shunt reactive element sit in a single-section lumped L-network matching unequal resistances R_high and R_low?",
+      "back": "Always in parallel with the larger resistance R_high, while the opposite-sign reactive element sits in series with the smaller resistance R_low."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-4-card-2",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-4",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-4-objective-1"
+      ],
+      "front": "Write the matching quality factor Q_m and element reactances for a lossless L-network transforming R_high to R_low.",
+      "back": "Q_m = sqrt(R_high / R_low − 1), with series reactance |X_ser| = Q_m · R_low and shunt reactance |X_sh| = R_high / Q_m."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-4-card-3",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-4",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-4-objective-2"
+      ],
+      "front": "How is doubly terminated L-network loaded quality factor Q_L related to Q_m and 3 dB bandwidth Δf?",
+      "back": "Q_L = Q_m / 2 and Δf ≈ f_0 / Q_L = 2 f_0 / Q_m, showing that larger transformation ratios inherently narrow bandwidth."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-4-card-4",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-4",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-4-objective-2"
+      ],
+      "front": "Write the insertion power efficiency η_m of an L-network limited by finite inductor unloaded quality factor Q_u.",
+      "back": "η_m = 1 / (1 + Q_m / Q_u); keeping nodal Q_m much smaller than inductor Q_u is essential to avoid heavy coil ohmic loss."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-4-card-5",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-4",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-4-objective-3"
+      ],
+      "front": "How does inserting a virtual intermediate resistance R_int = sqrt(R_low · R_high) widen a two-section broadband match?",
+      "back": "It splits a large impedance step into two equal lower-ratio stages, sharply reducing peak nodal Q_m and improving both bandwidth and coil efficiency."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-5-card-1",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-5",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-5-objective-1"
+      ],
+      "front": "Why do microwave engineers characterize active and passive networks with S-parameters instead of Z- or Y-parameters?",
+      "back": "Ideal broadband opens and shorts are physically unrealizable at GHz frequencies due to lead parasitics and can trigger oscillation in active transistors, whereas 50 Ω matched loads remain stable."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-5-card-2",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-5",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-5-objective-1"
+      ],
+      "front": "Define forward incident and reflected power waves a_i and b_i in a real Z_0 system and relate |S_21|² to power.",
+      "back": "a_i = V_i⁺ / sqrt(Z_0) and b_i = V_i⁻ / sqrt(Z_0) (normalized so incident power is |a_i|²/2); with matched Port 2, |S_21|² is the fraction of incident Port 1 power delivered to Load 2."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-5-card-3",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-5",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-5-objective-2"
+      ],
+      "front": "Distinguish Lorentz reciprocity, passivity, and losslessness in terms of the two-port S-matrix.",
+      "back": "Reciprocity means S_12 = S_21; passivity requires |S_11|² + |S_21|² ≤ 1 (and Hermitian I − S†S ≥ 0); losslessness requires equality |S_11|² + |S_21|² = 1 (unitary S†S = I)."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-5-card-4",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-5",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-5-objective-2"
+      ],
+      "front": "How does a matched reciprocal attenuator of one-way transmission |S_21| affect the return loss seen looking into a shorted output?",
+      "back": "The wave traverses the pad twice, so |Γ_in| = |S_21|² |Γ_L|; a 6 dB pad improves return loss by 12 dB (halving |Γ| twice to 0.25)."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-5-card-5",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-5",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-5-objective-3"
+      ],
+      "front": "Name the three complex systematic error terms removed by a 1-port VNA SOLT calibration.",
+      "back": "Directivity e_00 (coupler leakage), source match e_11 (port re-reflection), and reflection tracking e_10·e_01 (amplitude/phase response), solved using Short, Open, and Load standards."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-6-card-1",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-6",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-6-objective-1"
+      ],
+      "front": "Why does a microstrip line have effective permittivity ε_eff strictly between 1 and substrate ε_r?",
+      "back": "Electric field lines travel partly in the substrate (ε_r) and partly in the air above the trace (ε_r = 1), creating a quasi-TEM composite wave speed c / sqrt(ε_eff)."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-6-card-2",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-6",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-6-objective-1"
+      ],
+      "front": "How does widening a microstrip trace (increasing W / h) alter characteristic impedance Z_0 and ε_eff?",
+      "back": "Wider traces increase capacitance per unit length (lowering Z_0) and concentrate more field inside the substrate (raising ε_eff toward ε_r)."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-6-card-3",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-6",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-6-objective-2"
+      ],
+      "front": "Write the electromagnetic skin depth δ_s and explain how it scales with frequency f and conductivity σ.",
+      "back": "δ_s = 1 / sqrt(π · f · μ · σ), shrinking as 1 / sqrt(f) and 1 / sqrt(σ); in copper, δ_s ≈ 2.09 μm at 1 GHz."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-6-card-4",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-6",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-6-objective-2"
+      ],
+      "front": "Why does copper surface resistance R_s grow as sqrt(f) at RF frequencies?",
+      "back": "Because R_s = 1 / (σ · δ_s) = sqrt(π · f · μ / σ); as skin depth thins proportionally to f^(−1/2), RF current crowds into a thinner sheet."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-6-card-5",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-6",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-6-objective-3"
+      ],
+      "front": "Why does dielectric loss α_d eventually dominate over copper conductor loss α_c on FR-4 substrates at multi-GHz frequencies?",
+      "back": "Dielectric loss α_d grows linearly with frequency (∝ f · tan δ), overtaking conductor skin-effect loss α_c which grows more slowly as sqrt(f)."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-7-card-1",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-7",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-7-objective-1"
+      ],
+      "front": "Explain physically why a hollow single-conductor metallic waveguide cannot support a pure TEM mode.",
+      "back": "A transverse electrostatic potential Φ on a simply connected conductor boundary satisfies Laplace's equation with constant boundary potential, forcing Φ = const and E_t = 0 everywhere."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-7-card-2",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-7",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-7-objective-1"
+      ],
+      "front": "Write the dominant TE_10 cutoff frequency f_c,10 and cutoff wavelength λ_c,10 for an air-filled rectangular waveguide of broad wall a.",
+      "back": "λ_c,10 = 2a and f_c,10 = c / (2a), independent of the narrow wall height b (provided a > b)."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-7-card-3",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-7",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-7-objective-2"
+      ],
+      "front": "State the exact product relating phase velocity v_p and group velocity v_g in an air-filled lossless waveguide above cutoff.",
+      "back": "v_p = c / sqrt(1 − (f_c/f)²) > c and v_g = c · sqrt(1 − (f_c/f)²) < c, so v_p · v_g = c² strictly preserves relativistic signal causality."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-7-card-4",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-7",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-7-objective-2"
+      ],
+      "front": "Why are standard rectangular waveguides manufactured with aspect ratio a = 2b?",
+      "back": "Choosing b = a / 2 sets both TE_20 and TE_01 cutoffs equal to 2·f_c,10, maximizing the unimodal single-TE_10 bandwidth window (typically 1.25 to 1.90 f_c,10)."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-7-card-5",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-7",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-7-objective-3"
+      ],
+      "front": "Identify the dominant mode of a circular metallic waveguide and what happens to any waveguide mode driven below cutoff.",
+      "back": "TE_11 is dominant (p'_11 = 1.8412, λ_c = 2πa / 1.8412); below cutoff, modes become reactive evanescent waves decaying exponentially as exp(−α_ev z) without ohmic dissipation."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-8-card-1",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-8",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-8-objective-1"
+      ],
+      "front": "Relate unloaded quality factor Q_0, external quality factor Q_e, coupling coefficient β_c, and loaded Q_L of a resonator.",
+      "back": "β_c = Q_0 / Q_e and 1/Q_L = 1/Q_0 + 1/Q_e, giving Q_L = Q_0 / (1 + β_c) and 3 dB bandwidth Δf = f_0 / Q_L."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-8-card-2",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-8",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-8-objective-1"
+      ],
+      "front": "What physical conditions define critical coupling (β_c = 1) of a one-port microwave cavity resonator?",
+      "back": "External feed loss equals internal cavity loss (Q_e = Q_0), yielding zero reflection at resonance (Γ_0 = 0), maximum power transfer, and Q_L = Q_0 / 2."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-8-card-3",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-8",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-8-objective-2"
+      ],
+      "front": "Why does scalar reflection magnitude |Γ_0| alone fail to distinguish undercoupling (β_c = 1/2) from overcoupling (β_c = 2)?",
+      "back": "Both produce identical |Γ_0| = |β_c − 1| / (β_c + 1) = 1/3; distinguishing them requires complex Smith-chart phase (overcoupling encloses the chart origin with 360° phase swing)."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-8-card-4",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-8",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-8-objective-3"
+      ],
+      "front": "Write the proton Larmor resonance frequency for an NMR/MRI RF coil and explain sample-loading Q ratio.",
+      "back": "f_L = (γ / 2π) · B_0 (42.58 MHz/T for ¹H, or 63.87 MHz at 1.5 T); sample power coupling fraction is 1 − Q_sample / Q_empty, so high Q_empty / Q_sample maximizes receive SNR."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-8-card-5",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-8",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-8-objective-3"
+      ],
+      "front": "Why do inductive RF plasma couplers require dynamic impedance matching during discharge ignition?",
+      "back": "Igniting a conductive plasma couples eddy-current load resistance and diamagnetic inductance shift into the coil, dramatically moving Z_in away from 50 Ω."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-9-card-1",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-9",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-9-objective-1"
+      ],
+      "front": "Distinguish antenna directivity D, radiation efficiency η_rad, and antenna gain G.",
+      "back": "Directivity D measures angular concentration of radiated intensity relative to an isotropic radiator; efficiency η_rad = R_r / (R_r + R_loss) accounts for ohmic loss; gain G = η_rad · D."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-9-card-2",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-9",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-9-objective-1"
+      ],
+      "front": "Write the Fraunhofer far-field boundary distance R_ff for an antenna of maximum physical dimension D.",
+      "back": "R_ff = 2 D² / λ (along with R ≫ D and R ≫ λ), ensuring spherical-wave phase curvature across the receive aperture stays below π / 8."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-9-card-3",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-9",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-9-objective-2"
+      ],
+      "front": "Write the universal thermodynamic/reciprocity link between effective aperture area A_e and antenna gain G.",
+      "back": "A_e = G · λ² / (4π), showing that at fixed gain G an antenna's physical capture cross-section shrinks as λ² (inversely as f²)."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-9-card-4",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-9",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-9-objective-3"
+      ],
+      "front": "State the Friis free-space transmission equation and explain its apparent 1/f² scaling at fixed antenna gains.",
+      "back": "P_r = P_t · G_t · G_r · (λ / (4πR))²; free space does not absorb waves at higher f—holding G_r constant simply shrinks receive aperture A_e ∝ λ²."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-9-card-5",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-9",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-9-objective-2"
+      ],
+      "front": "Compare the polarization loss factor (PLF) for orthogonal linear antennas versus a linear-to-circular antenna pair.",
+      "back": "Orthogonal linear antennas suffer total mismatch (PLF = 0), whereas a linear antenna receiving a circularly polarized wave captures exactly half the power (PLF = 0.50, −3 dB)."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-10-card-1",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-10",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-10-objective-1"
+      ],
+      "front": "Write the Johnson–Nyquist open-circuit RMS thermal noise voltage and maximum available thermal noise power of a resistor.",
+      "back": "v_n,rms = sqrt(4 k_B T R B) in open circuit, while maximum available power into a matched load R is P_n = k_B T B, completely independent of R."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-10-card-2",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-10",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-10-objective-1"
+      ],
+      "front": "Relate linear noise factor F, decibel noise figure NF, and equivalent input noise temperature T_e.",
+      "back": "NF = 10 log10(F) and T_e = T_0 · (F − 1) with IEEE standard T_0 = 290 K; total system noise temperature is T_sys = T_A + T_e."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-10-card-3",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-10",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-10-objective-2"
+      ],
+      "front": "State the Friis cascaded noise-factor formula and explain why passive loss ahead of the LNA is uniquely damaging.",
+      "back": "F_cas = F_1 + (F_2 − 1)/G_1 + (F_3 − 1)/(G_1 G_2); a pre-LNA loss L_0 (F_0 = L_0, G_0 = 1/L_0) multiplies the entire downstream noise factor directly by L_0."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-10-card-4",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-10",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-10-objective-3"
+      ],
+      "front": "Write the two-stage cascaded input-referred IIP3 formula and explain why high LNA gain degrades system linearity.",
+      "back": "1 / IIP3_cas = 1 / IIP3_1 + G_1 / IIP3_2; higher LNA gain G_1 amplifies interferers into the mixer, dividing the mixer's IIP3_2 down by G_1."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-10-card-5",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-10",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-10-objective-3"
+      ],
+      "front": "Express Spurious-Free Dynamic Range (SFDR) in terms of input-referred IIP3 and system noise floor N_sys.",
+      "back": "Power ratio SFDR_lin = (IIP3 / N_sys)^(2/3), equivalent to voltage ratio SFDR_V = (IIP3 / N_sys)^(1/3) and SFDR_dB = (2/3)(IIP3_dBm − N_sys,dBm)."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-11-card-1",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-11",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-11-objective-1"
+      ],
+      "front": "Where does the image frequency f_im sit in a superheterodyne receiver using high-side vs. low-side LO injection?",
+      "back": "High-side LO (f_LO = f_RF + f_IF) places f_im = f_RF + 2 f_IF; low-side LO (f_LO = f_RF − f_IF) places f_im = f_RF − 2 f_IF; both are spaced 2 f_IF from f_RF."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-11-card-2",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-11",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-11-objective-1"
+      ],
+      "front": "Why does omitting an image-reject filter after a broadband LNA incur a +3 dB noise figure penalty even with no external interferer?",
+      "back": "The LNA's own broadband thermal noise at the image frequency f_im down-converts directly on top of the desired IF channel, doubling IF noise power."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-11-card-3",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-11",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-11-objective-2"
+      ],
+      "front": "Write the small-error linear image-rejection ratio IRR_lin for a quadrature I/Q receiver with errors ΔA/A and Δφ.",
+      "back": "IRR_lin ≈ 4 / ((ΔA/A)² + Δφ²); achieving 40 dB image rejection requires holding gain mismatch under ~1.4% and phase error under ~0.8 degrees."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-11-card-4",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-11",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-11-objective-2"
+      ],
+      "front": "Explain reciprocal mixing and write the blocker-induced IF noise power in terms of LO phase noise L(Δf).",
+      "back": "A strong adjacent blocker P_blk at offset Δf mixes with the LO's phase-noise skirt L(Δf), injecting noise P_rm = P_blk · L(Δf) · B directly into the IF band."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-11-card-5",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-11",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-11-objective-3"
+      ],
+      "front": "Contrast the primary design trade-offs between a superheterodyne receiver and a direct-conversion (zero-IF) receiver.",
+      "back": "Superheterodynes avoid DC offsets and 1/f noise but require RF image-reject filtering; zero-IF eliminates external image filters at the cost of LO self-mixing DC offsets, IIP2, and 1/f noise."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-12-card-1",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-12",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-12-objective-1"
+      ],
+      "front": "State the three components of Schelkunoff electromagnetic shielding effectiveness and identify which dominates at GHz enclosures.",
+      "back": "Solid-wall SE = R + A + B (reflection, absorption exp(t/δ_s), and re-reflection); at GHz frequencies solid-wall A is huge, so seam/vent slot leakage S_slot = λ / (2 ℓ_slot) dominates."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-12-card-2",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-12",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-12-objective-1"
+      ],
+      "front": "Why does replacing a single 20 mm enclosure vent slot with ten 2 mm circular holes dramatically improve microwave shielding?",
+      "back": "Slot aperture leakage scales with the longest unbroken linear slot length ℓ_slot relative to λ/2, not total open ventilation area."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-12-card-3",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-12",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-12-objective-2"
+      ],
+      "front": "Where does high-frequency RF return current flow on a PCB ground plane, and why are ground-plane splits beneath traces hazardous?",
+      "back": "RF return current hugs directly beneath the trace to minimize loop inductance; crossing a ground moat detours return current, inflating loop area, Faraday pickup, and radiated EMI."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-12-card-4",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-12",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-12-objective-2"
+      ],
+      "front": "Why do microampere common-mode cable currents dominate radiated EMI over milliampere differential PCB currents?",
+      "back": "Differential currents flow in closely spaced opposing paths whose far fields cancel, whereas common-mode currents drive the entire external cable as an efficient monopole/dipole antenna."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-12-card-5",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-12",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-12-objective-3"
+      ],
+      "front": "Write Faraday's induced EMF across a small PCB loop of area A_loop exposed to an internal plane-wave field E_int.",
+      "back": "Since B_int = E_int / c, peak induced voltage is V_loop = ω B_int A_loop = (2π / λ) · E_int · A_loop, shrinking linearly with both shielding factor S_eff and loop area A_loop."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-13-card-1",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-13",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-13-objective-1"
+      ],
+      "front": "How must missing measurement dropouts (VN4, SM4, NF4) be handled when auditing synthetic virtual-lab CSV tables?",
+      "back": "Keep missing cells strictly blank (NaN) without zero-filling; any equation evaluated at those inputs must be tagged explicitly as unverified interpolation."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-13-card-2",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-13",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-13-objective-1"
+      ],
+      "front": "How does one-way cable attenuation α·L enter a 1-port VNA reflection magnitude measurement |Γ_in|?",
+      "back": "The incident wave attenuates going down the cable and again returning, multiplying load reflection by the round-trip factor exp(−2αL)."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-13-card-3",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-13",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-13-objective-2"
+      ],
+      "front": "What physical anomaly caused virtual-lab row SM5 to suffer a 42.4% L-match efficiency collapse?",
+      "back": "Driving the inductor past its self-resonant frequency (SRF), where winding parasitic capacitance turns the coil into a lossy capacitive shunt."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-13-card-4",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-13",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-13-objective-3"
+      ],
+      "front": "What physical anomaly caused virtual-lab row NF5 to exceed linear thermal Friis F_cas by +120%?",
+      "back": "Unmodeled local-oscillator phase-noise reciprocal mixing and out-of-band blocking compression violating linear small-signal Friis assumptions."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-14-card-1",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-14",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-14-objective-1"
+      ],
+      "front": "Write the Capital Recovery Factor CRF(r, N) and Levelized Cost per Experimental Run (LCER) in synthetic CU.",
+      "back": "CRF(r, N) = r(1+r)^N / ((1+r)^N − 1); LCER = (C_cap · CRF + C_maint) / N_runs + c_var in arbitrary synthetic unitless currency (CU)."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-14-card-2",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-14",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-14-objective-1"
+      ],
+      "front": "How is make-versus-buy breakeven annual run count N_BE computed against external RF bench rental fee p_ext?",
+      "back": "N_BE = (C_ann + C_maint) / (p_ext − c_var); owning an open-hardware bench lowers unit cost only when utilization exceeds N_BE."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-14-card-3",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-14",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-14-objective-2"
+      ],
+      "front": "How do logarithmic sensitivity elasticities s_i weight independent uncertainties in first-order GUM quadrature?",
+      "back": "Combined u_r(y) = sqrt(Σ (s_i · u_r,i)²), and fractional variance share is w_i = (s_i · u_r,i)² / Σ(s_j · u_r,j)² (so R⁻² in Friis carries 4× variance weight)."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-14-card-4",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-14",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-14-objective-3"
+      ],
+      "front": "State the non-regulatory boundary of an open-hardware NanoVNA, SDR, and near-field probe bench.",
+      "back": "It supports educational pre-compliance debugging and learning only—never legal FCC/ITU transmitter authorization, CISPR/MIL-STD EMC certification, or live commercial quotes."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-15-card-1",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-15",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-15-objective-1"
+      ],
+      "front": "Name the five independent screening links in the S-band RF front-end capstone audit.",
+      "back": "match_resonator (VSWR, L_pre, B_3dB, r_mode), friis_noise_snr (F_cas, T_sys, SNR_out), linearity_sfdr (IIP3_ant, SFDR_V), emi_shielding (S_eff, V_loop), and bench_econ (C_cap, LCER)."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-15-card-2",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-15",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-15-objective-2"
+      ],
+      "front": "Why does evaluation candidate P_RF_1 fail the capstone screen despite winning on noise figure and SNR?",
+      "back": "Its aggressive LNA gain G_1 = 120 overdrives the mixer, crashing IIP3_ant to 559.5 μJ/s (< 2500) and SFDR_V to 5231 (< 6000) on linearity_sfdr."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-15-card-3",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-15",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-15-objective-2"
+      ],
+      "front": "Which evaluation candidate is the sole all-pass design in assignments/capstone-candidates.csv, and why?",
+      "back": "P_RF_2 passes all five screens by pairing low-loss matched feedline (L_pre = 1.124), unimodal WR-284 waveguide, balanced LNA gain (G_1 = 22), 1 mm gasketing, and economical 16,500 CU BOM."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-15-card-4",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-15",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-15-objective-3"
+      ],
+      "front": "Why does the capstone forbid collapsing the five screening links into a single weighted composite score?",
+      "back": "A weighted average hides fatal physical failures—like P_RF_1's mixer intermodulation collapse or P_RF_3's TE_20 waveguide overmoding—behind strong metrics in unrelated subsystems."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-16-card-1",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-16",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-16-objective-1"
+      ],
+      "front": "Why does moisture ingress in a pre-LNA coax jumper hurt sky-pointing low-T_A receivers especially harshly?",
+      "back": "Pre-LNA loss L_pre both attenuates signal power and injects (L_pre − 1)·290 K thermal noise, multiplying F_cas directly and inflating T_sys proportionally faster when T_A < 290 K."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-16-card-2",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-16",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-16-objective-2"
+      ],
+      "front": "Describe the Pareto trade-off governing LNA gain G_1 in a coupled microwave receiver front-end.",
+      "back": "Raising G_1 lowers downstream mixer noise contribution (F_2 − 1)/G_1 up to diminishing returns while steadily degrading cascaded IIP3 via G_1 / IIP3_mix."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-16-card-3",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-16",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-16-objective-2"
+      ],
+      "front": "Why does gasketing a 10 mm enclosure seam fix microwave EMI far better than doubling solid aluminum wall thickness?",
+      "back": "A 1.5 mm aluminum wall already exceeds hundreds of dB of skin absorption at 3 GHz, so seam slot length λ/(2ℓ_slot) sets the entire leakage ceiling."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-16-card-4",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-16",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-16-objective-3"
+      ],
+      "front": "How is maximum tolerable pre-LNA loss L_pre,max determined for a fixed LNA/mixer noise factor F_chain and cap F_max?",
+      "back": "L_pre,max = F_max / F_chain; for R_RF_1 (F_chain = 1.60, F_max = 2.50), total coax plus mismatch loss must stay at or below 1.563 (1.94 dB)."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-17-card-1",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-17",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-17-objective-1"
+      ],
+      "front": "Prove why a single scalar VNA reflection jump |Γ_m| = e_00 + |Γ_a| = 0.450 leaves calibration drift and DUT detuning non-identifiable.",
+      "back": "Two unknowns (e_00, |Γ_a|) observed through one scalar equation yield 1 × 2 sensitivity Jacobian J_1 = [1, 1] of rank 1 < 2, creating an infinite null-space contour."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-17-card-2",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-17",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-17-objective-2"
+      ],
+      "front": "Which two orthogonal diagnostics lift the sensitivity Jacobian to full rank 2 in the Module 16 case analysis?",
+      "back": "A precision 50 Ω verification load measuring |e_00| independently of the DUT (8.33σ SNR) and a directional power coupler measuring true load reflected power independently of e_00 (6.50σ SNR)."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-17-card-3",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-17",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-17-objective-2"
+      ],
+      "front": "Why is running both the 50 Ω verification load and the directional power coupler superior to running only one?",
+      "back": "Cross-checking both orthogonal channels detects simultaneous mixed faults (VNA drift plus partial DUT detuning) that a single probe could misattribute."
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-17-card-4",
+      "lesson_id": "rf-microwave-electromagnetics-antennas-17",
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-17-objective-3"
+      ],
+      "front": "List the regulatory and safety authorities explicitly disclaimed across this educational RF/microwave course package.",
+      "back": "Zero FCC/ITU RF transmitter authorization, zero medical-MRI SAR safety (IEC 60601-2-33 / FDA), zero CISPR/MIL-STD/CE regulatory EMC compliance, zero PE stamping, zero academic credit, and zero HR credentialing."
+    }
+  ]
+}

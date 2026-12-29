@@ -96,7 +96,7 @@ Consider a synthetic built-up steel I-beam (top and bottom flanges $160\text{ mm
    $$I = \frac{12(200)^3}{12} + 2\left[\frac{160(16)^3}{12} + (160 \times 16)(108)^2\right] = 8.000 \times 10^6 + 59.830 \times 10^6 = 6.7830 \times 10^7\text{ mm}^4.$$
 2. **Shear flow at flange–web joint:**
    $$Q_{\text{flange}} = (160 \times 16)(108) = 276{,}480\text{ mm}^3, \qquad q = \frac{120{,}000 \times 276{,}480}{6.7830 \times 10^7} = 489.1\text{ N/mm}.$$
-3. **Bolt pitch and peak web shear:** Maximum longitudinal spacing is $s_{\max} = \frac{2 \times 14{,}000}{489.1} = 57.2\text{ mm}$. At the neutral axis, $Q_{\max} = 276{,}480 + (12 \times 100)(50) = 336{,}480\text{ mm}^3$, yielding peak web shear stress $\tau_{\max} = \frac{120{,}000 \times 336{,}480}{6.7830 \times 10^7 \times 12} = 49.60\text{ MPa}$.
+3. **Bolt pitch and peak web shear:** Maximum longitudinal spacing is $s_{\max} = \frac{2 \times 14{,}000}{489.1} = 57.2\text{ mm}$. At the neutral axis, $Q_{\max} = 276{,}480 + (12 \times 100)(50) = 336{,}480\text{ mm}^3$, yielding peak web shear stress $\tau_{\max} = \frac{120{,}000 \times 336{,}480}{6.7830 \times 10^7 \times 12} = 49.61\text{ MPa}$.
 
 ## 7. Model Breakdown & Experimental Confounders
 

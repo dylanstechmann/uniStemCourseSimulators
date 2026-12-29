@@ -88,7 +88,7 @@ First, consider a synthetic block of mass $m = 4.00\text{ kg}$ starting from res
 2. **Work–energy balance:**
    $$mg(d+\delta)\sin\theta - \mu_k mg\cos\theta\,(d+\delta) - \frac{1}{2}k\delta^2 = 0.$$
 3. **Numerical substitution:** Effective net downhill force is $F_{\text{net}} = 4.00(9.81)(\sin 30^\circ - 0.150\cos 30^\circ) = 39.24(0.500 - 0.1299) = 14.523\text{ N}$. Solving $800\delta^2 - 14.523\delta - 29.045 = 0$ via the positive quadratic root yields:
-   $$\delta = \frac{14.523 + \sqrt{14.523^2 + 4(800)(29.045)}}{1600} = 0.1999\text{ m}.$$
+   $$\delta = \frac{14.523 + \sqrt{14.523^2 + 4(800)(29.045)}}{1600} = 0.1998\text{ m}.$$
 
 Second, consider a $2.00\text{ kg}$ particle in a symmetric double-well potential $V(x) = 2.00\,x^4 - 16.0\,x^2\text{ J}$. Setting $V'(x) = 8.00\,x^3 - 32.0\,x = 0$ gives equilibria at $x = 0$ ($V''(0) = -32.0 < 0$, unstable) and $x^* = \pm 2.00\text{ m}$ ($V''(\pm 2.00) = 24.0(4.00) - 32.0 = +64.0\text{ N/m} > 0$, stable), with small-oscillation frequency $\omega_0 = \sqrt{64.0 / 2.00} = 5.657\text{ rad/s}$.
 

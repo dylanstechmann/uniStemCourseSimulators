@@ -1,6 +1,6 @@
 # Signals and Systems Scope Crosswalk
 
-This crosswalk covers `signals-and-systems` version `0.2.0` (14 proposed weeks, 17 modules/lessons, with Wave 6G first-principles derivation deepening across core modules 01–12). It is an AI-assisted comparison against official public MIT OpenCourseWare and Engineering LibreTexts comparator/reference pages checked on 2026-12-14 (reconciled for 0.2.0 on 2026-12-19). It does not constitute scientific review, university equivalency, accreditation, or hardware/regulatory qualification.
+This crosswalk covers `signals-and-systems` version `0.4.1` (14 proposed weeks, 17 modules/lessons, 120 public practice items including 2 multi-criterion structured analytic-rubric items added in 0.4.0, with Wave 6G first-principles derivation deepening across core modules 01–12). It is an AI-assisted comparison against official public MIT OpenCourseWare and Engineering LibreTexts comparator/reference pages checked on 2026-12-14 (reconciled for 0.4.0 on 2026-12-28). It does not constitute scientific review, university equivalency, accreditation, or hardware/regulatory qualification.
 
 ## Comparator boundaries
 

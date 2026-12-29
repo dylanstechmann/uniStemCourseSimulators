@@ -80,7 +80,7 @@ This also proves why **intercooling** and **reheat** exhibit profound synergy wi
 A cold-air-standard gas turbine ($c_p = 1.005\text{ kJ/(kg}\cdot\text{K)}$, $k = 1.400$) operates between $T_1 = 300.0\text{ K}$ ($P_1 = 100.0\text{ kPa}$) and $T_3 = 1350.0\text{ K}$ at $r_p = 8.00$, $\eta_C = 0.850$, $\eta_T = 0.880$, and $\epsilon = 0.780$.
 
 1. **Optimal pressure ratio check:**
-   $$r_{p,\text{opt}} = \left(0.850 \times 0.880 \times \frac{1350.0}{300.0}\right)^{1.75} = (3.366)^{1.75} = 8.362,$$
+   $$r_{p,\text{opt}} = \left(0.850 \times 0.880 \times \frac{1350.0}{300.0}\right)^{1.75} = (3.366)^{1.75} = 8.365,$$
    placing $r_p = 8.00$ near peak specific work.
 2. **Compressor and turbine exits:**
    $$T_{2s} = 300.0\,(8.00)^{0.28571} = 543.43\text{ K}, \qquad T_{2a} = 300.0 + \frac{543.43 - 300.0}{0.850} = 586.39\text{ K},$$

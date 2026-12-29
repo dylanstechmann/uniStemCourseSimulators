@@ -1,6 +1,6 @@
 # Heterogeneous Catalysis, Non-Ideal Reactors & Advanced Separation Processes
 
-Version: 0.2.0.
+Version: 0.2.1.
 
 ## Course description
 

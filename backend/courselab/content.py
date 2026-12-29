@@ -75,6 +75,8 @@ class CourseSummaryMetadata:
     authored_lesson_ids: frozenset[str]
     card_digests: tuple[tuple[str, str], ...]
     published_question_ids: frozenset[str]
+    authored_objective_ids: tuple[str, ...] = ()
+    question_objective_specs: tuple[tuple[str, float, tuple[str, ...]], ...] = ()
 
 
 class ContentRepository:
@@ -915,7 +917,29 @@ class ContentRepository:
                 for question in published_questions
                 if isinstance(question.get("id"), str)
             )
-        except (KeyError, TypeError) as exc:
+            raw_objectives = manifest.get("lesson_objectives", [])
+            if not isinstance(raw_objectives, list):
+                raise ContentInvalid("Course manifest lesson_objectives are invalid")
+            authored_objective_ids_list: list[str] = []
+            for item in raw_objectives:
+                if not isinstance(item, dict) or not isinstance(item.get("id"), str):
+                    raise ContentInvalid("Course lesson objective metadata is invalid")
+                authored_objective_ids_list.append(item["id"])
+            authored_objective_ids = tuple(authored_objective_ids_list)
+            question_objective_specs = tuple(
+                (
+                    question["id"],
+                    float(question.get("points", 1)),
+                    tuple(
+                        obj_id
+                        for obj_id in question.get("objective_ids", [])
+                        if isinstance(obj_id, str)
+                    ),
+                )
+                for question in published_questions
+                if isinstance(question.get("id"), str)
+            )
+        except (KeyError, TypeError, ValueError) as exc:
             raise ContentInvalid("Course summary metadata is invalid") from exc
         return CourseSummaryMetadata(
             version=version,
@@ -924,6 +948,8 @@ class ContentRepository:
             authored_lesson_ids=authored_lesson_ids,
             card_digests=card_digests,
             published_question_ids=published_question_ids,
+            authored_objective_ids=authored_objective_ids,
+            question_objective_specs=question_objective_specs,
         )
 
     def course_summary_metadata(self, course_id: str) -> CourseSummaryMetadata:

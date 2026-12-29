@@ -99,7 +99,7 @@ Consider a synthetic single-story laboratory wing of conditioned volume $V = 400
 
 3. **Stack pressure across a $H = 4.0\ \mathrm{m}$ vertical separation** at $T_i = 21.0\ ^\circ\mathrm{C}$ ($294.15\ \mathrm{K}$), $T_o = -4.0\ ^\circ\mathrm{C}$ ($269.15\ \mathrm{K}$), $\rho_o = 1.31\ \mathrm{kg/m^3}$:
    $$
-   \Delta P_{\mathrm{stack}} = 1.31 \times 9.81 \times 4.0 \times \frac{25.0}{294.15} = 4.370\ \mathrm{Pa}.
+   \Delta P_{\mathrm{stack}} = 1.31 \times 9.81 \times 4.0 \times \frac{25.0}{294.15} = 4.369\ \mathrm{Pa}.
    $$
    Combined with wind pressure from $v_w = 5.0\ \mathrm{m/s}$ and $\Delta C_p = 0.60$, $\Delta P_{\mathrm{wind}} = 0.5(1.31)(0.60)(25.0) = 9.825\ \mathrm{Pa}$. If independent infiltration components evaluate to $Q_{\mathrm{stack}} = 0.045\ \mathrm{m^3/s}$ and $Q_{\mathrm{wind}} = 0.060\ \mathrm{m^3/s}$, quadrature combination gives
    $$

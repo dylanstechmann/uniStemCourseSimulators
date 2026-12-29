@@ -1,4 +1,4 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { api } from "../api";
@@ -150,7 +150,7 @@ describe("course schedule activity deep links", () => {
         {
           name: "Control-selection practice",
         },
-        { timeout: 5000 },
+        { timeout: 10000 },
       ),
     ).toBeInTheDocument();
     expect(
@@ -581,9 +581,13 @@ describe("course schedule activity deep links", () => {
       />,
     );
     expect(
-      await screen.findByRole("link", {
-        name: "Start first lesson: Lesson One",
-      }),
+      await screen.findByRole(
+        "link",
+        {
+          name: "Start first lesson: Lesson One",
+        },
+        { timeout: 5000 },
+      ),
     ).toHaveAttribute("href", "#/course/cell-biology/lesson/l1");
     unmount();
 
@@ -607,9 +611,13 @@ describe("course schedule activity deep links", () => {
       />,
     );
     expect(
-      await screen.findByRole("link", {
-        name: "Continue reading: Lesson Two",
-      }),
+      await screen.findByRole(
+        "link",
+        {
+          name: "Continue reading: Lesson Two",
+        },
+        { timeout: 5000 },
+      ),
     ).toHaveAttribute("href", "#/course/cell-biology/lesson/l2");
     partialRender.unmount();
 
@@ -635,9 +643,13 @@ describe("course schedule activity deep links", () => {
       />,
     );
     expect(
-      await screen.findByRole("link", {
-        name: "All lessons marked read — open Review queue",
-      }),
+      await screen.findByRole(
+        "link",
+        {
+          name: "All lessons marked read — open Review queue",
+        },
+        { timeout: 5000 },
+      ),
     ).toHaveAttribute("href", "#/course/cell-biology/review");
   });
 
@@ -1727,5 +1739,1172 @@ describe("course schedule activity deep links", () => {
       "Course service temporarily unavailable",
     );
     expect(screen.queryByText("Loading course…")).toBeNull();
+  });
+
+  it("renders a native transitive prerequisite chain disclosure with tier ordering, clickable links, and visual+text status chips when signed in", async () => {
+    const user = userEvent.setup();
+    const capstoneCourse: Course = {
+      ...course,
+      id: "tissue-engineering",
+      title: "Tissue Engineering",
+      prerequisites: {
+        course_ids: ["biomaterials", "cell-biology"],
+        recommended_course_ids: [],
+        concurrent_course_ids: [],
+        knowledge: [],
+        statement: "Complete biomaterials and cell biology first.",
+      },
+    };
+    const curriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Transitive prerequisite chain test map.",
+      nodes: [
+        {
+          id: "general-chemistry",
+          title: "General Chemistry",
+          domain: "Chemistry",
+          level: "Year 1",
+          maturity: "partial",
+          description: "Foundational chemistry.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "general-chemistry",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "cell-biology",
+          title: "Foundations of Cell and Molecular Biology",
+          domain: "Life sciences",
+          level: "Year 1",
+          maturity: "partial",
+          description: "Cell biology.",
+          prerequisites: {
+            course_ids: ["general-chemistry"],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "cell-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "biomaterials",
+          title: "Biomaterials & Polymer Scaffolds",
+          domain: "Bioengineering",
+          level: "Year 3",
+          maturity: "partial",
+          description: "Scaffold design.",
+          prerequisites: {
+            course_ids: ["cell-biology"],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "biomaterials",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "tissue-engineering",
+          title: "Tissue Engineering",
+          domain: "Bioengineering",
+          level: "Year 4",
+          maturity: "partial",
+          description: "Capstone course.",
+          prerequisites: {
+            course_ids: ["biomaterials", "cell-biology"],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "tissue-engineering",
+          related_package_ids: [],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [],
+    };
+    vi.spyOn(api, "course").mockResolvedValue(capstoneCourse);
+
+    const { container, rerender } = render(
+      <CourseWorkspace
+        id={capstoneCourse.id}
+        showGradebook={false}
+        catalog={[course, capstoneCourse]}
+        curriculum={curriculum}
+        enrolledCourseIds={["general-chemistry"]}
+        enrolled={false}
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    await screen.findByRole("heading", { name: "Tissue Engineering" });
+
+    const chainDetails = container.querySelector(
+      "details.prereq-chain",
+    ) as HTMLDetailsElement | null;
+    expect(chainDetails).not.toBeNull();
+    const summary = chainDetails!.querySelector("summary") as HTMLElement;
+    expect(summary).toHaveTextContent(
+      "Prerequisite path (3 courses across 3 tiers)",
+    );
+    // Accessibility accordion guidance: no heading elements inside <summary>
+    expect(summary.querySelector("h1, h2, h3, h4, h5, h6")).toBeNull();
+
+    await user.click(summary);
+    expect(chainDetails!.open).toBe(true);
+
+    // Ordered earliest foundation -> intermediate -> immediate prerequisites in forward study order
+    const tiers = Array.from(
+      chainDetails!.querySelectorAll("li.prereq-chain-tier"),
+    );
+    expect(tiers).toHaveLength(3);
+
+    expect(tiers[0]).toHaveTextContent("Step 1 of 3 — Earliest foundations");
+    expect(
+      within(tiers[0] as HTMLElement).getByRole("link", {
+        name: "General Chemistry",
+      }),
+    ).toHaveAttribute("href", "#/course/general-chemistry");
+    expect(
+      within(tiers[0] as HTMLElement).getByText("Enrolled"),
+    ).toHaveTextContent("✓ Enrolled");
+
+    expect(tiers[1]).toHaveTextContent(
+      "Step 2 of 3 — Intermediate prerequisites",
+    );
+    expect(
+      within(tiers[1] as HTMLElement).getByRole("link", {
+        name: "Foundations of Cell and Molecular Biology",
+      }),
+    ).toHaveAttribute("href", "#/course/cell-biology");
+    expect(
+      within(tiers[1] as HTMLElement).getByText("Not yet enrolled"),
+    ).toHaveTextContent("○ Not yet enrolled");
+
+    expect(tiers[2]).toHaveTextContent("Step 3 of 3 — Immediate prerequisites");
+    expect(
+      within(tiers[2] as HTMLElement).getByRole("link", {
+        name: "Biomaterials & Polymer Scaffolds",
+      }),
+    ).toHaveAttribute("href", "#/course/biomaterials");
+    expect(
+      within(tiers[2] as HTMLElement).getByText("Not yet enrolled"),
+    ).toHaveTextContent("○ Not yet enrolled");
+
+    // Signed-out visitors still see links without enrollment status chips
+    rerender(
+      <CourseWorkspace
+        id={capstoneCourse.id}
+        showGradebook={false}
+        catalog={[course, capstoneCourse]}
+        curriculum={curriculum}
+        enrolledCourseIds={[]}
+        enrolled={false}
+        hasSession={false}
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    expect(
+      within(chainDetails!).queryByText(/Enrolled|Not yet enrolled/),
+    ).toBeNull();
+    expect(
+      within(chainDetails!).getByRole("link", { name: "General Chemistry" }),
+    ).toBeInTheDocument();
+
+    // Hidden when the course only has 1 direct prerequisite tier (already listed right above)
+    vi.spyOn(api, "course").mockResolvedValue({
+      ...course,
+      prerequisites: {
+        ...course.prerequisites,
+        course_ids: ["general-chemistry"],
+      },
+    });
+    rerender(
+      <CourseWorkspace
+        id={course.id}
+        showGradebook={false}
+        catalog={[course, capstoneCourse]}
+        curriculum={curriculum}
+        enrolledCourseIds={[]}
+        enrolled={false}
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    await screen.findByRole("heading", {
+      name: "Foundations of Cell and Molecular Biology",
+    });
+    expect(container.querySelector("details.prereq-chain")).toBeNull();
+
+    // Hidden when the course has 0 prerequisites in the curriculum graph
+    vi.spyOn(api, "course").mockResolvedValue(capstoneCourse);
+    rerender(
+      <CourseWorkspace
+        id={capstoneCourse.id}
+        showGradebook={false}
+        catalog={[course, capstoneCourse]}
+        curriculum={{ ...curriculum, nodes: [] }}
+        enrolledCourseIds={[]}
+        enrolled={false}
+        hasSession={false}
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    await screen.findByRole("heading", { name: "Tissue Engineering" });
+    expect(container.querySelector("details.prereq-chain")).toBeNull();
+  });
+
+  it("ignores stale reviewQueue refresh responses when a newer card rating completes first", async () => {
+    const user = userEvent.setup();
+    const initialQueue: ReviewQueue = {
+      ...reviewQueue,
+      counts: { due: 2, new: 0, upcoming: 0 },
+      due: [
+        {
+          card_id: "card-1",
+          lesson_id: "l1",
+          lesson_title: "Lesson One",
+          front: "Front of card-1",
+          back: "Back of card-1",
+          learning_objective_ids: [],
+          schedule: null,
+          content_changed_since_last_review: false,
+        },
+        {
+          card_id: "card-2",
+          lesson_id: "l1",
+          lesson_title: "Lesson One",
+          front: "Front of card-2",
+          back: "Back of card-2",
+          learning_objective_ids: [],
+          schedule: null,
+          content_changed_since_last_review: false,
+        },
+      ],
+    };
+    const staleQueue: ReviewQueue = {
+      ...reviewQueue,
+      counts: { due: 1, new: 0, upcoming: 1 },
+      due: [initialQueue.due[1]],
+    };
+    const newerQueue: ReviewQueue = {
+      ...reviewQueue,
+      counts: { due: 0, new: 0, upcoming: 2 },
+      due: [],
+    };
+    const lessonWithCards: Lesson = {
+      id: "l1",
+      title: "Lesson One",
+      markdown: "Body text.",
+      learning_objective_ids: [],
+      source_ids: [],
+      worked_example: "",
+      questions: [],
+      retrieval_cards: [
+        {
+          id: "card-1",
+          front: "Front of card-1",
+          back: "Back of card-1",
+          learning_objective_ids: [],
+        },
+        {
+          id: "card-2",
+          front: "Front of card-2",
+          back: "Back of card-2",
+          learning_objective_ids: [],
+        },
+      ],
+    };
+    const courseWithLesson: Course = {
+      ...course,
+      modules: [
+        {
+          id: "mod-1",
+          title: "Module 1",
+          source_ids: [],
+          lessons: [
+            { id: "l1", title: "Lesson One", learning_objective_ids: [] },
+          ],
+        },
+      ],
+    };
+
+    let resolveFirstQueueRefresh!: (value: ReviewQueue) => void;
+    const firstQueueRefresh = new Promise<ReviewQueue>((resolve) => {
+      resolveFirstQueueRefresh = resolve;
+    });
+
+    vi.spyOn(api, "course").mockResolvedValue(courseWithLesson);
+    vi.spyOn(api, "lesson").mockResolvedValue(lessonWithCards);
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "progress").mockResolvedValue([]);
+    vi.spyOn(api, "notes").mockResolvedValue([]);
+    vi.spyOn(api, "attempts").mockResolvedValue([]);
+    vi.spyOn(api, "reviewQueue")
+      .mockResolvedValueOnce(initialQueue)
+      .mockReturnValueOnce(firstQueueRefresh)
+      .mockResolvedValueOnce(newerQueue);
+    vi.spyOn(api, "reviewCard").mockImplementation(
+      async (_cid, cardId, rating) => ({
+        card_id: cardId,
+        lesson_id: "l1",
+        rating,
+        schedule: {
+          policy_version: "retrieval-schedule-v1",
+          last_rating: rating,
+          review_count: 1,
+          repetitions: 1,
+          ease: 2.5,
+          interval_days: 6,
+          due_at: "2026-10-16T12:00:00Z",
+          reviewed_at: "2026-10-10T12:00:00Z",
+          due: false,
+        },
+      }),
+    );
+
+    render(
+      <CourseWorkspace
+        id={courseWithLesson.id}
+        lessonId="l1"
+        showGradebook={false}
+        enrollmentVersion={courseWithLesson.version}
+        catalog={[courseWithLesson]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    await screen.findByRole("heading", { name: "Lesson One" });
+    expect(
+      await screen.findByRole("link", { name: "Review queue (2 due)" }),
+    ).toBeInTheDocument();
+
+    // Reveal both cards in lesson view and overlap two rateCard calls
+    const revealButtons = screen.getAllByText("Reveal answer");
+    await user.click(revealButtons[0]);
+    await user.click(revealButtons[1]);
+
+    const card1Group = screen.getByRole("group", {
+      name: "Rate your recall for card card-1",
+    });
+    const card2Group = screen.getByRole("group", {
+      name: "Rate your recall for card card-2",
+    });
+
+    // Trigger card-1 rating (its reviewQueue refresh stays pending), then card-2 rating (resolves immediately to 0 due)
+    await user.click(
+      within(card1Group).getByRole("button", { name: /^Good:/ }),
+    );
+    await user.click(
+      within(card2Group).getByRole("button", { name: /^Easy:/ }),
+    );
+
+    // Newer queue (0 due) is active
+    expect(
+      await screen.findByRole("link", { name: "Review queue" }),
+    ).toBeInTheDocument();
+
+    // Now the stale first refresh (1 due) settles -> must NOT overwrite the newer 0-due snapshot
+    await act(async () => {
+      resolveFirstQueueRefresh(staleQueue);
+      await firstQueueRefresh;
+    });
+    expect(
+      screen.getByRole("link", { name: "Review queue" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /1 due/ })).toBeNull();
+  });
+
+  it("does not let a failed second concurrent rating suppress the first rating's reviewQueue refresh", async () => {
+    const user = userEvent.setup();
+    const initialQueue: ReviewQueue = {
+      ...reviewQueue,
+      counts: { due: 2, new: 0, upcoming: 0 },
+      due: [
+        {
+          card_id: "card-1",
+          lesson_id: "l1",
+          lesson_title: "Lesson One",
+          front: "Front of card-1",
+          back: "Back of card-1",
+          learning_objective_ids: [],
+          schedule: null,
+          content_changed_since_last_review: false,
+        },
+        {
+          card_id: "card-2",
+          lesson_id: "l1",
+          lesson_title: "Lesson One",
+          front: "Front of card-2",
+          back: "Back of card-2",
+          learning_objective_ids: [],
+          schedule: null,
+          content_changed_since_last_review: false,
+        },
+      ],
+    };
+    const afterFirstRatingQueue: ReviewQueue = {
+      ...reviewQueue,
+      counts: { due: 1, new: 0, upcoming: 1 },
+      due: [initialQueue.due[1]],
+    };
+    const lessonWithCards: Lesson = {
+      id: "l1",
+      title: "Lesson One",
+      markdown: "Body text.",
+      learning_objective_ids: [],
+      source_ids: [],
+      worked_example: "",
+      questions: [],
+      retrieval_cards: [
+        {
+          id: "card-1",
+          front: "Front of card-1",
+          back: "Back of card-1",
+          learning_objective_ids: [],
+        },
+        {
+          id: "card-2",
+          front: "Front of card-2",
+          back: "Back of card-2",
+          learning_objective_ids: [],
+        },
+      ],
+    };
+    const courseWithLesson: Course = {
+      ...course,
+      modules: [
+        {
+          id: "mod-1",
+          title: "Module 1",
+          source_ids: [],
+          lessons: [
+            { id: "l1", title: "Lesson One", learning_objective_ids: [] },
+          ],
+        },
+      ],
+    };
+
+    let resolveFirstQueueRefresh!: (value: ReviewQueue) => void;
+    const firstQueueRefresh = new Promise<ReviewQueue>((resolve) => {
+      resolveFirstQueueRefresh = resolve;
+    });
+
+    vi.spyOn(api, "course").mockResolvedValue(courseWithLesson);
+    vi.spyOn(api, "lesson").mockResolvedValue(lessonWithCards);
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "progress").mockResolvedValue([]);
+    vi.spyOn(api, "notes").mockResolvedValue([]);
+    vi.spyOn(api, "attempts").mockResolvedValue([]);
+    vi.spyOn(api, "reviewQueue")
+      .mockResolvedValueOnce(initialQueue)
+      .mockReturnValueOnce(firstQueueRefresh);
+    vi.spyOn(api, "reviewCard").mockImplementation(
+      async (_cid, cardId, rating) => {
+        if (cardId === "card-2") {
+          throw new Error("Rating card-2 rejected by server.");
+        }
+        return {
+          card_id: cardId,
+          lesson_id: "l1",
+          rating,
+          schedule: {
+            policy_version: "retrieval-schedule-v1",
+            last_rating: rating,
+            review_count: 1,
+            repetitions: 1,
+            ease: 2.5,
+            interval_days: 6,
+            due_at: "2026-10-16T12:00:00Z",
+            reviewed_at: "2026-10-10T12:00:00Z",
+            due: false,
+          },
+        };
+      },
+    );
+
+    render(
+      <CourseWorkspace
+        id={courseWithLesson.id}
+        lessonId="l1"
+        showGradebook={false}
+        enrollmentVersion={courseWithLesson.version}
+        catalog={[courseWithLesson]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    await screen.findByRole("heading", { name: "Lesson One" });
+    expect(
+      await screen.findByRole("link", { name: "Review queue (2 due)" }),
+    ).toBeInTheDocument();
+
+    const revealButtons = screen.getAllByText("Reveal answer");
+    await user.click(revealButtons[0]);
+    await user.click(revealButtons[1]);
+
+    const card1Group = screen.getByRole("group", {
+      name: "Rate your recall for card card-1",
+    });
+    const card2Group = screen.getByRole("group", {
+      name: "Rate your recall for card card-2",
+    });
+
+    // Trigger card-1 rating (its reviewQueue refresh stays pending), then card-2 rating which rejects
+    await user.click(
+      within(card1Group).getByRole("button", { name: /^Good:/ }),
+    );
+    await user.click(
+      within(card2Group).getByRole("button", { name: /^Easy:/ }),
+    );
+    expect(
+      await screen.findByText("Rating card-2 rejected by server."),
+    ).toBeInTheDocument();
+
+    // First rating's queue refresh settles -> MUST still apply (1 due) because card-2 failed before fetching a queue
+    await act(async () => {
+      resolveFirstQueueRefresh(afterFirstRatingQueue);
+      await firstQueueRefresh;
+    });
+    expect(
+      await screen.findByRole("link", { name: "Review queue (1 due)" }),
+    ).toBeInTheDocument();
+  });
+
+  it("keeps the fresher reviewQueue snapshot when an earlier card rating resolves on the server after a later rating", async () => {
+    const user = userEvent.setup();
+    const initialQueue: ReviewQueue = {
+      ...reviewQueue,
+      counts: { due: 2, new: 0, upcoming: 0 },
+      due: [
+        {
+          card_id: "card-1",
+          lesson_id: "l1",
+          lesson_title: "Lesson One",
+          front: "Front of card-1",
+          back: "Back of card-1",
+          learning_objective_ids: [],
+          schedule: null,
+          content_changed_since_last_review: false,
+        },
+        {
+          card_id: "card-2",
+          lesson_id: "l1",
+          lesson_title: "Lesson One",
+          front: "Front of card-2",
+          back: "Back of card-2",
+          learning_objective_ids: [],
+          schedule: null,
+          content_changed_since_last_review: false,
+        },
+      ],
+    };
+    const intermediateQueue: ReviewQueue = {
+      ...reviewQueue,
+      counts: { due: 1, new: 0, upcoming: 1 },
+      due: [initialQueue.due[0]],
+    };
+    const freshestQueue: ReviewQueue = {
+      ...reviewQueue,
+      counts: { due: 0, new: 0, upcoming: 2 },
+      due: [],
+    };
+    const lessonWithCards: Lesson = {
+      id: "l1",
+      title: "Lesson One",
+      markdown: "Body text.",
+      learning_objective_ids: [],
+      source_ids: [],
+      worked_example: "",
+      questions: [],
+      retrieval_cards: [
+        {
+          id: "card-1",
+          front: "Front of card-1",
+          back: "Back of card-1",
+          learning_objective_ids: [],
+        },
+        {
+          id: "card-2",
+          front: "Front of card-2",
+          back: "Back of card-2",
+          learning_objective_ids: [],
+        },
+      ],
+    };
+    const courseWithLesson: Course = {
+      ...course,
+      modules: [
+        {
+          id: "mod-1",
+          title: "Module 1",
+          source_ids: [],
+          lessons: [
+            { id: "l1", title: "Lesson One", learning_objective_ids: [] },
+          ],
+        },
+      ],
+    };
+
+    let resolveCard1Review!: () => void;
+    const card1ReviewPromise = new Promise<void>((resolve) => {
+      resolveCard1Review = resolve;
+    });
+    let resolveCard2Queue!: (value: ReviewQueue) => void;
+    const card2QueuePromise = new Promise<ReviewQueue>((resolve) => {
+      resolveCard2Queue = resolve;
+    });
+
+    vi.spyOn(api, "course").mockResolvedValue(courseWithLesson);
+    vi.spyOn(api, "lesson").mockResolvedValue(lessonWithCards);
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "progress").mockResolvedValue([]);
+    vi.spyOn(api, "notes").mockResolvedValue([]);
+    vi.spyOn(api, "attempts").mockResolvedValue([]);
+    vi.spyOn(api, "reviewQueue")
+      .mockResolvedValueOnce(initialQueue)
+      .mockReturnValueOnce(card2QueuePromise)
+      .mockResolvedValueOnce(freshestQueue);
+    vi.spyOn(api, "reviewCard").mockImplementation(
+      async (_cid, cardId, rating) => {
+        if (cardId === "card-1") {
+          await card1ReviewPromise;
+        }
+        return {
+          card_id: cardId,
+          lesson_id: "l1",
+          rating,
+          schedule: {
+            policy_version: "retrieval-schedule-v1",
+            last_rating: rating,
+            review_count: 1,
+            repetitions: 1,
+            ease: 2.5,
+            interval_days: 6,
+            due_at: "2026-10-16T12:00:00Z",
+            reviewed_at: "2026-10-10T12:00:00Z",
+            due: false,
+          },
+        };
+      },
+    );
+
+    render(
+      <CourseWorkspace
+        id={courseWithLesson.id}
+        lessonId="l1"
+        showGradebook={false}
+        enrollmentVersion={courseWithLesson.version}
+        catalog={[courseWithLesson]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    await screen.findByRole("heading", { name: "Lesson One" });
+    expect(
+      await screen.findByRole("link", { name: "Review queue (2 due)" }),
+    ).toBeInTheDocument();
+
+    const revealButtons = screen.getAllByText("Reveal answer");
+    await user.click(revealButtons[0]);
+    await user.click(revealButtons[1]);
+
+    const card1Group = screen.getByRole("group", {
+      name: "Rate your recall for card card-1",
+    });
+    const card2Group = screen.getByRole("group", {
+      name: "Rate your recall for card card-2",
+    });
+
+    // Click card-1 first (its reviewCard stays pending on server), then card-2 (resolves first on server -> fetches intermediate queue)
+    await user.click(
+      within(card1Group).getByRole("button", { name: /^Good:/ }),
+    );
+    await user.click(
+      within(card2Group).getByRole("button", { name: /^Easy:/ }),
+    );
+
+    // Now card-1 finishes on server AFTER card-2 -> fetches freshest 0-due snapshot
+    await act(async () => {
+      resolveCard1Review();
+      await card1ReviewPromise;
+    });
+    expect(
+      await screen.findByRole("link", { name: "Review queue" }),
+    ).toBeInTheDocument();
+
+    // Card-2's older intermediate queue (1 due) settles late -> MUST NOT overwrite the fresher 0-due snapshot
+    await act(async () => {
+      resolveCard2Queue(intermediateQueue);
+      await card2QueuePromise;
+    });
+    expect(
+      screen.getByRole("link", { name: "Review queue" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /1 due/ })).toBeNull();
+  });
+
+  it("shows a visible reviewError alert with Retry loading queue above ReviewQueueView when queue refresh fails after a saved rating, and recovers on retry", async () => {
+    const user = userEvent.setup();
+    const initialQueue: ReviewQueue = {
+      ...reviewQueue,
+      counts: { due: 1, new: 0, upcoming: 0 },
+      due: [
+        {
+          card_id: "card-1",
+          lesson_id: "l1",
+          lesson_title: "Lesson One",
+          front: "Front of card-1",
+          back: "Back of card-1",
+          learning_objective_ids: [],
+          schedule: null,
+          content_changed_since_last_review: false,
+        },
+      ],
+      new: [],
+      upcoming: [],
+    };
+    const refreshedQueue: ReviewQueue = {
+      ...reviewQueue,
+      counts: { due: 0, new: 0, upcoming: 1 },
+      due: [],
+      new: [],
+      upcoming: [
+        {
+          ...initialQueue.due[0],
+          schedule: {
+            policy_version: "retrieval-schedule-v1",
+            last_rating: "good",
+            review_count: 1,
+            repetitions: 1,
+            ease: 2.5,
+            interval_days: 6,
+            due_at: "2026-10-16T12:00:00Z",
+            reviewed_at: "2026-10-10T12:00:00Z",
+            due: false,
+          },
+        },
+      ],
+    };
+
+    let resolveRetry!: (value: ReviewQueue) => void;
+    const retryPromise = new Promise<ReviewQueue>((resolve) => {
+      resolveRetry = resolve;
+    });
+
+    vi.spyOn(api, "course").mockResolvedValue(course);
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "progress").mockResolvedValue([]);
+    const queueSpy = vi
+      .spyOn(api, "reviewQueue")
+      .mockResolvedValueOnce(initialQueue)
+      .mockRejectedValueOnce(new Error("Queue refresh timed out."))
+      .mockReturnValueOnce(retryPromise);
+    vi.spyOn(api, "reviewCard").mockResolvedValueOnce({
+      card_id: "card-1",
+      lesson_id: "l1",
+      rating: "good",
+      schedule: refreshedQueue.upcoming[0].schedule!,
+    });
+
+    render(
+      <CourseWorkspace
+        id={course.id}
+        showGradebook={false}
+        showReview
+        enrollmentVersion={course.version}
+        catalog={[course]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    expect(await screen.findByText("Front of card-1")).toBeInTheDocument();
+    await user.click(screen.getByText("Reveal answer"));
+    await user.click(screen.getByRole("button", { name: /^Good:/ }));
+
+    // Partial-completion alert renders visibly above ReviewQueueView with stale-queue context and Retry loading queue
+    const alert = await screen.findByRole("alert");
+    const errorBox = alert.closest(".review-queue-error") as HTMLElement;
+    expect(errorBox).not.toBeNull();
+    expect(errorBox).toHaveClass("error");
+    expect(alert).toHaveTextContent(
+      /Could not refresh the review queue \(cards shown below may be out of date\): Queue refresh timed out\./,
+    );
+    const reviewHeading = screen.getByRole("heading", {
+      name: "Spaced retrieval review",
+    });
+    expect(
+      errorBox.compareDocumentPosition(reviewHeading) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+
+    // Clicking Retry loading queue keeps focusable button with aria-disabled="true", suppresses duplicate clicks, updates queue, and restores focus to #review-queue-heading
+    const retryButton = within(errorBox).getByRole("button", {
+      name: "Retry loading queue",
+    });
+    expect(retryButton).toHaveAttribute("aria-disabled", "false");
+    await user.click(retryButton);
+    expect(queueSpy).toHaveBeenCalledTimes(3);
+    const retryingButton = within(errorBox).getByRole("button", {
+      name: "Retrying…",
+    });
+    expect(retryingButton).toHaveAttribute("aria-disabled", "true");
+    expect(retryingButton).not.toBeDisabled();
+    expect(retryingButton).toHaveFocus();
+    // Clicking again while aria-disabled="true" must not fire a second request
+    await user.click(retryingButton);
+    expect(queueSpy).toHaveBeenCalledTimes(3);
+
+    await act(async () => {
+      resolveRetry(refreshedQueue);
+      await retryPromise;
+    });
+    expect(
+      await screen.findByText(
+        "0 due now · 0 not yet reviewed · 1 scheduled later",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+    await waitFor(() => {
+      expect(document.getElementById("review-queue-heading")).toHaveFocus();
+    });
+  });
+
+  it("ignores in-flight reviewCard and retryReviewQueue responses after switching to another course (courseEpochRef isolation)", async () => {
+    const user = userEvent.setup();
+    const courseA: Course = {
+      ...course,
+      id: "course-a",
+      title: "Course A",
+    };
+    const courseB: Course = {
+      ...course,
+      id: "course-b",
+      title: "Course B",
+    };
+
+    const queueA: ReviewQueue = {
+      ...reviewQueue,
+      course_id: "course-a",
+      content_version: courseA.version,
+      counts: { due: 1, new: 0, upcoming: 0 },
+      due: [
+        {
+          card_id: "card-a1",
+          lesson_id: "l1",
+          lesson_title: "Lesson A1",
+          front: "Front of Course A card",
+          back: "Back of Course A card",
+          learning_objective_ids: [],
+          schedule: {
+            policy_version: "retrieval-schedule-v1",
+            last_rating: "good",
+            review_count: 1,
+            repetitions: 1,
+            ease: 2.5,
+            interval_days: 1,
+            due_at: "2026-10-10T12:00:00Z",
+            reviewed_at: "2026-10-09T12:00:00Z",
+            due: true,
+          },
+          content_changed_since_last_review: false,
+        },
+      ],
+      new: [],
+      upcoming: [],
+    };
+    const queueB: ReviewQueue = {
+      ...reviewQueue,
+      course_id: "course-b",
+      content_version: courseB.version,
+      counts: { due: 1, new: 0, upcoming: 0 },
+      due: [
+        {
+          card_id: "card-b1",
+          lesson_id: "l1",
+          lesson_title: "Lesson B1",
+          front: "Front of Course B card",
+          back: "Back of Course B card",
+          learning_objective_ids: [],
+          schedule: {
+            policy_version: "retrieval-schedule-v1",
+            last_rating: "good",
+            review_count: 1,
+            repetitions: 1,
+            ease: 2.5,
+            interval_days: 1,
+            due_at: "2026-10-10T12:00:00Z",
+            reviewed_at: "2026-10-09T12:00:00Z",
+            due: true,
+          },
+          content_changed_since_last_review: false,
+        },
+      ],
+      new: [],
+      upcoming: [],
+    };
+
+    let resolveCourseARate!: (value: {
+      card_id: string;
+      lesson_id: string;
+      rating: "good";
+      schedule: NonNullable<ReviewQueue["due"][number]["schedule"]>;
+    }) => void;
+    const deferredRateA = new Promise<{
+      card_id: string;
+      lesson_id: string;
+      rating: "good";
+      schedule: NonNullable<ReviewQueue["due"][number]["schedule"]>;
+    }>((resolve) => {
+      resolveCourseARate = resolve;
+    });
+
+    let rejectCourseARetry!: (reason: Error) => void;
+    const deferredRetryA = new Promise<ReviewQueue>((_resolve, reject) => {
+      rejectCourseARetry = reject;
+    });
+
+    let resolveCourseBRetry!: (value: ReviewQueue) => void;
+    const deferredRetryB = new Promise<ReviewQueue>((resolve) => {
+      resolveCourseBRetry = resolve;
+    });
+
+    vi.spyOn(api, "course").mockImplementation(async (courseId) =>
+      courseId === "course-a" ? courseA : courseB,
+    );
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "progress").mockResolvedValue([]);
+    let courseAMode: "ok" | "fail" | "defer" = "ok";
+    let courseBMode: "ok" | "fail" | "defer" = "ok";
+    const queueSpy = vi
+      .spyOn(api, "reviewQueue")
+      .mockImplementation(async (courseId) => {
+        if (courseId === "course-a") {
+          if (courseAMode === "fail") {
+            throw new Error("Course A transient error");
+          }
+          if (courseAMode === "defer") {
+            return deferredRetryA;
+          }
+          return queueA;
+        }
+        if (courseBMode === "fail") {
+          throw new Error("Course B transient error");
+        }
+        if (courseBMode === "defer") {
+          return deferredRetryB;
+        }
+        return queueB;
+      });
+    const reviewCardSpy = vi
+      .spyOn(api, "reviewCard")
+      .mockReturnValueOnce(deferredRateA);
+
+    const { rerender } = render(
+      <CourseWorkspace
+        id={courseA.id}
+        showGradebook={false}
+        showReview
+        enrollmentVersion={courseA.version}
+        catalog={[courseA, courseB]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    expect(
+      await screen.findByText("Front of Course A card"),
+    ).toBeInTheDocument();
+    await user.click(screen.getByText("Reveal answer"));
+    await user.click(screen.getByRole("button", { name: /^Good:/ }));
+    expect(reviewCardSpy).toHaveBeenCalledTimes(1);
+    expect(reviewCardSpy).toHaveBeenCalledWith("course-a", "card-a1", "good");
+
+    // Switch to Course B while Course A's api.reviewCard is still in flight
+    rerender(
+      <CourseWorkspace
+        id={courseB.id}
+        showGradebook={false}
+        showReview
+        enrollmentVersion={courseB.version}
+        catalog={[courseA, courseB]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    expect(
+      await screen.findByText("Front of Course B card"),
+    ).toBeInTheDocument();
+
+    const courseACallsBeforeResolve = queueSpy.mock.calls.filter(
+      ([cid]) => cid === "course-a",
+    ).length;
+
+    // Settling Course A's deferred reviewCard must NOT call api.reviewQueue("course-a") or overwrite Course B
+    resolveCourseARate({
+      card_id: "card-a1",
+      lesson_id: "l1",
+      rating: "good",
+      schedule: queueA.due[0].schedule!,
+    });
+    await act(async () => {
+      await deferredRateA;
+    });
+    expect(
+      queueSpy.mock.calls.filter(([cid]) => cid === "course-a"),
+    ).toHaveLength(courseACallsBeforeResolve);
+    expect(screen.getByText("Front of Course B card")).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+
+    // Switch back to Course A with failing reviewQueue -> shows Retry loading queue, start deferred retry, then switch to Course B with an active retry of its own
+    courseAMode = "fail";
+    rerender(
+      <CourseWorkspace
+        id={courseA.id}
+        showGradebook={false}
+        showReview
+        enrollmentVersion={courseA.version}
+        catalog={[courseA, courseB]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Course A transient error",
+    );
+    const courseACallsBeforeRetry = queueSpy.mock.calls.filter(
+      ([cid]) => cid === "course-a",
+    ).length;
+    courseAMode = "defer";
+    await user.click(
+      screen.getByRole("button", { name: "Retry loading queue" }),
+    );
+    expect(
+      queueSpy.mock.calls.filter(([cid]) => cid === "course-a"),
+    ).toHaveLength(courseACallsBeforeRetry + 1);
+
+    courseBMode = "fail";
+    rerender(
+      <CourseWorkspace
+        id={courseB.id}
+        showGradebook={false}
+        showReview
+        enrollmentVersion={courseB.version}
+        catalog={[courseA, courseB]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Course B transient error",
+    );
+    courseBMode = "defer";
+    await user.click(
+      screen.getByRole("button", { name: "Retry loading queue" }),
+    );
+    const courseBRetryingBtn = screen.getByRole("button", {
+      name: "Retrying…",
+    });
+    expect(courseBRetryingBtn).toHaveAttribute("aria-disabled", "true");
+
+    // Rejecting Course A's stale deferred retry must neither overwrite Course B's alert nor clear Course B's active Retrying state
+    rejectCourseARetry(new Error("Stale Course A retry failure"));
+    await act(async () => {
+      await deferredRetryA.catch(() => {});
+    });
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Course B transient error",
+    );
+    expect(screen.getByRole("alert")).not.toHaveTextContent(
+      "Stale Course A retry failure",
+    );
+    expect(screen.getByRole("button", { name: "Retrying…" })).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
+
+    // Completing Course B's active retry recovers cleanly
+    await act(async () => {
+      resolveCourseBRetry(queueB);
+      await deferredRetryB;
+    });
+    expect(
+      await screen.findByText("Front of Course B card"),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
   });
 });

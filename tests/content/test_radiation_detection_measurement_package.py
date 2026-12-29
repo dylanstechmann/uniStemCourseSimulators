@@ -266,7 +266,7 @@ def test_assessment_points_match_question_bank_item_sums():
 
 def test_package_structure_provenance_sources_and_curriculum():
     assert MANIFEST["id"] == CID
-    assert MANIFEST["version"] == "0.4.0"
+    assert MANIFEST["version"] == "0.4.1"
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["license"] == "CC-BY-4.0"
     assert MANIFEST["review"]["status"] == "unreviewed"
@@ -625,7 +625,7 @@ def test_capstone_rehearsal_and_candidate_screens():
     assert {"negative-net", "rate"} <= failed_screens(m4)
 
     worked = (COURSE / "assignments/capstone-worked-example.md").read_text(encoding="utf-8")
-    for number in ("1.500105", "7.05932", "0.2397", "0.91513", "1.5065", "4.16838", "0.7433", "8.7837"):
+    for number in ("1.500105", "7.05932", "0.2397", "0.91514", "1.5065", "4.16838", "0.7433", "8.7837"):
         assert number in worked
 
 

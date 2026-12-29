@@ -1,0 +1,438 @@
+{
+  "schema_version": "1.0",
+  "id": "uhv-pumpdown-rga-leak-and-cryostat-triage",
+  "version": "0.1.0",
+  "title": "UHV pumpdown, RGA leak diagnostics & cryostat MLI boil-off triage",
+  "layer": 2,
+  "summary": "Triage a synthetic ultra-high-vacuum (UHV) chamber and superconducting cryostat bench: verify viewport implosion shields, cryostat relief valves, and non-operational scope, execute roughing-to-turbomolecular crossover (mTorr to nTorr), scan quadrupole RGA partial pressures at m/z 4 (He), 18 (H₂O), 28 (N₂), and 32 (O₂) with external He probing, verify controlled bakeout ramp, audit 77 K MLI thermal-shield parasitic heat load and LHe boil-off, run gate-valve isolation rate-of-rise testing, isolate RGA/valves safely, and classify none vs. flange real air leak, trapped-bolt virtual leak, or cryostat MLI radiation short.",
+  "scenario": "A synthetic UHV vacuum chamber coupled to a superconducting cryostat test rig has triggered either a base-pressure hang (> 10 nTorr) or elevated liquid-helium boil-off (> 0.25 L/h) prior to a physics lab session. Strictly a synthetic educational vacuum and cryogenics model — non-operational, NOT pressure-vessel safety certification, NOT superconducting magnet quench engineering, and NOT liquid-helium cryogen safety authorization. Verify interlocks and relief valves first, execute roughing-to-turbo crossover inside 10–80 mTorr (base ≤ 10 nTorr, turbo ≤ 2.2 A), scan RGA m/z 4/18/28/32 with external He spray inside 50–90 eV, verify chamber bakeout inside 110–150 °C (H₂O ≤ 4 nTorr), audit cryostat 77 K MLI shield temperature (≤ 85 K), heat load (≤ 350 mW), and boil-off (≤ 0.25 L/h), run gate-valve isolation rate-of-rise (≤ 5 nTorr/min), power off RGA and park valves safe, and submit your diagnosis and corrective action.",
+  "guided_steps": [
+    "Verify UHV viewport implosion shield, turbomolecular backing interlock, cryostat burst-disc relief manifold, and non-operational educational scope before starting vacuum diagnostics.",
+    "Execute roughing-to-turbomolecular crossover inside the rated 10–80 mTorr backing window (e.g. 30 mTorr) and inspect the 24-point pumpdown curve and base pressure (≤ 10 nTorr).",
+    "Scan quadrupole RGA channels m/z 4 (He), 18 (H₂O), 28 (N₂), and 32 (O₂) with external He probing inside the rated 50–90 eV electron-impact window (e.g. 70 eV).",
+    "Verify chamber bakeout inside the rated 110–150 °C window (e.g. 130 °C) to separate removable H₂O desorption from persistent real or virtual leaks.",
+    "Audit the superconducting cryostat 77 K MLI radiation shield temperature (≤ 85 K), parasitic heat load (≤ 350 mW), and LHe boil-off rate (≤ 0.25 L/h).",
+    "Run the gate-valve isolation rate-of-rise test (≤ 5 nTorr/min) to distinguish linear sustained real leaks from saturating-plateau virtual leaks.",
+    "Power OFF the RGA ionizer filament, close UHV gate/roughing valves, confirm cryostat relief clear, and park the bench in safe standby.",
+    "Submit whether the UHV/cryostat bench has no fault or exhibits a flange real air leak, trapped-bolt virtual leak, or cryostat MLI radiation short, with the matching corrective action."
+  ],
+  "parameters": [
+    {
+      "name": "crossover_min_mtorr",
+      "value": 10.0,
+      "unit": "mTorr",
+      "label": "Minimum safe roughing-to-turbo crossover pressure avoiding oil backstreaming",
+      "source": {
+        "kind": "cited",
+        "source_id": "ppfv-nist-vacuum",
+        "location": "Roughing molecular-flow crossover bounds to prevent rotary-pump backstreaming"
+      }
+    },
+    {
+      "name": "crossover_max_mtorr",
+      "value": 80.0,
+      "unit": "mTorr",
+      "label": "Maximum safe roughing-to-turbo crossover pressure avoiding viscous rotor drag",
+      "source": {
+        "kind": "cited",
+        "source_id": "ppfv-nist-vacuum",
+        "location": "Turbomolecular pump backing-pressure ceiling during crossover"
+      }
+    },
+    {
+      "name": "base_pressure_limit_ntorr",
+      "value": 10.0,
+      "unit": "nTorr",
+      "label": "Maximum acceptable UHV chamber base pressure",
+      "source": {
+        "kind": "cited",
+        "source_id": "ppfv-nist-vacuum",
+        "location": "Ultra-high-vacuum chamber conditioning and base-pressure metrology"
+      }
+    },
+    {
+      "name": "turbo_current_limit_a",
+      "value": 2.2,
+      "unit": "A",
+      "label": "Maximum acceptable turbomolecular pump steady-state drive current",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Teaching turbomolecular motor-load ceiling."
+      }
+    },
+    {
+      "name": "rga_ev_min",
+      "value": 50.0,
+      "unit": "eV",
+      "label": "Minimum rated RGA electron-impact ionizer energy for stable yield",
+      "source": {
+        "kind": "cited",
+        "source_id": "mspb-nist-msdc",
+        "location": "Standard electron-impact quadrupole ionization energy window"
+      }
+    },
+    {
+      "name": "rga_ev_max",
+      "value": 90.0,
+      "unit": "eV",
+      "label": "Maximum rated RGA ionizer energy avoiding electron-stimulated desorption",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Upper RGA filament energy ceiling preventing ESD CO/N₂ artifacts."
+      }
+    },
+    {
+      "name": "he_mz4_limit_ntorr",
+      "value": 2.0,
+      "unit": "nTorr",
+      "label": "Maximum acceptable m/z 4 He partial pressure during external flange spray",
+      "source": {
+        "kind": "cited",
+        "source_id": "ppfv-nist-vacuum",
+        "location": "Helium tracer spray leak detection thresholds on ConFlat flanges"
+      }
+    },
+    {
+      "name": "h2o_mz18_limit_ntorr",
+      "value": 4.0,
+      "unit": "nTorr",
+      "label": "Maximum acceptable post-bake m/z 18 H₂O partial pressure",
+      "source": {
+        "kind": "cited",
+        "source_id": "ppfv-nist-vacuum",
+        "location": "Water-vapor outgassing clearance following UHV thermal bakeout"
+      }
+    },
+    {
+      "name": "n2_mz28_limit_ntorr",
+      "value": 5.0,
+      "unit": "nTorr",
+      "label": "Maximum acceptable m/z 28 N₂/CO partial pressure in conditioned UHV chamber",
+      "source": {
+        "kind": "cited",
+        "source_id": "mspb-nist-msdc",
+        "location": "Residual gas analyzer m/z 28 N₂/CO diagnostic interpretation"
+      }
+    },
+    {
+      "name": "o2_mz32_limit_ntorr",
+      "value": 1.5,
+      "unit": "nTorr",
+      "label": "Maximum acceptable m/z 32 O₂ partial pressure separating air leaks from virtual leaks",
+      "source": {
+        "kind": "cited",
+        "source_id": "mspb-nist-msdc",
+        "location": "Atmospheric N₂:O₂ partial-pressure ratio signature in RGA spectra"
+      }
+    },
+    {
+      "name": "bakeout_min_c",
+      "value": 110.0,
+      "unit": "C",
+      "label": "Minimum effective UHV bakeout temperature for water monolayer desorption",
+      "source": {
+        "kind": "cited",
+        "source_id": "ppfv-mit-22-611j",
+        "location": "Vacuum-vessel conditioning and thermal desorption protocols"
+      }
+    },
+    {
+      "name": "bakeout_max_c",
+      "value": 150.0,
+      "unit": "C",
+      "label": "Maximum safe bakeout temperature for chamber viewports and seals",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Teaching viewport/seal thermal safety ceiling."
+      }
+    },
+    {
+      "name": "shield_temp_limit_k",
+      "value": 85.0,
+      "unit": "K",
+      "label": "Maximum acceptable cryostat 77 K radiation shield equilibrium temperature",
+      "source": {
+        "kind": "cited",
+        "source_id": "cmfc-mit-2-092",
+        "location": "Thermal conduction and multi-layer radiation-shield heat-transfer analysis"
+      }
+    },
+    {
+      "name": "parasitic_heat_limit_mw",
+      "value": 350.0,
+      "unit": "mW",
+      "label": "Maximum acceptable MLI parasitic heat leak into cryostat cold mass",
+      "source": {
+        "kind": "cited",
+        "source_id": "cmfc-mit-2-092",
+        "location": "Cryostat MLI radiation-short thermal bridge heat-load bounds"
+      }
+    },
+    {
+      "name": "boiloff_limit_l_hr",
+      "value": 0.25,
+      "unit": "L/h",
+      "label": "Maximum acceptable liquid-helium boil-off rate",
+      "source": {
+        "kind": "cited",
+        "source_id": "cblb-nist-fluids",
+        "location": "Helium latent heat of vaporization and cryogenic boil-off accounting"
+      }
+    },
+    {
+      "name": "ror_limit_ntorr_min",
+      "value": 5.0,
+      "unit": "nTorr/min",
+      "label": "Maximum acceptable gate-valve isolation rate-of-rise slope",
+      "source": {
+        "kind": "cited",
+        "source_id": "ppfv-nist-vacuum",
+        "location": "Isolation rate-of-rise linearity separation of real vs. virtual leaks"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_uhv_interlocks_and_cryo_scope",
+      "label": "Verify UHV interlocks, relief valves & scope",
+      "params": []
+    },
+    {
+      "name": "run_roughing_turbo_crossover",
+      "label": "Execute roughing-to-turbo crossover & pumpdown",
+      "params": [
+        {
+          "name": "crossover_mtorr",
+          "label": "Roughing-to-turbo crossover pressure",
+          "type": "number",
+          "min": 1.0,
+          "max": 400.0,
+          "unit": "mTorr"
+        }
+      ]
+    },
+    {
+      "name": "scan_rga_residual_gas_spectrum",
+      "label": "Scan RGA m/z 4/18/28/32 & external He spray",
+      "params": [
+        {
+          "name": "ionizer_ev",
+          "label": "RGA electron-impact ionizer energy",
+          "type": "number",
+          "min": 20.0,
+          "max": 130.0,
+          "unit": "eV"
+        }
+      ]
+    },
+    {
+      "name": "run_chamber_bakeout_ramp",
+      "label": "Run UHV chamber bakeout ramp verification",
+      "params": [
+        {
+          "name": "bakeout_temp_c",
+          "label": "Chamber bakeout hold temperature",
+          "type": "number",
+          "min": 60.0,
+          "max": 220.0,
+          "unit": "C"
+        }
+      ]
+    },
+    {
+      "name": "audit_cryostat_mli_thermal_shield",
+      "label": "Audit cryostat 77 K MLI shield & LHe boil-off",
+      "params": []
+    },
+    {
+      "name": "run_isolation_rate_of_rise_test",
+      "label": "Run gate-valve isolation rate-of-rise check",
+      "params": []
+    },
+    {
+      "name": "isolate_rga_and_park_uhv_standby",
+      "label": "Disable RGA filament & park UHV valves safe",
+      "params": []
+    },
+    {
+      "name": "submit_uhv_cryostat_triage",
+      "label": "Submit UHV, RGA & cryostat diagnosis & disposition",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Primary UHV & cryostat system condition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "none",
+              "label": "No fault: UHV base pressure, RGA spectrum, bakeout, RoR, and cryostat MLI shield nominal"
+            },
+            {
+              "value": "flange-real-air-leak",
+              "label": "Flange real air leak (m/z 4 He spike, atmospheric N₂:O₂ ≈ 4:1, linear sustained RoR)"
+            },
+            {
+              "value": "trapped-bolt-virtual-leak",
+              "label": "Trapped-bolt virtual leak (elevated m/z 28 N₂ with zero He/O₂ response and saturating RoR plateau)"
+            },
+            {
+              "value": "cryostat-mli-radiation-short",
+              "label": "Cryostat MLI radiation short (77 K shield > 85 K, heat leak > 350 mW, boil-off > 0.25 L/h; UHV clean)"
+            }
+          ]
+        },
+        {
+          "name": "corrective_action",
+          "label": "Corrective action & disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "confirm-uhv-rga-and-cryostat-within-spec-and-release-for-lab-run",
+              "label": "Confirm UHV base pressure, RGA, and cryostat boil-off pass QA and release for teaching run"
+            },
+            {
+              "value": "vent-dry-n2-replace-copper-cf-gasket-and-reverify-he-rga-leak-rate",
+              "label": "Vent with dry N₂, replace leaking copper ConFlat gasket, torque flange evenly, and re-verify He RGA"
+            },
+            {
+              "value": "replace-blind-fastener-with-vented-uhv-bolt-and-reverify-pumpdown-tail",
+              "label": "Replace unvented blind-hole fastener with slotted/vented UHV bolt and re-verify pumpdown & RoR"
+            },
+            {
+              "value": "inspect-cryostat-mli-blanket-isolation-clear-thermal-short-and-reverify-boiloff",
+              "label": "Warm safely, clear cryostat MLI thermal-shield short/touch, and re-verify 77 K shield & boil-off"
+            },
+            {
+              "value": "increase-bakeout-temperature-above-rating-and-ignore-rga-air-peaks",
+              "label": "Overheat chamber bakeout above viewport ratings and ignore RGA air peaks"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "uhv-interlocks-and-scope-verified",
+      "severity": "critical",
+      "description": "Verify UHV viewport implosion shield, turbo backing interlock, cryostat burst-disc relief manifold, and non-operational scope.",
+      "rationale": "Vacuum implosion and cryogenic overpressure hazards require verified mechanical shields, relief paths, and clear educational scope.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Mandatory UHV & cryogenic bench safety gate."
+      }
+    },
+    {
+      "id": "roughing-turbo-crossover-checked",
+      "severity": "critical",
+      "description": "Execute roughing-to-turbo crossover inside 10–80 mTorr to record pumpdown base pressure (≤ 10 nTorr) and turbo load.",
+      "rationale": "Crossing over inside the rated molecular-transition window avoids oil backstreaming and viscous rotor overload.",
+      "source": {
+        "kind": "cited",
+        "source_id": "ppfv-nist-vacuum",
+        "location": "Roughing-to-turbomolecular crossover pressure bounds"
+      }
+    },
+    {
+      "id": "rga-mass-spectrum-scanned",
+      "severity": "critical",
+      "description": "Scan RGA m/z 4 (He), 18 (H₂O), 28 (N₂), and 32 (O₂) with external He probe inside 50–90 eV.",
+      "rationale": "Quadrupole partial pressures plus helium spray cleanly separate external real air leaks from trapped virtual-leak pockets.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mspb-nist-msdc",
+        "location": "RGA electron-impact spectral interpretation for He, H₂O, N₂, and O₂"
+      }
+    },
+    {
+      "id": "chamber-bakeout-ramp-verified",
+      "severity": "critical",
+      "description": "Verify chamber bakeout ramp inside 110–150 °C to confirm H₂O desorption (≤ 4 nTorr) vs. persistent leak load.",
+      "rationale": "Thermal bakeout strips adsorbed water monolayers so persistent pressure hangs are not misattributed to unbaked walls.",
+      "source": {
+        "kind": "cited",
+        "source_id": "ppfv-mit-22-611j",
+        "location": "Thermal bakeout conditioning of UHV plasma and physics vessels"
+      }
+    },
+    {
+      "id": "cryostat-mli-shield-audited",
+      "severity": "major",
+      "description": "Audit cryostat 77 K radiation shield (≤ 85 K), MLI heat leak (≤ 350 mW), and LHe boil-off (≤ 0.25 L/h).",
+      "rationale": "Monitoring thermal-shield temperature alongside clean UHV vacuum isolates conductive/radiative MLI shorts from vacuum loss.",
+      "source": {
+        "kind": "cited",
+        "source_id": "cmfc-mit-2-092",
+        "location": "Thermal-shield conduction and radiation heat-load modeling"
+      }
+    },
+    {
+      "id": "rate-of-rise-isolation-checked",
+      "severity": "major",
+      "description": "Perform gate-valve isolation rate-of-rise check (≤ 5 nTorr/min) and evaluate linear vs. saturating curve shape.",
+      "rationale": "Real external leaks produce linear sustained pressure rise, whereas finite trapped pockets show saturating-plateau decay.",
+      "source": {
+        "kind": "cited",
+        "source_id": "ppfv-nist-vacuum",
+        "location": "Rate-of-rise pressure-isolation diagnostic linearity"
+      }
+    },
+    {
+      "id": "uhv-valves-closed-and-parked-safe",
+      "severity": "critical",
+      "description": "Power OFF RGA filament, close UHV gate/roughing valves, and park vacuum/cryostat bench in safe standby before submitting.",
+      "rationale": "Leaving hot RGA filaments energized risks burnout on venting and open valves risk contaminating conditioned chambers.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Safe UHV & RGA shutdown gate."
+      }
+    },
+    {
+      "id": "uhv-fault-classified",
+      "severity": "major",
+      "description": "Classify the hidden UHV/cryostat state (none, flange real air leak, trapped-bolt virtual leak, or cryostat MLI radiation short) accurately.",
+      "rationale": "Flange gaskets, blind-hole bolts, and cryostat MLI blankets require completely different physical teardown procedures.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Diagnostic synthesis across pumpdown, RGA, bakeout, RoR, and cryostat heat load."
+      }
+    },
+    {
+      "id": "corrective-action-matched",
+      "severity": "critical",
+      "description": "Select the matching corrective action after completing all safe diagnostics and safe standby park.",
+      "rationale": "Mismatched repairs fail to restore UHV base pressure or superconducting cryostat hold time.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Critical safe-disposition gate."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "ppfv-nist-vacuum",
+      "use": "Vacuum-metrology reference for roughing-to-turbo crossover, UHV base pressure, He leak detection, and rate-of-rise diagnostics."
+    },
+    {
+      "source_id": "ppfv-mit-22-611j",
+      "use": "Plasma/vacuum chamber reference for thermal bakeout conditioning and cryogenic magnet vacuum infrastructure."
+    },
+    {
+      "source_id": "cmfc-mit-2-092",
+      "use": "Heat-transfer and multiphysics reference for cryostat MLI radiation-shield thermal shorts and conductive bridges."
+    },
+    {
+      "source_id": "cblb-nist-fluids",
+      "use": "Cryogenic-fluid reference for helium latent heat of vaporization and LHe boil-off rate calculation."
+    },
+    {
+      "source_id": "mspb-nist-msdc",
+      "use": "Quadrupole mass-spectrometry reference for RGA m/z 4, 18, 28, and 32 partial-pressure interpretation."
+    }
+  ],
+  "limitations": [
+    "Strictly a synthetic educational vacuum and cryogenics model — non-operational, NOT pressure-vessel safety certification, NOT superconducting magnet quench engineering, NOT liquid-helium cryogen safety authorization, and NOT fusion-facility commissioning.",
+    "Uses compact analytical pumpdown, partial-pressure, and lumped MLI thermal-load models rather than direct-simulation Monte Carlo (DSMC) molecular flow or coupled cryo-structural finite-element solvers.",
+    "Real UHV and liquid-helium cryostat servicing requires qualified vacuum/cryogenics personnel, verified pressure-relief engineering, O₂-deficiency monitoring, and OEM lockout procedures."
+  ]
+}

@@ -56,14 +56,18 @@ instances around lazy `<Suspense>` routes and `CourseWorkspace` sub-tabs
 lazy `CourseWorkspace` sub-views: `AssessmentPlanView`, `CaseStudio`,
 `GradebookView`, `GradedAssessment`, `PracticeAssessmentView`, and
 `ReviewQueueView`, cutting the `CourseWorkspace` request waterfall from `7 -> 2`
-on overview and `7 -> 4` on lessons) and unified client export helpers
-(`downloadFile.ts`). It supports guest/account sessions, version-pinned
-enrollment, safe KaTeX-capable lesson reading across all 102 partial packages,
-24 Goal-Driven Degree Tracks, 11 curriculum pathways, 79 Study Tools (across 4 UI
-categories with per-tool Study Tools chunk loading so `facilitiesCoreTools` and
-`facilitiesEnergyNuclearTools` are loaded individually for the selected tool and
-every lazy tool chunk stays `< 65 kB` raw), and 44 Bench Practice simulations
-across 11 lazy WCAG 2.1 SC 1.4.11 SVG chunks.
+on overview and `7 -> 4` on lessons), modularized `DegreeTrackExplorer` extracted
+from `CourseCatalog.tsx`, and unified client export helpers
+(`downloadFile.ts`, `flashcardExport.ts`). It supports guest/account sessions,
+version-pinned enrollment, safe KaTeX-capable lesson reading across all 106
+partial packages, 26 Goal-Driven Degree Tracks, 11 curriculum pathways, 83 Study
+Tools (across 4 UI categories split into 7 internal lazy chunks—`foundationalMathPhysicsTools`,
+`foundationalChemAnalyticalTools`, `regenerativeBioTools`,
+`regenerativeDeliveryTissueTools`, `autonomousTools`, `facilitiesCoreTools`, and
+`facilitiesEnergyNuclearTools`—so every lazy tool chunk stays `< 55 kB` raw,
+with client-side `"Pin baseline"` comparison curve overlay and side-by-side
+output delta table), and 47 Bench Practice simulations across 12 lazy WCAG 2.1
+SC 1.4.11 SVG chunks (`wave20FrontierHardwareViews.tsx`).
 
 Implemented learner and instructor workflows include:
 - **`Assessment`:** single-choice, multiple-select, numeric (with a non-leaky
@@ -74,20 +78,27 @@ Implemented learner and instructor workflows include:
   graph (with non-blocking inline axis-bounds validation), and bounded CSV
   numeric-table formative submissions, plus versioned graded-assignment
   submissions where configured, layered feedback, and learner appeal requests.
+- **`CourseWorkspace`:** `"Degree tracks containing this course"` badges,
+  `"Unlocks next"` downstream navigation, live prerequisite readiness chips, and
+  cycle-safe transitive prerequisite path disclosure (`computePrerequisiteClosure`
+  in `curriculumGraph.ts`).
 - **`CaseStudio`:** self-assessed case prompts and saved private drafts with
-  Markdown copy/download export across all 102 packages.
+  Markdown copy/download export across all 106 packages.
 - **`DailyReviewHub` (`#/review`) and per-course `ReviewQueueView`:** spaced
   retrieval scheduling via `GET /api/v1/reviews` (server-scoped repeatable
   `?course_id=` degree-track and course filters plus `?limit=` batch cap) and
-  `/api/v1/reviews/{course_id}`. `DailyReviewHub` (also reachable via `Daily
-  review` in `QuickJumpDialog`) enables Focus Mode by default (toggleable to the
-  full list view) with focus restoration and `Space` reveal / `1`–`4` rate
+  `/api/v1/reviews/{course_id}`, plus Anki-compatible TSV and JSON flashcard
+  export (`flashcardExport.ts`, with spreadsheet-formula sanitization and
+  non-credentialing limitations metadata). `DailyReviewHub` (also reachable via
+  `Daily review` in `QuickJumpDialog`) enables Focus Mode by default (toggleable
+  to the full list view) with focus restoration and `Space` reveal / `1`–`4` rate
   shortcuts; per-course `ReviewQueueView` offers opt-in Focus Mode with `Space`
   reveal and `1`–`4` rate shortcuts.
 - **`MyLearningView`:** powered by enriched `GET /api/v1/learning/summary`,
   showing `"Start daily review"`, `"X / Y lessons marked read"` progress,
-  `"X / Y practice items attempted"`, `"Continue reading"` links, degree-track
-  progress cards, and bookmarks.
+  `"X / Y practice items attempted"`, `"X / Y objectives (provisional practice
+  indicator)"` (`provisional_mastered_objectives` / `total_objectives`),
+  `"Continue reading"` links, degree-track progress cards, and bookmarks.
 - **`InstructorReview`:** operator-provisioned appeal review queue with
   separate immutable score-adjustment recording for formative and graded work.
 - **`NotebookView` and `AccountPanel`:** cross-course literal case-insensitive
@@ -98,7 +109,7 @@ Session cookies are HttpOnly. Mutations use the API-issued CSRF token;
 authentication and account ownership are enforced by the backend.
 
 A read mark is a learner self-report. A correct practice result does not assess
-reasoning, mastery, transfer, or course completion. All 102 live catalog
+reasoning, mastery, transfer, or course completion. All 106 live catalog
 packages remain formative-only (`0` shipped graded assignments), so the current
 gradebook aggregates practice evidence and does not display a weighted semester
 course grade. Timed exams, late-penalty policies, objective mastery models,
@@ -107,9 +118,11 @@ milestones. Content maturity and omissions remain visible.
 
 Vitest exercises the Markdown boundary, keyboard-focusable code blocks,
 numerical value/unit/sig-fig validation, symbolic variable chips and syntax
-pre-checks, graph bounds validation, Daily Review Hub and Focus Mode shortcuts,
-disabled non-enrolled submission, result-versus-reasoning feedback, maturity
-labels/filtering, live-region accessibility, and CSRF request behavior.
+pre-checks, graph bounds validation, Daily Review Hub, Anki TSV/JSON flashcard
+exports, Focus Mode shortcuts, transitive prerequisite closure, Study Tools
+baseline comparison overlays, disabled non-enrolled submission,
+result-versus-reasoning feedback, maturity labels/filtering, live-region
+accessibility, and CSRF request behavior.
 Playwright exercises real saved enrollment/submission/feedback/notes/progress/
 Daily Review Hub workflows, guest-to-account preservation, export/deletion,
 public DTO answer exclusion, working package-local lesson links, and axe WCAG

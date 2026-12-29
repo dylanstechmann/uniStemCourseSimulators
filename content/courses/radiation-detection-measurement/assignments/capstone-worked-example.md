@@ -12,7 +12,7 @@ The five synthetic screens are: dead-time-corrected net rate $n \ge 0.50$ cps; e
 - With $\tau = 20\,\mu$s, $m_g\tau = 5.0\times 10^{-5} < 1$ and $m_b\tau = 2.0\times 10^{-5} < 1$. The corrected rates are $r_g = 2.500125$ cps and $r_b = 1.000020$ cps, so the corrected net rate is $n = 1.500105$ cps (pass, $\ge 0.50$).
 - Activity $A = n/(\varepsilon P_\gamma) = 1.500105/(0.25\times 0.85) = 7.05932$ Bq (pass, $\le 8.0$).
 - Broad-beam transmission $T_B = 1.15\,e^{-0.196\times 8.0} = 0.2397$ (pass, $\le 0.25$).
-- Blank expectation for the 600 s gross count is $\mu_b = 1.000020\times 600 = 600.012$; $V = 600.012(1+1) = 1200.024$; $L_d = 116.68$ counts and $\mathrm{MDA} = 0.91513$ Bq (pass, $\le 3.0$). The activity 7.059 Bq exceeds this MDA.
+- Blank expectation for the 600 s gross count is $\mu_b = 1.000020\times 600 = 600.012$; $V = 600.012(1+1) = 1200.024$; $L_d = 116.68$ counts and $\mathrm{MDA} = 0.91514$ Bq (pass, $\le 3.0$). The activity 7.059 Bq exceeds this MDA.
 - Decay-heat proxy $P_{\mathrm{proxy}} = 1.0\times 10^{12} \times 7.05932 \times 1.332 \times 1 \times 1.602\times 10^{-13} = 1.5065$ W (pass, $\le 4.0$).
 
 R_DET_1 satisfies all five synthetic algebraic screens.
@@ -22,7 +22,7 @@ R_DET_1 satisfies all five synthetic algebraic screens.
 - Gross 2100/600 s ($m_g = 3.5$ cps) minus background 2000/600 s ($m_b = 3.3333$ cps) gives $r = 0.1667$ cps ($\sigma_r = 0.1067$ cps). Correcting both rates with 60 $\mu$s gives $r_g = 3.500735$ cps and $r_b = 3.334000$ cps, so the corrected net rate is $n = 0.166735$ cps, which fails the 0.50 cps screen.
 - Activity $A = 0.166735/(0.08\times 0.50) = 4.16838$ Bq (pass, $\le 8.0$).
 - Broad-beam transmission $T_B = 1.10\,e^{-0.196\times 2.0} = 0.7433$ (fails, $> 0.25$).
-- Blank expectation $\mu_b = 3.334000\times 600 = 2000.4$ gives $V = 4000.8$; $L_d = 210.79$ counts and $\mathrm{MDA} = 8.7837$ Bq (fails, $> 3.0$). The activity 4.168 Bq is below this MDA, so it would be reported as an upper bound rather than a detection.
+- Blank expectation $\mu_b = 3.334000\times 600 = 2000.4$ gives $V = 4000.8$; $L_d = 210.81$ counts and $\mathrm{MDA} = 8.7837$ Bq (fails, $> 3.0$). The activity 4.168 Bq is below this MDA, so it would be reported as an upper bound rather than a detection.
 - Decay-heat proxy $P_{\mathrm{proxy}} = 0.8895$ W (pass, $\le 4.0$).
 
 R_DET_2 fails the rate, transmission and MDA screens while passing activity and heat. The audit reports this per-link pattern instead of a single aggregate score.

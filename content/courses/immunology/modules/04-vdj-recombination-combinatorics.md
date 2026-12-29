@@ -72,7 +72,7 @@ Consider synthetic locus `SynthVDJ-4` with $V_H = 40$, $D_H = 25$, $J_H = 6$ (he
 1. **Combinatorial germline diversity:**
    $$N_{\text{comb}} = (40 \times 25 \times 6) \times (35 \times 5) = 6000 \times 175 = 1.050 \times 10^6.$$
 2. **Junctional expansion:** Adding $L_N = 6$ heavy and $L_{N,L} = 2$ light random nucleotides multiplies raw nucleotide space by $4^8 = 65536$ to $N_{\text{total}} = 6.881 \times 10^{10}$.
-3. **Shannon entropy with GC bias:** With $p_G = p_C = 0.35$ and $p_A = p_T = 0.15$, $H_{\text{base}} = -2(0.35\log_2 0.35 + 0.15\log_2 0.15) = 1.881\text{ bits/nt}$. Across 8 bases plus $\log_2(1.050 \times 10^6) = 20.00\text{ bits}$, $H_{\text{total}} = 20.00 + 8(1.881) = 35.05\text{ bits}$ ($N_{\text{eff}} = 2^{35.05} = 3.55 \times 10^{10}$, nearly half the uniform ceiling).
+3. **Shannon entropy with GC bias:** With $p_G = p_C = 0.35$ and $p_A = p_T = 0.15$, $H_{\text{base}} = -2(0.35\log_2 0.35 + 0.15\log_2 0.15) = 1.881\text{ bits/nt}$. Across 8 bases plus $\log_2(1.050 \times 10^6) = 20.00\text{ bits}$, $H_{\text{total}} = 20.00 + 8(1.881) = 35.05\text{ bits}$ ($N_{\text{eff}} = 2^{35.05} = 3.56 \times 10^{10}$, about half the uniform ceiling).
 4. **Diploid survival and genomic footprint:** At $p_1 = 0.30$, $P_{\text{prod}} = 1 - (1 - 0.30)^2 = 0.5100$, and $(1 - 0.30)/(2 - 0.30) = 41.2\%$ of surviving cells carry one non-productive heavy allele.
 5. **Repertoire sampling:** Sampling $N_{\text{cells}} = 4.0 \times 10^7$ naive clones across $M = 1.0 \times 10^8$ specificities covers $f_{\text{sampled}} = 1 - e^{-0.40} = 0.3297$.
 

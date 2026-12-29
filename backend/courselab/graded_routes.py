@@ -277,7 +277,7 @@ def submit_graded_assessment(
         for question in questions:
             question_id = question["id"]
             answer = body.responses[question_id]
-            result = grade(question, answer)
+            result = grade(question, answer, allow_precision_hint=False)
             earned += result.score
             normalized_responses[question_id] = answer.model_dump(exclude_none=True)
             item_results.append(

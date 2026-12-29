@@ -13,7 +13,9 @@ from courselab import content as content_module
 from courselab import enrollments as enrollments_module
 from courselab import retrieval_routes as retrieval_module
 from courselab.content import ContentRepository
-from courselab.db import CardReview, Enrollment, Progress, now
+from courselab.db import Appeal, AppealReview, Attempt, CardReview, Enrollment, Progress, now
+from courselab.evidence import BestQuestionAttempt
+from courselab.evidence_queries import best_attempts_by_course_and_question
 from courselab.retrieval import current_card_reviews
 from tests._helpers import bump_mtime, count_sql
 
@@ -135,6 +137,8 @@ def test_learning_summary_enrolled_zero_progress(enrolled):
                 "total_cards": 1,
                 "attempted_questions": 0,
                 "total_questions": 7,
+                "provisional_mastered_objectives": 0,
+                "total_objectives": 4,
                 "next_lesson_id": "lesson-one",
                 "next_lesson_title": "Experiment",
             }
@@ -349,6 +353,8 @@ def test_learning_summary_ignores_deleted_lessons_and_missing_courses(app, enrol
                 "total_cards": 1,
                 "attempted_questions": 0,
                 "total_questions": 7,
+                "provisional_mastered_objectives": 0,
+                "total_objectives": 4,
                 "next_lesson_id": "lesson-one",
                 "next_lesson_title": "Experiment",
             }
@@ -392,6 +398,8 @@ def test_learning_summary_skips_outdated_content_version_until_upgraded(app, enr
                 "total_cards": 1,
                 "attempted_questions": 0,
                 "total_questions": 7,
+                "provisional_mastered_objectives": 0,
+                "total_objectives": 4,
                 "next_lesson_id": None,
                 "next_lesson_title": None,
             }
@@ -418,6 +426,8 @@ def test_learning_summary_skips_outdated_content_version_until_upgraded(app, enr
         "total_cards": 1,
         "attempted_questions": 0,
         "total_questions": 7,
+        "provisional_mastered_objectives": 0,
+        "total_objectives": 4,
         "next_lesson_id": None,
         "next_lesson_title": None,
     }
@@ -431,6 +441,8 @@ def test_learning_summary_skips_outdated_content_version_until_upgraded(app, enr
         "total_cards": 1,
         "attempted_questions": 0,
         "total_questions": 7,
+        "provisional_mastered_objectives": 0,
+        "total_objectives": 4,
         "next_lesson_id": "lesson-one",
         "next_lesson_title": "Experiment",
     }
@@ -494,7 +506,8 @@ def test_learning_summary_isolates_multiple_users(app, content_root):
         assert user_a.post("/api/v1/enrollments", json={"course_id": "test-course"}).status_code == 201
         assert user_b.post("/api/v1/enrollments", json={"course_id": "test-course"}).status_code == 201
 
-        # User B marks 2 lessons completed and schedules 2 cards.
+        # User B marks 2 lessons completed, schedules 2 cards, and completes an objective
+        # via attempts + an adjusted instructor appeal override.
         assert user_b.patch("/api/v1/progress/test-course/lesson-one", json={"completed": True}).status_code == 200
         assert user_b.patch("/api/v1/progress/test-course/lesson-two", json={"completed": True}).status_code == 200
         assert (
@@ -507,8 +520,47 @@ def test_learning_summary_isolates_multiple_users(app, content_root):
             ).status_code
             == 201
         )
+        assert (
+            user_b.post(
+                "/api/v1/courses/test-course/questions/numeric/attempts",
+                json={"response": "80 μmol/min"},
+            ).status_code
+            == 201
+        )
+        assert (
+            user_b.post(
+                "/api/v1/courses/test-course/questions/multi/attempts",
+                json={"response": [0, 1, 2]},
+            ).status_code
+            == 201
+        )
+        b_choice_wrong = user_b.post(
+            "/api/v1/courses/test-course/questions/choice/attempts",
+            json={"response": 1},
+        )
+        assert b_choice_wrong.status_code == 201
+        b_user_id = b_session["user"]["id"]
+        with app.state.sessions() as db:
+            appeal = Appeal(
+                attempt_id=b_choice_wrong.json()["id"],
+                user_id=b_user_id,
+                reason="Equivalent rationale verified by instructor.",
+            )
+            db.add(appeal)
+            db.flush()
+            db.add(
+                AppealReview(
+                    appeal_id=appeal.id,
+                    reviewer_user_id=None,
+                    reviewer_email="instructor@example.com",
+                    decision="adjusted",
+                    review_note="Awarding full practice points after review.",
+                    override_score=2.0,
+                )
+            )
+            db.commit()
 
-        # User A's summary remains completely unaffected by User B.
+        # User A's summary remains completely unaffected by User B's attempts and appeal override.
         summary_a = user_a.get("/api/v1/learning/summary").json()["courses"][0]
         assert summary_a == {
             "course_id": "test-course",
@@ -520,6 +572,8 @@ def test_learning_summary_isolates_multiple_users(app, content_root):
             "total_cards": 3,
             "attempted_questions": 0,
             "total_questions": 7,
+            "provisional_mastered_objectives": 0,
+            "total_objectives": 4,
             "next_lesson_id": "lesson-one",
             "next_lesson_title": "Experiment",
         }
@@ -533,11 +587,14 @@ def test_learning_summary_isolates_multiple_users(app, content_root):
             "new_cards": 1,
             "scheduled_cards": 2,
             "total_cards": 3,
-            "attempted_questions": 0,
+            "attempted_questions": 3,
             "total_questions": 7,
+            "provisional_mastered_objectives": 1,
+            "total_objectives": 4,
             "next_lesson_id": "lesson-three",
             "next_lesson_title": "Standards",
         }
+        _assert_gradebook_objective_parity(user_b, "test-course")
 
 
 def test_learning_summary_attempted_questions_next_lesson_and_version_isolation(
@@ -744,6 +801,13 @@ def test_course_summary_metadata_cache_hit_invalidation_and_lock_free_manifest(c
     assert meta1.published_question_ids == frozenset(
         {"choice", "numeric", "multi", "symbolic", "data", "structured", "graph"}
     )
+    assert meta1.authored_objective_ids == (
+        "objective",
+        "symbolic-objective",
+        "data-objective",
+        "structured-objective",
+    )
+    assert len(meta1.question_objective_specs) == 7
     assert reads == [
         "course.json",
         "question-banks/retrieval-cards.json",
@@ -821,3 +885,293 @@ def test_current_card_reviews_lives_in_retrieval_domain_module():
     reviews = [_StubReview("aaa"), _StubReview("bbb"), _StubReview("aaa")]
     assert len(current_card_reviews(reviews, "aaa")) == 2
     assert not hasattr(enrollments_module, "current_card_reviews")
+
+
+def _assert_gradebook_objective_parity(client: TestClient, course_id: str) -> dict:
+    gradebook = client.get(f"/api/v1/gradebook/{course_id}").json()
+    summary_courses = client.get("/api/v1/learning/summary").json()["courses"]
+    entry = next(item for item in summary_courses if item["course_id"] == course_id)
+    expected_total = len(gradebook["objective_evidence"])
+    expected_mastered = sum(
+        1
+        for evidence in gradebook["objective_evidence"].values()
+        if evidence["status"] == "provisional_practice_mastery"
+    )
+    assert entry["total_objectives"] == expected_total
+    assert entry["provisional_mastered_objectives"] == expected_mastered
+    return entry
+
+
+def test_learning_summary_provisional_objectives_match_gradebook_with_overrides_and_version_isolation(
+    app, enrolled, content_root
+):
+    # Enroll a second course to confirm per-course isolation alongside SQL ROW_NUMBER() collapse.
+    _clone_fixture_course(content_root, "second-course")
+    assert enrolled.post("/api/v1/enrollments", json={"course_id": "second-course"}).status_code == 201
+
+    # Baseline: 0 mastered of 4 authored objectives on both courses.
+    entry0 = _assert_gradebook_objective_parity(enrolled, "test-course")
+    assert entry0["provisional_mastered_objectives"] == 0
+    assert entry0["total_objectives"] == 4
+    second0 = _assert_gradebook_objective_parity(enrolled, "second-course")
+    assert second0["attempted_questions"] == 0
+    assert second0["provisional_mastered_objectives"] == 0
+
+    # Multiple retries on "numeric" (wrong 0 -> right 1 -> wrong 0) must collapse in SQL to best score 1.
+    assert (
+        enrolled.post(
+            "/api/v1/courses/test-course/questions/numeric/attempts",
+            json={"response": "10 μmol/min"},
+        ).status_code
+        == 201
+    )
+    assert (
+        enrolled.post(
+            "/api/v1/courses/test-course/questions/numeric/attempts",
+            json={"response": "80 μmol/min"},
+        ).status_code
+        == 201
+    )
+    assert (
+        enrolled.post(
+            "/api/v1/courses/test-course/questions/numeric/attempts",
+            json={"response": "20 μmol/min"},
+        ).status_code
+        == 201
+    )
+    entry1 = _assert_gradebook_objective_parity(enrolled, "test-course")
+    assert entry1["attempted_questions"] == 1
+    assert entry1["provisional_mastered_objectives"] == 0
+
+    # Complete all 3 items for "objective" with < 80% performance (choice wrong twice 0/2, numeric 1/1, multi 3/3 -> 4/6 = 66.7%).
+    choice_wrong = enrolled.post(
+        "/api/v1/courses/test-course/questions/choice/attempts",
+        json={"response": 1},
+    )
+    assert choice_wrong.status_code == 201
+    choice_attempt_id = choice_wrong.json()["id"]
+    assert (
+        enrolled.post(
+            "/api/v1/courses/test-course/questions/choice/attempts",
+            json={"response": 1},
+        ).status_code
+        == 201
+    )
+    assert (
+        enrolled.post(
+            "/api/v1/courses/test-course/questions/multi/attempts",
+            json={"response": [0, 1, 2]},
+        ).status_code
+        == 201
+    )
+    entry2 = _assert_gradebook_objective_parity(enrolled, "test-course")
+    assert entry2["attempted_questions"] == 3
+    assert entry2["provisional_mastered_objectives"] == 0
+
+    # Upheld appeal review (no override_score) leaves provisional_mastered_objectives at 0.
+    user_id = enrolled.get("/api/v1/auth/session").json()["user"]["id"]
+    with app.state.sessions() as db:
+        appeal = Appeal(
+            attempt_id=choice_attempt_id,
+            user_id=user_id,
+            reason="Instructor verified equivalent vehicle-control rationale.",
+        )
+        db.add(appeal)
+        db.flush()
+        review = AppealReview(
+            appeal_id=appeal.id,
+            reviewer_user_id=None,
+            reviewer_email="instructor@example.com",
+            decision="upheld",
+            review_note="Automatic scoring confirmed on first check.",
+            override_score=None,
+        )
+        db.add(review)
+        db.commit()
+        review_id = review.id
+
+    entry_upheld = _assert_gradebook_objective_parity(enrolled, "test-course")
+    assert entry_upheld["provisional_mastered_objectives"] == 0
+
+    # Adjusted instructor appeal review lifts the first choice attempt from 0 -> 2 (beating the unadjusted 0 retry)
+    # so SQL ROW_NUMBER() selects the adjusted 2.0 row (6/6 = 100%) -> provisional_practice_mastery!
+    with app.state.sessions() as db:
+        stored_review = db.get(AppealReview, review_id)
+        stored_review.decision = "adjusted"
+        stored_review.override_score = 2.0
+        stored_review.review_note = "Awarding full practice points after review."
+        db.commit()
+
+    # Submit failing attempts on "numeric", "choice", and "multi" for second-course alongside
+    # test-course's passing/overridden attempts to verify per-course SQL partition isolation.
+    assert (
+        enrolled.post(
+            "/api/v1/courses/second-course/questions/numeric/attempts",
+            json={"response": "10 μmol/min"},
+        ).status_code
+        == 201
+    )
+    assert (
+        enrolled.post(
+            "/api/v1/courses/second-course/questions/choice/attempts",
+            json={"response": 1},
+        ).status_code
+        == 201
+    )
+    assert (
+        enrolled.post(
+            "/api/v1/courses/second-course/questions/multi/attempts",
+            json={"response": [3]},
+        ).status_code
+        == 201
+    )
+
+    # Still strictly 6 SQL queries across 2 enrolled courses with retries and adjusted appeal joins!
+    with count_sql(app.state.engine) as statements:
+        summary_after_override = enrolled.get("/api/v1/learning/summary")
+    assert summary_after_override.status_code == 200
+    assert len(statements) == 6
+
+    entry3 = _assert_gradebook_objective_parity(enrolled, "test-course")
+    assert entry3["attempted_questions"] == 3
+    assert entry3["provisional_mastered_objectives"] == 1
+    assert entry3["total_objectives"] == 4
+    second3 = _assert_gradebook_objective_parity(enrolled, "second-course")
+    assert second3["attempted_questions"] == 3
+    assert second3["provisional_mastered_objectives"] == 0
+
+    # Adding an authored objective with no tagged questions increases total_objectives to 5 ("no_items").
+    manifest_path = content_root / "courses" / "test-course" / "course.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["lesson_objectives"].append(
+        {"id": "uncovered-objective", "description": "Untagged objective", "bloom": "evaluate"}
+    )
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    bump_mtime(manifest_path)
+
+    entry4 = _assert_gradebook_objective_parity(enrolled, "test-course")
+    assert entry4["provisional_mastered_objectives"] == 1
+    assert entry4["total_objectives"] == 5
+
+    # Upgrading course version isolates prior version's mastered objectives back to 0.
+    manifest["version"] = "0.2.0"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    bump_mtime(manifest_path)
+    assert enrolled.put("/api/v1/enrollments/test-course/version").status_code == 200
+
+    entry5 = _assert_gradebook_objective_parity(enrolled, "test-course")
+    assert entry5["provisional_mastered_objectives"] == 0
+    assert entry5["total_objectives"] == 5
+
+
+def test_learning_summary_preserves_distinct_objective_id_snapshots_on_same_question_version(
+    app, enrolled, content_root
+):
+    course_dir = content_root / "courses" / "test-course"
+    manifest_path = course_dir / "course.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest["lesson_objectives"] = [
+        {"id": "obj-1", "description": "Primary objective", "bloom": "analyze"},
+        {"id": "obj-2", "description": "Added objective without version bump", "bloom": "apply"},
+    ]
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    bump_mtime(manifest_path)
+
+    practice_path = course_dir / "question-banks" / "practice.json"
+    practice = json.loads(practice_path.read_text(encoding="utf-8"))
+    for question in practice["questions"]:
+        if question["id"] in {"choice", "numeric", "multi"}:
+            question["objective_ids"] = ["obj-1", "obj-2"]
+    practice_path.write_text(json.dumps(practice), encoding="utf-8")
+    bump_mtime(practice_path)
+
+    # Attempt numeric (1/1; 2 sig figs via "80.") and partial multi (2/3) tagged with both ["obj-1", "obj-2"].
+    numeric_attempt = enrolled.post(
+        "/api/v1/courses/test-course/questions/numeric/attempts",
+        json={"response": "80. μmol/min"},
+    )
+    assert numeric_attempt.status_code == 201
+    assert numeric_attempt.json()["score"] == 1.0
+    partial_multi = enrolled.post(
+        "/api/v1/courses/test-course/questions/multi/attempts",
+        json={"response": [0, 1]},
+    )
+    assert partial_multi.status_code == 201
+    assert partial_multi.json()["score"] == 2.0
+
+    # Insert three attempts on "choice" on the SAME (course_id, question_id, content_version):
+    # - Higher-scoring snapshot ["obj-1"] (2.0/2.0)
+    # - Lower-scoring snapshot ["obj-1", "obj-2"] (1.0/2.0)
+    # - Identical-tag retry ["obj-1", "obj-2"] (0.0/2.0) that must collapse in SQL.
+    user_id = enrolled.get("/api/v1/auth/session").json()["user"]["id"]
+    base_time = now()
+    with app.state.sessions() as db:
+        db.add_all(
+            [
+                Attempt(
+                    user_id=user_id,
+                    course_id="test-course",
+                    question_id="choice",
+                    content_version="0.1.0",
+                    response={"response": 0},
+                    score=2.0,
+                    max_score=2.0,
+                    result={"correct": True},
+                    objective_ids=["obj-1"],
+                    created_at=base_time,
+                ),
+                Attempt(
+                    user_id=user_id,
+                    course_id="test-course",
+                    question_id="choice",
+                    content_version="0.1.0",
+                    response={"response": 0},
+                    score=1.0,
+                    max_score=2.0,
+                    result={"correct": False},
+                    objective_ids=["obj-1", "obj-2"],
+                    created_at=base_time + timedelta(seconds=1),
+                ),
+                Attempt(
+                    user_id=user_id,
+                    course_id="test-course",
+                    question_id="choice",
+                    content_version="0.1.0",
+                    response={"response": 1},
+                    score=0.0,
+                    max_score=2.0,
+                    result={"correct": False},
+                    objective_ids=["obj-1", "obj-2"],
+                    created_at=base_time + timedelta(seconds=2),
+                ),
+            ]
+        )
+        db.commit()
+
+    # Step 1: obj-1 uses 2.0 -> 5/6 = 83.3% (mastered); obj-2 uses 1.0 -> 4/6 = 66.7% (needs_practice).
+    entry1 = _assert_gradebook_objective_parity(enrolled, "test-course")
+    assert entry1["attempted_questions"] == 3
+    assert entry1["provisional_mastered_objectives"] == 1
+
+    # Step 2: Retrying multi for full 3/3 lifts obj-2 to 5/6 = 83.3% (mastered), proving the
+    # lower-scoring ["obj-1", "obj-2"] snapshot on "choice" survived SQL collapse alongside ["obj-1"].
+    assert (
+        enrolled.post(
+            "/api/v1/courses/test-course/questions/multi/attempts",
+            json={"response": [0, 1, 2]},
+        ).status_code
+        == 201
+    )
+    entry2 = _assert_gradebook_objective_parity(enrolled, "test-course")
+    assert entry2["attempted_questions"] == 3
+    assert entry2["provisional_mastered_objectives"] == 2
+
+    # Direct query verification: identical-tag retry collapsed, distinct snapshots survived in best-score order.
+    with app.state.sessions() as db:
+        best_by_course = best_attempts_by_course_and_question(
+            db, user_id, [("test-course", "0.1.0")]
+        )
+    assert best_by_course["test-course"]["choice"] == [
+        BestQuestionAttempt(effective_score=2.0, max_score=2.0, objective_ids=("obj-1",)),
+        BestQuestionAttempt(effective_score=1.0, max_score=2.0, objective_ids=("obj-1", "obj-2")),
+    ]

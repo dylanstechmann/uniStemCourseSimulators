@@ -725,10 +725,12 @@ def test_real_repository_exposes_degree_tracks_and_expanded_course_routes():
         "track-geroscience-epigenetics-longevity-systems",
         "track-bioanalytical-proteomics-cryopreservation",
         "track-plasma-fusion-vacuum-cryogenic-engineering",
+        "track-neuroscience-neural-engineering-brain-longevity",
+        "track-computational-engineering-rf-multiphysics-simulation",
     ]
     assert [track.track_group for track in curriculum.degree_tracks[:4]] == ["mission"] * 4
-    assert [track.track_group for track in curriculum.degree_tracks[4:]] == ["discipline"] * 20
-    assert len(repository.catalog()) == 102
+    assert [track.track_group for track in curriculum.degree_tracks[4:]] == ["discipline"] * 22
+    assert len(repository.catalog()) == 106
     for track in curriculum.degree_tracks:
         assert track.track_group in ("mission", "discipline")
         disclaimer = track.non_credential_disclaimer.lower()
@@ -741,7 +743,7 @@ def test_real_repository_exposes_degree_tracks_and_expanded_course_routes():
 
     expected_packages = {
         "biophysics": (
-            "0.4.0",
+            "0.4.1",
             16,
             6,
             [
@@ -751,7 +753,7 @@ def test_real_repository_exposes_degree_tracks_and_expanded_course_routes():
             ],
         ),
         "nanomedicine": (
-            "0.3.0",
+            "0.3.1",
             17,
             6,
             [
@@ -759,8 +761,8 @@ def test_real_repository_exposes_degree_tracks_and_expanded_course_routes():
                 "assignments/nanocarrier-candidates.csv",
             ],
         ),
-        "biomaterials": ("0.7.1", 26, 7, ["assignments/implant-fabrication-candidates.csv"]),
-        "materials-science": ("0.4.0", 14, None, []),
+        "biomaterials": ("0.7.2", 26, 7, ["assignments/implant-fabrication-candidates.csv"]),
+        "materials-science": ("0.5.1", 14, None, []),
     }
     for course_id, (version, lesson_count, case_count, resources) in expected_packages.items():
         course = repository.course(course_id)

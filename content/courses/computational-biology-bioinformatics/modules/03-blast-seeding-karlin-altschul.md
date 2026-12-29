@@ -76,7 +76,7 @@ Alternatively directly from raw score: $E = 0.134 \times 1.0 \times 10^{10} \tim
    If the synthetic database grows $4$-fold to $n' = 1.6 \times 10^{8}$ while the same alignment is found, the bit score $S' = 53.37$ bits is **unchanged**, whereas the $E$-value quadruples to $E_{\mathrm{new}} = 4 \times 8.60 \times 10^{-7} = 3.44 \times 10^{-6}$. To recover the original $E$-value in a $4$-fold larger database, the alignment requires $\log_2(4) = 2$ additional bits of score.
 
 4. **Non-overlapping seed detection bound:**
-   For a $60$-bp conserved DNA segment with $p = 0.85$ per-base identity and exact word length $w = 10$ ($b = 60/10 = 6$ disjoint blocks), the probability of matching a single $10$-mer is $0.85^{10} = 0.1969$, so the disjoint-block lower bound on having at least one seed hit is $1 - (1 - 0.1969)^6 = 0.7315$ ($73.2\%$). Shortening $w$ to $6$ ($b = 10$ blocks) raises the single-word probability to $0.85^6 = 0.3771$ and the bound to $1 - (1 - 0.3771)^{10} = 0.9912$ ($99.1\%$), at the cost of a $4^{4} = 256$-fold increase in random seed hits.
+   For a $60$-bp conserved DNA segment with $p = 0.85$ per-base identity and exact word length $w = 10$ ($b = 60/10 = 6$ disjoint blocks), the probability of matching a single $10$-mer is $0.85^{10} = 0.1969$, so the disjoint-block lower bound on having at least one seed hit is $1 - (1 - 0.1969)^6 = 0.7317$ ($73.2\%$). Shortening $w$ to $6$ ($b = 10$ blocks) raises the single-word probability to $0.85^6 = 0.3771$ and the bound to $1 - (1 - 0.3771)^{10} = 0.9912$ ($99.1\%$), at the cost of a $4^{4} = 256$-fold increase in random seed hits.
 
 ## Regimes, model breakdown and non-clinical scope
 

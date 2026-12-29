@@ -76,22 +76,22 @@ Analyze a synthetic abrupt $300\ \mathrm{K}$ silicon PN junction ($n_i = 1.00 \t
 
 2. **Total depletion width and asymmetric penetration:** Using $1/N_a + 1/N_d = 1.00 \times 10^{-17} + 1.00 \times 10^{-16} = 1.10 \times 10^{-16}\ \mathrm{cm}^3$ and total barrier $V_{bi} + V_R = 4.7738\ \mathrm{V}$:
    $$
-   W = \sqrt{\frac{2(1.03594 \times 10^{-12})}{1.60218 \times 10^{-19}}\,(1.10 \times 10^{-16})\,(4.7738)} = \sqrt{6.7985 \times 10^{-9}} = 8.245 \times 10^{-5}\ \mathrm{cm} = 0.8245\ \mu\mathrm{m}.
+   W = \sqrt{\frac{2(1.03594 \times 10^{-12})}{1.60218 \times 10^{-19}}\,(1.10 \times 10^{-16})\,(4.7738)} = \sqrt{6.7906 \times 10^{-9}} = 8.241 \times 10^{-5}\ \mathrm{cm} = 0.8241\ \mu\mathrm{m}.
    $$
    Partitioning by space-charge neutrality assigns $90.9\%$ of the depletion span to the lightly doped n-side and only $9.1\%$ to the heavily doped p-side:
    $$
-   x_n = W\,\frac{N_a}{N_a + N_d} = 0.8245\left(\frac{10}{11}\right) = 0.7495\ \mu\mathrm{m}, \qquad x_p = 0.8245\left(\frac{1}{11}\right) = 0.0750\ \mu\mathrm{m}.
+   x_n = W\,\frac{N_a}{N_a + N_d} = 0.8241\left(\frac{10}{11}\right) = 0.7492\ \mu\mathrm{m}, \qquad x_p = 0.8241\left(\frac{1}{11}\right) = 0.0749\ \mu\mathrm{m}.
    $$
 
-3. **Peak junction electric field:** Using the triangular field integral identity with $W = 0.8245 \times 10^{-6}\ \mathrm{m}$:
+3. **Peak junction electric field:** Using the triangular field integral identity with $W = 0.8241 \times 10^{-6}\ \mathrm{m}$:
    $$
-   |\mathcal{E}_{\max}| = \frac{2(4.7738\ \mathrm{V})}{0.8245 \times 10^{-6}\ \mathrm{m}} = 1.158 \times 10^7\ \mathrm{V/m} = 11.58\ \mathrm{MV/m}.
+   |\mathcal{E}_{\max}| = \frac{2(4.7738\ \mathrm{V})}{0.8241 \times 10^{-6}\ \mathrm{m}} = 1.159 \times 10^7\ \mathrm{V/m} = 11.59\ \mathrm{MV/m}.
    $$
-   Since $11.58\ \mathrm{MV/m}$ sits well below silicon's typical avalanche critical field ($\sim 30\text{–}40\ \mathrm{MV/m}$ at $10^{16}\ \mathrm{cm}^{-3}$), this junction remains safely away from reverse breakdown at $V_R = 4.00\ \mathrm{V}$.
+   Since $11.59\ \mathrm{MV/m}$ sits well below silicon's typical avalanche critical field ($\sim 30\text{–}40\ \mathrm{MV/m}$ at $10^{16}\ \mathrm{cm}^{-3}$), this junction remains safely away from reverse breakdown at $V_R = 4.00\ \mathrm{V}$.
 
 4. **Small-signal depletion capacitance:** Converting directly in CGS/cm units:
    $$
-   C_j = \frac{A \varepsilon_s}{W} = \frac{(0.0100\ \mathrm{cm}^2)(1.03594 \times 10^{-12}\ \mathrm{C/(V\cdot cm)})}{8.245 \times 10^{-5}\ \mathrm{cm}} = 1.2564 \times 10^{-10}\ \mathrm{C/V} = 125.6\ \mathrm{pC/V}\ (125.6\ \mathrm{pF}).
+   C_j = \frac{A \varepsilon_s}{W} = \frac{(0.0100\ \mathrm{cm}^2)(1.03594 \times 10^{-12}\ \mathrm{C/(V\cdot cm)})}{8.241 \times 10^{-5}\ \mathrm{cm}} = 1.2571 \times 10^{-10}\ \mathrm{C/V} = 125.7\ \mathrm{pC/V}\ (125.7\ \mathrm{pF}).
    $$
 
 ## Regimes and model breakdown

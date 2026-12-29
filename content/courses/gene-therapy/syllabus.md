@@ -1,6 +1,6 @@
 # Gene Therapy
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.4.0.**
 
 Quantitative gene-therapy engineering and vector biology linking expression-cassette packaging capacity limits, Langmuir receptor entry and Poisson multiplicity of infection (MOI), Poisson versus Negative Binomial vector copy-number (VCN) statistics, episomal mitotic dilution versus integrative persistence, RNAi/RISC catalysis, ionizable LNP endosomal escape bottlenecks, CRISPR-Cas9 R-loop specificity and NHEJ/HDR competition, base and prime editing yields, ddPCR/qPCR Poisson quantification, Beer–Lambert UV empty/full capsid deconvolution, innate/adaptive vector immunity concepts, off-target NGS binomial power, synthetic assay-trace reconciliation, and coupled vector-QC screening across synthetic models.
 
@@ -34,13 +34,13 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 9 | [ddPCR & qPCR Titer Quantification: Poisson Partitioning, Amplification Efficiency & Dynamic Range](modules/09-ddpcr-qpcr-poisson-titer.md) | 7 | 5 |
 | 10 | [Capsid Stoichiometry, Empty/Full Mass Balances & UV A_260/A_280 Deconvolution](modules/10-capsid-stoichiometry-empty-full-mass-balance.md) | 9 | 5 |
 | 11 | [Innate & Adaptive Vector Immunity Concepts: TLR Sensing, Neutralizing Antibodies & Clearance Coupling](modules/11-innate-adaptive-vector-immunity-models.md) | 7 | 5 |
-| 12 | [Off-Target Editing Detection: Binomial Sequencing Sensitivity, UMI Collapsing & Statistical Power](modules/12-off-target-ngs-binomial-power.md); [Virtual Lab: Synthetic ddPCR Titer, Empty/Full Capsid & Off-Target NGS Reconciliation](labs/vector-assay-traces-lab.md) | 13 | 9 |
+| 12 | [Off-Target Editing Detection: Binomial Sequencing Sensitivity, UMI Collapsing & Statistical Power](modules/12-off-target-ngs-binomial-power.md); [Virtual Lab: Synthetic ddPCR Titer, Empty/Full Capsid & Off-Target NGS Reconciliation](labs/vector-assay-traces-lab.md) | 14 | 9 |
 | 13 | [Coupled Vector Design Trade-Offs: Packaging, MOI/VCN Window, Capsid Purity & Off-Target Constraints](modules/13-coupled-vector-design-tradeoffs.md); [Coupled Vector-QC & Synthetic Cassette Screening Project Guide (Optional, Ungraded)](assignments/vector-qc-audit-project-guide.md) | 12 | 8 |
-| 14 | [Cumulative Quantitative Synthesis: End-to-End Vector Mass Balance, Editing Partition & Assay Power](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Model Identifiability & Confounding in Synthetic Gene-Delivery Assays](modules/15-model-identifiability-case-analysis.md) | 12 | 8 |
+| 14 | [Cumulative Quantitative Synthesis: End-to-End Vector Mass Balance, Editing Partition & Assay Power](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Model Identifiability & Confounding in Synthetic Gene-Delivery Assays](modules/15-model-identifiability-case-analysis.md) | 13 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (modules 01–12 deepened to MIT 20.320/20.410 first-principles KaTeX derivation rigor with quantitative scaling tables and experimental confounders), 118 public practice items (numeric, AST-allowlisted symbolic, fixed-axis interactive graph, data interpretation, multiple-select, and single-choice items, including 12 derivation-level numeric items and 34 preserved seeded `authored-variants-v1` variants), 80 retrieval cards, 1 synthetic CSV ddPCR/qPCR/UV/NGS virtual lab (`labs/vector-assay-traces-lab.md`), 1 optional vector-QC audit project guide (`assignments/vector-qc-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative-only practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.0, formative-only): 17 modules/lessons (modules 01–12 deepened to MIT 20.320/20.410 first-principles KaTeX derivation rigor with quantitative scaling tables and experimental confounders), 120 public practice items (numeric, AST-allowlisted symbolic, fixed-axis interactive graph, structured analytic-rubric, data interpretation, multiple-select, and single-choice items, including 12 derivation-level numeric items and 34 preserved seeded `authored-variants-v1` variants), 80 retrieval cards, 1 synthetic CSV ddPCR/qPCR/UV/NGS virtual lab (`labs/vector-assay-traces-lab.md`), 1 optional vector-QC audit project guide (`assignments/vector-qc-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative-only practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

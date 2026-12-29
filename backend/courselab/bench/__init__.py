@@ -25,6 +25,9 @@ from .cleanroom_hepa_cascade_triage import CleanroomHepaCascadeTriageModel
 from .concrete_rebar_qa_triage import ConcreteRebarQaTriageModel
 from .contamination import ContaminationDiagnosis
 from .cryopreservation import CryopreservationRun
+from .cryopreservation_vitrification_triage import (
+    CryopreservationVitrificationTriageModel,
+)
 from .ddpcr_vector_triage import DdpcrVectorTriage
 from .dls_colloid_triage import DlsColloidTriageModel
 from .elisa_assay_triage import ElisaAssayTriageModel
@@ -49,6 +52,7 @@ from .passaging import AdherentPassage
 from .pipette import PipetteVerification
 from .plate_count import AerobicPlateCount
 from .power_converter_buck_triage import PowerConverterBuckTriageModel
+from .rf_vna_emi_triage import RfVnaEmiTriageModel
 from .robotics_kalman_compliance_triage import (
     RoboticsKalmanComplianceTriageModel,
 )
@@ -58,6 +62,7 @@ from .semiconductor_mosfet_photodiode_triage import (
 from .shielding_interlock_audit import SyntheticShieldingInterlockAudit
 from .tensile_rosette_triage import TensileRosetteTriage
 from .thermal_hydraulics_triage import ThermalHydraulicsLoopTriage
+from .uhv_rga_cryostat_triage import UhvRgaCryostatTriageModel
 from .water_ro_uv_triage import WaterRoUvTriageModel
 
 MODELS: dict[str, type[ProtocolModel]] = {
@@ -80,6 +85,8 @@ MODELS: dict[str, type[ProtocolModel]] = {
         PowerConverterBuckTriageModel, BiomedicalImagingPhantomTriageModel,
         CatalyticPackedBedTriageModel, MassSpecEsiTriageModel,
         RoboticsKalmanComplianceTriageModel,
+        CryopreservationVitrificationTriageModel,
+        UhvRgaCryostatTriageModel, RfVnaEmiTriageModel,
     )
 }
 

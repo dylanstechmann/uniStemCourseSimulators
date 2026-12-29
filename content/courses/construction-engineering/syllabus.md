@@ -1,6 +1,6 @@
 # Construction Engineering, Structural Systems & Site Infrastructure
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.3.1.**
 
 Quantitative civil and construction engineering connecting structural load paths, shallow-foundation bearing capacity, 1D consolidation settlement, reinforced concrete and steel framing, cementitious hydration durability, mass-haul earthwork accounting, site hydrology, building-envelope hygrothermal balances, prefabrication tolerance stacks, rigging stability, CPM scheduling, site utility hydraulics, and earned-value tracking across synthetic models.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 16 modules/lessons (modules 01–12 deepened to university first-principles KaTeX derivation rigor with quantitative scaling tables and field confounders), 112 public practice items (numeric preserving 16 seeded `authored-variants-v1` variants, symbolic, interactive graph, data interpretation, multiple-select, and single-choice), 76 retrieval cards, 1 synthetic structural/site CSV lab (`labs/construction-structural-site-lab.md`), 1 optional modular facility audit project guide (`assignments/modular-facility-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative-only practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.1, formative-only): 16 modules/lessons (modules 01–12 deepened to university first-principles KaTeX derivation rigor with quantitative scaling tables and field confounders), 112 public practice items (numeric preserving 16 seeded `authored-variants-v1` variants, symbolic, interactive graph, data interpretation, multiple-select, and single-choice), 76 retrieval cards, 1 synthetic structural/site CSV lab (`labs/construction-structural-site-lab.md`), 1 optional modular facility audit project guide (`assignments/modular-facility-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative-only practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

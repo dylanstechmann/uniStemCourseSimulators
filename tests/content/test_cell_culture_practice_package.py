@@ -302,7 +302,7 @@ def test_honest_partial_scope_and_policy():
         "cell-culture-practice-1", "cell-culture-practice-4", "cell-culture-practice-2", "cell-culture-practice-3",
         "cell-culture-practice-5", "cell-culture-practice-6", "cell-culture-practice-7", "cell-culture-practice-8"]
     assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]) == (
-        "0.7.0", "partial", {"status": "unreviewed", "reviewed_version": None, "reviewers": []})
+        "0.7.1", "partial", {"status": "unreviewed", "reviewed_version": None, "reviewers": []})
     assert MANIFEST["grading_policy"]["mode"] == "formative-only" and not MANIFEST["grading_policy"]["categories"]
     assert [a["mode"] for a in MANIFEST["assessments"]] == ["practice"] * 8
     assert MANIFEST["duration"]["instructional_weeks"] == 8
@@ -539,7 +539,7 @@ def test_phase_b_history_is_preserved_in_the_joint_release():
     stated(history[0]["summary"], "lessons 5 and 6 jointly in Phase B", "72 items and 92 practice points",
            "24 cards and six cases", "Partial, unreviewed and formative-only")
     assert [entry["version"] for entry in MANIFEST["history"]] == [
-        "0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0"
+        "0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.7.1"
     ]
 
 
@@ -933,7 +933,7 @@ def test_records_reading_case_sources_and_no_simulator_boundary():
     assert "#/bench/" not in json.dumps(module)
     stated(RECORDS_READING, "no bench protocol and no simulator model")
     protocol_files = list((ROOT / "content/bench/protocols").glob("*.json"))
-    assert len(protocol_files) == 44
+    assert len(protocol_files) == 47
     assert all("records" not in path.name and "traceability" not in path.name for path in protocol_files)
     case = next(case for case in CASES if case["id"] == "cell-culture-practice-8:case")
     stated(case["rubric"][0]["criterion"], "log₂(2.40/0.60) = 2", "12.0")

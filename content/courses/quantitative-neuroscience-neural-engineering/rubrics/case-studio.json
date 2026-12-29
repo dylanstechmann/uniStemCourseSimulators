@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "course_id": "quantitative-neuroscience-neural-engineering",
+  "cases": [
+    {
+      "id": "quantitative-neuroscience-neural-engineering:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 13). Build the five-link synthetic multiscale neural biophysics screening pipeline for assignments/capstone-rehearsal.csv and assignments/capstone-candidates.csv: compute Link 1 passive cable length constant lambda, retained somatic fraction V_frac, and time constant tau_m; Link 2 electrode thermal noise v_n,elec, quadrature total noise v_tot, monopolar peak V_pk, and spike-sorting SNR; Link 3 optogenetic activation depth z_max and Pennes bio-heat rise delta_T; Link 4 glymphatic+BBB steady monomer C_ss and washout half-life t_1/2; and Link 5 open-hardware 8-channel rig capital BOM and amortized per-session cost C_sess. Document SI conversions and synthetic-original provenance.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "quantitative-neuroscience-neural-engineering-15-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I verified SI conversions across um to m, nA to A, V to mV, s to ms, W to K, 1/h, and synthetic CU, implementing all five coupled screening equations accurately.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I separated dual-sided sub-conditions across every link (cable V_frac and tau_m; recording SNR and v_tot; optogenetics z_max and delta_T; aging clearance C_ss and t_1/2; capital BOM and per-session cost).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I tagged all records synthetic-original and documented every idealizing biophysical assumption explicitly.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "quantitative-neuroscience-neural-engineering:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 13). Reconcile rehearsal configurations R_NEURO_1 and R_NEURO_2 against all five synthetic screens and confirm exact numerical agreement with assignments/capstone-worked-example.md. Explain physically why R_NEURO_2 clears cable (58.47%, 20.00 ms) and optogenetics (1.198 mm, 0.700 K) yet fails recording (v_tot = 0.01712 mV > 0.0150 mV, SNR = 3.99 < 6.00), aging clearance (C_ss = 20.00 nM > 16.0 nM, t_1/2 = 3.851 h > 3.00 h), and economics (7500 CU BOM, 55.50 CU/session).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "quantitative-neuroscience-neural-engineering-15-objective-1",
+        "quantitative-neuroscience-neural-engineering-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced every quantitative metric for R_NEURO_1 and R_NEURO_2 within rounding against assignments/capstone-worked-example.md.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I emitted independent per-link pass/fail flags without collapsing unrelated physical failure modes into one composite score.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I traced R_NEURO_2's failures directly to high 2.5 MOhm electrode impedance and 140 um neuron separation, impaired 0.180 1/h total clearance, and oversized 7500 CU rig BOM.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "quantitative-neuroscience-neural-engineering:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link screening table for evaluation candidates P_NEURO_1 through P_NEURO_4, confirm P_NEURO_2 as the unique all-pass configuration, and diagnose each failing candidate's bottlenecks (including P_NEURO_4 clearing the 6000 CU capital BOM ceiling at 5000 CU yet failing the 45.0 CU/session benchmark at 55.00 CU/session).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "quantitative-neuroscience-neural-engineering-15-objective-2",
+        "quantitative-neuroscience-neural-engineering-14-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed all five links accurately for P_NEURO_1 through P_NEURO_4 and confirmed P_NEURO_2 as the unique all-pass bench.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I distinguished P_NEURO_1's thin-dendrite cable and BOM failures, P_NEURO_3's blue-light optogenetics and aging-clearance failures, and P_NEURO_4's distant-probe SNR, bio-heat, and per-session amortization failures.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I documented key parametric elasticities across Poiseuille r^4 clearance, log-depth vs linear bio-heat, and glial 1/r + sqrt(R_e) SNR coupling.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "quantitative-neuroscience-neural-engineering:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 13). Run a coupled multiscale sensitivity and identifiability audit on baseline R_NEURO_1: apply chronic glial encapsulation (4x R_e and 2x r), narrow perivascular radius by -25% (0.75^4 Poiseuille scaling on k_glym), and boost optical power by +60%; identify every threshold crossing from pass to fail, and explain why a single-concentration nucleation reading leaves (k, n_c) rank-1 degenerate.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "quantitative-neuroscience-neural-engineering-15-objective-2",
+        "quantitative-neuroscience-neural-engineering-16-objective-2",
+        "quantitative-neuroscience-neural-engineering-17-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I quantified SNR collapsing from 13.59 to 4.216 (glial scar), C_ss rising from 12.00 to 20.34 nM (-25% perivascular radius), and delta_T rising from 0.700 to 1.120 K (+60% optical power), flagging all three threshold breaches.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I contrasted Poiseuille +4 elasticity and linear +1 thermal elasticity against weak logarithmic optical depth elasticity (+0.33).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I diagnosed rank-1 (k, n_c) nucleation degeneracy at single C_0 = 10.0 nM and specified multi-concentration seed-controlled orthogonal probes.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "quantitative-neuroscience-neural-engineering:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Author the scope and non-clinical limitations memo: state at least two physical model idealizations (for example, passive cable ignoring active dendritic Ca2+/Na+ spikes, 1/r monopole neglecting finite soma geometry, 1D Beer-Lambert ignoring conical fiber divergence, or single-compartment clearance omitting bound fibrillar plateaus), propose a concrete computational analytical bound for each, and explicitly disclaim clinical neurology, diagnostic EEG/MRI, human neurosurgery, implantable neural devices, IEC 60601 / FDA / IDE / IRB certification, academic credit, and HR credentialing.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "quantitative-neuroscience-neural-engineering-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I documented at least two explicit biophysical idealizations in the five-link synthetic neural biophysics audit.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed a concrete computational bounding check or sensitivity test for each idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed clinical neurology, diagnostic EEG/MRI, human neurosurgery, neural implants, IEC 60601 or FDA/IDE/IRB certification, academic credit, and HR credentialing.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "quantitative-neuroscience-neural-engineering:case",
+      "prompt": "A synthetic brain-aging proteostasis calibration at single monomer concentration C_0 = 10.0 nM logs instantaneous nucleation hazard rate r_meas = 0.0400 1/h (noise floor sigma_r = 0.0020 1/h), equally matched by quadratic Model M1 (r_1 = 0.000400 C^2) and cubic autocatalytic Model M2 (r_2 = 0.0000400 C^3), alongside a single steady DC cable length-constant ratio V(x_0)/V_0 and a suspect 40-120 Hz gamma power burst on an 8-channel open-hardware EEG trace. Prove via sensitivity Jacobian rank why single-point measurements leave nucleation (k, n_c) and cable (R_m, R_i) rank-1 degenerate (det F = 0); compute M1-vs-M2 discrimination at C = 16.0 nM (30.72 sigma) and C = 10.5 nM (1.10 sigma); design minimal orthogonal probes (multi-concentration seed-controlled assays, tau_m or R_infinity paired with lambda) plus multi-channel neural-vs-mains/EMG/motion artifact discrimination checks; carry M2's conservative 0.643 h horizon at 16.0 nM under unresolved ambiguity; and close with an explicit non-clinical, non-diagnostic, non-implant, zero FDA/IRB scope audit.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "quantitative-neuroscience-neural-engineering-13-objective-3",
+        "quantitative-neuroscience-neural-engineering-16-objective-3",
+        "quantitative-neuroscience-neural-engineering-17-objective-1",
+        "quantitative-neuroscience-neural-engineering-17-objective-2",
+        "quantitative-neuroscience-neural-engineering-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I proved Jacobian rank-1 deficiency and Fisher singularity (det F = 0) for single-concentration nucleation (k, n_c) and steady DC passive cable attenuation (R_m, R_i).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I computed M1 vs M2 predictions at C = 16.0 nM (0.10240 vs 0.16384 1/h, gap 0.06144, 30.72 sigma) and C = 10.5 nM (0.04410 vs 0.04631 1/h, gap 0.002205, 1.10 sigma) against sigma_r = 0.0020 1/h.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I designed minimal orthogonal probes (multi-C + seed-free controls; tau_m or R_infinity alongside lambda) and multi-channel neural-vs-mains/EMG/motion artifact checks.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I carried M2's conservative 0.643 h horizon (vs M1's 1.029 h at 16.0 nM) and explicitly disclaimed clinical neurology, diagnostic EEG/MRI, human implants, FDA/IDE/IRB certification, and academic credit.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

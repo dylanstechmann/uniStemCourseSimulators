@@ -361,7 +361,7 @@ def test_package_structure_sources_objectives_and_non_clinical_disclaimers():
     assert MANIFEST["title"] == "Computational Biology, Bioinformatics & Systems Modeling"
     assert MANIFEST["domain"] == "Life sciences"
     assert MANIFEST["level"] == "Year 3"
-    assert MANIFEST["version"] == "0.2.0"
+    assert MANIFEST["version"] == "0.2.1"
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["license"] == "CC-BY-4.0"
     assert MANIFEST["review"]["status"] == "unreviewed"

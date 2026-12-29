@@ -1,0 +1,7 @@
+run_id,data_status,cores_P,sync_mode,t_makespan_ms,speedup,notes
+D1,synthetic-original,1,lock_free_dag,96.00,1.000,clean serial baseline establishing total DAG work T1 = 96.00 ms
+D2,synthetic-original,2,lock_free_dag,56.00,1.714,clean lock-free work-stealing schedule on 2 cores
+D3,synthetic-original,4,lock_free_dag,36.00,2.667,clean lock-free work-stealing schedule on 4 cores
+D4,synthetic-original,5,lock_free_dag,,,dropped scheduler trace frame on 5 cores; preserve blank and do not impute
+D5,synthetic-original,10,lock_free_dag,24.00,4.000,clean lock-free work-stealing schedule approaching span ceiling T_inf = 16.00 ms
+D6,synthetic-original,10,global_mutex_false_sharing,72.00,1.333,global mutex serialization and cache-line false-sharing breakdown running 3x slower than lock-free D5

@@ -110,12 +110,13 @@ def load_coverage_rows() -> list[dict[str, str]]:
 
 
 def test_manifest_version_schedule_lesson_23_and_archived_snapshot() -> None:
-    assert MANIFEST["version"] == "0.13.0"
+    assert MANIFEST["version"] == "0.13.1"
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
-    assert MANIFEST["history"][-5]["version"] == "0.9.0"
-    assert "evidence" in MANIFEST["history"][-5]["summary"].lower()
+    history_by_version = {entry["version"]: entry for entry in MANIFEST["history"]}
+    assert "0.9.0" in history_by_version
+    assert "evidence" in history_by_version["0.9.0"]["summary"].lower()
     assert COVERAGE_RESOURCE in MANIFEST["learner_resources"]
     assert all((COURSE / path).is_file() for path in MANIFEST["learner_resources"])
 
@@ -158,7 +159,7 @@ def test_manifest_version_schedule_lesson_23_and_archived_snapshot() -> None:
     }
 
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.13.0." in syllabus
+    assert "Version: 0.13.1." in syllabus
     assert "28 lessons, 135 public practice items, 99 retrieval cards" in syllabus
     assert "settlement-004-longevity-coverage.csv" in syllabus
 

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { errorMessage } from "../api";
 import { benchProtocolsForCourse } from "../benchCatalog";
+import { prefersReducedMotion } from "../motion";
 import { studyToolsForCourse } from "../studyToolCatalog";
 import type {
   Appeal,
@@ -26,11 +27,8 @@ export interface LessonSequenceLink {
 function jumpToSection(targetId: string) {
   const element = document.getElementById(targetId);
   if (!element) return;
-  const prefersReducedMotion =
-    typeof window.matchMedia === "function" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   element.scrollIntoView?.({
-    behavior: prefersReducedMotion ? "auto" : "smooth",
+    behavior: prefersReducedMotion() ? "auto" : "smooth",
   });
   element.focus?.({ preventScroll: true });
 }

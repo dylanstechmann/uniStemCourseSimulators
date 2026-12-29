@@ -225,6 +225,8 @@ export interface LearningCourseSummary {
   total_cards: number;
   attempted_questions: number;
   total_questions: number;
+  provisional_mastered_objectives?: number;
+  total_objectives?: number;
   next_lesson_id: string | null;
   next_lesson_title: string | null;
 }

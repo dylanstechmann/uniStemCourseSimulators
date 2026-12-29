@@ -1,4 +1,4 @@
-"""Medicinal Chemistry 0.3.0 package validation, provenance, CSV & independent recalculations."""
+"""Medicinal Chemistry 0.4.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -14,7 +14,10 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
-from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
+from tests.content._symbolic_graph_helpers import (
+    assert_structured_rubric_items,
+    assert_symbolic_and_graph_items,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/medicinal-chemistry"
@@ -428,7 +431,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_medicinal_chemistry_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.4.1", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -438,7 +441,7 @@ def test_medicinal_chemistry_package_structure_provenance_and_exclusions():
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert all("course_outcome_ids" in obj for obj in MANIFEST["lesson_objectives"])
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 120 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 34
 
     expected_num_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}
@@ -457,6 +460,7 @@ def test_medicinal_chemistry_package_structure_provenance_and_exclusions():
     assert sum(1 for q in BANK.values() if q["type"] == "multiple_select") == 17
     assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
     assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 2
     for assessment in MANIFEST["assessments"]:
         if assessment["question_ids"]:
             assert assessment["points"] == sum(
@@ -703,5 +707,15 @@ def test_medicinal_chemistry_symbolic_and_graph_items_grade():
         (
             f"{CID}-2:graph-ligand-efficiency-vs-heavy-atoms",
             f"{CID}-1:graph-receptor-occupancy-vs-normalized-concentration",
+        ),
+    )
+
+
+def test_medicinal_chemistry_structured_items_grade_full_partial_and_wrong():
+    assert_structured_rubric_items(
+        BANK,
+        (
+            f"{CID}-13:sar-adme-trace-reconciliation-audit-structured",
+            f"{CID}-16:assay-artifact-identifiability-audit-structured",
         ),
     )

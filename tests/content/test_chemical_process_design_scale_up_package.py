@@ -1,4 +1,4 @@
-"""Independent checks for Chemical Process Design & Scale-Up (0.3.0).
+"""Independent checks for Chemical Process Design & Scale-Up (0.5.0).
 
 All 54 base numeric answers, 54 authored variants, and 3 data-interpretation
 items (6 numeric fields) are recomputed from first principles, with
@@ -24,6 +24,7 @@ from referencing import Registry, Resource
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
 from courselab.variants import resolve_variant
+from tests.content._symbolic_graph_helpers import assert_structured_rubric_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/chemical-process-design-scale-up"
@@ -342,8 +343,8 @@ DATA_INTERPRETATION_020 = {
 
 
 def test_structure_assessment_links_and_generated_schemas():
-    assert (MANIFEST["title"], MANIFEST["version"]) == ("Chemical Process Design & Scale-Up", "0.4.0")
-    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0", "0.3.0", "0.4.0"]
+    assert (MANIFEST["title"], MANIFEST["version"]) == ("Chemical Process Design & Scale-Up", "0.5.1")
+    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.5.1"]
     assert (MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("partial", "unreviewed")
     assert MANIFEST["license"] == "CC-BY-4.0" and MANIFEST["content_origin"]["kind"] == "original"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
@@ -357,10 +358,11 @@ def test_structure_assessment_links_and_generated_schemas():
     assert len(MANIFEST["outcomes"]) == 14 and len(OBJECTIVES) == 42
     assert len(MANIFEST["modules"]) == 12 and len(LESSONS) == 14
     assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1]
-    assert len(BANK) == 100 and len(CARDS) == 54 and len(CASES) == 6
+    assert len(BANK) == 102 and len(CARDS) == 54 and len(CASES) == 6
     assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
     assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
-    assert sum(q["points"] for q in BANK.values()) == 121
+    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 2
+    assert sum(q["points"] for q in BANK.values()) == 129
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
     assert all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
@@ -369,8 +371,20 @@ def test_structure_assessment_links_and_generated_schemas():
     assert sorted(scheduled) == sorted(lesson["id"] for lesson in LESSONS)
     di_lessons = {f"{CID}-10", f"{CID}-12", f"{CID}-13"}
     core_lessons = {f"{CID}-{n}" for n in [*range(1, 7), *range(8, 14)]}
-    extra_questions = {f"{CID}-1": 1, f"{CID}-9": 2, f"{CID}-11": 1}
-    extra_points = {f"{CID}-1": 1, f"{CID}-9": 4, f"{CID}-11": 3}
+    extra_questions = {
+        f"{CID}-1": 1,
+        f"{CID}-7": 1,
+        f"{CID}-project-guide": 1,
+        f"{CID}-9": 2,
+        f"{CID}-11": 1,
+    }
+    extra_points = {
+        f"{CID}-1": 1,
+        f"{CID}-7": 4,
+        f"{CID}-project-guide": 4,
+        f"{CID}-9": 4,
+        f"{CID}-11": 3,
+    }
     for lesson in LESSONS:
         is_core = lesson["id"] in core_lessons
         assert len(lesson["objectives"]) == 3
@@ -821,3 +835,13 @@ def test_chemical_process_design_scale_up_symbolic_and_graph_items_grade():
         assert wrong_res.correct is False
         assert wrong_res.score == 0
         assert wrong_res.feedback.diagnosis == "graph_coordinates_incorrect"
+
+
+def test_chemical_process_design_scale_up_structured_items_grade():
+    assert_structured_rubric_items(
+        BANK,
+        (
+            f"{CID}-7:evidence-lab-scale-hold-audit-structured",
+            f"{CID}-8:g0-g7-capstone-governance-audit-structured",
+        ),
+    )

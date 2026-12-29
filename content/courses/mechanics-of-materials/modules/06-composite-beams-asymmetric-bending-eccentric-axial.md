@@ -101,8 +101,8 @@ Consider a synthetic composite beam ($b = 60.0\text{ mm}$) formed from a top cop
 1. **Transform copper into equivalent steel ($E_{\text{ref}} = 200\text{ GPa}$):** Modular ratio $n_1 = 120 / 200 = 0.60$, giving transformed copper width $b_{\text{tr},1} = 0.60 \times 60.0 = 36.0\text{ mm}$ ($A_1' = 1080\text{ mm}^2$ at $y_1 = 65.0\text{ mm}$ from bottom) and steel strip $b_2 = 60.0\text{ mm}$ ($A_2 = 3000\text{ mm}^2$ at $y_2 = 25.0\text{ mm}$).
 2. **Modulus-weighted neutral axis:** $\bar{y} = \frac{1080(65.0) + 3000(25.0)}{4080} = 35.588\text{ mm}$.
 3. **Transformed second moment:**
-   $$I_{\text{tr}} = \frac{36(30)^3}{12} + 1080(65 - 35.588)^2 + \frac{60(50)^3}{12} + 3000(25 - 35.588)^2 = 1.9768 \times 10^6\text{ mm}^4.$$
-4. **Extreme-fiber physical stresses:** Bottom steel tension reaches $\sigma_{\text{bot,steel}} = +\frac{10.0 \times 10^6 \times 35.588}{1.9768 \times 10^6} = +180.03\text{ MPa}$; top copper compression reaches $\sigma_{\text{top,Cu}} = -0.60 \times \frac{10.0 \times 10^6 \times (80 - 35.588)}{1.9768 \times 10^6} = -134.80\text{ MPa}$.
+   $$I_{\text{tr}} = \frac{36(30)^3}{12} + 1080(65 - 35.588)^2 + \frac{60(50)^3}{12} + 3000(25 - 35.588)^2 = 1.9766 \times 10^6\text{ mm}^4.$$
+4. **Extreme-fiber physical stresses:** Bottom steel tension reaches $\sigma_{\text{bot,steel}} = +\frac{10.0 \times 10^6 \times 35.588}{1.9766 \times 10^6} = +180.05\text{ MPa}$; top copper compression reaches $\sigma_{\text{top,Cu}} = -0.60 \times \frac{10.0 \times 10^6 \times (80 - 35.588)}{1.9766 \times 10^6} = -134.81\text{ MPa}$.
 
 ## 8. Model Breakdown & Experimental Confounders
 

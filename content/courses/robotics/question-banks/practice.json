@@ -1068,7 +1068,7 @@
       "solution_spec": {
         "answer": 0.3605551275463989,
         "unit": "",
-        "tolerance": 3.6055512754639895e-05,
+        "tolerance": 5e-05,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -1638,7 +1638,7 @@
       "solution_spec": {
         "answer": 0.35355339059327373,
         "unit": "",
-        "tolerance": 3.535533905932738e-05,
+        "tolerance": 5e-05,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -1818,7 +1818,7 @@
       "solution_spec": {
         "answer": 4.4145,
         "unit": "",
-        "tolerance": 0.0004414500000000001,
+        "tolerance": 0.0005,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -1848,7 +1848,7 @@
       "solution_spec": {
         "answer": 4.5695,
         "unit": "",
-        "tolerance": 0.00045694999999999997,
+        "tolerance": 0.0005,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -3529,7 +3529,7 @@
       "solution_spec": {
         "answer": 2.3872271934893776,
         "unit": "",
-        "tolerance": 0.0001,
+        "tolerance": 0.0005,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -3559,7 +3559,7 @@
       "solution_spec": {
         "answer": 0.20944801624396578,
         "unit": "",
-        "tolerance": 1e-05,
+        "tolerance": 5e-05,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -3589,7 +3589,7 @@
       "solution_spec": {
         "answer": 2.0944801624396576,
         "unit": "",
-        "tolerance": 0.0001,
+        "tolerance": 0.0005,
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
@@ -5548,7 +5548,7 @@
       },
       "feedback": {
         "hint": "How should an inconclusive clearance bound be reported?",
-        "solution": "The lower bound is 0.05−0.032−0.005=0.013 m. Strict positivity requires Delta<two(0.05−0.005)/0.32=0.28125 s. Equality leaves zero bound and does not establish strict separation; a nonpositive bound alone is inconclusive about actual collision.",
+        "solution": "The lower bound is 0.05−0.032−0.005=0.013 m. Strict positivity requires Δ < 2(0.05 − 0.005)/0.32 = 0.28125 s. Equality leaves zero bound and does not establish strict separation; a nonpositive bound alone is inconclusive about actual collision.",
         "lesson_ids": [
           "robotics-17"
         ],
@@ -6242,7 +6242,7 @@
       },
       "feedback": {
         "hint": "When does finer sampling help and when does it not?",
-        "solution": "The replacement allowance is 0.75(0.01)+0.25(0.02)=0.0125 m. The new lower bound is 0.01 m, and strict gap threshold two(0.05−0.0125)/0.55, about 0.13636364 s. Refining samples can tighten a bound but cannot remove an overlap from an unchanged path.",
+        "solution": "The replacement allowance is 0.75(0.01)+0.25(0.02)=0.0125 m. The new lower bound is 0.01 m, and the strict gap threshold is 2(0.05 − 0.0125)/0.55, about 0.13636364 s. Refining samples can tighten a bound but cannot remove an overlap from an unchanged path.",
         "lesson_ids": [
           "robotics-20"
         ],
@@ -6444,7 +6444,7 @@
       ],
       "feedback": {
         "hint": "Recompute from the declared half-open intervals and release rule.",
-        "solution": "The synthetic CSV and the declared rules give this value.",
+        "solution": "Intervals are half-open, so a pair conflicts when it shares a zone and max(starts) < min(ends). Zone A: T01 [0, 60) and T02 [45, 105) overlap. Zone B: T03 [120, 180) and T04 [165, 225). Zone C: T05 [240, 300) and T06 [285, 345). Zone D: T07 [360, 420) and T08 [405, 465). That is one pair in each of four zones, 4 pairs in total.",
         "lesson_ids": [
           "robotics-22"
         ],
@@ -6476,7 +6476,7 @@
       ],
       "feedback": {
         "hint": "Recompute from the declared half-open intervals and release rule.",
-        "solution": "The synthetic CSV and the declared rules give this value.",
+        "solution": "4 pairs × 15 min per pair = 60 min.",
         "lesson_ids": [
           "robotics-22"
         ],
@@ -6647,7 +6647,7 @@
       ],
       "feedback": {
         "hint": "Recompute from the declared half-open intervals and release rule.",
-        "solution": "The synthetic CSV and the declared rules give this value.",
+        "solution": "480 − 420 = 60 min idle.",
         "lesson_ids": [
           "robotics-lab-02"
         ],
@@ -6679,7 +6679,7 @@
       ],
       "feedback": {
         "hint": "Recompute from the declared half-open intervals and release rule.",
-        "solution": "The synthetic CSV and the declared rules give this value.",
+        "solution": "4 × 60 = 240 task minutes, and 240/480 × 100% = 50%. This is a naive figure: it does not subtract the time shared with human tasks in the same zone.",
         "lesson_ids": [
           "robotics-lab-02"
         ],
@@ -6711,7 +6711,7 @@
       ],
       "feedback": {
         "hint": "Recompute from the declared half-open intervals and release rule.",
-        "solution": "The synthetic CSV and the declared rules give this value.",
+        "solution": "T02 has incomplete evidence, T04 fails the clearance check, and T05 fails the e-stop check with incomplete evidence. The other rows, T01, T03, T06, T07 and T08, pass all three gates, so 8 − 3 = 5 rows.",
         "lesson_ids": [
           "robotics-lab-02"
         ],

@@ -313,7 +313,7 @@
       },
       "feedback": {
         "hint": "Compute r_c = t_0 / t_c and tan(phi) = r_c cos(alpha) / (1 - r_c sin(alpha)).",
-        "solution": "r_c = 0.500, tan(phi) = 0.500(0.98481)/(1 - 0.08682) = 0.53922, so phi = 28.34 degrees.",
+        "solution": "r_c = 0.500, tan(phi) = 0.500(0.98481)/(1 - 0.08682) = 0.53922, so phi = 28.33 degrees.",
         "lesson_ids": [
           "precision-manufacturing-open-hardware-fabrication-2"
         ],
@@ -356,13 +356,13 @@
     {
       "id": "precision-manufacturing-open-hardware-fabrication-2:orthogonal-shear-strain",
       "type": "numeric",
-      "prompt": "An orthogonal cutting pass operates at rake angle alpha = 10.0 degrees and shear plane angle phi = 28.34 degrees. Calculate the dimensionless primary-zone plastic shear strain gamma_s. Enter the numerical value only.",
+      "prompt": "An orthogonal cutting pass operates at rake angle alpha = 10.0 degrees and shear plane angle phi = 28.33 degrees. Calculate the dimensionless primary-zone plastic shear strain gamma_s. Enter the numerical value only.",
       "points": 1,
       "objective_ids": [
         "precision-manufacturing-open-hardware-fabrication-2-objective-1"
       ],
       "solution_spec": {
-        "answer": 2.185592,
+        "answer": 2.186175,
         "unit": "",
         "tolerance": 0.010928,
         "unit_required": false,
@@ -371,7 +371,7 @@
       },
       "feedback": {
         "hint": "Use gamma_s = cot(phi) + tan(phi - alpha).",
-        "solution": "gamma_s = cot(28.34°) + tan(18.34°) = 1.854 + 0.331 = 2.186.",
+        "solution": "gamma_s = cot(28.33°) + tan(18.33°) = 1.855 + 0.331 = 2.186.",
         "lesson_ids": [
           "precision-manufacturing-open-hardware-fabrication-2"
         ],
@@ -452,7 +452,7 @@
     {
       "id": "precision-manufacturing-open-hardware-fabrication-2:merchant-angle-audit",
       "type": "data_interpretation",
-      "prompt": "Using rake angle alpha = 10.0 degrees and measured tool-chip friction coefficient mu_f = 0.6651 (observed shear angle phi = 28.34 degrees), evaluate Merchant's minimum-energy shear angle prediction.",
+      "prompt": "Using rake angle alpha = 10.0 degrees and measured tool-chip friction coefficient mu_f = 0.6651 (observed shear angle phi = 28.33 degrees), evaluate Merchant's minimum-energy shear angle prediction.",
       "response_fields": [
         {
           "id": "phi_merchant",
@@ -500,7 +500,7 @@
       },
       "feedback": {
         "hint": "Compute beta = arctan(mu_f) in degrees, then phi_M = 45 + alpha/2 - beta/2.",
-        "solution": "beta = 33.63°, giving phi_M = 45 + 5 - 16.82 = 33.19°, about 4.85° above measured 28.34° due to normal-stress sensitivity and sticking friction.",
+        "solution": "beta = 33.63°, giving phi_M = 45 + 5 - 16.82 = 33.19°, about 4.9° above the measured 28.33° due to normal-stress sensitivity and sticking friction.",
         "lesson_ids": [
           "precision-manufacturing-open-hardware-fabrication-2"
         ],

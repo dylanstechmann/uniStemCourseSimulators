@@ -21,6 +21,8 @@ export type StudyToolCurve = {
   caption: string;
   xLabel: string;
   yLabel: string;
+  xUnit?: string;
+  yUnit?: string;
   xMin: number;
   xMax: number;
   yMin: number;
@@ -31,6 +33,15 @@ export type StudyToolCurve = {
   tableHeaders: string[];
   tableRows: string[][];
 };
+
+export function curvesShareAxes(a: StudyToolCurve, b: StudyToolCurve): boolean {
+  return (
+    a.xLabel === b.xLabel &&
+    a.yLabel === b.yLabel &&
+    a.xUnit === b.xUnit &&
+    a.yUnit === b.yUnit
+  );
+}
 
 const SUPERSCRIPT_DIGITS: Record<string, string> = {
   "-": "⁻",
@@ -97,4 +108,22 @@ export function sampleIndices(length: number, count = 6): number[] {
   return Array.from({ length: count }, (_, i) =>
     Math.round((i * (length - 1)) / (count - 1)),
   );
+}
+
+export function curveSeries(
+  label: string,
+  points: CurvePoint[],
+  tone: CurveSeries["tone"] = "primary",
+  style: CurveSeries["style"] = "solid",
+): CurveSeries {
+  return { label, tone, style, points };
+}
+
+export function curveMarker(
+  label: string,
+  x: number,
+  y?: number,
+  tone: CurveMarker["tone"] = "accent",
+): CurveMarker {
+  return y === undefined ? { label, x, tone } : { label, x, y, tone };
 }

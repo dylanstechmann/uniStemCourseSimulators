@@ -1,6 +1,6 @@
 # Biophysics
 
-**Maturity: partial. Version: 0.4.0.**
+**Maturity: partial. Version: 0.4.1.**
 
 Quantitative physical biology connecting statistical thermodynamics, diffusion, polymer elasticity, ionic electrostatics, membrane mechanics, ion-channel transport, molecular motors, reaction-diffusion gradients, optical/single-molecule spectroscopy, and nonequilibrium bounds across synthetic models.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.4.0, formative-only): 16 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative regime tables, and model-breakdown diagnostics), 114 public practice items (numeric, symbolic, interactive graph, structured analytic-rubric, data interpretation, multiple-select, and single-choice), 76 retrieval cards, 1 synthetic single-molecule CSV lab (`labs/biophysics-single-molecule-lab.md`), 1 optional integrative assay project guide (`assignments/biophysics-assay-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.1, formative-only): 16 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative regime tables, and model-breakdown diagnostics), 114 public practice items (numeric, symbolic, interactive graph, structured analytic-rubric, data interpretation, multiple-select, and single-choice), 76 retrieval cards, 1 synthetic single-molecule CSV lab (`labs/biophysics-single-molecule-lab.md`), 1 optional integrative assay project guide (`assignments/biophysics-assay-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

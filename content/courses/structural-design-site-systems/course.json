@@ -6,7 +6,7 @@
   "domain": "Civil and structural engineering",
   "level": "Year 4",
   "maturity": "partial",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -766,7 +766,7 @@
           "id": "structural-design-site-systems-4",
           "title": "Steel Tension, Compression Buckling & Bolted/Welded Connections",
           "reading": "modules/04-steel-buckling-connections.md",
-          "worked_example": "An AISC column (A_g = 9200 mm^2, F_y = 345 MPa, E = 200,000 MPa) at KL/r = 72.0 (< 113.4) buckles inelastically at F_e = 380.77 MPa, F_cr = 236.22 MPa, and phi_c×P_n = 1955.9 kN; at KL/r = 135.0 it shifts to elastic buckling (phi_c×P_n = 787.0 kN). An 8 mm E70 fillet weld requires L_w = 442.0 mm for 540 kN.",
+          "worked_example": "An AISC column (A_g = 9200 mm^2, F_y = 345 MPa, E = 200,000 MPa) at KL/r = 72.0 (< 113.4) buckles inelastically at F_e = 380.77 MPa, F_cr = 236.11 MPa, and phi_c×P_n = 1955.0 kN; at KL/r = 135.0 it shifts to elastic buckling (phi_c×P_n = 787.0 kN). An 8 mm E70 fillet weld requires L_w = 442.0 mm for 540 kN.",
           "objectives": [
             "structural-design-site-systems-4-objective-1",
             "structural-design-site-systems-4-objective-2",
@@ -841,7 +841,7 @@
           "id": "structural-design-site-systems-6",
           "title": "Shallow Foundation Bearing Capacity & 1D Consolidation Settlement",
           "reading": "modules/06-shallow-footing-bearing-consolidation.md",
-          "worked_example": "A 2.60 m square footing (D_f = 1.20 m) with groundwater at base depth z_w = D_f (gamma_dry = 17.5 kN/m^3, gamma' = 9.39 kN/m^3, c' = 15 kPa) yields q_u = 851.88 kPa and allowable load Q_all = 1919.6 kN at FS = 3.00. A 4.00 m OC-to-NC clay layer (sigma'_0 = 100 -> 170 kPa, sigma'_p = 130 kPa) settles 84.53 mm.",
+          "worked_example": "A 2.60 m square footing (D_f = 1.20 m) with groundwater at base depth z_w = D_f (gamma_dry = 17.5 kN/m^3, gamma' = 9.39 kN/m^3, c' = 15 kPa) yields q_u = 851.88 kPa and allowable load Q_all = 1919.6 kN at FS = 3.00. A 4.00 m OC-to-NC clay layer (sigma'_0 = 100 -> 170 kPa, sigma'_p = 130 kPa) settles 84.38 mm.",
           "objectives": [
             "structural-design-site-systems-6-objective-1",
             "structural-design-site-systems-6-objective-2",
@@ -914,7 +914,7 @@
           "id": "structural-design-site-systems-8",
           "title": "Site Grading, Cut-Fill Earthwork Balancing & Stormwater Runoff",
           "reading": "modules/08-site-grading-stormwater-runoff.md",
-          "worked_example": "Constructing an 18,000 m^3 compacted pad at shrinkage factor 0.90 requires 20,000 m^3 bank excavation. A mixed 4.50 ha parcel (composite C×A = 2.545 ha) under 90.0 mm/h storm intensity generates Rational peak Q_p = 0.6363 m^3/s, while CN = 80.0 under 110 mm rain produces SCS runoff depth Q_d = 58.85 mm (2648.3 m^3).",
+          "worked_example": "Constructing an 18,000 m^3 compacted pad at shrinkage factor 0.90 requires 20,000 m^3 bank excavation. A mixed 4.50 ha parcel (composite C×A = 2.545 ha) under 90.0 mm/h storm intensity generates Rational peak Q_p = 0.6363 m^3/s, while CN = 80.0 under 110 mm rain produces SCS runoff depth Q_d = 58.88 mm (2649.4 m^3).",
           "objectives": [
             "structural-design-site-systems-8-objective-1",
             "structural-design-site-systems-8-objective-2",
@@ -1105,7 +1105,7 @@
           "id": "structural-design-site-systems-13",
           "title": "Virtual Lab: Structural-Geotechnical Monitoring & Drainage Trace Reconciliation",
           "reading": "labs/structural-geotech-monitoring-lab.md",
-          "worked_example": "For trace SG01 in structural-geotech-traces.csv, square-footing bearing q_u = 1042.7 kPa (FS_b = 4.010), 1D settlement Delta_H = 62.94 mm, Rankine wall thrust P_a = 55.80 kN/m (FS_SL = 1.724), Rational runoff Q_p = 0.2340 m^3/s, and pore dissipation U_z = 0.391 matches sqrt(4×0.12/pi); SG04 lags at 0.240 vs 0.479.",
+          "worked_example": "For trace SG01 in structural-geotech-traces.csv, square-footing bearing q_u = 1042.7 kPa (FS_b = 4.010), 1D settlement Delta_H = 62.80 mm, Rankine wall thrust P_a = 55.80 kN/m (FS_SL = 1.724), Rational runoff Q_p = 0.2340 m^3/s, and pore dissipation U_z = 0.391 matches sqrt(4×0.12/pi); SG04 lags at 0.240 vs 0.479.",
           "objectives": [
             "structural-design-site-systems-13-objective-1",
             "structural-design-site-systems-13-objective-2",
@@ -1141,7 +1141,7 @@
           "id": "structural-design-site-systems-14",
           "title": "Coupled Structural-Geotechnical-Hydrologic Facility Trade-Offs",
           "reading": "modules/13-coupled-facility-tradeoffs.md",
-          "worked_example": "A 2400 kN column on a 3.00 m square footing transmits 2:1 stress increment Delta_sigma' = 66.67 kPa to clay at z_c = 3.00 m, producing 89.03 mm settlement; widening B to 4.00 m lowers Delta_sigma' to 48.98 kPa and settlement to 69.25 mm. Raising 24 h runoff from 36 to 68 mm on 2.40 ha requires 768 m^3 detention.",
+          "worked_example": "A 2400 kN column on a 3.00 m square footing transmits 2:1 stress increment Delta_sigma' = 66.67 kPa to clay at z_c = 3.00 m, producing 88.98 mm settlement; widening B to 4.00 m lowers Delta_sigma' to 48.98 kPa and settlement to 69.17 mm. Raising 24 h runoff from 36 to 68 mm on 2.40 ha requires 768 m^3 detention.",
           "objectives": [
             "structural-design-site-systems-14-objective-1",
             "structural-design-site-systems-14-objective-2",
@@ -1753,6 +1753,11 @@
       "version": "0.3.0",
       "date": "2026-12-24",
       "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 2 and 8. Remains partial, unreviewed, and formative-only with null workload."
+    },
+    {
+      "version": "0.3.1",
+      "date": "2026-12-28",
+      "summary": "Catalog-wide worked-solution arithmetic, rounding, drafting-text, hint, and numeric-tolerance integrity pass verified by tools/worked_arithmetic_audit.py. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [

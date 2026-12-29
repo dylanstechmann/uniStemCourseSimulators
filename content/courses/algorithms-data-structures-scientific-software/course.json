@@ -1,0 +1,1788 @@
+{
+  "schema_version": "1.0",
+  "id": "algorithms-data-structures-scientific-software",
+  "title": "Algorithms, Data Structures, Concurrency & Scientific Software Engineering",
+  "description": "Upper-division algorithms, data structures, cache-aware high-performance computing, deterministic concurrency, and scientific software engineering scoped explicitly above introductory scripting and numerical routines (programming, numerical-methods): Word-RAM vs. comparison lower bounds, Master and Akra-Bazzi recurrences, amortized dynamic arrays with 25% contraction hysteresis, chaining and uniform open-addressing hash load factors, binary/d-ary heaps and BFPRT linear-time selection, AVL/Red-Black/B-trees and external-memory I/O passes, spatial KD-trees, quadtrees, and SAH BVH geometry, CSR sparse graphs, topological sort, Tarjan SCCs, and Kruskal/Prim MSTs, Dijkstra, Bellman-Ford, Johnson reweighting, and admissible/consistent A* motion-planning search, dynamic programming and Needleman-Wunsch/Smith-Waterman/Gotoh/Hirschberg biological sequence alignment, max-flow/min-cut, Edmonds-Karp, Dinic, and König bipartite matching, Bloom filters, MinHash LSH, Count-Min, and HyperLogLog streaming sketches, cache-oblivious blocked matrix kernels, Roofline arithmetic-intensity bounds, and SoA SIMD vectorization, work-span DAG parallelism, Brent's theorem, Amdahl/Gustafson scaling, lock-free CAS/ABA invariants, and deterministic FP reductions, a three-table synthetic virtual lab, property-based/metamorphic testing and zero-license open-source scientific stack economics, a five-link autonomous-lab pipeline integration audit capstone, cumulative synthesis, and adversarial-input vs. race-condition identifiability case analysis. Personal hobby/learning open-source STEM project developed with substantial AI assistance; original, unreviewed, formative-only, non-safety-critical, and strictly non-operational.",
+  "domain": "Computing",
+  "level": "Year 3",
+  "maturity": "partial",
+  "version": "0.2.1",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-28 (0.2.0): Initial AI-assisted original Algorithms, Data Structures, Concurrency & Scientific Software Engineering course package across 14 proposed weeks (17 modules/lessons, 51 lesson objectives mapped to 6 course outcomes, 118 practice items including 17 seeded authored-variants-v1 numeric items, 5 four-criterion structured rubric items, 2 AST-allowlisted SymPy symbolic items, and 2 fixed-axis coordinate-graph items, 80 retrieval cards, 3 synthetic virtual-lab CSVs, optional synthetic autonomous-lab scientific software pipeline audit capstone with rehearsal/candidate CSVs and separate worked example, and 6 Case studio self-assessments). Personal hobby/learning STEM project; strictly non-operational and non-safety-critical with NO DO-178C airborne software assurance, NO IEC 62304 medical-device software lifecycle compliance, NO ISO 26262 or IEC 61508 functional-safety certification, NO clinical or production deployment authorization, no academic credit, and no HR credentialing; link-only third-party references with zero external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "programming",
+      "linear-algebra",
+      "statistics",
+      "numerical-methods"
+    ],
+    "recommended_course_ids": [
+      "calculus-2",
+      "calculus-3",
+      "embedded-systems"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Structured procedural/object programming, recursion, arrays, and introductory testing (or completion of programming)",
+      "Matrix-vector operations, norms, graph adjacency algebra, and linear independence (or completion of linear-algebra)",
+      "Discrete probability, expectation, geometric distributions, and variance bounds (or completion of statistics)",
+      "Floating-point IEEE-754 representation, conditioning, and iterative numerical algorithms (or completion of numerical-methods)"
+    ],
+    "statement": "Recommended sequence: Programming & Numerical Methods for Bioengineering (programming), Linear Algebra for Modeling & Robotics (linear-algebra), Probability, Biostatistics & Experimental Design (statistics), and Numerical Methods for Scientific Computing (numerical-methods); recommend Calculus II (calculus-2), Calculus III (calculus-3), and Embedded Systems (embedded-systems). Explicitly scoped above introductory scripting and basic numerical routines. These project-planned dependencies do not establish university admission, credit transfer, DO-178C / IEC 62304 safety-critical software certification, or production deployment authorization."
+  },
+  "outcomes": [
+    {
+      "id": "algorithms-data-structures-scientific-software-outcome-1",
+      "description": "Analyze computational models, asymptotic complexity bounds, Master and Akra-Bazzi recurrences, amortized dynamic-array and hash-table costs, heap and linear-time selection structures, and balanced or external-memory search tree I/O complexity.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-outcome-2",
+      "description": "Design and analyze spatial indexing structures (KD-trees, quadtrees, BVH), sparse graph traversals (topological sort, SCCs, MSTs), shortest-path search (Dijkstra, Bellman-Ford, admissible A*), dynamic-programming sequence alignment, and max-flow/min-cut bipartite resource allocation networks.",
+      "bloom": "apply"
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-outcome-3",
+      "description": "Formulate and evaluate randomized Bloom filters, locality-sensitive hashing, streaming Count-Min and HyperLogLog sketches, cache-oblivious blocked matrix kernels, Roofline arithmetic-intensity bounds, and SIMD vectorization throughput.",
+      "bloom": "apply"
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-outcome-4",
+      "description": "Analyze work-span DAG parallelism, Brent's scheduling theorem, Amdahl and Gustafson scaling laws, lock-free CAS/ABA invariants, and deterministic parallel reductions for reproducible scientific computing.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-outcome-5",
+      "description": "Reconcile synthetic asymptotic scaling, cache-blocked Roofline, and autonomous-lab DAG scheduler virtual-lab CSV datasets while preserving missing observations and regime gates, and evaluate property-based testing, reproducibility contracts, and zero-license open-source scientific software stack economics.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-outcome-6",
+      "description": "Integrate algorithmic front-end latency, cache-blocked Roofline efficiency, work-span parallel makespan, probabilistic sketch memory bounds, zero-license software TCO and coverage, coupled pipeline sensitivity cascades, and worst-case adversarial input / race-condition identifiability audits while strictly separating synthetic educational software screening from DO-178C, IEC 62304, ISO 26262, IEC 61508 safety-critical certification, clinical or production deployment authorization, and academic credentialing.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "algorithms-data-structures-scientific-software-1-objective-1",
+      "description": "Formalize Word-RAM and decision-tree comparison models, asymptotic order classes, and information-theoretic Omega(n log n) sorting lower bounds.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-1"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-1-objective-2",
+      "description": "Solve balanced and unequal-split divide-and-conquer recurrences via the Master Theorem (with regularity and extended Case 2) and the Akra-Bazzi integral method.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-1"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-1-objective-3",
+      "description": "Quantify finite-size crossover speedups such as Strassen's sub-cubic recursion against cache-blocked cubic kernels and hidden constant-factor limits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-1"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-2-objective-1",
+      "description": "Prove O(1) amortized dynamic-array append/pop bounds via aggregate, accounting, and nonnegative potential-function methods with 25% contraction hysteresis.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-1"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-2-objective-2",
+      "description": "Derive chaining lookup complexity 1 + alpha and uniform open-addressing probe bounds m / (m − n) as functions of hash-table load factor.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-1"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-2-objective-3",
+      "description": "Diagnose worst-case resize latency stalls, linear-probing tombstone pollution, and adversarial HashDoS clustering mitigated by keyed universal hashing.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-1"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-3-objective-1",
+      "description": "Derive pointer-free array indexing, height log_d(n), extract-min vs. decrease-key trade-offs, and Floyd's 2 n linear bottom-up build-heap bound for binary and d-ary heaps.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-1"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-3-objective-2",
+      "description": "Prove why BFPRT median-of-medians achieves deterministic Theta(n) selection with group size 5 (1/5 + 7/10 < 1) yet fails at group size 3.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-1"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-3-objective-3",
+      "description": "Optimize d-ary heap branching factor d = E / V for dense-graph Dijkstra workloads and design hybrid Introselect defenses.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-1"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-4-objective-1",
+      "description": "Derive AVL Fibonacci minimum-node counts N(h) = F_(h+3) − 1 and strict Red-Black height bounds 2 log_2(n + 1) alongside O(1) rotation write trade-offs.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-1"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-4-objective-2",
+      "description": "Compute disk-backed B-tree height ceilings floor(log_t((n + 1) / 2)) and cache-line-aligned in-memory B-tree lookup advantages.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-1"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-4-objective-3",
+      "description": "Calculate external-memory multi-way merge sort I/O passes log_(M/B)(R) and SSD random page-read latencies in the DAM storage model.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-1"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-5-objective-1",
+      "description": "Derive d-dimensional KD-tree orthogonal range complexity O(n^(1 − 1/d) + k) and spread-dependent quadtree depth log_2(L / delta_min).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-2"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-5-objective-2",
+      "description": "Formulate Surface Area Heuristic (SAH) split costs and logarithmic BVH collision pruning rejection rates for 3D robotic obstacle meshes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-2"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-5-objective-3",
+      "description": "Diagnose high-dimensional KD-tree pruning collapse (n^(−1/d) -> 1) and dynamic-scene BVH refit vs. rebuild trade-offs.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-2"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-6-objective-1",
+      "description": "Compare dense n^2 adjacency matrices against contiguous sparse CSR arrays and compute memory-reduction ratios on sparse scientific graphs.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-2"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-6-objective-2",
+      "description": "Execute Kahn/DFS topological sorting, DAG longest-path critical latency sweeps, and Tarjan single-pass O(V + E) SCC condensation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-2"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-6-objective-3",
+      "description": "Prove the MST Cut Property and evaluate Kruskal/Prim spanning trees using path-compressed union-by-rank Disjoint-Set Union.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-2"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-7-objective-1",
+      "description": "Analyze binary-heap Dijkstra O((V + E) log V) complexity and diagnose silent optimality failures caused by negative edge weights.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-2"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-7-objective-2",
+      "description": "Apply Bellman-Ford's (V − 1) E relaxation pass, negative-cycle detection, and Johnson potential reweighting for sparse all-pairs shortest paths.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-2"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-7-objective-3",
+      "description": "Distinguish admissible versus consistent A* heuristics and apply Weighted A* w C* bounded-suboptimality guarantees on motion-planning graphs.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-2"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-8-objective-1",
+      "description": "Verify DAG optimal substructure boundaries (contrasting shortest simple paths against NP-hard longest simple paths).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-2"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-8-objective-2",
+      "description": "Formulate Needleman-Wunsch global alignment, Smith-Waterman local alignment, and Gotoh three-matrix affine gap penalties.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-2"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-8-objective-3",
+      "description": "Derive Hirschberg O(min(m, n)) linear-space exact traceback reconstruction and evaluate DP matrix cell-throughput timing budgets.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-2"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-9-objective-1",
+      "description": "Prove the Max-Flow Min-Cut Theorem and compute exact maximum flow values and backward residual cancellation capacities.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-2"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-9-objective-2",
+      "description": "Contrast pseudopolynomial Ford-Fulkerson against strongly polynomial Edmonds-Karp O(V E^2) and Dinic O(E sqrt(V)) blocking-flow algorithms.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-2"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-9-objective-3",
+      "description": "Apply the Integrality Theorem and König's theorem to solve bipartite resource-allocation matching, vertex cover, and independent set problems.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-2"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-10-objective-1",
+      "description": "Distinguish Las Vegas from Monte Carlo randomization and size Bloom filters (optimal k*, false-positive probability, and true-negative specificity).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-3"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-10-objective-2",
+      "description": "Formulate MinHash Locality-Sensitive Hashing (LSH) S-curve banding P(s) = 1 − (1 − s^r)^b for high-dimensional near-duplicate retrieval.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-3"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-10-objective-3",
+      "description": "Size Count-Min sketches (w = ceil(e / eps), d = ceil(ln(1 / delta))) and HyperLogLog distinct-element estimators (RSE = 1.04 / sqrt(m)).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-3"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-11-objective-1",
+      "description": "Invert Average Memory Access Time (AMAT) for cache hit rate h and analyze cache-oblivious tall-cache blocked matrix intensity I = 2 b / (3 w).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-3"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-11-objective-2",
+      "description": "Construct Roofline performance bounds P_att = min(B_max I, P_max) and ridge points I* = P_max / B_max separating memory-bound from compute-bound kernels.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-3"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-11-objective-3",
+      "description": "Compute AVX2/SIMD FMA peak throughput and quantify Structure-of-Arrays (SoA) spatial cache-line efficiency against AoS and conflict thrashing.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-3"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-12-objective-1",
+      "description": "Analyze parallel DAG work T_1, critical-path span T_inf, asymptotic parallelism T_1 / T_inf, Brent's scheduling theorem, and Blelloch 2 log_2(n) scan span.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-4"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-12-objective-2",
+      "description": "Derive Amdahl strong-scaling speedup P / (P (1 − f) + f) and Gustafson weak-scaling speedup P − s (P − 1) across multi-core workloads.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-4"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-12-objective-3",
+      "description": "Diagnose 64-byte cache-line false sharing, lock-free CAS ABA memory-reuse hazards, and non-associative floating-point reduction drift.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-4"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-13-objective-1",
+      "description": "Reconcile labs/asymptotic-scaling-benchmark-synthetic.csv to extract c_Ki = 0.250 ms/kstep while preserving blank A4 un-imputed and gating adversarial pivot row A6.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-5"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-13-objective-2",
+      "description": "Reconcile labs/cache-blocked-roofline-synthetic.csv to extract B_max = 40.0 GB/s and P_max = 320.0 GFLOP/s while preserving blank R4 and gating strided thrashing row R6.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-5"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-13-objective-3",
+      "description": "Reconcile labs/dag-parallel-scheduler-synthetic.csv to extract T_1 = 96.0 ms and T_inf = 16.0 ms while preserving blank D4 and gating global-mutex false-sharing row D6.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-5"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-14-objective-1",
+      "description": "Design property-based invariant shrinking, metamorphic test relations, and probabilistic bug-detection trial budgets for scientific algorithms.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-5"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-14-objective-2",
+      "description": "Compute amortized zero-license open-source scientific stack per-seat costs and break-even workstation counts against proprietary suites.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-5"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-14-objective-3",
+      "description": "Enforce reproducible dependency/seed/SHA-256 contracts while strictly separating open-source research stacks from DO-178C, IEC 62304, ISO 26262, and IEC 61508 certification.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-5",
+        "algorithms-data-structures-scientific-software-outcome-6"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-15-objective-1",
+      "description": "Implement the five-link synthetic autonomous-lab scientific software pipeline audit coupling algorithmic latency, Roofline throughput, work-span DAG makespan, Bloom memory, and OSS TCO.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-6"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-15-objective-2",
+      "description": "Screen rehearsal (R_PIPE_1, R_PIPE_2) and evaluation candidates (P_PIPE_1–P_PIPE_4) across all dual-sided thresholds and trace cross-link failures.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-6"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-15-objective-3",
+      "description": "Separate synthetic algebraic pipeline screening strictly from DO-178C, IEC 62304, ISO 26262, IEC 61508 safety certification, production deployment, and academic credit.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-6"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-16-objective-1",
+      "description": "Chain algorithmic front-end latency, Roofline intensity elasticity, Brent work-span scheduling, and nonlinear Bloom load curves into one coupled pipeline model.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-5",
+        "algorithms-data-structures-scientific-software-outcome-6"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-16-objective-2",
+      "description": "Quantify coupled perturbations for cache-blocking loss (I: 5.0 -> 2.5 and 3.2), 2x graph density surge, and 2x Bloom stream overload around baseline R_PIPE_1.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-5",
+        "algorithms-data-structures-scientific-software-outcome-6"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-16-objective-3",
+      "description": "Distinguish steady-state mean makespan from p99.9 tail-latency stalls and single-point root-cause ambiguity bridging to adversarial case audits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-6"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-17-objective-1",
+      "description": "Prove Jacobian rank-1 structural non-identifiability separating adversarial hash-collision blow-up (M1) from mutex lock contention (M2) at fixed (x_0, P_0).",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-5",
+        "algorithms-data-structures-scientific-software-outcome-6"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-17-objective-2",
+      "description": "Design full-rank orthogonal input-scaling (Probe A) and single-thread isolation (Probe B) experiments, compute discrimination SNR, and evaluate rare race-condition catch probabilities.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-6"
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-17-objective-3",
+      "description": "Apply conservative dual worst-case defenses under unresolved attribution while upholding strict non-safety-critical DO-178C / IEC 62304 / ISO 26262 / IEC 61508 scope boundaries.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "algorithms-data-structures-scientific-software-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Models of computation, asymptotic bounds & Master / Akra-Bazzi recurrences",
+        "lesson_ids": [
+          "algorithms-data-structures-scientific-software-1"
+        ],
+        "assessment_ids": [
+          "algorithms-data-structures-scientific-software-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Amortized analysis: dynamic arrays, potential functions & hash table load factors",
+        "lesson_ids": [
+          "algorithms-data-structures-scientific-software-2"
+        ],
+        "assessment_ids": [
+          "algorithms-data-structures-scientific-software-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Priority queues, binary/d-ary heaps, order statistics & linear-time selection",
+        "lesson_ids": [
+          "algorithms-data-structures-scientific-software-3"
+        ],
+        "assessment_ids": [
+          "algorithms-data-structures-scientific-software-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Balanced search trees (AVL / Red-Black / B-Trees) & external-memory I/O complexity",
+        "lesson_ids": [
+          "algorithms-data-structures-scientific-software-4"
+        ],
+        "assessment_ids": [
+          "algorithms-data-structures-scientific-software-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Spatial data structures: KD-trees, quadtrees & bounding volume hierarchies (BVH)",
+        "lesson_ids": [
+          "algorithms-data-structures-scientific-software-5"
+        ],
+        "assessment_ids": [
+          "algorithms-data-structures-scientific-software-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Graph representations, topological sort, SCCs & minimum spanning trees",
+        "lesson_ids": [
+          "algorithms-data-structures-scientific-software-6"
+        ],
+        "assessment_ids": [
+          "algorithms-data-structures-scientific-software-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Shortest paths (Dijkstra, Bellman-Ford, A* heuristics) & motion-planning graphs",
+        "lesson_ids": [
+          "algorithms-data-structures-scientific-software-7"
+        ],
+        "assessment_ids": [
+          "algorithms-data-structures-scientific-software-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Dynamic programming, optimal substructure & biological sequence alignment",
+        "lesson_ids": [
+          "algorithms-data-structures-scientific-software-8"
+        ],
+        "assessment_ids": [
+          "algorithms-data-structures-scientific-software-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Network flows, max-flow / min-cut, bipartite matching & resource allocation",
+        "lesson_ids": [
+          "algorithms-data-structures-scientific-software-9"
+        ],
+        "assessment_ids": [
+          "algorithms-data-structures-scientific-software-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Randomized algorithms, Bloom filters, locality-sensitive hashing & streaming sketches",
+        "lesson_ids": [
+          "algorithms-data-structures-scientific-software-10"
+        ],
+        "assessment_ids": [
+          "algorithms-data-structures-scientific-software-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Memory hierarchy, cache-oblivious blocked matrix kernels, Roofline & SIMD vectorization",
+        "lesson_ids": [
+          "algorithms-data-structures-scientific-software-11"
+        ],
+        "assessment_ids": [
+          "algorithms-data-structures-scientific-software-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Work-span parallelism, Amdahl/Gustafson scaling, lock-free invariants & virtual lab",
+        "lesson_ids": [
+          "algorithms-data-structures-scientific-software-12",
+          "algorithms-data-structures-scientific-software-13"
+        ],
+        "assessment_ids": [
+          "algorithms-data-structures-scientific-software-12-practice",
+          "algorithms-data-structures-scientific-software-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Open-source scientific software engineering & capstone audit guide",
+        "lesson_ids": [
+          "algorithms-data-structures-scientific-software-14",
+          "algorithms-data-structures-scientific-software-15"
+        ],
+        "assessment_ids": [
+          "algorithms-data-structures-scientific-software-14-practice",
+          "algorithms-data-structures-scientific-software-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative latency-memory-correctness synthesis, adversarial/race case & capstone self-check",
+        "lesson_ids": [
+          "algorithms-data-structures-scientific-software-16",
+          "algorithms-data-structures-scientific-software-17"
+        ],
+        "assessment_ids": [
+          "algorithms-data-structures-scientific-software-16-practice",
+          "algorithms-data-structures-scientific-software-17-practice",
+          "algorithms-data-structures-scientific-software-integrative-project",
+          "algorithms-data-structures-scientific-software-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, synthetic virtual lab, and optional capstone durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "algorithms-data-structures-scientific-software-module-1",
+      "title": "Models of Computation, Asymptotic Bounds & Master / Akra-Bazzi Recurrences",
+      "source_ids": [
+        "adss-mit-6-006",
+        "adss-mit-6-006-syl",
+        "adss-mit-6-046j",
+        "adss-mit-6-046j-syl"
+      ],
+      "lessons": [
+        {
+          "id": "algorithms-data-structures-scientific-software-1",
+          "title": "Models of Computation, Asymptotic Bounds & Master / Akra-Bazzi Recurrences",
+          "reading": "modules/01-models-of-computation-asymptotics-and-recurrences.md",
+          "worked_example": "Solving T(n) = 8 T(n / 2) + n^2 yields critical exponent log_2(8) = 3.00 (2.00 for 9 T(n / 3) + n), Akra-Bazzi on T(n / 2) + 2 T(n / 4) + n solves p = 1.00, Strassen's leaf ratio at depth 6 reaches 2.2282-fold, comparison sorting 8 keys needs log_2(8!) = 15.299 bits, and merge work at n = 1024 takes 20.48 ms in Master Case 2.",
+          "objectives": [
+            "algorithms-data-structures-scientific-software-1-objective-1",
+            "algorithms-data-structures-scientific-software-1-objective-2",
+            "algorithms-data-structures-scientific-software-1-objective-3"
+          ],
+          "question_ids": [
+            "algorithms-data-structures-scientific-software-1:master-theorem-critical-exponent",
+            "algorithms-data-structures-scientific-software-1:akra-bazzi-exponent-root",
+            "algorithms-data-structures-scientific-software-1:strassen-crossover-speedup",
+            "algorithms-data-structures-scientific-software-1:word-ram-sorting-comparisons",
+            "algorithms-data-structures-scientific-software-1:di-recurrence-tree-and-master-audit",
+            "algorithms-data-structures-scientific-software-1:asymptotic-bounds-select",
+            "algorithms-data-structures-scientific-software-1:master-theorem-gap-diagnosis"
+          ],
+          "card_ids": [
+            "algorithms-data-structures-scientific-software-1-card-1",
+            "algorithms-data-structures-scientific-software-1-card-2",
+            "algorithms-data-structures-scientific-software-1-card-3",
+            "algorithms-data-structures-scientific-software-1-card-4",
+            "algorithms-data-structures-scientific-software-1-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-module-2",
+      "title": "Amortized Analysis: Dynamic Arrays, Potential Functions & Hash Table Load Factors",
+      "source_ids": [
+        "adss-mit-6-006",
+        "adss-mit-6-006-syl",
+        "adss-mit-6-046j",
+        "adss-nist-dads"
+      ],
+      "lessons": [
+        {
+          "id": "algorithms-data-structures-scientific-software-2",
+          "title": "Amortized Analysis: Dynamic Arrays, Potential Functions & Hash Table Load Factors",
+          "reading": "modules/02-amortized-analysis-dynamic-arrays-and-hash-tables.md",
+          "worked_example": "Pushing 16 items into a doubling array executes 31.0 total primitive writes (63.0 for 32 pushes), contraction hysteresis halves only at 25.0% occupancy, chaining at alpha = 3.00 averages 4.00 unsuccessful inspections, and uniform open addressing needs m / (m − n) probes (5.00 at alpha = 0.800; 5.00-fold surge from alpha = 0.50 to 0.90).",
+          "objectives": [
+            "algorithms-data-structures-scientific-software-2-objective-1",
+            "algorithms-data-structures-scientific-software-2-objective-2",
+            "algorithms-data-structures-scientific-software-2-objective-3"
+          ],
+          "question_ids": [
+            "algorithms-data-structures-scientific-software-2:dynamic-array-amortized-cost",
+            "algorithms-data-structures-scientific-software-2:open-addressing-successful-probes",
+            "algorithms-data-structures-scientific-software-2:chaining-expected-lookup-cost",
+            "algorithms-data-structures-scientific-software-2:table-shrink-hysteresis-potential",
+            "algorithms-data-structures-scientific-software-2:di-hash-load-factor-and-potential-audit",
+            "algorithms-data-structures-scientific-software-2:symbolic-open-addressing-probe-bound",
+            "algorithms-data-structures-scientific-software-2:amortized-hashing-select",
+            "algorithms-data-structures-scientific-software-2:potential-function-validity"
+          ],
+          "card_ids": [
+            "algorithms-data-structures-scientific-software-2-card-1",
+            "algorithms-data-structures-scientific-software-2-card-2",
+            "algorithms-data-structures-scientific-software-2-card-3",
+            "algorithms-data-structures-scientific-software-2-card-4",
+            "algorithms-data-structures-scientific-software-2-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-module-3",
+      "title": "Priority Queues, Binary/d-ary Heaps, Order Statistics & Linear-Time Selection",
+      "source_ids": [
+        "adss-mit-6-006",
+        "adss-mit-6-005",
+        "adss-nist-dads"
+      ],
+      "lessons": [
+        {
+          "id": "algorithms-data-structures-scientific-software-3",
+          "title": "Priority Queues, Binary/d-ary Heaps, Order Statistics & Linear-Time Selection",
+          "reading": "modules/03-priority-queues-heaps-and-linear-time-selection.md",
+          "worked_example": "A 4-ary heap over 1024 keys has height 5.00 (4.00 for an 8-ary heap over 4096 keys) and needs 24.0 extract-min comparisons at 4096 keys, Floyd build-heap caps 2500 keys at 5000.0 comparisons, BFPRT group size 5 bounds surviving subproblems at 70.0% (linear time), and dense roadmap (V = 500, E = 8000) tunes d = 16.0.",
+          "objectives": [
+            "algorithms-data-structures-scientific-software-3-objective-1",
+            "algorithms-data-structures-scientific-software-3-objective-2",
+            "algorithms-data-structures-scientific-software-3-objective-3"
+          ],
+          "question_ids": [
+            "algorithms-data-structures-scientific-software-3:d-ary-heap-height",
+            "algorithms-data-structures-scientific-software-3:floyd-build-heap-work-bound",
+            "algorithms-data-structures-scientific-software-3:median-of-medians-guaranteed-fraction",
+            "algorithms-data-structures-scientific-software-3:d-ary-extract-min-vs-decrease-key",
+            "algorithms-data-structures-scientific-software-3:di-heap-selection-and-dijkstra-branching-audit",
+            "algorithms-data-structures-scientific-software-3:heaps-selection-select",
+            "algorithms-data-structures-scientific-software-3:group-size-three-failure"
+          ],
+          "card_ids": [
+            "algorithms-data-structures-scientific-software-3-card-1",
+            "algorithms-data-structures-scientific-software-3-card-2",
+            "algorithms-data-structures-scientific-software-3-card-3",
+            "algorithms-data-structures-scientific-software-3-card-4",
+            "algorithms-data-structures-scientific-software-3-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-module-4",
+      "title": "Balanced Search Trees (AVL / Red-Black / B-Trees) & External-Memory I/O Complexity",
+      "source_ids": [
+        "adss-mit-6-006",
+        "adss-mit-6-046j",
+        "adss-nist-dads"
+      ],
+      "lessons": [
+        {
+          "id": "algorithms-data-structures-scientific-software-4",
+          "title": "Balanced Search Trees (AVL / Red-Black / B-Trees) & External-Memory I/O Complexity",
+          "reading": "modules/04-balanced-search-trees-b-trees-and-external-memory-io.md",
+          "worked_example": "A minimum-degree t = 50 B-tree over 249999 keys caps height at 3.00 levels (4.00 at t = 100, 199999999 keys), an AVL tree of height 6 needs at least 33.0 nodes, a 1023-key Red-Black tree caps height at 20.0, 4-way merging 64 runs takes 3.00 passes, and 4 SSD reads at 0.125 ms total 0.500 ms.",
+          "objectives": [
+            "algorithms-data-structures-scientific-software-4-objective-1",
+            "algorithms-data-structures-scientific-software-4-objective-2",
+            "algorithms-data-structures-scientific-software-4-objective-3"
+          ],
+          "question_ids": [
+            "algorithms-data-structures-scientific-software-4:b-tree-height-io-bound",
+            "algorithms-data-structures-scientific-software-4:avl-min-nodes-fibonacci",
+            "algorithms-data-structures-scientific-software-4:red-black-max-height",
+            "algorithms-data-structures-scientific-software-4:external-merge-sort-io-passes",
+            "algorithms-data-structures-scientific-software-4:di-external-io-and-rotation-audit",
+            "algorithms-data-structures-scientific-software-4:balanced-trees-io-select",
+            "algorithms-data-structures-scientific-software-4:b-tree-vs-bst-cache-lines"
+          ],
+          "card_ids": [
+            "algorithms-data-structures-scientific-software-4-card-1",
+            "algorithms-data-structures-scientific-software-4-card-2",
+            "algorithms-data-structures-scientific-software-4-card-3",
+            "algorithms-data-structures-scientific-software-4-card-4",
+            "algorithms-data-structures-scientific-software-4-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-module-5",
+      "title": "Spatial Data Structures: KD-Trees, Quadtrees & Bounding Volume Hierarchies (Robotics & Geometry)",
+      "source_ids": [
+        "adss-mit-6-006",
+        "adss-mit-6-006-syl",
+        "adss-nist-dads"
+      ],
+      "lessons": [
+        {
+          "id": "algorithms-data-structures-scientific-software-5",
+          "title": "Spatial Data Structures: KD-Trees, Quadtrees & Bounding Volume Hierarchies (Robotics & Geometry)",
+          "reading": "modules/05-spatial-data-structures-kd-trees-quadtrees-and-bvh.md",
+          "worked_example": "A 3D KD-tree over 64000 points evaluates range term 1600.0 (400.0 in 2D at 160000 points), an SAH split scores 15.00, a 10.24 m quadtree at 0.010 m spacing reaches depth 10.0, a balanced BVH prunes 96.80% of 10000 triangles while scaling 36.0 to 60.0 node visits across log_2(N) = 10..18, and d = 10 KD-tree visits 50.0% at n = 1024.",
+          "objectives": [
+            "algorithms-data-structures-scientific-software-5-objective-1",
+            "algorithms-data-structures-scientific-software-5-objective-2",
+            "algorithms-data-structures-scientific-software-5-objective-3"
+          ],
+          "question_ids": [
+            "algorithms-data-structures-scientific-software-5:kd-tree-orthogonal-range-bound",
+            "algorithms-data-structures-scientific-software-5:bvh-sah-split-cost",
+            "algorithms-data-structures-scientific-software-5:quadtree-depth-from-spread",
+            "algorithms-data-structures-scientific-software-5:bvh-pruning-rejection-pct",
+            "algorithms-data-structures-scientific-software-5:di-spatial-curse-and-bvh-audit",
+            "algorithms-data-structures-scientific-software-5:graph-bvh-query-visits-vs-logn",
+            "algorithms-data-structures-scientific-software-5:spatial-structures-select",
+            "algorithms-data-structures-scientific-software-5:sah-vs-median-split"
+          ],
+          "card_ids": [
+            "algorithms-data-structures-scientific-software-5-card-1",
+            "algorithms-data-structures-scientific-software-5-card-2",
+            "algorithms-data-structures-scientific-software-5-card-3",
+            "algorithms-data-structures-scientific-software-5-card-4",
+            "algorithms-data-structures-scientific-software-5-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-module-6",
+      "title": "Graph Representations, Topological Sort, SCCs & Minimum Spanning Trees",
+      "source_ids": [
+        "adss-mit-6-006",
+        "adss-mit-6-046j",
+        "adss-nist-dads"
+      ],
+      "lessons": [
+        {
+          "id": "algorithms-data-structures-scientific-software-6",
+          "title": "Graph Representations, Topological Sort, SCCs & Minimum Spanning Trees",
+          "reading": "modules/06-graph-representations-topological-sort-sccs-and-mst.md",
+          "worked_example": "Sparse undirected CSR cuts storage 100.0-fold vs. an adjacency matrix at n = 1000, m = 4500 (50.0-fold at n = 500, m = 2250), Kruskal builds the 6-node MST of weight 12.0, Tarjan inspects V + E = 500.0 items, a 4.50 light cut bridges two subtrees to weight 16.00, and the 6-node DAG critical path takes 16.0 ms.",
+          "objectives": [
+            "algorithms-data-structures-scientific-software-6-objective-1",
+            "algorithms-data-structures-scientific-software-6-objective-2",
+            "algorithms-data-structures-scientific-software-6-objective-3"
+          ],
+          "question_ids": [
+            "algorithms-data-structures-scientific-software-6:adjacency-matrix-vs-list-ratio",
+            "algorithms-data-structures-scientific-software-6:mst-edge-count-and-weight",
+            "algorithms-data-structures-scientific-software-6:tarjan-scc-condensation-edges",
+            "algorithms-data-structures-scientific-software-6:kruskal-cut-property-margin",
+            "algorithms-data-structures-scientific-software-6:di-topo-scc-mst-audit",
+            "algorithms-data-structures-scientific-software-6:graph-algorithms-select",
+            "algorithms-data-structures-scientific-software-6:union-find-path-compression"
+          ],
+          "card_ids": [
+            "algorithms-data-structures-scientific-software-6-card-1",
+            "algorithms-data-structures-scientific-software-6-card-2",
+            "algorithms-data-structures-scientific-software-6-card-3",
+            "algorithms-data-structures-scientific-software-6-card-4",
+            "algorithms-data-structures-scientific-software-6-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-module-7",
+      "title": "Shortest Paths (Dijkstra, Bellman-Ford, A* Admissible Heuristics) & Motion-Planning Graphs",
+      "source_ids": [
+        "adss-mit-6-046j",
+        "adss-mit-6-046j-syl",
+        "adss-nist-dads"
+      ],
+      "lessons": [
+        {
+          "id": "algorithms-data-structures-scientific-software-7",
+          "title": "Shortest Paths (Dijkstra, Bellman-Ford, A* Admissible Heuristics) & Motion-Planning Graphs",
+          "reading": "modules/07-shortest-paths-dijkstra-bellman-ford-astar-and-motion-graphs.md",
+          "worked_example": "Binary-heap Dijkstra metric (V + E) log_2(V) evaluates to 51200 at V = 1024, E = 4096 (27648 at V = 512, E = 2560), Bellman-Ford caps relaxations at 6000.0 (V = 41, E = 150), 2D Euclidean A-star scores f = 11.50 m, Weighted A-star (w = 1.25, C_opt = 16.0 m) guarantees <= 20.0 m, and a negative edge induces 2.00 Dijkstra error.",
+          "objectives": [
+            "algorithms-data-structures-scientific-software-7-objective-1",
+            "algorithms-data-structures-scientific-software-7-objective-2",
+            "algorithms-data-structures-scientific-software-7-objective-3"
+          ],
+          "question_ids": [
+            "algorithms-data-structures-scientific-software-7:dijkstra-binary-heap-ops",
+            "algorithms-data-structures-scientific-software-7:bellman-ford-relaxations",
+            "algorithms-data-structures-scientific-software-7:astar-admissible-f-score",
+            "algorithms-data-structures-scientific-software-7:weighted-astar-suboptimality-bound",
+            "algorithms-data-structures-scientific-software-7:di-shortest-path-admissibility-audit",
+            "algorithms-data-structures-scientific-software-7:shortest-paths-select",
+            "algorithms-data-structures-scientific-software-7:johnson-reweighting-purpose"
+          ],
+          "card_ids": [
+            "algorithms-data-structures-scientific-software-7-card-1",
+            "algorithms-data-structures-scientific-software-7-card-2",
+            "algorithms-data-structures-scientific-software-7-card-3",
+            "algorithms-data-structures-scientific-software-7-card-4",
+            "algorithms-data-structures-scientific-software-7-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-module-8",
+      "title": "Dynamic Programming, Optimal Substructure & Biological Sequence Alignment (Needleman-Wunsch / Smith-Waterman)",
+      "source_ids": [
+        "adss-mit-6-006",
+        "adss-mit-6-006-syl",
+        "adss-mit-6-046j",
+        "adss-nist-dads"
+      ],
+      "lessons": [
+        {
+          "id": "algorithms-data-structures-scientific-software-8",
+          "title": "Dynamic Programming, Optimal Substructure & Biological Sequence Alignment (Needleman-Wunsch / Smith-Waterman)",
+          "reading": "modules/08-dynamic-programming-and-biological-sequence-alignment.md",
+          "worked_example": "Needleman-Wunsch global alignment of ACGT vs. ACT scores 4.00 (13.0 for GATTAC vs. GATAC), Smith-Waterman local alignment of TTACGA vs. GGACGT scores 6.00 on motif ACG, Hirschberg linear-space reconstruction cuts memory 2000.0-fold at length 4000, a 7-base affine gap costs 12.0, and 4 million DP cells run in 8.00 ms.",
+          "objectives": [
+            "algorithms-data-structures-scientific-software-8-objective-1",
+            "algorithms-data-structures-scientific-software-8-objective-2",
+            "algorithms-data-structures-scientific-software-8-objective-3"
+          ],
+          "question_ids": [
+            "algorithms-data-structures-scientific-software-8:needleman-wunsch-score",
+            "algorithms-data-structures-scientific-software-8:smith-waterman-local-score",
+            "algorithms-data-structures-scientific-software-8:hirschberg-space-reduction",
+            "algorithms-data-structures-scientific-software-8:affine-gap-penalty",
+            "algorithms-data-structures-scientific-software-8:di-sequence-alignment-and-dp-audit",
+            "algorithms-data-structures-scientific-software-8:dp-alignment-select",
+            "algorithms-data-structures-scientific-software-8:gotoh-three-matrix-state"
+          ],
+          "card_ids": [
+            "algorithms-data-structures-scientific-software-8-card-1",
+            "algorithms-data-structures-scientific-software-8-card-2",
+            "algorithms-data-structures-scientific-software-8-card-3",
+            "algorithms-data-structures-scientific-software-8-card-4",
+            "algorithms-data-structures-scientific-software-8-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-module-9",
+      "title": "Network Flows, Max-Flow / Min-Cut, Bipartite Matching & Resource Allocation",
+      "source_ids": [
+        "adss-mit-6-046j",
+        "adss-mit-6-046j-syl",
+        "adss-mit-6-172"
+      ],
+      "lessons": [
+        {
+          "id": "algorithms-data-structures-scientific-software-9",
+          "title": "Network Flows, Max-Flow / Min-Cut, Bipartite Matching & Resource Allocation",
+          "reading": "modules/09-network-flows-max-flow-min-cut-and-bipartite-matching.md",
+          "worked_example": "Evaluating all S-T cuts on the reagent-routing network proves exact max-flow = min-cut = 17.0 (15.0 on the alternate capacities), Edmonds-Karp caps augmentations at 450.0 (V = 20, E = 45), König duality yields maximum independent set 16.0 (|V| = 30, |M| = 14), Dinic scales as E sqrt(V) = 50000, and backward residual capacity equals 7.00.",
+          "objectives": [
+            "algorithms-data-structures-scientific-software-9-objective-1",
+            "algorithms-data-structures-scientific-software-9-objective-2",
+            "algorithms-data-structures-scientific-software-9-objective-3"
+          ],
+          "question_ids": [
+            "algorithms-data-structures-scientific-software-9:max-flow-min-cut-value",
+            "algorithms-data-structures-scientific-software-9:edmonds-karp-augmentations-bound",
+            "algorithms-data-structures-scientific-software-9:bipartite-matching-konig-cover",
+            "algorithms-data-structures-scientific-software-9:dinic-unit-capacity-bound",
+            "algorithms-data-structures-scientific-software-9:di-flow-residual-and-matching-audit",
+            "algorithms-data-structures-scientific-software-9:network-flows-select",
+            "algorithms-data-structures-scientific-software-9:integrality-theorem-matching"
+          ],
+          "card_ids": [
+            "algorithms-data-structures-scientific-software-9-card-1",
+            "algorithms-data-structures-scientific-software-9-card-2",
+            "algorithms-data-structures-scientific-software-9-card-3",
+            "algorithms-data-structures-scientific-software-9-card-4",
+            "algorithms-data-structures-scientific-software-9-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-module-10",
+      "title": "Randomized Algorithms, Bloom Filters, Locality-Sensitive Hashing & Streaming Sketches",
+      "source_ids": [
+        "adss-mit-6-046j",
+        "adss-mit-6-172",
+        "adss-nist-dads"
+      ],
+      "lessons": [
+        {
+          "id": "algorithms-data-structures-scientific-software-10",
+          "title": "Randomized Algorithms, Bloom Filters, Locality-Sensitive Hashing & Streaming Sketches",
+          "reading": "modules/10-randomized-algorithms-bloom-filters-lsh-and-streaming-sketches.md",
+          "worked_example": "At 10.0 bits/key, optimal Bloom hash count is k_opt = 6.931 (11.090 at 16.0 bits/key) and k = 7 achieves 99.1806% true-negative specificity, Count-Min error eps = 0.0100 requires width 272, MinHash LSH (b = 4, r = 2) gives 68.36% collision probability at Jaccard 0.500, and 1024-register HyperLogLog hits 3.25% RSE.",
+          "objectives": [
+            "algorithms-data-structures-scientific-software-10-objective-1",
+            "algorithms-data-structures-scientific-software-10-objective-2",
+            "algorithms-data-structures-scientific-software-10-objective-3"
+          ],
+          "question_ids": [
+            "algorithms-data-structures-scientific-software-10:bloom-filter-optimal-k",
+            "algorithms-data-structures-scientific-software-10:bloom-filter-specificity-pct",
+            "algorithms-data-structures-scientific-software-10:count-min-sketch-width",
+            "algorithms-data-structures-scientific-software-10:lsh-s-curve-candidate-prob",
+            "algorithms-data-structures-scientific-software-10:di-hyperloglog-and-bloom-audit",
+            "algorithms-data-structures-scientific-software-10:randomized-sketches-select",
+            "algorithms-data-structures-scientific-software-10:las-vegas-vs-monte-carlo"
+          ],
+          "card_ids": [
+            "algorithms-data-structures-scientific-software-10-card-1",
+            "algorithms-data-structures-scientific-software-10-card-2",
+            "algorithms-data-structures-scientific-software-10-card-3",
+            "algorithms-data-structures-scientific-software-10-card-4",
+            "algorithms-data-structures-scientific-software-10-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-module-11",
+      "title": "Memory Hierarchy, Cache-Oblivious Blocked Matrix Kernels, Roofline Bounds & SIMD Vectorization",
+      "source_ids": [
+        "adss-mit-6-172",
+        "adss-mit-6-005"
+      ],
+      "lessons": [
+        {
+          "id": "algorithms-data-structures-scientific-software-11",
+          "title": "Memory Hierarchy, Cache-Oblivious Blocked Matrix Kernels, Roofline Bounds & SIMD Vectorization",
+          "reading": "modules/11-memory-hierarchy-cache-oblivious-kernels-roofline-and-simd.md",
+          "worked_example": "A core with 320.0 GFLOP/s peak and 40.0 GB/s bandwidth sits at ridge point 8.00 FLOP/byte (12.00 at 480.0 GFLOP/s), tile b = 96 hits I = 8.00, inverting AMAT = 2.25 cycles yields 96.875% L1 hit rate, 256-bit AVX2 FP64 peaks at 40.0 GFLOP/s, SoA float32 hits 93.75% spatial locality, and Roofline saturates 32 -> 128 -> 256 GFLOP/s.",
+          "objectives": [
+            "algorithms-data-structures-scientific-software-11-objective-1",
+            "algorithms-data-structures-scientific-software-11-objective-2",
+            "algorithms-data-structures-scientific-software-11-objective-3"
+          ],
+          "question_ids": [
+            "algorithms-data-structures-scientific-software-11:roofline-ridge-point",
+            "algorithms-data-structures-scientific-software-11:blocked-matmul-intensity",
+            "algorithms-data-structures-scientific-software-11:cache-hit-rate-amat-pct",
+            "algorithms-data-structures-scientific-software-11:simd-avx2-lane-speedup",
+            "algorithms-data-structures-scientific-software-11:di-cache-oblivious-and-aos-soa-audit",
+            "algorithms-data-structures-scientific-software-11:graph-roofline-attained-vs-intensity",
+            "algorithms-data-structures-scientific-software-11:memory-roofline-simd-select",
+            "algorithms-data-structures-scientific-software-11:cache-oblivious-tall-cache"
+          ],
+          "card_ids": [
+            "algorithms-data-structures-scientific-software-11-card-1",
+            "algorithms-data-structures-scientific-software-11-card-2",
+            "algorithms-data-structures-scientific-software-11-card-3",
+            "algorithms-data-structures-scientific-software-11-card-4",
+            "algorithms-data-structures-scientific-software-11-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-module-12",
+      "title": "Work-Span Parallelism, Amdahl / Gustafson Scaling, Lock-Free Invariants & Deterministic Concurrency",
+      "source_ids": [
+        "adss-mit-6-172",
+        "adss-mit-6-005"
+      ],
+      "lessons": [
+        {
+          "id": "algorithms-data-structures-scientific-software-12",
+          "title": "Work-Span Parallelism, Amdahl / Gustafson Scaling, Lock-Free Invariants & Deterministic Concurrency",
+          "reading": "modules/12-work-span-parallelism-amdahl-gustafson-and-deterministic-concurrency.md",
+          "worked_example": "For T_1 = 96.0 ms and T_inf = 16.0 ms, asymptotic parallelism is 6.00 and Brent's 8-core bound is 26.0 ms (24.0 ms for T_1 = 120, T_inf = 12, P = 9); Amdahl speedup P / (P (1 − f) + f) equals 4.00-fold at f = 0.800, P = 16, Gustafson weak scaling hits 19.05-fold (s = 0.050, P = 20), and Blelloch scan over 1024 keys has span 20.0.",
+          "objectives": [
+            "algorithms-data-structures-scientific-software-12-objective-1",
+            "algorithms-data-structures-scientific-software-12-objective-2",
+            "algorithms-data-structures-scientific-software-12-objective-3"
+          ],
+          "question_ids": [
+            "algorithms-data-structures-scientific-software-12:brent-work-span-upper-bound",
+            "algorithms-data-structures-scientific-software-12:amdahl-speedup-ceiling",
+            "algorithms-data-structures-scientific-software-12:gustafson-scaled-speedup",
+            "algorithms-data-structures-scientific-software-12:parallel-prefix-span-depth",
+            "algorithms-data-structures-scientific-software-12:di-work-span-and-lockfree-audit",
+            "algorithms-data-structures-scientific-software-12:symbolic-amdahl-speedup",
+            "algorithms-data-structures-scientific-software-12:concurrency-work-span-select",
+            "algorithms-data-structures-scientific-software-12:false-sharing-cache-line"
+          ],
+          "card_ids": [
+            "algorithms-data-structures-scientific-software-12-card-1",
+            "algorithms-data-structures-scientific-software-12-card-2",
+            "algorithms-data-structures-scientific-software-12-card-3",
+            "algorithms-data-structures-scientific-software-12-card-4",
+            "algorithms-data-structures-scientific-software-12-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-module-13",
+      "title": "Virtual Lab: Asymptotic Scaling, Cache-Blocked Roofline & Autonomous-Lab DAG Scheduler Calibration",
+      "source_ids": [
+        "adss-mit-6-006",
+        "adss-mit-6-172",
+        "adss-nist-dads"
+      ],
+      "lessons": [
+        {
+          "id": "algorithms-data-structures-scientific-software-13",
+          "title": "Virtual Lab: Asymptotic Scaling, Cache-Blocked Roofline & Autonomous-Lab DAG Scheduler Calibration",
+          "reading": "modules/13-virtual-lab-asymptotic-roofline-and-dag-scheduler-calibration.md",
+          "worked_example": "Reconciling all three synthetic CSV tables in labs/ extracts c_Ki = 0.250 ms/kstep (predicting blank A4 = 56.00 ms and n = 65536 -> 256.0 ms while gating 16x quadratic pivot row A6 at 416.0 ms), Roofline B_max = 40.0 GB/s and P_max = 320.0 GFLOP/s (predicting blank R4 = 240.0 while gating 28.0 GFLOP/s thrashing row R6), and DAG T_1 = 96.0, T_inf = 16.0 ms (predicting blank D4 = 32.00 ms while gating 72.0 ms mutex/false-sharing row D6).",
+          "objectives": [
+            "algorithms-data-structures-scientific-software-13-objective-1",
+            "algorithms-data-structures-scientific-software-13-objective-2",
+            "algorithms-data-structures-scientific-software-13-objective-3"
+          ],
+          "question_ids": [
+            "algorithms-data-structures-scientific-software-13:lab-asymptotic-a4-pred",
+            "algorithms-data-structures-scientific-software-13:lab-roofline-r4-pred",
+            "algorithms-data-structures-scientific-software-13:lab-dag-d4-d6-audit",
+            "algorithms-data-structures-scientific-software-13:lab-reconciliation-structured",
+            "algorithms-data-structures-scientific-software-13:virtual-lab-audit-select",
+            "algorithms-data-structures-scientific-software-13:lab-roofline-ridge-gate"
+          ],
+          "card_ids": [
+            "algorithms-data-structures-scientific-software-13-card-1",
+            "algorithms-data-structures-scientific-software-13-card-2",
+            "algorithms-data-structures-scientific-software-13-card-3",
+            "algorithms-data-structures-scientific-software-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-module-14",
+      "title": "Open-Source Scientific Software Engineering: Property Testing, Reproducibility & Zero-License Stack Economics",
+      "source_ids": [
+        "adss-mit-6-172",
+        "adss-mit-6-005"
+      ],
+      "lessons": [
+        {
+          "id": "algorithms-data-structures-scientific-software-14",
+          "title": "Open-Source Scientific Software Engineering: Property Testing, Reproducibility & Zero-License Stack Economics",
+          "reading": "modules/14-open-source-scientific-software-property-testing-and-stack-economics.md",
+          "worked_example": "A zero-license open-source scientific stack (C_NRE = 3600 CU, C_run = 20.0 CU/seat) amortizes to 200.0 CU/seat across 20 seats (80.0 CU across 60 seats) and breaks even against an 1800 CU/seat proprietary suite (with 6400 CU NRE, 200 CU ops) at 4.00 seats; 100 Hypothesis trials catch a 3.0% invariant bug with 95.245% probability while remaining strictly non-safety-critical (no DO-178C or IEC 62304).",
+          "objectives": [
+            "algorithms-data-structures-scientific-software-14-objective-1",
+            "algorithms-data-structures-scientific-software-14-objective-2",
+            "algorithms-data-structures-scientific-software-14-objective-3"
+          ],
+          "question_ids": [
+            "algorithms-data-structures-scientific-software-14:oss-stack-amortized-cost",
+            "algorithms-data-structures-scientific-software-14:property-test-bug-detection-pct",
+            "algorithms-data-structures-scientific-software-14:di-oss-vs-proprietary-breakeven-audit",
+            "algorithms-data-structures-scientific-software-14:oss-software-engineering-structured",
+            "algorithms-data-structures-scientific-software-14:oss-engineering-select",
+            "algorithms-data-structures-scientific-software-14:metamorphic-testing-oracle"
+          ],
+          "card_ids": [
+            "algorithms-data-structures-scientific-software-14-card-1",
+            "algorithms-data-structures-scientific-software-14-card-2",
+            "algorithms-data-structures-scientific-software-14-card-3",
+            "algorithms-data-structures-scientific-software-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-module-15",
+      "title": "Capstone Project Guide: Synthetic Autonomous-Lab Scientific Software Pipeline Integration Audit",
+      "source_ids": [
+        "adss-mit-6-006",
+        "adss-mit-6-006-syl",
+        "adss-mit-6-046j",
+        "adss-mit-6-046j-syl",
+        "adss-mit-6-172"
+      ],
+      "lessons": [
+        {
+          "id": "algorithms-data-structures-scientific-software-15",
+          "title": "Capstone Project Guide: Synthetic Autonomous-Lab Scientific Software Pipeline Integration Audit",
+          "reading": "assignments/capstone-scientific-pipeline-audit-guide.md",
+          "worked_example": "Auditing assignments/capstone-rehearsal.csv confirms R_PIPE_1 clears all five links (t_alg = 18.00 ms, t_kern = 24.00 ms, T_e2e = 54.00 ms, eta_par = 66.67%, p_fp = 0.8194%, M_tot = 330.0 MB, C_TCO = 780.0 CU, rho_cov = 94.0%) while R_PIPE_2 fails four links (T_e2e = 93.00 ms, C_TCO = 1020.0 CU); across P_PIPE_1 through P_PIPE_4, only P_PIPE_2 (T_e2e = 46.50 ms) passes all five screens.",
+          "objectives": [
+            "algorithms-data-structures-scientific-software-15-objective-1",
+            "algorithms-data-structures-scientific-software-15-objective-2",
+            "algorithms-data-structures-scientific-software-15-objective-3"
+          ],
+          "question_ids": [
+            "algorithms-data-structures-scientific-software-15:capstone-rpipe1-e2e-latency",
+            "algorithms-data-structures-scientific-software-15:capstone-rpipe2-tco",
+            "algorithms-data-structures-scientific-software-15:capstone-ppipe1-latency-and-ppipe3-audit",
+            "algorithms-data-structures-scientific-software-15:capstone-audit-structured",
+            "algorithms-data-structures-scientific-software-15:capstone-audit-select",
+            "algorithms-data-structures-scientific-software-15:capstone-rpipe2-remediation"
+          ],
+          "card_ids": [
+            "algorithms-data-structures-scientific-software-15-card-1",
+            "algorithms-data-structures-scientific-software-15-card-2",
+            "algorithms-data-structures-scientific-software-15-card-3",
+            "algorithms-data-structures-scientific-software-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-module-16",
+      "title": "Cumulative Synthesis: End-to-End Autonomous Lab Pipeline Latency, Memory & Correctness Trade-Offs",
+      "source_ids": [
+        "adss-mit-6-006-syl",
+        "adss-mit-6-046j-syl",
+        "adss-mit-6-005",
+        "adss-mit-6-172"
+      ],
+      "lessons": [
+        {
+          "id": "algorithms-data-structures-scientific-software-16",
+          "title": "Cumulative Synthesis: End-to-End Autonomous Lab Pipeline Latency, Memory & Correctness Trade-Offs",
+          "reading": "modules/15-cumulative-synthesis-pipeline-latency-memory-and-correctness-tradeoffs.md",
+          "worked_example": "Perturbing baseline R_PIPE_1 demonstrates that losing cache blocking (I: 5.0 -> 2.5 ops/byte) doubles t_kern to 48.0 ms and cascades T_e2e to 78.00 ms (67.50 ms at I = 3.2), doubling roadmap edges E pushes serial t_alg to 28.0 ms and T_e2e to 64.00 ms (irreducible floor 44.0 ms), and doubling Bloom keys explodes false positives 16.8-fold from 0.8194% to 13.78%.",
+          "objectives": [
+            "algorithms-data-structures-scientific-software-16-objective-1",
+            "algorithms-data-structures-scientific-software-16-objective-2",
+            "algorithms-data-structures-scientific-software-16-objective-3"
+          ],
+          "question_ids": [
+            "algorithms-data-structures-scientific-software-16:synthesis-unblocked-e2e-cascade",
+            "algorithms-data-structures-scientific-software-16:synthesis-graph-density-surge-e2e",
+            "algorithms-data-structures-scientific-software-16:synthesis-bloom-overload-audit",
+            "algorithms-data-structures-scientific-software-16:synthesis-coupling-structured",
+            "algorithms-data-structures-scientific-software-16:synthesis-coupling-select",
+            "algorithms-data-structures-scientific-software-16:synthesis-to-case-bridge"
+          ],
+          "card_ids": [
+            "algorithms-data-structures-scientific-software-16-card-1",
+            "algorithms-data-structures-scientific-software-16-card-2",
+            "algorithms-data-structures-scientific-software-16-card-3",
+            "algorithms-data-structures-scientific-software-16-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-module-17",
+      "title": "Case Analysis: Worst-Case Adversarial Inputs, Race-Condition Audits & Safety-Critical Scope Boundaries",
+      "source_ids": [
+        "adss-mit-6-046j",
+        "adss-mit-6-172",
+        "adss-mit-6-005"
+      ],
+      "lessons": [
+        {
+          "id": "algorithms-data-structures-scientific-software-17",
+          "title": "Case Analysis: Worst-Case Adversarial Inputs, Race-Condition Audits & Safety-Critical Scope Boundaries",
+          "reading": "modules/16-case-analysis-adversarial-inputs-race-audits-and-safety-boundaries.md",
+          "worked_example": "At single point (x_0 = 2.00 k, P_0 = 4), baseline 28.00 ms latency (sigma_T = 0.250 ms) leaves adversarial-hashing Model M1 (6.00, 1.00) and mutex-contention Model M2 (1.00, 6.00) rank-1 degenerate; Probe A (x_1 = 3.00 k) separates M1 (58.00 ms; 41.50 ms at 2.50 k) from M2 (33.00 ms) at 100.0 sigma, Probe B (P_1 = 1) separates 25.0 vs. 10.0 ms at 60.0 sigma, and 200 runs catch a 2.0% race with 98.241% probability.",
+          "objectives": [
+            "algorithms-data-structures-scientific-software-17-objective-1",
+            "algorithms-data-structures-scientific-software-17-objective-2",
+            "algorithms-data-structures-scientific-software-17-objective-3"
+          ],
+          "question_ids": [
+            "algorithms-data-structures-scientific-software-17:case-m1-scaled-batch-latency",
+            "algorithms-data-structures-scientific-software-17:case-race-detection-200-pct",
+            "algorithms-data-structures-scientific-software-17:case-probe-discrimination-snr",
+            "algorithms-data-structures-scientific-software-17:case-identifiability-structured",
+            "algorithms-data-structures-scientific-software-17:case-identifiability-select",
+            "algorithms-data-structures-scientific-software-17:case-conservative-bounding"
+          ],
+          "card_ids": [
+            "algorithms-data-structures-scientific-software-17-card-1",
+            "algorithms-data-structures-scientific-software-17-card-2",
+            "algorithms-data-structures-scientific-software-17-card-3",
+            "algorithms-data-structures-scientific-software-17-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "algorithms-data-structures-scientific-software-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Models of Computation, Asymptotic Bounds & Master / Akra-Bazzi Recurrences practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-1-objective-1",
+        "algorithms-data-structures-scientific-software-1-objective-2",
+        "algorithms-data-structures-scientific-software-1-objective-3",
+        "algorithms-data-structures-scientific-software-outcome-1"
+      ],
+      "question_ids": [
+        "algorithms-data-structures-scientific-software-1:master-theorem-critical-exponent",
+        "algorithms-data-structures-scientific-software-1:akra-bazzi-exponent-root",
+        "algorithms-data-structures-scientific-software-1:strassen-crossover-speedup",
+        "algorithms-data-structures-scientific-software-1:word-ram-sorting-comparisons",
+        "algorithms-data-structures-scientific-software-1:di-recurrence-tree-and-master-audit",
+        "algorithms-data-structures-scientific-software-1:asymptotic-bounds-select",
+        "algorithms-data-structures-scientific-software-1:master-theorem-gap-diagnosis"
+      ],
+      "points": 9
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Amortized Analysis: Dynamic Arrays, Potential Functions & Hash Table Load Factors practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-2-objective-1",
+        "algorithms-data-structures-scientific-software-2-objective-2",
+        "algorithms-data-structures-scientific-software-2-objective-3",
+        "algorithms-data-structures-scientific-software-outcome-1"
+      ],
+      "question_ids": [
+        "algorithms-data-structures-scientific-software-2:dynamic-array-amortized-cost",
+        "algorithms-data-structures-scientific-software-2:open-addressing-successful-probes",
+        "algorithms-data-structures-scientific-software-2:chaining-expected-lookup-cost",
+        "algorithms-data-structures-scientific-software-2:table-shrink-hysteresis-potential",
+        "algorithms-data-structures-scientific-software-2:di-hash-load-factor-and-potential-audit",
+        "algorithms-data-structures-scientific-software-2:symbolic-open-addressing-probe-bound",
+        "algorithms-data-structures-scientific-software-2:amortized-hashing-select",
+        "algorithms-data-structures-scientific-software-2:potential-function-validity"
+      ],
+      "points": 11
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Priority Queues, Binary/d-ary Heaps, Order Statistics & Linear-Time Selection practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-3-objective-1",
+        "algorithms-data-structures-scientific-software-3-objective-2",
+        "algorithms-data-structures-scientific-software-3-objective-3",
+        "algorithms-data-structures-scientific-software-outcome-1"
+      ],
+      "question_ids": [
+        "algorithms-data-structures-scientific-software-3:d-ary-heap-height",
+        "algorithms-data-structures-scientific-software-3:floyd-build-heap-work-bound",
+        "algorithms-data-structures-scientific-software-3:median-of-medians-guaranteed-fraction",
+        "algorithms-data-structures-scientific-software-3:d-ary-extract-min-vs-decrease-key",
+        "algorithms-data-structures-scientific-software-3:di-heap-selection-and-dijkstra-branching-audit",
+        "algorithms-data-structures-scientific-software-3:heaps-selection-select",
+        "algorithms-data-structures-scientific-software-3:group-size-three-failure"
+      ],
+      "points": 9
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Balanced Search Trees (AVL / Red-Black / B-Trees) & External-Memory I/O Complexity practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-4-objective-1",
+        "algorithms-data-structures-scientific-software-4-objective-2",
+        "algorithms-data-structures-scientific-software-4-objective-3",
+        "algorithms-data-structures-scientific-software-outcome-1"
+      ],
+      "question_ids": [
+        "algorithms-data-structures-scientific-software-4:b-tree-height-io-bound",
+        "algorithms-data-structures-scientific-software-4:avl-min-nodes-fibonacci",
+        "algorithms-data-structures-scientific-software-4:red-black-max-height",
+        "algorithms-data-structures-scientific-software-4:external-merge-sort-io-passes",
+        "algorithms-data-structures-scientific-software-4:di-external-io-and-rotation-audit",
+        "algorithms-data-structures-scientific-software-4:balanced-trees-io-select",
+        "algorithms-data-structures-scientific-software-4:b-tree-vs-bst-cache-lines"
+      ],
+      "points": 9
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Spatial Data Structures: KD-Trees, Quadtrees & Bounding Volume Hierarchies (Robotics & Geometry) practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-5-objective-1",
+        "algorithms-data-structures-scientific-software-5-objective-2",
+        "algorithms-data-structures-scientific-software-5-objective-3",
+        "algorithms-data-structures-scientific-software-outcome-2"
+      ],
+      "question_ids": [
+        "algorithms-data-structures-scientific-software-5:kd-tree-orthogonal-range-bound",
+        "algorithms-data-structures-scientific-software-5:bvh-sah-split-cost",
+        "algorithms-data-structures-scientific-software-5:quadtree-depth-from-spread",
+        "algorithms-data-structures-scientific-software-5:bvh-pruning-rejection-pct",
+        "algorithms-data-structures-scientific-software-5:di-spatial-curse-and-bvh-audit",
+        "algorithms-data-structures-scientific-software-5:graph-bvh-query-visits-vs-logn",
+        "algorithms-data-structures-scientific-software-5:spatial-structures-select",
+        "algorithms-data-structures-scientific-software-5:sah-vs-median-split"
+      ],
+      "points": 12
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Graph Representations, Topological Sort, SCCs & Minimum Spanning Trees practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-6-objective-1",
+        "algorithms-data-structures-scientific-software-6-objective-2",
+        "algorithms-data-structures-scientific-software-6-objective-3",
+        "algorithms-data-structures-scientific-software-outcome-2"
+      ],
+      "question_ids": [
+        "algorithms-data-structures-scientific-software-6:adjacency-matrix-vs-list-ratio",
+        "algorithms-data-structures-scientific-software-6:mst-edge-count-and-weight",
+        "algorithms-data-structures-scientific-software-6:tarjan-scc-condensation-edges",
+        "algorithms-data-structures-scientific-software-6:kruskal-cut-property-margin",
+        "algorithms-data-structures-scientific-software-6:di-topo-scc-mst-audit",
+        "algorithms-data-structures-scientific-software-6:graph-algorithms-select",
+        "algorithms-data-structures-scientific-software-6:union-find-path-compression"
+      ],
+      "points": 9
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Shortest Paths (Dijkstra, Bellman-Ford, A* Admissible Heuristics) & Motion-Planning Graphs practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-7-objective-1",
+        "algorithms-data-structures-scientific-software-7-objective-2",
+        "algorithms-data-structures-scientific-software-7-objective-3",
+        "algorithms-data-structures-scientific-software-outcome-2"
+      ],
+      "question_ids": [
+        "algorithms-data-structures-scientific-software-7:dijkstra-binary-heap-ops",
+        "algorithms-data-structures-scientific-software-7:bellman-ford-relaxations",
+        "algorithms-data-structures-scientific-software-7:astar-admissible-f-score",
+        "algorithms-data-structures-scientific-software-7:weighted-astar-suboptimality-bound",
+        "algorithms-data-structures-scientific-software-7:di-shortest-path-admissibility-audit",
+        "algorithms-data-structures-scientific-software-7:shortest-paths-select",
+        "algorithms-data-structures-scientific-software-7:johnson-reweighting-purpose"
+      ],
+      "points": 9
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Dynamic Programming, Optimal Substructure & Biological Sequence Alignment (Needleman-Wunsch / Smith-Waterman) practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-8-objective-1",
+        "algorithms-data-structures-scientific-software-8-objective-2",
+        "algorithms-data-structures-scientific-software-8-objective-3",
+        "algorithms-data-structures-scientific-software-outcome-2"
+      ],
+      "question_ids": [
+        "algorithms-data-structures-scientific-software-8:needleman-wunsch-score",
+        "algorithms-data-structures-scientific-software-8:smith-waterman-local-score",
+        "algorithms-data-structures-scientific-software-8:hirschberg-space-reduction",
+        "algorithms-data-structures-scientific-software-8:affine-gap-penalty",
+        "algorithms-data-structures-scientific-software-8:di-sequence-alignment-and-dp-audit",
+        "algorithms-data-structures-scientific-software-8:dp-alignment-select",
+        "algorithms-data-structures-scientific-software-8:gotoh-three-matrix-state"
+      ],
+      "points": 9
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Network Flows, Max-Flow / Min-Cut, Bipartite Matching & Resource Allocation practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-9-objective-1",
+        "algorithms-data-structures-scientific-software-9-objective-2",
+        "algorithms-data-structures-scientific-software-9-objective-3",
+        "algorithms-data-structures-scientific-software-outcome-2"
+      ],
+      "question_ids": [
+        "algorithms-data-structures-scientific-software-9:max-flow-min-cut-value",
+        "algorithms-data-structures-scientific-software-9:edmonds-karp-augmentations-bound",
+        "algorithms-data-structures-scientific-software-9:bipartite-matching-konig-cover",
+        "algorithms-data-structures-scientific-software-9:dinic-unit-capacity-bound",
+        "algorithms-data-structures-scientific-software-9:di-flow-residual-and-matching-audit",
+        "algorithms-data-structures-scientific-software-9:network-flows-select",
+        "algorithms-data-structures-scientific-software-9:integrality-theorem-matching"
+      ],
+      "points": 9
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Randomized Algorithms, Bloom Filters, Locality-Sensitive Hashing & Streaming Sketches practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-10-objective-1",
+        "algorithms-data-structures-scientific-software-10-objective-2",
+        "algorithms-data-structures-scientific-software-10-objective-3",
+        "algorithms-data-structures-scientific-software-outcome-3"
+      ],
+      "question_ids": [
+        "algorithms-data-structures-scientific-software-10:bloom-filter-optimal-k",
+        "algorithms-data-structures-scientific-software-10:bloom-filter-specificity-pct",
+        "algorithms-data-structures-scientific-software-10:count-min-sketch-width",
+        "algorithms-data-structures-scientific-software-10:lsh-s-curve-candidate-prob",
+        "algorithms-data-structures-scientific-software-10:di-hyperloglog-and-bloom-audit",
+        "algorithms-data-structures-scientific-software-10:randomized-sketches-select",
+        "algorithms-data-structures-scientific-software-10:las-vegas-vs-monte-carlo"
+      ],
+      "points": 9
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Memory Hierarchy, Cache-Oblivious Blocked Matrix Kernels, Roofline Bounds & SIMD Vectorization practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-11-objective-1",
+        "algorithms-data-structures-scientific-software-11-objective-2",
+        "algorithms-data-structures-scientific-software-11-objective-3",
+        "algorithms-data-structures-scientific-software-outcome-3"
+      ],
+      "question_ids": [
+        "algorithms-data-structures-scientific-software-11:roofline-ridge-point",
+        "algorithms-data-structures-scientific-software-11:blocked-matmul-intensity",
+        "algorithms-data-structures-scientific-software-11:cache-hit-rate-amat-pct",
+        "algorithms-data-structures-scientific-software-11:simd-avx2-lane-speedup",
+        "algorithms-data-structures-scientific-software-11:di-cache-oblivious-and-aos-soa-audit",
+        "algorithms-data-structures-scientific-software-11:graph-roofline-attained-vs-intensity",
+        "algorithms-data-structures-scientific-software-11:memory-roofline-simd-select",
+        "algorithms-data-structures-scientific-software-11:cache-oblivious-tall-cache"
+      ],
+      "points": 12
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Work-Span Parallelism, Amdahl / Gustafson Scaling, Lock-Free Invariants & Deterministic Concurrency practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-12-objective-1",
+        "algorithms-data-structures-scientific-software-12-objective-2",
+        "algorithms-data-structures-scientific-software-12-objective-3",
+        "algorithms-data-structures-scientific-software-outcome-4"
+      ],
+      "question_ids": [
+        "algorithms-data-structures-scientific-software-12:brent-work-span-upper-bound",
+        "algorithms-data-structures-scientific-software-12:amdahl-speedup-ceiling",
+        "algorithms-data-structures-scientific-software-12:gustafson-scaled-speedup",
+        "algorithms-data-structures-scientific-software-12:parallel-prefix-span-depth",
+        "algorithms-data-structures-scientific-software-12:di-work-span-and-lockfree-audit",
+        "algorithms-data-structures-scientific-software-12:symbolic-amdahl-speedup",
+        "algorithms-data-structures-scientific-software-12:concurrency-work-span-select",
+        "algorithms-data-structures-scientific-software-12:false-sharing-cache-line"
+      ],
+      "points": 11
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-13-lab",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Virtual Lab: Asymptotic Scaling, Cache-Blocked Roofline & Autonomous-Lab DAG Scheduler Calibration data reconciliation",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-13-objective-1",
+        "algorithms-data-structures-scientific-software-13-objective-2",
+        "algorithms-data-structures-scientific-software-13-objective-3",
+        "algorithms-data-structures-scientific-software-outcome-5"
+      ],
+      "question_ids": [
+        "algorithms-data-structures-scientific-software-13:lab-asymptotic-a4-pred",
+        "algorithms-data-structures-scientific-software-13:lab-roofline-r4-pred",
+        "algorithms-data-structures-scientific-software-13:lab-dag-d4-d6-audit",
+        "algorithms-data-structures-scientific-software-13:lab-reconciliation-structured",
+        "algorithms-data-structures-scientific-software-13:virtual-lab-audit-select",
+        "algorithms-data-structures-scientific-software-13:lab-roofline-ridge-gate"
+      ],
+      "points": 11
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Open-Source Scientific Software Engineering: Property Testing, Reproducibility & Zero-License Stack Economics practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-14-objective-1",
+        "algorithms-data-structures-scientific-software-14-objective-2",
+        "algorithms-data-structures-scientific-software-14-objective-3",
+        "algorithms-data-structures-scientific-software-outcome-5",
+        "algorithms-data-structures-scientific-software-outcome-6"
+      ],
+      "question_ids": [
+        "algorithms-data-structures-scientific-software-14:oss-stack-amortized-cost",
+        "algorithms-data-structures-scientific-software-14:property-test-bug-detection-pct",
+        "algorithms-data-structures-scientific-software-14:di-oss-vs-proprietary-breakeven-audit",
+        "algorithms-data-structures-scientific-software-14:oss-software-engineering-structured",
+        "algorithms-data-structures-scientific-software-14:oss-engineering-select",
+        "algorithms-data-structures-scientific-software-14:metamorphic-testing-oracle"
+      ],
+      "points": 11
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone rehearsal: synthetic autonomous-lab scientific software pipeline audit (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-15-objective-1",
+        "algorithms-data-structures-scientific-software-15-objective-2",
+        "algorithms-data-structures-scientific-software-15-objective-3",
+        "algorithms-data-structures-scientific-software-outcome-6"
+      ],
+      "question_ids": [
+        "algorithms-data-structures-scientific-software-15:capstone-rpipe1-e2e-latency",
+        "algorithms-data-structures-scientific-software-15:capstone-rpipe2-tco",
+        "algorithms-data-structures-scientific-software-15:capstone-ppipe1-latency-and-ppipe3-audit",
+        "algorithms-data-structures-scientific-software-15:capstone-audit-structured",
+        "algorithms-data-structures-scientific-software-15:capstone-audit-select",
+        "algorithms-data-structures-scientific-software-15:capstone-rpipe2-remediation"
+      ],
+      "points": 11
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Synthesis: End-to-End Autonomous Lab Pipeline Latency, Memory & Correctness Trade-Offs practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-16-objective-1",
+        "algorithms-data-structures-scientific-software-16-objective-2",
+        "algorithms-data-structures-scientific-software-16-objective-3",
+        "algorithms-data-structures-scientific-software-outcome-5",
+        "algorithms-data-structures-scientific-software-outcome-6"
+      ],
+      "question_ids": [
+        "algorithms-data-structures-scientific-software-16:synthesis-unblocked-e2e-cascade",
+        "algorithms-data-structures-scientific-software-16:synthesis-graph-density-surge-e2e",
+        "algorithms-data-structures-scientific-software-16:synthesis-bloom-overload-audit",
+        "algorithms-data-structures-scientific-software-16:synthesis-coupling-structured",
+        "algorithms-data-structures-scientific-software-16:synthesis-coupling-select",
+        "algorithms-data-structures-scientific-software-16:synthesis-to-case-bridge"
+      ],
+      "points": 11
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Worst-Case Adversarial Inputs, Race-Condition Audits & Safety-Critical Scope Boundaries practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-17-objective-1",
+        "algorithms-data-structures-scientific-software-17-objective-2",
+        "algorithms-data-structures-scientific-software-17-objective-3",
+        "algorithms-data-structures-scientific-software-outcome-5",
+        "algorithms-data-structures-scientific-software-outcome-6"
+      ],
+      "question_ids": [
+        "algorithms-data-structures-scientific-software-17:case-m1-scaled-batch-latency",
+        "algorithms-data-structures-scientific-software-17:case-race-detection-200-pct",
+        "algorithms-data-structures-scientific-software-17:case-probe-discrimination-snr",
+        "algorithms-data-structures-scientific-software-17:case-identifiability-structured",
+        "algorithms-data-structures-scientific-software-17:case-identifiability-select",
+        "algorithms-data-structures-scientific-software-17:case-conservative-bounding"
+      ],
+      "points": 11
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Synthetic autonomous-lab scientific software pipeline audit milestones M1–M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Worst-case adversarial inputs, race-condition identifiability & safety-critical scope audit case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade, academic credit, or HR credential is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/asymptotic-scaling-benchmark-synthetic.csv",
+    "labs/cache-blocked-roofline-synthetic.csv",
+    "labs/dag-parallel-scheduler-synthetic.csv",
+    "assignments/capstone-rehearsal.csv",
+    "assignments/capstone-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-28",
+      "summary": "Initial AI-assisted original Algorithms, Data Structures, Concurrency & Scientific Software Engineering course package across 14 proposed weeks (17 modules/lessons, 118 practice items with 17 seeded variants, 5 four-criterion structured rubric items, 2 symbolic items, 2 interactive graph items, 80 retrieval cards, 5 synthetic CSV tables, optional synthetic autonomous-lab scientific software pipeline audit capstone with separate worked example, and 6 Case studio self-checks). Remains partial, unreviewed, formative-only, non-safety-critical, and strictly non-operational (NO DO-178C, NO IEC 62304, NO ISO 26262, NO IEC 61508 safety certification, no academic credit, and no HR credentialing)."
+    },
+    {
+      "version": "0.2.1",
+      "date": "2026-12-28",
+      "summary": "Catalog-wide worked-solution arithmetic, rounding, drafting-text, hint, and numeric-tolerance integrity pass verified by tools/worked_arithmetic_audit.py. Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is a personal hobby/learning open-source STEM project developed with substantial AI assistance; it is an unreviewed, formative-only educational simulation (version 0.2.0) and provides no academic credit, university equivalency, or HR credentialing.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All asymptotic timing tables, Roofline sweeps, DAG work-span benchmarks, Bloom filter parameters, synthetic CU open-source stack TCO buckets, and capstone candidates are original synthetic teaching models (synthetic-original) rather than vendor hardware benchmarks or production telemetry.",
+    "Strictly non-operational and non-safety-critical: this package provides NO DO-178C airborne software assurance, NO IEC 62304 medical-device software lifecycle compliance, NO ISO 26262 automotive functional safety, NO IEC 61508 SIL certification, and NO authorization for clinical, life-support, industrial control, or production software deployment.",
+    "Full C++/Rust lock-free runtimes, hardware perf counter suites, ThreadSanitizer CI clusters, and formal theorem provers (Coq, Lean, TLA+) are not executed inside this static content package.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances (with complement-scaled < 100.0% guards on near-100% percentage items).",
+    "Open-source versus proprietary scientific stack economics use arbitrary synthetic unitless currency (CU) rather than live commercial vendor quotes or formal regulatory verification budgets."
+  ],
+  "intentionally_omitted": [
+    "DO-178C airborne avionics software assurance, MC/DC structural coverage audits, and tool qualification.",
+    "IEC 62304 medical-device software lifecycle validation, ISO 26262 automotive functional safety, and IEC 61508 SIL functional-safety certification.",
+    "Machine-checked formal proofs (Coq, Lean, Isabelle), distributed consensus production deployments, and cryptographic protocol security audits.",
+    "Summative graded examinations, protected assessment keys, academic credit, HR credentialing, and qualified human subject-matter review."
+  ]
+}

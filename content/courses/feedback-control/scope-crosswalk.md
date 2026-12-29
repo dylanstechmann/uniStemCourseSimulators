@@ -1,6 +1,6 @@
 # Feedback Control Systems Scope Crosswalk
 
-This crosswalk documents `feedback-control` version `0.4.0` (14 proposed weeks, 17 modules/lessons, 120 practice items including 2 symbolic, 2 interactive graph, and 2 multi-criterion structured analytic-rubric items added in Wave 19D-2 on 2026-12-26, 17 seeded variants, 80 retrieval cards, 6 Case studio entries). Core reading modules 01-12 were deepened on 2026-12-19 with first-principles KaTeX derivations, quantitative scaling/regime tables, and physical-confounder subsections. It is an AI-assisted comparison against public MIT OpenCourseWare and Engineering LibreTexts reference pages checked on 2026-12-14. It does not establish peer review, university transfer credit, engineering licensure, or hardware safety certification.
+This crosswalk documents `feedback-control` version `0.4.1` (14 proposed weeks, 17 modules/lessons, 120 practice items including 2 symbolic, 2 interactive graph, and 2 multi-criterion structured analytic-rubric items added in Wave 19D-2 on 2026-12-26, 17 seeded variants, 80 retrieval cards, 6 Case studio entries). Core reading modules 01-12 were deepened on 2026-12-19 with first-principles KaTeX derivations, quantitative scaling/regime tables, and physical-confounder subsections. It is an AI-assisted comparison against public MIT OpenCourseWare and Engineering LibreTexts reference pages checked on 2026-12-14. It does not establish peer review, university transfer credit, engineering licensure, or hardware safety certification.
 
 ## Comparator boundaries
 

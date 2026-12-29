@@ -6,7 +6,7 @@
   "domain": "Chemistry",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.3.0",
+  "version": "0.4.1",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -16,7 +16,8 @@
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Physical Chemistry course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 34 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV thermo-spectro-kinetic virtual lab, 1 optional coupled reaction-channel project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
       "2026-12-20 (0.2.0): Wave 6I quantitative deepening of modules 01-12 with first-principles KaTeX derivations (virial/fugacity/JT inversion, Euler reciprocity/internal pressure/Kirchhoff/adiabatic work, Carnot/Debye T^3/Boltzmann residual entropy, Legendre/Maxwell/Gibbs-Helmholtz/stability convexity, Gibbs-Duhem/Clausius-Clapeyron/regular solutions/colligative laws, reaction Gibbs/van 't Hoff/Poisson-Boltzmann Debye-Huckel/activity Nernst, quantum postulates/Hermiticity/Robertson-Schrodinger/box eigenstates, harmonic ladder/exact+WKB tunneling/rigid rotor, hydrogenic radial separation/variational/RSPT1-2, H_2^+ LCAO-MO secular/Frost-circle Huckel, dipole selection rules/Morse Birge-Sponer/P-R branches/Franck-Condon, and canonical factorization/Sackur-Tetrode/statistical K(T)/equipartition freeze-out), quantitative regime scaling tables, and experimental confounders; added 12 derivation-level numeric practice items (102 -> 114, preserving 34 variants), 12 retrieval cards (68 -> 80), and deepened physical-chemistry:case identifiability rubric. Remains partial, unreviewed, and formative-only with null workload.",
-      "2026-12-24 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on ideal-gas pressure and van der Waals pressure; 2 interactive SVG coordinate-graph checks on a synthetic real-gas PV isotherm vs. molar volume and a linear van 't Hoff ln K vs. 1000/T plot; 114 -> 118 items) while preserving partial, unreviewed, formative-only status and non-clinical/non-regulatory scope exclusions."
+      "2026-12-24 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on ideal-gas pressure and van der Waals pressure; 2 interactive SVG coordinate-graph checks on a synthetic real-gas PV isotherm vs. molar volume and a linear van 't Hoff ln K vs. 1000/T plot; 114 -> 118 items) while preserving partial, unreviewed, formative-only status and non-clinical/non-regulatory scope exclusions.",
+      "2026-12-28 (0.4.0): Wave 20D-2 added 2 original four-criterion structured analytic-rubric items (4 points each; thermo-spectro-Eyring virtual lab trace reconciliation audit in Lesson 13 and Eyring/Morse/virial/Lindemann model-identifiability discrimination audit in Lesson 16; 118 -> 120 items, 177 -> 185 practice points) while preserving partial, unreviewed, formative-only status, 34 seeded numeric variants, and non-clinical/non-regulatory scope exclusions."
     ]
   },
   "prerequisites": {
@@ -766,7 +767,7 @@
           "id": "physical-chemistry-4",
           "title": "Helmholtz & Gibbs Energies, Maxwell Relations & Thermodynamic Identities",
           "reading": "modules/04-helmholtz-gibbs-maxwell-relations.md",
-          "worked_example": "For Delta_r G^o(298.15 K) = +4.50 kJ/mol and constant Delta_r H^o = +18.00 kJ/mol, Gibbs-Helmholtz yields Delta_r G^o(398.15 K) = -0.0301 kJ/mol; a synthetic fluid with V_m = 0.0240 m^3/mol, alpha = 4.10×10⁻³ K^-1, and C_{P,m} = 36.0 J/(mol·K) at 300 K has mu_JT = 15.33 K/bar.",
+          "worked_example": "For Delta_r G^o(298.15 K) = +4.50 kJ/mol and constant Delta_r H^o = +18.00 kJ/mol, Gibbs-Helmholtz yields Delta_r G^o(398.15 K) = -0.0279 kJ/mol; a synthetic fluid with V_m = 0.0240 m^3/mol, alpha = 4.10×10⁻³ K^-1, and C_{P,m} = 36.0 J/(mol·K) at 300 K has mu_JT = 15.33 K/bar.",
           "objectives": [
             "physical-chemistry-4-objective-1",
             "physical-chemistry-4-objective-2",
@@ -1121,7 +1122,8 @@
             "physical-chemistry-13:lab-reconciliation",
             "physical-chemistry-13:lab-provenance-select",
             "physical-chemistry-13:pc05-missing-rule",
-            "physical-chemistry-13:sweep-correlation"
+            "physical-chemistry-13:sweep-correlation",
+            "physical-chemistry-13:thermo-spectro-eyring-reconciliation-audit-structured"
           ],
           "card_ids": [
             "physical-chemistry-13-card-1",
@@ -1265,7 +1267,8 @@
             "physical-chemistry-16:model-identifiability-table",
             "physical-chemistry-16:identifiability-select",
             "physical-chemistry-16:vibrational-overtone-probe",
-            "physical-chemistry-16:scope-exclusion-check"
+            "physical-chemistry-16:scope-exclusion-check",
+            "physical-chemistry-16:identifiability-discrimination-audit-structured"
           ],
           "card_ids": [
             "physical-chemistry-16-card-1",
@@ -1589,9 +1592,10 @@
         "physical-chemistry-13:lab-reconciliation",
         "physical-chemistry-13:lab-provenance-select",
         "physical-chemistry-13:pc05-missing-rule",
-        "physical-chemistry-13:sweep-correlation"
+        "physical-chemistry-13:sweep-correlation",
+        "physical-chemistry-13:thermo-spectro-eyring-reconciliation-audit-structured"
       ],
-      "points": 10
+      "points": 14
     },
     {
       "id": "physical-chemistry-14-practice",
@@ -1681,9 +1685,10 @@
         "physical-chemistry-16:model-identifiability-table",
         "physical-chemistry-16:identifiability-select",
         "physical-chemistry-16:vibrational-overtone-probe",
-        "physical-chemistry-16:scope-exclusion-check"
+        "physical-chemistry-16:scope-exclusion-check",
+        "physical-chemistry-16:identifiability-discrimination-audit-structured"
       ],
-      "points": 9
+      "points": 13
     },
     {
       "id": "physical-chemistry-integrative-project",
@@ -1756,10 +1761,20 @@
       "version": "0.3.0",
       "date": "2026-12-24",
       "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 1, 2, and 6. Remains partial, unreviewed, and formative-only with null workload."
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-28",
+      "summary": "Wave 20D-2 added 2 original four-criterion structured analytic-rubric items to the public practice bank (4 points each; 118 -> 120 items, 177 -> 185 practice points) wired to Lesson 13 (virtual lab trace reconciliation) and Lesson 16 (model-identifiability case analysis) while preserving partial, unreviewed, formative-only status and null workload."
+    },
+    {
+      "version": "0.4.1",
+      "date": "2026-12-28",
+      "summary": "Catalog-wide worked-solution arithmetic, rounding, drafting-text, hint, and numeric-tolerance integrity pass verified by tools/worked_arithmetic_audit.py. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.4.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All gases, thermodynamic constants, quantum potentials, spectroscopic constants, and kinetic traces are synthetic teaching models rather than experimental bench measurements.",
     "Clinical translation protocols, FDA/EMA/IND/NDA regulatory approval pathways, drug distribution or commercialization, human/patient dosing calculations, and hazardous wet-lab synthesis recipes are strictly out of scope.",

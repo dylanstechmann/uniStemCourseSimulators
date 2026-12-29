@@ -5,11 +5,19 @@ from collections import defaultdict
 from datetime import datetime
 
 from fastapi import APIRouter, HTTPException, Request
-from sqlalchemy import and_, func, or_, select
+from sqlalchemy import func, select
 
 from .assessment import effective_protection
-from .db import AssessmentInstance, Attempt, Enrollment, GradedSubmission, Progress, now
+from .db import (
+    AssessmentInstance,
+    Enrollment,
+    GradedSubmission,
+    Progress,
+    now,
+)
 from .dependencies import DB, require_csrf, require_enrollment, require_identity
+from .evidence import objective_statuses_from_best_scores
+from .evidence_queries import best_attempts_by_course_and_question
 from .retrieval_queries import latest_card_reviews_by_digest, load_current_enrollments
 from .schemas import AssessmentPlanResponse, EnrollmentRequest, LearningSummaryResponse
 from .serialization import timestamp
@@ -18,7 +26,6 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 
 _PROGRESS_CHUNK_SIZE = 500
-_ATTEMPT_PAIR_CHUNK_SIZE = 250
 
 
 @router.post("/api/v1/enrollments", status_code=201)
@@ -114,8 +121,12 @@ def learning_summary(request: Request, db: DB):
 
     Practice progress reports ``attempted_questions`` (distinct published questions in
     the current ``practice_question_bank`` attempted on the enrollment's current
-    ``content_version``, never exceeding ``total_questions``) and ``total_questions``
-    (total published practice questions in that bank). Reading resume points report
+    ``content_version``, never exceeding ``total_questions``), ``total_questions``
+    (total published practice questions in that bank), ``provisional_mastered_objectives``
+    (objectives meeting ``evidence.objective_evidence()`` status
+    ``"provisional_practice_mastery"``, matching ``GET /api/v1/gradebook/{course_id}`` 1:1
+    including adjusted instructor appeal overrides), and ``total_objectives`` (union of
+    authored ``lesson_objectives`` and question-tagged objective IDs). Reading resume points report
     ``next_lesson_id`` and ``next_lesson_title`` for the first authored lesson in
     syllabus order not yet marked completed (or ``None`` once all lessons are completed).
 
@@ -156,27 +167,13 @@ def learning_summary(request: Request, db: DB):
         for row in latest_card_reviews_by_digest(db, user.id, eligible_ids)
     }
 
-    # Single batched query for distinct attempted questions pinned to each course's current version.
-    attempted_by_course: dict[str, set[str]] = defaultdict(set)
-    for start in range(0, len(eligible), _ATTEMPT_PAIR_CHUNK_SIZE):
-        pair_chunk = eligible[start : start + _ATTEMPT_PAIR_CHUNK_SIZE]
-        for course_id, question_id in db.execute(
-            select(Attempt.course_id, Attempt.question_id)
-            .distinct()
-            .where(
-                Attempt.user_id == user.id,
-                or_(
-                    *[
-                        and_(
-                            Attempt.course_id == course_id,
-                            Attempt.content_version == metadata.version,
-                        )
-                        for course_id, metadata in pair_chunk
-                    ]
-                ),
-            )
-        ):
-            attempted_by_course[course_id].add(question_id)
+    # Single windowed query collapsing version-pinned attempts + adjusted appeal overrides
+    # to the best effective score per (course_id, question_id, objective_ids snapshot).
+    best_attempts_by_course = best_attempts_by_course_and_question(
+        db,
+        user.id,
+        [(course_id, metadata.version) for course_id, metadata in eligible],
+    )
 
     reference_time = now()
     summaries = []
@@ -205,10 +202,21 @@ def learning_summary(request: Request, db: DB):
             else:
                 scheduled_cards += 1
 
-        attempted_questions = len(
-            attempted_by_course.get(course_id, set()) & metadata.published_question_ids
-        )
+        best_attempts = best_attempts_by_course.get(course_id, {})
+        attempted_questions = len(best_attempts.keys() & metadata.published_question_ids)
         total_questions = len(metadata.published_question_ids)
+
+        objective_statuses = objective_statuses_from_best_scores(
+            [(qid, obj_ids) for qid, _, obj_ids in metadata.question_objective_specs],
+            best_attempts,
+            metadata.authored_objective_ids,
+        )
+        total_objectives = len(objective_statuses)
+        provisional_mastered_objectives = sum(
+            1
+            for status in objective_statuses.values()
+            if status == "provisional_practice_mastery"
+        )
 
         summaries.append(
             {
@@ -221,6 +229,8 @@ def learning_summary(request: Request, db: DB):
                 "total_cards": len(metadata.card_digests),
                 "attempted_questions": attempted_questions,
                 "total_questions": total_questions,
+                "provisional_mastered_objectives": provisional_mastered_objectives,
+                "total_objectives": total_objectives,
                 "next_lesson_id": next_lesson_id,
                 "next_lesson_title": next_lesson_title,
             }

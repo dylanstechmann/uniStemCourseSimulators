@@ -5490,6 +5490,282 @@
           "2026-12-24 (0.3.0): Original synthetic digital electronics interactive graph item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "digital-electronics-9:synchronous-setup-hold-skew-pipeline-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion synchronous timing-closure, signed clock-skew, and pipelining audit for a synthetic single-clock register-to-register path operated at f_op = 200 MHz (T_clk = 5.00 ns). Flip-flop parameters: t_pcq = 0.40 ns, t_ccq = 0.20 ns, t_su = 0.30 ns, t_h = 0.25 ns. Combinational logic: t_pd = 4.20 ns, t_cd = 0.65 ns. Clock distribution: jitter t_jit = 0.15 ns and signed clock skew t_skew = t_clk,capture - t_clk,launch = +0.25 ns (positive skew delays capture clock arrival relative to launch).",
+      "response_fields": [
+        {
+          "id": "setup_closure_and_fmax",
+          "type": "single_choice",
+          "prompt": "Compute minimum clock period T_clk,min = t_pcq + t_pd + t_su + t_jit - t_skew, maximum clock frequency f_max, and setup slack at f_op = 200 MHz (T_clk = 5.00 ns).",
+          "options": [
+            "T_clk,min = 5.30 ns, f_max = 188.68 MHz, and setup slack = -0.30 ns (adding positive t_skew instead of subtracting it)",
+            "T_clk,min = 4.80 ns, f_max = 208.33 MHz, and setup slack = +0.20 ns (passes 200 MHz setup constraint)",
+            "T_clk,min = 4.65 ns, f_max = 215.05 MHz, and setup slack = +0.35 ns (omitting clock jitter t_jit = 0.15 ns)",
+            "T_clk,min = 5.05 ns, f_max = 198.02 MHz, and setup slack = -0.05 ns (omitting beneficial positive skew t_skew = +0.25 ns)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "hold_slack_and_max_skew",
+          "type": "single_choice",
+          "prompt": "Compute hold slack = t_ccq + t_cd - (t_h + t_skew) and the maximum tolerable positive clock skew t_skew,max before a hold violation occurs.",
+          "options": [
+            "Hold slack = +0.85 ns and t_skew,max = 1.10 ns (adding +t_skew to hold slack instead of subtracting it)",
+            "Hold slack = +0.55 ns and t_skew,max = 0.80 ns (substituting t_pcq = 0.40 ns in place of contamination delay t_ccq = 0.20 ns)",
+            "Hold slack = +0.35 ns at 200 MHz, rising to +1.35 ns if the clock slows to 166.7 MHz",
+            "Hold slack = +0.35 ns (passes, completely independent of clock frequency) and maximum tolerable positive skew is t_skew,max = t_ccq + t_cd - t_h = 0.60 ns"
+          ],
+          "points": 1
+        },
+        {
+          "id": "balanced_two_stage_pipelining",
+          "type": "single_choice",
+          "prompt": "Suppose t_pd = 4.20 ns is partitioned into two equal 2.10 ns combinational stages separated by an identical pipeline register (same t_pcq, t_su, t_jit, and t_skew = +0.25 ns). What are the pipelined T_clk,min, f_max, throughput speedup, and 2-cycle end-to-end latency?",
+          "options": [
+            "T_clk,min = 2.70 ns, f_max = 370.37 MHz (1.78× throughput speedup), while 2-cycle single-item latency increases from 4.80 ns to 5.40 ns due to register/clock overhead",
+            "T_clk,min = 2.40 ns, f_max = 416.67 MHz (exact 2.00× speedup), and latency stays constant at 4.80 ns (ignoring register overhead)",
+            "T_clk,min = 2.70 ns, f_max = 370.37 MHz, and latency drops to 2.70 ns",
+            "T_clk,min = 3.20 ns, f_max = 312.50 MHz, and latency increases to 6.40 ns"
+          ],
+          "points": 1
+        },
+        {
+          "id": "setup_vs_hold_remediation_and_scope",
+          "type": "single_choice",
+          "prompt": "How do setup and hold remediation differ physically, and what non-certification scope boundary applies?",
+          "options": [
+            "Both setup and hold violations are eliminated automatically by reducing the operating clock frequency",
+            "Inserting delay buffers on the shortest combinational path fixes setup violations without affecting f_max",
+            "Setup failures can be relieved by slowing the clock or pipelining, whereas hold failures are independent of clock period and require padding short-path contamination delay (t_cd) or bounding positive clock skew; this synthetic timing model excludes foundry PDK sign-off, ASIC tape-out rules, avionics/industrial safety certification (DO-254, IEC 61508), and clinical medical-device clearance",
+            "Closing algebraic setup and hold slack here replaces foundry static timing analysis (STA) across PVT corners and DO-254 hardware certification"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "digital-electronics-9-objective-1",
+        "digital-electronics-9-objective-2",
+        "digital-electronics-9-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "setup_closure_and_fmax",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "hold_slack_and_max_skew",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "balanced_two_stage_pipelining",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "setup_vs_hold_remediation_and_scope",
+            "type": "single_choice",
+            "answer": 2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "setup_closure_and_fmax",
+            "criterion": "Applies signed clock skew and jitter to compute T_clk,min, f_max, and setup slack.",
+            "points": 1,
+            "evidence": [
+              "T_clk,min = 0.40 + 4.20 + 0.30 + 0.15 - 0.25 = 4.80 ns -> f_max = 208.33 MHz",
+              "setup slack at 200 MHz (5.00 ns) = +0.20 ns"
+            ]
+          },
+          {
+            "id": "hold_slack_and_max_skew",
+            "criterion": "Evaluates frequency-independent hold slack using contamination delays and bounds t_skew,max.",
+            "points": 1,
+            "evidence": [
+              "hold slack = 0.20 + 0.65 - (0.25 + 0.25) = +0.35 ns (independent of T_clk)",
+              "t_skew,max = 0.20 + 0.65 - 0.25 = 0.60 ns"
+            ]
+          },
+          {
+            "id": "balanced_two_stage_pipelining",
+            "criterion": "Computes 2-stage pipelined f_max speedup and added single-item latency overhead.",
+            "points": 1,
+            "evidence": [
+              "T_clk,pipe = 0.40 + 2.10 + 0.30 + 0.15 - 0.25 = 2.70 ns -> f_max = 370.37 MHz (1.78×)",
+              "2-cycle latency = 5.40 ns > 4.80 ns unpipelined"
+            ]
+          },
+          {
+            "id": "setup_vs_hold_remediation_and_scope",
+            "criterion": "Contrasts setup vs. hold remediation and enforces non-PDK / non-DO-254 / non-clinical exclusions.",
+            "points": 1,
+            "evidence": [
+              "hold requires short-path padding or skew control, not lower clock frequency",
+              "excludes foundry PDK sign-off, ASIC tape-out rules, DO-254/IEC 61508 certification, and clinical clearance"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check T_clk,min = t_pcq + t_pd + t_su + t_jit - t_skew, hold slack = t_ccq + t_cd - (t_h + t_skew), and recompute T_clk,min with t_pd/2 = 2.10 ns for two balanced stages.",
+        "solution": "Positive skew t_skew = +0.25 ns aids setup (T_clk,min = 4.80 ns, f_max = 208.33 MHz, +0.20 ns slack at 200 MHz) while tightening hold (hold slack = +0.35 ns, t_skew,max = 0.60 ns). Balanced 2-stage pipelining raises f_max to 370.37 MHz (1.78×) but increases latency to 5.40 ns. Hold failures cannot be fixed by lowering frequency, and this synthetic audit excludes PDK sign-off, DO-254/IEC 61508 certification, and clinical clearance.",
+        "lesson_ids": [
+          "digital-electronics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic digital electronics multi-criterion structured analytic-rubric item authored on 2026-12-28 for Wave 20D-3; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-14:cdc-mtbf-gray-fifo-depth-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion Clock-Domain Crossing (CDC) synchronizer MTBF and asynchronous FIFO sizing audit for a synthetic digital interface. Destination synchronizer clock is f_clk = 200 MHz (T_clk = 5.00 ns), asynchronous event toggle rate is f_data = 10.0 MHz, synchronizer flip-flop setup time is t_su = 0.20 ns, aperture parameter T_0 = 1.0 × 10^-10 s, regeneration constant tau = 0.20 ns, and synthetic reliability floor is MTBF >= 1000 yr (1 yr = 3.1536 × 10^7 s). Separately, an async FIFO buffers continuous bursts of B = 100 words written at f_wr = 125 MHz (1 word/cycle) while drained continuously at f_rd = 80 MHz (1 word/cycle).",
+      "response_fields": [
+        {
+          "id": "two_flop_mtbf_audit",
+          "type": "single_choice",
+          "prompt": "Compute available resolution time t_r,2 = T_clk - t_su and MTBF_2 = exp(t_r,2 / tau) / (T_0 * f_clk * f_data) for a two-flop synchronizer (zero inter-stage combinational logic), and check it against the 1000 yr floor.",
+          "options": [
+            "t_r,2 = 5.00 ns, MTBF_2 = 3.60 × 10^5 s (100.0 h, omitting t_su = 0.20 ns), passes the 1000 yr floor",
+            "t_r,2 = 4.80 ns, MTBF_2 = 1.32 × 10^5 yr (forgetting to divide seconds by 3.1536 × 10^7 s/yr), passes the 1000 yr floor",
+            "t_r,2 = 4.80 ns (t_r,2/tau = 24.0), giving MTBF_2 = 1.32 × 10^5 s = 36.8 h (0.00420 yr), which severely fails the 1000 yr synthetic reliability floor",
+            "t_r,2 = 9.60 ns (counting two resolution periods in a 2-flop synchronizer), giving MTBF_2 = 1.11 × 10^8 yr"
+          ],
+          "points": 1
+        },
+        {
+          "id": "three_flop_exponential_gain",
+          "type": "single_choice",
+          "prompt": "How does inserting a 3rd synchronizer flip-flop (adding one full resolution interval Delta t_r = T_clk - t_su = 4.80 ns) change MTBF and destination-clock latency?",
+          "options": [
+            "MTBF multiplies by exp(4.80 / 0.20) = 2.65 × 10^10 (+10.42 orders of magnitude), lifting MTBF_3 to 1.11 × 10^8 yr (>> 1000 yr) at the cost of one extra destination clock cycle of latency",
+            "MTBF doubles to 73.6 h (2× improvement) because adding one flip-flop halves the failure rate linearly",
+            "MTBF increases by 10× (one decade) to 0.042 yr, still failing the 1000 yr floor",
+            "MTBF rises to 1.11 × 10^8 yr with zero additional clock-cycle latency"
+          ],
+          "points": 1
+        },
+        {
+          "id": "async_fifo_burst_depth_and_gray_width",
+          "type": "single_choice",
+          "prompt": "Size the minimum burst-absorbing FIFO depth D_min for B = 100 words at f_wr = 125 MHz / f_rd = 80 MHz, then select the smallest power-of-2 FIFO depth and required Gray-coded pointer bit width (address bits + wrap MSB).",
+          "options": [
+            "Words drained = 64, D_min = 36 words -> power-of-2 depth 64 entries requiring 6-bit Gray pointers (omitting the extra wrap bit)",
+            "Words drained = 36, D_min = 64 words -> power-of-2 depth 64 entries requiring 7-bit Gray pointers (inverting f_rd/f_wr)",
+            "Words drained = 80, D_min = 20 words -> power-of-2 depth 32 entries requiring 6-bit Gray pointers",
+            "Burst lasts 0.800 us during which 64 words drain, so D_min = 100 - 64 = 36 words -> smallest power-of-2 depth is 64 entries (2^6), requiring 7-bit Gray pointers (6 address bits + 1 wrap MSB)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "gray_full_empty_and_noncert_scope",
+          "type": "single_choice",
+          "prompt": "Why are Gray-coded pointers mandatory for async FIFO flag generation, how are EMPTY vs. FULL detected in 7-bit Gray pointers, and what scope boundary applies?",
+          "options": [
+            "Parallel binary counters can cross domains directly through 2-flop synchronizers as long as f_clk >= 2*f_wr",
+            "Gray pointers change by only 1 bit per increment so a synchronized sample is never torn across multi-bit skew; EMPTY triggers when all 7 Gray bits match identically while FULL triggers when the top 2 MSBs are inverted and the lower 5 bits match; this synthetic CDC audit excludes foundry PDK sign-off, FPGA bitstream timing sign-off, DO-254 / IEC 61508 safety certification, and clinical device qualification",
+            "FULL triggers when all 7 Gray bits match and EMPTY triggers when only the top MSB is inverted",
+            "Verifying MTBF_3 = 1.11 × 10^8 yr in synthetic algebra certifies avionics DO-254 hardware reliability without silicon metastability characterization"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "digital-electronics-14-objective-1",
+        "digital-electronics-14-objective-2",
+        "digital-electronics-14-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "two_flop_mtbf_audit",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "three_flop_exponential_gain",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "async_fifo_burst_depth_and_gray_width",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "gray_full_empty_and_noncert_scope",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "two_flop_mtbf_audit",
+            "criterion": "Computes 2-flop resolution time t_r,2 = T_clk - t_su and diagnoses the 36.8 h MTBF failure.",
+            "points": 1,
+            "evidence": [
+              "t_r,2 = 5.00 - 0.20 = 4.80 ns -> exp(24.0) = 2.65 × 10^10",
+              "MTBF_2 = 1.32 × 10^5 s = 36.8 h = 0.00420 yr << 1000 yr"
+            ]
+          },
+          {
+            "id": "three_flop_exponential_gain",
+            "criterion": "Evaluates exponential 3rd-stage MTBF multiplication exp(4.80/0.20) and 1-cycle latency trade-off.",
+            "points": 1,
+            "evidence": [
+              "gain factor = exp(24.0) = 2.65 × 10^10 (+10.42 decades)",
+              "MTBF_3 = 1.11 × 10^8 yr >> 1000 yr with +1 destination clock cycle latency"
+            ]
+          },
+          {
+            "id": "async_fifo_burst_depth_and_gray_width",
+            "criterion": "Sizes burst-absorbing FIFO depth and selects power-of-2 depth with (N+1)-bit Gray pointers.",
+            "points": 1,
+            "evidence": [
+              "words drained = (100/125)*80 = 64 -> D_min = 36 words -> power-of-2 depth = 64",
+              "64 = 2^6 entries -> 6 address bits + 1 wrap MSB = 7-bit Gray pointers"
+            ]
+          },
+          {
+            "id": "gray_full_empty_and_noncert_scope",
+            "criterion": "States Gray single-bit transition and top-2-MSB-inverted FULL rule while enforcing non-PDK / non-DO-254 scope.",
+            "points": 1,
+            "evidence": [
+              "EMPTY: all 7 bits match; FULL: top 2 MSBs inverted, lower 5 bits match",
+              "excludes foundry PDK sign-off, FPGA bitstream sign-off, DO-254/IEC 61508, and clinical qualification"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use t_r,2 = T_clk - t_su, MTBF = exp(t_r/tau)/(T_0*f_clk*f_data), D_min = B - floor((B/f_wr)*f_rd), and remember (N+1)-bit Gray FIFO pointers invert the top two MSBs at FULL.",
+        "solution": "A 2-flop synchronizer has t_r,2 = 4.80 ns and MTBF_2 = 36.8 h (0.00420 yr), failing the 1000 yr floor. Adding a 3rd stage multiplies MTBF by exp(24.0) = 2.65 × 10^10 (+10.42 decades) to 1.11 × 10^8 yr for +1 cycle latency. The burst drains 64 of 100 words, needing D_min = 36 words -> 64-entry power-of-2 FIFO with 7-bit Gray pointers (EMPTY: all 7 bits match; FULL: top 2 MSBs inverted, lower 5 match), strictly within synthetic non-PDK / non-DO-254 scope.",
+        "lesson_ids": [
+          "digital-electronics-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic digital electronics multi-criterion structured analytic-rubric item authored on 2026-12-28 for Wave 20D-3; no third-party prose, figures, problems, or datasets imported."
+        ]
+      }
     }
   ]
 }

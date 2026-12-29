@@ -1,6 +1,6 @@
 # Engineering Thermodynamics
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.3.1.**
 
 Quantitative Year 2 engineering thermodynamics connecting equilibrium $P\text{-}v\text{-}T$ property surfaces, real-gas compressibility and cubic equations of state, closed- and steady-flow First Law balances, Second Law entropy generation and Gouy–Stodola exergy destruction, vapor and gas power cycles, refrigeration cycles, Maxwell property relations, psychrometrics, reacting combustion exergy, and phase/chemical equilibrium across synthetic models.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and engineering-confounder diagnostics), 118 public practice items (across `numeric`, `symbolic`, `graph`, `data_interpretation`, `single_choice`, `multiple_select`, and `structured` formats, with 17 seeded `authored-variants-v1` variants on key quantitative items), 80 retrieval cards, 1 synthetic CSV cycle/exergy virtual lab (`labs/thermodynamics-cycle-exergy-lab.md`), 1 optional integrative cycle screening project guide (`assignments/thermodynamic-cycle-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.1, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and engineering-confounder diagnostics), 118 public practice items (across `numeric`, `symbolic`, `graph`, `data_interpretation`, `single_choice`, `multiple_select`, and `structured` formats, with 17 seeded `authored-variants-v1` variants on key quantitative items), 80 retrieval cards, 1 synthetic CSV cycle/exergy virtual lab (`labs/thermodynamics-cycle-exergy-lab.md`), 1 optional integrative cycle screening project guide (`assignments/thermodynamic-cycle-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

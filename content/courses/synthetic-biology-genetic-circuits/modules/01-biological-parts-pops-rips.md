@@ -58,7 +58,7 @@ T_{e,\mathrm{total}} &= 1 - (1 - T_{e,1})(1 - T_{e,2}), \\
 T_{S,\mathrm{total}} &= T_{S,1} \cdot T_{S,2}.
 \end{aligned}$$
 
-Wait—notice how sensitive $T_S$ is near $T_e \to 1$: improving terminator efficiency from $95.0\%$ to $99.5\%$ looks like only a $4.5$-percentage-point increase in $T_e$, yet it slashes downstream read-through leakage **ten-fold** (raising insulation strength $T_S$ from $20$ to $200$)!
+Insulation strength $T_S$ is very sensitive near $T_e \to 1$: improving terminator efficiency from $95.0\%$ to $99.5\%$ looks like only a $4.5$-percentage-point increase in $T_e$, yet it slashes downstream read-through leakage **ten-fold** (raising insulation strength $T_S$ from $20$ to $200$)!
 
 ### 3. Relative Promoter Units (RPU) as an operational proxy for PoPS
 

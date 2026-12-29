@@ -69,7 +69,7 @@ Consider a synthetic buffer at $T = 298.15\text{ K}$ ($RT/F = 25.693\text{ mV}$,
 2. **Gouy–Chapman vs. linear capacitor at $\psi_0 = -60.0\text{ mV}$ in $100\text{ mM}$ $1\!:\!1$ salt ($\lambda_D = 0.961\text{ nm}$):**
    Linear Debye–Hückel predicts $\sigma_{\text{lin}} = \varepsilon_0 \varepsilon_r \psi_0 / \lambda_D = -0.0433\text{ C/m}^2$, whereas exact Grahame with $e\psi_0/(2 k_B T) = -1.168$ yields $\sigma_{\text{GC}} = \frac{2\varepsilon_0\varepsilon_r k_B T}{e\lambda_D}\sinh(-1.168) = -0.0539\text{ C/m}^2$ ($-0.336\,e/\text{nm}^2$)—a $24.3\%$ nonlinear enhancement.
 3. **Donnan partitioning in $c_0 = 100\text{ mM}$ $1\!:\!1$ salt with $c_{\text{fix}} = 60\text{ mM}$:**
-   $c_{\text{fix}}/(2 c_0) = 0.30 \implies r_D = 0.30 + \sqrt{0.09 + 1} = 1.3440$, giving $[K^+]_{\text{in}} = 134.4\text{ mM}$, $[A^-]_{\text{in}} = 74.40\text{ mM}$, and $\Delta\phi_{\text{Donnan}} = -25.693\ln(1.3440) = -7.59\text{ mV}$.
+   $c_{\text{fix}}/(2 c_0) = 0.30 \implies r_D = 0.30 + \sqrt{0.09 + 1} = 1.3440$, giving $[K^+]_{\text{in}} = 134.4\text{ mM}$, $[A^-]_{\text{in}} = 74.40\text{ mM}$, and $\Delta\phi_{\text{Donnan}} = -25.693\ln(1.3440) = -7.60\text{ mV}$.
 
 ## 5. Model Breakdown, Experimental Confounders, and Boundaries
 

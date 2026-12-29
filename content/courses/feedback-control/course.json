@@ -6,7 +6,7 @@
   "domain": "Electrical engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -996,7 +996,7 @@
           "id": "feedback-control-10",
           "title": "Sensitivity S(s), Complementary Sensitivity T(s), Waterbed Limits, and Time Delays",
           "reading": "modules/10-sensitivity-robustness-waterbed-time-delay.md",
-          "worked_example": "A synthetic loop with minimum Nyquist distance d_min = 0.550 has sensitivity peak M_s = 1.818, guaranteeing GM >= 2.222 and PM >= 31.90 deg; with w_gc = 6.00 rad/s and PM_0 = 54.0 deg, pure transport delay tau_d = 0.050 s drops PM to 36.81 deg, and instability occurs at tau_max = 0.1571 s.",
+          "worked_example": "A synthetic loop with minimum Nyquist distance d_min = 0.550 has sensitivity peak M_s = 1.818, guaranteeing GM >= 2.222 and PM >= 31.92 deg; with w_gc = 6.00 rad/s and PM_0 = 54.0 deg, pure transport delay tau_d = 0.050 s drops PM to 36.81 deg, and instability occurs at tau_max = 0.1571 s.",
           "objectives": [
             "feedback-control-10-objective-1",
             "feedback-control-10-objective-2",
@@ -1217,7 +1217,7 @@
           "id": "feedback-control-15",
           "title": "Cumulative Quantitative Synthesis: End-to-End Classical and State-Space Loop Audits",
           "reading": "modules/14-cumulative-quantitative-synthesis.md",
-          "worked_example": "An end-to-end audit of G_p(s) = 4.0/(s + 2.0) under PI control G_c(s) = 3.0 + 10.0/s yields closed-loop poles at -4 and -10 rad/s, velocity constant K_v = 20.0 s^-1 (ramp error 0.050 s), crossover w_gc = 12.273 rad/s with PM_0 = 84.07 deg, and delay-and-hold PM_eff = 48.91 deg at tau_d = 0.040 s, T_samp = 0.020 s.",
+          "worked_example": "An end-to-end audit of G_p(s) = 4.0/(s + 2.0) under PI control G_c(s) = 3.0 + 10.0/s yields closed-loop poles at -4 and -10 rad/s, velocity constant K_v = 20.0 s^-1 (ramp error 0.050 s), crossover w_gc = 12.273 rad/s with PM_0 = 84.06 deg, and delay-and-hold PM_eff = 48.90 deg at tau_d = 0.040 s, T_samp = 0.020 s.",
           "objectives": [
             "feedback-control-15-objective-1",
             "feedback-control-15-objective-2",
@@ -1762,6 +1762,11 @@
       "version": "0.4.0",
       "date": "2026-12-26",
       "summary": "Wave 19D-2 added 2 original multi-criterion structured analytic-rubric items (4 points each; 118 -> 120 total practice items, 17 variants preserved) wired to Lessons 7 and 10 covering lead-lag phase-margin budgeting and closed-loop sensitivity peak M_s / waterbed diagnostics while preserving partial, unreviewed, formative-only status and null workload."
+    },
+    {
+      "version": "0.4.1",
+      "date": "2026-12-28",
+      "summary": "Catalog-wide worked-solution arithmetic, rounding, drafting-text, hint, and numeric-tolerance integrity pass verified by tools/worked_arithmetic_audit.py. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [

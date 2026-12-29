@@ -6,7 +6,7 @@
   "domain": "Chemistry",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.3.0",
+  "version": "0.4.1",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -16,7 +16,8 @@
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Medicinal Chemistry course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 34 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV SAR-ADME virtual lab, 1 optional ligand MPO audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
       "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-12) to upper-division quantitative medicinal chemistry derivation rigor with step-by-step first-principles KaTeX proofs, scaling/regime comparison tables, and model-breakdown/experimental-confounder diagnostics (also fixing a tab typo in module 11); added 12 derivation-level numeric practice items (102 -> 114 total, 34 variants preserved), 12 retrieval cards (68 -> 80 total), and a deepened quantitative medicinal-chemistry:case rubric while preserving partial, unreviewed, formative-only status.",
-      "2026-12-25 (0.3.0): Added 4 original nonclinical formative items (2 AST-allowlisted symbolic rational-expression checks on heavy-atom ligand efficiency and synthetic well-stirred unbound hepatic extraction ratio; 2 fixed-axis interactive SVG graph checks on ligand efficiency vs. heavy-atom count and fractional receptor occupancy vs. normalized concentration; 114 -> 118 items) across Lessons 1, 2, and 10 while preserving partial, unreviewed, formative-only status and nonclinical/non-dosing scope exclusions."
+      "2026-12-25 (0.3.0): Added 4 original nonclinical formative items (2 AST-allowlisted symbolic rational-expression checks on heavy-atom ligand efficiency and synthetic well-stirred unbound hepatic extraction ratio; 2 fixed-axis interactive SVG graph checks on ligand efficiency vs. heavy-atom count and fractional receptor occupancy vs. normalized concentration; 114 -> 118 items) across Lessons 1, 2, and 10 while preserving partial, unreviewed, formative-only status and nonclinical/non-dosing scope exclusions.",
+      "2026-12-28 (0.4.0): Wave 20D-1 added 2 original four-criterion structured analytic-rubric items (4 points each; synthetic Cheng-Prusoff, unbound microsomal CL_int,u, and PAMPA trace reconciliation audit in Lesson 13 and Morrison dilution, substrate-titration, C_prot-f_u,inc invariance, and jump-dilution identifiability audit in Lesson 16; 118 -> 120 items) while preserving partial, unreviewed, formative-only status and strict nonclinical, non-dosing, and non-preparative scope exclusions."
     ]
   },
   "prerequisites": {
@@ -1115,7 +1116,8 @@
             "medicinal-chemistry-13:lab-reconciliation",
             "medicinal-chemistry-13:lab-provenance-select",
             "medicinal-chemistry-13:mc05-missing-rule",
-            "medicinal-chemistry-13:mc04-mechanism"
+            "medicinal-chemistry-13:mc04-mechanism",
+            "medicinal-chemistry-13:sar-adme-trace-reconciliation-audit-structured"
           ],
           "card_ids": [
             "medicinal-chemistry-13-card-1",
@@ -1256,7 +1258,8 @@
             "medicinal-chemistry-16:model-identifiability-table",
             "medicinal-chemistry-16:identifiability-select",
             "medicinal-chemistry-16:cprot-degeneracy",
-            "medicinal-chemistry-16:scope-exclusion-check"
+            "medicinal-chemistry-16:scope-exclusion-check",
+            "medicinal-chemistry-16:assay-artifact-identifiability-audit-structured"
           ],
           "card_ids": [
             "medicinal-chemistry-16-card-1",
@@ -1580,9 +1583,10 @@
         "medicinal-chemistry-13:lab-reconciliation",
         "medicinal-chemistry-13:lab-provenance-select",
         "medicinal-chemistry-13:mc05-missing-rule",
-        "medicinal-chemistry-13:mc04-mechanism"
+        "medicinal-chemistry-13:mc04-mechanism",
+        "medicinal-chemistry-13:sar-adme-trace-reconciliation-audit-structured"
       ],
-      "points": 10
+      "points": 14
     },
     {
       "id": "medicinal-chemistry-14-practice",
@@ -1672,9 +1676,10 @@
         "medicinal-chemistry-16:model-identifiability-table",
         "medicinal-chemistry-16:identifiability-select",
         "medicinal-chemistry-16:cprot-degeneracy",
-        "medicinal-chemistry-16:scope-exclusion-check"
+        "medicinal-chemistry-16:scope-exclusion-check",
+        "medicinal-chemistry-16:assay-artifact-identifiability-audit-structured"
       ],
-      "points": 9
+      "points": 13
     },
     {
       "id": "medicinal-chemistry-integrative-project",
@@ -1747,10 +1752,20 @@
       "version": "0.3.0",
       "date": "2026-12-25",
       "summary": "Added 2 AST-allowlisted symbolic rational-expression items and 2 fixed-axis interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 1, 2, and 10. Remains partial, unreviewed, and formative-only with null workload."
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-28",
+      "summary": "Added 2 four-criterion structured analytic-rubric items (4 points each) across Lessons 13 and 16 (118 -> 120 public practice items), covering synthetic SAR-ADME trace reconciliation and biochemical assay-artifact/kinetic identifiability. Remains partial, unreviewed, and formative-only with null workload."
+    },
+    {
+      "version": "0.4.1",
+      "date": "2026-12-28",
+      "summary": "Catalog-wide worked-solution arithmetic, rounding, drafting-text, hint, and numeric-tolerance integrity pass verified by tools/worked_arithmetic_audit.py. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.4.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All binding constants, enthalpies, enzyme rates, microsomal half-lives, PAMPA concentrations, and hERG ratios are synthetic teaching models rather than experimental measurements.",
     "Clinical translation protocols, clinical trials (Phase I-III), FDA or EMA regulatory approval pathways (IND/NDA/MAA), drug commercialization and distribution, wet-lab preparative synthesis recipes, and human or patient dosing calculations are explicitly out of scope.",

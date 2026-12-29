@@ -41,6 +41,8 @@ class LearningCourseSummary(BaseModel):
     total_cards: int = Field(ge=0)
     attempted_questions: int = Field(ge=0)
     total_questions: int = Field(ge=0)
+    provisional_mastered_objectives: int = Field(default=0, ge=0)
+    total_objectives: int = Field(default=0, ge=0)
     next_lesson_id: str | None = None
     next_lesson_title: str | None = None
 

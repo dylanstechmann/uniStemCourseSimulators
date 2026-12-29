@@ -22,6 +22,7 @@ from referencing import Registry, Resource
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
 from courselab.variants import resolve_variant
+from tests.content._symbolic_graph_helpers import assert_structured_rubric_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/materials-science"
@@ -217,22 +218,23 @@ DISPLAY_FRAGMENTS = {
 
 
 def test_structure_assessment_links_and_generated_schemas():
-    assert (MANIFEST["title"], MANIFEST["version"]) == ("Materials Science", "0.4.0")
+    assert (MANIFEST["title"], MANIFEST["version"]) == ("Materials Science", "0.5.1")
     assert (MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("partial", "unreviewed")
     assert MANIFEST["license"] == "CC-BY-4.0" and MANIFEST["content_origin"]["kind"] == "original"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
-    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0", "0.3.0", "0.4.0"]
+    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.5.1"]
     assert "partial foundational university survey" in MANIFEST["description"]
     assert MANIFEST["prerequisites"]["course_ids"] == ["general-chemistry-1"]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["physics-mechanics", "calculus-1"]
     assert len(MANIFEST["outcomes"]) == 14 and len(OBJECTIVES) == 42
     assert len(MANIFEST["modules"]) == 12 and len(LESSONS) == 14
     assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1]
-    assert len(BANK) == 100 and len(CARDS) == 54 and len(CASES) == 6
+    assert len(BANK) == 102 and len(CARDS) == 54 and len(CASES) == 6
     assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
     assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
-    assert sum(q["points"] for q in BANK.values()) == 118
+    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 2
+    assert sum(q["points"] for q in BANK.values()) == 126
     assert sum(1 for q in BANK.values() if "randomization" in q) == 24
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
@@ -240,8 +242,8 @@ def test_structure_assessment_links_and_generated_schemas():
     assert len({criterion["id"] for case in CASES for criterion in case["rubric"]}) == sum(len(case["rubric"]) for case in CASES)
     scheduled = [lid for week in MANIFEST["duration"]["weeks"] for lid in week["lesson_ids"]]
     assert sorted(scheduled) == sorted(lesson["id"] for lesson in LESSONS)
-    extra_questions = {5: 2, 6: 2}
-    extra_points = {5: 4, 6: 4}
+    extra_questions = {5: 2, 6: 2, 7: 1, 14: 1}
+    extra_points = {5: 4, 6: 4, 7: 4, 14: 4}
     for number, lesson in enumerate(LESSONS, start=1):
         expected_id = f"{CID}-project-guide" if number == 8 else f"{CID}-{number}"
         assert lesson["id"] == expected_id
@@ -583,3 +585,13 @@ def test_materials_science_symbolic_and_graph_items_grade():
         assert wrong_res.correct is False
         assert wrong_res.score == 0
         assert wrong_res.feedback.diagnosis == "graph_coordinates_incorrect"
+
+
+def test_materials_science_structured_items_grade():
+    assert_structured_rubric_items(
+        BANK,
+        (
+            f"{CID}-7:multi-technique-characterization-audit-structured",
+            f"{CID}-14:lot-screening-weibull-synthesis-audit-structured",
+        ),
+    )

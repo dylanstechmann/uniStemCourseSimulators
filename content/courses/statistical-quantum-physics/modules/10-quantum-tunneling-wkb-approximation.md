@@ -83,7 +83,7 @@ Evaluate three benchmark electron ($m = m_e$) barrier calculations using CODATA 
    $$\kappa = \frac{\sqrt{2(9.109384 \times 10^{-31})(4.00544 \times 10^{-19})}}{1.054572 \times 10^{-34}} = 8.1004 \times 10^{9}\text{ m}^{-1} = 8.1004\text{ nm}^{-1}.$$
    With $\kappa L = 3.6452$ and $2\kappa L = 7.2904$:
    $$T_{\text{thick}} = \frac{16(1.50)(2.50)}{4.00^2} e^{-7.2904} = 3.750(6.8206 \times 10^{-4}) = 2.558 \times 10^{-3},$$
-   while the exact transfer-matrix formula gives $\sinh(3.6452) = 19.130$, so $T_{\text{exact}} = \left[1 + \frac{16}{15}(365.98)\right]^{-1} = 2.555 \times 10^{-3}$, agreeing to $0.12\%$.
+   while the exact transfer-matrix formula gives $\sinh(3.6452) = 19.132$, so $T_{\text{exact}} = \left[1 + \frac{16}{15}(366.04)\right]^{-1} = 2.555 \times 10^{-3}$, agreeing to $0.12\%$.
 2. **Triangular Fowler–Nordheim WKB exponent ($\Phi_B = 2.50\text{ eV}$, $\mathcal{E} = 4.00 \times 10^{9}\text{ V/m}$):**
    $$2\gamma_{\text{FN}} = \frac{4\sqrt{2 m_e}\,(2.50\,e)^{3/2}}{3\hbar e(4.00 \times 10^{9})} = 6.7504 \implies T_{\text{WKB}} \approx e^{-6.7504} = 1.170 \times 10^{-3}.$$
 3. **Second Ramsauer–Townsend resonance above a barrier ($V_0 = 4.00\text{ eV}$, $L = 0.600\text{ nm}$, $n = 2$):**

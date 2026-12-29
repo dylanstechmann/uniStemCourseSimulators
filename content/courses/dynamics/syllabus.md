@@ -1,6 +1,6 @@
 # Engineering Dynamics
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.3.1.**
 
 First-principles quantitative engineering dynamics linking Cartesian and intrinsic path ($n$-$t$) particle kinematics, polar/cylindrical ($r$-$\theta$-$z$) motion and constrained cable systems, Newton–Euler particle kinetics, conservative work–energy potentials and efficiency, linear/angular impulse–momentum and oblique impact, planar rigid-body velocity via instantaneous centers, rotating-frame Coriolis acceleration, composite mass moments of inertia, planar rigid-body kinetics, rigid-body work–energy and eccentric impact, 3D Euler/gyroscopic moment equations, and undamped/damped free (viscous and Coulomb) and harmonically forced SDOF mechanical vibrations across synthetic models.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (core modules 01–12 deepened in 0.2.0 with first-principles KaTeX derivations, quantitative regime-scaling tables, and experimental confounders), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, with 34 seeded `authored-variants-v1` variants across the 34 baseline numeric items plus 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV motion/impact/vibration virtual lab (`labs/dynamics-kinetics-vibration-lab.md`), 1 optional coupled rotor–pendulum–isolator audit project guide (`assignments/rotor-isolator-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries (with deepened viscous-vs.-Coulomb, rolling-slip, and gyroscopic precession/nutation identifiability criteria in `dynamics:case`). All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.1, formative-only): 17 modules/lessons (core modules 01–12 deepened in 0.2.0 with first-principles KaTeX derivations, quantitative regime-scaling tables, and experimental confounders), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, with 34 seeded `authored-variants-v1` variants across the 34 baseline numeric items plus 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV motion/impact/vibration virtual lab (`labs/dynamics-kinetics-vibration-lab.md`), 1 optional coupled rotor–pendulum–isolator audit project guide (`assignments/rotor-isolator-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries (with deepened viscous-vs.-Coulomb, rolling-slip, and gyroscopic precession/nutation identifiability criteria in `dynamics:case`). All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

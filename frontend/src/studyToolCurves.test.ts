@@ -17,8 +17,8 @@ function defaultsFor(id: StudyToolId) {
 const ALL_TOOL_IDS: StudyToolId[] = studyTools.map((tool) => tool.id);
 
 describe("interactive Study Tool SVG curves", () => {
-  it("covers all 79 Study Tools with finite curve series and accessible tables", () => {
-    expect(ALL_TOOL_IDS).toHaveLength(79);
+  it("covers all 83 Study Tools with finite curve series and accessible tables", () => {
+    expect(ALL_TOOL_IDS).toHaveLength(83);
   });
 
   it.each(ALL_TOOL_IDS)(
@@ -1089,6 +1089,181 @@ describe("Wave 19C-1 new course study tool curves", () => {
     "mass-spec-quadrupole-tof-resolution",
     "control-lqr-kalman-mpc-horizon",
     "plasma-lawson-vacuum-conductance",
+  ] as StudyToolId[])(
+    "emits zero raw E-notation across captions, labels, markers, and tables for %s",
+    (id) => {
+      const { tool, input } = defaultsFor(id);
+      const curve = buildStudyToolCurve(tool, input)!;
+      const texts = [
+        curve.title,
+        curve.caption,
+        curve.xLabel,
+        curve.yLabel,
+        ...curve.series.map((s) => s.label),
+        ...curve.markers.map((m) => m.label),
+        ...curve.tableHeaders,
+        ...curve.tableRows.flat(),
+      ];
+      for (const text of texts) {
+        expect(text).not.toMatch(rawENotation);
+      }
+    },
+  );
+});
+
+describe("Wave 20C-1 new course study tool curves", () => {
+  const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
+
+  it("builds passive dendritic attenuation curve marking active x and length constant λ", () => {
+    const { tool, input } = defaultsFor("neuro-hodgkin-huxley-cable-length");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBe(0);
+    expect(curve!.yMin).toBe(0);
+    expect(curve!.yMax).toBe(105);
+    expect(curve!.series).toHaveLength(3);
+    expect(curve!.markers).toHaveLength(2);
+    expect(curve!.markers[0].x).toBe(500);
+    expect(curve!.markers[1].y).toBeCloseTo(100 * Math.exp(-1), 5);
+    // Doubled diameter decays slower than active diameter for all x > 0
+    for (let i = 1; i < curve!.series[0].points.length; i += 1) {
+      expect(curve!.series[1].points[i].y).toBeGreaterThan(
+        curve!.series[0].points[i].y,
+      );
+    }
+    expect(
+      buildStudyToolCurve(tool, {
+        ...input,
+        rMemOhmCm2: "1e308",
+        rAxialOhmCm: "1e-10",
+      }),
+    ).toBeNull();
+  });
+
+  it("builds M/M/1 response time curve W(ρ) vs. utilization and rejects unstable ρ >= 1", () => {
+    const { tool, input } = defaultsFor(
+      "algo-complexity-amdahl-roofline-queue",
+    );
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBe(0);
+    expect(curve!.series).toHaveLength(3);
+    expect(curve!.markers).toHaveLength(2);
+    expect(curve!.markers[0].x).toBeCloseTo(0.6, 6);
+    expect(curve!.markers[0].y).toBeCloseTo(0.25, 6);
+    expect(curve!.markers[1].x).toBeCloseTo(0.8, 6);
+    expect(curve!.markers[1].y).toBeCloseTo(0.5, 6);
+    expect(curve!.caption).toContain("memory-bound");
+
+    const computeBound = buildStudyToolCurve(tool, {
+      ...input,
+      arithIntensity: "10",
+    });
+    expect(computeBound).not.toBeNull();
+    expect(computeBound!.caption).toContain("compute-bound");
+
+    // Near-saturation rhoActive = 0.995 is not clamped at 0.99 and keeps all markers inside [xMin, xMax]
+    const nearSaturation = buildStudyToolCurve(tool, {
+      ...input,
+      arrivalRate: "9.95",
+      serviceRate: "10",
+    });
+    expect(nearSaturation).not.toBeNull();
+    expect(nearSaturation!.xMax).toBeGreaterThan(0.99);
+    expect(nearSaturation!.xMax).toBeCloseTo(0.995, 12);
+    expect(nearSaturation!.xMax).toBeGreaterThanOrEqual(9.95 / 10);
+    for (const marker of nearSaturation!.markers) {
+      expect(marker.x).toBeGreaterThanOrEqual(nearSaturation!.xMin);
+      expect(marker.x).toBeLessThanOrEqual(nearSaturation!.xMax);
+      if (marker.y !== undefined) {
+        expect(marker.y).toBeGreaterThanOrEqual(nearSaturation!.yMin);
+        expect(marker.y).toBeLessThanOrEqual(nearSaturation!.yMax);
+      }
+    }
+
+    expect(
+      buildStudyToolCurve(tool, { ...input, arrivalRate: "10" }),
+    ).toBeNull();
+    expect(buildStudyToolCurve(tool, { ...input, workers: "2.5" })).toBeNull();
+  });
+
+  it("builds RF mismatch transmission curve η_tx vs. R_L/Z₀ and guards |Γ| -> 1 singularity", () => {
+    const { tool, input } = defaultsFor("rf-smith-vswr-friis-link-budget");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.yMin).toBe(0);
+    expect(curve!.yMax).toBe(106);
+    expect(curve!.series).toHaveLength(3);
+    expect(curve!.markers).toHaveLength(2);
+    expect(curve!.markers[0].x).toBeCloseTo(1.5, 6);
+    expect(curve!.markers[0].y).toBeCloseTo((12 / 13) * 100, 5);
+    // Purely resistive reference upper-bounds nonzero reactance transmission at every R_L/Z_0
+    for (let i = 0; i < curve!.series[0].points.length; i += 1) {
+      expect(curve!.series[0].points[i].y).toBeLessThanOrEqual(
+        curve!.series[1].points[i].y + 1e-12,
+      );
+    }
+
+    const matched = buildStudyToolCurve(tool, {
+      ...input,
+      rLoadOhm: "50",
+      xLoadOhm: "0",
+    });
+    expect(matched).not.toBeNull();
+    expect(matched!.caption).toContain("perfect match");
+
+    // Very small normalized load rNormActive = 0.0002 is not clamped at 0.001 and keeps all markers inside [xMin, xMax]
+    const tinyLoad = buildStudyToolCurve(tool, {
+      ...input,
+      rLoadOhm: "0.01",
+      z0Ohm: "50",
+    });
+    expect(tinyLoad).not.toBeNull();
+    expect(tinyLoad!.xMin).toBeLessThanOrEqual(0.0002);
+    for (const marker of tinyLoad!.markers) {
+      expect(marker.x).toBeGreaterThanOrEqual(tinyLoad!.xMin);
+      expect(marker.x).toBeLessThanOrEqual(tinyLoad!.xMax);
+      if (marker.y !== undefined) {
+        expect(marker.y).toBeGreaterThanOrEqual(tinyLoad!.yMin);
+        expect(marker.y).toBeLessThanOrEqual(tinyLoad!.yMax);
+      }
+    }
+
+    expect(buildStudyToolCurve(tool, { ...input, rLoadOhm: "0" })).toBeNull();
+  });
+
+  it("builds GCI₂₁ vs. refinement ratio curve comparing order p against p=1 and guards r <= 1", () => {
+    const { tool, input } = defaultsFor("fea-cfd-mesh-gci-cfl-peclet");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBeGreaterThan(1);
+    expect(curve!.series).toHaveLength(3);
+    expect(curve!.markers).toHaveLength(2);
+    expect(curve!.markers[0].x).toBeCloseTo(2.0, 6);
+    expect(curve!.markers[0].y).toBeCloseTo(0.625, 6);
+    expect(curve!.markers[1].y).toBeCloseTo(1.875, 6);
+    expect(curve!.caption).toContain("CFL ≤ 1");
+    expect(curve!.caption).toContain("Pe_c ≤ 2");
+
+    const unstable = buildStudyToolCurve(tool, {
+      ...input,
+      velocityMs: "5.0",
+    });
+    expect(unstable).not.toBeNull();
+    expect(unstable!.caption).toContain("CFL > 1");
+    expect(unstable!.caption).toContain("Pe_c > 2");
+
+    expect(
+      buildStudyToolCurve(tool, { ...input, refinementRatio: "1" }),
+    ).toBeNull();
+    expect(buildStudyToolCurve(tool, { ...input, phiFine: "0" })).toBeNull();
+  });
+
+  it.each([
+    "neuro-hodgkin-huxley-cable-length",
+    "algo-complexity-amdahl-roofline-queue",
+    "rf-smith-vswr-friis-link-budget",
+    "fea-cfd-mesh-gci-cfl-peclet",
   ] as StudyToolId[])(
     "emits zero raw E-notation across captions, labels, markers, and tables for %s",
     (id) => {

@@ -78,17 +78,17 @@ Analyze a synthetic planar NMOS capacitor at $T = 300\ \mathrm{K}$ ($n_i = 1.00 
 
 4. **Threshold voltage $V_{th0}$:** Computing bulk depletion charge at $\phi_s = 2\phi_F$:
    $$
-   |Q_{\mathrm{dep},\max}'| = \sqrt{2(1.03594 \times 10^{-12})(1.60218 \times 10^{-19})(1.00 \times 10^{17})(0.8334)} = 1.6631 \times 10^{-7}\ \mathrm{C/cm^2},
+   |Q_{\mathrm{dep},\max}'| = \sqrt{2(1.03594 \times 10^{-12})(1.60218 \times 10^{-19})(1.00 \times 10^{17})(0.8334)} = 1.6633 \times 10^{-7}\ \mathrm{C/cm^2},
    $$
    $$
-   V_{th0} = -0.8964 + 0.8334 + \frac{1.6631 \times 10^{-7}}{3.45313 \times 10^{-7}} = -0.8964 + 0.8334 + 0.4816 = +0.4186\ \mathrm{V}.
+   V_{th0} = -0.8964 + 0.8334 + \frac{1.6633 \times 10^{-7}}{3.45313 \times 10^{-7}} = -0.8964 + 0.8334 + 0.4817 = +0.4187\ \mathrm{V}.
    $$
 
 5. **Body-effect shift at $V_{SB} = 1.20\ \mathrm{V}$:** The body factor is $\gamma = \sqrt{2 \varepsilon_s q N_a} / C_{\mathrm{ox}} = 0.5276\ \mathrm{V}^{1/2}$, producing:
    $$
    \Delta V_{th} = 0.5276\left(\sqrt{0.8334 + 1.20} - \sqrt{0.8334}\right) = 0.5276\,(1.4260 - 0.9129) = +0.2707\ \mathrm{V},
    $$
-   lifting effective threshold voltage from $0.4186\ \mathrm{V}$ to $0.6893\ \mathrm{V}$.
+   lifting effective threshold voltage from $0.4187\ \mathrm{V}$ to $0.6894\ \mathrm{V}$.
 
 ## Regimes and model breakdown
 

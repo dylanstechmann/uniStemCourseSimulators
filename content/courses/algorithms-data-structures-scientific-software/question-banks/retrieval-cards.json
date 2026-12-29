@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "algorithms-data-structures-scientific-software",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "algorithms-data-structures-scientific-software-1-card-1",
+      "lesson_id": "algorithms-data-structures-scientific-software-1",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-1-objective-1"
+      ],
+      "front": "State the Word-RAM assumption on word width w and explain why integer radix sort beats Omega(n log n).",
+      "back": "Word-RAM assumes w >= ceil(log_2 n) so array indices fit in one O(1) word; radix sort exploits w-bit arithmetic rather than pairwise comparisons, escaping the comparison-tree lower bound."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-1-card-2",
+      "lesson_id": "algorithms-data-structures-scientific-software-1",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-1-objective-1"
+      ],
+      "front": "How is the Omega(n log n) comparison-sorting lower bound proved from a binary decision tree?",
+      "back": "A comparison sorter must distinguish all n! permutations, so a binary decision tree of height h satisfies 2^h >= n!, yielding h >= log_2(n!) = Omega(n log n) via Stirling's bound."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-1-card-3",
+      "lesson_id": "algorithms-data-structures-scientific-software-1",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-1-objective-2"
+      ],
+      "front": "What extra condition besides polynomial dominance is required for Master Theorem Case 3?",
+      "back": "Case 3 requires the regularity condition a f(n / b) <= delta f(n) for some constant delta < 1 and sufficiently large n so combine work decays geometrically down the recursion tree."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-1-card-4",
+      "lesson_id": "algorithms-data-structures-scientific-software-1",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-1-objective-2"
+      ],
+      "front": "How does the Akra-Bazzi theorem solve an unequal-split recurrence T(n) = sum(a_i T(b_i n)) + g(n)?",
+      "back": "First solve sum(a_i b_i^p) = 1 for the unique real exponent p, then evaluate Theta(n^p (1 + integral from 1 to n of g(u) / u^(p+1) du))."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-1-card-5",
+      "lesson_id": "algorithms-data-structures-scientific-software-1",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-1-objective-3"
+      ],
+      "front": "Why do scientific linear algebra libraries stop Strassen recursion above a crossover size n_0?",
+      "back": "Strassen's 18 matrix additions carry larger constant factors, extra memory traffic, and weaker backward stability than cache-blocked BLAS-3 GEMM on small submatrices."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-2-card-1",
+      "lesson_id": "algorithms-data-structures-scientific-software-2",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-2-objective-1"
+      ],
+      "front": "What two properties must a potential function Phi(D) satisfy for sum(c_t) <= sum(c_hat_t) to hold?",
+      "back": "Phi must satisfy Phi(D_0) = 0 and Phi(D_t) >= Phi(D_0) for every reachable state D_t so the telescoping term Phi(D_T) minus Phi(D_0) stays nonnegative."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-2-card-2",
+      "lesson_id": "algorithms-data-structures-scientific-software-2",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-2-objective-1"
+      ],
+      "front": "Why does halving a dynamic array at n = m / 4 preserve O(1) amortized cost while halving at n = m / 2 fails?",
+      "back": "Halving at m / 2 lets alternating push/pop sequences trigger O(m) resizes every step (Theta(m^2) thrashing), whereas halving at m / 4 guarantees m / 4 operations of hysteresis buffer."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-2-card-3",
+      "lesson_id": "algorithms-data-structures-scientific-software-2",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-2-objective-2"
+      ],
+      "front": "Compare expected unsuccessful search work in separate chaining versus uniform open addressing.",
+      "back": "Separate chaining averages 1 + alpha inspections linearly in alpha = n / m, whereas uniform open addressing averages 1 / (1 − alpha) = m / (m − n) probes, blowing up hyperbolically near alpha = 1."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-2-card-4",
+      "lesson_id": "algorithms-data-structures-scientific-software-2",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-2-objective-3"
+      ],
+      "front": "How do deleted tombstones degrade open-addressing hash tables over time?",
+      "back": "Tombstones keep probe chains intact yet behave like occupied slots during unsuccessful probes, pushing effective load factor toward 1 until a full rehash compacts the table."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-2-card-5",
+      "lesson_id": "algorithms-data-structures-scientific-software-2",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-2-objective-3"
+      ],
+      "front": "How do production scientific hash tables defeat worst-case O(n) HashDoS collision attacks?",
+      "back": "They seed hash functions with per-process random keys (such as SipHash or universal hashing) or fall back to balanced trees inside overloaded buckets."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-3-card-1",
+      "lesson_id": "algorithms-data-structures-scientific-software-3",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-3-objective-1"
+      ],
+      "front": "Give the parent and j-th child index formulas for a zero-indexed contiguous d-ary heap array.",
+      "back": "Parent sits at floor((i − 1) / d) and children occupy indices d i + 1 through d i + d, packing sibling keys contiguously inside CPU cache lines without pointers."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-3-card-2",
+      "lesson_id": "algorithms-data-structures-scientific-software-3",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-3-objective-1"
+      ],
+      "front": "Why does Floyd's bottom-up build-heap finish in Theta(n) time instead of Theta(n log n)?",
+      "back": "Most nodes sit near the leaves with small heights; summing (n / 2^(h+1)) times 2 h comparisons across all heights converges geometrically to at most 2 n comparisons."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-3-card-3",
+      "lesson_id": "algorithms-data-structures-scientific-software-3",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-3-objective-2"
+      ],
+      "front": "Why does BFPRT median-of-medians run in Theta(n) with group size 5 yet degrade to Theta(n log n) with group size 3?",
+      "back": "Group size 5 yields T(n/5) + T(7n/10) + c n with subproblem sum 9/10 < 1 (geometric decay to Theta(n)), whereas group size 3 yields T(n/3) + T(2n/3) + c n with sum 1 (Theta(n log n))."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-3-card-4",
+      "lesson_id": "algorithms-data-structures-scientific-software-3",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-3-objective-3"
+      ],
+      "front": "How should branching factor d of a d-ary heap be chosen to optimize Dijkstra on a graph with V vertices and E edges?",
+      "back": "Choose d around max(2, E / V) so V d log_d(V) extract-min work balances E log_d(V) decrease-key work while keeping children cache-line contiguous."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-3-card-5",
+      "lesson_id": "algorithms-data-structures-scientific-software-3",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-3-objective-3"
+      ],
+      "front": "How does Introselect combine the practical speed of Quickselect with worst-case O(n) safety?",
+      "back": "Introselect runs fast randomized Quickselect by default and switches to worst-case linear median-of-medians or heapselect only if recursion depth exceeds 2 log_2(n)."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-4-card-1",
+      "lesson_id": "algorithms-data-structures-scientific-software-4",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-4-objective-1"
+      ],
+      "front": "State the exact minimum node count N(h) of an AVL tree of height h (root-only h = 0) and its asymptotic height.",
+      "back": "N(h) = 1 + N(h − 1) + N(h − 2) = F_(h+3) − 1, which bounds AVL tree height strictly below log_phi(n + 2) ~ 1.44 log_2(n + 2)."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-4-card-2",
+      "lesson_id": "algorithms-data-structures-scientific-software-4",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-4-objective-1"
+      ],
+      "front": "Explain the primary workload trade-off between AVL trees and Red-Black trees.",
+      "back": "AVL trees maintain tighter height (<= 1.44 log_2 n) favoring read-heavy indices, whereas Red-Black trees allow height <= 2 log_2(n + 1) while bounding insert/delete rotations to O(1)."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-4-card-3",
+      "lesson_id": "algorithms-data-structures-scientific-software-4",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-4-objective-2"
+      ],
+      "front": "Write the worst-case height ceiling of a B-tree of minimum degree t storing n keys.",
+      "back": "Because the root holds at least 1 key and non-root nodes hold at least t − 1 keys, n >= 2 t^h − 1, yielding h <= floor(log_t((n + 1) / 2))."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-4-card-4",
+      "lesson_id": "algorithms-data-structures-scientific-software-4",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-4-objective-2"
+      ],
+      "front": "Why do B+ trees outperform standard B-trees for large ordered range queries on SSDs?",
+      "back": "B+ trees keep all payload records in doubly linked leaf pages, maximizing internal branching factor t and streaming range scans sequentially across leaves without backtracking."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-4-card-5",
+      "lesson_id": "algorithms-data-structures-scientific-software-4",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-4-objective-3"
+      ],
+      "front": "How many merge passes does external multi-way merge sort need to combine R sorted runs with fan-in M / B?",
+      "back": "Each pass shrinks run count by factor M / B, requiring ceil(log_(M/B)(R)) merge passes and Theta((N / B) log_(M/B)(N / B)) total disk block transfers."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-5-card-1",
+      "lesson_id": "algorithms-data-structures-scientific-software-5",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-5-objective-1"
+      ],
+      "front": "State the orthogonal range search complexity of a balanced d-dimensional KD-tree over n points.",
+      "back": "Crossing d levels spawns 2^(d−1) intersected subtrees of size n / 2^d, solving to O(n^(1 − 1/d) + k) where k is the reported output count."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-5-card-2",
+      "lesson_id": "algorithms-data-structures-scientific-software-5",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-5-objective-1"
+      ],
+      "front": "Why can an uncompressed 2D quadtree become arbitrarily deep even on a small number of points?",
+      "back": "Quadtree depth scales as log_2(L / delta_min) with geometric spread, so two closely spaced points force deep subdivisions regardless of total point count n."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-5-card-3",
+      "lesson_id": "algorithms-data-structures-scientific-software-5",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-5-objective-2"
+      ],
+      "front": "Write the BVH Surface Area Heuristic (SAH) split cost and explain its geometric foundation.",
+      "back": "C_SAH = C_trav + (S_L / S_P) N_L C_int + (S_R / S_P) N_R C_int; by Crofton's theorem, conditional ray/segment hit probability equals child-to-parent surface-area ratio."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-5-card-4",
+      "lesson_id": "algorithms-data-structures-scientific-software-5",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-5-objective-2"
+      ],
+      "front": "What key structural advantage do object-partitioning BVHs have over octrees on elongated 3D triangles?",
+      "back": "Each primitive resides in exactly one BVH leaf with zero duplication across split planes, whereas octrees split or replicate large triangles across many overlapping cells."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-5-card-5",
+      "lesson_id": "algorithms-data-structures-scientific-software-5",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-5-objective-3"
+      ],
+      "front": "Explain quantitatively why exact KD-tree pruning collapses in high dimensions (d >= 20).",
+      "back": "The visited tree fraction n^(−1/d) approaches 1 as d grows (already 50% at d = 10, n = 1024), causing queries to touch nearly every hyperbox corner and motivating LSH or HNSW."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-6-card-1",
+      "lesson_id": "algorithms-data-structures-scientific-software-6",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-6-objective-1"
+      ],
+      "front": "Compare memory usage of a dense adjacency matrix versus undirected Compressed Sparse Row (CSR) arrays.",
+      "back": "A dense matrix stores n^2 entries regardless of sparsity, whereas undirected CSR stores n + 1 row pointers and 2 m neighbor indices contiguously in O(n + m) space."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-6-card-2",
+      "lesson_id": "algorithms-data-structures-scientific-software-6",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-6-objective-2"
+      ],
+      "front": "How does Kahn's in-degree queue topological sort detect directed cycles automatically?",
+      "back": "Vertices inside any directed cycle never drop to in-degree zero, so Kahn's algorithm halts after emitting strictly fewer than V vertices whenever a cycle exists."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-6-card-3",
+      "lesson_id": "algorithms-data-structures-scientific-software-6",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-6-objective-2"
+      ],
+      "front": "Why is the condensation graph formed by contracting every Strongly Connected Component always a DAG?",
+      "back": "Any directed cycle between two distinct SCC super-nodes would make all their vertices mutually reachable, contradicting SCC maximality so they would merge into one SCC."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-6-card-4",
+      "lesson_id": "algorithms-data-structures-scientific-software-6",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-6-objective-3"
+      ],
+      "front": "State the Minimum Spanning Tree Cut Property and how Kruskal's algorithm exploits it.",
+      "back": "For any nontrivial cut (S, V minus S), a minimum-weight crossing edge belongs to some MST; Kruskal sorts edges ascending and accepts each cycle-free edge as the lightest edge crossing its component cut."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-6-card-5",
+      "lesson_id": "algorithms-data-structures-scientific-software-6",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-6-objective-3"
+      ],
+      "front": "What is the amortized cost of m Union-Find operations with path compression and union by rank?",
+      "back": "Combined path compression and union by rank bound m operations on n items to O(m alpha(n)) time, where inverse Ackermann alpha(n) <= 4 for all practical inputs."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-7-card-1",
+      "lesson_id": "algorithms-data-structures-scientific-software-7",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-7-objective-1"
+      ],
+      "front": "Why does Dijkstra's algorithm fail silently when even one negative-weight edge exists?",
+      "back": "Dijkstra permanently settles the minimum unsettled vertex assuming no future detour can reduce its distance; a later negative edge can lower an already-settled vertex's true distance."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-7-card-2",
+      "lesson_id": "algorithms-data-structures-scientific-software-7",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-7-objective-2"
+      ],
+      "front": "How many relaxation passes does Bellman-Ford perform, and how does it detect negative cycles?",
+      "back": "Bellman-Ford relaxes all E edges across V − 1 passes ((V − 1) E relaxations total), then runs one extra V-th pass that relaxes an edge if and only if a reachable negative cycle exists."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-7-card-3",
+      "lesson_id": "algorithms-data-structures-scientific-software-7",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-7-objective-2"
+      ],
+      "front": "Explain why Johnson's potential reweighting w_hat(u, v) = w(u, v) + h(u) − h(v) preserves shortest paths.",
+      "back": "Intermediate potentials telescope and cancel along any s-to-t path, shifting every s-to-t path by the exact same constant h(s) − h(t) while making all edge weights nonnegative."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-7-card-4",
+      "lesson_id": "algorithms-data-structures-scientific-software-7",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-7-objective-3"
+      ],
+      "front": "Contrast an admissible A-star heuristic against a consistent (monotone) heuristic.",
+      "back": "Admissibility (h(u) <= h_opt(u)) guarantees optimal goal discovery, while consistency (h(u) <= w(u, v) + h(v)) additionally guarantees non-decreasing f-values so closed nodes never re-open."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-7-card-5",
+      "lesson_id": "algorithms-data-structures-scientific-software-7",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-7-objective-3"
+      ],
+      "front": "What optimality bound does Weighted A-star guarantee when inflating an admissible heuristic by w >= 1?",
+      "back": "Ordering the open queue by f_w(u) = g(u) + w h(u) guarantees the returned goal path cost never exceeds w times the true optimal cost C_opt."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-8-card-1",
+      "lesson_id": "algorithms-data-structures-scientific-software-8",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-8-objective-1"
+      ],
+      "front": "Why does unweighted Longest Simple Path fail dynamic programming's optimal substructure property?",
+      "back": "Simple-path vertex-disjointness couples subpath s -> u to the exact vertices already used in u -> t, preventing independent combination of optimal sub-solutions."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-8-card-2",
+      "lesson_id": "algorithms-data-structures-scientific-software-8",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-8-objective-2"
+      ],
+      "front": "How does Smith-Waterman local sequence alignment differ from Needleman-Wunsch global alignment?",
+      "back": "Smith-Waterman initializes borders to 0, adds a 0 floor inside the recurrence max(0, diag, up, left), and starts traceback at the global table maximum until hitting 0."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-8-card-3",
+      "lesson_id": "algorithms-data-structures-scientific-software-8",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-8-objective-2"
+      ],
+      "front": "Why does Gotoh's affine gap algorithm maintain three coupled DP matrices instead of one?",
+      "back": "Tracking separate match/mismatch (M), X-gap (I_x), and Y-gap (I_y) states distinguishes paying gap-open plus gap-extend from paying only gap-extend in exact Theta(m n) time."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-8-card-4",
+      "lesson_id": "algorithms-data-structures-scientific-software-8",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-8-objective-3"
+      ],
+      "front": "How does Hirschberg's algorithm recover an exact alignment traceback in O(min(m, n)) space?",
+      "back": "It splits sequence X at its midpoint, computes forward and reverse two-row DP scores to locate the exact crossing column j_opt, and recurses on the two half-area subrectangles."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-8-card-5",
+      "lesson_id": "algorithms-data-structures-scientific-software-8",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-8-objective-3"
+      ],
+      "front": "Why are Needleman-Wunsch anti-diagonals i + j = c well suited for SIMD vectorization?",
+      "back": "Every cell (i, j) depends only on cells from earlier anti-diagonals c − 1 and c − 2, so all cells along anti-diagonal c are mutually independent and compute in parallel vector lanes."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-9-card-1",
+      "lesson_id": "algorithms-data-structures-scientific-software-9",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-9-objective-1"
+      ],
+      "front": "What is the physical role of backward edges c_f(v, u) = f(u, v) in a flow residual graph?",
+      "back": "Pushing flow along a backward residual edge cancels previously routed flow on (u, v), enabling augmenting-path algorithms to undo suboptimal greedy routes globally."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-9-card-2",
+      "lesson_id": "algorithms-data-structures-scientific-software-9",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-9-objective-1"
+      ],
+      "front": "How does a terminated residual network with no s-to-t path prove Max-Flow equals Min-Cut?",
+      "back": "Setting S_opt to all vertices reachable from s in G_f saturates every forward edge from S_opt to T_opt and zeros every reverse edge, giving exact equality |f_opt| = c(S_opt, T_opt)."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-9-card-3",
+      "lesson_id": "algorithms-data-structures-scientific-software-9",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-9-objective-2"
+      ],
+      "front": "Contrast Ford-Fulkerson, Edmonds-Karp, and Dinic's time complexities on flow and bipartite graphs.",
+      "back": "Arbitrary Ford-Fulkerson runs in pseudopolynomial O(E |f_opt|), Edmonds-Karp BFS guarantees strongly polynomial O(V E^2), and Dinic runs in O(V^2 E) generally or O(E sqrt(V)) on unit-capacity bipartite graphs."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-9-card-4",
+      "lesson_id": "algorithms-data-structures-scientific-software-9",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-9-objective-3"
+      ],
+      "front": "Why does the Integrality Theorem allow unit-capacity max-flow to solve discrete bipartite matching?",
+      "back": "When every edge capacity is an integer, residual capacities and bottleneck augmentations stay integral at every step, guaranteeing an exact 0/1 integer optimal matching."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-9-card-5",
+      "lesson_id": "algorithms-data-structures-scientific-software-9",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-9-objective-3"
+      ],
+      "front": "State König's theorem connecting maximum matching, minimum vertex cover, and maximum independent set in bipartite graphs.",
+      "back": "In any bipartite graph, minimum vertex cover size equals maximum matching size (|C_opt| = |M_opt|), and maximum independent set size equals |V| minus |M_opt|."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-10-card-1",
+      "lesson_id": "algorithms-data-structures-scientific-software-10",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-10-objective-1"
+      ],
+      "front": "Contrast a Las Vegas randomized algorithm against a Monte Carlo randomized algorithm.",
+      "back": "Las Vegas algorithms always output the exact answer with randomized runtime (e.g., Randomized Quicksort), whereas Monte Carlo algorithms run in fixed time/space with bounded error probability (e.g., Bloom filters)."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-10-card-2",
+      "lesson_id": "algorithms-data-structures-scientific-software-10",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-10-objective-1"
+      ],
+      "front": "State the optimal Bloom filter hash count k_opt for m / n bits per key and explain why deletion breaks standard Bloom filters.",
+      "back": "k_opt = (m / n) ln(2) fills roughly half the bit array to minimize p_fp; clearing bits on deletion can erase shared bits of colliding keys and introduce false negatives."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-10-card-3",
+      "lesson_id": "algorithms-data-structures-scientific-software-10",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-10-objective-2"
+      ],
+      "front": "Write the MinHash LSH candidate-pair S-curve probability for b bands of r rows at Jaccard similarity s.",
+      "back": "P_cand(s) = 1 − (1 − s^r)^b, creating a sharp step transition near threshold s_thresh ~ (1 / b)^(1 / r) to retrieve near-duplicates sublinearly."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-10-card-4",
+      "lesson_id": "algorithms-data-structures-scientific-software-10",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-10-objective-3"
+      ],
+      "front": "Give the Count-Min sketch table dimensions (w, d) achieving error <= eps ||a||_1 with failure <= delta.",
+      "back": "Set width w = ceil(e / eps) and depth d = ceil(ln(1 / delta)); taking the minimum across d rows guarantees one-sided overestimation only on nonnegative streams."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-10-card-5",
+      "lesson_id": "algorithms-data-structures-scientific-software-10",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-10-objective-3"
+      ],
+      "front": "State HyperLogLog's relative standard error formula for m registers and explain its averaging choice.",
+      "back": "RSE ~ 1.04 / sqrt(m); HyperLogLog uses a bias-corrected harmonic mean across registers so rare extreme leading-zero outliers do not skew the cardinality estimate."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-11-card-1",
+      "lesson_id": "algorithms-data-structures-scientific-software-11",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-11-objective-1"
+      ],
+      "front": "Write Average Memory Access Time (AMAT) in terms of hit latency t_1, miss penalty t_m, and hit rate h.",
+      "back": "AMAT = t_1 + (1 − h) t_m, showing why even a 3% miss rate multiplies effective latency when t_m is 40 to 200 cycles."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-11-card-2",
+      "lesson_id": "algorithms-data-structures-scientific-software-11",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-11-objective-1"
+      ],
+      "front": "How does b × b cache blocking lift arithmetic intensity I of FP64 matrix multiplication?",
+      "back": "One b × b tile performs 2 b^3 FLOPs over 3 b^2 × 8 bytes transferred, lifting intensity linearly as I = b / 12 FLOP/byte up to cache capacity."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-11-card-3",
+      "lesson_id": "algorithms-data-structures-scientific-software-11",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-11-objective-2"
+      ],
+      "front": "Define the Roofline ridge point I_ridge and contrast memory-bound versus compute-bound kernels.",
+      "back": "I_ridge = P_max / B_max; when I < I_ridge, kernels are memory-bandwidth-bound (P_att = B_max I) and ignore SIMD upgrades until blocking raises I above I_ridge."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-11-card-4",
+      "lesson_id": "algorithms-data-structures-scientific-software-11",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-11-objective-3"
+      ],
+      "front": "Why does Structure-of-Arrays (SoA) beat Array-of-Structures (AoS) on 64-byte cache lines and SIMD?",
+      "back": "SoA packs active fields contiguously (16 float32 elements per 64-byte line = 93.75% spatial hit rate) without loading unused struct members or requiring SIMD gathers."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-11-card-5",
+      "lesson_id": "algorithms-data-structures-scientific-software-11",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-11-objective-3"
+      ],
+      "front": "What causes power-of-two cache-set conflict thrashing, and how is it fixed cleanly?",
+      "back": "Set-associative caches map addresses separated by exact powers of two into the same cache sets; padding leading array dimensions by one 64-byte cache line breaks set aliasing."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-12-card-1",
+      "lesson_id": "algorithms-data-structures-scientific-software-12",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-12-objective-1"
+      ],
+      "front": "State the Work Law, Span Law, and Brent's greedy-scheduler upper bound for a parallel DAG.",
+      "back": "Every schedule satisfies T_P >= T_1 / P and T_P >= T_inf, while any greedy scheduler guarantees T_P <= (T_1 − T_inf) / P + T_inf."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-12-card-2",
+      "lesson_id": "algorithms-data-structures-scientific-software-12",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-12-objective-2"
+      ],
+      "front": "Contrast Amdahl's strong-scaling law against Gustafson's weak-scaling law.",
+      "back": "Amdahl fixes problem size and limits speedup to P / (P (1 − f) + f) <= 1 / (1 − f), whereas Gustafson grows parallel work with P at fixed wall time, giving S_G(P) = P − s (P − 1)."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-12-card-3",
+      "lesson_id": "algorithms-data-structures-scientific-software-12",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-12-objective-1"
+      ],
+      "front": "What are the work and span of Blelloch's parallel prefix-sum (scan) over n elements?",
+      "back": "Blelloch scan uses an up-sweep reduce tree plus a down-sweep distribution tree, achieving linear work Theta(n) and logarithmic span 2 log_2(n)."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-12-card-4",
+      "lesson_id": "algorithms-data-structures-scientific-software-12",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-12-objective-3"
+      ],
+      "front": "Explain cache-line false sharing and how memory alignment eliminates it.",
+      "back": "False sharing happens when threads write distinct variables residing in the same 64-byte cache line, bouncing MESI ownership across cores; alignas(64) padding isolates each thread's line."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-12-card-5",
+      "lesson_id": "algorithms-data-structures-scientific-software-12",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-12-objective-3"
+      ],
+      "front": "Describe the lock-free CAS ABA bug and how scientific reductions ensure bit-reproducibility.",
+      "back": "ABA occurs when a freed pointer address is recycled before CAS executes (fixed by tagged counters or hazard pointers); fixed input-indexed binary reduction trees defeat IEEE-754 floating-point non-associativity."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-13-card-1",
+      "lesson_id": "algorithms-data-structures-scientific-software-13",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-13-objective-1"
+      ],
+      "front": "What two strict data-hygiene rules govern blank cells (A4, R4, D4) and breakdown rows (A6, R6, D6) in the virtual lab?",
+      "back": "Keep missing raw cells strictly blank with separately labeled model_predicted forecasts, and quarantine out-of-regime breakdown rows via metadata gates before fitting parameters."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-13-card-2",
+      "lesson_id": "algorithms-data-structures-scientific-software-13",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-13-objective-1"
+      ],
+      "front": "What algorithmic breakdown drives row A6 to 416.0 ms in labs/asymptotic-scaling-benchmark-synthetic.csv?",
+      "back": "Deterministic last-element pivot selection on presorted input degrades quicksort from Theta(n log n) to Theta(n^2), running 16x slower than clean uniform row A3 (26.0 ms)."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-13-card-3",
+      "lesson_id": "algorithms-data-structures-scientific-software-13",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-13-objective-2"
+      ],
+      "front": "Why does clean Roofline row R5 (I = 12.0, 320.0 GFLOP/s) report 66.67% bandwidth efficiency instead of 100%?",
+      "back": "Above ridge point I_ridge = 8.00, the kernel saturates on the 320.0 GFLOP/s compute ceiling while consuming only 26.67 GB/s out of 40.0 GB/s peak DRAM bandwidth."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-13-card-4",
+      "lesson_id": "algorithms-data-structures-scientific-software-13",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-13-objective-3"
+      ],
+      "front": "How do you extract critical-path span T_inf from clean rows in labs/dag-parallel-scheduler-synthetic.csv?",
+      "back": "Regressing T_P against 1 / P yields y-intercept T_inf = 16.00 ms and slope T_1 − T_inf = 80.00 ms after quarantining global-mutex/false-sharing row D6 (72.00 ms)."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-14-card-1",
+      "lesson_id": "algorithms-data-structures-scientific-software-14",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-14-objective-1"
+      ],
+      "front": "How does metamorphic testing verify scientific solvers that lack closed-form ground-truth oracles?",
+      "back": "It asserts exact algebraic invariants across transformed inputs, such as 2x shortest-path distance scaling under 2x edge weights or identical alignment scores on reversed sequences."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-14-card-2",
+      "lesson_id": "algorithms-data-structures-scientific-software-14",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-14-objective-1"
+      ],
+      "front": "Write the bug-detection probability across N independent property-test trials for failure rate p.",
+      "back": "P_detect = 100 (1 − (1 − p)^N)%; 100 trials catch a 3.0% bug with 95.245% probability yet never constitute a 100% mathematical proof."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-14-card-3",
+      "lesson_id": "algorithms-data-structures-scientific-software-14",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-14-objective-2"
+      ],
+      "front": "How is break-even seat count N_BE computed for an open-source stack versus a commercial per-seat suite?",
+      "back": "N_BE = C_NRE / (C_prop − C_run); above N_BE seats, zero-license open-source stacks reduce recurring TCO while preserving source inspectability and explicit internal CI budgets."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-14-card-4",
+      "lesson_id": "algorithms-data-structures-scientific-software-14",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-14-objective-3"
+      ],
+      "front": "List the four artifacts in a reproducible scientific software contract and its regulatory boundary.",
+      "back": "Pinned cryptographic lockfiles, fixed PRNG seeds, SHA-256 input manifests, and automated property/metamorphic CI—strictly distinct from DO-178C, IEC 62304, ISO 26262, and IEC 61508 certification."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-15-card-1",
+      "lesson_id": "algorithms-data-structures-scientific-software-15",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-15-objective-1"
+      ],
+      "front": "Explain how Link 1 and Link 2 couple mathematically into Link 3 in the five-link capstone audit.",
+      "back": "Link 2 kernel runtime t_kern forms parallel batch work W_batch = k_stage t_kern inside Brent's T_par, and Link 1 serial t_alg adds directly onto end-to-end latency T_e2e = t_alg + T_par."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-15-card-2",
+      "lesson_id": "algorithms-data-structures-scientific-software-15",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-15-objective-2"
+      ],
+      "front": "Summarize the rehearsal verdicts for R_PIPE_1 and R_PIPE_2 in assignments/capstone-rehearsal.csv.",
+      "back": "R_PIPE_1 passes all five links (T_e2e = 54.00 ms, C_TCO = 780.0 CU, rho_cov = 94.0%), whereas R_PIPE_2 clears only Link 4 Bloom memory while failing Links 1, 2, 3, and 5."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-15-card-3",
+      "lesson_id": "algorithms-data-structures-scientific-software-15",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-15-objective-2"
+      ],
+      "front": "Which evaluation candidate clears all five links, and what dual-sided traps catch P_PIPE_3 and P_PIPE_4?",
+      "back": "Only P_PIPE_2 passes all five links (T_e2e = 46.50 ms); P_PIPE_3 passes TCO and RAM yet fails p_fp = 4.665% and rho_cov = 84.0%, while P_PIPE_4 passes 59.75 ms makespan yet fails eta_par = 28.74%, RAM 530 MB, and TCO 1010 CU."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-15-card-4",
+      "lesson_id": "algorithms-data-structures-scientific-software-15",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-15-objective-3"
+      ],
+      "front": "What mandatory non-safety-critical scope disclaimer applies to every passing capstone pipeline?",
+      "back": "Passing the five synthetic-original algebraic screens confers NO DO-178C, IEC 62304, ISO 26262, or IEC 61508 safety assurance, NO production deployment authorization, and no academic credit."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-16-card-1",
+      "lesson_id": "algorithms-data-structures-scientific-software-16",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-16-objective-1"
+      ],
+      "front": "Trace how losing cache blocking (I: 5.0 -> 2.5 ops/byte) cascades across R_PIPE_1.",
+      "back": "Halving I drops P_att from 200 to 100 GFLOP/s, doubles t_kern to 48.0 ms (failing Link 2), and drives coupled T_e2e from 54.0 ms to 78.00 ms (failing Link 3 <= 60.0 ms)."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-16-card-2",
+      "lesson_id": "algorithms-data-structures-scientific-software-16",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-16-objective-2"
+      ],
+      "front": "What is the irreducible latency floor of R_PIPE_1 as core count P goes to infinity?",
+      "back": "lim_(P->inf) T_e2e = t_alg + T_inf = 18.0 + 16.0 = 34.0 ms (44.0 ms under a 2x edge surge), proving extra cores cannot cure serial front-end or span bottlenecks."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-16-card-3",
+      "lesson_id": "algorithms-data-structures-scientific-software-16",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-16-objective-2"
+      ],
+      "front": "Why does doubling stream keys from 8 million to 16 million shatter R_PIPE_1's Bloom filter screen?",
+      "back": "Doubling n doubles the exponent k n / m from 0.70 to 1.40, driving p_fp = (1 − exp(−1.40))^7 up 16.8-fold from 0.8194% to 13.78% (failing <= 1.00%)."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-16-card-4",
+      "lesson_id": "algorithms-data-structures-scientific-software-16",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-16-objective-3"
+      ],
+      "front": "Why can a pipeline clearing mean T_e2e <= 54.0 ms still fail real-time operational expectations?",
+      "back": "Steady-state mean makespan hides p99.9 tail-latency spikes from garbage collection, OS preemptions, dynamic hash resizes, and unmodeled single-point root-cause ambiguity."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-17-card-1",
+      "lesson_id": "algorithms-data-structures-scientific-software-17",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-17-objective-1"
+      ],
+      "front": "Prove why repeating 100 measurements at (x_0 = 2.00 k, P_0 = 4) cannot separate M1 (HashDoS) from M2 (lock contention).",
+      "back": "Every repeat appends the identical Jacobian row [4.00, 4.00], keeping rank(J) = 1 < 2 and Fisher matrix J^T J singular forever until x or P is varied orthogonally."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-17-card-2",
+      "lesson_id": "algorithms-data-structures-scientific-software-17",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-17-objective-2"
+      ],
+      "front": "Compare orthogonal Probe A (x_1 = 3.00 k, P_0 = 4) and Probe B (x_0 = 2.00 k, P_1 = 1) at sigma_T = 0.250 ms.",
+      "back": "Probe A separates M1 (58.0 ms) vs. M2 (33.0 ms) at 100.0 sigma (det = −20); lower-risk Probe B separates 25.0 vs. 10.0 ms at 60.0 sigma (det = −12) below the 28.0 ms baseline."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-17-card-3",
+      "lesson_id": "algorithms-data-structures-scientific-software-17",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-17-objective-2"
+      ],
+      "front": "Why does passing 50 CI runs fail to prove absence of a p_race = 0.020 data race, and what catches it?",
+      "back": "Fifty runs miss a 2.0% race with probability 0.98^50 = 36.4% (200 runs still miss 1.76%); ThreadSanitizer, static ownership checking, and deterministic schedule replay expose races systematically."
+    },
+    {
+      "id": "algorithms-data-structures-scientific-software-17-card-4",
+      "lesson_id": "algorithms-data-structures-scientific-software-17",
+      "objective_ids": [
+        "algorithms-data-structures-scientific-software-17-objective-3"
+      ],
+      "front": "What conservative defense posture and safety-critical scope boundary close Module 17?",
+      "back": "Carry BOTH keyed randomized hashing/tree fallback and lock-free sharding/TSan before probes resolve attribution, and explicitly disclaim DO-178C, IEC 62304, ISO 26262, and IEC 61508 certification."
+    }
+  ]
+}

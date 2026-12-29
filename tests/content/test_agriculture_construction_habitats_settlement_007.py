@@ -119,7 +119,7 @@ def load_csv(rel_path: str) -> list[dict[str, str]]:
 
 
 def test_manifest_version_history_lesson_22_and_assessment() -> None:
-    assert MANIFEST["version"] == "0.16.0"
+    assert MANIFEST["version"] == "0.16.1"
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
@@ -143,10 +143,12 @@ def test_manifest_version_history_lesson_22_and_assessment() -> None:
         "0.14.0",
         "0.15.0",
         "0.16.0",
+        "0.16.1",
     ]
-    assert "ppa" in MANIFEST["history"][-2]["summary"].lower()
-    assert "transient" in MANIFEST["history"][-2]["summary"].lower()
-    assert "sustainability" in MANIFEST["history"][-2]["summary"].lower()
+    history_by_version = {entry["version"]: entry for entry in MANIFEST["history"]}
+    assert "ppa" in history_by_version["0.15.0"]["summary"].lower()
+    assert "transient" in history_by_version["0.15.0"]["summary"].lower()
+    assert "sustainability" in history_by_version["0.15.0"]["summary"].lower()
 
     for rel_path in (SITE_SUMMARY_RESOURCE, CLOSURE_RESOURCE, OVERLAY_RESOURCE):
         assert rel_path in MANIFEST["learner_resources"]
@@ -196,7 +198,7 @@ def test_manifest_version_history_lesson_22_and_assessment() -> None:
     assert week["assessment_ids"] == [f"{CID}-22-practice"]
 
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.16.0." in syllabus
+    assert "Version: 0.16.1." in syllabus
     assert "138 items worth 161 practice points and 69 cards" in syllabus
     assert "settlement-007-closure-trade-summary.csv" in syllabus
 

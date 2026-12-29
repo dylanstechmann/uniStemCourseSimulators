@@ -8,6 +8,7 @@ review that do.
 
 | Package and version | Date | Record |
 |---|---|---|
+| Catalog-wide arithmetic, drafting-text, hint, and tolerance audit (75 courses patch-bumped) | 2026-12-28 | [2026-12-28-catalog-arithmetic-and-tolerance-audit.md](2026-12-28-catalog-arithmetic-and-tolerance-audit.md) |
 | Organic Chemistry I for Life Sciences 0.4.1 (expanded structure, resonance, and acid-base reactivity) | 2026-10-10 | [organic-chemistry-0.4.1.md](organic-chemistry-0.4.1.md) |
 | Organic Chemistry I for Life Sciences 0.4.2 (expanded SN1 and SN2 substitution) | 2026-10-10 | [organic-chemistry-0.4.2.md](organic-chemistry-0.4.2.md) |
 | Organic Chemistry I for Life Sciences 0.4.3 (expanded elimination and alkene control) | 2026-10-10 | [organic-chemistry-0.4.3.md](organic-chemistry-0.4.3.md) |

@@ -39,7 +39,7 @@ To compare design levers across modalities on a clean dimensionless footing, eva
    $$
    \Delta z_{\mathrm{ax}} \propto f_0^{-1} \implies E_{\Delta z_{\mathrm{ax}}}^{f_0} = -1, \qquad \mathrm{Loss}_{\mathrm{2w}} \propto f_0^{+1} \implies E_{\mathrm{Loss}}^{f_0} = +1.
    $$
-   Every $+25\%$ frequency hike cuts axial blur by $1 - 1/1.25 = -20\%$ while pushing attenuation up $+25\%$ toward the receiver dynamic-range ceiling!
+   Every $+25\%$ frequency hike cuts axial blur by $1 - 1/1.25 = 20\%$ while pushing attenuation up $+25\%$ toward the receiver dynamic-range ceiling!
 
 4. **SD-OCT bandwidth versus spectrometer pixel coupling:** Widening source bandwidth $\Delta\lambda$ sharpens axial resolution with $E_{\Delta z_{\mathrm{OCT}}}^{\Delta\lambda} = -1$. Notice a subtle system coupling: holding per-pixel spacing $\delta\lambda$ fixed keeps Nyquist imaging depth $z_{\max} = \lambda_0^2 / (4 n \delta\lambda)$ completely invariant ($E_{z_{\max}}^{\Delta\lambda} = 0$ at fixed $\delta\lambda$), **provided** the spectrometer pixel count $M = \Delta\lambda_{\mathrm{span}} / \delta\lambda$ expands proportionally with $\Delta\lambda$! If instead $M$ is frozen on a fixed 1024-pixel line-scan camera, widening total captured span coarsens $\delta\lambda \propto \Delta\lambda$ and shrinks $z_{\max}$ inversely!
 

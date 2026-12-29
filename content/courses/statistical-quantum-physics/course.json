@@ -6,7 +6,7 @@
   "domain": "Physics",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.3.0",
+  "version": "0.4.1",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -16,7 +16,8 @@
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Statistical Mechanics & Quantum Physics course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV cryogenic/spectral/tunneling virtual lab, 1 optional coupled cryogenic bandgap project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
       "2026-12-20 (0.2.0): Wave 6I quantitative deepening of core reading modules 01-12 with step-by-step first-principles KaTeX derivations (MIT 8.04 / 8.05 / 8.044 / Kardar / Griffiths / Schroeder depth), quantitative scaling and regime comparison tables, and model-breakdown/experimental-confounder subsections; reconciled M06 worked-example CODATA arithmetic (T_c = 3.984 × 10⁻⁷ K, E_F = 7.044 eV, T_F = 81,740 K, C_V,el = 0.1506 J/(mol·K)); added 12 derivation-level numeric practice items (102 -> 114, preserving 17 seeded variants), 12 retrieval cards (68 -> 80), and deepened Case studio criteria covering Debye-T³ vs. Sommerfeld-linear heat-capacity separation, WKB barrier-height/width identifiability, and canonical-vs-quantum-degenerate crossover diagnostics. Remains partial, unreviewed, and formative-only.",
-      "2026-12-23 (0.3.0): Wave 13B-2 expansion added 4 original formative items (2 bounded rational-expression symbolic items covering 1D infinite-well transition energy ratio and two-level canonical excited-state population, plus 2 interactive SVG graph items covering quantized square-well energy ratios and Fermi-Dirac occupancy; 114 -> 118 total practice items, preserving 17 seeded variants) while keeping partial, unreviewed, formative-only status and null workload."
+      "2026-12-23 (0.3.0): Wave 13B-2 expansion added 4 original formative items (2 bounded rational-expression symbolic items covering 1D infinite-well transition energy ratio and two-level canonical excited-state population, plus 2 interactive SVG graph items covering quantized square-well energy ratios and Fermi-Dirac occupancy; 114 -> 118 total practice items, preserving 17 seeded variants) while keeping partial, unreviewed, formative-only status and null workload.",
+      "2026-12-28 (0.4.0): Wave 20D-3 added 2 original multi-criterion structured analytic-rubric items (4 points each; 118 -> 120 total public practice items, 17 variants preserved) on 1D barrier tunneling / WKB Fowler-Nordheim / Ramsauer-Townsend resonances (Lesson 10) and quantum density-matrix purity / von Neumann entropy / semiconductor carrier statistics (Lesson 14) while preserving partial, unreviewed, formative-only status and strict non-cleanroom / non-dosimetry / non-clinical scope exclusions."
     ]
   },
   "prerequisites": {
@@ -990,7 +991,7 @@
           "id": "statistical-quantum-physics-10",
           "title": "Quantum Tunneling, Rectangular Barrier Transmission & WKB Approximation",
           "reading": "modules/10-quantum-tunneling-wkb-approximation.md",
-          "worked_example": "An electron at E = 1.50 eV encountering a 4.00 eV rectangular barrier of width L = 0.45 nm has kappa = 8.1003 nm^-1 and thick-barrier transmission T_thick = 2.558×10⁻³ (matching exact 2.557×10⁻³), while a 2.50 eV triangular Fowler-Nordheim barrier at 4.00×10⁹ V/m gives WKB exponent 6.750 and T_WKB = 1.17×10⁻³.",
+          "worked_example": "An electron at E = 1.50 eV encountering a 4.00 eV rectangular barrier of width L = 0.45 nm has kappa = 8.1004 nm^-1 and thick-barrier transmission T_thick = 2.558×10⁻³ (matching exact 2.555×10⁻³ to 0.12%), while a 2.50 eV triangular Fowler-Nordheim barrier at 4.00×10⁹ V/m gives WKB exponent 6.750 and T_WKB = 1.17×10⁻³.",
           "objectives": [
             "statistical-quantum-physics-10-objective-1",
             "statistical-quantum-physics-10-objective-2",
@@ -1003,7 +1004,8 @@
             "statistical-quantum-physics-10:tunneling-wkb-select",
             "statistical-quantum-physics-10:thick-vs-exact-error",
             "statistical-quantum-physics-10:stm-width-sensitivity",
-            "statistical-quantum-physics-10:ramsauer-resonance-energy"
+            "statistical-quantum-physics-10:ramsauer-resonance-energy",
+            "statistical-quantum-physics-10:barrier-tunneling-wkb-resonance-audit-structured"
           ],
           "card_ids": [
             "statistical-quantum-physics-10-card-1",
@@ -1148,7 +1150,8 @@
             "statistical-quantum-physics-14:density-semiconductor-table",
             "statistical-quantum-physics-14:density-carrier-select",
             "statistical-quantum-physics-14:thermal-density-entropy",
-            "statistical-quantum-physics-14:intrinsic-fermi-shift"
+            "statistical-quantum-physics-14:intrinsic-fermi-shift",
+            "statistical-quantum-physics-14:density-matrix-entropy-carrier-audit-structured"
           ],
           "card_ids": [
             "statistical-quantum-physics-14-card-1",
@@ -1506,9 +1509,10 @@
         "statistical-quantum-physics-10:tunneling-wkb-select",
         "statistical-quantum-physics-10:thick-vs-exact-error",
         "statistical-quantum-physics-10:stm-width-sensitivity",
-        "statistical-quantum-physics-10:ramsauer-resonance-energy"
+        "statistical-quantum-physics-10:ramsauer-resonance-energy",
+        "statistical-quantum-physics-10:barrier-tunneling-wkb-resonance-audit-structured"
       ],
-      "points": 10
+      "points": 14
     },
     {
       "id": "statistical-quantum-physics-11-practice",
@@ -1600,9 +1604,10 @@
         "statistical-quantum-physics-14:density-semiconductor-table",
         "statistical-quantum-physics-14:density-carrier-select",
         "statistical-quantum-physics-14:thermal-density-entropy",
-        "statistical-quantum-physics-14:intrinsic-fermi-shift"
+        "statistical-quantum-physics-14:intrinsic-fermi-shift",
+        "statistical-quantum-physics-14:density-matrix-entropy-carrier-audit-structured"
       ],
-      "points": 9
+      "points": 13
     },
     {
       "id": "statistical-quantum-physics-project-rehearsal-practice",
@@ -1744,10 +1749,20 @@
       "version": "0.3.0",
       "date": "2026-12-23",
       "summary": "Wave 13B-2 added 4 original formative items (2 symbolic rational-expression checks and 2 interactive SVG graph checks; 114 -> 118 total practice items, 17 variants preserved) wired to lessons 2, 6, and 8 while preserving partial, unreviewed, formative-only status and null workload."
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-28",
+      "summary": "Wave 20D-3 added 2 multi-criterion structured analytic-rubric items (4 points each; 118 -> 120 total practice items, 17 variants preserved) on 1D barrier tunneling / WKB / Ramsauer resonances (Lesson 10) and density-matrix purity / von Neumann entropy / semiconductor carriers (Lesson 14). Remains partial, unreviewed, and formative-only with null workload."
+    },
+    {
+      "version": "0.4.1",
+      "date": "2026-12-28",
+      "summary": "Catalog-wide worked-solution arithmetic, rounding, drafting-text, hint, and numeric-tolerance integrity pass verified by tools/worked_arithmetic_audit.py. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.4.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All specimen heat capacities, quantum wells, tunnel barriers, spin couplings, and semiconductor parameters are synthetic teaching models rather than experimental laboratory measurements.",
     "Cryogenic liquid handling, superconducting magnet quench safety certification, semiconductor cleanroom fabrication recipes, clinical MRI/X-ray imaging or human biological radiation dosimetry, FDA/EMA regulatory submissions, and commercial hardware distribution are explicitly out of scope.",

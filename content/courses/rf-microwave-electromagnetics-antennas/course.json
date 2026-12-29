@@ -1,0 +1,1781 @@
+{
+  "schema_version": "1.0",
+  "id": "rf-microwave-electromagnetics-antennas",
+  "title": "RF, Microwave Engineering, Waveguides, RF Coils & EMC Instrumentation",
+  "description": "Upper-division and introductory graduate-level RF and microwave engineering, guided-wave electromagnetics, resonant RF coils, low-noise receivers, and EMC instrumentation positioned strictly above physics-em, circuits-2, analog-electronics, and signals-and-systems: distributed transmission lines, telegrapher's equations, Z_0, phase velocity, and low-loss attenuation; reflections, VSWR, return loss, and quarter-wave transformers; Smith-chart normalized admittance mapping and single-stub tuning; lumped L-network and broadband multi-section impedance matching (Q-bandwidth and Bode–Fano trade-offs); two-port power-wave S-parameters, reciprocity, passivity, and VNA SOLT 1-port calibration; planar microstrip effective permittivity, copper skin depth, and conductor vs. dielectric loss; rectangular and circular waveguides (TE/TM cutoffs, group-velocity dispersion, and evanescent decay); microwave cavity resonators, unloaded/loaded Q, critical coupling, and NMR/MRI RF coils and plasma couplers; antenna radiation integrals, directivity, effective aperture, and Friis free-space link budgets; thermal noise (k_B T B), noise temperature, Friis cascaded noise factor, IIP3, and SFDR; mixers, I/Q image rejection, LO phase-noise reciprocal mixing, and superheterodyne vs. direct-conversion architectures; EMI shielding effectiveness, aperture slot leakage, PCB return-path inductance, and common-mode cable radiation; synthetic virtual-lab CSV reconciliation; open-hardware NanoVNA/SDR bench BOM economics in synthetic unitless currency (CU) with GUM uncertainty budgets; optional five-link synthetic S-band RF front-end capstone audit; cumulative upset synthesis; and VNA calibration-drift vs. parasitic-detuning case analysis. Original, unreviewed, and formative-only.",
+  "domain": "Electrical engineering",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.2.1",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-28 (0.2.0): Initial AI-assisted original personal hobby/learning open-source STEM course package for RF, Microwave Engineering, Waveguides, RF Coils & EMC Instrumentation across 14 proposed weeks (17 modules/lessons, 51 lesson objectives mapped to 6 course outcomes, 118 practice items including 17 seeded authored-variants-v1 numeric items, 2 AST-allowlisted SymPy symbolic items, 2 interactive fixed-axis coordinate-graph items, and 5 four-criterion structured rubric items, 80 retrieval cards, 3 synthetic virtual-lab CSVs, optional synthetic five-link S-band RF front-end/waveguide/LNA/EMI capstone audit with rehearsal/candidate CSVs and separate worked example, and 6 Case studio self-assessments). Strictly synthetic-original textbook models containing zero FCC/ITU RF transmitter authorization, zero medical-MRI SAR safety (IEC 60601-2-33 / FDA) clearance, zero CISPR/MIL-STD-461/CE regulatory EMC compliance certification, zero high-power RF burn or non-ionizing exposure clearance, zero PE stamping, zero academic credit, and zero HR credentialing; link-only third-party references with zero imported external prose, figures, problems, or datasets."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "physics-em",
+      "circuits-2",
+      "analog-electronics",
+      "signals-and-systems"
+    ],
+    "recommended_course_ids": [
+      "differential-equations",
+      "instrumentation-and-sensors",
+      "optics-photonics-microscopy"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Maxwell's equations, Poynting theorem, boundary conditions, and uniform plane electromagnetic waves (or completion of physics-em)",
+      "Phasor AC steady-state circuit analysis, resonance, two-port matrices, and mutual inductance (or completion of circuits-2)",
+      "Small-signal transistor amplifiers, frequency response, distortion, and electronic noise fundamentals (or completion of analog-electronics)",
+      "Fourier transforms, linear time-invariant filtering, modulation, and spectral analysis (or completion of signals-and-systems)"
+    ],
+    "statement": "Recommended sequence: Electromagnetism (physics-em), Circuits II (circuits-2), Analog Electronics (analog-electronics), and Signals and Systems (signals-and-systems); recommended Differential Equations, Instrumentation and Sensors, and Optics, Photonics & Microscopy. These project-planned dependencies do not establish university admission, credit transfer, professional licensure, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "rf-microwave-electromagnetics-antennas-outcome-1",
+      "description": "Derive and evaluate distributed transmission-line wave propagation (Z_0, v_p, β, α), voltage reflections (Γ, VSWR, return loss), quarter-wave transformers, Smith-chart normalized admittance single-stub tuners, and lumped L-network impedance matching (Q-bandwidth trade-offs).",
+      "bloom": "apply"
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-outcome-2",
+      "description": "Formulate two-port power-wave S-parameters, reciprocity, passivity, and VNA SOLT 1-port error-box de-embedding, alongside planar microstrip effective permittivity (ε_eff), copper skin depth (δ_s), conductor/dielectric attenuation, and rectangular/circular waveguide TE/TM cutoff and group-velocity dispersion.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-outcome-3",
+      "description": "Analyze microwave cavity resonators and NMR/MRI RF coils or plasma couplers (unloaded/loaded Q_0, Q_L, coupling β_c, critical match, sample loading, B_1⁺ reciprocity) alongside antenna radiation integrals, directivity, effective aperture (A_e), and Friis free-space link budgets.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-outcome-4",
+      "description": "Evaluate receiver thermal noise (k_B T B), equivalent noise temperature (T_e), Friis cascaded noise factor (F_cas), third-order intermodulation dynamic range (IIP3, SFDR), mixer image rejection and reciprocal phase-noise mixing, EMI shielding effectiveness, PCB return paths, ground-loop mitigation, and open-hardware RF bench BOM economics in synthetic CU with GUM uncertainty budgets.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-outcome-5",
+      "description": "Reconcile synthetic VNA S_11 de-embedding, Smith-chart matching, and cascaded LNA noise-factor virtual-lab CSV datasets under explicit physical regime gating and strict missing-data governance without zero-filling dropouts.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-outcome-6",
+      "description": "Synthesize and audit a five-link synthetic RF front-end, waveguide/resonator, LNA, and EMI shielding system across coupled upsets and calibration-drift versus parasitic-detuning identifiability cases while strictly disclaiming FCC/ITU transmitter authorization, medical-MRI SAR safety, CISPR/MIL-STD regulatory EMC compliance, PE stamping, academic credit, and HR credentialing.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "rf-microwave-electromagnetics-antennas-1-objective-1",
+      "description": "Derive the telegrapher's equations from distributed R', L', G', C' elements and calculate lossless Z_0 and TEM phase velocity v_p.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-1"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-1-objective-2",
+      "description": "Evaluate complex propagation constant γ = α + jβ, guided wavelength λ_g, propagation delay τ_d, and Heaviside's distortionless condition.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-1"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-1-objective-3",
+      "description": "Apply the low-loss perturbation formula α ≈ R'/(2 Z_0) + G' Z_0 / 2 to separate conductor and dielectric attenuation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-1"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-2-objective-1",
+      "description": "Compute complex load reflection coefficient Γ_L, voltage standing-wave ratio VSWR, and standing-wave voltage extrema spacing.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-1"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-2-objective-2",
+      "description": "Quantify reflected and transmitted power fractions (|Γ|² and 1 − |Γ|²) and decibel return loss RL across real and complex loads.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-1"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-2-objective-3",
+      "description": "Design single-section lossless quarter-wave transformers (Z_Q = sqrt(Z_0 R_L), ℓ = λ_g/4) and analyze off-center fractional bandwidth roll-off.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-1"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-3-objective-1",
+      "description": "Map complex impedances and admittances onto the normalized Smith chart via Γ = (z − 1)/(z + 1) and 180° impedance-to-admittance inversion.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-1"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-3-objective-2",
+      "description": "Track constant-|Γ| clockwise generator rotations and compute unity-conductance intersection susceptance |b| = 2|Γ| / sqrt(1 − |Γ|²).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-1"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-3-objective-3",
+      "description": "Size short-circuited and open-circuited single-stub shunt tuners and choose minimum-length solutions to preserve bandwidth.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-1"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-4-objective-1",
+      "description": "Synthesize low-pass and high-pass lumped L-networks (Q_m, X_ser, X_sh) matching unequal real and complex impedances.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-1"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-4-objective-2",
+      "description": "Evaluate doubly terminated loaded quality factor Q_L = Q_m/2, 3 dB bandwidth Δf = f_0/Q_L, and finite-Q_u inductor insertion efficiency η_m.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-1"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-4-objective-3",
+      "description": "Apply multi-section intermediate-resistance (R_int = sqrt(Z_0 R_L)) broadband matching and Bode–Fano integral bandwidth limits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-1"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-5-objective-1",
+      "description": "Formulate power-wave scattering parameters (a_i, b_i, S_ij) and compute delivered, reflected, and dissipated RF powers.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-2"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-5-objective-2",
+      "description": "Verify reciprocity (S_12 = S_21), passivity (|S_11|² + |S_21|² ≤ 1), unitarity, and terminated cascaded reflection Γ_in.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-2"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-5-objective-3",
+      "description": "Derive and invert the 1-port VNA SOLT 3-term error box (e_00, e_11, e_10·e_01) and audit reference-plane fixture errors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-2"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-6-objective-1",
+      "description": "Compute quasi-TEM microstrip effective permittivity ε_eff and guided wavelength λ_g and contrast microstrip with pure-TEM stripline.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-2"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-6-objective-2",
+      "description": "Evaluate electromagnetic skin depth δ_s ∝ f^(−1/2) and surface resistance R_s ∝ sqrt(f) across RF and microwave bands.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-2"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-6-objective-3",
+      "description": "Quantify conductor attenuation α_c and dielectric attenuation α_d and diagnose multi-GHz substrate loss crossover.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-2"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-7-objective-1",
+      "description": "Derive rectangular waveguide TE_mn and TM_mn cutoff frequencies, unimodal bandwidth bounds (1.25 to 1.90 f_c,10), and non-existence of hollow-guide TEM modes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-2"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-7-objective-2",
+      "description": "Compute dispersive guided wavelength λ_g, group velocity v_g, phase velocity v_p (v_p·v_g = c²), and TE/TM modal wave impedances.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-2"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-7-objective-3",
+      "description": "Calculate circular waveguide Bessel-root cutoffs (TE_11, TM_01) and below-cutoff reactive evanescent attenuation α_ev.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-2"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-8-objective-1",
+      "description": "Compute resonator unloaded Q_0, loaded Q_L = Q_0/(1 + β_c), coupling coefficient β_c, and half-power bandwidth Δf = f_0/Q_L.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-3"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-8-objective-2",
+      "description": "Distinguish undercoupled, critically coupled, and overcoupled cavities via on-resonance |Γ_0|, Smith-chart phase encirclement, and energy ring-down time.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-3"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-8-objective-3",
+      "description": "Apply Larmor tuning, sample-loading Q ratios, B_1⁺ reciprocity, and dynamic plasma-loading principles to NMR/MRI RF coils and ICP couplers.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-3"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-9-objective-1",
+      "description": "Relate far-field radiation integrals, Fraunhofer distance R_ff = 2 D² / λ, radiation resistance, ohmic efficiency η_rad, and directivity versus gain.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-3"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-9-objective-2",
+      "description": "Calculate effective capture aperture A_e = G λ² / (4π), far-field Poynting electric field strength, and polarization loss factors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-3"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-9-objective-3",
+      "description": "Construct Friis free-space link budgets and explain inverse-square range decay and 1/f² fixed-gain aperture scaling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-3"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-10-objective-1",
+      "description": "Compute Johnson–Nyquist thermal noise voltage and available power k_B T B alongside equivalent noise temperature T_e = T_0(F − 1).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-4"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-10-objective-2",
+      "description": "Derive and apply Friis's multi-stage cascaded noise-factor formula and quantify the multiplicative penalty of pre-LNA passive loss.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-4"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-10-objective-3",
+      "description": "Evaluate third-order intermodulation products (IM3), cascaded input-referred IIP3, and Spurious-Free Dynamic Range (SFDR).",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-4"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-11-objective-1",
+      "description": "Calculate superheterodyne high-side and low-side LO/image frequencies, image-noise folding penalties, and ideal passive switching mixer conversion efficiency.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-4"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-11-objective-2",
+      "description": "Quantify quadrature I/Q image-rejection ratio IRR_lin from amplitude/phase imbalance and reciprocal-mixing SNR degradation from LO phase noise.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-4"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-11-objective-3",
+      "description": "Evaluate architectural trade-offs between single/dual superheterodyne and direct-conversion (zero-IF) receivers.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-4"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-12-objective-1",
+      "description": "Compute Schelkunoff solid-wall absorption exp(t/δ_s) and half-wave aperture slot shielding λ/(2 ℓ_slot) and contrast electric vs. low-frequency magnetic shielding.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-4"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-12-objective-2",
+      "description": "Analyze high-frequency PCB return-current paths, split-ground-plane loop-inductance penalties, and common-mode cable radiation fields.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-4"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-12-objective-3",
+      "description": "Evaluate Faraday induced ground-loop EMF V_loop and prioritize gasketing, continuous ground planes, and common-mode choking.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-4"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-13-objective-1",
+      "description": "Reconcile 1-port VNA round-trip coax de-embedding CSV data under strict missing-data preservation and connector-fault gating.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-5"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-13-objective-2",
+      "description": "Audit lumped L-network finite-Q_u efficiency CSV logs and quantify fractional efficiency collapse past inductor self-resonant frequency (SRF).",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-5"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-13-objective-3",
+      "description": "Verify three-stage Friis LNA noise-factor CSV logs and isolate non-thermal LO reciprocal-mixing and blocking-compression anomalies.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-5"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-14-objective-1",
+      "description": "Compute annualized open-hardware RF bench BOM capital C_ann via CRF(r, N), Levelized Cost per Run LCER in synthetic CU, and make-versus-buy breakeven N_BE.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-4"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-14-objective-2",
+      "description": "Construct first-order GUM quadrature uncertainty budgets and fractional variance-share rankings for RF power-law link and impedance equations.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-4"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-14-objective-3",
+      "description": "Distinguish educational NanoVNA/SDR pre-compliance diagnostics from accredited regulatory EMC testing and live commercial procurement.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-6"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-15-objective-1",
+      "description": "Implement the five-link coupled S-band matching, waveguide/resonator, Friis noise/SNR, IIP3/SFDR, EMI shielding, and BOM audit pipeline in consistent SI units.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-6"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-15-objective-2",
+      "description": "Screen rehearsal and evaluation RF candidates independently per link to isolate P_RF_1's mixer-overload trap, P_RF_3's overmoding/loss, P_RF_4's EMI/BOM failure, and unique all-pass P_RF_2.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-6"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-15-objective-3",
+      "description": "Document analytical idealizations, bounding checks, and explicit non-FCC/non-MRI-SAR/non-EMC/non-PE scope disclaimers.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-6"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-16-objective-1",
+      "description": "Propagate coax moisture ingress and pre-LNA mismatch upsets across Links 1–3 and derive exact pre-LNA insertion loss ceilings L_pre,max.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-6"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-16-objective-2",
+      "description": "Analyze the LNA gain G_1 sensitivity-versus-IIP3 Pareto window and aperture-slot EMI cliffs versus solid-wall skin absorption.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-6"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-16-objective-3",
+      "description": "Synthesize cost-effective multi-subsystem remediations across resonant coil/cavity bandwidth, waveguide single-mode bounds, receiver cascades, and enclosure gasketing.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-6"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-17-objective-1",
+      "description": "Prove sensitivity Jacobian rank-1 deficiency when diagnosing scalar VNA reflection jumps caused by calibration drift versus DUT parasitic detuning.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-6"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-17-objective-2",
+      "description": "Compute orthogonal discrimination SNRs for a precision 50 Ω verification load and directional power coupler and explain dual-probe fault separation.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-6"
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-17-objective-3",
+      "description": "Establish conservative pre-resolution RF power-protection bounds and audit strict non-FCC, non-MRI-SAR, non-EMC, and non-PE scope boundaries.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "rf-microwave-electromagnetics-antennas-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Distributed transmission lines, telegrapher's equations, Z_0 & phase velocity",
+        "lesson_ids": [
+          "rf-microwave-electromagnetics-antennas-1"
+        ],
+        "assessment_ids": [
+          "rf-microwave-electromagnetics-antennas-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Reflections, standing-wave ratio (VSWR), return loss & quarter-wave transformers",
+        "lesson_ids": [
+          "rf-microwave-electromagnetics-antennas-2"
+        ],
+        "assessment_ids": [
+          "rf-microwave-electromagnetics-antennas-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Smith chart impedance mapping, normalized admittance & single-stub tuning",
+        "lesson_ids": [
+          "rf-microwave-electromagnetics-antennas-3"
+        ],
+        "assessment_ids": [
+          "rf-microwave-electromagnetics-antennas-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Lumped L-network & broadband impedance matching: Q & bandwidth trade-offs",
+        "lesson_ids": [
+          "rf-microwave-electromagnetics-antennas-4"
+        ],
+        "assessment_ids": [
+          "rf-microwave-electromagnetics-antennas-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Two-port S-parameters, power waves, reciprocity, passivity & VNA SOLT calibration",
+        "lesson_ids": [
+          "rf-microwave-electromagnetics-antennas-5"
+        ],
+        "assessment_ids": [
+          "rf-microwave-electromagnetics-antennas-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Planar transmission lines: microstrip ε_eff, skin depth & dielectric attenuation",
+        "lesson_ids": [
+          "rf-microwave-electromagnetics-antennas-6"
+        ],
+        "assessment_ids": [
+          "rf-microwave-electromagnetics-antennas-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Rectangular & circular waveguides: cutoff frequencies, group velocity & TE/TM dispersion",
+        "lesson_ids": [
+          "rf-microwave-electromagnetics-antennas-7"
+        ],
+        "assessment_ids": [
+          "rf-microwave-electromagnetics-antennas-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Microwave cavity resonators, unloaded/loaded Q, coupling & NMR/MRI RF coils",
+        "lesson_ids": [
+          "rf-microwave-electromagnetics-antennas-8"
+        ],
+        "assessment_ids": [
+          "rf-microwave-electromagnetics-antennas-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Antenna radiation integrals, directivity, aperture area & Friis free-space link budgets",
+        "lesson_ids": [
+          "rf-microwave-electromagnetics-antennas-9"
+        ],
+        "assessment_ids": [
+          "rf-microwave-electromagnetics-antennas-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Thermal noise (k_B T B), noise figure, Friis cascaded receiver noise & IIP3/SFDR",
+        "lesson_ids": [
+          "rf-microwave-electromagnetics-antennas-10"
+        ],
+        "assessment_ids": [
+          "rf-microwave-electromagnetics-antennas-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Mixers, phase noise, image rejection & superheterodyne / direct-conversion receivers",
+        "lesson_ids": [
+          "rf-microwave-electromagnetics-antennas-11"
+        ],
+        "assessment_ids": [
+          "rf-microwave-electromagnetics-antennas-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "EMI shielding, PCB return paths & ground loops plus synthetic RF virtual lab",
+        "lesson_ids": [
+          "rf-microwave-electromagnetics-antennas-12",
+          "rf-microwave-electromagnetics-antennas-13"
+        ],
+        "assessment_ids": [
+          "rf-microwave-electromagnetics-antennas-12-practice",
+          "rf-microwave-electromagnetics-antennas-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Open-hardware NanoVNA/SDR RF bench BOM economics plus capstone project guide",
+        "lesson_ids": [
+          "rf-microwave-electromagnetics-antennas-14",
+          "rf-microwave-electromagnetics-antennas-15"
+        ],
+        "assessment_ids": [
+          "rf-microwave-electromagnetics-antennas-14-practice",
+          "rf-microwave-electromagnetics-antennas-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative RF link/EMI synthesis, calibration-drift vs. parasitics case & capstone",
+        "lesson_ids": [
+          "rf-microwave-electromagnetics-antennas-16",
+          "rf-microwave-electromagnetics-antennas-17"
+        ],
+        "assessment_ids": [
+          "rf-microwave-electromagnetics-antennas-16-practice",
+          "rf-microwave-electromagnetics-antennas-17-practice",
+          "rf-microwave-electromagnetics-antennas-integrative-project",
+          "rf-microwave-electromagnetics-antennas-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial formative package; learner time depends on self-study pacing, CSV auditing, and optional Case studio milestones."
+  },
+  "modules": [
+    {
+      "id": "rf-microwave-electromagnetics-antennas-module-1",
+      "title": "Distributed Transmission Lines, Telegrapher's Equations, Characteristic Impedance & Phase Velocity",
+      "source_ids": [
+        "rfme-mit-6-013",
+        "rfme-mit-6-013-syl"
+      ],
+      "lessons": [
+        {
+          "id": "rf-microwave-electromagnetics-antennas-1",
+          "title": "Distributed Transmission Lines, Telegrapher's Equations, Characteristic Impedance & Phase Velocity",
+          "reading": "modules/01-distributed-transmission-lines-telegraphers-equations.md",
+          "worked_example": "A lossless coaxial cable with distributed L' = 250 nH/m and C' = 100 pF/m yields characteristic impedance Z_0 = 50.0 Ω and TEM phase velocity v_p = 200,000 km/s (phase constant β = 31.42 rad/m at 1.00 GHz); adding R' = 12.0 Ω/m and G' = 8.00 × 10⁻⁵ (Ω·m)⁻¹ produces low-loss attenuation α = 0.1220 m⁻¹, while a 40.0 m PTFE cable (ε_r = 2.25) introduces 0.2001 μs propagation delay.",
+          "objectives": [
+            "rf-microwave-electromagnetics-antennas-1-objective-1",
+            "rf-microwave-electromagnetics-antennas-1-objective-2",
+            "rf-microwave-electromagnetics-antennas-1-objective-3"
+          ],
+          "question_ids": [
+            "rf-microwave-electromagnetics-antennas-1:char-impedance-lossless",
+            "rf-microwave-electromagnetics-antennas-1:phase-velocity-km-s",
+            "rf-microwave-electromagnetics-antennas-1:phase-constant-rad-m",
+            "rf-microwave-electromagnetics-antennas-1:low-loss-attenuation-np-m",
+            "rf-microwave-electromagnetics-antennas-1:ptfe-coax-delay-audit",
+            "rf-microwave-electromagnetics-antennas-1:telegrapher-principles-select",
+            "rf-microwave-electromagnetics-antennas-1:lumped-vs-distributed-choice"
+          ],
+          "card_ids": [
+            "rf-microwave-electromagnetics-antennas-1-card-1",
+            "rf-microwave-electromagnetics-antennas-1-card-2",
+            "rf-microwave-electromagnetics-antennas-1-card-3",
+            "rf-microwave-electromagnetics-antennas-1-card-4",
+            "rf-microwave-electromagnetics-antennas-1-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-module-2",
+      "title": "Reflections, Standing-Wave Ratio (VSWR), Return Loss & Quarter-Wave Transformers",
+      "source_ids": [
+        "rfme-mit-6-013",
+        "rfme-mit-6-013-syl"
+      ],
+      "lessons": [
+        {
+          "id": "rf-microwave-electromagnetics-antennas-2",
+          "title": "Reflections, Standing-Wave Ratio (VSWR), Return Loss & Quarter-Wave Transformers",
+          "reading": "modules/02-reflections-vswr-return-loss-quarter-wave-transformers.md",
+          "worked_example": "Terminating a lossless 50.0 Ω feedline in 150.0 Ω yields Γ = 0.500 and VSWR = 3.00 (25.0% reflected power), whereas Z_L = 50 + j50 Ω reflects 20.0% of incident power; matching 125.0 Ω to 50.0 Ω at 1.00 GHz on an ε_eff = 4.00 substrate requires a quarter-wave transformer of impedance Z_Q = 79.06 Ω and physical length 37.47 mm, while a λ_g/4 section of 50 Ω line inverts 25.0 Ω into 100.0 Ω.",
+          "objectives": [
+            "rf-microwave-electromagnetics-antennas-2-objective-1",
+            "rf-microwave-electromagnetics-antennas-2-objective-2",
+            "rf-microwave-electromagnetics-antennas-2-objective-3"
+          ],
+          "question_ids": [
+            "rf-microwave-electromagnetics-antennas-2:load-vswr-resistive",
+            "rf-microwave-electromagnetics-antennas-2:quarter-wave-z0",
+            "rf-microwave-electromagnetics-antennas-2:quarter-wave-length-mm",
+            "rf-microwave-electromagnetics-antennas-2:reflected-power-pct-complex",
+            "rf-microwave-electromagnetics-antennas-2:symbolic-transmitted-power-fraction",
+            "rf-microwave-electromagnetics-antennas-2:quarter-wave-inverter-audit",
+            "rf-microwave-electromagnetics-antennas-2:reflection-vswr-select",
+            "rf-microwave-electromagnetics-antennas-2:return-loss-sign-choice"
+          ],
+          "card_ids": [
+            "rf-microwave-electromagnetics-antennas-2-card-1",
+            "rf-microwave-electromagnetics-antennas-2-card-2",
+            "rf-microwave-electromagnetics-antennas-2-card-3",
+            "rf-microwave-electromagnetics-antennas-2-card-4",
+            "rf-microwave-electromagnetics-antennas-2-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-module-3",
+      "title": "Smith Chart Impedance Mapping, Normalized Admittance & Single-Stub Tuning",
+      "source_ids": [
+        "rfme-mit-6-013",
+        "rfme-mit-6-776",
+        "rfme-nist-rf"
+      ],
+      "lessons": [
+        {
+          "id": "rf-microwave-electromagnetics-antennas-3",
+          "title": "Smith Chart Impedance Mapping, Normalized Admittance & Single-Stub Tuning",
+          "reading": "modules/03-smith-chart-impedance-mapping-single-stub-tuning.md",
+          "worked_example": "Normalizing Z_L = 50 + j50 Ω to z_L = 1 + j1 inverts by 180° rotation through the Smith chart center to admittance y_L = 0.500 − j0.500; rotating a |Γ| = 0.500 load clockwise toward the generator to the g = 1 circle requires stub susceptance |b| = 1.155, a short-circuited stub realizing b = −1.00 has electrical length π/4 = 0.7854 rad, and an open stub at λ_g = 120.0 mm needs 15.00 mm length for b = +1.00.",
+          "objectives": [
+            "rf-microwave-electromagnetics-antennas-3-objective-1",
+            "rf-microwave-electromagnetics-antennas-3-objective-2",
+            "rf-microwave-electromagnetics-antennas-3-objective-3"
+          ],
+          "question_ids": [
+            "rf-microwave-electromagnetics-antennas-3:normalized-conductance-smith",
+            "rf-microwave-electromagnetics-antennas-3:stub-susceptance-g1-circle",
+            "rf-microwave-electromagnetics-antennas-3:short-stub-electrical-length",
+            "rf-microwave-electromagnetics-antennas-3:smith-full-rotation-mm",
+            "rf-microwave-electromagnetics-antennas-3:open-stub-length-audit",
+            "rf-microwave-electromagnetics-antennas-3:smith-chart-geometry-select",
+            "rf-microwave-electromagnetics-antennas-3:single-stub-two-solutions-choice"
+          ],
+          "card_ids": [
+            "rf-microwave-electromagnetics-antennas-3-card-1",
+            "rf-microwave-electromagnetics-antennas-3-card-2",
+            "rf-microwave-electromagnetics-antennas-3-card-3",
+            "rf-microwave-electromagnetics-antennas-3-card-4",
+            "rf-microwave-electromagnetics-antennas-3-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-module-4",
+      "title": "Lumped L-Network & Broadband Impedance Matching: Quality Factor Q & Bandwidth Trade-Offs",
+      "source_ids": [
+        "rfme-mit-6-013",
+        "rfme-mit-6-776",
+        "rfme-nist-rf"
+      ],
+      "lessons": [
+        {
+          "id": "rf-microwave-electromagnetics-antennas-4",
+          "title": "Lumped L-Network & Broadband Impedance Matching: Quality Factor Q & Bandwidth Trade-Offs",
+          "reading": "modules/04-lumped-l-network-broadband-impedance-matching-q-bandwidth.md",
+          "worked_example": "Matching R_L = 250.0 Ω to Z_0 = 50.0 Ω via a lossless lumped L-network requires Q_m = 2.000, series reactance 100.0 Ω, and shunt reactance 125.0 Ω; at f_0 = 13,560 kHz with Q_m = 4.00, doubly terminated bandwidth is Δf = 6780 kHz, finite coil Q_u = 15.0 at Q_m = 3.00 limits power efficiency to 83.33%, and a two-section broadband match from 50 Ω to 800 Ω uses optimal intermediate resistance R_int = 200.0 Ω.",
+          "objectives": [
+            "rf-microwave-electromagnetics-antennas-4-objective-1",
+            "rf-microwave-electromagnetics-antennas-4-objective-2",
+            "rf-microwave-electromagnetics-antennas-4-objective-3"
+          ],
+          "question_ids": [
+            "rf-microwave-electromagnetics-antennas-4:l-network-q-match",
+            "rf-microwave-electromagnetics-antennas-4:l-network-series-reactance",
+            "rf-microwave-electromagnetics-antennas-4:l-network-3db-bandwidth",
+            "rf-microwave-electromagnetics-antennas-4:two-section-virtual-resistance",
+            "rf-microwave-electromagnetics-antennas-4:l-match-coil-efficiency-audit",
+            "rf-microwave-electromagnetics-antennas-4:lumped-matching-select",
+            "rf-microwave-electromagnetics-antennas-4:bode-fano-limit-choice"
+          ],
+          "card_ids": [
+            "rf-microwave-electromagnetics-antennas-4-card-1",
+            "rf-microwave-electromagnetics-antennas-4-card-2",
+            "rf-microwave-electromagnetics-antennas-4-card-3",
+            "rf-microwave-electromagnetics-antennas-4-card-4",
+            "rf-microwave-electromagnetics-antennas-4-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-module-5",
+      "title": "Two-Port S-Parameters, Power Waves, Reciprocity, Passivity & VNA SOLT Calibration",
+      "source_ids": [
+        "rfme-mit-6-013",
+        "rfme-mit-6-630",
+        "rfme-mit-6-630-syl"
+      ],
+      "lessons": [
+        {
+          "id": "rf-microwave-electromagnetics-antennas-5",
+          "title": "Two-Port S-Parameters, Power Waves, Reciprocity, Passivity & VNA SOLT Calibration",
+          "reading": "modules/05-two-port-s-parameters-power-waves-vna-solt-calibration.md",
+          "worked_example": "For a lossless reciprocal two-port with |S_11| = 0.600, unitarity enforces |S_21| = 0.800; driving 20.0 W into a matched port with |S_21| = 0.700 delivers 9.80 W, shorting a 6 dB matched pad (|S_21| = 0.500) yields input |Γ_in| = 0.250, a lossy filter with |S_11| = 0.300 and |S_21| = 0.800 dissipates 27.0% of incident power, and 1-port SOLT inversion de-embeds Γ_m = 0.440 to exact Γ_a = 0.400.",
+          "objectives": [
+            "rf-microwave-electromagnetics-antennas-5-objective-1",
+            "rf-microwave-electromagnetics-antennas-5-objective-2",
+            "rf-microwave-electromagnetics-antennas-5-objective-3"
+          ],
+          "question_ids": [
+            "rf-microwave-electromagnetics-antennas-5:lossless-s21-unitarity",
+            "rf-microwave-electromagnetics-antennas-5:s21-delivered-power-w",
+            "rf-microwave-electromagnetics-antennas-5:attenuator-short-input-gamma",
+            "rf-microwave-electromagnetics-antennas-5:vna-1port-deembed-gamma",
+            "rf-microwave-electromagnetics-antennas-5:lossy-twoport-dissipation-audit",
+            "rf-microwave-electromagnetics-antennas-5:s-parameters-vna-select",
+            "rf-microwave-electromagnetics-antennas-5:vna-reference-plane-choice"
+          ],
+          "card_ids": [
+            "rf-microwave-electromagnetics-antennas-5-card-1",
+            "rf-microwave-electromagnetics-antennas-5-card-2",
+            "rf-microwave-electromagnetics-antennas-5-card-3",
+            "rf-microwave-electromagnetics-antennas-5-card-4",
+            "rf-microwave-electromagnetics-antennas-5-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-module-6",
+      "title": "Planar Transmission Lines: Microstrip Effective Permittivity, Skin Depth & Dielectric Attenuation",
+      "source_ids": [
+        "rfme-mit-6-013",
+        "rfme-mit-6-013-syl",
+        "rfme-mit-6-630",
+        "rfme-mit-6-630-syl"
+      ],
+      "lessons": [
+        {
+          "id": "rf-microwave-electromagnetics-antennas-6",
+          "title": "Planar Transmission Lines: Microstrip Effective Permittivity, Skin Depth & Dielectric Attenuation",
+          "reading": "modules/06-planar-microstrip-effective-permittivity-skin-depth-attenuation.md",
+          "worked_example": "Annealed copper exhibits skin depth δ_s = 2.090 μm at 1.00 GHz (6.609 μm at 100 MHz); an FR-4 microstrip (ε_r = 4.40, W/h = 2.00) yields quasi-TEM ε_eff = 3.343, guided wavelength λ_g = 68.32 mm at 2.40 GHz, and dielectric loss α_d = 1.043 m⁻¹ at 3.00 GHz (tan δ = 0.020), while 4.00 GHz copper conductor loss is α_c = 0.1100 m⁻¹—showing why linear α_d ∝ f overtakes square-root α_c ∝ sqrt(f).",
+          "objectives": [
+            "rf-microwave-electromagnetics-antennas-6-objective-1",
+            "rf-microwave-electromagnetics-antennas-6-objective-2",
+            "rf-microwave-electromagnetics-antennas-6-objective-3"
+          ],
+          "question_ids": [
+            "rf-microwave-electromagnetics-antennas-6:copper-skin-depth-um",
+            "rf-microwave-electromagnetics-antennas-6:microstrip-eps-eff",
+            "rf-microwave-electromagnetics-antennas-6:microstrip-guided-wavelength-mm",
+            "rf-microwave-electromagnetics-antennas-6:microstrip-dielectric-alpha",
+            "rf-microwave-electromagnetics-antennas-6:graph-copper-skin-depth-vs-freq",
+            "rf-microwave-electromagnetics-antennas-6:conductor-vs-dielectric-loss-audit",
+            "rf-microwave-electromagnetics-antennas-6:planar-microstrip-select",
+            "rf-microwave-electromagnetics-antennas-6:stripline-vs-microstrip-choice"
+          ],
+          "card_ids": [
+            "rf-microwave-electromagnetics-antennas-6-card-1",
+            "rf-microwave-electromagnetics-antennas-6-card-2",
+            "rf-microwave-electromagnetics-antennas-6-card-3",
+            "rf-microwave-electromagnetics-antennas-6-card-4",
+            "rf-microwave-electromagnetics-antennas-6-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-module-7",
+      "title": "Rectangular & Circular Waveguides: Cutoff Frequencies, Group Velocity & TE/TM Mode Dispersion",
+      "source_ids": [
+        "rfme-mit-6-013",
+        "rfme-mit-6-630",
+        "rfme-mit-6-630-syl"
+      ],
+      "lessons": [
+        {
+          "id": "rf-microwave-electromagnetics-antennas-7",
+          "title": "Rectangular & Circular Waveguides: Cutoff Frequencies, Group Velocity & TE/TM Mode Dispersion",
+          "reading": "modules/07-rectangular-circular-waveguides-cutoff-te-tm-dispersion.md",
+          "worked_example": "In air-filled rectangular WR-90 waveguide (a = 22.86 mm, TE_10 cutoff f_c = 6.557 GHz), driving at 10.0 GHz stretches guided wavelength to λ_g = 39.71 mm (> 29.98 mm free space); at f_c/f = 0.800 modal group velocity slows to v_g = 179,875 km/s (while f_c/f = 0.600 gives Z_TE = 470.9 Ω), below-cutoff 3.934 GHz decays evanescently at α_ev = 109.9 m⁻¹, and a 15.0 mm radius circular waveguide has TE_11 cutoff λ_c = 51.19 mm.",
+          "objectives": [
+            "rf-microwave-electromagnetics-antennas-7-objective-1",
+            "rf-microwave-electromagnetics-antennas-7-objective-2",
+            "rf-microwave-electromagnetics-antennas-7-objective-3"
+          ],
+          "question_ids": [
+            "rf-microwave-electromagnetics-antennas-7:waveguide-group-velocity",
+            "rf-microwave-electromagnetics-antennas-7:wr90-guide-wavelength-mm",
+            "rf-microwave-electromagnetics-antennas-7:waveguide-te-impedance-ohm",
+            "rf-microwave-electromagnetics-antennas-7:circular-waveguide-te11-cutoff-mm",
+            "rf-microwave-electromagnetics-antennas-7:evanescent-waveguide-attenuation-audit",
+            "rf-microwave-electromagnetics-antennas-7:waveguide-dispersion-select",
+            "rf-microwave-electromagnetics-antennas-7:waveguide-overmoding-choice"
+          ],
+          "card_ids": [
+            "rf-microwave-electromagnetics-antennas-7-card-1",
+            "rf-microwave-electromagnetics-antennas-7-card-2",
+            "rf-microwave-electromagnetics-antennas-7-card-3",
+            "rf-microwave-electromagnetics-antennas-7-card-4",
+            "rf-microwave-electromagnetics-antennas-7-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-module-8",
+      "title": "Microwave Cavity Resonators, Unloaded/Loaded Q, Coupling & NMR/MRI RF Coil & Plasma Coupler Principles",
+      "source_ids": [
+        "rfme-mit-6-013",
+        "rfme-mit-6-013-syl",
+        "rfme-mit-6-630",
+        "rfme-mit-6-661"
+      ],
+      "lessons": [
+        {
+          "id": "rf-microwave-electromagnetics-antennas-8",
+          "title": "Microwave Cavity Resonators, Unloaded/Loaded Q, Coupling & NMR/MRI RF Coil & Plasma Coupler Principles",
+          "reading": "modules/08-microwave-cavity-resonators-q-coupling-nmr-mri-rf-coils.md",
+          "worked_example": "Critically coupling (β_c = 1.00) a 3.00 GHz S-band cavity of unloaded Q_0 = 4000 halves loaded quality factor to Q_L = 2000 and sets 3 dB bandwidth Δf = 1500 kHz, while overcoupling to β_c = 2.00 gives on-resonance |Γ_0| = 0.3333 with full 360° Smith-chart origin encirclement; at B_0 = 1.50 T a proton MRI RF coil resonates at f_L = 63,866 kHz, and loading from Q_empty = 300 to Q_sample = 75.0 couples 75.0% of RF power into the sample.",
+          "objectives": [
+            "rf-microwave-electromagnetics-antennas-8-objective-1",
+            "rf-microwave-electromagnetics-antennas-8-objective-2",
+            "rf-microwave-electromagnetics-antennas-8-objective-3"
+          ],
+          "question_ids": [
+            "rf-microwave-electromagnetics-antennas-8:cavity-loaded-q",
+            "rf-microwave-electromagnetics-antennas-8:cavity-3db-bandwidth-khz",
+            "rf-microwave-electromagnetics-antennas-8:mri-proton-larmor-khz",
+            "rf-microwave-electromagnetics-antennas-8:rf-coil-sample-loading-pct",
+            "rf-microwave-electromagnetics-antennas-8:cavity-overcoupled-gamma-audit",
+            "rf-microwave-electromagnetics-antennas-8:cavity-coil-q-select",
+            "rf-microwave-electromagnetics-antennas-8:cavity-ringdown-time-choice"
+          ],
+          "card_ids": [
+            "rf-microwave-electromagnetics-antennas-8-card-1",
+            "rf-microwave-electromagnetics-antennas-8-card-2",
+            "rf-microwave-electromagnetics-antennas-8-card-3",
+            "rf-microwave-electromagnetics-antennas-8-card-4",
+            "rf-microwave-electromagnetics-antennas-8-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-module-9",
+      "title": "Antenna Radiation Integrals, Directivity, Aperture Area & Friis Free-Space Link Budgets",
+      "source_ids": [
+        "rfme-mit-6-630",
+        "rfme-mit-6-776",
+        "rfme-mit-6-661"
+      ],
+      "lessons": [
+        {
+          "id": "rf-microwave-electromagnetics-antennas-9",
+          "title": "Antenna Radiation Integrals, Directivity, Aperture Area & Friis Free-Space Link Budgets",
+          "reading": "modules/09-antenna-radiation-directivity-aperture-friis-link-budgets.md",
+          "worked_example": "A half-wave dipole (R_r = 73.1 Ω, R_loss = 16.9 Ω) achieves 81.22% radiation efficiency, a 1.20 m S-band dish at 3.00 GHz enters the Fraunhofer far field beyond R_ff = 28.82 m, an antenna of linear gain G_r = 12.0 captures effective aperture A_e = 95.36 cm², a 100 m test link (P_t = 10 W, G_t = G_r = 10) receives 6.324 μJ/s, and 1.00 μJ/(s·m²) far-field Poynting flux corresponds to E_rms = 19.41 mV/m.",
+          "objectives": [
+            "rf-microwave-electromagnetics-antennas-9-objective-1",
+            "rf-microwave-electromagnetics-antennas-9-objective-2",
+            "rf-microwave-electromagnetics-antennas-9-objective-3"
+          ],
+          "question_ids": [
+            "rf-microwave-electromagnetics-antennas-9:antenna-effective-aperture-cm2",
+            "rf-microwave-electromagnetics-antennas-9:dipole-radiation-efficiency-pct",
+            "rf-microwave-electromagnetics-antennas-9:fraunhofer-far-field-m",
+            "rf-microwave-electromagnetics-antennas-9:friis-received-power-uj-s",
+            "rf-microwave-electromagnetics-antennas-9:graph-friis-power-density-vs-range",
+            "rf-microwave-electromagnetics-antennas-9:far-field-e-field-friis-audit",
+            "rf-microwave-electromagnetics-antennas-9:antenna-radiation-select",
+            "rf-microwave-electromagnetics-antennas-9:electrically-small-antenna-choice"
+          ],
+          "card_ids": [
+            "rf-microwave-electromagnetics-antennas-9-card-1",
+            "rf-microwave-electromagnetics-antennas-9-card-2",
+            "rf-microwave-electromagnetics-antennas-9-card-3",
+            "rf-microwave-electromagnetics-antennas-9-card-4",
+            "rf-microwave-electromagnetics-antennas-9-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-module-10",
+      "title": "Thermal Noise (k_B T B), Noise Figure, Friis Cascaded Receiver Noise & Dynamic Range (IIP3 / SFDR)",
+      "source_ids": [
+        "rfme-mit-6-776",
+        "rfme-mit-6-661",
+        "rfme-nist-rf"
+      ],
+      "lessons": [
+        {
+          "id": "rf-microwave-electromagnetics-antennas-10",
+          "title": "Thermal Noise (k_B T B), Noise Figure, Friis Cascaded Receiver Noise & Dynamic Range (IIP3 / SFDR)",
+          "reading": "modules/10-thermal-noise-noise-figure-friis-cascade-iip3-sfdr.md",
+          "worked_example": "A 100 kΩ resistor at 300 K across 25.0 MHz generates open-circuit RMS Johnson–Nyquist noise v_n = 0.2035 mV; cascading an LNA (F_1 = 1.40, G_1 = 20.0, IIP3_1 = 10,000 μJ/s) into a mixer (F_2 = 6.00, IIP3_2 = 80,000 μJ/s) yields F_cas = 1.650 (T_e = 188.5 K) and IIP3_cas = 2857 μJ/s, whereas inserting passive loss L_0 = 1.50 ahead of the LNA multiplies F_tot straight up to 2.475.",
+          "objectives": [
+            "rf-microwave-electromagnetics-antennas-10-objective-1",
+            "rf-microwave-electromagnetics-antennas-10-objective-2",
+            "rf-microwave-electromagnetics-antennas-10-objective-3"
+          ],
+          "question_ids": [
+            "rf-microwave-electromagnetics-antennas-10:friis-2stage-noise-factor",
+            "rf-microwave-electromagnetics-antennas-10:equivalent-noise-temp-k",
+            "rf-microwave-electromagnetics-antennas-10:cascaded-iip3-uj-s",
+            "rf-microwave-electromagnetics-antennas-10:johnson-nyquist-voltage-mv",
+            "rf-microwave-electromagnetics-antennas-10:symbolic-friis-3stage-noise-factor",
+            "rf-microwave-electromagnetics-antennas-10:pre-lna-loss-noise-audit",
+            "rf-microwave-electromagnetics-antennas-10:noise-linearity-select",
+            "rf-microwave-electromagnetics-antennas-10:im3-slope-choice"
+          ],
+          "card_ids": [
+            "rf-microwave-electromagnetics-antennas-10-card-1",
+            "rf-microwave-electromagnetics-antennas-10-card-2",
+            "rf-microwave-electromagnetics-antennas-10-card-3",
+            "rf-microwave-electromagnetics-antennas-10-card-4",
+            "rf-microwave-electromagnetics-antennas-10-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-module-11",
+      "title": "Mixers, Phase Noise, Image Rejection & Superheterodyne / Direct-Conversion Front-End Architecture",
+      "source_ids": [
+        "rfme-mit-6-776",
+        "rfme-mit-6-661",
+        "rfme-nist-rf"
+      ],
+      "lessons": [
+        {
+          "id": "rf-microwave-electromagnetics-antennas-11",
+          "title": "Mixers, Phase Noise, Image Rejection & Superheterodyne / Direct-Conversion Front-End Architecture",
+          "reading": "modules/11-mixers-phase-noise-image-rejection-superheterodyne-direct-conversion.md",
+          "worked_example": "A 100.0 MHz superheterodyne using high-side LO at f_IF = 10.7 MHz places its image at f_im = 121.4 MHz (low-side UHF 433 MHz to 45 MHz IF uses f_LO = 388 MHz), an ideal passive switching mixer converts 40.53% (−3.92 dB) of RF power into one IF sideband, an I/Q demodulator with 4% gain and 0.03 rad phase error achieves IRR_lin = 1600 (32.0 dB), and a −40 dB signal against −120 dBc/Hz LO phase noise over 200 kHz achieves reciprocal-mixing SNR_rm = 500.",
+          "objectives": [
+            "rf-microwave-electromagnetics-antennas-11-objective-1",
+            "rf-microwave-electromagnetics-antennas-11-objective-2",
+            "rf-microwave-electromagnetics-antennas-11-objective-3"
+          ],
+          "question_ids": [
+            "rf-microwave-electromagnetics-antennas-11:superhet-image-freq-khz",
+            "rf-microwave-electromagnetics-antennas-11:iq-image-rejection-ratio",
+            "rf-microwave-electromagnetics-antennas-11:reciprocal-mixing-snr",
+            "rf-microwave-electromagnetics-antennas-11:switching-mixer-efficiency-pct",
+            "rf-microwave-electromagnetics-antennas-11:low-side-lo-architecture-audit",
+            "rf-microwave-electromagnetics-antennas-11:mixer-architecture-select",
+            "rf-microwave-electromagnetics-antennas-11:image-noise-fold-choice"
+          ],
+          "card_ids": [
+            "rf-microwave-electromagnetics-antennas-11-card-1",
+            "rf-microwave-electromagnetics-antennas-11-card-2",
+            "rf-microwave-electromagnetics-antennas-11-card-3",
+            "rf-microwave-electromagnetics-antennas-11-card-4",
+            "rf-microwave-electromagnetics-antennas-11-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-module-12",
+      "title": "Electromagnetic Interference (EMI), Shielding Effectiveness, PCB Return Paths & Ground-Loop Mitigation",
+      "source_ids": [
+        "rfme-mit-6-661",
+        "rfme-nist-rf"
+      ],
+      "lessons": [
+        {
+          "id": "rf-microwave-electromagnetics-antennas-12",
+          "title": "Electromagnetic Interference (EMI), Shielding Effectiveness, PCB Return Paths & Ground-Loop Mitigation",
+          "reading": "modules/12-emi-shielding-effectiveness-pcb-return-paths-ground-loops.md",
+          "worked_example": "At 3.00 GHz (λ = 99.93 mm), a 2.00 mm enclosure seam slot limits shielding to S_slot = 24.98 (dropping to 9.993 for a 5.00 mm slot), while 30.0 μm copper foil at 10.0 MHz yields solid-wall absorption S_abs = 4.201; a 0.500 V/m leaked field induces 6.288 mV across a 2.00 cm² PCB loop (8× worse across a ground-plane split), and just 100 μA of 100 MHz common-mode current on a 0.50 m cable radiates 1.047 mV/m at 3.00 m.",
+          "objectives": [
+            "rf-microwave-electromagnetics-antennas-12-objective-1",
+            "rf-microwave-electromagnetics-antennas-12-objective-2",
+            "rf-microwave-electromagnetics-antennas-12-objective-3"
+          ],
+          "question_ids": [
+            "rf-microwave-electromagnetics-antennas-12:slot-aperture-shielding-ratio",
+            "rf-microwave-electromagnetics-antennas-12:copper-foil-absorption-ratio",
+            "rf-microwave-electromagnetics-antennas-12:faraday-ground-loop-emf-mv",
+            "rf-microwave-electromagnetics-antennas-12:common-mode-cable-field-mvm",
+            "rf-microwave-electromagnetics-antennas-12:split-plane-loop-penalty-audit",
+            "rf-microwave-electromagnetics-antennas-12:emi-shielding-select",
+            "rf-microwave-electromagnetics-antennas-12:low-freq-magnetic-shield-choice"
+          ],
+          "card_ids": [
+            "rf-microwave-electromagnetics-antennas-12-card-1",
+            "rf-microwave-electromagnetics-antennas-12-card-2",
+            "rf-microwave-electromagnetics-antennas-12-card-3",
+            "rf-microwave-electromagnetics-antennas-12-card-4",
+            "rf-microwave-electromagnetics-antennas-12-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-module-13",
+      "title": "Virtual Lab: VNA S₁₁ De-Embedding, Smith-Chart Matching & Cascaded LNA Noise Calibration",
+      "source_ids": [
+        "rfme-mit-6-013",
+        "rfme-mit-6-776",
+        "rfme-mit-6-661",
+        "rfme-nist-rf"
+      ],
+      "lessons": [
+        {
+          "id": "rf-microwave-electromagnetics-antennas-13",
+          "title": "Virtual Lab: VNA S₁₁ De-Embedding, Smith-Chart Matching & Cascaded LNA Noise Calibration",
+          "reading": "modules/13-virtual-lab-vna-s11-deembedding-smith-matching-lna-noise.md",
+          "worked_example": "Reconciling all three synthetic-original RF virtual-lab CSVs confirms clean closure on VN1–VN3/VN6 (|Γ_in| = 0.4440), SM1–SM3/SM6 (η_m = 83.33%), and NF1–NF3/NF6 (F_cas = 2.240), while keeping sensor dropouts VN4, SM4, and NF4 strictly blank without zero-filling and isolating breakdown rows VN5 (+170% loose SMA connector), SM5 (−42.4% inductor SRF breakdown), and NF5 (+120% LO reciprocal mixing).",
+          "objectives": [
+            "rf-microwave-electromagnetics-antennas-13-objective-1",
+            "rf-microwave-electromagnetics-antennas-13-objective-2",
+            "rf-microwave-electromagnetics-antennas-13-objective-3"
+          ],
+          "question_ids": [
+            "rf-microwave-electromagnetics-antennas-13:lab-vn6-gamma-in",
+            "rf-microwave-electromagnetics-antennas-13:lab-nf6-cascaded-fcas",
+            "rf-microwave-electromagnetics-antennas-13:lab-sm5-srf-deficit-audit",
+            "rf-microwave-electromagnetics-antennas-13:lab-reconciliation-structured",
+            "rf-microwave-electromagnetics-antennas-13:lab-governance-select",
+            "rf-microwave-electromagnetics-antennas-13:lab-nf5-excess-choice"
+          ],
+          "card_ids": [
+            "rf-microwave-electromagnetics-antennas-13-card-1",
+            "rf-microwave-electromagnetics-antennas-13-card-2",
+            "rf-microwave-electromagnetics-antennas-13-card-3",
+            "rf-microwave-electromagnetics-antennas-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-module-14",
+      "title": "Open-Hardware RF Test Bench: NanoVNA, SDR, Attenuators & Shielded Enclosure BOM Economics",
+      "source_ids": [
+        "rfme-mit-6-776",
+        "rfme-nist-rf"
+      ],
+      "lessons": [
+        {
+          "id": "rf-microwave-electromagnetics-antennas-14",
+          "title": "Open-Hardware RF Test Bench: NanoVNA, SDR, Attenuators & Shielded Enclosure BOM Economics",
+          "reading": "modules/14-open-hardware-rf-bench-nanovna-sdr-enclosure-bom-economics.md",
+          "worked_example": "Amortizing an 18,000 CU open-hardware NanoVNA/SDR/enclosure RF bench at r = 6.0% over 8 years yields C_ann = 2898.6 CU/yr (LCER = 35.32 CU/run at 150 runs/yr, breaking even at 50.0 runs/yr against 90 CU/run lab rental), while first-order GUM quadrature on Friis received power P_r gives 8.485% combined uncertainty with range R (s_R = −2) driving 50.0% of total variance.",
+          "objectives": [
+            "rf-microwave-electromagnetics-antennas-14-objective-1",
+            "rf-microwave-electromagnetics-antennas-14-objective-2",
+            "rf-microwave-electromagnetics-antennas-14-objective-3"
+          ],
+          "question_ids": [
+            "rf-microwave-electromagnetics-antennas-14:crf-annualized-rf-bench",
+            "rf-microwave-electromagnetics-antennas-14:gum-friis-quadrature-pct",
+            "rf-microwave-electromagnetics-antennas-14:gum-friis-range-share-audit",
+            "rf-microwave-electromagnetics-antennas-14:bom-economics-structured",
+            "rf-microwave-electromagnetics-antennas-14:rf-bench-econ-select",
+            "rf-microwave-electromagnetics-antennas-14:lcer-breakeven-choice"
+          ],
+          "card_ids": [
+            "rf-microwave-electromagnetics-antennas-14-card-1",
+            "rf-microwave-electromagnetics-antennas-14-card-2",
+            "rf-microwave-electromagnetics-antennas-14-card-3",
+            "rf-microwave-electromagnetics-antennas-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-module-15",
+      "title": "Capstone Project Guide: Synthetic S-Band RF Front-End, Waveguide, LNA & EMI Shielding Audit",
+      "source_ids": [
+        "rfme-mit-6-013",
+        "rfme-mit-6-013-syl",
+        "rfme-mit-6-630",
+        "rfme-mit-6-630-syl",
+        "rfme-mit-6-661"
+      ],
+      "lessons": [
+        {
+          "id": "rf-microwave-electromagnetics-antennas-15",
+          "title": "Capstone Project Guide: Synthetic S-Band RF Front-End, Waveguide, LNA & EMI Shielding Audit",
+          "reading": "assignments/capstone-rf-front-end-audit-guide.md",
+          "worked_example": "Auditing rehearsal S-band front-end R_RF_1 across all five coupled links yields VSWR = 1.448, L_pre = 1.239, B_3dB = 1500 kHz, r_mode = 1.444, F_cas = 1.982, T_sys = 434.7 K, SNR_out = 758.6, IIP3_ant = 3539 μJ/s, SFDR_V = 8385, S_eff = 33.31, V_loop = 0.944 mV, and LCER = 35.32 CU/run (all five pass), whereas R_RF_2 fails three links and P_RF_2 is the unique all-pass evaluation design.",
+          "objectives": [
+            "rf-microwave-electromagnetics-antennas-15-objective-1",
+            "rf-microwave-electromagnetics-antennas-15-objective-2",
+            "rf-microwave-electromagnetics-antennas-15-objective-3"
+          ],
+          "question_ids": [
+            "rf-microwave-electromagnetics-antennas-15:capstone-rrf1-fcas",
+            "rf-microwave-electromagnetics-antennas-15:capstone-rrf1-snr",
+            "rf-microwave-electromagnetics-antennas-15:capstone-prf1-iip3-audit",
+            "rf-microwave-electromagnetics-antennas-15:capstone-audit-structured",
+            "rf-microwave-electromagnetics-antennas-15:capstone-select",
+            "rf-microwave-electromagnetics-antennas-15:capstone-rrf2-failure-choice"
+          ],
+          "card_ids": [
+            "rf-microwave-electromagnetics-antennas-15-card-1",
+            "rf-microwave-electromagnetics-antennas-15-card-2",
+            "rf-microwave-electromagnetics-antennas-15-card-3",
+            "rf-microwave-electromagnetics-antennas-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-module-16",
+      "title": "Cumulative Synthesis: End-to-End RF Coil / Receiver Link, Matching & EMI Margin Trade-Offs",
+      "source_ids": [
+        "rfme-mit-6-013-syl",
+        "rfme-mit-6-630-syl",
+        "rfme-nist-rf"
+      ],
+      "lessons": [
+        {
+          "id": "rf-microwave-electromagnetics-antennas-16",
+          "title": "Cumulative Synthesis: End-to-End RF Coil / Receiver Link, Matching & EMI Margin Trade-Offs",
+          "reading": "modules/15-cumulative-synthesis-rf-coil-receiver-link-matching-emi.md",
+          "worked_example": "Perturbing baseline R_RF_1 with coax moisture ingress (α: 0.060 to 0.400 m⁻¹) drives L_pre to 3.435, F_cas to 5.496, and crashes SNR from 758.6 to 226.8 (capping tolerable L_pre,max at 1.563 for F_cas ≤ 2.50), while opening a 10.0 mm enclosure seam gap drops S_eff to 4.997 and spikes PCB loop voltage 6.67× to 6.292 mV—exposing coupled pre-LNA loss, gain-vs-IIP3 Pareto, and aperture-EMI margins.",
+          "objectives": [
+            "rf-microwave-electromagnetics-antennas-16-objective-1",
+            "rf-microwave-electromagnetics-antennas-16-objective-2",
+            "rf-microwave-electromagnetics-antennas-16-objective-3"
+          ],
+          "question_ids": [
+            "rf-microwave-electromagnetics-antennas-16:synthesis-coax-ingress-fcas",
+            "rf-microwave-electromagnetics-antennas-16:synthesis-slot-gasket-vloop-mv",
+            "rf-microwave-electromagnetics-antennas-16:synthesis-max-preloss-audit",
+            "rf-microwave-electromagnetics-antennas-16:synthesis-pareto-structured",
+            "rf-microwave-electromagnetics-antennas-16:synthesis-tradeoffs-select",
+            "rf-microwave-electromagnetics-antennas-16:synthesis-remediation-choice"
+          ],
+          "card_ids": [
+            "rf-microwave-electromagnetics-antennas-16-card-1",
+            "rf-microwave-electromagnetics-antennas-16-card-2",
+            "rf-microwave-electromagnetics-antennas-16-card-3",
+            "rf-microwave-electromagnetics-antennas-16-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-module-17",
+      "title": "Case Analysis: Calibration Drift, Unmodeled Parasitics & Non-Regulatory RF/Medical Scope Boundaries",
+      "source_ids": [
+        "rfme-mit-6-013",
+        "rfme-mit-6-776",
+        "rfme-nist-rf"
+      ],
+      "lessons": [
+        {
+          "id": "rf-microwave-electromagnetics-antennas-17",
+          "title": "Case Analysis: Calibration Drift, Unmodeled Parasitics & Non-Regulatory RF/Medical Scope Boundaries",
+          "reading": "modules/16-case-analysis-calibration-drift-parasitics-non-regulatory-scope.md",
+          "worked_example": "When a benchtop VNA scalar reflection reading jumps from 0.200 to |Γ_m| = 0.450, Model M1 (VNA directivity drift e_00 = +0.250, true reflected power 4.00%) and Model M2 (DUT parasitic detuning |Γ_a| = 0.450, true reflected power 20.25%) remain non-identifiable at Jacobian rank 1; adding a precision 50 Ω verification load (8.333σ) and directional power coupler (6.500σ) restores full rank 2 cleanly under strict non-regulatory RF/medical-MRI/EMC scope discipline.",
+          "objectives": [
+            "rf-microwave-electromagnetics-antennas-17-objective-1",
+            "rf-microwave-electromagnetics-antennas-17-objective-2",
+            "rf-microwave-electromagnetics-antennas-17-objective-3"
+          ],
+          "question_ids": [
+            "rf-microwave-electromagnetics-antennas-17:case-m2-reflected-power-pct",
+            "rf-microwave-electromagnetics-antennas-17:case-verload-disc-snr",
+            "rf-microwave-electromagnetics-antennas-17:case-coupler-disc-snr-audit",
+            "rf-microwave-electromagnetics-antennas-17:case-identifiability-structured",
+            "rf-microwave-electromagnetics-antennas-17:case-identifiability-select",
+            "rf-microwave-electromagnetics-antennas-17:case-conservative-bound-choice"
+          ],
+          "card_ids": [
+            "rf-microwave-electromagnetics-antennas-17-card-1",
+            "rf-microwave-electromagnetics-antennas-17-card-2",
+            "rf-microwave-electromagnetics-antennas-17-card-3",
+            "rf-microwave-electromagnetics-antennas-17-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "rf-microwave-electromagnetics-antennas-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Distributed Transmission Lines, Telegrapher's Equations, Characteristic Impedance & Phase Velocity practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-1-objective-1",
+        "rf-microwave-electromagnetics-antennas-1-objective-2",
+        "rf-microwave-electromagnetics-antennas-1-objective-3",
+        "rf-microwave-electromagnetics-antennas-outcome-1"
+      ],
+      "question_ids": [
+        "rf-microwave-electromagnetics-antennas-1:char-impedance-lossless",
+        "rf-microwave-electromagnetics-antennas-1:phase-velocity-km-s",
+        "rf-microwave-electromagnetics-antennas-1:phase-constant-rad-m",
+        "rf-microwave-electromagnetics-antennas-1:low-loss-attenuation-np-m",
+        "rf-microwave-electromagnetics-antennas-1:ptfe-coax-delay-audit",
+        "rf-microwave-electromagnetics-antennas-1:telegrapher-principles-select",
+        "rf-microwave-electromagnetics-antennas-1:lumped-vs-distributed-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Reflections, Standing-Wave Ratio (VSWR), Return Loss & Quarter-Wave Transformers practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-2-objective-1",
+        "rf-microwave-electromagnetics-antennas-2-objective-2",
+        "rf-microwave-electromagnetics-antennas-2-objective-3",
+        "rf-microwave-electromagnetics-antennas-outcome-1"
+      ],
+      "question_ids": [
+        "rf-microwave-electromagnetics-antennas-2:load-vswr-resistive",
+        "rf-microwave-electromagnetics-antennas-2:quarter-wave-z0",
+        "rf-microwave-electromagnetics-antennas-2:quarter-wave-length-mm",
+        "rf-microwave-electromagnetics-antennas-2:reflected-power-pct-complex",
+        "rf-microwave-electromagnetics-antennas-2:symbolic-transmitted-power-fraction",
+        "rf-microwave-electromagnetics-antennas-2:quarter-wave-inverter-audit",
+        "rf-microwave-electromagnetics-antennas-2:reflection-vswr-select",
+        "rf-microwave-electromagnetics-antennas-2:return-loss-sign-choice"
+      ],
+      "points": 11
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Smith Chart Impedance Mapping, Normalized Admittance & Single-Stub Tuning practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-3-objective-1",
+        "rf-microwave-electromagnetics-antennas-3-objective-2",
+        "rf-microwave-electromagnetics-antennas-3-objective-3",
+        "rf-microwave-electromagnetics-antennas-outcome-1"
+      ],
+      "question_ids": [
+        "rf-microwave-electromagnetics-antennas-3:normalized-conductance-smith",
+        "rf-microwave-electromagnetics-antennas-3:stub-susceptance-g1-circle",
+        "rf-microwave-electromagnetics-antennas-3:short-stub-electrical-length",
+        "rf-microwave-electromagnetics-antennas-3:smith-full-rotation-mm",
+        "rf-microwave-electromagnetics-antennas-3:open-stub-length-audit",
+        "rf-microwave-electromagnetics-antennas-3:smith-chart-geometry-select",
+        "rf-microwave-electromagnetics-antennas-3:single-stub-two-solutions-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Lumped L-Network & Broadband Impedance Matching: Quality Factor Q & Bandwidth Trade-Offs practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-4-objective-1",
+        "rf-microwave-electromagnetics-antennas-4-objective-2",
+        "rf-microwave-electromagnetics-antennas-4-objective-3",
+        "rf-microwave-electromagnetics-antennas-outcome-1"
+      ],
+      "question_ids": [
+        "rf-microwave-electromagnetics-antennas-4:l-network-q-match",
+        "rf-microwave-electromagnetics-antennas-4:l-network-series-reactance",
+        "rf-microwave-electromagnetics-antennas-4:l-network-3db-bandwidth",
+        "rf-microwave-electromagnetics-antennas-4:two-section-virtual-resistance",
+        "rf-microwave-electromagnetics-antennas-4:l-match-coil-efficiency-audit",
+        "rf-microwave-electromagnetics-antennas-4:lumped-matching-select",
+        "rf-microwave-electromagnetics-antennas-4:bode-fano-limit-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Two-Port S-Parameters, Power Waves, Reciprocity, Passivity & VNA SOLT Calibration practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-5-objective-1",
+        "rf-microwave-electromagnetics-antennas-5-objective-2",
+        "rf-microwave-electromagnetics-antennas-5-objective-3",
+        "rf-microwave-electromagnetics-antennas-outcome-2"
+      ],
+      "question_ids": [
+        "rf-microwave-electromagnetics-antennas-5:lossless-s21-unitarity",
+        "rf-microwave-electromagnetics-antennas-5:s21-delivered-power-w",
+        "rf-microwave-electromagnetics-antennas-5:attenuator-short-input-gamma",
+        "rf-microwave-electromagnetics-antennas-5:vna-1port-deembed-gamma",
+        "rf-microwave-electromagnetics-antennas-5:lossy-twoport-dissipation-audit",
+        "rf-microwave-electromagnetics-antennas-5:s-parameters-vna-select",
+        "rf-microwave-electromagnetics-antennas-5:vna-reference-plane-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Planar Transmission Lines: Microstrip Effective Permittivity, Skin Depth & Dielectric Attenuation practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-6-objective-1",
+        "rf-microwave-electromagnetics-antennas-6-objective-2",
+        "rf-microwave-electromagnetics-antennas-6-objective-3",
+        "rf-microwave-electromagnetics-antennas-outcome-2"
+      ],
+      "question_ids": [
+        "rf-microwave-electromagnetics-antennas-6:copper-skin-depth-um",
+        "rf-microwave-electromagnetics-antennas-6:microstrip-eps-eff",
+        "rf-microwave-electromagnetics-antennas-6:microstrip-guided-wavelength-mm",
+        "rf-microwave-electromagnetics-antennas-6:microstrip-dielectric-alpha",
+        "rf-microwave-electromagnetics-antennas-6:graph-copper-skin-depth-vs-freq",
+        "rf-microwave-electromagnetics-antennas-6:conductor-vs-dielectric-loss-audit",
+        "rf-microwave-electromagnetics-antennas-6:planar-microstrip-select",
+        "rf-microwave-electromagnetics-antennas-6:stripline-vs-microstrip-choice"
+      ],
+      "points": 12
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Rectangular & Circular Waveguides: Cutoff Frequencies, Group Velocity & TE/TM Mode Dispersion practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-7-objective-1",
+        "rf-microwave-electromagnetics-antennas-7-objective-2",
+        "rf-microwave-electromagnetics-antennas-7-objective-3",
+        "rf-microwave-electromagnetics-antennas-outcome-2"
+      ],
+      "question_ids": [
+        "rf-microwave-electromagnetics-antennas-7:waveguide-group-velocity",
+        "rf-microwave-electromagnetics-antennas-7:wr90-guide-wavelength-mm",
+        "rf-microwave-electromagnetics-antennas-7:waveguide-te-impedance-ohm",
+        "rf-microwave-electromagnetics-antennas-7:circular-waveguide-te11-cutoff-mm",
+        "rf-microwave-electromagnetics-antennas-7:evanescent-waveguide-attenuation-audit",
+        "rf-microwave-electromagnetics-antennas-7:waveguide-dispersion-select",
+        "rf-microwave-electromagnetics-antennas-7:waveguide-overmoding-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Microwave Cavity Resonators, Unloaded/Loaded Q, Coupling & NMR/MRI RF Coil & Plasma Coupler Principles practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-8-objective-1",
+        "rf-microwave-electromagnetics-antennas-8-objective-2",
+        "rf-microwave-electromagnetics-antennas-8-objective-3",
+        "rf-microwave-electromagnetics-antennas-outcome-3"
+      ],
+      "question_ids": [
+        "rf-microwave-electromagnetics-antennas-8:cavity-loaded-q",
+        "rf-microwave-electromagnetics-antennas-8:cavity-3db-bandwidth-khz",
+        "rf-microwave-electromagnetics-antennas-8:mri-proton-larmor-khz",
+        "rf-microwave-electromagnetics-antennas-8:rf-coil-sample-loading-pct",
+        "rf-microwave-electromagnetics-antennas-8:cavity-overcoupled-gamma-audit",
+        "rf-microwave-electromagnetics-antennas-8:cavity-coil-q-select",
+        "rf-microwave-electromagnetics-antennas-8:cavity-ringdown-time-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Antenna Radiation Integrals, Directivity, Aperture Area & Friis Free-Space Link Budgets practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-9-objective-1",
+        "rf-microwave-electromagnetics-antennas-9-objective-2",
+        "rf-microwave-electromagnetics-antennas-9-objective-3",
+        "rf-microwave-electromagnetics-antennas-outcome-3"
+      ],
+      "question_ids": [
+        "rf-microwave-electromagnetics-antennas-9:antenna-effective-aperture-cm2",
+        "rf-microwave-electromagnetics-antennas-9:dipole-radiation-efficiency-pct",
+        "rf-microwave-electromagnetics-antennas-9:fraunhofer-far-field-m",
+        "rf-microwave-electromagnetics-antennas-9:friis-received-power-uj-s",
+        "rf-microwave-electromagnetics-antennas-9:graph-friis-power-density-vs-range",
+        "rf-microwave-electromagnetics-antennas-9:far-field-e-field-friis-audit",
+        "rf-microwave-electromagnetics-antennas-9:antenna-radiation-select",
+        "rf-microwave-electromagnetics-antennas-9:electrically-small-antenna-choice"
+      ],
+      "points": 12
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Thermal Noise (k_B T B), Noise Figure, Friis Cascaded Receiver Noise & Dynamic Range (IIP3 / SFDR) practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-10-objective-1",
+        "rf-microwave-electromagnetics-antennas-10-objective-2",
+        "rf-microwave-electromagnetics-antennas-10-objective-3",
+        "rf-microwave-electromagnetics-antennas-outcome-4"
+      ],
+      "question_ids": [
+        "rf-microwave-electromagnetics-antennas-10:friis-2stage-noise-factor",
+        "rf-microwave-electromagnetics-antennas-10:equivalent-noise-temp-k",
+        "rf-microwave-electromagnetics-antennas-10:cascaded-iip3-uj-s",
+        "rf-microwave-electromagnetics-antennas-10:johnson-nyquist-voltage-mv",
+        "rf-microwave-electromagnetics-antennas-10:symbolic-friis-3stage-noise-factor",
+        "rf-microwave-electromagnetics-antennas-10:pre-lna-loss-noise-audit",
+        "rf-microwave-electromagnetics-antennas-10:noise-linearity-select",
+        "rf-microwave-electromagnetics-antennas-10:im3-slope-choice"
+      ],
+      "points": 11
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Mixers, Phase Noise, Image Rejection & Superheterodyne / Direct-Conversion Front-End Architecture practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-11-objective-1",
+        "rf-microwave-electromagnetics-antennas-11-objective-2",
+        "rf-microwave-electromagnetics-antennas-11-objective-3",
+        "rf-microwave-electromagnetics-antennas-outcome-4"
+      ],
+      "question_ids": [
+        "rf-microwave-electromagnetics-antennas-11:superhet-image-freq-khz",
+        "rf-microwave-electromagnetics-antennas-11:iq-image-rejection-ratio",
+        "rf-microwave-electromagnetics-antennas-11:reciprocal-mixing-snr",
+        "rf-microwave-electromagnetics-antennas-11:switching-mixer-efficiency-pct",
+        "rf-microwave-electromagnetics-antennas-11:low-side-lo-architecture-audit",
+        "rf-microwave-electromagnetics-antennas-11:mixer-architecture-select",
+        "rf-microwave-electromagnetics-antennas-11:image-noise-fold-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Electromagnetic Interference (EMI), Shielding Effectiveness, PCB Return Paths & Ground-Loop Mitigation practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-12-objective-1",
+        "rf-microwave-electromagnetics-antennas-12-objective-2",
+        "rf-microwave-electromagnetics-antennas-12-objective-3",
+        "rf-microwave-electromagnetics-antennas-outcome-4"
+      ],
+      "question_ids": [
+        "rf-microwave-electromagnetics-antennas-12:slot-aperture-shielding-ratio",
+        "rf-microwave-electromagnetics-antennas-12:copper-foil-absorption-ratio",
+        "rf-microwave-electromagnetics-antennas-12:faraday-ground-loop-emf-mv",
+        "rf-microwave-electromagnetics-antennas-12:common-mode-cable-field-mvm",
+        "rf-microwave-electromagnetics-antennas-12:split-plane-loop-penalty-audit",
+        "rf-microwave-electromagnetics-antennas-12:emi-shielding-select",
+        "rf-microwave-electromagnetics-antennas-12:low-freq-magnetic-shield-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-13-lab",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Virtual Lab: VNA S₁₁ De-Embedding, Smith-Chart Matching & Cascaded LNA Noise Calibration (open practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-13-objective-1",
+        "rf-microwave-electromagnetics-antennas-13-objective-2",
+        "rf-microwave-electromagnetics-antennas-13-objective-3",
+        "rf-microwave-electromagnetics-antennas-outcome-5"
+      ],
+      "question_ids": [
+        "rf-microwave-electromagnetics-antennas-13:lab-vn6-gamma-in",
+        "rf-microwave-electromagnetics-antennas-13:lab-nf6-cascaded-fcas",
+        "rf-microwave-electromagnetics-antennas-13:lab-sm5-srf-deficit-audit",
+        "rf-microwave-electromagnetics-antennas-13:lab-reconciliation-structured",
+        "rf-microwave-electromagnetics-antennas-13:lab-governance-select",
+        "rf-microwave-electromagnetics-antennas-13:lab-nf5-excess-choice"
+      ],
+      "points": 11
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Open-Hardware RF Test Bench: NanoVNA, SDR, Attenuators & Shielded Enclosure BOM Economics practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-14-objective-1",
+        "rf-microwave-electromagnetics-antennas-14-objective-2",
+        "rf-microwave-electromagnetics-antennas-14-objective-3",
+        "rf-microwave-electromagnetics-antennas-outcome-4",
+        "rf-microwave-electromagnetics-antennas-outcome-6"
+      ],
+      "question_ids": [
+        "rf-microwave-electromagnetics-antennas-14:crf-annualized-rf-bench",
+        "rf-microwave-electromagnetics-antennas-14:gum-friis-quadrature-pct",
+        "rf-microwave-electromagnetics-antennas-14:gum-friis-range-share-audit",
+        "rf-microwave-electromagnetics-antennas-14:bom-economics-structured",
+        "rf-microwave-electromagnetics-antennas-14:rf-bench-econ-select",
+        "rf-microwave-electromagnetics-antennas-14:lcer-breakeven-choice"
+      ],
+      "points": 11
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone rehearsal: synthetic S-band RF front-end, waveguide, LNA & EMI shielding audit (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-15-objective-1",
+        "rf-microwave-electromagnetics-antennas-15-objective-2",
+        "rf-microwave-electromagnetics-antennas-15-objective-3",
+        "rf-microwave-electromagnetics-antennas-outcome-6"
+      ],
+      "question_ids": [
+        "rf-microwave-electromagnetics-antennas-15:capstone-rrf1-fcas",
+        "rf-microwave-electromagnetics-antennas-15:capstone-rrf1-snr",
+        "rf-microwave-electromagnetics-antennas-15:capstone-prf1-iip3-audit",
+        "rf-microwave-electromagnetics-antennas-15:capstone-audit-structured",
+        "rf-microwave-electromagnetics-antennas-15:capstone-select",
+        "rf-microwave-electromagnetics-antennas-15:capstone-rrf2-failure-choice"
+      ],
+      "points": 11
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Synthesis: End-to-End RF Coil / Receiver Link, Matching & EMI Margin Trade-Offs practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-16-objective-1",
+        "rf-microwave-electromagnetics-antennas-16-objective-2",
+        "rf-microwave-electromagnetics-antennas-16-objective-3",
+        "rf-microwave-electromagnetics-antennas-outcome-6"
+      ],
+      "question_ids": [
+        "rf-microwave-electromagnetics-antennas-16:synthesis-coax-ingress-fcas",
+        "rf-microwave-electromagnetics-antennas-16:synthesis-slot-gasket-vloop-mv",
+        "rf-microwave-electromagnetics-antennas-16:synthesis-max-preloss-audit",
+        "rf-microwave-electromagnetics-antennas-16:synthesis-pareto-structured",
+        "rf-microwave-electromagnetics-antennas-16:synthesis-tradeoffs-select",
+        "rf-microwave-electromagnetics-antennas-16:synthesis-remediation-choice"
+      ],
+      "points": 11
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Calibration Drift, Unmodeled Parasitics & Non-Regulatory RF/Medical Scope Boundaries practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "rf-microwave-electromagnetics-antennas-17-objective-1",
+        "rf-microwave-electromagnetics-antennas-17-objective-2",
+        "rf-microwave-electromagnetics-antennas-17-objective-3",
+        "rf-microwave-electromagnetics-antennas-outcome-6"
+      ],
+      "question_ids": [
+        "rf-microwave-electromagnetics-antennas-17:case-m2-reflected-power-pct",
+        "rf-microwave-electromagnetics-antennas-17:case-verload-disc-snr",
+        "rf-microwave-electromagnetics-antennas-17:case-coupler-disc-snr-audit",
+        "rf-microwave-electromagnetics-antennas-17:case-identifiability-structured",
+        "rf-microwave-electromagnetics-antennas-17:case-identifiability-select",
+        "rf-microwave-electromagnetics-antennas-17:case-conservative-bound-choice"
+      ],
+      "points": 11
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Synthetic S-band RF front-end, waveguide, LNA & EMI shielding audit milestones M1–M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "rf-microwave-electromagnetics-antennas-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "VNA calibration drift vs. unmodeled connector/coil parasitics & non-regulatory RF/medical/EMC scope audit case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/vna-s11-deembedding-synthetic.csv",
+    "labs/smith-matching-vswr-synthetic.csv",
+    "labs/cascaded-lna-noise-synthetic.csv",
+    "assignments/capstone-rehearsal.csv",
+    "assignments/capstone-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-28",
+      "summary": "Initial AI-assisted original RF, Microwave Engineering, Waveguides, RF Coils & EMC Instrumentation course package across 14 proposed weeks (17 modules/lessons, 118 practice items with 17 seeded variants, 2 symbolic items, 2 interactive graph items, and 5 four-criterion structured rubric items, 80 retrieval cards, 5 synthetic CSV tables, optional five-link S-band RF front-end capstone audit with separate worked example, and 6 Case studio self-checks). Remains partial, unreviewed, formative-only, strictly educational modeling with no FCC/ITU RF transmitter authorization, medical-MRI SAR safety clearance, CISPR/MIL-STD/CE regulatory EMC compliance certification, RF exposure clearance, PE stamp, academic credit, or HR credentialing."
+    },
+    {
+      "version": "0.2.1",
+      "date": "2026-12-28",
+      "summary": "Catalog-wide worked-solution arithmetic, rounding, drafting-text, hint, and numeric-tolerance integrity pass verified by tools/worked_arithmetic_audit.py. Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This personal hobby and learning open-source STEM package is an AI-assisted, unreviewed, formative-only educational simulation (version 0.2.0); it provides no university academic credit, degree equivalency, or HR credentialing.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All VNA sweeps, Smith-chart matching efficiencies, cascaded LNA noise tables, antenna links, EMI shielding budgets, and capstone candidates are strictly synthetic-original educational models rather than measured chamber or facility data.",
+    "Contains no FCC/ITU RF transmitter type acceptance or spectrum licensing (Part 15/18/90/97), no medical-MRI Specific Absorption Rate (SAR / IEC 60601-2-33 / FDA) safety clearance, no CISPR, CE, UL, or MIL-STD-461 regulatory EMC compliance certification, no high-power RF burn or non-ionizing radiation exposure approval, and no Professional Engineer (PE) design stamp.",
+    "Full 3D finite-element electromagnetic solvers (HFSS/CST/FEM), method-of-moments antenna solvers, harmonic-balance nonlinear RF circuit simulators, transient EMC ESD/lightning models, and live commercial vendor quotes are not implemented.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances with units strictly supported by the deterministic grader.",
+    "Open-hardware NanoVNA, SDR, calibration kit, and enclosure BOM budgets use arbitrary synthetic unitless currency (CU) rather than live vendor quotes or accredited test-house tariffs."
+  ],
+  "intentionally_omitted": [
+    "FCC, ITU, or national radio-frequency transmitter licensing, spectrum allocation authorization, and Part 15/18/90/97 type acceptance.",
+    "Medical-MRI RF coil Specific Absorption Rate (SAR), IEC 60601-2-33, or FDA clinical device safety qualification and human-subject exposure approval.",
+    "Accredited CISPR, CE, FCC, or MIL-STD-461 regulatory EMC/EMI compliance certification, anechoic-chamber test reports, and high-power RF thermal/arc-flash safety sign-off.",
+    "Full 3D FEM/FDTD/MoM electromagnetic field solvers, nonlinear harmonic-balance PA design, and live commercial BOM or chamber rental quotes.",
+    "Professional Engineer (PE) design stamping, summative graded examinations, restricted answer keys, university credit, HR credentialing, and completed external peer review."
+  ]
+}

@@ -41,7 +41,7 @@ To train a segmentation network directly for high overlap under severe foregroun
 
 $$\mathcal{L}_{\mathrm{Dice}} = 1 - \frac{2 \sum_{i} \hat{p}_i y_i + \epsilon}{\sum_{i} \hat{p}_i + \sum_{i} y_i + \epsilon}.$$
 
-Wait: a subtle pitfall in cell phenotyping is that **semantic segmentation** merges touching cells into one foreground blob! Two adjacent nuclei fused by a 1-pixel bridge can achieve pixel IoU $> 0.96$ while undercounting cells by $50\%$. Distinguishing individual touching cells requires **instance segmentation** (predicting instance boundaries, distance transforms, or object masks) and object-level Average Precision across IoU matching thresholds (e.g., $\mathrm{AP}_{50}$ or $\mathrm{AP}_{75}$).
+A subtle pitfall in cell phenotyping is that **semantic segmentation** merges touching cells into one foreground blob. Two adjacent nuclei fused by a 1-pixel bridge can achieve pixel IoU $> 0.96$ while undercounting cells by $50\%$. Distinguishing individual touching cells requires **instance segmentation** (predicting instance boundaries, distance transforms, or object masks) and object-level Average Precision across IoU matching thresholds (e.g., $\mathrm{AP}_{50}$ or $\mathrm{AP}_{75}$).
 
 ## Fully worked example
 

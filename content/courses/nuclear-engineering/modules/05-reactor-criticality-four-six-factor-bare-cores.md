@@ -55,7 +55,7 @@ Thus radial buckling takes exactly two-thirds of $B_m^2$ and axial buckling take
 
 $$\tilde{H}_{\text{opt}} = \frac{\sqrt{3}\,\pi}{B_m}, \qquad \tilde{R}_{\text{opt}} = \sqrt{\frac{3}{2}}\,\frac{\nu_0}{B_m}, \qquad \frac{\tilde{H}_{\text{opt}}}{2\tilde{R}_{\text{opt}}} = \frac{\pi}{\sqrt{2}\,\nu_0} \approx 0.9236, \qquad V_{\text{cyl,min}} = \frac{148.3}{B_m^3}.$$
 
-For comparison, a sphere achieves the absolute minimum surface-to-volume ratio with $V_{\text{sph}} = \frac{4}{3}\pi(\pi/B_m)^3 = \frac{129.9}{B_m^3}$—about $12.4\%$ smaller than the optimal cylinder and $19.6\%$ smaller than a bare cube ($V_{\text{cube}} = ( \sqrt{3}\pi/B_m )^3 = 161.5 / B_m^3$).
+For comparison, a sphere achieves the absolute minimum surface-to-volume ratio with $V_{\text{sph}} = \frac{4}{3}\pi(\pi/B_m)^3 = \frac{129.9}{B_m^3}$—about $12.4\%$ smaller than the optimal cylinder and $19.4\%$ smaller than a bare cube ($V_{\text{cube}} = ( \sqrt{3}\pi/B_m )^3 = 161.1 / B_m^3$).
 
 ### 2.3 Six-Factor Closure and Modified One-Group Non-Leakage
 
@@ -78,7 +78,7 @@ $$k_{\text{eff}} = \frac{k_\infty}{1 + M^2 B_g^2}.$$
 | Bare slab (width $\tilde{a}$) | $(\pi / \tilde{a})^2$ | $\infty$ (1D unbounded) | $\pi / 2 = 1.571$ | Reference 1D analytical benchmark |
 | Bare sphere (radius $\tilde{R}$) | $(\pi / \tilde{R})^2$ | $\dfrac{4}{3}\pi^4 = 129.9$ | $\pi^2 / 3 = 3.290$ | Minimum possible bare critical volume |
 | Optimal bare cylinder ($\tilde{H} \approx 1.847\tilde{R}$) | $(\nu_0/\tilde{R})^2 + (\pi/\tilde{H})^2$ | $\dfrac{3\sqrt{3}}{2}\pi^2 \nu_0^2 = 148.3$ | $\dfrac{\pi}{2}\cdot\dfrac{\nu_0}{2 J_1(\nu_0)} = 3.639$ | Standard core envelope; $2.316$ radial $\times$ $1.571$ axial |
-| Bare cube (side $\tilde{a}$) | $3(\pi/\tilde{a})^2$ | $3\sqrt{3}\pi^3 = 161.5$ | $(\pi/2)^3 = 3.876$ | Corner leakage raises required volume |
+| Bare cube (side $\tilde{a}$) | $3(\pi/\tilde{a})^2$ | $3\sqrt{3}\pi^3 = 161.1$ | $(\pi/2)^3 = 3.876$ | Corner leakage raises required volume |
 | Modified one-group vs. Fermi-age | $M^2 B_g^2 \ll 1$ | Error $\sim L^2 \tau_{\text{th}} B_g^4$ | Same fundamental mode | Underpredicts leakage slightly in small high-$B_g^2$ cores |
 
 ## 4. Worked Example: Synthetic Bare Cylindrical Core Criticality

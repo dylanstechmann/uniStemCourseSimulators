@@ -10,9 +10,9 @@ import {
   studyToolChunkModuleName,
 } from "./studyTools/categoryLoader";
 import {
-  mergeFacilitiesSubmodules,
+  mergeCategorySubmodules,
   StudyToolMergeError,
-} from "./studyTools/facilitiesMerge";
+} from "./studyTools/categoryMerge";
 import { studyToolCatalog } from "./studyToolCatalog";
 import { STUDY_TOOL_EQUATIONS } from "./studyToolSearchIndex";
 import {
@@ -346,7 +346,7 @@ describe("scientific study calculations", () => {
 
 describe("materials and chemical engineering study tools", () => {
   it("registers the study tools and their engineering course relationships", () => {
-    expect(studyTools).toHaveLength(79);
+    expect(studyTools).toHaveLength(83);
     expect(
       studyTools.find((tool) => tool.id === "water-storage-interval")
         ?.courseIds,
@@ -783,9 +783,9 @@ describe("storage vs generation dispatch and booking custody tool", () => {
 
 describe("Wave 4 cross-track study tools", () => {
   it("categorizes every tool across the 4 track groups and resolves course-linked tools", () => {
-    expect(studyTools).toHaveLength(79);
+    expect(studyTools).toHaveLength(83);
     expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(
-      102,
+      106,
     );
     const validCategories = new Set(studyToolCategories.map((item) => item.id));
     for (const tool of studyTools) {
@@ -800,6 +800,7 @@ describe("Wave 4 cross-track study tools", () => {
       "protein-folding-spr-library",
       "imaging-ct-mri-ultrasound-snr",
       "cryo-vitrification-warming-osmotic",
+      "neuro-hodgkin-huxley-cable-length",
     ]);
     expect(
       studyToolsForCourse("nuclear-engineering").map((tool) => tool.id),
@@ -1256,8 +1257,8 @@ describe("radiation detection and measurement study tools", () => {
 });
 
 describe("Wave 13 domain-native study tools", () => {
-  it("reaches 79 tools with expected category counts", () => {
-    expect(studyTools).toHaveLength(79);
+  it("reaches 83 tools with expected category counts", () => {
+    expect(studyTools).toHaveLength(83);
     const counts = Object.fromEntries(
       studyToolCategories.map((cat) => [
         cat.id,
@@ -1265,9 +1266,9 @@ describe("Wave 13 domain-native study tools", () => {
       ]),
     );
     expect(counts).toEqual({
-      foundational: 21,
-      regenerative: 17,
-      "autonomous-labs": 14,
+      foundational: 23,
+      regenerative: 18,
+      "autonomous-labs": 15,
       "facilities-nuclear": 27,
     });
   });
@@ -1658,8 +1659,8 @@ describe("Wave 15C-1 new course study tools", () => {
     "bayes-opt-gp-acquisition",
   ];
 
-  it("renders valid strict KaTeX equationTex for all 79 tools and avoids raw E-notation in Wave 15C-1 copy", () => {
-    expect(studyTools).toHaveLength(79);
+  it("renders valid strict KaTeX equationTex for all 83 tools and avoids raw E-notation in Wave 15C-1 copy", () => {
+    expect(studyTools).toHaveLength(83);
     for (const tool of studyTools) {
       expect(tool.equationTex.trim().length).toBeGreaterThan(0);
       const html = katex.renderToString(tool.equationTex, {
@@ -1883,9 +1884,9 @@ describe("Wave 16C-1 new course study tools", () => {
     "hvac-cleanroom-ach-psychrometrics",
   ];
 
-  it("renders strict KaTeX equationTex for all 79 tools, matches studyToolCatalog parity, uses camelCase field IDs, and enforces synthetic/limitations copy without raw E-notation", () => {
-    expect(studyTools).toHaveLength(79);
-    expect(studyToolCatalog).toHaveLength(79);
+  it("renders strict KaTeX equationTex for all 83 tools, matches studyToolCatalog parity, uses camelCase field IDs, and enforces synthetic/limitations copy without raw E-notation", () => {
+    expect(studyTools).toHaveLength(83);
+    expect(studyToolCatalog).toHaveLength(83);
     expect(
       studyTools.map(
         ({ id, category, chunk, title, description, courseIds }) => ({
@@ -2123,11 +2124,11 @@ describe("Wave 17C-1 new course study tools", () => {
     "water-ro-osmotic-uv-disinfection",
   ];
 
-  it("reaches 79 tools covering 102 courses with strict camelCase field IDs, strict KaTeX, catalog parity, and clean synthetic/limitations copy", () => {
-    expect(studyTools).toHaveLength(79);
-    expect(studyToolCatalog).toHaveLength(79);
+  it("reaches 83 tools covering 106 courses with strict camelCase field IDs, strict KaTeX, catalog parity, and clean synthetic/limitations copy", () => {
+    expect(studyTools).toHaveLength(83);
+    expect(studyToolCatalog).toHaveLength(83);
     expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(
-      102,
+      106,
     );
     expect(
       studyTools.map(
@@ -2371,13 +2372,13 @@ describe("Wave 18C-1 new course study tools & equation search index", () => {
     "epigenetics-methylation-gompertz-clock",
   ];
 
-  it("keeps studyToolCatalog (79 tools, 102 courses) and STUDY_TOOL_EQUATIONS in exact sync with strict KaTeX and camelCase fields", () => {
-    expect(studyToolCatalog).toHaveLength(79);
-    expect(studyTools).toHaveLength(79);
+  it("keeps studyToolCatalog (83 tools, 106 courses) and STUDY_TOOL_EQUATIONS in exact sync with strict KaTeX and camelCase fields", () => {
+    expect(studyToolCatalog).toHaveLength(83);
+    expect(studyTools).toHaveLength(83);
     expect(
       new Set(studyToolCatalog.flatMap((tool) => tool.courseIds)).size,
-    ).toBe(102);
-    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(79);
+    ).toBe(106);
+    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(83);
     for (const tool of studyTools) {
       expect(STUDY_TOOL_EQUATIONS[tool.id]).toBe(tool.equation);
     }
@@ -2473,7 +2474,10 @@ describe("Wave 18C-1 new course study tools & equation search index", () => {
       studyToolsForCourse("biomedical-imaging-medical-physics-diagnostics").map(
         (t) => t.id,
       ),
-    ).toEqual(["imaging-ct-mri-ultrasound-snr"]);
+    ).toEqual([
+      "imaging-ct-mri-ultrasound-snr",
+      "rf-smith-vswr-friis-link-budget",
+    ]);
   });
 
   it("computes buck converter duty, ripple, CCM/DCM margin, MOSFET losses, and thermal margin with domain/overflow guards", () => {
@@ -2628,15 +2632,15 @@ describe("Wave 18C-1 new course study tools & equation search index", () => {
     ).toEqual(["epigenetics-methylation-gompertz-clock"]);
   });
 
-  it("references only existing disk course directories and covers every authored course across 79 tools", () => {
+  it("references only existing disk course directories and covers every authored course across 83 tools", () => {
     const coursesDir = resolve(process.cwd(), "../content/courses");
     const diskCourses = new Set(
       readdirSync(coursesDir, { withFileTypes: true })
         .filter((entry) => entry.isDirectory())
         .map((entry) => entry.name),
     );
-    expect(diskCourses.size).toBe(102);
-    expect(studyToolCatalog).toHaveLength(79);
+    expect(diskCourses.size).toBe(106);
+    expect(studyToolCatalog).toHaveLength(83);
 
     const coveredCourses = new Set<string>();
     for (const item of studyToolCatalog) {
@@ -2648,21 +2652,29 @@ describe("Wave 18C-1 new course study tools & equation search index", () => {
     expect(coveredCourses.size).toBe(diskCourses.size);
   });
 
-  it("forbids production source files from importing eager studyTools, studyToolCurves, unsplit facilities barrels, or facilitiesMerge", () => {
+  it("forbids production source files from importing eager studyTools, studyToolCurves, unsplit category barrels, or merge modules", () => {
     const srcDir = resolve(process.cwd(), "src");
     const forbiddenBarrels = new Set([
       resolve(srcDir, "studyTools"),
       resolve(srcDir, "studyToolCurves"),
+      resolve(srcDir, "studyTools/categoryMerge"),
       resolve(srcDir, "studyTools/facilitiesTools"),
       resolve(srcDir, "studyToolCurves/facilitiesCurves"),
-      resolve(srcDir, "studyTools/facilitiesMerge"),
+      resolve(srcDir, "studyTools/regenerativeTools"),
+      resolve(srcDir, "studyToolCurves/regenerativeCurves"),
+      resolve(srcDir, "studyTools/foundationalTools"),
+      resolve(srcDir, "studyToolCurves/foundationalCurves"),
     ]);
     const excludedFiles = new Set([
       resolve(srcDir, "studyTools.ts"),
       resolve(srcDir, "studyToolCurves.ts"),
+      resolve(srcDir, "studyTools/categoryMerge.ts"),
       resolve(srcDir, "studyTools/facilitiesTools.ts"),
       resolve(srcDir, "studyToolCurves/facilitiesCurves.ts"),
-      resolve(srcDir, "studyTools/facilitiesMerge.ts"),
+      resolve(srcDir, "studyTools/regenerativeTools.ts"),
+      resolve(srcDir, "studyToolCurves/regenerativeCurves.ts"),
+      resolve(srcDir, "studyTools/foundationalTools.ts"),
+      resolve(srcDir, "studyToolCurves/foundationalCurves.ts"),
     ]);
     const directBarrelPattern =
       /^(?:\.\.?\/)+(?:studyTools|studyToolCurves)(?:\.[cm]?[jt]sx?)?$/;
@@ -2726,9 +2738,9 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
   ];
 
   it("validates strict camelCase fields, strict KaTeX, catalog parity, and clean synthetic/limitations copy for all 4 Wave 19 tools", () => {
-    expect(studyToolCatalog).toHaveLength(79);
-    expect(studyTools).toHaveLength(79);
-    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(79);
+    expect(studyToolCatalog).toHaveLength(83);
+    expect(studyTools).toHaveLength(83);
+    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(83);
 
     const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
     const strictCamelCase = /^[a-z][a-zA-Z0-9]*$/;
@@ -2967,7 +2979,10 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
       loadStudyToolChunkForTool("habitat-ledger"),
       loadStudyToolChunkForTool("plasma-lawson-vacuum-conductance"),
     ]);
-    const mod = mergeFacilitiesSubmodules([coreMod, energyMod]);
+    const mod = mergeCategorySubmodules("facilities-nuclear", [
+      coreMod,
+      energyMod,
+    ]);
     const expectedIds = studyToolCatalog
       .filter((meta) => meta.category === "facilities-nuclear")
       .map((meta) => meta.id);
@@ -2997,7 +3012,7 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
     expect(mod.buildCurve(unknownTool, {})).toBeNull();
   });
 
-  it("loads only the single required facilities-nuclear sub-chunk per tool and maps all 79 catalog tools with merge integrity errors", async () => {
+  it("loads only the single required facilities-nuclear sub-chunk per tool and maps all 83 catalog tools with merge integrity errors", async () => {
     clearStudyToolChunkCache();
     expect(studyToolChunkForTool("habitat-ledger")).toBe("facilities-core");
     expect(studyToolChunkForTool("plasma-lawson-vacuum-conductance")).toBe(
@@ -3039,7 +3054,7 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
     // Merge integrity error throws distinct StudyToolMergeError with static toolId
     let missingError: unknown;
     try {
-      mergeFacilitiesSubmodules([]);
+      mergeCategorySubmodules("facilities-nuclear", []);
     } catch (err) {
       missingError = err;
     }
@@ -3048,7 +3063,7 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
 
     let duplicateError: unknown;
     try {
-      mergeFacilitiesSubmodules([coreMod, coreMod]);
+      mergeCategorySubmodules("facilities-nuclear", [coreMod, coreMod]);
     } catch (err) {
       duplicateError = err;
     }
@@ -3069,5 +3084,376 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
     } finally {
       errorSpy.mockRestore();
     }
+  });
+});
+
+describe("Wave 20C-1 new course study tools & regenerative/foundational internal chunk splits", () => {
+  const wave20Ids: StudyToolId[] = [
+    "neuro-hodgkin-huxley-cable-length",
+    "algo-complexity-amdahl-roofline-queue",
+    "rf-smith-vswr-friis-link-budget",
+    "fea-cfd-mesh-gci-cfl-peclet",
+  ];
+
+  it("validates strict camelCase fields, strict KaTeX, catalog parity, and clean synthetic/limitations copy for all 4 Wave 20 tools", () => {
+    expect(studyToolCatalog).toHaveLength(83);
+    expect(studyTools).toHaveLength(83);
+    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(83);
+
+    const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
+    const strictCamelCase = /^[a-z][a-zA-Z0-9]*$/;
+    for (const id of wave20Ids) {
+      const tool = studyTools.find((item) => item.id === id)!;
+      expect(STUDY_TOOL_EQUATIONS[id]).toBe(tool.equation);
+      for (const field of tool.fields) {
+        expect(field.id).toMatch(strictCamelCase);
+      }
+      const html = katex.renderToString(tool.equationTex, {
+        displayMode: true,
+        throwOnError: true,
+        strict: "error",
+      });
+      expect(html).toContain("katex");
+      expect(html).not.toContain("katex-error");
+      expect(tool.assumptions.toLowerCase()).toContain("synthetic");
+      expect(tool.assumptions.toLowerCase()).toContain("non-operational");
+      expect(tool.assumptions.toLowerCase()).toContain("limitations");
+      for (const text of [
+        tool.title,
+        tool.description,
+        tool.equation,
+        tool.assumptions,
+        ...tool.fields.map((field) => field.label),
+      ]) {
+        expect(text).not.toMatch(rawENotation);
+      }
+      for (const row of calculate(id)) {
+        expect(row.label).not.toMatch(rawENotation);
+        expect(row.unit).not.toMatch(rawENotation);
+      }
+    }
+  });
+
+  it("computes passive dendritic cable length constant, time constant, attenuation, and velocity scaling", () => {
+    const res = calculate("neuro-hodgkin-huxley-cable-length");
+    const expectedLambda = 50 * Math.sqrt((20000 * 2) / 150);
+    const expectedX = 500 / expectedLambda;
+    expect(res[0].value).toBeCloseTo(expectedLambda, 6);
+    expect(res[1].value).toBeCloseTo(20, 8);
+    expect(res[2].value).toBeCloseTo(expectedX, 6);
+    expect(res[3].value).toBeCloseTo(100 * Math.exp(-expectedX), 6);
+    expect(res[4].value).toBeCloseTo(Math.SQRT2, 6);
+    expect(res[5].value).toBeCloseTo(12, 8);
+    expect(res[6].value).toBeCloseTo(6 * Math.SQRT2, 6);
+
+    // Zero axial distance returns 100% voltage; distance x = lambda returns 100/e %
+    const atOrigin = calculate("neuro-hodgkin-huxley-cable-length", {
+      distanceUm: "0",
+    });
+    expect(atOrigin[2].value).toBe(0);
+    expect(atOrigin[3].value).toBe(100);
+
+    const atOneLambda = calculate("neuro-hodgkin-huxley-cable-length", {
+      distanceUm: String(expectedLambda),
+    });
+    expect(atOneLambda[2].value).toBeCloseTo(1, 8);
+    expect(atOneLambda[3].value).toBeCloseTo(100 * Math.exp(-1), 6);
+
+    // Overflow & validation guards
+    expect(() =>
+      calculate("neuro-hodgkin-huxley-cable-length", {
+        rMemOhmCm2: "1e308",
+        rAxialOhmCm: "1e-10",
+      }),
+    ).toThrow(/numeric range/);
+    expect(() =>
+      calculate("neuro-hodgkin-huxley-cable-length", { diameterUm: "0" }),
+    ).toThrow(/greater than 0/);
+    expect(
+      studyToolsForCourse("quantitative-neuroscience-neural-engineering").map(
+        (t) => t.id,
+      ),
+    ).toEqual(["neuro-hodgkin-huxley-cable-length"]);
+    expect(studyToolsForCourse("physiology").map((t) => t.id)).toContain(
+      "neuro-hodgkin-huxley-cable-length",
+    );
+  });
+
+  it("computes Amdahl speedup, roofline attainable GFLOP/s, and M/M/1 queue response with stability guards", () => {
+    const res = calculate("algo-complexity-amdahl-roofline-queue");
+    expect(res[0].value).toBeCloseTo(10 / 3, 6);
+    expect(res[1].value).toBeCloseTo((10 / 24) * 100, 6);
+    expect(res[2].value).toBeCloseTo(5.0, 8);
+    expect(res[3].value).toBeCloseTo(240, 8);
+    expect(res[4].value).toBeCloseTo(0.6, 8);
+    expect(res[5].value).toBeCloseTo(0.25, 8);
+    expect(res[6].value).toBeCloseTo(0.15, 8);
+    expect(res[7].value).toBeCloseTo(1.5, 8);
+
+    // Zero arrival rate gives zero queue wait and response W = 1/mu; high intensity saturates at peak compute
+    const idleCompute = calculate("algo-complexity-amdahl-roofline-queue", {
+      arrivalRate: "0",
+      arithIntensity: "12",
+    });
+    expect(idleCompute[3].value).toBe(400);
+    expect(idleCompute[4].value).toBe(0);
+    expect(idleCompute[5].value).toBeCloseTo(0.1, 8);
+    expect(idleCompute[6].value).toBe(0);
+    expect(idleCompute[7].value).toBe(0);
+
+    // Stability and validation guards (rho >= 1, non-integer p, overflow)
+    expect(() =>
+      calculate("algo-complexity-amdahl-roofline-queue", {
+        arrivalRate: "10",
+        serviceRate: "10",
+      }),
+    ).toThrow(/unstable/);
+    expect(() =>
+      calculate("algo-complexity-amdahl-roofline-queue", {
+        arrivalRate: "12",
+        serviceRate: "10",
+      }),
+    ).toThrow(/unstable/);
+    expect(() =>
+      calculate("algo-complexity-amdahl-roofline-queue", { workers: "4.5" }),
+    ).toThrow(/integer/);
+    expect(() =>
+      calculate("algo-complexity-amdahl-roofline-queue", {
+        arrivalRate: "0",
+        serviceRate: "1e-320",
+      }),
+    ).toThrow(/numeric range/);
+    expect(
+      studyToolsForCourse("algorithms-data-structures-scientific-software").map(
+        (t) => t.id,
+      ),
+    ).toEqual(["algo-complexity-amdahl-roofline-queue"]);
+    expect(studyToolsForCourse("programming").map((t) => t.id)).toContain(
+      "algo-complexity-amdahl-roofline-queue",
+    );
+  });
+
+  it("computes RF reflection |Γ|, VSWR, return loss, mismatch efficiency, and two-stage Friis noise cascade", () => {
+    const res = calculate("rf-smith-vswr-friis-link-budget");
+    const expectedGamma = 1 / Math.sqrt(13);
+    const expectedVswr = (1 + expectedGamma) / (1 - expectedGamma);
+    const expectedRl = 10 * Math.log10(13);
+    const expectedFtot = 10 ** 0.15 + (10 ** 0.6 - 1) / 100;
+    expect(res).toHaveLength(6);
+    expect(res[0].value).toBeCloseTo(expectedGamma, 6);
+    expect(res[1].value).toBeCloseTo(expectedVswr, 6);
+    expect(res[2].value).toBeCloseTo(expectedRl, 6);
+    expect(res[3].value).toBeCloseTo((12 / 13) * 100, 6);
+    expect(res[4].value).toBeCloseTo(expectedFtot, 6);
+    expect(res[5].value).toBeCloseTo(10 * Math.log10(expectedFtot), 6);
+
+    // Exact match omits Return Loss (infinite dB) while returning |Γ|=0, VSWR=1, 100% efficiency
+    const matched = calculate("rf-smith-vswr-friis-link-budget", {
+      rLoadOhm: "50",
+      xLoadOhm: "0",
+    });
+    expect(matched).toHaveLength(5);
+    expect(matched[0].value).toBe(0);
+    expect(matched[1].value).toBe(1);
+    expect(matched[2].value).toBe(100);
+
+    // Large symmetric impedances stay finite without overflow
+    const scaled = calculate("rf-smith-vswr-friis-link-budget", {
+      z0Ohm: "5e299",
+      rLoadOhm: "7.5e299",
+      xLoadOhm: "2.5e299",
+    });
+    expect(scaled[0].value).toBeCloseTo(expectedGamma, 6);
+
+    // Purely reactive load (R_L = 0 -> |Γ| = 1) triggers VSWR singularity guard
+    expect(() =>
+      calculate("rf-smith-vswr-friis-link-budget", { rLoadOhm: "0" }),
+    ).toThrow(/VSWR diverges/);
+    expect(() =>
+      calculate("rf-smith-vswr-friis-link-budget", {
+        rLoadOhm: "1e-15",
+        xLoadOhm: "50",
+      }),
+    ).toThrow(/VSWR diverges/);
+    expect(
+      studyToolsForCourse("rf-microwave-electromagnetics-antennas").map(
+        (t) => t.id,
+      ),
+    ).toEqual(["rf-smith-vswr-friis-link-budget"]);
+    expect(studyToolsForCourse("physics-em").map((t) => t.id)).toContain(
+      "rf-smith-vswr-friis-link-budget",
+    );
+  });
+
+  it("computes Richardson GCI₂₁, extrapolated φ_ext, advective CFL, and cell Péclet number with r <= 1 guards", () => {
+    const res = calculate("fea-cfd-mesh-gci-cfl-peclet");
+    expect(res).toHaveLength(6);
+    expect(res[0].value).toBeCloseTo(1.5, 8);
+    expect(res[1].value).toBeCloseTo(0.625, 8);
+    expect(res[2].value).toBeCloseTo(100.5, 8);
+    expect(res[3].value).toBeCloseTo(0.6, 8);
+    expect(res[4].value).toBeCloseTo(1.5, 8);
+    expect(res[5].value).toBeCloseTo(0.01 / 1.5, 8);
+
+    // Zero velocity omits explicit Δt_max and gives CFL = 0, Pe_c = 0; equal grids give GCI = 0
+    const staticGrid = calculate("fea-cfd-mesh-gci-cfl-peclet", {
+      phiMedium: "100.0",
+      velocityMs: "0",
+    });
+    expect(staticGrid).toHaveLength(5);
+    expect(staticGrid[0].value).toBe(0);
+    expect(staticGrid[1].value).toBe(0);
+    expect(staticGrid[2].value).toBe(100);
+    expect(staticGrid[3].value).toBe(0);
+    expect(staticGrid[4].value).toBe(0);
+
+    // Singularity and overflow guards (r <= 1, phiFine = 0, huge r^p)
+    expect(() =>
+      calculate("fea-cfd-mesh-gci-cfl-peclet", { refinementRatio: "1" }),
+    ).toThrow(/strictly greater than 1/);
+    expect(() =>
+      calculate("fea-cfd-mesh-gci-cfl-peclet", { refinementRatio: "0.5" }),
+    ).toThrow(/strictly greater than 1/);
+    expect(() =>
+      calculate("fea-cfd-mesh-gci-cfl-peclet", { phiFine: "0" }),
+    ).toThrow(/must be non-zero/);
+    expect(() =>
+      calculate("fea-cfd-mesh-gci-cfl-peclet", {
+        refinementRatio: "1e100",
+        orderP: "10",
+      }),
+    ).toThrow(/numeric range/);
+    expect(
+      studyToolsForCourse("computational-mechanics-fem-cfd-multiphysics").map(
+        (t) => t.id,
+      ),
+    ).toEqual(["fea-cfd-mesh-gci-cfl-peclet"]);
+    expect(studyToolsForCourse("numerical-methods").map((t) => t.id)).toContain(
+      "fea-cfd-mesh-gci-cfl-peclet",
+    );
+  });
+
+  it("splits regenerative and foundational chunks lazily, preserves catalog order on merge, and enforces StudyToolMergeError", async () => {
+    clearStudyToolChunkCache();
+    expect(studyToolChunkForTool("neuro-hodgkin-huxley-cable-length")).toBe(
+      "regenerative-bio",
+    );
+    expect(studyToolChunkForTool("cryo-vitrification-warming-osmotic")).toBe(
+      "regenerative-delivery-tissue",
+    );
+    expect(studyToolChunkForTool("rf-smith-vswr-friis-link-budget")).toBe(
+      "foundational-math-physics",
+    );
+    expect(studyToolChunkForTool("fea-cfd-mesh-gci-cfl-peclet")).toBe(
+      "foundational-math-physics",
+    );
+    expect(studyToolChunkForTool("dilution")).toBe(
+      "foundational-chem-analytical",
+    );
+    expect(studyToolChunkForTool("algo-complexity-amdahl-roofline-queue")).toBe(
+      "autonomous-labs",
+    );
+    expect(studyToolChunkModuleName("regenerative-bio")).toBe(
+      "regenerativeBioTools",
+    );
+    expect(studyToolChunkModuleName("regenerative-delivery-tissue")).toBe(
+      "regenerativeDeliveryTissueTools",
+    );
+    expect(studyToolChunkModuleName("foundational-math-physics")).toBe(
+      "foundationalMathPhysicsTools",
+    );
+    expect(studyToolChunkModuleName("foundational-chem-analytical")).toBe(
+      "foundationalChemAnalyticalTools",
+    );
+
+    // Loading regenerative-bio must NOT load regenerative-delivery-tissue
+    const bioMod = await loadStudyToolChunkForTool(
+      "neuro-hodgkin-huxley-cable-length",
+    );
+    expect(getCachedStudyToolChunkForTool("wlc-polymer-force")).toBe(bioMod);
+    expect(
+      getCachedStudyToolChunkForTool("cryo-vitrification-warming-osmotic"),
+    ).toBeNull();
+    const deliveryMod = await loadStudyToolChunkForTool(
+      "cryo-vitrification-warming-osmotic",
+    );
+    const mergedRegen = mergeCategorySubmodules("regenerative", [
+      bioMod,
+      deliveryMod,
+    ]);
+    expect(mergedRegen.specs).toHaveLength(18);
+    expect(mergedRegen.specs.map((s) => s.id)).toEqual(
+      studyToolCatalog
+        .filter((m) => m.category === "regenerative")
+        .map((m) => m.id),
+    );
+
+    // Loading foundational-math-physics must NOT load foundational-chem-analytical
+    clearStudyToolChunkCache();
+    const mathPhysMod = await loadStudyToolChunkForTool(
+      "rf-smith-vswr-friis-link-budget",
+    );
+    expect(getCachedStudyToolChunkForTool("fea-cfd-mesh-gci-cfl-peclet")).toBe(
+      mathPhysMod,
+    );
+    expect(getCachedStudyToolChunkForTool("dilution")).toBeNull();
+    const chemAnalytMod = await loadStudyToolChunkForTool("dilution");
+    const mergedFound = mergeCategorySubmodules("foundational", [
+      mathPhysMod,
+      chemAnalytMod,
+    ]);
+    expect(mergedFound.specs).toHaveLength(23);
+    expect(mergedFound.specs.map((s) => s.id)).toEqual(
+      studyToolCatalog
+        .filter((m) => m.category === "foundational")
+        .map((m) => m.id),
+    );
+
+    // Merge error checks for missing specs, duplicates, and foreign sub.category / spec.category
+    expect(() => mergeCategorySubmodules("regenerative", [])).toThrow(
+      StudyToolMergeError,
+    );
+    expect(() =>
+      mergeCategorySubmodules("regenerative", [bioMod, bioMod]),
+    ).toThrow(StudyToolMergeError);
+    expect(() => mergeCategorySubmodules("foundational", [])).toThrow(
+      StudyToolMergeError,
+    );
+    expect(() =>
+      mergeCategorySubmodules("foundational", [mathPhysMod, mathPhysMod]),
+    ).toThrow(StudyToolMergeError);
+
+    // Foreign sub.category mismatch throws StudyToolMergeError
+    let foreignSubError: unknown;
+    try {
+      mergeCategorySubmodules("regenerative", [mathPhysMod]);
+    } catch (err) {
+      foreignSubError = err;
+    }
+    expect(foreignSubError).toBeInstanceOf(StudyToolMergeError);
+    expect((foreignSubError as StudyToolMergeError).message).toMatch(
+      /Submodule category "foundational" does not match target category "regenerative"/,
+    );
+
+    // Foreign spec.category inside a matching-category submodule throws StudyToolMergeError
+    let foreignSpecError: unknown;
+    try {
+      mergeCategorySubmodules("regenerative", [
+        {
+          ...bioMod,
+          specs: [...bioMod.specs, chemAnalytMod.specs[0]],
+        },
+        deliveryMod,
+      ]);
+    } catch (err) {
+      foreignSpecError = err;
+    }
+    expect(foreignSpecError).toBeInstanceOf(StudyToolMergeError);
+    expect((foreignSpecError as StudyToolMergeError).toolId).toBe(
+      chemAnalytMod.specs[0].id,
+    );
+    expect((foreignSpecError as StudyToolMergeError).message).toMatch(
+      /belongs to category "foundational", expected "regenerative"/,
+    );
   });
 });

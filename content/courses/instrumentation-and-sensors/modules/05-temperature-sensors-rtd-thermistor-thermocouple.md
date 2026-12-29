@@ -70,7 +70,7 @@ Crucially, for an NTC thermistor with negative sensitivity $\alpha(T) = -\beta /
 Consider a synthetic NTC thermistor with $R_0 = 5000\ \Omega$ at $T_0 = 298.15\text{ K}$ ($25.00^\circ\text{C}$) and $\beta = 3800\text{ K}$.
 
 1. **Resistance and sensitivity at $333.15\text{ K}$ ($60.00^\circ\text{C}$):**
-   $$R(333.15) = 5000 \exp\!\left[3800\!\left(\frac{1}{333.15} - \frac{1}{298.15}\right)\right] = 5000 \exp(-1.3390) = 1310.7\ \Omega,$$
+   $$R(333.15) = 5000 \exp\!\left[3800\!\left(\frac{1}{333.15} - \frac{1}{298.15}\right)\right] = 5000 \exp(-1.3390) = 1310.6\ \Omega,$$
    with local fractional sensitivity $\alpha(333.15) = -3800 / 333.15^2 = -3.424\%/\text{K}$.
 2. **Two-wire vs. four-wire Pt100 lead error:** On a Pt100 RTD (slope $\approx 0.385\ \Omega/\text{K}$), two $1.50\ \Omega$ cable leads add $3.00\ \Omega$, creating an apparent offset of $3.00 / 0.385 = +7.79\text{ K}$, which four-wire Kelvin sensing reduces to zero.
 3. **Self-heating check:** Driving the $5000\ \Omega$ NTC at $T_0$ with $I = 0.250\text{ mA}$ in still air ($G_{\text{th}} = 1.50\text{ mW/K}$) dissipates $P = (2.50 \times 10^{-4})^2 \times 5000 = 0.3125\text{ mW}$, elevating bead temperature by $\Delta T_{\text{sh}} = 0.3125 / 1.50 = 0.2083\text{ K}$ and shifting resistance by $\Delta R / R_0 = -(3800 / 298.15^2)(0.2083) = -0.891\%$.

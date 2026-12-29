@@ -1,0 +1,7 @@
+run_id,data_status,intensity_op_per_byte,layout_mode,perf_gflops,bandwidth_eff_pct,notes
+R1,synthetic-original,1.00,blocked_contiguous,40.00,100.00,clean memory-bound contiguous streaming kernel at unit arithmetic intensity
+R2,synthetic-original,2.00,blocked_contiguous,80.00,100.00,clean memory-bound blocked stencil kernel tracking 40.0 GB/s Roofline slope
+R3,synthetic-original,4.00,blocked_contiguous,160.00,100.00,clean memory-bound blocked GEMM tile below ridge point I* = 8.00
+R4,synthetic-original,6.00,blocked_contiguous,,,dropped hardware counter telemetry frame; preserve blank and report model forecast separately
+R5,synthetic-original,12.00,blocked_contiguous,320.00,66.67,clean compute-bound blocked GEMM tile saturated at peak 320.0 GFLOP/s ceiling
+R6,synthetic-original,4.00,strided_thrashing,28.00,17.50,power-of-two cache-set conflict and strided-access breakdown collapsing effective bandwidth to 7.0 GB/s

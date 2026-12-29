@@ -35,9 +35,92 @@ import type {
   StudyToolCategoryModule,
   StudyToolResult,
 } from "../studyTools/shared";
+import {
+  curvesShareAxes,
+  type StudyToolCurve,
+} from "../studyToolCurves/shared";
 import type { CourseSummary, DegreeTrack } from "../types";
 import { LazyMathMarkdown as MathMarkdown } from "./LazyMathMarkdown";
 import { StudyToolChart } from "./StudyToolChart";
+
+type PinnedBaseline = {
+  toolId: StudyToolId;
+  curve: StudyToolCurve | null;
+  outputs: StudyToolResult;
+  summary: string;
+};
+
+function formatToolOutputValue(value: number, unit: string): string {
+  return `${Number(value.toPrecision(6)).toString()}${unit ? ` ${unit}` : ""}`;
+}
+
+function summarizeToolInputs(
+  tool: StudyTool,
+  input: Record<string, string>,
+): string {
+  const parts: string[] = [];
+  for (const field of tool.fields) {
+    const value = input[field.id]?.trim();
+    if (value) {
+      parts.push(`${field.label}: ${value}`);
+    }
+  }
+  for (const control of tool.controls ?? []) {
+    const option = control.options.find(
+      (item) => item.value === input[control.id],
+    );
+    if (option) {
+      parts.push(`${control.label}: ${option.label}`);
+    }
+  }
+  return parts.join("; ");
+}
+
+function resultsDiffer(
+  baselineOutputs: StudyToolResult,
+  currentOutputs: StudyToolResult,
+): boolean {
+  if (baselineOutputs.length !== currentOutputs.length) return true;
+  return baselineOutputs.some((item, index) => {
+    const current = currentOutputs[index];
+    return (
+      item.label !== current.label ||
+      item.unit !== current.unit ||
+      formatToolOutputValue(item.value, item.unit) !==
+        formatToolOutputValue(current.value, current.unit)
+    );
+  });
+}
+
+function buildComparisonRows(
+  baselineOutputs: StudyToolResult,
+  currentOutputs: StudyToolResult,
+): { label: string; baselineValue: string; currentValue: string }[] {
+  const baselineByLabel = new Map(
+    baselineOutputs.map((item) => [
+      item.label,
+      formatToolOutputValue(item.value, item.unit),
+    ]),
+  );
+  const currentByLabel = new Map(
+    currentOutputs.map((item) => [
+      item.label,
+      formatToolOutputValue(item.value, item.unit),
+    ]),
+  );
+  const orderedLabels: string[] = [];
+  for (const item of baselineOutputs) {
+    if (!orderedLabels.includes(item.label)) orderedLabels.push(item.label);
+  }
+  for (const item of currentOutputs) {
+    if (!orderedLabels.includes(item.label)) orderedLabels.push(item.label);
+  }
+  return orderedLabels.map((label) => ({
+    label,
+    baselineValue: baselineByLabel.get(label) ?? "—",
+    currentValue: currentByLabel.get(label) ?? "—",
+  }));
+}
 
 const ToolEquation = memo(function ToolEquation({
   equation,
@@ -851,7 +934,7 @@ export function StudyTools({
   );
 }
 
-function Calculator({
+const Calculator = memo(function Calculator({
   tool,
   categoryModule,
   initialQuery,
@@ -868,10 +951,79 @@ function Calculator({
     initialState.result,
   );
   const [error, setError] = useState(initialState.error);
+  const [baseline, setBaseline] = useState<PinnedBaseline | null>(null);
+  const [baselineNotice, setBaselineNotice] = useState("");
+  const [baselineNoticeVisible, setBaselineNoticeVisible] = useState(false);
+  const lastBaselineNoticeRef = useRef("");
+  const pinButtonRef = useRef<HTMLButtonElement>(null);
+  const calculateButtonRef = useRef<HTMLButtonElement>(null);
+  const pendingClearFocusRef = useRef(false);
+  const compareCaptionId = useId();
   const curve = useMemo(
     () => (result ? categoryModule.buildCurve(tool, input) : null),
     [result, categoryModule, tool, input],
   );
+  const activeBaseline = useMemo(() => {
+    if (!baseline || baseline.toolId !== tool.id) return null;
+    if (baseline.curve && curve && !curvesShareAxes(baseline.curve, curve)) {
+      return null;
+    }
+    return baseline;
+  }, [baseline, tool.id, curve]);
+
+  function announceBaseline(message: string) {
+    let next = message;
+    if (next && next === lastBaselineNoticeRef.current) {
+      next += "\u00A0";
+    }
+    lastBaselineNoticeRef.current = next;
+    setBaselineNotice(next);
+  }
+
+  useEffect(() => {
+    if (baseline && !activeBaseline) {
+      const axisChanged = baseline.toolId === tool.id;
+      setBaseline(null);
+      if (axisChanged) {
+        setBaselineNoticeVisible(true);
+        announceBaseline("Pinned baseline cleared because plot axes changed.");
+      }
+    }
+  }, [baseline, activeBaseline, tool.id]);
+
+  useEffect(() => {
+    if (!pendingClearFocusRef.current || activeBaseline) return;
+    pendingClearFocusRef.current = false;
+    (pinButtonRef.current ?? calculateButtonRef.current)?.focus();
+  }, [activeBaseline]);
+
+  const comparisonRows = useMemo(
+    () =>
+      result && activeBaseline && resultsDiffer(activeBaseline.outputs, result)
+        ? buildComparisonRows(activeBaseline.outputs, result)
+        : null,
+    [result, activeBaseline],
+  );
+
+  function handlePinBaseline() {
+    if (!result) return;
+    const isUpdate = activeBaseline !== null;
+    setBaseline({
+      toolId: tool.id,
+      curve,
+      outputs: result.map((item) => ({ ...item })),
+      summary: summarizeToolInputs(tool, input),
+    });
+    setBaselineNoticeVisible(false);
+    announceBaseline(isUpdate ? "Baseline updated." : "Baseline pinned.");
+  }
+
+  function handleClearBaseline() {
+    pendingClearFocusRef.current = true;
+    setBaseline(null);
+    setBaselineNoticeVisible(false);
+    announceBaseline("Pinned baseline cleared.");
+  }
 
   return (
     <section
@@ -915,6 +1067,11 @@ function Calculator({
                   }));
                   setResult(null);
                   setError("");
+                  if (baselineNoticeVisible) {
+                    setBaselineNoticeVisible(false);
+                    setBaselineNotice("");
+                    lastBaselineNoticeRef.current = "";
+                  }
                 }}
               />
             </label>
@@ -932,6 +1089,11 @@ function Calculator({
                   }));
                   setResult(null);
                   setError("");
+                  if (baselineNoticeVisible) {
+                    setBaselineNoticeVisible(false);
+                    setBaselineNotice("");
+                    lastBaselineNoticeRef.current = "";
+                  }
                 }}
               >
                 {control.options.map((option) => (
@@ -944,19 +1106,42 @@ function Calculator({
           ))}
         </div>
         <div className="actions">
-          <button className="primary" type="submit">
+          <button ref={calculateButtonRef} className="primary" type="submit">
             Calculate
           </button>
           <button
             type="button"
             onClick={() => {
+              const hadBaseline = baseline !== null;
               setInput(defaultToolInputs(tool));
               setResult(null);
               setError("");
+              setBaseline(null);
+              setBaselineNoticeVisible(false);
+              if (hadBaseline) {
+                announceBaseline("Pinned baseline cleared.");
+              } else if (baselineNoticeVisible) {
+                setBaselineNotice("");
+                lastBaselineNoticeRef.current = "";
+              }
             }}
           >
             Reset example
           </button>
+          {result && (
+            <button
+              ref={pinButtonRef}
+              type="button"
+              onClick={handlePinBaseline}
+            >
+              {activeBaseline ? "Update baseline" : "Pin baseline"}
+            </button>
+          )}
+          {activeBaseline && (
+            <button type="button" onClick={handleClearBaseline}>
+              Clear baseline
+            </button>
+          )}
           <CopyPresetLinkButton tool={tool} input={input} />
         </div>
         {error && (
@@ -970,10 +1155,7 @@ function Calculator({
               {result.map((item) => (
                 <div key={item.label}>
                   <dt>{item.label}</dt>
-                  <dd>
-                    {Number(item.value.toPrecision(6)).toString()}
-                    {item.unit ? ` ${item.unit}` : ""}
-                  </dd>
+                  <dd>{formatToolOutputValue(item.value, item.unit)}</dd>
                 </div>
               ))}
             </dl>
@@ -988,7 +1170,62 @@ function Calculator({
               ) : null;
             })}
         </div>
-        {result && <StudyToolChart toolId={tool.id} curve={curve} />}
+        <p
+          className={
+            baselineNoticeVisible
+              ? "muted baseline-pinned-note baseline-status"
+              : "sr-only baseline-status"
+          }
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          {baselineNotice}
+        </p>
+        {activeBaseline && !comparisonRows && (
+          <p className="muted baseline-pinned-note">
+            Baseline pinned
+            {activeBaseline.summary ? ` (${activeBaseline.summary})` : ""}.
+            Change an input and select Calculate to compare.
+          </p>
+        )}
+        {comparisonRows && activeBaseline && (
+          <div
+            className="table-scroll baseline-compare"
+            tabIndex={0}
+            role="region"
+            aria-labelledby={compareCaptionId}
+          >
+            <table className="baseline-compare-table">
+              <caption id={compareCaptionId}>
+                Comparison against pinned baseline
+                {activeBaseline.summary ? ` (${activeBaseline.summary})` : ""}
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Metric</th>
+                  <th scope="col">Pinned baseline</th>
+                  <th scope="col">Current</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonRows.map((row) => (
+                  <tr key={row.label}>
+                    <th scope="row">{row.label}</th>
+                    <td>{row.baselineValue}</td>
+                    <td>{row.currentValue}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {result && (
+          <StudyToolChart
+            toolId={tool.id}
+            curve={curve}
+            baselineCurve={activeBaseline?.curve ?? null}
+          />
+        )}
       </form>
       <h3>Model assumptions</h3>
       <p>{tool.assumptions}</p>
@@ -997,4 +1234,4 @@ function Calculator({
       </p>
     </section>
   );
-}
+});

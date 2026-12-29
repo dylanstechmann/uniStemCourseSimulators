@@ -1,4 +1,4 @@
-"""Digital Logic and Computer Interfaces 0.2.0 package validation, provenance, CSV & independent recalculations."""
+"""Digital Logic and Computer Interfaces 0.4.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from tests.content._symbolic_graph_helpers import assert_structured_rubric_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/digital-electronics"
@@ -400,7 +401,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_digital_electronics_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.4.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -409,10 +410,19 @@ def test_digital_electronics_package_structure_provenance_and_exclusions():
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 120 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
     assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
+    assert {qid for qid, q in BANK.items() if q["type"] == "structured"} == {
+        f"{CID}-9:synchronous-setup-hold-skew-pipeline-audit-structured",
+        f"{CID}-14:cdc-mtbf-gray-fifo-depth-audit-structured",
+    }
+    for assessment in MANIFEST["assessments"]:
+        if assessment["question_ids"]:
+            assert assessment["points"] == sum(
+                BANK[qid]["points"] for qid in assessment["question_ids"]
+            ), assessment["id"]
 
     actual_numeric_ids = {qid for qid, item in BANK.items() if item["type"] == "numeric"}
     assert set(expected_numeric_map()) == actual_numeric_ids
@@ -706,3 +716,13 @@ def test_digital_electronics_symbolic_and_graph_items_grade():
         assert wrong_res.correct is False
         assert wrong_res.score == 0
         assert wrong_res.feedback.diagnosis == "graph_coordinates_incorrect"
+
+
+def test_digital_electronics_structured_items_grade():
+    assert_structured_rubric_items(
+        BANK,
+        (
+            f"{CID}-9:synchronous-setup-hold-skew-pipeline-audit-structured",
+            f"{CID}-14:cdc-mtbf-gray-fifo-depth-audit-structured",
+        ),
+    )

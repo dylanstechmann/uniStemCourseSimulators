@@ -26,12 +26,12 @@ Every multi-domain synthetic model must satisfy four structural invariants befor
 Evaluate a synthetic metallic-semiconductor cryogenic assembly with $\gamma_e = 1.80 \times 10^{-3}\text{ J/(mol}\cdot\text{K}^2)$, $\Theta_D = 240\text{ K}$, $T = 6.0\text{ K}$, effective tunnel barrier $\Phi_B = 2.50\text{ eV}$, $L = 0.45\text{ nm}$, $m^* = m_e$, and semiconductor band gap $E_g = 0.040\text{ eV}$ with $N_{\text{eff}} = 1.00 \times 10^{19}\text{ cm}^{-3}$:
 
 1. **Debye coefficient $\beta_{\text{ph}}$ and phonon-electron crossover $T_\star$:**
-   $$\beta_{\text{ph}} = \frac{12\pi^4 R}{5 \Theta_D^3} = \frac{1943.79}{240^3} = 1.4061 \times 10^{-4}\text{ J/(mol}\cdot\text{K}^4),$$
+   $$\beta_{\text{ph}} = \frac{12\pi^4 R}{5 \Theta_D^3} = \frac{1943.77}{240^3} = 1.4061 \times 10^{-4}\text{ J/(mol}\cdot\text{K}^4),$$
    $$T_\star = \sqrt{\frac{\gamma_e}{\beta_{\text{ph}}}} = \sqrt{\frac{1.80 \times 10^{-3}}{1.4061 \times 10^{-4}}} = 3.578\text{ K}.$$
    At $T = 6.0\text{ K} > T_\star$, the lattice term $\beta_{\text{ph}} T^3 = 0.03037\text{ J/(mol}\cdot\text{K)}$ already exceeds the electronic term $\gamma_e T = 0.01080\text{ J/(mol}\cdot\text{K)}$, totaling $0.04117\text{ J/(mol}\cdot\text{K)}$.
 2. **Tunneling vs. thermionic crossover $T_{\text{cross}}$:**
-   $$\kappa = \frac{\sqrt{2 m_e \Phi_B}}{\hbar} = 8.1003 \times 10^9\text{ m}^{-1}, \qquad 2\kappa L = 7.2903,$$
-   $$T_{\text{cross}} = \frac{\Phi_B}{2\kappa L\,k_B} = \frac{2.50\text{ eV}}{7.2903 \times 8.61733 \times 10^{-5}\text{ eV/K}} = 3979\text{ K}.$$
+   $$\kappa = \frac{\sqrt{2 m_e \Phi_B}}{\hbar} = 8.1004 \times 10^9\text{ m}^{-1}, \qquad 2\kappa L = 7.2904,$$
+   $$T_{\text{cross}} = \frac{\Phi_B}{2\kappa L\,k_B} = \frac{2.50\text{ eV}}{7.2904 \times 8.61733 \times 10^{-5}\text{ eV/K}} = 3979\text{ K}.$$
    At $T = 6.0\text{ K} \ll T_{\text{cross}}$, thermal activation over the $2.50\text{ eV}$ barrier is utterly negligible compared with quantum tunneling.
 3. **Intrinsic carrier density at $T = 6.0\text{ K}$ ($2 k_B T = 1.03408 \times 10^{-3}\text{ eV}$):**
    $$n_i = 1.00 \times 10^{19} \exp\!\left(-\frac{0.040}{1.03408 \times 10^{-3}}\right) = 1.00 \times 10^{19} e^{-38.6817} = 1.59 \times 10^2\text{ cm}^{-3}.$$

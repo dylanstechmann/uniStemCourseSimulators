@@ -60,7 +60,7 @@ Consider a distinct fictional candidate `X_NET` with $V_L = 208.0\text{ V}$, $R_
 1. **Three-phase power:** $P_{3\phi} = \frac{208^2 \times 11.0}{11.0^2 + 7.0^2} = 2799.4\text{ W} \ge 2000\text{ W}$.
 2. **Transformer efficiency:** $R_{\text{ref}} = 3.60 / 0.25 = 14.4\ \Omega$, so $\eta_{\text{tx}} = \frac{14.4}{1.20 + 14.4} = 0.9231 \ge 0.800$.
 3. **Sallen-Key $Q_{\text{SK}}$, $f_0$, and stopband $G_{10\text{k}}$:** $Q_{\text{SK}} = \frac{1}{3 - 1.600} = 0.7143 \le 2.50$, $f_0 = \frac{1}{2\pi(11{,}000)(10^{-8})} = 1446.9\text{ Hz}$, and at $u = 10{,}000/1446.9 = 6.9115$, $G_{10\text{k}} = 0.02094 \le 0.0500$.
-4. **Filtered third-harmonic distortion:** $|H_{\text{norm}}(j2000)| = 0.5767$ and $|H_{\text{norm}}(j6000)| = 0.06010$, giving $\text{THD}_3 = 0.200 \times \frac{0.06010}{0.5767} = 0.02486 \le 0.0300$. Thus `X_NET` clears all five thresholds independently.
+4. **Filtered third-harmonic distortion:** $|H_{\text{norm}}(j2000)| = 0.4675$ and $|H_{\text{norm}}(j6000)| = 0.05812$, giving $\text{THD}_3 = 0.200 \times \frac{0.05812}{0.4675} = 0.02486 \le 0.0300$. Thus `X_NET` clears all five thresholds independently.
 
 ## 6. Limitations and Provenance
 

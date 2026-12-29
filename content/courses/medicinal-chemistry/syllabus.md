@@ -1,6 +1,6 @@
 # Medicinal Chemistry
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.4.1.**
 
 First-principles quantitative medicinal chemistry connecting noncovalent target–ligand binding thermodynamics ($K_d$, $\Delta G^\circ$, enthalpy–entropy compensation), ligand efficiency metrics ($\text{LE}$, $\text{LLE}$, $\text{BEI}$), Cheng–Prusoff $K_i$ and tight-binding Morrison assay conversions, target residence time ($\tau = 1/k_{\text{off}}$), acid–base ionization ($\text{p}K_a$), pH-dependent lipophilicity ($\log D_{7.4}$), topological polar surface area ($\text{TPSA}$), stereochemical eudismic recognition and macrocyclic preorganization, bioisosterism and Hammett $\sigma$–$\rho$ linear free-energy relationships, Hansch/Free–Wilson QSAR and matched molecular pairs, covalent $k_{\text{inact}}/K_I$ inhibition, sequential prodrug linker kinetics, Phase I/II metabolic clearance ($CL_{\text{int,u}}$, well-stirred $E_H$) and structural alerts (PAINS, reactive metabolites, hERG), PAMPA/efflux permeability ($P_e$, $ER$, $K_{p,uu}$), and coupled multi-parameter optimization (MPO) across synthetic nonclinical models.
 
@@ -34,13 +34,13 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 9 | [Prodrug Design & Linker Kinetics: Esterase Cleavage & Self-Immolative Spacers](modules/09-prodrug-linker-activation-kinetics.md) | 7 | 5 |
 | 10 | [Metabolism (Phase I/II), Microsomal CLint Scaling, Well-Stirred Extraction & Soft-Spot Blocking](modules/10-metabolism-intrinsic-clearance-soft-spots.md) | 8 | 5 |
 | 11 | [Structural Alerts, Reactive Metabolite Bioactivation, PAINS & Off-Target hERG Selectivity](modules/11-reactive-metabolites-pains-hERG-selectivity.md) | 7 | 5 |
-| 12 | [Membrane Permeability: PAMPA Pe, Caco-2 Efflux Ratio & Unbound Brain Partition Kpuu](modules/12-membrane-permeability-pampa-efflux-bcs.md); [Virtual Lab: Synthetic SAR–ADME Trace Reconciliation](labs/medicinal-sar-adme-lab.md) | 13 | 9 |
+| 12 | [Membrane Permeability: PAMPA Pe, Caco-2 Efflux Ratio & Unbound Brain Partition Kpuu](modules/12-membrane-permeability-pampa-efflux-bcs.md); [Virtual Lab: Synthetic SAR–ADME Trace Reconciliation](labs/medicinal-sar-adme-lab.md) | 14 | 9 |
 | 13 | [Coupled Multi-Parameter Optimization (MPO) Trade-Offs](modules/13-multi-parameter-optimization-mpo-tradeoffs.md); [Ligand MPO Multi-Constraint Audit Project Guide (Optional, Ungraded)](assignments/ligand-mpo-audit-project-guide.md) | 12 | 8 |
-| 14 | [Cumulative Quantitative Synthesis: End-to-End Structure–Property–Activity Audit](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Model Discrimination & Assay Artifact Identifiability](modules/15-model-identifiability-assay-artifacts.md) | 12 | 8 |
+| 14 | [Cumulative Quantitative Synthesis: End-to-End Structure–Property–Activity Audit](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Model Discrimination & Assay Artifact Identifiability](modules/15-model-identifiability-assay-artifacts.md) | 13 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (modules 01–12 deepened to upper-division first-principles derivation rigor in version 0.2.0), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, including 34 seeded `authored-variants-v1` variants plus 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV SAR–ADME trace virtual lab (`labs/medicinal-sar-adme-lab.md`), 1 optional ligand MPO audit project guide (`assignments/ligand-mpo-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.1, formative-only): 17 modules/lessons (modules 01–12 deepened to upper-division first-principles derivation rigor in version 0.2.0), 120 public practice items (numeric, symbolic, interactive graph, structured analytic-rubric, data interpretation, multiple-select, and single-choice, including 34 seeded `authored-variants-v1` variants plus 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV SAR–ADME trace virtual lab (`labs/medicinal-sar-adme-lab.md`), 1 optional ligand MPO audit project guide (`assignments/ligand-mpo-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

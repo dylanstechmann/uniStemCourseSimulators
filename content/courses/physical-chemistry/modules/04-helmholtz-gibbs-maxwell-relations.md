@@ -104,8 +104,8 @@ Because $\det\mathbf{H}_G > 0$ requires $C_P > T V \alpha^2/\kappa_T$ and $\kapp
 Suppose a synthetic solid-state isomerization has $\Delta_r G^\circ(298.15\text{ K}) = +4.50\text{ kJ/mol}$ and temperature-independent $\Delta_r H^\circ = +18.00\text{ kJ/mol}$:
 
 1. **Gibbs–Helmholtz evaluation at $T_2 = 398.15\text{ K}$:**
-   $$\frac{\Delta_r G^\circ(T_2)}{T_2} = \frac{\Delta_r G^\circ(T_1)}{T_1} + \Delta_r H^\circ\left(\frac{1}{T_2} - \frac{1}{T_1}\right) = \frac{4.50}{298.15} + 18.00\left(\frac{1}{398.15} - \frac{1}{298.15}\right) = -0.0000756\text{ kJ/(mol}\cdot\text{K)},$$
-   so $\Delta_r G^\circ(398.15\text{ K}) = -0.0301\text{ kJ/mol}$ (crossing from nonspontaneous to spontaneous).
+   $$\frac{\Delta_r G^\circ(T_2)}{T_2} = \frac{\Delta_r G^\circ(T_1)}{T_1} + \Delta_r H^\circ\left(\frac{1}{T_2} - \frac{1}{T_1}\right) = \frac{4.50}{298.15} + 18.00\left(\frac{1}{398.15} - \frac{1}{298.15}\right) = -0.0000701\text{ kJ/(mol}\cdot\text{K)},$$
+   so $\Delta_r G^\circ(398.15\text{ K}) = -0.0279\text{ kJ/mol}$ (crossing from nonspontaneous to spontaneous).
 
 Separately, for a synthetic fluid with $V_m = 2.40 \times 10^{-2}\text{ m}^3/\text{mol}$, $\alpha = 4.10 \times 10^{-3}\text{ K}^{-1}$, $T = 300.0\text{ K}$, and $C_{P,m} = 36.0\text{ J/(mol}\cdot\text{K)}$:
 2. **Joule–Thomson coefficient:**

@@ -1,11 +1,84 @@
 """Transparent, conservative objective-level practice evidence aggregation."""
 
 from collections import defaultdict
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
 
 POLICY_VERSION = "practice-evidence-v1"
 MIN_DISTINCT_ITEMS = 3
 MIN_ITEM_COVERAGE = 0.8
 MIN_PERFORMANCE = 0.8
+
+
+@dataclass(frozen=True, slots=True)
+class BestQuestionAttempt:
+    effective_score: float
+    max_score: float
+    objective_ids: tuple[str, ...]
+
+
+def _classify_objective_status(
+    attempted_items: int,
+    item_count: int,
+    performance: float | None,
+) -> str:
+    if item_count == 0:
+        return "no_items"
+    if attempted_items == 0:
+        return "no_evidence"
+    coverage = attempted_items / item_count
+    if attempted_items < MIN_DISTINCT_ITEMS or coverage < MIN_ITEM_COVERAGE:
+        return "insufficient_evidence"
+    if performance is not None and performance >= MIN_PERFORMANCE:
+        return "provisional_practice_mastery"
+    return "needs_practice"
+
+
+def objective_statuses_from_best_scores(
+    question_objectives: Sequence[tuple[str, Sequence[str]]],
+    best_attempts_by_question: Mapping[str, Sequence[BestQuestionAttempt]],
+    authored_objective_ids: Sequence[str] | None = None,
+) -> dict[str, str]:
+    """Classify each objective's provisional status from SQL-collapsed best scores per question.
+
+    Expects each question's ``BestQuestionAttempt`` sequence to be ordered by
+    ``(effective_score DESC, created_at ASC, id ASC)`` so the first entry tagged with
+    ``objective_id`` shares exact thresholds, ``attempt.objective_ids`` intersection rules,
+    and uncovered ``authored_objective_ids`` handling with ``objective_evidence()``.
+    """
+    items_by_objective: dict[str, set[str]] = defaultdict(set)
+    for question_id, obj_ids in question_objectives:
+        for objective_id in set(obj_ids):
+            items_by_objective[objective_id].add(question_id)
+
+    statuses: dict[str, str] = {}
+    for objective_id, authored_items in items_by_objective.items():
+        attempted_items = 0
+        best_score = 0.0
+        possible_attempted = 0.0
+        for question_id in authored_items:
+            candidates = best_attempts_by_question.get(question_id)
+            if not candidates:
+                continue
+            best = next(
+                (item for item in candidates if objective_id in item.objective_ids),
+                None,
+            )
+            if best is None:
+                continue
+            attempted_items += 1
+            best_score += best.effective_score
+            possible_attempted += best.max_score
+        performance = best_score / possible_attempted if possible_attempted else None
+        statuses[objective_id] = _classify_objective_status(
+            attempted_items,
+            len(authored_items),
+            performance,
+        )
+
+    for objective_id in authored_objective_ids or ():
+        statuses.setdefault(objective_id, "no_items")
+    return statuses
 
 
 def objective_evidence(
@@ -50,16 +123,7 @@ def objective_evidence(
         best_score = sum(score for score, _ in best_by_question.values())
         possible_attempted = sum(max_score for _, max_score in best_by_question.values())
         performance = best_score / possible_attempted if possible_attempted else None
-        coverage = attempted_items / len(authored_items) if authored_items else 0.0
-
-        if attempted_items == 0:
-            status = "no_evidence"
-        elif attempted_items < MIN_DISTINCT_ITEMS or coverage < MIN_ITEM_COVERAGE:
-            status = "insufficient_evidence"
-        elif performance is not None and performance >= MIN_PERFORMANCE:
-            status = "provisional_practice_mastery"
-        else:
-            status = "needs_practice"
+        status = _classify_objective_status(attempted_items, len(authored_items), performance)
 
         result[objective_id] = {
             "attempts": len(rows),

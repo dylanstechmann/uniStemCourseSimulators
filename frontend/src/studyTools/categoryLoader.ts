@@ -8,8 +8,10 @@ import type { StudyToolCategoryModule } from "./shared";
 export type { StudyToolChunkKey };
 
 const CHUNK_MODULE_NAMES: Record<StudyToolChunkKey, string> = {
-  foundational: "foundationalTools",
-  regenerative: "regenerativeTools",
+  "foundational-math-physics": "foundationalMathPhysicsTools",
+  "foundational-chem-analytical": "foundationalChemAnalyticalTools",
+  "regenerative-bio": "regenerativeBioTools",
+  "regenerative-delivery-tissue": "regenerativeDeliveryTissueTools",
   "autonomous-labs": "autonomousTools",
   "facilities-core": "facilitiesCoreTools",
   "facilities-energy-nuclear": "facilitiesEnergyNuclearTools",
@@ -55,11 +57,20 @@ function loadChunk(
   const loadPromise = (async () => {
     let mod: StudyToolCategoryModule;
     switch (chunkKey) {
-      case "foundational":
-        mod = (await import("./foundationalTools")).foundationalCategoryModule;
+      case "foundational-math-physics":
+        mod = (await import("./foundationalMathPhysicsTools"))
+          .foundationalMathPhysicsSubmodule;
         break;
-      case "regenerative":
-        mod = (await import("./regenerativeTools")).regenerativeCategoryModule;
+      case "foundational-chem-analytical":
+        mod = (await import("./foundationalChemAnalyticalTools"))
+          .foundationalChemAnalyticalSubmodule;
+        break;
+      case "regenerative-bio":
+        mod = (await import("./regenerativeBioTools")).regenerativeBioSubmodule;
+        break;
+      case "regenerative-delivery-tissue":
+        mod = (await import("./regenerativeDeliveryTissueTools"))
+          .regenerativeDeliveryTissueSubmodule;
         break;
       case "autonomous-labs":
         mod = (await import("./autonomousTools")).autonomousCategoryModule;

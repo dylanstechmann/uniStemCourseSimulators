@@ -1,6 +1,6 @@
 # Digital Logic and Computer Interfaces
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.4.0.**
 
 Quantitative digital engineering linking positional and two's-complement number systems, Boolean algebra and Karnaugh-map minimization, CMOS static noise margins and RC propagation/Elmore delays, combinational multiplexers/decoders/carry-lookahead adders/multipliers, bistable latches and edge-triggered flip-flops, metastability resolution, synchronous timing closure ($f_{\max}$, skew, jitter), Moore/Mealy finite-state machines, synchronous counters/SRAM/FPGA LUTs, RTL datapath-controller partitioning, and clock-domain crossing (CDC) synchronizers across synthetic models. Original, unreviewed, and formative-only.
 
@@ -31,16 +31,16 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 6 | [Combinational Building Blocks: Multiplexers, Decoders, Encoders & Shifters](modules/06-combinational-building-blocks-mux-decoders.md) | 7 | 5 |
 | 7 | [Binary Adders, Carry-Lookahead Speedup, Multipliers & Combinational Hazards](modules/07-binary-adders-carry-lookahead-multipliers-hazards.md) | 7 | 5 |
 | 8 | [Bistable Storage, SR/D Latches, Edge-Triggered Flip-Flops & Metastability](modules/08-latches-flip-flops-metastability.md) | 7 | 5 |
-| 9 | [Synchronous Timing Discipline: Critical Paths, Clock Skew & Jitter](modules/09-synchronous-timing-closure-skew-jitter.md) | 8 | 5 |
+| 9 | [Synchronous Timing Discipline: Critical Paths, Clock Skew & Jitter](modules/09-synchronous-timing-closure-skew-jitter.md) | 9 | 5 |
 | 10 | [Finite-State Machines: Moore vs. Mealy Synthesis, Encoding & Hazard-Free Outputs](modules/10-finite-state-machines-moore-mealy.md) | 7 | 5 |
 | 11 | [Counters, Shift Registers, Memory Arrays (SRAM/ROM) & FPGA LUT Mapping](modules/11-counters-registers-sram-luts.md) | 7 | 5 |
 | 12 | [RTL Design: Datapath-Controller (FSMD) Partitioning & Serial Interface Timing](modules/12-rtl-datapath-control-fsm-d.md); [Virtual Lab: Synthetic Timing Closure, Metastability & CDC Trace Reconciliation](labs/digital-timing-cdc-lab.md) | 13 | 9 |
-| 13 | [Clock-Domain Crossing (CDC): Multi-Flop Synchronizers, Gray Pointers & Async FIFOs](modules/13-clock-domain-crossing-cdc-synchronizers.md); [Coupled Digital Interface & Timing-CDC Audit Project Guide (Optional, Ungraded)](assignments/digital-interface-audit-project-guide.md) | 12 | 8 |
+| 13 | [Clock-Domain Crossing (CDC): Multi-Flop Synchronizers, Gray Pointers & Async FIFOs](modules/13-clock-domain-crossing-cdc-synchronizers.md); [Coupled Digital Interface & Timing-CDC Audit Project Guide (Optional, Ungraded)](assignments/digital-interface-audit-project-guide.md) | 13 | 8 |
 | 14 | [Cumulative Quantitative Synthesis: Coupled CMOS, Timing, Power & CDC Limits](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Timing Degeneracy, Glitch Masking & Model Identifiability in Digital Interfaces](modules/15-model-identifiability-case-analysis.md) | 12 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and silicon/board confounder diagnostics), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, with 17 seeded `authored-variants-v1` variants preserved across baseline numeric items plus 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV timing-closure and CDC virtual lab (`labs/digital-timing-cdc-lab.md`), 1 optional coupled digital-interface project guide (`assignments/digital-interface-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries (expanded with setup-vs-hold signed skew separation, metastability MTBF exponent sensitivity, and Logical Effort / pipelining throughput-latency diagnostics). All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and silicon/board confounder diagnostics), 120 public practice items (numeric, symbolic, interactive graph, structured analytic-rubric, data interpretation, multiple-select, and single-choice, including 2 multi-criterion structured analytic-rubric items added in 0.4.0 covering synchronous setup / hold / signed skew / pipelining closure and CDC metastability MTBF / Gray-pointer async FIFO sizing, alongside 2 symbolic and 2 interactive graph items, 17 seeded `authored-variants-v1` variants preserved across baseline numeric items, and 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV timing-closure and CDC virtual lab (`labs/digital-timing-cdc-lab.md`), 1 optional coupled digital-interface project guide (`assignments/digital-interface-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries (expanded with setup-vs-hold signed skew separation, metastability MTBF exponent sensitivity, and Logical Effort / pipelining throughput-latency diagnostics). All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

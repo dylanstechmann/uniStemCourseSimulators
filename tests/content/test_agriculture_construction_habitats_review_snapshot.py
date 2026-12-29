@@ -31,7 +31,7 @@ def test_agriculture_construction_habitats_review_snapshot_matches_public_packag
         ROOT / "docs/AGRICULTURE_CONSTRUCTION_HABITATS_REVIEW_SNAPSHOT.md"
     ).read_bytes()
     archive_bytes = (
-        ROOT / "docs/AGRICULTURE_CONSTRUCTION_HABITATS_REVIEW_SNAPSHOT-0.16.0.md"
+        ROOT / "docs/AGRICULTURE_CONSTRUCTION_HABITATS_REVIEW_SNAPSHOT-0.16.1.md"
     ).read_bytes()
 
     assert current_bytes == archive_bytes
@@ -41,7 +41,7 @@ def test_agriculture_construction_habitats_review_snapshot_matches_public_packag
     for snapshot_bytes in (current_bytes, archive_bytes):
         snapshot = snapshot_bytes.decode("utf-8")
         assert actual["course_id"] == "agriculture-construction-habitats"
-        assert actual["content_version"] == "0.16.0"
+        assert actual["content_version"] == "0.16.1"
         assert re.search(
             r"Public package archive SHA-256:\*\*\s*`([0-9a-f]{64})`", snapshot
         ).group(1) == actual["package_sha256"]

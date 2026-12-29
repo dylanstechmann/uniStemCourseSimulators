@@ -8,6 +8,12 @@ import {
 } from "react";
 import { api, errorMessage } from "../api";
 import { getTrackCourseIds } from "../curriculumGraph";
+import {
+  buildFlashcardExportLimitations,
+  downloadFlashcardsJson,
+  downloadFlashcardsTsv,
+  type ExportableFlashcard,
+} from "../flashcardExport";
 import type {
   CardRating,
   CardReviewResult,
@@ -65,7 +71,14 @@ export function DailyReviewHub({
   const [ratingBusy, setRatingBusy] = useState(false);
   const [reviewedCount, setReviewedCount] = useState(0);
   const [statusMessage, setStatusMessage] = useState("");
-  const [ratingError, setRatingError] = useState("");
+  const [statusState, setStatusState] = useState<"idle" | "saved" | "failed">(
+    "idle",
+  );
+  const [focusRatingError, setFocusRatingError] = useState("");
+  const [listRatingError, setListRatingError] = useState<{
+    cardKey: string;
+    message: string;
+  } | null>(null);
   const [focusRestoreTick, setFocusRestoreTick] = useState(0);
 
   const lastStatusRef = useRef("");
@@ -84,6 +97,7 @@ export function DailyReviewHub({
   const progressLabelId = useId();
   const focusHeadingId = useId();
   const focusAnswerId = useId();
+  const exportScopeNoteId = useId();
 
   const courseById = useMemo(
     () => new Map(courses.map((course) => [course.id, course])),
@@ -157,12 +171,15 @@ export function DailyReviewHub({
       setReviewedCount(0);
       setRevealedCardKey(null);
       setStatusMessage("");
-      setRatingError("");
+      setStatusState("idle");
+      setFocusRatingError("");
+      setListRatingError(null);
       return;
     }
 
     setError("");
-    setRatingError("");
+    setFocusRatingError("");
+    setListRatingError(null);
     setRevealedCardKey(null);
     setReviewedCount(0);
 
@@ -254,6 +271,17 @@ export function DailyReviewHub({
   const showFocusView = focusMode && !loading && !error && activeCard !== null;
   const isRevealed =
     activeCardIdKey !== null && revealedCardKey === activeCardIdKey;
+  const hasMatchingListErrorCard =
+    !showFocusView &&
+    listRatingError !== null &&
+    activeEntries.some(
+      (entry) => cardKey(entry.card) === listRatingError.cardKey,
+    );
+  const topLevelRatingError =
+    focusRatingError ||
+    (!hasMatchingListErrorCard && listRatingError
+      ? listRatingError.message
+      : "");
 
   const totalActive = summaryCounts.due + summaryCounts.new;
   const sessionTotal = reviewedCount + activeEntries.length;
@@ -295,13 +323,16 @@ export function DailyReviewHub({
       card: DailyReviewCard,
       rating: CardRating,
       cardIndex = 0,
+      mode: "focus" | "list" = "focus",
     ): Promise<CardReviewResult | void> => {
       if (ratingInFlightRef.current) return;
       ratingInFlightRef.current = true;
       const rateEpoch = queueEpochRef.current;
       setRatingBusy(true);
       setStatusMessage("");
-      setRatingError("");
+      setStatusState("idle");
+      setFocusRatingError("");
+      setListRatingError(null);
       try {
         const result = await api.reviewCard(
           card.course_id,
@@ -348,6 +379,7 @@ export function DailyReviewHub({
         setReviewedCount((previous) => previous + 1);
         pendingFocusRef.current = cardIndex;
         setFocusRestoreTick((tick) => tick + 1);
+        setStatusState("saved");
         announceStatus(
           `Saved “${rating}”. ${describeSchedule(result.schedule)}`,
         );
@@ -357,7 +389,13 @@ export function DailyReviewHub({
           return;
         }
         setStatusMessage("");
-        setRatingError(errorMessage(reason));
+        setStatusState("idle");
+        const message = errorMessage(reason);
+        if (mode === "list") {
+          setListRatingError({ cardKey: cardKey(card), message });
+        } else {
+          setFocusRatingError(message);
+        }
         return;
       } finally {
         if (queueEpochRef.current === rateEpoch) {
@@ -391,7 +429,7 @@ export function DailyReviewHub({
       if (!rating) return;
       if (!isRevealed || ratingBusy || ratingInFlightRef.current) return;
       event.preventDefault();
-      void handleRateCard(activeCard, rating, 0);
+      void handleRateCard(activeCard, rating, 0, "focus");
     }
 
     window.addEventListener("keydown", handleKeyDown);
@@ -405,12 +443,79 @@ export function DailyReviewHub({
     handleRateCard,
   ]);
 
-  function resolveCourseTitle(card: DailyReviewCard): string {
-    return (
+  const resolveCourseTitle = useCallback(
+    (card: DailyReviewCard): string =>
       card.course_title ||
       courseById.get(card.course_id)?.title ||
-      card.course_id
-    );
+      card.course_id,
+    [courseById],
+  );
+
+  const exportableCards = useMemo<ExportableFlashcard[]>(
+    () =>
+      activeEntries.map(({ card, bucket }) => ({
+        card_id: card.card_id,
+        course_id: card.course_id,
+        course_title: resolveCourseTitle(card),
+        lesson_id: card.lesson_id,
+        lesson_title: card.lesson_title,
+        front: card.front,
+        back: card.back,
+        learning_objective_ids: card.learning_objective_ids,
+        bucket: bucket === "Due now" ? "due" : "new",
+        schedule: card.schedule,
+      })),
+    [activeEntries, resolveCourseTitle],
+  );
+
+  const exportScopeLabel = selectedCourseId
+    ? `Daily review — ${courseById.get(selectedCourseId)?.title || selectedCourseId}`
+    : selectedTrack
+      ? `Daily review — ${selectedTrack.title}`
+      : "Daily review (all enrolled courses)";
+
+  const exportFilenameBase = selectedCourseId
+    ? `daily-review-${selectedCourseId}`
+    : selectedTrack
+      ? `daily-review-${selectedTrack.id}`
+      : "daily-review";
+
+  const exportScopeNote =
+    activeEntries.length > 0
+      ? isCappedBatch
+        ? `Export includes the ${activeEntries.length} active ${activeEntries.length === 1 ? "card" : "cards"} loaded in this batch (${totalActive} total active remaining). Scheduled-later cards can be exported from each course’s Review queue.`
+        : `Export includes the ${activeEntries.length} active ${activeEntries.length === 1 ? "card" : "cards"} shown here (due and not yet reviewed). Scheduled-later cards can be exported from each course’s Review queue.`
+      : totalActive > 0
+        ? `Current batch is finished (${totalActive} more active ${totalActive === 1 ? "card remains" : "cards remain"}). Load the next batch to export remaining active cards.${summaryCounts.upcoming > 0 ? " Scheduled-later cards can be exported from each course’s Review queue." : ""}`
+        : summaryCounts.upcoming > 0
+          ? `Export is unavailable here because all active cards are caught up. Export ${summaryCounts.upcoming === 1 ? "1 scheduled-later card" : `${summaryCounts.upcoming} scheduled-later cards`} from each course’s Review queue.`
+          : "";
+
+  function handleExport(format: "tsv" | "json") {
+    if (exportableCards.length === 0) return;
+    setFocusRatingError("");
+    setListRatingError(null);
+    const metadata = {
+      scope_label: isCappedBatch
+        ? `${exportScopeLabel} — active batch (${exportableCards.length} of ${totalActive} active)`
+        : exportScopeLabel,
+      limitations: buildFlashcardExportLimitations(queue?.limitations),
+    };
+    const ok =
+      format === "tsv"
+        ? downloadFlashcardsTsv(exportFilenameBase, exportableCards, metadata)
+        : downloadFlashcardsJson(exportFilenameBase, exportableCards, metadata);
+    if (ok) {
+      const count = exportableCards.length;
+      const formatLabel = format === "tsv" ? "Anki TSV" : "JSON";
+      setStatusState("saved");
+      announceStatus(
+        `Exported ${count} ${count === 1 ? "card" : "cards"} as ${formatLabel}.`,
+      );
+    } else {
+      setStatusState("failed");
+      announceStatus("Export failed.");
+    }
   }
 
   const hasFilters = Boolean(selectedCourseId || selectedTrackId);
@@ -469,7 +574,9 @@ export function DailyReviewHub({
                         }
                       }
                       setStatusMessage("");
-                      setRatingError("");
+                      setStatusState("idle");
+                      setFocusRatingError("");
+                      setListRatingError(null);
                     }}
                   >
                     <option value="">All degree tracks</option>
@@ -491,7 +598,9 @@ export function DailyReviewHub({
                     pendingBatchFocusRef.current = false;
                     setSelectedCourseId(event.currentTarget.value);
                     setStatusMessage("");
-                    setRatingError("");
+                    setStatusState("idle");
+                    setFocusRatingError("");
+                    setListRatingError(null);
                   }}
                 >
                   <option value="">All enrolled courses</option>
@@ -511,7 +620,9 @@ export function DailyReviewHub({
                       setSelectedTrackId("");
                       setSelectedCourseId("");
                       setStatusMessage("");
-                      setRatingError("");
+                      setStatusState("idle");
+                      setFocusRatingError("");
+                      setListRatingError(null);
                       (
                         trackFilterRef.current ?? courseFilterRef.current
                       )?.focus();
@@ -581,20 +692,6 @@ export function DailyReviewHub({
                 </div>
               )}
 
-              <p
-                className="copy-status review-hub-status"
-                aria-live="polite"
-                aria-atomic="true"
-                data-state={statusMessage ? "saved" : "idle"}
-              >
-                {statusMessage}
-              </p>
-              {ratingError && (
-                <p role="alert" className="error">
-                  {ratingError}
-                </p>
-              )}
-
               <section className="card" aria-labelledby="daily-review-heading">
                 <h2 id="daily-review-heading">Active review queue</h2>
                 <p className="notice">{queue.limitations}</p>
@@ -605,24 +702,68 @@ export function DailyReviewHub({
                   </details>
                 )}
 
-                {activeEntries.length > 0 && (
-                  <div className="review-focus-toolbar">
-                    <button
-                      type="button"
-                      aria-pressed={focusMode}
-                      onClick={() => {
-                        setFocusMode((previous) => !previous);
-                        setRevealedCardKey(null);
-                      }}
-                    >
-                      Focus mode
-                    </button>
-                    <span className="muted">
-                      {focusMode
-                        ? "Showing one active card at a time with keyboard shortcuts."
-                        : "Showing the full list of active cards across courses."}
-                    </span>
-                  </div>
+                <div className="review-focus-toolbar">
+                  {activeEntries.length > 0 && (
+                    <>
+                      <button
+                        type="button"
+                        aria-pressed={focusMode}
+                        onClick={() => {
+                          setFocusMode((previous) => !previous);
+                          setRevealedCardKey(null);
+                          setStatusMessage("");
+                          setStatusState("idle");
+                          setFocusRatingError("");
+                          setListRatingError(null);
+                        }}
+                      >
+                        Focus mode
+                      </button>
+                      <span className="muted">
+                        {focusMode
+                          ? "Showing one active card at a time with keyboard shortcuts."
+                          : "Showing the full list of active cards across courses."}
+                      </span>
+                    </>
+                  )}
+                  <button
+                    type="button"
+                    disabled={exportableCards.length === 0}
+                    aria-describedby={
+                      exportScopeNote ? exportScopeNoteId : undefined
+                    }
+                    onClick={() => handleExport("tsv")}
+                  >
+                    Export cards (.tsv)
+                  </button>
+                  <button
+                    type="button"
+                    disabled={exportableCards.length === 0}
+                    aria-describedby={
+                      exportScopeNote ? exportScopeNoteId : undefined
+                    }
+                    onClick={() => handleExport("json")}
+                  >
+                    Export queue (.json)
+                  </button>
+                </div>
+                {exportScopeNote && (
+                  <p id={exportScopeNoteId} className="muted">
+                    {exportScopeNote}
+                  </p>
+                )}
+                <p
+                  className="copy-status review-hub-status"
+                  aria-live="polite"
+                  aria-atomic="true"
+                  data-state={statusState}
+                >
+                  {statusMessage}
+                </p>
+                {topLevelRatingError && (
+                  <p role="alert" className="error">
+                    {topLevelRatingError}
+                  </p>
                 )}
 
                 {activeEntries.length === 0 ? (
@@ -729,7 +870,7 @@ export function DailyReviewHub({
                           showShortcuts
                           suppressFeedback
                           onRate={(rating) =>
-                            handleRateCard(activeEntry.card, rating, 0)
+                            handleRateCard(activeEntry.card, rating, 0, "focus")
                           }
                         />
                       </div>
@@ -788,9 +929,14 @@ export function DailyReviewHub({
                               enabled={!ratingBusy}
                               suppressFeedback
                               onRate={(rating) =>
-                                handleRateCard(card, rating, index)
+                                handleRateCard(card, rating, index, "list")
                               }
                             />
+                            {listRatingError?.cardKey === key && (
+                              <p role="alert" className="error">
+                                {listRatingError.message}
+                              </p>
+                            )}
                           </details>
                         </li>
                       );
