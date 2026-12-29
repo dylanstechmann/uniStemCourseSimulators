@@ -667,9 +667,12 @@ def test_multiprocessing_and_fallback_equivalence_and_help_text(
     def _forbid_pool(*args, **kwargs):
         raise AssertionError("ProcessPoolExecutor should not be constructed for unimportable spawn module")
 
-    monkeypatch.setattr(waa, "ProcessPoolExecutor", _forbid_pool)
-    monkeypatch.setattr(waa.multiprocessing, "get_start_method", lambda allow_none=False: "spawn")
-    assert waa.audit(tmp_path, workers=2) == seq_result
+    with monkeypatch.context() as mp:
+        mp.setattr(waa, "__name__", "_unimportable_worked_arithmetic_audit")
+        mp.setattr(waa, "ProcessPoolExecutor", _forbid_pool)
+        mp.setattr(waa.multiprocessing, "get_start_method", lambda allow_none=False: "spawn")
+        assert waa._is_importable_in_worker(waa.__name__) is False
+        assert waa.audit(tmp_path, workers=2) == seq_result
 
     # Default workers respects sched_getaffinity when present and caps at 16
     if hasattr(waa.os, "sched_getaffinity"):

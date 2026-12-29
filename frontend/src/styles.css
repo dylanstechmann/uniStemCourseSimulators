@@ -516,7 +516,7 @@ button {
   font-weight: 650;
   min-height: 44px;
 }
-button:hover:not(:disabled):not([aria-disabled="true"]) {
+button:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--wash);
 }
 button:disabled,
@@ -529,7 +529,7 @@ button.primary {
   border-color: var(--primary-bg);
   color: var(--primary-ink);
 }
-button.primary:hover:not(:disabled):not([aria-disabled="true"]) {
+button.primary:hover:where(:not(:disabled, [aria-disabled="true"])) {
   background: var(--primary-hover);
   border-color: var(--primary-hover);
 }
