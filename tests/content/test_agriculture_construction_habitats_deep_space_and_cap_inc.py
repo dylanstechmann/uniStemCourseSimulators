@@ -125,9 +125,10 @@ def test_manifest_version_history_lesson_19_and_assessment() -> None:
         "0.16.0",
         "0.16.1",
     ]
-    assert "deep-space" in MANIFEST["history"][-6]["summary"].lower()
-    assert "fleet-relief" in MANIFEST["history"][-6]["summary"].lower()
-    assert "sustainability" in MANIFEST["history"][-6]["summary"].lower()
+    history_by_version = {entry["version"]: entry for entry in MANIFEST["history"]}
+    assert "deep-space" in history_by_version["0.12.0"]["summary"].lower()
+    assert "fleet-relief" in history_by_version["0.12.0"]["summary"].lower()
+    assert "sustainability" in history_by_version["0.12.0"]["summary"].lower()
     for rel_path in (DEEP_SPACE_RESOURCE, SITE_SUMMARY_RESOURCE, CAP_INC_RESOURCE):
         assert rel_path in MANIFEST["learner_resources"]
     assert len(MANIFEST["learner_resources"]) == 28

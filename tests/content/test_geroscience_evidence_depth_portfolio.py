@@ -114,8 +114,9 @@ def test_manifest_version_schedule_lesson_23_and_archived_snapshot() -> None:
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
-    assert MANIFEST["history"][-6]["version"] == "0.9.0"
-    assert "evidence" in MANIFEST["history"][-6]["summary"].lower()
+    history_by_version = {entry["version"]: entry for entry in MANIFEST["history"]}
+    assert "0.9.0" in history_by_version
+    assert "evidence" in history_by_version["0.9.0"]["summary"].lower()
     assert COVERAGE_RESOURCE in MANIFEST["learner_resources"]
     assert all((COURSE / path).is_file() for path in MANIFEST["learner_resources"])
 

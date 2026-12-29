@@ -120,8 +120,9 @@ def test_manifest_version_history_lesson_18_and_assessment() -> None:
         "0.16.0",
         "0.16.1",
     ]
-    assert "operations allocation" in MANIFEST["history"][-7]["summary"].lower()
-    assert "sustainability" in MANIFEST["history"][-7]["summary"].lower()
+    history_by_version = {entry["version"]: entry for entry in MANIFEST["history"]}
+    assert "operations allocation" in history_by_version["0.11.0"]["summary"].lower()
+    assert "sustainability" in history_by_version["0.11.0"]["summary"].lower()
     for rel_path in (
         SITE_SUMMARY_RESOURCE,
         HUMANOID_GAPS_RESOURCE,

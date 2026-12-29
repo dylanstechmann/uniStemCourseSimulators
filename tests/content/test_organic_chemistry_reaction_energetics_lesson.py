@@ -77,17 +77,25 @@ def test_rate_statements_match_transition_state_theory():
 def test_worked_example_matches_an_independent_profile_calculation():
     reactant, product = boltzmann(0, -20)
     products = product / reactant
+    rt_si = 6.02214076e23 * 1.380649e-23 * 298 / 1000  # exact SI R*T at 298 K (2.4777 kJ/mol)
+    rate_unrounded = PREFACTOR * math.exp(-96 / RT)
+    rate_si = PREFACTOR * math.exp(-96 / rt_si)
+    rate_from_stated = PREFACTOR * math.exp(-96 / round(rt_si, 4))
+    assert rate_from_stated == pytest.approx(rate_unrounded, rel=0.003)
+    assert rate_from_stated == pytest.approx(rate_si, rel=0.001)
+    rate_text = f"{rate_from_stated * 1e5:.2f} × 10⁻⁵ s⁻¹"
     faster = half_life(96 - 0.70 * 30)
     capture = PREFACTOR * math.exp(-(68 - 60) / RT)
     stated(
-        f"K = e^(20/2.48) ≈ {products / 1e3:.1f} × 10³", "= 9.25 × 10⁻⁵ s⁻¹",
+        f"K = e^(20/2.48) ≈ {products / 1e3:.1f} × 10³",
+        f"k = {PREFACTOR / 1e12:.2f} × 10¹² × e^(−96/{rt_si:.4f}) = {rate_text}",
         f"ln 2/k ≈ {round(half_life(96), -2):.0f} s, about {half_life(96) / 3600:.1f} hours",
         f"half-life falls to about {faster:.1f} s", f"near {capture / 1e11:.1f} × 10¹¹ s⁻¹",
     )
     worked = next(
         lesson for module in MANIFEST["modules"] for lesson in module["lessons"] if lesson["id"] == "organic-chemistry-21"
     )["worked_example"]
-    assert "K ≈ 3.2 × 10³" in worked and "9.25 × 10⁻⁵ s⁻¹" in worked and "about 1.6 s" in worked
+    assert f"K ≈ {products / 1e3:.1f} × 10³" in worked and rate_text in worked and f"about {faster:.1f} s" in worked
 
 
 def test_rate_determining_item_is_a_profile_where_the_largest_climb_misleads():

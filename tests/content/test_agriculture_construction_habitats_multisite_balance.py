@@ -158,8 +158,9 @@ def test_manifest_version_history_lesson_and_assessment() -> None:
         "0.16.0",
         "0.16.1",
     ]
-    assert "multi-site settlement bottlenecks" in MANIFEST["history"][-8]["summary"].lower()
-    assert "sustainability" in MANIFEST["history"][-8]["summary"].lower()
+    history_by_version = {entry["version"]: entry for entry in MANIFEST["history"]}
+    assert "multi-site settlement bottlenecks" in history_by_version["0.10.0"]["summary"].lower()
+    assert "sustainability" in history_by_version["0.10.0"]["summary"].lower()
     assert SUMMARY_RESOURCE in MANIFEST["learner_resources"]
     assert BALANCE_RESOURCE in MANIFEST["learner_resources"]
     assert len(MANIFEST["learner_resources"]) == 28

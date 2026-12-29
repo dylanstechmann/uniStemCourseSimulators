@@ -98,8 +98,9 @@ def test_manifest_version_history_lesson_23_placement_objectives_and_assessment(
         "0.14.0", "0.15.0", "0.16.0",
         "0.16.1",
     ]
-    assert "lineage" in MANIFEST["history"][-2]["summary"].lower()
-    assert "intensity" in MANIFEST["history"][-2]["summary"].lower()
+    history_by_version = {entry["version"]: entry for entry in MANIFEST["history"]}
+    assert "lineage" in history_by_version["0.16.0"]["summary"].lower()
+    assert "intensity" in history_by_version["0.16.0"]["summary"].lower()
 
     all_lessons = [lesson for module in MANIFEST["modules"] for lesson in module["lessons"]]
     ids = [lesson["id"] for lesson in all_lessons]
@@ -371,7 +372,7 @@ def test_source_map_registry_crosswalk_and_syllabus_tokens() -> None:
     assert "crop-yield" in mit["third_party_notes"] and "suitability" in mit["third_party_notes"]
     assert f"{CID}-module-4" in mit["mapped_modules"]
     sources = (ROOT / "content/SOURCES_AND_LICENSES.md").read_text(encoding="utf-8")
-    assert "version 0.16.1" in sources
+    assert "version 0.16.0" in sources
     assert "crop-yield" in sources and "new-technologies-and-practices" in sources
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
     for token in ("143.5897", "30.1282", "no standard error", "Lesson 23", "C>A>B>D"):

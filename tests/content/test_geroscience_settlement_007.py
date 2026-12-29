@@ -139,8 +139,9 @@ def test_manifest_version_schedule_lesson_26_and_archived_snapshots() -> None:
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
-    assert MANIFEST["history"][-3]["version"] == "0.12.0"
-    assert "recalibration" in MANIFEST["history"][-3]["summary"].lower()
+    history_by_version = {entry["version"]: entry for entry in MANIFEST["history"]}
+    assert "0.12.0" in history_by_version
+    assert "recalibration" in history_by_version["0.12.0"]["summary"].lower()
     assert VC_RESOURCE in MANIFEST["learner_resources"]
     assert COVERAGE_RESOURCE in MANIFEST["learner_resources"]
     assert len(MANIFEST["learner_resources"]) == 9

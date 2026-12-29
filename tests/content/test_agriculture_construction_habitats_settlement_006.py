@@ -144,9 +144,10 @@ def test_manifest_version_history_lesson_21_and_assessment() -> None:
         "0.16.0",
         "0.16.1",
     ]
-    assert "radiator" in MANIFEST["history"][-4]["summary"].lower()
-    assert "storm-resilience" in MANIFEST["history"][-4]["summary"].lower()
-    assert "sustainability" in MANIFEST["history"][-4]["summary"].lower()
+    history_by_version = {entry["version"]: entry for entry in MANIFEST["history"]}
+    assert "radiator" in history_by_version["0.14.0"]["summary"].lower()
+    assert "storm-resilience" in history_by_version["0.14.0"]["summary"].lower()
+    assert "sustainability" in history_by_version["0.14.0"]["summary"].lower()
 
     for rel_path in (
         SITE_SUMMARY_RESOURCE,

@@ -128,8 +128,9 @@ def test_manifest_version_history_lesson_and_assessment() -> None:
         "0.16.0",
         "0.16.1",
     ]
-    assert "settlement resource balance" in MANIFEST["history"][-9]["summary"].lower()
-    assert "sustainability" in MANIFEST["history"][-9]["summary"].lower()
+    history_by_version = {entry["version"]: entry for entry in MANIFEST["history"]}
+    assert "settlement resource balance" in history_by_version["0.9.0"]["summary"].lower()
+    assert "sustainability" in history_by_version["0.9.0"]["summary"].lower()
     assert RESOURCE in MANIFEST["learner_resources"]
     assert all((COURSE / path).is_file() for path in MANIFEST["learner_resources"])
 

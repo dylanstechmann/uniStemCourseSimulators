@@ -1,37 +1,63 @@
 #!/usr/bin/env python3
 """Check that the arithmetic shown to learners agrees with itself and with the stored answer keys.
 
-Two checks run over the committed course packages:
+Four checks run over the committed course packages:
 
-1. equation: when both sides of an ``=`` or ``≈`` are plain numbers (functions, powers, units and simple LaTeX
+1. ``equation``: when both sides of an ``=`` or ``≈`` are plain numbers (functions, powers, units and simple LaTeX
    are understood), both sides are evaluated and compared. The allowance comes from the digits on display, so
    ``2.0 / 3.0 = 0.67`` passes and ``2.0 / 3.0 = 0.76`` does not.
-2. key: the worked solution of a numeric item must arrive at the stored answer key within its tolerance.
+2. ``key``: the worked solution of a numeric item must arrive at the stored answer key within its effective tolerance
+   (absolute ``tolerance`` plus ``relative_tolerance * abs(answer)``), respecting unit conversions for ``unit``.
+3. ``hint``: deterministic spec check flagging hints that appear truncated at a decimal point relative to the solution.
+4. ``tolerance``: deterministic spec check verifying non-integer numeric items (including ``data_interpretation``
+   ``field_specs`` and ``randomization.variants``) accept 4-significant-figure rounding unless tighter precision is
+   stated in the prompt or ``significant_figures`` is set.
 
 An equation containing a symbol the tool does not recognise is skipped, never guessed at. The tool cannot tell
 whether the right formula was chosen, whether a source supports a claim, or whether a course is any good. A clean
 run is evidence of consistent arithmetic only; it is not a subject-matter review.
 
-    python tools/worked_arithmetic_audit.py            # print findings
-    python tools/worked_arithmetic_audit.py --check    # exit 1 on a finding that is not a recorded exception
-    python tools/worked_arithmetic_audit.py --json     # machine-readable findings
+Recorded exceptions live in ``tools/worked_arithmetic_exceptions.json`` with schema:
+
+    {"exceptions": [{"course": "<course-id>", "location": "<location>", "detail": "<detail>"}]}
+
+Only prose findings (``equation`` and ``key``) consult recorded exceptions. Deterministic spec findings (``hint`` and
+``tolerance``) are never suppressed by the exception file. Any recorded exception that does not match a current prose
+finding is reported as stale and fails ``--check``.
+
+    python tools/worked_arithmetic_audit.py                   # print findings
+    python tools/worked_arithmetic_audit.py --check           # exit 1 on unexplained findings, spec violations, or stale exceptions
+    python tools/worked_arithmetic_audit.py --json            # print totals, recorded/stale exceptions, and findings as JSON
+    python tools/worked_arithmetic_audit.py --course <id>     # scope audit, totals, findings, and exceptions to one course
 """
 from __future__ import annotations
 
 import argparse
+import importlib.machinery
+import importlib.util
 import json
 import math
+import multiprocessing
+import os
+import pickle
 import re
 import sys
 from collections import Counter
+from concurrent.futures import BrokenExecutor, ProcessPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 COURSES = ROOT / "content" / "courses"
 EXCEPTIONS = ROOT / "tools" / "worked_arithmetic_exceptions.json"
+PROSE_EXCEPTION_KINDS = frozenset({"equation", "key"})
 
 SUPERSCRIPTS = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻", "0123456789+-")
+_THIN_SPACE_REPLACEMENTS = (("\u2009", " "), ("\u202f", " "), ("\xa0", " "), ("\u200a", " "))
+_SYMBOL_REPLACEMENTS = (
+    ("×", "*"), ("·", "*"), ("⋅", "*"), ("−", "-"), ("÷", "/"), ("√", " sqrt"), ("≃", "≈"), ("½", "(1/2)"),
+)
+
 FUNCTIONS = {
     "sqrt": math.sqrt, "exp": math.exp, "ln": math.log, "log10": math.log10, "log2": math.log2, "log": math.log10,
     "sin": math.sin, "cos": math.cos, "tan": math.tan, "arcsin": math.asin, "arccos": math.acos, "arctan": math.atan,
@@ -65,8 +91,12 @@ UNITS |= set(
     "pcm percent million billion CPM arcsec bm molecules".split())
 
 TOKEN = re.compile(
-    r"(?P<num>\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|\.\d+)|(?P<pow>\*\*)|(?P<op>[*/+\-()])|(?P<eq>[=≈])|(?P<const>π)"
-    r"|(?P<word>(?:(?!π)[^\W\d])(?:(?!π)[\w'′])*)|(?P<pct>[%‰°])|(?P<space>\s+)|(?P<other>.)", re.S)
+    r"(?P<space>\s+)"
+    r"|(?P<word>[A-Za-z_][A-Za-z0-9_'′]*(?![^\Wπ]|['′])|[^\W\dπ](?:[^\Wπ]|['′])*)"
+    r"|(?P<num>\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|\.\d+)"
+    r"|(?P<pow>\*\*)|(?P<op>[*/+\-()])|(?P<eq>[=≈])|(?P<const>π)|(?P<pct>[%‰°])|(?P<other>.)",
+    re.S,
+)
 # Punctuation that can stand next to a complete expression. Everything else (|, ±, ∫, …) makes it unreadable.
 BOUNDARY = set(",;.:!?\"“”‘’—→⇒<>≤≥≪≫~\n[]{}…✓✗&")
 NATURAL_WORD = re.compile(r"[a-z]{2,}|[A-Z][a-z]{2,}|[A-Z]{3,}")
@@ -91,11 +121,104 @@ PRECISION_WORDING = re.compile(
     re.I,
 )
 
+# Pre-compiled patterns for LaTeX, Markdown, normalisation, and parsing.
+_UPRIGHT_RE = re.compile(
+    r"\\(?:mathrm|text|operatorname|textrm|mbox|rm|mathsf)\s*\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}|\\[A-Za-z]+"
+)
+_BARE_LETTER_RE = re.compile(r"(?<![A-Za-z])(?!e\s*\^)([A-Za-z])(?![A-Za-z])")
+_DTCFRAC_RE = re.compile(r"\\(?:d|t|c)frac(?![A-Za-z])")
+_FRAC_DIGITS_RE = re.compile(r"\\frac\s*(\d)\s*(\d)")
+_BRACE_COMMA_RE = re.compile(r"(?<=\d)\{,\}(?=\d)")
+_STYLE_DELIM_RE = re.compile(
+    r"\\(?:left|right|bigl|bigr|Bigl|Bigr|big|Big|bigg|Bigg|displaystyle|textstyle|limits|nolimits)(?![A-Za-z])\.?"
+)
+_MU_TEXT_RE = re.compile(r"\\mu\s*\\(?:mathrm|text|rm)\s*\{\s*")
+_SQRT_OPT_RE = re.compile(r"\\sqrt\s*\[(\d+)\]")
+_WRAPPER_COMMANDS = (
+    "\\mathrm", "\\text", "\\operatorname", "\\mathbf", "\\textbf", "\\boldsymbol", "\\mathit", "\\textit",
+    "\\boxed", "\\rm", "\\mathsf", "\\textrm", "\\mbox",
+)
+_EXPAND_PATTERNS: dict[str, re.Pattern[str]] = {
+    cmd: re.compile(re.escape(cmd) + r"(?![A-Za-z])")
+    for cmd in (*_WRAPPER_COMMANDS, "\\nthroot", "\\sqrt", "\\frac")
+}
+_THIN_SPACE_MUL_RE = re.compile(
+    r"(?<=[\d)}])\s*\\[,;:!]\s*(?=\(\s*[-+]?[\d.(])(?!\(\s*[-+]?[\d.,{}]+\s*(?:\\?%|\\?[A-Za-zµμΩ°])[^()^+*]*\))"
+)
+_CIRC_RE = re.compile(r"\^\s*(?:\{\s*\\circ\s*\}|\\circ)")
+_LATEX_LOG_BASE_RE = re.compile(r"\\log\s*_\s*(?:\{\s*(10|2)\s*\}|(2))")
+_ALIGN_EQ_RE = re.compile(r"\\\\\s*(?:\[[^\]]*\])?\s*&?\s*(?==|\\approx)")
+_LATEX_SYMBOL_MAP = {
+    "\\\\": " ; ",
+    "&": " ",
+    "\\times": "*",
+    "\\cdot": "*",
+    "\\div": "/",
+    "\\approx": "≈",
+    "\\simeq": "≈",
+    "\\cong": "≈",
+    "\\%": "%",
+    "\\pi": "π",
+    "\\mu": "μ",
+    "\\Omega": "Ω",
+    "\\pm": "±",
+    "\\$": " unreadable_cmd ",
+    "\\,": " ",
+    "\\;": " ",
+    "\\:": " ",
+    "\\!": "",
+    "\\ ": " ",
+    "~": " ",
+}
+_LATEX_SYMBOL_RE = re.compile(
+    r"\\\\|&|~|\\(?:times|cdot|div|approx|simeq|cong|pi|mu|Omega|pm)(?![A-Za-z])|\\[%$,;:! ]"
+)
+_LATEX_REL_RE = re.compile(
+    r"\\(?:q?quad|implies|Rightarrow|rightarrow|to|Longrightarrow|le|leq|ge|geq|ll|gg|lt|gt|ne|neq|sim|propto)(?![A-Za-z])"
+)
+_LATEX_FUNC_RE = re.compile(
+    r"\\(exp|ln|log|sin|cos|tan|arcsin|arccos|arctan|sinh|cosh|tanh)(?![A-Za-z])"
+)
+_LATEX_SUB_RE = re.compile(r"_\s*\{([^{}]*)\}")
+_NON_WORD_RE = re.compile(r"\W+")
+_LATEX_SUP_RE = re.compile(r"\^\s*\{([^{}]*)\}")
+_LATEX_UNKNOWN_CMD_RE = re.compile(r"\\[A-Za-z]+")
+
+_MD_FENCE_RE = re.compile(r"```.*?```", re.S)
+_MD_MATH_SPLIT_RE = re.compile(r"(\$\$.+?\$\$|\$[^$\n]+?\$)", re.S)
+_MD_LINK_RE = re.compile(r"\]\([^)\s]*\)")
+_MD_PIPE_RE = re.compile(r"(?m)(?<!\|)\|(?!\|)")
+
+_NORM_THOUSANDS_RE = re.compile(r"(?<=\d),(?=\d{3}(?!\d))")
+_NORM_FOLD_END_RE = re.compile(r"(?<=\d)×(?=[\s,.;:!?)]|$)(?!\s*[\d(])")
+_NORM_FOLD_SIGN_RE = re.compile(r"(?<=\d)\s*(?:×|\*)(?=\s*\(\s*[+~])")
+_NORM_FOLD_DB_RE = re.compile(r"(?<=\d)\s*(?:×|\*)(?=\s*\(\s*[-+−]?[\d.]+\s*dB)")
+_NORM_X_MUL_RE = re.compile(r"(?<=\d)\s+x\s+(?=\d)")
+_NORM_STRESS_LABEL_RE = re.compile(r"(_\w+,\w+)=[-−]?\d+(?=\s*=)")
+_NORM_SUB_COMMA_RE = re.compile(r"(_\w+),(?=\w)")
+_NORM_PER_DAYS_RE = re.compile(r"(?<=[A-Za-z])/\d+ (?=d\b|days\b)")
+_NORM_HALF_POW_RE = re.compile(r"\^1/2\b")
+_NORM_UNIT_NEG_EXP_RE = re.compile(r"(?<=\d )(s|min|h|d|K|m|M|cm|mm|mol|L|kg)[-−](\d)\b(?!\s*[\d.(*/×])")
+_NORM_SUPER_RE = re.compile(r"([⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)")
+_NORM_LOG_BASE_RE = re.compile(r"\blog_?(10|2)(?=\s*\()|\blog_?(10|2)\b")
+_NORM_LOG10_SUB_RE = re.compile(r"\blog₁₀")
+_NORM_LOG2_SUB_RE = re.compile(r"\blog₂")
+_NORM_NUM_HYPHEN_WORD_RE = re.compile(r"(?<=\d)-(?=[A-Za-z]{2,})")
+
+_VOWEL_RE = re.compile(r"[aeiouyAEIOUY]")
+_WS_RE = re.compile(r"\s+")
+_VARIANCE_E2_RE = re.compile(r"e\*\*\(?2\)?")
+_WHOLE_INT_RE = re.compile(r"[-+]?\s*(\d+)(?![\d.])")
+_SYMBOL_UNIT_RE = re.compile(r"\W*[A-Za-z]|mg")
+_TIME_FACTORS = frozenset({60.0, 3600.0, 24.0, 86400.0})
+SHARE = re.compile(r"\b(\w+) (?:out )?of (?:the )?(\w+)\b")
+
+
 class Unreadable(Exception):
     """The tokens do not form a purely numeric expression."""
 
 
-@dataclass
+@dataclass(slots=True)
 class Token:
     kind: str
     value: str
@@ -103,7 +226,10 @@ class Token:
     spaced: bool
 
 
-@dataclass
+_END_TOKEN = Token("end", "", -1, True)
+
+
+@dataclass(slots=True)
 class Node:
     """A small expression tree. ``half`` is half of the last displayed digit of a literal."""
 
@@ -111,12 +237,18 @@ class Node:
     value: object = None
     children: list = field(default_factory=list)
     half: float = 0.0
+    ambiguous: bool = False
 
     def literals(self):
         if self.kind == "num":
             yield self
         for child in self.children:
             yield from child.literals()
+
+    def has_ambiguous(self) -> bool:
+        if self.ambiguous:
+            return True
+        return any(child.has_ambiguous() for child in self.children)
 
     def evaluate(self, log=math.log10, degrees=False):
         kids = [child.evaluate(log, degrees) for child in self.children]
@@ -125,9 +257,9 @@ class Node:
         if self.kind == "neg":
             return -kids[0]
         if self.kind == "call":
-            if degrees and self.half and self.value in (math.sin, math.cos, math.tan):
+            if degrees and self.ambiguous and self.value in (math.sin, math.cos, math.tan):
                 kids = [math.radians(kids[0])]
-            return (log if self.value is math.log10 and self.half else self.value)(*kids)
+            return (log if self.value is math.log10 and self.ambiguous else self.value)(*kids)
         left, right = kids
         if self.kind == "+":
             return left + right
@@ -194,8 +326,14 @@ def _argument(text: str, start: int):
     raise ValueError("unsupported argument")
 
 
-def _expand(text: str, command: str, arity: int, render) -> str:
-    pattern = re.compile(re.escape(command) + r"(?![A-Za-z])")
+def _expand(text: str, command: str, arity: int, render, pattern: re.Pattern[str] | None = None) -> str:
+    if command not in text:
+        return text
+    if pattern is None:
+        pattern = _EXPAND_PATTERNS.get(command)
+        if pattern is None:
+            pattern = re.compile(re.escape(command) + r"(?![A-Za-z])")
+            _EXPAND_PATTERNS[command] = pattern
     while (match := pattern.search(text)):
         try:
             position, arguments = match.end(), []
@@ -210,55 +348,116 @@ def _expand(text: str, command: str, arity: int, render) -> str:
 
 def _mark_variables(text: str) -> str:
     """Prime every bare letter: in math mode "25 K" is 25 times K, while "25 \\text{ K}" is a temperature."""
-    upright = re.compile(r"\\(?:mathrm|text|operatorname|textrm|mbox|rm|mathsf)\s*\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}|\\[A-Za-z]+")
+    if "\\" not in text:
+        return _BARE_LETTER_RE.sub(r"\1′", text)
     pieces, last = [], 0
-    for match in upright.finditer(text):
-        pieces += [re.sub(r"(?<![A-Za-z])(?!e\s*\^)([A-Za-z])(?![A-Za-z])", r"\1′", text[last:match.start()]), match.group()]
+    for match in _UPRIGHT_RE.finditer(text):
+        pieces.append(_BARE_LETTER_RE.sub(r"\1′", text[last:match.start()]))
+        pieces.append(match.group())
         last = match.end()
-    return "".join(pieces) + re.sub(r"(?<![A-Za-z])(?!e\s*\^)([A-Za-z])(?![A-Za-z])", r"\1′", text[last:])
+    pieces.append(_BARE_LETTER_RE.sub(r"\1′", text[last:]))
+    return "".join(pieces)
+
+
+def _pad_body(body: str) -> str:
+    return f" {body} "
+
+
+def _render_nthroot(degree: str, body: str) -> str:
+    return f" (({body})**(1/{degree}))"
+
+
+def _render_sqrt(body: str) -> str:
+    return f" sqrt({body})"
+
+
+def _render_frac(top: str, bottom: str) -> str:
+    return f" (({top})/({bottom}))"
+
+
+def _replace_latex_log(match: re.Match[str]) -> str:
+    return " log" + (match.group(1) or match.group(2)) + " "
+
+
+def _replace_latex_symbol(match: re.Match[str]) -> str:
+    return _LATEX_SYMBOL_MAP[match.group(0)]
+
+
+def _replace_latex_sub(match: re.Match[str]) -> str:
+    return "_" + _NON_WORD_RE.sub("", match.group(1)) + "_"
 
 
 def latex_to_plain(text: str) -> str:
     """Rewrite the LaTeX subset used in the lessons as the plain notation used in question banks."""
-    text = re.sub(r"\\(?:d|t|c)frac(?![A-Za-z])", r"\\frac", text)
-    text = re.sub(r"\\frac\s*(\d)\s*(\d)", r"\\frac{\1}{\2}", text)
-    text = re.sub(r"(?<=\d)\{,\}(?=\d)", "", text)
-    text = re.sub(r"\\(?:left|right|bigl|bigr|Bigl|Bigr|big|Big|bigg|Bigg|displaystyle|textstyle|limits|nolimits)(?![A-Za-z])\.?",
-                  "", text)
-    text = re.sub(r"\\mu\s*\\(?:mathrm|text|rm)\s*\{\s*", r"\\mathrm{μ", text)
-    text = _mark_variables(text)
-    text = re.sub(r"\\sqrt\s*\[(\d+)\]", r"\\nthroot{\1}", text)
-    for command in ("\\mathrm", "\\text", "\\operatorname", "\\mathbf", "\\textbf", "\\boldsymbol", "\\mathit", "\\textit",
-                    "\\boxed", "\\rm", "\\mathsf", "\\textrm", "\\mbox"):
-        text = _expand(text, command, 1, lambda body: " " + body + " " if not body.startswith("μ") else " " + body + " ")
-    text = _expand(text, "\\nthroot", 2, lambda degree, body: f" (({body})**(1/{degree}))")
-    text = _expand(text, "\\sqrt", 1, lambda body: f" sqrt({body})")
-    text = _expand(text, "\\frac", 2, lambda top, bottom: f" (({top})/({bottom}))")
-    # A thin space before a bracketed number is a product, as in "0.023\\,(30000)^{0.8}"; before a bracketed quantity
-    # with a unit or a percent sign, as in "0.500\\,(50.0\\%)", it introduces a restatement.
-    text = re.sub(r"(?<=[\d)}])\s*\\[,;:!]\s*(?=\(\s*[-+]?[\d.(])(?!\(\s*[-+]?[\d.,{}]+\s*(?:\\?%|\\?[A-Za-zµμΩ°])[^()^+*]*\))",
-                  "*", text)
-    text = re.sub(r"\^\s*(?:\{\s*\\circ\s*\}|\\circ)", "°", text)
-    text = re.sub(r"\\log\s*_\s*(?:\{\s*(10|2)\s*\}|(2))", lambda m: " log" + (m.group(1) or m.group(2)) + " ", text)
-    text = re.sub(r"\\\\\s*(?:\[[^\]]*\])?\s*&?\s*(?==|\\approx)", " ", text)
-    for source, target in (("\\\\", " ; "), ("&", " "), ("\\times", "*"), ("\\cdot", "*"), ("\\div", "/"), ("\\approx", "≈"),
-                           ("\\simeq", "≈"), ("\\cong", "≈"), ("\\%", "%"), ("\\pi", "π"), ("\\mu", "μ"), ("\\Omega", "Ω"),
-                           ("\\pm", "±"), ("\\$", " unreadable_cmd "), ("\\,", " "), ("\\;", " "), ("\\:", " "), ("\\!", ""),
-                           ("\\ ", " "), ("~", " ")):
-        text = re.sub(re.escape(source) + (r"(?![A-Za-z])" if source[-1].isalpha() else ""), target, text)
-    text = re.sub(r"\\(?:q?quad|implies|Rightarrow|rightarrow|to|Longrightarrow|le|leq|ge|geq|ll|gg|lt|gt|ne|neq|sim|propto)"
-                  r"(?![A-Za-z])", " ; ", text)
-    text = re.sub(r"\\(exp|ln|log|sin|cos|tan|arcsin|arccos|arctan|sinh|cosh|tanh)(?![A-Za-z])", r" \1", text)
-    text = re.sub(r"_\s*\{([^{}]*)\}", lambda m: "_" + re.sub(r"\W+", "", m.group(1)) + "_", text)
-    while re.search(r"\^\s*\{[^{}]*\}", text):
-        text = re.sub(r"\^\s*\{([^{}]*)\}", r"**(\1)", text)
-    text = re.sub(r"\\[A-Za-z]+", " unreadable_cmd ", text)
-    return text.translate(str.maketrans("{}[]", "()()"))
+    has_backslash = "\\" in text
+    if has_backslash:
+        if "frac" in text:
+            text = _DTCFRAC_RE.sub(r"\\frac", text)
+            text = _FRAC_DIGITS_RE.sub(r"\\frac{\1}{\2}", text)
+        if "{,}" in text:
+            text = _BRACE_COMMA_RE.sub("", text)
+        text = _STYLE_DELIM_RE.sub("", text)
+        if "\\mu" in text:
+            text = _MU_TEXT_RE.sub(r"\\mathrm{μ", text)
+        text = _mark_variables(text)
+        if "\\sqrt" in text:
+            text = _SQRT_OPT_RE.sub(r"\\nthroot{\1}", text)
+        for command in _WRAPPER_COMMANDS:
+            if command in text:
+                text = _expand(text, command, 1, _pad_body, _EXPAND_PATTERNS[command])
+        if "\\nthroot" in text:
+            text = _expand(text, "\\nthroot", 2, _render_nthroot, _EXPAND_PATTERNS["\\nthroot"])
+        if "\\sqrt" in text:
+            text = _expand(text, "\\sqrt", 1, _render_sqrt, _EXPAND_PATTERNS["\\sqrt"])
+        if "\\frac" in text:
+            text = _expand(text, "\\frac", 2, _render_frac, _EXPAND_PATTERNS["\\frac"])
+        # A thin space before a bracketed number is a product, as in "0.023\\,(30000)^{0.8}"; before a bracketed quantity
+        # with a unit or a percent sign, as in "0.500\\,(50.0\\%)", it introduces a restatement.
+        if "\\" in text:
+            text = _THIN_SPACE_MUL_RE.sub("*", text)
+            if "\\circ" in text:
+                text = _CIRC_RE.sub("°", text)
+            if "\\log" in text:
+                text = _LATEX_LOG_BASE_RE.sub(_replace_latex_log, text)
+            if "\\\\" in text:
+                text = _ALIGN_EQ_RE.sub(" ", text)
+        text = _LATEX_SYMBOL_RE.sub(_replace_latex_symbol, text)
+        if "\\" in text:
+            text = _LATEX_REL_RE.sub(" ; ", text)
+            text = _LATEX_FUNC_RE.sub(r" \1", text)
+    else:
+        if "{,}" in text:
+            text = _BRACE_COMMA_RE.sub("", text)
+        text = _mark_variables(text)
+        if "&" in text or "~" in text:
+            text = text.replace("&", " ").replace("~", " ")
+    if "_" in text:
+        text = _LATEX_SUB_RE.sub(_replace_latex_sub, text)
+    if "^" in text:
+        while True:
+            text, count = _LATEX_SUP_RE.subn(r"**(\1)", text)
+            if not count:
+                break
+    if "\\" in text:
+        text = _LATEX_UNKNOWN_CMD_RE.sub(" unreadable_cmd ", text)
+    if "{" in text:
+        text = text.replace("{", "(")
+    if "}" in text:
+        text = text.replace("}", ")")
+    if "[" in text:
+        text = text.replace("[", "(")
+    if "]" in text:
+        text = text.replace("]", ")")
+    return text
 
 
 def markdown_to_plain(text: str) -> str:
-    text = re.sub(r"```.*?```", "\n", text, flags=re.S)
-    pieces = re.split(r"(\$\$.+?\$\$|\$[^$\n]+?\$)", text, flags=re.S)
+    if "```" in text:
+        text = _MD_FENCE_RE.sub("\n", text)
+    if "$" not in text:
+        text = _MD_LINK_RE.sub("] ", text).replace("**", "").replace("`", " ")
+        return _MD_PIPE_RE.sub(" ; ", text) if "|" in text else text
+    pieces = _MD_MATH_SPLIT_RE.split(text)
     plain = []
     for piece in pieces:
         if piece.startswith("$$"):
@@ -266,44 +465,78 @@ def markdown_to_plain(text: str) -> str:
         elif piece.startswith("$") and len(piece) > 1:
             plain.append(" " + latex_to_plain(piece[1:-1]) + " ")
         else:
-            piece = re.sub(r"\]\([^)\s]*\)", "] ", piece).replace("**", "").replace("`", " ")
-            plain.append(re.sub(r"(?m)(?<!\|)\|(?!\|)", " ; ", piece))
+            if "](" in piece:
+                piece = _MD_LINK_RE.sub("] ", piece)
+            piece = piece.replace("**", "").replace("`", " ")
+            plain.append(_MD_PIPE_RE.sub(" ; ", piece) if "|" in piece else piece)
     return "".join(plain)
 
 
+def _replace_super(match: re.Match[str]) -> str:
+    return "**(" + match.group(1).translate(SUPERSCRIPTS) + ")"
+
+
+def _replace_log_base(match: re.Match[str]) -> str:
+    return "log" + (match.group(1) or match.group(2))
+
+
 def normalise(text: str) -> str:
-    text = re.sub(r"[\u2009\u202f\xa0\u200a]", " ", text)
-    text = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", text)
-    text = re.sub(r"(?<=\d)×(?=[\s,.;:!?)]|$)(?!\s*[\d(])", " fold", text)
-    text = re.sub(r"(?<=\d)\s*(?:×|\*)(?=\s*\(\s*[+~])", " fold ", text)
-    text = re.sub(r"(?<=\d)\s*(?:×|\*)(?=\s*\(\s*[-+−]?[\d.]+\s*dB)", " fold ", text)
-    text = re.sub(r"(?<=\d)\s+x\s+(?=\d)", " * ", text)
-    text = text.replace("per cent", "percent").translate(str.maketrans("[]", "()"))
-    text = re.sub(r"(_\w+,\w+)=[-−]?\d+(?=\s*=)", r"\1", text)  # the stress ratio in "N_f,R=-1 = …" is a label
-    text = re.sub(r"(_\w+),(?=\w)", r"\1_", text)
-    text = re.sub(r"(?<=[A-Za-z])/\d+ (?=d\b|days\b)", "/", text)  # "kg/180 d" is a rate, not a division by 180
-    text = re.sub(r"\^1/2\b", "^(1/2)", text)
-    text = re.sub(r"(?<=\d )(s|min|h|d|K|m|M|cm|mm|mol|L|kg)[-−](\d)\b(?!\s*[\d.(*/×])", r"\1**(-\2)", text)
-    for source, target in (("×", "*"), ("·", "*"), ("⋅", "*"), ("−", "-"), ("÷", "/"), ("√", " sqrt"), ("≃", "≈"), ("½", "(1/2)")):
-        text = text.replace(source, target)
-    text = re.sub(r"([⁺⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)", lambda m: "**(" + m.group(1).translate(SUPERSCRIPTS) + ")", text)
-    text = re.sub(r"\blog_?(10|2)(?=\s*\()|\blog_?(10|2)\b", lambda m: "log" + (m.group(1) or m.group(2)), text)
-    text = re.sub(r"\blog₁₀", "log10", text)
-    text = re.sub(r"\blog₂", "log2", text)
-    text = re.sub(r"(?<=\d)-(?=[A-Za-z]{2,})", " ", text)
-    return re.sub(r"\^", "**", text)
+    non_ascii = not text.isascii()
+    if non_ascii:
+        for source, target in _THIN_SPACE_REPLACEMENTS:
+            if source in text:
+                text = text.replace(source, target)
+    if "," in text:
+        text = _NORM_THOUSANDS_RE.sub("", text)
+    if "×" in text:
+        text = _NORM_FOLD_END_RE.sub(" fold", text)
+    if "×" in text or "*" in text:
+        text = _NORM_FOLD_SIGN_RE.sub(" fold ", text)
+        if "dB" in text:
+            text = _NORM_FOLD_DB_RE.sub(" fold ", text)
+    if "x" in text:
+        text = _NORM_X_MUL_RE.sub(" * ", text)
+    if "per cent" in text:
+        text = text.replace("per cent", "percent")
+    if "[" in text:
+        text = text.replace("[", "(")
+    if "]" in text:
+        text = text.replace("]", ")")
+    if "_" in text:
+        text = _NORM_STRESS_LABEL_RE.sub(r"\1", text)  # the stress ratio in "N_f,R=-1 = …" is a label
+        text = _NORM_SUB_COMMA_RE.sub(r"\1_", text)
+    if "/" in text:
+        text = _NORM_PER_DAYS_RE.sub("/", text)  # "kg/180 d" is a rate, not a division by 180
+    if "^1/2" in text:
+        text = _NORM_HALF_POW_RE.sub("^(1/2)", text)
+    if "-" in text or "−" in text:
+        text = _NORM_UNIT_NEG_EXP_RE.sub(r"\1**(-\2)", text)
+    if non_ascii:
+        for source, target in _SYMBOL_REPLACEMENTS:
+            if source in text:
+                text = text.replace(source, target)
+        text = _NORM_SUPER_RE.sub(_replace_super, text)
+    if "log" in text:
+        text = _NORM_LOG_BASE_RE.sub(_replace_log_base, text)
+        if non_ascii:
+            text = _NORM_LOG10_SUB_RE.sub("log10", text)
+            text = _NORM_LOG2_SUB_RE.sub("log2", text)
+    if "-" in text:
+        text = _NORM_NUM_HYPHEN_WORD_RE.sub(" ", text)
+    return text.replace("^", "**") if "^" in text else text
 
 
 def tokenise(text: str) -> list[Token]:
     tokens, spaced = [], True
+    append = tokens.append
     for match in TOKEN.finditer(text):
         kind = match.lastgroup
         if kind == "space":
             if "\n\n" in match.group():
-                tokens.append(Token("other", "\n", match.start(), True))
+                append(Token("other", "\n", match.start(), True))
             spaced = True
             continue
-        tokens.append(Token(kind, match.group(), match.start(), spaced))
+        append(Token(kind, match.group(), match.start(), spaced))
         spaced = False
     return tokens
 
@@ -312,12 +545,17 @@ class Parser:
     """Recursive-descent parser. ``strict`` reads "100/2π" and "4/500 × 10^6" from left to right, as a calculator does;
     otherwise "2π" and "500 × 10^6" bind first, as most authors intend."""
 
+    __slots__ = ("tokens", "position", "strict", "_length")
+
     def __init__(self, tokens: list[Token], position: int, strict: bool = False):
-        self.tokens, self.position, self.strict = tokens, position, strict
+        self.tokens = tokens
+        self.position = position
+        self.strict = strict
+        self._length = len(tokens)
 
     def peek(self, offset: int = 0) -> Token:
         index = self.position + offset
-        return self.tokens[index] if index < len(self.tokens) else Token("end", "", -1, True)
+        return self.tokens[index] if index < self._length else _END_TOKEN
 
     def expression(self):
         node, unit = self.term()
@@ -409,16 +647,25 @@ class Parser:
         token = self.peek()
         if token.kind == "num":
             self.position += 1
-            digits = re.sub(r"[eE].*", "", token.value)
-            scale = float("1" + token.value[len(digits):]) if len(digits) < len(token.value) else 1.0
-            if "." in digits:
-                half = 0.5 * 10 ** -len(digits.split(".")[1]) * scale
+            raw = token.value
+            exp_idx = raw.find("e")
+            if exp_idx == -1:
+                exp_idx = raw.find("E")
+            if exp_idx != -1:
+                digits = raw[:exp_idx]
+                scale = float("1" + raw[exp_idx:])
+            else:
+                digits = raw
+                scale = 1.0
+            dot_idx = digits.find(".")
+            if dot_idx != -1:
+                half = 0.5 * 10 ** -(len(digits) - dot_idx - 1) * scale
             else:
                 half = 0.5 * scale if float(digits) >= 100 and not digits.endswith("0") else 0.0
             if self.peek().value == "…" and not self.peek().spaced:
                 self.position += 1
                 half *= 2.0
-            node = Node("num", float(token.value), half=half)
+            node = Node("num", float(raw), half=half)
             divisor = self.position > 1 and self.tokens[self.position - 2].value == "/"
             if divisor and not self.strict and self.peek().kind == "const" and not self.peek().spaced:
                 self.position += 1
@@ -466,8 +713,9 @@ class Parser:
             argument = Node("*", children=[argument, Node("num", math.pi / 180)])
         elif unit and unit != "rad" and name not in ("sqrt", "abs"):
             raise Unreadable("function of a dimensional quantity")
-        # ``half`` marks a call whose reading is ambiguous: "log" without a base, or trigonometry without an angle unit.
-        node = Node("call", function, [argument], half=float(name == "log" or (name in FORWARD_TRIG and not unit)))
+        # ``ambiguous`` marks a call whose reading is unstated: bare "log" or trigonometry without an angle unit.
+        ambiguous = name == "log" or (name in FORWARD_TRIG and not unit)
+        node = Node("call", function, [argument], ambiguous=ambiguous)
         if exponent is not None:
             node = Node("**", children=[node, exponent])
         written = ("sqrt " + unit if unit and name == "sqrt" else "") or self.unit()
@@ -547,20 +795,20 @@ def is_boundary(token: Token, side: str) -> bool:
         bool(NATURAL_WORD.fullmatch(token.value)) and token.value not in UNITS and token.value != "cis")
 
 
-@dataclass
+@dataclass(slots=True)
 class Side:
     text: str
     unit: str
     node: Node
 
 
-def _parse(tokens, start, strict=False):
+def _parse(tokens: list[Token], start: int, strict: bool = False):
     parser = Parser(tokens, start, strict)
     node, unit = parser.expression()
     return node, unit, parser.position
 
 
-def _starts_expression(tokens, begin: int) -> bool:
+def _starts_expression(tokens: list[Token], begin: int) -> bool:
     """Reject "f(3) = …", "x - 1 = …" and a bare "row 2 = …", which name something instead of computing it."""
     token = tokens[begin]
     if not (token.kind in ("num", "const") or (token.kind == "op" and token.value in "(-")
@@ -572,7 +820,7 @@ def _starts_expression(tokens, begin: int) -> bool:
     if not is_boundary(previous, "left"):
         return False
     if previous.kind == "word" and previous.value not in CONNECTORS:
-        if token.kind == "word" and not re.search("[aeiouyAEIOUY]", previous.value):
+        if token.kind == "word" and not _VOWEL_RE.search(previous.value):
             return False  # "mgr sin(0.6)" is a product of symbols
         earlier = begin - 1
         while earlier >= 0 and tokens[earlier].kind == "word":
@@ -586,14 +834,13 @@ def _is_plain(node: Node) -> bool:
     return node.kind == "num" or (node.kind == "neg" and node.children[0].kind == "num")
 
 
-def _source(text, tokens, start, end):
+def _source(text: str, tokens: list[Token], start: int, end: int) -> str:
     stop = tokens[end].start if end < len(tokens) else len(text)
-    return re.sub(r"\s+", " ", text[tokens[start].start:stop]).strip()
+    return _WS_RE.sub(" ", text[tokens[start].start:stop]).strip()
 
 
-def equations(text: str):
-    """Yield (left, right, approximate) for every equation whose two sides are both plain numbers."""
-    tokens = tokenise(text)
+def _equations_from_tokens(text: str, tokens: list[Token]):
+    total = len(tokens)
     for index, token in enumerate(tokens):
         if token.kind != "eq":
             continue
@@ -601,10 +848,10 @@ def equations(text: str):
             node, unit, end = _parse(tokens, index + 1)
         except Unreadable:
             continue
-        following = tokens[end] if end < len(tokens) else Token("end", "", -1, True)
+        following = tokens[end] if end < total else _END_TOKEN
         if not is_boundary(following, "right"):
             continue
-        if following.value == "(" and tokens[end + 1:] and not unit and (
+        if following.value == "(" and end + 1 < total and not unit and (
             tokens[end + 1].kind in ("num", "const") or tokens[end + 1].value in FUNCTIONS
         ):
             continue  # "1.40 (1.600)" may be a product or a remark
@@ -621,7 +868,7 @@ def equations(text: str):
                 continue
             if end == index:
                 written = _source(text, tokens, begin, index)
-                if (_is_plain(node) and not (begin and tokens[begin - 1].kind == "eq")) or re.fullmatch(r"e\*\*\(?2\)?", written):
+                if (_is_plain(node) and not (begin and tokens[begin - 1].kind == "eq")) or _VARIANCE_E2_RE.fullmatch(written):
                     break  # a lone number is a label, and a lone "e²" is a variance component
                 lefts = [Side(written, unit, node)]
                 try:
@@ -634,9 +881,25 @@ def equations(text: str):
                 break
 
 
-def numbers(text: str):
+def equations(text: str, tokens: list[Token] | None = None):
+    """Yield (lefts, right, approximate) for every equation whose two sides are both plain numbers."""
+    if "=" not in text and "≈" not in text:
+        return
+    if tokens is not None:
+        yield from _equations_from_tokens(text, tokens)
+        return
+    if "\n\n" in text:
+        for paragraph in text.split("\n\n"):
+            if "=" in paragraph or "≈" in paragraph:
+                yield from _equations_from_tokens(paragraph, tokenise(paragraph))
+        return
+    yield from _equations_from_tokens(text, tokenise(text))
+
+
+def numbers(text: str, tokens: list[Token] | None = None):
     """Yield every value a reader could take from the text, including spelled-out small integers."""
-    tokens = tokenise(text)
+    if tokens is None:
+        tokens = tokenise(text)
     for index, token in enumerate(tokens):
         if token.kind == "word":
             value = NUMBER_WORDS.get(token.value.lower())
@@ -648,7 +911,8 @@ def numbers(text: str):
             node, unit, _ = _parse(tokens, index)
         except Unreadable:
             continue
-        for reading in READINGS:
+        readings = READINGS if node.has_ambiguous() else READINGS[:1]
+        for reading in readings:
             result = value_and_allowance(node, *reading)
             if result:
                 yield result[0], result[1], unit
@@ -658,9 +922,13 @@ def convertible(left: float, right: float, units: str, relative: float) -> bool:
     """True when two values differ only by a power of ten or by a conversion that the written units call for."""
     if left * right <= 0:
         return False
-    factors = {1.0}.union(*(factors for pattern, factors in CONVERSIONS if pattern.search(units)))
-    if DEGREE.search(units):
-        factors |= {180 / math.pi, 60, 3600}
+    factors = {1.0}
+    if units.strip():
+        for pattern, family in CONVERSIONS:
+            if pattern.search(units):
+                factors.update(family)
+        if DEGREE.search(units):
+            factors.update((180 / math.pi, 60, 3600))
     for ratio in (left / right, right / left):
         for factor in factors:
             exponent = math.log10(ratio / factor)
@@ -669,36 +937,50 @@ def convertible(left: float, right: float, units: str, relative: float) -> bool:
     return False
 
 
-def disagreement(lefts: list[Side], right: Side, approximate: bool):
-    """Return the smallest relative disagreement over every fair reading, or None when one reading agrees."""
-    gaps = [_disagreement(left, right, approximate) for left in lefts]
-    return None if None in gaps else min(gaps)
+def disagreement(lefts: list[Side], right: Side, approximate: bool) -> tuple[float | None, float] | None:
+    """Return ``(relative_gap, matched_left_value)`` for the closest fair reading, or None when one agrees."""
+    best: tuple[tuple[int, float], float | None, float] | None = None
+    for left in lefts:
+        result = _disagreement(left, right, approximate)
+        if result is None:
+            return None
+        if best is None or result[0] < best[0]:
+            best = result
+    return (best[1], best[2]) if best is not None else None
 
 
-def _disagreement(left: Side, right: Side, approximate: bool):
-    """Return the relative disagreement when display rounding and unit conversion cannot explain it."""
-    best = None
-    for reading in READINGS:
+def _disagreement(
+    left: Side, right: Side, approximate: bool
+) -> tuple[tuple[int, float], float | None, float] | None:
+    """Return ``(rank_key, relative_gap, left_value)`` when display rounding and unit conversion cannot explain it."""
+    best: tuple[tuple[int, float], float | None, float] | None = None
+    whole_floor = 0.0
+    if _is_plain(right.node):
+        whole = _WHOLE_INT_RE.match(right.text)
+        if whole:
+            digits = whole.group(1)
+            zeros = min(len(digits) - len(digits.rstrip("0")), max(len(digits) - 2, 0))
+            whole_floor = 0.51 * 10 ** zeros
+    readings = READINGS if (left.node.has_ambiguous() or right.node.has_ambiguous()) else READINGS[:1]
+    for reading in readings:
         first, second = value_and_allowance(left.node, *reading), value_and_allowance(right.node, *reading)
         if first is None or second is None:
             return None
-        gap, shown = abs(first[0] - second[0]), second[1]
-        whole = re.match(r"[-+]?\s*(\d+)(?![\d.])", right.text)
-        if whole and _is_plain(right.node):
-            digits = whole.group(1)
-            zeros = min(len(digits) - len(digits.rstrip("0")), max(len(digits) - 2, 0))
-            shown = max(shown, 0.51 * 10 ** zeros)
+        gap, shown = abs(first[0] - second[0]), max(second[1], whole_floor)
         if approximate:
             shown = max(shown, 0.03 * abs(second[0]))
         # Correct rounding of every displayed number cannot move the two sides further apart than this.
         if gap <= (first[1] + shown) + 1e-9 * max(1.0, abs(first[0])):
             return None
         if left.unit != right.unit:
-            relative = 2 * min(first[1] / max(abs(first[0]), 1e-300) + shown / max(abs(second[0]), 1e-300), 0.15)
+            relative_allow = 2 * min(
+                first[1] / max(abs(first[0]), 1e-300) + shown / max(abs(second[0]), 1e-300),
+                0.15,
+            )
             units = f"{left.unit} {right.unit}"
-            if {60.0, 3600.0, 24.0, 86400.0} & {literal.value for side in (left, right) for literal in side.node.literals()}:
+            if _TIME_FACTORS & {literal.value for side in (left, right) for literal in side.node.literals()}:
                 units += " h"  # an explicit time conversion is under way
-            if convertible(first[0], second[0], units, relative):
+            if convertible(first[0], second[0], units, relative_allow):
                 return None
             if {"K", "°C"} == {left.unit, right.unit} and abs(gap - 273.15) <= 2 * (first[1] + shown) + 0.16:
                 return None
@@ -706,14 +988,17 @@ def _disagreement(left: Side, right: Side, approximate: bool):
                 abs(factor * math.log10(first[0]) - second[0]) <= 2 * shown + 0.05 for factor in (10, 20, -10, -20)
             ):
                 return None
-            if re.fullmatch(r"\W*[A-Za-z]|mg", left.unit):
+            if _SYMBOL_UNIT_RE.fullmatch(left.unit):
                 return None  # "sqrt(6) L = 54 cm" and "(1/4) mg = 12 N" use the letters as symbols
-        relative = gap / max(abs(second[0]), 1e-300)
-        best = relative if best is None else min(best, relative)
+        if second[0] == 0:
+            relative: float | None = None
+        else:
+            ratio = gap / abs(second[0])
+            relative = ratio if math.isfinite(ratio) else None
+        rank_key = (0, relative) if relative is not None else (1, gap)
+        if best is None or rank_key < best[0]:
+            best = (rank_key, relative, first[0])
     return best
-
-
-SHARE = re.compile(r"\b(\w+) (?:out )?of (?:the )?(\w+)\b")
 
 
 def shares(text: str):
@@ -724,8 +1009,14 @@ def shares(text: str):
             yield top / bottom
 
 
-def key_reached(solution: str, answer: float, tolerance: float, key_unit: str = "") -> bool:
-    for value, allowance, unit in numbers(solution):
+def key_reached(
+    solution: str,
+    answer: float,
+    tolerance: float,
+    key_unit: str = "",
+    tokens: list[Token] | None = None,
+) -> bool:
+    for value, allowance, unit in numbers(solution, tokens=tokens):
         margin = max(tolerance, 1e-9 * max(1.0, abs(answer))) * 1.0001 + allowance
         if abs(value - answer) <= margin or (
                 value and answer and convertible(value, answer, f"{unit} {key_unit}", min(margin / abs(answer), 0.02))):
@@ -737,32 +1028,168 @@ def load(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def learner_texts(courses: Path = COURSES):
-    """Yield (course, location, text, answer, tolerance); answer is None except for numeric items."""
-    for manifest in sorted(courses.glob("*/course.json")):
-        base, course = manifest.parent, manifest.parent.name
-        for bank in sorted((base / "question-banks").glob("*.json")):
-            document = load(bank)
-            for question in document.get("questions", []) if isinstance(document, dict) else []:
-                versions = [("", question)]
-                versions += [(f"[{item['id']}]", item) for item in (question.get("randomization") or {}).get("variants") or []]
-                for tag, version in versions:
-                    feedback, spec = version.get("feedback") or {}, version.get("solution_spec") or {}
-                    numeric = question.get("type") == "numeric" and isinstance(spec.get("answer"), (int, float))
-                    where = f"{question['id']}{tag}"
-                    yield (course, f"{where} solution", normalise(feedback.get("solution") or ""),
-                           spec["answer"] if numeric else None, spec.get("tolerance") or 0.0)
-                    yield course, f"{where} hint", normalise(feedback.get("hint") or ""), None, 0.0
-            for card in document.get("cards", []) if isinstance(document, dict) else []:
-                for side in ("front", "back", "prompt", "answer", "explanation"):
-                    if isinstance(card.get(side), str):
-                        yield course, f"card {card.get('id')} {side}", normalise(card[side]), None, 0.0
-        for objective in load(manifest).get("lesson_objectives", []):
-            if isinstance(objective.get("worked_example"), str):
-                yield course, f"objective {objective.get('id')}", normalise(objective["worked_example"]), None, 0.0
-        for folder in ("modules", "assignments", "labs"):
-            for page in sorted((base / folder).glob("*.md")):
-                yield course, f"{folder}/{page.name}", normalise(markdown_to_plain(page.read_text(encoding="utf-8"))), None, 0.0
+def _is_numeric_value(value: object) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def _effective_tolerance(spec: dict, answer: float) -> float:
+    return float(spec.get("tolerance") or 0.0) + float(spec.get("relative_tolerance") or 0.0) * abs(answer)
+
+
+def _resolve_course_manifest(courses: Path, course_id: str) -> Path | None:
+    if (
+        not isinstance(course_id, str)
+        or not course_id
+        or course_id in {".", ".."}
+        or any(ch in course_id for ch in ("/", "\\", "\x00"))
+    ):
+        return None
+    try:
+        courses_root = courses.resolve()
+        course_dir = (courses_root / course_id).resolve()
+        if course_dir.parent != courses_root or course_dir.name != course_id:
+            return None
+        manifest = course_dir / "course.json"
+        return manifest if manifest.is_file() else None
+    except (OSError, ValueError):
+        return None
+
+
+def _course_manifests(courses: Path, course_id: str | None = None) -> list[Path]:
+    if course_id is not None:
+        manifest = _resolve_course_manifest(courses, course_id)
+        return [manifest] if manifest is not None else []
+    return sorted(courses.glob("*/course.json"))
+
+
+def _resolve_question_banks(base: Path, manifest: dict) -> list[Path]:
+    """Resolve question banks once from course.json plus question-banks/*.json without duplicates."""
+    base_resolved = base.resolve()
+    seen: set[Path] = set()
+    banks: list[Path] = []
+
+    def add_path(candidate: Path) -> None:
+        try:
+            if not candidate.is_file():
+                return
+            resolved = candidate.resolve()
+        except (OSError, ValueError):
+            return
+        if not resolved.is_relative_to(base_resolved) or resolved in seen:
+            return
+        seen.add(resolved)
+        banks.append(candidate)
+
+    practice_ref = manifest.get("practice_question_bank", "question-banks/practice.json")
+    if isinstance(practice_ref, str) and practice_ref:
+        add_path(base / practice_ref)
+    for assessment in manifest.get("assessments") or []:
+        if isinstance(assessment, dict) and assessment.get("question_ids") and isinstance(assessment.get("path"), str):
+            add_path(base / assessment["path"])
+    qbank_dir = base / "question-banks"
+    if qbank_dir.is_dir():
+        for bank in sorted(qbank_dir.glob("*.json")):
+            add_path(bank)
+    return banks
+
+
+def _iter_course_documents(courses: Path = COURSES, course_id: str | None = None):
+    for manifest_path in _course_manifests(courses, course_id):
+        base, course = manifest_path.parent, manifest_path.parent.name
+        manifest = load(manifest_path)
+        bank_documents = [load(bank) for bank in _resolve_question_banks(base, manifest)]
+        yield course, base, manifest, bank_documents
+
+
+_EQ_CANDIDATES = ("=", "≈", "≃", "\\approx", "\\simeq", "\\cong")
+
+
+def _maybe_normalise(text: str) -> str:
+    return normalise(text) if ("=" in text or "≈" in text or "≃" in text) else ""
+
+
+def _markdown_eq_paragraphs_to_plain(raw: str) -> str:
+    if "```" in raw:
+        raw = _MD_FENCE_RE.sub("\n", raw)
+    if not any(token in raw for token in _EQ_CANDIDATES):
+        return ""
+    if "\n\n" not in raw:
+        return _maybe_normalise(markdown_to_plain(raw))
+    # Keep multi-paragraph $$...$$ blocks intact when splitting on blank lines.
+    chunks: list[str] = []
+    pending: list[str] = []
+    open_display = False
+    for part in raw.split("\n\n"):
+        if open_display:
+            pending.append(part)
+            if part.count("$$") % 2 == 1:
+                chunks.append("\n\n".join(pending))
+                pending.clear()
+                open_display = False
+        elif part.count("$$") % 2 == 1:
+            pending.append(part)
+            open_display = True
+        else:
+            chunks.append(part)
+    if pending:
+        chunks.append("\n\n".join(pending))
+    out: list[str] = []
+    for chunk in chunks:
+        if not any(token in chunk for token in _EQ_CANDIDATES):
+            continue
+        plain = markdown_to_plain(chunk)
+        if "\n\n" in plain:
+            for sub in plain.split("\n\n"):
+                if "=" in sub or "≈" in sub or "≃" in sub:
+                    out.append(normalise(sub))
+        elif "=" in plain or "≈" in plain or "≃" in plain:
+            out.append(normalise(plain))
+    return "\n\n".join(out)
+
+
+def _course_learner_texts(course: str, base: Path, manifest: dict, bank_documents: list, *, skip_eq_free: bool = False):
+    norm_optional = _maybe_normalise if skip_eq_free else normalise
+    for document in bank_documents:
+        if not isinstance(document, dict):
+            continue
+        for question in document.get("questions", []):
+            versions = [("", question)]
+            versions += [(f"[{item['id']}]", item) for item in (question.get("randomization") or {}).get("variants") or []]
+            for tag, version in versions:
+                feedback, spec = version.get("feedback") or {}, version.get("solution_spec") or {}
+                raw_answer = spec.get("answer")
+                numeric = question.get("type") == "numeric" and _is_numeric_value(raw_answer)
+                where = f"{question['id']}{tag}"
+                sol_raw = feedback.get("solution") or ""
+                if numeric:
+                    answer = float(raw_answer)
+                    effective_tol = _effective_tolerance(spec, answer)
+                    key_unit = spec.get("unit") or ""
+                    yield course, f"{where} solution", normalise(sol_raw), raw_answer, effective_tol, key_unit
+                else:
+                    yield course, f"{where} solution", norm_optional(sol_raw), None, 0.0, ""
+                yield course, f"{where} hint", norm_optional(feedback.get("hint") or ""), None, 0.0, ""
+        for card in document.get("cards", []):
+            for side in ("front", "back", "prompt", "answer", "explanation"):
+                if isinstance(card.get(side), str):
+                    yield course, f"card {card.get('id')} {side}", norm_optional(card[side]), None, 0.0, ""
+    for objective in manifest.get("lesson_objectives", []):
+        if isinstance(objective.get("worked_example"), str):
+            yield course, f"objective {objective.get('id')}", norm_optional(objective["worked_example"]), None, 0.0, ""
+    for folder in ("modules", "assignments", "labs"):
+        folder_path = base / folder
+        if not folder_path.is_dir():
+            continue
+        for page in sorted(folder_path.glob("*.md")):
+            raw = page.read_text(encoding="utf-8")
+            plain = _markdown_eq_paragraphs_to_plain(raw) if skip_eq_free else normalise(markdown_to_plain(raw))
+            yield course, f"{folder}/{page.name}", plain, None, 0.0, ""
+
+
+def learner_texts(courses: Path = COURSES, course_id: str | None = None):
+    """Yield (course, location, text, answer, effective_tolerance, key_unit); answer is None except for numeric items."""
+    for course, base, manifest, bank_documents in _iter_course_documents(courses, course_id):
+        yield from _course_learner_texts(course, base, manifest, bank_documents)
 
 
 def _round_sig(value: float, digits: int) -> float:
@@ -771,16 +1198,12 @@ def _round_sig(value: float, digits: int) -> float:
     return round(value, -int(math.floor(math.log10(abs(value)))) + digits - 1)
 
 
-def audit_question_specs(courses: Path = COURSES) -> list[dict]:
-    """Check numeric tolerances (4-sig-fig acceptance unless precision is stated) and truncated hints."""
+def _audit_course_question_specs(course: str, bank_documents: list, totals: Counter | None = None) -> list[dict]:
     findings = []
-    for manifest in sorted(courses.glob("*/course.json")):
-        base, course = manifest.parent, manifest.parent.name
-        bank_path = base / "question-banks" / "practice.json"
-        if not bank_path.is_file():
+    for document in bank_documents:
+        if not isinstance(document, dict):
             continue
-        document = load(bank_path)
-        for question in document.get("questions", []) if isinstance(document, dict) else []:
+        for question in document.get("questions", []):
             versions = [("", question)]
             versions += [(f"[{item['id']}]", item) for item in (question.get("randomization") or {}).get("variants") or []]
             for tag, version in versions:
@@ -788,80 +1211,288 @@ def audit_question_specs(courses: Path = COURSES) -> list[dict]:
                 feedback = version.get("feedback") or {}
                 hint = (feedback.get("hint") or "").strip()
                 solution = (feedback.get("solution") or "").strip()
-                if hint.endswith(".") and solution.startswith(hint) and len(solution) > len(hint) and solution[len(hint)].isdigit():
-                    findings.append({"kind": "hint", "course": course, "location": f"{where} hint",
-                                     "detail": f"hint appears truncated at a decimal point: {hint[-40:]!r}",
-                                     "evaluates_to": None, "relative_gap": None})
+                if hint:
+                    if totals is not None:
+                        totals["hints_checked"] += 1
+                    if hint.endswith(".") and solution.startswith(hint) and len(solution) > len(hint) and solution[len(hint)].isdigit():
+                        findings.append({
+                            "kind": "hint",
+                            "course": course,
+                            "location": f"{where} hint",
+                            "detail": f"hint appears truncated at a decimal point: {hint[-40:]!r}",
+                            "evaluates_to": None,
+                            "relative_gap": None,
+                        })
                 spec = version.get("solution_spec") or {}
                 prompt = version.get("prompt") or question.get("prompt") or ""
-                rf_map = {f["id"]: f.get("prompt", "") for f in (version.get("response_fields") or question.get("response_fields") or [])}
+                rf_map = {
+                    f["id"]: f.get("prompt", "")
+                    for f in (version.get("response_fields") or question.get("response_fields") or [])
+                }
                 specs = [("", spec)] if question.get("type") == "numeric" else [
                     (f["id"], f) for f in (spec.get("field_specs") or []) if f.get("type") == "numeric"
                 ]
                 for fid, item in specs:
                     answer = item.get("answer")
-                    if not isinstance(answer, (int, float)) or isinstance(answer, bool) or answer == 0:
+                    if not _is_numeric_value(answer):
                         continue
-                    tol = float(item.get("tolerance") or 0.0) + float(item.get("relative_tolerance") or 0.0) * abs(float(answer))
+                    if totals is not None:
+                        totals["tolerances_checked"] += 1
+                    if answer == 0:
+                        continue
+                    answer_f = float(answer)
+                    tol = _effective_tolerance(item, answer_f)
                     loc = f"{where}{'.' + fid if fid else ''}"
-                    if not float(answer).is_integer() and not item.get("significant_figures"):
+                    if not answer_f.is_integer() and not item.get("significant_figures"):
                         full_prompt = f"{prompt} {rf_map.get(fid, '')}"
                         if not PRECISION_WORDING.search(full_prompt):
-                            r4 = _round_sig(float(answer), 4)
-                            if abs(r4 - float(answer)) > tol * (1.0 + 1e-9) + 1e-15:
-                                findings.append({"kind": "tolerance", "course": course, "location": loc,
-                                                 "detail": f"key {answer} ± {tol} rejects 4-sig-fig rounding {r4} without stated precision",
-                                                 "evaluates_to": r4, "relative_gap": None})
+                            r4 = _round_sig(answer_f, 4)
+                            if abs(r4 - answer_f) > tol * (1.0 + 1e-9) + 1e-15:
+                                findings.append({
+                                    "kind": "tolerance",
+                                    "course": course,
+                                    "location": loc,
+                                    "detail": f"key {answer} ± {tol} rejects 4-sig-fig rounding {r4} without stated precision",
+                                    "evaluates_to": r4,
+                                    "relative_gap": None,
+                                })
     return findings
 
 
-def audit(courses: Path = COURSES):
-    findings, totals = [], Counter()
-    for course, location, text, answer, tolerance in learner_texts(courses):
+def audit_question_specs(courses: Path = COURSES, course_id: str | None = None) -> list[dict]:
+    """Check numeric tolerances (4-sig-fig acceptance unless precision is stated) and truncated hints."""
+    findings = []
+    for course, _base, _manifest, bank_documents in _iter_course_documents(courses, course_id):
+        findings.extend(_audit_course_question_specs(course, bank_documents))
+    return findings
+
+
+def _audit_course_manifest(manifest_path: Path) -> tuple[list[dict], Counter]:
+    base, course = manifest_path.parent, manifest_path.parent.name
+    manifest = load(manifest_path)
+    bank_documents = [load(bank) for bank in _resolve_question_banks(base, manifest)]
+    findings = []
+    totals = Counter({
+        "courses": 1,
+        "texts": 0,
+        "equations": 0,
+        "numeric_keys": 0,
+        "hints_checked": 0,
+        "tolerances_checked": 0,
+    })
+    for _course, location, text, answer, tolerance, key_unit in _course_learner_texts(
+        course, base, manifest, bank_documents, skip_eq_free=True
+    ):
         totals["texts"] += 1
-        for lefts, right, approximate in equations(text):
+        tokens = tokenise(text) if answer is not None else None
+        for lefts, right, approximate in equations(text, tokens=tokens):
             totals["equations"] += 1
-            gap = disagreement(lefts, right, approximate)
-            if gap is not None:
+            mismatch = disagreement(lefts, right, approximate)
+            if mismatch is not None:
+                gap, evaluated = mismatch
                 left = lefts[0]
-                shown = value_and_allowance(left.node)
-                findings.append({"kind": "equation", "course": course, "location": location,
-                                 "detail": f"{left.text} {'≈' if approximate else '='} {right.text}",
-                                 "evaluates_to": float(f"{shown[0]:.6g}"), "relative_gap": float(f"{gap:.3g}")})
+                rounded_eval = float(f"{evaluated:.6g}")
+                if not math.isfinite(rounded_eval):
+                    rounded_eval = evaluated
+                if gap is None:
+                    rounded_gap = None
+                else:
+                    rounded_gap = float(f"{gap:.3g}")
+                    if not math.isfinite(rounded_gap):
+                        rounded_gap = None
+                findings.append({
+                    "kind": "equation",
+                    "course": course,
+                    "location": location,
+                    "detail": f"{left.text} {'≈' if approximate else '='} {right.text}",
+                    "evaluates_to": rounded_eval,
+                    "relative_gap": rounded_gap,
+                })
         if answer is not None:
             totals["numeric_keys"] += 1
-            if not key_reached(text, float(answer), float(tolerance)):
-                findings.append({"kind": "key", "course": course, "location": location,
-                                 "detail": f"stored key {answer} ± {tolerance} is not reached by the worked solution",
-                                 "evaluates_to": None, "relative_gap": None})
-    findings.extend(audit_question_specs(courses))
+            if not key_reached(text, float(answer), float(tolerance), key_unit, tokens=tokens):
+                findings.append({
+                    "kind": "key",
+                    "course": course,
+                    "location": location,
+                    "detail": f"stored key {answer} ± {tolerance} is not reached by the worked solution",
+                    "evaluates_to": None,
+                    "relative_gap": None,
+                })
+    findings.extend(_audit_course_question_specs(course, bank_documents, totals=totals))
+    return findings, totals
+
+
+def _default_workers() -> int:
+    if hasattr(os, "sched_getaffinity"):
+        try:
+            detected = len(os.sched_getaffinity(0))
+        except OSError:
+            detected = os.cpu_count() or 1
+    else:
+        detected = os.cpu_count() or 1
+    limit = min(detected, 16)
+    if os.name == "nt":
+        limit = min(limit, 60)
+    return max(1, limit)
+
+
+def _is_importable_in_worker(module_name: str) -> bool:
+    if module_name == "__main__":
+        return True
+    try:
+        if importlib.util.find_spec(module_name) is None:
+            return False
+    except (ImportError, ValueError):
+        return False
+    search_path = None
+    parts = module_name.split(".")
+    for idx in range(len(parts)):
+        fullname = ".".join(parts[: idx + 1])
+        spec = importlib.machinery.PathFinder.find_spec(fullname, search_path)
+        if spec is None:
+            return False
+        search_path = spec.submodule_search_locations
+    return True
+
+
+def _effective_start_method() -> str:
+    method = multiprocessing.get_start_method(allow_none=True)
+    if method is not None:
+        return method
+    methods = multiprocessing.get_all_start_methods()
+    return methods[0] if methods else "spawn"
+
+
+def _can_use_process_pool() -> bool:
+    if os.name == "nt" or _effective_start_method() != "fork":
+        return _is_importable_in_worker(__name__)
+    return True
+
+
+def audit(courses: Path = COURSES, course_id: str | None = None, workers: int | None = None):
+    findings = []
+    totals = Counter({
+        "courses": 0,
+        "texts": 0,
+        "equations": 0,
+        "numeric_keys": 0,
+        "hints_checked": 0,
+        "tolerances_checked": 0,
+    })
+    manifests = _course_manifests(courses, course_id)
+    max_workers = _default_workers() if workers is None else workers
+    if os.name == "nt":
+        max_workers = min(max_workers, 60)
+    if len(manifests) > 4 and max_workers > 1 and _can_use_process_pool():
+        try:
+            with ProcessPoolExecutor(max_workers=min(max_workers, len(manifests))) as pool:
+                results = list(pool.map(_audit_course_manifest, manifests))
+        except (
+            BrokenExecutor,
+            OSError,
+            AttributeError,
+            ModuleNotFoundError,
+            ValueError,
+            EOFError,
+            pickle.PicklingError,
+        ):
+            results = [_audit_course_manifest(path) for path in manifests]
+    else:
+        results = [_audit_course_manifest(path) for path in manifests]
+    for course_findings, course_totals in results:
+        findings.extend(course_findings)
+        totals.update(course_totals)
     return findings, totals
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--check", action="store_true", help="exit 1 when a finding is not a recorded exception")
-    parser.add_argument("--json", action="store_true", help="print findings as JSON")
-    parser.add_argument("--course", help="limit the printed findings to one course id")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="exit 1 on unexplained findings, spec violations (hint/tolerance), or stale exceptions",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="print totals, recorded/stale exceptions, and findings as JSON",
+    )
+    parser.add_argument("--course", help="limit the audit and findings to one course id")
     options = parser.parse_args(argv)
-    findings, totals = audit()
-    recorded = {(item["course"], item["location"], item["detail"]) for item in load(EXCEPTIONS)["exceptions"]} \
-        if EXCEPTIONS.is_file() else set()
-    seen = {(item["course"], item["location"], item["detail"]) for item in findings}
-    fresh = [item for item in findings if (item["course"], item["location"], item["detail"]) not in recorded]
-    if options.course:
-        fresh = [item for item in fresh if item["course"] == options.course]
+    if options.course is not None:
+        if _resolve_course_manifest(COURSES, options.course) is None:
+            print(
+                f"error: unknown or invalid course id {options.course!r} "
+                f"(expected a single course directory name under {COURSES} containing course.json)",
+                file=sys.stderr,
+            )
+            return 2
+    findings, totals = audit(COURSES, course_id=options.course)
+    all_recorded = (
+        {(item["course"], item["location"], item["detail"]) for item in load(EXCEPTIONS)["exceptions"]}
+        if EXCEPTIONS.is_file()
+        else set()
+    )
+    recorded = (
+        {entry for entry in all_recorded if entry[0] == options.course}
+        if options.course is not None
+        else all_recorded
+    )
+    seen = {
+        (item["course"], item["location"], item["detail"])
+        for item in findings
+        if item["kind"] in PROSE_EXCEPTION_KINDS
+    }
+    fresh = [
+        item
+        for item in findings
+        if not (
+            item["kind"] in PROSE_EXCEPTION_KINDS
+            and (item["course"], item["location"], item["detail"]) in recorded
+        )
+    ]
+    stale = sorted(recorded - seen)
+    matched_exceptions = len(recorded & seen)
     if options.json:
-        print(json.dumps({"totals": totals, "findings": fresh}, ensure_ascii=False, indent=1))
+        print(
+            json.dumps(
+                {
+                    "totals": dict(totals),
+                    "recorded_exceptions": matched_exceptions,
+                    "stale_exceptions": [
+                        {"course": course, "location": location, "detail": detail}
+                        for course, location, detail in stale
+                    ],
+                    "findings": fresh,
+                },
+                ensure_ascii=False,
+                allow_nan=False,
+                indent=1,
+            )
+        )
     else:
         for item in fresh:
-            note = f" (left side is {item['evaluates_to']}, off by {item['relative_gap']:.2%})" if item["kind"] == "equation" else ""
+            if item["kind"] == "equation":
+                rel = item["relative_gap"]
+                if rel is None:
+                    note = f" (left side is {item['evaluates_to']})"
+                elif rel >= 1000:
+                    note = f" (left side is {item['evaluates_to']}, off by {rel:.2e}x)"
+                else:
+                    note = f" (left side is {item['evaluates_to']}, off by {rel:.2%})"
+            else:
+                note = ""
             print(f"{item['kind']}: {item['course']} | {item['location']} | {item['detail']}{note}")
-        print(f"Checked {totals['equations']} equations and {totals['numeric_keys']} numeric keys in {totals['texts']} texts: "
-              f"{len(fresh)} unexplained finding(s), {len(recorded & seen)} recorded exception(s).")
-    stale = sorted(recorded - seen)
-    for course, location, detail in stale:
-        print(f"stale exception: {course} | {location} | {detail}", file=sys.stderr)
+        print(
+            f"Checked {totals['courses']} course(s), {totals['equations']} equations, "
+            f"{totals['numeric_keys']} numeric keys, {totals['hints_checked']} hints, and "
+            f"{totals['tolerances_checked']} tolerances in {totals['texts']} texts: "
+            f"{len(fresh)} unexplained finding(s), {matched_exceptions} recorded exception(s), "
+            f"{len(stale)} stale exception(s)."
+        )
+        for course, location, detail in stale:
+            print(f"stale exception: {course} | {location} | {detail}", file=sys.stderr)
     return 1 if options.check and (fresh or stale) else 0
 
 

@@ -115,7 +115,8 @@ def test_manifest_version_history_lessons_and_assessments():
     assert MANIFEST["history"][-1]["version"] == "0.16.1"
     assert "twenty-three-route" in MANIFEST["description"]
     assert "twenty-three-route" in MANIFEST["limitations"][0]
-    assert "sustainability" in MANIFEST["history"][-3]["summary"].lower()
+    history_by_version = {entry["version"]: entry for entry in MANIFEST["history"]}
+    assert "sustainability" in history_by_version["0.4.0"]["summary"].lower()
     assert RESOURCE in MANIFEST["learner_resources"]
     assert all((COURSE / path).is_file() for path in MANIFEST["learner_resources"])
 

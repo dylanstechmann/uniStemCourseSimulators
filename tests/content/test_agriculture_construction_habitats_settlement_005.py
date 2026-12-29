@@ -134,9 +134,10 @@ def test_manifest_version_history_lesson_20_and_assessment() -> None:
         "0.16.0",
         "0.16.1",
     ]
-    assert "portfolio consolidation" in MANIFEST["history"][-5]["summary"].lower()
-    assert "targeted 3-site" in MANIFEST["history"][-5]["summary"].lower()
-    assert "sustainability" in MANIFEST["history"][-5]["summary"].lower()
+    history_by_version = {entry["version"]: entry for entry in MANIFEST["history"]}
+    assert "portfolio consolidation" in history_by_version["0.13.0"]["summary"].lower()
+    assert "targeted 3-site" in history_by_version["0.13.0"]["summary"].lower()
+    assert "sustainability" in history_by_version["0.13.0"]["summary"].lower()
     for rel_path in (SITE_SUMMARY_RESOURCE, CAP_INC_RESOURCE, OVERLAY_RESOURCE):
         assert rel_path in MANIFEST["learner_resources"]
     assert len(MANIFEST["learner_resources"]) == 28

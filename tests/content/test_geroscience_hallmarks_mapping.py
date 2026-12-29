@@ -104,8 +104,9 @@ def test_manifest_version_schedule_lesson_22_and_assessment() -> None:
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
-    assert MANIFEST["history"][-7]["version"] == "0.8.0"
-    assert "dysbiosis" in MANIFEST["history"][-7]["summary"].lower()
+    history_by_version = {entry["version"]: entry for entry in MANIFEST["history"]}
+    assert "0.8.0" in history_by_version
+    assert "dysbiosis" in history_by_version["0.8.0"]["summary"].lower()
     assert COVERAGE_RESOURCE in MANIFEST["learner_resources"]
     assert all((COURSE / path).is_file() for path in MANIFEST["learner_resources"])
 

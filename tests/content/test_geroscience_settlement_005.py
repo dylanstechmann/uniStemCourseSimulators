@@ -125,8 +125,9 @@ def test_manifest_version_schedule_lesson_24_and_archived_snapshots() -> None:
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
-    assert MANIFEST["history"][-5]["version"] == "0.10.0"
-    assert "remediation" in MANIFEST["history"][-5]["summary"].lower()
+    history_by_version = {entry["version"]: entry for entry in MANIFEST["history"]}
+    assert "0.10.0" in history_by_version
+    assert "remediation" in history_by_version["0.10.0"]["summary"].lower()
     assert COVERAGE_RESOURCE in MANIFEST["learner_resources"]
     assert len(MANIFEST["learner_resources"]) == 9
     assert all((COURSE / path).is_file() for path in MANIFEST["learner_resources"])
