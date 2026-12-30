@@ -152,6 +152,9 @@ def test_facs_all_four_fault_modes_and_determinism(library):
             assert acq_data["false_dp_alert"] is True
             assert acq_data["doublet_alert"] is False
             assert audit_data["audit_pass"] is True
+            acq_panel_row = practice_view["panels"][0]["rows"][4][1]
+            assert "FALSE DOUBLE-POSITIVE SPILLOVER" in acq_panel_row
+            assert "(PASS)" not in acq_panel_row
         elif fault == "pmt-voltage-detector-saturation":
             assert sheath_data["sheath_pass"] is True
             assert bead_data["pmt_sat_alert"] is True
@@ -415,6 +418,31 @@ def test_facs_isolated_unsafe_parameter_violations(
         assert ev["data"]["doublet_alert"] is True
         assert "HIGH-FLOW DOUBLET SWARM" not in ev["text"]
         assert "out-of-window sample flow rate" in ev["text"]
+
+
+@pytest.mark.parametrize("sample_flow_ul_min", [5.0, 95.0])
+def test_facs_spillover_out_of_window_flow_omits_false_dp_label_from_panel(
+    library, sample_flow_ul_min
+):
+    model = library.get(PROTOCOL_ID)
+    fault = "uncompensated-fitc-pe-spillover"
+    seed = seed_where(model, lambda h: h["fault"] == fault)
+    view = replay(
+        model,
+        seed,
+        "practice",
+        full_diagnostic_actions(
+            EXPECTED_FINDING[fault],
+            EXPECTED_CORRECTIVE_ACTION[fault],
+            sample_flow_ul_min=sample_flow_ul_min,
+        ),
+    ).view()
+    acq_data = view["log"][4]["events"][0]["data"]
+    assert acq_data["flow_valid"] is False
+    assert acq_data["false_dp_alert"] is True
+    acq_panel_row = view["panels"][0]["rows"][4][1]
+    assert "FALSE DOUBLE-POSITIVE SPILLOVER" not in acq_panel_row
+    assert "FLOW SHIFT (OUT-OF-WINDOW)" in acq_panel_row
 
 
 def test_facs_wrong_finding_and_wrong_action_fail_grading(library):

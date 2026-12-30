@@ -65,7 +65,7 @@ Tools (across 4 UI categories split into 8 internal lazy chunks—`foundationalM
 `foundationalChemAnalyticalTools`, `regenerativeBioTools`,
 `regenerativeDeliveryTissueTools`, `autonomousRoboticsTools`,
 `autonomousComputingTools`, `facilitiesCoreTools`, and
-`facilitiesEnergyNuclearTools`—so every lazy tool chunk stays `< 54 kB` raw (and the newly split autonomous chunks stay `28.58 kB` and `32.58 kB` raw),
+`facilitiesEnergyNuclearTools`—so every lazy tool chunk stays `< 54 kB` raw,
 with client-side `"Pin baseline"` comparison curve overlay and side-by-side
 output delta table), and 50 Bench Practice simulations across 13 lazy WCAG 2.1
 SC 1.4.11 SVG chunks (`wave21FrontierLabsViews.tsx`).
@@ -73,7 +73,8 @@ SC 1.4.11 SVG chunks (`wave21FrontierLabsViews.tsx`).
 Implemented learner and instructor workflows include:
 - **`Assessment`:** single-choice, multiple-select, numeric (with a non-leaky
   lexical significant-figure counter and unit enforcement driven by
-  `PublicQuestion.unit_required`), bounded symbolic (with clickable variable
+  `PublicQuestion.unit_required` and `PublicResponseField.unit_required`),
+  bounded symbolic (with clickable variable
   chips from leak-free `PublicQuestion.symbolic_variables` and post-interaction
   syntax pre-check), structured analytic-rubric, data-interpretation, fixed-axis
   graph (with non-blocking inline axis-bounds validation), and bounded CSV

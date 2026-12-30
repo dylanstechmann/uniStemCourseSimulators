@@ -1,6 +1,7 @@
 """Enrollment-pinned assessment plans and immutable graded-source archives."""
 
 import hashlib
+import logging
 
 from fastapi import HTTPException
 from sqlalchemy import select
@@ -16,6 +17,9 @@ from .assessment import (
 from .config import Settings
 from .content import ContentInvalid, ContentMissing, ContentRepository
 from .db import AssessmentInstance, AssessmentPlan, AssessmentSourceArchive, Enrollment
+from .logging_config import sanitize_log_value
+
+logger = logging.getLogger(__name__)
 
 
 class AssessmentPlanService:
@@ -197,6 +201,16 @@ class AssessmentPlanService:
                 )
             )
             if existing is not None:
+                logger.info(
+                    "assessment_plan_conflict_recovered course_id=%s content_version=%s",
+                    sanitize_log_value(enrollment.course_id),
+                    sanitize_log_value(enrollment.content_version),
+                )
                 return existing
+            logger.warning(
+                "assessment_plan_integrity_error course_id=%s content_version=%s",
+                sanitize_log_value(enrollment.course_id),
+                sanitize_log_value(enrollment.content_version),
+            )
             raise
         return plan

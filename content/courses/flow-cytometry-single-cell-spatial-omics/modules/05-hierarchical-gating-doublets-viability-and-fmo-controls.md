@@ -4,7 +4,7 @@
 
 Even when fluidics are strictly laminar, optical filters are well matched, and spillover matrices are mathematically exact, flow-cytometry biology collapses if analysts fail to remove acquisition artifacts before quantifying marker frequencies. Four technical contaminants routinely masquerade as rare biological subsets: fluidic pressure glitches during sample run-in, cell–cell physical doublets mimicking "double-positive" hybrid cells (for instance, a T cell adhered to a B cell appearing $\mathrm{CD3}^+\mathrm{CD19}^+$), dead or apoptotic cells binding antibodies nonspecifically through compromised membranes while emitting strong autofluorescence, and misplaced positivity boundaries drawn from unstained tubes that ignore multicolor compensation spreading error.
 
-This module formalizes disciplined sequential gating and control statistics: hierarchical product-rule population yields, pulse-geometry physics (Pulse Area, Height, and Width) explaining FSC-A vs. FSC-H singlet discrimination, membrane-impermeant viability dyes (DNA intercalators vs. fixable amine-reactive dyes), **Fluorescence-Minus-One (FMO)** quantile gate shifts under spreading error, Poisson counting variance for rare-event detection, and reproducible CSV summary reconciliation using the synthetic QC dataset `data/facs-gating-qc-synthetic.csv`.
+This module formalizes disciplined sequential gating and control statistics: hierarchical product-rule population yields, pulse-geometry physics (Pulse Area, Height, and Width) explaining FSC-A vs. FSC-H singlet discrimination, membrane-impermeant viability dyes (DNA intercalators vs. fixable amine-reactive dyes), **Fluorescence-Minus-One (FMO)** quantile gate shifts under spreading error, Poisson counting variance for rare-event detection, and reproducible CSV summary reconciliation using the synthetic QC dataset `labs/facs-gating-qc-synthetic.csv`.
 
 Every gating cascade, pulse geometry, FMO threshold, and CSV replicate table in this reading is a `synthetic-original` computational teaching model authored for a personal hobby and learning open-source STEM project developed with substantial AI assistance. This package is unreviewed, formative-only, strictly computational and synthetic, and strictly non-clinical: it provides zero clinical diagnostic hematology or flow-cytometry reporting protocols, zero patient sample processing guidance, and zero CLIA, CAP, FDA, IRB, or academic credentialing claims.
 
@@ -70,7 +70,7 @@ Achieving $5\%$ counting precision requires collecting at least $N_{\mathrm{pos}
 
 ## Fully worked example
 
-Evaluate five synthetic gating, pulse-geometry, FMO, and rare-event QC benchmarks alongside the synthetic dataset `data/facs-gating-qc-synthetic.csv`:
+Evaluate five synthetic gating, pulse-geometry, FMO, and rare-event QC benchmarks alongside the synthetic dataset `labs/facs-gating-qc-synthetic.csv`:
 
 1. **Sequential hierarchical gating yield ($P_{\mathrm{root}}$):**
    Starting from $N_0 = 200{,}000$ recorded events passing Time ($95.0\%$), Leukocyte scatter ($72.0\%$), Singlet FSC-A/H ($92.0\%$), Live viability ($88.0\%$), and $\mathrm{CD3}^+$ lineage ($45.0\%$) gates:
@@ -101,7 +101,7 @@ Evaluate five synthetic gating, pulse-geometry, FMO, and rare-event QC benchmark
    \mathrm{CV}_{\mathrm{count}} = \frac{100}{\sqrt{250}} = \frac{100}{15.8114} = 6.3246\%.
    $$
 
-5. **Reconciling `data/facs-gating-qc-synthetic.csv`:**
+5. **Reconciling `labs/facs-gating-qc-synthetic.csv`:**
    Across $4$ synthetic replicate runs per group (each `synthetic-original`, $100{,}000$ total events), the arithmetic group means of viable singlet percentages equal $88.50\%$ for `young_ctrl` (`88.4, 89.2, 87.8, 88.6`), $74.40\%$ for `aged_ctrl` (`74.0, 75.2, 73.6, 74.8`), and $82.00\%$ for `aged_treat` (`81.6, 82.4, 81.2, 82.8`). Reporting these descriptive summary means flags the viability gap before any downstream MFI comparison, without asserting causal proof from four technical replicates alone.
 
 ## Regimes and model breakdown

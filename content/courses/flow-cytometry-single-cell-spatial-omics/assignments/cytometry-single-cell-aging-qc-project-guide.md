@@ -4,7 +4,7 @@
 
 Real aging-biology and immunology experiments rarely rely on one isolated assay: investigators enzymatically dissociate young and aged tissues, enrich viable immune or progenitor subsets via FACS (Modules 1–7), encapsulate recovered singlets into barcoded microfluidic droplets (Modules 8–9), normalize and cluster transcriptomes (Modules 10–11), test perturbation responses via donor-level pseudobulk DE (Module 12), and cross-check spatial localization (Module 15). Across this coupled multi-stage pipeline, **technical quality-control (QC) defects propagate and compound multiplicatively**: harsher enzymatic dissociation of fibrotic aged extracellular matrix ruptures fragile cells, releasing cytoplasmic mRNA into **ambient RNA soup**, elevating **mitochondrial read fractions** in stressed survivors, lowering **FACS singlet viability**, and creating **batch-confounded apparent "aging inflammation" signatures** that disappear once technical confounders are properly audited!
 
-This capstone module synthesizes the entire course into one quantitative end-to-end QC audit centered on the synthetic multi-cohort dataset `data/aging-tissue-scrna-qc-synthetic.csv` (12 synthetic donor profiles across `young_cohort`, `aged_vehicle`, and `aged_perturbed`, every row tagged `synthetic-original`): modeling ambient RNA soup contamination counts, multiplicative sequential QC retention and end-to-end cell-yield budgeting from FACS input to final post-QC singlets, mitochondrial percentage-point excess diagnostics, cohort summary CSV reconciliation, and strict enforcement of non-clinical computational scope boundaries.
+This capstone module synthesizes the entire course into one quantitative end-to-end QC audit centered on the synthetic multi-cohort dataset `labs/aging-tissue-scrna-qc-synthetic.csv` (12 synthetic donor profiles across `young_cohort`, `aged_vehicle`, and `aged_perturbed`, every row tagged `synthetic-original`): modeling ambient RNA soup contamination counts, multiplicative sequential QC retention and end-to-end cell-yield budgeting from FACS input to final post-QC singlets, mitochondrial percentage-point excess diagnostics, cohort summary CSV reconciliation, and strict enforcement of non-clinical computational scope boundaries.
 
 Every donor QC table, mitochondrial percentage, ambient soup rate, and retention budget in this reading is a `synthetic-original` computational teaching model authored for a personal hobby and learning open-source STEM project developed with substantial AI assistance. This package is unreviewed, formative-only, strictly computational and synthetic, and strictly non-clinical: it provides zero clinical geriatric or pathology diagnostics, zero therapeutic longevity or anti-aging intervention claims, zero human clinical trial protocols, and zero CLIA, CAP, FDA, IRB, or academic credentialing claims.
 
@@ -56,7 +56,7 @@ Always verify whether processing batch, digestion duration, or sort pressure co-
 
 ## Fully worked example
 
-Audit the coupled synthetic aging-tissue perturbation pipeline and reconcile all $12$ synthetic donor rows in `data/aging-tissue-scrna-qc-synthetic.csv`:
+Audit the coupled synthetic aging-tissue perturbation pipeline and reconcile all $12$ synthetic donor rows in `labs/aging-tissue-scrna-qc-synthetic.csv`:
 
 1. **Ambient RNA soup false counts ($E[X_{G,\mathrm{amb}}]$) under moderate vs. harsh dissociation:**
    For an intact stromal cell capturing $L_{\mathrm{tot}} = 4{,}000$ total UMIs with ambient cytokine marker concentration $c_{\mathrm{amb}} = 0.0250$ ($2.50\%$ of ambient soup reads) and moderate contamination $\rho_{\mathrm{amb}} = 0.120$ ($12.0\%$):
@@ -82,7 +82,7 @@ Audit the coupled synthetic aging-tissue perturbation pipeline and reconcile all
    $$
    yielding only $18{,}000$ final analytical singlets out of $100{,}000$ initial target cells!
 
-4. **Reconciling `data/aging-tissue-scrna-qc-synthetic.csv` across all three cohorts ($4$ synthetic donors per cohort):**
+4. **Reconciling `labs/aging-tissue-scrna-qc-synthetic.csv` across all three cohorts ($4$ synthetic donors per cohort):**
    - `young_cohort` (`D01`–`D04`): `mito_pct = [4.2, 4.6, 4.4, 4.8]` $\to$ mean $= 4.50\%$; `median_umi = [5200, 5400, 5100, 5500]` $\to$ mean $= 5{,}300.0$.
    - `aged_vehicle` (`D05`–`D08`): `mito_pct = [11.2, 12.0, 11.6, 12.4]` $\to$ mean $= 11.80\%$; `median_umi = [3400, 3600, 3300, 3700]` $\to$ mean $= 3{,}500.0$.
    - `aged_perturbed` (`D09`–`D12`): `mito_pct = [6.8, 7.2, 7.0, 7.4]` $\to$ mean $= 7.10\%$; `median_umi = [4600, 4800, 4500, 4900]` $\to$ mean $= 4{,}700.0$.

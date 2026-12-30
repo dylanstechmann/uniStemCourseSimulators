@@ -1512,7 +1512,7 @@
     {
       "id": "sppk-5:csv-nca-replicates-upload",
       "type": "file_upload",
-      "prompt": "Using the synthetic dataset data/nca-plasma-replicates-synthetic.csv (replicate plasma concentrations in mg/L at 1.0 h and 8.0 h for compound_x14: [17.7, 18.0, 18.3] at 1 h, [5.8, 6.0, 6.2] at 8 h; and probe_l08: [11.6, 12.0, 12.4] at 1 h, [2.9, 3.0, 3.1] at 8 h), upload a UTF-8 CSV with exact header `compound,replicates,mean_c_1h,mean_c_8h` and rows `compound_x14` and `probe_l08` reporting the replicate count at 1 h and arithmetic means at 1 h and 8 h.",
+      "prompt": "Using the synthetic dataset labs/nca-plasma-replicates-synthetic.csv (replicate plasma concentrations in mg/L at 1.0 h and 8.0 h for compound_x14: [17.7, 18.0, 18.3] at 1 h, [5.8, 6.0, 6.2] at 8 h; and probe_l08: [11.6, 12.0, 12.4] at 1 h, [2.9, 3.0, 3.1] at 8 h), upload a UTF-8 CSV with exact header `compound,replicates,mean_c_1h,mean_c_8h` and rows `compound_x14` and `probe_l08` reporting the replicate count at 1 h and arithmetic means at 1 h and 8 h.",
       "points": 6,
       "objective_ids": [
         "sppk-5-obj-1",
@@ -1702,7 +1702,7 @@
         ]
       },
       "feedback": {
-        "hint": "Group data/nca-plasma-replicates-synthetic.csv by compound and time_h, count the 1 h replicates, and average conc_mg_L.",
+        "hint": "Group labs/nca-plasma-replicates-synthetic.csv by compound and time_h, count the 1 h replicates, and average conc_mg_L.",
         "solution": "Both compounds have 3 replicates: compound_x14 means are 18.00 and 6.00 mg/L; probe_l08 means are 12.00 and 3.00 mg/L.",
         "lesson_ids": [
           "sppk-5"
@@ -3787,7 +3787,7 @@
     {
       "id": "sppk-11:csv-cyp-inhibition-upload",
       "type": "file_upload",
-      "prompt": "Using data/cyp-inhibition-replicates-synthetic.csv (4 synthetic microsomal velocity replicates in μM/min at 5.0 μM and 25.0 μM substrate_s05: vehicle 5 μM = [19.6, 20.2, 19.8, 20.4], vehicle 25 μM = [49.4, 50.3, 49.7, 50.6]; inhibitor_m19 5 μM = [9.7, 10.1, 9.9, 10.3], inhibitor_m19 25 μM = [32.9, 33.5, 33.1, 33.8]), upload a UTF-8 CSV with exact columns `condition,replicates,mean_v_5um,mean_v_25um` and rows `vehicle` and `inhibitor_m19`.",
+      "prompt": "Using labs/cyp-inhibition-replicates-synthetic.csv (4 synthetic microsomal velocity replicates in μM/min at 5.0 μM and 25.0 μM substrate_s05: vehicle 5 μM = [19.6, 20.2, 19.8, 20.4], vehicle 25 μM = [49.4, 50.3, 49.7, 50.6]; inhibitor_m19 5 μM = [9.7, 10.1, 9.9, 10.3], inhibitor_m19 25 μM = [32.9, 33.5, 33.1, 33.8]), upload a UTF-8 CSV with exact columns `condition,replicates,mean_v_5um,mean_v_25um` and rows `vehicle` and `inhibitor_m19`.",
       "points": 6,
       "objective_ids": [
         "sppk-11-obj-1"
@@ -3982,7 +3982,7 @@
         ]
       },
       "feedback": {
-        "hint": "Group data/cyp-inhibition-replicates-synthetic.csv by condition and substrate_uM, count the 5 uM replicates, and compute arithmetic means.",
+        "hint": "Group labs/cyp-inhibition-replicates-synthetic.csv by condition and substrate_uM, count the 5 uM replicates, and compute arithmetic means.",
         "solution": "Vehicle has 4 replicates with means 20.00 and 50.00 μM/min; inhibitor_m19 has 4 replicates with means 10.00 and 33.33 μM/min (consistent with competitive inhibition doubling apparent K_m).",
         "lesson_ids": [
           "sppk-11"
@@ -5474,7 +5474,7 @@
     {
       "id": "sppk-15:unbound-safety-margin",
       "type": "numeric",
-      "prompt": "In synthetic ADME/Tox margin triage (data/adme-tox-dossier-synthetic.csv), Compound X-14 reaches peak unbound concentration C_max,u = 40.0 nM against a synthetic off-target ion-channel assay IC_50,off = 1600 nM. Compute the dimensionless unbound safety margin IC_50,off / C_max,u (fold).",
+      "prompt": "In synthetic ADME/Tox margin triage (labs/adme-tox-dossier-synthetic.csv), Compound X-14 reaches peak unbound concentration C_max,u = 40.0 nM against a synthetic off-target ion-channel assay IC_50,off = 1600 nM. Compute the dimensionless unbound safety margin IC_50,off / C_max,u (fold).",
       "points": 1,
       "objective_ids": [
         "sppk-15-obj-3"
@@ -5506,7 +5506,7 @@
     {
       "id": "sppk-15:fup-fuinc-cancellation-audit",
       "type": "data_interpretation",
-      "prompt": "Synthetic Candidate D-40 in data/adme-tox-dossier-synthetic.csv shows peak unbound concentration C_max,u = 80.0 nM, target potency EC_50 = 20.0 nM, and synthetic off-target IC_50,off = 640.0 nM.",
+      "prompt": "Synthetic Candidate D-40 in labs/adme-tox-dossier-synthetic.csv shows peak unbound concentration C_max,u = 80.0 nM, target potency EC_50 = 20.0 nM, and synthetic off-target IC_50,off = 640.0 nM.",
       "response_fields": [
         {
           "id": "d40_margin_fold",
@@ -5779,7 +5779,7 @@
     {
       "id": "sppk-16:dossier-x14-ddi-aucr",
       "type": "numeric",
-      "prompt": "From the synthetic candidate dossier data/adme-tox-dossier-synthetic.csv, Compound_X14 has f_m,cyp = 0.400 and perpetrator ratio [I]_u / K_i = 1.50. Compute its static DDI exposure ratio AUCR = 1 / (f_m / (1 + [I]_u / K_i) + (1 − f_m)) (fold).",
+      "prompt": "From the synthetic candidate dossier labs/adme-tox-dossier-synthetic.csv, Compound_X14 has f_m,cyp = 0.400 and perpetrator ratio [I]_u / K_i = 1.50. Compute its static DDI exposure ratio AUCR = 1 / (f_m / (1 + [I]_u / K_i) + (1 − f_m)) (fold).",
       "points": 1,
       "objective_ids": [
         "sppk-16-obj-1"
@@ -5813,7 +5813,7 @@
         "variants": [
           {
             "id": "v-02",
-            "prompt": "From data/adme-tox-dossier-synthetic.csv, Probe_L08 has f_m,cyp = 0.850 and [I]_u / K_i = 2.00. Compute its static DDI AUCR (fold).",
+            "prompt": "From labs/adme-tox-dossier-synthetic.csv, Probe_L08 has f_m,cyp = 0.850 and [I]_u / K_i = 2.00. Compute its static DDI AUCR (fold).",
             "solution_spec": {
               "answer": 2.30769,
               "unit": "fold",
@@ -5837,7 +5837,7 @@
     {
       "id": "sppk-16:dossier-x14-halflife",
       "type": "numeric",
-      "prompt": "From data/adme-tox-dossier-synthetic.csv, Compound_X14 has Q_H = 90.0 L/h, f_u = 0.100, CL_int = 300.0 L/h (giving well-stirred CL_H = 22.5 L/h), and V_d = 60.0 L. Compute its elimination half-life t_1/2 = ln(2) V_d / CL_H in h.",
+      "prompt": "From labs/adme-tox-dossier-synthetic.csv, Compound_X14 has Q_H = 90.0 L/h, f_u = 0.100, CL_int = 300.0 L/h (giving well-stirred CL_H = 22.5 L/h), and V_d = 60.0 L. Compute its elimination half-life t_1/2 = ln(2) V_d / CL_H in h.",
       "points": 1,
       "objective_ids": [
         "sppk-16-obj-1",
@@ -5870,7 +5870,7 @@
     {
       "id": "sppk-16:dossier-k22-clh",
       "type": "numeric",
-      "prompt": "From data/adme-tox-dossier-synthetic.csv, Analogue_K22 has Q_H = 90.0 L/h, f_u = 0.0500, and CL_int = 360.0 L/h. Compute its well-stirred hepatic clearance CL_H in L/h.",
+      "prompt": "From labs/adme-tox-dossier-synthetic.csv, Analogue_K22 has Q_H = 90.0 L/h, f_u = 0.0500, and CL_int = 360.0 L/h. Compute its well-stirred hepatic clearance CL_H in L/h.",
       "points": 1,
       "objective_ids": [
         "sppk-16-obj-1"
@@ -5902,7 +5902,7 @@
     {
       "id": "sppk-16:dossier-multi-gate-audit",
       "type": "data_interpretation",
-      "prompt": "Screen all four synthetic compounds in data/adme-tox-dossier-synthetic.csv against four simultaneous synthetic design gates: (1) hepatic survival F_H >= 40%, (2) DDI AUCR <= 2.0-fold, (3) target occupancy C_max,u / (EC_50 + C_max,u) >= 75%, and (4) off-target margin IC_50,off / C_max,u >= 30-fold.",
+      "prompt": "Screen all four synthetic compounds in labs/adme-tox-dossier-synthetic.csv against four simultaneous synthetic design gates: (1) hepatic survival F_H >= 40%, (2) DDI AUCR <= 2.0-fold, (3) target occupancy C_max,u / (EC_50 + C_max,u) >= 75%, and (4) off-target margin IC_50,off / C_max,u >= 30-fold.",
       "response_fields": [
         {
           "id": "k22_aucr_fold",
@@ -5914,7 +5914,7 @@
         {
           "id": "unique_all_pass",
           "type": "single_choice",
-          "prompt": "Which synthetic compound in data/adme-tox-dossier-synthetic.csv is the UNIQUE candidate clearing all four gates simultaneously?",
+          "prompt": "Which synthetic compound in labs/adme-tox-dossier-synthetic.csv is the UNIQUE candidate clearing all four gates simultaneously?",
           "options": [
             "Compound_X14 (F_H = 75.0%, AUCR = 1.32-fold, occupancy = 80.0%, off-target margin = 40.0-fold)",
             "Probe_L08 (clears all four gates)",

@@ -4,7 +4,7 @@
 
 Fabricating millimeter-to-centimeter-scale cell-laden tissue constructs runs headlong into one unforgiving physical wall: **molecular oxygen diffusion**. Metabolically active parenchymal cells consume dissolved $\mathrm{O_2}$ so rapidly that any cell sitting more than $100\text{–}200\ \mu\mathrm{m}$ from a perfused blood vessel or open medium channel suffocates in an anoxic necrotic core! Biofabrication solves thick-tissue transport by embedding **sacrificial (fugitive) vascular templates**—such as thermally liquefying Pluronic F-127, water-dissolving carbohydrate glass, or gelatin printed inside a FRESH yield-stress support bath—and flushing them out after matrix crosslinking to leave perfusable microchannels. Yet even a well-designed vascular network fails if post-cure hydrogel shrinkage narrows lumen radii by $10\%$ (spiking Poiseuille perfusion pressure by $+52.4\%$!) or if DLP overcure clogs overhanging roofs!
 
-This module derives the planar metabolic oxygen diffusion ceiling $L_{\mathrm{O2}} = \sqrt{2 D_{\mathrm{O2}} C_0 / R_{\mathrm{met}}}$, applies Hagen–Poiseuille microvascular pressure drop and endothelial wall shear stress ($\tau_w = 4\mu Q / (\pi R^3)$), derives isotropic volumetric-to-linear **CAD shrinkage pre-compensation** ($L_{\mathrm{CAD}} = L_{\mathrm{target}} / s_{\mathrm{lin}}$), evaluates statistical dimensional **process capability** $C_{pk}$, and guides hands-on reconciliation of `data/photocuring-swelling-audit-synthetic.csv` (quarantining missing-caliper row `D10` and ambient-oxygen-inhibited row `D11`). All vascular dimensions, shrinkage logs, and perfusion figures are `synthetic-original` computational teaching models from an AI-assisted personal hobby/learning STEM project; they remain unreviewed, formative-only, strictly non-clinical, and non-implant.
+This module derives the planar metabolic oxygen diffusion ceiling $L_{\mathrm{O2}} = \sqrt{2 D_{\mathrm{O2}} C_0 / R_{\mathrm{met}}}$, applies Hagen–Poiseuille microvascular pressure drop and endothelial wall shear stress ($\tau_w = 4\mu Q / (\pi R^3)$), derives isotropic volumetric-to-linear **CAD shrinkage pre-compensation** ($L_{\mathrm{CAD}} = L_{\mathrm{target}} / s_{\mathrm{lin}}$), evaluates statistical dimensional **process capability** $C_{pk}$, and guides hands-on reconciliation of `labs/photocuring-swelling-audit-synthetic.csv` (quarantining missing-caliper row `D10` and ambient-oxygen-inhibited row `D11`). All vascular dimensions, shrinkage logs, and perfusion figures are `synthetic-original` computational teaching models from an AI-assisted personal hobby/learning STEM project; they remain unreviewed, formative-only, strictly non-clinical, and non-implant.
 
 ## Avascular oxygen limits and sacrificial vascular templating
 
@@ -36,7 +36,7 @@ $$
 
 If shrinkage goes uncompensated ($R_{\mathrm{final}} = s_{\mathrm{lin}} R_0$), fixed-flow perfusion pressure jumps by **$s_{\mathrm{lin}}^{-4}$** and wall shear stress jumps by **$s_{\mathrm{lin}}^{-3}$**! Just $10\%$ linear contraction ($s_{\mathrm{lin}} = 0.900$, corresponding to $27.1\%$ volumetric shrinkage) spikes pressure drop by $1 / 0.900^4 = 1.524\times$ ($+52.4\%$), risking lumen rupture or manifold leakage!
 
-### 2. Dimensional process capability $C_{pk}$ and bench CSV reconciliation (`data/photocuring-swelling-audit-synthetic.csv`)
+### 2. Dimensional process capability $C_{pk}$ and bench CSV reconciliation (`labs/photocuring-swelling-audit-synthetic.csv`)
 
 Following NIST additive biofabrication metrology principles, verifying repeatable construct geometry against lower and upper specification limits ($\mathrm{LSL}, \mathrm{USL}$) uses the **process capability index** $C_{pk}$, which penalizes both variance ($\sigma$) and mean off-centering ($\bar{x}$):
 
@@ -44,7 +44,7 @@ $$
 C_{pk} = \min\!\left(\frac{\mathrm{USL} - \bar{x}}{3\sigma},\ \frac{\bar{x} - \mathrm{LSL}}{3\sigma}\right).
 $$
 
-In `data/photocuring-swelling-audit-synthetic.csv`, eleven DLP calibration rows span three resin batches (`pegda_10pct`, `gelma_10pct`, `gelma_tartrazine`, three clean replicates each) plus two explicitly flagged audit rows:
+In `labs/photocuring-swelling-audit-synthetic.csv`, eleven DLP calibration rows span three resin batches (`pegda_10pct`, `gelma_10pct`, `gelma_tartrazine`, three clean replicates each) plus two explicitly flagged audit rows:
 - **`D10` (`missing_batch`, `missing-caliper`):** Optical profiler dropout leaves cure depth and shrinkage blank; keep blank un-imputed!
 - **`D11` (`o2_inhibited`, `oxygen-inhibition`):** Ambient $\mathrm{O_2}$ radical quenching delaminated the surface ($C_d = 18.0\ \mu\mathrm{m}$, shrinkage $14.50\%$); quarantine strictly from clean batch statistics!
 Retaining only the clean replicates yields exact batch means: `pegda_10pct` ($110.0\ \mu\mathrm{m}$, $4.20\%$), `gelma_10pct` ($165.0\ \mu\mathrm{m}$, $6.80\%$), and `gelma_tartrazine` ($75.0\ \mu\mathrm{m}$, $3.10\%$)—quantitatively proving how adding tartrazine photoabsorber simultaneously cuts Z-overcure and trims linear distortion!

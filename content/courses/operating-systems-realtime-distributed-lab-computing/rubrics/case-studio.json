@@ -63,7 +63,7 @@
     },
     {
       "id": "osrd:project-m3-rtos-wcet",
-      "prompt": "Audit Milestone 3 (suggested week 14): Reconcile the real-time scheduling and empirical telemetry evidence in data/rtos-jitter-telemetry-synthetic.csv (polling_baseline 150.0/65.0 μs, irq_unpinned 60.0/28.0 μs, dma_mlock_rt 18.0/4.0 μs). Explain why exact Joseph-Pandya RTA with IPCP blocking supersedes Liu-Layland screening alone, why double-buffered DMA requires D-cache coherency management, and why empirical maxima are lower bounds on static WCET.",
+      "prompt": "Audit Milestone 3 (suggested week 14): Reconcile the real-time scheduling and empirical telemetry evidence in labs/rtos-jitter-telemetry-synthetic.csv (polling_baseline 150.0/65.0 μs, irq_unpinned 60.0/28.0 μs, dma_mlock_rt 18.0/4.0 μs). Explain why exact Joseph-Pandya RTA with IPCP blocking supersedes Liu-Layland screening alone, why double-buffered DMA requires D-cache coherency management, and why empirical maxima are lower bounds on static WCET.",
       "mode": "self-assessment",
       "objective_ids": [
         "osrd-7-obj-2",
@@ -93,7 +93,7 @@
     },
     {
       "id": "osrd:project-m4-storage-distributed",
-      "prompt": "Audit Milestone 4 (suggested week 14): Reconcile data/wal-fsync-quorum-telemetry-synthetic.csv (sync_single 0.40 ms / 400.0 μs, wal_group_8 0.48 ms / 60.0 μs, quorum_3node_wal 1.50 ms / 187.5 μs) alongside CAN-FD framing (200.0 μs airtime, 40.0% load), PTP offset/asymmetry bounds, and 5-node Raft quorum failovers (155.0 ms = 31.0 control intervals). Diagnose why Candidate Node B's inline fsync() p99.9 tail (7.95 ms) fails despite a 4.23 ms mean.",
+      "prompt": "Audit Milestone 4 (suggested week 14): Reconcile labs/wal-fsync-quorum-telemetry-synthetic.csv (sync_single 0.40 ms / 400.0 μs, wal_group_8 0.48 ms / 60.0 μs, quorum_3node_wal 1.50 ms / 187.5 μs) alongside CAN-FD framing (200.0 μs airtime, 40.0% load), PTP offset/asymmetry bounds, and 5-node Raft quorum failovers (155.0 ms = 31.0 control intervals). Diagnose why Candidate Node B's inline fsync() p99.9 tail (7.95 ms) fails despite a 4.23 ms mean.",
       "mode": "self-assessment",
       "objective_ids": [
         "osrd-11-obj-3",
@@ -103,7 +103,7 @@
       "rubric": [
         {
           "id": "m4-crit-1",
-          "criterion": "I reconciled all three durability modes in data/wal-fsync-quorum-telemetry-synthetic.csv and proved why inline fsync() p99.9 (7.95 ms) breaches 5.00 ms.",
+          "criterion": "I reconciled all three durability modes in labs/wal-fsync-quorum-telemetry-synthetic.csv and proved why inline fsync() p99.9 (7.95 ms) breaches 5.00 ms.",
           "points": 0,
           "levels": []
         },

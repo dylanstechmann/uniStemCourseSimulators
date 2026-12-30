@@ -221,7 +221,7 @@ describe("MarkdownReader content boundary", () => {
     }
   });
 
-  it("demotes Markdown headings by headingOffset or demoteHeadings and clamps at h6", () => {
+  it("demotes Markdown headings by headingOffset and clamps at h6", () => {
     const markdown = [
       "# Course Title",
       "",
@@ -245,10 +245,12 @@ describe("MarkdownReader content boundary", () => {
       screen.getByRole("heading", { name: "Deep detail", level: 6 }),
     ).toBeInTheDocument();
 
-    rerender(<MarkdownReader demoteHeadings>{markdown}</MarkdownReader>);
-    expect(container.querySelector("h1")).toBeNull();
+    rerender(<MarkdownReader>{markdown}</MarkdownReader>);
     expect(
-      screen.getByRole("heading", { name: "Course Title", level: 3 }),
+      screen.getByRole("heading", { name: "Course Title", level: 1 }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Prerequisites", level: 2 }),
     ).toBeInTheDocument();
   });
 });

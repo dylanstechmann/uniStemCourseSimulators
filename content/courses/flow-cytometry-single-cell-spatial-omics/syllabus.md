@@ -48,7 +48,7 @@ All 18 assessments are formative or self-assessment (15 topical practice sets, 1
 
 ## Readings and synthetic resources
 
-Each of the 16 lessons includes a substantial original Markdown reading (exceeding 1,100 words) with multi-line KaTeX derivations, fully worked numerical examples, and explicit regime-breakdown analyses, seven to nine public practice items (120 total across numeric, AST-allowlisted symbolic, fixed-axis coordinate-graph, CSV file-upload, data-interpretation, four-criterion structured, single-choice, and multiple-select formats, including 18 deterministic seeded `authored-variants-v1` variant sets), and 5 retrieval cards per lesson (80 total with plain-text fronts). Two synthetic CSV datasets (`data/facs-gating-qc-synthetic.csv` and `data/aging-tissue-scrna-qc-synthetic.csv`) support the reproducible CSV upload checks and QC audits. Every CSV row is explicitly tagged `synthetic-original`.
+Each of the 16 lessons includes a substantial original Markdown reading (exceeding 1,100 words) with multi-line KaTeX derivations, fully worked numerical examples, and explicit regime-breakdown analyses, seven to nine public practice items (120 total across numeric, AST-allowlisted symbolic, fixed-axis coordinate-graph, CSV file-upload, data-interpretation, four-criterion structured, single-choice, and multiple-select formats, including 18 deterministic seeded `authored-variants-v1` variant sets), and 5 retrieval cards per lesson (80 total with plain-text fronts). Two synthetic CSV datasets (`labs/facs-gating-qc-synthetic.csv` and `labs/aging-tissue-scrna-qc-synthetic.csv`) support the reproducible CSV upload checks and QC audits. Every CSV row is explicitly tagged `synthetic-original`.
 
 ## Library and accessibility notes
 

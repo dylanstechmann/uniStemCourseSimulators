@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, relative, resolve } from "node:path";
 import katex from "katex";
 import { describe, expect, it, vi } from "vitest";
@@ -9,10 +9,6 @@ import {
   studyToolChunkForTool,
   studyToolChunkModuleName,
 } from "./studyTools/categoryLoader";
-import {
-  mergeCategorySubmodules,
-  StudyToolMergeError,
-} from "./studyTools/categoryMerge";
 import { studyToolCatalog } from "./studyToolCatalog";
 import { STUDY_TOOL_EQUATIONS } from "./studyToolSearchIndex";
 import {
@@ -2656,29 +2652,37 @@ describe("Wave 18C-1 new course study tools & equation search index", () => {
     expect(coveredCourses.size).toBe(diskCourses.size);
   });
 
-  it("forbids production source files from importing eager studyTools, studyToolCurves, unsplit category barrels, or merge modules", () => {
+  it("forbids production source files from importing eager studyTools, studyToolCurves, or unsplit category barrels", () => {
     const srcDir = resolve(process.cwd(), "src");
-    const forbiddenBarrels = new Set([
-      resolve(srcDir, "studyTools"),
-      resolve(srcDir, "studyToolCurves"),
-      resolve(srcDir, "studyTools/categoryMerge"),
-      resolve(srcDir, "studyTools/facilitiesTools"),
-      resolve(srcDir, "studyToolCurves/facilitiesCurves"),
-      resolve(srcDir, "studyTools/regenerativeTools"),
-      resolve(srcDir, "studyToolCurves/regenerativeCurves"),
-      resolve(srcDir, "studyTools/foundationalTools"),
-      resolve(srcDir, "studyToolCurves/foundationalCurves"),
-    ]);
-    const excludedFiles = new Set([
-      resolve(srcDir, "studyTools.ts"),
-      resolve(srcDir, "studyToolCurves.ts"),
-      resolve(srcDir, "studyTools/categoryMerge.ts"),
+    const removedCategoryBarrels = [
       resolve(srcDir, "studyTools/facilitiesTools.ts"),
       resolve(srcDir, "studyToolCurves/facilitiesCurves.ts"),
       resolve(srcDir, "studyTools/regenerativeTools.ts"),
       resolve(srcDir, "studyToolCurves/regenerativeCurves.ts"),
       resolve(srcDir, "studyTools/foundationalTools.ts"),
       resolve(srcDir, "studyToolCurves/foundationalCurves.ts"),
+      resolve(srcDir, "studyTools/autonomousTools.ts"),
+      resolve(srcDir, "studyToolCurves/autonomousCurves.ts"),
+    ];
+    for (const removedPath of removedCategoryBarrels) {
+      expect(existsSync(removedPath)).toBe(false);
+    }
+
+    const forbiddenBarrels = new Set([
+      resolve(srcDir, "studyTools"),
+      resolve(srcDir, "studyToolCurves"),
+      resolve(srcDir, "studyTools/facilitiesTools"),
+      resolve(srcDir, "studyToolCurves/facilitiesCurves"),
+      resolve(srcDir, "studyTools/regenerativeTools"),
+      resolve(srcDir, "studyToolCurves/regenerativeCurves"),
+      resolve(srcDir, "studyTools/foundationalTools"),
+      resolve(srcDir, "studyToolCurves/foundationalCurves"),
+      resolve(srcDir, "studyTools/autonomousTools"),
+      resolve(srcDir, "studyToolCurves/autonomousCurves"),
+    ]);
+    const excludedFiles = new Set([
+      resolve(srcDir, "studyTools.ts"),
+      resolve(srcDir, "studyToolCurves.ts"),
     ]);
     const directBarrelPattern =
       /^(?:\.\.?\/)+(?:studyTools|studyToolCurves)(?:\.[cm]?[jt]sx?)?$/;
@@ -2977,28 +2981,29 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
     ).toEqual(["plasma-lawson-vacuum-conductance"]);
   });
 
-  it("merges split facilities-nuclear submodules while preserving catalog order and API", async () => {
+  it("covers all facilities-nuclear catalog tools across both split chunks with zero duplicates and matching calculations", async () => {
     clearStudyToolChunkCache();
     const [coreMod, energyMod] = await Promise.all([
       loadStudyToolChunkForTool("habitat-ledger"),
       loadStudyToolChunkForTool("plasma-lawson-vacuum-conductance"),
     ]);
-    const mod = mergeCategorySubmodules("facilities-nuclear", [
-      coreMod,
-      energyMod,
-    ]);
     const expectedIds = studyToolCatalog
       .filter((meta) => meta.category === "facilities-nuclear")
       .map((meta) => meta.id);
-    expect(mod.category).toBe("facilities-nuclear");
-    expect(mod.specs).toHaveLength(27);
-    expect(mod.specs.map((s) => s.id)).toEqual(expectedIds);
+    const combinedSpecs = [...coreMod.specs, ...energyMod.specs];
+    expect(coreMod.category).toBe("facilities-nuclear");
+    expect(energyMod.category).toBe("facilities-nuclear");
+    expect(combinedSpecs).toHaveLength(27);
+    expect(new Set(combinedSpecs.map((s) => s.id)).size).toBe(27);
+    expect(new Set(combinedSpecs.map((s) => s.id))).toEqual(
+      new Set(expectedIds),
+    );
 
     // Exercises both facilitiesCoreTools (habitat-ledger) and facilitiesEnergyNuclearTools (plasma)
-    for (const id of [
-      "habitat-ledger",
-      "plasma-lawson-vacuum-conductance",
-    ] as StudyToolId[]) {
+    for (const [mod, id] of [
+      [coreMod, "habitat-ledger"],
+      [energyMod, "plasma-lawson-vacuum-conductance"],
+    ] as const) {
       const tool = mod.specs.find((s) => s.id === id)!;
       const input = Object.fromEntries(
         [...tool.fields, ...(tool.controls ?? [])].map((f) => [
@@ -3006,17 +3011,25 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
           f.initial,
         ]),
       );
-      expect(mod.calculate(tool, input).length).toBeGreaterThan(0);
+      const chunkResult = mod.calculate(tool, input);
+      expect(chunkResult.length).toBeGreaterThan(0);
+      expect(chunkResult).toEqual(calculateStudyTool(tool, input));
       expect(mod.buildCurve(tool, input)).not.toBeNull();
     }
     const unknownTool = studyTools.find((t) => t.id === "dilution")!;
-    expect(() => mod.calculate(unknownTool, {})).toThrow(
-      /Unknown facilities-nuclear study tool/,
+    const unknownInput = Object.fromEntries(
+      [...unknownTool.fields, ...(unknownTool.controls ?? [])].map((f) => [
+        f.id,
+        f.initial,
+      ]),
     );
-    expect(mod.buildCurve(unknownTool, {})).toBeNull();
+    expect(() => coreMod.calculate(unknownTool, unknownInput)).toThrow(
+      /Unknown facilities-core study tool/,
+    );
+    expect(coreMod.buildCurve(unknownTool, unknownInput)).toBeNull();
   });
 
-  it("loads only the single required facilities-nuclear sub-chunk per tool and maps all 87 catalog tools with merge integrity errors", async () => {
+  it("loads only the single required facilities-nuclear sub-chunk per tool and maps all 87 catalog tools across 8 chunks with zero duplicates", async () => {
     clearStudyToolChunkCache();
     expect(studyToolChunkForTool("habitat-ledger")).toBe("facilities-core");
     expect(studyToolChunkForTool("plasma-lawson-vacuum-conductance")).toBe(
@@ -3048,32 +3061,37 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
     );
     expect(getCachedStudyToolChunkForTool("habitat-ledger")).toBeNull();
 
-    // Every catalog tool declares a chunk key that matches the loaded chunk specs
+    // Every catalog tool declares a chunk key that matches the loaded chunk specs and calculateStudyTool output
+    const loadedChunks = new Map<string, typeof coreMod>();
     for (const meta of studyToolCatalog) {
       expect(studyToolChunkForTool(meta.id)).toBe(meta.chunk);
       const mod = await loadStudyToolChunkForTool(meta.id);
-      expect(mod.specs.some((spec) => spec.id === meta.id)).toBe(true);
+      loadedChunks.set(meta.chunk, mod);
+      const spec = mod.specs.find((item) => item.id === meta.id);
+      expect(spec).toBeDefined();
+      const input = Object.fromEntries(
+        [...spec!.fields, ...(spec!.controls ?? [])].map((f) => [
+          f.id,
+          f.initial,
+        ]),
+      );
+      expect(calculateStudyTool(spec!, input)).toEqual(
+        mod.calculate(spec!, input),
+      );
     }
 
-    // Merge integrity error throws distinct StudyToolMergeError with static toolId
-    let missingError: unknown;
-    try {
-      mergeCategorySubmodules("facilities-nuclear", []);
-    } catch (err) {
-      missingError = err;
-    }
-    expect(missingError).toBeInstanceOf(StudyToolMergeError);
-    expect((missingError as StudyToolMergeError).toolId).toBe("habitat-ledger");
-
-    let duplicateError: unknown;
-    try {
-      mergeCategorySubmodules("facilities-nuclear", [coreMod, coreMod]);
-    } catch (err) {
-      duplicateError = err;
-    }
-    expect(duplicateError).toBeInstanceOf(StudyToolMergeError);
-    expect((duplicateError as StudyToolMergeError).toolId).toBe(
-      coreMod.specs[0].id,
+    // All 8 submodules cover 100% of studyToolCatalog with zero duplicates and matching order in studyTools
+    expect(loadedChunks.size).toBe(8);
+    const allChunkToolIds = [...loadedChunks.values()].flatMap((mod) =>
+      mod.specs.map((spec) => spec.id),
+    );
+    expect(allChunkToolIds).toHaveLength(studyToolCatalog.length);
+    expect(new Set(allChunkToolIds).size).toBe(studyToolCatalog.length);
+    expect(new Set(allChunkToolIds)).toEqual(
+      new Set(studyToolCatalog.map((meta) => meta.id)),
+    );
+    expect(studyTools.map((tool) => tool.id)).toEqual(
+      studyToolCatalog.map((meta) => meta.id),
     );
 
     // Unregistered tool ID logs static integrity error at console.error and throws
@@ -3340,7 +3358,7 @@ describe("Wave 20C-1 new course study tools & regenerative/foundational internal
     );
   });
 
-  it("splits regenerative and foundational chunks lazily, preserves catalog order on merge, and enforces StudyToolMergeError", async () => {
+  it("splits regenerative and foundational chunks lazily and covers all category catalog tools with zero duplicates", async () => {
     clearStudyToolChunkCache();
     expect(studyToolChunkForTool("neuro-hodgkin-huxley-cable-length")).toBe(
       "regenerative-bio",
@@ -3384,15 +3402,15 @@ describe("Wave 20C-1 new course study tools & regenerative/foundational internal
     const deliveryMod = await loadStudyToolChunkForTool(
       "cryo-vitrification-warming-osmotic",
     );
-    const mergedRegen = mergeCategorySubmodules("regenerative", [
-      bioMod,
-      deliveryMod,
-    ]);
-    expect(mergedRegen.specs).toHaveLength(21);
-    expect(mergedRegen.specs.map((s) => s.id)).toEqual(
-      studyToolCatalog
-        .filter((m) => m.category === "regenerative")
-        .map((m) => m.id),
+    const regenIds = [...bioMod.specs, ...deliveryMod.specs].map((s) => s.id);
+    expect(regenIds).toHaveLength(21);
+    expect(new Set(regenIds).size).toBe(21);
+    expect(new Set(regenIds)).toEqual(
+      new Set(
+        studyToolCatalog
+          .filter((m) => m.category === "regenerative")
+          .map((m) => m.id),
+      ),
     );
 
     // Loading foundational-math-physics must NOT load foundational-chem-analytical
@@ -3405,62 +3423,17 @@ describe("Wave 20C-1 new course study tools & regenerative/foundational internal
     );
     expect(getCachedStudyToolChunkForTool("dilution")).toBeNull();
     const chemAnalytMod = await loadStudyToolChunkForTool("dilution");
-    const mergedFound = mergeCategorySubmodules("foundational", [
-      mathPhysMod,
-      chemAnalytMod,
-    ]);
-    expect(mergedFound.specs).toHaveLength(23);
-    expect(mergedFound.specs.map((s) => s.id)).toEqual(
-      studyToolCatalog
-        .filter((m) => m.category === "foundational")
-        .map((m) => m.id),
+    const foundIds = [...mathPhysMod.specs, ...chemAnalytMod.specs].map(
+      (s) => s.id,
     );
-
-    // Merge error checks for missing specs, duplicates, and foreign sub.category / spec.category
-    expect(() => mergeCategorySubmodules("regenerative", [])).toThrow(
-      StudyToolMergeError,
-    );
-    expect(() =>
-      mergeCategorySubmodules("regenerative", [bioMod, bioMod]),
-    ).toThrow(StudyToolMergeError);
-    expect(() => mergeCategorySubmodules("foundational", [])).toThrow(
-      StudyToolMergeError,
-    );
-    expect(() =>
-      mergeCategorySubmodules("foundational", [mathPhysMod, mathPhysMod]),
-    ).toThrow(StudyToolMergeError);
-
-    // Foreign sub.category mismatch throws StudyToolMergeError
-    let foreignSubError: unknown;
-    try {
-      mergeCategorySubmodules("regenerative", [mathPhysMod]);
-    } catch (err) {
-      foreignSubError = err;
-    }
-    expect(foreignSubError).toBeInstanceOf(StudyToolMergeError);
-    expect((foreignSubError as StudyToolMergeError).message).toMatch(
-      /Submodule category "foundational" does not match target category "regenerative"/,
-    );
-
-    // Foreign spec.category inside a matching-category submodule throws StudyToolMergeError
-    let foreignSpecError: unknown;
-    try {
-      mergeCategorySubmodules("regenerative", [
-        {
-          ...bioMod,
-          specs: [...bioMod.specs, chemAnalytMod.specs[0]],
-        },
-        deliveryMod,
-      ]);
-    } catch (err) {
-      foreignSpecError = err;
-    }
-    expect(foreignSpecError).toBeInstanceOf(StudyToolMergeError);
-    expect((foreignSpecError as StudyToolMergeError).toolId).toBe(
-      chemAnalytMod.specs[0].id,
-    );
-    expect((foreignSpecError as StudyToolMergeError).message).toMatch(
-      /belongs to category "foundational", expected "regenerative"/,
+    expect(foundIds).toHaveLength(23);
+    expect(new Set(foundIds).size).toBe(23);
+    expect(new Set(foundIds)).toEqual(
+      new Set(
+        studyToolCatalog
+          .filter((m) => m.category === "foundational")
+          .map((m) => m.id),
+      ),
     );
   });
 });
@@ -3731,7 +3704,7 @@ describe("Wave 21 new course study tools & autonomous internal chunk split", () 
     );
   });
 
-  it("splits autonomous-labs into autonomous-robotics and autonomous-computing lazy chunks (8 total chunks) and merges cleanly", async () => {
+  it("splits autonomous-labs into autonomous-robotics and autonomous-computing lazy chunks (8 total chunks) with full catalog coverage", async () => {
     clearStudyToolChunkCache();
     expect(studyToolChunkForTool("workspace-overlap")).toBe(
       "autonomous-robotics",
@@ -3774,37 +3747,34 @@ describe("Wave 21 new course study tools & autonomous internal chunk split", () 
       computingMod,
     );
 
-    // Merging both autonomous submodules preserves catalog order across all 16 tools
-    const mergedAuto = mergeCategorySubmodules("autonomous-labs", [
-      roboticsMod,
-      computingMod,
-    ]);
-    expect(mergedAuto.specs).toHaveLength(16);
-    expect(mergedAuto.specs.map((s) => s.id)).toEqual(
-      studyToolCatalog
-        .filter((m) => m.category === "autonomous-labs")
-        .map((m) => m.id),
+    // Both autonomous submodules cover all 16 autonomous-labs tools with zero duplicates
+    const autoIds = [...roboticsMod.specs, ...computingMod.specs].map(
+      (s) => s.id,
     );
-    for (const id of [
-      "control-lqr-kalman-mpc-horizon",
-      "rtos-rms-edf-schedulability-jitter",
-    ] as StudyToolId[]) {
-      const tool = mergedAuto.specs.find((s) => s.id === id)!;
+    expect(autoIds).toHaveLength(16);
+    expect(new Set(autoIds).size).toBe(16);
+    expect(new Set(autoIds)).toEqual(
+      new Set(
+        studyToolCatalog
+          .filter((m) => m.category === "autonomous-labs")
+          .map((m) => m.id),
+      ),
+    );
+    for (const [mod, id] of [
+      [roboticsMod, "control-lqr-kalman-mpc-horizon"],
+      [computingMod, "rtos-rms-edf-schedulability-jitter"],
+    ] as const) {
+      const tool = mod.specs.find((s) => s.id === id)!;
       const input = Object.fromEntries(
         [...tool.fields, ...(tool.controls ?? [])].map((f) => [
           f.id,
           f.initial,
         ]),
       );
-      expect(mergedAuto.calculate(tool, input).length).toBeGreaterThan(0);
-      expect(mergedAuto.buildCurve(tool, input)).not.toBeNull();
+      const chunkResult = mod.calculate(tool, input);
+      expect(chunkResult.length).toBeGreaterThan(0);
+      expect(chunkResult).toEqual(calculateStudyTool(tool, input));
+      expect(mod.buildCurve(tool, input)).not.toBeNull();
     }
-
-    expect(() => mergeCategorySubmodules("autonomous-labs", [])).toThrow(
-      StudyToolMergeError,
-    );
-    expect(() =>
-      mergeCategorySubmodules("autonomous-labs", [roboticsMod, roboticsMod]),
-    ).toThrow(StudyToolMergeError);
   });
 });

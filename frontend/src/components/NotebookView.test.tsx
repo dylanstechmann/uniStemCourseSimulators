@@ -358,19 +358,135 @@ describe("cross-course notebook", () => {
       },
     );
 
-    render(
+    const { container } = render(
       <NotebookView hasSession courses={[course]} needsVersionReview={false} />,
     );
+    const liveRegion = container.querySelector(
+      '.notebook-toolbar [aria-live="polite"]',
+    ) as HTMLElement;
+    expect(liveRegion).not.toBeNull();
     expect(
       await screen.findByRole("button", {
         name: "Download visible notes (.md)",
       }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByText("Showing 1–50 of 65 saved notes"),
+    ).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "More notes" }));
-    const countHeading = await screen.findByText("65 saved notes");
+    const countHeading = await screen.findByText(
+      "Showing 51–65 of 65 saved notes",
+    );
     await waitFor(() => expect(countHeading).toHaveFocus());
+    // The same aria-live="polite" wrapper remained mounted across the loading transition
+    expect(
+      container.querySelector('.notebook-toolbar [aria-live="polite"]'),
+    ).toBe(liveRegion);
     expect(signals.length).toBeGreaterThanOrEqual(2);
     expect(signals[0].aborted).toBe(true);
+
+    // Changing search query while pagination is pending resets pendingPaginationFocusRef so focus stays in search
+    fireEvent.click(screen.getByRole("button", { name: "Previous notes" }));
+    const searchInput = screen.getByRole("searchbox", {
+      name: "Search saved note text",
+    });
+    searchInput.focus();
+    fireEvent.change(searchInput, { target: { value: "vehicle" } });
+    expect(
+      await screen.findByText("Showing 1–50 of 65 matching notes"),
+    ).toBeInTheDocument();
+    expect(searchInput).toHaveFocus();
+  });
+
+  it("keeps Try again mounted with aria-disabled and Retrying…, suppresses duplicate clicks, and manages focus safely across repeat failures and recovery", async () => {
+    const user = userEvent.setup();
+    let rejectSecond!: (reason: Error) => void;
+    let resolveThird!: (value: NotebookPage) => void;
+    let resolveFourth!: (value: NotebookPage) => void;
+    const requestSpy = vi
+      .spyOn(api, "notebook")
+      .mockRejectedValueOnce(new Error("Notes service unavailable"))
+      .mockImplementationOnce(
+        () =>
+          new Promise<NotebookPage>((_resolve, reject) => {
+            rejectSecond = reject;
+          }),
+      )
+      .mockImplementationOnce(
+        () =>
+          new Promise<NotebookPage>((resolve) => {
+            resolveThird = resolve;
+          }),
+      )
+      .mockRejectedValueOnce(new Error("Search timeout"))
+      .mockImplementationOnce(
+        () =>
+          new Promise<NotebookPage>((resolve) => {
+            resolveFourth = resolve;
+          }),
+      );
+
+    render(
+      <NotebookView hasSession courses={[course]} needsVersionReview={false} />,
+    );
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Notes service unavailable");
+    const retryButton = screen.getByRole("button", { name: "Try again" });
+    expect(alert.contains(retryButton)).toBe(false);
+    retryButton.focus();
+    expect(retryButton).toHaveFocus();
+
+    // Clicking Try again triggers immediate retry, keeps button mounted with aria-disabled="true" & Retrying…, and suppresses duplicate clicks
+    await user.click(retryButton);
+    expect(requestSpy).toHaveBeenCalledTimes(2);
+    expect(retryButton).toBeInTheDocument();
+    expect(retryButton).toHaveAttribute("aria-disabled", "true");
+    expect(retryButton).toHaveTextContent("Retrying…");
+    expect(retryButton).toHaveFocus();
+
+    await user.click(retryButton);
+    expect(requestSpy).toHaveBeenCalledTimes(2);
+
+    // Repeat failure keeps focus on the mounted Retry button and updates the alert
+    await act(async () => {
+      rejectSecond(new Error("Still offline"));
+    });
+    expect(screen.getByRole("alert")).toHaveTextContent("Still offline");
+    expect(retryButton).toHaveAttribute("aria-disabled", "false");
+    expect(retryButton).toHaveTextContent("Try again");
+    expect(retryButton).toHaveFocus();
+
+    // Successful retry restores focus to the results count heading
+    await user.click(retryButton);
+    expect(requestSpy).toHaveBeenCalledTimes(3);
+    expect(retryButton).toHaveAttribute("aria-disabled", "true");
+    await act(async () => {
+      resolveThird(page);
+    });
+    const resultsCount = await screen.findByText("1 saved note");
+    await waitFor(() => expect(resultsCount).toHaveFocus());
+    expect(screen.queryByRole("alert")).toBeNull();
+
+    // If user moves focus elsewhere during a pending retry, focus is NOT stolen on resolution
+    const searchInput = screen.getByRole("searchbox", {
+      name: "Search saved note text",
+    });
+    await user.type(searchInput, "vehicle");
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Search timeout",
+    );
+    const secondRetryButton = screen.getByRole("button", { name: "Try again" });
+    await user.click(secondRetryButton);
+    expect(requestSpy).toHaveBeenCalledTimes(5);
+    searchInput.focus();
+    expect(searchInput).toHaveFocus();
+
+    await act(async () => {
+      resolveFourth(page);
+    });
+    expect(await screen.findByText("1 matching note")).toBeInTheDocument();
+    expect(searchInput).toHaveFocus();
   });
 });

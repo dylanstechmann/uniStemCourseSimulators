@@ -99,7 +99,7 @@ def eval_dossier_row(row: dict[str, str]) -> tuple[dict[str, float], set[str]]:
     }, failed
 
 
-DOSSIER_ROWS = {r["compound_id"]: r for r in load_csv("data/adme-tox-dossier-synthetic.csv")}
+DOSSIER_ROWS = {r["compound_id"]: r for r in load_csv("labs/adme-tox-dossier-synthetic.csv")}
 DOSSIER_X14, _ = eval_dossier_row(DOSSIER_ROWS["Compound_X14"])
 DOSSIER_L08, _ = eval_dossier_row(DOSSIER_ROWS["Probe_L08"])
 DOSSIER_K22, _ = eval_dossier_row(DOSSIER_ROWS["Analogue_K22"])
@@ -395,9 +395,9 @@ def test_package_structure_ids_sources_objectives_and_non_clinical_scope():
 
     assert len(lesson_ids) == 16
     assert set(MANIFEST["learner_resources"]) == {
-        "data/nca-plasma-replicates-synthetic.csv",
-        "data/cyp-inhibition-replicates-synthetic.csv",
-        "data/adme-tox-dossier-synthetic.csv",
+        "labs/nca-plasma-replicates-synthetic.csv",
+        "labs/cyp-inhibition-replicates-synthetic.csv",
+        "labs/adme-tox-dossier-synthetic.csv",
     }
 
     # ContentRepository runtime load check across all 16 lessons, 3 resources, and 6 cases
@@ -520,10 +520,14 @@ def test_package_structure_ids_sources_objectives_and_non_clinical_scope():
         ).validate(doc)
 
     # Strict non-clinical, non-regulatory, synthetic-original, hobby/AI-assisted framing
+    crosswalk_path = COURSE / "scope-crosswalk.md"
+    assert crosswalk_path.is_file()
     scope_text = (
         " ".join(MANIFEST["limitations"] + MANIFEST["intentionally_omitted"])
         + "\n"
         + syllabus_text
+        + "\n"
+        + crosswalk_path.read_text(encoding="utf-8")
         + "\n"
         + (COURSE / "assignments/systems-pharmacology-design-audit-project-guide.md").read_text(
             encoding="utf-8"
@@ -671,9 +675,9 @@ def _encode_csv(lines: list[str]) -> dict[str, str]:
     return {"content_base64": base64.b64encode(payload).decode("ascii")}
 
 
-def test_file_upload_items_recompute_from_data_csvs_and_grade():
+def test_file_upload_items_recompute_from_lab_csvs_and_grade():
     # 1. NCA plasma replicates CSV -> sppk-5:csv-nca-replicates-upload
-    nca_raw = load_csv("data/nca-plasma-replicates-synthetic.csv")
+    nca_raw = load_csv("labs/nca-plasma-replicates-synthetic.csv")
     assert len(nca_raw) == 12
     assert all(r["data_status"] == "synthetic-original" for r in nca_raw)
     nca_grouped: dict[tuple[str, str], list[float]] = {}
@@ -724,7 +728,7 @@ def test_file_upload_items_recompute_from_data_csvs_and_grade():
     assert res_wrong.correct is False and res_wrong.score == 0
 
     # 2. CYP inhibition replicates CSV -> sppk-11:csv-cyp-inhibition-upload
-    cyp_raw = load_csv("data/cyp-inhibition-replicates-synthetic.csv")
+    cyp_raw = load_csv("labs/cyp-inhibition-replicates-synthetic.csv")
     assert len(cyp_raw) == 16
     assert all(r["data_status"] == "synthetic-original" for r in cyp_raw)
     cyp_grouped: dict[tuple[str, str], list[float]] = {}

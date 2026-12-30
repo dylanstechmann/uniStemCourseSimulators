@@ -793,6 +793,8 @@ export function buildAutonomousComputingCurve(
       const yCap = Math.max(150, uActivePct * 1.15, r2RatioActivePct * 1.15);
       const uPts: CurvePoint[] = [];
       const r2Pts: CurvePoint[] = [];
+      const uPctVals: number[] = [];
+      const r2RatioPctVals: number[] = [];
       const r2MsVals: number[] = [];
       for (const c1 of cGrid) {
         const uPct = (c1 / v.t1Ms + u23) * 100;
@@ -806,6 +808,8 @@ export function buildAutonomousComputingCurve(
           return null;
         uPts.push({ x: c1, y: Math.min(yCap, uPct) });
         r2Pts.push({ x: c1, y: Math.min(yCap, r2RatioPct) });
+        uPctVals.push(uPct);
+        r2RatioPctVals.push(r2RatioPct);
         r2MsVals.push(r2);
       }
       const llLine: CurvePoint[] = [
@@ -877,9 +881,9 @@ export function buildAutonomousComputingCurve(
         ],
         tableRows: idxs.map((idx) => [
           fmtSci(uPts[idx].x),
-          fmtSci(uPts[idx].y),
+          fmtSci(uPctVals[idx]),
           fmtSci(r2MsVals[idx]),
-          fmtSci(r2Pts[idx].y),
+          fmtSci(r2RatioPctVals[idx]),
         ]),
       };
     }

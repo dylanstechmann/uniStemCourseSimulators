@@ -803,9 +803,13 @@ ol {
   background: var(--error-bg);
   border-radius: 8px;
 }
+div.error {
+  margin-bottom: 1rem;
+}
 .error.review-queue-error {
   margin-bottom: 23px;
 }
+.card > .error:last-child,
 .card > .error.review-queue-error:last-child {
   margin-bottom: 0;
 }
@@ -1594,14 +1598,12 @@ ol {
 .tabs button {
   margin-bottom: 8px;
 }
-.tabs button[aria-current],
 .tabs button[aria-pressed="true"] {
   background: var(--primary-bg);
   border-color: var(--primary-bg);
   color: var(--primary-ink);
   box-shadow: inset 0 -2px 0 var(--lime);
 }
-.tabs button[aria-current]:hover:where(:not(:disabled, [aria-disabled="true"])),
 .tabs
   button[aria-pressed="true"]:hover:where(
     :not(:disabled, [aria-disabled="true"])
@@ -3130,20 +3132,22 @@ html.large-text {
   outline: none;
 }
 
-.chamber-cell-focus-ring {
+.chamber-cell-focus-ring,
+.chamber-cell-selection-halo,
+.chamber-cell-selection-ring {
   fill: none;
   stroke: transparent;
   stroke-width: 0;
   pointer-events: none;
 }
 
-.chamber-cell circle:not(.chamber-cell-focus-ring) {
+.chamber-cell .chamber-cell-body {
   fill: #f7fbf5;
   stroke: #426c60;
   stroke-width: 0.005;
 }
 
-.chamber-cell.cell-stained circle:not(.chamber-cell-focus-ring) {
+.chamber-cell.cell-stained .chamber-cell-body {
   fill: #425d79;
   stroke: #263c54;
 }
@@ -3160,7 +3164,7 @@ html.large-text {
   fill: #fff;
 }
 
-.chamber-cell.cell-exclude circle:not(.chamber-cell-focus-ring) {
+.chamber-cell.cell-exclude .chamber-cell-body {
   fill: #e3e7e4;
   stroke: #4a554f;
   stroke-dasharray: 0.008 0.005;
@@ -3171,7 +3175,7 @@ html.large-text {
   text-decoration: line-through;
 }
 
-.chamber-cell.cell-stained.cell-exclude circle:not(.chamber-cell-focus-ring) {
+.chamber-cell.cell-stained.cell-exclude .chamber-cell-body {
   fill: #d8e1ea;
   stroke: #2c4359;
   stroke-dasharray: 0.008 0.005;
@@ -3182,9 +3186,14 @@ html.large-text {
   text-decoration: line-through;
 }
 
-.chamber-cell[aria-pressed="true"] circle:not(.chamber-cell-focus-ring) {
+.chamber-cell[aria-pressed="true"] .chamber-cell-selection-halo {
+  stroke: #ffffff;
+  stroke-width: 0.014;
+}
+
+.chamber-cell[aria-pressed="true"] .chamber-cell-selection-ring {
   stroke: #b52b1b;
-  stroke-width: 0.01;
+  stroke-width: 0.007;
 }
 
 .chamber-cell:focus-visible {
@@ -3209,6 +3218,21 @@ html.large-text {
 .cell-text-list ul {
   max-height: 18rem;
   overflow: auto;
+}
+
+.cell-text-list button[aria-pressed="true"] {
+  background: var(--primary-bg);
+  border-color: var(--primary-bg);
+  color: var(--primary-ink);
+  box-shadow: inset 0 -2px 0 var(--lime);
+}
+
+.cell-text-list
+  button[aria-pressed="true"]:hover:where(
+    :not(:disabled, [aria-disabled="true"])
+  ) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
 }
 
 @media (max-width: 700px) {
@@ -3711,6 +3735,7 @@ svg.legend-swatch.legend-baseline {
 .high-contrast .track-pin-button,
 .high-contrast .track-actions button,
 .high-contrast .tabs button,
+.high-contrast .cell-text-list button,
 .high-contrast .track-actions .copy-button,
 .high-contrast .learning-card-actions .copy-button,
 .high-contrast .learning-due-badge,

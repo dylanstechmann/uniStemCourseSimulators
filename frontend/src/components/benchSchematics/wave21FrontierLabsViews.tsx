@@ -125,6 +125,8 @@ export function buildFlowCytometryFacsView(run: BenchRun): SchematicView {
   const doubletFracPct = finiteNumber(acqData?.doublet_fraction_pct);
   const targetGateCount = finiteNumber(acqData?.target_gate_count);
   const doubletAlert = acqData?.doublet_alert === true;
+  const falseDpAlert = acqData?.false_dp_alert === true;
+  const falseDpPct = finiteNumber(acqData?.false_double_pos_pct);
   const overFlow = acqData?.over_flow === true;
   const underFlow = acqData?.under_flow === true;
   const flowValid =
@@ -132,10 +134,11 @@ export function buildFlowCytometryFacsView(run: BenchRun): SchematicView {
       ? acqData.flow_valid
       : acqDone && !overFlow && !underFlow;
   const effectiveDoubletAlert = flowValid && doubletAlert;
+  const effectiveFalseDpAlert = flowValid && falseDpAlert;
   const acqPass =
     typeof acqData?.acquire_pass === "boolean"
       ? acqData.acquire_pass
-      : acqDone && flowValid && !doubletAlert;
+      : acqDone && flowValid && !doubletAlert && !falseDpAlert;
 
   const scatterPoints: ScatterPoint[] | null = Array.isArray(
     acqData?.scatter_points,
@@ -180,7 +183,7 @@ export function buildFlowCytometryFacsView(run: BenchRun): SchematicView {
   const plotCardState: BadgeState =
     (compDone && !compValid) || (acqDone && !flowValid)
       ? "warn"
-      : effectiveCompAlert || effectiveDoubletAlert
+      : effectiveCompAlert || effectiveDoubletAlert || effectiveFalseDpAlert
         ? "alert"
         : compPass && acqPass
           ? "ok"
@@ -198,7 +201,7 @@ export function buildFlowCytometryFacsView(run: BenchRun): SchematicView {
   const gateCardState: BadgeState =
     acqDone && !flowValid
       ? "warn"
-      : effectiveDoubletAlert || timeAuditAlert
+      : effectiveDoubletAlert || effectiveFalseDpAlert || timeAuditAlert
         ? "alert"
         : acqPass && auditPass
           ? "ok"
@@ -302,6 +305,9 @@ export function buildFlowCytometryFacsView(run: BenchRun): SchematicView {
   } else if (effectiveDoubletAlert) {
     gateLabel = `Gate: DOUBLET SWARM (${singletPurityPct !== null ? `${singletPurityPct.toFixed(0)}% singlets` : "<90%"}${doubletFracPct !== null ? ` · ${doubletFracPct.toFixed(0)}% dbl` : ""})`;
     gateBadgeState = "alert";
+  } else if (effectiveFalseDpAlert) {
+    gateLabel = `Gate: SPILLOVER FALSE DP (${falseDpPct !== null ? `${falseDpPct.toFixed(1)}% false DP` : ">3%"})`;
+    gateBadgeState = "alert";
   } else if (acqPass) {
     gateLabel = `Singlet Gate: PASS${singletPurityPct !== null ? ` (${singletPurityPct.toFixed(1)}%)` : ""}`;
     gateBadgeState = "ok";
@@ -392,24 +398,44 @@ export function buildFlowCytometryFacsView(run: BenchRun): SchematicView {
         strokeWidth="1"
       />
       {histogramBins && histogramBins.length > 0 ? (
-        histogramBins.map((bin) => {
-          const bw = plotW / histogramBins.length - 1.5;
-          const bx = plotX + (bin.bin_idx / histogramBins.length) * plotW + 0.8;
-          const bh = Math.max(2, (bin.count / maxHistCount) * (histH - 6));
-          return (
-            <rect
-              key={bin.bin_idx}
-              x={bx.toFixed(1)}
-              y={(histY + histH - bh).toFixed(1)}
-              width={bw.toFixed(1)}
-              height={bh.toFixed(1)}
-              rx="1"
-              fill={
-                effectiveCompAlert ? "var(--legend-secondary)" : "var(--pine)"
-              }
-            />
-          );
-        })
+        <>
+          {histogramBins.map((bin) => {
+            const bw = plotW / histogramBins.length - 1.5;
+            const bx =
+              plotX + (bin.bin_idx / histogramBins.length) * plotW + 0.8;
+            const bh = Math.max(2, (bin.count / maxHistCount) * (histH - 6));
+            return (
+              <rect
+                key={bin.bin_idx}
+                x={bx.toFixed(1)}
+                y={(histY + histH - bh).toFixed(1)}
+                width={bw.toFixed(1)}
+                height={bh.toFixed(1)}
+                rx="1"
+                fill={
+                  effectiveCompAlert ? "var(--legend-secondary)" : "var(--pine)"
+                }
+              />
+            );
+          })}
+          <line
+            x1={peCapX.toFixed(1)}
+            y1={histY}
+            x2={peCapX.toFixed(1)}
+            y2={histY + histH}
+            stroke="var(--paper)"
+            strokeWidth="3.2"
+          />
+          <line
+            x1={peCapX.toFixed(1)}
+            y1={histY}
+            x2={peCapX.toFixed(1)}
+            y2={histY + histH}
+            stroke="var(--warn-ink)"
+            strokeWidth="1.4"
+            strokeDasharray="3 2"
+          />
+        </>
       ) : (
         <text
           x={plotX + plotW / 2}
@@ -421,23 +447,6 @@ export function buildFlowCytometryFacsView(run: BenchRun): SchematicView {
           Sweep FITC→PE compensation to plot PE histogram
         </text>
       )}
-      <line
-        x1={peCapX.toFixed(1)}
-        y1={histY}
-        x2={peCapX.toFixed(1)}
-        y2={histY + histH}
-        stroke="var(--paper)"
-        strokeWidth="3.2"
-      />
-      <line
-        x1={peCapX.toFixed(1)}
-        y1={histY}
-        x2={peCapX.toFixed(1)}
-        y2={histY + histH}
-        stroke="var(--warn-ink)"
-        strokeWidth="1.4"
-        strokeDasharray="3 2"
-      />
       <text
         x="42"
         y={histY + 8}
@@ -476,38 +485,42 @@ export function buildFlowCytometryFacsView(run: BenchRun): SchematicView {
         stroke="var(--graph-grid)"
         strokeWidth="1"
       />
-      <line
-        x1={sx(75).toFixed(1)}
-        y1={sy(75).toFixed(1)}
-        x2={sx(225).toFixed(1)}
-        y2={sy(225).toFixed(1)}
-        stroke="var(--paper)"
-        strokeWidth="3.2"
-      />
-      <line
-        x1={sx(75).toFixed(1)}
-        y1={sy(75).toFixed(1)}
-        x2={sx(225).toFixed(1)}
-        y2={sy(225).toFixed(1)}
-        stroke="var(--warn-ink)"
-        strokeWidth="1.4"
-        strokeDasharray="3 2"
-      />
       {scatterPoints && scatterPoints.length > 0 ? (
-        scatterPoints.map((pt, idx) => {
-          const isDoublet = pt.fsc_a - pt.fsc_h > 25;
-          return (
-            <circle
-              key={idx}
-              cx={sx(pt.fsc_a).toFixed(1)}
-              cy={sy(pt.fsc_h).toFixed(1)}
-              r="2.4"
-              fill={
-                isDoublet ? "var(--legend-secondary)" : "var(--legend-tertiary)"
-              }
-            />
-          );
-        })
+        <>
+          <line
+            x1={sx(75).toFixed(1)}
+            y1={sy(75).toFixed(1)}
+            x2={sx(225).toFixed(1)}
+            y2={sy(225).toFixed(1)}
+            stroke="var(--paper)"
+            strokeWidth="3.2"
+          />
+          <line
+            x1={sx(75).toFixed(1)}
+            y1={sy(75).toFixed(1)}
+            x2={sx(225).toFixed(1)}
+            y2={sy(225).toFixed(1)}
+            stroke="var(--warn-ink)"
+            strokeWidth="1.4"
+            strokeDasharray="3 2"
+          />
+          {scatterPoints.map((pt, idx) => {
+            const isDoublet = pt.fsc_a - pt.fsc_h > 25;
+            return (
+              <circle
+                key={idx}
+                cx={sx(pt.fsc_a).toFixed(1)}
+                cy={sy(pt.fsc_h).toFixed(1)}
+                r="2.4"
+                fill={
+                  isDoublet
+                    ? "var(--legend-secondary)"
+                    : "var(--legend-tertiary)"
+                }
+              />
+            );
+          })}
+        </>
       ) : (
         <text
           x={plotX + plotW / 2}
@@ -652,7 +665,7 @@ export function buildFlowCytometryFacsView(run: BenchRun): SchematicView {
         x="616"
         y="128"
         textAnchor="end"
-        fontSize="8.5"
+        fontSize="8"
         fontWeight="700"
         fill={themeInk(gateCardState)}
       >
@@ -662,11 +675,13 @@ export function buildFlowCytometryFacsView(run: BenchRun): SchematicView {
             : "UNDER-FLOW"
           : effectiveDoubletAlert
             ? "DOUBLETS!"
-            : timeAuditAlert
-              ? "TIME DRIFT!"
-              : acqPass && auditPass
-                ? "GATING OK"
-                : "pending"}
+            : effectiveFalseDpAlert
+              ? "SPILLOVER FALSE DP"
+              : timeAuditAlert
+                ? "TIME DRIFT!"
+                : acqPass && auditPass
+                  ? "GATING OK"
+                  : "pending"}
       </text>
 
       <ThresholdBar
@@ -1788,16 +1803,6 @@ export function buildRtosCanWatchdogView(run: BenchRun): SchematicView {
       </text>
       <text
         x="42"
-        y={isrCapY + 3}
-        textAnchor="end"
-        fontSize="7.5"
-        fontWeight="700"
-        fill="var(--warn-ink)"
-      >
-        100
-      </text>
-      <text
-        x="42"
         y={isrY + isrH}
         textAnchor="end"
         fontSize="7.5"
@@ -1995,7 +2000,7 @@ export function buildRtosCanWatchdogView(run: BenchRun): SchematicView {
         fontWeight="700"
         fill={themeInk(wdDmaCardState)}
       >
-        {`${wdMarginPct !== null ? `WD ${wdMarginPct.toFixed(0)}%` : "WD pending"} · ${missedKicks !== null ? `${missedKicks} miss` : "0 miss"} · ${droppedFrames !== null ? `${droppedFrames} drops` : "drops pending"}`}
+        {`${wdMarginPct !== null ? `WD ${wdMarginPct.toFixed(0)}%` : "WD pending"} · ${missedKicks !== null ? `${missedKicks} miss` : "miss pending"} · ${droppedFrames !== null ? `${droppedFrames} drops` : "drops pending"}`}
       </text>
       <text x="358" y="201" fontSize="7.8" fill="var(--muted)">
         {benchParked

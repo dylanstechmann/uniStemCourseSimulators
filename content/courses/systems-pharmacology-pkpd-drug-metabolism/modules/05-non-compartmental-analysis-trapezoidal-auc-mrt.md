@@ -4,7 +4,7 @@
 
 Compartmental models require choosing a specific number of exponential phases and an explicit network topology before fitting parameters. Yet real concentration-time curves often exhibit irregular absorption bumps, sparse sampling, or ambiguous secondary phases where forcing a one- or two-compartment structure introduces model-misspecification bias. **Non-Compartmental Analysis (NCA)** resolves this tension by treating a linear pharmacokinetic system through **statistical moment theory**, extracting total exposure ($\mathrm{AUC}_{0\to\infty}$), first moment ($\mathrm{AUMC}_{0\to\infty}$), Mean Residence Time ($\mathrm{MRT}$), systemic clearance ($CL$), and steady-state volume ($V_{ss}$) directly from numerical integration and terminal-slope tail extrapolation without specifying compartment count.
 
-This module develops linear and log-linear trapezoidal integration from first principles, proves why linear trapezoids systematically overestimate convex exponential decay whereas log-linear trapezoids integrate mono-exponential segments exactly, derives exponential tail extrapolations for both $\mathrm{AUC}$ and $\mathrm{AUMC}$, establishes the model-independent identity $V_{ss} = CL \cdot \mathrm{MRT}_{\mathrm{IV}}$ for any central-elimination linear mammillary network, separates oral mean absorption time ($\mathrm{MAT}$) from systemic $\mathrm{MRT}_{\mathrm{IV}}$, and demonstrates replicate CSV quality reconciliation using `data/nca-plasma-replicates-synthetic.csv`.
+This module develops linear and log-linear trapezoidal integration from first principles, proves why linear trapezoids systematically overestimate convex exponential decay whereas log-linear trapezoids integrate mono-exponential segments exactly, derives exponential tail extrapolations for both $\mathrm{AUC}$ and $\mathrm{AUMC}$, establishes the model-independent identity $V_{ss} = CL \cdot \mathrm{MRT}_{\mathrm{IV}}$ for any central-elimination linear mammillary network, separates oral mean absorption time ($\mathrm{MAT}$) from systemic $\mathrm{MRT}_{\mathrm{IV}}$, and demonstrates replicate CSV quality reconciliation using `labs/nca-plasma-replicates-synthetic.csv`.
 
 All compounds (`Compound X-14`, `Probe L-08`, `Analogue K-22`), replicate plasma tables, and exposure integrals are `synthetic-original` computational teaching models authored for an AI-assisted personal hobby and learning open-source STEM project. This package is unreviewed, formative-only, strictly computational and synthetic, and strictly non-clinical and non-regulatory: it provides zero clinical bioequivalence acceptance protocols, zero patient pharmacokinetic analyses, zero FDA/EMA regulatory submissions, and zero academic credentialing claims.
 
@@ -76,7 +76,7 @@ For first-order oral absorption rate constant $k_a$, mean absorption time equals
 
 ## Fully worked example
 
-Reconcile five NCA calculations across synthetic `Compound X-14`, `Probe L-08`, and `Analogue K-22`, plus the replicate dataset `data/nca-plasma-replicates-synthetic.csv`:
+Reconcile five NCA calculations across synthetic `Compound X-14`, `Probe L-08`, and `Analogue K-22`, plus the replicate dataset `labs/nca-plasma-replicates-synthetic.csv`:
 
 1. **Linear trapezoidal $\mathrm{AUC}_{0\to 8}$ for `Compound X-14` at $(0.0\ \mathrm{h}, 20.0\ \mathrm{mg/L})$, $(4.0\ \mathrm{h}, 10.0\ \mathrm{mg/L})$, and $(8.0\ \mathrm{h}, 5.00\ \mathrm{mg/L})$ (and $1.5\times$ scaled variant $30.0, 15.0, 7.50\ \mathrm{mg/L}$):**
    Summing the two linear trapezoids at baseline gives:
@@ -108,7 +108,7 @@ Reconcile five NCA calculations across synthetic `Compound X-14`, `Probe L-08`, 
    CL = \frac{250.0}{50.0} = 5.00\ \mathrm{L/h}, \qquad \mathrm{MRT}_{\mathrm{IV}} = \frac{300.0}{50.0} = 6.00\ \mathrm{h}, \qquad V_{ss} = (5.00)(6.00) = 30.00\ \mathrm{L}.
    $$
 
-5. **Reconciling `data/nca-plasma-replicates-synthetic.csv`:**
+5. **Reconciling `labs/nca-plasma-replicates-synthetic.csv`:**
    For `compound_x14`, the $3$ replicates at $1.0\ \mathrm{h}$ ($17.7, 18.0, 18.3\ \mathrm{mg/L}$) average to $18.00\ \mathrm{mg/L}$ and the $3$ replicates at $8.0\ \mathrm{h}$ ($5.8, 6.0, 6.2\ \mathrm{mg/L}$) average to $6.00\ \mathrm{mg/L}$. For faster-clearing `probe_l08`, the $3$ replicates at $1.0\ \mathrm{h}$ ($11.6, 12.0, 12.4\ \mathrm{mg/L}$) average to $12.00\ \mathrm{mg/L}$ and at $8.0\ \mathrm{h}$ ($2.9, 3.0, 3.1\ \mathrm{mg/L}$) average to $3.00\ \mathrm{mg/L}$.
 
 ## Regimes and model breakdown

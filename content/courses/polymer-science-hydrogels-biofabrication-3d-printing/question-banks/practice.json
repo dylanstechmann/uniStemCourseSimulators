@@ -3486,7 +3486,7 @@
         {
           "id": "wall_slip_quarantine",
           "type": "single_choice",
-          "prompt": "In data/bioink-rheology-extrusion-synthetic.csv, why must trial E11 (slip_outlier) be excluded from no-slip capillary viscosity fitting rather than averaged into the formulation mean?",
+          "prompt": "In labs/bioink-rheology-extrusion-synthetic.csv, why must trial E11 (slip_outlier) be excluded from no-slip capillary viscosity fitting rather than averaged into the formulation mean?",
           "options": [
             "A thin solvent-rich depletion layer at the wall causes apparent plug slip that breaks the no-slip force-balance constitutive mapping, biasing inferred viscosity and shear stress",
             "Excluding outliers raises sample variance artificially",
@@ -3579,7 +3579,7 @@
     {
       "id": "pshb-11:upload-extrusion-rheology-summary",
       "type": "file_upload",
-      "prompt": "Reconcile data/bioink-rheology-extrusion-synthetic.csv by excluding blank_run (missing-sensor) and slip_outlier (wall-slip-breakdown), then upload a UTF-8 CSV with exact headers formulation,replicates,mean_tau_w_pa,mean_viability_pct for alginate_2pct, gelma_7pct, and pluronic_20pct.",
+      "prompt": "Reconcile labs/bioink-rheology-extrusion-synthetic.csv by excluding blank_run (missing-sensor) and slip_outlier (wall-slip-breakdown), then upload a UTF-8 CSV with exact headers formulation,replicates,mean_tau_w_pa,mean_viability_pct for alginate_2pct, gelma_7pct, and pluronic_20pct.",
       "points": 9,
       "objective_ids": [
         "pshb-11-obj-1",
@@ -5361,7 +5361,7 @@
     {
       "id": "pshb-15:upload-photocure-shrinkage-summary",
       "type": "file_upload",
-      "prompt": "Reconcile data/photocuring-swelling-audit-synthetic.csv by excluding missing_batch (missing-caliper) and o2_inhibited (oxygen-inhibition), then upload a UTF-8 CSV with exact headers resin_batch,replicates,mean_cd_um,mean_shrinkage_pct for pegda_10pct, gelma_10pct, and gelma_tartrazine.",
+      "prompt": "Reconcile labs/photocuring-swelling-audit-synthetic.csv by excluding missing_batch (missing-caliper) and o2_inhibited (oxygen-inhibition), then upload a UTF-8 CSV with exact headers resin_batch,replicates,mean_cd_um,mean_shrinkage_pct for pegda_10pct, gelma_10pct, and gelma_tartrazine.",
       "points": 9,
       "objective_ids": [
         "pshb-15-obj-2",
@@ -5789,7 +5789,7 @@
     {
       "id": "pshb-16:dossier-rbiofab1-dg-ratio",
       "type": "numeric",
-      "prompt": "From data/biofab-dossier-candidates-synthetic.csv, compute rehearsal configuration R_BIOFAB_1's Link 1 Lustig–Peppas relative solute diffusivity 100 × (D_g / D_0) in %.",
+      "prompt": "From labs/biofab-dossier-candidates-synthetic.csv, compute rehearsal configuration R_BIOFAB_1's Link 1 Lustig–Peppas relative solute diffusivity 100 × (D_g / D_0) in %.",
       "points": 1,
       "objective_ids": [
         "pshb-16-obj-1",
@@ -5824,7 +5824,7 @@
         "variants": [
           {
             "id": "q-02",
-            "prompt": "From data/biofab-dossier-candidates-synthetic.csv, compute unique all-pass candidate P_BIOFAB_2's Link 1 relative solute diffusivity 100 × (D_g / D_0) in %.",
+            "prompt": "From labs/biofab-dossier-candidates-synthetic.csv, compute unique all-pass candidate P_BIOFAB_2's Link 1 relative solute diffusivity 100 × (D_g / D_0) in %.",
             "solution_spec": {
               "answer": 66.2907,
               "unit": "%",
@@ -5848,7 +5848,7 @@
     {
       "id": "pshb-16:dossier-rbiofab2-tau-w",
       "type": "numeric",
-      "prompt": "From data/biofab-dossier-candidates-synthetic.csv, compute failing rehearsal R_BIOFAB_2's Link 2 Herschel–Bulkley nozzle wall shear stress τ_w = τ_y + K γ̇_w^n (including Rabinowitsch–Mooney correction) in Pa.",
+      "prompt": "From labs/biofab-dossier-candidates-synthetic.csv, compute failing rehearsal R_BIOFAB_2's Link 2 Herschel–Bulkley nozzle wall shear stress τ_w = τ_y + K γ̇_w^n (including Rabinowitsch–Mooney correction) in Pa.",
       "points": 1,
       "objective_ids": [
         "pshb-16-obj-1",
@@ -5881,7 +5881,7 @@
     {
       "id": "pshb-16:dossier-rbiofab2-overcure-ratio",
       "type": "numeric",
-      "prompt": "From data/biofab-dossier-candidates-synthetic.csv, compute rehearsal R_BIOFAB_2's Link 3 DLP cure-depth-to-layer-thickness ratio C_d / h_layer (dimensionless).",
+      "prompt": "From labs/biofab-dossier-candidates-synthetic.csv, compute rehearsal R_BIOFAB_2's Link 3 DLP cure-depth-to-layer-thickness ratio C_d / h_layer (dimensionless).",
       "points": 1,
       "objective_ids": [
         "pshb-16-obj-1",
@@ -5914,7 +5914,7 @@
     {
       "id": "pshb-16:dossier-pbiofab4-cost",
       "type": "numeric",
-      "prompt": "From data/biofab-dossier-candidates-synthetic.csv, compute evaluation candidate P_BIOFAB_4's Link 5 amortized synthetic per-construct cost C_construct = C_cap / N_batch + c_bioink in arbitrary unitless currency CU (enter dimensionless number).",
+      "prompt": "From labs/biofab-dossier-candidates-synthetic.csv, compute evaluation candidate P_BIOFAB_4's Link 5 amortized synthetic per-construct cost C_construct = C_cap / N_batch + c_bioink in arbitrary unitless currency CU (enter dimensionless number).",
       "points": 1,
       "objective_ids": [
         "pshb-16-obj-2"
@@ -5948,7 +5948,7 @@
         "variants": [
           {
             "id": "q-02",
-            "prompt": "From data/biofab-dossier-candidates-synthetic.csv, compute rehearsal R_BIOFAB_1's Link 5 amortized per-construct cost C_construct = C_cap / N_batch + c_bioink (dimensionless CU).",
+            "prompt": "From labs/biofab-dossier-candidates-synthetic.csv, compute rehearsal R_BIOFAB_1's Link 5 amortized per-construct cost C_construct = C_cap / N_batch + c_bioink (dimensionless CU).",
             "solution_spec": {
               "answer": 48.0,
               "unit": "",
@@ -6001,7 +6001,7 @@
         {
           "id": "pbiofab2_unique_pass",
           "type": "single_choice",
-          "prompt": "Across evaluation candidates P_BIOFAB_1 through P_BIOFAB_4 in data/biofab-dossier-candidates-synthetic.csv, which candidate clears all five dual-sided screens?",
+          "prompt": "Across evaluation candidates P_BIOFAB_1 through P_BIOFAB_4 in labs/biofab-dossier-candidates-synthetic.csv, which candidate clears all five dual-sided screens?",
           "options": [
             "P_BIOFAB_2 uniquely passes all five links, while P_BIOFAB_1 fails mesh/shrinkage, P_BIOFAB_3 fails slump/undercure, and P_BIOFAB_4 fails oxygen/amortization",
             "P_BIOFAB_1 and P_BIOFAB_4 both pass all five links",
@@ -6211,7 +6211,7 @@
     {
       "id": "pshb-16:pbiofab1-bottleneck",
       "type": "single_choice",
-      "prompt": "In data/biofab-dossier-candidates-synthetic.csv, why does candidate P_BIOFAB_1 fail Link 1 despite possessing a very stiff swollen shear modulus G_sw > 150000 Pa?",
+      "prompt": "In labs/biofab-dossier-candidates-synthetic.csv, why does candidate P_BIOFAB_1 fail Link 1 despite possessing a very stiff swollen shear modulus G_sw > 150000 Pa?",
       "options": [
         "Its tight crosslinking (M_c = 12.0 kg/mol, φ_2 = 0.216) shrinks mesh size to ξ = 6.67 nm, driving Lustig–Peppas protein diffusivity D_g / D_0 down to 35.1% (< 40.0% floor)",
         "Its swollen shear modulus falls below 5000 Pa",

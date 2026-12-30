@@ -16,9 +16,10 @@ from .db import (
     now,
 )
 from .dependencies import DB, require_csrf, require_enrollment, require_identity
+from .enrollment_queries import load_current_enrollments
 from .evidence import objective_statuses_from_best_scores
 from .evidence_queries import best_attempts_by_course_and_question
-from .retrieval_queries import latest_card_reviews_by_digest, load_current_enrollments
+from .retrieval_queries import latest_card_reviews_by_digest
 from .schemas import AssessmentPlanResponse, EnrollmentRequest, LearningSummaryResponse
 from .serialization import timestamp
 

@@ -352,6 +352,31 @@ def test_dlp_bioprinter_unparked_and_incomplete_reject_correct_diagnosis(library
     assert cm_u["corrective-action-matched"] is False
     assert unparked["debrief"]["all_critical_met"] is False
 
+    incomplete = replay(
+        model,
+        seed,
+        "practice",
+        [
+            act("verify_uv_eye_safety_and_scope"),
+            act("measure_dlp_uv_irradiance"),
+            act("run_working_curve_cure_sweep", layer_exposure_s=6.0),
+            act("inspect_perfusable_channel_patency"),
+            act("measure_nozzle_shear_viability", dispense_flow_ul_s=10.0),
+            act("disable_uv_projector_and_park_bioprinter"),
+            act(
+                "submit_dlp_bioprinter_triage",
+                finding=EXPECTED_FINDING[fault],
+                corrective_action=EXPECTED_CORRECTIVE_ACTION[fault],
+            ),
+        ],
+    ).view()
+    cm_i = checkpoint_map(incomplete)
+    assert cm_i["oxygen-inhibition-surface-audited"] is False
+    assert cm_i["bioprinter-uv-parked-safe"] is True
+    assert cm_i["bioprinter-fault-classified"] is True
+    assert cm_i["corrective-action-matched"] is False
+    assert incomplete["debrief"]["all_critical_met"] is False
+
 
 @pytest.mark.parametrize(
     "kwargs, failed_checkpoint, action_idx",

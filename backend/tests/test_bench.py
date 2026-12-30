@@ -5104,37 +5104,6 @@ def test_wave20c_cryo_uhv_and_rf_api_checks(library, api):
             "transfer_points",
             13,
         ),
-        (
-            "flow-cytometry-facs-compensation-and-gating-triage",
-            [
-                act("verify_facs_biosafety_and_scope"),
-                act("check_sheath_fluidics_and_time_trace"),
-                act("run_cst_bead_qc_check", pmt_voltage_v=500.0),
-            ],
-            act("run_single_stain_compensation_sweep", fitc_to_pe_comp_pct=22.0),
-            "histogram_bins",
-            24,
-        ),
-        (
-            "hydrogel-dlp-bioprinter-cure-depth-and-shear-triage",
-            [
-                act("verify_uv_eye_safety_and_scope"),
-                act("measure_dlp_uv_irradiance"),
-            ],
-            act("run_working_curve_cure_sweep", layer_exposure_s=6.0),
-            "working_curve_points",
-            24,
-        ),
-        (
-            "rtos-can-bus-watchdog-and-jitter-triage",
-            [
-                act("verify_hil_bench_and_safe_scope"),
-                act("measure_can_bus_termination_ohms"),
-            ],
-            act("capture_rtos_jitter_and_isr_trace", tick_period_us=1000.0),
-            "trace_bins",
-            24,
-        ),
     ],
 )
 def test_wave20c_present_view_shallow_copy_does_not_mutate_input(

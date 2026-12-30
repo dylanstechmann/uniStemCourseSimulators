@@ -8,7 +8,7 @@ from collections import OrderedDict, deque
 from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from .assessment_plans import AssessmentPlanService
@@ -21,7 +21,7 @@ from .catalog import router as catalog_router
 from .config import Settings
 from .content import ContentInvalid, ContentMissing, ContentRepository
 from .course_archives import CourseContentArchiveService
-from .db import database
+from .db import database_from_settings
 from .dependencies import DB
 from .enrollments import router as enrollments_router
 from .gradebook import router as gradebook_router
@@ -83,7 +83,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     configure_logging()
     settings = settings or Settings.from_environment()
     app = FastAPI(title="uniStemCourseSimulators API", version="0.2.0", docs_url=None, redoc_url=None)
-    engine, session_factory = database(settings.database_url)
+    engine, session_factory = database_from_settings(settings)
     content = ContentRepository(settings.content_root, settings.private_assessments_root)
     assessment_plans = AssessmentPlanService(settings, content)
     course_archives = CourseContentArchiveService(content)
@@ -326,15 +326,37 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/api/v1/health")
     def health(request: Request, db: DB):
         try:
-            db.execute(select(1))
+            bind = getattr(db, "bind", None)
+            if bind is not None and bind.dialect.name == "postgresql":
+                in_tx = getattr(db, "in_transaction", None)
+                if callable(in_tx) and in_tx():
+                    with db.begin_nested() as nested_tx:
+                        db.execute(text("SET LOCAL statement_timeout = '1500ms'"))
+                        db.execute(select(1))
+                        if hasattr(nested_tx, "rollback"):
+                            nested_tx.rollback()
+                else:
+                    with db.begin():
+                        db.execute(text("SET LOCAL statement_timeout = '1500ms'"))
+                        db.execute(select(1))
+            else:
+                db.execute(select(1))
         except SQLAlchemyError as exc:
             logger.error(
-                "health_check_failed reason=database_unavailable error_type=%s",
+                "health_check_failed reason=database_unavailable status=503 error_type=%s",
                 type(exc).__name__,
             )
             return JSONResponse({"status": "unavailable"}, status_code=503)
-        if not request.app.state.content.content_root.is_dir():
-            logger.error("health_check_failed reason=content_root_unavailable")
+        try:
+            content_ready = request.app.state.content.root.is_dir()
+        except OSError as exc:
+            logger.error(
+                "health_check_failed reason=content_root_unavailable status=503 error_type=%s",
+                type(exc).__name__,
+            )
+            return JSONResponse({"status": "unavailable"}, status_code=503)
+        if not content_ready:
+            logger.error("health_check_failed reason=content_root_unavailable status=503")
             return JSONResponse({"status": "unavailable"}, status_code=503)
         return {"status": "ok", "programming_runner": "disabled", "llm_feedback": "disabled"}
 

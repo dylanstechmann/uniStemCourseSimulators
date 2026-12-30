@@ -1,5 +1,13 @@
-import { Suspense, useEffect, useId, useMemo, useRef, useState } from "react";
-import { api, errorMessage, isAbortError } from "../api";
+import {
+  Suspense,
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { api, ApiError, errorMessage, isAbortError } from "../api";
 import { benchProtocolsForCourse } from "../benchCatalog";
 import {
   computePrerequisiteClosure,
@@ -10,6 +18,7 @@ import { retryableLazy } from "../retryableLazy";
 import { studyToolsForCourse } from "../studyToolCatalog";
 import type {
   Attempt,
+  AssessmentAnswer,
   AssessmentPlan,
   CardRating,
   Course,
@@ -127,17 +136,60 @@ export function CourseWorkspace({
   const [reviewRetrying, setReviewRetrying] = useState(false);
   const [reviewFocusToken, setReviewFocusToken] = useState(0);
   const [gradebookError, setGradebookError] = useState("");
-  const [gradebookRetryKey, setGradebookRetryKey] = useState(0);
+  const [gradebookErrorCount, setGradebookErrorCount] = useState(0);
+  const [gradebookRetrying, setGradebookRetrying] = useState(false);
+  const [gradebookRefreshError, setGradebookRefreshError] = useState("");
+  const [gradebookRefreshErrorCount, setGradebookRefreshErrorCount] =
+    useState(0);
+  const [gradebookRefreshRetrying, setGradebookRefreshRetrying] =
+    useState(false);
   const [courseError, setCourseError] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const isMountedRef = useRef(true);
+  const currentCourseIdRef = useRef(id);
+  currentCourseIdRef.current = id;
+  const currentCourseVersionRef = useRef(course?.version ?? "");
+  currentCourseVersionRef.current = course?.version ?? "";
   const courseEpochRef = useRef(0);
+  const gradebookRef = useRef(gradebook);
+  gradebookRef.current = gradebook;
+  const gradebookLoadAbortRef = useRef<AbortController | null>(null);
+  const gradebookLoadSeqRef = useRef(0);
+  const gradebookRetryingRef = useRef(false);
+  const gradebookRetryBtnRef = useRef<HTMLButtonElement>(null);
+  const pendingGradebookRecoveryFocusRef = useRef(false);
+  const gradebookRefreshAbortRef = useRef<AbortController | null>(null);
+  const gradebookRefreshPendingModeRef = useRef<"gradebook" | "full" | null>(
+    null,
+  );
+  const gradebookRefreshRetryingRef = useRef(false);
+  const gradebookRefreshRetryBtnRef = useRef<HTMLButtonElement>(null);
+  const courseHeadingRef = useRef<HTMLHeadingElement>(null);
+  const workspaceMainRef = useRef<HTMLDivElement>(null);
   const rateSeqRef = useRef(0);
   const showGradebookRef = useRef(showGradebook);
   showGradebookRef.current = showGradebook;
   const reviewRetryingRef = useRef(false);
   const reviewRetryButtonRef = useRef<HTMLButtonElement>(null);
   const readingProgressLabelId = useId();
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
+  const abortGradebookLoad = useCallback(() => {
+    gradebookLoadAbortRef.current?.abort();
+    gradebookLoadAbortRef.current = null;
+    gradebookRetryingRef.current = false;
+  }, []);
+  const abortGradebookRefresh = useCallback(() => {
+    gradebookRefreshAbortRef.current?.abort();
+    gradebookRefreshAbortRef.current = null;
+    gradebookRefreshPendingModeRef.current = null;
+    gradebookRefreshRetryingRef.current = false;
+  }, []);
   useEffect(() => {
     const controller = new AbortController();
     setCourse(null);
@@ -174,6 +226,14 @@ export function CourseWorkspace({
       })
       .catch((error) => {
         if (!controller.signal.aborted && !isAbortError(error)) {
+          console.warn(
+            "Unable to load archived course versions",
+            error instanceof ApiError
+              ? error.status
+              : error instanceof Error
+                ? error.name
+                : "error",
+          );
           setArchivedVersions([]);
         }
       });
@@ -211,6 +271,7 @@ export function CourseWorkspace({
     !archivedVersion &&
     enrolled &&
     course &&
+    course.id === id &&
     (!enrollmentVersion || enrollmentVersion === course.version),
   );
   const needsNotes = isCurrentEnrolled && Boolean(lessonId);
@@ -318,34 +379,138 @@ export function CourseWorkspace({
     };
   }, [id, needsAttempts, course?.version]);
 
-  useEffect(() => {
-    if (!needsGradebook) return;
-    const controller = new AbortController();
-    setGradebookError("");
-    Promise.all([
-      api.gradebook(id, { signal: controller.signal }),
-      api.assessmentPlan(id, { signal: controller.signal }),
-      api.gradedSubmissions(id, { signal: controller.signal }),
-    ])
-      .then(([gradebookData, assessmentPlanData, gradedSubmissionsData]) => {
-        if (!controller.signal.aborted) {
+  const loadGradebookBundle = useCallback(
+    async (epoch: number, options?: { isRetry?: boolean }) => {
+      gradebookLoadAbortRef.current?.abort();
+      abortGradebookRefresh();
+      const controller = new AbortController();
+      gradebookLoadAbortRef.current = controller;
+      const seq = ++gradebookLoadSeqRef.current;
+      if (options?.isRetry) {
+        gradebookRetryingRef.current = true;
+        setGradebookRetrying(true);
+      } else {
+        gradebookRetryingRef.current = false;
+        setGradebookRetrying(false);
+        setGradebookError("");
+      }
+      setGradebookRefreshError("");
+      setGradebookRefreshRetrying(false);
+      try {
+        const [gradebookData, assessmentPlanData, gradedSubmissionsData] =
+          await Promise.all([
+            api.gradebook(id, { signal: controller.signal }),
+            api.assessmentPlan(id, { signal: controller.signal }),
+            api.gradedSubmissions(id, { signal: controller.signal }),
+          ]);
+        if (
+          !controller.signal.aborted &&
+          isMountedRef.current &&
+          courseEpochRef.current === epoch &&
+          gradebookLoadSeqRef.current === seq &&
+          showGradebookRef.current
+        ) {
+          const active = document.activeElement;
+          const shouldRestoreFocus =
+            Boolean(options?.isRetry) &&
+            (!active ||
+              active === document.body ||
+              active === gradebookRetryBtnRef.current);
+          pendingGradebookRecoveryFocusRef.current = shouldRestoreFocus;
           setGradebook(gradebookData);
           setAssessmentPlan(assessmentPlanData);
           setGradedSubmissions(gradedSubmissionsData);
+          setGradebookError("");
+          setGradebookRefreshError("");
         }
-      })
-      .catch((error) => {
-        if (!controller.signal.aborted && !isAbortError(error)) {
+      } catch (loadError) {
+        if (
+          !controller.signal.aborted &&
+          !isAbortError(loadError) &&
+          isMountedRef.current &&
+          courseEpochRef.current === epoch &&
+          gradebookLoadSeqRef.current === seq &&
+          showGradebookRef.current
+        ) {
+          pendingGradebookRecoveryFocusRef.current = false;
           setGradebook(null);
           setAssessmentPlan(null);
           setGradedSubmissions([]);
-          setGradebookError(errorMessage(error));
+          setGradebookError(errorMessage(loadError));
+          setGradebookErrorCount((count) => count + 1);
         }
-      });
+      } finally {
+        if (gradebookLoadAbortRef.current === controller) {
+          gradebookLoadAbortRef.current = null;
+          if (options?.isRetry || gradebookRetryingRef.current) {
+            gradebookRetryingRef.current = false;
+            if (isMountedRef.current && courseEpochRef.current === epoch) {
+              setGradebookRetrying(false);
+            }
+          }
+        }
+      }
+    },
+    [id, abortGradebookRefresh],
+  );
+
+  useEffect(() => {
+    gradebookLoadSeqRef.current += 1;
+    abortGradebookLoad();
+    abortGradebookRefresh();
+    pendingGradebookRecoveryFocusRef.current = false;
+    setGradebookRetrying(false);
+    setGradebookRefreshError("");
+    setGradebookRefreshRetrying(false);
+    if (!needsGradebook) {
+      return () => {
+        gradebookLoadSeqRef.current += 1;
+        abortGradebookLoad();
+        abortGradebookRefresh();
+        pendingGradebookRecoveryFocusRef.current = false;
+      };
+    }
+    const epoch = courseEpochRef.current;
+    void loadGradebookBundle(epoch, { isRetry: false });
     return () => {
-      controller.abort();
+      gradebookLoadSeqRef.current += 1;
+      abortGradebookLoad();
+      abortGradebookRefresh();
+      pendingGradebookRecoveryFocusRef.current = false;
     };
-  }, [id, needsGradebook, course?.version, gradebookRetryKey]);
+  }, [
+    id,
+    needsGradebook,
+    course?.version,
+    abortGradebookLoad,
+    abortGradebookRefresh,
+    loadGradebookBundle,
+  ]);
+
+  useEffect(() => {
+    if (
+      !pendingGradebookRecoveryFocusRef.current ||
+      !gradebook ||
+      gradebookError
+    ) {
+      return;
+    }
+    pendingGradebookRecoveryFocusRef.current = false;
+    const active = document.activeElement;
+    if (active && active !== document.body) {
+      return;
+    }
+    const gradebookHeading =
+      workspaceMainRef.current?.querySelector<HTMLElement>("h2");
+    if (gradebookHeading) {
+      if (!gradebookHeading.hasAttribute("tabindex")) {
+        gradebookHeading.setAttribute("tabindex", "-1");
+      }
+      gradebookHeading.focus();
+    } else {
+      courseHeadingRef.current?.focus();
+    }
+  }, [gradebook, gradebookError]);
   const previousAssessmentIdRef = useRef<string | undefined>(assessmentId);
   useEffect(() => {
     const previousAssessmentId = previousAssessmentIdRef.current;
@@ -441,6 +606,128 @@ export function CourseWorkspace({
       setBusy(false);
     }
   }
+  async function runGradebookRefresh(
+    epoch: number,
+    requestedMode: "gradebook" | "full",
+    options?: { isRetry?: boolean },
+  ) {
+    const hadPendingInitialLoad = gradebookLoadAbortRef.current !== null;
+    const effectiveMode: "gradebook" | "full" =
+      requestedMode === "full" ||
+      gradebookRefreshPendingModeRef.current === "full" ||
+      hadPendingInitialLoad
+        ? "full"
+        : "gradebook";
+    abortGradebookLoad();
+    setGradebookRetrying(false);
+    pendingGradebookRecoveryFocusRef.current = false;
+    gradebookRefreshAbortRef.current?.abort();
+    const controller = new AbortController();
+    gradebookRefreshAbortRef.current = controller;
+    const seq = ++gradebookLoadSeqRef.current;
+    gradebookRefreshPendingModeRef.current = effectiveMode;
+    try {
+      let nextGradebook: Gradebook;
+      let nextPlan: AssessmentPlan | undefined;
+      let nextSubmissions: GradedSubmission[] | undefined;
+      if (effectiveMode === "full") {
+        [nextGradebook, nextPlan, nextSubmissions] = await Promise.all([
+          api.gradebook(id, { signal: controller.signal }),
+          api.assessmentPlan(id, { signal: controller.signal }),
+          api.gradedSubmissions(id, { signal: controller.signal }),
+        ]);
+      } else {
+        nextGradebook = await api.gradebook(id, {
+          signal: controller.signal,
+        });
+      }
+      if (
+        !controller.signal.aborted &&
+        isMountedRef.current &&
+        courseEpochRef.current === epoch &&
+        gradebookLoadSeqRef.current === seq &&
+        showGradebookRef.current
+      ) {
+        const active = document.activeElement;
+        const shouldRestoreFocus =
+          Boolean(options?.isRetry) &&
+          (!active ||
+            active === document.body ||
+            active === gradebookRefreshRetryBtnRef.current);
+        setGradebook(nextGradebook);
+        if (nextPlan !== undefined) setAssessmentPlan(nextPlan);
+        if (nextSubmissions !== undefined)
+          setGradedSubmissions(nextSubmissions);
+        setGradebookError("");
+        setGradebookRefreshError("");
+        gradebookRefreshPendingModeRef.current = null;
+        if (shouldRestoreFocus) {
+          const gradebookHeading =
+            workspaceMainRef.current?.querySelector<HTMLElement>("h2");
+          if (gradebookHeading) {
+            if (!gradebookHeading.hasAttribute("tabindex")) {
+              gradebookHeading.setAttribute("tabindex", "-1");
+            }
+            gradebookHeading.focus();
+          } else {
+            courseHeadingRef.current?.focus();
+          }
+        }
+      }
+    } catch (refreshError) {
+      if (
+        !controller.signal.aborted &&
+        !isAbortError(refreshError) &&
+        isMountedRef.current &&
+        courseEpochRef.current === epoch &&
+        gradebookLoadSeqRef.current === seq &&
+        showGradebookRef.current
+      ) {
+        if (gradebookRef.current) {
+          setGradebookRefreshError(errorMessage(refreshError));
+          setGradebookRefreshErrorCount((count) => count + 1);
+        } else {
+          setGradebookError(errorMessage(refreshError));
+          setGradebookErrorCount((count) => count + 1);
+        }
+      }
+    } finally {
+      if (gradebookRefreshAbortRef.current === controller) {
+        gradebookRefreshAbortRef.current = null;
+        if (options?.isRetry || gradebookRefreshRetryingRef.current) {
+          gradebookRefreshRetryingRef.current = false;
+          if (isMountedRef.current && courseEpochRef.current === epoch) {
+            setGradebookRefreshRetrying(false);
+          }
+        }
+      }
+    }
+  }
+  async function retryGradebookLoad() {
+    if (
+      !isCurrentEnrolled ||
+      !showGradebookRef.current ||
+      gradebookRetryingRef.current
+    ) {
+      return;
+    }
+    const epoch = courseEpochRef.current;
+    await loadGradebookBundle(epoch, { isRetry: true });
+  }
+  async function retryGradebookRefresh() {
+    if (
+      !isCurrentEnrolled ||
+      !showGradebookRef.current ||
+      gradebookRefreshRetryingRef.current
+    ) {
+      return;
+    }
+    gradebookRefreshRetryingRef.current = true;
+    setGradebookRefreshRetrying(true);
+    const epoch = courseEpochRef.current;
+    const mode = gradebookRefreshPendingModeRef.current ?? "gradebook";
+    await runGradebookRefresh(epoch, mode, { isRetry: true });
+  }
   async function submit(
     question: string,
     response: string | number | number[] | Record<string, string>,
@@ -455,12 +742,12 @@ export function CourseWorkspace({
       unit,
       variantToken,
     );
-    if (courseEpochRef.current !== epoch) {
+    if (!isMountedRef.current || courseEpochRef.current !== epoch) {
       return attempt;
     }
     setAttempts((previous) => [...previous, attempt]);
     if (showGradebookRef.current) {
-      setGradebookRetryKey((count) => count + 1);
+      void runGradebookRefresh(epoch, "gradebook");
     } else {
       setGradebook(null);
     }
@@ -469,7 +756,7 @@ export function CourseWorkspace({
   async function requestAppeal(attemptId: string, reason: string) {
     const epoch = courseEpochRef.current;
     const appeal = await api.requestAppeal(attemptId, reason);
-    if (courseEpochRef.current !== epoch) {
+    if (!isMountedRef.current || courseEpochRef.current !== epoch) {
       return appeal;
     }
     setAttempts((previous) =>
@@ -480,25 +767,51 @@ export function CourseWorkspace({
       ),
     );
     if (showGradebookRef.current) {
-      setGradebookRetryKey((count) => count + 1);
+      void runGradebookRefresh(epoch, "gradebook");
     } else {
       setGradebook(null);
     }
     return appeal;
   }
-  async function refreshAfterGradedSubmission(submission: GradedSubmission) {
-    setGradedSubmissions((previous) => [...previous, submission]);
-    const [nextGradebook, nextPlan, nextSubmissions] = await Promise.all([
-      api.gradebook(id),
-      api.assessmentPlan(id),
-      api.gradedSubmissions(id),
+  async function submitGradedAssessment(
+    targetCourseId: string,
+    targetAssessmentId: string,
+    responses: Record<string, AssessmentAnswer>,
+    assignmentToken?: string | null,
+  ) {
+    const epoch = courseEpochRef.current;
+    const submission = await api.submitGradedAssessment(
+      targetCourseId,
+      targetAssessmentId,
+      responses,
+      assignmentToken,
+    );
+    if (
+      !isMountedRef.current ||
+      courseEpochRef.current !== epoch ||
+      submission.course_id !== currentCourseIdRef.current ||
+      (currentCourseVersionRef.current &&
+        submission.content_version !== currentCourseVersionRef.current)
+    ) {
+      return submission;
+    }
+    setGradedSubmissions((previous) => [
+      ...previous.filter((item) => item.id !== submission.id),
+      submission,
     ]);
-    setGradebook(nextGradebook);
-    setAssessmentPlan(nextPlan);
-    setGradedSubmissions(nextSubmissions);
+    if (showGradebookRef.current) {
+      void runGradebookRefresh(epoch, "full");
+    } else {
+      setGradebook(null);
+    }
+    return submission;
   }
   async function requestGradedAppeal(submissionId: string, reason: string) {
+    const epoch = courseEpochRef.current;
     const appeal = await api.requestGradedAppeal(submissionId, reason);
+    if (!isMountedRef.current || courseEpochRef.current !== epoch) {
+      return appeal;
+    }
     setGradedSubmissions((previous) =>
       previous.map((submission) =>
         submission.id === submissionId
@@ -514,6 +827,11 @@ export function CourseWorkspace({
           : submission,
       ),
     );
+    if (showGradebookRef.current) {
+      void runGradebookRefresh(epoch, "full");
+    } else {
+      setGradebook(null);
+    }
     return appeal;
   }
   async function retryReviewQueue() {
@@ -583,16 +901,26 @@ export function CourseWorkspace({
     [reviewQueue],
   );
   async function saveNote(body: string) {
-    const note = await api.saveNote(id, lessonId!, body);
+    const epoch = courseEpochRef.current;
+    const targetLessonId = lessonId!;
+    const note = await api.saveNote(id, targetLessonId, body);
+    if (!isMountedRef.current || courseEpochRef.current !== epoch) {
+      return;
+    }
     setNotes((previous) => [
-      ...previous.filter((item) => item.lesson_id !== lessonId),
+      ...previous.filter((item) => item.lesson_id !== targetLessonId),
       note,
     ]);
   }
   async function markProgress(completed: boolean) {
-    const mark = await api.setProgress(id, lessonId!, completed);
+    const epoch = courseEpochRef.current;
+    const targetLessonId = lessonId!;
+    const mark = await api.setProgress(id, targetLessonId, completed);
+    if (!isMountedRef.current || courseEpochRef.current !== epoch) {
+      return;
+    }
     setProgress((previous) => [
-      ...previous.filter((item) => item.lesson_id !== lessonId),
+      ...previous.filter((item) => item.lesson_id !== targetLessonId),
       mark,
     ]);
   }
@@ -806,7 +1134,9 @@ export function CourseWorkspace({
           <span className="eyebrow">
             {course.domain} · {course.level}
           </span>
-          <h1>{course.title}</h1>
+          <h1 ref={courseHeadingRef} tabIndex={-1}>
+            {course.title}
+          </h1>
           <div className="inline-meta">
             <MaturityBadge maturity={course.maturity} />
             <span>Content v{course.version}</span>
@@ -1072,7 +1402,7 @@ export function CourseWorkspace({
             </nav>
           </aside>
         )}
-        <div className="workspace-main">
+        <div className="workspace-main" ref={workspaceMainRef}>
           {showCases ? (
             <ChunkErrorBoundary
               key={`cases:${course.id}:${course.version}`}
@@ -1177,6 +1507,22 @@ export function CourseWorkspace({
                 <Suspense
                   fallback={<p role="status">Loading practice gradebook…</p>}
                 >
+                  {gradebookRefreshError && (
+                    <div className="error review-queue-error">
+                      <p key={gradebookRefreshErrorCount} role="alert">
+                        Your update was saved, but gradebook totals could not
+                        refresh: {gradebookRefreshError}
+                      </p>
+                      <button
+                        ref={gradebookRefreshRetryBtnRef}
+                        type="button"
+                        aria-disabled={gradebookRefreshRetrying}
+                        onClick={() => void retryGradebookRefresh()}
+                      >
+                        {gradebookRefreshRetrying ? "Retrying…" : "Retry"}
+                      </button>
+                    </div>
+                  )}
                   {assessmentPlan && (
                     <AssessmentPlanView
                       plan={assessmentPlan}
@@ -1212,7 +1558,7 @@ export function CourseWorkspace({
                       enabled={enrolled && !needsVersionReview}
                       history={gradedSubmissions}
                       focusHeadingToken={gradedFocusToken}
-                      onSubmitted={refreshAfterGradedSubmission}
+                      onSubmit={submitGradedAssessment}
                       onAppeal={requestGradedAppeal}
                     />
                   )}
@@ -1251,13 +1597,17 @@ export function CourseWorkspace({
               <section className="card">
                 <h2>Practice gradebook</h2>
                 {gradebookError && enrolled && !needsVersionReview ? (
-                  <div className="error" role="alert">
-                    <p>{gradebookError}</p>
+                  <div className="error review-queue-error">
+                    <p key={gradebookErrorCount} role="alert">
+                      {gradebookError}
+                    </p>
                     <button
+                      ref={gradebookRetryBtnRef}
                       type="button"
-                      onClick={() => setGradebookRetryKey((value) => value + 1)}
+                      aria-disabled={gradebookRetrying}
+                      onClick={() => void retryGradebookLoad()}
                     >
-                      Retry
+                      {gradebookRetrying ? "Retrying…" : "Retry"}
                     </button>
                   </div>
                 ) : needsVersionReview ? (

@@ -391,8 +391,8 @@ def test_package_structure_sources_objectives_and_non_clinical_scope():
 
     assert len(lesson_ids) == 16
     assert set(MANIFEST["learner_resources"]) == {
-        "data/facs-gating-qc-synthetic.csv",
-        "data/aging-tissue-scrna-qc-synthetic.csv",
+        "labs/facs-gating-qc-synthetic.csv",
+        "labs/aging-tissue-scrna-qc-synthetic.csv",
     }
 
     # ContentRepository runtime load check across all 16 lessons and 2 CSV learner resources
@@ -701,7 +701,7 @@ def test_symbolic_and_graph_items_grade():
 
 def test_file_upload_csv_datasets_and_grading():
     # 1. Lesson 5 FACS gating QC synthetic CSV & file_upload item
-    facs_rows = load_csv("data/facs-gating-qc-synthetic.csv")
+    facs_rows = load_csv("labs/facs-gating-qc-synthetic.csv")
     assert len(facs_rows) == 12
     assert all(r["data_status"] == "synthetic-original" for r in facs_rows)
     facs_groups: dict[str, list[float]] = {}
@@ -739,7 +739,7 @@ def test_file_upload_csv_datasets_and_grading():
     assert res5_bad.feedback.diagnosis == "malformed_upload"
 
     # 2. Lesson 16 aging tissue scRNA-seq QC synthetic CSV & file_upload item
-    scrna_rows = load_csv("data/aging-tissue-scrna-qc-synthetic.csv")
+    scrna_rows = load_csv("labs/aging-tissue-scrna-qc-synthetic.csv")
     assert len(scrna_rows) == 12
     assert all(r["data_status"] == "synthetic-original" for r in scrna_rows)
     mito_groups: dict[str, list[float]] = {}

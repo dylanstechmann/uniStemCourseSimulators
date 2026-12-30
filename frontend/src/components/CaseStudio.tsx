@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { api, ApiError, errorMessage } from "../api";
+import { api, ApiError, errorMessage, isAbortError } from "../api";
 import { downloadTextFile } from "../downloadFile";
 import type { CaseDraft, CaseStudy, Course } from "../types";
 
@@ -347,21 +347,23 @@ export function CaseStudio({
   const [error, setError] = useState("");
   const [reload, setReload] = useState(0);
   useEffect(() => {
-    let active = true;
     if (!enrolled) return;
+    const controller = new AbortController();
     api
-      .caseDrafts(course.id)
+      .caseDrafts(course.id, { signal: controller.signal })
       .then((items) => {
-        if (active) {
+        if (!controller.signal.aborted) {
           setDrafts(items);
           setLoaded(true);
         }
       })
-      .catch((error) => {
-        if (active) setError(errorMessage(error));
+      .catch((reason) => {
+        if (!controller.signal.aborted && !isAbortError(reason)) {
+          setError(errorMessage(reason));
+        }
       });
     return () => {
-      active = false;
+      controller.abort();
     };
   }, [course.id, enrolled, reload]);
 

@@ -3261,7 +3261,7 @@
     {
       "id": "osrd-10:upload-isr-dma-jitter-summary",
       "type": "file_upload",
-      "prompt": "Using data/rtos-jitter-telemetry-synthetic.csv, upload a UTF-8 summary CSV with one row per firmware configuration (key column `config`: polling_baseline, irq_unpinned, dma_mlock_rt) and columns `samples` (replicate count), `mean_latency_us` (mean wakeup latency in μs), and `mean_jitter_us` (mean peak-to-peak jitter in μs).",
+      "prompt": "Using labs/rtos-jitter-telemetry-synthetic.csv, upload a UTF-8 summary CSV with one row per firmware configuration (key column `config`: polling_baseline, irq_unpinned, dma_mlock_rt) and columns `samples` (replicate count), `mean_latency_us` (mean wakeup latency in μs), and `mean_jitter_us` (mean peak-to-peak jitter in μs).",
       "points": 9,
       "objective_ids": [
         "osrd-10-obj-1",
@@ -3542,7 +3542,7 @@
         ]
       },
       "feedback": {
-        "hint": "Group data/rtos-jitter-telemetry-synthetic.csv by config (4 replicates each) and compute exact arithmetic means for latency_us and jitter_us.",
+        "hint": "Group labs/rtos-jitter-telemetry-synthetic.csv by config (4 replicates each) and compute exact arithmetic means for latency_us and jitter_us.",
         "solution": "Summary rows: polling_baseline (4, 150.0 μs, 65.0 μs), irq_unpinned (4, 60.0 μs, 28.0 μs), dma_mlock_rt (4, 18.0 μs, 4.0 μs).",
         "lesson_ids": [
           "osrd-10"
@@ -3974,7 +3974,7 @@
     {
       "id": "osrd-11:upload-wal-fsync-summary",
       "type": "file_upload",
-      "prompt": "Using data/wal-fsync-quorum-telemetry-synthetic.csv, upload a UTF-8 summary CSV with one row per durability tier (key column `mode`: sync_single, wal_group_8, quorum_3node_wal) and columns `samples` (replicate count), `mean_commit_ms` (mean commit latency in ms), and `mean_per_record_us` (mean per-record overhead in μs).",
+      "prompt": "Using labs/wal-fsync-quorum-telemetry-synthetic.csv, upload a UTF-8 summary CSV with one row per durability tier (key column `mode`: sync_single, wal_group_8, quorum_3node_wal) and columns `samples` (replicate count), `mean_commit_ms` (mean commit latency in ms), and `mean_per_record_us` (mean per-record overhead in μs).",
       "points": 9,
       "objective_ids": [
         "osrd-11-obj-2",
@@ -4254,7 +4254,7 @@
         ]
       },
       "feedback": {
-        "hint": "Group data/wal-fsync-quorum-telemetry-synthetic.csv by mode (4 replicates each) and compute exact arithmetic means for commit_ms and per_record_us.",
+        "hint": "Group labs/wal-fsync-quorum-telemetry-synthetic.csv by mode (4 replicates each) and compute exact arithmetic means for commit_ms and per_record_us.",
         "solution": "Summary rows: sync_single (4, 0.40 ms, 400.0 μs), wal_group_8 (4, 0.48 ms, 60.0 μs), quorum_3node_wal (4, 1.50 ms, 187.5 μs).",
         "lesson_ids": [
           "osrd-11"

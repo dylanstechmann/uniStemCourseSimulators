@@ -3,15 +3,18 @@
  *
  * WARNING: MUST NOT be imported by production UI modules. Importing this barrel
  * eagerly bundles every curve generator into the initial chunk. Production code
- * must use `studyToolCatalog.ts` + `studyTools/categoryLoader.ts` to load curve
- * builders lazily per category.
+ * must use `studyToolCatalog.ts` and load individual chunks lazily per chunk
+ * via `loadStudyToolChunkForTool()` in `studyTools/categoryLoader.ts`.
  */
 import type { StudyTool } from "./studyTools/shared";
 import { buildAutonomousComputingCurve } from "./studyToolCurves/autonomousComputingCurves";
 import { buildAutonomousRoboticsCurve } from "./studyToolCurves/autonomousRoboticsCurves";
-import { buildFacilitiesCurve } from "./studyToolCurves/facilitiesCurves";
-import { buildFoundationalCurve } from "./studyToolCurves/foundationalCurves";
-import { buildRegenerativeCurve } from "./studyToolCurves/regenerativeCurves";
+import { buildFacilitiesCoreCurve } from "./studyToolCurves/facilitiesCoreCurves";
+import { buildFacilitiesEnergyNuclearCurve } from "./studyToolCurves/facilitiesEnergyNuclearCurves";
+import { buildFoundationalChemAnalyticalCurve } from "./studyToolCurves/foundationalChemAnalyticalCurves";
+import { buildFoundationalMathPhysicsCurve } from "./studyToolCurves/foundationalMathPhysicsCurves";
+import { buildRegenerativeBioCurve } from "./studyToolCurves/regenerativeBioCurves";
+import { buildRegenerativeDeliveryTissueCurve } from "./studyToolCurves/regenerativeDeliveryTissueCurves";
 import { parseValues, type StudyToolCurve } from "./studyToolCurves/shared";
 
 export type {
@@ -30,16 +33,25 @@ export function buildStudyToolCurve(
 
   switch (tool.category) {
     case "foundational":
-      return buildFoundationalCurve(tool, v, input);
+      return (
+        buildFoundationalMathPhysicsCurve(tool, v) ??
+        buildFoundationalChemAnalyticalCurve(tool, v, input)
+      );
     case "regenerative":
-      return buildRegenerativeCurve(tool, v);
+      return (
+        buildRegenerativeBioCurve(tool, v) ??
+        buildRegenerativeDeliveryTissueCurve(tool, v)
+      );
     case "autonomous-labs":
       return (
         buildAutonomousRoboticsCurve(tool, v, input) ??
         buildAutonomousComputingCurve(tool, v)
       );
     case "facilities-nuclear":
-      return buildFacilitiesCurve(tool, v, input);
+      return (
+        buildFacilitiesCoreCurve(tool, v, input) ??
+        buildFacilitiesEnergyNuclearCurve(tool, v)
+      );
     default:
       return null;
   }

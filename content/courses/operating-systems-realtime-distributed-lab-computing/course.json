@@ -14,7 +14,7 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "2026-12-29 (0.2.0): Initial AI-assisted original Operating Systems, Real-Time Firmware & Distributed Lab Computing course package across 14 proposed weeks (16 modules/lessons, 48 lesson objectives mapped to 6 course outcomes, 120 practice items including 18 seeded authored-variants-v1 numeric items, 5 four-criterion structured rubric items, 2 AST-allowlisted SymPy symbolic items, 2 fixed-axis coordinate-graph items, and 2 CSV file_upload items backed by synthetic datasets in data/, 80 retrieval cards with plain-text fronts, and 6 zero-point Case Studio prompts in case-rubrics.json). Personal hobby/learning STEM project; strictly non-operational and non-safety-critical with NO DO-178C airborne assurance, NO IEC 62304 medical-device software compliance, NO ISO 26262 automotive functional safety, NO IEC 61508 SIL certification, NO clinical or production autonomous-lab deployment authorization, no academic credit, and no HR credentialing; link-only third-party references with zero external prose, figures, problems, or datasets imported."
+      "2026-12-29 (0.2.0): Initial AI-assisted original Operating Systems, Real-Time Firmware & Distributed Lab Computing course package across 14 proposed weeks (16 modules/lessons, 48 lesson objectives mapped to 6 course outcomes, 120 practice items including 18 seeded authored-variants-v1 numeric items, 5 four-criterion structured rubric items, 2 AST-allowlisted SymPy symbolic items, 2 fixed-axis coordinate-graph items, and 2 CSV file_upload items backed by synthetic datasets in labs/, 80 retrieval cards with plain-text fronts, and 6 zero-point Case Studio prompts in rubrics/case-studio.json). Personal hobby/learning STEM project; strictly non-operational and non-safety-critical with NO DO-178C airborne assurance, NO IEC 62304 medical-device software compliance, NO ISO 26262 automotive functional safety, NO IEC 61508 SIL certification, NO clinical or production autonomous-lab deployment authorization, no academic credit, and no HR credentialing; link-only third-party references with zero external prose, figures, problems, or datasets imported."
     ]
   },
   "prerequisites": {
@@ -306,7 +306,7 @@
     },
     {
       "id": "osrd-10-obj-3",
-      "description": "Evaluate peak-to-peak jitter, static versus measured WCET pessimism ratios, and reconcile data/rtos-jitter-telemetry-synthetic.csv via CSV summary verification.",
+      "description": "Evaluate peak-to-peak jitter, static versus measured WCET pessimism ratios, and reconcile labs/rtos-jitter-telemetry-synthetic.csv via CSV summary verification.",
       "bloom": "evaluate",
       "course_outcome_ids": [
         "osrd-outcome-3"
@@ -330,7 +330,7 @@
     },
     {
       "id": "osrd-11-obj-3",
-      "description": "Reconcile WAL crash-replay timing and data/wal-fsync-quorum-telemetry-synthetic.csv while isolating real-time control threads from flash garbage-collection stalls.",
+      "description": "Reconcile WAL crash-replay timing and labs/wal-fsync-quorum-telemetry-synthetic.csv while isolating real-time control threads from flash garbage-collection stalls.",
       "bloom": "evaluate",
       "course_outcome_ids": [
         "osrd-outcome-4"
@@ -971,7 +971,7 @@
           "id": "osrd-10",
           "title": "Interrupt Latency, DMA Offload, Worst-Case Execution Time (WCET) & Jitter Decomposition",
           "reading": "modules/10-interrupt-latency-dma-offload-wcet-jitter.md",
-          "worked_example": "Four interrupt stages sum to 32.0 μs (40.0 μs in variant), 50-sample DMA cuts 50 kHz ADC load by 19.5 pp (20.0% to 0.50%), piezo jitter spans 75.0 μs, static WCET margin is 1.30-fold, deterministic SRAM cuts jitter 19.0-fold, and data/rtos-jitter-telemetry-synthetic.csv averages 150.0, 60.0, and 18.0 μs latency (65.0, 28.0, and 4.0 μs jitter).",
+          "worked_example": "Four interrupt stages sum to 32.0 μs (40.0 μs in variant), 50-sample DMA cuts 50 kHz ADC load by 19.5 pp (20.0% to 0.50%), piezo jitter spans 75.0 μs, static WCET margin is 1.30-fold, deterministic SRAM cuts jitter 19.0-fold, and labs/rtos-jitter-telemetry-synthetic.csv averages 150.0, 60.0, and 18.0 μs latency (65.0, 28.0, and 4.0 μs jitter).",
           "objectives": [
             "osrd-10-obj-1",
             "osrd-10-obj-2",
@@ -1629,7 +1629,7 @@
       "type": "project",
       "mode": "self-assessment",
       "title": "Autonomous-lab OS timing budget and safety-scope audit milestones M1–M5 in Case Studio (optional self-check; ungraded)",
-      "path": "case-rubrics.json",
+      "path": "rubrics/case-studio.json",
       "week": 14,
       "objective_ids": [],
       "question_ids": [],
@@ -1640,7 +1640,7 @@
       "type": "case",
       "mode": "self-assessment",
       "title": "Tail-latency WAL fsync stall, stale-epoch split-brain & watchdog triage case self-check (ungraded)",
-      "path": "case-rubrics.json",
+      "path": "rubrics/case-studio.json",
       "week": 14,
       "objective_ids": [],
       "question_ids": [],
@@ -1657,12 +1657,12 @@
   },
   "retrieval_cards": "question-banks/retrieval-cards.json",
   "practice_question_bank": "question-banks/practice.json",
-  "case_rubrics": "case-rubrics.json",
+  "case_rubrics": "rubrics/case-studio.json",
   "source_map": "source-map.json",
   "syllabus": "syllabus.md",
   "learner_resources": [
-    "data/rtos-jitter-telemetry-synthetic.csv",
-    "data/wal-fsync-quorum-telemetry-synthetic.csv"
+    "labs/rtos-jitter-telemetry-synthetic.csv",
+    "labs/wal-fsync-quorum-telemetry-synthetic.csv"
   ],
   "review": {
     "status": "unreviewed",
@@ -1683,7 +1683,7 @@
     {
       "version": "0.2.0",
       "date": "2026-12-29",
-      "summary": "Initial AI-assisted original Operating Systems, Real-Time Firmware & Distributed Lab Computing course package across 14 proposed weeks (16 modules/lessons, 48 objectives, 120 practice items including 18 seeded variants, 5 four-criterion structured items, 2 symbolic items, 2 graph items, and 2 CSV file_upload items with synthetic datasets in data/, 80 retrieval cards, and 6 zero-point Case Studio prompts in case-rubrics.json). Remains partial, unreviewed, formative-only, non-safety-critical, and strictly non-operational (NO DO-178C, NO IEC 62304, NO ISO 26262, NO IEC 61508 certification, no academic credit, and no HR credentialing)."
+      "summary": "Initial AI-assisted original Operating Systems, Real-Time Firmware & Distributed Lab Computing course package across 14 proposed weeks (16 modules/lessons, 48 objectives, 120 practice items including 18 seeded variants, 5 four-criterion structured items, 2 symbolic items, 2 graph items, and 2 CSV file_upload items with synthetic datasets in labs/, 80 retrieval cards, and 6 zero-point Case Studio prompts in rubrics/case-studio.json). Remains partial, unreviewed, formative-only, non-safety-critical, and strictly non-operational (NO DO-178C, NO IEC 62304, NO ISO 26262, NO IEC 61508 certification, no academic credit, and no HR credentialing)."
     }
   ],
   "limitations": [

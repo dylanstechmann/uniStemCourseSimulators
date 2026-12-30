@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { api } from "../api";
@@ -392,5 +392,114 @@ describe("instructor appeal review", () => {
         }),
       ).toBeNull();
     });
+  });
+
+  it("keeps the Retry button mounted with aria-disabled and Retrying… while in flight and restores focus on recovery", async () => {
+    const user = userEvent.setup();
+    let rejectSecondRetry!: (reason: Error) => void;
+    let resolveThirdRetry!: (value: InstructorAppeal[]) => void;
+
+    const listSpy = vi
+      .spyOn(api, "instructorAppeals")
+      .mockRejectedValueOnce(new Error("Initial queue timeout"))
+      .mockImplementationOnce(
+        () =>
+          new Promise<InstructorAppeal[]>((_resolve, reject) => {
+            rejectSecondRetry = reject;
+          }),
+      )
+      .mockImplementationOnce(
+        () =>
+          new Promise<InstructorAppeal[]>((resolve) => {
+            resolveThirdRetry = resolve;
+          }),
+      );
+    vi.spyOn(api, "instructorGradedAppeals").mockResolvedValue([]);
+
+    render(<InstructorReview />);
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Initial queue timeout");
+    const retryButton = screen.getByRole("button", { name: "Retry" });
+    expect(alert.contains(retryButton)).toBe(false);
+    retryButton.focus();
+    expect(retryButton).toHaveFocus();
+
+    // Clicking Retry keeps the same button mounted with aria-disabled="true" and Retrying…
+    await user.click(retryButton);
+    expect(retryButton).toBeInTheDocument();
+    expect(retryButton).toHaveAttribute("aria-disabled", "true");
+    expect(retryButton).toHaveTextContent("Retrying…");
+    expect(retryButton).toHaveFocus();
+    expect(listSpy).toHaveBeenCalledTimes(2);
+
+    // Clicking the aria-disabled="true" Retry button a second time while pending is suppressed
+    await user.click(retryButton);
+    expect(listSpy).toHaveBeenCalledTimes(2);
+
+    // Repeated failure keeps keyboard focus on the mounted Retry button
+    await act(async () => {
+      rejectSecondRetry(new Error("Still unavailable"));
+    });
+    expect(retryButton).toHaveAttribute("aria-disabled", "false");
+    expect(retryButton).toHaveTextContent("Retry");
+    expect(retryButton).toHaveFocus();
+
+    // Successful retry restores focus to the workspace heading
+    await user.click(retryButton);
+    expect(retryButton).toHaveAttribute("aria-disabled", "true");
+    await act(async () => {
+      resolveThirdRetry([appeal]);
+    });
+    const heading = screen.getByRole("heading", {
+      name: "Human review requests",
+      level: 1,
+    });
+    await waitFor(() => expect(heading).toHaveFocus());
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("does not steal focus to h1 if focus moves elsewhere before a pending retry resolves", async () => {
+    const user = userEvent.setup();
+    let resolveRetry!: (value: InstructorAppeal[]) => void;
+
+    vi.spyOn(api, "instructorAppeals")
+      .mockRejectedValueOnce(new Error("Queue load error"))
+      .mockImplementationOnce(
+        () =>
+          new Promise<InstructorAppeal[]>((resolve) => {
+            resolveRetry = resolve;
+          }),
+      );
+    vi.spyOn(api, "instructorGradedAppeals").mockResolvedValue([]);
+
+    render(
+      <>
+        <button type="button">Outside control</button>
+        <InstructorReview />
+      </>,
+    );
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Queue load error",
+    );
+    const retryButton = screen.getByRole("button", { name: "Retry" });
+    await user.click(retryButton);
+    expect(retryButton).toHaveAttribute("aria-disabled", "true");
+
+    const outsideButton = screen.getByRole("button", {
+      name: "Outside control",
+    });
+    outsideButton.focus();
+    expect(outsideButton).toHaveFocus();
+
+    await act(async () => {
+      resolveRetry([appeal]);
+    });
+    await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
+    expect(outsideButton).toHaveFocus();
+    expect(
+      screen.getByRole("heading", { name: "Human review requests", level: 1 }),
+    ).not.toHaveFocus();
   });
 });

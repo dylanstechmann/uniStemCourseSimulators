@@ -339,7 +339,7 @@ describe("catalog maturity and filtering", () => {
 
     // Filter using the button inside the track card.
     const filterButton = within(tracksSection).getByRole("button", {
-      name: "Filter catalog to this track",
+      name: "Filter catalog to this track for Regenerative Medicine & Bioengineering",
     });
     await userEvent.click(filterButton);
     expect(filterButton).toHaveAttribute("aria-pressed", "true");

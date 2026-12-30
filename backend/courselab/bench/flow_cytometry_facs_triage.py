@@ -287,6 +287,8 @@ class FlowCytometryFacsTriageModel(ProtocolModel):
                 flags.append("HIGH-FLOW DOUBLET SWARM")
             elif a["doublet_alert"] or a["under_flow"]:
                 flags.append("FLOW SHIFT (OUT-OF-WINDOW)")
+            if a["flow_valid"] and a["false_dp_alert"]:
+                flags.append("FALSE DOUBLE-POSITIVE SPILLOVER")
             if a["over_flow"]:
                 flags.append("OVER-FLOW")
             elif a["under_flow"]:

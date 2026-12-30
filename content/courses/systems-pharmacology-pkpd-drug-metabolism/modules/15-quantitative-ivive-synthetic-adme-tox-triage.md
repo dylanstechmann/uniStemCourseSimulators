@@ -4,7 +4,7 @@
 
 Waiting to measure whole-organism clearance empirically for every synthetic chemical analogue is slow and wasteful. **Quantitative In Vitro–In Vivo Extrapolation (IVIVE)** bridges early benchtop enzyme-depletion assays directly to whole-organ hepatic clearance (Module 7) by scaling unbound intrinsic clearance measured in liver microsomes or suspended hepatocytes up through physiological protein-density and organ-mass constants. Simultaneously, coupling predicted unbound exposure ($C_{\max,u}$) to both on-target efficacy potency ($\mathrm{EC}_{50}$) and off-target safety assay potencies ($\mathrm{IC}_{50,\mathrm{off}}$) establishes quantitative **ADME/Tox exposure-margin triage**.
 
-This module derives microsomal substrate-depletion intrinsic clearance in the linear $[S]_0 \ll K_m$ regime, applies mandatory nonspecific incubation-binding correction ($CL_{\mathrm{int},u,\mathrm{mic}} = k_{\mathrm{dep}} / (C_{\mathrm{mic}}\,f_{u,\mathrm{inc}})$), scales microsomal and hepatocyte clearance via MPPGL/HPGL and nominal liver mass into well-stirred liver clearance, diagnoses systematic IVIVE underprediction bias (including microsome vs. hepatocyte transporter gaps), and enforces unbound-to-unbound off-target margin gating ($\mathrm{IC}_{50,\mathrm{off}} / C_{\max,u}$) across synthetic candidates in `data/adme-tox-dossier-synthetic.csv`.
+This module derives microsomal substrate-depletion intrinsic clearance in the linear $[S]_0 \ll K_m$ regime, applies mandatory nonspecific incubation-binding correction ($CL_{\mathrm{int},u,\mathrm{mic}} = k_{\mathrm{dep}} / (C_{\mathrm{mic}}\,f_{u,\mathrm{inc}})$), scales microsomal and hepatocyte clearance via MPPGL/HPGL and nominal liver mass into well-stirred liver clearance, diagnoses systematic IVIVE underprediction bias (including microsome vs. hepatocyte transporter gaps), and enforces unbound-to-unbound off-target margin gating ($\mathrm{IC}_{50,\mathrm{off}} / C_{\max,u}$) across synthetic candidates in `labs/adme-tox-dossier-synthetic.csv`.
 
 All compounds (`Compound X-14`, `Probe L-08`, `Analogue K-22`, `Candidate D-40`), microsomal depletion rates, scaling factors ($\mathrm{MPPGL} = 40.0\ \mathrm{mg/g}$, nominal teaching liver mass $1250\ \mathrm{g}$), and safety margin thresholds ($\ge 30\text{-fold}$ synthetic triage gate) are `synthetic-original` computational teaching models authored for an AI-assisted personal hobby and learning open-source STEM project. This package is unreviewed, formative-only, strictly computational and synthetic, and strictly non-clinical and non-regulatory: it contains zero GLP toxicology certification, zero hERG/cardiac clinical safety claims, zero FDA/EMA IND filing checklists, zero medical advice, and zero academic credentialing claims.
 
@@ -72,7 +72,7 @@ Both numerator and denominator **must** be expressed as unbound concentrations! 
 
 ## Fully worked example
 
-Trace the complete microsomal IVIVE pipeline for synthetic `Compound X-14` and execute off-target margin triage against `Candidate D-40` from `data/adme-tox-dossier-synthetic.csv`:
+Trace the complete microsomal IVIVE pipeline for synthetic `Compound X-14` and execute off-target margin triage against `Candidate D-40` from `labs/adme-tox-dossier-synthetic.csv`:
 
 1. **Unbound microsomal clearance for `Compound X-14` ($k_{\mathrm{dep}} = 0.0250\ \mathrm{min}^{-1}$, $C_{\mathrm{mic}} = 0.500\ \mathrm{mg/mL}$, $f_{u,\mathrm{inc}} = 0.500$) vs. more lipophilic `Probe L-08` ($f_{u,\mathrm{inc}} = 0.250$):**
    Apparent microsomal clearance is $CL_{\mathrm{int,mic}} = 0.0250 / 0.500 = 0.0500\ \mathrm{mL/(min\cdot mg)}$. Correcting for $f_{u,\mathrm{inc}} = 0.500$:
@@ -89,7 +89,7 @@ Trace the complete microsomal IVIVE pipeline for synthetic `Compound X-14` and e
    $$
    CL_{\mathrm{int},u,\mathrm{liver}} = (0.1000)(50{,}000)\ \mathrm{mL/min} = 5000\ \mathrm{mL/min} = 5000 \times \frac{60}{1000}\ \mathrm{L/h} = 300.0\ \mathrm{L/h},
    $$
-   matching the `Compound_X14` entry in `data/adme-tox-dossier-synthetic.csv` identically! Plugging into the well-stirred model ($Q_H = 90.0\ \mathrm{L/h}$, $f_u = 0.100$) reproduces $CL_H = (90.0)(30.0) / (90.0 + 30.0) = 22.50\ \mathrm{L/h}$ and $F_H = 75.00\%$.
+   matching the `Compound_X14` entry in `labs/adme-tox-dossier-synthetic.csv` identically! Plugging into the well-stirred model ($Q_H = 90.0\ \mathrm{L/h}$, $f_u = 0.100$) reproduces $CL_H = (90.0)(30.0) / (90.0 + 30.0) = 22.50\ \mathrm{L/h}$ and $F_H = 75.00\%$.
 
 3. **Unbound off-target safety margin for `Compound X-14` ($C_{\max,u} = 40.0\ \mathrm{nM}$, $\mathrm{IC}_{50,\mathrm{off}} = 1600\ \mathrm{nM}$):**
    $$

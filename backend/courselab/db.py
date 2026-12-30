@@ -1,4 +1,8 @@
+from __future__ import annotations
+
 from datetime import datetime, timezone
+from typing import TYPE_CHECKING
+from urllib.parse import parse_qsl, urlsplit
 from uuid import uuid4
 
 from sqlalchemy import (
@@ -14,10 +18,15 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     create_engine,
+    event,
     false,
 )
 from sqlalchemy.engine import make_url
+from sqlalchemy.exc import DisconnectionError
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
+
+if TYPE_CHECKING:
+    from .config import Settings
 
 
 def now() -> datetime:
@@ -390,22 +399,103 @@ class AppealReview(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
 
 
-def database(database_url: str):
+def _postgres_checkout_ping(dbapi_connection, _connection_record, _connection_proxy) -> None:
+    """Validate checked-out libpq connections under a bounded 1.5s statement timeout."""
+    cursor = dbapi_connection.cursor()
+    try:
+        if getattr(dbapi_connection, "autocommit", False):
+            cursor.execute("BEGIN")
+            cursor.execute("SET LOCAL statement_timeout = '1500ms'")
+            cursor.execute("SELECT 1")
+            cursor.execute("ROLLBACK")
+        else:
+            cursor.execute("SET LOCAL statement_timeout = '1500ms'")
+            cursor.execute("SELECT 1")
+            dbapi_connection.rollback()
+    except Exception as exc:
+        try:
+            dbapi_connection.rollback()
+        except Exception:
+            pass
+        raise DisconnectionError("PostgreSQL checkout pre-ping failed") from exc
+    finally:
+        cursor.close()
+
+
+def database(
+    database_url: str,
+    pool_size: int = 10,
+    max_overflow: int = 20,
+    pool_recycle: int = 1800,
+    pool_timeout: int = 5,
+    connect_timeout: int = 5,
+):
     url = make_url(database_url)
-    is_sqlite = url.get_backend_name() == "sqlite"
+    backend_name = url.get_backend_name()
+    is_sqlite = backend_name == "sqlite"
+    is_libpq_postgres = backend_name == "postgresql" and url.get_driver_name() in {
+        "psycopg",
+        "psycopg2",
+    }
     if is_sqlite:
-        kwargs = {"connect_args": {"check_same_thread": False}}
+        kwargs: dict = {"connect_args": {"check_same_thread": False}}
     else:
         kwargs = {
-            "pool_pre_ping": True,
-            "pool_recycle": 1800,
-            "pool_size": 10,
-            "max_overflow": 20,
+            "pool_pre_ping": not is_libpq_postgres,
+            "pool_recycle": pool_recycle,
+            "pool_size": pool_size,
+            "max_overflow": max_overflow,
+            "pool_timeout": pool_timeout,
         }
+        if is_libpq_postgres:
+            connect_args: dict[str, int | str] = {}
+            libpq_defaults: dict[str, int] = {
+                "connect_timeout": connect_timeout,
+                "tcp_user_timeout": connect_timeout * 1000,
+                "keepalives": 1,
+                "keepalives_idle": 30,
+                "keepalives_interval": 10,
+                "keepalives_count": 3,
+            }
+            for key, value in libpq_defaults.items():
+                if key not in url.query:
+                    connect_args[key] = value
+            raw_options = url.query.get("options")
+            if raw_options is None and isinstance(database_url, str):
+                # SQLAlchemy's make_url drops blank query values (?options=); preserve
+                # explicit blank options as a PgBouncer opt-out instead of injecting defaults.
+                explicit_blank_options = [
+                    value
+                    for key, value in parse_qsl(
+                        urlsplit(database_url).query, keep_blank_values=True
+                    )
+                    if key == "options"
+                ]
+                if explicit_blank_options:
+                    raw_options = (
+                        tuple(explicit_blank_options)
+                        if len(explicit_blank_options) > 1
+                        else explicit_blank_options[0]
+                    )
+            if raw_options is None:
+                connect_args["options"] = "-c statement_timeout=30000"
+            else:
+                existing_options = (
+                    " ".join(part.strip() for part in raw_options if part.strip())
+                    if isinstance(raw_options, tuple)
+                    else str(raw_options).strip()
+                )
+                if not existing_options:
+                    if isinstance(raw_options, tuple):
+                        connect_args["options"] = ""
+                elif "statement_timeout" not in existing_options.lower():
+                    connect_args["options"] = f"{existing_options} -c statement_timeout=30000"
+                elif isinstance(raw_options, tuple):
+                    connect_args["options"] = existing_options
+            if connect_args:
+                kwargs["connect_args"] = connect_args
     engine = create_engine(database_url, hide_parameters=True, **kwargs)
     if is_sqlite:
-        from sqlalchemy import event
-
         is_memory = not url.database or url.database == ":memory:" or ":memory:" in database_url
 
         @event.listens_for(engine, "connect")
@@ -418,4 +508,17 @@ def database(database_url: str):
                     cursor.execute("PRAGMA busy_timeout=5000")
             finally:
                 cursor.close()
+    elif is_libpq_postgres and hasattr(engine, "pool"):
+        event.listen(engine, "checkout", _postgres_checkout_ping)
     return engine, sessionmaker(engine, expire_on_commit=False)
+
+
+def database_from_settings(settings: Settings):
+    return database(
+        settings.database_url,
+        pool_size=settings.db_pool_size,
+        max_overflow=settings.db_max_overflow,
+        pool_recycle=settings.db_pool_recycle,
+        pool_timeout=settings.db_pool_timeout,
+        connect_timeout=settings.db_connect_timeout,
+    )

@@ -24,16 +24,10 @@ from courselab.symbolic import SymbolicExpressionError, equivalent
 from courselab.units import parse_unit
 from courselab.variants import resolve_variant
 
-try:
-    from tests.content._symbolic_graph_helpers import (
-        assert_structured_rubric_items,
-        assert_symbolic_and_graph_items,
-    )
-except ModuleNotFoundError:
-    from _symbolic_graph_helpers import (
-        assert_structured_rubric_items,
-        assert_symbolic_and_graph_items,
-    )
+from tests.content._symbolic_graph_helpers import (
+    assert_structured_rubric_items,
+    assert_symbolic_and_graph_items,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 CID = "operating-systems-realtime-distributed-lab-computing"
@@ -48,7 +42,7 @@ BANK = {
 CARDS = json.loads((COURSE / "question-banks/retrieval-cards.json").read_text(encoding="utf-8"))[
     "cards"
 ]
-CASES = json.loads((COURSE / "case-rubrics.json").read_text(encoding="utf-8"))["cases"]
+CASES = json.loads((COURSE / "rubrics/case-studio.json").read_text(encoding="utf-8"))["cases"]
 SOURCE_MAP = json.loads((COURSE / "source-map.json").read_text(encoding="utf-8"))
 REGISTRY = {
     s["id"]: s
@@ -324,7 +318,7 @@ def test_package_structure_sources_objectives_id_lengths_and_scope():
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["accessibility"]["math_format"] == "latex-with-text-alternative"
-    assert MANIFEST["case_rubrics"] == "case-rubrics.json"
+    assert MANIFEST["case_rubrics"] == "rubrics/case-studio.json"
     assert MANIFEST["prerequisites"]["course_ids"] == [
         "programming",
         "algorithms-data-structures-scientific-software",
@@ -338,8 +332,8 @@ def test_package_structure_sources_objectives_id_lengths_and_scope():
     assert MANIFEST["duration"]["instructional_weeks"] == 14
     assert len(MANIFEST["duration"]["weeks"]) == 14
     assert set(MANIFEST["learner_resources"]) == {
-        "data/rtos-jitter-telemetry-synthetic.csv",
-        "data/wal-fsync-quorum-telemetry-synthetic.csv",
+        "labs/rtos-jitter-telemetry-synthetic.csv",
+        "labs/wal-fsync-quorum-telemetry-synthetic.csv",
     }
 
     # Strict PostgreSQL VARCHAR(100) ID-length guard (<= 85 characters everywhere)
@@ -711,13 +705,13 @@ def test_symbolic_and_graph_items_grade():
     [
         (
             "osrd-10:upload-isr-dma-jitter-summary",
-            "data/rtos-jitter-telemetry-synthetic.csv",
+            "labs/rtos-jitter-telemetry-synthetic.csv",
             "config",
             {"mean_latency_us": "latency_us", "mean_jitter_us": "jitter_us"},
         ),
         (
             "osrd-11:upload-wal-fsync-summary",
-            "data/wal-fsync-quorum-telemetry-synthetic.csv",
+            "labs/wal-fsync-quorum-telemetry-synthetic.csv",
             "mode",
             {"mean_commit_ms": "commit_ms", "mean_per_record_us": "per_record_us"},
         ),

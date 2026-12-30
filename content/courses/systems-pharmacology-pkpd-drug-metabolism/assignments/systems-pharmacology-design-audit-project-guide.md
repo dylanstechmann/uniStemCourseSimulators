@@ -4,7 +4,7 @@
 
 Individual pharmacokinetic and pharmacodynamic equations rarely decide the viability of a synthetic lead compound in isolation. A molecule can display exquisite low hepatic clearance and $83\%$ oral first-pass survival yet fail catastrophically because $90\%$ of its elimination flows through one inhibitable CYP isoform; another can achieve $80\%$ target occupancy and low DDI fragility yet fail an off-target unbound safety-margin gate by a factor of nearly four. Real systems pharmacology integrates **every scale simultaneously**—from microsomal $CL_{\mathrm{int},u}$ and well-stirred organ extraction through protein binding, multi-organ PBPK timescales, CYP/UGT inhibition fragility, dynamic PK/PD hysteresis, and unbound safety margins—using **independent per-gate pass/fail triage** rather than one misleading composite average.
 
-This capstone module synthesizes Modules 1–15 by executing a complete four-gate computational exposure–response audit over the four synthetic candidates in `data/adme-tox-dossier-synthetic.csv` (`Compound_X14`, `Probe_L08`, `Analogue_K22`, and `Candidate_D40`), demonstrating why **unbound concentration $C_u(t)$** serves as the single thermodynamic currency uniting all ADME/PK/PD equations, linking short PK half-lives to slow indirect-response biomarker turnover, diagnosing a multi-flaw integrative Case Studio scenario (`Analogue Z-99`), and enforcing explicit non-clinical, non-regulatory teaching-model boundaries.
+This capstone module synthesizes Modules 1–15 by executing a complete four-gate computational exposure–response audit over the four synthetic candidates in `labs/adme-tox-dossier-synthetic.csv` (`Compound_X14`, `Probe_L08`, `Analogue_K22`, and `Candidate_D40`), demonstrating why **unbound concentration $C_u(t)$** serves as the single thermodynamic currency uniting all ADME/PK/PD equations, linking short PK half-lives to slow indirect-response biomarker turnover, diagnosing a multi-flaw integrative Case Studio scenario (`Analogue Z-99`), and enforcing explicit non-clinical, non-regulatory teaching-model boundaries.
 
 All compounds (`Compound_X14`, `Probe_L08`, `Analogue_K22`, `Candidate_D40`, `Analogue Z-99`), dossier CSV rows, and design gates are `synthetic-original` computational teaching models authored for an AI-assisted personal hobby and learning open-source STEM project. This package is unreviewed, formative-only, strictly computational and synthetic, and strictly non-clinical and non-regulatory: it contains zero human clinical dosing schedules, zero medical or prescribing advice, zero FDA/EMA IND/NDA regulatory pathways, zero commercialization claims, and zero academic credentialing claims.
 
@@ -24,7 +24,7 @@ Whenever an analyst mixes total plasma concentration with unbound potency or for
 
 ### 1. Independent four-gate computational screening rules
 
-Evaluate every row in `data/adme-tox-dossier-synthetic.csv` independently against four simultaneous synthetic teaching gates (nominal hepatic blood flow $Q_H = 90.0\ \mathrm{L/h}$):
+Evaluate every row in `labs/adme-tox-dossier-synthetic.csv` independently against four simultaneous synthetic teaching gates (nominal hepatic blood flow $Q_H = 90.0\ \mathrm{L/h}$):
 
 1. **Gate 1 — Hepatic first-pass survival ($F_H \ge 40.0\%$):**
    $$
@@ -52,7 +52,7 @@ Suppose `Compound_X14` ($t_{1/2,\mathrm{PK}} = 1.848\ \mathrm{h}$) modulates a d
 
 ## Fully worked example
 
-Audit all four synthetic candidates in `data/adme-tox-dossier-synthetic.csv` step by step ($Q_H = 90.0\ \mathrm{L/h}$ across all four rows):
+Audit all four synthetic candidates in `labs/adme-tox-dossier-synthetic.csv` step by step ($Q_H = 90.0\ \mathrm{L/h}$ across all four rows):
 
 1. **`Compound_X14` ($f_u = 0.100$, $CL_{\mathrm{int}} = 300.0\ \mathrm{L/h}$, $V_d = 60.0\ \mathrm{L}$, $f_{m,\mathrm{cyp}} = 0.400$, $[I]_u/K_i = 1.50$, $C_{\max,u} = 40.0\ \mathrm{nM}$, $\mathrm{EC}_{50} = 10.0\ \mathrm{nM}$, $\mathrm{IC}_{50,\mathrm{off}} = 1600\ \mathrm{nM}$):**
    - **Gate 1 (Hepatic PK):** $f_u CL_{\mathrm{int}} = 30.0\ \mathrm{L/h} \implies CL_H = (90.0)(30.0) / 120.0 = 22.50\ \mathrm{L/h}$, $F_H = 90.0 / 120.0 = 75.00\%$ (**PASS** $\ge 40\%$), and $t_{1/2} = (\ln 2)(60.0) / 22.50 = 1.848\ \mathrm{h}$.

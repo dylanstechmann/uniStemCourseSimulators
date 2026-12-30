@@ -39,12 +39,10 @@ export function tallyCells(cells: ChamberCell[]) {
 export default function HemocytometerField({
   run,
   busy,
-  disabled = false,
   onAct,
 }: {
   run: BenchRun;
   busy: boolean;
-  disabled?: boolean;
   onAct: (action: BenchAction) => void;
 }) {
   const cells = chamberCells(run);
@@ -54,7 +52,7 @@ export default function HemocytometerField({
     ?.title.slice(-1);
   const tally = tallyCells(cells);
   const selectedCell = cells.find((cell) => cell.id === selected);
-  const controlsDisabled = busy || disabled || run.finished;
+  const controlsDisabled = busy || run.finished;
 
   function classify(classification: CellDecision) {
     if (!selectedCell || controlsDisabled) return;
@@ -153,8 +151,10 @@ export default function HemocytometerField({
                 }
               }}
             >
-              <circle className="chamber-cell-focus-ring" r="0.036" />
-              <circle r="0.025" />
+              <circle className="chamber-cell-focus-ring" r="0.046" />
+              <circle className="chamber-cell-selection-halo" r="0.036" />
+              <circle className="chamber-cell-selection-ring" r="0.036" />
+              <circle className="chamber-cell-body" r="0.025" />
               <text y="0.009">{cell.id.split("-")[1]}</text>
             </g>
           ))}

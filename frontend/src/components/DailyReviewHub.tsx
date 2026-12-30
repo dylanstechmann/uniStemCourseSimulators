@@ -6,7 +6,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { api, errorMessage } from "../api";
+import { api, errorMessage, isAbortError } from "../api";
 import { getTrackCourseIds } from "../curriculumGraph";
 import {
   buildFlashcardExportLimitations,
@@ -228,7 +228,7 @@ export function DailyReviewHub({
         if (
           controller.signal.aborted ||
           queueEpochRef.current !== requestEpoch ||
-          (reason instanceof Error && reason.name === "AbortError")
+          isAbortError(reason)
         ) {
           return;
         }

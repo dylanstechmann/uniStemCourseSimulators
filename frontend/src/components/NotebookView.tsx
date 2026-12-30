@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { api, errorMessage, isAbortError } from "../api";
 import { downloadTextFile } from "../downloadFile";
 import type { CourseSummary, NotebookNote, NotebookPage } from "../types";
@@ -48,8 +48,9 @@ export function NotebookView({
   const [offset, setOffset] = useState(0);
   const [page, setPage] = useState<NotebookPage | null>(null);
   const [error, setError] = useState("");
+  const [errorCount, setErrorCount] = useState(0);
   const [loading, setLoading] = useState(false);
-  const [refreshKey, setRefreshKey] = useState(0);
+  const [retrying, setRetrying] = useState(false);
   const [exportFeedback, setExportFeedback] = useState<{
     state: "idle" | "downloaded" | "failed";
     message: string;
@@ -58,67 +59,164 @@ export function NotebookView({
   const queryInputRef = useRef<HTMLInputElement>(null);
   const resultsCountRef = useRef<HTMLParagraphElement>(null);
   const errorRetryButtonRef = useRef<HTMLButtonElement>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const timerRef = useRef<number | null>(null);
+  const retryingRef = useRef(false);
+  const pendingRetryFocusRef = useRef(false);
   const pendingPaginationFocusRef = useRef(false);
+  const pendingPostLoadFocusRef = useRef<"results" | "retry" | null>(null);
 
-  useEffect(() => {
-    setExportFeedback({ state: "idle", message: "" });
-    if (!hasSession) {
-      setPage(null);
-      setLoading(false);
-      return;
+  const cancelPendingRequest = useCallback(() => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
+    abortRef.current?.abort();
+    abortRef.current = null;
+  }, []);
 
-    const controller = new AbortController();
-    setLoading(true);
-    setError("");
-    const timer = window.setTimeout(() => {
+  const executeFetch = useCallback(
+    (
+      targetQuery: string,
+      targetCourseId: string,
+      targetOffset: number,
+      isRetry: boolean,
+    ) => {
+      const controller = new AbortController();
+      abortRef.current = controller;
       api
-        .notebook(query, courseId || undefined, offset, {
+        .notebook(targetQuery, targetCourseId || undefined, targetOffset, {
           signal: controller.signal,
         })
         .then((result) => {
           if (controller.signal.aborted) return;
-          if (offset > 0 && result.items.length === 0) {
+          const active = document.activeElement;
+          const shouldRestoreRetryFocus =
+            isRetry &&
+            pendingRetryFocusRef.current &&
+            (!active ||
+              active === document.body ||
+              active === errorRetryButtonRef.current);
+          if (targetOffset > 0 && result.items.length === 0) {
             // Notes may have changed since the learner opened the previous page.
             const lastPage = Math.max(
               0,
               Math.ceil(result.total / pageSize) - 1,
             );
-            setOffset(Math.min(lastPage * pageSize, offset - pageSize));
+            pendingRetryFocusRef.current = false;
+            if (shouldRestoreRetryFocus) {
+              pendingPaginationFocusRef.current = true;
+            }
+            retryingRef.current = false;
+            setRetrying(false);
+            setOffset(Math.min(lastPage * pageSize, targetOffset - pageSize));
             return;
           }
+          pendingRetryFocusRef.current = false;
+          if (
+            shouldRestoreRetryFocus ||
+            (pendingPaginationFocusRef.current &&
+              (!active || active === document.body))
+          ) {
+            pendingPostLoadFocusRef.current = "results";
+          }
+          pendingPaginationFocusRef.current = false;
+          retryingRef.current = false;
+          setRetrying(false);
+          setError("");
           setPage(result);
           setLoading(false);
         })
         .catch((requestError) => {
           if (controller.signal.aborted || isAbortError(requestError)) return;
+          const active = document.activeElement;
+          const shouldKeepRetryFocus =
+            isRetry &&
+            pendingRetryFocusRef.current &&
+            (!active ||
+              active === document.body ||
+              active === errorRetryButtonRef.current);
+          pendingRetryFocusRef.current = false;
+          if (
+            shouldKeepRetryFocus ||
+            (pendingPaginationFocusRef.current &&
+              (!active || active === document.body))
+          ) {
+            pendingPostLoadFocusRef.current = "retry";
+          }
+          pendingPaginationFocusRef.current = false;
+          retryingRef.current = false;
+          setRetrying(false);
           setError(errorMessage(requestError));
+          setErrorCount((count) => count + 1);
           setLoading(false);
         });
+    },
+    [],
+  );
+
+  useEffect(() => {
+    setExportFeedback({ state: "idle", message: "" });
+    cancelPendingRequest();
+    retryingRef.current = false;
+    pendingRetryFocusRef.current = false;
+    setRetrying(false);
+    if (!hasSession) {
+      pendingPaginationFocusRef.current = false;
+      pendingPostLoadFocusRef.current = null;
+      setPage(null);
+      setError("");
+      setLoading(false);
+      return;
+    }
+
+    setLoading(true);
+    setError("");
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
+      executeFetch(query, courseId, offset, false);
     }, 200);
 
     return () => {
-      window.clearTimeout(timer);
-      controller.abort();
+      cancelPendingRequest();
+      retryingRef.current = false;
+      pendingRetryFocusRef.current = false;
     };
-  }, [hasSession, query, courseId, offset, refreshKey]);
+  }, [hasSession, query, courseId, offset, cancelPendingRequest, executeFetch]);
 
   useEffect(() => {
-    if (loading || !pendingPaginationFocusRef.current) return;
-    pendingPaginationFocusRef.current = false;
-    if (error) {
+    if (loading || !pendingPostLoadFocusRef.current) return;
+    const target = pendingPostLoadFocusRef.current;
+    pendingPostLoadFocusRef.current = null;
+    if (target === "retry" && error) {
       errorRetryButtonRef.current?.focus();
-    } else {
+    } else if (target === "results" && !error) {
       resultsCountRef.current?.focus();
     }
-  }, [loading, error, page]);
+  }, [loading, error, page, errorCount]);
+
+  function handleRetry() {
+    if (!hasSession || retrying || retryingRef.current) return;
+    cancelPendingRequest();
+    retryingRef.current = true;
+    pendingRetryFocusRef.current = true;
+    setRetrying(true);
+    setLoading(true);
+    executeFetch(query, courseId, offset, true);
+  }
 
   function updateQuery(value: string) {
+    pendingPaginationFocusRef.current = false;
+    pendingRetryFocusRef.current = false;
+    pendingPostLoadFocusRef.current = null;
     setQuery(value);
     setOffset(0);
   }
 
   function updateCourse(value: string) {
+    pendingPaginationFocusRef.current = false;
+    pendingRetryFocusRef.current = false;
+    pendingPostLoadFocusRef.current = null;
     setCourseId(value);
     setOffset(0);
   }
@@ -126,6 +224,13 @@ export function NotebookView({
   const hasFilters = Boolean(query.trim() || courseId);
   const items: NotebookNote[] = page?.items ?? [];
   const total = page?.total ?? 0;
+  const displayedOffset = page?.offset ?? offset;
+  const noteNoun = total === 1 ? "note" : "notes";
+  const countLabel = hasFilters ? "matching" : "saved";
+  const resultsCountText =
+    total > items.length && items.length > 0
+      ? `Showing ${displayedOffset + 1}–${Math.min(displayedOffset + items.length, total)} of ${total} ${countLabel} ${noteNoun}`
+      : `${total} ${countLabel} ${noteNoun}`;
   const filterParts: string[] = [];
   if (query.trim()) {
     filterParts.push(`search “${query.trim()}”`);
@@ -209,6 +314,9 @@ export function NotebookView({
               <button
                 type="button"
                 onClick={() => {
+                  pendingPaginationFocusRef.current = false;
+                  pendingRetryFocusRef.current = false;
+                  pendingPostLoadFocusRef.current = null;
                   setQuery("");
                   setCourseId("");
                   setOffset(0);
@@ -219,50 +327,55 @@ export function NotebookView({
               </button>
             ) : null}
           </section>
-          {loading ? <p role="status">Searching notes…</p> : null}
+          <div className="notebook-toolbar">
+            <div role="status" aria-live="polite" aria-atomic="true">
+              {loading ? (
+                <p className="notebook-result-count">Searching notes…</p>
+              ) : !error ? (
+                <p
+                  ref={resultsCountRef}
+                  tabIndex={-1}
+                  className="notebook-result-count"
+                >
+                  {resultsCountText}
+                </p>
+              ) : null}
+            </div>
+            {!loading && !error && items.length > 0 && (
+              <div className="notebook-actions">
+                <button type="button" onClick={handleDownloadNotes}>
+                  {total > items.length
+                    ? "Download visible notes (.md)"
+                    : "Download notes (.md)"}
+                </button>
+                <span
+                  className="copy-status"
+                  aria-live="polite"
+                  aria-atomic="true"
+                  data-state={exportFeedback.state}
+                >
+                  {exportFeedback.message}
+                </span>
+              </div>
+            )}
+          </div>
           {error ? (
-            <div className="error" role="alert">
-              <p>{error}</p>
+            <div className="error">
+              <p key={errorCount} role="alert">
+                {error}
+              </p>
               <button
                 ref={errorRetryButtonRef}
                 type="button"
-                onClick={() => setRefreshKey((value) => value + 1)}
+                aria-disabled={retrying}
+                onClick={handleRetry}
               >
-                Try again
+                {retrying ? "Retrying…" : "Try again"}
               </button>
             </div>
           ) : null}
           {!loading && !error ? (
             <>
-              <div className="notebook-toolbar">
-                <p
-                  ref={resultsCountRef}
-                  tabIndex={-1}
-                  className="notebook-result-count"
-                  aria-live="polite"
-                >
-                  {hasFilters
-                    ? `${total} matching ${total === 1 ? "note" : "notes"}`
-                    : `${total} saved ${total === 1 ? "note" : "notes"}`}
-                </p>
-                {items.length > 0 && (
-                  <div className="notebook-actions">
-                    <button type="button" onClick={handleDownloadNotes}>
-                      {total > items.length
-                        ? "Download visible notes (.md)"
-                        : "Download notes (.md)"}
-                    </button>
-                    <span
-                      className="copy-status"
-                      aria-live="polite"
-                      aria-atomic="true"
-                      data-state={exportFeedback.state}
-                    >
-                      {exportFeedback.message}
-                    </span>
-                  </div>
-                )}
-              </div>
               {items.length ? (
                 <div className="notebook-results">
                   {items.map((note) => (

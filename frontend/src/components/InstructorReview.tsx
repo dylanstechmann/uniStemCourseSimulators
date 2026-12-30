@@ -237,34 +237,48 @@ export function InstructorReview() {
   >([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const requestSeqRef = useRef(0);
+  const [errorCount, setErrorCount] = useState(0);
   const abortRef = useRef<AbortController | null>(null);
-  const load = useCallback(async () => {
+  const loadingRef = useRef(true);
+  const retryButtonRef = useRef<HTMLButtonElement>(null);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const load = useCallback(async (preserveError = false) => {
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
-    const seq = ++requestSeqRef.current;
+    loadingRef.current = true;
     setLoading(true);
-    setError("");
+    if (!preserveError) {
+      setError("");
+    }
     try {
       const [practiceAppeals, assignmentAppeals] = await Promise.all([
         api.instructorAppeals("open", { signal: controller.signal }),
         api.instructorGradedAppeals("open", { signal: controller.signal }),
       ]);
-      if (requestSeqRef.current !== seq || controller.signal.aborted) return;
+      if (controller.signal.aborted) return;
+      const active = document.activeElement;
+      const shouldRestoreFocus =
+        preserveError &&
+        (!active ||
+          active === document.body ||
+          active === retryButtonRef.current);
       setAppeals(practiceAppeals);
       setGradedAppeals(assignmentAppeals);
+      setError("");
+      if (shouldRestoreFocus) {
+        titleRef.current?.focus();
+      }
     } catch (problem) {
-      if (
-        requestSeqRef.current !== seq ||
-        controller.signal.aborted ||
-        isAbortError(problem)
-      ) {
+      if (controller.signal.aborted || isAbortError(problem)) {
         return;
       }
       setError(errorMessage(problem));
+      setErrorCount((count) => count + 1);
     } finally {
-      if (requestSeqRef.current === seq) {
+      if (abortRef.current === controller) {
+        abortRef.current = null;
+        loadingRef.current = false;
         setLoading(false);
       }
     }
@@ -272,23 +286,36 @@ export function InstructorReview() {
   useEffect(() => {
     void load();
     return () => {
-      requestSeqRef.current += 1;
       abortRef.current?.abort();
+      abortRef.current = null;
+      loadingRef.current = false;
     };
   }, [load]);
   return (
     <section className="instructor-review" aria-labelledby="review-title">
       <span className="eyebrow">Authorized instructor workspace</span>
-      <h1 id="review-title">Human review requests</h1>
+      <h1 id="review-title" ref={titleRef} tabIndex={-1}>
+        Human review requests
+      </h1>
       <p className="notice">
         Human decisions are stored separately from deterministic scores. Every
         adjustment is auditable; it does not represent university credit.
       </p>
       {error ? (
-        <div role="alert" className="error">
-          <p>{error}</p>
-          <button type="button" onClick={() => void load()}>
-            Retry
+        <div className="error">
+          <p key={errorCount} role="alert">
+            {error}
+          </p>
+          <button
+            ref={retryButtonRef}
+            type="button"
+            aria-disabled={loading}
+            onClick={() => {
+              if (loading || loadingRef.current) return;
+              void load(true);
+            }}
+          >
+            {loading ? "Retrying…" : "Retry"}
           </button>
         </div>
       ) : null}

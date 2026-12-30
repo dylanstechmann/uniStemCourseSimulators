@@ -275,15 +275,12 @@ function PlainMarkdown({
 export function MarkdownReader({
   children,
   headingIdPrefix,
-  headingOffset,
-  demoteHeadings = false,
+  headingOffset = 0,
 }: {
   children: string;
   headingIdPrefix?: string;
   headingOffset?: number;
-  demoteHeadings?: boolean;
 }) {
-  const effectiveOffset = headingOffset ?? (demoteHeadings ? 2 : 0);
   const hasMath = containsMath(children);
   const normalized = useMemo(
     () => (hasMath ? normalizeMathDelimiters(children) : children),
@@ -295,9 +292,9 @@ export function MarkdownReader({
         children,
         children,
         headingIdPrefix,
-        effectiveOffset,
+        headingOffset,
       ),
-    [children, headingIdPrefix, effectiveOffset],
+    [children, headingIdPrefix, headingOffset],
   );
   const mathComponents = useMemo(
     () =>
@@ -305,9 +302,9 @@ export function MarkdownReader({
         children,
         normalized,
         headingIdPrefix,
-        effectiveOffset,
+        headingOffset,
       ),
-    [children, normalized, headingIdPrefix, effectiveOffset],
+    [children, normalized, headingIdPrefix, headingOffset],
   );
   return (
     <div className="markdown">

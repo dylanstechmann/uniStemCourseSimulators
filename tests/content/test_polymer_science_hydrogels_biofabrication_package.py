@@ -233,7 +233,7 @@ def calc(family: str, p: list[float]) -> float:
     raise AssertionError(f"Unknown calc family: {family}")
 
 
-DOSSIER_MAP = {r["candidate_id"]: r for r in load_csv("data/biofab-dossier-candidates-synthetic.csv")}
+DOSSIER_MAP = {r["candidate_id"]: r for r in load_csv("labs/biofab-dossier-candidates-synthetic.csv")}
 M_R1, _ = eval_dossier_row(DOSSIER_MAP["R_BIOFAB_1"])
 M_R2, _ = eval_dossier_row(DOSSIER_MAP["R_BIOFAB_2"])
 M_P2, _ = eval_dossier_row(DOSSIER_MAP["P_BIOFAB_2"])
@@ -467,9 +467,9 @@ def test_package_structure_ids_sources_objectives_and_nonclinical_scope():
     assert guides[0]["id"] in week14["lesson_ids"]
 
     assert set(MANIFEST["learner_resources"]) == {
-        "data/bioink-rheology-extrusion-synthetic.csv",
-        "data/photocuring-swelling-audit-synthetic.csv",
-        "data/biofab-dossier-candidates-synthetic.csv",
+        "labs/bioink-rheology-extrusion-synthetic.csv",
+        "labs/photocuring-swelling-audit-synthetic.csv",
+        "labs/biofab-dossier-candidates-synthetic.csv",
     }
 
     # ContentRepository runtime load check across all 16 lessons and 3 learner resources
@@ -755,9 +755,9 @@ def _encode_csv(rows: list[list[object]]) -> str:
     return base64.b64encode(buf.getvalue().encode("utf-8")).decode("ascii")
 
 
-def test_file_upload_items_recompute_from_data_csvs_and_grade():
+def test_file_upload_items_recompute_from_lab_csvs_and_grade():
     # 1. Extrusion rheology CSV + upload item
-    ext_rows = load_csv("data/bioink-rheology-extrusion-synthetic.csv")
+    ext_rows = load_csv("labs/bioink-rheology-extrusion-synthetic.csv")
     assert len(ext_rows) == 11
     assert all(r["data_status"] == "synthetic-original" for r in ext_rows)
     e10 = next(r for r in ext_rows if r["trial_id"] == "E10")
@@ -803,7 +803,7 @@ def test_file_upload_items_recompute_from_data_csvs_and_grade():
     assert res_bad.feedback.diagnosis == "malformed_upload"
 
     # 2. Photocuring + shrinkage CSV + upload item
-    dlp_rows = load_csv("data/photocuring-swelling-audit-synthetic.csv")
+    dlp_rows = load_csv("labs/photocuring-swelling-audit-synthetic.csv")
     assert len(dlp_rows) == 11
     assert all(r["data_status"] == "synthetic-original" for r in dlp_rows)
     d10 = next(r for r in dlp_rows if r["trial_id"] == "D10")

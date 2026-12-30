@@ -200,7 +200,8 @@ export function TrackActions({
         onClick={() => onFilterToTrack(isFilteredToTrack ? "all" : track.id)}
         aria-pressed={isFilteredToTrack}
       >
-        Filter catalog to this track
+        Filter catalog to this track{" "}
+        <span className="sr-only">for {track.title}</span>
       </button>
       {onTogglePinTrack && (
         <TrackPinButton

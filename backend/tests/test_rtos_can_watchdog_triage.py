@@ -312,7 +312,7 @@ def test_rtos_can_action_rejections_and_guards(library):
         )
 
 
-def test_rtos_can_unparked_rejects_correct_diagnosis(library):
+def test_rtos_can_unparked_and_incomplete_reject_correct_diagnosis(library):
     model = library.get(PROTOCOL_ID)
     fault = "ring-buffer-dma-overrun"
     seed = seed_where(model, lambda h: h["fault"] == fault)
@@ -340,6 +340,31 @@ def test_rtos_can_unparked_rejects_correct_diagnosis(library):
     assert cm_u["hil-bench-parked-safe"] is False
     assert cm_u["corrective-action-matched"] is False
     assert unparked["debrief"]["all_critical_met"] is False
+
+    incomplete = replay(
+        model,
+        seed,
+        "practice",
+        [
+            act("verify_hil_bench_and_safe_scope"),
+            act("measure_can_bus_termination_ohms"),
+            act("capture_rtos_jitter_and_isr_trace", tick_period_us=1000.0),
+            act("sweep_can_bus_error_frames", can_bitrate_kbps=500),
+            act("probe_watchdog_kick_margin", watchdog_window_ms=20.0),
+            act("disarm_hil_actuators_and_park_rtos_standby"),
+            act(
+                "submit_rtos_can_triage",
+                finding=EXPECTED_FINDING[fault],
+                corrective_action=EXPECTED_CORRECTIVE_ACTION[fault],
+            ),
+        ],
+    ).view()
+    cm_i = checkpoint_map(incomplete)
+    assert cm_i["dma-ring-buffer-audited"] is False
+    assert cm_i["hil-bench-parked-safe"] is True
+    assert cm_i["rtos-fault-classified"] is True
+    assert cm_i["corrective-action-matched"] is False
+    assert incomplete["debrief"]["all_critical_met"] is False
 
 
 @pytest.mark.parametrize(

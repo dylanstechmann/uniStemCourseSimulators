@@ -1530,7 +1530,7 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
   });
 
   it("prunes stale pinned track IDs on curriculum load and StorageEvent, and isolates pinned tracks on sign-out, delete, and user switch", async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const cellCourse: Course = {
       id: "cell-biology",
       title: "Foundations of Cell and Molecular Biology",
@@ -1651,7 +1651,10 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
 
     // Guest-to-registered upgrade keeping same user.id preserves pinned tracks
     await user.click(screen.getByRole("link", { name: "Account and data" }));
-    await user.type(screen.getByLabelText("Email address"), "user@example.org");
+    await user.type(
+      await screen.findByLabelText("Email address"),
+      "user@example.org",
+    );
     await user.type(screen.getByLabelText("Password"), "correct-horse-battery");
     await user.click(screen.getByRole("button", { name: "Create account" }));
     expect(await screen.findByRole("status")).toHaveTextContent(
@@ -1920,7 +1923,7 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
   });
 
   it("gates learningSummary strictly on #/learning with enrollments and clears prior user counts on direct account switch", async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const bioCourse: Course = {
       id: "biophysics",
       title: "Biophysics",
@@ -2101,7 +2104,7 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
     // 4. Switch directly from guest-a to account-b via Account panel
     await user.click(screen.getByRole("link", { name: "Account and data" }));
     await user.click(
-      screen.getByRole("button", { name: "Use an existing account" }),
+      await screen.findByRole("button", { name: "Use an existing account" }),
     );
     await user.type(screen.getByLabelText("Email address"), "b@example.org");
     await user.type(screen.getByLabelText("Password"), "correct-horse-battery");
@@ -2500,11 +2503,14 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
 
     // Switching calculators within #/tools/... focuses the new calculator heading instead of <main>
     await user.click(screen.getByRole("link", { name: "Buffer pH" }));
-    const bufferHeading = await screen.findByRole("heading", {
-      name: "Buffer pH",
-      level: 2,
-    });
-    expect(bufferHeading).toHaveFocus();
+    await waitFor(() =>
+      expect(
+        screen.getByRole("heading", {
+          name: "Buffer pH",
+          level: 2,
+        }),
+      ).toHaveFocus(),
+    );
     expect(screen.getByRole("main")).not.toHaveFocus();
 
     // Cross-section navigation to Bench practice moves focus to <main>
@@ -2520,11 +2526,14 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
 
     // Switching protocols within #/bench/... focuses the new protocol heading instead of <main>
     await user.click(screen.getByRole("link", { name: asepticProtocol.title }));
-    const asepticHeading = await screen.findByRole("heading", {
-      name: asepticProtocol.title,
-      level: 2,
-    });
-    expect(asepticHeading).toHaveFocus();
+    await waitFor(() =>
+      expect(
+        screen.getByRole("heading", {
+          name: asepticProtocol.title,
+          level: 2,
+        }),
+      ).toHaveFocus(),
+    );
     expect(screen.getByRole("main")).not.toHaveFocus();
   });
 
@@ -2744,14 +2753,12 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
 });
 
 describe("Wave 21 route document titles and learner-data error recovery", () => {
-  it("sets descriptive per-route document.title across views and clears learner-data errors on retry or sign-out", async () => {
-    const user = userEvent.setup();
-    vi.spyOn(api, "session")
-      .mockResolvedValueOnce({
-        user: { id: "u-1", email: "learner@example.org", is_guest: false },
-        csrf_token: "csrf-1",
-      })
-      .mockResolvedValueOnce({ user: null, csrf_token: null });
+  it("keeps the learner-data Retry button mounted and focused across retries and moves focus to main heading on recovery", async () => {
+    const user = userEvent.setup({ delay: null });
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: { id: "u-1", email: "learner@example.org", is_guest: false },
+      csrf_token: "csrf-1",
+    });
     vi.spyOn(api, "courses").mockResolvedValue([
       {
         id: "cell-biology",
@@ -2774,12 +2781,25 @@ describe("Wave 21 route document titles and learner-data error recovery", () => 
       degree_tracks: [],
     });
     vi.spyOn(api, "sources").mockResolvedValue([]);
+
+    let rejectRetryOnce!: (reason: Error) => void;
+    let resolveRetryTwice!: (value: []) => void;
     const enrollmentsSpy = vi
       .spyOn(api, "enrollments")
       .mockRejectedValueOnce(new Error("Enrollment store temporarily down"))
-      .mockResolvedValue([]);
+      .mockImplementationOnce(
+        () =>
+          new Promise((_resolve, reject) => {
+            rejectRetryOnce = reject;
+          }),
+      )
+      .mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            resolveRetryTwice = resolve;
+          }),
+      );
     vi.spyOn(api, "bookmarks").mockResolvedValue([]);
-    vi.spyOn(api, "logout").mockResolvedValue(undefined);
 
     window.location.hash = "/courses";
     render(<App />);
@@ -2790,19 +2810,138 @@ describe("Wave 21 route document titles and learner-data error recovery", () => 
 
     const alert = await screen.findByRole("alert");
     expect(alert).toHaveTextContent("Enrollment store temporarily down");
-    const retryButton = within(alert).getByRole("button", { name: "Retry" });
-    await user.click(retryButton);
-    await waitFor(() => expect(enrollmentsSpy).toHaveBeenCalledTimes(2));
-    await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
+    const retryButton = screen.getByRole("button", { name: "Retry" });
+    expect(alert.contains(retryButton)).toBe(false);
+    retryButton.focus();
+    expect(retryButton).toHaveFocus();
 
-    // Navigate to account route -> updates document.title and signing out clears any top-level error
-    act(() => {
-      window.location.hash = "/account";
-      window.dispatchEvent(new HashChangeEvent("hashchange"));
+    // Clicking Retry keeps the button mounted with aria-disabled="true" and Retrying…
+    await user.click(retryButton);
+    expect(retryButton).toBeInTheDocument();
+    expect(retryButton).toHaveAttribute("aria-disabled", "true");
+    expect(retryButton).toHaveTextContent("Retrying…");
+    expect(retryButton).toHaveFocus();
+    expect(enrollmentsSpy).toHaveBeenCalledTimes(2);
+
+    // Clicking the aria-disabled="true" Retry button again while pending does not fire another request
+    await user.click(retryButton);
+    expect(enrollmentsSpy).toHaveBeenCalledTimes(2);
+
+    // Repeated error retains focus on the Retry button
+    await act(async () => {
+      rejectRetryOnce(new Error("Still down"));
     });
+    expect(retryButton).toHaveAttribute("aria-disabled", "false");
+    expect(retryButton).toHaveTextContent("Retry");
+    expect(retryButton).toHaveFocus();
+
+    // Recovery moves focus to the main heading and clears the alert
+    await user.click(retryButton);
+    await act(async () => {
+      resolveRetryTwice([]);
+    });
+    await waitFor(() => expect(enrollmentsSpy).toHaveBeenCalledTimes(3));
+    await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
+    expect(screen.getByRole("heading", { level: 1 })).toHaveFocus();
+  });
+
+  it("does not steal focus to h1 if the user moves focus elsewhere during a pending learner-data retry", async () => {
+    const user = userEvent.setup({ delay: null });
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: { id: "u-focus", email: "focus@example.org", is_guest: false },
+      csrf_token: "csrf-focus",
+    });
+    vi.spyOn(api, "courses").mockResolvedValue([
+      {
+        id: "cell-biology",
+        title: "Foundations of Cell Biology",
+        description: "Partial course.",
+        domain: "Life sciences",
+        level: "Year 1",
+        maturity: "partial",
+        version: "0.35.0",
+        lesson_count: 1,
+        limitations: [],
+      },
+    ]);
+    vi.spyOn(api, "curriculum").mockResolvedValue({
+      schema_version: "1.0",
+      description: "Test map",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [],
+    });
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+
+    let resolveRetry!: (value: []) => void;
+    const enrollmentsSpy = vi
+      .spyOn(api, "enrollments")
+      .mockRejectedValueOnce(new Error("Temporary network hiccup"))
+      .mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            resolveRetry = resolve;
+          }),
+      );
+    vi.spyOn(api, "bookmarks").mockResolvedValue([]);
+
+    window.location.hash = "/courses";
+    render(<App />);
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Temporary network hiccup",
+    );
+    const retryButton = screen.getByRole("button", { name: "Retry" });
+    await user.click(retryButton);
+    expect(enrollmentsSpy).toHaveBeenCalledTimes(2);
+    expect(retryButton).toHaveAttribute("aria-disabled", "true");
+
+    // Move focus to another control while the retry is in flight
+    const darkModeButton = screen.getByRole("button", { name: "Dark mode" });
+    darkModeButton.focus();
+    expect(darkModeButton).toHaveFocus();
+
+    await act(async () => {
+      resolveRetry([]);
+    });
+    await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
+    expect(darkModeButton).toHaveFocus();
+    expect(screen.getByRole("heading", { level: 1 })).not.toHaveFocus();
+  });
+
+  it("clears an actively visible learner-data error alert when signing out", async () => {
+    const user = userEvent.setup({ delay: null });
+    vi.spyOn(api, "session")
+      .mockResolvedValueOnce({
+        user: { id: "u-2", email: "signedin@example.org", is_guest: false },
+        csrf_token: "csrf-2",
+      })
+      .mockResolvedValueOnce({ user: null, csrf_token: null });
+    vi.spyOn(api, "courses").mockResolvedValue([]);
+    vi.spyOn(api, "curriculum").mockResolvedValue({
+      schema_version: "1.0",
+      description: "Test map",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [],
+    });
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    vi.spyOn(api, "enrollments").mockRejectedValueOnce(
+      new Error("Active learner-data failure"),
+    );
+    vi.spyOn(api, "bookmarks").mockResolvedValue([]);
+    vi.spyOn(api, "logout").mockResolvedValue(undefined);
+
+    window.location.hash = "/account";
+    render(<App />);
+
     await waitFor(() =>
       expect(document.title).toBe("Account and data · uniStemCourseSimulators"),
     );
+    const activeAlert = await screen.findByRole("alert");
+    expect(activeAlert).toHaveTextContent("Active learner-data failure");
     await user.click(
       await screen.findByRole(
         "button",
@@ -2811,30 +2950,103 @@ describe("Wave 21 route document titles and learner-data error recovery", () => 
       ),
     );
     await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
+  });
 
-    // Navigate across additional views -> unique descriptive titles
-    act(() => {
-      window.location.hash = "/learning";
-      window.dispatchEvent(new HashChangeEvent("hashchange"));
+  it("sets descriptive document.title for parameterized routes and startupError", async () => {
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: null,
+      csrf_token: null,
     });
+    vi.spyOn(api, "courses").mockResolvedValue([
+      {
+        id: "cell-biology",
+        title: "Foundations of Cell Biology",
+        description: "Partial course.",
+        domain: "Life sciences",
+        level: "Year 1",
+        maturity: "partial",
+        version: "0.35.0",
+        lesson_count: 1,
+        limitations: [],
+      },
+    ]);
+    vi.spyOn(api, "curriculum").mockResolvedValue({
+      schema_version: "1.0",
+      description: "Test map",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [],
+    });
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    vi.spyOn(api, "course").mockResolvedValue({
+      id: "cell-biology",
+      title: "Foundations of Cell Biology",
+      description: "Partial course.",
+      domain: "Life sciences",
+      level: "Year 1",
+      maturity: "partial",
+      version: "0.35.0",
+      lesson_count: 1,
+      limitations: [],
+      prerequisites: {
+        course_ids: [],
+        recommended_course_ids: [],
+        concurrent_course_ids: [],
+        knowledge: [],
+        statement: "",
+      },
+      outcomes: [],
+      lesson_objectives: [],
+      modules: [],
+      weeks: [],
+      syllabus_markdown: "",
+      license: "CC-BY-4.0",
+      review_status: {},
+      assessment_policy: {},
+    });
+    vi.spyOn(api, "benchProtocols").mockResolvedValue([]);
+
+    window.location.hash = "/courses";
+    const first = render(<App />);
+
     await waitFor(() =>
-      expect(document.title).toBe("My learning · uniStemCourseSimulators"),
+      expect(document.title).toBe("Course catalog · uniStemCourseSimulators"),
     );
 
-    act(() => {
-      window.location.hash = "/tools";
-      window.dispatchEvent(new HashChangeEvent("hashchange"));
-    });
-    await waitFor(() =>
-      expect(document.title).toBe("Study tools · uniStemCourseSimulators"),
-    );
+    const routeExpectations: [string, string][] = [
+      [
+        "/course/cell-biology/gradebook",
+        "Practice gradebook · Foundations of Cell Biology · uniStemCourseSimulators",
+      ],
+      [
+        "/course/cell-biology/cases",
+        "Case studio · Foundations of Cell Biology · uniStemCourseSimulators",
+      ],
+      [
+        "/tools/diffusion",
+        "Diffusion timescale · Study tools · uniStemCourseSimulators",
+      ],
+      [
+        "/bench/micropipette-gravimetric-verification",
+        "Gravimetric verification of a 1000 µL micropipette · Bench practice · uniStemCourseSimulators",
+      ],
+      ["/learning", "My learning · uniStemCourseSimulators"],
+    ];
+    for (const [hash, expectedTitle] of routeExpectations) {
+      act(() => {
+        window.location.hash = hash;
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+      });
+      await waitFor(() => expect(document.title).toBe(expectedTitle));
+    }
+    first.unmount();
 
-    act(() => {
-      window.location.hash = "/bench";
-      window.dispatchEvent(new HashChangeEvent("hashchange"));
-    });
+    vi.spyOn(api, "session").mockRejectedValueOnce(new Error("Backend down"));
+    window.location.hash = "/courses";
+    render(<App />);
     await waitFor(() =>
-      expect(document.title).toBe("Bench practice · uniStemCourseSimulators"),
+      expect(document.title).toBe("Unable to load · uniStemCourseSimulators"),
     );
   });
 
@@ -2898,7 +3110,7 @@ describe("Wave 21 route document titles and learner-data error recovery", () => 
     const tracksSection = tracksHeading.closest("section") as HTMLElement;
     await user.click(within(tracksSection).getByText("Biology Track"));
     const filterButton = within(tracksSection).getByRole("button", {
-      name: "Filter catalog to this track",
+      name: "Filter catalog to this track for Biology Track",
     });
     expect(filterButton).toHaveAttribute("aria-pressed", "false");
 

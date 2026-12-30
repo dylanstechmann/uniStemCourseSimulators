@@ -1,6 +1,6 @@
 # Integrative Biofabrication Construct-Fidelity Dossier — Worked Example
 
-This separate worked example verifies every Link 1 through Link 5 calculation for rehearsal rows `R_BIOFAB_1` and `R_BIOFAB_2` and summarizes the evaluation screening verdicts for `P_BIOFAB_1` through `P_BIOFAB_4` from `data/biofab-dossier-candidates-synthetic.csv`. All figures are strictly `synthetic-original` computational teaching benchmarks from an AI-assisted personal hobby and learning open-source STEM project (unreviewed, formative-only, non-clinical, non-implant, and non-GMP).
+This separate worked example verifies every Link 1 through Link 5 calculation for rehearsal rows `R_BIOFAB_1` and `R_BIOFAB_2` and summarizes the evaluation screening verdicts for `P_BIOFAB_1` through `P_BIOFAB_4` from `labs/biofab-dossier-candidates-synthetic.csv`. All figures are strictly `synthetic-original` computational teaching benchmarks from an AI-assisted personal hobby and learning open-source STEM project (unreviewed, formative-only, non-clinical, non-implant, and non-GMP).
 
 ## Rehearsal Row 1: `R_BIOFAB_1` (ALL PASS)
 

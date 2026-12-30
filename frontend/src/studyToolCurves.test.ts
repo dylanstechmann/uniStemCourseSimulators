@@ -1364,6 +1364,34 @@ describe("Wave 21 new course study tool curves", () => {
       expect(r2Pts[i].y).toBeGreaterThanOrEqual(r2Pts[i - 1].y - 1e-9);
     }
 
+    // Accessible table reports unclamped U(%) and R₂/T₂(%) while plotted SVG points remain yCap-clamped
+    const lastRow = curve!.tableRows[curve!.tableRows.length - 1];
+    expect(Number(lastRow[0])).toBeCloseTo(8.5, 6);
+    expect(Number(lastRow[2])).toBeCloseTo(40, 6);
+    expect(Number(lastRow[3])).toBeCloseTo(160, 6);
+    expect(r2Pts[r2Pts.length - 1].y).toBeCloseTo(150, 6);
+    for (const row of curve!.tableRows) {
+      expect(Number(row[3])).toBeCloseTo((Number(row[2]) / 25) * 100, 1);
+    }
+
+    const highUtil = buildStudyToolCurve(tool, {
+      ...input,
+      c1Ms: "0.5",
+      t1Ms: "10",
+      c2Ms: "10",
+      t2Ms: "15",
+      c3Ms: "10",
+      t3Ms: "20",
+    });
+    expect(highUtil).not.toBeNull();
+    const highUtilPts = highUtil!.series[0].points;
+    const highUtilLastRow = highUtil!.tableRows[highUtil!.tableRows.length - 1];
+    expect(highUtilPts[highUtilPts.length - 1].y).toBeCloseTo(150, 6);
+    expect(Number(highUtilLastRow[1])).toBeCloseTo(
+      (0.85 + 10 / 15 + 10 / 20) * 100,
+      1,
+    );
+
     // Sustainable drain note and deadline-miss note appear cleanly in captions
     const sustainable = buildStudyToolCurve(tool, {
       ...input,

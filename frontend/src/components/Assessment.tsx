@@ -291,7 +291,9 @@ export function Assessment({
                           ? `Report exactly ${field.significant_figures} significant figures. `
                           : null}
                         {field.unit
-                          ? `Include a unit compatible with ${field.unit}.`
+                          ? isNumericUnitRequired(field)
+                            ? `Include a unit compatible with ${field.unit}.`
+                            : `Unit optional (${field.unit}); enter a bare number or include a compatible unit.`
                           : "This field has no separate unit; enter the value only."}
                       </small>{" "}
                       <span className="muted">

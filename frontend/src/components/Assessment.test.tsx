@@ -1375,5 +1375,45 @@ describe("formative assessment submission", () => {
         "Correct result. Reasoning has not been assessed.",
       ),
     );
+    expect(liveWrapper?.querySelector("[aria-live]")).toBeNull();
+  });
+
+  it("branches numeric response-field help text on unit_required", () => {
+    const question: Question = {
+      ...dataInterpretationQuestion,
+      response_fields: [
+        {
+          id: "opt-diff",
+          type: "numeric",
+          prompt: "Optional-unit difference",
+          options: [],
+          unit: "μM",
+          unit_required: false,
+          points: 1,
+        },
+        {
+          id: "req-diff",
+          type: "numeric",
+          prompt: "Required-unit difference",
+          options: [],
+          unit: "μM",
+          unit_required: true,
+          points: 1,
+        },
+      ],
+    };
+    render(<Assessment question={question} enabled onSubmit={vi.fn()} />);
+
+    const optInput = screen.getByLabelText(/Optional-unit difference/);
+    expect(
+      document.getElementById(optInput.getAttribute("aria-describedby")!),
+    ).toHaveTextContent(
+      "Unit optional (μM); enter a bare number or include a compatible unit.",
+    );
+
+    const reqInput = screen.getByLabelText(/Required-unit difference/);
+    expect(
+      document.getElementById(reqInput.getAttribute("aria-describedby")!),
+    ).toHaveTextContent("Include a unit compatible with μM.");
   });
 });

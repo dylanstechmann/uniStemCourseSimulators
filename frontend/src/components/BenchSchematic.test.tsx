@@ -7009,7 +7009,7 @@ describe("BenchSchematic", () => {
       neutralSvg.querySelectorAll(
         'line[stroke="var(--paper)"][stroke-width="3.2"]',
       ),
-    ).toHaveLength(5);
+    ).toHaveLength(3);
     neutral.unmount();
 
     const nominal = render(
@@ -7142,14 +7142,166 @@ describe("BenchSchematic", () => {
         )}
       />,
     );
-    await screen.findByRole("img", {
+    const nominalSvg = await screen.findByRole("img", {
       name: "Synthetic flow cytometry FACS compensation, gating & fluidics schematic",
     });
     expect(screen.getByText("FACS Bench: PARKED SAFE")).toBeInTheDocument();
     expect(screen.getByText("Sheath & Time: PASS (0.72%)")).toBeInTheDocument();
     expect(screen.getByText("PMT & Comp: PASS (72 MFI)")).toBeInTheDocument();
     expect(screen.getByText("Singlet Gate: PASS (95.8%)")).toBeInTheDocument();
+    expect(
+      nominalSvg.querySelectorAll(
+        'line[stroke="var(--paper)"][stroke-width="3.2"]',
+      ),
+    ).toHaveLength(5);
     nominal.unmount();
+
+    const spilloverOnly = render(
+      <BenchSchematic
+        run={makeRun(
+          "flow-cytometry-facs-compensation-and-gating-triage",
+          [
+            {
+              title: "Synthetic flow cytometry & FACS compensation bench",
+              rows: [
+                [
+                  "FACS containment, laser & scope",
+                  "PARKED SAFE (fluidics flushed, lasers shuttered, PMT HV OFF)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "check_sheath_fluidics_and_time_trace",
+              label: "Sheath",
+              params: {},
+              clock_minutes: 1,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Sheath",
+                  data: {
+                    sheath_cv_pct: 0.72,
+                    bubble_bursts: 0,
+                    sheath_alert: false,
+                    sheath_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "run_cst_bead_qc_check",
+              label: "Beads",
+              params: { pmt_voltage_v: 500 },
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Beads",
+                  data: {
+                    bead_cv_pct: 1.9,
+                    pmt_saturation_pct: 0.25,
+                    pmt_sat_alert: false,
+                    bead_cv_alert: false,
+                    voltage_valid: true,
+                    bead_qc_pass: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "run_single_stain_compensation_sweep",
+              label: "Comp",
+              params: { fitc_to_pe_comp_pct: 22 },
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Comp",
+                  data: {
+                    compensated_pe_median_mfi: 2140.0,
+                    spillover_residual_pct: 24.2,
+                    spillover_alert: true,
+                    comp_valid: true,
+                    comp_pass: false,
+                    histogram_bins: [
+                      { bin_idx: 0, pe_decade: 1.2, count: 60 },
+                      { bin_idx: 1, pe_decade: 3.3, count: 810 },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              index: 3,
+              name: "acquire_gated_sample_events",
+              label: "Acquire",
+              params: { sample_flow_ul_min: 20 },
+              clock_minutes: 4,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Acquire",
+                  data: {
+                    singlet_purity_pct: 95.4,
+                    doublet_fraction_pct: 3.2,
+                    target_gate_count: 2890,
+                    false_double_pos_pct: 24.5,
+                    doublet_alert: false,
+                    false_dp_alert: true,
+                    flow_valid: true,
+                    scatter_points: [
+                      { fsc_a: 110, fsc_h: 108, fitc_log: 3.9, pe_log: 3.8 },
+                      { fsc_a: 165, fsc_h: 161, fitc_log: 1.7, pe_log: 1.9 },
+                    ],
+                  },
+                },
+              ],
+            },
+            {
+              index: 4,
+              name: "audit_time_channel_and_gate_yield",
+              label: "Audit",
+              params: {},
+              clock_minutes: 5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Audit",
+                  data: {
+                    time_gate_cv_pct: 1.6,
+                    yield_recovery_pct: 92.4,
+                    time_audit_alert: false,
+                    clipped_audit_alert: false,
+                    audit_pass: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    const spilloverSvg = await screen.findByRole("img", {
+      name: "Synthetic flow cytometry FACS compensation, gating & fluidics schematic",
+    });
+    expect(screen.getByText("Sheath & Time: PASS (0.72%)")).toBeInTheDocument();
+    expect(
+      screen.getByText("Comp: FITC→PE SPILLOVER (2140 MFI · 24.2%)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Gate: SPILLOVER FALSE DP (24.5% false DP)"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("SPILLOVER FALSE DP")).toBeInTheDocument();
+    expect(screen.queryByText("Singlet Gate: pending")).toBeNull();
+    expect(screen.queryByText(/Singlet Gate: PASS/)).toBeNull();
+    expect(spilloverSvg.textContent).not.toContain("pending");
+    expect(spilloverSvg.textContent).not.toContain("GATING OK");
+    spilloverOnly.unmount();
 
     const faulted = render(
       <BenchSchematic
@@ -7276,6 +7428,7 @@ describe("BenchSchematic", () => {
                     singlet_purity_pct: 68.0,
                     doublet_fraction_pct: 29.0,
                     doublet_alert: true,
+                    false_dp_alert: true,
                     over_flow: true,
                     flow_valid: false,
                   },
@@ -7297,6 +7450,8 @@ describe("BenchSchematic", () => {
     ).toBeInTheDocument();
     expect(oowSvg.textContent).not.toContain("DOUBLET SWARM!");
     expect(oowSvg.textContent).not.toContain("CLIPPED!");
+    expect(oowSvg.textContent).not.toContain("SPILLOVER FALSE DP");
+    expect(screen.queryByText(/SPILLOVER FALSE DP/)).toBeNull();
     oow.unmount();
   });
 
@@ -7654,6 +7809,14 @@ describe("BenchSchematic", () => {
         'line[stroke="var(--paper)"][stroke-width="3.2"]',
       ),
     ).toHaveLength(5);
+    expect(neutralSvg.textContent).toContain(
+      "WD pending · miss pending · drops pending",
+    );
+    expect(neutralSvg.textContent).not.toContain("0 miss");
+    const rtosLeftTicks = Array.from(
+      neutralSvg.querySelectorAll('text[x="42"]'),
+    ).map((el) => el.textContent);
+    expect(rtosLeftTicks).not.toContain("100");
     neutral.unmount();
 
     const nominal = render(
@@ -7780,7 +7943,7 @@ describe("BenchSchematic", () => {
         )}
       />,
     );
-    await screen.findByRole("img", {
+    const nominalSvg = await screen.findByRole("img", {
       name: "Synthetic RTOS jitter, CAN bus termination & watchdog schematic",
     });
     expect(screen.getByText("HIL Bench: PARKED SAFE")).toBeInTheDocument();
@@ -7791,6 +7954,7 @@ describe("BenchSchematic", () => {
       screen.getByText("RTOS & Watchdog: PASS (238 µs)"),
     ).toBeInTheDocument();
     expect(screen.getByText("DMA Ring: PASS (42%)")).toBeInTheDocument();
+    expect(nominalSvg.textContent).toContain("WD 52% · 0 miss · 0 drops");
     nominal.unmount();
 
     const faulted = render(

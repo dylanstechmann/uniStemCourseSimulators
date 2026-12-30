@@ -45,11 +45,13 @@ export class ApiError extends Error {
   }
 }
 
+type RequestOptions = { signal?: AbortSignal };
+
 async function request<T>(
   path: string,
   method = "GET",
   body?: unknown,
-  options?: { signal?: AbortSignal },
+  options?: RequestOptions,
 ): Promise<T> {
   const headers: Record<string, string> = { Accept: "application/json" };
   if (body !== undefined) headers["Content-Type"] = "application/json";
@@ -75,10 +77,14 @@ async function request<T>(
   return response.json() as Promise<T>;
 }
 
+function get<T>(path: string, options?: RequestOptions): Promise<T> {
+  return request<T>(path, "GET", undefined, options);
+}
+
 const encode = encodeURIComponent;
 export const api = {
-  async session() {
-    const session = await request<Session>("/auth/session");
+  async session(options?: RequestOptions) {
+    const session = await get<Session>("/auth/session", options);
     csrfToken = session.csrf_token;
     return session;
   },
@@ -98,99 +104,77 @@ export const api = {
     await request("/auth/logout", "POST");
     csrfToken = null;
   },
-  courses: () => request<CourseSummary[]>("/courses"),
-  benchProtocols: (options?: { signal?: AbortSignal }) =>
-    request<BenchProtocolSummary[]>(
-      "/bench/protocols",
-      "GET",
-      undefined,
-      options,
-    ),
-  benchProtocol: (id: string, options?: { signal?: AbortSignal }) =>
-    request<BenchProtocol>(
-      `/bench/protocols/${encode(id)}`,
-      "GET",
-      undefined,
-      options,
-    ),
+  courses: (options?: RequestOptions) =>
+    get<CourseSummary[]>("/courses", options),
+  benchProtocols: (options?: RequestOptions) =>
+    get<BenchProtocolSummary[]>("/bench/protocols", options),
+  benchProtocol: (id: string, options?: RequestOptions) =>
+    get<BenchProtocol>(`/bench/protocols/${encode(id)}`, options),
   benchReplay: (
     id: string,
     seed: number,
     mode: "guided" | "practice",
     actions: BenchAction[],
+    options?: RequestOptions,
   ) =>
-    request<BenchRun>(`/bench/protocols/${encode(id)}/replay`, "POST", {
-      seed,
-      mode,
-      actions,
-    }),
-  curriculum: () => request<CurriculumMap>("/curriculum"),
-  course: (id: string, options?: { signal?: AbortSignal }) =>
-    request<Course>(`/courses/${encode(id)}`, "GET", undefined, options),
-  archivedCourseVersions: (id: string, options?: { signal?: AbortSignal }) =>
-    request<string[]>(
-      `/courses/${encode(id)}/versions`,
-      "GET",
-      undefined,
+    request<BenchRun>(
+      `/bench/protocols/${encode(id)}/replay`,
+      "POST",
+      {
+        seed,
+        mode,
+        actions,
+      },
       options,
     ),
-  archivedCourse: (
-    id: string,
-    version: string,
-    options?: { signal?: AbortSignal },
-  ) =>
-    request<Course>(
-      `/courses/${encode(id)}/versions/${encode(version)}`,
-      "GET",
-      undefined,
-      options,
-    ),
-  lesson: (id: string, lesson: string, options?: { signal?: AbortSignal }) =>
-    request<Lesson>(
-      `/courses/${encode(id)}/lessons/${encode(lesson)}`,
-      "GET",
-      undefined,
-      options,
-    ),
+  curriculum: (options?: RequestOptions) =>
+    get<CurriculumMap>("/curriculum", options),
+  course: (id: string, options?: RequestOptions) =>
+    get<Course>(`/courses/${encode(id)}`, options),
+  archivedCourseVersions: (id: string, options?: RequestOptions) =>
+    get<string[]>(`/courses/${encode(id)}/versions`, options),
+  archivedCourse: (id: string, version: string, options?: RequestOptions) =>
+    get<Course>(`/courses/${encode(id)}/versions/${encode(version)}`, options),
+  lesson: (id: string, lesson: string, options?: RequestOptions) =>
+    get<Lesson>(`/courses/${encode(id)}/lessons/${encode(lesson)}`, options),
   archivedLesson: (
     id: string,
     version: string,
     lesson: string,
-    options?: { signal?: AbortSignal },
+    options?: RequestOptions,
   ) =>
-    request<Lesson>(
+    get<Lesson>(
       `/courses/${encode(id)}/versions/${encode(version)}/lessons/${encode(lesson)}`,
-      "GET",
-      undefined,
       options,
     ),
-  sources: () => request<Source[]>("/sources"),
-  enrollments: () => request<Enrollment[]>("/enrollments"),
-  learningSummary: (options?: { signal?: AbortSignal }) =>
-    request<LearningSummaryResponse>(
-      "/learning/summary",
-      "GET",
-      undefined,
-      options,
-    ),
+  sources: (options?: RequestOptions) => get<Source[]>("/sources", options),
+  enrollments: (options?: RequestOptions) =>
+    get<Enrollment[]>("/enrollments", options),
+  learningSummary: (options?: RequestOptions) =>
+    get<LearningSummaryResponse>("/learning/summary", options),
   enroll: (course_id: string) =>
     request<Enrollment>("/enrollments", "POST", { course_id }),
   upgradeEnrollment: (id: string) =>
     request<Enrollment>(`/enrollments/${encode(id)}/version`, "PUT", {}),
-  assessmentPlan: (id: string, options?: { signal?: AbortSignal }) =>
-    request<AssessmentPlan>(
-      `/assessments/${encode(id)}`,
-      "GET",
-      undefined,
+  assessmentPlan: (id: string, options?: RequestOptions) =>
+    get<AssessmentPlan>(`/assessments/${encode(id)}`, options),
+  gradedAssessment: (
+    id: string,
+    assessmentId: string,
+    options?: RequestOptions,
+  ) =>
+    get<GradedAssessment>(
+      `/assessments/${encode(id)}/${encode(assessmentId)}/questions`,
       options,
     ),
-  gradedAssessment: (id: string, assessmentId: string) =>
-    request<GradedAssessment>(
-      `/assessments/${encode(id)}/${encode(assessmentId)}/questions`,
-    ),
-  practiceAssessment: (id: string, assessmentId: string) =>
-    request<PracticeAssessment>(
+  practiceAssessment: (
+    id: string,
+    assessmentId: string,
+    options?: RequestOptions,
+  ) =>
+    get<PracticeAssessment>(
       `/assessments/${encode(id)}/${encode(assessmentId)}/practice-questions`,
+      options,
     ),
   submitGradedAssessment: (
     id: string,
@@ -206,28 +190,19 @@ export const api = {
         ...(assignmentToken ? { assignment_token: assignmentToken } : {}),
       },
     ),
-  gradedSubmissions: (id: string, options?: { signal?: AbortSignal }) =>
-    request<GradedSubmission[]>(
-      `/assessments/${encode(id)}/submissions`,
-      "GET",
-      undefined,
-      options,
-    ),
+  gradedSubmissions: (id: string, options?: RequestOptions) =>
+    get<GradedSubmission[]>(`/assessments/${encode(id)}/submissions`, options),
   requestGradedAppeal: (submissionId: string, reason: string) =>
     request<GradedSubmissionAppeal>(
       `/graded-submissions/${encode(submissionId)}/appeals`,
       "POST",
       { reason },
     ),
-  gradedAppeals: () => request<GradedSubmissionAppeal[]>("/graded-appeals"),
-  instructorGradedAppeals: (
-    status = "open",
-    options?: { signal?: AbortSignal },
-  ) =>
-    request<InstructorGradedSubmissionAppeal[]>(
+  gradedAppeals: (options?: RequestOptions) =>
+    get<GradedSubmissionAppeal[]>("/graded-appeals", options),
+  instructorGradedAppeals: (status = "open", options?: RequestOptions) =>
+    get<InstructorGradedSubmissionAppeal[]>(
       `/instructor/graded-appeals?status=${encode(status)}`,
-      "GET",
-      undefined,
       options,
     ),
   reviewGradedAppeal: (
@@ -245,33 +220,28 @@ export const api = {
         ...(override_score !== undefined ? { override_score } : {}),
       },
     ),
-  progress: (id: string, options?: { signal?: AbortSignal }) =>
-    request<Progress[]>(`/progress/${encode(id)}`, "GET", undefined, options),
+  progress: (id: string, options?: RequestOptions) =>
+    get<Progress[]>(`/progress/${encode(id)}`, options),
   setProgress: (id: string, lesson: string, completed: boolean) =>
     request<Progress>(`/progress/${encode(id)}/${encode(lesson)}`, "PATCH", {
       completed,
     }),
-  notes: (id: string, options?: { signal?: AbortSignal }) =>
-    request<Note[]>(`/notes/${encode(id)}`, "GET", undefined, options),
+  notes: (id: string, options?: RequestOptions) =>
+    get<Note[]>(`/notes/${encode(id)}`, options),
   notebook: (
     query: string,
     courseId?: string,
     offset = 0,
-    options?: { signal?: AbortSignal },
+    options?: RequestOptions,
   ) => {
     const params = new URLSearchParams({ q: query, offset: String(offset) });
     if (courseId) params.set("course_id", courseId);
-    return request<NotebookPage>(
-      `/notes?${params.toString()}`,
-      "GET",
-      undefined,
-      options,
-    );
+    return get<NotebookPage>(`/notes?${params.toString()}`, options);
   },
   saveNote: (id: string, lesson: string, body: string) =>
     request<Note>(`/notes/${encode(id)}/${encode(lesson)}`, "PUT", { body }),
-  caseDrafts: (id: string) =>
-    request<CaseDraft[]>(`/case-drafts/${encode(id)}`),
+  caseDrafts: (id: string, options?: RequestOptions) =>
+    get<CaseDraft[]>(`/case-drafts/${encode(id)}`, options),
   saveCaseDraft: (
     id: string,
     caseId: string,
@@ -288,7 +258,7 @@ export const api = {
       "PUT",
       body,
     ),
-  bookmarks: () => request<string[]>("/bookmarks"),
+  bookmarks: (options?: RequestOptions) => get<string[]>("/bookmarks", options),
   bookmark: (id: string, saved: boolean) =>
     request(`/bookmarks/${encode(id)}`, "PUT", { saved }),
   attempt: (
@@ -307,22 +277,15 @@ export const api = {
         ...(variantToken ? { variant_token: variantToken } : {}),
       },
     ),
-  attempts: (id: string, options?: { signal?: AbortSignal }) =>
-    request<Attempt[]>(
-      `/attempts?course_id=${encode(id)}`,
-      "GET",
-      undefined,
-      options,
-    ),
+  attempts: (id: string, options?: RequestOptions) =>
+    get<Attempt[]>(`/attempts?course_id=${encode(id)}`, options),
   requestAppeal: (attemptId: string, reason: string) =>
     request<Appeal>(`/attempts/${encode(attemptId)}/appeals`, "POST", {
       reason,
     }),
-  instructorAppeals: (status = "open", options?: { signal?: AbortSignal }) =>
-    request<InstructorAppeal[]>(
+  instructorAppeals: (status = "open", options?: RequestOptions) =>
+    get<InstructorAppeal[]>(
       `/instructor/appeals?status=${encode(status)}`,
-      "GET",
-      undefined,
       options,
     ),
   reviewAppeal: (
@@ -340,8 +303,8 @@ export const api = {
         ...(override_score !== undefined ? { override_score } : {}),
       },
     ),
-  gradebook: (id: string, options?: { signal?: AbortSignal }) =>
-    request<Gradebook>(`/gradebook/${encode(id)}`, "GET", undefined, options),
+  gradebook: (id: string, options?: RequestOptions) =>
+    get<Gradebook>(`/gradebook/${encode(id)}`, options),
   dailyReviewQueue: (options?: {
     courseId?: string;
     courseIds?: string[];
@@ -359,22 +322,21 @@ export const api = {
     if (options?.limit !== undefined)
       params.set("limit", String(options.limit));
     const query = params.toString();
-    return request<DailyReviewQueue>(
+    return get<DailyReviewQueue>(
       query ? `/reviews?${query}` : "/reviews",
-      "GET",
-      undefined,
       options?.signal ? { signal: options.signal } : undefined,
     );
   },
-  reviewQueue: (id: string, options?: { signal?: AbortSignal }) =>
-    request<ReviewQueue>(`/reviews/${encode(id)}`, "GET", undefined, options),
+  reviewQueue: (id: string, options?: RequestOptions) =>
+    get<ReviewQueue>(`/reviews/${encode(id)}`, options),
   reviewCard: (id: string, cardId: string, rating: CardRating) =>
     request<CardReviewResult>(
       `/courses/${encode(id)}/cards/${encode(cardId)}/reviews`,
       "POST",
       { rating },
     ),
-  exportData: () => request<unknown>("/learner/export"),
+  exportData: (options?: RequestOptions) =>
+    get<unknown>("/learner/export", options),
   async deleteLearner() {
     await request("/learner", "DELETE");
     csrfToken = null;

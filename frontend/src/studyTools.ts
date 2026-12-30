@@ -1,25 +1,38 @@
 /**
- * Eager test and verification barrel for all study-tool category modules.
+ * Eager test and verification barrel for all study-tool chunk modules.
  *
  * WARNING: MUST NOT be imported by production UI modules. Importing this barrel
  * eagerly bundles all 87 study tool specifications and calculators into the
  * initial chunk. Production code must use `studyToolCatalog.ts` for lightweight
- * metadata and `studyTools/categoryLoader.ts` for lazy per-category loading.
+ * metadata and load individual chunks lazily per chunk via
+ * `loadStudyToolChunkForTool()` in `studyTools/categoryLoader.ts`.
  */
 import { studyToolCatalog } from "./studyToolCatalog";
 import type { StudyToolId } from "./studyToolCatalog";
 import { autonomousComputingSubmodule } from "./studyTools/autonomousComputingTools";
 import { autonomousRoboticsSubmodule } from "./studyTools/autonomousRoboticsTools";
-import { mergeCategorySubmodules } from "./studyTools/categoryMerge";
-import { facilitiesCategoryModule } from "./studyTools/facilitiesTools";
-import { foundationalCategoryModule } from "./studyTools/foundationalTools";
-import { regenerativeCategoryModule } from "./studyTools/regenerativeTools";
-import type { StudyTool, StudyToolResult } from "./studyTools/shared";
+import { facilitiesCoreSubmodule } from "./studyTools/facilitiesCoreTools";
+import { facilitiesEnergyNuclearSubmodule } from "./studyTools/facilitiesEnergyNuclearTools";
+import { foundationalChemAnalyticalSubmodule } from "./studyTools/foundationalChemAnalyticalTools";
+import { foundationalMathPhysicsSubmodule } from "./studyTools/foundationalMathPhysicsTools";
+import { regenerativeBioSubmodule } from "./studyTools/regenerativeBioTools";
+import { regenerativeDeliveryTissueSubmodule } from "./studyTools/regenerativeDeliveryTissueTools";
+import type {
+  StudyTool,
+  StudyToolCategoryModule,
+  StudyToolResult,
+} from "./studyTools/shared";
 
-const autonomousCategoryModule = mergeCategorySubmodules("autonomous-labs", [
+const studyToolSubmodules: readonly StudyToolCategoryModule[] = [
+  foundationalMathPhysicsSubmodule,
+  foundationalChemAnalyticalSubmodule,
+  regenerativeBioSubmodule,
+  regenerativeDeliveryTissueSubmodule,
   autonomousRoboticsSubmodule,
   autonomousComputingSubmodule,
-]);
+  facilitiesCoreSubmodule,
+  facilitiesEnergyNuclearSubmodule,
+];
 
 export {
   studyToolCategories,
@@ -40,35 +53,54 @@ export type {
   StudyToolSpec,
 } from "./studyTools/shared";
 
-const hydratedById = new Map<StudyToolId, StudyTool>(
-  [
-    ...foundationalCategoryModule.specs,
-    ...regenerativeCategoryModule.specs,
-    ...autonomousCategoryModule.specs,
-    ...facilitiesCategoryModule.specs,
-  ].map((tool) => [tool.id, tool]),
-);
+type HydratedStudyToolEntry = {
+  tool: StudyTool;
+  calculate: StudyToolCategoryModule["calculate"];
+};
 
+const hydratedById = new Map<StudyToolId, HydratedStudyToolEntry>();
+for (const submodule of studyToolSubmodules) {
+  for (const tool of submodule.specs) {
+    if (tool.category !== submodule.category) {
+      throw new Error(
+        `Study tool "${tool.id}" belongs to category "${tool.category}", expected "${submodule.category}".`,
+      );
+    }
+    if (hydratedById.has(tool.id)) {
+      throw new Error(`Duplicate study tool specification for "${tool.id}".`);
+    }
+    hydratedById.set(tool.id, { tool, calculate: submodule.calculate });
+  }
+}
+
+const catalogIds = new Set<StudyToolId>();
 export const studyTools: StudyTool[] = studyToolCatalog.map((meta) => {
-  const hydrated = hydratedById.get(meta.id);
-  if (!hydrated) {
+  if (catalogIds.has(meta.id)) {
+    throw new Error(`Duplicate studyToolCatalog entry for "${meta.id}".`);
+  }
+  catalogIds.add(meta.id);
+  const entry = hydratedById.get(meta.id);
+  if (!entry) {
     throw new Error(`Missing study tool specification for "${meta.id}".`);
   }
-  return hydrated;
+  return entry.tool;
 });
+
+for (const id of hydratedById.keys()) {
+  if (!catalogIds.has(id)) {
+    throw new Error(
+      `Study tool specification "${id}" is not registered in studyToolCatalog.`,
+    );
+  }
+}
 
 export function calculateStudyTool(
   tool: StudyTool,
   input: Record<string, string>,
 ): StudyToolResult {
-  switch (tool.category) {
-    case "foundational":
-      return foundationalCategoryModule.calculate(tool, input);
-    case "regenerative":
-      return regenerativeCategoryModule.calculate(tool, input);
-    case "autonomous-labs":
-      return autonomousCategoryModule.calculate(tool, input);
-    case "facilities-nuclear":
-      return facilitiesCategoryModule.calculate(tool, input);
+  const entry = hydratedById.get(tool.id);
+  if (!entry) {
+    throw new Error(`Unknown study tool: ${tool.id}`);
   }
+  return entry.calculate(tool, input);
 }

@@ -1527,7 +1527,7 @@
     {
       "id": "fcso-5:csv-facs-gating-qc-upload",
       "type": "file_upload",
-      "prompt": "Inspect data/facs-gating-qc-synthetic.csv (12 synthetic-original flow cytometry replicate runs across three groups: young_ctrl viable_singlet_pct = 88.4, 89.2, 87.8, 88.6; aged_ctrl = 74.0, 75.2, 73.6, 74.8; aged_treat = 81.6, 82.4, 81.2, 82.8). Upload a UTF-8 CSV with exact columns in order: group_id,replicate_count,mean_viable_singlet_pct and one row each for young_ctrl, aged_ctrl, and aged_treat. This formative check scores numeric summary cells only and does not grade causal interpretation.",
+      "prompt": "Inspect labs/facs-gating-qc-synthetic.csv (12 synthetic-original flow cytometry replicate runs across three groups: young_ctrl viable_singlet_pct = 88.4, 89.2, 87.8, 88.6; aged_ctrl = 74.0, 75.2, 73.6, 74.8; aged_treat = 81.6, 82.4, 81.2, 82.8). Upload a UTF-8 CSV with exact columns in order: group_id,replicate_count,mean_viable_singlet_pct and one row each for young_ctrl, aged_ctrl, and aged_treat. This formative check scores numeric summary cells only and does not grade causal interpretation.",
       "points": 6,
       "objective_ids": [
         "fcso-5-obj-3"
@@ -1721,7 +1721,7 @@
         ]
       },
       "feedback": {
-        "hint": "Group the 12 rows of data/facs-gating-qc-synthetic.csv by group_id, count replicates per group (4 each), and compute each group's exact arithmetic mean viable_singlet_pct.",
+        "hint": "Group the 12 rows of labs/facs-gating-qc-synthetic.csv by group_id, count replicates per group (4 each), and compute each group's exact arithmetic mean viable_singlet_pct.",
         "solution": "Summary rows: young_ctrl (4, 88.50%), aged_ctrl (4, 74.40%), aged_treat (4, 82.00%). Descriptive technical-replicate QC means identify viability gaps without establishing biological causality alone.",
         "lesson_ids": [
           "fcso-5"
@@ -5670,7 +5670,7 @@
     {
       "id": "fcso-16:csv-aging-scrna-qc-upload",
       "type": "file_upload",
-      "prompt": "Inspect data/aging-tissue-scrna-qc-synthetic.csv (12 synthetic-original donor profiles across three cohorts: young_cohort mito_pct = 4.2, 4.6, 4.4, 4.8 and median_umi = 5200, 5400, 5100, 5500; aged_vehicle mito_pct = 11.2, 12.0, 11.6, 12.4 and median_umi = 3400, 3600, 3300, 3700; aged_perturbed mito_pct = 6.8, 7.2, 7.0, 7.4 and median_umi = 4600, 4800, 4500, 4900). Upload a UTF-8 CSV with exact columns in order: cohort_id,donor_count,mean_mito_pct,mean_median_umi and one row each for young_cohort, aged_vehicle, and aged_perturbed. This formative check grades numeric summary cells only and does not grade causal or clinical claims.",
+      "prompt": "Inspect labs/aging-tissue-scrna-qc-synthetic.csv (12 synthetic-original donor profiles across three cohorts: young_cohort mito_pct = 4.2, 4.6, 4.4, 4.8 and median_umi = 5200, 5400, 5100, 5500; aged_vehicle mito_pct = 11.2, 12.0, 11.6, 12.4 and median_umi = 3400, 3600, 3300, 3700; aged_perturbed mito_pct = 6.8, 7.2, 7.0, 7.4 and median_umi = 4600, 4800, 4500, 4900). Upload a UTF-8 CSV with exact columns in order: cohort_id,donor_count,mean_mito_pct,mean_median_umi and one row each for young_cohort, aged_vehicle, and aged_perturbed. This formative check grades numeric summary cells only and does not grade causal or clinical claims.",
       "points": 9,
       "objective_ids": [
         "fcso-16-obj-1",
@@ -5950,7 +5950,7 @@
         ]
       },
       "feedback": {
-        "hint": "Group the 12 rows of data/aging-tissue-scrna-qc-synthetic.csv by cohort_id and compute donor count (4 each), mean mito_pct, and mean median_umi.",
+        "hint": "Group the 12 rows of labs/aging-tissue-scrna-qc-synthetic.csv by cohort_id and compute donor count (4 each), mean mito_pct, and mean median_umi.",
         "solution": "Cohort summaries: young_cohort (4, 4.50%, 5300), aged_vehicle (4, 11.80%, 3500), aged_perturbed (4, 7.10%, 4700). Elevated aged_vehicle mito_pct and soup fractions demand dissociation-protocol confounding checks before biological claims.",
         "lesson_ids": [
           "fcso-16"
@@ -5997,7 +5997,7 @@
         {
           "id": "protocol_confounding",
           "type": "single_choice",
-          "prompt": "In data/aging-tissue-scrna-qc-synthetic.csv, if aged_perturbed used cold-protease dissociation while aged_vehicle used warm enzymatic digestion, what can and cannot be concluded from the 7.10% vs. 11.80% mito_pct improvement?",
+          "prompt": "In labs/aging-tissue-scrna-qc-synthetic.csv, if aged_perturbed used cold-protease dissociation while aged_vehicle used warm enzymatic digestion, what can and cannot be concluded from the 7.10% vs. 11.80% mito_pct improvement?",
           "options": [
             "Protocol identity is completely confounded with perturbation arm, so improved QC metrics reflect dissociation-method confounding rather than proven biological rejuvenation until replicated under matched blinded digestion",
             "Harmony batch correction proves biological rejuvenation with p < 0.001",
@@ -6106,7 +6106,7 @@
     {
       "id": "fcso-16:mito-excess-confounding-audit",
       "type": "data_interpretation",
-      "prompt": "From data/aging-tissue-scrna-qc-synthetic.csv, mean mitochondrial read fraction rises from 4.50% in young_cohort to 11.80% in aged_vehicle alongside a 1800-UMI drop and 4× ambient soup surge.",
+      "prompt": "From labs/aging-tissue-scrna-qc-synthetic.csv, mean mitochondrial read fraction rises from 4.50% in young_cohort to 11.80% in aged_vehicle alongside a 1800-UMI drop and 4× ambient soup surge.",
       "response_fields": [
         {
           "id": "mito_excess_pp",

@@ -10,6 +10,13 @@ MAX_CSV_UPLOAD_BYTES = 32 * 1024
 MAX_CSV_UPLOAD_BASE64_CHARS = ((MAX_CSV_UPLOAD_BYTES + 2) // 3) * 4
 
 
+def _is_finite_number(value: int | float) -> bool:
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
+
+
 class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -179,7 +186,7 @@ class AttemptRequest(StrictModel):
         if isinstance(value, str):
             if not value.strip() or len(value) > 10000:
                 raise ValueError("Response must contain 1–10000 characters")
-        elif not math.isfinite(value):
+        elif not _is_finite_number(value):
             raise ValueError("Response must be finite")
         return value
 
@@ -597,7 +604,7 @@ class ReviewedAttemptResponse(StrictModel):
         if isinstance(value, str):
             if not value.strip() or len(value) > 10000:
                 raise ValueError("Response must contain 1–10000 characters")
-        elif not math.isfinite(value):
+        elif not _is_finite_number(value):
             raise ValueError("Response must be finite")
         return value
 

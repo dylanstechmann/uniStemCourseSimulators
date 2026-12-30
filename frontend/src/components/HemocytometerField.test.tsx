@@ -62,7 +62,7 @@ describe("hemocytometer field", () => {
     });
   });
 
-  it("exposes group roles, active chamber aria-pressed state, distinct focus rings, and honors disabled/finished state", async () => {
+  it("exposes group roles, active chamber aria-pressed state, distinct focus/selection rings, and honors busy and finished states independently", async () => {
     const user = userEvent.setup();
     const onAct = vi.fn();
     const twoChamberRun: BenchRun = {
@@ -78,12 +78,7 @@ describe("hemocytometer field", () => {
       ],
     };
     const { container, rerender } = render(
-      <HemocytometerField
-        run={twoChamberRun}
-        busy={false}
-        disabled={false}
-        onAct={onAct}
-      />,
+      <HemocytometerField run={twoChamberRun} busy={false} onAct={onAct} />,
     );
 
     const chamberGroup = screen.getByRole("group", {
@@ -102,18 +97,43 @@ describe("hemocytometer field", () => {
     expect(container.querySelectorAll(".chamber-cell-focus-ring")).toHaveLength(
       3,
     );
+    expect(
+      container.querySelectorAll(".chamber-cell-selection-halo"),
+    ).toHaveLength(3);
+    expect(
+      container.querySelectorAll(".chamber-cell-selection-ring"),
+    ).toHaveLength(3);
 
     await user.click(screen.getByRole("button", { name: /Cell A-0,/ }));
     expect(
       screen.getByRole("button", { name: "Include unstained" }),
     ).toBeEnabled();
 
-    // Disabling via disabled prop or finished run locks chamber and classification actions
+    // Busy while unfinished locks chamber and classification controls independently
+    rerender(
+      <HemocytometerField
+        run={{ ...twoChamberRun, finished: false }}
+        busy
+        onAct={onAct}
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Chamber A" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Chamber B" })).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "Include unstained" }),
+    ).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "Include stained" }),
+    ).toBeDisabled();
+    expect(
+      screen.getByRole("button", { name: "Exclude boundary" }),
+    ).toBeDisabled();
+
+    // Finished while not busy also locks chamber and classification controls independently
     rerender(
       <HemocytometerField
         run={{ ...twoChamberRun, finished: true }}
         busy={false}
-        disabled
         onAct={onAct}
       />,
     );

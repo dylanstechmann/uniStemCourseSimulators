@@ -16,6 +16,11 @@ x-api: &api
     ALLOWED_ORIGINS: https://${COURSELAB_DOMAIN:?Set COURSELAB_DOMAIN}
     RATE_LIMIT: ${COURSELAB_RATE_LIMIT:-120}
     AUTH_RATE_LIMIT: ${COURSELAB_AUTH_RATE_LIMIT:-30}
+    DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
+    DB_MAX_OVERFLOW: ${DB_MAX_OVERFLOW:-20}
+    DB_POOL_RECYCLE: ${DB_POOL_RECYCLE:-1800}
+    DB_POOL_TIMEOUT: ${DB_POOL_TIMEOUT:-5}
+    DB_CONNECT_TIMEOUT: ${DB_CONNECT_TIMEOUT:-5}
     VARIANT_TOKEN_SECRET: ${VARIANT_TOKEN_SECRET:?Set a stable random VARIANT_TOKEN_SECRET}
   secrets: [db-runtime-password]
   volumes:
@@ -108,7 +113,7 @@ services:
       api: {condition: service_healthy}
     restart: unless-stopped
   proxy:
-    image: caddy:2-alpine
+    image: caddy:2.8-alpine
     environment:
       COURSELAB_DOMAIN: ${COURSELAB_DOMAIN:?Set COURSELAB_DOMAIN}
     ports: ["80:80", "443:443"]
@@ -120,7 +125,7 @@ services:
     mem_limit: 256m
     cpus: 0.5
     healthcheck:
-      test: [CMD-SHELL, "wget -q -O /dev/null http://127.0.0.1:2019/config/ || exit 1"]
+      test: [CMD-SHELL, "wget -q -O /dev/null http://127.0.0.1:2020/healthz || exit 1"]
       interval: 30s
       timeout: 3s
       retries: 3

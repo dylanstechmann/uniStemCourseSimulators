@@ -277,7 +277,7 @@ def test_protocol_model_validates_expensive_action_limits(library):
         ),
     ],
 )
-def test_latest_only_readout_fields_prunes_superseded_arrays_on_all_five_models(
+def test_latest_only_readout_fields_prunes_superseded_arrays(
     library, protocol_id, setup_actions, repeated_action, field_key, expected_len
 ):
     model = library.get(protocol_id)

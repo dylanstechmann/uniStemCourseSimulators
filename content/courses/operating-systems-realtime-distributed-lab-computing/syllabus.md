@@ -8,7 +8,7 @@ Upper-division and graduate operating systems, real-time firmware engineering, a
 
 ## Status and scope
 
-This package is part of a personal hobby and learning open-source STEM project developed with substantial AI assistance. It is an original, unreviewed, formative-only partial course package (maturity: partial) and provides no university credit, academic equivalency, or HR credentialing. All timing budgets, benchmark sweeps, and CSV datasets in `data/` are strictly `synthetic-original`; all third-party sources are link-only references. The material is strictly non-operational and non-safety-critical: it provides NO DO-178C airborne software assurance, NO IEC 62304 medical-device software lifecycle compliance, NO ISO 26262 automotive functional safety, NO IEC 61508 SIL certification, and NO authorization for clinical, life-support, hazardous laboratory, industrial PLC/SCADA, or production control deployment.
+This package is part of a personal hobby and learning open-source STEM project developed with substantial AI assistance. It is an original, unreviewed, formative-only partial course package (maturity: partial) and provides no university credit, academic equivalency, or HR credentialing. All timing budgets, benchmark sweeps, and CSV datasets in `labs/` are strictly `synthetic-original`; all third-party sources are link-only references. The material is strictly non-operational and non-safety-critical: it provides NO DO-178C airborne software assurance, NO IEC 62304 medical-device software lifecycle compliance, NO ISO 26262 automotive functional safety, NO IEC 61508 SIL certification, and NO authorization for clinical, life-support, hazardous laboratory, industrial PLC/SCADA, or production control deployment.
 
 ## Prerequisites
 
@@ -44,11 +44,11 @@ Programming & Numerical Methods for Bioengineering (`programming`), Algorithms, 
 
 ## Assessment and grading
 
-All 18 assessments are formative or self-assessment (14 practice sets, 2 data-analysis sets incorporating CSV file-upload telemetry reconciliation, 1 optional ungraded Case Studio five-milestone audit project, and 1 ungraded Case Studio incident triage case in `case-rubrics.json`). Public practice solutions are released after an attempt for self-study. There are no summative grades, deadlines, late penalties, or protected exam keys.
+All 18 assessments are formative or self-assessment (14 practice sets, 2 data-analysis sets incorporating CSV file-upload telemetry reconciliation, 1 optional ungraded Case Studio five-milestone audit project, and 1 ungraded Case Studio incident triage case in `rubrics/case-studio.json`). Public practice solutions are released after an attempt for self-study. There are no summative grades, deadlines, late penalties, or protected exam keys.
 
 ## Readings and synthetic resources
 
-Each of the 16 lessons includes an original university-grade Markdown reading with multi-line KaTeX derivations and worked numerical examples, seven or eight public practice items (120 total across numeric, SymPy symbolic, fixed-axis coordinate-graph, data-interpretation, four-criterion structured, CSV file-upload, single-choice, and multiple-select formats, including 18 deterministic `authored-variants-v1` sets), and 5 retrieval cards (80 total). Two synthetic CSV datasets (`data/rtos-jitter-telemetry-synthetic.csv` and `data/wal-fsync-quorum-telemetry-synthetic.csv`, every row tagged `synthetic-original`) support the deterministic CSV summary upload items in Modules 10 and 11.
+Each of the 16 lessons includes an original university-grade Markdown reading with multi-line KaTeX derivations and worked numerical examples, seven or eight public practice items (120 total across numeric, SymPy symbolic, fixed-axis coordinate-graph, data-interpretation, four-criterion structured, CSV file-upload, single-choice, and multiple-select formats, including 18 deterministic `authored-variants-v1` sets), and 5 retrieval cards (80 total). Two synthetic CSV datasets (`labs/rtos-jitter-telemetry-synthetic.csv` and `labs/wal-fsync-quorum-telemetry-synthetic.csv`, every row tagged `synthetic-original`) support the deterministic CSV summary upload items in Modules 10 and 11.
 
 ## Library and accessibility notes
 

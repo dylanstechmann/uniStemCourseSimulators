@@ -68,6 +68,13 @@ class CourseRetrievalDeck:
 
 
 @dataclass(frozen=True)
+class CourseManifestMetadata:
+    version: str
+    title: str
+    lessons: tuple[tuple[str, str], ...]
+
+
+@dataclass(frozen=True)
 class CourseSummaryMetadata:
     version: str
     title: str
@@ -81,10 +88,6 @@ class CourseSummaryMetadata:
 
 class ContentRepository:
     _MAX_QUESTION_CACHE_ENTRIES = 256
-
-    @property
-    def content_root(self) -> Path:
-        return self.root
 
     def __init__(
         self,
@@ -103,6 +106,10 @@ class ContentRepository:
         self._cache_lock = threading.RLock()
         self._question_cache: OrderedDict[tuple, list[dict]] = OrderedDict()
         self._manifest_cache: dict[str, tuple[tuple[int, int], dict]] = {}
+        self._manifest_metadata_cache: dict[
+            str,
+            tuple[tuple[tuple[str, int, int], ...], CourseManifestMetadata],
+        ] = {}
         self._retrieval_deck_cache: dict[
             str,
             tuple[tuple[tuple[str, int, int], ...], CourseRetrievalDeck],
@@ -650,7 +657,7 @@ class ContentRepository:
             return text
 
         markdown = re.sub(r"(?<![!\\])\[([^\[\]\n]*)\]\(([^()\s]+)\)", unlink_unserved, markdown)
-        return re.sub(r"(?<![!\\])\[([^\[\]\n]+)\]\(([^)]+)\)", rewrite_link, markdown)
+        return re.sub(r"(?<![!\\])\[([^\[\]\n]+)\]\(([^()\n]+)\)", rewrite_link, markdown)
 
     def _learner_resource_paths(
         self, course_id: str, manifest: dict | None = None
@@ -855,6 +862,51 @@ class ContentRepository:
             raise ContentInvalid("Course manifest title is invalid")
         return version, title
 
+    @staticmethod
+    def _validated_manifest_lessons(manifest: dict) -> tuple[tuple[str, str], ...]:
+        modules = manifest["modules"]
+        if not isinstance(modules, list):
+            raise ContentInvalid("Course manifest modules are invalid")
+        lessons_list: list[tuple[str, str]] = []
+        for module in modules:
+            for lesson in module["lessons"]:
+                lesson_id = lesson["id"]
+                lesson_title = lesson["title"]
+                if not isinstance(lesson_id, str) or not isinstance(lesson_title, str):
+                    raise ContentInvalid("Course lesson metadata is invalid")
+                lessons_list.append((lesson_id, lesson_title))
+        return tuple(lessons_list)
+
+    def _build_manifest_metadata(self, manifest: dict) -> CourseManifestMetadata:
+        try:
+            version, title = self._validated_manifest_identity(manifest)
+            lessons = self._validated_manifest_lessons(manifest)
+        except (KeyError, TypeError) as exc:
+            raise ContentInvalid("Course manifest metadata is invalid") from exc
+        return CourseManifestMetadata(version=version, title=title, lessons=lessons)
+
+    def course_manifest_metadata(self, course_id: str) -> CourseManifestMetadata:
+        """Return immutable version, title, and lesson titles backed strictly by ``course.json``.
+
+        Uses a stat-keyed cache over ``course.json`` via ``_manifest_readonly`` without reading
+        ``retrieval-cards.json``, ``practice.json``, or touching ``_question_cache``. Bypasses
+        the cache in ``package_snapshot`` mode.
+        """
+        if self.package_snapshot is not None:
+            return self._build_manifest_metadata(self._manifest_readonly(course_id))
+
+        manifest_entry, cached_metadata = self._lookup_stat_cache(
+            course_id, self._manifest_metadata_cache
+        )
+        if cached_metadata is not None:
+            return cached_metadata
+
+        manifest = self._manifest_readonly(course_id)
+        metadata = self._build_manifest_metadata(manifest)
+        with self._cache_lock:
+            self._manifest_metadata_cache[course_id] = ((manifest_entry,), metadata)
+        return metadata
+
     def _lookup_stat_cache(
         self,
         course_id: str,
@@ -944,18 +996,7 @@ class ContentRepository:
     ) -> CourseSummaryMetadata:
         try:
             version, title = self._validated_manifest_identity(manifest)
-            modules = manifest["modules"]
-            if not isinstance(modules, list):
-                raise ContentInvalid("Course manifest modules are invalid")
-            lessons_list: list[tuple[str, str]] = []
-            for module in modules:
-                for lesson in module["lessons"]:
-                    lesson_id = lesson["id"]
-                    lesson_title = lesson["title"]
-                    if not isinstance(lesson_id, str) or not isinstance(lesson_title, str):
-                        raise ContentInvalid("Course lesson metadata is invalid")
-                    lessons_list.append((lesson_id, lesson_title))
-            lessons = tuple(lessons_list)
+            lessons = self._validated_manifest_lessons(manifest)
             authored_lesson_ids = frozenset(lesson_id for lesson_id, _ in lessons)
             cards = (
                 self._build_cached_retrieval_cards(course_id, manifest)

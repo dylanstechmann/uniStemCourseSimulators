@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { api, errorMessage } from "../api";
+import { api, errorMessage, isAbortError } from "../api";
 import type { Appeal, Attempt, PracticeAssessment } from "../types";
 import { Assessment } from "./Assessment";
 
@@ -34,23 +34,27 @@ export function PracticeAssessmentView({
   const handledFocusTokenRef = useRef(0);
 
   useEffect(() => {
-    let active = true;
+    const controller = new AbortController();
     setLoading(true);
     setAssessment(null);
     setError("");
     api
-      .practiceAssessment(courseId, assessmentId)
+      .practiceAssessment(courseId, assessmentId, {
+        signal: controller.signal,
+      })
       .then((data) => {
-        if (active) setAssessment(data);
+        if (!controller.signal.aborted) setAssessment(data);
       })
       .catch((reason) => {
-        if (active) setError(errorMessage(reason));
+        if (!controller.signal.aborted && !isAbortError(reason)) {
+          setError(errorMessage(reason));
+        }
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       });
     return () => {
-      active = false;
+      controller.abort();
     };
   }, [courseId, assessmentId]);
 

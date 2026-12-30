@@ -4,7 +4,7 @@
 
 Autonomous experiments run for hours or days generating irreplaceable assay logs, calibration snapshots, and actuator audit trails. If a laboratory power supply trips or a controller kernel panics mid-write, naive buffered file updates corrupt metadata structures, leave half-written **torn records**, or lose minutes of data that POSIX `write()` had already acknowledged into volatile RAM. Yet calling synchronous `fsync()` on every sample inside a fast control loop destroys real-time determinism because NVMe/SSD garbage collection can stall a single flush for milliseconds.
 
-In this module you will analyze **crash-consistency invariants** across metadata journaling, ordered journaling, and **Write-Ahead Logging (WAL)**, derive **group-commit `fsync()` amortization**, **Write Amplification Factor (WAF)**, SSD endurance lifetimes, and crash-replay times, verify the `fsync` batching sweep and reconcile `data/wal-fsync-quorum-telemetry-synthetic.csv`, and architect asynchronous lock-free telemetry decoupling.
+In this module you will analyze **crash-consistency invariants** across metadata journaling, ordered journaling, and **Write-Ahead Logging (WAL)**, derive **group-commit `fsync()` amortization**, **Write Amplification Factor (WAF)**, SSD endurance lifetimes, and crash-replay times, verify the `fsync` batching sweep and reconcile `labs/wal-fsync-quorum-telemetry-synthetic.csv`, and architect asynchronous lock-free telemetry decoupling.
 
 ## Volatile write buffering, journaling modes, and Write-Ahead Logging
 
@@ -50,7 +50,7 @@ $$
 T_{\mathrm{recov}} = \frac{N_{\mathrm{comm}}}{r_{\mathrm{replay}}}.
 $$
 
-Our synthetic dataset `data/wal-fsync-quorum-telemetry-synthetic.csv` records four replicate trials (`samples = 4`) across three durability tiers (`sync_single`, `wal_group_8`, and `quorum_3node_wal`), tagged `synthetic-original`:
+Our synthetic dataset `labs/wal-fsync-quorum-telemetry-synthetic.csv` records four replicate trials (`samples = 4`) across three durability tiers (`sync_single`, `wal_group_8`, and `quorum_3node_wal`), tagged `synthetic-original`:
 - **`sync_single`**: `commit_ms` mean $= 0.40\ \mathrm{ms}$, `per_record_us` mean $= 400.0\ \mu\mathrm{s}$.
 - **`wal_group_8`** (8-record local WAL group commit): `commit_ms` mean $= 0.48\ \mathrm{ms}$, `per_record_us` mean $= 60.0\ \mu\mathrm{s}$ (cutting per-record overhead $6.67$-fold!).
 - **`quorum_3node_wal`** (8-record WAL replicated synchronously to a 3-node Raft quorum): `commit_ms` mean $= 1.50\ \mathrm{ms}$, `per_record_us` mean $= 187.5\ \mu\mathrm{s}$.

@@ -4,7 +4,7 @@
 
 Polypharmacy and co-exposed xenobiotics frequently compete for or covalently destroy shared hepatic and intestinal metabolic enzymes—principally Cytochrome P450 (CYP) monooxygenases (Phase I oxidation) and UDP-glucuronosyltransferases (UGT, Phase II conjugation). A perpetrator molecule that cuts a victim compound's intrinsic clearance by $80\%$ can multiply victim exposure fivefold if that single enzyme carries almost all systemic elimination ($f_m \to 1$), yet shift exposure by barely $20\%$ if parallel escape routes exist. Predicting such **drug–drug interactions (DDIs)** quantitatively is one of the highest-leverage tasks in systems pharmacology.
 
-This module develops enzyme kinetics for Phase I CYP and Phase II UGT reactions (including competitive Cheng–Prusoff $K_i$ conversion and microsomal UGT fatty-acid latency artifacts), derives the static reversible DDI exposure-ratio equation $\mathrm{AUCR} = 1 / [f_m / (1 + [I]_u / K_i) + (1 - f_m)]$ and its steep nonlinear $1 / (1 - f_m)$ ceiling, models **mechanism-based inactivation (MBI)** via Kitz–Wilson kinetics ($k_{\mathrm{obs}} = k_{\mathrm{inact}} [I] / (K_I + [I])$) coupled to endogenous enzyme turnover ($k_{\mathrm{deg}}$), explains multi-day post-washout persistence, and reconciles synthetic microsomal inhibition replicates in `data/cyp-inhibition-replicates-synthetic.csv`.
+This module develops enzyme kinetics for Phase I CYP and Phase II UGT reactions (including competitive Cheng–Prusoff $K_i$ conversion and microsomal UGT fatty-acid latency artifacts), derives the static reversible DDI exposure-ratio equation $\mathrm{AUCR} = 1 / [f_m / (1 + [I]_u / K_i) + (1 - f_m)]$ and its steep nonlinear $1 / (1 - f_m)$ ceiling, models **mechanism-based inactivation (MBI)** via Kitz–Wilson kinetics ($k_{\mathrm{obs}} = k_{\mathrm{inact}} [I] / (K_I + [I])$) coupled to endogenous enzyme turnover ($k_{\mathrm{deg}}$), explains multi-day post-washout persistence, and reconciles synthetic microsomal inhibition replicates in `labs/cyp-inhibition-replicates-synthetic.csv`.
 
 All compounds (`Substrate S-05`, `Inhibitor M-19`, `Mechanism-Based Inactivator M-21`), microsomal rates, $K_i$, and $k_{\mathrm{inact}}/K_I$ values are `synthetic-original` computational teaching models authored for an AI-assisted personal hobby and learning open-source STEM project. This package is unreviewed, formative-only, strictly computational and synthetic, and strictly non-clinical and non-regulatory: it contains zero clinical drug-interaction alerts, zero clinical prescribing contraindications, zero FDA/EMA DDI submission templates, and zero academic credentialing claims.
 
@@ -82,7 +82,7 @@ Thus, even an MBI perpetrator with a $2\ \mathrm{h}$ plasma half-life suppresses
 
 ## Fully worked example
 
-Evaluate five synthetic enzyme-inhibition and DDI benchmarks plus `data/cyp-inhibition-replicates-synthetic.csv`:
+Evaluate five synthetic enzyme-inhibition and DDI benchmarks plus `labs/cyp-inhibition-replicates-synthetic.csv`:
 
 1. **Static reversible AUCR for victim `Substrate S-05` with `Inhibitor M-19` ($[I]_u / K_i = 4.00$, $f_m = 0.800$ vs. $f_m = 0.900$):**
    At $f_m = 0.800$:
@@ -117,7 +117,7 @@ Evaluate five synthetic enzyme-inhibition and DDI benchmarks plus `data/cyp-inhi
    $$
    (exactly two endogenous enzyme turnover half-lives).
 
-6. **Reconciling `data/cyp-inhibition-replicates-synthetic.csv`:**
+6. **Reconciling `labs/cyp-inhibition-replicates-synthetic.csv`:**
    Across $4$ replicates per condition, `vehicle` velocities average $20.00\ \mu\mathrm{M/min}$ at $5.0\ \mu\mathrm{M}$ and $50.00\ \mu\mathrm{M/min}$ at $25.0\ \mu\mathrm{M}$ (matching exact Michaelis–Menten kinetics with $V_{\max} = 80.0\ \mu\mathrm{M/min}$ and $K_m = 15.0\ \mu\mathrm{M}$), whereas `inhibitor_m19` averages $10.00\ \mu\mathrm{M/min}$ at $5.0\ \mu\mathrm{M}$ and $33.33\ \mu\mathrm{M/min}$ at $25.0\ \mu\mathrm{M}$ (consistent with competitive elevation of apparent $K_m'$ from $15.0$ to $35.0\ \mu\mathrm{M}$ at fixed $V_{\max} = 80.0\ \mu\mathrm{M/min}$).
 
 ## Regimes and model breakdown

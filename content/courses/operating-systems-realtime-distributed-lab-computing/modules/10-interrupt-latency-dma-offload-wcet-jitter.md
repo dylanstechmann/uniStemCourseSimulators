@@ -4,7 +4,7 @@
 
 Scheduling theory treats task execution time $C_i$ and release instant $r_i$ as crisp numbers, yet on physical microcontrollers and embedded Linux laboratory nodes both quantities are shaped by low-level hardware mechanics: interrupt masking sections inside the kernel, Direct Memory Access (DMA) bus contention, CPU instruction/data caches, branch predictors, and memory-controller refresh cycles. Measuring only average runtime on an unloaded bench routinely misses the worst-case execution path by $30\%$ to $300\%$.
 
-In this module you will decompose **end-to-end interrupt-to-thread latency**, quantify CPU utilization savings from **scatter-gather DMA offload** versus Programmed I/O (PIO) interrupts, diagnose **DMA cache-coherency** bugs, compute **peak-to-peak control-loop jitter** and **static versus measured WCET pessimism margins**, and reconcile the synthetic hardware-in-the-loop dataset `data/rtos-jitter-telemetry-synthetic.csv` comparing polling, unpinned IRQ, and DMA-pinned RTOS configurations.
+In this module you will decompose **end-to-end interrupt-to-thread latency**, quantify CPU utilization savings from **scatter-gather DMA offload** versus Programmed I/O (PIO) interrupts, diagnose **DMA cache-coherency** bugs, compute **peak-to-peak control-loop jitter** and **static versus measured WCET pessimism margins**, and reconcile the synthetic hardware-in-the-loop dataset `labs/rtos-jitter-telemetry-synthetic.csv` comparing polling, unpinned IRQ, and DMA-pinned RTOS configurations.
 
 ## Interrupt latency anatomy and top-half / bottom-half splitting
 
@@ -58,9 +58,9 @@ $$
 
 Disabling L1 caches or locking critical code into deterministic Tightly Coupled Memory (TCM/SRAM) raises average runtime yet slashes jitter $J$ dramatically—illustrating why real-time firmware prizes *predictability* over peak average speed.
 
-### 3. Reconciling `data/rtos-jitter-telemetry-synthetic.csv`
+### 3. Reconciling `labs/rtos-jitter-telemetry-synthetic.csv`
 
-Our synthetic benchmark dataset `data/rtos-jitter-telemetry-synthetic.csv` records four replicate trials (`samples = 4`) across three firmware architectures (`polling_baseline`, `irq_unpinned`, and `dma_mlock_rt`), measuring wakeup latency (`latency_us`) and peak-to-peak jitter (`jitter_us`), with every row explicitly tagged `synthetic-original`:
+Our synthetic benchmark dataset `labs/rtos-jitter-telemetry-synthetic.csv` records four replicate trials (`samples = 4`) across three firmware architectures (`polling_baseline`, `irq_unpinned`, and `dma_mlock_rt`), measuring wakeup latency (`latency_us`) and peak-to-peak jitter (`jitter_us`), with every row explicitly tagged `synthetic-original`:
 
 - **`polling_baseline`** (`148.0, 152.0, 156.0, 144.0` $\mu\mathrm{s}$; jitter `62.0, 66.0, 64.0, 68.0` $\mu\mathrm{s}$): mean latency $= 150.0\ \mu\mathrm{s}$, mean jitter $= 65.0\ \mu\mathrm{s}$.
 - **`irq_unpinned`** (`58.0, 62.0, 64.0, 56.0` $\mu\mathrm{s}$; jitter `26.0, 30.0, 28.0, 28.0` $\mu\mathrm{s}$): mean latency $= 60.0\ \mu\mathrm{s}$, mean jitter $= 28.0\ \mu\mathrm{s}$.
