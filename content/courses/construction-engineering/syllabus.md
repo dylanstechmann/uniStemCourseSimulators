@@ -1,8 +1,8 @@
 # Construction Engineering, Structural Systems & Site Infrastructure
 
-**Maturity: partial. Version: 0.4.0.**
+**Maturity: partial. Version: 0.5.0.**
 
-Quantitative civil and construction engineering connecting structural load paths, shallow-foundation bearing capacity, 1D consolidation settlement, reinforced concrete and steel framing, cementitious hydration durability, mass-haul earthwork accounting, site hydrology, building-envelope hygrothermal balances, prefabrication tolerance stacks, rigging stability, CPM scheduling, site utility hydraulics, and earned-value tracking across synthetic models.
+Quantitative civil and construction engineering connecting structural load paths, shallow-foundation bearing capacity, deep-foundation pile capacity, group efficiency, downdrag, 1D consolidation settlement, reinforced concrete and steel framing, cementitious hydration durability, calculation-only concrete absolute-volume proportioning and maturity-based strength estimates, mass-haul earthwork accounting, site hydrology, building-envelope hygrothermal balances, prefabrication tolerance stacks, rigging stability, CPM scheduling, site utility hydraulics, and earned-value tracking across synthetic models.
 
 ## Prerequisites
 
@@ -16,6 +16,7 @@ Statics & Mechanics of Materials and Materials Science are required prerequisite
 - Reconcile bank-loose-compacted earthwork mass-haul ledgers, Rational peak runoff, SCS curve-number retention, Manning open-channel hydraulics, and pressurized pipe/feeder drops.
 - Formulate building-envelope thermal-bridging UA balances, interstitial dew-point checks, prefabrication RSS tolerance stacks, rigging sling amplification, CPM float/crashing, and EVM CPI/SPI forecasts.
 - Audit coupled modular facility candidates and synthetic multi-channel lab traces while enforcing missing-data preservation, inverse model identifiability, and non-licensing boundaries.
+- Analyze deep-foundation pile shaft-base capacity, group efficiency, negative skin friction, and pile-group settlement interaction, and compute synthetic concrete absolute-volume batch proportions and maturity-based strength estimates under explicit non-operational boundaries.
 
 ## Proposed 14-week schedule
 
@@ -34,17 +35,17 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 9 | [Building-Envelope Heat, Moisture, and Ventilation Balances: Thermal Bridges, Dew Point, and ACH](modules/09-building-envelope-hygrothermal-ventilation.md) | 9 | 5 |
 | 10 | [Modular Prefabrication Tolerance Stacks, Rigging Sling Tension, and Crane Stability Margins](modules/10-modular-prefab-tolerances-rigging-cranes.md) | 8 | 5 |
 | 11 | [Critical-Path Scheduling (CPM), Total and Free Float, and Time-Cost Crashing](modules/11-critical-path-scheduling-crashing.md) | 8 | 5 |
-| 12 | [Site Utility Routing and Earned-Value Tracking: Pipe Head Loss, Feeder Drop, and EVM](modules/12-site-utilities-hydraulics-voltage-drop-evm.md); [Virtual Lab: Synthetic Footing Bearing, Concrete Beam Capacity, and Site Runoff Reconciliation](labs/construction-structural-site-lab.md) | 14 | 9 |
+| 12 | [Site Utility Routing and Earned-Value Tracking: Pipe Head Loss, Feeder Drop, and EVM](modules/12-site-utilities-hydraulics-voltage-drop-evm.md); [Deep Foundations: Pile Shaft–Base Capacity, Group Efficiency, Negative Skin Friction, and Group Settlement Interaction](modules/15-deep-foundations-pile-capacity-groups-downdrag.md); [Concrete Mixture Proportioning and Maturity-Based Curing Arithmetic: Absolute-Volume Batches and Nurse–Saul Strength–Maturity Estimates](modules/16-concrete-proportioning-maturity-curing.md); [Virtual Lab: Synthetic Footing Bearing, Concrete Beam Capacity, and Site Runoff Reconciliation](labs/construction-structural-site-lab.md) | 38 | 17 |
 | 13 | [Coupled Modular Facility Multi-Constraint Trade-Offs: Mass, Envelope, Hydrology, and Schedule](modules/13-coupled-modular-facility-tradeoffs.md); [Optional Project Guide: Coupled Modular Facility Design Audit (Ungraded)](assignments/modular-facility-audit-project-guide.md) | 12 | 8 |
 | 14 | [Case Analysis: Load-Path, Bearing-Capacity, and Settlement Identifiability in Modular Sites](modules/14-load-path-settlement-identifiability-case.md) | 7 | 4 |
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.4.0, formative-only): 16 modules/lessons (modules 01–12 deepened to university first-principles KaTeX derivation rigor with quantitative scaling tables and field confounders), 114 public practice items (including 2 three-criterion structured analytic-rubric items added in 0.4.0; numeric preserving 16 seeded `authored-variants-v1` variants, symbolic, interactive graph, data interpretation, multiple-select, and single-choice), 76 retrieval cards, 1 synthetic structural/site CSV lab (`labs/construction-structural-site-lab.md`), 1 optional modular facility audit project guide (`assignments/modular-facility-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative-only practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.5.0, formative-only): 18 modules/lessons (modules 01–12 deepened to university first-principles KaTeX derivation rigor with quantitative scaling tables and field confounders; modules 17–18 added for deep-foundation pile arithmetic and calculation-only concrete proportioning/maturity), 138 public practice items (including 4 structured analytic-rubric items, 3 symbolic items, 3 interactive graph items, 36 seeded `authored-variants-v1` variants across 26 randomized items, data interpretation, multiple-select, and single-choice), 84 retrieval cards, 1 synthetic structural/site CSV lab (`labs/construction-structural-site-lab.md`), 1 optional modular facility audit project guide (`assignments/modular-facility-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative-only practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 
-All structural sections, soil profiles, storm intensities, utility runs, and facility candidates are original synthetic models. Professional Engineering (PE) stamping, municipal building-code or permit approval, OSHA regulatory compliance, contractor bidding or commercialization, operational crane/concrete/weld procedures, and human dosing or clinical claims are explicitly excluded. Workload is unmeasured (`null`) and qualified subject-matter review has not yet been performed.
+All structural sections, soil profiles, pile capacity calculations, concrete batch arithmetic, storm intensities, utility runs, and facility candidates are original synthetic models. Professional Engineering (PE) stamping, municipal building-code or permit approval, site-specific deep-foundation design, field concrete mix recipes or operational curing approvals, OSHA regulatory compliance, contractor bidding or commercialization, operational crane/concrete/weld procedures, and human dosing or clinical claims are explicitly excluded. Workload is unmeasured (`null`) and qualified subject-matter review has not yet been performed.
 
 ## Sources and licensing
 
