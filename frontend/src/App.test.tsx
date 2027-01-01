@@ -64,12 +64,9 @@ describe("startup recovery", () => {
       screen.queryByRole("heading", { name: "Diffusion timescale" }),
     ).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Try again" }));
+    await screen.findByRole("button", { name: "Calculate" }, { timeout: 5000 });
     expect(
-      await screen.findByRole(
-        "heading",
-        { name: "Diffusion timescale" },
-        { timeout: 5000 },
-      ),
+      screen.getByRole("heading", { name: "Diffusion timescale" }),
     ).toBeInTheDocument();
     expect(session).toHaveBeenCalledTimes(2);
     expect(window.location.hash).toBe("#/tools/diffusion");
@@ -101,12 +98,9 @@ describe("startup recovery", () => {
     render(<App />);
 
     // Platform renders while api.sources() is still pending
+    await screen.findByRole("button", { name: "Calculate" }, { timeout: 5000 });
     expect(
-      await screen.findByRole(
-        "heading",
-        { name: "Diffusion timescale" },
-        { timeout: 5000 },
-      ),
+      screen.getByRole("heading", { name: "Diffusion timescale" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Public reader")).toBeInTheDocument();
     expect(screen.queryByRole("alert")).toBeNull();
@@ -117,6 +111,12 @@ describe("startup recovery", () => {
       await Promise.resolve();
     });
 
+    await waitFor(() =>
+      expect(warnSpy).toHaveBeenCalledWith(
+        "Unable to load source registry",
+        503,
+      ),
+    );
     expect(
       screen.queryByRole("heading", {
         name: "Unable to load the learning platform",
@@ -126,7 +126,6 @@ describe("startup recovery", () => {
     expect(
       screen.getByRole("heading", { name: "Diffusion timescale" }),
     ).toBeInTheDocument();
-    expect(warnSpy).toHaveBeenCalledWith("Unable to load source registry", 503);
   });
 });
 
