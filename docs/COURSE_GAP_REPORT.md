@@ -69,9 +69,12 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | mechanical-design | partial | 17 | 51 | 119 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | mechanics-of-materials | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | medicinal-chemistry | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| metallurgy-materials-processing | partial | 14 | 42 | 96 | 56 | 0 | 0 | 0 | 6 | 0 | 0 |
 | microbiology | partial | 17 | 51 | 119 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | microfluidics-lab-on-a-chip | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | molecular-biology | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| molecular-lab-practice | partial | 14 | 42 | 78 | 56 | 0 | 0 | 0 | 8 | 0 | 0 |
+| molecular-oncology | partial | 14 | 42 | 82 | 56 | 0 | 0 | 0 | 6 | 0 | 0 |
 | nanomedicine | partial | 17 | 51 | 120 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | nuclear-engineering | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | nuclear-systems-integration-capstone | partial | 8 | 24 | 52 | 40 | 0 | 0 | 0 | 6 | 0 | 0 |
@@ -82,6 +85,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | optimal-control-state-estimation-robot-manipulation | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | organic-chemistry | partial | 23 | 68 | 155 | 84 | 0 | 0 | 0 | 4 | 0 | 0 |
 | organic-chemistry-2 | partial | 16 | 48 | 112 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
+| pcb-design-fabrication | partial | 14 | 42 | 82 | 56 | 0 | 0 | 0 | 6 | 0 | 0 |
 | pharmacology | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | physical-chemistry | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | physics-em | partial | 28 | 75 | 177 | 95 | 0 | 0 | 0 | 6 | 0 | 0 |
@@ -117,7 +121,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | transport | partial | 25 | 68 | 150 | 85 | 0 | 0 | 0 | 7 | 0 | 0 |
 | water-resources-closed-loop-environmental-engineering | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 
-Totals: 110 packages, 2073 lessons, 6023 objectives, 13858 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 676 course outcomes that no lesson objective links to, 0 that no assessment lists.
+Totals: 114 packages, 2129 lessons, 6191 objectives, 14196 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 702 course outcomes that no lesson objective links to, 0 that no assessment lists.
 
 Each assessment with items lists the course outcomes its own items assess (item, then its tagged lesson objective,
 then that objective's outcome links), and `tools/validate_content.py` rejects an outcome that none of the

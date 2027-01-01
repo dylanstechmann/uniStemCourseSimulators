@@ -58,30 +58,34 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | heat-mass-transfer | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | hvac-cleanrooms-environmental-control | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | immunology | partial | 16 | 48 | 112 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
-| instrumentation-and-sensors | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
-| lab-biosafety | partial | 7 | 24 | 74 | 32 | 0 | 0 | 0 | 4 | 0 | 0 |
-| lab-measurement | partial | 7 | 24 | 74 | 32 | 0 | 0 | 0 | 4 | 0 | 0 |
+| instrumentation-and-sensors | partial | 17 | 51 | 119 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| lab-biosafety | partial | 7 | 24 | 75 | 32 | 0 | 0 | 0 | 4 | 0 | 0 |
+| lab-measurement | partial | 7 | 24 | 75 | 32 | 0 | 0 | 0 | 4 | 0 | 0 |
 | linear-algebra | partial | 22 | 62 | 133 | 79 | 0 | 0 | 0 | 5 | 0 | 0 |
 | machine-learning-autonomous-science | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | mass-spectrometry-proteomics-bioanalytical-instrumentation | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
-| materials-engineering-fabrication | partial | 14 | 42 | 100 | 54 | 0 | 0 | 0 | 14 | 0 | 0 |
+| materials-engineering-fabrication | partial | 14 | 42 | 101 | 54 | 0 | 0 | 0 | 14 | 0 | 0 |
 | materials-science | partial | 14 | 42 | 102 | 54 | 0 | 0 | 0 | 14 | 0 | 0 |
-| mechanical-design | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| mechanical-design | partial | 17 | 51 | 119 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | mechanics-of-materials | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | medicinal-chemistry | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
-| microbiology | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| metallurgy-materials-processing | partial | 14 | 42 | 96 | 56 | 0 | 0 | 0 | 6 | 0 | 0 |
+| microbiology | partial | 17 | 51 | 119 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | microfluidics-lab-on-a-chip | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | molecular-biology | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| molecular-lab-practice | partial | 14 | 42 | 78 | 56 | 0 | 0 | 0 | 8 | 0 | 0 |
+| molecular-oncology | partial | 14 | 42 | 82 | 56 | 0 | 0 | 0 | 6 | 0 | 0 |
 | nanomedicine | partial | 17 | 51 | 120 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | nuclear-engineering | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | nuclear-systems-integration-capstone | partial | 8 | 24 | 52 | 40 | 0 | 0 | 0 | 6 | 0 | 0 |
 | nuclear-thermal-hydraulics-materials | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
-| numerical-methods | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| numerical-methods | partial | 17 | 51 | 119 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | operating-systems-realtime-distributed-lab-computing | partial | 16 | 48 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | optics-photonics-microscopy | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | optimal-control-state-estimation-robot-manipulation | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | organic-chemistry | partial | 23 | 68 | 155 | 84 | 0 | 0 | 0 | 4 | 0 | 0 |
 | organic-chemistry-2 | partial | 16 | 48 | 112 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
+| pcb-design-fabrication | partial | 14 | 42 | 82 | 56 | 0 | 0 | 0 | 6 | 0 | 0 |
 | pharmacology | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | physical-chemistry | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | physics-em | partial | 28 | 75 | 177 | 95 | 0 | 0 | 0 | 6 | 0 | 0 |
@@ -91,7 +95,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | polymer-science-hydrogels-biofabrication-3d-printing | partial | 16 | 48 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | power-electronics-motor-drives-actuation | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | power-systems-lab-energy | partial | 16 | 48 | 112 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
-| precalculus | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| precalculus | partial | 17 | 51 | 119 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | precision-manufacturing-open-hardware-fabrication | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | programming | partial | 28 | 78 | 145 | 93 | 0 | 0 | 0 | 5 | 0 | 0 |
 | protein-engineering-structural-bioinformatics | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
@@ -104,20 +108,20 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | semiconductor-devices-photonics-microfabrication | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | signals-and-systems | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | signals-control | partial | 26 | 76 | 151 | 89 | 0 | 0 | 0 | 6 | 0 | 0 |
-| statics | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| statics | partial | 17 | 51 | 119 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | statics-materials | partial | 25 | 73 | 159 | 91 | 0 | 0 | 0 | 4 | 0 | 0 |
 | statistical-quantum-physics | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | statistics | partial | 31 | 92 | 183 | 108 | 0 | 0 | 0 | 12 | 0 | 0 |
 | stem-cell-biology | partial | 16 | 48 | 114 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
-| structural-design-site-systems | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| structural-design-site-systems | partial | 17 | 51 | 119 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | synthetic-biology-genetic-circuits | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | systems-pharmacology-pkpd-drug-metabolism | partial | 16 | 48 | 121 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | thermodynamics | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
-| tissue-engineered-drug-discovery | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| tissue-engineered-drug-discovery | partial | 17 | 51 | 119 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | transport | partial | 25 | 68 | 150 | 85 | 0 | 0 | 0 | 7 | 0 | 0 |
 | water-resources-closed-loop-environmental-engineering | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 
-Totals: 110 packages, 2073 lessons, 6023 objectives, 13847 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 676 course outcomes that no lesson objective links to, 0 that no assessment lists.
+Totals: 114 packages, 2129 lessons, 6191 objectives, 14196 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 702 course outcomes that no lesson objective links to, 0 that no assessment lists.
 
 Each assessment with items lists the course outcomes its own items assess (item, then its tagged lesson objective,
 then that objective's outcome links), and `tools/validate_content.py` rejects an outcome that none of the
