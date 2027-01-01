@@ -101,6 +101,46 @@ EXPANSION_NUMERIC: dict[str, tuple[float, float]] = {
         (0.154 / (2.0 * math.sin(math.radians(50.0 / 2.0)))) * math.sqrt(2**2 + 0**2 + 0**2),
         0.154 / (2.0 * math.sin(math.radians(50.0 / 2.0))),
     ),
+    "materials-science-15:tight-binding-bandwidth": (
+        4.0 * 0.50,
+        2.0 * 0.50,
+    ),
+    "materials-science-15:zone-boundary-wavevector": (
+        math.pi / 0.40,
+        2.0 * math.pi / 0.40,
+    ),
+    "materials-science-15:group-velocity": (
+        2.0 * (0.50 * 1.602e-19) * 0.40e-9 / 1.0546e-34,
+        (0.50 * 1.602e-19) * 0.40e-9 / 1.0546e-34,
+    ),
+    "materials-science-15:effective-mass-ratio": (
+        1.0546e-34**2 / (2.0 * (0.50 * 1.602e-19) * (0.40e-9) ** 2) / 9.109e-31,
+        1.0546e-34**2 / ((0.50 * 1.602e-19) * (0.40e-9) ** 2) / 9.109e-31,
+    ),
+    "materials-science-15:2d-corner-energy": (
+        4.0 * 0.40,
+        2.0 * 0.40,
+    ),
+    "materials-science-16:symmetric-depletion-width": (
+        2.0 * math.sqrt(1.0e-10 * 0.80 / (1.602e-19 * 1.0e22)) * 1e9,
+        math.sqrt(1.0e-10 * 0.80 / (1.602e-19 * 1.0e22)) * 1e9,
+    ),
+    "materials-science-16:built-in-potential": (
+        0.025 * math.log(1.0e22 * 1.0e22 / 1.0e16**2),
+        0.025 * math.log10(1.0e22 * 1.0e22 / 1.0e16**2),
+    ),
+    "materials-science-16:depletion-capacitance": (
+        0.5 * math.sqrt(1.602e-19 * 1.0e-10 * 1.0e22 / 0.80),
+        math.sqrt(1.602e-19 * 1.0e-10 * 1.0e22 / 0.80),
+    ),
+    "materials-science-16:ideal-diode-current": (
+        2.0e-12 * (math.exp(0.50 / 0.025) - 1.0),
+        2.0e-12 * (0.50 / 0.025),
+    ),
+    "materials-science-16:transistor-current-gain": (
+        6.0e-3 / 50.0e-6,
+        6.0 / 50.0,
+    ),
 }
 
 
@@ -122,7 +162,7 @@ def test_expansion_week_ordering_choices_and_syllabus_alignment():
     assert [w["lesson_ids"] for w in weeks[6:]] == [
         ["materials-science-9"],
         ["materials-science-10"],
-        ["materials-science-11"],
+        ["materials-science-11", "materials-science-15", "materials-science-16"],
         ["materials-science-12"],
         ["materials-science-13"],
         ["materials-science-7"],
@@ -142,5 +182,5 @@ def test_expansion_week_ordering_choices_and_syllabus_alignment():
             assert grade(item, AttemptRequest(response=ans)).score == pytest.approx(item["points"])
             assert grade(item, AttemptRequest(response=[wrong])).score == 0
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.5.1." in syllabus
-    assert "42 objectives, fourteen outcomes, 102 items worth 126 practice points and 54 cards" in syllabus
+    assert "Version: 0.6.0." in syllabus
+    assert "48 objectives, sixteen outcomes, 126 items worth 162 practice points and 62 cards" in syllabus
