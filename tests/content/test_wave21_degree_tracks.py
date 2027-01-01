@@ -145,13 +145,13 @@ def test_wave21_twenty_eight_degree_tracks_schema_order_and_track_group_partitio
     assert mission_projects + discipline_projects == 83
 
 
-def test_all_110_authored_courses_covered_zero_catalog_only_and_wave21_placement():
+def test_all_114_authored_courses_covered_zero_catalog_only_and_wave21_placement():
     curriculum = _read_json(CURRICULUM_PATH)
     courses = _load_courses()
     bench_protocols = list((ROOT / "content/bench/protocols").glob("*.json"))
 
-    assert len(courses) == 110
-    assert len(bench_protocols) == 50
+    assert len(courses) == 114
+    assert len(bench_protocols) == 53
     assert WAVE21_NEW_COURSES <= set(courses)
     assert all(courses[cid]["maturity"] == "partial" for cid in courses)
     assert curriculum["catalog_only"] == []
@@ -422,15 +422,15 @@ def test_degree_tracks_markdown_matches_wave21_counts_tracks_and_all_versions():
     courses = _load_courses()
 
     for expected in (
-        "110 authored partial course packages",
+        "114 authored partial course packages",
         "28 goal-driven degree tracks",
         "4 Interdisciplinary Mission Tracks",
         "24 Focused Discipline Degrees",
         "**83** open-source cost-reducing hands-on projects",
-        "**87** deterministic Study Tools",
-        "**50** stateful Bench Practice simulations",
-        "110/110",
-        "(110 Total)",
+        "**91** deterministic Study Tools",
+        "**53** stateful Bench Practice simulations",
+        "114/114",
+        "(114 Total)",
         "### 3.23 `track-systems-pharmacology-single-cell-longevity-therapeutics`",
         "### 3.24 `track-realtime-systems-polymer-biofabrication-hardware`",
     ):

@@ -146,6 +146,8 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "circuits-2",
       "instrumentation-and-sensors",
       "embedded-systems",
+
+      "pcb-design-fabrication",
     ],
   },
   {
@@ -237,6 +239,8 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "materials-science",
       "structural-design-site-systems",
       "precision-manufacturing-open-hardware-fabrication",
+
+      "metallurgy-materials-processing",
     ],
   },
   {
@@ -540,6 +544,8 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "epigenetics-multiomics-aging-biomarkers",
       "cryobiology-biopreservation-low-temperature-biophysics",
       "plasma-physics-fusion-vacuum-cryogenic-systems",
+
+      "molecular-oncology",
     ],
   },
   {
@@ -639,6 +645,8 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "protein-engineering-structural-bioinformatics",
       "biochemistry",
       "mass-spectrometry-proteomics-bioanalytical-instrumentation",
+
+      "molecular-lab-practice",
     ],
   },
   {
@@ -650,6 +658,8 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "molecular-biology",
       "synthetic-biology-genetic-circuits",
       "genetics",
+
+      "molecular-lab-practice",
     ],
   },
   {
@@ -662,6 +672,8 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "immunology",
       "regenerative-medicine",
       "bioreactors",
+
+      "molecular-oncology",
     ],
   },
 ];

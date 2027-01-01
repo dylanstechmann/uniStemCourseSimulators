@@ -782,7 +782,7 @@ describe("Wave 4 cross-track study tools", () => {
   it("categorizes every tool across the 4 track groups and resolves course-linked tools", () => {
     expect(studyTools).toHaveLength(91);
     expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(
-      110,
+      114,
     );
     const validCategories = new Set(studyToolCategories.map((item) => item.id));
     for (const tool of studyTools) {
@@ -2128,11 +2128,11 @@ describe("Wave 17C-1 new course study tools", () => {
     "water-ro-osmotic-uv-disinfection",
   ];
 
-  it("reaches 91 tools covering 110 courses with strict camelCase field IDs, strict KaTeX, catalog parity, and clean synthetic/limitations copy", () => {
+  it("reaches 91 tools covering 114 courses with strict camelCase field IDs, strict KaTeX, catalog parity, and clean synthetic/limitations copy", () => {
     expect(studyTools).toHaveLength(91);
     expect(studyToolCatalog).toHaveLength(91);
     expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(
-      110,
+      114,
     );
     expect(
       studyTools.map(
@@ -2379,12 +2379,12 @@ describe("Wave 18C-1 new course study tools & equation search index", () => {
     "epigenetics-methylation-gompertz-clock",
   ];
 
-  it("keeps studyToolCatalog (91 tools, 110 courses) and STUDY_TOOL_EQUATIONS in exact sync with strict KaTeX and camelCase fields", () => {
+  it("keeps studyToolCatalog (91 tools, 114 courses) and STUDY_TOOL_EQUATIONS in exact sync with strict KaTeX and camelCase fields", () => {
     expect(studyToolCatalog).toHaveLength(91);
     expect(studyTools).toHaveLength(91);
     expect(
       new Set(studyToolCatalog.flatMap((tool) => tool.courseIds)).size,
-    ).toBe(110);
+    ).toBe(114);
     expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(91);
     for (const tool of studyTools) {
       expect(STUDY_TOOL_EQUATIONS[tool.id]).toBe(tool.equation);
@@ -2652,7 +2652,7 @@ describe("Wave 18C-1 new course study tools & equation search index", () => {
         .filter((entry) => entry.isDirectory())
         .map((entry) => entry.name),
     );
-    expect(diskCourses.size).toBe(110);
+    expect(diskCourses.size).toBe(114);
     expect(studyToolCatalog).toHaveLength(91);
 
     const coveredCourses = new Set<string>();

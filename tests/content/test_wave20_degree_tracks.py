@@ -1,6 +1,6 @@
 """Wave 20B-specific structural, coverage, disclaimer, validator, and documentation regression tests.
 
-Global live catalog totals (28 tracks / 110 courses / 87 tools / 50 benches),
+Global live catalog totals (28 tracks / 114 courses / 91 tools / 53 benches),
 prerequisite DAG acyclicity, track stage monotonicity, global non-credential disclaimers,
 raw exponent/float scans, and global version citations are consolidated in
 tests/content/test_wave21_degree_tracks.py.

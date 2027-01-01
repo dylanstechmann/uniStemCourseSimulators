@@ -245,7 +245,7 @@ describe("benchCatalog parity with content/bench/protocols", () => {
         .filter((entry) => entry.isDirectory())
         .map((entry) => entry.name),
     );
-    expect(diskCourses.size).toBe(110);
+    expect(diskCourses.size).toBe(114);
 
     const coveredCourses = new Set<string>();
     for (const item of benchCatalog) {

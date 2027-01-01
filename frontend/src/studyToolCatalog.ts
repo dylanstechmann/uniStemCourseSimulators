@@ -184,7 +184,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
     chunk: "foundational-math-physics",
     title: "Ohm’s law",
     description: "Calculate current and dissipated power for a resistive load.",
-    courseIds: ["circuits", "physics-em"],
+    courseIds: ["circuits", "physics-em", "pcb-design-fabrication"],
   },
   {
     id: "crystal-diffraction",
@@ -369,6 +369,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
       "mechanics-of-materials",
       "construction-engineering",
       "structural-design-site-systems",
+      "metallurgy-materials-processing",
     ],
   },
   {
@@ -411,6 +412,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
       "medicinal-chemistry",
       "drug-discovery-translation",
       "tissue-engineered-drug-discovery",
+      "molecular-oncology",
     ],
   },
   {
@@ -450,6 +452,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
       "lab-measurement",
       "organic-chemistry-2",
       "biotherapeutic-manufacturing",
+      "molecular-lab-practice",
     ],
   },
   {
@@ -465,6 +468,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
       "physical-chemistry",
       "medicinal-chemistry",
       "biotherapeutic-manufacturing",
+      "metallurgy-materials-processing",
     ],
   },
   {
@@ -474,7 +478,13 @@ export const studyToolCatalog: StudyToolMeta[] = [
     title: "Series RLC impedance & resonance",
     description:
       "Compute resonant frequency, inductive/capacitive reactances, total impedance magnitude and phase, quality factor Q, and −3 dB bandwidth.",
-    courseIds: ["circuits-1", "circuits-2", "analog-electronics", "physics-em"],
+    courseIds: [
+      "circuits-1",
+      "circuits-2",
+      "analog-electronics",
+      "physics-em",
+      "pcb-design-fabrication",
+    ],
   },
   {
     id: "opamp-gain-gbw-margin",
@@ -488,6 +498,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
       "circuits-2",
       "instrumentation-and-sensors",
       "biomedical-engineering-design",
+      "pcb-design-fabrication",
     ],
   },
   {
@@ -728,6 +739,8 @@ export const studyToolCatalog: StudyToolMeta[] = [
       "gene-therapy",
       "biotherapeutic-manufacturing",
       "cell-culture-stem-cell-lab",
+      "molecular-oncology",
+      "molecular-lab-practice",
     ],
   },
   {
