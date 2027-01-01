@@ -11,7 +11,9 @@ export type SchematicGroup =
   | "wave18-power-imaging"
   | "wave19-analytical-control"
   | "wave20-frontier-hardware"
-  | "wave21-frontier-labs";
+  | "wave21-frontier-labs"
+  | "wave22-protein-editing"
+  | "wave22-cell-therapy";
 
 export const SCHEMATIC_GROUP_BY_PROTOCOL: Record<string, SchematicGroup> = {
   // Wave 4–5 & 14D hardware & engineering schematics (6)
@@ -47,16 +49,16 @@ export const SCHEMATIC_GROUP_BY_PROTOCOL: Record<string, SchematicGroup> = {
   "concrete-cylinder-compression-and-rebar-qa-triage": "wave9-engineering",
   "microgrid-inverter-sync-and-relay-triage": "wave9-engineering",
   "enzyme-kinetics-and-uv-vis-unknown-triage": "wave9-engineering",
-  // Wave 10A core science, mechanics, calorimetry, numerical & audit schematics (5)
-  "afm-indentation-and-cell-traction-triage": "wave10-core-science",
+  // Wave 10A core science, mechanics, calorimetry, numerical & audit schematics (4)
   "bomb-calorimetry-and-gas-kinetics-triage": "wave10-core-science",
   "pendulum-gyro-and-forced-oscillator-triage": "wave10-core-science",
   "numerical-ode-stability-and-conditioning-triage": "wave10-core-science",
   "experimental-design-and-governance-audit-triage": "wave10-core-science",
-  // Wave 15C-2 optics/microscopy & microfluidic droplet triage schematics (2)
+  // Wave 15C-2 optics/microscopy, microfluidics & AFM mechanobiology schematics (3)
   "fluorescence-microscope-alignment-and-snr-triage":
     "wave15-optics-microfluidics",
   "microfluidic-droplet-chip-and-bubble-triage": "wave15-optics-microfluidics",
+  "afm-indentation-and-cell-traction-triage": "wave15-optics-microfluidics",
   // Wave 16C-2 lithium-cell EIS & cleanroom HEPA cascade triage schematics (2)
   "battery-eis-and-capacity-fade-triage": "wave16-hardware-energy",
   "cleanroom-hepa-pressure-cascade-triage": "wave16-hardware-energy",
@@ -81,6 +83,12 @@ export const SCHEMATIC_GROUP_BY_PROTOCOL: Record<string, SchematicGroup> = {
   "flow-cytometry-facs-compensation-and-gating-triage": "wave21-frontier-labs",
   "hydrogel-dlp-bioprinter-cure-depth-and-shear-triage": "wave21-frontier-labs",
   "rtos-can-bus-watchdog-and-jitter-triage": "wave21-frontier-labs",
+  // Wave 22C protein purification, CRISPR RNP editing & CAR-T manufacturing schematics (3)
+  "recombinant-protein-purification-and-sds-page-purity-triage":
+    "wave22-protein-editing",
+  "crispr-rnp-electroporation-editing-efficiency-triage":
+    "wave22-protein-editing",
+  "car-t-cell-therapy-manufacturing-release-triage": "wave22-cell-therapy",
 };
 
 export const SCHEMATIC_PROTOCOLS = new Set(

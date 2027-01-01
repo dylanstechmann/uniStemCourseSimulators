@@ -46,11 +46,13 @@ describe("BenchSchematic", () => {
       import("./benchSchematics/wave19AnalyticalControlViews"),
       import("./benchSchematics/wave20FrontierHardwareViews"),
       import("./benchSchematics/wave21FrontierLabsViews"),
+      import("./benchSchematics/wave22ProteinEditingViews"),
+      import("./benchSchematics/wave22CellTherapyViews"),
     ]);
   }, 30_000);
 
-  it("renders nothing for unknown protocols and registers all 50 schematic protocols", () => {
-    expect(SCHEMATIC_PROTOCOLS.size).toBe(50);
+  it("renders nothing for unknown protocols and registers all 53 schematic protocols", () => {
+    expect(SCHEMATIC_PROTOCOLS.size).toBe(53);
     const { container } = render(
       <BenchSchematic run={makeRun("nonexistent-bench-protocol", [])} />,
     );
@@ -8124,10 +8126,162 @@ describe("BenchSchematic", () => {
     oow.unmount();
   });
 
-  it("covers all catalog courses in benchCatalog.ts (including Wave 15–21 courses) and registers schematics for all 50 protocols", () => {
+  it("renders the protein purification SEC trace and SDS-PAGE dimer alert from visible log events", async () => {
+    render(
+      <BenchSchematic
+        run={makeRun(
+          "recombinant-protein-purification-and-sds-page-purity-triage",
+          [
+            {
+              title: "Synthetic recombinant-protein purification bench",
+              rows: [
+                [
+                  "BSL-1 containment & scope",
+                  "VERIFIED (BSL-1 benign lysate, column pressure limits, non-operational sim)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "run_sds_page_and_densitometry",
+              label: "Run SDS-PAGE",
+              params: { acrylamide_pct: 12, dtt_mm: 100 },
+              clock_minutes: 5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "SDS-PAGE monomer 74.2%, dimer 22.4%",
+                  data: {
+                    acrylamide_pct: 12,
+                    dtt_mm: 100,
+                    dtt_valid: true,
+                    monomer_purity_pct: 74.2,
+                    dimer_pct: 22.4,
+                    aggregate_pct: 1.2,
+                    sds_alert: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    expect(
+      await screen.findByRole("img", {
+        name: "Recombinant protein purification & SDS-PAGE schematic",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("SDS-PAGE: dimer 22.4%")).toBeInTheDocument();
+  });
+
+  it("renders the CRISPR heteroduplex trace and low-editing badge from visible log events", async () => {
+    render(
+      <BenchSchematic
+        run={makeRun(
+          "crispr-rnp-electroporation-editing-efficiency-triage",
+          [
+            {
+              title: "Synthetic CRISPR RNP editing bench",
+              rows: [
+                [
+                  "BSL-1 containment & non-clinical scope",
+                  "VERIFIED (BSL-1 benign cells, cuvette electrical safety, non-clinical sim)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "quantify_editing_by_ngs",
+              label: "Quantify editing",
+              params: { ngs_depth: 50000 },
+              clock_minutes: 8,
+              events: [
+                {
+                  kind: "readout",
+                  text: "NGS editing 18.2% at 50000 reads",
+                  data: {
+                    editing_pct: 18.2,
+                    ngs_depth: 50000,
+                    depth_valid: true,
+                    ngs_alert: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    expect(
+      await screen.findByRole("img", {
+        name: "CRISPR RNP electroporation & editing schematic",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Editing: 18.2%")).toBeInTheDocument();
+  });
+
+  it("renders the CAR-T expansion curve and release out-of-specification alert from visible log events", async () => {
+    render(
+      <BenchSchematic
+        run={makeRun(
+          "car-t-cell-therapy-manufacturing-release-triage",
+          [
+            {
+              title: "Synthetic CAR-T manufacturing awareness suite",
+              rows: [
+                [
+                  "Scope, gowning & waste segregation",
+                  "VERIFIED (non-operational scope, gowning, benign cells & model vector)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "run_release_awareness_panel",
+              label: "Run release panel",
+              params: {},
+              clock_minutes: 12,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Release panel sterility positive",
+                  data: {
+                    sterility_positive: true,
+                    endotoxin_eu_ml: 1.8,
+                    vector_copy_number: 2.4,
+                    viability_pct: 88.0,
+                    oos_fields: ["sterility"],
+                    release_pass: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    expect(
+      await screen.findByRole("img", {
+        name: "CAR-T manufacturing & release-awareness schematic",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Release: OOS (sterility)")).toBeInTheDocument();
+    expect(
+      screen.getByText("Sterility POSITIVE — hold batch."),
+    ).toBeInTheDocument();
+  });
+
+  it("covers all catalog courses in benchCatalog.ts (including Wave 15–22 courses) and registers schematics for all 53 protocols", () => {
     expect(benchCategories.map((c) => c.id)).toContain("core-science");
     expect(benchCategories).toHaveLength(5);
-    expect(benchCatalog).toHaveLength(50);
+    expect(benchCatalog).toHaveLength(53);
 
     for (const proto of benchCatalog) {
       expect(SCHEMATIC_PROTOCOLS.has(proto.id)).toBe(true);
@@ -8198,7 +8352,7 @@ describe("BenchSchematic", () => {
     const schematicFiles = readdirSync(schematicsDir)
       .filter((file) => /\.(?:ts|tsx)$/.test(file) && file !== "registry.ts")
       .sort();
-    expect(schematicFiles.length).toBeGreaterThanOrEqual(15);
+    expect(schematicFiles.length).toBeGreaterThanOrEqual(17);
     const hexColorPattern = /#[0-9a-fA-F]{3,8}\b/g;
     const legacyHelperPattern = /\b(?:fillFor|strokeFor)\b/g;
 
