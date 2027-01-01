@@ -475,3 +475,11 @@ Wave 23 added `25` link-only registry records (`1,305` total) and used no third-
 - **`statistics` (`0.11.0`, 2 sources):** `mit-ocw-statistics-continuous-priors` and `mit-ocw-statistics-mle` (MIT OpenCourseWare 18.05 class readings, link-only technical references for lessons 30–31). No reading, problem, dataset, figure or table is copied or adapted.
 
 `lab-measurement` `0.5.0` reuses the existing `lab-chemistry-mit-5310` link-only comparator and introduces no new record. Where a shared source is reused by a new lesson, its legacy record is left unchanged so earlier exact-equality provenance checks keep their original module lists.
+
+## Wave 24 New Source (statistical-quantum-physics 0.5.0, 2027-01-01)
+
+Wave 24 added `1` link-only registry record (`1,306` total) and used no third-party text, figure, table, question or dataset. The other four deepened packages (`physical-chemistry` `0.5.0`, `immunology` `0.4.0`, `numerical-methods` `0.5.0` and `materials-science` `0.6.0`) introduced no new sources and reuse their existing link-only records unchanged.
+
+- **`statistical-quantum-physics` (`0.5.0`, 1 source):** `statistical-quantum-physics-ref-mit-8-06-spring-2018-notes` (MIT OCW 8.06 Quantum Physics III, Spring 2018 lecture notes; link-only comparator for lessons 18–19 on angular-momentum addition/Clebsch–Gordan coefficients and fine structure/Fermi's golden rule). It carries linking-only permissions, `checksum: null`, `imported_assets: []`, and `mapped_courses` is exactly `["statistical-quantum-physics"]`.
+
+No third-party text, figure, problem or dataset was imported; the new lessons, questions, worked examples and synthetic values are original.
