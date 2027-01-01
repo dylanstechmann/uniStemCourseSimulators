@@ -801,6 +801,86 @@
         "numerical-methods-16-objective-3"
       ],
       "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-17-card-1",
+      "lesson_id": "numerical-methods-17",
+      "front": "CSC/CSR three-array slot count",
+      "back": "For an n×n sparse matrix with nnz nonzeros, standard CSC or CSR stores 2·nnz + n + 1 total entries across values, index array, and n+1 pointers.",
+      "objective_ids": [
+        "numerical-methods-17-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-17-card-2",
+      "lesson_id": "numerical-methods-17",
+      "front": "Elimination graph and fill-in",
+      "back": "Eliminating vertex v in a symmetric pattern graph connects its remaining neighbors into a clique; every newly added neighbor edge is a fill edge, and nnz(L) = n + |E| + fill.",
+      "objective_ids": [
+        "numerical-methods-17-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-17-card-3",
+      "lesson_id": "numerical-methods-17",
+      "front": "Symbolic elimination tree",
+      "back": "For natural ordering, parent(j) = min{i > j : L_ij ≠ 0} is the smallest higher-index neighbor of j in the filled graph; the tree encodes column dependencies.",
+      "objective_ids": [
+        "numerical-methods-17-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-17-card-4",
+      "lesson_id": "numerical-methods-17",
+      "front": "Fill-reducing orderings on synthetic grids",
+      "back": "Natural row-major m×m grid ordering has bandwidth m and O(n^(3/2)) Cholesky fill; RCM, greedy AMD, and separator-last nested dissection reduce fill, with topology-dependent results (synthetic 4×4 grid: 27 natural vs 18 AMD/ND).",
+      "objective_ids": [
+        "numerical-methods-17-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-18-card-1",
+      "lesson_id": "numerical-methods-18",
+      "front": "Arnoldi decomposition",
+      "back": "Arnoldi builds orthonormal V_m with q1 = r0/beta and A V_m = V_(m+1) Hbar_m, where Hbar_m is upper Hessenberg and h_(j+1,j) = ||w_perp||_2 is the subdiagonal entry.",
+      "objective_ids": [
+        "numerical-methods-18-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-18-card-2",
+      "lesson_id": "numerical-methods-18",
+      "front": "GMRES least-squares problem",
+      "back": "GMRES minimizes ||b - A(x0 + V_m y)||_2 = ||beta e1 - Hbar_m y||_2; the residual norm is monotone nonincreasing and full GMRES reaches zero within n exact-arithmetic steps.",
+      "objective_ids": [
+        "numerical-methods-18-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-18-card-3",
+      "lesson_id": "numerical-methods-18",
+      "front": "Restarted GMRES(m) tradeoff",
+      "back": "GMRES(m) discards the Krylov basis every m steps, bounding memory at O(mn) but losing full-GMRES optimality and risking stagnation; if each cycle contracts by rho, c cycles give ratio rho^c.",
+      "objective_ids": [
+        "numerical-methods-18-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "numerical-methods-18-card-4",
+      "lesson_id": "numerical-methods-18",
+      "front": "CG vs GMRES applicability",
+      "back": "CG requires SPD A and minimizes A-norm error; GMRES handles nonsymmetric A and minimizes residual norm. Applying CG to A^T A restores SPD but squares the condition number kappa(A^T A) = kappa(A)^2.",
+      "objective_ids": [
+        "numerical-methods-18-objective-3"
+      ],
+      "license": "CC-BY-4.0"
     }
   ]
 }

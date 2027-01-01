@@ -1,4 +1,4 @@
-"""Numerical Methods 0.2.0 package validation, provenance, CSV & independent recalculations."""
+"""Numerical Methods 0.5.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -73,6 +73,90 @@ def _fixed_point_cube_root(offset: float) -> float:
     for _ in range(100):
         x = (offset + x) ** (1.0 / 3.0)
     return x
+
+
+def _grid_edges(rows: int, cols: int) -> set[tuple[int, int]]:
+    def vid(r: int, c: int) -> int:
+        return r * cols + c + 1
+
+    edges: set[tuple[int, int]] = set()
+    for r in range(rows):
+        for c in range(cols):
+            if r + 1 < rows:
+                edges.add(tuple(sorted((vid(r, c), vid(r + 1, c)))))
+            if c + 1 < cols:
+                edges.add(tuple(sorted((vid(r, c), vid(r, c + 1)))))
+    return edges
+
+
+def _fill_edges(n: int, edges: set[tuple[int, int]], order: list[int] | None = None) -> int:
+    active = {frozenset(edge) for edge in edges}
+    fill = 0
+    for vertex in order if order is not None else range(1, n + 1):
+        neighbors = sorted({u for edge in active if vertex in edge for u in edge if u != vertex})
+        for i, a in enumerate(neighbors):
+            for b in neighbors[i + 1 :]:
+                key = frozenset((a, b))
+                if key not in active:
+                    active.add(key)
+                    fill += 1
+        active = {edge for edge in active if vertex not in edge}
+    return fill
+
+
+def _matvec(matrix: list[list[float]], vector: list[float]) -> list[float]:
+    return [sum(a * b for a, b in zip(row, vector)) for row in matrix]
+
+
+def _dot(a: list[float], b: list[float]) -> float:
+    return sum(x * y for x, y in zip(a, b))
+
+
+def _norm(a: list[float]) -> float:
+    return math.sqrt(_dot(a, a))
+
+
+def _arnoldi_first_h21(matrix: list[list[float]], q1: list[float]) -> tuple[float, float]:
+    w = _matvec(matrix, q1)
+    h11 = _dot(q1, w)
+    perp = [wi - h11 * q1i for wi, q1i in zip(w, q1)]
+    return h11, _norm(perp)
+
+
+def _solve_linear(matrix: list[list[float]], rhs: list[float]) -> list[float]:
+    size = len(matrix)
+    aug = [row[:] + [rhs[i]] for i, row in enumerate(matrix)]
+    for col in range(size):
+        pivot = max(range(col, size), key=lambda row: abs(aug[row][col]))
+        aug[col], aug[pivot] = aug[pivot], aug[col]
+        diag = aug[col][col]
+        aug[col] = [value / diag for value in aug[col]]
+        for row in range(size):
+            if row != col:
+                factor = aug[row][col]
+                aug[row] = [a - factor * b for a, b in zip(aug[row], aug[col])]
+    return [aug[row][-1] for row in range(size)]
+
+
+def _gmres_ls_residual(hessenberg: list[list[float]], g: list[float]) -> float:
+    cols = len(hessenberg[0])
+    normal = [
+        [
+            sum(hessenberg[row][i] * hessenberg[row][j] for row in range(len(hessenberg)))
+            for j in range(cols)
+        ]
+        for i in range(cols)
+    ]
+    rhs = [
+        sum(hessenberg[row][i] * g[row] for row in range(len(hessenberg)))
+        for i in range(cols)
+    ]
+    y = _solve_linear(normal, rhs)
+    residual = [
+        g[row] - sum(hessenberg[row][col] * y[col] for col in range(cols))
+        for row in range(len(hessenberg))
+    ]
+    return _norm(residual)
 
 
 def expected_numeric_map() -> dict[str, tuple[float, str]]:
@@ -223,6 +307,22 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
         f"{CID}-15:ftcs-dt-max": (dt_ftcs15, "s"),
         f"{CID}-16:degen-m1-fine": (e1_16 * 1e3, ""),
         f"{CID}-16:degen-ratio": (e1_16 / e2_16, ""),
+        # L17 sparse storage, elimination fill, symbolic fill
+        f"{CID}-17:csc-storage-slots": (2.0 * 14.0 + 6.0 + 1.0, ""),
+        f"{CID}-17:grid-natural-fill": (_fill_edges(9, _grid_edges(3, 3)), ""),
+        f"{CID}-17:nnz-cholesky-factor": (
+            9.0 + len(_grid_edges(3, 3)) + _fill_edges(9, _grid_edges(3, 3)),
+            "",
+        ),
+        f"{CID}-17:grid-bandwidth": (12.0, ""),
+        # L18 Arnoldi/GMRES
+        f"{CID}-18:arnoldi-subdiagonal": (
+            _arnoldi_first_h21([[4.0, 1.0, 0.0], [-1.0, 3.0, 1.0], [0.0, -1.0, 2.0]], [1.0, 0.0, 0.0])[1],
+            "",
+        ),
+        f"{CID}-18:gmres-one-step-residual": (1.0 * 1.0 / math.hypot(4.0, 1.0), ""),
+        f"{CID}-18:gmres-restart-cycles": (math.ceil(150.0 / 20.0), ""),
+        f"{CID}-18:gmres-restart-contraction": (0.40**4, ""),
     }
 
 
@@ -282,6 +382,20 @@ def expected_variant_map() -> dict[tuple[str, str], tuple[float, str]]:
         (f"{CID}-15:ftcs-dt-max", "ftcs-02"): ((0.50 * (0.010**2)) / 2.5e-4, "s"),
         (f"{CID}-16:degen-m1-fine", "m1-02"): (1.0 * (0.020**2) * 1e3, ""),
         (f"{CID}-16:degen-ratio", "ratio-02"): ((1.0 * (0.020**2)) / (625.0 * (0.020**4)), ""),
+        (f"{CID}-17:csc-storage-slots", "csc-02"): (2.0 * 21.0 + 8.0 + 1.0, ""),
+        (f"{CID}-17:grid-natural-fill", "fill-02"): (_fill_edges(8, _grid_edges(2, 4)), ""),
+        (f"{CID}-17:nnz-cholesky-factor", "nnz-02"): (
+            8.0 + len(_grid_edges(2, 4)) + _fill_edges(8, _grid_edges(2, 4)),
+            "",
+        ),
+        (f"{CID}-17:grid-bandwidth", "bw-02"): (20.0, ""),
+        (f"{CID}-18:arnoldi-subdiagonal", "arnoldi-02"): (
+            _arnoldi_first_h21([[5.0, 2.0, 0.0], [-2.0, 4.0, 1.0], [0.0, -1.0, 3.0]], [1.0, 0.0, 0.0])[1],
+            "",
+        ),
+        (f"{CID}-18:gmres-one-step-residual", "gmres-02"): (1.0 * 4.0 / math.hypot(3.0, 4.0), ""),
+        (f"{CID}-18:gmres-restart-cycles", "restart-02"): (math.ceil(120.0 / 25.0), ""),
+        (f"{CID}-18:gmres-restart-contraction", "restart-contract-02"): (0.20**3, ""),
     }
 
 
@@ -413,23 +527,44 @@ def expected_di_map() -> dict[str, dict[str, object]]:
             "rf32_val": 1.8e7 * (2.0 ** (-24)),
             "mms_probe": "0",
         },
+        f"{CID}-17:ordering-fill-table": {
+            "nnz_l_4x4_amd": 16.0 + 24.0 + 18.0,
+            "fill_ratio_4x4": 27.0 / 18.0,
+            "rcm_fill_avoided_ladder": 16.0 - 4.0,
+            "ordering_diag": "0",
+        },
+        f"{CID}-18:cg-gmres-comparison-table": {
+            "gmres_k2_residual": _gmres_ls_residual(
+                [[4.0, -1.0], [1.0, 3.0], [0.0, 1.0]], [1.0, 0.0, 0.0]
+            ),
+            "cg_bound_k2": 2.0
+            * ((math.sqrt(3.6408) - 1.0) / (math.sqrt(3.6408) + 1.0)) ** 2,
+            "gmres_cg_ratio_k2": _gmres_ls_residual(
+                [[4.0, -1.0], [1.0, 3.0], [0.0, 1.0]], [1.0, 0.0, 0.0]
+            )
+            / (
+                2.0
+                * ((math.sqrt(3.6408) - 1.0) / (math.sqrt(3.6408) + 1.0)) ** 2
+            ),
+            "cg_validity_diag": "0",
+        },
     }
 
 
 def test_numerical_methods_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.4.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.5.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
     assert MANIFEST["prerequisites"]["course_ids"] == ["programming", "calculus-2", "linear-algebra"]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["statistics"]
-    assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
-    assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 119 and len(CARDS) == 80 and len(CASES) == 6
-    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert len(MANIFEST["modules"]) == 19 and len(MANIFEST["duration"]["weeks"]) == 14
+    assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 57
+    assert len(BANK) == 141 and len(CARDS) == 88 and len(CASES) == 6
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 4
     assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
-    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 1
-    assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 34
+    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 3
+    assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 42
 
     expected_sources = {
         "numerical-methods-ref-mit-2086",
@@ -638,3 +773,47 @@ def test_numerical_methods_csv_traces_rehearsal_and_project_candidates():
     for cid in ("P_NM1", "P_NM2", "P_NM3", "P_NM4"):
         assert cid in guide
     assert "0.640" in guide
+
+
+def test_numerical_methods_sparse_storage_fill_and_arnoldi_gmres_arithmetic():
+    edges33 = _grid_edges(3, 3)
+    edges24 = _grid_edges(2, 4)
+    assert len(edges33) == 12 and len(edges24) == 10
+    assert _fill_edges(9, edges33) == 8
+    assert _fill_edges(8, edges24) == 9
+    assert _fill_edges(10, _grid_edges(2, 5)) == 16
+    assert _fill_edges(16, _grid_edges(4, 4)) == 27
+    assert _fill_edges(9, edges33, [1, 3, 7, 9, 2, 4, 5, 6, 8]) == 5
+    assert 9 + len(edges33) + _fill_edges(9, edges33) == 29
+    assert 9 + len(edges33) + 5 == 26
+    assert 4 * 4 + len(_grid_edges(4, 4)) + 18 == 58
+    assert BANK[f"{CID}-17:csc-storage-slots"]["solution_spec"]["answer"] == 35
+    assert BANK[f"{CID}-17:nnz-cholesky-factor"]["solution_spec"]["answer"] == 29
+    assert BANK[f"{CID}-17:grid-natural-fill"]["solution_spec"]["answer"] == 8
+    symbolic = BANK[f"{CID}-17:csc-storage-expression"]["solution_spec"]
+    assert symbolic["expression"] == "2 * nnz + n + 1"
+
+    matrix = [[4.0, 1.0, 0.0], [-1.0, 3.0, 1.0], [0.0, -1.0, 2.0]]
+    h11, h21 = _arnoldi_first_h21(matrix, [1.0, 0.0, 0.0])
+    assert h11 == pytest.approx(4.0) and h21 == pytest.approx(1.0)
+    assert BANK[f"{CID}-18:arnoldi-subdiagonal"]["solution_spec"]["answer"] == pytest.approx(1.0)
+    assert BANK[f"{CID}-18:gmres-one-step-residual"]["solution_spec"]["answer"] == pytest.approx(
+        1.0 / math.sqrt(17.0), abs=1e-4
+    )
+    assert _gmres_ls_residual([[4.0, -1.0], [1.0, 3.0], [0.0, 1.0]], [1.0, 0.0, 0.0]) == pytest.approx(
+        1.0 / math.sqrt(186.0), abs=1e-6
+    )
+    assert BANK[f"{CID}-18:gmres-restart-cycles"]["solution_spec"]["answer"] == 8
+    assert BANK[f"{CID}-18:gmres-restart-contraction"]["solution_spec"]["answer"] == pytest.approx(0.0256)
+
+
+def test_numerical_methods_structured_items_grade():
+    structured = [q for q in BANK.values() if q["type"] == "structured"]
+    assert len(structured) == 3
+    for item in structured:
+        response = {spec["id"]: str(spec["answer"]) for spec in item["solution_spec"]["field_specs"]}
+        assert grade(item, AttemptRequest(response=response)).correct, item["id"]
+        first = next(iter(response))
+        field = next(f for f in item["response_fields"] if f["id"] == first)
+        bad = str((int(response[first]) + 1) % len(field["options"]))
+        assert not grade(item, AttemptRequest(response={**response, first: bad})).correct, item["id"]
