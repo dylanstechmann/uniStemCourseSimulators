@@ -224,6 +224,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
       "materials-engineering-fabrication",
       "chemical-process-design-scale-up",
       "lab-quality-systems",
+      "systems-reliability-safety-engineering",
     ],
   },
   {
@@ -572,6 +573,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
       "engineering-design-experimental-methods",
       "biomedical-engineering-design",
       "drug-discovery-translation",
+      "systems-reliability-safety-engineering",
     ],
   },
   {

@@ -125,6 +125,16 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "secondary_zones": ("bio-lab", "neonatal-support-research"),
         "rationale": "Thermodynamics, fluid flow, heat transfer, and oxygen diffusion-reaction modeling.",
     },
+    "systems-reliability-safety-engineering": {
+        "primary_zone": "life-support",
+        "secondary_zones": ("fabrication-yard", "robotics-bay", "bio-lab"),
+        "rationale": (
+            "Reliability, availability, maintainability and safety evidence analysis supports "
+            "facility/life-support utility assurance, fabrication-yard equipment assurance, "
+            "robotics-bay automation safety evidence and bio-lab quality/equipment assurance, "
+            "with explicit non-certification and non-release limits."
+        ),
+    },
     # farm (rural-florida-agriculture)
     "agriculture-construction-habitats": {
         "primary_zone": "farm",

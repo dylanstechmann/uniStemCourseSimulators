@@ -424,6 +424,7 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "computational-biology-bioinformatics",
       "machine-learning-autonomous-science",
       "epigenetics-multiomics-aging-biomarkers",
+      "systems-reliability-safety-engineering",
     ],
   },
   {
