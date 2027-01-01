@@ -1,4 +1,4 @@
-"""Statistical Mechanics & Quantum Physics 0.4.0 package validation, provenance, CSV & independent recalculations."""
+"""Statistical Mechanics & Quantum Physics 0.5.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -55,6 +55,8 @@ ZETA_3_2 = 2.612375348685488
 LAMBDA_C = H_J / (ME * C)
 RY_EV = 13.605693122994
 A0_NM = 0.0529177210903
+ALPHA_FS = 1.0 / 137.036
+HBAR_EV_S = 6.582119569e-16
 
 
 def load_csv(relative: str) -> list[dict[str, str]]:
@@ -263,6 +265,17 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
         f"{CID}-15:tunnel-thermionic-crossover": (t_cross15, "K"),
         f"{CID}-16:discrim-m1-cv": (cv1_4, "J/(mol*K)"),
         f"{CID}-16:discrim-m2-delta": (abs(cv2_4 - cv1_4), "J/(mol*K)"),
+        f"{CID}-18:singlet-triplet-overlap": (-0.75, ""),
+        f"{CID}-18:cg-l1s-half-probability": (2.0 / 3.0, ""),
+        f"{CID}-18:coupled-degeneracy-count": (15.0, ""),
+        f"{CID}-18:cg-lz-expectation": (1.0 / 3.0, ""),
+        f"{CID}-18:jmin-l2-s3half": (0.5, ""),
+        f"{CID}-19:fs-ls-expectation": (0.5, ""),
+        f"{CID}-19:fs-hydrogenic-shift": (-11.32064981232452, ""),
+        f"{CID}-19:fs-hydrogenic-splitting": (45.28259924929808, ""),
+        f"{CID}-19:golden-rule-rate": (477291945.34627473 / 1e8, ""),
+        f"{CID}-19:golden-rule-lifetime": (1.0 / 477291945.34627473 * 1e9, ""),
+        f"{CID}-19:dos-spin-degenerate": (6.812175895709506, ""),
     }
 
 
@@ -315,6 +328,14 @@ def expected_variant_map() -> dict[tuple[str, str], tuple[float, str]]:
             "K",
         ),
         (f"{CID}-16:discrim-m1-cv", "m1-02"): (1.50e-3 * 3.0 + 1.00e-4 * 27.0, "J/(mol*K)"),
+        (f"{CID}-18:singlet-triplet-overlap", "triplet-m0"): (0.25, ""),
+        (f"{CID}-18:cg-l1s-half-probability", "j-half-prob"): (1.0 / 3.0, ""),
+        (f"{CID}-18:cg-lz-expectation", "j-half-lz"): (2.0 / 3.0, ""),
+        (f"{CID}-19:fs-ls-expectation", "j-half-ls"): (-1.0, ""),
+        (f"{CID}-19:fs-hydrogenic-shift", "n2-j-half"): (-56.603249061622606, ""),
+        (f"{CID}-19:fs-hydrogenic-splitting", "z2-splitting"): (724.5215879887693, ""),
+        (f"{CID}-19:golden-rule-rate", "double-rho"): (954583890.6925495 / 1e8, ""),
+        (f"{CID}-19:dos-spin-degenerate", "dos-e4"): (13.624351791419013, ""),
     }
 
 
@@ -433,11 +454,22 @@ def expected_di_map() -> dict[str, dict[str, object]]:
             "arrhenius_eg": 2.0 * KB_EV * 600.0,
             "tunnel_probe": "0",
         },
+        f"{CID}-18:cg-l1s-coupling-table": {
+            "lz_hbar": 1.0 / 3.0,
+            "sz_hbar": 1.0 / 6.0,
+            "sum_m_rule": "0",
+        },
+        f"{CID}-19:golden-rule-branching-table": {
+            "total_rate_1e8": 4.8,
+            "lifetime_ns": (1.0 / 4.8e8) * 1e9,
+            "branch1": 2.0 / 3.0,
+            "rate_proportionality": "0",
+        },
     }
 
 
 def test_statistical_quantum_physics_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.4.1", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.5.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -452,14 +484,16 @@ def test_statistical_quantum_physics_package_structure_provenance_and_exclusions
         "numerical-methods",
         "physical-chemistry",
     ]
-    assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
-    assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 120 and len(CARDS) == 80 and len(CASES) == 6
-    assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
+    assert len(MANIFEST["modules"]) == 19 and len(MANIFEST["duration"]["weeks"]) == 14
+    assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 57
+    assert len(MANIFEST["assessments"]) == 21
+    assert len(BANK) == 144 and len(CARDS) == 88 and len(CASES) == 6
+    assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 25
     assert {qid for qid, q in BANK.items() if q["type"] == "structured"} == {
         f"{CID}-10:barrier-tunneling-wkb-resonance-audit-structured",
         f"{CID}-14:density-matrix-entropy-carrier-audit-structured",
+        f"{CID}-18:cg-coupling-audit-structured",
+        f"{CID}-19:fs-golden-rule-audit-structured",
     }
     for assessment in MANIFEST["assessments"]:
         if assessment["question_ids"]:
@@ -469,10 +503,14 @@ def test_statistical_quantum_physics_package_structure_provenance_and_exclusions
     assert {qid for qid, q in BANK.items() if q["type"] == "symbolic"} == {
         f"{CID}-8:symbolic-well-transition-ratio",
         f"{CID}-2:symbolic-excited-population",
+        f"{CID}-18:symbolic-ls-coupling",
+        f"{CID}-19:fs-spin-orbit-splitting-symbolic",
     }
     assert {qid for qid, q in BANK.items() if q["type"] == "graph"} == {
         f"{CID}-8:square-well-energy-graph",
         f"{CID}-6:fermi-dirac-occupancy-graph",
+        f"{CID}-18:cg-l1s-probability-graph",
+        f"{CID}-19:fs-fine-structure-graph",
     }
 
     actual_numeric_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}
@@ -489,6 +527,7 @@ def test_statistical_quantum_physics_package_structure_provenance_and_exclusions
         "statistical-quantum-physics-ref-mit-8-04-spring-2016-notes",
         "statistical-quantum-physics-ref-mit-8-05-fall-2013-syllabus",
         "statistical-quantum-physics-ref-mit-8-05-fall-2013-notes",
+        "statistical-quantum-physics-ref-mit-8-06-spring-2018-notes",
         "statistical-quantum-physics-ref-openstax-uphy3-ch6",
         "statistical-quantum-physics-ref-openstax-uphy3-ch7",
         "statistical-quantum-physics-ref-openstax-uphy3-ch8",
@@ -708,6 +747,16 @@ def test_statistical_quantum_physics_csv_traces_rehearsal_and_project_candidates
             "1 / (1 + 1 / (g * w))",
             "(g * w) / (1 - g * w)",
         ),
+        (
+            f"{CID}-18:symbolic-ls-coupling",
+            "j * (j + 1) / 2 - l * (l + 1) / 2 - 3 / 8",
+            "j * (j + 1) - l * (l + 1) - 3 / 4",
+        ),
+        (
+            f"{CID}-19:fs-spin-orbit-splitting-symbolic",
+            "(2 * l + 1) / 2",
+            "2 * l + 1",
+        ),
     ],
 )
 def test_statistical_quantum_physics_symbolic_items_grade(
@@ -726,6 +775,8 @@ def test_statistical_quantum_physics_symbolic_items_grade(
     [
         f"{CID}-8:square-well-energy-graph",
         f"{CID}-6:fermi-dirac-occupancy-graph",
+        f"{CID}-18:cg-l1s-probability-graph",
+        f"{CID}-19:fs-fine-structure-graph",
     ],
 )
 def test_statistical_quantum_physics_graph_items_grade(qid: str):
@@ -745,11 +796,89 @@ def test_statistical_quantum_physics_graph_items_grade(qid: str):
     assert not res_bad.correct and res_bad.score == 0, qid
 
 
+def test_statistical_quantum_physics_cg_fine_structure_and_golden_rule_arithmetic():
+    cg_high = math.sqrt(2.0 / 3.0)
+    cg_low = math.sqrt(1.0 / 3.0)
+    assert cg_high**2 + cg_low**2 == pytest.approx(1.0)
+    assert cg_high * cg_low - cg_low * cg_high == pytest.approx(0.0)
+    assert (4.0 * 0.5 + 2.0 * (-1.0)) == pytest.approx(0.0)
+    assert BANK[f"{CID}-18:cg-l1s-half-probability"]["solution_spec"]["answer"] == pytest.approx(
+        cg_high**2
+    )
+    assert BANK[f"{CID}-18:singlet-triplet-overlap"]["solution_spec"]["answer"] == pytest.approx(
+        -3.0 / 4.0
+    )
+    assert BANK[f"{CID}-18:cg-lz-expectation"]["solution_spec"]["answer"] == pytest.approx(
+        cg_low**2
+    )
+    assert BANK[f"{CID}-18:coupled-degeneracy-count"]["solution_spec"]["answer"] == pytest.approx(
+        5.0 * 3.0
+    )
+
+    def fine_structure_ev(n: int, j: float, z: int = 1) -> float:
+        return -(z**4 * ALPHA_FS**2 * RY_EV / n**3) * (
+            1.0 / (j + 0.5) - 3.0 / (4.0 * n)
+        )
+
+    e32_uev = fine_structure_ev(2, 1.5) * 1e6
+    e12_uev = fine_structure_ev(2, 0.5) * 1e6
+    splitting_uev = (fine_structure_ev(2, 1.5) - fine_structure_ev(2, 0.5)) * 1e6
+    assert BANK[f"{CID}-19:fs-hydrogenic-shift"]["solution_spec"]["answer"] == pytest.approx(
+        e32_uev, abs=0.05
+    )
+    assert BANK[f"{CID}-19:fs-hydrogenic-splitting"]["solution_spec"]["answer"] == pytest.approx(
+        splitting_uev, abs=0.2
+    )
+    assert splitting_uev == pytest.approx(
+        (fine_structure_ev(2, 1.5, z=2) - fine_structure_ev(2, 0.5, z=2)) * 1e6 / 16.0, abs=0.2
+    )
+    assert -e12_uev == pytest.approx(56.603249061622606, abs=0.2)
+    for n, j in ((3, 0.5), (3, 1.5), (3, 2.5)):
+        expected_uev = abs(fine_structure_ev(n, j) * 1e6)
+        assert expected_uev == pytest.approx(
+            {0.5: 20.126, 1.5: 6.709, 2.5: 2.236}[j], abs=0.01
+        )
+
+    rate = (2.0 * math.pi / HBAR_EV_S) * (1.00e-8) ** 2 * 5.00e8
+    assert BANK[f"{CID}-19:golden-rule-rate"]["solution_spec"]["answer"] == pytest.approx(
+        rate / 1e8, abs=0.01
+    )
+    assert BANK[f"{CID}-19:golden-rule-lifetime"]["solution_spec"]["answer"] == pytest.approx(
+        1e9 / rate, abs=0.01
+    )
+    assert (HBAR_EV_S * rate * 1e6) == pytest.approx(0.314159, abs=0.001)
+    two_channel_rate = 3.20e8 + 1.60e8
+    assert BANK[f"{CID}-19:golden-rule-branching-table"]["solution_spec"]["field_specs"][0][
+        "answer"
+    ] == pytest.approx(two_channel_rate / 1e8)
+    assert BANK[f"{CID}-19:golden-rule-branching-table"]["solution_spec"]["field_specs"][1][
+        "answer"
+    ] == pytest.approx(1e9 / two_channel_rate, abs=0.01)
+
+    e_j = 1.00 * E_J
+    k = math.sqrt(2.0 * ME * e_j) / HBAR_J
+    rho_per_ev = (2.0 * 1.00e-27 * ME * k / (2.0 * math.pi**2 * HBAR_J**2)) * E_J
+    assert BANK[f"{CID}-19:dos-spin-degenerate"]["solution_spec"]["answer"] == pytest.approx(
+        rho_per_ev, abs=0.02
+    )
+
+    reading_18 = (
+        COURSE / "modules/16-addition-of-angular-momenta-clebsch-gordan.md"
+    ).read_text(encoding="utf-8")
+    reading_19 = (COURSE / "modules/17-fine-structure-fermi-golden-rule.md").read_text(
+        encoding="utf-8"
+    )
+    assert "\\sqrt{\\frac{2}{3}}" in reading_18 and "2/3 \\approx 0.667" in reading_18
+    assert "45.28" in reading_19 and "4.7729" in reading_19 and "2.095" in reading_19
+
+
 def test_statistical_quantum_physics_structured_items_grade():
     assert_structured_rubric_items(
         BANK,
         (
             f"{CID}-10:barrier-tunneling-wkb-resonance-audit-structured",
             f"{CID}-14:density-matrix-entropy-carrier-audit-structured",
+            f"{CID}-18:cg-coupling-audit-structured",
+            f"{CID}-19:fs-golden-rule-audit-structured",
         ),
     )

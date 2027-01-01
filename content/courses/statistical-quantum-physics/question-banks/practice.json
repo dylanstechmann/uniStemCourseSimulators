@@ -5886,6 +5886,1577 @@
           "Original AI-assisted synthetic statistical and quantum physics multi-criterion structured analytic-rubric item authored on 2026-12-28 for Wave 20D-3; no third-party prose, figures, problems, or datasets imported."
         ]
       }
+    },
+    {
+      "id": "statistical-quantum-physics-18:singlet-triplet-overlap",
+      "type": "numeric",
+      "prompt": "For two identical spin-1/2 particles in the spin singlet |0,0> = (|up,down> - |down,up>)/sqrt(2), calculate the exchange-operator expectation value <S_1 · S_2> in units of hbar^2. Enter the signed bare number.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-18-objective-2"
+      ],
+      "feedback": {
+        "hint": "Use S^2 = S_1^2 + S_2^2 + 2*S_1·S_2 with S_1^2 = S_2^2 = 3*hbar^2/4 and S(S+1) = 0 for the singlet.",
+        "solution": "For S = 0: 0 = 3/2 + 2*<S_1·S_2>/hbar^2, so <S_1·S_2>/hbar^2 = -3/4 = -0.75. The triplet S = 1 instead gives +1/4 = +0.25.",
+        "lesson_ids": [
+          "statistical-quantum-physics-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": -0.75,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "triplet-m0",
+            "prompt": "For two identical spin-1/2 particles in the triplet state |1,0> = (|up,down> + |down,up>)/sqrt(2), calculate the exchange-operator expectation value <S_1 · S_2> in units of hbar^2. Enter the signed bare number.",
+            "solution_spec": {
+              "answer": 0.25,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use S(S+1) = 2 for S = 1 and S_1^2 + S_2^2 = 3*hbar^2/2.",
+              "solution": "For S = 1: 2 = 3/2 + 2*<S_1·S_2>/hbar^2, so <S_1·S_2>/hbar^2 = +1/4 = +0.25.",
+              "lesson_ids": [
+                "statistical-quantum-physics-18"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-18:cg-l1s-half-probability",
+      "type": "numeric",
+      "prompt": "For an ell = 1 orbital angular momentum coupled to spin s = 1/2 in the coupled state |j=3/2, m=1/2> = sqrt(2/3)|m_l=0, m_s=+1/2> + sqrt(1/3)|m_l=1, m_s=-1/2>, calculate the probability of measuring the product outcome (m_l=0, m_s=+1/2). Enter a bare decimal to three or more digits.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-18-objective-3"
+      ],
+      "feedback": {
+        "hint": "Square the Clebsch-Gordan coefficient multiplying |m_l=0, m_s=+1/2>.",
+        "solution": "P = |sqrt(2/3)|^2 = 2/3, which is about 0.667. For the orthogonal j = 1/2 partner the same product outcome has probability 1/3, about 0.333.",
+        "lesson_ids": [
+          "statistical-quantum-physics-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.6666666666666666,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "j-half-prob",
+            "prompt": "For the orthogonal coupled state |j=1/2, m=1/2> = sqrt(1/3)|m_l=0, m_s=+1/2> - sqrt(2/3)|m_l=1, m_s=-1/2> of ell = 1 and s = 1/2, calculate the probability of measuring the product outcome (m_l=0, m_s=+1/2). Enter a bare decimal to three or more digits.",
+            "solution_spec": {
+              "answer": 0.3333333333333333,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Square the Clebsch-Gordan coefficient multiplying |m_l=0, m_s=+1/2>; do not include the negative sign of the other term.",
+              "solution": "P = |sqrt(1/3)|^2 = 1/3, which is about 0.333.",
+              "lesson_ids": [
+                "statistical-quantum-physics-18"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-18:coupled-degeneracy-count",
+      "type": "numeric",
+      "prompt": "Two independent angular momenta j_1 = 2 and j_2 = 1 are coupled to total angular momentum j. Calculate the total number of coupled basis states |j_1, j_2; j, m> across all allowed j and m. Enter the integer.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-18-objective-1"
+      ],
+      "feedback": {
+        "hint": "Use (2*j_1 + 1)*(2*j_2 + 1) or sum (2*j + 1) over the allowed j values j = 1, 2, 3.",
+        "solution": "The product-space dimension is 5*3 = 15. The allowed total values are j = 1, 2, 3, giving 3 + 5 + 7 = 15 coupled states.",
+        "lesson_ids": [
+          "statistical-quantum-physics-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 15,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-18:cg-l1s-coupling-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze the coupled state |j=3/2, m=1/2> = sqrt(2/3)|m_l=0, m_s=+1/2> + sqrt(1/3)|m_l=1, m_s=-1/2> for ell = 1 and s = 1/2. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "statistical-quantum-physics-18-objective-3"
+      ],
+      "feedback": {
+        "hint": "Weight each product component by its squared CG coefficient, and check that <L_z>/hbar + <S_z>/hbar equals m = 1/2.",
+        "solution": "With weights 2/3 on (m_l=0, m_s=+1/2) and 1/3 on (m_l=1, m_s=-1/2), <L_z>/hbar = (2/3)(0) + (1/3)(1) = 1/3, about 0.333, and <S_z>/hbar = (2/3)(1/2) + (1/3)(-1/2) = 1/6, about 0.167. Their sum is 0.500, and only product states with m_l + m_s = 1/2 appear.",
+        "lesson_ids": [
+          "statistical-quantum-physics-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "lz_hbar",
+          "type": "numeric",
+          "prompt": "Expectation value <L_z>/hbar in the coupled state.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sz_hbar",
+          "type": "numeric",
+          "prompt": "Expectation value <S_z>/hbar in the coupled state.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sum_m_rule",
+          "type": "single_choice",
+          "prompt": "Which statement explains why only the two product components shown can appear?",
+          "options": [
+            "The total projection is conserved: m = m_l + m_s = 1/2, so other product pairs have the wrong projection sum.",
+            "The orbital projection must vanish for every coupled state with j = 3/2.",
+            "The spin projection m_s must equal the total m in every coupled state."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "lz_hbar",
+            "type": "numeric",
+            "answer": 0.3333333333333333,
+            "unit": "",
+            "tolerance": 0.003,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sz_hbar",
+            "type": "numeric",
+            "answer": 0.16666666666666666,
+            "unit": "",
+            "tolerance": 0.003,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sum_m_rule",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-18:coupled-basis-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about coupled and uncoupled angular-momentum bases.",
+      "points": 2,
+      "objective_ids": [
+        "statistical-quantum-physics-18-objective-1"
+      ],
+      "feedback": {
+        "hint": "Recall which pairs of operators commute; J^2 contains L·S, which does not commute with individual product projections.",
+        "solution": "Options 0, 1, and 2 are accurate. A coupled state with definite j and m generally has indefinite L_z and S_z, so option 3 is false.",
+        "lesson_ids": [
+          "statistical-quantum-physics-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "options": [
+        "The coupled basis |j_1,j_2;j,m> diagonalizes J_1^2, J_2^2, J^2, and J_z, while the uncoupled product basis diagonalizes J_1^2, J_2^2, J_1z, and J_2z.",
+        "The allowed total angular-momentum quantum numbers satisfy |j_1 - j_2| <= j <= j_1 + j_2 in integer steps.",
+        "For two spin-1/2 particles, the four product states decompose into a three-state triplet S = 1 and a one-state singlet S = 0.",
+        "A coupled state with definite j and m always has definite L_z and S_z simultaneously."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-18:coupled-vs-uncoupled",
+      "type": "single_choice",
+      "prompt": "Which operator set is simultaneously diagonalized by the coupled basis |j_1, j_2; j, m>?",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-18-objective-1"
+      ],
+      "feedback": {
+        "hint": "Compare the commuting operator sets that label each basis: coupled states carry j_1, j_2, j, and m, not both product projections.",
+        "solution": "The coupled basis diagonalizes J_1^2, J_2^2, J^2, and J_z; the product projections J_1z and J_2z are generally not sharp in a definite-j state.",
+        "lesson_ids": [
+          "statistical-quantum-physics-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "options": [
+        "{J_1^2, J_2^2, J^2, J_z}",
+        "{J_1^2, J_2^2, J_1z, J_2z}",
+        "{J_1x, J_2x, J^2, J_z}",
+        "{L^2, S_z, J^2, J_1z}"
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-18:cg-coupling-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion addition-of-angular-momenta audit covering two spin-1/2 particles and an ell = 1 orbital coupled to spin s = 1/2. Use the standard Condon-Shortley sign convention in which |3/2,3/2> = |m_l=1,m_s=+1/2>.",
+      "points": 4,
+      "objective_ids": [
+        "statistical-quantum-physics-18-objective-1",
+        "statistical-quantum-physics-18-objective-2",
+        "statistical-quantum-physics-18-objective-3"
+      ],
+      "feedback": {
+        "hint": "Check normalization (sum of squared CG coefficients equals one), orthogonality of same-m coupled states, the projection rule m = m_l + m_s, and the coupled-basis formula <L·S>/hbar^2 = [j(j+1)-l(l+1)-s(s+1)]/2.",
+        "solution": "The singlet and triplet expansions are normalized and orthogonal with <S_1·S_2>/hbar^2 = -3/4 (singlet) and +1/4 (triplet). For ell = 1, s = 1/2, the j = 3/2 and j = 1/2 states have coefficients sqrt(2/3) and sqrt(1/3) with opposite relative signs, span 4 + 2 = 6 states, and yield <L_z>/hbar = 1/3, <S_z>/hbar = 1/6, and <L·S>/hbar^2 = +1/2 in |3/2,1/2>. The CG construction is algebraic SU(2) geometry for idealized coupled subsystems and makes no experimental or device claim.",
+        "lesson_ids": [
+          "statistical-quantum-physics-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "singlet_triplet_structure",
+          "type": "single_choice",
+          "prompt": "Which option correctly states the two spin-1/2 coupled expansions, normalization/orthogonality checks, and exchange-operator values?",
+          "options": [
+            "|1,0> = (|up,down> + |down,up>)/sqrt(2) and |0,0> = (|up,down> - |down,up>)/sqrt(2); both are normalized (1/2 + 1/2 = 1), orthogonal (1/2 - 1/2 = 0), with <S_1·S_2>/hbar^2 = +1/4 on the triplet and -3/4 on the singlet.",
+            "|1,0> and |0,0> both equal (|up,down> + |down,up>)/sqrt(2), so they are orthogonal only because they are labeled by different S values, and both have <S_1·S_2>/hbar^2 = +1/4.",
+            "|0,0> = |up,down> - |down,up> without the 1/sqrt(2) factor, and it is symmetric under particle exchange.",
+            "|1,0> = (|up,down> - |down,up>)/sqrt(2) is the S = 1 state and has <S_1·S_2>/hbar^2 = -3/4."
+          ],
+          "points": 1
+        },
+        {
+          "id": "l1s_half_coupled_basis",
+          "type": "single_choice",
+          "prompt": "Which option correctly expands |3/2,1/2> and |1/2,1/2> for ell = 1, s = 1/2 and verifies normalization, orthogonality, and total state count?",
+          "options": [
+            "|3/2,1/2> = sqrt(2/3)|m_l=0,up> + sqrt(1/3)|m_l=1,down> and |1/2,1/2> = sqrt(1/3)|m_l=0,up> - sqrt(2/3)|m_l=1,down>; both are normalized, their inner product sqrt(2/9) - sqrt(2/9) = 0, and they span 4 + 2 = 6 states.",
+            "|3/2,1/2> = sqrt(1/3)|m_l=0,up> + sqrt(2/3)|m_l=1,down> and |1/2,1/2> = sqrt(2/3)|m_l=0,up> + sqrt(1/3)|m_l=1,down>, so both states have the same sign pattern and are not orthogonal.",
+            "|3/2,1/2> must be a single product state |m_l=1,down>, while |1/2,1/2> carries all four remaining states.",
+            "The j = 1/2 multiplet has 4 states and the j = 3/2 multiplet has 2 states, because smaller j has larger degeneracy."
+          ],
+          "points": 1
+        },
+        {
+          "id": "coupled_measurement_probabilities",
+          "type": "single_choice",
+          "prompt": "In |3/2,1/2> = sqrt(2/3)|m_l=0,up> + sqrt(1/3)|m_l=1,down>, which option gives the measurement probabilities, projection expectations, and <L·S>/hbar^2 correctly?",
+          "options": [
+            "P(m_l=0, m_s=+1/2) = 2/3 and P(m_l=1, m_s=-1/2) = 1/3; <L_z>/hbar = 1/3, <S_z>/hbar = 1/6, their sum is 1/2, and <L·S>/hbar^2 = +1/2.",
+            "The two product outcomes each occur with probability 1/2, and <L_z>/hbar = 0 because the two orbital projections cancel.",
+            "P(m_l=0, m_s=+1/2) = 2/3 and P(m_l=1, m_s=-1/2) = 1/3, but <L_z>/hbar = 2/3 and <S_z>/hbar = -1/6.",
+            "P(m_l=0, m_s=+1/2) = 2/3 and P(m_l=1, m_s=-1/2) = 1/3, but <L·S>/hbar^2 = -1 because j = 3/2 is anti-aligned."
+          ],
+          "points": 1
+        },
+        {
+          "id": "scope_and_model_limits",
+          "type": "single_choice",
+          "prompt": "Which option correctly states the construction and scope limits of Clebsch-Gordan coupling in this synthetic audit?",
+          "options": [
+            "CG coefficients follow from the SU(2) algebra together with the chosen phase convention, enforce m = m_1 + m_2, and describe idealized coupled subsystems; they do not by themselves include configuration mixing, hyperfine coupling, or experimental device claims.",
+            "CG coefficients depend on the radial wavefunctions and external field strengths for spin-1/2 particles, so they must be recalculated for every synthetic device.",
+            "The coupled basis diagonalizes J_1z and J_2z simultaneously with J^2, so a definite-j state always has sharp product projections.",
+            "Normalization and orthogonality checks are unnecessary because states with different j labels are automatically normalized and orthogonal for any coefficients."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "singlet_triplet_structure",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "l1s_half_coupled_basis",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "coupled_measurement_probabilities",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "scope_and_model_limits",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "singlet_triplet_structure",
+            "criterion": "States normalized, orthogonal two-spin singlet/triplet expansions and exchange expectation values.",
+            "points": 1,
+            "evidence": [
+              "|1,0> = (|up,down> + |down,up>)/sqrt(2), |0,0> = (|up,down> - |down,up>)/sqrt(2)",
+              "normalization 1/2 + 1/2 = 1, orthogonality 1/2 - 1/2 = 0, <S_1·S_2>/hbar^2 = +1/4 triplet, -3/4 singlet"
+            ]
+          },
+          {
+            "id": "l1s_half_coupled_basis",
+            "criterion": "Writes the ell = 1, s = 1/2 coupled states and verifies normalization, orthogonality, and 4 + 2 = 6 state counting.",
+            "points": 1,
+            "evidence": [
+              "|3/2,1/2> = sqrt(2/3)|0,up> + sqrt(1/3)|1,down>; |1/2,1/2> = sqrt(1/3)|0,up> - sqrt(2/3)|1,down>",
+              "inner product sqrt(2/9) - sqrt(2/9) = 0; 4 + 2 = 6"
+            ]
+          },
+          {
+            "id": "coupled_measurement_probabilities",
+            "criterion": "Computes product-outcome probabilities, projection expectations, and L·S eigenvalue in the coupled state.",
+            "points": 1,
+            "evidence": [
+              "P(0,+1/2) = 2/3, P(1,-1/2) = 1/3",
+              "<L_z>/hbar = 1/3, <S_z>/hbar = 1/6, sum 1/2, <L·S>/hbar^2 = +1/2"
+            ]
+          },
+          {
+            "id": "scope_and_model_limits",
+            "criterion": "States SU(2) phase-convention status, projection selection rule, and idealized non-experimental scope limits.",
+            "points": 1,
+            "evidence": [
+              "m = m_1 + m_2 follows from the total lowering/raising algebra",
+              "CG coefficients are algebraic and exclude configuration mixing, hyperfine coupling, and device claims"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-18:symbolic-ls-coupling",
+      "type": "symbolic",
+      "prompt": "For an orbital angular momentum l coupled to spin s = 1/2 into total angular momentum j, enter a rational expression for <L·S>/hbar^2 in terms of the variables j and l, using L·S = [J^2 - L^2 - S^2]/2 and s(s+1) = 3/4.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-18-objective-3"
+      ],
+      "feedback": {
+        "hint": "Substitute s(s+1) = 3/4 into [j(j+1) - l(l+1) - s(s+1)]/2 and simplify the fraction.",
+        "solution": "The coupled-basis eigenvalue is (j(j+1) - l(l+1) - 3/4)/2. For l = 1 it evaluates to +1/2 at j = 3/2 and -1 at j = 1/2.",
+        "lesson_ids": [
+          "statistical-quantum-physics-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "expression": "(j*(j+1) - l*(l+1) - 3/4) / 2",
+        "variables": [
+          "j",
+          "l"
+        ],
+        "assumptions": {
+          "j": {
+            "positive": true
+          },
+          "l": {
+            "positive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-18:cg-l1s-probability-graph",
+      "type": "graph",
+      "prompt": "For ell = 1 coupled to s = 1/2 in |j=3/2,m=1/2>, the product-basis probabilities at m_l = -1, 0, +1 (with m_s fixed by m_l + m_s = 1/2) are 0, 2/3 (about 0.667), and 1/3 (about 0.333). Three synthetic measurement batches per m_l average to 0.000, 0.667, and 0.333; plot those three (m_l, probability) coordinates on the supplied axes.",
+      "points": 3,
+      "objective_ids": [
+        "statistical-quantum-physics-18-objective-3"
+      ],
+      "feedback": {
+        "hint": "Average each synthetic batch and recall that m_l = -1 would require m_s = +3/2, which does not exist for spin-1/2.",
+        "solution": "The three product-basis probabilities are (-1, 0.000), (0, 0.667), and (+1, 0.333), matching the squared Clebsch-Gordan coefficients 0, 2/3, and 1/3.",
+        "lesson_ids": [
+          "statistical-quantum-physics-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "graph_spec": {
+        "x_axis": {
+          "label": "Orbital projection m_l in product basis",
+          "minimum": -2,
+          "maximum": 2
+        },
+        "y_axis": {
+          "label": "Mean product-outcome probability",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "points": [
+          {
+            "id": "ml_neg1",
+            "label": "m_l = -1 (m_s = +3/2 forbidden)"
+          },
+          {
+            "id": "ml_zero",
+            "label": "m_l = 0 (m_s = +1/2)"
+          },
+          {
+            "id": "ml_pos1",
+            "label": "m_l = +1 (m_s = -1/2)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "ml_neg1",
+            "x": -1,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "ml_zero",
+            "x": 0,
+            "values": [
+              0.66,
+              0.667,
+              0.674
+            ]
+          },
+          {
+            "id": "ml_pos1",
+            "x": 1,
+            "values": [
+              0.33,
+              0.333,
+              0.336
+            ]
+          }
+        ]
+      },
+      "solution_spec": {
+        "points": [
+          {
+            "id": "ml_neg1",
+            "x": -1,
+            "y": 0.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "ml_zero",
+            "x": 0,
+            "y": 0.667,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "ml_pos1",
+            "x": 1,
+            "y": 0.333,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          }
+        ],
+        "rubric": [
+          {
+            "id": "ml_neg1_x",
+            "criterion": "Forbidden orbital-projection coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Forbidden product projection is plotted at m_l = -1."
+            ]
+          },
+          {
+            "id": "ml_neg1_y",
+            "criterion": "Forbidden product-outcome probability coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Probability of m_l = -1 is zero because m_s = +3/2 is impossible."
+            ]
+          },
+          {
+            "id": "ml_zero_x",
+            "criterion": "Central orbital-projection coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Allowed product projection is plotted at m_l = 0."
+            ]
+          },
+          {
+            "id": "ml_zero_y",
+            "criterion": "Central product-outcome probability coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Probability at m_l = 0 averages to 0.667, matching |sqrt(2/3)|^2."
+            ]
+          },
+          {
+            "id": "ml_pos1_x",
+            "criterion": "Outer orbital-projection coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Allowed product projection is plotted at m_l = +1."
+            ]
+          },
+          {
+            "id": "ml_pos1_y",
+            "criterion": "Outer product-outcome probability coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Probability at m_l = +1 averages to 0.333, matching |sqrt(1/3)|^2."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-18:cg-lz-expectation",
+      "type": "numeric",
+      "prompt": "For the coupled state |j=3/2, m=1/2> of ell = 1 and s = 1/2 expressed in the product basis, calculate <L_z>/hbar. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-18-objective-3"
+      ],
+      "feedback": {
+        "hint": "Sum |CG|^2 * m_l over the product components: the m_l = 0 term has weight 2/3 and the m_l = 1 term has weight 1/3.",
+        "solution": "In |3/2,1/2> the orbital expectation is <L_z>/hbar = (2/3)(0) + (1/3)(1) = 1/3, about 0.333.",
+        "lesson_ids": [
+          "statistical-quantum-physics-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.3333333333333333,
+        "unit": "",
+        "tolerance": 0.003,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "j-half-lz",
+            "prompt": "For the coupled state |j=1/2, m=1/2> of ell = 1 and s = 1/2 = sqrt(1/3)|m_l=0,up> - sqrt(2/3)|m_l=1,down>, calculate <L_z>/hbar. Enter the bare number.",
+            "solution_spec": {
+              "answer": 0.6666666666666666,
+              "unit": "",
+              "tolerance": 0.003,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Sum |CG|^2 * m_l with weights 1/3 at m_l = 0 and 2/3 at m_l = 1.",
+              "solution": "In |1/2,1/2> the orbital expectation is <L_z>/hbar = (1/3)(0) + (2/3)(1) = 2/3, about 0.667.",
+              "lesson_ids": [
+                "statistical-quantum-physics-18"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-18:singlet-z-correlation",
+      "type": "single_choice",
+      "prompt": "Two spin-1/2 particles are in the singlet state |0,0> = (|up,down> - |down,up>)/sqrt(2). If S_1z is measured as +hbar/2, what is the conditional probability that a subsequent S_2z measurement returns +hbar/2, and what is the joint probability for (S_1z = +hbar/2, S_2z = +hbar/2) before either measurement?",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-18-objective-3"
+      ],
+      "feedback": {
+        "hint": "Expand the singlet in the four product outcomes; look for |up,up> terms and note perfect anti-correlation.",
+        "solution": "The singlet contains no |up,up> component, so the joint probability is zero and the conditional probability of spin 2 being up given spin 1 is up is also zero.",
+        "lesson_ids": [
+          "statistical-quantum-physics-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "options": [
+        "Conditional probability 0 and joint probability 0, because the singlet contains no |up,up> component and has perfect z anti-correlation.",
+        "Conditional probability 1/2 and joint probability 1/4, because the two spin measurements are statistically independent.",
+        "Conditional probability 1 and joint probability 1/2, because measuring spin 1 upward forces spin 2 upward.",
+        "Conditional probability 0 and joint probability 1/2, because only one of the two spins can be measured up."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-18:jmin-l2-s3half",
+      "type": "numeric",
+      "prompt": "Couple j_1 = 2 and j_2 = 3/2 to total angular momentum j. Calculate the smallest allowed total quantum number j_min in units of hbar. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-18-objective-1"
+      ],
+      "feedback": {
+        "hint": "The minimum total angular momentum is j_min = |j_1 - j_2|.",
+        "solution": "j_min = 2 - 3/2 = 0.5. The full allowed ladder is j = 0.5, 1.5, 2.5, 3.5, giving dimensions 2 + 4 + 6 + 8 = 20 states.",
+        "lesson_ids": [
+          "statistical-quantum-physics-18"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.5,
+        "unit": "",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-19:fs-ls-expectation",
+      "type": "numeric",
+      "prompt": "For an ell = 1 orbital coupled to spin s = 1/2 in the synthetic spin-orbit model H_so = lambda*(L·S)/hbar^2, calculate <L·S>/hbar^2 for the j = 3/2 multiplet. Enter the signed bare number.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-19-objective-1"
+      ],
+      "feedback": {
+        "hint": "Use <L·S>/hbar^2 = [j(j+1) - l(l+1) - s(s+1)]/2 with l = 1 and s = 1/2.",
+        "solution": "For j = 3/2: [15/4 - 2 - 3/4]/2 = 1/2 = 0.5. For j = 1/2 the value is -1.0, so the synthetic splitting is 3*lambda/2.",
+        "lesson_ids": [
+          "statistical-quantum-physics-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.5,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "j-half-ls",
+            "prompt": "For an ell = 1 orbital coupled to spin s = 1/2 in the synthetic spin-orbit model H_so = lambda*(L·S)/hbar^2, calculate <L·S>/hbar^2 for the j = 1/2 multiplet. Enter the signed bare number.",
+            "solution_spec": {
+              "answer": -1.0,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use <L·S>/hbar^2 = [j(j+1) - l(l+1) - s(s+1)]/2 with l = 1 and s = 1/2.",
+              "solution": "For j = 1/2: [3/4 - 2 - 3/4]/2 = -1.0; the j = 3/2 partner gives +0.5.",
+              "lesson_ids": [
+                "statistical-quantum-physics-19"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-19:fs-hydrogenic-shift",
+      "type": "numeric",
+      "prompt": "In the synthetic hydrogen-like fine-structure model with Z = 1, R_y = 13.6057 eV, and alpha = 1/137.036, use E_fs(n,j) = -(Z^4*alpha^2*R_y/n^3)*[1/(j+1/2) - 3/(4n)] to calculate E_fs for n = 2, j = 3/2 in microelectronvolts. Include the negative sign and enter a bare number.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-19-objective-1"
+      ],
+      "feedback": {
+        "hint": "For n = 2 and j = 3/2 the bracket is 1/2 - 3/8 = 1/8, so E_fs = -R_y*alpha^2/64; convert the result from eV to microelectronvolts.",
+        "solution": "The bracket is 1/2 - 3/8 = 1/8, giving E_fs = -R_y*alpha^2/64. Numerically this is -11.32 microelectronvolts; for j = 1/2 the bracket is 5/8 and the shift is -56.60 microelectronvolts.",
+        "lesson_ids": [
+          "statistical-quantum-physics-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": -11.32064981232452,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "n2-j-half",
+            "prompt": "In the same synthetic hydrogen-like fine-structure model (Z = 1, R_y = 13.6057 eV, alpha = 1/137.036), calculate E_fs for n = 2, j = 1/2 in microelectronvolts. Include the negative sign and enter a bare number.",
+            "solution_spec": {
+              "answer": -56.603249061622606,
+              "unit": "",
+              "tolerance": 0.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "For n = 2 and j = 1/2 the bracket is 1 - 3/8 = 5/8, giving E_fs = -5*R_y*alpha^2/64.",
+              "solution": "The bracket is 5/8, giving E_fs = -5*R_y*alpha^2/64, which is -56.60 microelectronvolts; the j = 3/2 level lies at -11.32 microelectronvolts.",
+              "lesson_ids": [
+                "statistical-quantum-physics-19"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-19:fs-hydrogenic-splitting",
+      "type": "numeric",
+      "prompt": "Using the synthetic hydrogen-like fine-structure model with Z = 1, R_y = 13.6057 eV, and alpha = 1/137.036, calculate the n = 2 splitting E_fs(2,3/2) - E_fs(2,1/2) in microelectronvolts. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-19-objective-1"
+      ],
+      "feedback": {
+        "hint": "Subtract the j = 1/2 bracket 5/8 from the j = 3/2 bracket 1/8 and account for the leading minus sign; the result is R_y*alpha^2/16 for Z = 1.",
+        "solution": "The bracket difference is 1/8 - 5/8 = -1/2, and the leading minus sign makes E_fs(3/2) - E_fs(1/2) = R_y*alpha^2/16, about 45.28 microelectronvolts.",
+        "lesson_ids": [
+          "statistical-quantum-physics-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 45.28259924929808,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "z2-splitting",
+            "prompt": "Using the synthetic hydrogen-like fine-structure model with Z = 2, R_y = 13.6057 eV, and alpha = 1/137.036, calculate the n = 2 splitting E_fs(2,3/2) - E_fs(2,1/2) in microelectronvolts. Enter the bare number.",
+            "solution_spec": {
+              "answer": 724.5215879887693,
+              "unit": "",
+              "tolerance": 1.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "The splitting scales as Z^4; multiply the Z = 1 value R_y*alpha^2/16 by 2^4 = 16.",
+              "solution": "At Z = 2 the splitting is 16 times the Z = 1 value R_y*alpha^2/16 = R_y*alpha^2, about 724.5 microelectronvolts.",
+              "lesson_ids": [
+                "statistical-quantum-physics-19"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-19:golden-rule-rate",
+      "type": "numeric",
+      "prompt": "In a synthetic continuum decay model, a state has transition matrix element magnitude |M| = 1.00e-8 eV and final-state density rho = 5.00e8 eV^-1. Using Fermi's golden rule Gamma = (2*pi/hbar)*|M|^2*rho with hbar = 6.58212e-16 eV*s, calculate Gamma in units of 10^8 s^-1. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-19-objective-2"
+      ],
+      "feedback": {
+        "hint": "Multiply 2*pi*(1.00e-8 eV)^2*(5.00e8 eV^-1), divide by 6.58212e-16 eV*s, then divide by 10^8 for the requested units.",
+        "solution": "|M|^2*rho = 5.00e-8 eV, so Gamma = 2*pi/(6.58212e-16 eV*s)*5.00e-8 eV = 4.7729e8 s^-1, which is 4.773 in units of 10^8 s^-1. Doubling rho gives 9.546 in the same units.",
+        "lesson_ids": [
+          "statistical-quantum-physics-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 4.772919453462747,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "double-rho",
+            "prompt": "For the same synthetic golden-rule transition but with final-state density rho = 1.00e9 eV^-1 and |M| = 1.00e-8 eV, calculate Gamma in units of 10^8 s^-1 using hbar = 6.58212e-16 eV*s. Enter the bare number.",
+            "solution_spec": {
+              "answer": 9.545838906925495,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "The rate is linear in rho, so doubling rho doubles the base rate.",
+              "solution": "With doubled density, Gamma = 2*pi/(6.58212e-16 eV*s)*(1.00e-8 eV)^2*(1.00e9 eV^-1) = 9.5458e8 s^-1, about 9.546 in units of 10^8 s^-1.",
+              "lesson_ids": [
+                "statistical-quantum-physics-19"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-19:golden-rule-lifetime",
+      "type": "numeric",
+      "prompt": "For the synthetic continuum transition with golden-rule rate Gamma = 4.7729e8 s^-1, calculate the lifetime tau = 1/Gamma in nanoseconds. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-19-objective-3"
+      ],
+      "feedback": {
+        "hint": "Invert the rate in s^-1 to get seconds, then convert to nanoseconds.",
+        "solution": "The lifetime is tau = 1/(4.7729e8 s^-1), which is about 2.095 nanoseconds (2.095e-9 s).",
+        "lesson_ids": [
+          "statistical-quantum-physics-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 2.095153730856491,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-19:golden-rule-branching-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic excited state decays through two independent continuum channels with partial rates Gamma_1 = 3.20e8 s^-1 and Gamma_2 = 1.60e8 s^-1. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "statistical-quantum-physics-19-objective-3"
+      ],
+      "feedback": {
+        "hint": "Add the partial rates for Gamma_tot, invert for the lifetime, divide Gamma_1 by Gamma_tot for the branching fraction, and use hbar*Gamma_tot for the energy width.",
+        "solution": "Gamma_tot = 3.20e8 + 1.60e8 = 4.80e8 s^-1, which is 4.80 in units of 10^8 s^-1. The lifetime is tau = 1/(4.80e8 s^-1), about 2.083 nanoseconds, and B_1 = 3.20/4.80 = 2/3, about 0.667. The energy width hbar*Gamma_tot is about 0.316 microelectronvolts.",
+        "lesson_ids": [
+          "statistical-quantum-physics-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "total_rate_1e8",
+          "type": "numeric",
+          "prompt": "Total decay rate Gamma_tot in units of 10^8 s^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "lifetime_ns",
+          "type": "numeric",
+          "prompt": "Lifetime tau = 1/Gamma_tot in nanoseconds.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "branch1",
+          "type": "numeric",
+          "prompt": "Branching fraction B_1 = Gamma_1/Gamma_tot.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rate_proportionality",
+          "type": "single_choice",
+          "prompt": "Which statement correctly describes golden-rule scaling and the energy width?",
+          "options": [
+            "Gamma is proportional to |M|^2*rho(E_f), the energy width is hbar*Gamma_tot, and doubling one partial channel increases Gamma_tot while reducing the other channel's branching fraction.",
+            "Gamma is proportional to |M|*rho(E_f) and the lifetime is proportional to Gamma_tot.",
+            "The energy width equals Gamma_tot/hbar and each branching fraction equals Gamma_tot/Gamma_r.",
+            "Doubling rho while holding M fixed leaves Gamma unchanged because rho cancels in the golden rule."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "total_rate_1e8",
+            "type": "numeric",
+            "answer": 4.8,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "lifetime_ns",
+            "type": "numeric",
+            "answer": 2.0833333333333335,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "branch1",
+            "type": "numeric",
+            "answer": 0.6666666666666666,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rate_proportionality",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-19:fs-model-limits-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about the synthetic fine-structure and Fermi golden-rule models used in this course.",
+      "points": 2,
+      "objective_ids": [
+        "statistical-quantum-physics-19-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate what each approximation retains from what it omits: leading-order alpha^2 for fine structure, weak long-time continuum perturbation theory for the golden rule.",
+        "solution": "Options 0, 1, and 2 are accurate. The golden rule is first order and does not produce exact non-perturbative Rabi oscillations at arbitrary drive strength, so option 3 is false.",
+        "lesson_ids": [
+          "statistical-quantum-physics-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "options": [
+        "The leading-order fine-structure formula E_fs(n,j) is proportional to Z^4*alpha^2*R_y/n^3 and depends on j through 1/(j+1/2) - 3/(4n).",
+        "The synthetic hydrogen-like fine-structure model omits the Lamb shift, hyperfine coupling, and finite nuclear-mass recoil effects.",
+        "Fermi's golden rule is a first-order long-time result requiring a continuum or dense final-state manifold and a weak perturbation; very short times instead show a quadratic P ~ t^2 onset.",
+        "Fermi's golden rule predicts exact non-perturbative Rabi oscillations at all drive strengths and therefore requires no weak-coupling assumption."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-19:fs-spin-orbit-splitting-symbolic",
+      "type": "symbolic",
+      "prompt": "In the synthetic spin-orbit model H_so = lambda*(L·S)/hbar^2 for orbital angular momentum l coupled to spin s = 1/2, enter a rational expression for the normalized multiplet splitting [E(j=l+1/2) - E(j=l-1/2)]/lambda in terms of the variable l.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-19-objective-1"
+      ],
+      "feedback": {
+        "hint": "Evaluate <L·S>/hbar^2 = [j(j+1) - l(l+1) - 3/4]/2 at j = l+1/2 and j = l-1/2, then subtract the lower from the upper eigenvalue.",
+        "solution": "The aligned value is l/2 and the anti-aligned value is -(l+1)/2, so the normalized splitting is (l/2) - (-(l+1)/2) = l + 1/2 = (2*l+1)/2. At l = 1 it gives 3/2.",
+        "lesson_ids": [
+          "statistical-quantum-physics-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "expression": "l + 1/2",
+        "variables": [
+          "l"
+        ],
+        "assumptions": {
+          "l": {
+            "positive": true
+          }
+        }
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-19:fs-fine-structure-graph",
+      "type": "graph",
+      "prompt": "For the synthetic hydrogen-like fine-structure model with Z = 1, R_y = 13.6057 eV, and alpha = 1/137.036, the shift magnitudes |E_fs(n=3,j)| in microelectronvolts at j = 1/2, 3/2, and 5/2 are 20.126, 6.709, and 2.236 (rounded to three decimals). Three synthetic readings per j average to these values; plot the three (j, |E_fs|) coordinates on the supplied axes.",
+      "points": 3,
+      "objective_ids": [
+        "statistical-quantum-physics-19-objective-1"
+      ],
+      "feedback": {
+        "hint": "Average each row and use the bracket 1/(j+1/2) - 1/4 at fixed n = 3: larger j produces a smaller magnitude of the shift.",
+        "solution": "The three coordinates are (0.5, 20.126), (1.5, 6.709), and (2.5, 2.236) microelectronvolts, decreasing as j increases at fixed n = 3.",
+        "lesson_ids": [
+          "statistical-quantum-physics-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "graph_spec": {
+        "x_axis": {
+          "label": "Total angular momentum j",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "y_axis": {
+          "label": "Mean |E_fs(n=3,j)| in microelectronvolts",
+          "minimum": 0,
+          "maximum": 25
+        },
+        "points": [
+          {
+            "id": "j_half",
+            "label": "j = 1/2"
+          },
+          {
+            "id": "j_3half",
+            "label": "j = 3/2"
+          },
+          {
+            "id": "j_5half",
+            "label": "j = 5/2"
+          }
+        ],
+        "observations": [
+          {
+            "id": "j_half",
+            "x": 0.5,
+            "values": [
+              20.1,
+              20.126,
+              20.152
+            ]
+          },
+          {
+            "id": "j_3half",
+            "x": 1.5,
+            "values": [
+              6.69,
+              6.709,
+              6.728
+            ]
+          },
+          {
+            "id": "j_5half",
+            "x": 2.5,
+            "values": [
+              2.22,
+              2.236,
+              2.252
+            ]
+          }
+        ]
+      },
+      "solution_spec": {
+        "points": [
+          {
+            "id": "j_half",
+            "x": 0.5,
+            "y": 20.126,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "j_3half",
+            "x": 1.5,
+            "y": 6.709,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "j_5half",
+            "x": 2.5,
+            "y": 2.236,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "j_half_x",
+            "criterion": "j = 1/2 coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Lower fine-structure j value is plotted at j = 0.5."
+            ]
+          },
+          {
+            "id": "j_half_y",
+            "criterion": "j = 1/2 shift-magnitude coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Shift magnitude averages to 20.126 microelectronvolts."
+            ]
+          },
+          {
+            "id": "j_3half_x",
+            "criterion": "j = 3/2 coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Middle fine-structure j value is plotted at j = 1.5."
+            ]
+          },
+          {
+            "id": "j_3half_y",
+            "criterion": "j = 3/2 shift-magnitude coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Shift magnitude averages to 6.709 microelectronvolts."
+            ]
+          },
+          {
+            "id": "j_5half_x",
+            "criterion": "j = 5/2 coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Upper fine-structure j value is plotted at j = 2.5."
+            ]
+          },
+          {
+            "id": "j_5half_y",
+            "criterion": "j = 5/2 shift-magnitude coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Shift magnitude averages to 2.236 microelectronvolts."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-19:golden-rule-validity",
+      "type": "single_choice",
+      "prompt": "Which statement best explains the validity conditions of first-order time-dependent perturbation theory and Fermi's golden rule?",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-19-objective-2"
+      ],
+      "feedback": {
+        "hint": "Recall the constant-perturbation probability sin^2(Delta E t/(2 hbar)), its short-time t^2 limit, and the delta-function long-time continuum limit.",
+        "solution": "The golden rule follows from the long-time continuum limit of first-order perturbation theory; short times give quadratic growth and strong drives require non-perturbative treatment.",
+        "lesson_ids": [
+          "statistical-quantum-physics-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "options": [
+        "For a constant weak perturbation, P(t) grows as sin^2(Delta E t/(2 hbar)) and reduces to a golden-rule rate only for long times with a dense or continuous final manifold; very short times give P proportional to t^2, and strong drives produce Rabi oscillations not captured at first order.",
+        "First-order perturbation theory gives a constant transition rate at all times, including t tending to zero, and remains exact for arbitrarily strong resonant drives.",
+        "Fermi's golden rule applies only to discrete final states separated by a gap and diverges whenever final states form a continuum.",
+        "The golden rule rate is independent of the density of final states and proportional to the square root of the transition matrix element."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-19:dos-spin-degenerate",
+      "type": "numeric",
+      "prompt": "A synthetic spin-degenerate free-particle continuum in a cubic box of volume V = 1.00e-27 m^3 has density of states rho(E) = g_s*V*m*k/(2*pi^2*hbar^2) with g_s = 2, m = 9.1093837e-31 kg, hbar = 1.0545718e-34 J*s, and k = sqrt(2*m*E)/hbar. At E = 1.00 eV = 1.602176634e-19 J, calculate rho(E) in eV^-1. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-19-objective-2"
+      ],
+      "feedback": {
+        "hint": "Compute k = sqrt(2*m*E)/hbar, insert into rho with g_s = 2 (so rho = V*m*k/(pi^2*hbar^2)), and convert J^-1 to eV^-1 by multiplying by 1.602176634e-19 J/eV.",
+        "solution": "The wavevector is k = 5.123e9 m^-1, giving rho = 4.252e19 J^-1, which is 6.812 eV^-1. At E = 4.00 eV the wavevector and density of states both double, giving 13.624 eV^-1.",
+        "lesson_ids": [
+          "statistical-quantum-physics-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 6.812175895709506,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "dos-e4",
+            "prompt": "For the same synthetic spin-degenerate continuum (V = 1.00e-27 m^3, g_s = 2, m = 9.1093837e-31 kg, hbar = 1.0545718e-34 J*s), calculate rho(E) in eV^-1 at E = 4.00 eV. Enter the bare number.",
+            "solution_spec": {
+              "answer": 13.624351791419013,
+              "unit": "",
+              "tolerance": 0.04,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Since rho(E) is proportional to sqrt(E), raising E from 1.00 eV to 4.00 eV doubles the density of states.",
+              "solution": "At E = 4.00 eV the wavevector doubles to 1.0246e10 m^-1 and rho doubles from 6.812 eV^-1 to 13.624 eV^-1.",
+              "lesson_ids": [
+                "statistical-quantum-physics-19"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-19:fs-golden-rule-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion synthetic fine-structure and Fermi golden-rule audit. Part A uses the hydrogen-like model with Z = 1, R_y = 13.6057 eV, alpha = 1/137.036, and E_fs(n,j) = -(Z^4*alpha^2*R_y/n^3)*[1/(j+1/2) - 3/(4n)]. Part B uses a synthetic continuum decay with |M| = 1.00e-8 eV, rho = 5.00e8 eV^-1, hbar = 6.58212e-16 eV*s, and a spin-degenerate 3D box of volume 1.00e-27 m^3 at E = 1.00 eV.",
+      "points": 4,
+      "objective_ids": [
+        "statistical-quantum-physics-19-objective-1",
+        "statistical-quantum-physics-19-objective-2",
+        "statistical-quantum-physics-19-objective-3"
+      ],
+      "feedback": {
+        "hint": "Check the sign and j-dependence of E_fs, evaluate the golden rule with hbar = 6.58212e-16 eV*s, use rho proportional to sqrt(E) for the box density of states, and separate leading-order synthetic model claims from experimental or device claims.",
+        "solution": "For l = 1, s = 1/2, <L·S>/hbar^2 = +1/2 on j = 3/2 and -1 on j = 1/2 with spin-orbit centroid 4(1/2) + 2(-1) = 0. The n = 2 fine-structure shifts are -11.32 microelectronvolts (j = 3/2) and -56.60 microelectronvolts (j = 1/2), splitting 45.28 microelectronvolts. The golden-rule rate is 4.7729e8 s^-1, lifetime 2.095 ns, width 0.314 microelectronvolts, and doubling rho halves the lifetime to 1.048 ns. The spin-degenerate box density of states is 6.812 eV^-1 at 1.00 eV and 13.624 eV^-1 at 4.00 eV. These are leading-order synthetic teaching models without experimental spectroscopy, device, or regulatory claims.",
+        "lesson_ids": [
+          "statistical-quantum-physics-19"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted statistical-quantum-physics practice item developed for Wave 24 (0.5.0) on 2027-01-01; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "spin_orbit_and_fine_structure",
+          "type": "single_choice",
+          "prompt": "Which option correctly gives the coupled-basis L·S values, spin-orbit centroid, and n = 2 synthetic fine-structure shifts?",
+          "options": [
+            "For l = 1, s = 1/2, <L·S>/hbar^2 is +1/2 on j = 3/2 (four states) and -1 on j = 1/2 (two states), so the spin-orbit centroid is 4(1/2) + 2(-1) = 0; the n = 2 fine-structure shifts are -11.32 microelectronvolts (j = 3/2) and -56.60 microelectronvolts (j = 1/2), giving a 45.28 microelectronvolt splitting.",
+            "For l = 1, s = 1/2, <L·S>/hbar^2 is -1 on j = 3/2 and +1/2 on j = 1/2, and the n = 2 shifts are -56.60 microelectronvolts (j = 3/2) and -11.32 microelectronvolts (j = 1/2).",
+            "For l = 1, s = 1/2, <L·S>/hbar^2 is +1/2 for both j values and the fine-structure splitting vanishes because E_fs depends only on n.",
+            "The fine-structure shifts are +11.32 microelectronvolts (j = 3/2) and +56.60 microelectronvolts (j = 1/2) because the leading formula carries no negative sign."
+          ],
+          "points": 1
+        },
+        {
+          "id": "golden_rule_rate_lifetime_width",
+          "type": "single_choice",
+          "prompt": "Which option correctly gives the golden-rule rate, lifetime, energy width, and density-of-states scaling for the synthetic continuum decay?",
+          "options": [
+            "Gamma = (2*pi/hbar)*|M|^2*rho = 4.7729e8 s^-1, tau = 2.095 ns, and hbar*Gamma = 0.314 microelectronvolts; doubling rho doubles the rate and halves the lifetime to 1.048 ns.",
+            "Gamma = 4.7729e8 s^-1, tau = 2.095 ns, and doubling rho leaves both Gamma and tau unchanged because the density of final states cancels in the golden rule.",
+            "Gamma = 2.386e8 s^-1 (omitting a factor of 2 in the golden rule), tau = 4.190 ns, and the width is 0.157 microelectronvolts.",
+            "Gamma = 4.7729e8 eV, tau = 0.314 ns, and hbar*Gamma = 2.095 microelectronvolts because rate and energy units are interchangeable."
+          ],
+          "points": 1
+        },
+        {
+          "id": "density_of_states_scaling",
+          "type": "single_choice",
+          "prompt": "Which option correctly evaluates the spin-degenerate 3D box density of states and its energy scaling?",
+          "options": [
+            "For g_s = 2, V = 1.00e-27 m^3, and E = 1.00 eV, k is about 5.123e9 m^-1 and rho(E) is about 6.812 eV^-1; since rho is proportional to sqrt(E), raising E to 4.00 eV doubles rho to about 13.624 eV^-1.",
+            "rho(E) is about 3.406 eV^-1 because the spin degeneracy g_s = 2 must be divided by 2, and rho is independent of E.",
+            "rho(E) is about 6.812 eV^-1 at 1.00 eV and increases by a factor of 4 to about 27.25 eV^-1 at 4.00 eV.",
+            "rho(E) is about 6.812 eV^-1 at 1.00 eV and decreases by half at 4.00 eV because higher-energy states are more widely spaced."
+          ],
+          "points": 1
+        },
+        {
+          "id": "perturbative_limits_and_scope",
+          "type": "single_choice",
+          "prompt": "Which option correctly states the perturbative limits and non-operational scope of this synthetic audit?",
+          "options": [
+            "The fine-structure formula is leading order in alpha and omits the Lamb shift, hyperfine structure, and recoil; the golden rule is a weak-perturbation long-time continuum result that fails for strong Rabi driving or discrete final states, and all numbers here are synthetic teaching values without experimental or device claims.",
+            "The fine-structure formula is exact to all orders in alpha and automatically includes the Lamb shift and hyperfine splitting.",
+            "Fermi's golden rule remains exact for arbitrarily strong pulses at t = 0 and does not require a density of final states.",
+            "The synthetic audit validates real atomic spectroscopy and commercial device decay specifications."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "spin_orbit_and_fine_structure",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "golden_rule_rate_lifetime_width",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "density_of_states_scaling",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "perturbative_limits_and_scope",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "spin_orbit_and_fine_structure",
+            "criterion": "Evaluates L·S eigenvalues, spin-orbit centroid, and synthetic n = 2 fine-structure shifts and splitting.",
+            "points": 1,
+            "evidence": [
+              "<L·S>/hbar^2 = +1/2 for j = 3/2 and -1 for j = 1/2; 4(1/2) + 2(-1) = 0",
+              "E_fs(2,3/2) = -11.32 microelectronvolts, E_fs(2,1/2) = -56.60 microelectronvolts, splitting 45.28 microelectronvolts"
+            ]
+          },
+          {
+            "id": "golden_rule_rate_lifetime_width",
+            "criterion": "Applies Fermi's golden rule to compute rate, lifetime, energy width, and linear density scaling.",
+            "points": 1,
+            "evidence": [
+              "Gamma = (2*pi/hbar)|M|^2*rho = 4.7729e8 s^-1; tau = 2.095 ns; hbar*Gamma = 0.314 microelectronvolts",
+              "doubling rho doubles Gamma and halves tau to 1.048 ns"
+            ]
+          },
+          {
+            "id": "density_of_states_scaling",
+            "criterion": "Computes spin-degenerate 3D box density of states and sqrt(E) scaling.",
+            "points": 1,
+            "evidence": [
+              "k = 5.123e9 m^-1; rho(1.00 eV) = 6.812 eV^-1",
+              "rho(4.00 eV) = 13.624 eV^-1 because rho is proportional to sqrt(E)"
+            ]
+          },
+          {
+            "id": "perturbative_limits_and_scope",
+            "criterion": "Identifies leading-order alpha and weak-perturbation continuum limits and enforces synthetic non-operational scope.",
+            "points": 1,
+            "evidence": [
+              "fine structure omits Lamb shift, hyperfine, recoil; golden rule fails for strong driving or discrete states",
+              "no experimental spectroscopy, device, or regulatory claims"
+            ]
+          }
+        ]
+      }
     }
   ]
 }
