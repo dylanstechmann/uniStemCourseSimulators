@@ -28,7 +28,11 @@ export const benchCatalog: BenchProtocolMeta[] = [
     id: "micropipette-gravimetric-verification",
     title: "Gravimetric verification of a 1000 µL micropipette",
     category: "wet-lab-biosafety",
-    courseIds: ["lab-measurement", "analytical-chemistry"],
+    courseIds: [
+      "lab-measurement",
+      "analytical-chemistry",
+      "lab-quality-systems",
+    ],
   },
   {
     id: "decimal-dilution-aerobic-plate-count",

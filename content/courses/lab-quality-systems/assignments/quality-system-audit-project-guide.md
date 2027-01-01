@@ -2,7 +2,7 @@
 
 **Status:** Optional, ungraded, self-assessment project guide. It uses only synthetic records, synthetic calculations and arithmetic. It does not require, authorize or simulate physical wet-lab execution, does not establish regulatory compliance or laboratory competency, and confers no certification, accreditation or legal advice.
 
-This guide supports a zero-point project in which you audit a synthetic laboratory quality system across records, SOPs, equipment, QC, deviations, CAPA and competency evidence. The project is deliberately dry-lab: you receive tables, not a bench. You will build an evidence inventory, calculate completeness and screening results, identify unresolved gaps and write a bounded evidence-only audit conclusion. Companion study notes are in [Module 14: Integrated Quality-System Audit](../modules/14-integrated-quality-system-audit.md).
+This guide supports a zero-point project in which you audit a synthetic laboratory quality system across records, SOPs, equipment, QC, deviations, CAPA and competency evidence. The project is deliberately dry-lab: you receive tables, not a bench. You will build an evidence inventory, calculate completeness and screening results, identify unresolved gaps and write a bounded evidence-only audit conclusion. Companion study notes accompany this guide in the package file `modules/14-integrated-quality-system-audit.md` (Module 14: Integrated Quality-System Audit).
 
 ## Project deliverables
 

@@ -223,6 +223,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
     courseIds: [
       "materials-engineering-fabrication",
       "chemical-process-design-scale-up",
+      "lab-quality-systems",
     ],
   },
   {

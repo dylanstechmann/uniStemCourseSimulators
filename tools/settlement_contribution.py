@@ -251,6 +251,16 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "secondary_zones": ("farm", "medical-research"),
         "rationale": "Volumetric/gravimetric verification, dilution arithmetic, and solution preparation.",
     },
+    "lab-quality-systems": {
+        "primary_zone": "bio-lab",
+        "secondary_zones": ("medical-research", "gene-editing-evidence"),
+        "rationale": (
+            "Quality-system documentation, equipment qualification and calibration, QC rules, "
+            "deviations, CAPA and competency evidence anchor bio-lab laboratory practice while "
+            "informing medical-research evidence governance and gene-editing-evidence documentation "
+            "boundaries."
+        ),
+    },
     "stem-cell-biology": {
         "primary_zone": "bio-lab",
         "secondary_zones": ("medical-research", "gene-editing-evidence"),
