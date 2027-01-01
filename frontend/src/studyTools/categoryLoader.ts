@@ -15,7 +15,8 @@ const CHUNK_MODULE_NAMES: Record<StudyToolChunkKey, string> = {
   "autonomous-robotics": "autonomousRoboticsTools",
   "autonomous-computing": "autonomousComputingTools",
   "facilities-core": "facilitiesCoreTools",
-  "facilities-energy-nuclear": "facilitiesEnergyNuclearTools",
+  "facilities-nuclear-reactor": "facilitiesNuclearReactorTools",
+  "facilities-radiation-energy": "facilitiesRadiationEnergyTools",
 };
 
 const CHUNK_BY_TOOL_ID = new Map<StudyToolId, StudyToolChunkKey>(
@@ -84,9 +85,13 @@ function loadChunk(
       case "facilities-core":
         mod = (await import("./facilitiesCoreTools")).facilitiesCoreSubmodule;
         break;
-      case "facilities-energy-nuclear":
-        mod = (await import("./facilitiesEnergyNuclearTools"))
-          .facilitiesEnergyNuclearSubmodule;
+      case "facilities-nuclear-reactor":
+        mod = (await import("./facilitiesNuclearReactorTools"))
+          .facilitiesNuclearReactorSubmodule;
+        break;
+      case "facilities-radiation-energy":
+        mod = (await import("./facilitiesRadiationEnergyTools"))
+          .facilitiesRadiationEnergySubmodule;
         break;
     }
     chunkCache.set(chunkKey, mod);

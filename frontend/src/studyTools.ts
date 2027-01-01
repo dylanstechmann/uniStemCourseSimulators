@@ -2,7 +2,7 @@
  * Eager test and verification barrel for all study-tool chunk modules.
  *
  * WARNING: MUST NOT be imported by production UI modules. Importing this barrel
- * eagerly bundles all 87 study tool specifications and calculators into the
+ * eagerly bundles all 91 study tool specifications and calculators into the
  * initial chunk. Production code must use `studyToolCatalog.ts` for lightweight
  * metadata and load individual chunks lazily per chunk via
  * `loadStudyToolChunkForTool()` in `studyTools/categoryLoader.ts`.
@@ -12,7 +12,8 @@ import type { StudyToolId } from "./studyToolCatalog";
 import { autonomousComputingSubmodule } from "./studyTools/autonomousComputingTools";
 import { autonomousRoboticsSubmodule } from "./studyTools/autonomousRoboticsTools";
 import { facilitiesCoreSubmodule } from "./studyTools/facilitiesCoreTools";
-import { facilitiesEnergyNuclearSubmodule } from "./studyTools/facilitiesEnergyNuclearTools";
+import { facilitiesNuclearReactorSubmodule } from "./studyTools/facilitiesNuclearReactorTools";
+import { facilitiesRadiationEnergySubmodule } from "./studyTools/facilitiesRadiationEnergyTools";
 import { foundationalChemAnalyticalSubmodule } from "./studyTools/foundationalChemAnalyticalTools";
 import { foundationalMathPhysicsSubmodule } from "./studyTools/foundationalMathPhysicsTools";
 import { regenerativeBioSubmodule } from "./studyTools/regenerativeBioTools";
@@ -31,7 +32,8 @@ const studyToolSubmodules: readonly StudyToolCategoryModule[] = [
   autonomousRoboticsSubmodule,
   autonomousComputingSubmodule,
   facilitiesCoreSubmodule,
-  facilitiesEnergyNuclearSubmodule,
+  facilitiesNuclearReactorSubmodule,
+  facilitiesRadiationEnergySubmodule,
 ];
 
 export {

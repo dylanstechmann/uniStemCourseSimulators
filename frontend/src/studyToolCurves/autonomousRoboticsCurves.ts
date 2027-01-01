@@ -766,6 +766,88 @@ export function buildAutonomousRoboticsCurve(
       };
     }
 
+    case "servo-actuator-torque-inertia": {
+      const omega = (v.maxSpeedRpm * 2 * Math.PI) / 60;
+      const alpha = omega / v.accelTime;
+      if (!Number.isFinite(alpha)) return null;
+      const nOpt = Math.sqrt(v.loadInertia / v.motorInertia);
+      const nMin = Math.max(0.5, Math.min(v.gearRatio, nOpt) / 5);
+      const nMax = Math.max(v.gearRatio, nOpt) * 2;
+      if (!Number.isFinite(nMin) || !Number.isFinite(nMax) || nMax <= nMin)
+        return null;
+      const torqueAt = (ratioN: number) => {
+        const scale = ratioN * v.gearEfficiency;
+        const acc = (v.loadInertia * alpha + v.loadTorque) / scale;
+        const cruise = v.loadTorque / scale;
+        const dec = (v.loadTorque - v.loadInertia * alpha) / scale;
+        const cycle = 2 * v.accelTime + v.cruiseTime + v.dwellTime;
+        const rms = Math.sqrt(
+          (acc ** 2 * v.accelTime +
+            cruise ** 2 * v.cruiseTime +
+            dec ** 2 * v.accelTime) /
+            cycle,
+        );
+        return { acc, rms };
+      };
+      const n = 48;
+      const peakPts: CurvePoint[] = [];
+      const rmsPts: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const x = nMin + ((nMax - nMin) * i) / n;
+        const { acc, rms } = torqueAt(x);
+        if (!Number.isFinite(acc) || !Number.isFinite(rms)) return null;
+        peakPts.push({ x, y: acc });
+        rmsPts.push({ x, y: rms });
+      }
+      const current = torqueAt(v.gearRatio);
+      const yMax = Math.max(peakPts[0].y, current.acc) * 1.08;
+      if (!Number.isFinite(yMax) || yMax <= 0) return null;
+      const markers: CurveMarker[] = [
+        curveMarker(
+          `Design N = ${fmtSci(v.gearRatio)} (T_rms = ${fmtSci(current.rms)} N·m)`,
+          v.gearRatio,
+          current.rms,
+          "accent",
+        ),
+      ];
+      if (nOpt >= nMin && nOpt <= nMax) {
+        markers.push(
+          curveMarker(
+            `Inertia match N_opt = ${fmtSci(nOpt)}`,
+            nOpt,
+            torqueAt(nOpt).rms,
+            "secondary",
+          ),
+        );
+      }
+      const idxs = sampleIndices(peakPts.length);
+      return {
+        title: "Motor peak and RMS torque vs. gear ratio",
+        caption: `At N = ${fmtSci(v.gearRatio)} the reflected inertia is ${fmtSci(v.loadInertia / v.gearRatio ** 2)} kg·m² (ratio ${fmtSci(v.loadInertia / v.gearRatio ** 2 / v.motorInertia)}× motor inertia), giving peak acceleration torque ${fmtSci(current.acc)} N·m and RMS torque ${fmtSci(current.rms)} N·m. Inertia matching would use N_opt = ${fmtSci(nOpt)}. Synthetic teaching model only.`,
+        xLabel: "Gear ratio N (×)",
+        yLabel: "Motor torque (N·m)",
+        xMin: nMin,
+        xMax: nMax,
+        yMin: 0,
+        yMax,
+        series: [
+          curveSeries("Peak acceleration torque", peakPts, "primary", "solid"),
+          curveSeries("RMS torque", rmsPts, "secondary", "dashed"),
+        ],
+        markers,
+        tableHeaders: [
+          "Gear ratio N",
+          "Peak accel torque (N·m)",
+          "RMS torque (N·m)",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmt(peakPts[idx].x),
+          fmt(peakPts[idx].y),
+          fmt(rmsPts[idx].y),
+        ]),
+      };
+    }
+
     default:
       return null;
   }

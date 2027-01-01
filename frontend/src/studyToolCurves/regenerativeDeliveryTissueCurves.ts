@@ -1021,6 +1021,81 @@ export function buildRegenerativeDeliveryTissueCurve(
       };
     }
 
+    case "bioreactor-kla-otr": {
+      const driving = v.saturationConc - v.dissolvedConc;
+      if (driving <= 0 || v.correlationC <= 0) return null;
+      const our = v.specificOur * v.cellDensity;
+      const otrAt = (power: number) => {
+        const klaS =
+          v.correlationC *
+          power ** v.exponentPower *
+          v.superficialVelocity ** v.exponentVelocity;
+        return klaS * 3600 * driving;
+      };
+      const xMax = Math.max(v.powerPerVolume * 3, 100);
+      const n = 48;
+      const otrPts: CurvePoint[] = [];
+      const ourPts: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const x = (i / n) * xMax;
+        const y = otrAt(x);
+        if (!Number.isFinite(y)) return null;
+        otrPts.push({ x, y });
+        ourPts.push({ x, y: our });
+      }
+      const base =
+        our /
+        3600 /
+        driving /
+        v.correlationC /
+        v.superficialVelocity ** v.exponentVelocity;
+      const pCrit = base ** (1 / v.exponentPower);
+      if (!Number.isFinite(pCrit) || pCrit <= 0) return null;
+      const yMax = Math.max(otrPts[n].y, our) * 1.08;
+      if (!Number.isFinite(yMax) || yMax <= 0) return null;
+      const markers: CurveMarker[] = [
+        curveMarker(
+          `Design P/V = ${fmtSci(v.powerPerVolume)} W/m³`,
+          v.powerPerVolume,
+          otrAt(v.powerPerVolume),
+          "accent",
+        ),
+      ];
+      if (pCrit <= xMax) {
+        markers.push(
+          curveMarker(
+            `Balance point P/V = ${fmtSci(pCrit)} W/m³`,
+            pCrit,
+            otrAt(pCrit),
+            "secondary",
+          ),
+        );
+      }
+      const idxs = sampleIndices(otrPts.length);
+      return {
+        title:
+          "Bioreactor oxygen transfer OTR and uptake OUR vs. power per volume",
+        caption: `At P/V = ${fmtSci(v.powerPerVolume)} W/m³, kLa = ${fmtSci(v.correlationC * v.powerPerVolume ** v.exponentPower * v.superficialVelocity ** v.exponentVelocity)} s⁻¹ delivers OTR = ${fmtSci(otrAt(v.powerPerVolume))} mmol/(L·h) against OUR = ${fmtSci(our)} mmol/(L·h). The curves cross at P/V ≈ ${fmtSci(pCrit)} W/m³. Synthetic teaching model only.`,
+        xLabel: "Agitated power per volume P/V (W/m³)",
+        yLabel: "Oxygen rate (mmol/(L·h))",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax,
+        series: [
+          curveSeries("Oxygen transfer rate OTR", otrPts, "primary", "solid"),
+          curveSeries("Oxygen uptake rate OUR", ourPts, "secondary", "dashed"),
+        ],
+        markers,
+        tableHeaders: ["P/V (W/m³)", "OTR (mmol/(L·h))", "OUR (mmol/(L·h))"],
+        tableRows: idxs.map((idx) => [
+          fmt(otrPts[idx].x),
+          fmt(otrPts[idx].y),
+          fmt(ourPts[idx].y),
+        ]),
+      };
+    }
+
     default:
       return null;
   }

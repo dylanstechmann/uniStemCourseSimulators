@@ -10,7 +10,8 @@ import type { StudyTool } from "./studyTools/shared";
 import { buildAutonomousComputingCurve } from "./studyToolCurves/autonomousComputingCurves";
 import { buildAutonomousRoboticsCurve } from "./studyToolCurves/autonomousRoboticsCurves";
 import { buildFacilitiesCoreCurve } from "./studyToolCurves/facilitiesCoreCurves";
-import { buildFacilitiesEnergyNuclearCurve } from "./studyToolCurves/facilitiesEnergyNuclearCurves";
+import { buildFacilitiesNuclearReactorCurve } from "./studyToolCurves/facilitiesNuclearReactorCurves";
+import { buildFacilitiesRadiationEnergyCurve } from "./studyToolCurves/facilitiesRadiationEnergyCurves";
 import { buildFoundationalChemAnalyticalCurve } from "./studyToolCurves/foundationalChemAnalyticalCurves";
 import { buildFoundationalMathPhysicsCurve } from "./studyToolCurves/foundationalMathPhysicsCurves";
 import { buildRegenerativeBioCurve } from "./studyToolCurves/regenerativeBioCurves";
@@ -50,7 +51,8 @@ export function buildStudyToolCurve(
     case "facilities-nuclear":
       return (
         buildFacilitiesCoreCurve(tool, v, input) ??
-        buildFacilitiesEnergyNuclearCurve(tool, v)
+        buildFacilitiesNuclearReactorCurve(tool, v) ??
+        buildFacilitiesRadiationEnergyCurve(tool, v)
       );
     default:
       return null;

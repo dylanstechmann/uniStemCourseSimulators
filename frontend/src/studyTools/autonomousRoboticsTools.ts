@@ -189,6 +189,24 @@ const categorySpecs: StudyToolSpec[] = [
       ),
     ],
   },
+  {
+    id: "servo-actuator-torque-inertia",
+    equationTex:
+      "\\begin{gathered} J_{\\mathrm{ref}} = \\frac{J_L}{N^{2}}, \\quad N_{\\mathrm{opt}} = \\sqrt{\\frac{J_L}{J_m}}, \\quad T_{\\mathrm{acc}} = \\frac{J_L\\alpha + T_L}{N\\eta} \\\\ T_{\\mathrm{rms}} = \\sqrt{\\frac{T_{\\mathrm{acc}}^{2} t_a + T_c^{2} t_c + T_{\\mathrm{dec}}^{2} t_a}{2 t_a + t_c + t_d}} \\end{gathered}",
+    assumptions:
+      "Rigid gearbox with constant efficiency η and lumped inertias driven through a trapezoidal velocity profile (accelerate, cruise, decelerate, dwell) against a constant load torque. Motor torque is referred through T_motor = T_load/(N η); the RMS torque is the cycle root-mean-square that sets continuous thermal loading. Limitations: ignores gear backlash, torsional compliance, speed-dependent friction, motor torque-speed saturation, drive peak-current limits and regeneration handling for a negative deceleration torque. Synthetic actuator-sizing teaching model only — non-operational, not machine-safety or ISO 10218 validation, motor-drive selection release, or a motion-safety sign-off.",
+    fields: [
+      posField("loadInertia", "Load inertia J_L (kg·m²)", "0.02"),
+      posField("motorInertia", "Motor rotor inertia J_m (kg·m²)", "0.0002"),
+      posField("gearRatio", "Gear ratio N", "50"),
+      boundedField("gearEfficiency", "Gearbox efficiency η", "0.9", 0.05, 1),
+      nonNegField("loadTorque", "Load torque T_L (N·m)", "2"),
+      posField("maxSpeedRpm", "Load-side maximum speed (rpm)", "300"),
+      posField("accelTime", "Acceleration time t_a (s)", "0.2"),
+      nonNegField("cruiseTime", "Constant-velocity time t_c (s)", "0.8"),
+      nonNegField("dwellTime", "Dwell time t_d (s)", "0.5"),
+    ],
+  },
 ];
 
 const specs: StudyTool[] = hydrateCategoryTools(
@@ -473,6 +491,55 @@ function calculate(
         resultRow("Steady-state Kalman gain L", lKal),
         resultRow("Posterior error variance P⁺", pPost),
         resultRow("State error at horizon x_N", xN),
+      ];
+      break;
+    }
+    case "servo-actuator-torque-inertia": {
+      const omega = (values.maxSpeedRpm * 2 * Math.PI) / 60;
+      const alpha = omega / values.accelTime;
+      const torqueScale = values.gearRatio * values.gearEfficiency;
+      const tAcc =
+        (values.loadInertia * alpha + values.loadTorque) / torqueScale;
+      const tCruise = values.loadTorque / torqueScale;
+      const tDec =
+        (values.loadTorque - values.loadInertia * alpha) / torqueScale;
+      const cycle = 2 * values.accelTime + values.cruiseTime + values.dwellTime;
+      const meanSquare =
+        (tAcc ** 2 * values.accelTime +
+          tCruise ** 2 * values.cruiseTime +
+          tDec ** 2 * values.accelTime) /
+        cycle;
+      const tRms = Math.sqrt(meanSquare);
+      if (!Number.isFinite(tRms) || !Number.isFinite(alpha)) {
+        throw new Error(
+          "Sizing torques exceed the calculator’s numeric range; reduce the inertia, acceleration or speed.",
+        );
+      }
+      result = [
+        resultRow(
+          "Reflected load inertia J_ref",
+          values.loadInertia / values.gearRatio ** 2,
+          "kg·m²",
+        ),
+        resultRow(
+          "Inertia ratio J_ref/J_m",
+          values.loadInertia / values.gearRatio ** 2 / values.motorInertia,
+          "×",
+        ),
+        resultRow(
+          "Inertia-matched gear ratio N_opt",
+          Math.sqrt(values.loadInertia / values.motorInertia),
+          "×",
+        ),
+        resultRow("Peak acceleration motor torque", tAcc, "N·m"),
+        resultRow("Cruise motor torque", tCruise, "N·m"),
+        resultRow("Deceleration motor torque", tDec, "N·m"),
+        resultRow("RMS motor torque", tRms, "N·m"),
+        resultRow(
+          "Motor speed at maximum load speed",
+          values.maxSpeedRpm * values.gearRatio,
+          "rpm",
+        ),
       ];
       break;
     }
