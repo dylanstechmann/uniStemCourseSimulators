@@ -5530,6 +5530,1790 @@
           "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "construction-engineering-16:pile-ultimate-capacity",
+      "type": "numeric",
+      "prompt": "A synthetic 16.0 m bored pile (D = 0.60 m) crosses two clay layers: L1 = 10.0 m with c_u1 = 45.0 kPa and alpha1 = 0.55, and L2 = 6.0 m with c_u2 = 90.0 kPa and alpha2 = 0.45. Base resistance uses N_c = 9.0 and c_u,b = 90.0 kPa. Calculate ultimate axial capacity Q_ult = Q_s + Q_b (enter bare number only).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1153.592822398172,
+        "unit": "",
+        "tolerance": 2.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use p = pi*D and Q_b = N_c*c_u,b*pi*D^2/4; sum alpha_i*c_u,i*p*L_i before adding base resistance.",
+        "solution": "p = pi*0.60 = 1.885 m; Q_s = 466.53 + 458.04 = 924.57 kN; Q_b = 9*90*0.28274 = 229.02 kN; Q_ult = 1153.59 kN.",
+        "lesson_ids": [
+          "construction-engineering-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic 18.0 m bored pile (D = 0.50 m) crosses L1 = 10.0 m (c_u1 = 40.0 kPa, alpha1 = 0.55) and L2 = 8.0 m (c_u2 = 85.0 kPa, alpha2 = 0.45), with N_c = 9.0 and c_u,b = 85.0 kPa. Calculate Q_ult in kN (enter bare number only).",
+            "solution_spec": {
+              "answer": 976.4462666438776,
+              "unit": "",
+              "tolerance": 2.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute p = pi*0.50, both shaft terms, and base term N_c*c_u,b*pi*D^2/4.",
+              "solution": "Q_s = 691.15 + 480.66 = 1171.81 kN; Q_b = 150.21 kN; Q_ult = 976.45 kN."
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic 20.0 m bored pile (D = 0.70 m) crosses L1 = 12.0 m (c_u1 = 50.0 kPa, alpha1 = 0.50) and L2 = 8.0 m (c_u2 = 95.0 kPa, alpha2 = 0.45), with N_c = 9.0 and c_u,b = 95.0 kPa. Calculate Q_ult in kN (enter bare number only).",
+            "solution_spec": {
+              "answer": 1740.874299078614,
+              "unit": "",
+              "tolerance": 2.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute p = pi*0.70, both shaft terms, and base term N_c*c_u,b*pi*D^2/4.",
+              "solution": "Q_s = 1319.47 + 939.96 = 2259.43 kN; Q_b = 329.04 kN; Q_ult = 1740.87 kN."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-16:group-efficiency",
+      "type": "numeric",
+      "prompt": "A synthetic square pile group has m = 3 rows and n = 3 columns of 0.60 m diameter piles at center-to-center spacing s = 1.80 m. Using eta_g = 1 - theta*[(n-1)m + (m-1)n]/(90*m*n) with theta = arctan(D/s) in degrees, calculate group efficiency eta_g (enter bare dimensionless number).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.7268896470678221,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute theta = arctan(0.60/1.80) in degrees, then apply the adjacency term with m = n = 3.",
+        "solution": "theta = 18.435 deg; eta_g = 1 - 18.435*12/810 = 0.7269.",
+        "lesson_ids": [
+          "construction-engineering-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic 4x4 pile group of 0.60 m diameter piles at spacing s = 1.80 m has theta = arctan(0.60/1.80) in degrees. Calculate Converse-Labarre eta_g (enter bare dimensionless number).",
+            "solution_spec": {
+              "answer": 0.6927508529512998,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "For m = n = 4, [(n-1)m + (m-1)n]/(90*m*n) = 24/1440.",
+              "solution": "eta_g = 1 - 18.435*24/1440 = 0.6928."
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic 3x3 pile group of 0.60 m diameter piles at spacing s = 2.40 m has theta = arctan(0.60/2.40) in degrees. Calculate Converse-Labarre eta_g (enter bare dimensionless number).",
+            "solution_spec": {
+              "answer": 0.7920556523270151,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute theta = arctan(0.25) in degrees, then use the 3x3 adjacency term.",
+              "solution": "theta = 14.036 deg; eta_g = 1 - 14.036*12/810 = 0.7921."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-16:negative-skin-friction",
+      "type": "numeric",
+      "prompt": "A synthetic 0.60 m diameter pile passes through 4.0 m of settling fill with beta = 0.25 and average effective vertical stress sigma'_v = 40.0 kPa. Calculate negative skin friction Q_nf = beta*sigma'_v*(pi D)*L_n (enter bare number only).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 75.39822368615503,
+        "unit": "",
+        "tolerance": 0.8,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute pile perimeter pi*D, then multiply beta, average effective stress, perimeter, and settling thickness.",
+        "solution": "Q_nf = 0.25*40.0*pi*0.60*4.0 = 75.40 kN.",
+        "lesson_ids": [
+          "construction-engineering-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic 0.50 m diameter pile passes through 5.0 m of settling fill with beta = 0.30 and average sigma'_v = 35.0 kPa. Calculate downdrag Q_nf in kN (enter bare number only).",
+            "solution_spec": {
+              "answer": 82.46680715673207,
+              "unit": "",
+              "tolerance": 0.8,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use Q_nf = beta*sigma'_v*(pi D)*L_n.",
+              "solution": "Q_nf = 0.30*35.0*pi*0.50*5.0 = 82.47 kN."
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic 0.60 m diameter pile passes through 6.0 m of settling fill with beta = 0.20 and average sigma'_v = 50.0 kPa. Calculate downdrag Q_nf in kN (enter bare number only).",
+            "solution_spec": {
+              "answer": 113.09733552923255,
+              "unit": "",
+              "tolerance": 1.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use Q_nf = beta*sigma'_v*(pi D)*L_n.",
+              "solution": "Q_nf = 0.20*50.0*pi*0.60*6.0 = 113.10 kN."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-16:group-settlement-2to1",
+      "type": "numeric",
+      "prompt": "A synthetic square pile group with equivalent raft width B_g = 4.2 m carries Q_g = 1800.0 kN. A 12.0 m clay layer below the pile tips has C_c = 0.30, e0 = 0.80, and initial effective stress sigma'_v0 = 160.0 kPa at mid-depth z = 6.0 m. Using delta_sigma = Q_g/(B_g + z)^2 and S_g = C_c*H/(1+e0)*log10((sigma'_v0 + delta_sigma)/sigma'_v0), calculate group settlement S_g (enter bare number only).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 89.18259132035213,
+        "unit": "",
+        "tolerance": 1.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute delta_sigma = 1800/(4.2 + 6.0)^2, then insert into the 1D consolidation settlement formula with H = 12.0 m.",
+        "solution": "delta_sigma = 17.30 kPa; S_g = (0.30*12.0/1.80)*log10(177.30/160.0)*1000 = 89.18 mm.",
+        "lesson_ids": [
+          "construction-engineering-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic group has B_g = 4.8 m and Q_g = 2400.0 kN; the 12.0 m clay layer has C_c = 0.30, e0 = 0.80, and sigma'_v0 = 160.0 kPa at z = 6.0 m. Calculate 2:1-spread group settlement S_g in mm (enter bare number only).",
+            "solution_spec": {
+              "answer": 105.08072529687313,
+              "unit": "",
+              "tolerance": 1.8,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute delta_sigma = 2400/(4.8 + 6.0)^2 and then the logarithmic consolidation settlement.",
+              "solution": "delta_sigma = 20.58 kPa; S_g = 105.08 mm."
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic group has B_g = 3.6 m and Q_g = 1500.0 kN; the 12.0 m clay layer has C_c = 0.30, e0 = 0.80, and sigma'_v0 = 160.0 kPa at z = 6.0 m. Calculate 2:1-spread group settlement S_g in mm (enter bare number only).",
+            "solution_spec": {
+              "answer": 84.14661414760572,
+              "unit": "",
+              "tolerance": 1.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute delta_sigma = 1500/(3.6 + 6.0)^2 and then the logarithmic consolidation settlement.",
+              "solution": "delta_sigma = 16.28 kPa; S_g = 84.15 mm."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-16:net-pile-capacity",
+      "type": "numeric",
+      "prompt": "A synthetic single pile has Q_ult = 1153.6 kN and experiences negative skin friction Q_nf = 75.40 kN from settling fill. Treating downdrag as an added downward load, calculate net available axial capacity Q_net = Q_ult - Q_nf (enter bare number only).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1078.194598712017,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Downdrag is an added load, so subtract it from ultimate pile capacity.",
+        "solution": "Q_net = 1153.59 - 75.40 = 1078.19 kN.",
+        "lesson_ids": [
+          "construction-engineering-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic single pile has Q_ult = 980.0 kN and downdrag Q_nf = 82.0 kN. Calculate net available axial capacity Q_net in kN (enter bare number only).",
+            "solution_spec": {
+              "answer": 898.0,
+              "unit": "",
+              "tolerance": 1.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract downdrag from ultimate capacity.",
+              "solution": "Q_net = 980.0 - 82.0 = 898.0 kN."
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic single pile has Q_ult = 1420.0 kN and downdrag Q_nf = 110.0 kN. Calculate net available axial capacity Q_net in kN (enter bare number only).",
+            "solution_spec": {
+              "answer": 1310.0,
+              "unit": "",
+              "tolerance": 1.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract downdrag from ultimate capacity.",
+              "solution": "Q_net = 1420.0 - 110.0 = 1310.0 kN."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-16:pile-group-audit-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate a synthetic 0.60 m diameter, 16.0 m clay pile (p = pi*0.60 = 1.885 m; two-layer shaft resistance 0.55*45*1.885*10 + 0.45*90*1.885*6) and its 3x3 group. Assume eta_g = 0.727 and single-pile Q_ult = 1153.6 kN, with downdrag Q_nf = 75.40 kN. Enter numeric responses as bare numbers.",
+      "response_fields": [
+        {
+          "id": "shaft_kn",
+          "type": "numeric",
+          "prompt": "Single-pile shaft capacity Q_s in kN.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "group_capacity_kn",
+          "type": "numeric",
+          "prompt": "Summed-pile group ultimate capacity eta_g*9*Q_ult in kN.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "net_capacity_kn",
+          "type": "numeric",
+          "prompt": "Net single-pile capacity Q_ult - Q_nf in kN.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "settlement_control",
+          "type": "single_choice",
+          "prompt": "Which statement best interprets the 2:1 group settlement model?",
+          "options": [
+            "Spreading the group load over a wider equivalent raft (B_g + z) lowers the stress increment and couples settlement to the compressible layer below the pile tips.",
+            "Group settlement equals single-pile settlement regardless of group width because pile caps are rigid.",
+            "Downdrag reduces settlement by creating negative pore pressure at the pile tip.",
+            "The 2:1 spread concentrates the entire group load onto one pile shaft."
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "construction-engineering-16-objective-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "shaft_kn",
+            "type": "numeric",
+            "answer": 924.5707179514762,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "group_capacity_kn",
+            "type": "numeric",
+            "answer": 7548.0048,
+            "unit": "",
+            "tolerance": 10.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "net_capacity_kn",
+            "type": "numeric",
+            "answer": 1078.194598712017,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "settlement_control",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute shaft capacity from the two layer terms, multiply eta_g*9*Q_ult for group capacity, subtract downdrag for net capacity, and read the 2:1 spread statement.",
+        "solution": "Q_s = 924.57 kN; group capacity = 0.727*9*1153.6 = 7548.0 kN; Q_net = 1078.19 kN; wider 2:1 spread lowers stress increment below the raft.",
+        "lesson_ids": [
+          "construction-engineering-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering data-interpretation practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-16:downdrag-neutral-plane",
+      "type": "single_choice",
+      "prompt": "Why does negative skin friction reduce the net axial capacity of a pile installed through settling fill?",
+      "options": [
+        "Settling soil drags the pile downward above the neutral plane, adding downdrag to the applied structural load and reducing net usable capacity.",
+        "Settling soil pulls the pile upward above the neutral plane, increasing uplift capacity.",
+        "Negative skin friction only increases base resistance proportionally to soil settlement.",
+        "Negative skin friction occurs only in rock and never in compressible fill."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Think about the direction of soil drag above the neutral plane and how it enters equilibrium.",
+        "solution": "Above the neutral plane, settling soil drags the pile down, so downdrag adds to the downward load and reduces net capacity.",
+        "lesson_ids": [
+          "construction-engineering-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-16:pile-group-facts",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about synthetic deep-foundation pile groups, efficiency, downdrag, and settlement.",
+      "options": [
+        "Converse-Labarre group efficiency decreases as pile spacing s tightens relative to diameter D.",
+        "Group settlement in clay typically exceeds single-pile settlement at the same load per pile because the stress bulb is wider and deeper.",
+        "Negative skin friction adds downward load above the neutral plane and can be treated as a reduction in net available capacity.",
+        "Pile group capacity is always exactly N times the single-pile capacity regardless of spacing.",
+        "A widely spaced pile group makes block failure automatically impossible."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "construction-engineering-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the spacing dependence of eta_g, the width of the group stress bulb, and the direction of downdrag.",
+        "solution": "Tighter spacing lowers eta_g; wider equivalent rafts produce larger group settlement; downdrag adds downward load above the neutral plane.",
+        "lesson_ids": [
+          "construction-engineering-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-16:deep-foundation-scope-boundary",
+      "type": "single_choice",
+      "prompt": "Which boundary applies to the deep-foundation calculations in this course?",
+      "options": [
+        "They are original synthetic arithmetic exercises only and provide no site-specific foundation design, pile-driving plan, geotechnical certification, or construction approval.",
+        "They are approved ready-to-build pile designs for any clay site.",
+        "They replace site borings and static load tests required for real projects.",
+        "They are PE-stamped designs valid without subsurface investigation."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Keep synthetic teaching arithmetic strictly separate from site-specific foundation design and regulation.",
+        "solution": "All pile calculations are synthetic teaching models with zero design, certification, or construction approval authority.",
+        "lesson_ids": [
+          "construction-engineering-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-16:structured-pile-group-audit",
+      "type": "structured",
+      "prompt": "Complete the structured analytic audit of synthetic single-pile capacity, group efficiency, downdrag, and 2:1 group settlement.",
+      "response_fields": [
+        {
+          "id": "shaft_base_rule",
+          "type": "single_choice",
+          "prompt": "Which expression correctly assembles single-pile ultimate axial capacity in clay?",
+          "options": [
+            "Q_ult = sum(alpha_i*c_u,i*pi*D*L_i) + N_c*c_u,b*pi*D^2/4",
+            "Q_ult = beta*sigma'_v*pi*D*L_n - N_c*c_u,b*pi*D^2/4",
+            "Q_ult = c_u*pi*D^2/4 only",
+            "Q_ult = Q_s / (1 + eta_g)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "efficiency_effect",
+          "type": "single_choice",
+          "prompt": "For 0.60 m piles at s = 1.80 m in a 3x3 group, Converse-Labarre gives eta_g = 0.727. What does this mean?",
+          "options": [
+            "Group ultimate capacity is 0.727 times the sum of 9 isolated pile capacities because overlapping stress zones reduce group efficiency.",
+            "Each pile capacity increases by 72.7% because of wider spacing.",
+            "Group capacity is independent of pile spacing.",
+            "eta_g = 0.727 guarantees zero group settlement."
+          ],
+          "points": 1
+        },
+        {
+          "id": "downdrag_and_settlement",
+          "type": "single_choice",
+          "prompt": "Which pair correctly describes downdrag and 2:1 group settlement?",
+          "options": [
+            "Downdrag adds downward load above the neutral plane while 2:1 spread lowers stress increment with depth below the equivalent raft.",
+            "Downdrag increases net capacity while 2:1 spread concentrates stress along a single pile shaft.",
+            "Both effects vanish in clay and matter only in rock.",
+            "Downdrag is upward friction and group settlement uses only a single-pile diameter."
+          ],
+          "points": 1
+        },
+        {
+          "id": "scope_limit",
+          "type": "single_choice",
+          "prompt": "Which statement correctly limits these synthetic pile calculations?",
+          "options": [
+            "They are synthetic teaching arithmetic with no site-specific foundation design, construction approval, or PE certification.",
+            "They are approved for immediate construction on any clay site.",
+            "They remove the need for subsurface exploration and static load testing.",
+            "They certify pile-driving safety under OSHA."
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "construction-engineering-16-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "shaft_base_rule",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "efficiency_effect",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "downdrag_and_settlement",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "scope_limit",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "shaft_base_rule",
+            "criterion": "Selects the alpha-method shaft plus N_c base capacity assembly",
+            "points": 1,
+            "evidence": [
+              "Q_s = sum(alpha*c_u*pi*D*L)",
+              "Q_b = N_c*c_u,b*pi*D^2/4",
+              "Q_ult = Q_s + Q_b"
+            ]
+          },
+          {
+            "id": "efficiency_effect",
+            "criterion": "Recognizes that eta_g = 0.727 reduces summed single-pile capacity",
+            "points": 1,
+            "evidence": [
+              "group capacity = 0.727*9*Q_ult",
+              "overlapping stress zones",
+              "reduced group efficiency"
+            ]
+          },
+          {
+            "id": "downdrag_and_settlement",
+            "criterion": "Correctly links downdrag above the neutral plane to reduced net capacity and 2:1 spread to group settlement",
+            "points": 1,
+            "evidence": [
+              "downdrag adds downward load",
+              "neutral plane",
+              "delta_sigma = Q_g/(B_g + z)^2"
+            ]
+          },
+          {
+            "id": "scope_limit",
+            "criterion": "Enforces synthetic non-operational boundaries",
+            "points": 1,
+            "evidence": [
+              "synthetic teaching arithmetic",
+              "no site-specific design",
+              "no PE certification or construction approval"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Review alpha-method capacity, Converse-Labarre meaning, downdrag direction, 2:1 spread, and synthetic boundaries.",
+        "solution": "Ultimate capacity sums alpha-method shaft and N_c base terms; eta_g = 0.727 scales the summed group capacity downward; downdrag adds downward load above the neutral plane; all calculations remain synthetic and non-operational.",
+        "lesson_ids": [
+          "construction-engineering-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering structured analytic-rubric practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-16:symbolic-downdrag",
+      "type": "symbolic",
+      "prompt": "For a synthetic pile segment of perimeter p and length L_n passing through settling soil with downdrag coefficient beta and average effective vertical stress sigma_v, enter a rational symbolic expression for the negative skin friction Q_nf in terms of beta, sigma_v, p, and L_n.",
+      "points": 2,
+      "objective_ids": [
+        "construction-engineering-16-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "beta * sigma_v * p * L_n",
+        "variables": [
+          "beta",
+          "sigma_v",
+          "p",
+          "L_n"
+        ],
+        "assumptions": {
+          "beta": {
+            "positive": true
+          },
+          "sigma_v": {
+            "positive": true
+          },
+          "p": {
+            "positive": true
+          },
+          "L_n": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Multiply the interface shear stress beta*sigma_v by the shaft surface area p*L_n.",
+        "solution": "Q_nf = beta * sigma_v * p * L_n.",
+        "lesson_ids": [
+          "construction-engineering-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic construction engineering symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-16:graph-group-settlement-vs-width",
+      "type": "graph",
+      "prompt": "Using the synthetic pile-group settlement replicates below (S_g = S_1*sqrt(B_g/B_p) with S_1 = 25.0 mm and B_p = 0.60 m), compute each group width's mean settlement S_g and plot the three (B_g, S_g) coordinates at B_g = 2.4, 4.2, and 6.0 m.",
+      "points": 3,
+      "objective_ids": [
+        "construction-engineering-16-objective-2"
+      ],
+      "graph_spec": {
+        "x_axis": {
+          "label": "Equivalent raft width B_g (m)",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "y_axis": {
+          "label": "Mean group settlement S_g (mm)",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "points": [
+          {
+            "id": "bg_2_4",
+            "label": "B_g = 2.4 m"
+          },
+          {
+            "id": "bg_4_2",
+            "label": "B_g = 4.2 m"
+          },
+          {
+            "id": "bg_6_0",
+            "label": "B_g = 6.0 m"
+          }
+        ],
+        "observations": [
+          {
+            "id": "bg_2_4",
+            "x": 2.4,
+            "values": [
+              49.5,
+              50.0,
+              50.5
+            ]
+          },
+          {
+            "id": "bg_4_2",
+            "x": 4.2,
+            "values": [
+              65.4,
+              66.1,
+              66.9
+            ]
+          },
+          {
+            "id": "bg_6_0",
+            "x": 6.0,
+            "values": [
+              78.2,
+              79.1,
+              79.9
+            ]
+          }
+        ]
+      },
+      "solution_spec": {
+        "points": [
+          {
+            "id": "bg_2_4",
+            "x": 2.4,
+            "y": 50.0,
+            "x_tolerance": 0,
+            "y_tolerance": 1.0
+          },
+          {
+            "id": "bg_4_2",
+            "x": 4.2,
+            "y": 66.14,
+            "x_tolerance": 0,
+            "y_tolerance": 1.2
+          },
+          {
+            "id": "bg_6_0",
+            "x": 6.0,
+            "y": 79.06,
+            "x_tolerance": 0,
+            "y_tolerance": 1.5
+          }
+        ],
+        "rubric": [
+          {
+            "id": "bg_2_4_x",
+            "criterion": "Narrow-group equivalent raft width x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first synthetic group has B_g = 2.4 m."
+            ]
+          },
+          {
+            "id": "bg_2_4_y",
+            "criterion": "Narrow-group mean settlement coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [49.5, 50.0, 50.5] average to S_g = 50.0 mm = 25.0*sqrt(2.4/0.60)."
+            ]
+          },
+          {
+            "id": "bg_4_2_x",
+            "criterion": "Mid-group equivalent raft width x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The second synthetic group has B_g = 4.2 m."
+            ]
+          },
+          {
+            "id": "bg_4_2_y",
+            "criterion": "Mid-group mean settlement coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [65.4, 66.1, 66.9] average to about 66.1 mm = 25.0*sqrt(4.2/0.60)."
+            ]
+          },
+          {
+            "id": "bg_6_0_x",
+            "criterion": "Wide-group equivalent raft width x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The third synthetic group has B_g = 6.0 m."
+            ]
+          },
+          {
+            "id": "bg_6_0_y",
+            "criterion": "Wide-group mean settlement coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [78.2, 79.1, 79.9] average to about 79.1 mm = 25.0*sqrt(6.0/0.60)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three settlement replicates at each group width and verify concave growth S_g = S_1*sqrt(B_g/B_p).",
+        "solution": "The sample means are (2.4, 50.0), (4.2, 66.14), and (6.0, 79.06), showing larger equivalent raft width increases group settlement sublinearly.",
+        "lesson_ids": [
+          "construction-engineering-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic construction engineering interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-17:aggregate-absolute-volume",
+      "type": "numeric",
+      "prompt": "A synthetic calculation-only concrete mixture targets 1.000 m^3 with water = 180.0 kg/m^3, w/c = 0.45, cement specific gravity 3.15, air content 6.0% by volume, and water density 1000 kg/m^3. Calculate the remaining absolute aggregate volume V_agg = 1.000 - m_w/1000 - m_c/(3.15*1000) - 0.060 (enter bare number only).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-17-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.633015873015873,
+        "unit": "",
+        "tolerance": 0.003,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First compute m_c = 180.0/0.45, then subtract water, cement, and air absolute volumes from 1.000 m^3.",
+        "solution": "m_c = 400.0 kg; V_agg = 1.000 - 0.180 - 0.126984 - 0.060 = 0.633016 m^3.",
+        "lesson_ids": [
+          "construction-engineering-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic 1.000 m^3 calculation-only mixture has water = 180.0 kg/m^3, w/c = 0.40, G_c = 3.15, and air = 5.0%. Calculate remaining absolute aggregate volume V_agg in m^3 (enter bare number only).",
+            "solution_spec": {
+              "answer": 0.6271428571428572,
+              "unit": "",
+              "tolerance": 0.003,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute m_c = 180.0/0.40 = 450.0 kg, then subtract water, cement, and air volumes from 1.000 m^3.",
+              "solution": "V_agg = 1.000 - 0.180 - 0.142857 - 0.050 = 0.627143 m^3."
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic 1.000 m^3 calculation-only mixture has water = 200.0 kg/m^3, w/c = 0.50, G_c = 3.15, and air = 7.0%. Calculate remaining absolute aggregate volume V_agg in m^3 (enter bare number only).",
+            "solution_spec": {
+              "answer": 0.603015873015873,
+              "unit": "",
+              "tolerance": 0.003,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute m_c = 200.0/0.50 = 400.0 kg, then subtract water, cement, and air volumes from 1.000 m^3.",
+              "solution": "V_agg = 1.000 - 0.200 - 0.126984 - 0.070 = 0.603016 m^3."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-17:fine-aggregate-mass",
+      "type": "numeric",
+      "prompt": "Using synthetic V_agg = 0.633016 m^3, fine aggregate volume fraction f_fa = 0.40, and fine aggregate specific gravity G_fa = 2.65, calculate the fine aggregate mass M_fa = f_fa*V_agg*G_fa*1000 (enter bare number only).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-17-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 670.9968253968253,
+        "unit": "",
+        "tolerance": 2.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply aggregate volume fraction, remaining aggregate volume, specific gravity, and water density.",
+        "solution": "M_fa = 0.40*0.633016*2.65*1000 = 671.00 kg.",
+        "lesson_ids": [
+          "construction-engineering-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Using synthetic V_agg = 0.627143 m^3, f_fa = 0.38, and G_fa = 2.62, calculate fine aggregate mass M_fa = f_fa*V_agg*G_fa*1000 in kg (enter bare number only).",
+            "solution_spec": {
+              "answer": 624.3834285714287,
+              "unit": "",
+              "tolerance": 2.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply 0.38*0.627143*2.62*1000.",
+              "solution": "M_fa = 624.38 kg."
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "Using synthetic V_agg = 0.603016 m^3, f_fa = 0.42, and G_fa = 2.68, calculate fine aggregate mass M_fa = f_fa*V_agg*G_fa*1000 in kg (enter bare number only).",
+            "solution_spec": {
+              "answer": 678.7546666666666,
+              "unit": "",
+              "tolerance": 2.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply 0.42*0.603016*2.68*1000.",
+              "solution": "M_fa = 678.75 kg."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-17:batch-cement-mass",
+      "type": "numeric",
+      "prompt": "A synthetic calculation-only concrete batch has nominal volume 0.750 m^3, water content 180.0 kg/m^3, and w/c = 0.45. Calculate the cement mass required for the batch (enter bare number only).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-17-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 300.0,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Cement per cubic metre is water/(w/c); multiply by the batch volume.",
+        "solution": "m_c = 0.750*(180.0/0.45) = 300.0 kg.",
+        "lesson_ids": [
+          "construction-engineering-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic calculation-only batch has volume 0.800 m^3, water content 180.0 kg/m^3, and w/c = 0.45. Calculate the cement mass in kg (enter bare number only).",
+            "solution_spec": {
+              "answer": 320.0,
+              "unit": "",
+              "tolerance": 1.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply batch volume by 180.0/0.45.",
+              "solution": "m_c = 0.800*400.0 = 320.0 kg."
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic calculation-only batch has volume 0.600 m^3, water content 200.0 kg/m^3, and w/c = 0.50. Calculate the cement mass in kg (enter bare number only).",
+            "solution_spec": {
+              "answer": 240.0,
+              "unit": "",
+              "tolerance": 1.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply batch volume by 200.0/0.50.",
+              "solution": "m_c = 0.600*400.0 = 240.0 kg."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-17:maturity-index",
+      "type": "numeric",
+      "prompt": "A synthetic concrete element has datum temperature T_0 = -10.0 degC and a 3-day history: 20.0 degC for 24.0 h, 10.0 degC for 24.0 h, and 25.0 degC for 24.0 h. Calculate the Nurse-Saul maturity index M = sum((T - T_0)*dt) (enter bare number only).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-17-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2040.0,
+        "unit": "",
+        "tolerance": 5.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Add the datum offset 10 degC to each temperature, multiply by 24.0 h, and sum.",
+        "solution": "M = (30.0 + 20.0 + 35.0)*24.0 = 2040.0 degC*h.",
+        "lesson_ids": [
+          "construction-engineering-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic concrete element has T_0 = -10.0 degC and history 15.0 degC for 24.0 h, 25.0 degC for 24.0 h, and 20.0 degC for 24.0 h. Calculate M in degC*h (enter bare number only).",
+            "solution_spec": {
+              "answer": 2160.0,
+              "unit": "",
+              "tolerance": 5.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use (15+10 + 25+10 + 20+10)*24.0.",
+              "solution": "M = (25.0 + 35.0 + 30.0)*24.0 = 2160.0 degC*h."
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic concrete element has T_0 = -10.0 degC and history 8.0 degC for 24.0 h, 20.0 degC for 24.0 h, and 28.0 degC for 24.0 h. Calculate M in degC*h (enter bare number only).",
+            "solution_spec": {
+              "answer": 2064.0,
+              "unit": "",
+              "tolerance": 5.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use (8+10 + 20+10 + 28+10)*24.0.",
+              "solution": "M = (18.0 + 30.0 + 38.0)*24.0 = 2064.0 degC*h."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-17:maturity-strength",
+      "type": "numeric",
+      "prompt": "A synthetic strength-maturity calibration S = S_u*M/(M + M_50) uses S_u = 50.0 MPa, M_50 = 8000.0 degC*h, and a computed maturity index M = 2040.0 degC*h. Calculate the estimated strength S (enter bare number only).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-17-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 10.159362549800797,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute M into S = 50.0*M/(M + 8000.0).",
+        "solution": "S = 50.0*2040.0/(2040.0 + 8000.0) = 10.16 MPa.",
+        "lesson_ids": [
+          "construction-engineering-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic calibration S = 50.0*M/(M + 8000.0) is evaluated at M = 5040.0 degC*h. Calculate S in MPa (enter bare number only).",
+            "solution_spec": {
+              "answer": 19.32515337423313,
+              "unit": "",
+              "tolerance": 0.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute 50.0*5040/(5040 + 8000).",
+              "solution": "S = 19.33 MPa."
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic calibration S = 50.0*M/(M + 8000.0) is evaluated at M = 12000.0 degC*h. Calculate S in MPa (enter bare number only).",
+            "solution_spec": {
+              "answer": 30.0,
+              "unit": "",
+              "tolerance": 0.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute 50.0*12000/(12000 + 8000).",
+              "solution": "S = 30.00 MPa."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-17:batch-maturity-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate a synthetic calculation-only 1.000 m^3 mixture (water 180.0 kg, w/c = 0.45, G_c = 3.15, G_fa = 2.65, air 6.0%, f_fa = 0.40) and a maturity history of 20.0 degC for 24.0 h, 10.0 degC for 24.0 h, and 25.0 degC for 24.0 h with T_0 = -10.0 degC. Enter numeric responses as bare numbers.",
+      "response_fields": [
+        {
+          "id": "v_agg_m3",
+          "type": "numeric",
+          "prompt": "Remaining absolute aggregate volume V_agg in m^3.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "m_fa_kg",
+          "type": "numeric",
+          "prompt": "Fine aggregate mass M_fa = 0.40*V_agg*2.65*1000 in kg.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "maturity_degh",
+          "type": "numeric",
+          "prompt": "Nurse-Saul maturity index M in degC*h.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "maturity_limit",
+          "type": "single_choice",
+          "prompt": "Which statement correctly limits the synthetic maturity estimate?",
+          "options": [
+            "The calibration is synthetic and mixture/temperature specific; maturity is not a universal curing approval or field strength guarantee.",
+            "Maturity from one synthetic calibration certifies every concrete mixture.",
+            "A maturity index above 2000 degC*h automatically authorizes formwork removal.",
+            "The datum temperature T_0 has no effect on computed maturity."
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "construction-engineering-17-objective-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "v_agg_m3",
+            "type": "numeric",
+            "answer": 0.633015873015873,
+            "unit": "",
+            "tolerance": 0.003,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "m_fa_kg",
+            "type": "numeric",
+            "answer": 670.9968253968253,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "maturity_degh",
+            "type": "numeric",
+            "answer": 2040.0,
+            "unit": "",
+            "tolerance": 5.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "maturity_limit",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use absolute-volume closure for V_agg and M_fa, sum (T - T_0)*dt for maturity, and apply the synthetic model boundary.",
+        "solution": "V_agg = 0.633016 m^3; M_fa = 671.00 kg; M = 2040.0 degC*h; maturity calibration remains synthetic and non-operational.",
+        "lesson_ids": [
+          "construction-engineering-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering data-interpretation practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-17:absolute-volume-assumption",
+      "type": "single_choice",
+      "prompt": "What does the absolute-volume method assume when proportioning a synthetic concrete batch?",
+      "options": [
+        "The sum of absolute volumes of water, cement, aggregates, and entrained air equals the target batch volume, using constituent specific gravities.",
+        "Strength is determined solely by aggregate mass without considering w/c ratio.",
+        "Air content occupies zero volume in the batch.",
+        "Water and cement masses are interchangeable by volume at any density."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-17-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall that absolute volume converts each mass to volume through density or specific gravity and includes air.",
+        "solution": "Absolute-volume proportioning closes the sum of water, cement, fine aggregate, coarse aggregate, and air volumes to the batch volume.",
+        "lesson_ids": [
+          "construction-engineering-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-17:maturity-limits",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about Nurse-Saul maturity arithmetic and synthetic strength-maturity estimates.",
+      "options": [
+        "Nurse-Saul maturity uses a datum temperature T_0 and accumulates (T - T_0)*dt over the curing history.",
+        "Strength-maturity calibrations depend on cement type, mixture proportions, and temperature range, so one calibration is not universal.",
+        "Equivalent age maps a variable temperature history to an equivalent duration at a reference temperature.",
+        "Maturity automatically authorizes formwork removal or opening to traffic without field verification.",
+        "Very high early curing temperatures always produce identical later strength with no effect on maturity predictions."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "construction-engineering-17-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the maturity integral, calibration specificity, equivalent-age definition, and operational limits.",
+        "solution": "Maturity accumulates temperature above datum, equivalent age normalizes to a reference temperature, and calibrations remain mixture- and temperature-specific without authorizing field operations.",
+        "lesson_ids": [
+          "construction-engineering-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-17:mixture-curing-scope-boundary",
+      "type": "single_choice",
+      "prompt": "Which boundary applies to the mixture-proportioning and maturity arithmetic in this course?",
+      "options": [
+        "It is synthetic calculation-only practice and does not provide a field mix recipe, batching ticket, curing approval, or construction authorization.",
+        "It is a ready-to-use field mix design for any concrete pour.",
+        "It certifies that a synthetic maturity index authorizes formwork removal.",
+        "It replaces trial batches and field verification required on real projects."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-17-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Keep calculation-only synthetic arithmetic separate from operational concrete recipes and curing approvals.",
+        "solution": "All mixture and maturity values are synthetic teaching models with no field recipe, batching ticket, or curing approval authority.",
+        "lesson_ids": [
+          "construction-engineering-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-17:structured-batch-maturity-audit",
+      "type": "structured",
+      "prompt": "Complete the structured analytic audit of synthetic absolute-volume batch proportions and Nurse-Saul strength-maturity arithmetic.",
+      "response_fields": [
+        {
+          "id": "volume_balance_rule",
+          "type": "single_choice",
+          "prompt": "Which absolute-volume balance correctly checks a synthetic 1.000 m^3 batch?",
+          "options": [
+            "V_water + V_cement + V_fa + V_ca + V_air = 1.000 m^3 with each solid volume m/(G*1000).",
+            "Masses of all ingredients add to 1.000 m^3 without dividing by specific gravity.",
+            "Air content is ignored and aggregates fill the entire batch volume.",
+            "Cement volume equals its mass divided by 1000 without using G_c."
+          ],
+          "points": 1
+        },
+        {
+          "id": "maturity_index_rule",
+          "type": "single_choice",
+          "prompt": "Which statement correctly computes a Nurse-Saul maturity index?",
+          "options": [
+            "M = sum((T - T_0)*dt), so a 3-day fluctuating temperature history yields degC*h that can be mapped to equivalent age.",
+            "Maturity is simply elapsed clock time independent of temperature.",
+            "Maturity equals the w/c ratio of the mixture.",
+            "Maturity subtracts the absolute temperature from dt without using a datum."
+          ],
+          "points": 1
+        },
+        {
+          "id": "strength_calibration_limit",
+          "type": "single_choice",
+          "prompt": "Which statement correctly limits the synthetic hyperbolic strength-maturity calibration?",
+          "options": [
+            "A synthetic calibration S = S_u*M/(M+M_50) is mixture- and temperature-specific and must not be read as a field strength guarantee.",
+            "One calibration curve predicts compressive strength for every concrete mixture and temperature history.",
+            "Maturity alone certifies that a structure can be loaded.",
+            "Strength from maturity ignores curing temperature history."
+          ],
+          "points": 1
+        },
+        {
+          "id": "scope_limit",
+          "type": "single_choice",
+          "prompt": "Which statement correctly states the scope boundary of these synthetic calculations?",
+          "options": [
+            "They are calculation-only synthetic exercises with no field mix recipe, batching ticket, curing approval, or construction authorization.",
+            "They are ready-to-use field mix recipes for any concrete pour.",
+            "They certify formwork removal and structural loading.",
+            "They replace trial batches and field verification on real projects."
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "construction-engineering-17-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "volume_balance_rule",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "maturity_index_rule",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "strength_calibration_limit",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "scope_limit",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "volume_balance_rule",
+            "criterion": "Selects the absolute-volume closure with specific gravities and air",
+            "points": 1,
+            "evidence": [
+              "V_water + V_cement + V_fa + V_ca + V_air",
+              "m/(G*1000)",
+              "1.000 m^3"
+            ]
+          },
+          {
+            "id": "maturity_index_rule",
+            "criterion": "Selects the Nurse-Saul temperature-datum accumulation",
+            "points": 1,
+            "evidence": [
+              "M = sum((T - T_0)*dt)",
+              "datum temperature",
+              "equivalent age"
+            ]
+          },
+          {
+            "id": "strength_calibration_limit",
+            "criterion": "Recognizes mixture- and temperature-specific calibration limits",
+            "points": 1,
+            "evidence": [
+              "mixture- and temperature-specific",
+              "not a field strength guarantee",
+              "S = S_u*M/(M+M_50)"
+            ]
+          },
+          {
+            "id": "scope_limit",
+            "criterion": "Enforces calculation-only synthetic non-operational boundaries",
+            "points": 1,
+            "evidence": [
+              "calculation-only synthetic",
+              "no field mix recipe",
+              "no curing approval or construction authorization"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check absolute-volume closure, maturity datum accumulation, calibration limits, and operational scope boundaries.",
+        "solution": "Absolute volume closes water, cement, aggregate, and air to batch volume using specific gravities; maturity accumulates (T-T_0)*dt; calibrations are mixture- and temperature-specific; all examples are calculation-only and non-operational.",
+        "lesson_ids": [
+          "construction-engineering-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering structured analytic-rubric practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-17:symbolic-maturity-strength",
+      "type": "symbolic",
+      "prompt": "A synthetic strength-maturity calibration follows S = S_u*M/(M + M_50). Enter a rational symbolic expression for S in terms of S_u, M, and M_50.",
+      "points": 2,
+      "objective_ids": [
+        "construction-engineering-17-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "S_u * M / (M + M_50)",
+        "variables": [
+          "S_u",
+          "M",
+          "M_50"
+        ],
+        "assumptions": {
+          "S_u": {
+            "positive": true
+          },
+          "M": {
+            "positive": true
+          },
+          "M_50": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Multiply the scale strength S_u by M and divide by the sum M + M_50.",
+        "solution": "S = S_u * M / (M + M_50).",
+        "lesson_ids": [
+          "construction-engineering-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic construction engineering symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-17:graph-maturity-strength",
+      "type": "graph",
+      "prompt": "Using the synthetic strength-maturity replicates below (S = 50.0*M/(M + 8000.0) with M in degC*h), compute each maturity index's mean estimated strength S and plot the three (M, S) coordinates at M = 2000, 6000, and 12000 degC*h.",
+      "points": 3,
+      "objective_ids": [
+        "construction-engineering-17-objective-2"
+      ],
+      "graph_spec": {
+        "x_axis": {
+          "label": "Maturity index M (degC*h)",
+          "minimum": 0,
+          "maximum": 13000
+        },
+        "y_axis": {
+          "label": "Mean estimated strength S (MPa)",
+          "minimum": 0,
+          "maximum": 40
+        },
+        "points": [
+          {
+            "id": "m_2000",
+            "label": "M = 2000 degC*h"
+          },
+          {
+            "id": "m_6000",
+            "label": "M = 6000 degC*h"
+          },
+          {
+            "id": "m_12000",
+            "label": "M = 12000 degC*h"
+          }
+        ],
+        "observations": [
+          {
+            "id": "m_2000",
+            "x": 2000,
+            "values": [
+              9.8,
+              10.0,
+              10.2
+            ]
+          },
+          {
+            "id": "m_6000",
+            "x": 6000,
+            "values": [
+              21.0,
+              21.4,
+              21.9
+            ]
+          },
+          {
+            "id": "m_12000",
+            "x": 12000,
+            "values": [
+              29.5,
+              30.0,
+              30.5
+            ]
+          }
+        ]
+      },
+      "solution_spec": {
+        "points": [
+          {
+            "id": "m_2000",
+            "x": 2000,
+            "y": 10.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          },
+          {
+            "id": "m_6000",
+            "x": 6000,
+            "y": 21.43,
+            "x_tolerance": 0,
+            "y_tolerance": 0.6
+          },
+          {
+            "id": "m_12000",
+            "x": 12000,
+            "y": 30.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.6
+          }
+        ],
+        "rubric": [
+          {
+            "id": "m_2000_x",
+            "criterion": "Low-maturity index x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first synthetic condition uses M = 2000 degC*h."
+            ]
+          },
+          {
+            "id": "m_2000_y",
+            "criterion": "Low-maturity mean estimated strength",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [9.8, 10.0, 10.2] average to S = 10.0 MPa = 50*2000/(2000+8000)."
+            ]
+          },
+          {
+            "id": "m_6000_x",
+            "criterion": "Mid-maturity index x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The second synthetic condition uses M = 6000 degC*h."
+            ]
+          },
+          {
+            "id": "m_6000_y",
+            "criterion": "Mid-maturity mean estimated strength",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [21.0, 21.4, 21.9] average to about 21.43 MPa = 50*6000/(6000+8000)."
+            ]
+          },
+          {
+            "id": "m_12000_x",
+            "criterion": "High-maturity index x-coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The third synthetic condition uses M = 12000 degC*h."
+            ]
+          },
+          {
+            "id": "m_12000_y",
+            "criterion": "High-maturity mean estimated strength",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [29.5, 30.0, 30.5] average to S = 30.0 MPa = 50*12000/(12000+8000)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three strength replicates at each maturity index and confirm hyperbolic diminishing returns S = 50*M/(M + 8000).",
+        "solution": "The sample means are (2000, 10.0), (6000, 21.43), and (12000, 30.0), showing increasing strength at a diminishing rate with maturity.",
+        "lesson_ids": [
+          "construction-engineering-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.5.0): Original synthetic construction engineering interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }
