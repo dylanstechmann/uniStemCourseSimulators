@@ -1,6 +1,6 @@
 # Project guide: qualifying a buffer and a protein assay (optional, ungraded)
 
-This optional project joins the six lessons into one piece of bench planning: you prepare a buffer, check the instruments you will use, calibrate a pH meter, build a protein standard curve and report two unknown samples, with the evidence a careful laboratory would keep. All data are synthetic. The project is self-checked in the Case studio in five milestones and earns no points; it is not a grade or a competency record.
+This optional project joins the eight lessons into one piece of bench planning: you prepare a buffer, check the instruments you will use, calibrate a pH meter, build a protein standard curve and report two unknown samples, with the evidence a careful laboratory would keep. An optional tie-in connects the record to a titration check and a one-page uncertainty budget from lessons 7 and 8. All data are synthetic. The project is self-checked in the Case studio in five milestones and earns no points; it is not a grade or a competency record.
 
 ## The task
 
@@ -51,10 +51,14 @@ A different group made 250 mL of 20.0 mM HEPES and checked a 100 µL pipette at 
 - **pH meter.** Buffers read +0.8 mV at pH 7.00 and +166.9 mV at pH 4.01, so the slope is (166.9 − 0.8)/2.99 = 55.55 mV per pH unit, 93.9% of theoretical. The calibration is rejected; clean the electrode, use fresh buffers and recalibrate before adjusting any buffer.
 - **Unknown above range.** With the 0–0.400 mg/mL fit (slope 0.6183, intercept −0.0002), a 1:4 dilution (one part in four parts total) reading 0.215 gives (0.215 + 0.0002)/0.6183 × 4 = 1.39 mg/mL.
 
+## Optional tie-in to lessons 7 and 8
+
+If you want to connect the project to the two later lessons, add two short checks to your record (both optional and ungraded): standardize a NaOH titrant against KHP and assay a 25.00 mL acetic acid aliquot, stating the indicator choice and equivalence-pH reasoning from lesson 7; and attach a one-page uncertainty budget for the final reported concentration with Type A and Type B components, sensitivity coefficients, variance shares and an expanded uncertainty with a stated coverage factor from lesson 8.
+
 ## What to hand in to yourself
 
 A one-page record: the solution recipe with its calculation, the pipette and balance check results with verdicts, the pH calibration decision, the chosen standard-curve range with its equation and residuals, the two results with their dilution factors, and three limitations. Compare it with the milestone checklists in the Case studio.
 
 ## Limits of this project
 
-All data are synthetic, and the acceptance limits are practice values for this project. HEPES temperature behaviour is described qualitatively; check the value for your buffer before relying on it. The project plans work; it does not train the hand skills of pipetting, titrating or reading a meter, which need supervised bench practice.
+All data are synthetic, and the acceptance limits are practice values for this project. HEPES temperature behaviour is described qualitatively; check the value for your buffer before relying on it. The project plans work; it does not train the hand skills of pipetting, titrating or reading a meter, which need supervised bench practice. The optional titration and uncertainty additions use the same synthetic, non-operational teaching level as lessons 7 and 8.
