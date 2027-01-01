@@ -1,0 +1,1699 @@
+{
+  "schema_version": "1.0",
+  "id": "polymer-science-hydrogels-biofabrication-3d-printing",
+  "title": "Polymer Physics, Hydrogels & Biofabrication Additive Manufacturing",
+  "description": "First-principles university and graduate-level polymer physics, hydrogel network mechanics, and biofabrication additive manufacturing spanning molecular-weight distributions (M_n, M_w, Đ) and Mark–Houwink SEC characterization, step-growth Carothers and Flory–Stockmayer gelation, chain-growth and controlled radical polymerization (ATRP/RAFT kinetics, kinetic chain length, Mayo transfer), ideal freely jointed, worm-like, and Flory real-chain conformations, Flory–Huggins solution thermodynamics (χ, spinodal/binodal boundaries, LCST/UCST), affine and phantom rubber elasticity, Flory–Rehner equilibrium hydrogel swelling, mesh size ξ, and Lustig–Peppas hindered solute transport, linear viscoelasticity (Maxwell, Kelvin–Voigt, SAOS G'/G'', Winter–Chambon gelation), glass transition (Fox, Flory–Fox, WLF superposition, physical aging), non-Newtonian bioink rheology (power-law, Herschel–Bulkley, slump yield stress, 3ITT thixotropy), extrusion bioprinting capillary shear and cell-viability trade-offs, vat photopolymerization (SLA/DLP Beer–Lambert working curves, photoabsorbers, oxygen inhibition), electrospinning and melt electrowriting (Taylor cone, whipping scaling, critical translation speed), ionic/photo/click crosslinking and hydrolytic/MMP enzymatic degradation, sacrificial vascular-channel oxygen limits, shrinkage CAD pre-compensation, and a five-link integrative biofabrication construct-fidelity dossier. Personal hobby/learning open-source STEM project developed with substantial AI assistance; strictly original, computational, synthetic, unreviewed, formative-only, non-clinical, non-implant, and non-GMP with zero ISO 10993, FDA, IRB, clinical bioprinting, or academic-credit claims.",
+  "domain": "Bioengineering",
+  "level": "Year 4 / Graduate",
+  "maturity": "partial",
+  "version": "0.2.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-29 (0.2.0): Initial AI-assisted original Polymer Physics, Hydrogels & Biofabrication Additive Manufacturing course package across 14 proposed weeks (16 modules, 16 lessons, 48 lesson objectives mapped to 6 course outcomes, 120 practice items including 18 seeded authored-variants-v1 numeric items, 2 AST-allowlisted SymPy symbolic items, 2 fixed-axis coordinate-graph items, 5 four-criterion structured items, 2 CSV file-upload items backed by synthetic labs/ datasets, 80 retrieval cards with plain-text fronts, 3 synthetic CSV tables in labs/, integrative five-link construct-fidelity dossier project guide and worked example, and 6 zero-point Case Studio prompts). Personal hobby/learning STEM project; strictly computational, synthetic, non-clinical, non-implant, and non-GMP with zero ISO 10993, FDA, IRB, academic-credit, or HR-credentialing claims, and link-only third-party references; no external prose, figures, problems, or clinical datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "biomaterials",
+      "organic-chemistry",
+      "physical-chemistry",
+      "fluid-mechanics",
+      "materials-engineering-fabrication"
+    ],
+    "recommended_course_ids": [
+      "thermodynamics",
+      "transport",
+      "cellular-biomechanics",
+      "statistics"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Biomaterial interfaces, hydrogel classes, biocompatibility concepts, and degradation modes (or completion of biomaterials)",
+      "Functional-group reactivity, step/radical mechanisms, ester/amide chemistry, and click reactions (or completion of organic-chemistry)",
+      "Chemical potentials, Boltzmann statistical thermodynamics, kinetics, and optical Beer–Lambert absorption (or completion of physical-chemistry)",
+      "Laminar pipe momentum balance, Newtonian shear stress, viscosity, and Poiseuille flow (or completion of fluid-mechanics)",
+      "Additive manufacturing slicing, tolerance audits, process capability, and polymer processing fundamentals (or completion of materials-engineering-fabrication)"
+    ],
+    "statement": "Recommended sequence: Biomaterials, Organic Chemistry, Physical Chemistry, Fluid Mechanics, and Materials Engineering & Fabrication; recommended Thermodynamics, Transport, Cellular Biomechanics, and Statistics. These project-planned dependencies do not establish university admission, credit transfer, clinical licensure, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "pshb-outcome-1",
+      "description": "Quantify polymer molar-mass distributions (M_n, M_w, Đ, Mark–Houwink SEC calibration), step-growth Carothers and Flory–Stockmayer gelation, free-radical and controlled ATRP/RAFT polymerization kinetics, and ideal, worm-like, and Flory real-chain conformations.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "pshb-outcome-2",
+      "description": "Formulate Flory–Huggins polymer solution phase diagrams (χ, spinodal/binodal, LCST/UCST), affine and phantom rubber elasticity, Flory–Rehner equilibrium hydrogel swelling, mesh size ξ, hindered solute transport, linear viscoelasticity (Maxwell, Kelvin–Voigt, SAOS), and glass-transition / WLF / physical-aging kinetics.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "pshb-outcome-3",
+      "description": "Analyze non-Newtonian power-law and Herschel–Bulkley bioink rheology, yield-stress slump limits, thixotropic recovery, and capillary extrusion bioprinting mechanics (wall shear stress, Rabinowitsch–Mooney shear rates, filament fidelity, and cell-viability trade-offs).",
+      "bloom": "apply"
+    },
+    {
+      "id": "pshb-outcome-4",
+      "description": "Evaluate vat photopolymerization working curves (C_d = D_p ln(E_0 / E_c)), photoabsorber attenuation, oxygen inhibition, electrospinning Taylor-cone onset and whipping fiber scaling, melt electrowriting direct-write kinematics, and ionic, photo-radical, click, hydrolytic, and enzymatic hydrogel chemistries.",
+      "bloom": "apply"
+    },
+    {
+      "id": "pshb-outcome-5",
+      "description": "Reconcile synthetic extrusion-rheology and photocuring-shrinkage bench CSV datasets with strict missing-data and regime-quarantine hygiene, and audit sacrificial vascular-channel oxygen ceilings, isotropic CAD shrinkage pre-compensation, and C_pk dimensional capability.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "pshb-outcome-6",
+      "description": "Integrate network swelling, extrusion shear, DLP curing, vascular oxygen/shrinkage, and synthetic CU process economics in a five-link construct-fidelity dossier and parameter-identifiability audit while enforcing strict non-clinical, non-implant, non-GMP, zero-ISO-10993/FDA/IRB scope boundaries.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "pshb-1-obj-1",
+      "description": "Compute discrete number-average M_n, weight-average M_w, and harmonic-mean molar masses for polymer blends.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-1"
+      ]
+    },
+    {
+      "id": "pshb-1-obj-2",
+      "description": "Relate dispersity Đ = M_w / M_n to molar-mass distribution variance σ_M and chain-length heterogeneity.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pshb-outcome-1"
+      ]
+    },
+    {
+      "id": "pshb-1-obj-3",
+      "description": "Apply Mark–Houwink–Sakurada intrinsic viscosity scaling and Benoit universal hydrodynamic-volume SEC calibration.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-1"
+      ]
+    },
+    {
+      "id": "pshb-2-obj-1",
+      "description": "Calculate equimolar linear step-growth degree of polymerization X_n and Flory–Schulz dispersity Đ = 1 + p.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-1"
+      ]
+    },
+    {
+      "id": "pshb-2-obj-2",
+      "description": "Derive and evaluate the Carothers equation with stoichiometric imbalance r and its complete-conversion ceiling.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pshb-outcome-1"
+      ]
+    },
+    {
+      "id": "pshb-2-obj-3",
+      "description": "Contrast Carothers average-functionality gelation against Flory–Stockmayer statistical gelation and cyclization delays.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pshb-outcome-1"
+      ]
+    },
+    {
+      "id": "pshb-3-obj-1",
+      "description": "Compute steady-state free-radical propagation rate R_p and kinetic chain length ν from elementary rate constants.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-1"
+      ]
+    },
+    {
+      "id": "pshb-3-obj-2",
+      "description": "Evaluate Mayo chain-transfer depression of X_n and diagnose diffusion-limited Trommsdorff–Norrish autoacceleration.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pshb-outcome-1"
+      ]
+    },
+    {
+      "id": "pshb-3-obj-3",
+      "description": "Formulate RAFT targeted molar mass and ATRP persistent-radical equilibrium for controlled low-dispersity synthesis.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-1"
+      ]
+    },
+    {
+      "id": "pshb-4-obj-1",
+      "description": "Compute freely jointed ideal chain R_rms, radius of gyration R_g, and entropic Gaussian spring elasticity.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-1"
+      ]
+    },
+    {
+      "id": "pshb-4-obj-2",
+      "description": "Evaluate Kratky–Porod worm-like chain dimensions and Kuhn-length mapping b = 2 l_p for semiflexible biopolymers.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-1"
+      ]
+    },
+    {
+      "id": "pshb-4-obj-3",
+      "description": "Quantify Flory good-solvent swelling R_F = b N^(3/5), dilute overlap concentration c*, and semidilute screening.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pshb-outcome-1"
+      ]
+    },
+    {
+      "id": "pshb-5-obj-1",
+      "description": "Evaluate Flory–Huggins mixing free energy per lattice site and theta-condition second virial vanishing.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-2"
+      ]
+    },
+    {
+      "id": "pshb-5-obj-2",
+      "description": "Compute Flory–Huggins critical composition φ_c, critical χ_c, and spinodal instability boundaries χ_s(φ).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pshb-outcome-2"
+      ]
+    },
+    {
+      "id": "pshb-5-obj-3",
+      "description": "Quantify thermoresponsive LCST versus UCST phase boundaries from empirical χ(T) = A + B/T relations.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pshb-outcome-2"
+      ]
+    },
+    {
+      "id": "pshb-6-obj-1",
+      "description": "Compute affine and phantom rubber-elastic shear moduli G from strand molar mass M_c and junction functionality f.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-2"
+      ]
+    },
+    {
+      "id": "pshb-6-obj-2",
+      "description": "Evaluate incompressible neo-Hookean uniaxial stress, small-strain Young's modulus E = 3 G, and finite-extensibility limits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-2"
+      ]
+    },
+    {
+      "id": "pshb-6-obj-3",
+      "description": "Distinguish entropic thermal stiffening, trapped topological entanglements, and load-inactive dangling/loop defects.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pshb-outcome-2"
+      ]
+    },
+    {
+      "id": "pshb-7-obj-1",
+      "description": "Convert equilibrium mass swelling Q_m to volumetric Q and solve Flory–Rehner balance for crosslink molar mass M_c.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-2"
+      ]
+    },
+    {
+      "id": "pshb-7-obj-2",
+      "description": "Compute Canal–Peppas hydrogel mesh size ξ, swollen shear modulus G_sw, and Donnan ionic-strength deswelling effects.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pshb-outcome-2"
+      ]
+    },
+    {
+      "id": "pshb-7-obj-3",
+      "description": "Quantify Lustig–Peppas hindered solute diffusivity D_g / D_0 and stiffness-versus-permeability transport trade-offs.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "pshb-outcome-2"
+      ]
+    },
+    {
+      "id": "pshb-8-obj-1",
+      "description": "Compute Maxwell stress-relaxation time τ and Kelvin–Voigt retarded creep strain γ(t) for linear viscoelastic materials.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-2"
+      ]
+    },
+    {
+      "id": "pshb-8-obj-2",
+      "description": "Derive and evaluate Maxwell dynamic storage modulus G'(ω), loss modulus G''(ω), tan δ, and complex viscosity |η*|.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pshb-outcome-2"
+      ]
+    },
+    {
+      "id": "pshb-8-obj-3",
+      "description": "Interpret SAOS crossover frequency ω_c, Deborah number, linear viscoelastic strain limits, and Winter–Chambon gelation.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pshb-outcome-2"
+      ]
+    },
+    {
+      "id": "pshb-9-obj-1",
+      "description": "Apply the Fox harmonic-Kelvin equation and Flory–Fox chain-end depression to predict copolymer and plasticized T_g.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-2"
+      ]
+    },
+    {
+      "id": "pshb-9-obj-2",
+      "description": "Compute WLF time–temperature shift factors log_10(a_T) and shifted segmental relaxation times τ(T) above T_g.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-2"
+      ]
+    },
+    {
+      "id": "pshb-9-obj-3",
+      "description": "Diagnose aqueous plasticization of bioresorbable scaffolds and reversible free-volume physical aging below T_g.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pshb-outcome-2"
+      ]
+    },
+    {
+      "id": "pshb-10-obj-1",
+      "description": "Compute power-law apparent viscosity η(γ̇) and Herschel–Bulkley viscoplastic shear stress τ(γ̇) for shear-thinning bioinks.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-3"
+      ]
+    },
+    {
+      "id": "pshb-10-obj-2",
+      "description": "Evaluate hydrostatic slump yield stress τ_y,min = ρ g H and Ouyang pore printability index Pr = L² / (16 A).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-3"
+      ]
+    },
+    {
+      "id": "pshb-10-obj-3",
+      "description": "Quantify three-interval thixotropy recovery G'(t) and select shear-thinning yield-stress formulations for filament retention.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pshb-outcome-3"
+      ]
+    },
+    {
+      "id": "pshb-11-obj-1",
+      "description": "Compute capillary wall shear stress τ_w = ΔP R / (2 L), Rabinowitsch–Mooney wall shear rate, and nozzle residence time.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-3"
+      ]
+    },
+    {
+      "id": "pshb-11-obj-2",
+      "description": "Calculate mass-conserving extruded filament diameter d_f and diagnose viscoelastic die swell and wall-slip artifacts.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pshb-outcome-3"
+      ]
+    },
+    {
+      "id": "pshb-11-obj-3",
+      "description": "Reconcile labs/bioink-rheology-extrusion-synthetic.csv while quarantining blank and wall-slip rows and auditing cell-viability trade-offs.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "pshb-outcome-3",
+        "pshb-outcome-5"
+      ]
+    },
+    {
+      "id": "pshb-12-obj-1",
+      "description": "Compute Jacobs' Beer–Lambert cure depth C_d = D_p ln(E_0 / E_c), exposure time t_exp, and working-curve replicate plots.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-4"
+      ]
+    },
+    {
+      "id": "pshb-12-obj-2",
+      "description": "Tune photoabsorber concentration to shrink D_p and bound overcure print-through Δz_over into hollow channels.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-4"
+      ]
+    },
+    {
+      "id": "pshb-12-obj-3",
+      "description": "Evaluate radical oxygen inhibition (CLIP dead zones), 405 nm LAP cytocompatibility, thiol–ene tolerance, and cell Mie scattering.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "pshb-outcome-4"
+      ]
+    },
+    {
+      "id": "pshb-13-obj-1",
+      "description": "Compute Smith–Taylor electrostatic onset voltage V_c and critical capillary field E_c for Taylor-cone jet initiation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-4"
+      ]
+    },
+    {
+      "id": "pshb-13-obj-2",
+      "description": "Apply Fridrikh–Rutledge (Q / I)^(2/3) whipping diameter scaling and entanglement thresholds c / c_e to prevent bead defects.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pshb-outcome-4"
+      ]
+    },
+    {
+      "id": "pshb-13-obj-3",
+      "description": "Calculate melt electrowriting direct-write fiber diameters and distinguish straight writing (v_c ≥ v_cts) from coiling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-4"
+      ]
+    },
+    {
+      "id": "pshb-14-obj-1",
+      "description": "Contrast ionic Ca²⁺-alginate gelation fronts, radical photo-GelMA/PEGDA, and bioorthogonal click crosslinking chemistries.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pshb-outcome-4"
+      ]
+    },
+    {
+      "id": "pshb-14-obj-2",
+      "description": "Compute first-order hydrolytic modulus decay G(t), critical erosion thickness L_crit = sqrt(D_w / k_h), and reverse gelation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-4"
+      ]
+    },
+    {
+      "id": "pshb-14-obj-3",
+      "description": "Quantify Michaelis–Menten MMP enzymatic hydrogel cleavage rates and cell-localized matrix remodeling.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "pshb-outcome-4"
+      ]
+    },
+    {
+      "id": "pshb-15-obj-1",
+      "description": "Compute planar metabolic oxygen diffusion ceilings L_O2 and Hagen–Poiseuille endothelial shear stress in perfused microchannels.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-5"
+      ]
+    },
+    {
+      "id": "pshb-15-obj-2",
+      "description": "Apply isotropic CAD shrinkage pre-compensation L_CAD = L_target / s_lin and quantify R⁻⁴ Poiseuille pressure amplification.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pshb-outcome-5"
+      ]
+    },
+    {
+      "id": "pshb-15-obj-3",
+      "description": "Compute dimensional capability C_pk and reconcile labs/photocuring-swelling-audit-synthetic.csv with blank and oxygen-inhibition quarantine.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "pshb-outcome-5"
+      ]
+    },
+    {
+      "id": "pshb-16-obj-1",
+      "description": "Implement the five-link synthetic polymer-hydrogel biofabrication screening pipeline across network, rheology, DLP, vascular, and CU links.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "pshb-outcome-5",
+        "pshb-outcome-6"
+      ]
+    },
+    {
+      "id": "pshb-16-obj-2",
+      "description": "Screen rehearsal and evaluation biofabrication candidates, diagnose per-link bottlenecks, and resolve single-dose Jacobs rank-1 identifiability.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "pshb-outcome-6"
+      ]
+    },
+    {
+      "id": "pshb-16-obj-3",
+      "description": "Enforce explicit constitutive idealization bounds and strict non-clinical, non-implant, non-GMP, zero-ISO-10993/FDA/IRB scope boundaries.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "pshb-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Molecular-weight distributions (M_n, M_w, Đ) & size-exclusion characterization",
+        "lesson_ids": [
+          "pshb-1"
+        ],
+        "assessment_ids": [
+          "pshb-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Step-growth polymerization: Carothers equation, stoichiometric imbalance & gel point",
+        "lesson_ids": [
+          "pshb-2"
+        ],
+        "assessment_ids": [
+          "pshb-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Chain-growth & controlled radical polymerization (ATRP/RAFT kinetics)",
+        "lesson_ids": [
+          "pshb-3"
+        ],
+        "assessment_ids": [
+          "pshb-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Ideal & real chain conformations: freely jointed, Kuhn/persistence length & Flory radius",
+        "lesson_ids": [
+          "pshb-4"
+        ],
+        "assessment_ids": [
+          "pshb-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Flory–Huggins solution thermodynamics, spinodal/binodal phase separation & LCST/UCST",
+        "lesson_ids": [
+          "pshb-5"
+        ],
+        "assessment_ids": [
+          "pshb-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Affine & phantom rubber elasticity, shear modulus G & entanglement plateau",
+        "lesson_ids": [
+          "pshb-6"
+        ],
+        "assessment_ids": [
+          "pshb-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Flory–Rehner equilibrium hydrogel swelling, M_c, mesh size ξ & hindered diffusivity",
+        "lesson_ids": [
+          "pshb-7"
+        ],
+        "assessment_ids": [
+          "pshb-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Linear viscoelasticity: Maxwell & Kelvin–Voigt models, G'/G'' & crossover frequency",
+        "lesson_ids": [
+          "pshb-8"
+        ],
+        "assessment_ids": [
+          "pshb-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Glass transition (T_g), Fox equation, WLF time–temperature superposition & physical aging",
+        "lesson_ids": [
+          "pshb-9"
+        ],
+        "assessment_ids": [
+          "pshb-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Non-Newtonian bioink rheology: power-law/Herschel–Bulkley flow, yield stress & thixotropy",
+        "lesson_ids": [
+          "pshb-10"
+        ],
+        "assessment_ids": [
+          "pshb-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Extrusion bioprinting mechanics: wall shear stress, pressure drop & cell-viability trade-offs",
+        "lesson_ids": [
+          "pshb-11"
+        ],
+        "assessment_ids": [
+          "pshb-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Vat photopolymerization (SLA/DLP): Jacobs working curves, photoabsorbers & O_2 inhibition",
+        "lesson_ids": [
+          "pshb-12"
+        ],
+        "assessment_ids": [
+          "pshb-12-practice"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Electrospinning & melt electrowriting plus hydrogel crosslinking & degradation chemistries",
+        "lesson_ids": [
+          "pshb-13",
+          "pshb-14"
+        ],
+        "assessment_ids": [
+          "pshb-13-practice",
+          "pshb-14-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Sacrificial vascular channels, shrinkage tolerance audits & integrative biofabrication dossier",
+        "lesson_ids": [
+          "pshb-15",
+          "pshb-16"
+        ],
+        "assessment_ids": [
+          "pshb-15-practice",
+          "pshb-16-project-rehearsal-practice",
+          "pshb-integrative-project",
+          "pshb-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, synthetic CSV reconciliation, and optional dossier durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "polymer-science-hydrogels-biofabrication-3d-printing-module-1",
+      "title": "Molecular-Weight Distributions (M_n, M_w, Dispersity Đ) & Size-Exclusion Characterization",
+      "source_ids": [
+        "pshb-mit-3-063",
+        "pshb-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "pshb-1",
+          "title": "Molecular-Weight Distributions (M_n, M_w, Dispersity Đ) & Size-Exclusion Characterization",
+          "reading": "modules/01-molecular-weight-distributions-and-sec.md",
+          "worked_example": "A bimodal PEG blend (0.600 at 20000 g/mol and 0.400 at 80000 g/mol) gives M_n = 44000 g/mol (50000 g/mol equimolar), M_w = 63636 g/mol, and Đ = 1.446; an equal-mass 10000/50000 g/mol blend yields harmonic M_n = 16667 g/mol, Mark–Houwink scaling at 10000 g/mol gives 12.50 mL/g, and Đ = 1.640 at M_n = 40000 g/mol corresponds to number-distribution standard deviation 32000 g/mol.",
+          "objectives": [
+            "pshb-1-obj-1",
+            "pshb-1-obj-2",
+            "pshb-1-obj-3"
+          ],
+          "question_ids": [
+            "pshb-1:bimodal-mn",
+            "pshb-1:bimodal-mw",
+            "pshb-1:equal-mass-mn",
+            "pshb-1:mark-houwink-viscosity",
+            "pshb-1:dispersity-variance-audit",
+            "pshb-1:mwd-sec-select",
+            "pshb-1:colligative-vs-scattering"
+          ],
+          "card_ids": [
+            "pshb-1-card-1",
+            "pshb-1-card-2",
+            "pshb-1-card-3",
+            "pshb-1-card-4",
+            "pshb-1-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polymer-science-hydrogels-biofabrication-3d-printing-module-2",
+      "title": "Step-Growth Polymerization: Carothers Equation, Stoichiometric Imbalance & Gel Point",
+      "source_ids": [
+        "pshb-mit-3-063",
+        "pshb-mit-3-051j"
+      ],
+      "lessons": [
+        {
+          "id": "pshb-2",
+          "title": "Step-Growth Polymerization: Carothers Equation, Stoichiometric Imbalance & Gel Point",
+          "reading": "modules/02-step-growth-polymerization-carothers-and-gel-point.md",
+          "worked_example": "Equimolar linear step-growth polymerization yields X_n = 50.00 at p = 0.980 (125.0 at p = 0.992), while stoichiometric imbalance r = 0.960 cuts X_n in half to 25.00 and r = 0.980 caps X_n at 99.00 even at complete conversion; a glycerol/adipic acid network (f_avg = 2.400) hits Carothers gelation at 83.33%, whereas stoichiometric 4-arm PEG click reaches Flory–Stockmayer statistical gelation at 57.74%.",
+          "objectives": [
+            "pshb-2-obj-1",
+            "pshb-2-obj-2",
+            "pshb-2-obj-3"
+          ],
+          "question_ids": [
+            "pshb-2:carothers-equimolar-dp",
+            "pshb-2:carothers-imbalance-dp",
+            "pshb-2:carothers-gel-point",
+            "pshb-2:flory-stockmayer-gel-point",
+            "pshb-2:symbolic-carothers-dp",
+            "pshb-2:stoichiometric-ceiling-audit",
+            "pshb-2:step-growth-select",
+            "pshb-2:most-probable-dispersity"
+          ],
+          "card_ids": [
+            "pshb-2-card-1",
+            "pshb-2-card-2",
+            "pshb-2-card-3",
+            "pshb-2-card-4",
+            "pshb-2-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polymer-science-hydrogels-biofabrication-3d-printing-module-3",
+      "title": "Chain-Growth & Controlled Radical Polymerization: ATRP/RAFT Kinetics & Kinetic Chain Length",
+      "source_ids": [
+        "pshb-mit-3-063",
+        "pshb-mit-3-051j"
+      ],
+      "lessons": [
+        {
+          "id": "pshb-3",
+          "title": "Chain-Growth & Controlled Radical Polymerization: ATRP/RAFT Kinetics & Kinetic Chain Length",
+          "reading": "modules/03-chain-growth-and-controlled-radical-polymerization.md",
+          "worked_example": "Steady-state free-radical polymerization at 0.0100 mol/L initiator maintains 50.0 nM radicals, propagating at 0.0500 mM/s (doubling to 0.1000 mM/s at 0.0400 mol/L) with kinetic chain length 277.8; RAFT at [M]_0/[CTA]_0 = 200 and 80% conversion targets 16300 g/mol, Mayo thiol transfer (C_S = 0.0200, ratio 0.200) trims X_n from 1000 to 200.0, and ATRP equilibrium sustains 10.00 nM active radicals.",
+          "objectives": [
+            "pshb-3-obj-1",
+            "pshb-3-obj-2",
+            "pshb-3-obj-3"
+          ],
+          "question_ids": [
+            "pshb-3:frp-propagation-rate",
+            "pshb-3:kinetic-chain-length",
+            "pshb-3:raft-target-mn",
+            "pshb-3:mayo-chain-transfer",
+            "pshb-3:atrp-persistent-radical-audit",
+            "pshb-3:chain-growth-crp-select",
+            "pshb-3:trommsdorff-cause"
+          ],
+          "card_ids": [
+            "pshb-3-card-1",
+            "pshb-3-card-2",
+            "pshb-3-card-3",
+            "pshb-3-card-4",
+            "pshb-3-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polymer-science-hydrogels-biofabrication-3d-printing-module-4",
+      "title": "Ideal & Real Chain Conformations: Freely Jointed, Kuhn Length, Persistence Length & Flory Radius",
+      "source_ids": [
+        "pshb-mit-3-063"
+      ],
+      "lessons": [
+        {
+          "id": "pshb-4",
+          "title": "Ideal & Real Chain Conformations: Freely Jointed, Kuhn Length, Persistence Length & Flory Radius",
+          "reading": "modules/04-ideal-and-real-chain-conformations-flory-radius.md",
+          "worked_example": "An ideal 900-Kuhn-step chain (b = 0.800 nm) spans R_rms = 24.00 nm (40.00 nm at N = 2500) and R_g = 9.798 nm; a 200 nm worm-like chain (l_p = 50.0 nm) reaches R_rms = 122.85 nm, good-solvent Flory scaling R_F = 0.500 N^(3/5) yields exact means 4.0, 13.5, and 32.0 nm at N = 32, 243, and 1024, and a 100000 g/mol chain with R_g = 10.0 nm overlaps at c_star = 39.64 g/L.",
+          "objectives": [
+            "pshb-4-obj-1",
+            "pshb-4-obj-2",
+            "pshb-4-obj-3"
+          ],
+          "question_ids": [
+            "pshb-4:fjc-rms-distance",
+            "pshb-4:ideal-radius-of-gyration",
+            "pshb-4:wlc-rms-distance",
+            "pshb-4:flory-good-solvent-radius",
+            "pshb-4:graph-flory-radius-scaling",
+            "pshb-4:overlap-concentration-audit",
+            "pshb-4:chain-conformation-select",
+            "pshb-4:entropic-spring-origin"
+          ],
+          "card_ids": [
+            "pshb-4-card-1",
+            "pshb-4-card-2",
+            "pshb-4-card-3",
+            "pshb-4-card-4",
+            "pshb-4-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polymer-science-hydrogels-biofabrication-3d-printing-module-5",
+      "title": "Flory–Huggins Solution Thermodynamics: χ Parameter, Spinodal/Binodal Phase Separation & LCST/UCST",
+      "source_ids": [
+        "pshb-mit-3-063",
+        "pshb-mit-3-051j"
+      ],
+      "lessons": [
+        {
+          "id": "pshb-5",
+          "title": "Flory–Huggins Solution Thermodynamics: χ Parameter, Spinodal/Binodal Phase Separation & LCST/UCST",
+          "reading": "modules/05-flory-huggins-solution-thermodynamics-lcst-ucst.md",
+          "worked_example": "For chain length N = 100 in solvent, Flory–Huggins theory places critical composition at 9.091% (4.762% at N = 400) and χ_c = 0.6050, with spinodal instability at χ_s = 0.6500 for φ = 0.200; an LCST hydrogel obeying χ(T) = 1.600 − 305.0 / T demixes upon heating above 305.0 K, and mixing free energy at φ = 0.500, χ = 0.400 equals −0.2500 k_B T per site.",
+          "objectives": [
+            "pshb-5-obj-1",
+            "pshb-5-obj-2",
+            "pshb-5-obj-3"
+          ],
+          "question_ids": [
+            "pshb-5:fh-critical-phi",
+            "pshb-5:fh-critical-chi",
+            "pshb-5:fh-spinodal-chi",
+            "pshb-5:lcst-transition-temp",
+            "pshb-5:fh-free-energy-audit",
+            "pshb-5:flory-huggins-select",
+            "pshb-5:theta-second-virial"
+          ],
+          "card_ids": [
+            "pshb-5-card-1",
+            "pshb-5-card-2",
+            "pshb-5-card-3",
+            "pshb-5-card-4",
+            "pshb-5-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polymer-science-hydrogels-biofabrication-3d-printing-module-6",
+      "title": "Affine & Phantom Rubber Elasticity: Crosslink Density, Shear Modulus G & Entanglement Plateau",
+      "source_ids": [
+        "pshb-mit-3-063",
+        "pshb-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "pshb-6",
+          "title": "Affine & Phantom Rubber Elasticity: Crosslink Density, Shear Modulus G & Entanglement Plateau",
+          "reading": "modules/06-affine-and-phantom-rubber-elasticity.md",
+          "worked_example": "A dry elastomer (1000 kg/m³, M_c = 10.0 kg/mol) at 300.0 K yields affine shear modulus 249434 Pa (124717 Pa at 20.0 kg/mol); tetrafunctional junction fluctuations halve a 24000 Pa affine gel to 12000 Pa phantom modulus, neo-Hookean uniaxial stretch λ = 2.00 at G = 20000 Pa develops 35000 Pa engineering stress, incompressible G = 8500 Pa gives Young's modulus 25500 Pa, and warming 290 to 319 K stiffens stress 10.0% to 22000 Pa.",
+          "objectives": [
+            "pshb-6-obj-1",
+            "pshb-6-obj-2",
+            "pshb-6-obj-3"
+          ],
+          "question_ids": [
+            "pshb-6:affine-shear-modulus",
+            "pshb-6:phantom-shear-modulus",
+            "pshb-6:neohookean-uniaxial-stress",
+            "pshb-6:incompressible-youngs-modulus",
+            "pshb-6:entropic-stiffening-audit",
+            "pshb-6:rubber-elasticity-select",
+            "pshb-6:finite-extensibility-breakdown"
+          ],
+          "card_ids": [
+            "pshb-6-card-1",
+            "pshb-6-card-2",
+            "pshb-6-card-3",
+            "pshb-6-card-4",
+            "pshb-6-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polymer-science-hydrogels-biofabrication-3d-printing-module-7",
+      "title": "Flory–Rehner Equilibrium Hydrogel Swelling, M_c, Mesh Size ξ & Hindered Solute Diffusivity",
+      "source_ids": [
+        "pshb-mit-3-063",
+        "pshb-mit-3-051j",
+        "pshb-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "pshb-7",
+          "title": "Flory–Rehner Equilibrium Hydrogel Swelling, M_c, Mesh Size ξ & Hindered Solute Diffusivity",
+          "reading": "modules/07-flory-rehner-hydrogel-swelling-mesh-and-diffusion.md",
+          "worked_example": "A polymer of density 1.20 g/cm³ swelling to mass ratio 10.0 achieves volumetric Q = 11.80 (19.00 at Q_m = 16.0); Flory–Rehner balance at φ_2 = 0.100 and χ = 0.450 yields M_c = 10396 g/mol, Canal–Peppas scaling gives ξ = 13.50 nm at Q = 27.0 and r_0 = 4.50 nm, Lustig–Peppas reduces an 80.0 μm²/s protein to 54.29 μm²/s, and M_c = 100 kg/mol at φ_2 = 0.125 yields swollen G_sw = 15472 Pa.",
+          "objectives": [
+            "pshb-7-obj-1",
+            "pshb-7-obj-2",
+            "pshb-7-obj-3"
+          ],
+          "question_ids": [
+            "pshb-7:volumetric-swelling-ratio",
+            "pshb-7:flory-rehner-mc",
+            "pshb-7:canal-peppas-mesh-size",
+            "pshb-7:lustig-peppas-diffusivity",
+            "pshb-7:structured-swelling-mesh-audit",
+            "pshb-7:swollen-modulus-audit",
+            "pshb-7:hydrogel-swelling-select",
+            "pshb-7:peppas-good-solvent-scaling"
+          ],
+          "card_ids": [
+            "pshb-7-card-1",
+            "pshb-7-card-2",
+            "pshb-7-card-3",
+            "pshb-7-card-4",
+            "pshb-7-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polymer-science-hydrogels-biofabrication-3d-printing-module-8",
+      "title": "Linear Viscoelasticity: Maxwell & Kelvin–Voigt Models, Storage/Loss Moduli (G', G'') & Crossover Frequency",
+      "source_ids": [
+        "pshb-mit-3-063",
+        "pshb-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "pshb-8",
+          "title": "Linear Viscoelasticity: Maxwell & Kelvin–Voigt Models, Storage/Loss Moduli (G', G'') & Crossover Frequency",
+          "reading": "modules/08-linear-viscoelasticity-maxwell-kelvin-voigt-saos.md",
+          "worked_example": "A single-mode Maxwell bioink (G_0 = 2000 Pa, η = 500.0 Pa·s) relaxes with τ = 0.2500 s (0.6000 s at 1200 Pa·s) and reaches G' = 1600 Pa at 8.00 rad/s (tan δ = 0.5000 for G'' = 800 Pa); Kelvin–Voigt creep at t = τ_ret develops 6.321% strain under 100 Pa, and G' = 600 Pa, G'' = 800 Pa at 10.0 rad/s gives complex viscosity magnitude 100.0 Pa·s in the viscous-dominated regime.",
+          "objectives": [
+            "pshb-8-obj-1",
+            "pshb-8-obj-2",
+            "pshb-8-obj-3"
+          ],
+          "question_ids": [
+            "pshb-8:maxwell-relaxation-time",
+            "pshb-8:maxwell-storage-modulus",
+            "pshb-8:loss-tangent",
+            "pshb-8:kelvin-voigt-creep",
+            "pshb-8:symbolic-maxwell-storage-modulus",
+            "pshb-8:complex-viscosity-audit",
+            "pshb-8:viscoelasticity-select",
+            "pshb-8:winter-chambon-gel-criterion"
+          ],
+          "card_ids": [
+            "pshb-8-card-1",
+            "pshb-8-card-2",
+            "pshb-8-card-3",
+            "pshb-8-card-4",
+            "pshb-8-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polymer-science-hydrogels-biofabrication-3d-printing-module-9",
+      "title": "Glass Transition (T_g), Fox Equation, WLF Time–Temperature Superposition & Physical Aging",
+      "source_ids": [
+        "pshb-mit-3-063",
+        "pshb-mit-3-051j"
+      ],
+      "lessons": [
+        {
+          "id": "pshb-9",
+          "title": "Glass Transition (T_g), Fox Equation, WLF Time–Temperature Superposition & Physical Aging",
+          "reading": "modules/09-glass-transition-fox-wlf-and-physical-aging.md",
+          "worked_example": "The Fox equation places PLGA 50:50 at T_g = 319.69 K (324.76 K for 75:25) between 330.0 K PLA and 310.0 K PGA, while 10% water uptake (136.0 K) plasticizes a 360.0 K glass down to 309.09 K; Flory–Fox chain ends depress 10000 g/mol PLA by 10.0 K to 325.0 K, and WLF shift log_10(a_T) = −3.000 at +17.2 K accelerates a 40.0 s relaxation thousandfold to 40.0 ms.",
+          "objectives": [
+            "pshb-9-obj-1",
+            "pshb-9-obj-2",
+            "pshb-9-obj-3"
+          ],
+          "question_ids": [
+            "pshb-9:fox-copolymer-tg",
+            "pshb-9:flory-fox-mn-tg",
+            "pshb-9:wlf-log-shift",
+            "pshb-9:wlf-relaxation-speedup",
+            "pshb-9:water-plasticization-audit",
+            "pshb-9:tg-wlf-aging-select",
+            "pshb-9:wlf-vs-arrhenius"
+          ],
+          "card_ids": [
+            "pshb-9-card-1",
+            "pshb-9-card-2",
+            "pshb-9-card-3",
+            "pshb-9-card-4",
+            "pshb-9-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polymer-science-hydrogels-biofabrication-3d-printing-module-10",
+      "title": "Non-Newtonian Bioink Rheology: Power-Law & Herschel–Bulkley Flow, Yield Stress & Thixotropic Recovery",
+      "source_ids": [
+        "pshb-mit-3-063",
+        "pshb-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "pshb-10",
+          "title": "Non-Newtonian Bioink Rheology: Power-Law & Herschel–Bulkley Flow, Yield Stress & Thixotropic Recovery",
+          "reading": "modules/10-non-newtonian-bioink-rheology-and-thixotropy.md",
+          "worked_example": "A shear-thinning bioink (K = 24.0 Pa·s^0.5, n = 0.500) drops from apparent viscosity 2.400 Pa·s at 100.0 1/s to 1.200 Pa·s at 400.0 1/s, Herschel–Bulkley stress at 25.0 1/s (τ_y = 65.0 Pa, K = 15.0) reaches 140.0 Pa, a 15.0 mm scaffold demands 154.5 Pa slump yield stress, 3ITT structure recovers from 120 to 625.7 Pa in one time constant, and a 4.40 mm / 1.10 mm² pore gives printability index Pr = 1.100.",
+          "objectives": [
+            "pshb-10-obj-1",
+            "pshb-10-obj-2",
+            "pshb-10-obj-3"
+          ],
+          "question_ids": [
+            "pshb-10:power-law-viscosity",
+            "pshb-10:herschel-bulkley-stress",
+            "pshb-10:slump-yield-stress",
+            "pshb-10:thixotropy-recovery",
+            "pshb-10:printability-index-audit",
+            "pshb-10:bioink-rheology-select",
+            "pshb-10:yield-stress-vs-high-viscosity"
+          ],
+          "card_ids": [
+            "pshb-10-card-1",
+            "pshb-10-card-2",
+            "pshb-10-card-3",
+            "pshb-10-card-4",
+            "pshb-10-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polymer-science-hydrogels-biofabrication-3d-printing-module-11",
+      "title": "Extrusion Bioprinting Mechanics: Capillary Wall Shear Stress, Pressure Drop, Filament Fidelity & Cell-Viability Trade-offs",
+      "source_ids": [
+        "pshb-mit-3-051j",
+        "pshb-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "pshb-11",
+          "title": "Extrusion Bioprinting Mechanics: Capillary Wall Shear Stress, Pressure Drop, Filament Fidelity & Cell-Viability Trade-offs",
+          "reading": "modules/11-extrusion-bioprinting-mechanics-and-cell-viability.md",
+          "worked_example": "Steady extrusion through a 0.200 mm × 12.0 mm needle at 120000 Pa generates τ_w = 1000 Pa (1500 Pa at 0.250 mm, 144000 Pa), Rabinowitsch–Mooney lifts wall shear rate to 198.94 1/s at n = 0.500 (278.52 1/s at n = 0.250), mass balance at 8.00 mm/s yields 500.0 μm filaments with 2.000 s residence time, and reconciling bioink-rheology-extrusion-synthetic.csv excludes blank E10 and wall-slip E11 to recover clean means (1500/900/1200 Pa and 78%/91%/84%).",
+          "objectives": [
+            "pshb-11-obj-1",
+            "pshb-11-obj-2",
+            "pshb-11-obj-3"
+          ],
+          "question_ids": [
+            "pshb-11:capillary-wall-shear",
+            "pshb-11:rabinowitsch-wall-shear-rate",
+            "pshb-11:extruded-filament-diameter",
+            "pshb-11:structured-extrusion-viability-audit",
+            "pshb-11:upload-extrusion-rheology-summary",
+            "pshb-11:nozzle-residence-time-audit",
+            "pshb-11:extrusion-mechanics-select",
+            "pshb-11:radius-scaling-pressure"
+          ],
+          "card_ids": [
+            "pshb-11-card-1",
+            "pshb-11-card-2",
+            "pshb-11-card-3",
+            "pshb-11-card-4",
+            "pshb-11-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polymer-science-hydrogels-biofabrication-3d-printing-module-12",
+      "title": "Vat Photopolymerization (SLA/DLP): Beer–Lambert Working Curves, Photoabsorbers & Oxygen Inhibition",
+      "source_ids": [
+        "pshb-mit-3-051j",
+        "pshb-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "pshb-12",
+          "title": "Vat Photopolymerization (SLA/DLP): Beer–Lambert Working Curves, Photoabsorbers & Oxygen Inhibition",
+          "reading": "modules/12-vat-photopolymerization-working-curves-and-oxygen-inhibition.md",
+          "worked_example": "Jacobs' working curve at D_p = 120.0 μm and E_c = 120.0 J/m² cures 193.1 μm at 600.0 J/m² (131.8 μm at 360.0 J/m²) and plots exact replicate means 60.0, 120.0, and 240.0 μm at log-doses 0.5, 1.0, and 2.0; reaching 150.0 μm at 200.0 W/m² takes 3.361 s, 1.50 mM tartrazine shrinks D_p fourfold from 400.0 to 100.0 μm, and unattenuated 200 μm curing leaves 150.0 μm overcure past a 50.0 μm slice.",
+          "objectives": [
+            "pshb-12-obj-1",
+            "pshb-12-obj-2",
+            "pshb-12-obj-3"
+          ],
+          "question_ids": [
+            "pshb-12:jacobs-cure-depth",
+            "pshb-12:dlp-exposure-time",
+            "pshb-12:photoabsorber-dp-tuning",
+            "pshb-12:graph-jacobs-working-curve",
+            "pshb-12:structured-dlp-working-curve-audit",
+            "pshb-12:overcure-bleedthrough-audit",
+            "pshb-12:vat-photopoly-select",
+            "pshb-12:thiol-ene-oxygen-insensitivity"
+          ],
+          "card_ids": [
+            "pshb-12-card-1",
+            "pshb-12-card-2",
+            "pshb-12-card-3",
+            "pshb-12-card-4",
+            "pshb-12-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polymer-science-hydrogels-biofabrication-3d-printing-module-13",
+      "title": "Electrospinning & Melt Electrowriting: Taylor Cone Voltage, Whipping Instability & Fiber-Diameter Scaling",
+      "source_ids": [
+        "pshb-mit-3-063",
+        "pshb-mit-3-051j",
+        "pshb-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "pshb-13",
+          "title": "Electrospinning & Melt Electrowriting: Taylor Cone Voltage, Whipping Instability & Fiber-Diameter Scaling",
+          "reading": "modules/13-electrospinning-and-melt-electrowriting.md",
+          "worked_example": "A 0.250 mm spinneret at 150.0 mm gap with 0.0350 N/m solution requires Smith–Taylor onset voltage 5471 V (7737 V at 0.0700 N/m) and local capillary field 9.505 MV/m at 0.200 mm, 0.0400 N/m; cutting Q/I eightfold shrinks Fridrikh–Rutledge fibers from 600.0 to 150.0 nm, MEW at 16.0 mm/s writes straight 10.00 μm PCL fibers, and speeding collector translation 1.50-fold draws 15.0 μm jets down to 12.25 μm.",
+          "objectives": [
+            "pshb-13-obj-1",
+            "pshb-13-obj-2",
+            "pshb-13-obj-3"
+          ],
+          "question_ids": [
+            "pshb-13:taylor-onset-voltage",
+            "pshb-13:fridrikh-fiber-scaling",
+            "pshb-13:mew-direct-write-diameter",
+            "pshb-13:capillary-critical-field",
+            "pshb-13:mew-cts-stretching-audit",
+            "pshb-13:electrospinning-mew-select",
+            "pshb-13:bead-on-string-cause"
+          ],
+          "card_ids": [
+            "pshb-13-card-1",
+            "pshb-13-card-2",
+            "pshb-13-card-3",
+            "pshb-13-card-4",
+            "pshb-13-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polymer-science-hydrogels-biofabrication-3d-printing-module-14",
+      "title": "Crosslinking Chemistries (Ionic Alginate, Photo-GelMA/PEGDA, Click Hydrogels) & Hydrolytic/Enzymatic Degradation",
+      "source_ids": [
+        "pshb-mit-3-051j",
+        "pshb-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "pshb-14",
+          "title": "Crosslinking Chemistries (Ionic Alginate, Photo-GelMA/PEGDA, Click Hydrogels) & Hydrolytic/Enzymatic Degradation",
+          "reading": "modules/14-crosslinking-chemistries-and-degradation-kinetics.md",
+          "worked_example": "First-order ester cleavage (0.0500 1/h) softens a 12000 Pa hydrogel to 4415 Pa at 20.0 h (7278 Pa at 10.0 h) prior to abrupt reverse gelation at p_c; polyanhydride hydrolysis sets critical erosion thickness L_crit = 316.2 μm, MMP enzymatic cleavage at 50.0 nM and 150.0 μM substrate runs at 75.00 nM/s, and radial Ca²⁺ diffusion (400.0 μm²/s) penetrates 400.0 μm in 200.0 s.",
+          "objectives": [
+            "pshb-14-obj-1",
+            "pshb-14-obj-2",
+            "pshb-14-obj-3"
+          ],
+          "question_ids": [
+            "pshb-14:hydrolytic-modulus-decay",
+            "pshb-14:erosion-critical-thickness",
+            "pshb-14:mmp-enzymatic-cleavage",
+            "pshb-14:structured-crosslinking-degradation-audit",
+            "pshb-14:calcium-gelation-front-audit",
+            "pshb-14:crosslinking-degradation-select",
+            "pshb-14:click-vs-chain-heterogeneity"
+          ],
+          "card_ids": [
+            "pshb-14-card-1",
+            "pshb-14-card-2",
+            "pshb-14-card-3",
+            "pshb-14-card-4",
+            "pshb-14-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polymer-science-hydrogels-biofabrication-3d-printing-module-15",
+      "title": "Multi-Material & Sacrificial Vascular-Channel Biofabrication, Shrinkage & Dimensional Tolerance Audits",
+      "source_ids": [
+        "pshb-mit-3-051j",
+        "pshb-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "pshb-15",
+          "title": "Multi-Material & Sacrificial Vascular-Channel Biofabrication, Shrinkage & Dimensional Tolerance Audits",
+          "reading": "modules/15-sacrificial-vascular-channels-and-dimensional-audits.md",
+          "worked_example": "Cellular O_2 consumption sets a 200.0 μm planar avascular limit (100.0 μm at 4-fold density), isotropic 0.729 volumetric shrinkage (s_lin = 0.900) requires 500.0 μm CAD channels to hit 450.0 μm while amplifying Poiseuille pressure 1.524-fold, perfusion generates 0.2500 Pa endothelial shear, channel width 506 ± 6 μm vs 500 ± 30 μm gives C_pk = 1.333, and photocuring-swelling-audit-synthetic.csv reconciles clean means after quarantining D10 and D11.",
+          "objectives": [
+            "pshb-15-obj-1",
+            "pshb-15-obj-2",
+            "pshb-15-obj-3"
+          ],
+          "question_ids": [
+            "pshb-15:oxygen-diffusion-limit",
+            "pshb-15:cad-shrinkage-precompensation",
+            "pshb-15:vascular-wall-shear",
+            "pshb-15:upload-photocure-shrinkage-summary",
+            "pshb-15:tolerance-cpk-audit",
+            "pshb-15:vascular-tolerance-select",
+            "pshb-15:fresh-support-bath-mechanism"
+          ],
+          "card_ids": [
+            "pshb-15-card-1",
+            "pshb-15-card-2",
+            "pshb-15-card-3",
+            "pshb-15-card-4",
+            "pshb-15-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "polymer-science-hydrogels-biofabrication-3d-printing-module-16",
+      "title": "Integrative Hydrogel Biofabrication Process & Construct-Fidelity Dossier — Project Guide",
+      "source_ids": [
+        "pshb-mit-3-063",
+        "pshb-mit-3-051j",
+        "pshb-nist-bbd"
+      ],
+      "lessons": [
+        {
+          "id": "pshb-16",
+          "title": "Integrative Hydrogel Biofabrication Process & Construct-Fidelity Dossier — Project Guide",
+          "reading": "assignments/biofabrication-dossier-project-guide.md",
+          "worked_example": "Across labs/biofab-dossier-candidates-synthetic.csv, rehearsal R_BIOFAB_1 clears all five links (G_sw 35458 Pa, D_g/D_0 65.02%, tau_w 331.4 Pa, C_d/h 1.525, L_O2 200.0 um, 48.00 CU), R_BIOFAB_2 fails shear (1436.8 Pa), overcure (4.316), and cost (82.00 CU), P_BIOFAB_2 is the unique all-pass candidate (66.29% D_g/D_0), P_BIOFAB_4 fails oxygen and amortization (75.00 CU), and double-dose DLP probing resolves rank-1 Jacobs ambiguity at 23.10 sigma.",
+          "objectives": [
+            "pshb-16-obj-1",
+            "pshb-16-obj-2",
+            "pshb-16-obj-3"
+          ],
+          "question_ids": [
+            "pshb-16:dossier-rbiofab1-dg-ratio",
+            "pshb-16:dossier-rbiofab2-tau-w",
+            "pshb-16:dossier-rbiofab2-overcure-ratio",
+            "pshb-16:dossier-pbiofab4-cost",
+            "pshb-16:structured-dossier-scope-audit",
+            "pshb-16:jacobs-identifiability-snr-audit",
+            "pshb-16:dossier-multiscale-select",
+            "pshb-16:pbiofab1-bottleneck",
+            "pshb-16:rbiofab2-remediation"
+          ],
+          "card_ids": [
+            "pshb-16-card-1",
+            "pshb-16-card-2",
+            "pshb-16-card-3",
+            "pshb-16-card-4",
+            "pshb-16-card-5"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "pshb-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Molecular-Weight Distributions (M_n, M_w, Dispersity Đ) & Size-Exclusion Characterization practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "pshb-1-obj-1",
+        "pshb-1-obj-2",
+        "pshb-1-obj-3",
+        "pshb-outcome-1"
+      ],
+      "question_ids": [
+        "pshb-1:bimodal-mn",
+        "pshb-1:bimodal-mw",
+        "pshb-1:equal-mass-mn",
+        "pshb-1:mark-houwink-viscosity",
+        "pshb-1:dispersity-variance-audit",
+        "pshb-1:mwd-sec-select",
+        "pshb-1:colligative-vs-scattering"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pshb-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Step-Growth Polymerization: Carothers Equation, Stoichiometric Imbalance & Gel Point practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "pshb-2-obj-1",
+        "pshb-2-obj-2",
+        "pshb-2-obj-3",
+        "pshb-outcome-1"
+      ],
+      "question_ids": [
+        "pshb-2:carothers-equimolar-dp",
+        "pshb-2:carothers-imbalance-dp",
+        "pshb-2:carothers-gel-point",
+        "pshb-2:flory-stockmayer-gel-point",
+        "pshb-2:symbolic-carothers-dp",
+        "pshb-2:stoichiometric-ceiling-audit",
+        "pshb-2:step-growth-select",
+        "pshb-2:most-probable-dispersity"
+      ],
+      "points": 11
+    },
+    {
+      "id": "pshb-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Chain-Growth & Controlled Radical Polymerization: ATRP/RAFT Kinetics & Kinetic Chain Length practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "pshb-3-obj-1",
+        "pshb-3-obj-2",
+        "pshb-3-obj-3",
+        "pshb-outcome-1"
+      ],
+      "question_ids": [
+        "pshb-3:frp-propagation-rate",
+        "pshb-3:kinetic-chain-length",
+        "pshb-3:raft-target-mn",
+        "pshb-3:mayo-chain-transfer",
+        "pshb-3:atrp-persistent-radical-audit",
+        "pshb-3:chain-growth-crp-select",
+        "pshb-3:trommsdorff-cause"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pshb-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Ideal & Real Chain Conformations: Freely Jointed, Kuhn Length, Persistence Length & Flory Radius practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "pshb-4-obj-1",
+        "pshb-4-obj-2",
+        "pshb-4-obj-3",
+        "pshb-outcome-1"
+      ],
+      "question_ids": [
+        "pshb-4:fjc-rms-distance",
+        "pshb-4:ideal-radius-of-gyration",
+        "pshb-4:wlc-rms-distance",
+        "pshb-4:flory-good-solvent-radius",
+        "pshb-4:graph-flory-radius-scaling",
+        "pshb-4:overlap-concentration-audit",
+        "pshb-4:chain-conformation-select",
+        "pshb-4:entropic-spring-origin"
+      ],
+      "points": 12
+    },
+    {
+      "id": "pshb-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Flory–Huggins Solution Thermodynamics: χ Parameter, Spinodal/Binodal Phase Separation & LCST/UCST practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "pshb-5-obj-1",
+        "pshb-5-obj-2",
+        "pshb-5-obj-3",
+        "pshb-outcome-2"
+      ],
+      "question_ids": [
+        "pshb-5:fh-critical-phi",
+        "pshb-5:fh-critical-chi",
+        "pshb-5:fh-spinodal-chi",
+        "pshb-5:lcst-transition-temp",
+        "pshb-5:fh-free-energy-audit",
+        "pshb-5:flory-huggins-select",
+        "pshb-5:theta-second-virial"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pshb-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Affine & Phantom Rubber Elasticity: Crosslink Density, Shear Modulus G & Entanglement Plateau practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "pshb-6-obj-1",
+        "pshb-6-obj-2",
+        "pshb-6-obj-3",
+        "pshb-outcome-2"
+      ],
+      "question_ids": [
+        "pshb-6:affine-shear-modulus",
+        "pshb-6:phantom-shear-modulus",
+        "pshb-6:neohookean-uniaxial-stress",
+        "pshb-6:incompressible-youngs-modulus",
+        "pshb-6:entropic-stiffening-audit",
+        "pshb-6:rubber-elasticity-select",
+        "pshb-6:finite-extensibility-breakdown"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pshb-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Flory–Rehner Equilibrium Hydrogel Swelling, M_c, Mesh Size ξ & Hindered Solute Diffusivity practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "pshb-7-obj-1",
+        "pshb-7-obj-2",
+        "pshb-7-obj-3",
+        "pshb-outcome-2"
+      ],
+      "question_ids": [
+        "pshb-7:volumetric-swelling-ratio",
+        "pshb-7:flory-rehner-mc",
+        "pshb-7:canal-peppas-mesh-size",
+        "pshb-7:lustig-peppas-diffusivity",
+        "pshb-7:structured-swelling-mesh-audit",
+        "pshb-7:swollen-modulus-audit",
+        "pshb-7:hydrogel-swelling-select",
+        "pshb-7:peppas-good-solvent-scaling"
+      ],
+      "points": 13
+    },
+    {
+      "id": "pshb-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Linear Viscoelasticity: Maxwell & Kelvin–Voigt Models, Storage/Loss Moduli (G', G'') & Crossover Frequency practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "pshb-8-obj-1",
+        "pshb-8-obj-2",
+        "pshb-8-obj-3",
+        "pshb-outcome-2"
+      ],
+      "question_ids": [
+        "pshb-8:maxwell-relaxation-time",
+        "pshb-8:maxwell-storage-modulus",
+        "pshb-8:loss-tangent",
+        "pshb-8:kelvin-voigt-creep",
+        "pshb-8:symbolic-maxwell-storage-modulus",
+        "pshb-8:complex-viscosity-audit",
+        "pshb-8:viscoelasticity-select",
+        "pshb-8:winter-chambon-gel-criterion"
+      ],
+      "points": 11
+    },
+    {
+      "id": "pshb-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Glass Transition (T_g), Fox Equation, WLF Time–Temperature Superposition & Physical Aging practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "pshb-9-obj-1",
+        "pshb-9-obj-2",
+        "pshb-9-obj-3",
+        "pshb-outcome-2"
+      ],
+      "question_ids": [
+        "pshb-9:fox-copolymer-tg",
+        "pshb-9:flory-fox-mn-tg",
+        "pshb-9:wlf-log-shift",
+        "pshb-9:wlf-relaxation-speedup",
+        "pshb-9:water-plasticization-audit",
+        "pshb-9:tg-wlf-aging-select",
+        "pshb-9:wlf-vs-arrhenius"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pshb-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Non-Newtonian Bioink Rheology: Power-Law & Herschel–Bulkley Flow, Yield Stress & Thixotropic Recovery practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "pshb-10-obj-1",
+        "pshb-10-obj-2",
+        "pshb-10-obj-3",
+        "pshb-outcome-3"
+      ],
+      "question_ids": [
+        "pshb-10:power-law-viscosity",
+        "pshb-10:herschel-bulkley-stress",
+        "pshb-10:slump-yield-stress",
+        "pshb-10:thixotropy-recovery",
+        "pshb-10:printability-index-audit",
+        "pshb-10:bioink-rheology-select",
+        "pshb-10:yield-stress-vs-high-viscosity"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pshb-11-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Extrusion Bioprinting Mechanics: Capillary Wall Shear Stress, Pressure Drop, Filament Fidelity & Cell-Viability Trade-offs practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "pshb-11-obj-1",
+        "pshb-11-obj-2",
+        "pshb-11-obj-3",
+        "pshb-outcome-3",
+        "pshb-outcome-5"
+      ],
+      "question_ids": [
+        "pshb-11:capillary-wall-shear",
+        "pshb-11:rabinowitsch-wall-shear-rate",
+        "pshb-11:extruded-filament-diameter",
+        "pshb-11:structured-extrusion-viability-audit",
+        "pshb-11:upload-extrusion-rheology-summary",
+        "pshb-11:nozzle-residence-time-audit",
+        "pshb-11:extrusion-mechanics-select",
+        "pshb-11:radius-scaling-pressure"
+      ],
+      "points": 21
+    },
+    {
+      "id": "pshb-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Vat Photopolymerization (SLA/DLP): Beer–Lambert Working Curves, Photoabsorbers & Oxygen Inhibition practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "pshb-12-obj-1",
+        "pshb-12-obj-2",
+        "pshb-12-obj-3",
+        "pshb-outcome-4"
+      ],
+      "question_ids": [
+        "pshb-12:jacobs-cure-depth",
+        "pshb-12:dlp-exposure-time",
+        "pshb-12:photoabsorber-dp-tuning",
+        "pshb-12:graph-jacobs-working-curve",
+        "pshb-12:structured-dlp-working-curve-audit",
+        "pshb-12:overcure-bleedthrough-audit",
+        "pshb-12:vat-photopoly-select",
+        "pshb-12:thiol-ene-oxygen-insensitivity"
+      ],
+      "points": 15
+    },
+    {
+      "id": "pshb-13-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Electrospinning & Melt Electrowriting: Taylor Cone Voltage, Whipping Instability & Fiber-Diameter Scaling practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "pshb-13-obj-1",
+        "pshb-13-obj-2",
+        "pshb-13-obj-3",
+        "pshb-outcome-4"
+      ],
+      "question_ids": [
+        "pshb-13:taylor-onset-voltage",
+        "pshb-13:fridrikh-fiber-scaling",
+        "pshb-13:mew-direct-write-diameter",
+        "pshb-13:capillary-critical-field",
+        "pshb-13:mew-cts-stretching-audit",
+        "pshb-13:electrospinning-mew-select",
+        "pshb-13:bead-on-string-cause"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pshb-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Crosslinking Chemistries (Ionic Alginate, Photo-GelMA/PEGDA, Click Hydrogels) & Hydrolytic/Enzymatic Degradation practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "pshb-14-obj-1",
+        "pshb-14-obj-2",
+        "pshb-14-obj-3",
+        "pshb-outcome-4"
+      ],
+      "question_ids": [
+        "pshb-14:hydrolytic-modulus-decay",
+        "pshb-14:erosion-critical-thickness",
+        "pshb-14:mmp-enzymatic-cleavage",
+        "pshb-14:structured-crosslinking-degradation-audit",
+        "pshb-14:calcium-gelation-front-audit",
+        "pshb-14:crosslinking-degradation-select",
+        "pshb-14:click-vs-chain-heterogeneity"
+      ],
+      "points": 12
+    },
+    {
+      "id": "pshb-15-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Multi-Material & Sacrificial Vascular-Channel Biofabrication, Shrinkage & Dimensional Tolerance Audits practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "pshb-15-obj-1",
+        "pshb-15-obj-2",
+        "pshb-15-obj-3",
+        "pshb-outcome-5"
+      ],
+      "question_ids": [
+        "pshb-15:oxygen-diffusion-limit",
+        "pshb-15:cad-shrinkage-precompensation",
+        "pshb-15:vascular-wall-shear",
+        "pshb-15:upload-photocure-shrinkage-summary",
+        "pshb-15:tolerance-cpk-audit",
+        "pshb-15:vascular-tolerance-select",
+        "pshb-15:fresh-support-bath-mechanism"
+      ],
+      "points": 17
+    },
+    {
+      "id": "pshb-16-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Integrative Hydrogel Biofabrication Process & Construct-Fidelity Dossier — Project Guide practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "pshb-16-obj-1",
+        "pshb-16-obj-2",
+        "pshb-16-obj-3",
+        "pshb-outcome-5",
+        "pshb-outcome-6"
+      ],
+      "question_ids": [
+        "pshb-16:dossier-rbiofab1-dg-ratio",
+        "pshb-16:dossier-rbiofab2-tau-w",
+        "pshb-16:dossier-rbiofab2-overcure-ratio",
+        "pshb-16:dossier-pbiofab4-cost",
+        "pshb-16:structured-dossier-scope-audit",
+        "pshb-16:jacobs-identifiability-snr-audit",
+        "pshb-16:dossier-multiscale-select",
+        "pshb-16:pbiofab1-bottleneck",
+        "pshb-16:rbiofab2-remediation"
+      ],
+      "points": 14
+    },
+    {
+      "id": "pshb-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Integrative hydrogel biofabrication construct-fidelity dossier milestones M1–M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "pshb-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Construct-fidelity parameter identifiability & non-clinical biofabrication scope audit case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade, academic credit, clinical certification, or HR credential is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/bioink-rheology-extrusion-synthetic.csv",
+    "labs/photocuring-swelling-audit-synthetic.csv",
+    "labs/biofab-dossier-candidates-synthetic.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-29",
+      "summary": "Initial AI-assisted original Polymer Physics, Hydrogels & Biofabrication Additive Manufacturing course package across 14 proposed weeks (16 modules, 16 lessons, 48 objectives, 120 practice items with 18 seeded variants, 2 AST-allowlisted symbolic items, 2 interactive graph items, 5 four-criterion structured items, 2 CSV file-upload items backed by synthetic labs/ CSVs, 80 retrieval cards, integrative five-link biofabrication dossier guide and worked example, and 6 zero-point Case Studio prompts). Remains partial, unreviewed, formative-only, strictly computational and synthetic, and non-clinical/non-implant/non-GMP."
+    }
+  ],
+  "limitations": [
+    "This package is a personal hobby/learning open-source STEM project developed with substantial AI assistance; it is an unreviewed, formative-only educational simulation (version 0.2.0) and provides no academic credit, university equivalency, clinical licensure, or HR credentialing.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All polymer molar-mass distributions, Flory–Huggins phase parameters, hydrogel swelling records, rheological extrusion replicates, DLP working-curve logs, electrospinning benchmarks, and construct-fidelity dossier rows are strictly synthetic-original computational teaching models rather than live experimental batch records or clinical tissue-engineering datasets.",
+    "Strictly computational, synthetic, non-clinical, non-implant, and non-GMP: this package makes zero clinical implantation claims, zero ISO 10993 biocompatibility or sterilization validations, zero cGMP biomanufacturing approvals, zero FDA or IRB regulatory claims, and zero wet-lab UV/high-voltage/solvent safety certifications.",
+    "Full 3D viscoelastic computational fluid dynamics (Oldroyd-B / Giesekus), 3D Monte Carlo scattering photon transport, coupled reaction-diffusion cell-viability finite-element solvers, and live vendor materials pricing are not implemented.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances (with tight complement-scaled tolerances on near-100% percentage outcomes).",
+    "Process cost comparisons in Link 5 of the integrative dossier use arbitrary synthetic unitless currency (CU) rather than live printer or reagent procurement quotes."
+  ],
+  "intentionally_omitted": [
+    "Clinical tissue-engineering implantation SOPs, human cell-therapy protocols, patient-derived organoid clinical trials, and ISO 10993 / cGMP / FDA / IRB regulatory submissions.",
+    "Wet-lab high-voltage electrospinning power-supply wiring, flammable hexafluoroisopropanol/chloroform fume-hood SOPs, Class 3B/4 UV laser eye-safety licensing, and BSL-2 biosafety cabinet sterile bioprinting procedures.",
+    "Commercial printer firmware modification, proprietary resin MSDS formulations, and live supplier BOM procurement contracts.",
+    "Summative graded examinations, protected assessment keys, academic credit, HR credentialing, and qualified human subject-matter review."
+  ]
+}

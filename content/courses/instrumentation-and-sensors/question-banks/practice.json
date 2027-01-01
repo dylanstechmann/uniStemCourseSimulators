@@ -4097,6 +4097,118 @@
       }
     },
     {
+      "id": "instrumentation-and-sensors-13:bridge-rtd-noise-adc-trace-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion reconciliation audit of the synthetic records IS01-IS06 in labs/sensor-channel-traces.csv, spanning amplified Wheatstone bridges, 4-wire RTD terminals, 1-pole output-referred noise, and ADC quantization.",
+      "response_fields": [
+        {
+          "id": "is06_noise_and_is04_excess",
+          "type": "single_choice",
+          "prompt": "IS06 (source resistance 25000 Ohm, amplifier noise 12 nV per root Hz, cutoff 6000 Hz, INA gain 200) logs measured_total_noise_uv = 458.731, and IS04 logs 573.414 uV against a 229.4 uV prediction. Which statement reconciles both records?",
+          "options": [
+            "IS06's predicted 458.7 uV is 2.50x below its log, and IS04 reconciles exactly because its 14-bit LSB equals its measured noise",
+            "IS06 is quantization-limited by its 76.29 uV LSB, so its analog noise floor cannot be evaluated at all",
+            "IS06's predicted 1-pole RMS noise of 458.7 uV matches its log, while IS04's 573.4 uV is 2.50x the 229.4 uV thermal-plus-amplifier prediction, indicating unmodeled excess noise (1/f flicker, supply ripple, or ground-loop pickup) rather than a gain-setting error",
+            "IS04's 573.4 uV equals the ideal 4 k T R_s bandwidth product exactly, so no excess-noise channel exists in the rig"
+          ],
+          "points": 1
+        },
+        {
+          "id": "is05_blank_noise_preservation",
+          "type": "single_choice",
+          "prompt": "IS05 carries a blank measured_total_noise_uv cell with evidence_status = noise-channel-unrecorded, while its bridge and RTD channels are reconciled. Which handling preserves trace integrity?",
+          "options": [
+            "Keep IS05's noise explicitly unrecorded while retaining its reconciled bridge 0.83160 V and RTD 0.625125 V channels; never substitute 0.0 uV, which would assert noiseless acquisition that no channel observed",
+            "Impute 0.0 uV so every record contributes to a cross-record noise mean",
+            "Copy IS06's 458.731 uV into IS05 because both share 25000 Ohm source resistance and gain 200",
+            "Drop IS05's bridge and RTD rows because one unrecorded noise channel invalidates the whole record"
+          ],
+          "points": 1
+        },
+        {
+          "id": "correlated_sweep_quantization_bound",
+          "type": "single_choice",
+          "prompt": "IS01-IS03 vary only the INA gain (100, 250, 400) at fixed strain and source resistance, and IS03 logs 480.518 uV noise against a 16-bit LSB of 76.29 uV on a 5.000 V full scale. Which statement about provenance and quantization is correct?",
+          "options": [
+            "IS01-IS03 are three independent transducer draws whose average reduces thermal noise by a factor of root three, and IS03 is quantization-limited at 0.16 LSB",
+            "IS01-IS03 differ in source resistance, so their noise floors cannot be compared at any gain",
+            "IS03's 480.518 uV lies below 1 LSB, so its reading is dominated by quantization rather than by analog noise",
+            "IS01-IS03 are correlated gain-sweep points rather than independent transducer replicates, and IS03's analog noise of about 6.3 LSB makes ADC quantization negligible at that gain"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "instrumentation-and-sensors-13-objective-1",
+        "instrumentation-and-sensors-13-objective-2",
+        "instrumentation-and-sensors-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "is06_noise_and_is04_excess",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "is05_blank_noise_preservation",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "correlated_sweep_quantization_bound",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "is06_noise_and_is04_excess",
+            "criterion": "Reconciles IS06's 458.7 uV predicted noise and diagnoses IS04's 2.50x excess noise instead of blaming gain or quantization.",
+            "points": 1,
+            "evidence": [
+              "IS06 predicted 458.7 uV vs logged 458.731 uV",
+              "IS04 predicted 229.4 uV vs logged 573.4 uV (ratio 2.50)"
+            ]
+          },
+          {
+            "id": "is05_blank_noise_preservation",
+            "criterion": "Preserves IS05's blank noise cell without zero-imputation while keeping its valid voltage channels.",
+            "points": 1,
+            "evidence": [
+              "IS05 measured_total_noise_uv stays unrecorded rather than 0.0 uV",
+              "IS05 bridge 0.83160 V and RTD 0.625125 V retained"
+            ]
+          },
+          {
+            "id": "correlated_sweep_quantization_bound",
+            "criterion": "Separates correlated gain-sweep provenance from independence and bounds the ADC quantization contribution at IS03.",
+            "points": 1,
+            "evidence": [
+              "IS01-IS03 share transducer parameters and differ only in INA gain",
+              "IS03: 480.518 uV / 76.294 uV per LSB = 6.3 LSB"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Recompute the 1-pole RMS noise for IS06 and IS04 with the ENBW factor, keep IS05's blank noise cell unrecorded, and divide IS03's noise by its 76.29 uV LSB.",
+        "solution": "IS06's predicted 1-pole RMS noise is 458.7 uV and matches its log, while IS04's 573.4 uV is 2.50x its 229.4 uV prediction, so an unmodeled excess-noise channel is present. IS05 keeps its noise cell unrecorded rather than 0.0 uV, with bridge 0.83160 V and RTD 0.625125 V retained. IS01-IS03 are correlated gain-sweep points; IS03's 480.518 uV is 6.3 LSB against a 76.29 uV LSB, so quantization is negligible there. All traces are synthetic teaching data.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Wave 22D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, rigs, models, and entities are synthetic teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "instrumentation-and-sensors-14:coupled-output-noise-mv",
       "type": "numeric",
       "prompt": "A strain bridge (R_b = 350 ohm, T = 300 K) feeds an INA (G = 250, e_n = 8.0 nV/rtHz) and a 1-pole LPF at f_c = 600 Hz. Calculate the output-referred analog RMS noise voltage in millivolts (mV). Enter the value and unit.",

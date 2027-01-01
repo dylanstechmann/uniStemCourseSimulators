@@ -193,6 +193,22 @@ const categorySpecs: StudyToolSpec[] = [
       posField("diffusivityM2S", "Diffusivity α (m²/s)", "0.01"),
     ],
   },
+  {
+    id: "uncertainty-propagation-sigfigs",
+    equationTex:
+      "\\begin{gathered} q = A^{n} B^{m}, \\quad \\frac{u_q}{q} = \\sqrt{\\left(\\frac{n\\,u_A}{A}\\right)^{2} + \\left(\\frac{m\\,u_B}{B}\\right)^{2}} \\\\ u_q = \\left|q\\right|\\frac{u_q}{q}, \\quad U = k\\,u_q \\end{gathered}",
+    assumptions:
+      "First-order GUM propagation for independent, uncorrelated inputs of the power-law product q = A^n B^m, with both exponents treated as exact constants and each input represented by one standard uncertainty. Limitations: no covariance term, no Monte Carlo treatment of strongly non-Gaussian or asymmetric distributions, and no significant-figure rounding beyond the reported combined and expanded uncertainties. Synthetic metrology teaching model only — non-operational, not a calibration certificate, accreditation uncertainty budget, or measurement-release decision.",
+    fields: [
+      posField("valueA", "Input value A", "34.2"),
+      nonNegField("absUncA", "Standard uncertainty u_A", "0.3"),
+      numField("exponentA", "Exponent n on A", "2"),
+      posField("valueB", "Input value B", "1.8"),
+      nonNegField("absUncB", "Standard uncertainty u_B", "0.05"),
+      numField("exponentB", "Exponent m on B", "0.5"),
+      posField("coverageFactor", "Coverage factor k", "2"),
+    ],
+  },
 ];
 
 const specs: StudyTool[] = hydrateCategoryTools("foundational", categorySpecs);
@@ -541,6 +557,40 @@ function calculate(
           ),
         );
       }
+      break;
+    }
+    case "uncertainty-propagation-sigfigs": {
+      const q =
+        values.valueA ** values.exponentA * values.valueB ** values.exponentB;
+      const relSqA = ((values.exponentA * values.absUncA) / values.valueA) ** 2;
+      const relSqB = ((values.exponentB * values.absUncB) / values.valueB) ** 2;
+      const relSq = relSqA + relSqB;
+      if (!Number.isFinite(q) || q <= 0 || !Number.isFinite(relSq)) {
+        throw new Error(
+          "The power-law product q exceeds the calculator’s numeric range; reduce the input values or exponents.",
+        );
+      }
+      const rel = Math.sqrt(relSq);
+      const absUnc = q * rel;
+      result = [
+        resultRow("Derived quantity q", q),
+        resultRow("Relative standard uncertainty u_q/q", rel * 100, "%"),
+        resultRow("Absolute standard uncertainty u_q", absUnc),
+        resultRow(
+          "Expanded uncertainty U = k·u_q",
+          values.coverageFactor * absUnc,
+        ),
+        resultRow(
+          "Input A variance share",
+          relSq > 0 ? (relSqA / relSq) * 100 : 0,
+          "%",
+        ),
+        resultRow(
+          "Input B variance share",
+          relSq > 0 ? (relSqB / relSq) * 100 : 0,
+          "%",
+        ),
+      ];
       break;
     }
     default:

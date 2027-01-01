@@ -5813,6 +5813,230 @@
           "2026-12-25 (0.3.0): Original synthetic preclinical drug-discovery interactive graph item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "drug-discovery-translation-13:assay-trace-reconcile-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion HTS, SPR kinetics, and hepatocyte clearance reconciliation audit across labs/discovery-assay-traces.csv (records DD01–DD06).",
+      "response_fields": [
+        {
+          "id": "dd03_zprime_and_dd04_spr_mismatch",
+          "type": "single_choice",
+          "prompt": "Across DD03 and DD04, which quantitative audit accurately flags the failing HTS assay window and the SPR kinetic discrepancy?",
+          "options": [
+            "DD03 passes Z' = 0.6100, while DD04 reconciles at K_D_pred = 42.00 nM",
+            "DD04 fails Z' < 0.500 while DD03 shows a 4.20x SPR kinetic mismatch",
+            "DD03 fails the HTS gate with Z' = 0.4600 < 0.500, while DD04 passes Z' = 0.7000 and CL_int,u = 20.00 uL/(min*10^6 cells) yet triggers spr-kd-mismatch because K_D_pred = 10.00 nM sits 4.20x below logged 42.00 nM",
+            "Both DD03 and DD04 fail hepatocyte clearance reconciliation rather than Z' or SPR kinetics"
+          ],
+          "points": 1
+        },
+        {
+          "id": "dd05_blank_clint_preservation",
+          "type": "single_choice",
+          "prompt": "Record DD05 carries a blank measured_cl_int_u_ul_min_1e6 cell (evidence_status = hepatocyte-channel-unrecorded). Which handling preserves data integrity?",
+          "options": [
+            "Keep DD05's measured clearance explicitly unrecorded (never imputing 0.0, which would falsely claim total metabolic stability instead of nominal 30.00 uL/(min*10^6 cells)) while retaining verified Z' = 0.6250 and SPR K_D = 30.00 nM (tau = 111.1 s)",
+            "Substitute 0.00 uL/(min*10^6 cells) so DD05 ranks first for metabolic stability",
+            "Fill 20.00 from DD04 because both belong to scaffold-beta",
+            "Discard DD05's HTS and SPR channels because hepatocyte readout was missing"
+          ],
+          "points": 1
+        },
+        {
+          "id": "correlated_scaffold_series_boundary",
+          "type": "single_choice",
+          "prompt": "How must an auditor treat scaffold-alpha (DD01–DD03) and scaffold-beta (DD04–DD06) and bound this virtual lab?",
+          "options": [
+            "Pool all six rows as independent chemotypes to project in-vivo clearance across a screening library",
+            "Treat scaffold-alpha and scaffold-beta as correlated analog series sharing plate controls and chemical cores—not six independent chemical series—within an unreviewed, formative-only synthetic lab supplying no regulatory dossier or in-vivo regimen guidance",
+            "Use DD06's Z' = 0.7250 and K_D = 20.00 nM to nominate a candidate for first-in-human studies",
+            "Average CL_int,u across all six rows after zero-filling DD05 to claim scaffold-wide stability"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "drug-discovery-translation-13-objective-1",
+        "drug-discovery-translation-13-objective-2",
+        "drug-discovery-translation-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "dd03_zprime_and_dd04_spr_mismatch",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "dd05_blank_clint_preservation",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "correlated_scaffold_series_boundary",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "dd03_zprime_and_dd04_spr_mismatch",
+            "criterion": "Isolates DD03 failing Z' = 0.4600 < 0.500 and DD04 4.20x SPR mismatch (K_D_pred = 10.00 nM vs logged 42.00 nM) while verifying DD04 Z' and CL_int,u.",
+            "points": 1,
+            "evidence": [
+              "DD03: Z' = 1 - 3*(1100+700)/10000 = 0.4600 < 0.500",
+              "DD04: K_D_pred = (5 × 10⁻³ / (5 × 10⁵)) × 10⁹ = 10.00 nM vs logged 42.00 nM (4.20x gap)"
+            ]
+          },
+          {
+            "id": "dd05_blank_clint_preservation",
+            "criterion": "Preserves blank DD05 clearance as unrecorded without zero-imputation while retaining reconciled Z' = 0.6250 and K_D = 30.00 nM.",
+            "points": 1,
+            "evidence": [
+              "DD05 measured_cl_int_u kept unrecorded (never 0.0; nominal formula predicts 30.00)",
+              "DD05 Z' = 0.6250, K_D = 30.00 nM, tau = 111.1 s retained"
+            ]
+          },
+          {
+            "id": "correlated_scaffold_series_boundary",
+            "criterion": "Separates correlated analog series from independent chemotypes and enforces synthetic, non-regulatory, non-in-vivo boundaries.",
+            "points": 1,
+            "evidence": [
+              "scaffold-alpha and scaffold-beta share plate control means and chemical cores",
+              "Synthetic teaching traces only; no regulatory dossier or in-vivo regimen guidance"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute Z' on DD03 and (k_off/k_on) × 10⁹ on DD04, keep blank DD05 clearance unrecorded rather than 0.0, and recognize correlated scaffold series.",
+        "solution": "DD03 fails the HTS gate with Z' = 0.4600 < 0.500, while DD04 passes Z' = 0.7000 and CL_int,u = 20.00 uL/(min*10^6 cells) yet logs K_D = 42.00 nM vs K_D_pred = 10.00 nM (4.20x kinetic mismatch). DD05 keeps measured clearance unrecorded rather than 0.0 (nominal 30.00) while retaining Z' = 0.6250, K_D = 30.00 nM, and tau = 111.1 s. Both scaffold series are correlated synthetic traces supplying no regulatory dossier or in-vivo regimen guidance.",
+        "lesson_ids": [
+          "drug-discovery-translation-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "drug-discovery-translation-16:qsp-identifiability-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion QSP structural-identifiability and orthogonal-assay perturbation audit for synthetic preclinical discovery models.",
+      "response_fields": [
+        {
+          "id": "spr_kobs_breaks_equilibrium_tie",
+          "type": "single_choice",
+          "prompt": "Kinetic models M1 (k_on = 2.00 × 10⁵ M^-1*s^-1, k_off = 4.00 × 10⁻³ s^-1) and M2 (1.00 × 10⁶ M^-1*s^-1, 2.00 × 10⁻² s^-1) both have K_D = 20.0 nM and identical equilibrium occupancy at every concentration. What does real-time SPR at C = 50.0 nM reveal?",
+          "options": [
+            "Both models still tie at k_obs = 0.0140 s^-1 because K_D = k_off/k_on is identical",
+            "M1 gives k_obs = 0.0140 s^-1 (tau_1 = 250 s) while M2 gives k_obs = 0.0700 s^-1 (tau_2 = 50.0 s), breaking the equilibrium tie by 5.00x",
+            "M1 gives k_obs = 0.0700 s^-1 and M2 gives 0.0140 s^-1 because slower dissociation raises k_obs",
+            "Raising equilibrium ligand concentration to C = 80.0 nM separates M1 from M2 without time-resolved kinetics"
+          ],
+          "points": 1
+        },
+        {
+          "id": "dialysis_and_substrate_probes",
+          "type": "single_choice",
+          "prompt": "Two scaffolds both measure k_dep = 0.0200 min^-1 at C_cell = 1.00 × 10⁶ cells/mL (CL_int,app = 20.0 uL/(min*10^6 cells)). How do equilibrium dialysis (f_u,inc = 0.80 vs 0.20) and multi-[S]/[E]_T sweeps resolve clearance and enzyme IC50 degeneracies?",
+          "options": [
+            "Dialysis confirms both scaffolds share identical CL_int,u = 20.0, while single-[S] IC50 uniquely determines K_i",
+            "Dialysis yields CL_int,u = 16.0 vs 4.0 uL/(min*10^6 cells) by multiplying by f_u,inc",
+            "High-extraction perfusion (E_H -> 1) cleanly separates 4-fold intrinsic clearance differences",
+            "Dialysis uncovers a 4.00x intrinsic clearance split (CL_int,u = 25.0 vs 100.0 uL/(min*10^6 cells)), while orthogonal [S]/K_m and [E]_T variation separates competitive/noncompetitive K_i from the [E]_T/2 tight-binding floor"
+          ],
+          "points": 1
+        },
+        {
+          "id": "structural_identifiability_scope_limit",
+          "type": "single_choice",
+          "prompt": "Even when noise-free orthogonal assays make a synthetic QSP parameter set structurally identifiable, what boundary remains strictly out of scope?",
+          "options": [
+            "Noisy or censored traces still require Fisher-information or profile-likelihood uncertainty bounds, and algebraic identifiability never validates clinical biomarker surrogacy, regulatory filings, or in-vivo regimen selection",
+            "Structural identifiability proves practical identifiability under arbitrarily noisy assay data",
+            "Separating (k_on, k_off) in vitro establishes target-occupancy efficacy in patients",
+            "Breaking f_u,inc * CL_int,u degeneracy authorizes regulatory pharmacology packages"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "drug-discovery-translation-16-objective-1",
+        "drug-discovery-translation-16-objective-2",
+        "drug-discovery-translation-16-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "spr_kobs_breaks_equilibrium_tie",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "dialysis_and_substrate_probes",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "structural_identifiability_scope_limit",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "spr_kobs_breaks_equilibrium_tie",
+            "criterion": "Computes SPR k_obs at C = 50.0 nM for M1 (0.0140 s^-1, tau = 250 s) vs M2 (0.0700 s^-1, tau = 50.0 s), a 5.00x separation.",
+            "points": 1,
+            "evidence": [
+              "M1: k_obs = (2 × 10⁵)(5 × 10⁻⁸) + 4 × 10⁻³ = 0.0140 s^-1 (tau = 250 s)",
+              "M2: k_obs = (1 × 10⁶)(5 × 10⁻⁸) + 2 × 10⁻² = 0.0700 s^-1 (tau = 50.0 s; 5.00x ratio)"
+            ]
+          },
+          {
+            "id": "dialysis_and_substrate_probes",
+            "criterion": "Computes unbound clearance split (25.0 vs 100.0 uL/(min*10^6 cells), 4.00x) via equilibrium dialysis and pairs [S]/K_m + [E]_T variation to IC50 degeneracy.",
+            "points": 1,
+            "evidence": [
+              "CL_int,u = 20.0/0.80 = 25.0 vs 20.0/0.20 = 100.0 (4.00x split)",
+              "Varying [S]/K_m and [E]_T separates K_i mechanism from [E]_T/2 floor"
+            ]
+          },
+          {
+            "id": "structural_identifiability_scope_limit",
+            "criterion": "Distinguishes noise-free structural identifiability from Fisher/profile uncertainty bounds and excludes regulatory or in-vivo regimen claims.",
+            "points": 1,
+            "evidence": [
+              "Noisy data still require Fisher information or profile-likelihood intervals",
+              "Excludes biomarker surrogacy validation, regulatory filings, and in-vivo regimens"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate k_obs = k_on*C + k_off at 50 nM, divide CL_int,app by f_u,inc to expose the 4x split, and separate structural identifiability from practical noise bounds and regulatory scope.",
+        "solution": "At C = 50.0 nM, time-resolved SPR gives k_obs = 0.0140 s^-1 (tau = 250 s) for M1 vs 0.0700 s^-1 (tau = 50.0 s) for M2 (5.00x separation despite identical K_D = 20.0 nM). Dividing CL_int,app = 20.0 by f_u,inc = 0.80 vs 0.20 exposes a 4.00x CL_int,u split (25.0 vs 100.0 uL/(min*10^6 cells)), and varying [S]/K_m plus [E]_T breaks IC50 degeneracy. Structural identifiability still requires noise uncertainty analysis and strictly excludes biomarker validation, regulatory filings, or in-vivo regimen claims.",
+        "lesson_ids": [
+          "drug-discovery-translation-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
     }
   ]
 }

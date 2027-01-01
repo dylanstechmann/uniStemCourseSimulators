@@ -4292,6 +4292,118 @@
       }
     },
     {
+      "id": "mechanical-design-13:fatigue-preload-bearing-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion reliability audit of synthetic records MD01-MD06 in labs/mechanical-reliability-traces.csv: Modified Goodman margin, a Basquin life discrepancy, and an unrecorded bearing channel across a preload sweep.",
+      "response_fields": [
+        {
+          "id": "md02_goodman_margin",
+          "type": "single_choice",
+          "prompt": "MD02 has S_ut = 700 MPa, S_e = 250 MPa, nominal alternating stress 135 MPa, nominal mean stress 75 MPa and k_f = 1.60, so both components scale to 216.0 MPa and 120.0 MPa. Which statement is correct?",
+          "options": [
+            "n_f = 1/(216.0/250 + 120.0/700) = 1.035, so MD02 clears the Goodman line with infinite life",
+            "n_f = 250/135 = 1.852, so the mean stress and notch factor can both be ignored",
+            "n_f = 1/(216.0/250 + 120.0/700) = 0.9658 is below 1, so the Modified Goodman line predicts finite-life failure and an infinite-life claim is unsupported",
+            "n_f cannot be evaluated because no Basquin parameters are logged for MD02"
+          ],
+          "points": 1
+        },
+        {
+          "id": "md04_basquin_discrepancy",
+          "type": "single_choice",
+          "prompt": "MD04 logs measured_cycles_n = 1626, while the Basquin model at its stress amplitude with k_f = 1.50 predicts 13,550 cycles. How should the record be dispositioned?",
+          "options": [
+            "Delete MD04, because a measured life below prediction shows the record is fabricated",
+            "The log is about 8.3x below the prediction, so keep the record and flag an active model discrepancy from unmodeled stress concentration, surface condition, or load-history effects instead of deleting discordant data",
+            "Overwrite measured_cycles_n with 13,550 so the preload sweep is internally consistent",
+            "Recompute with k_f = 1.0 and report the resulting longer life as the verified result"
+          ],
+          "points": 1
+        },
+        {
+          "id": "md05_blank_bearing_and_preload_sweep",
+          "type": "single_choice",
+          "prompt": "MD05 leaves measured_l10_hr blank with evidence_status = bearing-channel-unrecorded, and MD04-MD06 hold a joint stiffness ratio C = 0.250 while preload rises. Which pair is correct?",
+          "options": [
+            "Keep MD05's L_10 unrecorded, because 0 h would assert instant failure, and note that the separation margin n_0 rises from 2.57 to 3.14 as preload grows while the incremental bolt load C x P = 7.00 kN stays invariant before separation",
+            "Impute 0 h for MD05 and report that the separation margin falls as preload rises",
+            "Copy MD06's 7803.7 h into MD05 because both share the same bolt and member stiffnesses",
+            "Discard the MD04-MD06 preload sweep, because one unrecorded bearing channel invalidates the whole family"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "mechanical-design-13-objective-1",
+        "mechanical-design-13-objective-2",
+        "mechanical-design-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "md02_goodman_margin",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "md04_basquin_discrepancy",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "md05_blank_bearing_and_preload_sweep",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "md02_goodman_margin",
+            "criterion": "Recomputes the Modified Goodman factor with the notch factor applied to both stress components and reads a margin below 1.",
+            "points": 1,
+            "evidence": [
+              "k_f x 135 MPa = 216.0 MPa and k_f x 75 MPa = 120.0 MPa",
+              "1/(216.0/250 + 120.0/700) = 0.9658 < 1"
+            ]
+          },
+          {
+            "id": "md04_basquin_discrepancy",
+            "criterion": "Quantifies the life gap and preserves the discordant record as an active model discrepancy.",
+            "points": 1,
+            "evidence": [
+              "13,550 predicted cycles vs 1626 logged is a factor of 8.3",
+              "The record is retained and flagged, never deleted or overwritten"
+            ]
+          },
+          {
+            "id": "md05_blank_bearing_and_preload_sweep",
+            "criterion": "Preserves MD05's blank bearing life and explains the preload-sweep separation margin trend.",
+            "points": 1,
+            "evidence": [
+              "MD05 L_10 stays unrecorded rather than 0 h",
+              "n_0 rises 2.57 to 3.14 with preload; C x P = 0.250 x 28.0 kN = 7.00 kN"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Apply the notch factor to both stress components before the Goodman sum, compare predicted with logged cycles, and check the separation margin formula for the preload sweep.",
+        "solution": "MD02 gives n_f = 1/(216.0/250 + 120.0/700) = 0.9658, below 1, so infinite life is unsupported. MD04's 1626 logged cycles sit 8.3x below the 13,550-cycle Basquin prediction, so the record is kept and flagged as an active model discrepancy. MD05 keeps its bearing life unrecorded rather than 0 h, and across MD04-MD06 the separation margin rises from 2.57 to 3.14 while C x P stays 7.00 kN before separation.",
+        "lesson_ids": [
+          "mechanical-design-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Wave 22D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, rigs, models, and entities are synthetic teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "mechanical-design-14:coupled-sigma-c",
       "type": "numeric",
       "prompt": "For the baseline drivetrain (P = 25.0 kW, n = 1250 rpm, d_p = 90.0 mm, b = 36.0 mm, K_load = 1.60, I = 0.110, C_p = 191 sqrt(MPa)), calculate the AGMA contact stress sigma_c in MPa. Enter the value and unit.",

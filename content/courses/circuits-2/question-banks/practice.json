@@ -5858,6 +5858,230 @@
           "2026-12-24 (0.3.0): Original synthetic electrical circuits II interactive graph item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "circuits-2-13:three-phase-q-bode-trace-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion three-phase power, series-RLC Q-factor, and Bode trace audit across labs/circuits-2-bench-traces.csv (records CK01–CK06).",
+      "response_fields": [
+        {
+          "id": "ck04_esr_q_mismatch_diagnosis",
+          "type": "single_choice",
+          "prompt": "In CK04 (R_s = 4.0 Ohm, L_s = 16.0 mH, C_s = 10.0 uF), how does predicted Q compare with measured_q_factor = 4.0000, and what parasitic ESR accounts for the gap?",
+          "options": [
+            "Q_pred = 4.0000 matches nominal parameters identically, while three-phase power fails reconciliation",
+            "Q_pred = 10.00 exceeds logged 4.0000 by 2.50x, diagnosing 6.00 Ohm of unmodeled parasitic coil ESR or source resistance (R_eff = 10.00 Ohm), while P_3phi = 6144.00 W and Bode gain = -3.0103 dB reconcile",
+            "Q_pred = 2.50 sits below logged 4.0000, implying negative parasitic resistance",
+            "Q_pred = 20.00 exceeds logged 4.0000 by 5.00x, diagnosing 16.00 Ohm of parasitic ESR"
+          ],
+          "points": 1
+        },
+        {
+          "id": "ck05_unrecorded_bode_preservation",
+          "type": "single_choice",
+          "prompt": "Record CK05 has a blank measured_bode_gain_db cell at f = 4000 Hz, f_c = 2000 Hz (evidence_status = bode-channel-unrecorded). Which handling preserves data integrity?",
+          "options": [
+            "Substitute 0.0 dB so the Bode channel remains numerically populated",
+            "Copy -3.0103 dB from CK04 because both rows share cutoff f_c = 2000 Hz",
+            "Delete CK05's three-phase and Q-factor readings because Bode attenuation was unrecorded",
+            "Keep measured_bode_gain_db explicitly unrecorded (never imputing 0 dB, which would falsely imply unity passband gain instead of theoretical -6.9897 dB) while retaining verified P_3phi = 6144.00 W and Q = 5.0000"
+          ],
+          "points": 1
+        },
+        {
+          "id": "correlated_bench_sweeps_boundary",
+          "type": "single_choice",
+          "prompt": "How must an auditor treat y-delta-sweep (CK01–CK03) and resonance-bode-sweep (CK04–CK06) and bound this virtual lab?",
+          "options": [
+            "Pool all six rows as independent utility meter audits to certify plant power factor",
+            "Treat identical Q = 6.3246 across CK01–CK03 as three independent random confirmations of zero coil tolerance",
+            "Recognize that CK01–CK03 share fixed tank/corner settings and CK04–CK06 share fixed three-phase loads (correlated sweeps, not independent replicates), and keep conclusions synthetic, unreviewed, and formative-only with no calibration or regulatory claim",
+            "Use CK06 Q = 20.0000 as hardware qualification for clinical instrumentation filters"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "circuits-2-13-objective-1",
+        "circuits-2-13-objective-2",
+        "circuits-2-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ck04_esr_q_mismatch_diagnosis",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "ck05_unrecorded_bode_preservation",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "correlated_bench_sweeps_boundary",
+            "type": "single_choice",
+            "answer": 2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "ck04_esr_q_mismatch_diagnosis",
+            "criterion": "Computes CK04 Q_pred = 10.00 vs logged 4.0000 (2.50x mismatch, 6.00 Ohm unmodeled ESR) while verifying P_3phi and Bode gain.",
+            "points": 1,
+            "evidence": [
+              "CK04: sqrt(L/C) = 40.0 Ohm -> Q_pred = 10.00 vs logged 4.0000 (R_eff = 10.0 Ohm, +6.00 Ohm ESR)",
+              "P_3phi = 6144.00 W and G_dB = -3.0103 dB reconcile"
+            ]
+          },
+          {
+            "id": "ck05_unrecorded_bode_preservation",
+            "criterion": "Preserves blank CK05 Bode gain without 0 dB imputation while noting theoretical -6.9897 dB and retaining P_3phi and Q.",
+            "points": 1,
+            "evidence": [
+              "CK05 measured_bode_gain_db kept unrecorded (never 0 dB; model predicts -6.9897 dB)",
+              "CK05 P_3phi = 6144.00 W and Q = 5.0000 retained"
+            ]
+          },
+          {
+            "id": "correlated_bench_sweeps_boundary",
+            "criterion": "Separates correlated bench sweeps from independent replicates and enforces non-operational formative-only boundaries.",
+            "points": 1,
+            "evidence": [
+              "CK01–CK03 share tank/corner params; CK04–CK06 share three-phase loads",
+              "No instrument calibration procedure, utility audit, or regulatory claim"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute Q = (1/R_s)*sqrt(L_s/C_s) on CK04 to infer parasitic ESR, never impute 0 dB for blank CK05 Bode gain, and preserve correlated sweep provenance.",
+        "solution": "In CK04, sqrt(L_s/C_s) = 40.0 Ohm predicts Q_pred = 40.0/4.0 = 10.00, whereas logged Q = 4.0000 implies R_eff = 10.0 Ohm (6.00 Ohm unmodeled ESR) while P_3phi = 6144.00 W and G_dB = -3.0103 dB match. In CK05, blank Bode gain stays unrecorded rather than 0 dB (theoretical -10*log10(5) = -6.9897 dB) while retaining P_3phi = 6144.00 W and Q = 5.0000. Both sweeps are correlated synthetic runs with no calibration or regulatory certification claim.",
+        "lesson_ids": [
+          "circuits-2-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-2-16:network-identifiability-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion AC network model-discrimination and parameter-identifiability audit across synthetic resonant, Bode, and transformer benchmarks.",
+      "response_fields": [
+        {
+          "id": "off_resonance_lc_separation",
+          "type": "single_choice",
+          "prompt": "Series RLC models M_1 (R = 10.0 Ohm, L = 10.0 mH, C = 1.00 uF) and M_2 (10.0 Ohm, 40.0 mH, 0.250 uF) tie at resonance omega_0 = 10,000 rad/s (Z = 10.0 + j0 Ohm). What happens at an off-resonance probe omega = 12,500 rad/s?",
+          "options": [
+            "M_1 (Q = 10.0) yields |Z_1| = 46.10 Ohm (X_1 = +45.0 Ohm) while M_2 (Q = 40.0) yields |Z_2| = 180.28 Ohm (X_2 = +180.0 Ohm), separating them nearly 4x and uniquely determining L and C",
+            "Both models remain tied at |Z| = 46.10 Ohm because their LC product is identical",
+            "M_1 gives 180.28 Ohm and M_2 gives 46.10 Ohm because larger capacitance raises off-resonance reactance",
+            "An off-resonance probe only identifies R, leaving L and C degenerate"
+          ],
+          "points": 1
+        },
+        {
+          "id": "rhp_zero_and_transformer_dot_probes",
+          "type": "single_choice",
+          "prompt": "Why do magnitude-only Bode sweeps miss RHP vs LHP zeros and primary-port Z_in(jw) misses secondary transformer dot polarity, and which orthogonal probes break both?",
+          "options": [
+            "Increase AC sweep density on |H(jw)| and |Z_in(jw)| to expose subtle amplitude kinks",
+            "Measure DC resistance of the primary winding and check passband gain at w = 0",
+            "|1 - jw/w_z| equals |1 + jw/w_z| at all frequencies and Z_in depends only on M^2; measure Bode phase (or step undershoot) for zero half-plane and secondary open-circuit transfer voltage ratio V_2/V_1 for dot polarity",
+            "Short the secondary winding and remeasure primary |Z_in(jw)| to flip the sign of M^2"
+          ],
+          "points": 1
+        },
+        {
+          "id": "lti_identifiability_scope_limit",
+          "type": "single_choice",
+          "prompt": "What strict analytical boundary governs these deterministic network-identifiability diagnostics?",
+          "options": [
+            "Breaking L, C, zero, and dot degeneracies guarantees compliance with utility grid and safety standards",
+            "They evaluate deterministic algebraic uniqueness of idealized lumped LTI models only—excluding stochastic noise covariance, physical oscilloscope calibration, utility grid certification, and regulatory qualification",
+            "Identifying a 3-element T network at one frequency proves the internal multi-node mesh contains only three elements at all frequencies",
+            "Algebraic identifiability removes the need for probe uncertainty budgets on real benches"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "circuits-2-16-objective-1",
+        "circuits-2-16-objective-2",
+        "circuits-2-16-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "off_resonance_lc_separation",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "rhp_zero_and_transformer_dot_probes",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "lti_identifiability_scope_limit",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "off_resonance_lc_separation",
+            "criterion": "Computes omega = 12,500 rad/s impedance separation between M_1 (46.10 Ohm, Q = 10) and M_2 (180.28 Ohm, Q = 40).",
+            "points": 1,
+            "evidence": [
+              "M_1: X_1 = 125 - 80 = +45 Ohm -> |Z_1| = 46.10 Ohm",
+              "M_2: X_2 = 500 - 320 = +180 Ohm -> |Z_2| = 180.28 Ohm (~3.91x separation)"
+            ]
+          },
+          {
+            "id": "rhp_zero_and_transformer_dot_probes",
+            "criterion": "Explains magnitude-only zero symmetry and M^2 invariance in Z_in, matching phase/step-undershoot and V_2/V_1 transfer probes.",
+            "points": 1,
+            "evidence": [
+              "Phase angle or initial step undershoot separates RHP vs LHP zeros",
+              "Secondary open-circuit transfer phase V_2/V_1 resolves sign of +/- j*w*M"
+            ]
+          },
+          {
+            "id": "lti_identifiability_scope_limit",
+            "criterion": "Enforces deterministic idealized-LTI scope excluding noise estimation, probe calibration, and regulatory qualification.",
+            "points": 1,
+            "evidence": [
+              "Deterministic algebraic uniqueness of lumped LTI equations only",
+              "Excludes physical calibration, utility studies, and regulatory qualification"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate X = w*L - 1/(w*C) at 12,500 rad/s for M_1 and M_2, recall that |1 - jx| = |1 + jx| and Z_in uses M^2, and separate algebraic uniqueness from hardware qualification.",
+        "solution": "At omega = 12,500 rad/s, M_1 gives X_1 = +45.0 Ohm and |Z_1| = 46.10 Ohm (Q = 10.0), while M_2 gives X_2 = +180.0 Ohm and |Z_2| = 180.28 Ohm (Q = 40.0), breaking the omega_0 = 10,000 rad/s resonance tie. Phase (or step undershoot) separates RHP vs LHP zeros despite identical |H(jw)|, and transfer voltage phase V_2/V_1 breaks Z_in's M^2 blindness to dot polarity. These checks address deterministic LTI uniqueness only, excluding calibration or regulatory qualification.",
+        "lesson_ids": [
+          "circuits-2-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
     }
   ]
 }

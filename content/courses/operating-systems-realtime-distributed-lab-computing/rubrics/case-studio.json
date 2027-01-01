@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0",
+  "course_id": "operating-systems-realtime-distributed-lab-computing",
+  "cases": [
+    {
+      "id": "osrd:project-m1-timing",
+      "prompt": "Audit Milestone 1 (suggested week 14): Build the five-stage deterministic local control timing budget (DMA/ISR wakeup, blocking-aware IPCP WCRT, CAN-FD round-trip, SPSC enqueue, and PTP alignment residual) for Baseline Node A (3.75 ms, 25.0% slack) and higher-load Node A-hi (4.40 ms, 12.0% slack) against a 5.00 ms deadline. Document every SI unit conversion and synthetic-original provenance tag.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "osrd-16-obj-1",
+        "osrd-7-obj-2"
+      ],
+      "rubric": [
+        {
+          "id": "m1-crit-1",
+          "criterion": "I summed all five deterministic stages accurately to 3.75 ms (25.0% slack) and 4.40 ms (12.0% slack) against D_ctrl = 5.00 ms.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m1-crit-2",
+          "criterion": "I separated hard real-time local control stages cleanly from asynchronous persistence and distributed consensus stages.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m1-crit-3",
+          "criterion": "I flagged shared L3 cache and DRAM controller contention as potential deviations from linear stage addition.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "osrd:project-m2-vm-concurrency",
+      "prompt": "Audit Milestone 2 (suggested week 14): Verify kernel isolation, virtual-memory pinning, stack sizing, and lock-free concurrency invariants across the controller process. Show quantitatively why dropping mlockall (injecting one 1.85 ms major fault -> 5.60 ms) breaches the 5.00 ms deadline, why startup stack prefaulting and guard pages prevent silent TCB corruption, and how a 256-slot cache-line-padded SPSC ring decouples the control core.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "osrd-3-obj-3",
+        "osrd-4-obj-2",
+        "osrd-5-obj-2"
+      ],
+      "rubric": [
+        {
+          "id": "m2-crit-1",
+          "criterion": "I quantified the unpinned page-fault breach (3.75 + 1.85 = 5.60 ms > 5.00 ms) and specified mlockall(MCL_CURRENT | MCL_FUTURE) plus startup stack prefaulting.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m2-crit-2",
+          "criterion": "I verified static thread-stack sizing with safety margins and guard-page clash protection without unbounded recursion or VLAs.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m2-crit-3",
+          "criterion": "I verified power-of-two SPSC ring sizing (256 slots), acquire-release memory ordering, and 64-byte cache-line padding separating head and tail.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "osrd:project-m3-rtos-wcet",
+      "prompt": "Audit Milestone 3 (suggested week 14): Reconcile the real-time scheduling and empirical telemetry evidence in labs/rtos-jitter-telemetry-synthetic.csv (polling_baseline 150.0/65.0 μs, irq_unpinned 60.0/28.0 μs, dma_mlock_rt 18.0/4.0 μs). Explain why exact Joseph-Pandya RTA with IPCP blocking supersedes Liu-Layland screening alone, why double-buffered DMA requires D-cache coherency management, and why empirical maxima are lower bounds on static WCET.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "osrd-7-obj-2",
+        "osrd-9-obj-3",
+        "osrd-10-obj-3"
+      ],
+      "rubric": [
+        {
+          "id": "m3-crit-1",
+          "criterion": "I reproduced all replicate counts (4) and exact mean latency/jitter figures across polling_baseline, irq_unpinned, and dma_mlock_rt.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m3-crit-2",
+          "criterion": "I demonstrated IPCP ceiling filtering and blocking-aware RTA while contrasting PIP chained blocking and deadlock hazards.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m3-crit-3",
+          "criterion": "I distinguished empirical test maxima from static CFG/cache WCET bounds and noted non-coherent DMA cache invalidation.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "osrd:project-m4-storage-distributed",
+      "prompt": "Audit Milestone 4 (suggested week 14): Reconcile labs/wal-fsync-quorum-telemetry-synthetic.csv (sync_single 0.40 ms / 400.0 μs, wal_group_8 0.48 ms / 60.0 μs, quorum_3node_wal 1.50 ms / 187.5 μs) alongside CAN-FD framing (200.0 μs airtime, 40.0% load), PTP offset/asymmetry bounds, and 5-node Raft quorum failovers (155.0 ms = 31.0 control intervals). Diagnose why Candidate Node B's inline fsync() p99.9 tail (7.95 ms) fails despite a 4.23 ms mean.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "osrd-11-obj-3",
+        "osrd-12-obj-2",
+        "osrd-14-obj-2"
+      ],
+      "rubric": [
+        {
+          "id": "m4-crit-1",
+          "criterion": "I reconciled all three durability modes in labs/wal-fsync-quorum-telemetry-synthetic.csv and proved why inline fsync() p99.9 (7.95 ms) breaches 5.00 ms.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m4-crit-2",
+          "criterion": "I verified CAN-FD bus utilization headroom (40.0%), zero-copy SHM IPC selection, and PTP static asymmetry error limits.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m4-crit-3",
+          "criterion": "I traced how local MCU control bridges 31.0 cycles across a 155.0 ms Raft failover while downstream fencing tokens reject stale epochs.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "osrd:project-m5-safety-scope",
+      "prompt": "Audit Milestone 5 (suggested week 14): Write the architectural idealizations and non-safety-critical scope memo. Document at least two modeling idealizations (for example, linear stage summation ignoring L3/DRAM interference, independent 2oo3 voting ignoring common-cause faults, or static WCET omitting BIOS SMIs), propose a concrete analytical or hardware bounding check for each, and explicitly disclaim DO-178C, IEC 62304, ISO 26262, IEC 61508 safety certification, production deployment, and academic credit.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "osrd-15-obj-3",
+        "osrd-16-obj-3"
+      ],
+      "rubric": [
+        {
+          "id": "m5-crit-1",
+          "criterion": "I documented at least two explicit OS, hardware, storage, or distributed modeling idealizations in the timing audit.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m5-crit-2",
+          "criterion": "I specified concrete verification checks (such as cyclictest SMI histograms, common-cause Beta-factor modeling, or PLP power-cut tests).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m5-crit-3",
+          "criterion": "I explicitly disclaimed DO-178C, IEC 62304, ISO 26262, and IEC 61508 safety-critical certification, operational lab deployment, academic credit, and HR credentialing.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "osrd:case",
+      "prompt": "Incident Case Studio: During a synthetic autonomous-lab endurance run, a 200 Hz (5.00 ms) liquid-handler controller occasionally suffers 7.95 ms actuation stalls and once accepted a stale valve command from a partitioned former leader carrying epoch 41 after the cluster had elected a new leader at epoch 44. Diagnose both failure modes quantitatively—separating inline WAL fsync() p99.9 garbage-collection stalls (4.20 ms added to 3.75 ms) and unpinned page faults (1.85 ms -> 5.60 ms) from timer-ISR watchdog masking and missing downstream fencing-token enforcement—specify the complete architectural remediation (mlockall + prefaulting, SPSC offload to WAL thread, IPCP, windowed heartbeat watchdog, and actuator-enforced max_epoch), and uphold strict non-safety-critical educational scope boundaries.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "osrd-3-obj-3",
+        "osrd-11-obj-3",
+        "osrd-15-obj-2",
+        "osrd-16-obj-2",
+        "osrd-16-obj-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-crit-1",
+          "criterion": "I decomposed the 7.95 ms p99.9 stall (3.75 + 4.20 ms inline fsync) and contrasted it with the misleading 4.23 ms mean latency and 5.60 ms unpinned page-fault breach.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-crit-2",
+          "criterion": "I explained why client-side leases fail under arbitrary 320 ms leader pauses and required actuator-side persisted monotonic max_epoch >= 44 rejection.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-crit-3",
+          "criterion": "I replaced unconditional ISR watchdog kicks with a multi-task heartbeat windowed hardware watchdog (21.5 ms fault-to-safe-state) decoupled from 155.0 ms Raft failovers.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-crit-4",
+          "criterion": "I upheld strict hobby/learning AI-assisted scope boundaries disclaiming DO-178C, IEC 62304, ISO 26262, IEC 61508, production authorization, and academic credit.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

@@ -4071,6 +4071,234 @@
           "2026-12-25 (0.6.0): Original synthetic cell-culture passaging interactive graph formative item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "cell-culture-practice-7:hpsc-qc-maintenance-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion synthetic hPSC maintenance, clump-allocation, and QC governance audit for Lesson 7.",
+      "response_fields": [
+        {
+          "id": "matrix_degradation_and_density_loop",
+          "type": "single_choice",
+          "prompt": "A feeder-free synthetic hPSC culture on MAT_SYNTH_OLD reaches 78% density (inside the 70–85% window) after progressing 42% -> 60% -> 78%, yet a larger differentiated patch recurs the day after complete manual removal. Which response is accurate?",
+          "options": [
+            "Treat the defined matrix as a feeder layer and simply repeat aggressive scraping without checking coating provenance",
+            "Investigate a degrading source matrix, document a deviation, and prepare a fresh cold-liquid, complete, even, moist destination coating (MAT_SYNTH_NEW) while recording the actual lot used",
+            "Skip daily feeding on day 2 to slow differentiation, since missed feeds carry no viability or differentiation penalty",
+            "Proceed with a warmed, partially dried coating because basal medium rescues uneven matrix coverage"
+          ],
+          "points": 1
+        },
+        {
+          "id": "clump_allocation_and_qc_cadence",
+          "type": "single_choice",
+          "prompt": "A synthetic routine hPSC harvest yields 180 small clumps for 6 destination wells, and periodic QC is scheduled every 5 passages after a prior check at passage 10. Which passaging plan and QC schedule match the workflow?",
+          "options": [
+            "Dissociate to a single-cell suspension by default, seed 180 clumps per well, and defer QC until passage 20",
+            "Allocate 15 clumps per well across 6 wells using vigorous pipetting and schedule QC at passage 12",
+            "Preserve gentle small clumps (2–3 triturations, avoiding default single-cell dissociation), allocate 180 / 6 = 30 clumps per well evenly, and schedule the next periodic QC at passage 15",
+            "Skip destination matrix coating before clump passaging and count passage 10 + 5 = 14"
+          ],
+          "points": 1
+        },
+        {
+          "id": "qc_assay_limits_and_governance_boundary",
+          "type": "single_choice",
+          "prompt": "How must an analyst interpret unrequested QC panels, STR identity results, consent restrictions, and the authorization scope of this lesson?",
+          "options": [
+            "Unrequested assays remain not_requested (never passes); STR identity checks human-line match without proving karyotype stability, sterility, or pluripotency; consent/transfer limits govern permissible use; and this synthetic exercise does not authorize or certify hPSC work",
+            "A passing STR profile proves genomic stability, mycoplasma freedom, and functional pluripotency simultaneously",
+            "Excellent colony morphology waives intake quarantine and consent/transfer verification",
+            "Completing all 17 checkpoints in the synthetic hPSC simulation certifies independent laboratory competency"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "cell-culture-practice-7-objective-1",
+        "cell-culture-practice-7-objective-3",
+        "cell-culture-practice-7-objective-4"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "matrix_degradation_and_density_loop",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "clump_allocation_and_qc_cadence",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "qc_assay_limits_and_governance_boundary",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "matrix_degradation_and_density_loop",
+            "criterion": "Diagnoses recurring post-removal differentiation on MAT_SYNTH_OLD as a matrix-investigation trigger requiring fresh cold-liquid, complete, moist coating and actual lot recording.",
+            "points": 1,
+            "evidence": [
+              "Recurrence after complete removal signals degrading source matrix deviation",
+              "Fresh cold-liquid complete moist coating required; defined matrix is not a feeder layer"
+            ]
+          },
+          {
+            "id": "clump_allocation_and_qc_cadence",
+            "criterion": "Justifies gentle small-clump passaging and computes 180 / 6 = 30 clumps/well plus periodic QC at passage 10 + 5 = 15.",
+            "points": 1,
+            "evidence": [
+              "180 / 6 = 30 small clumps per well (no default single-cell dissociation)",
+              "Next periodic QC at passage 10 + 5 = 15"
+            ]
+          },
+          {
+            "id": "qc_assay_limits_and_governance_boundary",
+            "criterion": "Separates STR identity from karyotype/sterility/pluripotency, preserves not_requested scoping, enforces consent limits, and states non-authorization boundaries.",
+            "points": 1,
+            "evidence": [
+              "Unrequested assays stay not_requested; STR does not prove stability or pluripotency",
+              "Consent/transfer limits apply; synthetic lesson does not authorize or certify hPSC work"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Link recurring post-removal differentiation to source-matrix integrity, divide 180 clumps evenly across 6 wells with 5-passage QC cadence, and keep assay meanings and consent boundaries distinct.",
+        "solution": "Recurring differentiation after full manual removal on MAT_SYNTH_OLD points to a degrading source matrix requiring documented deviation and a fresh cold-liquid, complete, moist destination coating with actual lot entry. Routine synthetic hPSC passaging preserves small clumps (180 / 6 = 30 clumps/well) and advances periodic QC from passage 10 to 10 + 5 = 15. Unrequested assays remain not_requested, STR identity does not establish karyotype stability or pluripotency, and consent/transfer limits govern use. Misconception addressed: aggressive scraping, default single-cell dissociation, or a single STR identity pass cannot substitute for matrix integrity, orthogonal QC assays, consent verification, or institutional authorization.",
+        "lesson_ids": [
+          "cell-culture-practice-7"
+        ],
+        "misconception_ids": [
+          "hpsc-maintenance-composite-misconception"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.8.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-8:genealogy-alcoa-trace-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion synthetic genealogy, PDL ledger, three-table lot-join, and ALCOA record-integrity audit for Lesson 8.",
+      "response_fields": [
+        {
+          "id": "mcb_wcb_and_pdl_reconciliation",
+          "type": "single_choice",
+          "prompt": "Synthetic working bank LUMO-A-WCB-W03 (derived from LUMO-A-MCB-M07) enters passage 9 at cumulative PDL 12.0. Passage 9 expands 1.00 x 10^6 to 4.00 x 10^6 viable cells, and passage 10 expands 0.80 x 10^6 to 3.20 x 10^6 viable cells. Which ledger record is accurate?",
+          "options": [
+            "List LUMO-A-MCB-M07 as immediate parent of every routine flask and set cumulative PDL to 14.0 (one doubling per passage)",
+            "Discard raw N0 and Nf counts once rounded PDL is recorded and set cumulative PDL to 4.0",
+            "Record LUMO-A-WCB-W03 as immediate bank parent (preserving M07 as master ancestor), retain raw N0 and Nf, and reconcile cumulative PDL = 12.0 + 2.0 + 2.0 = 16.0",
+            "Silently redesignate W03 as a new master bank and compute PDL from the passage count difference (10 - 9 = 1.0)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "three_table_lot_join_and_causation",
+          "type": "single_choice",
+          "prompt": "In Lesson 8's synthetic three-table join (positive vessels V-101, V-102, V-103, V-105; negative V-104, V-106), which shared-exposure conclusion is defensible?",
+          "options": [
+            "All four positive vessels share basal medium lot BM-24-118 (whereas MX-07 misses V-105 and S-09 misses V-101/V-102/V-105), yet negative comparison V-104 also received F-32/BM-24-118—supporting BM-24-118 as a priority investigation lead without proving causation",
+            "Because all four positive vessels used BM-24-118, the table join proves BM-24-118 caused the contamination and V-104 can be deleted as an outlier",
+            "Matrix lot MX-07 is the single lot shared across all four positive vessels V-101, V-102, V-103, and V-105",
+            "Supplement lot S-09 is uniquely shared by all four positive vessels and excluded from all negative vessels"
+          ],
+          "points": 1
+        },
+        {
+          "id": "alcoa_correction_and_layer4_handoff",
+          "type": "single_choice",
+          "prompt": "Two days after entry, an operator notices medium lot F-13 was entered instead of F-31. Which correction workflow and scope boundary follow ALCOA and Lesson 8?",
+          "options": [
+            "Overwrite F-13 directly with F-31 without a trace so the table looks clean during audit",
+            "Backdate a replacement sheet to the original timestamp and discard the original entry",
+            "Treat this outline-only handoff as complete GLP/CLIA quality-system certification",
+            "Preserve the original F-13 entry alongside an attributed, dated, reason-documented correction to F-31 under ALCOA principles, and prepare an outline-only deviation handoff while deferring deeper quality-system, GLP, and CLIA instruction to planned layer 4"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "cell-culture-practice-8-objective-2",
+        "cell-culture-practice-8-objective-3",
+        "cell-culture-practice-8-objective-4"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mcb_wcb_and_pdl_reconciliation",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "three_table_lot_join_and_causation",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "alcoa_correction_and_layer4_handoff",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "mcb_wcb_and_pdl_reconciliation",
+            "criterion": "Preserves MCB->WCB parent-child provenance, retains raw counts, and computes cumulative PDL = 12.0 + log2(4) + log2(4) = 16.0.",
+            "points": 1,
+            "evidence": [
+              "W03 recorded as immediate parent; M07 retained as master ancestor",
+              "PDL increments: log2(4.00/1.00) = 2.0 and log2(3.20/0.80) = 2.0 -> 16.0"
+            ]
+          },
+          {
+            "id": "three_table_lot_join_and_causation",
+            "criterion": "Identifies BM-24-118 as the sole lot shared by all four positive vessels while preserving negative comparison V-104 to prevent causal overclaiming.",
+            "points": 1,
+            "evidence": [
+              "Intersection across V-101, V-102, V-103, V-105 is BM-24-118",
+              "V-104 is negative despite BM-24-118 exposure, so join is a lead, not proof of causation"
+            ]
+          },
+          {
+            "id": "alcoa_correction_and_layer4_handoff",
+            "criterion": "Applies non-destructive attributed ALCOA corrections and respects the outline-only handoff boundary before layer 4.",
+            "points": 1,
+            "evidence": [
+              "Original F-13 preserved with attributed, dated, reasoned correction to F-31",
+              "Outline-only deviation handoff defers GLP/CLIA/QMS depth to planned layer 4"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute log2(Nf/N0) for each passage instead of counting passages, intersect lots across all four positive vessels while keeping V-104 visible, and preserve original entries during ALCOA corrections.",
+        "solution": "Routine vessels trace immediately to LUMO-A-WCB-W03 (master ancestor M07), retain raw N0 and Nf, and accumulate PDL = 12.0 + log2(4.00/1.00) + log2(3.20/0.80) = 12.0 + 2.0 + 2.0 = 16.0. Joining Tables 1–3 isolates BM-24-118 across all four positive vessels (V-101, V-102, V-103, V-105) while V-104 stays negative despite BM-24-118 exposure, framing an investigation lead rather than causal proof. Under ALCOA, F-13 is preserved with an attributed, dated, reason-documented correction to F-31, and deeper QMS/GLP/CLIA instruction is deferred to planned layer 4. Misconception: equating one passage with one doubling, treating a shared lot join as proof of causation, or silently overwriting errors breaks traceability.",
+        "lesson_ids": [
+          "cell-culture-practice-8"
+        ],
+        "misconception_ids": [
+          "cell-culture-practice-8:genealogy-alcoa-trace-misconception"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.8.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
     }
   ]
 }

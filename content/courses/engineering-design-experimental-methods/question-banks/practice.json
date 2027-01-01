@@ -5729,6 +5729,230 @@
           "2026-12-25 (0.3.0): Original synthetic engineering design interactive graph formative item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "engineering-design-experimental-methods-13:doe-msa-trace-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion Gage R&R, 2^3 factorial contrast, and Weibull reliability reconciliation audit across labs/experimental-doe-msa-traces.csv (records ED01–ED06).",
+      "response_fields": [
+        {
+          "id": "ed04_grr_six_sigma_mismatch",
+          "type": "single_choice",
+          "prompt": "In ED04 (sigma_repeat = 0.0160 mm, sigma_reprod = 0.0120 mm, tolerance width = 0.800 mm, C = 24.00 mm, N = 16), how does predicted %Tol_GRR compare with measured_pct_tol_grr = 2.50%, and do the other channels reconcile?",
+          "options": [
+            "%Tol_GRR_pred = 2.50% matches the log because sigma_GRR/tolerance = 0.020/0.800 = 2.50%",
+            "%Tol_GRR_pred = 12.00%, exposing a 4.8x error while DOE effect E_hat fails reconciliation",
+            "sigma_GRR = 0.0200 mm yields %Tol_GRR_pred = 15.00% (exposing a 6x under-report in logged 2.50% from omitting the 6*sigma multiplier), while E_hat = 3.000 mm and Weibull R(1600 h) = 0.852144 reconcile",
+            "sigma_GRR = 0.0280 mm (summing standard deviations linearly) yields %Tol_GRR_pred = 21.00%"
+          ],
+          "points": 1
+        },
+        {
+          "id": "ed05_blank_reliability_preservation",
+          "type": "single_choice",
+          "prompt": "Record ED05 carries a blank measured_reliability cell (evidence_status = reliability-channel-unrecorded). Which reconciliation policy preserves analytical integrity?",
+          "options": [
+            "Substitute measured_reliability = 0.000000 so Weibull plots stay populated across block-B",
+            "Keep ED05's measured reliability explicitly unrecorded (never substituting 0.0, which would falsely log immediate total failure instead of nominal R_pred = 0.778801) while retaining reconciled sigma_GRR = 0.0200 mm, %Tol_GRR = 12.00%, ndc = 3, and E_hat = -1.500 mm",
+            "Interpolate 0.775 from ED04 and ED06 and relabel ED05 complete",
+            "Delete ED05's MSA and factorial rows because reliability testing was unrecorded"
+          ],
+          "points": 1
+        },
+        {
+          "id": "correlated_calibration_blocks_boundary",
+          "type": "single_choice",
+          "prompt": "How must an auditor treat block-A (ED01–ED03) and block-B (ED04–ED06) and bound this virtual lab?",
+          "options": [
+            "Recognize that block-A (sigma_GRR = 0.0150 mm) and block-B (sigma_GRR = 0.0200 mm) share transducer calibration blocks rather than representing six independent measurement systems, and affirm unreviewed, formative-only synthetic scope with no regulatory clearance or production release approval",
+            "Pool ED01–ED06 as six independent gages to certify fleet-wide repeatability",
+            "Use ED01's 10.00% Gage R&R and ndc = 5 as regulatory device qualification",
+            "Average measured_reliability across all rows after zero-filling ED05 to estimate B_10 life"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "engineering-design-experimental-methods-13-objective-1",
+        "engineering-design-experimental-methods-13-objective-2",
+        "engineering-design-experimental-methods-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ed04_grr_six_sigma_mismatch",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "ed05_blank_reliability_preservation",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "correlated_calibration_blocks_boundary",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "ed04_grr_six_sigma_mismatch",
+            "criterion": "Computes ED04 sigma_GRR = 0.0200 mm and %Tol_GRR_pred = 15.00% vs logged 2.50% (6x multiplier omission) while verifying E_hat and R(t).",
+            "points": 1,
+            "evidence": [
+              "ED04: sigma_GRR = sqrt(0.016^2 + 0.012^2) = 0.0200 mm -> 100*(6*0.020/0.800) = 15.00% vs 2.50%",
+              "ED04: E_hat = 2*24.00/16 = 3.000 mm and R(1600 h) = 0.852144 reconcile"
+            ]
+          },
+          {
+            "id": "ed05_blank_reliability_preservation",
+            "criterion": "Preserves blank ED05 reliability without zero-imputation while retaining valid MSA (%Tol = 12.00%, ndc = 3) and DOE effect (-1.500 mm).",
+            "points": 1,
+            "evidence": [
+              "ED05 measured_reliability kept unrecorded (never 0.0; nominal R_pred = 0.778801)",
+              "ED05 sigma_GRR = 0.0200 mm, %Tol_GRR = 12.00%, ndc = 3, E_hat = -1.500 mm retained"
+            ]
+          },
+          {
+            "id": "correlated_calibration_blocks_boundary",
+            "criterion": "Distinguishes correlated calibration blocks from independent measurement systems and enforces non-regulatory synthetic limits.",
+            "points": 1,
+            "evidence": [
+              "block-A and block-B share fixed transducer variance components",
+              "No regulatory clearance, PE signoff, or production release approval"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Include the 6*sigma spread factor in %Tol_GRR on ED04, keep blank ED05 reliability unrecorded rather than 0.0, and recognize shared block-A/block-B transducer variance.",
+        "solution": "In ED04, sigma_GRR = sqrt(0.0160^2 + 0.0120^2) = 0.0200 mm yields %Tol_GRR_pred = 100*(6*0.0200/0.800) = 15.00% against logged 2.50% (missing the 6*sigma factor), while E_hat = 3.000 mm and R(1600 h) = 0.852144 reconcile. In ED05, blank reliability stays unrecorded rather than 0.0 (nominal R_pred = 0.778801) while retaining %Tol_GRR = 12.00%, ndc = 3, and E_hat = -1.500 mm. Both blocks are correlated calibration series providing no regulatory clearance or production release approval.",
+        "lesson_ids": [
+          "engineering-design-experimental-methods-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "engineering-design-experimental-methods-16:confounding-identifiability-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion experimental-aliasing, variance-component, and Arrhenius identifiability audit for synthetic prototype verification designs.",
+      "response_fields": [
+        {
+          "id": "selective_foldover_dealiasing",
+          "type": "single_choice",
+          "prompt": "A Resolution IV 2^(4-1) design (I = +ABCD) yields [AB]_1 = E_hat_AB + E_hat_CD = +10.0 units, and a single-factor D-reversal foldover (I = -ABCD) yields [AB]_2 = E_hat_AB - E_hat_CD = +2.0 units. What are the de-aliased interactions, and why would reversing all four factors fail?",
+          "options": [
+            "E_hat_AB = +8.0 and E_hat_CD = +2.0; reversing all four factors flips I = +ABCD to -ABCD cleanly",
+            "E_hat_AB = +4.0 and E_hat_CD = +6.0; reversing any even number of factors always de-aliases 2FIs",
+            "De-aliasing requires 32 additional runs because a single-factor foldover cannot invert a 2x2 alias pair",
+            "E_hat_AB = (+10.0 + 2.0)/2 = +6.0 and E_hat_CD = (+10.0 - 2.0)/2 = +4.0; reversing all four factors keeps (-1)^4 = +1 on length-4 word ABCD and fails to separate AB from CD"
+          ],
+          "points": 1
+        },
+        {
+          "id": "variance_component_and_arrhenius_probes",
+          "type": "single_choice",
+          "prompt": "Which orthogonal experimental upgrades break single-operator Gage R&R confounding, saturated 2^k zero-df fits (R^2 = 1.000), and single-temperature Arrhenius collinearity?",
+          "options": [
+            "Use crossed multi-operator randomized measurements (separating sigma_repeat^2 from sigma_reprod^2), add center points or replicates (restoring df for pure error and curvature), and run at least three temperature tiers (breaking E_a vs eta_0 collinearity)",
+            "Increase repeat measurements by the same single operator and rely on saturated R^2 = 1.000 as proof of low error",
+            "Test more units at the single highest temperature tier so E_a separates from eta_0 automatically",
+            "Drop all interaction terms from the saturated 2^k model to measure pure error without replicates"
+          ],
+          "points": 1
+        },
+        {
+          "id": "experimental_identifiability_scope_limit",
+          "type": "single_choice",
+          "prompt": "What foldover block assumption and scope boundary govern these synthetic experimental-identifiability audits?",
+          "options": [
+            "Foldover de-aliasing eliminates block-to-block drift even if shift interacts with every main effect, and authorizes regulatory clearance",
+            "Passing Arrhenius linearity at three temperatures certifies commercial reliability warranties",
+            "Selective foldover assumes orthogonal block shift absorbed into the defining contrast, and synthetic V&V identifiability checks strictly exclude clinical adjudication, regulatory clearance, PE stamping, or commercial claims",
+            "Crossed ANOVA repeatability separation constitutes accredited laboratory metrology certification"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "engineering-design-experimental-methods-16-objective-1",
+        "engineering-design-experimental-methods-16-objective-2",
+        "engineering-design-experimental-methods-16-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "selective_foldover_dealiasing",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "variance_component_and_arrhenius_probes",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "experimental_identifiability_scope_limit",
+            "type": "single_choice",
+            "answer": 2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "selective_foldover_dealiasing",
+            "criterion": "Resolves E_hat_AB = +6.0 and E_hat_CD = +4.0 from D-foldover and explains why 4-factor sign reversal preserves (-1)^4 = +1 on I = +ABCD.",
+            "points": 1,
+            "evidence": [
+              "E_hat_AB = (10 + 2)/2 = +6.0; E_hat_CD = (10 - 2)/2 = +4.0",
+              "Reversing all 4 letters preserves (-1)^4 = +1 on ABCD and fails to de-alias"
+            ]
+          },
+          {
+            "id": "variance_component_and_arrhenius_probes",
+            "criterion": "Pairs crossed multi-operator trials, center points/replicates, and >=3 temperature tiers to MSA, saturated 2^k, and Arrhenius degeneracies.",
+            "points": 1,
+            "evidence": [
+              "Crossed operators separate sigma_repeat^2 and sigma_reprod^2",
+              "Center points/replicates restore pure-error df; >=3 temperatures decouple (E_a, eta_0)"
+            ]
+          },
+          {
+            "id": "experimental_identifiability_scope_limit",
+            "criterion": "States orthogonal block-shift assumption for foldover and enforces non-clinical, non-regulatory, non-PE boundaries.",
+            "points": 1,
+            "evidence": [
+              "Block shift enters orthogonally into the defining contrast",
+              "Excludes clinical adjudication, regulatory clearance, PE stamping, and commercial claims"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Add and subtract [AB]_1 and [AB]_2 then divide by 2, check the parity of (-1)^4 on ABCD, and pair each confounding trap with its orthogonal design upgrade.",
+        "solution": "Pairing I = +ABCD ([AB]_1 = +10.0) with a single-factor D-reversal foldover I = -ABCD ([AB]_2 = +2.0) yields E_hat_AB = +6.0 and E_hat_CD = +4.0; reversing all four factors leaves (-1)^4 = +1 unchanged and fails to separate AB from CD. Crossed multi-operator trials separate repeatability from reproducibility, center points/replicates restore pure-error degrees of freedom, and at least three temperature tiers break Arrhenius (E_a, eta_0) collinearity. All synthetic V&V checks exclude clinical adjudication, regulatory clearance, PE stamping, or commercial claims.",
+        "lesson_ids": [
+          "engineering-design-experimental-methods-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
     }
   ]
 }

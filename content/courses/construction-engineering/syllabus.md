@@ -1,6 +1,6 @@
 # Construction Engineering, Structural Systems & Site Infrastructure
 
-**Maturity: partial. Version: 0.3.1.**
+**Maturity: partial. Version: 0.4.0.**
 
 Quantitative civil and construction engineering connecting structural load paths, shallow-foundation bearing capacity, 1D consolidation settlement, reinforced concrete and steel framing, cementitious hydration durability, mass-haul earthwork accounting, site hydrology, building-envelope hygrothermal balances, prefabrication tolerance stacks, rigging stability, CPM scheduling, site utility hydraulics, and earned-value tracking across synthetic models.
 
@@ -34,13 +34,13 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 9 | [Building-Envelope Heat, Moisture, and Ventilation Balances: Thermal Bridges, Dew Point, and ACH](modules/09-building-envelope-hygrothermal-ventilation.md) | 9 | 5 |
 | 10 | [Modular Prefabrication Tolerance Stacks, Rigging Sling Tension, and Crane Stability Margins](modules/10-modular-prefab-tolerances-rigging-cranes.md) | 8 | 5 |
 | 11 | [Critical-Path Scheduling (CPM), Total and Free Float, and Time-Cost Crashing](modules/11-critical-path-scheduling-crashing.md) | 8 | 5 |
-| 12 | [Site Utility Routing and Earned-Value Tracking: Pipe Head Loss, Feeder Drop, and EVM](modules/12-site-utilities-hydraulics-voltage-drop-evm.md); [Virtual Lab: Synthetic Footing Bearing, Concrete Beam Capacity, and Site Runoff Reconciliation](labs/construction-structural-site-lab.md) | 13 | 9 |
+| 12 | [Site Utility Routing and Earned-Value Tracking: Pipe Head Loss, Feeder Drop, and EVM](modules/12-site-utilities-hydraulics-voltage-drop-evm.md); [Virtual Lab: Synthetic Footing Bearing, Concrete Beam Capacity, and Site Runoff Reconciliation](labs/construction-structural-site-lab.md) | 14 | 9 |
 | 13 | [Coupled Modular Facility Multi-Constraint Trade-Offs: Mass, Envelope, Hydrology, and Schedule](modules/13-coupled-modular-facility-tradeoffs.md); [Optional Project Guide: Coupled Modular Facility Design Audit (Ungraded)](assignments/modular-facility-audit-project-guide.md) | 12 | 8 |
-| 14 | [Case Analysis: Load-Path, Bearing-Capacity, and Settlement Identifiability in Modular Sites](modules/14-load-path-settlement-identifiability-case.md) | 6 | 4 |
+| 14 | [Case Analysis: Load-Path, Bearing-Capacity, and Settlement Identifiability in Modular Sites](modules/14-load-path-settlement-identifiability-case.md) | 7 | 4 |
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.1, formative-only): 16 modules/lessons (modules 01–12 deepened to university first-principles KaTeX derivation rigor with quantitative scaling tables and field confounders), 112 public practice items (numeric preserving 16 seeded `authored-variants-v1` variants, symbolic, interactive graph, data interpretation, multiple-select, and single-choice), 76 retrieval cards, 1 synthetic structural/site CSV lab (`labs/construction-structural-site-lab.md`), 1 optional modular facility audit project guide (`assignments/modular-facility-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative-only practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.0, formative-only): 16 modules/lessons (modules 01–12 deepened to university first-principles KaTeX derivation rigor with quantitative scaling tables and field confounders), 114 public practice items (including 2 three-criterion structured analytic-rubric items added in 0.4.0; numeric preserving 16 seeded `authored-variants-v1` variants, symbolic, interactive graph, data interpretation, multiple-select, and single-choice), 76 retrieval cards, 1 synthetic structural/site CSV lab (`labs/construction-structural-site-lab.md`), 1 optional modular facility audit project guide (`assignments/modular-facility-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative-only practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

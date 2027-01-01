@@ -300,7 +300,7 @@ describe("case studio", () => {
       expect(createObjectURL).toHaveBeenCalledTimes(1);
       expect(anchorClick).toHaveBeenCalledTimes(1);
       expect(revokeObjectURL).not.toHaveBeenCalled();
-      expect(capturedDownload).toBe("cell-biology-cell-biology:case-draft.md");
+      expect(capturedDownload).toBe("cell-biology-case-draft.md");
 
       const status = downloadControl.querySelector(
         ".copy-status",
@@ -361,11 +361,54 @@ describe("case studio", () => {
       expect(status).toHaveAttribute("data-state", "failed");
       expect(status.textContent).toBe("Download failed");
       expect(warnSpy).toHaveBeenCalledWith(
-        "Case draft Markdown download failed (cell-biology-cell-biology:case-draft.md)",
+        "Case draft Markdown download failed (cell-biology-case-draft.md)",
         "Error",
       );
     } finally {
       URL.createObjectURL = originalCreateObjectURL;
+    }
+  });
+
+  it("sanitizes non-prefixed case IDs containing colons and slashes into portable filenames", () => {
+    const createObjectURL = vi.fn().mockReturnValue("blob:mock-sanitized");
+    const revokeObjectURL = vi.fn();
+    const originalCreateObjectURL = URL.createObjectURL;
+    const originalRevokeObjectURL = URL.revokeObjectURL;
+    URL.createObjectURL = createObjectURL;
+    URL.revokeObjectURL = revokeObjectURL;
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+
+    let capturedDownload = "";
+    const originalAppend = document.body.append.bind(document.body);
+    vi.spyOn(document.body, "append").mockImplementation((...nodes) => {
+      for (const node of nodes) {
+        if (node instanceof HTMLAnchorElement) {
+          capturedDownload = node.download;
+        }
+      }
+      return originalAppend(...nodes);
+    });
+
+    const specialStudy: CaseStudy = {
+      ...study,
+      id: "week-2:controls/v1?",
+    };
+    const specialCourse = {
+      ...course,
+      case_studies: [specialStudy],
+    } as Course;
+
+    try {
+      render(
+        <CaseStudio course={specialCourse} enrolled={false} enabled={false} />,
+      );
+      fireEvent.click(
+        screen.getByRole("button", { name: "Download draft (.md)" }),
+      );
+      expect(capturedDownload).toBe("cell-biology-week-2-controls-v1-draft.md");
+    } finally {
+      URL.createObjectURL = originalCreateObjectURL;
+      URL.revokeObjectURL = originalRevokeObjectURL;
     }
   });
 });

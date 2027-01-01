@@ -1,6 +1,6 @@
 # Computer Engineering: Architecture, Real-Time Firmware & Hardware Interfaces
 
-**Maturity: partial. Version: 0.3.1.**
+**Maturity: partial. Version: 0.4.0.**
 
 Quantitative computer architecture and embedded systems engineering connecting ISA encoding, single-cycle and pipelined datapaths, ILP/Roofline bounds, multi-level cache and virtual-memory hierarchies, peripheral bus framing and DMA offload, interrupt latency and WCET bounds, Rate Monotonic and EDF real-time schedulability, bare-metal MMIO concurrency, fixed-point/ADC/PWM signal interfaces, DVFS energy-delay budgeting, and hardware-in-the-loop fault containment across synthetic models.
 
@@ -34,13 +34,13 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 9 | [Real-Time Scheduling II: EDF, Priority Inversion, PIP & Priority Ceiling Protocols](modules/09-realtime-scheduling-edf-blocking.md) | 7 | 5 |
 | 10 | [Bare-Metal Concurrency & MMIO Correctness: Volatile Ordering, Fences & Lock-Free SPSC](modules/10-baremetal-mmio-fences-spsc.md) | 7 | 5 |
 | 11 | [Fixed-Point Q-Format Arithmetic, ADC Quantization SNR & Timer PWM Resolution](modules/11-fixed-point-adc-snr-pwm.md) | 7 | 5 |
-| 12 | [Energy-Delay Budgeting, Dynamic Voltage-Frequency Scaling & Sleep Duty-Cycle Lifetime](modules/12-energy-delay-dvfs-sleep-budgets.md); [Virtual Lab: Cache AMAT, DMA Bus Utilization & Real-Time Schedulability Reconciliation](labs/embedded-timing-cache-lab.md) | 13 | 9 |
+| 12 | [Energy-Delay Budgeting, Dynamic Voltage-Frequency Scaling & Sleep Duty-Cycle Lifetime](modules/12-energy-delay-dvfs-sleep-budgets.md); [Virtual Lab: Cache AMAT, DMA Bus Utilization & Real-Time Schedulability Reconciliation](labs/embedded-timing-cache-lab.md) | 14 | 9 |
 | 13 | [Hardware-in-the-Loop Fault Containment: Windowed Watchdogs, Hamming SEC-DED ECC & CRC](modules/13-fault-containment-ecc-crc-watchdog.md); [Real-Time Firmware Timing, Memory & Power Audit Project Guide (Optional, Ungraded)](assignments/realtime-firmware-audit-project-guide.md) | 12 | 8 |
-| 14 | [Cumulative Synthesis & Deterministic-I/O / WCET Failure Case Analysis](modules/15-deterministic-io-wcet-case-synthesis.md) | 6 | 4 |
+| 14 | [Cumulative Synthesis & Deterministic-I/O / WCET Failure Case Analysis](modules/15-deterministic-io-wcet-case-synthesis.md) | 7 | 4 |
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.1, formative-only): 16 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and microarchitectural/real-time confounder diagnostics), 112 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, including 2 symbolic and 2 interactive graph items added in 0.3.0, preserving 22 seeded `authored-variants-v1` variants plus 12 derivation-level numeric items), 76 retrieval cards, 1 synthetic timing/cache/bus CSV virtual lab (`labs/embedded-timing-cache-lab.md`), 1 optional real-time firmware audit project guide (`assignments/realtime-firmware-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries (expanded with quantitative Roofline memory-vs-compute identifiability, AMAT/TLB vs. CRPD WCET inflation separation, and DVFS-vs-race-to-sleep energy crossover checks). All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.0, formative-only): 16 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and microarchitectural/real-time confounder diagnostics), 114 public practice items (including 2 three-criterion structured analytic-rubric items added in 0.4.0; numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, including 2 symbolic and 2 interactive graph items added in 0.3.0, preserving 22 seeded `authored-variants-v1` variants plus 12 derivation-level numeric items), 76 retrieval cards, 1 synthetic timing/cache/bus CSV virtual lab (`labs/embedded-timing-cache-lab.md`), 1 optional real-time firmware audit project guide (`assignments/realtime-firmware-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries (expanded with quantitative Roofline memory-vs-compute identifiability, AMAT/TLB vs. CRPD WCET inflation separation, and DVFS-vs-race-to-sleep energy crossover checks). All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

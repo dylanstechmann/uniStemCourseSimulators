@@ -3266,6 +3266,119 @@
           "2026-12-25 (0.3.0): Original synthetic laboratory biosafety interactive graph formative item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "lab-biosafety-4:decontamination-log-reduction-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion decontamination and sterilization audit over a synthetic bench run sheet: biological-indicator lethality, cold-spot chamber scheduling, and hypochlorite working-solution preparation.",
+      "response_fields": [
+        {
+          "id": "sal_time_and_survivors",
+          "type": "single_choice",
+          "prompt": "A biological indicator carries 1.0x10^6 spores with D at 121 C of 1.80 min. Which pair correctly reports the 121 C time for a twelve-log reduction to a sterility assurance level of 10^-6, and the survivors expected after 9.0 min at 121 C?",
+          "options": [
+            "18.0 min for twelve logs, and 1 spore is expected to survive 9.0 min",
+            "21.6 min for twelve logs, and 10 spores are expected to survive 9.0 min",
+            "21.6 min for twelve logs, and 1,000 spores are expected to survive 9.0 min",
+            "12.0 min for twelve logs, and all 1.0x10^6 spores are expected to survive 9.0 min"
+          ],
+          "points": 1
+        },
+        {
+          "id": "cold_spot_chamber_time",
+          "type": "single_choice",
+          "prompt": "A waste load's centre reaches 121 C 22 min after the chamber, and the load needs twelve logs at the centre with a D-value of 1.50 min. What minimum chamber time at 121 C follows, and what does an autoclave indicator-tape stripe change establish?",
+          "options": [
+            "The 22 min lag is subtracted from the twelve-log hold, giving 18 min, and the tape confirms sterility",
+            "40 min of chamber time is required, and the tape stripe change proves a twelve-log reduction at the centre",
+            "12 x 1.50 min gives 18 min of chamber time, because cold-spot lag does not affect chamber scheduling",
+            "22 min of lag plus 12 x 1.50 min gives 40 min of chamber time at 121 C, while the tape only shows steam exposure and does not establish that the load centre reached lethality"
+          ],
+          "points": 1
+        },
+        {
+          "id": "bleach_dilution_and_activity",
+          "type": "single_choice",
+          "prompt": "How much hypochlorite stock labelled 8.25 percent (about 82,500 ppm) is needed for 500 mL of 5,000 ppm working solution, and which activity-level claim is defensible?",
+          "options": [
+            "30.3 mL of stock, and 5,000 ppm hypochlorite is a low-to-intermediate-level disinfectant that reduces but does not sterilize a surface",
+            "16.5 mL of stock, and 5,000 ppm hypochlorite sterilizes because it oxidizes all proteins",
+            "30.3 mL of stock, and 5,000 ppm hypochlorite is a sterilant at any practical contact time",
+            "60.6 mL of stock, because the diluent volume is counted twice for a 1:16 dilution"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "lab-biosafety-4-objective-1",
+        "lab-biosafety-4-objective-2",
+        "lab-biosafety-4-objective-3",
+        "lab-biosafety-4-objective-4"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "sal_time_and_survivors",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "cold_spot_chamber_time",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "bleach_dilution_and_activity",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "sal_time_and_survivors",
+            "criterion": "Computes the twelve-log hold from the D-value and the survivors after a 9.0 min exposure.",
+            "points": 1,
+            "evidence": [
+              "Twelve logs at D = 1.80 min requires 21.6 min",
+              "9.0 min is 5.0 logs, leaving 10 spores from 1.0x10^6"
+            ]
+          },
+          {
+            "id": "cold_spot_chamber_time",
+            "criterion": "Adds cold-spot lag to the twelve-log hold and bounds what tape can establish.",
+            "points": 1,
+            "evidence": [
+              "Hold 12 x 1.50 min is 18 min; with 22 min lag the minimum is 40 min",
+              "Tape indicates exposure only, not lethality or a log reduction"
+            ]
+          },
+          {
+            "id": "bleach_dilution_and_activity",
+            "criterion": "Computes the working-solution volume and assigns the correct activity level.",
+            "points": 1,
+            "evidence": [
+              "500 mL x 5,000 ppm / 82,500 ppm = 30.3 mL of stock",
+              "Hypochlorite at 5,000 ppm is a disinfectant, not a sterilant"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Multiply logs by the D-value for the hold time, add the cold-spot lag to that hold, and divide the target ppm by the stock ppm for the bleach volume.",
+        "solution": "Twelve logs at 1.80 min needs 21.6 min, and a 9.0 min exposure is 5.0 logs, leaving 10 spores. A 22 min cold-spot lag plus 18 min of twelve-log hold gives 40 min of chamber time at 121 C, and indicator tape establishes steam exposure only. Preparing 500 mL of 5,000 ppm from 82,500 ppm stock needs 30.3 mL, and that working strength is a disinfectant rather than a sterilant. All values are synthetic teaching examples.",
+        "lesson_ids": [
+          "lab-biosafety-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Wave 22D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, rigs, models, and entities are synthetic teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
     }
   ]
 }

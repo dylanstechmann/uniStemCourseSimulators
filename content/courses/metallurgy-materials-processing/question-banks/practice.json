@@ -1,0 +1,4671 @@
+{
+  "schema_version": "1.0",
+  "course_id": "metallurgy-materials-processing",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "mmp-1:theoretical-density-fcc",
+      "type": "numeric",
+      "prompt": "A synthetic face-centred-cubic copper crystal has lattice parameter a = 0.3615 nm, four atoms per unit cell and atomic mass 63.55 g/mol. Compute its theoretical density in g/cm^3 using Avogadro's number 6.02214076 times 10^23 per mole.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-1-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 8.9351066151,
+        "unit": "g/cm^3",
+        "tolerance": 0.0893510662,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert the lattice parameter to centimetres before cubing it, then divide the cell mass by the cell volume.",
+        "solution": "rho = n A / (a^3 N_A) = (4)(63.55) / ((0.3615 times 10^-7 cm)^3 (6.02214076 times 10^23)) = 8.935 g/cm^3.",
+        "lesson_ids": [
+          "mmp-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A synthetic FCC copper crystal is quoted with a lattice parameter of 0.3620 nm instead of 0.3615 nm. Recompute its theoretical density in g/cm^3 with four atoms per cell and 63.55 g/mol.",
+            "solution_spec": {
+              "answer": 8.8981338071,
+              "unit": "g/cm^3",
+              "tolerance": 0.0889813381,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert the lattice parameter to centimetres before cubing it, then divide the cell mass by the cell volume.",
+              "solution": "rho = 4(63.55) / ((0.3620 times 10^-7 cm)^3 x 6.02214076 times 10^23) = 8.898 g/cm^3.",
+              "lesson_ids": [
+                "mmp-1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mmp-1:planar-density-100",
+      "type": "numeric",
+      "prompt": "For the same FCC copper crystal (a = 0.3615 nm), compute the planar density of the (100) plane in atoms per square nanometre, counting two atoms per primitive (100) cell area a squared.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-1-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 15.3042972554,
+        "unit": "1/nm^2",
+        "tolerance": 0.1530429726,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Each (100) cell of an FCC lattice contains two atoms: four quarter corner atoms plus one face-centred atom.",
+        "solution": "PD_100 = 2 / a^2 = 2 / (0.3615 nm)^2 = 15.3 atoms/nm^2.",
+        "lesson_ids": [
+          "mmp-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-1:dislocation-density",
+      "type": "numeric",
+      "prompt": "A 1.0 mm^3 synthetic annealed grain volume contains 0.35 m of total dislocation line length. Compute the dislocation density in m per m^3 (that is, per square metre).",
+      "points": 2,
+      "objective_ids": [
+        "mmp-1-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 349999999.99999994,
+        "unit": "1/m^2",
+        "tolerance": 3499999.9999999995,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert the volume to cubic metres, then divide total line length by that volume.",
+        "solution": "rho_d = L / V = 0.35 m / (1.0 times 10^-9 m^3) = 3.5 × 10⁸ m^-2.",
+        "lesson_ids": [
+          "mmp-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-1:schmid-resolved-shear",
+      "type": "numeric",
+      "prompt": "A synthetic BCC micro-pillar is loaded in uniaxial tension to 150 MPa. The most favourably oriented slip system has its normal at phi = 55.0 degrees and its slip direction at lambda = 35.0 degrees to the load axis. Compute the resolved shear stress on that system in MPa.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-1-obj-2"
+      ],
+      "solution_spec": {
+        "answer": 70.4769465589,
+        "unit": "MPa",
+        "tolerance": 0.7047694656,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "The Schmid factor is the product of the two direction cosines; multiply it by the applied tensile stress.",
+        "solution": "tau_RSS = sigma cos(phi) cos(lambda) = 150.0 x cos(55.0) x cos(35.0) = 70.48 MPa.",
+        "lesson_ids": [
+          "mmp-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-1:symbolic-burgers-squared",
+      "type": "symbolic",
+      "prompt": "For an FCC metal with lattice parameter a, give the squared Burgers vector magnitude b^2 of a perfect dislocation gliding on a close-packed plane as an expression in a.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-1-obj-1"
+      ],
+      "solution_spec": {
+        "expression": "a ** 2 / 2",
+        "variables": [
+          "a"
+        ],
+        "assumptions": {
+          "a": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "The slip direction is the half face diagonal a/2 times the family [110]; square its length.",
+        "solution": "b squared equals a squared over two, because the full face diagonal is a times root two and the Burgers vector is half of it.",
+        "lesson_ids": [
+          "mmp-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-1:point-defect-audit",
+      "type": "data_interpretation",
+      "prompt": "Audit two point-defect quantities for a synthetic nickel-based solid solution. Copper dissolves substitutionally in nickel (r_Cu = 0.1278 nm, r_Ni = 0.1246 nm), and the equilibrium vacancy concentration at 1200 K follows exp(-Q_v / R T) with Q_v = 1.05 eV per vacancy.",
+      "points": 3,
+      "objective_ids": [
+        "mmp-1-obj-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "misfit_pct",
+            "type": "numeric",
+            "answer": 2.5682182986,
+            "unit": "%",
+            "tolerance": 0.025682183,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "vacancy_1e6",
+            "type": "numeric",
+            "answer": 38.9219049647,
+            "unit": "",
+            "tolerance": 0.3892190496,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "judgement",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use the radius ratio for the misfit and the Arrhenius vacancy expression with Q_v converted from electronvolts to joules per mole.",
+        "solution": "Radius misfit = 100 (0.1278 - 0.1246) / 0.1246 = 2.568%. At 1200 K the equilibrium vacancy site fraction is exp(-1.05 x 96485.3 / (8.314 x 1200)), which is 38.92 vacancies per million sites. A misfit below 15 percent supports the Hume-Rothery full-solubility rule.",
+        "lesson_ids": [
+          "mmp-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "misfit_pct",
+          "type": "numeric",
+          "prompt": "Compute the absolute atomic-radius misfit of copper in nickel as a percentage of the nickel radius.",
+          "unit": "%",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "vacancy_1e6",
+          "type": "numeric",
+          "prompt": "Compute the equilibrium vacancy site fraction at 1200 K, expressed in units of 10^-6 of the lattice sites.",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "judgement",
+          "type": "single_choice",
+          "prompt": "Which Hume-Rothery observation best explains why copper and nickel form a complete solid solution despite a measurable size difference?",
+          "options": [
+            "A radius misfit below about 15 percent, identical crystal structures and similar electronegativity favour full solubility.",
+            "A radius misfit above 25 percent guarantees unlimited solubility.",
+            "Complete solubility requires different crystal structures.",
+            "Complete solubility is expected only when the two elements have equal atomic mass."
+          ],
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "mmp-1:structure-property-select",
+      "type": "single_choice",
+      "prompt": "Two synthetic metals share a similar atomic radius and valence. The first is FCC with twelve independent slip systems; the second is HCP with only basal and prismatic systems easily activated. Which statement about their room-temperature ductility is most defensible?",
+      "points": 1,
+      "objective_ids": [
+        "mmp-1-obj-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Count independent slip systems and remember the von Mises requirement for general polycrystalline deformation.",
+        "solution": "FCC provides twelve slip systems and at least five independent ones per grain, so it generally sustains more uniform plastic strain than HCP metal with limited non-basal activity.",
+        "lesson_ids": [
+          "mmp-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "The FCC metal normally accommodates more plastic strain because five independent slip systems are available in every grain.",
+        "The HCP metal is always more ductile because fewer slip systems reduce dislocation tangles.",
+        "Ductility cannot depend on crystal structure at all.",
+        "Both metals must have identical tensile elongation because their atomic radii match."
+      ]
+    },
+    {
+      "id": "mmp-1:defect-identification-multiselect",
+      "type": "multiple_select",
+      "prompt": "Select every statement about crystal defects in a synthetic annealed metal that is correct.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-1-obj-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Classify each defect by dimensionality and by the sign of its lattice distortion.",
+        "solution": "Vacancies, grain boundaries and screw dislocations are zero-, two- and one-dimensional defects respectively. Oversized interstitials expand the lattice locally, and stacking faults are planar, not volumetric.",
+        "lesson_ids": [
+          "mmp-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "A vacancy is a zero-dimensional point defect that raises the configurational entropy of the crystal.",
+        "A grain boundary is a two-dimensional planar defect that impedes dislocation motion at low temperature.",
+        "A screw dislocation line is a one-dimensional defect whose strain field is purely shear.",
+        "An interstitial solute atom always lowers the surrounding lattice parameter.",
+        "Stacking faults are three-dimensional volume defects."
+      ]
+    },
+    {
+      "id": "mmp-2:lever-alpha-fraction",
+      "type": "numeric",
+      "prompt": "In a synthetic binary A-B system at 200 degrees Celsius the alpha solid-solution boundary is 8.0 wt% B and the liquidus composition is 55.0 wt% B. For an alloy of 30.0 wt% B held in the two-phase field, compute the mass fraction of alpha in percent.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-2-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 53.1914893617,
+        "unit": "",
+        "tolerance": 0.5319148936,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply the lever rule with the tie-line ends reversed for the phase whose composition lies on the opposite side.",
+        "solution": "W_alpha = 100 (C_L - C_0) / (C_L - C_alpha) = 100 (55.0 - 30.0) / (55.0 - 8.0) = 53.19%.",
+        "lesson_ids": [
+          "mmp-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "In the same synthetic binary system, an alloy of 25.0 wt% B is held where alpha contains 6.0 wt% B and the liquid contains 50.0 wt% B. Compute the alpha mass fraction in percent.",
+            "solution_spec": {
+              "answer": 56.8181818182,
+              "unit": "",
+              "tolerance": 0.5681818182,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply the lever rule with the tie-line ends reversed for the phase whose composition lies on the opposite side.",
+              "solution": "W_alpha = 100 (50.0 - 25.0) / (50.0 - 6.0) = 56.82%.",
+              "lesson_ids": [
+                "mmp-2"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mmp-2:lever-liquid-at-eutectic",
+      "type": "numeric",
+      "prompt": "A synthetic hypoeutectic alloy of 30.0 wt% B is cooled to just above its eutectic temperature, where the primary alpha contains 19.2 wt% B and the eutectic liquid contains 61.9 wt% B. Compute the mass fraction of liquid present, in percent.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-2-obj-2"
+      ],
+      "solution_spec": {
+        "answer": 25.2927400468,
+        "unit": "",
+        "tolerance": 0.2529274005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "The liquid fraction is the lever arm measured from the alloy composition to the solid composition.",
+        "solution": "W_L = 100 (C_0 - C_alpha) / (C_L - C_alpha) = 100 (30.0 - 19.2) / (61.9 - 19.2) = 25.29%.",
+        "lesson_ids": [
+          "mmp-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-2:inverse-lever-composition",
+      "type": "numeric",
+      "prompt": "A synthetic two-phase alloy must contain 40 percent by mass of the alpha phase, whose composition is 5.0 wt% B, in equilibrium with liquid of 80.0 wt% B. Compute the required overall alloy composition in wt% B.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-2-obj-2"
+      ],
+      "solution_spec": {
+        "answer": 35.0,
+        "unit": "",
+        "tolerance": 0.35,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Rearrange the lever rule so the alloy composition is the unknown.",
+        "solution": "C_0 = C_alpha + f_alpha (C_L - C_alpha) = 5.0 + 0.40 (80.0 - 5.0) = 35 wt% B.",
+        "lesson_ids": [
+          "mmp-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-2:symbolic-lever-alpha",
+      "type": "symbolic",
+      "prompt": "For a two-phase field bounded by alpha composition C_a and beta composition C_b, write the mass fraction of alpha for an alloy of composition C_0 as an expression in C_a, C_b and C_0.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-2-obj-1"
+      ],
+      "solution_spec": {
+        "expression": "(C_b - C_0) / (C_b - C_a)",
+        "variables": [
+          "C_a",
+          "C_b",
+          "C_0"
+        ],
+        "assumptions": {
+          "C_a": {
+            "positive": true
+          },
+          "C_b": {
+            "positive": true
+          },
+          "C_0": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "The fraction of a phase is the opposite lever arm divided by the total tie-line length.",
+        "solution": "W_alpha = (C_b - C_0) / (C_b - C_a); the arm opposite alpha spans C_0 to the beta end of the tie line.",
+        "lesson_ids": [
+          "mmp-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-2:phase-rule-degrees",
+      "type": "numeric",
+      "prompt": "A synthetic binary alloy sits in a single-phase solid-solution field at constant pressure. Apply the condensed Gibbs phase rule F = C - P + 1 and give the number of degrees of freedom.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-2-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute the number of components and the number of phases present.",
+        "solution": "F = C - P + 1 = 2 - 1 + 1 = 2 degrees of freedom.",
+        "lesson_ids": [
+          "mmp-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-2:cooling-curve-lever-audit",
+      "type": "data_interpretation",
+      "prompt": "A synthetic 45.0 wt% B hypoeutectic alloy is cooled just above its eutectic temperature of 550 degrees Celsius. At that temperature the alpha phase holds 17.0 wt% B and the eutectic liquid holds 61.9 wt% B. Audit the phase fractions predicted by the lever rule.",
+      "points": 3,
+      "objective_ids": [
+        "mmp-2-obj-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "primary_alpha_pct",
+            "type": "numeric",
+            "answer": 37.6391982183,
+            "unit": "%",
+            "tolerance": 0.3763919822,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "liquid_pct",
+            "type": "numeric",
+            "answer": 62.3608017817,
+            "unit": "%",
+            "tolerance": 0.6236080178,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "judgement",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Both fractions share the same tie-line length in the denominator, so the two numerator arms add to that length.",
+        "solution": "Primary alpha = 100 (61.9 - 45.0) / (61.9 - 17.0) = 37.64% and liquid = 100 (45.0 - 17.0) / (61.9 - 17.0) = 62.36%, which sum to 100 percent as the tie-line construction requires.",
+        "lesson_ids": [
+          "mmp-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "primary_alpha_pct",
+          "type": "numeric",
+          "prompt": "Compute the mass fraction of primary alpha just above the eutectic temperature in percent.",
+          "unit": "%",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "liquid_pct",
+          "type": "numeric",
+          "prompt": "Compute the mass fraction of eutectic liquid at that same temperature in percent.",
+          "unit": "%",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "judgement",
+          "type": "single_choice",
+          "prompt": "What does the tie-line construction guarantee about the two fractions computed above?",
+          "options": [
+            "They sum to 100 percent because the alloy is fully described by the two phases on that tie line.",
+            "They sum to the eutectic composition in wt% B.",
+            "They are equal whenever the alloy is hypoeutectic.",
+            "They must both be below 10 percent to be physically admissible."
+          ],
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "mmp-2:phase-diagram-select",
+      "type": "single_choice",
+      "prompt": "A synthetic binary system shows a single eutectic at 61.9 wt% B and 550 degrees Celsius with negligible solid solubility at room temperature. Which description of the as-cast microstructure of a 30 wt% B alloy is correct?",
+      "points": 1,
+      "objective_ids": [
+        "mmp-2-obj-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Locate the alloy composition relative to the eutectic composition before naming the phases that form.",
+        "solution": "At 30 wt% B the alloy is hypoeutectic: primary alpha forms first and the remaining liquid solidifies as alpha plus beta eutectic.",
+        "lesson_ids": [
+          "mmp-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "Primary alpha dendrites surrounded by eutectic that contains both alpha and beta.",
+        "Only a single-phase alpha solid solution with no second phase.",
+        "A single-phase beta solid solution because the alloy is hypoeutectic.",
+        "A pure compound with no composition variation across the ingot."
+      ]
+    },
+    {
+      "id": "mmp-2:phase-diagram-multiselect",
+      "type": "multiple_select",
+      "prompt": "Select every statement about the synthetic A-B phase diagram above that is correct.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-2-obj-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Recall the phase-rule invariance at the eutectic and check what the lever rule actually predicts.",
+        "solution": "At the eutectic three phases coexist with F = 0, the melt freezes at one temperature, and the eutectic composition sits where the liquidus meets the invariant line. Cooling rate affects microstructure scale, not the equilibrium lever-rule fraction, and the lever rule is a mass balance rather than an energy balance.",
+        "lesson_ids": [
+          "mmp-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "At the eutectic point three phases coexist and the condensed phase rule gives zero degrees of freedom.",
+        "The eutectic composition is the composition at which the liquidus and solidus touch the invariant line.",
+        "Raising the cooling rate always increases the fraction of primary phase predicted by the lever rule.",
+        "A vertical line at 61.9 wt% B is the composition at which the alloy melts at a single temperature.",
+        "The lever rule predicts phase compositions from an energy balance across the tie line."
+      ]
+    },
+    {
+      "id": "mmp-3:arrhenius-log10-d",
+      "type": "numeric",
+      "prompt": "Carbon diffuses in FCC iron with D_0 = 2.3 times 10^-5 m^2/s and activation energy Q = 148.0 kJ/mol. At 1223 K, report log10 of the diffusion coefficient with D in m^2/s.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-3-obj-1"
+      ],
+      "solution_spec": {
+        "answer": -10.9592662588,
+        "unit": "",
+        "tolerance": 0.1095926626,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use the Arrhenius form with the gas constant 8.314 J/(mol K) and evaluate the exponential in kelvin.",
+        "solution": "D = 2.3 times 10^-5 exp(-148000 / (8.314 x 1223)) so log10(D) = -10.96.",
+        "lesson_ids": [
+          "mmp-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "Carbon diffusion in FCC iron has D_0 = 2.3 times 10^-5 m^2/s and Q = 148.0 kJ/mol. At 1323 K report log10 of the diffusion coefficient with D in m^2/s.",
+            "solution_spec": {
+              "answer": -10.4814889274,
+              "unit": "",
+              "tolerance": 0.1048148893,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use the Arrhenius form with the gas constant 8.314 J/(mol K) and evaluate the exponential in kelvin.",
+              "solution": "D = 2.3 times 10^-5 exp(-148000 / (8.314 x 1323)), so log10(D) = -10.48.",
+              "lesson_ids": [
+                "mmp-3"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mmp-3:fick-first-flux",
+      "type": "numeric",
+      "prompt": "A synthetic steady-state carburising membrane has D = 1.2 times 10^-11 m^2/s, a concentration difference of 0.30 mol/m^3 across a 2.0 mm thick sheet, and a linear concentration profile. Compute the magnitude of the diffusion flux in mol/(m^2 s).",
+      "points": 2,
+      "objective_ids": [
+        "mmp-3-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 1.8e-09,
+        "unit": "mol/(m^2*s)",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Fick's first law gives the flux as the product of diffusivity and the concentration gradient.",
+        "solution": "J = D dC / dx = (1.2 times 10^-11)(0.30) / (2.0 times 10^-3) = 1.8 × 10⁻⁹ mol/(m^2 s).",
+        "lesson_ids": [
+          "mmp-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-3:carburized-surface-carbon",
+      "type": "numeric",
+      "prompt": "A synthetic low-carbon steel (0.20 wt% C) is carburised at 950 degrees Celsius in a 1.20 wt% C atmosphere for 10.0 h with D = 1.0 times 10^-11 m^2/s. Compute the carbon content in wt% at a depth of 2.0 mm.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-3-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 0.2184221255,
+        "unit": "",
+        "tolerance": 0.0021842213,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use the semi-infinite diffusion solution with the error function and the argument x divided by 2 sqrt(D t).",
+        "solution": "C(x,t) = 1.20 - (1.20 - 0.20) erf(0.002 / (2 sqrt(1.0 times 10^-11 x 36000))) = 0.2184 wt% C.",
+        "lesson_ids": [
+          "mmp-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-3:homogenisation-time",
+      "type": "numeric",
+      "prompt": "A synthetic dendritic segregation has a characteristic spacing of 0.50 mm, and the diffusing solute has D = 4.0 times 10^-13 m^2/s at the intended soak temperature. Using t = x^2 / D, compute the soak time in hours required to smooth the segregation.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-3-obj-2"
+      ],
+      "solution_spec": {
+        "answer": 173.6111111111,
+        "unit": "h",
+        "tolerance": 1.7361111111,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Square the spacing in metres, divide by the diffusivity, and convert seconds to hours.",
+        "solution": "t = x^2 / D = (0.50 times 10^-3)^2 / (4.0 times 10^-13) = 173.6 h.",
+        "lesson_ids": [
+          "mmp-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-3:diffusion-pair-audit",
+      "type": "data_interpretation",
+      "prompt": "Audit a synthetic diffusion-bonding pair of the same base alloy at two temperatures. The activation energy for the rate-controlling diffuser is 148.0 kJ/mol with D_0 = 2.3 times 10^-5 m^2/s, and the observed grain-boundary width grows with t^1/2.",
+      "points": 3,
+      "objective_ids": [
+        "mmp-3-obj-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "log10_d_1223",
+            "type": "numeric",
+            "answer": -10.9592662588,
+            "unit": "",
+            "tolerance": 0.1095926626,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ratio_1223_1023",
+            "type": "numeric",
+            "answer": 17.2098058776,
+            "unit": "",
+            "tolerance": 0.1720980588,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "judgement",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare the two Arrhenius exponentials with the same activation energy, then judge each statement against that ratio.",
+        "solution": "log10(D) at 1223 K is -10.96, and the ratio D(1223)/D(1023) = 17.21; a 200 K rise multiplies diffusivity by about one order of magnitude, so bonding temperature drives the acceptable bond time.",
+        "lesson_ids": [
+          "mmp-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "log10_d_1223",
+          "type": "numeric",
+          "prompt": "Compute log10 of the lattice diffusivity in m^2/s at 1223 K.",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "ratio_1223_1023",
+          "type": "numeric",
+          "prompt": "Compute how many times larger the diffusivity is at 1223 K than at 1023 K.",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "judgement",
+          "type": "single_choice",
+          "prompt": "Which statement about the temperature sensitivity is correct?",
+          "options": [
+            "A 200 K increase multiplies the diffusivity by roughly one order of magnitude, so bond time is dominated by bonding temperature.",
+            "Diffusivity is independent of temperature once diffusion is lattice-controlled.",
+            "Diffusivity falls with temperature in an FCC lattice because the vacancies freeze out.",
+            "Doubling the bonding time always compensates exactly for a 200 K temperature drop."
+          ],
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "mmp-3:diffusion-mechanism-select",
+      "type": "single_choice",
+      "prompt": "A synthetic grain-boundary diffusion test shows an apparent activation energy of 90 kJ/mol below 700 K and 148 kJ/mol above 900 K for the same solute. What interpretation is best supported?",
+      "points": 1,
+      "objective_ids": [
+        "mmp-3-obj-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare the activation energy with the lattice value and consider which short-circuit path dominates at low temperature.",
+        "solution": "The low-temperature branch is limited by fast boundary paths so the apparent activation energy is smaller than the 148 kJ/mol lattice value; above 900 K lattice diffusion dominates.",
+        "lesson_ids": [
+          "mmp-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "Below 700 K the fast grain-boundary path dominates, so the apparent activation energy is lower than lattice diffusion.",
+        "The lattice diffusion coefficient itself must fall as temperature rises.",
+        "The two activation energies prove that Fick's second law no longer applies.",
+        "The solute must be interstitial at high temperature and substitutional at low temperature."
+      ]
+    },
+    {
+      "id": "mmp-3:diffusion-multiselect",
+      "type": "multiple_select",
+      "prompt": "Select every statement about diffusion in a synthetic substitutional solid solution that is correct.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-3-obj-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Check each statement against Fick's first law and the Arrhenius model, and recall which species is small enough to jump between sites.",
+        "solution": "Substitutional jumps need vacancies, one-dimensional spreading grows as sqrt(t), and a single regime has a constant activation energy. Steeper gradients raise the flux, and interstitial carbon is far faster than chromium.",
+        "lesson_ids": [
+          "mmp-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "Vacancy-assisted diffusion requires a neighbouring vacancy for every solute jump.",
+        "The diffusion distance scales as the square root of time in one dimension.",
+        "Steeper concentration gradients always reduce the flux at fixed diffusivity.",
+        "Activation energy is temperature-independent in a single thermally activated regime.",
+        "Interstitial carbon diffuses far slower than substitutional chromium in austenite."
+      ]
+    },
+    {
+      "id": "mmp-4:critical-nucleus-radius",
+      "type": "numeric",
+      "prompt": "A synthetic homogeneous solidification model has a solid-liquid interfacial energy of 0.20 J/m^2 and a driving free energy of 2.0 times 10^7 J/m^3. Compute the critical nucleus radius in nanometres.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-4-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 20.0,
+        "unit": "nm",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Balance the volume gain against the surface penalty and solve for the radius.",
+        "solution": "r* = 2 gamma / dG_v = 2 (0.20) / (2.0 times 10^7) = 20 nm.",
+        "lesson_ids": [
+          "mmp-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A second synthetic melt has interfacial energy 0.25 J/m^2 and a driving free energy of 1.5 times 10^7 J/m^3. Compute the critical nucleus radius in nanometres.",
+            "solution_spec": {
+              "answer": 33.3333333333,
+              "unit": "nm",
+              "tolerance": 0.3333333333,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Balance the volume gain against the surface penalty and solve for the radius.",
+              "solution": "r* = 2 (0.25) / (1.5 times 10^7) = 33.33 nm.",
+              "lesson_ids": [
+                "mmp-4"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mmp-4:nucleation-barrier",
+      "type": "numeric",
+      "prompt": "For the same synthetic melt (gamma = 0.20 J/m^2, driving free energy 2.0 times 10^7 J/m^3), compute the homogeneous nucleation barrier in units of 10^-18 J.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-4-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 335.1032163829,
+        "unit": "",
+        "tolerance": 3.3510321638,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute into the spherical-cap barrier expression for a fully wetted homogeneous nucleus.",
+        "solution": "dG* = 16 pi gamma^3 / (3 dG_v^2) = 335.1 times 10^-18 J.",
+        "lesson_ids": [
+          "mmp-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-4:heterogeneous-wetting-factor",
+      "type": "numeric",
+      "prompt": "A synthetic heterogeneous nucleation site shows a contact angle of 30.0 degrees. Compute the catalytic wetting factor S(theta) that multiplies the homogeneous nucleation barrier.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-4-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 0.0128607104,
+        "unit": "",
+        "tolerance": 0.0001286071,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use S = (2 + cos theta)(1 - cos theta)^2 / 4 with the angle in radians inside the cosines.",
+        "solution": "S = (2 + cos 30)(1 - cos 30)^2 / 4 = 0.01286, so the barrier is about one hundredth of the homogeneous value.",
+        "lesson_ids": [
+          "mmp-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-4:jmak-transformed-fraction",
+      "type": "numeric",
+      "prompt": "A synthetic recrystallisation kinetics obey X = 1 - exp(-k t^n) with k = 1.0 times 10^-6 per second cubed, n = 3.0 and t = 100 s. Compute the transformed volume fraction.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-4-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 0.6321205588,
+        "unit": "",
+        "tolerance": 0.0063212056,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate the exponent first, then the exponential.",
+        "solution": "X = 1 - exp(-(1.0 times 10^-6)(100)^3) = 0.6321.",
+        "lesson_ids": [
+          "mmp-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-4:grain-growth-hall-petch-audit",
+      "type": "data_interpretation",
+      "prompt": "Audit a synthetic annealing study. The grain size follows d^2 = d_0^2 + k t with d_0 = 12.0 micrometre and k = 1.6 micrometre squared per second; the yield strength obeys sigma_y = 120 MPa + 25 MPa micrometre^0.5 divided by sqrt(d).",
+      "points": 3,
+      "objective_ids": [
+        "mmp-4-obj-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "d_after_um",
+            "type": "numeric",
+            "answer": 17.4355957742,
+            "unit": "μm",
+            "tolerance": 0.1743559577,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sigma_y_mpa",
+            "type": "numeric",
+            "answer": 125.9863971198,
+            "unit": "MPa",
+            "tolerance": 1.2598639712,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "judgement",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute the growth law and then the strengthening law, and recall why nanograined metals soften again.",
+        "solution": "After 100 s the grain size is sqrt(12.0^2 + 1.6 x 100) = 17.44 micrometre; Hall-Petch then gives 120 + 25 / sqrt(17.44) = 126 MPa, and below roughly 20 nm boundary sliding reverses the trend.",
+        "lesson_ids": [
+          "mmp-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "d_after_um",
+          "type": "numeric",
+          "prompt": "Compute the grain size in micrometres after 100 s of annealing at that temperature.",
+          "unit": "μm",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "sigma_y_mpa",
+          "type": "numeric",
+          "prompt": "Compute the Hall-Petch yield strength in MPa at the annealed grain size above.",
+          "unit": "MPa",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "judgement",
+          "type": "single_choice",
+          "prompt": "Which statement correctly describes why Hall-Petch strengthening saturates in nanograined metals?",
+          "options": [
+            "At very small grain sizes grain-boundary sliding and diffusion-assisted processes replace dislocation pile-ups as the dominant mechanism.",
+            "The Hall-Petch slope becomes negative because grain boundaries lose all strength.",
+            "Yield strength keeps rising without bound as grain size goes to zero.",
+            "Grain boundaries stop blocking dislocations once grains are below one micrometre."
+          ],
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "mmp-4:nucleation-select",
+      "type": "single_choice",
+      "prompt": "A synthetic casting experiment shows that adding a grain refiner at the same undercooling produces many more equiaxed grains. Which mechanism explains the observation?",
+      "points": 1,
+      "objective_ids": [
+        "mmp-4-obj-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Relate the contact angle in the wetting factor to the observed nucleation density.",
+        "solution": "A potent refiner gives a small contact angle, so S(theta) is small, the barrier collapses, and many nuclei survive to form equiaxed grains.",
+        "lesson_ids": [
+          "mmp-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "The refiner provides potent heterogeneous sites that lower the nucleation barrier at low contact angle.",
+        "The refiner raises the melting point so the melt must undercool further.",
+        "The refiner removes all thermal gradients from the mould.",
+        "The refiner eliminates the need for latent heat removal during solidification."
+      ]
+    },
+    {
+      "id": "mmp-4:nucleation-growth-multiselect",
+      "type": "multiple_select",
+      "prompt": "Select every statement about nucleation and grain growth that is correct.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-4-obj-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Check the signs and limits of the classical expressions and recall why solutes are used in practice.",
+        "solution": "r* scales with gamma over dG_v, normal growth coarsens grains to lower boundary energy, and the JMAK exponent encodes dimensionality. Heterogeneous barriers are lower, and solute drag usually retards boundary migration.",
+        "lesson_ids": [
+          "mmp-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "Classical nucleation theory predicts r* proportional to interfacial energy divided by driving free energy.",
+        "Heterogeneous nucleation always needs a larger barrier than homogeneous nucleation.",
+        "Normal grain growth reduces total grain-boundary area and therefore interfacial energy.",
+        "The JMAK exponent records the dimensionality and impingement of the growing transformation.",
+        "Solutes always accelerate grain-boundary migration in a single-phase alloy."
+      ]
+    },
+    {
+      "id": "mmp-5:proeutectoid-ferrite-fraction",
+      "type": "numeric",
+      "prompt": "A synthetic 0.40 wt% C plain-carbon steel is cooled slowly from the austenite field. Using the eutectoid composition 0.76 wt% C and the maximum ferrite solubility 0.022 wt% C, compute the mass fraction of proeutectoid ferrite in percent.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-5-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 48.7804878049,
+        "unit": "",
+        "tolerance": 0.487804878,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "The lever rule for proeutectoid ferrite spans from 0.022 to 0.76 wt% C with the alloy composition as the pivot.",
+        "solution": "W_proeutectoid ferrite = 100 (0.76 - 0.40) / (0.76 - 0.022) = 48.78%.",
+        "lesson_ids": [
+          "mmp-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A synthetic 0.30 wt% C plain-carbon steel is slowly cooled from austenite. Compute the proeutectoid ferrite mass fraction in percent using 0.76 wt% C for the eutectoid and 0.022 wt% C for the ferrite limit.",
+            "solution_spec": {
+              "answer": 62.3306233062,
+              "unit": "",
+              "tolerance": 0.6233062331,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "The lever rule for proeutectoid ferrite spans from 0.022 to 0.76 wt% C with the alloy composition as the pivot.",
+              "solution": "W = 100 (0.76 - 0.30) / (0.76 - 0.022) = 62.33%.",
+              "lesson_ids": [
+                "mmp-5"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mmp-5:cementite-fraction-hyper-eutectoid",
+      "type": "numeric",
+      "prompt": "A synthetic 0.90 wt% C hypereutectoid steel is slowly cooled. Using 0.022 wt% C as the ferrite solubility limit and 6.70 wt% C for cementite, compute the total cementite mass fraction in percent.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-5-obj-3"
+      ],
+      "solution_spec": {
+        "answer": 13.1476489967,
+        "unit": "",
+        "tolerance": 0.13147649,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply the full lever rule across the eutectoid tie line with cementite at 6.70 wt% C.",
+        "solution": "W_Fe3C = 100 (0.90 - 0.022) / (6.70 - 0.022) = 13.15%.",
+        "lesson_ids": [
+          "mmp-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-5:pearlite-interlamellar-spacing",
+      "type": "numeric",
+      "prompt": "A synthetic eutectoid steel transforms at 50 K below the eutectoid temperature. With interfacial energy 0.35 J/m^2, eutectoid temperature 1000 K and transformation enthalpy 6.0 times 10^8 J/m^3, compute the predicted pearlite interlamellar spacing in nanometres.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-5-obj-3"
+      ],
+      "solution_spec": {
+        "answer": 23.3333333333,
+        "unit": "nm",
+        "tolerance": 0.2333333333,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "The spacing scales linearly with interfacial energy and eutectoid temperature and inversely with undercooling.",
+        "solution": "lambda = 2 gamma T_e / (dH_v dT) = 2 (0.35)(1000) / ((6.0 times 10^8)(50)) = 23.33 nm.",
+        "lesson_ids": [
+          "mmp-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-5:graph-hardness-vs-cooling-rate",
+      "type": "graph",
+      "prompt": "A synthetic hardenability coupon set records Vickers hardness after cooling at three rates. For each rate, report the plotted cooling rate and the mean hardness of the three replicate readings.",
+      "points": 6.0,
+      "objective_ids": [
+        "mmp-5-obj-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "slow",
+            "x": 1.0,
+            "y": 235.333333,
+            "x_tolerance": 1e-06,
+            "y_tolerance": 12.0
+          },
+          {
+            "id": "medium",
+            "x": 10.0,
+            "y": 298.333333,
+            "x_tolerance": 1e-06,
+            "y_tolerance": 12.0
+          },
+          {
+            "id": "fast",
+            "x": 100.0,
+            "y": 401.0,
+            "x_tolerance": 1e-06,
+            "y_tolerance": 12.0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "slow_x",
+            "criterion": "Point slow plots the cooling rate in degrees Celsius per second at 1, matching the supplied table value within the stated x tolerance.",
+            "points": 1,
+            "evidence": [
+              "graph_spec observations for slow",
+              "Vickers hardness in HV1 averaged across the three replicate rows"
+            ]
+          },
+          {
+            "id": "slow_y",
+            "criterion": "Point slow plots the mean of the three replicate Vickers hardness in HV1 readings at 235.33, within the stated y tolerance of the averaged values.",
+            "points": 1,
+            "evidence": [
+              "graph_spec observations for slow",
+              "Vickers hardness in HV1 averaged across the three replicate rows"
+            ]
+          },
+          {
+            "id": "medium_x",
+            "criterion": "Point medium plots the cooling rate in degrees Celsius per second at 10, matching the supplied table value within the stated x tolerance.",
+            "points": 1,
+            "evidence": [
+              "graph_spec observations for medium",
+              "Vickers hardness in HV1 averaged across the three replicate rows"
+            ]
+          },
+          {
+            "id": "medium_y",
+            "criterion": "Point medium plots the mean of the three replicate Vickers hardness in HV1 readings at 298.33, within the stated y tolerance of the averaged values.",
+            "points": 1,
+            "evidence": [
+              "graph_spec observations for medium",
+              "Vickers hardness in HV1 averaged across the three replicate rows"
+            ]
+          },
+          {
+            "id": "fast_x",
+            "criterion": "Point fast plots the cooling rate in degrees Celsius per second at 100, matching the supplied table value within the stated x tolerance.",
+            "points": 1,
+            "evidence": [
+              "graph_spec observations for fast",
+              "Vickers hardness in HV1 averaged across the three replicate rows"
+            ]
+          },
+          {
+            "id": "fast_y",
+            "criterion": "Point fast plots the mean of the three replicate Vickers hardness in HV1 readings at 401.00, within the stated y tolerance of the averaged values.",
+            "points": 1,
+            "evidence": [
+              "graph_spec observations for fast",
+              "Vickers hardness in HV1 averaged across the three replicate rows"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three replicate hardness readings at each cooling rate and confirm each rate lies on the plotted axis.",
+        "solution": "The mean hardness rises from 235.3 HV at 1 C/s to 298.3 HV at 10 C/s and 401.0 HV at 100 C/s as the microstructure moves from coarse pearlite toward bainite and martensite.",
+        "lesson_ids": [
+          "mmp-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "graph_spec": {
+        "x_axis": {
+          "label": "Cooling rate (C/s, plotted on a log axis)",
+          "minimum": 0.5,
+          "maximum": 200.0
+        },
+        "y_axis": {
+          "label": "Mean Vickers hardness (HV1)",
+          "minimum": 180.0,
+          "maximum": 460.0
+        },
+        "points": [
+          {
+            "id": "slow",
+            "label": "1 C/s"
+          },
+          {
+            "id": "medium",
+            "label": "10 C/s"
+          },
+          {
+            "id": "fast",
+            "label": "100 C/s"
+          }
+        ],
+        "observations": [
+          {
+            "id": "slow",
+            "x": 1.0,
+            "values": [
+              232.0,
+              238.0,
+              236.0
+            ]
+          },
+          {
+            "id": "medium",
+            "x": 10.0,
+            "values": [
+              301.0,
+              295.0,
+              299.0
+            ]
+          },
+          {
+            "id": "fast",
+            "x": 100.0,
+            "values": [
+              401.0,
+              397.0,
+              405.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mmp-5:pearlite-fraction-audit",
+      "type": "data_interpretation",
+      "prompt": "A synthetic 0.60 wt% C steel is slowly cooled through the eutectoid reaction. Use 0.76 wt% C as the eutectoid composition, 0.022 wt% C as the ferrite limit and 6.70 wt% C for cementite.",
+      "points": 3,
+      "objective_ids": [
+        "mmp-5-obj-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "pearlite_pct",
+            "type": "numeric",
+            "answer": 21.6802168022,
+            "unit": "%",
+            "tolerance": 0.216802168,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cementite_pct",
+            "type": "numeric",
+            "answer": 8.6552860138,
+            "unit": "%",
+            "tolerance": 0.0865528601,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "judgement",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute the two lever-rule fractions and check which phase carries the carbon.",
+        "solution": "Pearlite = 100 percent minus 100 (0.76 - 0.60)/(0.76 - 0.022) = 21.68% and cementite = 100 (0.60 - 0.022)/(6.70 - 0.022) = 8.655%; cementite is the carbon carrier, so its fraction grows with carbon content.",
+        "lesson_ids": [
+          "mmp-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "pearlite_pct",
+          "type": "numeric",
+          "prompt": "Compute the mass fraction of pearlite as 100 percent minus the proeutectoid ferrite fraction.",
+          "unit": "%",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "cementite_pct",
+          "type": "numeric",
+          "prompt": "Compute the total cementite mass fraction of this steel in percent.",
+          "unit": "%",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "judgement",
+          "type": "single_choice",
+          "prompt": "Why does the total cementite content keep rising with carbon content while the pearlite fraction also rises?",
+          "options": [
+            "Both proeutectoid ferrite and pearlite scale with the carbon balance, and cementite is the carbon-rich phase that must accommodate all carbon above the ferrite solubility.",
+            "Cementite replaces ferrite one-for-one, so the two fractions must sum to the carbon content.",
+            "Pearlite is pure iron, so its fraction is independent of carbon content.",
+            "Cementite fraction falls with carbon content because ferrite expands."
+          ],
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "mmp-5:fe-c-microstructure-select",
+      "type": "single_choice",
+      "prompt": "A synthetic 1.20 wt% C steel is slowly cooled from 1000 degrees Celsius. Which microstructure is expected at room temperature?",
+      "points": 1,
+      "objective_ids": [
+        "mmp-5-obj-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare the alloy composition with the eutectoid composition before choosing the proeutectoid phase.",
+        "solution": "Above 0.76 wt% C the proeutectoid phase is cementite, which forms a boundary network around pearlite and makes the steel brittle.",
+        "lesson_ids": [
+          "mmp-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "A continuous proeutectoid cementite network on prior-austenite boundaries surrounding pearlite colonies.",
+        "Fully martensitic with no carbides because the carbon content is above the eutectoid.",
+        "Pure ferrite with dispersed graphite nodules.",
+        "A single-phase austenite that is stable at room temperature."
+      ]
+    },
+    {
+      "id": "mmp-5:fe-c-multiselect",
+      "type": "multiple_select",
+      "prompt": "Select every statement about the synthetic Fe-Fe3C system that is correct.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-5-obj-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          4
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Check the eutectoid definition, the phase nature of pearlite, and which proeutectoid phase appears on each side of 0.76 wt% C.",
+        "solution": "The eutectoid reaction gives ferrite plus cementite at 0.76 wt% C, pearlite is a two-phase lamellar mixture, and manganese is an austenite stabiliser that lowers the eutectoid temperature. Above the eutectoid the proeutectoid phase is cementite, and cementite is an intermetallic compound rather than a solid solution.",
+        "lesson_ids": [
+          "mmp-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "The eutectoid reaction transforms austenite into ferrite and cementite at 0.76 wt% C.",
+        "Pearlite is a two-phase lamellar mixture, not a single phase.",
+        "Increasing carbon content above the eutectoid raises the proeutectoid ferrite fraction.",
+        "Cementite is an interstitial solid solution of carbon in BCC iron.",
+        "The eutectoid temperature falls as manganese is added."
+      ]
+    },
+    {
+      "id": "mmp-6:cooling-rate-at-700c",
+      "type": "numeric",
+      "prompt": "A synthetic quench follows Newton cooling with time constant tau = 45.0 s in a 25.0 degree Celsius bath. Compute the instantaneous cooling rate in degrees Celsius per second when the part is at 700 degrees Celsius.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-6-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 15.0,
+        "unit": "K/s",
+        "tolerance": 0.15,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Differentiate the Newton cooling law; the instantaneous rate equals the current temperature excess divided by tau.",
+        "solution": "dT/dt = (T - T_bath) / tau = (700 - 25) / 45.0 = 15 degrees Celsius per second.",
+        "lesson_ids": [
+          "mmp-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A second synthetic quench has a 60.0 s time constant into a 25.0 degree Celsius bath. Compute the instantaneous cooling rate in kelvin per second at 750 degrees Celsius.",
+            "solution_spec": {
+              "answer": 12.0833333333,
+              "unit": "K/s",
+              "tolerance": 0.1208333333,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Differentiate the Newton cooling law; the instantaneous rate equals the current temperature excess divided by tau.",
+              "solution": "dT/dt = (750 - 25) / 60.0 = 12.08 K/s.",
+              "lesson_ids": [
+                "mmp-6"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mmp-6:martensite-start-temperature",
+      "type": "numeric",
+      "prompt": "A synthetic steel contains 0.40 wt% C, 0.80 wt% Mn and 0.20 wt% Cr. Using the empirical relation M_s = 539 - 423 C - 30.4 Mn - 17.7 Ni - 12.1 Cr - 7.5 Mo in degrees Celsius, compute the martensite start temperature.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-6-obj-2"
+      ],
+      "solution_spec": {
+        "answer": 343.06,
+        "unit": "K",
+        "tolerance": 3.4306,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute each alloying element in weight percent into the linear expression.",
+        "solution": "M_s = 539 - 423(0.40) - 30.4(0.80) - 12.1(0.20) = 343.1 degrees Celsius.",
+        "lesson_ids": [
+          "mmp-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-6:martensite-fraction-at-room-temperature",
+      "type": "numeric",
+      "prompt": "A synthetic steel has M_s = 343.1 degrees Celsius and is quenched to 25.0 degrees Celsius. Using the Koistinen-Marburger relation f = 1 - exp(-0.011 (M_s - T)), compute the martensite volume fraction in percent.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-6-obj-2"
+      ],
+      "solution_spec": {
+        "answer": 96.9775426699,
+        "unit": "",
+        "tolerance": 0.9697754267,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Insert the temperature interval below M_s into the exponential.",
+        "solution": "f = 1 - exp(-0.011 (343.1 - 25.0)) = 96.98%.",
+        "lesson_ids": [
+          "mmp-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-6:hollomon-jaffe-parameter",
+      "type": "numeric",
+      "prompt": "A synthetic steel is tempered at 600 degrees Celsius for 2.0 h. Compute the Hollomon-Jaffe tempering parameter P = T (20 + log10 t) with T in kelvin and t in hours.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-6-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 17725.844340714,
+        "unit": "",
+        "tolerance": 177.2584434071,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert the temperature to kelvin before multiplying by the bracketed logarithmic time term.",
+        "solution": "P = (600 + 273.15)(20 + log10 2.0) = 17726.",
+        "lesson_ids": [
+          "mmp-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-6:heat-treatment-schedule-audit",
+      "type": "structured",
+      "prompt": "Complete a four-criterion audit of a proposed heat-treatment schedule for a synthetic 0.45 wt% C medium-carbon steel gear blank.",
+      "points": 4,
+      "objective_ids": [
+        "mmp-6-obj-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "section_limit",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "austenitise_hold",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "temper_response",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "retained_austenite",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "section_limit",
+            "criterion": "I chose a medium whose severity exceeds the section requirement instead of relying on air cooling.",
+            "points": 1,
+            "evidence": [
+              "Section size versus ideal critical diameter argument"
+            ]
+          },
+          {
+            "id": "austenitise_hold",
+            "criterion": "I selected a soak that fully austenitises without coarsening the prior-austenite grain size.",
+            "points": 1,
+            "evidence": [
+              "Austenitising temperature window",
+              "Grain-growth risk above 950 degrees Celsius"
+            ]
+          },
+          {
+            "id": "temper_response",
+            "criterion": "I connected the tempering parameter to the hardness-toughness trade-off rather than to prior processing.",
+            "points": 1,
+            "evidence": [
+              "Hollomon-Jaffe parameter range",
+              "Hardness versus tempering temperature"
+            ]
+          },
+          {
+            "id": "retained_austenite",
+            "criterion": "I recognised that sub-zero or double tempering addresses retained austenite without over-tempering.",
+            "points": 1,
+            "evidence": [
+              "M_s versus final quench temperature",
+              "Retained austenite transformation"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Work from hardenability, then austenitising, then tempering, then the residual austenite question.",
+        "solution": "A 30 mm ideal critical diameter covers a 25 mm oil-quenched section; soak at 830-860 degrees Celsius, temper to set the hardness-toughness balance, and use sub-zero or double tempering when retained austenite persists.",
+        "lesson_ids": [
+          "mmp-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "section_limit",
+          "type": "single_choice",
+          "prompt": "The gear section is 25 mm thick and requires through-hardening. Which cooling medium is appropriate for a steel whose ideal critical diameter is about 30 mm?",
+          "options": [
+            "Still air",
+            "Forced air",
+            "Oil quench",
+            "Furnace cool"
+          ],
+          "points": 1
+        },
+        {
+          "id": "austenitise_hold",
+          "type": "single_choice",
+          "prompt": "Which austenitising hold is most appropriate before quenching this steel?",
+          "options": [
+            "Soak at 830-860 degrees Celsius long enough to dissolve carbides without excessive grain growth",
+            "Soak at 1150 degrees Celsius for one hour to coarsen the austenite",
+            "Hold just above 700 degrees Celsius to avoid any austenite formation",
+            "Skip austenitising and quench directly from the as-rolled condition"
+          ],
+          "points": 1
+        },
+        {
+          "id": "temper_response",
+          "type": "single_choice",
+          "prompt": "After quenching, what does the tempering step control most directly?",
+          "options": [
+            "The balance between hardness and toughness through carbide precipitation and matrix recovery",
+            "The prior-austenite grain size set during solidification",
+            "The steel carbon content through decarburisation",
+            "The martensite start temperature of the next batch"
+          ],
+          "points": 1
+        },
+        {
+          "id": "retained_austenite",
+          "type": "single_choice",
+          "prompt": "The quenched part shows 8 percent retained austenite. Which action best addresses it?",
+          "options": [
+            "Apply a sub-zero treatment or a double temper to promote further transformation and stabilise the structure",
+            "Re-austenitise at 700 degrees Celsius and air cool",
+            "Raise the final tempering temperature above 700 degrees Celsius to dissolve the austenite",
+            "Ignore it, because retained austenite always raises dimensional stability"
+          ],
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "mmp-6:cct-curve-audit",
+      "type": "data_interpretation",
+      "prompt": "A synthetic CCT diagram for a 0.45 wt% C steel has its pearlite nose at 550 degrees Celsius reached after 1.0 s from an 850 degrees Celsius austenitising temperature, and its martensite start temperature is 343 degrees Celsius.",
+      "points": 3,
+      "objective_ids": [
+        "mmp-6-obj-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "critical_rate",
+            "type": "numeric",
+            "answer": 300.0,
+            "unit": "K/s",
+            "tolerance": 3.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "martensite_pct",
+            "type": "numeric",
+            "answer": 96.9742161376,
+            "unit": "%",
+            "tolerance": 0.9697421614,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "judgement",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare the achieved rate with the computed critical rate before predicting the microstructure.",
+        "solution": "The critical rate is (850 - 550)/1.0 = 300 degrees Celsius per second; at 45 degrees Celsius per second the part misses the nose and reaches M_s, giving 96.97% martensite that requires tempering.",
+        "lesson_ids": [
+          "mmp-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "critical_rate",
+          "type": "numeric",
+          "prompt": "Compute the critical cooling rate in degrees Celsius per second needed to just miss the pearlite nose.",
+          "unit": "K/s",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "martensite_pct",
+          "type": "numeric",
+          "prompt": "Compute the martensite fraction after quenching to 25 degrees Celsius, in percent.",
+          "unit": "%",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "judgement",
+          "type": "single_choice",
+          "prompt": "A production quench cools at 45 degrees Celsius per second through the nose region. What is expected?",
+          "options": [
+            "The part misses the pearlite nose and forms mostly martensite, which must then be tempered.",
+            "The part forms coarse pearlite because it cooled too slowly.",
+            "The part stays fully austenitic at room temperature.",
+            "The part forms spheroidised cementite in a ferrite matrix."
+          ],
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "mmp-6:ttt-select",
+      "type": "single_choice",
+      "prompt": "A synthetic TTT diagram shows a separate ferrite-pearlite C-curve and a bainite C-curve. An isothermal hold at 400 degrees Celsius for 100 s produces bainite. What happens if the same steel is held at 650 degrees Celsius for 100 s instead?",
+      "points": 1,
+      "objective_ids": [
+        "mmp-6-obj-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Locate 650 degrees Celsius on the upper transformation curve instead of the bainite bay.",
+        "solution": "At 650 degrees Celsius the upper C-curve governs, so ferrite and pearlite nucleate and grow; bainite needs the lower bay and martensite requires cooling below M_s.",
+        "lesson_ids": [
+          "mmp-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "Ferrite and pearlite form because the higher temperature sits on the upper C-curve.",
+        "Martensite forms because the hold is above M_s.",
+        "Nothing forms because 650 degrees Celsius is below the eutectoid temperature.",
+        "Bainite still forms because bainite is the only diffusion-controlled product."
+      ]
+    },
+    {
+      "id": "mmp-6:heat-treatment-multiselect",
+      "type": "multiple_select",
+      "prompt": "Select every statement about the synthetic TTT and CCT behaviour that is correct.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-6-obj-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Separate diffusion-controlled transformations from the diffusionless martensite reaction and recall how continuous cooling shifts the curves.",
+        "solution": "Annealing and normalising differ mainly in cooling rate and resulting pearlite spacing, a higher austenitising temperature coarsens grains and lengthens incubation, and CCT curves shift left. Martensite is diffusionless.",
+        "lesson_ids": [
+          "mmp-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "A full anneal requires slow furnace cooling so that coarse pearlite forms near equilibrium.",
+        "Normalising uses still-air cooling and produces a finer pearlite than full annealing.",
+        "Increasing austenitising temperature lengthens the incubation time for pearlite.",
+        "Martensite forms by diffusion-controlled nucleation and growth.",
+        "CCT curves sit at shorter times than TTT curves because cooling continuously reduces the time available."
+      ]
+    },
+    {
+      "id": "mmp-7:orowan-bypass-stress",
+      "type": "numeric",
+      "prompt": "A synthetic aged aluminium alloy contains shearable-to-nonshearable precipitates with mean planar spacing 40.0 nm. With matrix shear modulus 75.0 GPa and Burgers vector 0.255 nm, compute the Orowan bypass stress in MPa using tau = 0.13 G b / L.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-7-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 62.15625,
+        "unit": "MPa",
+        "tolerance": 0.6215625,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Keep the length scales consistent: both the Burgers vector and the spacing enter as nanometres, so their ratio is dimensionless.",
+        "solution": "tau_Orowan = 0.13 (75.0 GPa)(1000)(0.255/40.0) = 62.16 MPa.",
+        "lesson_ids": [
+          "mmp-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A synthetic aluminium alloy with shear modulus 80.0 GPa, Burgers vector 0.255 nm and mean planar spacing 32.0 nm is aged differently. Compute the Orowan bypass stress in MPa.",
+            "solution_spec": {
+              "answer": 82.875,
+              "unit": "MPa",
+              "tolerance": 0.82875,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Keep the length scales consistent: both the Burgers vector and the spacing enter as nanometres, so their ratio is dimensionless.",
+              "solution": "tau = 0.13 (80.0 GPa)(1000)(0.255/32.0) = 82.88 MPa.",
+              "lesson_ids": [
+                "mmp-7"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mmp-7:lsw-coarsening-radius",
+      "type": "numeric",
+      "prompt": "A synthetic nickel-base superalloy ages at 800 degrees Celsius. Its gamma-prime precipitates start at 5.0 nm and coarsen with rate constant K = 2.0 nm^3 per hour. Compute the mean precipitate radius after 100 h of isothermal ageing.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-7-obj-2"
+      ],
+      "solution_spec": {
+        "answer": 6.8753443354,
+        "unit": "nm",
+        "tolerance": 0.0687534434,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use the cubic coarsening law and take the cube root of the summed volume term.",
+        "solution": "r = (r_0^3 + K t)^(1/3) = (5.0^3 + 2.0 x 100)^(1/3) = 6.875 nm.",
+        "lesson_ids": [
+          "mmp-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-7:particle-spacing-from-fraction",
+      "type": "numeric",
+      "prompt": "A synthetic precipitation-hardened alloy has spherical precipitates of radius 8.0 nm at a volume fraction of 0.10. Compute the mean centre-to-centre spacing estimate L = r sqrt(2 pi / (3 f)) in nanometres.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-7-obj-2"
+      ],
+      "solution_spec": {
+        "answer": 36.6116493146,
+        "unit": "nm",
+        "tolerance": 0.3661164931,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate the volume-fraction term first, then multiply by the radius.",
+        "solution": "L = 8.0 sqrt(2 pi / (3 x 0.10)) = 36.61 nm.",
+        "lesson_ids": [
+          "mmp-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-7:ageing-response-audit",
+      "type": "data_interpretation",
+      "prompt": "Audit a synthetic isothermal ageing study of an Al-Cu alloy aged at 175 degrees Celsius. The precipitate fraction follows X = 1 - exp(-(t/tau)^n) with tau = 10.0 h and n = 1.5, and the precipitates coarsen as r^3 = r_0^3 + K t with r_0 = 3.0 nm and K = 1.2 nm^3/h.",
+      "points": 3,
+      "objective_ids": [
+        "mmp-7-obj-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "fraction_at_4h",
+            "type": "numeric",
+            "answer": 0.2235183069,
+            "unit": "",
+            "tolerance": 0.0022351831,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "radius_at_100h",
+            "type": "numeric",
+            "answer": 5.2776320879,
+            "unit": "nm",
+            "tolerance": 0.0527763209,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "judgement",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate both kinetics, then connect the coarsened spacing to the Orowan stress.",
+        "solution": "After 4.0 h the fraction is 0.2235; after 100 h the radius has grown to 5.278 nm, so the spacing increases and the Orowan stress drops, which is over-ageing.",
+        "lesson_ids": [
+          "mmp-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "fraction_at_4h",
+          "type": "numeric",
+          "prompt": "Compute the precipitated volume fraction after 4.0 h of ageing.",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "radius_at_100h",
+          "type": "numeric",
+          "prompt": "Compute the mean precipitate radius in nanometres after 100 h of over-ageing.",
+          "unit": "nm",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "judgement",
+          "type": "single_choice",
+          "prompt": "The alloy reaches peak hardness well before 100 h. Why does hardness fall at 100 h?",
+          "options": [
+            "Coarsening increases particle spacing, so the Orowan bypass stress falls even though the volume fraction has saturated.",
+            "The precipitates dissolve completely, leaving a supersaturated solid solution.",
+            "The matrix shear modulus collapses during prolonged ageing.",
+            "Peak hardness requires the largest possible precipitates."
+          ],
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "mmp-7:precipitation-strengthening-select",
+      "type": "single_choice",
+      "prompt": "A synthetic Al-Cu alloy is solution treated, quenched and then aged at 175 degrees Celsius. Which sequence describes the strengthening mechanism in the correct order?",
+      "points": 1,
+      "objective_ids": [
+        "mmp-7-obj-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the precipitation sequence for a classic age-hardenable aluminium alloy.",
+        "solution": "Age hardening proceeds from GP zones to coherent theta-double-prime and finally to incoherent theta, which coarsens and softens the alloy.",
+        "lesson_ids": [
+          "mmp-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "Supersaturated solid solution, then GP zones, then coherent theta-double-prime, then incoherent theta on over-ageing",
+        "Coarse incoherent theta first, then GP zones, then a supersaturated solid solution",
+        "Direct formation of incoherent theta with no intermediate zones at any temperature",
+        "Martensitic transformation of the aluminium lattice into a tetragonal phase"
+      ]
+    },
+    {
+      "id": "mmp-7:precipitation-multiselect",
+      "type": "multiple_select",
+      "prompt": "Select every statement about precipitation hardening that is correct.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-7-obj-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Check each statement against the competition between particle cutting and Orowan bypass, and recall how a supersaturated solution is produced.",
+        "solution": "Peak strength balances cutting and bypass, coarsening lowers the Orowan stress, and ordered gamma-double-prime is cut by dislocations creating antiphase boundaries. Excessive ageing temperature over-ages an alloy, and supersaturation requires a fast quench.",
+        "lesson_ids": [
+          "mmp-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "Peak ageing requires a critical precipitate size that balances cutting resistance against bypass spacing.",
+        "Over-ageing coarsens precipitates and reduces the Orowan stress at constant volume fraction.",
+        "Raising the ageing temperature always increases peak hardness in every alloy system.",
+        "Gamma-double-prime strengthening in nickel superalloys relies on ordered coherent precipitates that dislocations must cut.",
+        "A supersaturated solid solution is produced by slow furnace cooling after solution treatment."
+      ]
+    },
+    {
+      "id": "mmp-8:hollomon-flow-stress",
+      "type": "numeric",
+      "prompt": "A synthetic cold-rolled low-carbon steel follows the Hollomon law sigma = K eps^n with K = 620 MPa and n = 0.22. Compute the true flow stress in MPa at a true strain of 0.20.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-8-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 435.1292604046,
+        "unit": "MPa",
+        "tolerance": 4.351292604,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Raise the true strain to the strain-hardening exponent before multiplying by the strength coefficient.",
+        "solution": "sigma = K eps^n = 620 (0.20)^0.22 = 435.1 MPa.",
+        "lesson_ids": [
+          "mmp-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A second synthetic steel follows sigma = K eps^n with K = 600 MPa and n = 0.25. Compute the true flow stress in MPa at a true strain of 0.15.",
+            "solution_spec": {
+              "answer": 373.3997863731,
+              "unit": "MPa",
+              "tolerance": 3.7339978637,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Raise the true strain to the strain-hardening exponent before multiplying by the strength coefficient.",
+              "solution": "sigma = 600 (0.15)^0.25 = 373.4 MPa.",
+              "lesson_ids": [
+                "mmp-8"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mmp-8:taylor-dislocation-strengthening",
+      "type": "numeric",
+      "prompt": "A synthetic deformed copper specimen has a forest dislocation density of 2.0 times 10^14 m^-2. With tau_0 = 40.0 MPa, alpha = 0.30, G = 80.0 GPa and b = 0.25 nm, compute the resolved shear stress in MPa from the Taylor relation tau = tau_0 + alpha G b sqrt(rho).",
+      "points": 2,
+      "objective_ids": [
+        "mmp-8-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 124.8528137424,
+        "unit": "MPa",
+        "tolerance": 1.2485281374,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Take the square root of the dislocation density first, then multiply by alpha, G and b.",
+        "solution": "tau = 40.0 + 0.30 (80.0 GPa)(0.25 nm) sqrt(2.0 times 10^14) = 124.9 MPa.",
+        "lesson_ids": [
+          "mmp-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-8:recrystallisation-time",
+      "type": "numeric",
+      "prompt": "A synthetic 70 percent cold-worked brass softens by recrystallisation with t = A exp(Q/(R T)), A = 2.0 times 10^-9 h and Q = 180.0 kJ/mol. Compute the time in hours for a 50 percent recrystallised fraction at 650 degrees Celsius.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-8-obj-2"
+      ],
+      "solution_spec": {
+        "answer": 30.7209602531,
+        "unit": "h",
+        "tolerance": 0.3072096025,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert the activation energy to joules per mole and the temperature to kelvin, evaluate the exponential, then multiply by the pre-exponential factor.",
+        "solution": "The exponential factor exp(180000 / (8.314 x 923)) is 1.536 × 10¹⁰, so t = 2.0 × 10⁻⁹ × 1.536 × 10¹⁰ = 30.72 h.",
+        "lesson_ids": [
+          "mmp-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-9:symbolic-chvorinov",
+      "type": "symbolic",
+      "prompt": "Write the Chvorinov solidification time for a casting of volume V and cooling surface area A in terms of the mould constant B, V and A.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-9-obj-1"
+      ],
+      "solution_spec": {
+        "expression": "B * (V / A) ** 2",
+        "variables": [
+          "B",
+          "V",
+          "A"
+        ],
+        "assumptions": {
+          "B": {
+            "positive": true
+          },
+          "V": {
+            "positive": true
+          },
+          "A": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "The solidification time scales with the square of the volume-to-cooling-area modulus.",
+        "solution": "t equals B times the square of V divided by A, so geometry enters squared and heavy sections freeze last.",
+        "lesson_ids": [
+          "mmp-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-8:recrystallisation-softening-audit",
+      "type": "data_interpretation",
+      "prompt": "Audit a synthetic annealing study of a 60 percent cold-worked copper sheet held at 250 degrees Celsius. The recrystallised fraction follows X = 1 - exp(-k t^n) with k = 1.0 times 10^-8 per second cubed and n = 3.0; the recrystallised grain size then grows as d^2 = d_0^2 + K t with d_0 = 8.0 micrometre and K = 0.9 micrometre squared per second.",
+      "points": 3,
+      "objective_ids": [
+        "mmp-8-obj-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "x_recryst_at_300s",
+            "type": "numeric",
+            "answer": 0.2366205057,
+            "unit": "",
+            "tolerance": 0.0023662051,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "d_after_600s_um",
+            "type": "numeric",
+            "answer": 24.5764114549,
+            "unit": "μm",
+            "tolerance": 0.2457641145,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "judgement",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate both kinetic laws, then reason about the stored energy that drives recrystallisation.",
+        "solution": "At 300 s the fraction is 0.2366; by 600 s of growth the grain size is 24.58 micrometre. Recovery first lowers the stored dislocation energy, which is why recrystallisation follows rather than precedes it.",
+        "lesson_ids": [
+          "mmp-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "x_recryst_at_300s",
+          "type": "numeric",
+          "prompt": "Compute the recrystallised volume fraction after 300 s at 250 degrees Celsius.",
+          "unit": "",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "d_after_600s_um",
+          "type": "numeric",
+          "prompt": "Compute the recrystallised grain size in micrometres after a further 600 s of grain growth.",
+          "unit": "μm",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "judgement",
+          "type": "single_choice",
+          "prompt": "Which statement best explains why recovery must precede recrystallisation in the softening sequence?",
+          "options": [
+            "Recovery annihilates point defects and rearranges dislocations into low-energy walls, lowering the stored driving force before new grains nucleate.",
+            "Recovery raises the stored dislocation density so recrystallisation can start sooner.",
+            "Recovery and recrystallisation are the same process observed at different magnifications.",
+            "Recovery removes all grain boundaries so grain growth cannot occur."
+          ],
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "mmp-8:work-hardening-select",
+      "type": "single_choice",
+      "prompt": "A synthetic tensile test on annealed copper shows a yield strength of 70 MPa that rises to 310 MPa after 60 percent cold reduction, with ductility falling from 45 percent to 6 percent. Which explanation is correct?",
+      "points": 1,
+      "objective_ids": [
+        "mmp-8-obj-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Link the stored dislocation density to both the strength gain and the loss of work-hardening capacity.",
+        "solution": "Cold work multiplies dislocations, which raises the Taylor stress; the same stored structure consumes the remaining work-hardening capacity, so uniform elongation falls.",
+        "lesson_ids": [
+          "mmp-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "Dislocation multiplication raises the Taylor hardening term while reducing the remaining uniform elongation.",
+        "Cold work removes dislocations, so strength rises without any ductility cost.",
+        "Cold work raises strength by coarsening the grains during deformation.",
+        "The strength rise is caused solely by adiabatic heating during the test."
+      ]
+    },
+    {
+      "id": "mmp-8:recovery-recrystallisation-multiselect",
+      "type": "multiple_select",
+      "prompt": "Select every statement about recovery, recrystallisation and grain growth that is correct.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-8-obj-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Check each statement against the stored-energy driving force and recall which stage creates new grains.",
+        "solution": "Stored dislocation energy drives recrystallisation, a critical strain is required for refinement, and a higher annealing temperature shortens the time to a given fraction. Grain growth lowers boundary area, and it is recrystallisation, not recovery, that creates new grains.",
+        "lesson_ids": [
+          "mmp-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "The driving force for recrystallisation is stored dislocation energy.",
+        "A critical degree of cold work is needed before recrystallisation can produce a refined grain size.",
+        "Raising the annealing temperature lowers the recrystallisation temperature in a fixed time.",
+        "Grain growth is driven by an increase in total grain-boundary area.",
+        "Recovery produces entirely new dislocation-free grains."
+      ]
+    },
+    {
+      "id": "mmp-9:chvorinov-solidification-time",
+      "type": "numeric",
+      "prompt": "A synthetic sand casting has mould constant B = 2.5 min/cm^2, casting volume 500 cm^3 and cooling surface area 350 cm^2. Compute the total solidification time in minutes.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-9-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 5.1020408163,
+        "unit": "min",
+        "tolerance": 0.0510204082,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute the volume-to-area modulus first, then square it and multiply by the mould constant.",
+        "solution": "t_s = B (V/A)^2 = 2.5 (500/350)^2 = 5.102 min.",
+        "lesson_ids": [
+          "mmp-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A second synthetic sand casting has B = 2.2 min/cm^2, volume 400 cm^3 and cooling area 300 cm^2. Compute the solidification time in minutes.",
+            "solution_spec": {
+              "answer": 3.9111111111,
+              "unit": "min",
+              "tolerance": 0.0391111111,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute the volume-to-area modulus first, then square it and multiply by the mould constant.",
+              "solution": "t_s = 2.2 (400/300)^2 = 3.911 min.",
+              "lesson_ids": [
+                "mmp-9"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mmp-9:riser-diameter",
+      "type": "numeric",
+      "prompt": "A synthetic steel casting has a governing modulus of 1.2 cm. A cylindrical riser with height equal to its diameter must have a modulus 1.2 times that of the casting. Compute the riser diameter in millimetres.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-9-obj-2"
+      ],
+      "solution_spec": {
+        "answer": 86.4,
+        "unit": "mm",
+        "tolerance": 0.864,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "For a cylinder with height equal to diameter the modulus is one sixth of the diameter.",
+        "solution": "D = 6 M_r = 6 (1.2 x 1.2 cm) = 86.4 mm.",
+        "lesson_ids": [
+          "mmp-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-9:solidification-shrinkage-volume",
+      "type": "numeric",
+      "prompt": "A synthetic grey-iron casting of 1200 cm^3 envelope volume has a volumetric solidification contraction of 3.5 percent. Compute the shrinkage volume that a riser must feed in cm^3.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-9-obj-3"
+      ],
+      "solution_spec": {
+        "answer": 42.0,
+        "unit": "cm^3",
+        "tolerance": 0.42,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply the envelope volume by the volumetric contraction fraction.",
+        "solution": "V_shrink = beta V = 0.035 x 1200 = 42 cm^3.",
+        "lesson_ids": [
+          "mmp-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-9:casting-modulus-audit",
+      "type": "data_interpretation",
+      "prompt": "Audit two synthetic castings poured in the same sand mould (B = 2.0 min/cm^2). A plate measures 20 x 20 x 2 cm; a cube measures 8 x 8 x 8 cm.",
+      "points": 3,
+      "objective_ids": [
+        "mmp-9-obj-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "plate_modulus_cm",
+            "type": "numeric",
+            "answer": 0.9090909091,
+            "unit": "cm",
+            "tolerance": 0.0090909091,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cube_solidification_min",
+            "type": "numeric",
+            "answer": 3.5555555556,
+            "unit": "min",
+            "tolerance": 0.0355555556,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "judgement",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare the two moduli, since Chvorinov time scales with the square of the modulus.",
+        "solution": "The plate modulus is 0.9091 cm against 1.33 cm for the cube, and the cube takes 3.556 min; the smaller-modulus plate freezes first.",
+        "lesson_ids": [
+          "mmp-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "plate_modulus_cm",
+          "type": "numeric",
+          "prompt": "Compute the volume-to-cooling-area modulus of the plate in centimetres.",
+          "unit": "cm",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "cube_solidification_min",
+          "type": "numeric",
+          "prompt": "Compute the solidification time of the cube in minutes.",
+          "unit": "min",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "judgement",
+          "type": "single_choice",
+          "prompt": "Which casting solidifies first, and why?",
+          "options": [
+            "The plate, because its smaller modulus means less thermal mass per unit cooling area.",
+            "The cube, because its larger surface area removes heat faster.",
+            "Both solidify together because they share the same mould constant.",
+            "Neither solidifies until the riser freezes completely."
+          ],
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "mmp-9:casting-defect-select",
+      "type": "single_choice",
+      "prompt": "A synthetic sand casting shows a shrinkage cavity in the thermal centre of a thick section, while a thin section nearby is sound. Which design change best addresses the defect?",
+      "points": 1,
+      "objective_ids": [
+        "mmp-9-obj-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Feeding requires a reservoir that stays liquid longer than the section it feeds.",
+        "solution": "A riser with a larger modulus than the feeding section remains liquid longest and supplies the volumetric contraction, which removes the centreline cavity.",
+        "lesson_ids": [
+          "mmp-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "Add a riser with a modulus larger than the thick section so it freezes last and feeds the contraction.",
+        "Reduce the pouring temperature until the metal barely flows.",
+        "Increase the cooling rate of the thick section by insulating it.",
+        "Remove all chills and gates so the metal fills more slowly."
+      ]
+    },
+    {
+      "id": "mmp-9:solidification-multiselect",
+      "type": "multiple_select",
+      "prompt": "Select every statement about solidification and casting that is correct.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-9-obj-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Check the scaling of Chvorinov's rule, the microstructural effect of cooling rate, and the freezing interval of pure metals versus alloys.",
+        "solution": "Chvorinov time grows with the squared modulus, secondary arm spacing shrinks with faster cooling, and chills steepen the thermal gradient. Dissolved gas forms porosity because it is rejected into the last liquid, and pure metals freeze at a single temperature.",
+        "lesson_ids": [
+          "mmp-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "Chvorinov's rule squares the volume-to-surface-area modulus, so heavy sections freeze last.",
+        "Dendritic arm spacing decreases as the local cooling rate increases.",
+        "A chill placed in a thick section raises the local cooling rate and can promote directional solidification toward the riser.",
+        "Gases dissolved in the melt are always fully rejected to the atmosphere during solidification.",
+        "Eutectic alloys generally freeze over a wider temperature interval than pure metals."
+      ]
+    },
+    {
+      "id": "mmp-10:weld-heat-input",
+      "type": "numeric",
+      "prompt": "A synthetic gas-metal-arc weld runs at 24.0 V and 220 A with an arc efficiency of 0.80 and a travel speed of 5.0 mm/s. Compute the heat input in kJ/mm.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-10-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 0.8448,
+        "unit": "kJ/mm",
+        "tolerance": 0.008448,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply voltage by current by efficiency, divide by travel speed, and convert joules to kilojoules.",
+        "solution": "H = eta U I / v = 0.80 (24.0)(220) / 5.0 = 0.8448 kJ/mm.",
+        "lesson_ids": [
+          "mmp-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A second synthetic weld runs at 26.0 V and 200 A with efficiency 0.85 at 4.5 mm/s. Compute the heat input in kJ/mm.",
+            "solution_spec": {
+              "answer": 0.9822222222,
+              "unit": "kJ/mm",
+              "tolerance": 0.0098222222,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply voltage by current by efficiency, divide by travel speed, and convert joules to kilojoules.",
+              "solution": "H = 0.85 (26.0)(200) / 4.5 = 0.9822 kJ/mm.",
+              "lesson_ids": [
+                "mmp-10"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mmp-10:t85-cooling-time",
+      "type": "numeric",
+      "prompt": "For the same synthetic weld (heat input 0.845 kJ/mm) in steel with thermal diffusivity parameter lambda = 0.040 J/(mm s K) and a 20 degree Celsius preheat, compute the 800 to 500 degrees Celsius cooling time in seconds using the two-dimensional Rosenthal relation.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-10-obj-2"
+      ],
+      "solution_spec": {
+        "answer": 2.6940289846,
+        "unit": "s",
+        "tolerance": 0.0269402898,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Insert the heat input in joules per millimetre and both temperature differences in kelvin.",
+        "solution": "t_8/5 = (H / (2 pi lambda)) (1/(500 - T_0) - 1/(800 - T_0)) = 2.694 s.",
+        "lesson_ids": [
+          "mmp-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-10:carbon-equivalent-iih",
+      "type": "numeric",
+      "prompt": "A synthetic structural steel contains 0.18 wt% C, 1.20 wt% Mn, 0.05 wt% Cr, 0.02 wt% Mo, 0.01 wt% V, 0.10 wt% Ni and 0.10 wt% Cu. Compute the IIW carbon equivalent.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-10-obj-3"
+      ],
+      "solution_spec": {
+        "answer": 0.4093333333,
+        "unit": "",
+        "tolerance": 0.0040933333,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide manganese by six, the Cr plus Mo plus V sum by five, and the Ni plus Cu sum by fifteen.",
+        "solution": "CE = 0.18 + 1.20/6 + (0.05 + 0.02 + 0.01)/5 + (0.10 + 0.10)/15 = 0.4093.",
+        "lesson_ids": [
+          "mmp-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-10:weld-dilution-haz-audit",
+      "type": "data_interpretation",
+      "prompt": "Audit a synthetic dissimilar-metal weld. The weld bead cross-section is 12 mm^2 on a 80 mm^2 base-metal preparation, and the heat-affected zone grows as sqrt(4 alpha t) with alpha = 4.0 mm^2/s and a thermal cycle of 2.7 s above 500 degrees Celsius.",
+      "points": 3,
+      "objective_ids": [
+        "mmp-10-obj-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "dilution_pct",
+            "type": "numeric",
+            "answer": 13.0434782609,
+            "unit": "%",
+            "tolerance": 0.1304347826,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "haz_width_mm",
+            "type": "numeric",
+            "answer": 6.5726706901,
+            "unit": "mm",
+            "tolerance": 0.0657267069,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "judgement",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute dilution and HAZ width, then connect the carbon equivalent with hydrogen-assisted cold cracking risk.",
+        "solution": "Dilution is 13.04% and the HAZ is 6.573 mm wide; at CE 0.42 the joint needs controlled preheat and heat input to avoid a hard, crack-susceptible HAZ.",
+        "lesson_ids": [
+          "mmp-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "dilution_pct",
+          "type": "numeric",
+          "prompt": "Compute the base-metal dilution of the weld in percent.",
+          "unit": "%",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "haz_width_mm",
+          "type": "numeric",
+          "prompt": "Compute the heat-affected-zone width in millimetres from the diffusion-like thermal growth law.",
+          "unit": "mm",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "judgement",
+          "type": "single_choice",
+          "prompt": "The carbon equivalent of the base metal is 0.42. Which precaution is most defensible?",
+          "options": [
+            "Apply a moderate preheat and control heat input so the heat-affected zone cools slowly enough to avoid hard martensite.",
+            "Increase the cooling rate by quenching the joint immediately after welding.",
+            "Use a heat input high enough to melt the entire base metal.",
+            "Ignore the carbon equivalent because dilution is below 50 percent."
+          ],
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "mmp-10:weld-metallurgy-select",
+      "type": "single_choice",
+      "prompt": "A synthetic weld on a 0.25 wt% C steel shows a hardened heat-affected zone with hardness above 400 HV and small hydrogen cracks. Which combination of measures addresses both observations?",
+      "points": 1,
+      "objective_ids": [
+        "mmp-10-obj-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Relate hard HAZ martensite and hydrogen cracking to cooling rate and diffusible hydrogen.",
+        "solution": "Preheat and controlled heat input slow the HAZ cooling and reduce martensite hardness, and a post-weld temper further lowers hardness while giving hydrogen time to escape.",
+        "lesson_ids": [
+          "mmp-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "Preheat the joint and limit heat input so the HAZ cools more slowly, then temper the joint after welding.",
+        "Increase the cooling rate to refine the HAZ microstructure.",
+        "Add more hydrogen to the shielding gas to stabilise the arc.",
+        "Weld without any gap so the joint cools as fast as possible."
+      ]
+    },
+    {
+      "id": "mmp-10:joining-multiselect",
+      "type": "multiple_select",
+      "prompt": "Select every statement about fusion welding and heat-affected zones that is correct.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-10-obj-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Check the definition of heat input, dilution and the solid-state nature of friction stir welding.",
+        "solution": "Heat input rises as travel speed falls, carbon equivalent tracks HAZ hardenability and cracking risk, dilution measures base-metal contribution, and faster travel lowers heat input. Friction stir welding is solid state.",
+        "lesson_ids": [
+          "mmp-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "Raising heat input lengthens t_8/5 and generally softens the heat-affected zone of a quenched and tempered steel.",
+        "Carbon equivalent predicts hardenability and cold-cracking susceptibility of the heat-affected zone.",
+        "Dilution is the fraction of the weld metal that came from the base metal.",
+        "Friction stir welding is a fusion process that melts the entire stir zone.",
+        "A higher travel speed at fixed current and voltage reduces heat input per unit length."
+      ]
+    },
+    {
+      "id": "mmp-11:faraday-mass-loss",
+      "type": "numeric",
+      "prompt": "A synthetic galvanic couple drives 0.50 A of corrosion current through a steel specimen for 30.0 days. With molar mass 55.85 g/mol and two electrons per iron atom, compute the mass of iron dissolved in grams.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-11-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 375.0912102887,
+        "unit": "g",
+        "tolerance": 3.7509121029,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert days to seconds, then use Faraday's law with the charge passed.",
+        "solution": "m = I t M / (n F) = (0.50)(2.592 times 10^6)(55.85) / (2 x 96485.3) = 375.1 g.",
+        "lesson_ids": [
+          "mmp-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A synthetic couple drives 0.25 A through a steel specimen for 15.0 days. Compute the mass of iron dissolved in grams with 55.85 g/mol and two electrons per atom.",
+            "solution_spec": {
+              "answer": 93.7728025722,
+              "unit": "g",
+              "tolerance": 0.9377280257,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert days to seconds, then use Faraday's law with the charge passed.",
+              "solution": "m = (0.25)(1.296 times 10^6)(55.85) / (2 x 96485.3) = 93.77 g.",
+              "lesson_ids": [
+                "mmp-11"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mmp-11:corrosion-penetration-rate",
+      "type": "numeric",
+      "prompt": "A synthetic steel coupon corrodes at a uniform current density of 0.10 A/m^2. With molar mass 55.85 g/mol, two electrons per atom and density 7.87 g/cm^3, compute the uniform penetration in millimetres after one year of exposure.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-11-obj-2"
+      ],
+      "solution_spec": {
+        "answer": 0.116054269,
+        "unit": "mm",
+        "tolerance": 0.0011605427,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Combine Faraday's law with density to obtain a penetration rate, then multiply by the exposure time in seconds.",
+        "solution": "Penetration = i M / (n F rho) x t = 0.1161 mm in one year.",
+        "lesson_ids": [
+          "mmp-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-11:pilling-bedworth-ratio",
+      "type": "numeric",
+      "prompt": "A synthetic iron specimen oxidises to wustite (FeO, molar mass 71.85 g/mol, density 5.70 g/cm^3) with one metal atom per oxide formula unit. Compute the Pilling-Bedworth ratio for the oxide scale.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-11-obj-3"
+      ],
+      "solution_spec": {
+        "answer": 1.7762474674,
+        "unit": "",
+        "tolerance": 0.0177624747,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "The ratio is the molar volume of the oxide per metal atom divided by the molar volume of the metal.",
+        "solution": "PBR = (M_ox rho_metal) / (n M_metal rho_ox) = (71.85 x 7.87) / (1 x 55.85 x 5.70) = 1.776.",
+        "lesson_ids": [
+          "mmp-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-11:graph-oxidation-mass-gain",
+      "type": "graph",
+      "prompt": "A synthetic isothermal oxidation test at 900 degrees Celsius records mass gain per unit area in three replicate runs at each exposure time. Report each plotted exposure time and the mean mass gain.",
+      "points": 6.0,
+      "objective_ids": [
+        "mmp-11-obj-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "t2",
+            "x": 2.0,
+            "y": 1.0,
+            "x_tolerance": 1e-06,
+            "y_tolerance": 0.04
+          },
+          {
+            "id": "t10",
+            "x": 10.0,
+            "y": 2.186667,
+            "x_tolerance": 1e-06,
+            "y_tolerance": 0.04
+          },
+          {
+            "id": "t50",
+            "x": 50.0,
+            "y": 4.91,
+            "x_tolerance": 1e-06,
+            "y_tolerance": 0.04
+          }
+        ],
+        "rubric": [
+          {
+            "id": "t2_x",
+            "criterion": "Point t2 plots the exposure time in hours at 2, matching the supplied table value within the stated x tolerance.",
+            "points": 1,
+            "evidence": [
+              "graph_spec observations for t2",
+              "mass gain in mg per square centimetre averaged across the three replicate rows"
+            ]
+          },
+          {
+            "id": "t2_y",
+            "criterion": "Point t2 plots the mean of the three replicate mass gain in mg per square centimetre readings at 1.00, within the stated y tolerance of the averaged values.",
+            "points": 1,
+            "evidence": [
+              "graph_spec observations for t2",
+              "mass gain in mg per square centimetre averaged across the three replicate rows"
+            ]
+          },
+          {
+            "id": "t10_x",
+            "criterion": "Point t10 plots the exposure time in hours at 10, matching the supplied table value within the stated x tolerance.",
+            "points": 1,
+            "evidence": [
+              "graph_spec observations for t10",
+              "mass gain in mg per square centimetre averaged across the three replicate rows"
+            ]
+          },
+          {
+            "id": "t10_y",
+            "criterion": "Point t10 plots the mean of the three replicate mass gain in mg per square centimetre readings at 2.19, within the stated y tolerance of the averaged values.",
+            "points": 1,
+            "evidence": [
+              "graph_spec observations for t10",
+              "mass gain in mg per square centimetre averaged across the three replicate rows"
+            ]
+          },
+          {
+            "id": "t50_x",
+            "criterion": "Point t50 plots the exposure time in hours at 50, matching the supplied table value within the stated x tolerance.",
+            "points": 1,
+            "evidence": [
+              "graph_spec observations for t50",
+              "mass gain in mg per square centimetre averaged across the three replicate rows"
+            ]
+          },
+          {
+            "id": "t50_y",
+            "criterion": "Point t50 plots the mean of the three replicate mass gain in mg per square centimetre readings at 4.91, within the stated y tolerance of the averaged values.",
+            "points": 1,
+            "evidence": [
+              "graph_spec observations for t50",
+              "mass gain in mg per square centimetre averaged across the three replicate rows"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three replicate readings at each time and note whether the gain tracks the square root of time.",
+        "solution": "The mean gains are 1.00, 2.19 and 4.91 mg/cm^2; raising the duration by a factor of 5 raises the gain by about 2.2, consistent with parabolic rate control.",
+        "lesson_ids": [
+          "mmp-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "graph_spec": {
+        "x_axis": {
+          "label": "Exposure time (h)",
+          "minimum": 0.0,
+          "maximum": 60.0
+        },
+        "y_axis": {
+          "label": "Mass gain (mg/cm^2)",
+          "minimum": 0.0,
+          "maximum": 6.0
+        },
+        "points": [
+          {
+            "id": "t2",
+            "label": "2 h"
+          },
+          {
+            "id": "t10",
+            "label": "10 h"
+          },
+          {
+            "id": "t50",
+            "label": "50 h"
+          }
+        ],
+        "observations": [
+          {
+            "id": "t2",
+            "x": 2.0,
+            "values": [
+              0.98,
+              1.02,
+              1.0
+            ]
+          },
+          {
+            "id": "t10",
+            "x": 10.0,
+            "values": [
+              2.21,
+              2.15,
+              2.2
+            ]
+          },
+          {
+            "id": "t50",
+            "x": 50.0,
+            "values": [
+              4.92,
+              4.86,
+              4.95
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mmp-11:corrosion-oxidation-audit",
+      "type": "data_interpretation",
+      "prompt": "Audit a synthetic corrosion and oxidation case for a steel exposed to an acidic electrolyte and to air at 900 degrees Celsius. The parabolic oxidation constant is 0.45 micrometre squared per hour; the electrode reaction has E_0 = 0.34 V and n = 2 with a reaction quotient Q = 1.0 times 10^4 at 298 K.",
+      "points": 3,
+      "objective_ids": [
+        "mmp-11-obj-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "scale_um_100h",
+            "type": "numeric",
+            "answer": 6.7082039325,
+            "unit": "μm",
+            "tolerance": 0.0670820393,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "nernst_potential_v",
+            "type": "numeric",
+            "answer": 0.22168,
+            "unit": "V",
+            "tolerance": 0.0022168,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "judgement",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate the parabolic thickness and the Nernst potential, then reason about which step limits a growing scale.",
+        "solution": "The scale reaches 6.708 micrometre after 100 h and the Nernst potential is 0.2217 V; parabolic growth slows as the thickening scale becomes the diffusion barrier.",
+        "lesson_ids": [
+          "mmp-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "scale_um_100h",
+          "type": "numeric",
+          "prompt": "Compute the oxide scale thickness in micrometres after 100 h at 900 degrees Celsius.",
+          "unit": "μm",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "nernst_potential_v",
+          "type": "numeric",
+          "prompt": "Compute the Nernst potential of the electrode reaction in volts at 298 K.",
+          "unit": "V",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "judgement",
+          "type": "single_choice",
+          "prompt": "Which observation distinguishes parabolic from linear oxidation kinetics?",
+          "options": [
+            "Parabolic kinetics slow as the scale thickens, because diffusion through the oxide becomes rate-limiting.",
+            "Parabolic kinetics accelerate without limit as the scale thickens.",
+            "Linear kinetics produce a mass gain proportional to the square root of time.",
+            "Both kinetic laws give identical mass gain at every time."
+          ],
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "mmp-11:corrosion-control-select",
+      "type": "single_choice",
+      "prompt": "A synthetic stainless steel shows pitting in a chloride environment while the same alloy is passive in sulphate. Which explanation is best supported?",
+      "points": 1,
+      "objective_ids": [
+        "mmp-11-obj-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the role of the passive film and the effect of chloride on its local breakdown.",
+        "solution": "Chloride locally destroys the passive film and hinders repassivation, so localised pits grow while the majority of the surface remains passive.",
+        "lesson_ids": [
+          "mmp-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "Chloride ions locally break down the passive film and prevent repassivation, so pits propagate while the rest of the surface stays passive.",
+        "Sulphate ions raise the corrosion potential above the pitting potential at all temperatures.",
+        "Stainless steels are immune to localised corrosion because they contain chromium.",
+        "Pitting requires a fully active surface with no passive film at all."
+      ]
+    },
+    {
+      "id": "mmp-11:corrosion-oxidation-multiselect",
+      "type": "multiple_select",
+      "prompt": "Select every statement about corrosion and high-temperature oxidation that is correct.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-11-obj-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Check each statement against the PBR criterion, parabolic rate law and the electrochemical cell requirement.",
+        "solution": "PBR below about one gives a non-protective porous scale, parabolic growth is diffusion-limited, and galvanic attack needs an electrolyte path. Cathodic protection makes the structure the cathode, and electrolyte conductivity controls the current path.",
+        "lesson_ids": [
+          "mmp-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "A Pilling-Bedworth ratio well below one indicates a porous, non-protective scale.",
+        "Parabolic oxidation is rate-limited by diffusion of ions or electrons through the growing scale.",
+        "Galvanic corrosion requires an electrolyte path between the two metals.",
+        "Cathodic protection works by making the structure the anode of the corrosion cell.",
+        "Uniform corrosion rates are independent of the exposed electrolyte conductivity."
+      ]
+    },
+    {
+      "id": "mmp-12:griffith-fracture-stress",
+      "type": "numeric",
+      "prompt": "A synthetic brittle glass plate has E = 210 GPa and surface energy 1.2 J/m^2 with an internal crack of half length 1.0 mm. Compute the Griffith fracture stress in MPa.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-12-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 12.6660247369,
+        "unit": "MPa",
+        "tolerance": 0.1266602474,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use the Griffith relation with the crack half-length converted to metres and take the square root.",
+        "solution": "sigma_f = sqrt(2 E gamma / (pi a)) = 12.67 MPa.",
+        "lesson_ids": [
+          "mmp-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A second brittle synthetic glass has E = 200 GPa, surface energy 1.5 J/m^2 and a 0.80 mm crack half-length. Compute the Griffith fracture stress in MPa.",
+            "solution_spec": {
+              "answer": 15.4509680809,
+              "unit": "MPa",
+              "tolerance": 0.1545096808,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use the Griffith relation with the crack half-length converted to metres and take the square root.",
+              "solution": "sigma_f = sqrt(2 (200 times 10^9)(1.5) / (pi x 0.0008)) = 15.45 MPa.",
+              "lesson_ids": [
+                "mmp-12"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mmp-12:stress-intensity-crack",
+      "type": "numeric",
+      "prompt": "A synthetic steel plate with a 2.0 mm edge crack is loaded to 250 MPa. With a geometry factor Y = 1.12, compute the Mode I stress intensity factor in MPa times m to the power one half.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-12-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 22.1946328666,
+        "unit": "",
+        "tolerance": 0.2219463287,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert the crack length to metres inside the square root before multiplying by Y and the stress.",
+        "solution": "K_I = Y sigma sqrt(pi a) = 1.12 (250) sqrt(pi x 0.002) = 22.19 MPa m^0.5.",
+        "lesson_ids": [
+          "mmp-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-12:paris-law-life",
+      "type": "numeric",
+      "prompt": "A synthetic steel component follows the Paris law with exponent 3.0 and C = 2.0 times 10^-13 in units of m per cycle per (MPa m^0.5)^3. A crack grows from 0.50 mm to 6.0 mm under a stress range of 120 MPa with Y = 1.12. Compute the fatigue life in cycles.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-12-obj-2"
+      ],
+      "solution_spec": {
+        "answer": 40758.7635031941,
+        "unit": "",
+        "tolerance": 407.5876350319,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "For exponent 3 the integrated Paris law reduces to N = 2 (sqrt(a_c) - sqrt(a_0)) divided by C (Y delta_sigma sqrt(pi))^3.",
+        "solution": "N = 2 (sqrt(0.006) - sqrt(0.0005)) / (2.0 times 10^-13 (1.12 x 120 sqrt(pi))^3) = 40759 cycles.",
+        "lesson_ids": [
+          "mmp-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-12:larson-miller-rupture-time",
+      "type": "numeric",
+      "prompt": "A synthetic superalloy has a Larson-Miller constant of 20 and a parameter value of 20,000 at the service stress. Compute the predicted stress-rupture life in hours at 823 K.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-12-obj-3"
+      ],
+      "solution_spec": {
+        "answer": 20014.1234160583,
+        "unit": "h",
+        "tolerance": 200.1412341606,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Rearrange the Larson-Miller relation to solve for log10 of the rupture time.",
+        "solution": "t_r = 10^(P/T - C) = 10^(20000/823 - 20) = 20014 h.",
+        "lesson_ids": [
+          "mmp-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-12:failure-analysis-audit",
+      "type": "data_interpretation",
+      "prompt": "Audit a synthetic pressure-vessel failure case. The steel has K_IC = 55 MPa m^0.5, the geometry factor is Y = 1.12 and the hoop stress is 300 MPa; the creep life follows the Larson-Miller relation with P = 19,500 and C = 20 at 850 K.",
+      "points": 3,
+      "objective_ids": [
+        "mmp-12-obj-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "critical_crack_mm",
+            "type": "numeric",
+            "answer": 8.5289771622,
+            "unit": "mm",
+            "tolerance": 0.0852897716,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rupture_life_h",
+            "type": "numeric",
+            "answer": 873.3261623828,
+            "unit": "h",
+            "tolerance": 8.7332616238,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "judgement",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare the detected crack depth with the computed critical depth before deciding fitness for service.",
+        "solution": "The critical depth is 8.529 mm, smaller than the detected 4.0 mm, so fast fracture is predicted; the creep life of 873.3 h does not offset a subcritical-to-critical crack-size breach.",
+        "lesson_ids": [
+          "mmp-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "critical_crack_mm",
+          "type": "numeric",
+          "prompt": "Compute the critical crack depth in millimetres at the service stress.",
+          "unit": "mm",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "rupture_life_h",
+          "type": "numeric",
+          "prompt": "Compute the predicted creep rupture life in hours at 850 K.",
+          "unit": "h",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "judgement",
+          "type": "single_choice",
+          "prompt": "The inspected crack is 4.0 mm deep. Which conclusion follows?",
+          "options": [
+            "The crack exceeds the critical size, so the vessel must be removed from service before the next pressure cycle.",
+            "The crack is safe because it is smaller than the wall thickness.",
+            "Creep rupture life is irrelevant once a crack has been detected.",
+            "The vessel is safe because K_IC is above the applied stress."
+          ],
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "mmp-12:fracture-mode-select",
+      "type": "single_choice",
+      "prompt": "A synthetic shaft fails after 10^6 cycles at a stress amplitude far below yield, and the fracture surface shows beach marks and a smooth initiation region. Which failure mode is indicated?",
+      "points": 1,
+      "objective_ids": [
+        "mmp-12-obj-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Use the presence of beach marks and the cycle count relative to yield to identify the mechanism.",
+        "solution": "Beach marks with a smooth initiation zone and a life above 10^5 cycles identify high-cycle fatigue cracking ahead of final overload.",
+        "lesson_ids": [
+          "mmp-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "High-cycle fatigue initiating at a stress concentration, with progressive crack growth before final overload.",
+        "Ductile overload with extensive necking and dimpled rupture.",
+        "Creep rupture with intergranular cavitation at elevated temperature.",
+        "Hydrogen embrittlement with no evidence of cyclic loading."
+      ]
+    },
+    {
+      "id": "mmp-12:failure-multiselect",
+      "type": "multiple_select",
+      "prompt": "Select every statement about fracture, fatigue and creep that is correct.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-12-obj-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Check each statement against the fracture-mechanics relations and the creep parameter definitions.",
+        "solution": "Fast fracture occurs at K_IC, the Paris exponent sets the sensitivity to stress intensity range, creep life falls with temperature, and a larger K_IC raises the critical crack size. A compressive or zero range does not propagate a fatigue crack, so that statement is false as written for cyclic tension.",
+        "lesson_ids": [
+          "mmp-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "Linear elastic fracture mechanics predicts fast fracture when K_I reaches K_IC for the section thickness.",
+        "The Paris law exponent m controls how strongly the crack growth rate depends on the stress intensity range.",
+        "Creep rupture life shortens as service temperature rises at constant stress.",
+        "A larger K_IC always means a larger critical crack size at a fixed stress.",
+        "Fatigue crack growth requires a stress intensity range above zero to propagate under cyclic loading."
+      ]
+    },
+    {
+      "id": "mmp-13:uts-from-brinell-hardness",
+      "type": "numeric",
+      "prompt": "A synthetic steel specimen shows a Brinell hardness of 250 HBW. Using the empirical relation sigma_uts is approximately 3.45 times HB in MPa, estimate the tensile strength in MPa.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-13-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 862.5,
+        "unit": "MPa",
+        "tolerance": 8.625,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply the Brinell hardness by the empirical conversion factor.",
+        "solution": "sigma_uts = 3.45 x 250 = 862.5 MPa.",
+        "lesson_ids": [
+          "mmp-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "A synthetic annealed steel shows 220 HBW. Using the empirical relation sigma_uts approximately 3.45 HB, estimate the tensile strength in MPa.",
+            "solution_spec": {
+              "answer": 759.0,
+              "unit": "MPa",
+              "tolerance": 7.59,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply the Brinell hardness by the empirical conversion factor.",
+              "solution": "sigma_uts = 3.45 x 220 = 759 MPa.",
+              "lesson_ids": [
+                "mmp-13"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "mmp-13:uts-from-maximum-force",
+      "type": "numeric",
+      "prompt": "A synthetic tensile specimen of original diameter 12.0 mm reaches a maximum force of 120 kN. Compute the engineering ultimate tensile strength in MPa.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-13-obj-2"
+      ],
+      "solution_spec": {
+        "answer": 1061.032953946,
+        "unit": "MPa",
+        "tolerance": 10.6103295395,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide the force in newtons by the original cross-sectional area in square millimetres.",
+        "solution": "sigma_uts = 120000 / (pi/4 x 12.0^2) = 1061 MPa.",
+        "lesson_ids": [
+          "mmp-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-13:specific-strength-index",
+      "type": "numeric",
+      "prompt": "A synthetic Ti-6Al-4V forging has yield strength 1100 MPa and density 4.43 g/cm^3. Compute the specific strength index sigma divided by rho g in kilometres.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-13-obj-3"
+      ],
+      "solution_spec": {
+        "answer": 25.311620565,
+        "unit": "km",
+        "tolerance": 0.2531162057,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Keep the stress in MPa and the density in g/cm^3 and use g = 9.81 m/s^2, which makes the result a length.",
+        "solution": "sigma/(rho g) = 1100 / (4.43 x 9.81) = 25.31 km.",
+        "lesson_ids": [
+          "mmp-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-13:tensile-test-audit",
+      "type": "data_interpretation",
+      "prompt": "Audit a synthetic tensile test on a 350 MPa yield-strength steel with E = 210 GPa. The 50.0 mm gauge length extends to 56.0 mm at fracture, and the reported yield strength is used for the resilience estimate.",
+      "points": 3,
+      "objective_ids": [
+        "mmp-13-obj-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "elongation_pct",
+            "type": "numeric",
+            "answer": 12.0,
+            "unit": "%",
+            "tolerance": 0.12,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "resilience_j_cm3",
+            "type": "numeric",
+            "answer": 0.2916666667,
+            "unit": "J/cm^3",
+            "tolerance": 0.0029166667,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "judgement",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate elongation and resilience, then consider which quantity the extensometer actually controls.",
+        "solution": "Elongation is 12% and the resilience is 0.2917 MJ/m^3; the elastic slope of the curve is the direct extensometer check against the certified modulus.",
+        "lesson_ids": [
+          "mmp-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "elongation_pct",
+          "type": "numeric",
+          "prompt": "Compute the percent elongation at fracture from the gauge lengths.",
+          "unit": "%",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "resilience_j_cm3",
+          "type": "numeric",
+          "prompt": "Compute the modulus of resilience in joules per cubic centimetre, numerically equal to the value in megajoules per cubic metre, from the yield strength and Young's modulus.",
+          "unit": "J/cm^3",
+          "points": 1,
+          "significant_figures": null
+        },
+        {
+          "id": "judgement",
+          "type": "single_choice",
+          "prompt": "Which pair of measurements would most directly detect a wrongly calibrated extensometer?",
+          "options": [
+            "Comparing the elastic slope from the test with the certified modulus of the material",
+            "Comparing the specimen colour before and after testing",
+            "Comparing the testing-machine frame stiffness with the specimen width",
+            "Comparing the fracture surface roughness with the gauge length"
+          ],
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "mmp-13:testing-select",
+      "type": "single_choice",
+      "prompt": "A synthetic quality plan must verify the surface hardness of a carburised gear tooth without sectioning it. Which test is most appropriate?",
+      "points": 1,
+      "objective_ids": [
+        "mmp-13-obj-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Match the measurement to the property and to the constraint that the part must stay intact.",
+        "solution": "A portable surface hardness method verifies the case without sectioning, and a laboratory Vickers traverse on a sacrificial part calibrates the portable reading.",
+        "lesson_ids": [
+          "mmp-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "A portable Leeb or ultrasonic contact-impedance hardness test on the finished surface, cross-checked against a laboratory Vickers traverse.",
+        "A full tensile test cut from the tooth root.",
+        "A Charpy impact test on the assembled gearbox.",
+        "A density measurement by Archimedes method."
+      ]
+    },
+    {
+      "id": "mmp-13:selection-testing-multiselect",
+      "type": "multiple_select",
+      "prompt": "Select every statement about mechanical testing and materials selection that is correct.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-13-obj-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Check the definitions of stress measures, the resilience expression, and the status of hardness conversion tables.",
+        "solution": "Engineering and true stress differ by the area convention, resilience scales as yield squared over modulus, and material indices come from eliminating geometry. Hardness conversions are empirical and scale-dependent, and longer gauge lengths usually lower measured elongation.",
+        "lesson_ids": [
+          "mmp-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "Engineering stress uses the original cross-section, whereas true stress uses the instantaneous area.",
+        "The modulus of resilience scales with yield strength squared and inversely with Young's modulus.",
+        "An Ashby material index is derived by eliminating a free geometric variable from a performance equation.",
+        "Hardness conversions between scales are exact physical identities.",
+        "Increasing specimen gauge length at fixed diameter generally lowers the measured elongation at fracture."
+      ]
+    },
+    {
+      "id": "mmp-14:rehearsal-r1-fatigue-life",
+      "type": "numeric",
+      "prompt": "For rehearsal candidate R_ALLOY_1 in assignments/capstone-alloy-process-dossier-candidates.csv, the fatigue screen uses C = 8.0 times 10^-14, Y = 1.12, a stress range of 110 MPa and crack depths from 0.60 mm to the 5.00 mm critical depth. Compute the predicted Paris-law life in cycles.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-14-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 110961.7684848927,
+        "unit": "",
+        "tolerance": 1109.6176848489,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply the integrated Paris law for exponent 3 with both crack depths in metres.",
+        "solution": "N = 2 (sqrt(0.005) - sqrt(0.0006)) / (8.0 times 10^-14 (1.12 x 110 sqrt(pi))^3) = 110962 cycles.",
+        "lesson_ids": [
+          "mmp-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-14:rehearsal-r1-creep-life",
+      "type": "numeric",
+      "prompt": "For rehearsal candidate R_ALLOY_1 the Larson-Miller parameter at the service stress is 20,250 with C = 20. Compute the predicted stress-rupture life in hours at 810 K.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-14-obj-1"
+      ],
+      "solution_spec": {
+        "answer": 100000.0,
+        "unit": "h",
+        "tolerance": 1000.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Solve the Larson-Miller relation for the rupture time in hours.",
+        "solution": "t_r = 10^(20250/810 - 20) = 100000 h.",
+        "lesson_ids": [
+          "mmp-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-14:rehearsal-r2-tempered-hardness",
+      "type": "numeric",
+      "prompt": "For rehearsal candidate R_ALLOY_2 the Hollomon-Jaffe parameter after tempering is 20,460.9. Using the synthetic tempering response HV = 1250 - 0.05 P, compute the predicted Vickers hardness.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-14-obj-2"
+      ],
+      "solution_spec": {
+        "answer": 226.955,
+        "unit": "",
+        "tolerance": 2.26955,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Insert the tempering parameter into the linear synthetic hardness response.",
+        "solution": "HV = 1250 - 0.05 x 20460.9 = 227 HV.",
+        "lesson_ids": [
+          "mmp-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      }
+    },
+    {
+      "id": "mmp-14:dossier-submission-audit",
+      "type": "structured",
+      "prompt": "Audit a submitted five-link dossier for four submission-standard criteria.",
+      "points": 4,
+      "objective_ids": [
+        "mmp-14-obj-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "gate_independence",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "labelling",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "cost_amortisation",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "scope_limits",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "gate_independence",
+            "criterion": "I preserved gate independence and reran only the affected screen instead of averaging or editing inputs.",
+            "points": 1,
+            "evidence": [
+              "Five independent screening gates",
+              "Scope statement"
+            ]
+          },
+          {
+            "id": "labelling",
+            "criterion": "I required a synthetic-original label on every row and in the report text.",
+            "points": 1,
+            "evidence": [
+              "Synthetic data provenance",
+              "Non-operational scope"
+            ]
+          },
+          {
+            "id": "cost_amortisation",
+            "criterion": "I amortised the batch cost across the stated batch size before adding it to the material cost.",
+            "points": 1,
+            "evidence": [
+              "Cost screen formula",
+              "Batch size column"
+            ]
+          },
+          {
+            "id": "scope_limits",
+            "criterion": "I refused any production-release, procedure-qualification or certification claim.",
+            "points": 1,
+            "evidence": [
+              "Non-operational scope",
+              "Limitations statement"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check gate handling, labelling, cost amortisation and the permitted claims.",
+        "solution": "Gates stay independent, every row is labelled synthetic-original, the batch cost is amortised over the batch size, and the report may not claim production release or procedure qualification.",
+        "lesson_ids": [
+          "mmp-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "gate_independence",
+          "type": "single_choice",
+          "prompt": "A candidate fails the creep-oxidation screen only. Which submission handling is correct?",
+          "options": [
+            "Record the failure, name the mechanism, and rerun only the affected screen after the change",
+            "Average the five screen scores and report the candidate as marginal",
+            "Delete the failing screen because four of five passed",
+            "Adjust the service temperature input until the screen passes"
+          ],
+          "points": 1
+        },
+        {
+          "id": "labelling",
+          "type": "single_choice",
+          "prompt": "Which statement about the candidate table labelling is required?",
+          "options": [
+            "Every row must carry the synthetic-original data status and the report must repeat that the data are synthetic",
+            "Only the failing rows need a data-status label",
+            "Labelling is optional once the candidate passes all five screens",
+            "The table may be relabelled as measured data once one row is checked by hand"
+          ],
+          "points": 1
+        },
+        {
+          "id": "cost_amortisation",
+          "type": "single_choice",
+          "prompt": "How should the heat-treatment batch cost enter the unit-cost screen?",
+          "options": [
+            "Divide the batch cost by the batch size and add it to the material cost per part",
+            "Add the whole batch cost to every part",
+            "Ignore the batch cost because it is not a material property",
+            "Divide the batch cost by the part volume"
+          ],
+          "points": 1
+        },
+        {
+          "id": "scope_limits",
+          "type": "single_choice",
+          "prompt": "Which claim may not appear in the dossier report?",
+          "options": [
+            "The dossier certifies the candidate for production release and welding procedure qualification",
+            "The dossier is a formative exercise using teaching correlations",
+            "All inputs are synthetic teaching values",
+            "No candidate is approved for manufacture or service"
+          ],
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "mmp-14:dossier-gate-select",
+      "type": "single_choice",
+      "prompt": "A synthetic candidate passes the composition, tempering and fatigue screens but fails the creep-oxidation screen. Which action is the most defensible next step in the dossier?",
+      "points": 1,
+      "objective_ids": [
+        "mmp-14-obj-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Treat each screen as an independent gate and fix the failing mechanism rather than the evidence.",
+        "solution": "Each screen is an independent gate; the failing high-temperature mechanism must be corrected and the affected screen rerun, not deleted or averaged away.",
+        "lesson_ids": [
+          "mmp-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "Raise the alloy's high-temperature capability or lower the service temperature, then rerun only the affected screen before resubmitting.",
+        "Accept the candidate because three of five screens passed.",
+        "Delete the creep-oxidation screen so the dossier passes.",
+        "Change the cost assumption so the candidate fits the budget instead."
+      ]
+    },
+    {
+      "id": "mmp-14:dossier-scope-multiselect",
+      "type": "multiple_select",
+      "prompt": "Select every statement that correctly describes the scope of the capstone alloy and process dossier.",
+      "points": 2,
+      "objective_ids": [
+        "mmp-14-obj-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "all-or-nothing"
+      },
+      "feedback": {
+        "hint": "Recall the declared non-operational scope and what each screen actually checks.",
+        "solution": "All rows are synthetic, the composition screen checks carbon equivalent and M_s, tempering converts the Hollomon-Jaffe parameter into hardness, and passing the screens is a formative exercise rather than a production release or a substitute for laboratory failure analysis.",
+        "lesson_ids": [
+          "mmp-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original AI-assisted synthetic metallurgy and materials-processing formative item authored 2027-01-01; every material constant, dataset row and process value is a synthetic teaching value, with zero third-party prose, figures, problems or datasets imported."
+        ]
+      },
+      "options": [
+        "Every row in the candidate table is synthetic and carries a synthetic-original data status.",
+        "The composition screen checks carbon equivalent and martensite start temperature, not just hardness.",
+        "A candidate that passes all five screens is still not a production release approval.",
+        "The dossier substitutes for a qualified failure-analysis laboratory report.",
+        "The tempering screen converts the Hollomon-Jaffe parameter into a predicted hardness and strength band."
+      ]
+    }
+  ]
+}

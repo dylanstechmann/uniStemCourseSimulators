@@ -4475,6 +4475,118 @@
       }
     },
     {
+      "id": "numerical-methods-13:convergence-stability-conditioning-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion audit of synthetic solver records NM01-NM06 in labs/solver-convergence-traces.csv: empirical order degradation, an unrecorded stiff amplification channel, and CG-bound scaling across sweeps.",
+      "response_fields": [
+        {
+          "id": "nm04_order_and_stability",
+          "type": "single_choice",
+          "prompt": "NM04 logs error_coarse = 1.60x10^-4, error_fine = 4.44x10^-5 and theoretical_order = 4.0 at stiff_lambda_dt = 24.0. Which statement is correct?",
+          "options": [
+            "p_emp = 3.604 matches the theoretical 4.0 within rounding, and |R_BE| = 24.0 shows growing amplification",
+            "p_emp = ln(1.60x10^-4 / 4.44x10^-5) / ln(2) = 1.849 shows degraded order against the theoretical 4.0, while Backward Euler still damps with |R_BE| = 1/25 = 0.0400, so order and stability must be reported separately",
+            "p_emp = 1.849 proves the stiff solver is unstable because the amplification ratio equals the observed order",
+            "Order degradation and stiff stability describe the same property, so NM04 must be rejected outright"
+          ],
+          "points": 1
+        },
+        {
+          "id": "nm05_blank_amplification",
+          "type": "single_choice",
+          "prompt": "NM05 leaves measured_be_amp blank with evidence_status = stiff-channel-unrecorded at stiff_lambda_dt = 49.0. Which handling is correct?",
+          "options": [
+            "Keep the measurement unrecorded while noting the model value |R_BE| = 1/(1 + 49.0) = 0.0200; writing 0 would assert infinite damping and presenting 0.0200 as measured would fabricate data",
+            "Fill 0.0000 because Backward Euler is unconditionally stable",
+            "Fill 0.0200 and mark the record complete",
+            "Delete NM05 so the stiff-sweep family has no missing cells"
+          ],
+          "points": 1
+        },
+        {
+          "id": "nm03_nm06_bound_and_provenance",
+          "type": "single_choice",
+          "prompt": "NM03 has kappa = 400 with a CG bound ratio of 3.651x10^-2, and NM06 halves the grid to 0.010 while logging measured_be_amp = 0.0100. Which statement is correct?",
+          "options": [
+            "The bound 0.0365 exceeds 1, so the CG solver diverged, and NM06's 0.0100 amplification means the integration is unstable",
+            "CG iterations scale linearly with kappa, so NM03's 40 iterations should be 400",
+            "NM06's |R_BE| = 0.0100 equals its grid step, proving the amplification ratio is a grid artifact",
+            "The bound 2((sqrt(400) - 1)/(sqrt(400) + 1))^40 = 0.0365 confirms root-kappa iteration scaling, NM06's p_emp = 4.000 and |R_BE| = 0.0100 are consistent, and the grid-sweep and stiff-sweep rows are correlated sweeps rather than independent runs"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "numerical-methods-13-objective-1",
+        "numerical-methods-13-objective-2",
+        "numerical-methods-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "nm04_order_and_stability",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "nm05_blank_amplification",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "nm03_nm06_bound_and_provenance",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "nm04_order_and_stability",
+            "criterion": "Computes the empirical order and separates it from the stiff amplification factor.",
+            "points": 1,
+            "evidence": [
+              "p_emp = ln(3.6036) / ln(2) = 1.849 against a theoretical 4.0",
+              "|R_BE| = 1/(1 + 24.0) = 0.0400 remains damping"
+            ]
+          },
+          {
+            "id": "nm05_blank_amplification",
+            "criterion": "Preserves the blank amplification channel while separating model and measurement.",
+            "points": 1,
+            "evidence": [
+              "|R_BE| = 1/(1 + 49.0) = 0.0200 is a model value only",
+              "Zero would imply infinite damping, which no channel measured"
+            ]
+          },
+          {
+            "id": "nm03_nm06_bound_and_provenance",
+            "criterion": "Verifies the Chebyshev CG bound, the refined-grid order, and the correlated-sweep provenance.",
+            "points": 1,
+            "evidence": [
+              "2((20 - 1)/(20 + 1))^40 = 0.0365 at kappa = 400",
+              "NM06 grid halving keeps p_emp = 4.000 with |R_BE| = 0.0100"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use p_emp = ln(e_coarse/e_fine)/ln(2), form the Chebyshev factor from root kappa, and evaluate the Backward Euler amplification 1/(1 + lambda dt).",
+        "solution": "NM04's empirical order is ln(3.6036)/ln(2) = 1.849 against a theoretical 4.0, while |R_BE| = 1/25 = 0.0400 still damps, so order and stability are separate findings. NM05 keeps its amplification unrecorded, with |R_BE| = 1/50 = 0.0200 as a model value only. The CG bound 2((20 - 1)/(20 + 1))^40 = 0.0365 confirms root-kappa scaling, NM06 halves the grid to keep p_emp = 4.000 and |R_BE| = 0.0100, and both families are correlated synthetic sweeps.",
+        "lesson_ids": [
+          "numerical-methods-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Wave 22D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, rigs, models, and entities are synthetic teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "numerical-methods-14:aliasing-freq",
       "type": "numeric",
       "prompt": "A real cosine wave of frequency f = 215.0 Hz is sampled uniformly at f_s = 120.0 Hz. Compute the apparent aliased frequency f_alias in Hz folded into [0, f_s/2]. Enter the value and unit.",

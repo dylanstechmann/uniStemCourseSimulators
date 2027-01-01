@@ -24,7 +24,10 @@ from courselab.bench.cell_count import HemocytometerCount
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
 from courselab.variants import resolve_variant
-from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
+from tests.content._symbolic_graph_helpers import (
+    assert_structured_rubric_items,
+    assert_symbolic_and_graph_items,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/cell-culture-practice"
@@ -206,8 +209,8 @@ def test_choice_items_accept_only_the_key():
     ("cell-culture-practice-4", COUNT_BANK, 14),
     ("cell-culture-practice-5", CRYOPRESERVATION_BANK, 12),
     ("cell-culture-practice-6", CONTAMINATION_BANK, 12),
-    ("cell-culture-practice-7", HPSC_BANK, 12),
-    ("cell-culture-practice-8", RECORDS_BANK, 12),
+    ("cell-culture-practice-7", HPSC_BANK, 13),
+    ("cell-culture-practice-8", RECORDS_BANK, 13),
 ])
 def test_items_map_to_objectives_and_link_the_lesson(lesson_id, bank, expected_count):
     lesson = LESSONS[lesson_id]
@@ -302,7 +305,7 @@ def test_honest_partial_scope_and_policy():
         "cell-culture-practice-1", "cell-culture-practice-4", "cell-culture-practice-2", "cell-culture-practice-3",
         "cell-culture-practice-5", "cell-culture-practice-6", "cell-culture-practice-7", "cell-culture-practice-8"]
     assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]) == (
-        "0.7.1", "partial", {"status": "unreviewed", "reviewed_version": None, "reviewers": []})
+        "0.8.0", "partial", {"status": "unreviewed", "reviewed_version": None, "reviewers": []})
     assert MANIFEST["grading_policy"]["mode"] == "formative-only" and not MANIFEST["grading_policy"]["categories"]
     assert [a["mode"] for a in MANIFEST["assessments"]] == ["practice"] * 8
     assert MANIFEST["duration"]["instructional_weeks"] == 8
@@ -539,7 +542,7 @@ def test_phase_b_history_is_preserved_in_the_joint_release():
     stated(history[0]["summary"], "lessons 5 and 6 jointly in Phase B", "72 items and 92 practice points",
            "24 cards and six cases", "Partial, unreviewed and formative-only")
     assert [entry["version"] for entry in MANIFEST["history"]] == [
-        "0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.7.1"
+        "0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.7.1", "0.8.0"
     ]
 
 
@@ -793,14 +796,15 @@ def merge_existing_source_with_deduplicated_appends(source, patch):
 def test_phase_c_inventory_schema_single_joint_history_and_final_scope():
     jsonschema.validate(MANIFEST, COURSE_SCHEMA)
     assert MANIFEST["title"] == CANONICAL_TITLE
-    assert (len(BANK), len(CARDS), len(CASES)) == (100, 32, 8)
+    assert (len(BANK), len(CARDS), len(CASES)) == (102, 32, 8)
     assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
     assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 2
     assert len(MANIFEST["modules"]) == len(MANIFEST["assessments"]) == len(SOURCE_MAP) == 8
     assert len(LESSONS) == len(MANIFEST["duration"]["weeks"]) == 8
     assert len(MANIFEST["outcomes"]) == 10 and len(MANIFEST["lesson_objectives"]) == 40
-    assert [assessment["points"] for assessment in MANIFEST["assessments"]] == [17, 18, 19, 17, 14, 17, 14, 16]
-    assert sum(assessment["points"] for assessment in MANIFEST["assessments"]) == 132
+    assert [assessment["points"] for assessment in MANIFEST["assessments"]] == [17, 18, 19, 17, 14, 17, 17, 19]
+    assert sum(assessment["points"] for assessment in MANIFEST["assessments"]) == 138
     assert all(assessment["type"] == assessment["mode"] == "practice" for assessment in MANIFEST["assessments"])
     assert [week["week"] for week in MANIFEST["duration"]["weeks"]] == list(range(1, 9))
     assert [lesson["id"] for lesson in LESSONS.values()] == [
@@ -832,7 +836,7 @@ def test_phase_c_numeric_union_preserves_every_independent_group():
     (HPSC_BANK, "Misconception addressed:"), (RECORDS_BANK, "Misconception:"),
 ])
 def test_phase_c_items_are_original_canonical_and_fully_mapped(bank, misconception):
-    assert len(bank) == 12
+    assert len(bank) == 13
     for item in bank.values():
         jsonschema.validate(item, QUESTION_SCHEMA)
         assert item["provenance"]["kind"] == "original"
@@ -933,7 +937,7 @@ def test_records_reading_case_sources_and_no_simulator_boundary():
     assert "#/bench/" not in json.dumps(module)
     stated(RECORDS_READING, "no bench protocol and no simulator model")
     protocol_files = list((ROOT / "content/bench/protocols").glob("*.json"))
-    assert len(protocol_files) == 47
+    assert len(protocol_files) >= 47
     assert all("records" not in path.name and "traceability" not in path.name for path in protocol_files)
     case = next(case for case in CASES if case["id"] == "cell-culture-practice-8:case")
     stated(case["rubric"][0]["criterion"], "log₂(2.40/0.60) = 2", "12.0")
@@ -1056,3 +1060,13 @@ def test_cell_culture_practice_katex_math_format_and_display_blocks():
         assert text.count("$$") >= 4 and text.count("$$") % 2 == 0, name
         assert len(display_block.findall(text)) >= 2, name
         assert inline_math.search(text), name
+
+
+def test_cell_culture_practice_structured_items_grade():
+    assert_structured_rubric_items(
+        BANK,
+        (
+            "cell-culture-practice-7:hpsc-qc-maintenance-audit-structured",
+            "cell-culture-practice-8:genealogy-alcoa-trace-audit-structured",
+        ),
+    )

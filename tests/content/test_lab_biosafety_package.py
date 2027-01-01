@@ -167,11 +167,12 @@ def test_sources_and_comparator():
 
 
 def test_wave_6m_deepening_inventory_and_derivations():
-    assert MANIFEST["version"] == "0.3.0"
+    assert MANIFEST["version"] == "0.4.0"
     assert f"Version: {MANIFEST['version']}." in SYLLABUS
-    assert len(BANK) == 74
+    assert len(BANK) == 75
     assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
     assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 1
     numeric = [q for q in BANK.values() if q["type"] == "numeric"]
     sig = sum(1 for q in numeric if q["solution_spec"]["significant_figures"])
     assert len(numeric) == 29 and sig == 11

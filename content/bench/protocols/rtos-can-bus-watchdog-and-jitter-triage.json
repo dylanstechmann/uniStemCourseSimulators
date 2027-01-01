@@ -1,0 +1,455 @@
+{
+  "schema_version": "1.0",
+  "id": "rtos-can-bus-watchdog-and-jitter-triage",
+  "version": "0.1.0",
+  "title": "RTOS scheduling jitter, CAN bus termination & watchdog triage",
+  "layer": 2,
+  "summary": "Triage a synthetic real-time operating system (RTOS), ISO 11898 CAN bus, and hardware-in-the-loop (HIL) watchdog controller bench: verify HIL power limiting, CAN isolation, and non-operational scope, measure powered-off CANH–CANL bus termination resistance, capture high-priority task response R₁, jitter, priority-inheritance state, and ISR duration trace, sweep CAN error frames and reflections, probe hardware watchdog kick margin, audit DMA ring-buffer watermark and dropped frames, disarm actuators safely, and isolate unbounded priority inversion, missing CAN 120 Ω termination, ISR-blocking watchdog starvation, or ring-buffer DMA overrun.",
+  "scenario": "A synthetic real-time embedded laboratory controller bench running a 1 kHz control task over an ISO 11898 CAN bus with a hardware watchdog has triggered a missed-deadline and telemetry-drop QA fault. Strictly a synthetic educational RTOS and embedded networking model — non-operational, NOT safety-critical automotive ISO 26262, NOT avionics DO-178C, and NOT clinical medical-device firmware certification. Verify HIL supply limit, isolated CAN transceiver, and scope first, measure CANH–CANL resistance (54–66 Ω for dual 120 Ω terminators), capture the RTOS jitter/ISR trace inside 800–1200 µs tick (R₁ ≤ 450 µs, jitter ≤ 60 µs, ISR ≤ 100 µs, priority inheritance ON), sweep CAN error frames inside 250–500 kbps (errors ≤ 0.5%, reflection ≤ 0.60 Vpp), probe hardware watchdog margin inside 15–30 ms (margin ≥ 25%, 0 missed), audit DMA ring watermark across 24–48 burst frames (watermark ≤ 75%, 0 drops), disarm and park safely, and submit your diagnosis and corrective action.",
+  "guided_steps": [
+    "Verify current-limited 24 V HIL bench supply, galvanically isolated CAN transceiver, simulated actuator lock-out, and non-operational educational scope.",
+    "Measure powered-off CANH–CANL bus termination resistance (54–66 Ω expected for two 120 Ω end terminators in parallel).",
+    "Capture the RTOS task-response and ISR trace inside the rated 800–1200 µs tick band (e.g. 1000 µs) to check R₁ (≤ 450 µs), jitter (≤ 60 µs), priority inheritance, and ISR duration (≤ 100 µs).",
+    "Sweep CAN 2.0B bus error frames inside the rated 250–500 kbps bitrate window (e.g. 500 kbps) to check error-frame rate (≤ 0.5%) and reflection voltage (≤ 0.60 Vpp).",
+    "Probe hardware watchdog kick margin inside the rated 15.0–30.0 ms timeout band (e.g. 20.0 ms) to verify margin ≥ 25% and zero missed kicks.",
+    "Audit the 64-slot DMA ring buffer using a 24–48 frame burst (e.g. 32 frames) to confirm peak watermark ≤ 75% and zero dropped frames.",
+    "Disable simulated CAN actuator drivers, halt the HIL frame generator and debug trace, and park the RTOS bench in safe standby.",
+    "Submit whether the fault is unbounded priority inversion, missing CAN 120 Ω termination, ISR-blocking watchdog starvation, or ring-buffer DMA overrun, with the matching corrective action."
+  ],
+  "parameters": [
+    {
+      "name": "can_ohm_min",
+      "value": 54.0,
+      "unit": "ohm",
+      "label": "Minimum acceptable CANH–CANL differential termination resistance (parallel dual 120 Ω)",
+      "source": {
+        "kind": "cited",
+        "source_id": "circuits",
+        "location": "Parallel transmission-line characteristic impedance termination tolerance"
+      }
+    },
+    {
+      "name": "can_ohm_max",
+      "value": 66.0,
+      "unit": "ohm",
+      "label": "Maximum acceptable CANH–CANL differential termination resistance before missing-terminator reflections",
+      "source": {
+        "kind": "cited",
+        "source_id": "circuits",
+        "location": "120 Ω twisted-pair differential bus termination impedance bounds"
+      }
+    },
+    {
+      "name": "tick_min_us",
+      "value": 800.0,
+      "unit": "us",
+      "label": "Minimum rated RTOS scheduler tick period avoiding tick-interrupt thrashing",
+      "source": {
+        "kind": "cited",
+        "source_id": "osrd-mit-6-828",
+        "location": "Operating-system timer interrupt overhead and context-switch budgeting"
+      }
+    },
+    {
+      "name": "tick_max_us",
+      "value": 1200.0,
+      "unit": "us",
+      "label": "Maximum rated RTOS scheduler tick period maintaining 1 kHz control granularity",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Upper nominal scheduler tick bound for 1 kHz HIL control loop."
+      }
+    },
+    {
+      "name": "response_limit_us",
+      "value": 450.0,
+      "unit": "us",
+      "label": "Maximum acceptable worst-case response time R₁ for high-priority control task",
+      "source": {
+        "kind": "cited",
+        "source_id": "osrd-nist-isd",
+        "location": "Real-time control loop response-time bounds and deadline compliance"
+      }
+    },
+    {
+      "name": "jitter_limit_us",
+      "value": 60.0,
+      "unit": "us",
+      "label": "Maximum acceptable peak-to-peak scheduling jitter for high-priority task",
+      "source": {
+        "kind": "cited",
+        "source_id": "osrd-nist-isd",
+        "location": "Deterministic execution jitter limits in closed-loop laboratory automation"
+      }
+    },
+    {
+      "name": "isr_duration_limit_us",
+      "value": 100.0,
+      "unit": "us",
+      "label": "Maximum acceptable interrupt service routine (ISR) execution duration",
+      "source": {
+        "kind": "cited",
+        "source_id": "osrd-mit-6-828",
+        "location": "Top-half interrupt latency containment and deferred bottom-half work"
+      }
+    },
+    {
+      "name": "can_bitrate_min_kbps",
+      "value": 250,
+      "unit": "kbps",
+      "label": "Minimum rated CAN 2.0B bus bitrate sustaining control-loop telemetry bandwidth",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Lower nominal HIL CAN bus bitrate bound."
+      }
+    },
+    {
+      "name": "can_bitrate_max_kbps",
+      "value": 500,
+      "unit": "kbps",
+      "label": "Maximum rated CAN 2.0B bitrate for bench harness propagation delay",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Upper nominal HIL CAN bitrate bound."
+      }
+    },
+    {
+      "name": "can_error_limit_pct",
+      "value": 0.5,
+      "unit": "%",
+      "label": "Maximum acceptable CAN bus error-frame rate",
+      "source": {
+        "kind": "cited",
+        "source_id": "osrd-nist-isd",
+        "location": "Deterministic fieldbus frame-integrity thresholds"
+      }
+    },
+    {
+      "name": "reflection_limit_vpp",
+      "value": 0.6,
+      "unit": "Vpp",
+      "label": "Maximum acceptable CAN differential ringing reflection amplitude",
+      "source": {
+        "kind": "cited",
+        "source_id": "circuits",
+        "location": "Transmission-line impedance mismatch ringing bounds"
+      }
+    },
+    {
+      "name": "watchdog_min_ms",
+      "value": 15.0,
+      "unit": "ms",
+      "label": "Minimum rated hardware watchdog timeout window",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Lower nominal watchdog timeout preserving safe feed headroom."
+      }
+    },
+    {
+      "name": "watchdog_max_ms",
+      "value": 30.0,
+      "unit": "ms",
+      "label": "Maximum rated hardware watchdog timeout window for bounded fault detection",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Upper nominal watchdog detection latency ceiling."
+      }
+    },
+    {
+      "name": "watchdog_margin_min_pct",
+      "value": 25.0,
+      "unit": "%",
+      "label": "Minimum acceptable hardware watchdog kick safety margin",
+      "source": {
+        "kind": "cited",
+        "source_id": "osrd-nist-isd",
+        "location": "Supervisory watchdog liveness margin requirements"
+      }
+    },
+    {
+      "name": "burst_min_frames",
+      "value": 24,
+      "unit": "frames",
+      "label": "Minimum rated CAN burst frame count to exercise DMA ring draining",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Lower burst threshold for DMA watermark verification."
+      }
+    },
+    {
+      "name": "burst_max_frames",
+      "value": 48,
+      "unit": "frames",
+      "label": "Maximum rated CAN burst frame count within 64-slot ring buffer design budget",
+      "source": {
+        "kind": "cited",
+        "source_id": "osrd-nist-dads",
+        "location": "Circular queue / ring-buffer capacity and high-watermark sizing"
+      }
+    },
+    {
+      "name": "ring_watermark_limit_pct",
+      "value": 75.0,
+      "unit": "%",
+      "label": "Maximum acceptable DMA ring-buffer peak fill watermark",
+      "source": {
+        "kind": "cited",
+        "source_id": "adss-mit-6-172",
+        "location": "Memory buffer headroom and lock-free producer-consumer throughput bounds"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_hil_bench_and_safe_scope",
+      "label": "Verify HIL supply limit, CAN isolation & scope",
+      "params": []
+    },
+    {
+      "name": "measure_can_bus_termination_ohms",
+      "label": "Measure powered-off CANH–CANL bus resistance",
+      "params": []
+    },
+    {
+      "name": "capture_rtos_jitter_and_isr_trace",
+      "label": "Capture RTOS R₁ response, jitter & ISR trace",
+      "params": [
+        {
+          "name": "tick_period_us",
+          "label": "RTOS scheduler tick period",
+          "type": "number",
+          "min": 200.0,
+          "max": 5000.0,
+          "unit": "us"
+        }
+      ]
+    },
+    {
+      "name": "sweep_can_bus_error_frames",
+      "label": "Sweep CAN 2.0B error-frame rate & reflection",
+      "params": [
+        {
+          "name": "can_bitrate_kbps",
+          "label": "CAN bus bitrate",
+          "type": "integer",
+          "min": 125,
+          "max": 1000,
+          "unit": "kbps"
+        }
+      ]
+    },
+    {
+      "name": "probe_watchdog_kick_margin",
+      "label": "Probe hardware watchdog kick margin",
+      "params": [
+        {
+          "name": "watchdog_window_ms",
+          "label": "Hardware watchdog timeout window",
+          "type": "number",
+          "min": 5.0,
+          "max": 100.0,
+          "unit": "ms"
+        }
+      ]
+    },
+    {
+      "name": "audit_dma_ring_buffer_watermark",
+      "label": "Audit 64-slot DMA ring-buffer watermark & drops",
+      "params": [
+        {
+          "name": "burst_frames",
+          "label": "CAN telemetry burst size",
+          "type": "integer",
+          "min": 8,
+          "max": 128,
+          "unit": "frames"
+        }
+      ]
+    },
+    {
+      "name": "disarm_hil_actuators_and_park_rtos_standby",
+      "label": "Disarm CAN drivers & park HIL bench safe",
+      "params": []
+    },
+    {
+      "name": "submit_rtos_can_triage",
+      "label": "Submit RTOS & CAN watchdog diagnosis & corrective action",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Primary RTOS / CAN HIL fault mode",
+          "type": "choice",
+          "options": [
+            {
+              "value": "unbounded-priority-inversion",
+              "label": "Unbounded priority inversion (R₁ > 450 µs, high jitter, priority inheritance OFF)"
+            },
+            {
+              "value": "missing-can-120ohm-termination",
+              "label": "Missing CAN 120 Ω termination (R_bus ≈ 120 Ω instead of 60 Ω, high CAN error frames & ringing)"
+            },
+            {
+              "value": "isr-blocking-watchdog-starvation",
+              "label": "ISR-blocking watchdog starvation (ISR > 100 µs, watchdog margin < 25%, missed kicks)"
+            },
+            {
+              "value": "ring-buffer-dma-overrun",
+              "label": "Ring-buffer DMA overrun (peak watermark > 75%, dropped frames > 0; bus & RTOS timing nominal)"
+            }
+          ]
+        },
+        {
+          "name": "corrective_action",
+          "label": "Corrective action & disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "enable-priority-inheritance-protocol-on-shared-mutex",
+              "label": "Enable Priority Inheritance Protocol (PIP) on the shared mutex and re-verify R₁ and jitter"
+            },
+            {
+              "value": "install-dual-120ohm-can-end-terminators-for-60ohm-bus-impedance",
+              "label": "Install both 120 Ω CAN end terminators to restore 60 Ω bus impedance and zero error frames"
+            },
+            {
+              "value": "defer-heavy-work-out-of-isr-to-task-queue-and-restore-watchdog-margin",
+              "label": "Move blocking I/O out of the ISR into a deferred task queue and restore watchdog kick margin"
+            },
+            {
+              "value": "size-dma-ring-buffer-with-double-buffering-and-drain-below-watermark",
+              "label": "Size the DMA ring buffer with half-transfer double buffering and raise consumer drain priority"
+            },
+            {
+              "value": "disable-hardware-watchdog-and-ignore-can-error-frames",
+              "label": "Disable the hardware watchdog reset and mask CAN bus error-frame interrupts"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "hil-bench-and-scope-verified",
+      "severity": "critical",
+      "description": "Verify HIL current-limited supply, isolated CAN transceiver, simulated actuator lock-out, and non-operational scope.",
+      "rationale": "Real-time controller testing requires electrical current limiting and actuator isolation to prevent unintended motion during timing faults.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Mandatory HIL electrical & scope safety gate."
+      }
+    },
+    {
+      "id": "can-bus-termination-measured",
+      "severity": "critical",
+      "description": "Measure powered-off CANH–CANL resistance (54–66 Ω) before energizing bus diagnostics.",
+      "rationale": "An ISO 11898 CAN trunk requires two 120 Ω end terminators in parallel (~60 Ω); a missing terminator reads ~120 Ω and causes reflections.",
+      "source": {
+        "kind": "cited",
+        "source_id": "circuits",
+        "location": "Differential bus characteristic impedance termination check"
+      }
+    },
+    {
+      "id": "rtos-jitter-and-isr-traced",
+      "severity": "critical",
+      "description": "Capture RTOS R₁ response (≤ 450 µs), jitter (≤ 60 µs), priority-inheritance state, and ISR duration (≤ 100 µs) inside 800–1200 µs tick.",
+      "rationale": "Testing at nominal scheduler tick cleanly isolates priority inversion and blocking ISRs from tick-rate misconfiguration.",
+      "source": {
+        "kind": "cited",
+        "source_id": "osrd-mit-6-828",
+        "location": "Real-time scheduling priority inversion and interrupt execution latency"
+      }
+    },
+    {
+      "id": "can-error-frames-swept",
+      "severity": "critical",
+      "description": "Sweep CAN bus error frames (≤ 0.5%) and reflection amplitude (≤ 0.60 Vpp) inside 250–500 kbps.",
+      "rationale": "Evaluating error frames inside rated harness bitrates confirms whether impedance mismatch drives real-time communication faults.",
+      "source": {
+        "kind": "cited",
+        "source_id": "osrd-nist-isd",
+        "location": "Fieldbus error-frame monitoring and signal-integrity diagnostics"
+      }
+    },
+    {
+      "id": "watchdog-kick-margin-probed",
+      "severity": "critical",
+      "description": "Probe hardware watchdog kick margin (≥ 25%, 0 missed kicks) inside 15.0–30.0 ms timeout window.",
+      "rationale": "Long blocking ISRs starve lower-priority watchdog feeder tasks, exhausting reset margin even when mutex inheritance works.",
+      "source": {
+        "kind": "cited",
+        "source_id": "osrd-nist-isd",
+        "location": "Real-time supervisory watchdog timing verification"
+      }
+    },
+    {
+      "id": "dma-ring-buffer-audited",
+      "severity": "major",
+      "description": "Audit 64-slot DMA ring-buffer watermark (≤ 75%) and dropped frames (0) across a 24–48 frame burst.",
+      "rationale": "Ring-buffer DMA overruns silently discard telemetry bursts even when CAN framing, mutexes, and ISRs appear healthy.",
+      "source": {
+        "kind": "cited",
+        "source_id": "osrd-nist-dads",
+        "location": "Bounded circular-buffer watermark and overrun detection"
+      }
+    },
+    {
+      "id": "hil-bench-parked-safe",
+      "severity": "critical",
+      "description": "Disable simulated CAN actuator drivers, halt HIL stimulus, and park the RTOS bench in safe standby before submitting.",
+      "rationale": "Disarming bus drivers prevents stale command frames from latching actuators after diagnostic runs.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Safe HIL teardown gate."
+      }
+    },
+    {
+      "id": "rtos-fault-classified",
+      "severity": "major",
+      "description": "Classify the hidden RTOS/CAN fault (unbounded priority inversion, missing 120 Ω termination, ISR watchdog starvation, or DMA overrun) accurately.",
+      "rationale": "Physical layer, kernel synchronization, interrupt architecture, and DMA sizing each require targeted fixes.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Diagnostic synthesis across bus resistance, RTOS trace, CAN errors, watchdog, and DMA."
+      }
+    },
+    {
+      "id": "corrective-action-matched",
+      "severity": "critical",
+      "description": "Select the matching corrective action after completing all in-window diagnostics and safe HIL park.",
+      "rationale": "Disabling watchdogs or ignoring CAN error frames destroys deterministic fault containment.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Critical safe-disposition gate."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "osrd-mit-6-828",
+      "use": "Operating-system engineering reference for interrupt latency, mutex priority inheritance, and scheduler determinism."
+    },
+    {
+      "source_id": "osrd-nist-dads",
+      "use": "Data-structure reference for bounded circular queues and DMA ring-buffer watermark tracking."
+    },
+    {
+      "source_id": "osrd-nist-isd",
+      "use": "Real-time robotic and laboratory control reference for WCET response bounds, jitter, and watchdog supervision."
+    },
+    {
+      "source_id": "adss-mit-6-172",
+      "use": "Performance engineering reference for buffer headroom and producer-consumer throughput."
+    },
+    {
+      "source_id": "circuits",
+      "use": "Electrical circuit reference for 120 Ω differential transmission-line termination and reflection ringing."
+    }
+  ],
+  "limitations": [
+    "Strictly a synthetic educational real-time operating system (RTOS), CAN bus, and watchdog HIL triage model — non-operational, NOT safety-critical automotive ISO 26262, NOT avionics DO-178C, and NOT clinical medical-device firmware certification.",
+    "Uses analytical response-time, ISR-duration, reflection, and ring-buffer watermark models rather than cycle-accurate instruction-set simulation or SPICE transmission-line transients.",
+    "Real embedded control hardware requires certified functional-safety engineering, physical E-stop relays, and hardware-specific EMC/ESD qualification."
+  ]
+}

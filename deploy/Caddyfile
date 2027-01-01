@@ -1,4 +1,5 @@
 {
+	admin off
 	log default {
 		output stdout
 		format filter {
@@ -13,6 +14,12 @@
 			}
 		}
 	}
+}
+
+http://127.0.0.1:2020 {
+	bind 127.0.0.1
+	log_skip
+	respond /healthz "ok" 200
 }
 
 {$COURSELAB_DOMAIN} {

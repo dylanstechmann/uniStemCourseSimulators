@@ -1,6 +1,6 @@
 # Engineering Statics
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.4.0.**
 
 First-principles quantitative engineering statics connecting 2D and 3D force vector algebra and projection sensitivity, concurrent particle equilibrium with cables, shallow-sag geometric nonlinearity, and linear springs, moments about points and skew axes via Varignon's theorem and scalar triple products, force-couple and Poinsot wrench reductions, distributed load integrals, 2D and 3D rigid-body constraint Jacobians and support reactions, planar and space trusses (Maxwell–Calladine index theorem and Ritter sections), multi-force frames and virtual-work machine advantage, internal shear-force and bending-moment differential relations, Coulomb dry friction/slipping-tipping/self-locking screws and wedges/Euler–Eytelwein capstan belts, centroids, submerged planar/curved hydrostatics, Pappus–Guldinus theorems, area moments of inertia, virtual work stability, and coupled synthetic rigging screening.
 

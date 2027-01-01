@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "operating-systems-realtime-distributed-lab-computing",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "osrd-1-card-1",
+      "lesson_id": "osrd-1",
+      "objective_ids": [
+        "osrd-1-obj-1"
+      ],
+      "front": "Why can user-space laboratory software not invoke OS drivers via a normal subroutine CALL instruction?",
+      "back": "A normal CALL neither elevates CPU privilege nor restricts entry targets; syscall/ecall traps atomically switch to Ring 0/S-mode, change to a trusted kernel stack, and enter only vetted vector stubs."
+    },
+    {
+      "id": "osrd-1-card-2",
+      "lesson_id": "osrd-1",
+      "objective_ids": [
+        "osrd-1-obj-1"
+      ],
+      "front": "What hardware mechanism lets KPTI preserve user TLB entries across user-kernel CR3 switches?",
+      "back": "Process-Context Identifiers (PCID) tag TLB entries with distinct address-space IDs so switching between user and kernel page-table roots avoids flushing non-global user TLB entries."
+    },
+    {
+      "id": "osrd-1-card-3",
+      "lesson_id": "osrd-1",
+      "objective_ids": [
+        "osrd-1-obj-2"
+      ],
+      "front": "Distinguish direct and indirect costs of a preemptive thread context switch.",
+      "back": "Direct cost covers saving/restoring registers, stacks, and scheduler runqueues; indirect cost is the slower post-switch refill of evicted L1/L2 caches, TLB entries, and branch predictors."
+    },
+    {
+      "id": "osrd-1-card-4",
+      "lesson_id": "osrd-1",
+      "objective_ids": [
+        "osrd-1-obj-3"
+      ],
+      "front": "How does batching k sensor frames into one readv or io_uring call change per-frame syscall overhead?",
+      "back": "Batching pays the fixed trap cost t_0 once instead of k times, giving speedup k(t_0 + t_f) / (t_0 + k t_f) at the trade-off of bounded batch accumulation latency."
+    },
+    {
+      "id": "osrd-1-card-5",
+      "lesson_id": "osrd-1",
+      "objective_ids": [
+        "osrd-1-obj-2"
+      ],
+      "front": "What happens to context-switch overhead fraction if the preemptive tick quantum Q is halved while switch cost stays fixed?",
+      "back": "Halving Q doubles the fractional CPU overhead (t_cs,dir + t_cs,cold) / Q lost purely to scheduling switches, eroding real-time computation headroom."
+    },
+    {
+      "id": "osrd-2-card-1",
+      "lesson_id": "osrd-2",
+      "objective_ids": [
+        "osrd-2-obj-1"
+      ],
+      "front": "Why does each 4 KiB page-table node on a 64-bit architecture consume exactly 9 virtual-address index bits?",
+      "back": "Each 64-bit Page Table Entry occupies 8 bytes, so one 4096-byte page holds 4096 / 8 = 512 = 2^9 entries, requiring 9 address bits per level."
+    },
+    {
+      "id": "osrd-2-card-2",
+      "lesson_id": "osrd-2",
+      "objective_ids": [
+        "osrd-2-obj-2"
+      ],
+      "front": "How does a multi-level radix page table shrink a 48-bit process from 512 GiB of flat metadata to tens of KiB?",
+      "back": "Invalid upper-level entries allocate zero child tables, so only the active paths covering mapped code, heap, and stack regions occupy physical frames."
+    },
+    {
+      "id": "osrd-2-card-3",
+      "lesson_id": "osrd-2",
+      "objective_ids": [
+        "osrd-2-obj-3"
+      ],
+      "front": "How many DRAM accesses does an uncached L-level hardware page-table walk perform on a TLB miss?",
+      "back": "It performs L sequential pointer-chasing page-table reads plus 1 final data fetch, totaling L + 1 DRAM accesses (5 for 4-level x86-64 paging)."
+    },
+    {
+      "id": "osrd-2-card-4",
+      "lesson_id": "osrd-2",
+      "objective_ids": [
+        "osrd-2-obj-3"
+      ],
+      "front": "Why can calling fork() inside a running real-time laboratory daemon trigger millisecond latency spikes?",
+      "back": "fork() marks shared writable pages read-only for Copy-on-Write, causing bursts of CoW page faults, 4 KiB copies, and cross-core TLB shootdown IPIs."
+    },
+    {
+      "id": "osrd-2-card-5",
+      "lesson_id": "osrd-2",
+      "objective_ids": [
+        "osrd-2-obj-3"
+      ],
+      "front": "Why are Transparent Huge Pages (THP) usually disabled on hard real-time Linux control nodes while static hugetlbfs pools remain safe?",
+      "back": "THP background compaction migrates live frames and injects unpredictable millisecond pauses, whereas static hugetlbfs pools are pre-allocated at boot."
+    },
+    {
+      "id": "osrd-3-card-1",
+      "lesson_id": "osrd-3",
+      "objective_ids": [
+        "osrd-3-obj-1"
+      ],
+      "front": "State the Effective Access Time formula for an L-level page table with TLB hit rate h, TLB time t_t, and DRAM time t_m.",
+      "back": "EAT = t_t + (1 + L(1 − h)) t_m, simplifying to t_t + (2 − h) t_m for single-level paging (L = 1)."
+    },
+    {
+      "id": "osrd-3-card-2",
+      "lesson_id": "osrd-3",
+      "objective_ids": [
+        "osrd-3-obj-2"
+      ],
+      "front": "What is Belady's anomaly and why are LRU and OPT immune to it?",
+      "back": "Belady's anomaly occurs when adding physical frames increases page faults under FIFO; LRU and OPT satisfy the stack inclusion property so k-frame sets always lie inside (k+1)-frame sets."
+    },
+    {
+      "id": "osrd-3-card-3",
+      "lesson_id": "osrd-3",
+      "objective_ids": [
+        "osrd-3-obj-2"
+      ],
+      "front": "How does Denning's Working-Set model diagnose and resolve OS thrashing?",
+      "back": "Thrashing occurs when sum(W_i) exceeds available physical frames; the OS resolves it via admission control—suspending non-critical processes until active working sets fit in RAM."
+    },
+    {
+      "id": "osrd-3-card-4",
+      "lesson_id": "osrd-3",
+      "objective_ids": [
+        "osrd-3-obj-3"
+      ],
+      "front": "Why must hard real-time Linux loops pair mlockall(MCL_CURRENT | MCL_FUTURE) with startup stack prefaulting?",
+      "back": "mlockall prevents swapping mapped frames to disk, while startup stack prefaulting touches worst-case stack depth so demand-zero minor faults finish before real-time actuation begins."
+    },
+    {
+      "id": "osrd-3-card-5",
+      "lesson_id": "osrd-3",
+      "objective_ids": [
+        "osrd-3-obj-3"
+      ],
+      "front": "Why does a 0.2% major NVMe page-fault probability devastate memory throughput?",
+      "back": "Because NVMe page-fault service time (~200 μs) is 2000-fold slower than DRAM (~0.1 μs), even p = 0.002 multiplies effective access latency nearly fivefold."
+    },
+    {
+      "id": "osrd-4-card-1",
+      "lesson_id": "osrd-4",
+      "objective_ids": [
+        "osrd-4-obj-1"
+      ],
+      "front": "What resources are shared among sibling POSIX threads versus kept private to each thread?",
+      "back": "Sibling threads share code, globals, heap, and file descriptors, whereas each thread maintains its own register file, stack pointer, call stack, TLS, and scheduling metadata."
+    },
+    {
+      "id": "osrd-4-card-2",
+      "lesson_id": "osrd-4",
+      "objective_ids": [
+        "osrd-4-obj-2"
+      ],
+      "front": "How does an unmapped 4 KiB stack guard page protect memory without wasting physical RAM?",
+      "back": "It reserves an unmapped virtual page below the stack with zero backed DRAM frames, triggering an immediate hardware fault if sequential stack growth crosses the limit."
+    },
+    {
+      "id": "osrd-4-card-3",
+      "lesson_id": "osrd-4",
+      "objective_ids": [
+        "osrd-4-obj-2"
+      ],
+      "front": "Why do hard real-time embedded coding standards ban unbounded recursion and C99 variable-length arrays?",
+      "back": "They prevent static call-graph tools from proving a finite worst-case stack bound, creating latent stack-overflow hazards under rare runtime paths."
+    },
+    {
+      "id": "osrd-4-card-4",
+      "lesson_id": "osrd-4",
+      "objective_ids": [
+        "osrd-4-obj-3"
+      ],
+      "front": "Contrast cooperative coroutines with preemptive RTOS threads when an urgent external command arrives.",
+      "back": "Cooperative tasks must wait until running slices voluntarily yield (and freeze on blocking syscalls), whereas preemptive RTOS kernels interrupt lower-priority tasks immediately."
+    },
+    {
+      "id": "osrd-4-card-5",
+      "lesson_id": "osrd-4",
+      "objective_ids": [
+        "osrd-4-obj-2"
+      ],
+      "front": "What is guard-page skipping and which compiler mitigation closes it?",
+      "back": "Allocating a stack frame larger than one page (e.g. 8 KiB) can jump past a 4 KiB guard page into live memory; -fstack-clash-protection forces per-page probes."
+    },
+    {
+      "id": "osrd-5-card-1",
+      "lesson_id": "osrd-5",
+      "objective_ids": [
+        "osrd-5-obj-1"
+      ],
+      "front": "What is the break-even hold time between a multi-core spinlock and a blocking sleep mutex?",
+      "back": "Approximately 2 t_sw (two context switches: sleep plus wake); shorter critical sections waste fewer cycles spinning than context-switching."
+    },
+    {
+      "id": "osrd-5-card-2",
+      "lesson_id": "osrd-5",
+      "objective_ids": [
+        "osrd-5-obj-1"
+      ],
+      "front": "Why does POSIX condition-variable code always wrap pthread_cond_wait in a while loop?",
+      "back": "Mesa semantics permit spurious wakeups and allow another thread to acquire the mutex and invalidate the predicate before the signaled waiter resumes."
+    },
+    {
+      "id": "osrd-5-card-3",
+      "lesson_id": "osrd-5",
+      "objective_ids": [
+        "osrd-5-obj-2"
+      ],
+      "front": "Why does a wait-free SPSC ring buffer work without CAS loops or mutexes?",
+      "back": "Exactly one producer writes head and one consumer writes tail; power-of-two masking with release-acquire ordering preserves single-writer ownership cleanly."
+    },
+    {
+      "id": "osrd-5-card-4",
+      "lesson_id": "osrd-5",
+      "objective_ids": [
+        "osrd-5-obj-3"
+      ],
+      "front": "How does false sharing degrade an unpadded SPSC ring buffer across two CPU cores?",
+      "back": "Placing head and tail on the same 64-byte cache line triggers continuous MESI invalidation ping-pong between producer and consumer cores on every push/pop."
+    },
+    {
+      "id": "osrd-5-card-5",
+      "lesson_id": "osrd-5",
+      "objective_ids": [
+        "osrd-5-obj-3"
+      ],
+      "front": "Why can an SPSC ring using memory_order_relaxed appear to pass on x86-64 yet fail on ARM64?",
+      "back": "x86-64 enforces Total Store Order (preventing store-store reordering), whereas weakly ordered ARM64/RISC-V cores require explicit release/acquire fences."
+    },
+    {
+      "id": "osrd-6-card-1",
+      "lesson_id": "osrd-6",
+      "objective_ids": [
+        "osrd-6-obj-1"
+      ],
+      "front": "List the four Coffman conditions that must hold simultaneously for deadlock.",
+      "back": "Mutual exclusion, hold-and-wait, no preemption, and circular wait; breaking any single condition eliminates deadlock."
+    },
+    {
+      "id": "osrd-6-card-2",
+      "lesson_id": "osrd-6",
+      "objective_ids": [
+        "osrd-6-obj-1"
+      ],
+      "front": "When is a cycle in a Resource-Allocation Graph necessary and sufficient versus necessary only?",
+      "back": "With single-instance resources a cycle is necessary and sufficient for deadlock; with multi-instance resources a cycle is necessary but not sufficient."
+    },
+    {
+      "id": "osrd-6-card-3",
+      "lesson_id": "osrd-6",
+      "objective_ids": [
+        "osrd-6-obj-2"
+      ],
+      "front": "Prove why a strict ascending lock-ID hierarchy makes deadlock impossible.",
+      "back": "Any circular wait cycle would force id(L_1) < id(L_2) < ... < id(L_m) < id(L_1), a mathematical contradiction breaking Circular Wait."
+    },
+    {
+      "id": "osrd-6-card-4",
+      "lesson_id": "osrd-6",
+      "objective_ids": [
+        "osrd-6-obj-3"
+      ],
+      "front": "How does livelock differ operationally from deadlock and starvation?",
+      "back": "Deadlocked threads block indefinitely at 0% CPU; livelocked threads actively run and change state (e.g. synchronized trylock retries) without forward progress."
+    },
+    {
+      "id": "osrd-6-card-5",
+      "lesson_id": "osrd-6",
+      "objective_ids": [
+        "osrd-6-obj-2"
+      ],
+      "front": "Why do callbacks invoked while holding an internal mutex frequently introduce latent deadlocks?",
+      "back": "User callbacks can acquire external locks in reverse order of another subsystem, violating the global lock hierarchy invisibly until runtime."
+    },
+    {
+      "id": "osrd-7-card-1",
+      "lesson_id": "osrd-7",
+      "objective_ids": [
+        "osrd-7-obj-1"
+      ],
+      "front": "State the Critical Instant Theorem for independent fixed-priority periodic tasks.",
+      "back": "A task experiences its worst-case response time when released simultaneously with every higher-priority periodic task."
+    },
+    {
+      "id": "osrd-7-card-2",
+      "lesson_id": "osrd-7",
+      "objective_ids": [
+        "osrd-7-obj-1"
+      ],
+      "front": "What is the asymptotic limit of the Liu-Layland bound as n approaches infinity, and is it necessary or sufficient?",
+      "back": "It converges to ln(2) = 69.31%; it is sufficient only—many non-harmonic sets above 69.3% and all harmonic sets up to 100% remain schedulable."
+    },
+    {
+      "id": "osrd-7-card-3",
+      "lesson_id": "osrd-7",
+      "objective_ids": [
+        "osrd-7-obj-2"
+      ],
+      "front": "Write the Joseph-Pandya exact WCRT fixed-point recurrence for task i.",
+      "back": "Starting at R_i^(0) = C_i, iterate R_i^(k+1) = C_i + sum_{j in hp(i)} ceil(R_i^(k) / T_j) C_j until convergence or exceeding D_i."
+    },
+    {
+      "id": "osrd-7-card-4",
+      "lesson_id": "osrd-7",
+      "objective_ids": [
+        "osrd-7-obj-3"
+      ],
+      "front": "When does Deadline-Monotonic Scheduling (DMS) supersede Rate-Monotonic Scheduling (RMS)?",
+      "back": "Whenever tasks carry constrained deadlines D_i < T_i; DMS prioritizes shortest D_i and is optimal among fixed-priority policies."
+    },
+    {
+      "id": "osrd-7-card-5",
+      "lesson_id": "osrd-7",
+      "objective_ids": [
+        "osrd-7-obj-3"
+      ],
+      "front": "Why do practical multi-core real-time Linux systems pin hard-RT tasks to isolated cores instead of using global RMS?",
+      "back": "Global multiprocessor RMS suffers from Dhall's anomaly where low-utilization sets miss deadlines; partitioning per core restores exact single-core RTA."
+    },
+    {
+      "id": "osrd-8-card-1",
+      "lesson_id": "osrd-8",
+      "objective_ids": [
+        "osrd-8-obj-1"
+      ],
+      "front": "State the exact uniprocessor EDF schedulability condition for implicit deadlines versus constrained deadlines.",
+      "back": "For implicit deadlines (D_i = T_i), U <= 1 is necessary and sufficient; for constrained deadlines (D_i < T_i), dbf(t) <= t must hold at all test deadlines."
+    },
+    {
+      "id": "osrd-8-card-2",
+      "lesson_id": "osrd-8",
+      "objective_ids": [
+        "osrd-8-obj-2"
+      ],
+      "front": "How does a Constant Bandwidth Server (CBS) enforce temporal isolation for aperiodic workloads?",
+      "back": "It grants budget Q_s per period T_s (bandwidth U_s = Q_s / T_s); exhausting Q_s postpones the server's deadline by T_s so misbehaving bursts cannot starve periodic tasks."
+    },
+    {
+      "id": "osrd-8-card-3",
+      "lesson_id": "osrd-8",
+      "objective_ids": [
+        "osrd-8-obj-3"
+      ],
+      "front": "Contrast RMS and raw EDF behavior during a 110% transient overload.",
+      "back": "RMS gracefully sheds only the lowest-priority tasks while protecting high-priority loops, whereas raw EDF can suffer a domino cascade missing every deadline."
+    },
+    {
+      "id": "osrd-8-card-4",
+      "lesson_id": "osrd-8",
+      "objective_ids": [
+        "osrd-8-obj-1"
+      ],
+      "front": "Define the Demand Bound Function dbf(t) for EDF constrained-deadline analysis.",
+      "back": "dbf(t) = sum_i max(0, floor((t − D_i) / T_i) + 1) C_i sums total execution required by all jobs both released and due within [0, t]."
+    },
+    {
+      "id": "osrd-8-card-5",
+      "lesson_id": "osrd-8",
+      "objective_ids": [
+        "osrd-8-obj-2"
+      ],
+      "front": "Why do Linux SCHED_DEADLINE deployments require high-resolution one-shot timers (hrtimers)?",
+      "back": "Coarse periodic scheduler ticks quantize CBS budget enforcement and allow overrun leakage; hrtimers throttle exhausted servers accurately at microsecond scales."
+    },
+    {
+      "id": "osrd-9-card-1",
+      "lesson_id": "osrd-9",
+      "objective_ids": [
+        "osrd-9-obj-1"
+      ],
+      "front": "Explain the three-task mechanism of unbounded priority inversion.",
+      "back": "Low-priority tau_L holds mutex M needed by high-priority tau_H, and medium-priority tasks repeatedly preempt tau_L, delaying tau_H indefinitely."
+    },
+    {
+      "id": "osrd-9-card-2",
+      "lesson_id": "osrd-9",
+      "objective_ids": [
+        "osrd-9-obj-2"
+      ],
+      "front": "Why can basic Priority Inheritance (PIP) still suffer chained blocking?",
+      "back": "If tau_H needs m locks held by different lower-priority tasks, PIP only boosts each holder upon contention, forcing tau_H to wait sequentially for all m critical sections."
+    },
+    {
+      "id": "osrd-9-card-3",
+      "lesson_id": "osrd-9",
+      "objective_ids": [
+        "osrd-9-obj-2"
+      ],
+      "front": "State the Immediate Priority Ceiling Protocol (IPCP) acquisition rule.",
+      "back": "Every lock receives ceiling C(S) = max base priority of its users; acquiring S immediately raises the holder's active priority to C(S) before any contention occurs."
+    },
+    {
+      "id": "osrd-9-card-4",
+      "lesson_id": "osrd-9",
+      "objective_ids": [
+        "osrd-9-obj-3"
+      ],
+      "front": "How does blocking time B_i enter both modified Liu-Layland and exact Joseph-Pandya RTA?",
+      "back": "It adds B_i / T_i to task i's utilization bound and adds B_i as an initial offset in R_i = C_i + B_i + sum ceil(R_i / T_j) C_j."
+    },
+    {
+      "id": "osrd-9-card-5",
+      "lesson_id": "osrd-9",
+      "objective_ids": [
+        "osrd-9-obj-2"
+      ],
+      "front": "Why must an IPCP critical section never call blocking I/O or sleep?",
+      "back": "Self-suspending while holding an IPCP lock lets another task preempt and contend, destroying both single-blocking and deadlock-immunity proofs."
+    },
+    {
+      "id": "osrd-10-card-1",
+      "lesson_id": "osrd-10",
+      "objective_ids": [
+        "osrd-10-obj-1"
+      ],
+      "front": "List the four additive components of worst-case interrupt-to-thread latency.",
+      "back": "Maximum kernel IRQ-masking window (t_mask), hardware vector dispatch (t_hw), top-half ISR execution (t_isr), and RTOS bottom-half thread wakeup (t_wake)."
+    },
+    {
+      "id": "osrd-10-card-2",
+      "lesson_id": "osrd-10",
+      "objective_ids": [
+        "osrd-10-obj-2"
+      ],
+      "front": "How does double-buffered DMA cut CPU interrupt overhead compared to Programmed I/O?",
+      "back": "DMA autonomously copies blocks of N_blk samples into RAM and fires one completion IRQ per block, cutting interrupt frequency by factor N_blk."
+    },
+    {
+      "id": "osrd-10-card-3",
+      "lesson_id": "osrd-10",
+      "objective_ids": [
+        "osrd-10-obj-2"
+      ],
+      "front": "What causes DMA cache-coherency bugs on Cortex-M7 or embedded ARM SoCs, and how are they fixed?",
+      "back": "DMA writes directly to RAM bypassing CPU L1 D-cache; firmware must place DMA buffers in non-cacheable memory or invalidate D-cache before CPU reads."
+    },
+    {
+      "id": "osrd-10-card-4",
+      "lesson_id": "osrd-10",
+      "objective_ids": [
+        "osrd-10-obj-3"
+      ],
+      "front": "Why is empirical maximum execution time across test runs always a lower bound rather than a safe WCET?",
+      "back": "Random tests rarely trigger the simultaneous worst-case branch path, cold cache/TLB state, and DRAM/DMA contention needed for true WCET."
+    },
+    {
+      "id": "osrd-10-card-5",
+      "lesson_id": "osrd-10",
+      "objective_ids": [
+        "osrd-10-obj-3"
+      ],
+      "front": "Why can locking control code into Tightly Coupled SRAM improve closed-loop stability despite slower peak throughput?",
+      "back": "Deterministic SRAM eliminates cache-miss variance, collapsing peak-to-peak output jitter J = R_max − R_min and preserving control phase margin."
+    },
+    {
+      "id": "osrd-11-card-1",
+      "lesson_id": "osrd-11",
+      "objective_ids": [
+        "osrd-11-obj-1"
+      ],
+      "front": "Contrast metadata-only (writeback) journaling with ordered journaling on power loss.",
+      "back": "Metadata-only journaling can commit an inode before its data hits disk, exposing garbage bytes; ordered journaling flushes data blocks before metadata commit."
+    },
+    {
+      "id": "osrd-11-card-2",
+      "lesson_id": "osrd-11",
+      "objective_ids": [
+        "osrd-11-obj-1"
+      ],
+      "front": "Why does creating a crash-safe new telemetry file require calling fsync() on both the file and its parent directory?",
+      "back": "fsync(fd) flushes file data and inode, whereas fsync(dir_fd) persists the directory entry mapping the filename to that inode."
+    },
+    {
+      "id": "osrd-11-card-3",
+      "lesson_id": "osrd-11",
+      "objective_ids": [
+        "osrd-11-obj-2"
+      ],
+      "front": "What trade-off governs WAL group-commit batch size B?",
+      "back": "Amortized flush overhead drops as t_sync / B, while worst-case data loss on sudden power cut grows to at most B − 1 uncommitted records."
+    },
+    {
+      "id": "osrd-11-card-4",
+      "lesson_id": "osrd-11",
+      "objective_ids": [
+        "osrd-11-obj-3"
+      ],
+      "front": "Why must hard real-time control loops never call fsync() directly?",
+      "back": "SSD erase-block garbage collection periodically injects 5–50 ms fsync() tail spikes, breaching millisecond control deadlines; use an SPSC queue to a background logger."
+    },
+    {
+      "id": "osrd-11-card-5",
+      "lesson_id": "osrd-11",
+      "objective_ids": [
+        "osrd-11-obj-2"
+      ],
+      "front": "How does Write Amplification Factor (WAF) affect industrial SSD telemetry lifetime?",
+      "back": "Physical flash wear scales linearly with WAF × logical write rate, dividing rated P/E-cycle endurance directly by WAF."
+    },
+    {
+      "id": "osrd-12-card-1",
+      "lesson_id": "osrd-12",
+      "objective_ids": [
+        "osrd-12-obj-1"
+      ],
+      "front": "Why does zero-copy shm_open + mmap outperform POSIX pipes on multi-megabyte camera frames?",
+      "back": "Pipes copy every payload byte twice (user -> kernel -> user), whereas shared memory maps the same physical frames into both processes and passes only a tiny ring descriptor."
+    },
+    {
+      "id": "osrd-12-card-2",
+      "lesson_id": "osrd-12",
+      "objective_ids": [
+        "osrd-12-obj-2"
+      ],
+      "front": "Why does CAN-FD use a slower bit rate during arbitration and a faster bit rate during the data phase?",
+      "back": "Arbitration requires signals to propagate round-trip across the entire cable within one bit time, whereas only the single winning node transmits during the data phase."
+    },
+    {
+      "id": "osrd-12-card-3",
+      "lesson_id": "osrd-12",
+      "objective_ids": [
+        "osrd-12-obj-2"
+      ],
+      "front": "How does CAN non-destructive bitwise arbitration assign priority?",
+      "back": "Dominant 0 overrides recessive 1 without corrupting the frame; any node sensing 0 while sending 1 yields immediately, so the lowest numeric ID wins cleanly."
+    },
+    {
+      "id": "osrd-12-card-4",
+      "lesson_id": "osrd-12",
+      "objective_ids": [
+        "osrd-12-obj-3"
+      ],
+      "front": "Explain the TCP Nagle plus Linux delayed-ACK latency trap.",
+      "back": "Nagle withholds small writes awaiting an ACK while the receiver delays ACKs up to 40 ms waiting for return data, inflating sub-millisecond LAN exchanges >100-fold."
+    },
+    {
+      "id": "osrd-12-card-5",
+      "lesson_id": "osrd-12",
+      "objective_ids": [
+        "osrd-12-obj-2"
+      ],
+      "front": "What is inner priority inversion in a CAN microcontroller driver?",
+      "back": "A FIFO transmit queue can stall an urgent low-ID emergency frame behind queued high-ID telemetry frames unless TX mailboxes are sorted by CAN priority."
+    },
+    {
+      "id": "osrd-13-card-1",
+      "lesson_id": "osrd-13",
+      "objective_ids": [
+        "osrd-13-obj-1"
+      ],
+      "front": "Why does IEEE 1588 PTP achieve sub-microsecond sync while software NTP typically sits at milliseconds?",
+      "back": "PTP timestamps Sync/Delay_Req packets directly in Ethernet NIC PHY hardware (and Transparent Clock switches), bypassing variable OS socket-layer jitter."
+    },
+    {
+      "id": "osrd-13-card-2",
+      "lesson_id": "osrd-13",
+      "objective_ids": [
+        "osrd-13-obj-1"
+      ],
+      "front": "What systematic offset error arises when forward path delay d_ms differs from reverse delay d_sm?",
+      "back": "Symmetric PTP/NTP estimators suffer a static bias of (d_ms − d_sm) / 2 that cannot be averaged away without asymmetry calibration."
+    },
+    {
+      "id": "osrd-13-card-3",
+      "lesson_id": "osrd-13",
+      "objective_ids": [
+        "osrd-13-obj-2"
+      ],
+      "front": "Why must control-loop intervals and watchdog timers use CLOCK_MONOTONIC instead of CLOCK_REALTIME?",
+      "back": "Wall-clock CLOCK_REALTIME can step backward or forward during NTP/PTP corrections, causing negative elapsed intervals or premature timeouts."
+    },
+    {
+      "id": "osrd-13-card-4",
+      "lesson_id": "osrd-13",
+      "objective_ids": [
+        "osrd-13-obj-3"
+      ],
+      "front": "What causal property do Vector clocks capture that Lamport scalar clocks cannot?",
+      "back": "Vector clocks establish an exact isomorphism a -> b iff V(a) < V(b), detecting causally concurrent events (a || b) whenever vectors are incomparable."
+    },
+    {
+      "id": "osrd-13-card-5",
+      "lesson_id": "osrd-13",
+      "objective_ids": [
+        "osrd-13-obj-2"
+      ],
+      "front": "How is maximum unsynchronized holdover time computed from crystal skew rho (ppm) and error bound eps?",
+      "back": "Holdover time equals eps / rho (for example, 500 μs / 25 μs/s = 20 s), after which sensor timestamps exceed the alignment budget."
+    },
+    {
+      "id": "osrd-14-card-1",
+      "lesson_id": "osrd-14",
+      "objective_ids": [
+        "osrd-14-obj-1"
+      ],
+      "front": "Why does crash-fault consensus require N = 2 f + 1 nodes while Byzantine consensus requires N = 3 f + 1?",
+      "back": "Under crashes, N − f >= Q and 2Q > N gives 2f + 1; under Byzantine lies, intersecting two (2f + 1)-quorums must still leave >= f + 1 nodes so honest nodes outvote f liars."
+    },
+    {
+      "id": "osrd-14-card-2",
+      "lesson_id": "osrd-14",
+      "objective_ids": [
+        "osrd-14-obj-1"
+      ],
+      "front": "Why should Raft clusters always use odd sizes (3, 5, 7) rather than even sizes (4, 6)?",
+      "back": "An even 2k-node cluster tolerates the same f = k − 1 faults as a (2k − 1)-node cluster while risking an equal k-vs-k partition with zero quorum."
+    },
+    {
+      "id": "osrd-14-card-3",
+      "lesson_id": "osrd-14",
+      "objective_ids": [
+        "osrd-14-obj-2"
+      ],
+      "front": "State Raft's current-term commit rule and why it exists.",
+      "back": "A leader only commits entries from its own current term by counting majority replication (indirectly committing older entries), preventing prior-term entries from being overwritten."
+    },
+    {
+      "id": "osrd-14-card-4",
+      "lesson_id": "osrd-14",
+      "objective_ids": [
+        "osrd-14-obj-3"
+      ],
+      "front": "How does Raft reconcile the FLP impossibility theorem in real networks?",
+      "back": "Raft guarantees safety unconditionally under arbitrary delays and achieves probabilistic liveness via randomized election timeouts whenever broadcastTime << electionTimeout << MTBF."
+    },
+    {
+      "id": "osrd-14-card-5",
+      "lesson_id": "osrd-14",
+      "objective_ids": [
+        "osrd-14-obj-2"
+      ],
+      "front": "How does ReadIndex prevent a partitioned stale Raft leader from serving stale linearizable reads?",
+      "back": "Before answering a linearizable read, the leader confirms via a fresh majority heartbeat round that no higher-term leader has superseded it."
+    },
+    {
+      "id": "osrd-15-card-1",
+      "lesson_id": "osrd-15",
+      "objective_ids": [
+        "osrd-15-obj-1"
+      ],
+      "front": "Why does a windowed hardware watchdog outperform a simple countdown watchdog?",
+      "back": "By requiring kicks strictly inside [T_min, T_max], a windowed watchdog detects both frozen firmware (kick too late) and runaway fast-loop bugs (kick too early)."
+    },
+    {
+      "id": "osrd-15-card-2",
+      "lesson_id": "osrd-15",
+      "objective_ids": [
+        "osrd-15-obj-1"
+      ],
+      "front": "Explain why kicking a watchdog unconditionally from a periodic timer ISR is an anti-pattern.",
+      "back": "If the main control thread deadlocks while interrupts remain enabled, the ISR keeps petting the watchdog indefinitely, disabling safe-state recovery."
+    },
+    {
+      "id": "osrd-15-card-3",
+      "lesson_id": "osrd-15",
+      "objective_ids": [
+        "osrd-15-obj-2"
+      ],
+      "front": "Why do monotonic fencing tokens defeat split-brain pauses where client-side leases fail?",
+      "back": "A leader can pause arbitrarily after checking its lease; enforcing epoch >= max_epoch directly at the downstream actuator/storage resource rejects stale packets unconditionally."
+    },
+    {
+      "id": "osrd-15-card-4",
+      "lesson_id": "osrd-15",
+      "objective_ids": [
+        "osrd-15-obj-3"
+      ],
+      "front": "What real-world failure mechanism collapses the idealized 2oo3 TMR reliability gain 3 p^2 (1 − p) + p^3?",
+      "back": "Common-cause failures—such as an identical firmware bug, shared power supply, or shared clock—cause all three channels to fail simultaneously."
+    },
+    {
+      "id": "osrd-15-card-5",
+      "lesson_id": "osrd-15",
+      "objective_ids": [
+        "osrd-15-obj-3"
+      ],
+      "front": "State the non-safety-critical scope boundary for watchdog and TMR models in this course.",
+      "back": "All models are synthetic, unreviewed, formative-only educational tools conferring NO IEC 61508 SIL, ISO 26262, DO-178C, or IEC 62304 certification or operational authorization."
+    },
+    {
+      "id": "osrd-16-card-1",
+      "lesson_id": "osrd-16",
+      "objective_ids": [
+        "osrd-16-obj-1"
+      ],
+      "front": "Name the five additive stages in the integrative autonomous-lab control timing budget.",
+      "back": "DMA/ISR wakeup, IPCP blocking-aware control WCRT, CAN-FD command/ack round-trip, SPSC telemetry enqueue, and PTP timestamp alignment residual."
+    },
+    {
+      "id": "osrd-16-card-2",
+      "lesson_id": "osrd-16",
+      "objective_ids": [
+        "osrd-16-obj-2"
+      ],
+      "front": "Why does mean latency 4.23 ms hide a fatal deadline violation on a 5.00 ms control loop?",
+      "back": "Inline WAL fsync() introduces 4.20+ ms p99.9 SSD garbage-collection spikes, pushing tail cycle latency to 7.95 ms despite a passing mean."
+    },
+    {
+      "id": "osrd-16-card-3",
+      "lesson_id": "osrd-16",
+      "objective_ids": [
+        "osrd-16-obj-2"
+      ],
+      "front": "How should an autonomous lab partition hard real-time control, WAL storage, and Raft fleet coordination?",
+      "back": "Run hard-RT control pinned on an isolated core with local hardware watchdogs, decouple WAL logging via SPSC rings, and run Raft asynchronously for supervisory state."
+    },
+    {
+      "id": "osrd-16-card-4",
+      "lesson_id": "osrd-16",
+      "objective_ids": [
+        "osrd-16-obj-1"
+      ],
+      "front": "Why can linear stage addition still underestimate worst-case latency on a multi-core SoC?",
+      "back": "Independent cores still share L3 caches and DRAM memory controllers, where heavy DMA or vision traffic can cause correlated contention slowdowns."
+    },
+    {
+      "id": "osrd-16-card-5",
+      "lesson_id": "osrd-16",
+      "objective_ids": [
+        "osrd-16-obj-3"
+      ],
+      "front": "Which safety-critical standards are explicitly disclaimed across this course package?",
+      "back": "DO-178C airborne assurance, IEC 62304 medical-device lifecycle, ISO 26262 automotive safety, and IEC 61508 SIL certification are all explicitly disclaimed."
+    }
+  ]
+}

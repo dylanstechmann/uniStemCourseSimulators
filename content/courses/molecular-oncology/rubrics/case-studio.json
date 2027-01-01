@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0",
+  "course_id": "molecular-oncology",
+  "license": "CC-BY-4.0",
+  "cases": [
+    {
+      "id": "molecular-oncology:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 14). Build a deterministic audit script for `assignments/capstone-rehearsal.csv` and `assignments/capstone-candidates.csv`: compute the growth rate from doubling time, driver-event probability, tumor mutational burden, ctDNA mutant copies, Hill target inhibition, and resistance outgrowth time. Preserve every blank cell without zero-filling and label each threshold result.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "molecular-oncology-14-objective-1",
+        "molecular-oncology-14-objective-2",
+        "molecular-oncology-14-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed all six case-audit checks with verified formulas, consistent units, and exact intermediate values.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I preserved missing or withheld values and separated threshold flags from raw computed metrics.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I recorded the synthetic provenance and the non-clinical, non-diagnostic scope of the audit.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "molecular-oncology:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 14). Reproduce the two rehearsal rows R_ONC_1 and R_ONC_2 by hand, compare them with the worked example, and explain every threshold label that differs between the rows.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "molecular-oncology-14-objective-1",
+        "molecular-oncology-14-objective-2",
+        "molecular-oncology-14-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced every rehearsal metric to the stated precision and matched the worked example.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I explained each pass or fail label by the threshold and the computed value rather than by intuition.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I stated which conclusions the rehearsal rows cannot support.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "molecular-oncology:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 14). Audit the four candidate rows P_ONC_1 through P_ONC_4, classify each failure set, and rank the candidates by the severity and reversibility of their weaknesses.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "molecular-oncology-14-objective-1",
+        "molecular-oncology-14-objective-2",
+        "molecular-oncology-14-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed every candidate metric and matched each failure set to the stated thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I distinguished a low biomarker signal from an unsafe or ineffective therapy profile.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I justified the ranking with computed evidence rather than preference.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "molecular-oncology:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 14). Perturb one input in each candidate row, recompute the affected checks, and identify which threshold conclusions are sensitive to plausible assay or model variation.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "molecular-oncology-14-objective-1",
+        "molecular-oncology-14-objective-2",
+        "molecular-oncology-14-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I recomputed the affected metrics after each perturbation with correct arithmetic.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified which labels flipped and which remained stable.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I stated the uncertainty limits of the sensitivity exercise.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "molecular-oncology:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Write the final one-page scope and limitations statement: what the synthetic audit shows, what it cannot show, and which clinical, regulatory, equity, or access questions remain outside the package.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "molecular-oncology-14-objective-1",
+        "molecular-oncology-14-objective-2",
+        "molecular-oncology-14-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I separated computed synthetic results from clinical or biological conclusions.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I named specific evidence needed before any clinical interpretation.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I stated the non-clinical boundary without implying validation or approval.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "molecular-oncology:case",
+      "prompt": "A synthetic molecular-oncology memo presents three confounded observations: (a) a variant with 7.0 percent allele fraction and a 47.06 percent posterior is called actionable in a report; (b) a biomarker with 0.80 sensitivity and 0.95 specificity is marketed from a 2 percent prevalence study as a rule-out test for a 20 percent prevalence clinic; and (c) a targeted agent reaches 90 percent target inhibition in a model yet a resistant subclone rises 100-fold in 92.10 days. Compute the prevalence-recalibrated positive predictive value, state why the variant remains a VUS, and specify the combination, monitoring, and non-clinical scope steps required. Do not provide diagnosis, dosing, or treatment advice.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "molecular-oncology-outcome-3",
+        "molecular-oncology-outcome-4",
+        "molecular-oncology-outcome-6"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "Recalculates the predictive value for the new prevalence instead of transporting the old PPV.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "Explains that a mid-range posterior does not meet a pathogenic threshold and remains a VUS.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "Distinguishes target engagement from clinical benefit and proposes resistance monitoring with independent combination logic.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "States the non-clinical, non-diagnostic boundary and makes no dosing or treatment recommendation.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

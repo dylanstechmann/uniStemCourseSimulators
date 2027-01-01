@@ -15,7 +15,10 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
-from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
+from tests.content._symbolic_graph_helpers import (
+    assert_structured_rubric_items,
+    assert_symbolic_and_graph_items,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/bioethics"
@@ -419,7 +422,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_bioethics_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.4.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -429,7 +432,7 @@ def test_bioethics_package_structure_provenance_and_exclusions():
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 120 and len(CARDS) == 80 and len(CASES) == 6
     assert len(SOURCE_MAP["modules"]) == 17
 
     numeric_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}
@@ -438,9 +441,10 @@ def test_bioethics_package_structure_provenance_and_exclusions():
     sc_ids = {qid for qid, q in BANK.items() if q["type"] == "single_choice"}
     sym_ids = {qid for qid, q in BANK.items() if q["type"] == "symbolic"}
     graph_ids = {qid for qid, q in BANK.items() if q["type"] == "graph"}
+    struct_ids = {qid for qid, q in BANK.items() if q["type"] == "structured"}
     assert len(numeric_ids) == 46 and len(di_ids) == 17
     assert len(ms_ids) == 17 and len(sc_ids) == 34
-    assert len(sym_ids) == 2 and len(graph_ids) == 2
+    assert len(sym_ids) == 2 and len(graph_ids) == 2 and len(struct_ids) == 2
     assert set(expected_numeric_map()) == numeric_ids
     assert set(expected_di_map()) == di_ids
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 34
@@ -679,5 +683,15 @@ def test_bioethics_symbolic_and_graph_items_grade():
         (
             f"{CID}-4:graph-ioannidis-ppv-vs-bias",
             f"{CID}-6:graph-dp-laplace-scale-vs-epsilon",
+        ),
+    )
+
+
+def test_bioethics_structured_items_grade():
+    assert_structured_rubric_items(
+        BANK,
+        (
+            f"{CID}-13:governance-trace-reconciliation-structured",
+            f"{CID}-16:normative-identifiability-audit-structured",
         ),
     )

@@ -1,6 +1,6 @@
 # Mechanical Design
 
-**Maturity: partial. Version: 0.3.1.**
+**Maturity: partial. Version: 0.4.0.**
 
 First-principles quantitative mechanical design linking 3D load paths and principal stresses, static failure criteria (von Mises, Tresca, Coulomb–Mohr), LEFM and Paris crack growth, Marin/Goodman/Miner fatigue, DE-Goodman shafts and Rayleigh critical speeds, power screws and bolted joints, fillet welds, helical springs, rolling and hydrodynamic bearings, AGMA gear bending/contact stress, clutches and brakes, tolerance stack-ups, and coupled drivetrain trade-offs across synthetic models.
 

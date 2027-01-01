@@ -1,6 +1,6 @@
 # Drug Discovery and Translational Science
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.4.0.**
 
 Quantitative preclinical drug discovery and translational assay modeling linking functional CRISPR/RNAi target perturbation and Benjamini–Hochberg FDR control, high-throughput screening $Z'$-factor and SSMD quality metrics, PAINS and colloidal-aggregation triage, surface plasmon resonance (SPR) binding kinetics and mass-transport bounds, isothermal titration calorimetry (ITC) thermodynamics, Cheng–Prusoff and Morrison tight-binding potency corrections, lipophilic ligand efficiency ($\text{LLE}$) and multi-parameter optimization (MPO), in-vitro Caco-2 permeability and mass-balance closure, hepatocyte unbound intrinsic clearance ($CL_{\text{int,u}}$), target-occupancy kinetics, biomarker analytical validation and surrogate-mediation pitfalls, experimental-unit design vs. pseudoreplication, Winner's curse shrinkage, and QSP model identifiability across synthetic non-clinical models.
 
@@ -34,13 +34,13 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 9 | [In-Vitro Hepatocyte Intrinsic Clearance (CL_int) and Hepatic Extraction Models](modules/09-hepatocyte-clearance-clint-well-stirred.md) | 7 | 5 |
 | 10 | [Mechanistic Target Occupancy, Non-Specific Binding, and Kinetic Decoupling](modules/10-target-occupancy-nonspecific-binding-coupling.md) | 7 | 5 |
 | 11 | [Biomarker Analytical Validation and Surrogate-Correlation Pitfalls](modules/11-biomarker-analytical-validation-surrogates.md) | 7 | 5 |
-| 12 | [Preclinical Experimental Units, Pseudoreplication, and Winner's Curse Attrition](modules/12-experimental-units-pseudoreplication-winners-curse.md); [Virtual Lab: Synthetic HTS, SPR Kinetics, and Hepatocyte CL_int Trace Reconciliation](labs/assay-trace-reconciliation-lab.md) | 14 | 9 |
+| 12 | [Preclinical Experimental Units, Pseudoreplication, and Winner's Curse Attrition](modules/12-experimental-units-pseudoreplication-winners-curse.md); [Virtual Lab: Synthetic HTS, SPR Kinetics, and Hepatocyte CL_int Trace Reconciliation](labs/assay-trace-reconciliation-lab.md) | 15 | 9 |
 | 13 | [Coupled Preclinical Potency, Permeability, Clearance, and Selectivity Trade-Offs](modules/13-coupled-preclinical-lead-tradeoffs.md); [Preclinical Discovery-Triage Multi-Constraint Audit Project Guide (Optional, Ungraded)](assignments/discovery-triage-audit-project-guide.md) | 12 | 8 |
-| 14 | [Cumulative Quantitative Synthesis: Coupled Assay Conservation and QSP Limits](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: QSP Model Identifiability, Assay Degeneracies, and Orthogonal Probes](modules/15-qsp-identifiability-case-analysis.md) | 12 | 8 |
+| 14 | [Cumulative Quantitative Synthesis: Coupled Assay Conservation and QSP Limits](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: QSP Model Identifiability, Assay Degeneracies, and Orthogonal Probes](modules/15-qsp-identifiability-case-analysis.md) | 13 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons, 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, with 17 seeded `authored-variants-v1` variants), 80 retrieval cards, 1 synthetic CSV HTS/SPR/hepatocyte trace virtual lab (`labs/assay-trace-reconciliation-lab.md`), 1 optional preclinical discovery-triage audit project guide (`assignments/discovery-triage-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.4.0, formative-only): 17 modules/lessons, 120 public practice items (including 2 three-criterion structured analytic-rubric items added in 0.4.0; numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, with 17 seeded `authored-variants-v1` variants), 80 retrieval cards, 1 synthetic CSV HTS/SPR/hepatocyte trace virtual lab (`labs/assay-trace-reconciliation-lab.md`), 1 optional preclinical discovery-triage audit project guide (`assignments/discovery-triage-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

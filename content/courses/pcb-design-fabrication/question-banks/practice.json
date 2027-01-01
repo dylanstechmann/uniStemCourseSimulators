@@ -1,0 +1,3393 @@
+{
+  "schema_version": "1.0",
+  "course_id": "pcb-design-fabrication",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "pcb-design-fabrication-1:divider-output",
+      "type": "numeric",
+      "prompt": "A 3.30 V reference feeds a divider with R1 = 10.0 kohm and R2 = 4.70 kohm. Calculate the nominal output voltage in volts.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.0551020408163265,
+        "unit": "V",
+        "tolerance": 0.005275510204081632,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use Vout = Vref times R2 divided by R1 plus R2.",
+        "solution": "Vout = 3.30 * 4700/(10000 + 4700) = 3.30 * 0.31973 = 1.055 V.",
+        "lesson_ids": [
+          "pcb-design-fabrication-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A 5.00 V reference feeds a divider with R1 = 22.0 kohm and R2 = 6.80 kohm. Calculate the nominal output voltage in volts.",
+            "solution_spec": {
+              "answer": 1.1805555555555556,
+              "unit": "V",
+              "tolerance": 0.005902777777777778,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide R2 by the series sum, then multiply by the reference.",
+              "solution": "Vout = 5.00 * 6800/28800 = 1.181 V.",
+              "lesson_ids": [
+                "pcb-design-fabrication-1"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A 2.50 V reference feeds a divider with R1 = 15.0 kohm and R2 = 3.30 kohm. Calculate the nominal output voltage in volts.",
+            "solution_spec": {
+              "answer": 0.45081967213114754,
+              "unit": "V",
+              "tolerance": 0.002254098360655738,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use the divider ratio R2 over the series sum.",
+              "solution": "Vout = 2.50 * 3300/18300 = 0.4508 V.",
+              "lesson_ids": [
+                "pcb-design-fabrication-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pcb-design-fabrication-1:divider-worst-case",
+      "type": "numeric",
+      "prompt": "A 3.30 V reference feeds a divider with R1 = 10.0 kohm and R2 = 4.70 kohm, both 1 percent parts. Calculate the output in volts at the corner where R1 is 1 percent high and R2 is 1 percent low.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.0407984816647462,
+        "unit": "V",
+        "tolerance": 0.005203992408323731,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Scale R1 by 1.01 and R2 by 0.99 before applying the divider relation.",
+        "solution": "Vout = 3.30 * 4653/(10100 + 4653) = 1.041 V, which is -1.36 percent below nominal.",
+        "lesson_ids": [
+          "pcb-design-fabrication-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-1:sense-power",
+      "type": "numeric",
+      "prompt": "A 0.0100 ohm shunt carries 2.50 A. Calculate the power dissipated in the shunt in watts.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.0625,
+        "unit": "W",
+        "tolerance": 0.0003125,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use P = I squared times R with the current in amperes.",
+        "solution": "P = 2.50^2 * 0.0100 = 0.0625 W, well inside a 0.25 W 1206 part.",
+        "lesson_ids": [
+          "pcb-design-fabrication-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-1:derating-select",
+      "type": "single_choice",
+      "prompt": "A 10 uF ceramic capacitor is rated 16 V and sits on a 12 V rail in a small case with a high dielectric constant. Which review action is most defensible?",
+      "options": [
+        "Accept it because 12 V is below the 16 V rating",
+        "Re-check the effective capacitance at 12 V DC bias before accepting the part",
+        "Replace it with a 16 V electrolytic of the same nominal value",
+        "Accept it because capacitance loss only affects low frequencies"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Absolute voltage rating is a survival limit, not an operating point.",
+        "solution": "Ceramic capacitors in high-K dielectrics lose much of their capacitance at rated DC bias, so the nominal value must be replaced by the biased value before a filter or regulator design is accepted.",
+        "lesson_ids": [
+          "pcb-design-fabrication-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-1:schematic-review",
+      "type": "multiple_select",
+      "prompt": "Which checks belong in a schematic design review before layout begins? Select every correct item.",
+      "options": [
+        "Every net has a name that states its function or reference",
+        "Absolute maximum ratings are used as the operating point",
+        "Worst-case tolerance corners have been computed for critical dividers",
+        "Unpopulated options are marked and explained",
+        "The BOM is final before the first schematic review"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Separate documentation quality from rating discipline.",
+        "solution": "Named nets, tolerance corners and deliberate unpopulated options are review items; absolute maxima are survival limits and a BOM is not final before the design intent is agreed.",
+        "lesson_ids": [
+          "pcb-design-fabrication-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-1:regulator-candidate-table",
+      "type": "data_interpretation",
+      "prompt": "Three 3.30 V regulator candidates are compared. Candidate A: 5.00 V input, 0.60 A load, 0.45 W loss. Candidate B: 5.00 V input, 0.60 A load, 0.90 W loss. Candidate C: 3.60 V input, 0.60 A load, 0.18 W loss but requires a 3.00 V minimum input. Compute the two quantities and choose the candidate with the lowest loss that still accepts a 5.00 V input.",
+      "points": 3,
+      "objective_ids": [
+        "pcb-design-fabrication-1-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "eff_a",
+          "type": "numeric",
+          "prompt": "Efficiency of candidate A as a fraction of input power.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "loss_c",
+          "type": "numeric",
+          "prompt": "Loss of candidate C in watts.",
+          "unit": "W",
+          "points": 1
+        },
+        {
+          "id": "best",
+          "type": "single_choice",
+          "prompt": "Which candidate should be selected?",
+          "options": [
+            "Candidate A",
+            "Candidate B",
+            "Candidate C"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "eff_a",
+            "type": "numeric",
+            "answer": 0.8148148148148148,
+            "unit": "",
+            "tolerance": 0.004074074074074074,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "loss_c",
+            "type": "numeric",
+            "answer": 0.18,
+            "unit": "W",
+            "tolerance": 0.0009,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "best",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute output power as 0.60 A times 3.30 V, then add the stated loss.",
+        "solution": "Output power is 1.98 W. Candidate A efficiency is 1.98/(1.98 + 0.45) = 0.815. Candidate C has the lowest loss at 0.18 W but needs 3.60 V input, so it cannot accept 5.00 V; Candidate A is selected.",
+        "lesson_ids": [
+          "pcb-design-fabrication-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-2:microstrip-z0",
+      "type": "numeric",
+      "prompt": "A microstrip has er = 4.20, dielectric height 0.200 mm, trace width 0.350 mm and copper thickness 0.035 mm. Estimate the characteristic impedance in ohms using the IPC-2141 microstrip form.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 49.00579755268113,
+        "unit": "Ω",
+        "tolerance": 0.24502898776340565,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use Z0 = (87/sqrt(er + 1.41)) times the natural log of 5.98 h divided by (0.8 w + t).",
+        "solution": "Z0 = (87/sqrt(5.61)) * ln(1.196/0.315) = 36.73 * 1.334 = 49.01 Ω.",
+        "lesson_ids": [
+          "pcb-design-fabrication-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A microstrip has er = 4.20, dielectric height 0.200 mm, trace width 0.250 mm and copper thickness 0.035 mm. Estimate the characteristic impedance in ohms using the IPC-2141 microstrip form.",
+            "solution_spec": {
+              "answer": 59.76763325933636,
+              "unit": "Ω",
+              "tolerance": 0.2988381662966818,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Narrower traces raise the impedance; keep the same formula and units.",
+              "solution": "Z0 = (87/sqrt(5.61)) * ln(1.196/0.235) = 36.73 * 1.627 = 59.77 Ω.",
+              "lesson_ids": [
+                "pcb-design-fabrication-2"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A microstrip has er = 4.60, dielectric height 0.100 mm, trace width 0.150 mm and copper thickness 0.070 mm. Estimate the characteristic impedance in ohms using the IPC-2141 microstrip form.",
+            "solution_spec": {
+              "answer": 40.68940451310753,
+              "unit": "Ω",
+              "tolerance": 0.20344702256553768,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Thinner dielectric and wider relative traces both lower the impedance.",
+              "solution": "Z0 = (87/sqrt(6.01)) * ln(0.598/0.190) = 35.49 * 1.146 = 40.69 Ω.",
+              "lesson_ids": [
+                "pcb-design-fabrication-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pcb-design-fabrication-2:stripline-z0",
+      "type": "numeric",
+      "prompt": "A symmetric stripline has er = 4.20, total plane spacing 0.400 mm and trace width 0.200 mm. Estimate the characteristic impedance in ohms using the logarithmic stripline form.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 39.09033778701456,
+        "unit": "Ω",
+        "tolerance": 0.1954516889350728,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use Z0 = (60/sqrt(er)) times the natural log of 4b divided by (0.67 pi w).",
+        "solution": "Z0 = (60/sqrt(4.20)) * ln(1.600/0.421) = 29.28 * 1.335 = 39.09 Ω, so the trace must be widened to approach 50 Ω.",
+        "lesson_ids": [
+          "pcb-design-fabrication-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-2:microstrip-delay",
+      "type": "numeric",
+      "prompt": "A 120 mm microstrip uses er = 4.20, dielectric height 0.200 mm and width 0.350 mm. Using the effective dielectric constant from the microstrip mixing relation, calculate the propagation delay in nanoseconds.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.7127545008141082,
+        "unit": "",
+        "tolerance": 0.003563772504070541,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute the effective dielectric constant first, then tpd in ns per metre, then multiply by length in metres.",
+        "solution": "ereff = 2.60 + 1.60/2.801 = 3.171; tpd = 3.3356*sqrt(3.171) = 5.94 ns/m; delay over 0.120 m = 0.7128 ns.",
+        "lesson_ids": [
+          "pcb-design-fabrication-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-2:dielectric-select",
+      "type": "single_choice",
+      "prompt": "A 5 Gb/s differential link must keep insertion loss low and impedance stable. Which stackup decision is most defensible?",
+      "options": [
+        "Use the highest available dielectric constant to shrink the board",
+        "Use a low-loss laminate with a documented loss tangent and hold the dielectric thickness tolerance",
+        "Increase copper weight only, keeping the same laminate",
+        "Ignore dielectric loss because impedance is controlled"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Loss at high frequency is dominated by dielectric and copper loss, not by impedance alone.",
+        "solution": "Low loss tangent and controlled dielectric thickness address both attenuation and impedance stability; dielectric constant alone does not describe loss.",
+        "lesson_ids": [
+          "pcb-design-fabrication-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-2:stackup-symmetry",
+      "type": "multiple_select",
+      "prompt": "Which stackup practices reduce warp and impedance surprises? Select every correct item.",
+      "options": [
+        "Balance copper distribution about the board centre",
+        "Place every signal layer next to a reference plane",
+        "Use the thinnest available core everywhere to save height",
+        "State the target impedance and the nets it applies to",
+        "Let the fabricator choose any laminate without telling the designer"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Warp, reference continuity and documented intent are separate requirements.",
+        "solution": "Copper balance, adjacent references and a stated impedance table are all defensible; arbitrary thinning and silent laminate substitution are not.",
+        "lesson_ids": [
+          "pcb-design-fabrication-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-2:graph-microstrip-z0-vs-width",
+      "type": "graph",
+      "prompt": "The table lists measured microstrip impedance for five trace widths on the same stackup (er = 4.20, dielectric 0.200 mm, copper 0.035 mm). Plot each measured mean impedance against its width and enter the coordinates.",
+      "points": 3,
+      "objective_ids": [
+        "pcb-design-fabrication-2-objective-1"
+      ],
+      "graph_spec": {
+        "x_axis": {
+          "label": "Trace width (mm)",
+          "minimum": 0.1,
+          "maximum": 0.5
+        },
+        "y_axis": {
+          "label": "Characteristic impedance (ohm)",
+          "minimum": 30.0,
+          "maximum": 80.0
+        },
+        "points": [
+          {
+            "id": "w1",
+            "label": "width 0.150 mm"
+          },
+          {
+            "id": "w2",
+            "label": "width 0.200 mm"
+          },
+          {
+            "id": "w3",
+            "label": "width 0.250 mm"
+          },
+          {
+            "id": "w4",
+            "label": "width 0.300 mm"
+          },
+          {
+            "id": "w5",
+            "label": "width 0.400 mm"
+          }
+        ],
+        "observations": [
+          {
+            "id": "w1",
+            "x": 0.15,
+            "values": [
+              75.0538,
+              75.0538,
+              75.0538
+            ]
+          },
+          {
+            "id": "w2",
+            "x": 0.2,
+            "values": [
+              66.6212,
+              66.6212,
+              66.6212
+            ]
+          },
+          {
+            "id": "w3",
+            "x": 0.25,
+            "values": [
+              59.7676,
+              59.7676,
+              59.7676
+            ]
+          },
+          {
+            "id": "w4",
+            "x": 0.3,
+            "values": [
+              53.994,
+              53.994,
+              53.994
+            ]
+          },
+          {
+            "id": "w5",
+            "x": 0.4,
+            "values": [
+              44.6147,
+              44.6147,
+              44.6147
+            ]
+          }
+        ]
+      },
+      "solution_spec": {
+        "points": [
+          {
+            "id": "w1",
+            "x": 0.15,
+            "y": 75.05379925526509,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.5
+          },
+          {
+            "id": "w2",
+            "x": 0.2,
+            "y": 66.62120199997197,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.5
+          },
+          {
+            "id": "w3",
+            "x": 0.25,
+            "y": 59.76763325933636,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.5
+          },
+          {
+            "id": "w4",
+            "x": 0.3,
+            "y": 53.99398219135173,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.5
+          },
+          {
+            "id": "w5",
+            "x": 0.4,
+            "y": 44.614733364386225,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.5
+          }
+        ],
+        "rubric": [
+          {
+            "id": "w1_x",
+            "criterion": "Coordinate x of point w1 matches the measured value within tolerance.",
+            "points": 0.3,
+            "evidence": [
+              "width 0.150 mm",
+              "impedance 75.0538 ohm"
+            ]
+          },
+          {
+            "id": "w1_y",
+            "criterion": "Coordinate y of point w1 matches the measured value within tolerance.",
+            "points": 0.3,
+            "evidence": [
+              "width 0.150 mm",
+              "impedance 75.0538 ohm"
+            ]
+          },
+          {
+            "id": "w2_x",
+            "criterion": "Coordinate x of point w2 matches the measured value within tolerance.",
+            "points": 0.3,
+            "evidence": [
+              "width 0.200 mm",
+              "impedance 66.6212 ohm"
+            ]
+          },
+          {
+            "id": "w2_y",
+            "criterion": "Coordinate y of point w2 matches the measured value within tolerance.",
+            "points": 0.3,
+            "evidence": [
+              "width 0.200 mm",
+              "impedance 66.6212 ohm"
+            ]
+          },
+          {
+            "id": "w3_x",
+            "criterion": "Coordinate x of point w3 matches the measured value within tolerance.",
+            "points": 0.3,
+            "evidence": [
+              "width 0.250 mm",
+              "impedance 59.7676 ohm"
+            ]
+          },
+          {
+            "id": "w3_y",
+            "criterion": "Coordinate y of point w3 matches the measured value within tolerance.",
+            "points": 0.3,
+            "evidence": [
+              "width 0.250 mm",
+              "impedance 59.7676 ohm"
+            ]
+          },
+          {
+            "id": "w4_x",
+            "criterion": "Coordinate x of point w4 matches the measured value within tolerance.",
+            "points": 0.3,
+            "evidence": [
+              "width 0.300 mm",
+              "impedance 53.9940 ohm"
+            ]
+          },
+          {
+            "id": "w4_y",
+            "criterion": "Coordinate y of point w4 matches the measured value within tolerance.",
+            "points": 0.3,
+            "evidence": [
+              "width 0.300 mm",
+              "impedance 53.9940 ohm"
+            ]
+          },
+          {
+            "id": "w5_x",
+            "criterion": "Coordinate x of point w5 matches the measured value within tolerance.",
+            "points": 0.3,
+            "evidence": [
+              "width 0.400 mm",
+              "impedance 44.6147 ohm"
+            ]
+          },
+          {
+            "id": "w5_y",
+            "criterion": "Coordinate y of point w5 matches the measured value within tolerance.",
+            "points": 0.3,
+            "evidence": [
+              "width 0.400 mm",
+              "impedance 44.6147 ohm"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Each point's x is the width in the table and its y is the mean of the three measured impedance values.",
+        "solution": "Impedance falls from 59.77 ohm at 0.250 mm to 49.01 ohm at 0.350 mm and 40.31 ohm at 0.400 mm; narrower traces raise impedance.",
+        "lesson_ids": [
+          "pcb-design-fabrication-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-3:skew-ps",
+      "type": "numeric",
+      "prompt": "A differential pair in stripline (er = 3.60) has a 4.00 mm length mismatch. Calculate the resulting skew in picoseconds.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 25.31542407181835,
+        "unit": "",
+        "tolerance": 0.12657712035909174,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert length to metres, multiply by tpd in ns per metre, then convert nanoseconds to picoseconds.",
+        "solution": "tpd = 3.3356*sqrt(3.60) = 6.329 ns/m; skew = 0.004 * 6.329 ns = 25.32 ps.",
+        "lesson_ids": [
+          "pcb-design-fabrication-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A differential pair in stripline (er = 4.20) has a 6.00 mm length mismatch. Calculate the resulting skew in picoseconds.",
+            "solution_spec": {
+              "answer": 41.0156747699218,
+              "unit": "",
+              "tolerance": 0.205078373849609,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use the same tpd relation with the new dielectric constant.",
+              "solution": "tpd = 3.3356*sqrt(4.20) = 6.836 ns/m; skew = 0.006 * 6.836 ns = 41.02 ps.",
+              "lesson_ids": [
+                "pcb-design-fabrication-3"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A differential pair in stripline (er = 3.20) has a 3.00 mm length mismatch. Calculate the resulting skew in picoseconds.",
+            "solution_spec": {
+              "answer": 17.900708029795915,
+              "unit": "",
+              "tolerance": 0.08950354014897957,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute the delay per metre before scaling by length.",
+              "solution": "tpd = 3.3356*sqrt(3.20) = 5.967 ns/m; skew = 0.003 * 5.967 ns = 17.9 ps.",
+              "lesson_ids": [
+                "pcb-design-fabrication-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pcb-design-fabrication-3:length-budget-mm",
+      "type": "numeric",
+      "prompt": "A link allows 24 ps of skew and uses stripline with er = 3.60. Calculate the allowed length mismatch in millimetres.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.7921545271236115,
+        "unit": "mm",
+        "tolerance": 0.01896077263561806,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide the time budget in nanoseconds by tpd in nanoseconds per metre to get metres, then convert to millimetres.",
+        "solution": "Length = 0.024/6.329 m = 0.0037922 m = 3.792 mm.",
+        "lesson_ids": [
+          "pcb-design-fabrication-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-3:ipc2221-width",
+      "type": "numeric",
+      "prompt": "A 3.00 A trace on an external layer may rise 10 K. Using the IPC-2221 relation with k = 0.048 and 1.378 mil (1 oz) copper, calculate the minimum trace width in millimetres.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.366985265212914,
+        "unit": "mm",
+        "tolerance": 0.00683492632606457,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Solve for area in square mils first, then divide by copper thickness in mils and convert to millimetres.",
+        "solution": "Area = (3.00/(0.048*10^0.44))^(1/0.725) = 74.16 mil^2; width = 74.16/1.378 mil = 1.367 mm.",
+        "lesson_ids": [
+          "pcb-design-fabrication-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-3:return-path-select",
+      "type": "single_choice",
+      "prompt": "A 200 MHz clock must cross from a layer referenced to ground to a layer referenced to a split power plane. What is the most important action?",
+      "options": [
+        "Add a series resistor to slow the edge",
+        "Place a stitching via or a decoupling capacitor adjacent to the layer transition",
+        "Increase the trace width to reduce resistance",
+        "Route the clock through a connector to change reference"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "At high frequency the return current must be able to follow the signal with minimal loop area.",
+        "solution": "A nearby stitching via or capacitor lets return current move between the planes at the transition, keeping the loop small.",
+        "lesson_ids": [
+          "pcb-design-fabrication-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-3:routing-rules",
+      "type": "multiple_select",
+      "prompt": "Which routing decisions preserve the assumptions behind controlled impedance and matched delay? Select every correct item.",
+      "options": [
+        "Keep the intra-pair gap constant along the pair",
+        "Match physical length even when the via count differs",
+        "Route both traces of a pair over continuous reference",
+        "Meander the shorter trace to compensate a real asymmetry",
+        "Cross a plane split where the pair is tightly coupled"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Physical length equality does not guarantee delay equality, and a plane split breaks the reference.",
+        "solution": "Constant gap, continuous reference and deliberate compensation are correct; via-count mismatch and plane splits break the assumptions.",
+        "lesson_ids": [
+          "pcb-design-fabrication-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-3:symbolic-zdiff",
+      "type": "symbolic",
+      "prompt": "Write the differential impedance of a coupled pair in terms of the single-ended impedance Z0 and the coupling coefficient k.",
+      "points": 2,
+      "objective_ids": [
+        "pcb-design-fabrication-3-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "2*Z0*(1 - k)",
+        "variables": [
+          "Z0",
+          "k"
+        ],
+        "assumptions": {
+          "Z0": {
+            "positive": true
+          },
+          "k": {
+            "nonnegative": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "The differential impedance is twice the odd-mode impedance, and coupling reduces it.",
+        "solution": "Zdiff = 2*Z0*(1 - k); k = 0 gives 2*Z0 and strong coupling lowers the differential impedance.",
+        "lesson_ids": [
+          "pcb-design-fabrication-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-4:loop-pickup-uv",
+      "type": "numeric",
+      "prompt": "A 15 square centimetre cable loop sits in a 3.0 microtesla field at 50 Hz. Calculate the induced open-circuit voltage amplitude in microvolts. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.4137166941154071,
+        "unit": "",
+        "tolerance": 0.0070685834705770355,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert the area to square metres and use V = 2 pi f B A.",
+        "solution": "V = 2*pi*50*3.0 µT*1.5×10⁻³ m² = 1.414 µV.",
+        "lesson_ids": [
+          "pcb-design-fabrication-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-4:ground-bounce-v",
+      "type": "numeric",
+      "prompt": "A shared return path has 1.5 nH of inductance and carries a 0.30 A per nanosecond current step. Calculate the ground bounce voltage in volts.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.44999999999999996,
+        "unit": "V",
+        "tolerance": 0.00225,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use V = L di/dt with di/dt expressed in amperes per second.",
+        "solution": "V = 1.5 nH * 0.30 A/ns = 0.45 V between the two ground points.",
+        "lesson_ids": [
+          "pcb-design-fabrication-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-4:skin-depth-um",
+      "type": "numeric",
+      "prompt": "Calculate the skin depth in copper at 100 MHz in micrometres, using conductivity 5.8×10⁷ S/m and free-space permeability.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 6.608549310080563,
+        "unit": "μm",
+        "tolerance": 0.03304274655040282,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use delta = sqrt(1/(pi f mu sigma)) with SI units.",
+        "solution": "delta = 6.609 µm, so 35 µm foil is several skin depths thick.",
+        "lesson_ids": [
+          "pcb-design-fabrication-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-4:shielding-db",
+      "type": "numeric",
+      "prompt": "A 35 micrometre copper shield is used at 100 MHz where the skin depth is 6.61 micrometres. Calculate the absorption loss in decibels.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 46.00253183195116,
+        "unit": "",
+        "tolerance": 0.2300126591597558,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use 8.686 times thickness divided by skin depth.",
+        "solution": "SE = 8.686 * 35 µm/6.61 µm = 46 dB; apertures usually dominate the real enclosure.",
+        "lesson_ids": [
+          "pcb-design-fabrication-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-4:plane-split-select",
+      "type": "single_choice",
+      "prompt": "A fast signal crosses a slot in its reference plane. Which consequence is most direct?",
+      "options": [
+        "The trace resistance rises and the signal attenuates at DC",
+        "Return current detours around the slot, enlarging the loop area and increasing emissions",
+        "The characteristic impedance becomes exactly 50 ohm",
+        "The plane slot improves isolation between adjacent traces"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Return current follows the path of least inductance, which is directly beneath the trace.",
+        "solution": "A slot forces the return current to detour, enlarging the loop and turning the board into an unintended radiator.",
+        "lesson_ids": [
+          "pcb-design-fabrication-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-4:emi-mitigation",
+      "type": "multiple_select",
+      "prompt": "Which measures address radiated emissions from a switching converter? Select every correct item.",
+      "options": [
+        "Shrink the input capacitor and switch-node loop area",
+        "Route the switch node away from connectors and cables",
+        "Add a long unshielded cable to move the noise outside the enclosure",
+        "Provide a continuous return plane under the converter",
+        "Rely on a metal enclosure with large unshielded apertures"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Loop area and return continuity are the primary levers.",
+        "solution": "Small hot loops, distance from cables and continuous returns reduce emissions; apertures and long cables make them worse.",
+        "lesson_ids": [
+          "pcb-design-fabrication-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-5:ztarget-mohm",
+      "type": "numeric",
+      "prompt": "A 1.20 V rail allows 3.0 percent ripple and must supply a 1.50 A transient. Calculate the target PDN impedance in ohms.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.023999999999999997,
+        "unit": "Ω",
+        "tolerance": 0.00011999999999999999,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide the allowed ripple voltage by the transient current.",
+        "solution": "Z = 1.20*0.030/1.50 = 0.024 Ω, that is 24.0 mΩ.",
+        "lesson_ids": [
+          "pcb-design-fabrication-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A 1.00 V rail allows 5.0 percent ripple and must supply a 2.00 A transient. Calculate the target PDN impedance in ohms.",
+            "solution_spec": {
+              "answer": 0.025,
+              "unit": "Ω",
+              "tolerance": 0.000125,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply rail voltage by allowed fraction, then divide by current.",
+              "solution": "Z = 1.00*0.050/2.00 = 0.025 Ω, that is 25.0 mΩ.",
+              "lesson_ids": [
+                "pcb-design-fabrication-5"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A 1.80 V rail allows 4.0 percent ripple and must supply a 3.00 A transient. Calculate the target PDN impedance in ohms.",
+            "solution_spec": {
+              "answer": 0.024000000000000004,
+              "unit": "Ω",
+              "tolerance": 0.00012000000000000002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use the same ratio with the new rail and transient.",
+              "solution": "Z = 1.80*0.040/3.00 = 0.024 Ω, that is 24.0 mΩ.",
+              "lesson_ids": [
+                "pcb-design-fabrication-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pcb-design-fabrication-5:srf-mhz",
+      "type": "numeric",
+      "prompt": "A 100 nF capacitor has 0.90 nH of mounted inductance. Calculate its self-resonant frequency in kilohertz.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 16776.40403482901,
+        "unit": "kHz",
+        "tolerance": 83.88202017414505,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use f = 1/(2 pi sqrt(L C)) with henries and farads.",
+        "solution": "f = 1/(2*pi*sqrt(0.90 nH * 100 nF)) = 16776.4040 kHz, that is 16.78 MHz.",
+        "lesson_ids": [
+          "pcb-design-fabrication-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-5:cmin-uf",
+      "type": "numeric",
+      "prompt": "A 1.50 A transient lasts 80 ns and 30 mV of droop is allowed. Calculate the minimum bulk capacitance in microfarads. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 4.000000000000001,
+        "unit": "",
+        "tolerance": 0.020000000000000004,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use C = I times delta t divided by allowed droop.",
+        "solution": "C = 1.50 A * 80 ns / 0.030 V = 4.00 µF, ignoring ESR and inductance.",
+        "lesson_ids": [
+          "pcb-design-fabrication-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-5:esr-droop-mv",
+      "type": "numeric",
+      "prompt": "A 1.50 A transient flows through a capacitor bank with 4.0 milliohms of effective ESR. Calculate the resistive droop in millivolts.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 6.0,
+        "unit": "mV",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Droop is current times ESR.",
+        "solution": "V = 1.50*0.004 = 0.006 V = 6.0 mV.",
+        "lesson_ids": [
+          "pcb-design-fabrication-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-5:cap-placement-select",
+      "type": "single_choice",
+      "prompt": "Where should the smallest, highest-frequency decoupling capacitor be placed?",
+      "options": [
+        "Near the voltage regulator output, regardless of load position",
+        "At the load pins with short via connections to the plane pair",
+        "At the board edge to radiate less",
+        "Anywhere on the same net because the plane is equipotential at all frequencies"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Above a few megahertz the plane is not equipotential and the loop inductance matters.",
+        "solution": "Smallest capacitors belong at the load pins with multiple short vias, because the loop from capacitor to load sets the high-frequency impedance.",
+        "lesson_ids": [
+          "pcb-design-fabrication-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-5:pi-practices",
+      "type": "multiple_select",
+      "prompt": "Which practices improve a power distribution network? Select every correct item.",
+      "options": [
+        "Place bulk capacitance near the regulator and small capacitors at the load",
+        "Use several vias per capacitor pad to reduce mounting inductance",
+        "Rely on one large capacitor for all frequencies",
+        "Keep a continuous return plane under the capacitor-to-load path",
+        "Assume the target impedance holds to any frequency"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Mounting inductance and frequency dependence decide real PDN behaviour.",
+        "solution": "Distributed capacitance, multiple vias and continuous returns help; a single capacitor and a frequency-independent assumption do not.",
+        "lesson_ids": [
+          "pcb-design-fabrication-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-5:pdn-candidate-table",
+      "type": "data_interpretation",
+      "prompt": "Two PDN options are compared for a 1.20 V rail with 3.0 percent allowed ripple and a 1.50 A transient. Option 1 uses four 100 nF capacitors with 0.90 nH each and 4.0 milliohm ESR. Option 2 uses one 10 uF capacitor with 3.0 nH and 8.0 milliohm ESR. Compute the target impedance and the ESR droop for option 1, then choose the option whose parallel bank better supports high-frequency transients.",
+      "points": 3,
+      "objective_ids": [
+        "pcb-design-fabrication-5-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "z_target",
+          "type": "numeric",
+          "prompt": "Target PDN impedance in ohms.",
+          "unit": "Ω",
+          "points": 1
+        },
+        {
+          "id": "droop1",
+          "type": "numeric",
+          "prompt": "Resistive droop of option 1 in millivolts.",
+          "unit": "mV",
+          "points": 1
+        },
+        {
+          "id": "choose",
+          "type": "single_choice",
+          "prompt": "Which option better supports high-frequency transients?",
+          "options": [
+            "Option 1",
+            "Option 2"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "z_target",
+            "type": "numeric",
+            "answer": 0.024,
+            "unit": "Ω",
+            "tolerance": 0.00012,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "droop1",
+            "type": "numeric",
+            "answer": 1.5,
+            "unit": "mV",
+            "tolerance": 0.0075,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "choose",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Parallel capacitors divide ESR and inductance; four small parts resonate higher than one large part.",
+        "solution": "Target impedance is 0.024 Ω, that is 24.0 mΩ. Option 1 ESR is 4.0/4 = 1.0 mΩ and droop is 1.5 mV, and its parallel bank resonates well above option 2, so option 1 is chosen.",
+        "lesson_ids": [
+          "pcb-design-fabrication-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-6:annular-ring",
+      "type": "numeric",
+      "prompt": "A via has a 0.60 mm pad and a 0.30 mm finished hole. Calculate the nominal annular ring in millimetres.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.15,
+        "unit": "mm",
+        "tolerance": 0.00075,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Halve the difference between pad diameter and hole diameter.",
+        "solution": "ring = (0.60 - 0.30)/2 = 0.150 mm.",
+        "lesson_ids": [
+          "pcb-design-fabrication-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A via has a 0.65 mm pad and a 0.30 mm finished hole. Calculate the nominal annular ring in millimetres.",
+            "solution_spec": {
+              "answer": 0.17500000000000002,
+              "unit": "mm",
+              "tolerance": 0.0008750000000000001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Halve the diameter difference.",
+              "solution": "ring = (0.65 - 0.30)/2 = 0.175 mm.",
+              "lesson_ids": [
+                "pcb-design-fabrication-6"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A via has a 0.70 mm pad and a 0.35 mm finished hole. Calculate the nominal annular ring in millimetres.",
+            "solution_spec": {
+              "answer": 0.175,
+              "unit": "mm",
+              "tolerance": 0.0008749999999999999,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Halve the diameter difference with the new values.",
+              "solution": "ring = (0.70 - 0.35)/2 = 0.175 mm.",
+              "lesson_ids": [
+                "pcb-design-fabrication-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pcb-design-fabrication-6:guaranteed-ring",
+      "type": "numeric",
+      "prompt": "A via has a 0.60 mm pad and a 0.30 mm hole. The fabricator allows 0.050 mm of drill tolerance and 0.025 mm of registration error. Calculate the guaranteed annular ring in millimetres.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.07499999999999998,
+        "unit": "mm",
+        "tolerance": 0.0003749999999999999,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Subtract both tolerances from the nominal ring.",
+        "solution": "ring = 0.150 - 0.050 - 0.025 = 0.075 mm, which leaves no margin at a 0.075 mm minimum.",
+        "lesson_ids": [
+          "pcb-design-fabrication-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-6:mask-web",
+      "type": "numeric",
+      "prompt": "A land pattern has 0.50 mm pitch, 0.25 mm pads and 0.05 mm mask expansion on each side. Calculate the solder mask web width in millimetres.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.15,
+        "unit": "mm",
+        "tolerance": 0.00075,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Subtract the pad width and both mask expansions from the pitch.",
+        "solution": "web = 0.50 - 0.25 - 0.10 = 0.15 mm.",
+        "lesson_ids": [
+          "pcb-design-fabrication-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-6:dfm-classify",
+      "type": "single_choice",
+      "prompt": "A design passes the fabricator's DRC and has a 0.075 mm guaranteed annular ring against a 0.075 mm shop minimum. How should this be described?",
+      "options": [
+        "Comfortable margin because the DRC passed",
+        "Zero-margin geometry that should be widened before release",
+        "A violation that always makes the board unmanufacturable",
+        "An issue only for impedance-controlled nets"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "A pass at exactly the minimum is not margin.",
+        "solution": "Passing DRC at the exact minimum leaves no room for process drift, so the pad or hole should change before release.",
+        "lesson_ids": [
+          "pcb-design-fabrication-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-6:fab-questions",
+      "type": "multiple_select",
+      "prompt": "Which questions belong in a fabrication capability review? Select every correct item.",
+      "options": [
+        "What is the guaranteed annular ring after drill and registration tolerance",
+        "What is the minimum solder mask web the process can hold",
+        "What is the fabricator's favourite colour",
+        "Which copper weights are available for inner layers",
+        "Whether the design can tolerate a documented laminate substitution"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Ask about process limits and substitution tolerance, not preferences.",
+        "solution": "Ring, mask web, copper availability and laminate substitution all change yield or electrical behaviour; favourite colour does not.",
+        "lesson_ids": [
+          "pcb-design-fabrication-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-6:dfm-review",
+      "type": "structured",
+      "prompt": "A four-layer board is reviewed before release. Decide each DFM question and justify it from the numbers supplied.",
+      "points": 4,
+      "objective_ids": [
+        "pcb-design-fabrication-6-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "ring",
+          "type": "single_choice",
+          "prompt": "The via has a 0.60 mm pad, 0.30 mm hole, 0.050 mm drill tolerance and 0.025 mm registration against a 0.075 mm minimum. What decision follows?",
+          "options": [
+            "Accept as is",
+            "Widen the pad to 0.65 mm",
+            "Shrink the hole to 0.25 mm"
+          ],
+          "points": 1
+        },
+        {
+          "id": "web",
+          "type": "single_choice",
+          "prompt": "The fine-pitch land has 0.40 mm pitch, 0.25 mm pads and 0.05 mm mask expansion, giving a 0.05 mm web against a 0.10 mm minimum. What decision follows?",
+          "options": [
+            "Accept as is",
+            "Reduce the mask expansion or pad width",
+            "Increase the pitch"
+          ],
+          "points": 1
+        },
+        {
+          "id": "stack",
+          "type": "single_choice",
+          "prompt": "The stackup is asymmetric with all signal layers on the top half. What decision follows?",
+          "options": [
+            "Accept as is",
+            "Rebalance copper about the centre",
+            "Thicken the board"
+          ],
+          "points": 1
+        },
+        {
+          "id": "impedance",
+          "type": "single_choice",
+          "prompt": "The drawing says 50 ohm but names no nets. What decision follows?",
+          "options": [
+            "Accept as is",
+            "Name the controlled-impedance nets in the release",
+            "Remove the impedance requirement"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ring",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "web",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "stack",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "impedance",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "ring",
+            "criterion": "The annular ring decision follows from guaranteed ring arithmetic.",
+            "points": 1,
+            "evidence": [
+              "0.150 mm nominal minus 0.075 mm of tolerance gives 0.075 mm",
+              "zero margin at the shop minimum"
+            ]
+          },
+          {
+            "id": "web",
+            "criterion": "The mask web decision follows from the web arithmetic.",
+            "points": 1,
+            "evidence": [
+              "0.40 - 0.25 - 0.10 = 0.05 mm",
+              "below the 0.10 mm process minimum"
+            ]
+          },
+          {
+            "id": "stack",
+            "criterion": "The stackup decision follows from mechanical symmetry.",
+            "points": 1,
+            "evidence": [
+              "copper imbalance causes warp during reflow",
+              "balanced build-up reduces bow"
+            ]
+          },
+          {
+            "id": "impedance",
+            "criterion": "The impedance decision follows from release clarity.",
+            "points": 1,
+            "evidence": [
+              "an unnamed net cannot be tested or adjusted",
+              "coupon testing needs the net list"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare each computed number with the stated shop minimum before choosing.",
+        "solution": "Ring is 0.075 mm against a 0.075 mm minimum, so the pad should grow. The web is 0.05 mm against 0.10 mm, so the mask expansion or pad width must change. Asymmetric copper should be rebalanced, and the controlled nets must be named.",
+        "lesson_ids": [
+          "pcb-design-fabrication-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-7:area-ratio",
+      "type": "numeric",
+      "prompt": "A stencil aperture is 0.45 mm by 0.25 mm on a 0.120 mm stencil. Calculate the aperture area ratio.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.6696428571428572,
+        "unit": "ratio",
+        "tolerance": 0.003348214285714286,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Area ratio is aperture area divided by wall area, which is perimeter times thickness.",
+        "solution": "AR = (0.45*0.25)/(2*(0.45+0.25)*0.120) = 0.1125/0.168 = 0.6696.",
+        "lesson_ids": [
+          "pcb-design-fabrication-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-7:pad-length",
+      "type": "numeric",
+      "prompt": "A gull-wing lead has a 0.60 mm contact length. The land pattern uses a 0.25 mm toe extension and a 0.15 mm heel extension. Calculate the pad length in millimetres.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.0,
+        "unit": "mm",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Add the lead contact length to both extensions.",
+        "solution": "L = 0.60 + 0.25 + 0.15 = 1.00 mm.",
+        "lesson_ids": [
+          "pcb-design-fabrication-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-7:courtyard-purpose",
+      "type": "single_choice",
+      "prompt": "What does the courtyard of a footprint define?",
+      "options": [
+        "The copper area available for the part",
+        "The keep-out area that prevents physical collision with neighbouring parts",
+        "The solder paste volume",
+        "The component's thermal resistance"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Courtyards are about mechanical clearance, not electrical or thermal behaviour.",
+        "solution": "The courtyard bounds the space the placed part occupies, so overlapping courtyards signal a collision risk.",
+        "lesson_ids": [
+          "pcb-design-fabrication-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-7:library-governance",
+      "type": "multiple_select",
+      "prompt": "Which practices belong in a controlled footprint library? Select every correct item.",
+      "options": [
+        "A unique identifier, datasheet revision and verification record per part",
+        "Editing a released footprint in place when a dimension changes",
+        "A naming convention that encodes package, pin count and density level",
+        "A printed-and-measured check against the datasheet land pattern",
+        "Assuming a vendor library is correct because it is widely used"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Control means traceable revisions and independent verification.",
+        "solution": "Identifiers, naming conventions and measured verification are controlled practice; in-place edits and unverified vendor libraries are not.",
+        "lesson_ids": [
+          "pcb-design-fabrication-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-7:footprint-audit-table",
+      "type": "data_interpretation",
+      "prompt": "A footprint audit covers two parts. Part A has a 0.45 mm by 0.25 mm paste aperture on a 0.120 mm stencil. Part B has a 0.60 mm lead contact, a 0.25 mm toe extension and a 0.15 mm heel extension. Compute the two quantities and choose the correct verdict for part A given a 0.66 area-ratio guideline.",
+      "points": 3,
+      "objective_ids": [
+        "pcb-design-fabrication-7-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "ar_a",
+          "type": "numeric",
+          "prompt": "Area ratio of the part A paste aperture.",
+          "unit": "ratio",
+          "points": 1
+        },
+        {
+          "id": "len_b",
+          "type": "numeric",
+          "prompt": "Pad length for part B in millimetres.",
+          "unit": "mm",
+          "points": 1
+        },
+        {
+          "id": "verdict",
+          "type": "single_choice",
+          "prompt": "What is the correct verdict for part A?",
+          "options": [
+            "Below guideline, redesign the aperture or stencil",
+            "Comfortably above guideline",
+            "Cannot be evaluated"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ar_a",
+            "type": "numeric",
+            "answer": 0.6696428571428572,
+            "unit": "ratio",
+            "tolerance": 0.003348214285714286,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "len_b",
+            "type": "numeric",
+            "answer": 1.0,
+            "unit": "mm",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "verdict",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute the area ratio and compare with 0.66, then add contact length and extensions.",
+        "solution": "Part A area ratio is 0.670, which just clears the 0.66 guideline and should be treated as marginal; part B pad length is 1.00 mm.",
+        "lesson_ids": [
+          "pcb-design-fabrication-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-8:bom-per-board",
+      "type": "numeric",
+      "prompt": "A 250-board build orders 500 pieces at 0.0420 each, 300 pieces at 0.3800 each and 1000 pieces at 0.0075 each. Calculate the per-board material cost.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.57,
+        "unit": "",
+        "tolerance": 0.0028499999999999997,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum the extended line costs, then divide by the build quantity.",
+        "solution": "Total = 21.00 + 114.00 + 7.50 = 142.50; per board = 142.50/250 = 0.57.",
+        "lesson_ids": [
+          "pcb-design-fabrication-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-8:copper-um-2oz",
+      "type": "numeric",
+      "prompt": "Finished copper of 2 oz per square foot corresponds to what thickness in micrometres, using 34.8 micrometres per ounce?",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 69.6,
+        "unit": "μm",
+        "tolerance": 0.348,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply the ounce value by 34.8 micrometres.",
+        "solution": "t = 2*34.8 = 69.6 um, consistent with a 0.070 mm stackup entry.",
+        "lesson_ids": [
+          "pcb-design-fabrication-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-8:panel-count",
+      "type": "numeric",
+      "prompt": "A 300 mm by 200 mm panel has 5 mm rails on every edge. Each board is 80 mm by 60 mm. Calculate how many boards fit on the panel using a simple grid. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 9,
+        "unit": "",
+        "tolerance": 0.045,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Subtract the rails from both panel dimensions, then take the floor of each quotient and multiply.",
+        "solution": "Usable panel is 290 mm by 190 mm; floor(290/80) = 3 and floor(190/60) = 3, so 9 boards fit.",
+        "lesson_ids": [
+          "pcb-design-fabrication-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-8:release-completeness",
+      "type": "single_choice",
+      "prompt": "An assembly house receives Gerber files and a centroid file but no BOM with manufacturer part numbers. What is the most accurate description?",
+      "options": [
+        "The package is complete because Gerbers define the copper",
+        "The package is incomplete because parts cannot be sourced or verified",
+        "The package is complete if the schematic is also emailed later",
+        "The package is complete because the centroid file lists values"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Assembly needs identifiable parts, not just geometry.",
+        "solution": "Without manufacturer part numbers the assembly house cannot order or verify parts, so the release is incomplete.",
+        "lesson_ids": [
+          "pcb-design-fabrication-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-8:fab-note-contents",
+      "type": "multiple_select",
+      "prompt": "Which items belong in a fabrication drawing or note set? Select every correct item.",
+      "options": [
+        "Stackup with material and thickness",
+        "Impedance table naming the controlled nets",
+        "Surface finish and solder mask specification",
+        "A list of the designer's preferred suppliers",
+        "Board outline and thickness tolerance"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "The drawing communicates manufacturing intent.",
+        "solution": "Stackup, impedance table, finish and outline all express intent; supplier preferences are commercial, not fabrication data.",
+        "lesson_ids": [
+          "pcb-design-fabrication-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-9:preheat-rate",
+      "type": "numeric",
+      "prompt": "A reflow profile ramps from 25 C to 150 C in 60 s. Calculate the average pre-heat rate in K per second.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.0833333333333335,
+        "unit": "K/s",
+        "tolerance": 0.010416666666666668,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide the temperature change by the elapsed time.",
+        "solution": "R = (150 - 25)/60 = 2.08 K/s.",
+        "lesson_ids": [
+          "pcb-design-fabrication-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-9:tj-estimate",
+      "type": "numeric",
+      "prompt": "A 1.20 W part with 45 K/W junction-to-ambient resistance operates in 25 C air. Calculate the junction temperature in degrees Celsius. Enter the numerical value only. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 79.0,
+        "unit": "",
+        "tolerance": 0.395,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Add the ambient temperature to the product of power and thermal resistance.",
+        "solution": "Tj = 25 + 1.20*45 = 79 C.",
+        "lesson_ids": [
+          "pcb-design-fabrication-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-9:paste-volume",
+      "type": "numeric",
+      "prompt": "A 2.00 mm by 2.00 mm thermal pad uses a 0.120 mm stencil at 60 percent paste coverage. Calculate the paste volume in cubic millimetres.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.288,
+        "unit": "mm^3",
+        "tolerance": 0.0014399999999999999,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply coverage, pad area and stencil thickness.",
+        "solution": "V = 0.60*4.00*0.120 = 0.288 mm^3.",
+        "lesson_ids": [
+          "pcb-design-fabrication-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-9:stencil-select",
+      "type": "single_choice",
+      "prompt": "A fine-pitch land pattern has an area ratio of 0.60 against a 0.66 guideline. Which change is most appropriate?",
+      "options": [
+        "Increase stencil thickness to push more paste",
+        "Reduce stencil thickness or enlarge the aperture to raise the area ratio",
+        "Increase reflow peak temperature by 30 C",
+        "Add more flux to the paste"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Area ratio depends on aperture size and stencil thickness.",
+        "solution": "Thinning the stencil or enlarging the aperture raises the area ratio; neither hotter reflow nor extra flux changes paste release geometry.",
+        "lesson_ids": [
+          "pcb-design-fabrication-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-9:hand-solder-practice",
+      "type": "multiple_select",
+      "prompt": "Which statements describe defensible hand soldering practice? Select every correct item.",
+      "options": [
+        "Heat the pad and lead together until both reach soldering temperature",
+        "Heat only the solder until it flows onto a cold pad",
+        "Use flux appropriate to the alloy and clean residue when required",
+        "Inspect the joint rather than assuming a shiny blob is a connection",
+        "Reflow leadless packages without preheat"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Joint formation requires both surfaces at temperature and inspection.",
+        "solution": "Heating the work, using appropriate flux and inspecting the joint are correct; heating only solder and skipping preheat are common failure modes.",
+        "lesson_ids": [
+          "pcb-design-fabrication-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-9:graph-reflow-profile",
+      "type": "graph",
+      "prompt": "A thermocouple recorded the reflow profile at five times. The table lists each time and three repeat temperature readings. Plot the mean temperature against time and enter the coordinates.",
+      "points": 3,
+      "objective_ids": [
+        "pcb-design-fabrication-9-objective-1"
+      ],
+      "graph_spec": {
+        "x_axis": {
+          "label": "Time in profile (s)",
+          "minimum": 0.0,
+          "maximum": 180.0
+        },
+        "y_axis": {
+          "label": "Measured temperature (C)",
+          "minimum": 0.0,
+          "maximum": 250.0
+        },
+        "points": [
+          {
+            "id": "t1",
+            "label": "time 30 s"
+          },
+          {
+            "id": "t2",
+            "label": "time 60 s"
+          },
+          {
+            "id": "t3",
+            "label": "time 90 s"
+          },
+          {
+            "id": "t4",
+            "label": "time 120 s"
+          },
+          {
+            "id": "t5",
+            "label": "time 150 s"
+          }
+        ],
+        "observations": [
+          {
+            "id": "t1",
+            "x": 30,
+            "values": [
+              24.8,
+              25.0,
+              25.2
+            ]
+          },
+          {
+            "id": "t2",
+            "x": 60,
+            "values": [
+              104.8,
+              105.0,
+              105.2
+            ]
+          },
+          {
+            "id": "t3",
+            "x": 90,
+            "values": [
+              149.8,
+              150.0,
+              150.2
+            ]
+          },
+          {
+            "id": "t4",
+            "x": 120,
+            "values": [
+              177.8,
+              178.0,
+              178.2
+            ]
+          },
+          {
+            "id": "t5",
+            "x": 150,
+            "values": [
+              204.8,
+              205.0,
+              205.2
+            ]
+          }
+        ]
+      },
+      "solution_spec": {
+        "points": [
+          {
+            "id": "t1",
+            "x": 30,
+            "y": 25.0,
+            "x_tolerance": 0.5,
+            "y_tolerance": 1.0
+          },
+          {
+            "id": "t2",
+            "x": 60,
+            "y": 105.0,
+            "x_tolerance": 0.5,
+            "y_tolerance": 1.0
+          },
+          {
+            "id": "t3",
+            "x": 90,
+            "y": 150.0,
+            "x_tolerance": 0.5,
+            "y_tolerance": 1.0
+          },
+          {
+            "id": "t4",
+            "x": 120,
+            "y": 178.0,
+            "x_tolerance": 0.5,
+            "y_tolerance": 1.0
+          },
+          {
+            "id": "t5",
+            "x": 150,
+            "y": 205.0,
+            "x_tolerance": 0.5,
+            "y_tolerance": 1.0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "t1_x",
+            "criterion": "Coordinate x of point t1 matches the recorded value within tolerance.",
+            "points": 0.3,
+            "evidence": [
+              "time 30 s",
+              "temperature 25.0 C"
+            ]
+          },
+          {
+            "id": "t1_y",
+            "criterion": "Coordinate y of point t1 matches the recorded value within tolerance.",
+            "points": 0.3,
+            "evidence": [
+              "time 30 s",
+              "temperature 25.0 C"
+            ]
+          },
+          {
+            "id": "t2_x",
+            "criterion": "Coordinate x of point t2 matches the recorded value within tolerance.",
+            "points": 0.3,
+            "evidence": [
+              "time 60 s",
+              "temperature 105.0 C"
+            ]
+          },
+          {
+            "id": "t2_y",
+            "criterion": "Coordinate y of point t2 matches the recorded value within tolerance.",
+            "points": 0.3,
+            "evidence": [
+              "time 60 s",
+              "temperature 105.0 C"
+            ]
+          },
+          {
+            "id": "t3_x",
+            "criterion": "Coordinate x of point t3 matches the recorded value within tolerance.",
+            "points": 0.3,
+            "evidence": [
+              "time 90 s",
+              "temperature 150.0 C"
+            ]
+          },
+          {
+            "id": "t3_y",
+            "criterion": "Coordinate y of point t3 matches the recorded value within tolerance.",
+            "points": 0.3,
+            "evidence": [
+              "time 90 s",
+              "temperature 150.0 C"
+            ]
+          },
+          {
+            "id": "t4_x",
+            "criterion": "Coordinate x of point t4 matches the recorded value within tolerance.",
+            "points": 0.3,
+            "evidence": [
+              "time 120 s",
+              "temperature 178.0 C"
+            ]
+          },
+          {
+            "id": "t4_y",
+            "criterion": "Coordinate y of point t4 matches the recorded value within tolerance.",
+            "points": 0.3,
+            "evidence": [
+              "time 120 s",
+              "temperature 178.0 C"
+            ]
+          },
+          {
+            "id": "t5_x",
+            "criterion": "Coordinate x of point t5 matches the recorded value within tolerance.",
+            "points": 0.3,
+            "evidence": [
+              "time 150 s",
+              "temperature 205.0 C"
+            ]
+          },
+          {
+            "id": "t5_y",
+            "criterion": "Coordinate y of point t5 matches the recorded value within tolerance.",
+            "points": 0.3,
+            "evidence": [
+              "time 150 s",
+              "temperature 205.0 C"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Each point's x is the recorded time and its y is the mean of the three repeat readings.",
+        "solution": "The mean profile rises from 25 C at 30 s to 150 C at 90 s and 205 C at 150 s, giving a pre-heat slope of about 2.1 K/s.",
+        "lesson_ids": [
+          "pcb-design-fabrication-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-10:expected-current-ma",
+      "type": "numeric",
+      "prompt": "A 5.00 V board dissipates 0.75 W. Calculate the expected supply current in milliamperes.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 150.0,
+        "unit": "mA",
+        "tolerance": 0.75,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Current is power divided by voltage.",
+        "solution": "I = 0.75/5.00 = 0.150 A = 150 mA.",
+        "lesson_ids": [
+          "pcb-design-fabrication-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A 12.0 V board dissipates 2.40 W. Calculate the expected supply current in milliamperes.",
+            "solution_spec": {
+              "answer": 199.99999999999997,
+              "unit": "mA",
+              "tolerance": 0.9999999999999999,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide power by rail voltage.",
+              "solution": "I = 2.40/12.0 = 0.200 A = 200 mA.",
+              "lesson_ids": [
+                "pcb-design-fabrication-10"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A 1.20 V board dissipates 3.60 W. Calculate the expected supply current in milliamperes.",
+            "solution_spec": {
+              "answer": 3000.0,
+              "unit": "mA",
+              "tolerance": 15.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide power by rail voltage.",
+              "solution": "I = 3.60/1.20 = 3.00 A = 3000 mA.",
+              "lesson_ids": [
+                "pcb-design-fabrication-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pcb-design-fabrication-10:cable-droop-v",
+      "type": "numeric",
+      "prompt": "A 0.50 A load is fed through a cable whose loop resistance is 0.35 ohm. Calculate the voltage drop in volts.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.175,
+        "unit": "V",
+        "tolerance": 0.0008749999999999999,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Drop is current times loop resistance.",
+        "solution": "V = 0.50*0.35 = 0.175 V, which moves a 5.00 V rail outside a 2 percent window.",
+        "lesson_ids": [
+          "pcb-design-fabrication-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-10:inrush-mj",
+      "type": "numeric",
+      "prompt": "A 1000 microfarad bulk capacitor is charged to 12.0 V. Calculate the stored energy in joules.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.07200000000000001,
+        "unit": "J",
+        "tolerance": 0.00036,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use E = 0.5 C V squared and convert joules to millijoules.",
+        "solution": "E = 0.5*1000e-6*144 = 0.072 J, which is 72 mJ.",
+        "lesson_ids": [
+          "pcb-design-fabrication-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-10:bring-up-sequence",
+      "type": "single_choice",
+      "prompt": "What is the most defensible first step before applying power to a new board?",
+      "options": [
+        "Set the supply to full current and full voltage to test everything at once",
+        "Check rail-to-ground and rail-to-rail resistance unpowered, then set a current limit near twice the expected draw",
+        "Connect the most expensive peripheral first",
+        "Apply power and watch for smoke"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Unpowered checks and a conservative current limit protect both the board and the evidence.",
+        "solution": "Unpowered resistance checks catch shorts, and a current limit near twice the expected current turns a fault into a measurable event.",
+        "lesson_ids": [
+          "pcb-design-fabrication-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-10:debug-instrumentation",
+      "type": "multiple_select",
+      "prompt": "Which records make a bring-up log reproducible? Select every correct item.",
+      "options": [
+        "Board serial number, date and ambient temperature",
+        "Instrument settings such as current limit and probe type",
+        "Measured value and expected value for each test point",
+        "A single aggregate pass or fail per board",
+        "What was changed between measurements"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Reproducibility needs conditions, expectations and changes.",
+        "solution": "Identification, settings, expected-versus-measured pairs and change notes make the log reproducible; an aggregate verdict does not.",
+        "lesson_ids": [
+          "pcb-design-fabrication-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-10:bring-up-triage",
+      "type": "structured",
+      "prompt": "A board is powered for the first time with a 300 mA limit on a 5.00 V rail. Choose the most defensible interpretation and next action for each observation.",
+      "points": 4,
+      "objective_ids": [
+        "pcb-design-fabrication-10-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "idle",
+          "type": "single_choice",
+          "prompt": "The board draws 30 mA and the 3.30 V rail reads 3.28 V. What is the best next action?",
+          "options": [
+            "Declare a short circuit",
+            "Proceed to check the digital section and clock",
+            "Increase the current limit to 3 A"
+          ],
+          "points": 1
+        },
+        {
+          "id": "limit",
+          "type": "single_choice",
+          "prompt": "The supply sits at the 300 mA limit with the rail at 1.10 V. What is the best next action?",
+          "options": [
+            "Remove power and look for a short or reversed part",
+            "Raise the limit until the rail reaches 5.00 V",
+            "Assume the regulator is fine"
+          ],
+          "points": 1
+        },
+        {
+          "id": "droop",
+          "type": "single_choice",
+          "prompt": "The board draws 0.50 A and the rail reads 4.83 V at the board while the supply shows 5.00 V. What is the most likely cause?",
+          "options": [
+            "Regulator failure",
+            "Cable and connector resistance",
+            "Wrong capacitor value"
+          ],
+          "points": 1
+        },
+        {
+          "id": "clock",
+          "type": "single_choice",
+          "prompt": "The 25 MHz clock measures 20 MHz with 1.4 ns edges on a 350 MHz scope. What is the most defensible conclusion?",
+          "options": [
+            "The oscillator is out of specification",
+            "The measurement may be loading the node and limiting bandwidth, so re-measure with a low-capacitance probe",
+            "The board is defective"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "idle",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "limit",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "droop",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "clock",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "idle",
+            "criterion": "The idle reading is consistent with a healthy unclocked board.",
+            "points": 1,
+            "evidence": [
+              "30 mA at 5 V is 0.15 W",
+              "3.28 V is within 1 percent of 3.30 V"
+            ]
+          },
+          {
+            "id": "limit",
+            "criterion": "A collapsed rail at the current limit indicates a fault path.",
+            "points": 1,
+            "evidence": [
+              "the limit is being consumed",
+              "the rail cannot reach regulation"
+            ]
+          },
+          {
+            "id": "droop",
+            "criterion": "The drop is consistent with cable resistance, not regulation.",
+            "points": 1,
+            "evidence": [
+              "0.17 V at 0.5 A implies 0.35 ohm loop resistance",
+              "the supply still reads 5.00 V"
+            ]
+          },
+          {
+            "id": "clock",
+            "criterion": "The measurement setup explains the reading before the circuit does.",
+            "points": 1,
+            "evidence": [
+              "350 MHz scope rise time is about 1 ns",
+              "2 pF probe on a small node shifts the waveform"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare each observation with a calculated expectation before concluding a fault.",
+        "solution": "30 mA and 3.28 V are healthy, so proceed. A rail stuck at the limit means a fault path. A 0.17 V drop at 0.5 A implies 0.35 ohm of loop resistance. A 20 MHz reading from a 25 MHz clock on a 350 MHz scope is most likely a loading and bandwidth artifact, so re-measure with a low-capacitance probe.",
+        "lesson_ids": [
+          "pcb-design-fabrication-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-11:scope-bw-mhz",
+      "type": "numeric",
+      "prompt": "A signal has a 1.00 ns rise time. Using the 0.35 rise-time relation, calculate the oscilloscope bandwidth in hertz needed to show it without significant broadening.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 349999999.99999994,
+        "unit": "Hz",
+        "tolerance": 1749999.9999999998,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Bandwidth is 0.35 divided by rise time in seconds.",
+        "solution": "BW = 0.35/(1.00×10⁻⁹ s) = 3.50×10⁸ Hz, that is 350 MHz.",
+        "lesson_ids": [
+          "pcb-design-fabrication-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-11:displayed-rise-ns",
+      "type": "numeric",
+      "prompt": "A 1.00 ns signal is measured with a 350 MHz scope whose own rise time is 1.00 ns. Using quadrature combination, calculate the ratio of displayed rise time to true rise time.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.4142135623730951,
+        "unit": "ratio",
+        "tolerance": 0.007071067811865476,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Combine the two rise times as the square root of the sum of squares, then divide by the true rise time.",
+        "solution": "the ratio is sqrt(1.00^2 + 1.00^2)/1.00 = 1.414, a 41 percent broadening, so displayed rise time is 1.41 ns.",
+        "lesson_ids": [
+          "pcb-design-fabrication-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-11:tdr-impedance",
+      "type": "numeric",
+      "prompt": "A TDR shows a reflection coefficient of 0.20 on a 50 ohm line. Calculate the load impedance in ohms.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 74.99999999999999,
+        "unit": "Ω",
+        "tolerance": 0.37499999999999994,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use Z = Z0 times (1 + gamma) divided by (1 - gamma).",
+        "solution": "Z = 50*(1.20/0.80) = 75 ohm.",
+        "lesson_ids": [
+          "pcb-design-fabrication-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-11:probe-ratio",
+      "type": "numeric",
+      "prompt": "A probe with 2.0 pF loads a node whose source capacitance is 8.0 pF. Calculate the ratio of measured to true amplitude at high frequency.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.8,
+        "unit": "ratio",
+        "tolerance": 0.004,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "The capacitive divider gives Cs divided by Cs plus Cp.",
+        "solution": "Ratio = 8.0/10.0 = 0.80, a 20 percent amplitude error.",
+        "lesson_ids": [
+          "pcb-design-fabrication-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-11:probing-select",
+      "type": "single_choice",
+      "prompt": "Which probing choice best preserves a fast, high-impedance node?",
+      "options": [
+        "A passive 10x probe with a 150 mm ground lead",
+        "A low-capacitance probe with a short ground return at the node",
+        "A long clip lead to a convenient chassis screw",
+        "A multimeter in AC volts mode"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Capacitance and ground-lead inductance dominate fast measurements.",
+        "solution": "A low-capacitance probe with a short ground return minimises loading and ground-lead inductance.",
+        "lesson_ids": [
+          "pcb-design-fabrication-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-11:measurement-validity",
+      "type": "multiple_select",
+      "prompt": "Which practices make a signal integrity measurement defensible? Select every correct item.",
+      "options": [
+        "State the instrument, probe and bandwidth limit",
+        "Record the timebase and vertical scale",
+        "Include a known-good control measurement",
+        "Report a single number without probe details",
+        "Cross-check the result with an independent instrument or a validated model"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Defensible measurements are characterised, not just captured.",
+        "solution": "Instrument details, settings, controls and cross-checks make a measurement defensible; an undocumented single number does not.",
+        "lesson_ids": [
+          "pcb-design-fabrication-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-11:symbolic-reflection",
+      "type": "symbolic",
+      "prompt": "Write the reflection coefficient gamma at a load impedance ZL on a line of characteristic impedance Z0.",
+      "points": 2,
+      "objective_ids": [
+        "pcb-design-fabrication-11-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "(ZL - Z0) / (ZL + Z0)",
+        "variables": [
+          "ZL",
+          "Z0"
+        ],
+        "assumptions": {
+          "ZL": {
+            "positive": true
+          },
+          "Z0": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Apply voltage and current continuity at the junction.",
+        "solution": "gamma = (ZL - Z0)/(ZL + Z0); ZL equal to Z0 gives no reflection.",
+        "lesson_ids": [
+          "pcb-design-fabrication-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-12:connector-derate-a",
+      "type": "numeric",
+      "prompt": "A connector contact is rated 3.0 A at 25 C with a 105 C maximum. Calculate the derated current at 85 C using linear derating.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.75,
+        "unit": "A",
+        "tolerance": 0.00375,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Interpolate linearly between the rated ambient and the maximum temperature.",
+        "solution": "I = 3.0*(105 - 85)/(105 - 25) = 0.75 A.",
+        "lesson_ids": [
+          "pcb-design-fabrication-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-12:enclosure-internal-c",
+      "type": "numeric",
+      "prompt": "A board dissipates 4.0 W inside an enclosure with 3.5 K/W thermal resistance at 25 C ambient. Calculate the internal air temperature in degrees Celsius. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 39.0,
+        "unit": "",
+        "tolerance": 0.195,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Add the ambient to the product of power and enclosure resistance.",
+        "solution": "T = 25 + 4.0*3.5 = 39 C.",
+        "lesson_ids": [
+          "pcb-design-fabrication-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-12:airflow-l-min",
+      "type": "numeric",
+      "prompt": "An enclosure removes 4.0 W with an allowed 8.0 K air temperature rise. Using air density 1.2 kg/m3 and specific heat 1005 J/(kg K), calculate the required volumetric flow in litres per minute.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 24.875621890547265,
+        "unit": "L/min",
+        "tolerance": 0.12437810945273632,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute volumetric flow in cubic metres per second, then convert to litres per minute.",
+        "solution": "Q = 4.0/(1.2*1005*8.0) = 4.15×10⁻⁴ m³/s, that is 24.88 L/min.",
+        "lesson_ids": [
+          "pcb-design-fabrication-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-12:connector-select",
+      "type": "single_choice",
+      "prompt": "A design needs 1.2 A on a single contact inside an 85 C enclosure. The candidate connector is rated 3.0 A at 25 C with a 105 C maximum. What follows from linear derating?",
+      "options": [
+        "The connector is fine because 1.2 A is below 3.0 A",
+        "The derated current is 0.75 A, so the contact is inadequate and contacts must be paralleled or a different connector chosen",
+        "The connector is fine because derating only applies above 105 C",
+        "The connector is fine if the cable is short"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Compare the required current with the derated value, not the headline rating.",
+        "solution": "Linear derating to 85 C gives 0.75 A, below the 1.2 A requirement, so the connector or the contact allocation must change.",
+        "lesson_ids": [
+          "pcb-design-fabrication-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-12:mechanical-integration",
+      "type": "multiple_select",
+      "prompt": "Which mechanical choices have direct electrical consequences? Select every correct item.",
+      "options": [
+        "A metal standoff placed close to a sensitive trace",
+        "A plastic boss under a crystal changing its load capacitance",
+        "A shield bonded at both ends of a cable that is also bonded at the source",
+        "Supporting the board at only two corners beside a stiff connector",
+        "Choosing a different silkscreen colour"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Parasitics, ground loops and board flex are electrical.",
+        "solution": "Proximity capacitance, crystal loading, shield bonding topology and board flex all change electrical behaviour; silkscreen colour does not.",
+        "lesson_ids": [
+          "pcb-design-fabrication-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-13:completeness-frac",
+      "type": "numeric",
+      "prompt": "A release checklist names 12 required artifacts and the repository contains 9. Calculate the completeness fraction.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.75,
+        "unit": "ratio",
+        "tolerance": 0.00375,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide the number present by the number required.",
+        "solution": "C = 9/12 = 0.75, so three artifacts are missing.",
+        "lesson_ids": [
+          "pcb-design-fabrication-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-13:provenance-pct",
+      "type": "numeric",
+      "prompt": "A BOM has 58 lines and 46 carry both a manufacturer part number and a datasheet link. Calculate provenance coverage as a percentage.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 79.3103448275862,
+        "unit": "%",
+        "tolerance": 0.39655172413793105,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide covered lines by total lines and multiply by 100.",
+        "solution": "Coverage = 46/58*100 = 79.31 percent.",
+        "lesson_ids": [
+          "pcb-design-fabrication-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-13:licence-select",
+      "type": "single_choice",
+      "prompt": "A project wants derivative hardware designs to remain open when distributed publicly, while allowing internal commercial use. Which licence family fits best?",
+      "options": [
+        "A permissive licence with attribution only",
+        "A strongly reciprocal open-hardware licence",
+        "No licence, with a note that reuse is welcome",
+        "A proprietary end-user agreement"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Reciprocity is the property that keeps distributed derivatives open.",
+        "solution": "A strongly reciprocal open-hardware licence requires distributed derivatives to keep the same terms, which matches the stated goal.",
+        "lesson_ids": [
+          "pcb-design-fabrication-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-13:release-package",
+      "type": "multiple_select",
+      "prompt": "Which artifacts make an open-hardware release reproducible? Select every correct item.",
+      "options": [
+        "Editable schematic and layout sources with their libraries",
+        "Fabrication outputs plus a stackup drawing",
+        "A BOM with manufacturer part numbers and datasheet links",
+        "A photograph of the assembled board only",
+        "Test evidence and a statement of what was not tested"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Reproduction needs sources, manufacturing data and evidence.",
+        "solution": "Sources, fabrication data, an identifiable BOM and test evidence support reproduction; a photograph alone does not.",
+        "lesson_ids": [
+          "pcb-design-fabrication-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-13:documentation-audit-table",
+      "type": "data_interpretation",
+      "prompt": "A release audit records 12 required artifacts with 9 present, and a BOM with 58 lines of which 46 have a datasheet link. Compute both metrics and choose the most defensible description of the release.",
+      "points": 3,
+      "objective_ids": [
+        "pcb-design-fabrication-13-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "complete",
+          "type": "numeric",
+          "prompt": "Completeness fraction of the release.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "prov",
+          "type": "numeric",
+          "prompt": "Provenance coverage as a percentage.",
+          "unit": "%",
+          "points": 1
+        },
+        {
+          "id": "verdict",
+          "type": "single_choice",
+          "prompt": "Which description is most defensible?",
+          "options": [
+            "Release ready",
+            "Release blocked with named missing artifacts",
+            "Release ready if the licence file is added"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "complete",
+            "type": "numeric",
+            "answer": 0.75,
+            "unit": "",
+            "tolerance": 0.00375,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "prov",
+            "type": "numeric",
+            "answer": 79.3103448275862,
+            "unit": "%",
+            "tolerance": 0.39655172413793105,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "verdict",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute both metrics, then compare them with the project's release thresholds.",
+        "solution": "Completeness is 0.75 and provenance coverage is 79.31 percent; both indicate a blocked release with specific missing items to name.",
+        "lesson_ids": [
+          "pcb-design-fabrication-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-14:rehearsal-r1-ztarget",
+      "type": "numeric",
+      "prompt": "Rehearsal candidate R1 has a 1.20 V rail with 3.0 percent allowed ripple and a 1.50 A transient. Calculate its target PDN impedance in ohms.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.023999999999999997,
+        "unit": "Ω",
+        "tolerance": 0.00011999999999999999,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use the target impedance relation with the R1 values.",
+        "solution": "Z = 1.20*0.030/1.50 = 0.024 ohm = 24 mohm, which passes the 25 mohm feasibility screen with 1 mohm of room.",
+        "lesson_ids": [
+          "pcb-design-fabrication-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-14:rehearsal-r1-skew",
+      "type": "numeric",
+      "prompt": "Rehearsal candidate R1 has a 2.50 mm length mismatch with er effective 4.00. Calculate the skew in picoseconds. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 16.678,
+        "unit": "",
+        "tolerance": 0.08339,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert length to metres and multiply by tpd in nanoseconds per metre.",
+        "solution": "tpd = 6.671 ns/m; skew = 0.0025*6.671 ns = 16.68 ps, inside the 25 ps screen.",
+        "lesson_ids": [
+          "pcb-design-fabrication-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-14:rehearsal-r2-tj",
+      "type": "numeric",
+      "prompt": "Rehearsal candidate R2 dissipates 1.80 W with 55 K/W junction-to-ambient resistance in 30 C air. Calculate the junction temperature in degrees Celsius. Enter the numerical value only. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 129.0,
+        "unit": "",
+        "tolerance": 0.645,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Add ambient to power times thermal resistance.",
+        "solution": "Tj = 30 + 1.80*55 = 129 C, well above the 100 C screen.",
+        "lesson_ids": [
+          "pcb-design-fabrication-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-14:rehearsal-r2-fails",
+      "type": "multiple_select",
+      "prompt": "Rehearsal candidate R2 gives 41.0 ps of skew and a 129 C junction temperature, with a 16.0 mohm PDN target, a 0.085 mm guaranteed ring and a connector margin of 2.0. Which screens fail? Select every failing screen.",
+      "options": [
+        "PDN impedance",
+        "Annular ring",
+        "Skew",
+        "Junction temperature",
+        "Connector current margin"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Compare each computed value with its threshold before grouping.",
+        "solution": "Skew of 41.0 ps exceeds 25 ps and 129 C exceeds 100 C; the PDN, ring and connector screens pass.",
+        "lesson_ids": [
+          "pcb-design-fabrication-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-14:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Reconcile the two rehearsal candidates from the CSV. R1 has a 0.65 mm pad, 0.30 mm hole, 0.050 mm drill tolerance and 0.025 mm registration. R2 has a 6.00 mm mismatch at er effective 4.20. Compute the requested quantities and choose the candidate that clears all five screens.",
+      "points": 3,
+      "objective_ids": [
+        "pcb-design-fabrication-14-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "r1_ring",
+          "type": "numeric",
+          "prompt": "Guaranteed annular ring for R1 in millimetres.",
+          "unit": "mm",
+          "points": 1
+        },
+        {
+          "id": "r2_skew",
+          "type": "numeric",
+          "prompt": "Skew for R2 in picoseconds, numerical value only.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "passes",
+          "type": "single_choice",
+          "prompt": "Which candidate clears all five screens?",
+          "options": [
+            "R1",
+            "R2",
+            "Neither"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r1_ring",
+            "type": "numeric",
+            "answer": 0.1,
+            "unit": "mm",
+            "tolerance": 0.0005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_skew",
+            "type": "numeric",
+            "answer": 41.0156747699218,
+            "unit": "",
+            "tolerance": 0.205078373849609,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "passes",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Subtract both tolerances from the nominal ring, and convert R2 length mismatch through tpd.",
+        "solution": "R1 guaranteed ring = 0.175 - 0.075 = 0.1 mm; R2 skew = 0.006*6.836 ns = 41.02 ps; R1 clears every screen.",
+        "lesson_ids": [
+          "pcb-design-fabrication-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "pcb-design-fabrication-14:project-scope-boundary",
+      "type": "single_choice",
+      "prompt": "The audit passes all five screens for a candidate. Which claim is justified?",
+      "options": [
+        "The board is ready for production",
+        "The design is electromagnetic-compatibility compliant",
+        "No first-order screen in this audit disqualifies the candidate",
+        "Electrical safety has been demonstrated"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 2
+      },
+      "feedback": {
+        "hint": "Passing a screening exercise establishes only what the screens test.",
+        "solution": "The screens are first-order teaching checks, so the only justified claim is that none of them disqualifies the candidate.",
+        "lesson_ids": [
+          "pcb-design-fabrication-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring"
+    }
+  ]
+}

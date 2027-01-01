@@ -1,6 +1,6 @@
 # Engineering Design and Experimental Methods
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.4.0.**
 
 Quantitative engineering design methodology and experimental verification linking stakeholder needs framing, QFD weighting, Suh's Axiomatic Independence, Pugh controlled convergence, Pareto trade-offs, Buckingham $\Pi$ similitude scaling, GUM Type A/B uncertainty and correlated RSS propagation, Monte Carlo nonlinear error budgets, crossed Gage R&R measurement system analysis, $2^k$ full and $2^{k-p}$ fractional factorial DOE with aliasing/foldover, Response Surface Methodology (CCD and canonical stationary points), Taguchi robust parameter design and $S/N$ ratios, Shewhart SPC ($\bar{X}$–$R$, ARL, $C_p/C_{pk}$), Weibull reliability and Arrhenius accelerated testing, and multi-constraint prototype V&V audits across synthetic models.
 
@@ -34,13 +34,13 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 9 | [Response Surface Methodology (RSM): Steepest Ascent, Central Composite Designs, and Canonical Optimization](modules/09-response-surface-ccd-steepest-ascent.md) | 7 | 5 |
 | 10 | [Taguchi Robust Parameter Design: Quality Loss Functions, Orthogonal Arrays, and Signal-to-Noise Ratios](modules/10-taguchi-robust-design-sn-ratios.md) | 8 | 5 |
 | 11 | [Statistical Process Control (SPC): Shewhart Xbar-R/s Charts, ARL, and Process Capability (Cp, Cpk)](modules/11-statistical-process-control-capability.md) | 8 | 5 |
-| 12 | [Reliability Engineering: Weibull Hazard Scaling, Redundancy, FMEA RPN, and Accelerated Life Testing](modules/12-reliability-weibull-fmea-testing.md); [Virtual Lab: Synthetic 2^3 Factorial, Gage R&R, and Weibull-Test Trace Reconciliation](labs/experimental-doe-msa-lab.md) | 13 | 9 |
+| 12 | [Reliability Engineering: Weibull Hazard Scaling, Redundancy, FMEA RPN, and Accelerated Life Testing](modules/12-reliability-weibull-fmea-testing.md); [Virtual Lab: Synthetic 2^3 Factorial, Gage R&R, and Weibull-Test Trace Reconciliation](labs/experimental-doe-msa-lab.md) | 14 | 9 |
 | 13 | [Coupled Design-Metrology-Reliability Multi-Constraint Trade-Offs and Experimental Protocol Rigor](modules/13-coupled-design-metrology-reliability-tradeoffs.md); [Prototype Verification & Validation (V&V) Audit Project Guide (Optional, Ungraded)](assignments/prototype-vv-audit-project-guide.md) | 12 | 8 |
-| 14 | [Cumulative Quantitative Synthesis: End-to-End Design, DOE, Uncertainty, and Reliability Audit](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Experimental Confounding, Aliasing, and Variance-Component Identifiability](modules/15-model-identifiability-case-analysis.md) | 12 | 8 |
+| 14 | [Cumulative Quantitative Synthesis: End-to-End Design, DOE, Uncertainty, and Reliability Audit](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Experimental Confounding, Aliasing, and Variance-Component Identifiability](modules/15-model-identifiability-case-analysis.md) | 13 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory (version `0.3.0`): 17 modules/lessons, 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, including 2 symbolic and 2 interactive graph items added in 0.3.0, 12 derivation-level v0.2.0 numeric items, and 17 seeded `authored-variants-v1` variants across numeric items), 80 retrieval cards, 1 synthetic CSV factorial/Gage R&R/Weibull virtual lab (`labs/experimental-doe-msa-lab.md`), 1 optional prototype V&V audit project guide (`assignments/prototype-vv-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit or professional-engineering (PE) certification.
+Current formative inventory (version `0.4.0`): 17 modules/lessons, 120 public practice items (including 2 three-criterion structured analytic-rubric items added in 0.4.0; numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, including 2 symbolic and 2 interactive graph items added in 0.3.0, 12 derivation-level v0.2.0 numeric items, and 17 seeded `authored-variants-v1` variants across numeric items), 80 retrieval cards, 1 synthetic CSV factorial/Gage R&R/Weibull virtual lab (`labs/experimental-doe-msa-lab.md`), 1 optional prototype V&V audit project guide (`assignments/prototype-vv-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit or professional-engineering (PE) certification.
 
 ## Scope exclusions and limitations
 

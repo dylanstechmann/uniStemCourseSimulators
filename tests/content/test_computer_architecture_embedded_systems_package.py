@@ -14,7 +14,10 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
-from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
+from tests.content._symbolic_graph_helpers import (
+    assert_structured_rubric_items,
+    assert_symbolic_and_graph_items,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 CID = "computer-architecture-embedded-systems"
@@ -327,15 +330,16 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_comparch_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.1", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.4.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
     assert len(MANIFEST["modules"]) == 16 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 48
-    assert len(BANK) == 112 and len(CARDS) == 76 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 76 and len(CASES) == 6
     assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
     assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 2
     for assessment in MANIFEST["assessments"]:
         if assessment["question_ids"]:
             assert assessment["points"] == sum(
@@ -498,5 +502,15 @@ def test_comparch_symbolic_and_graph_items_grade():
         (
             "comp-arch-1:graph-amdahl-speedup-vs-cores",
             "comp-arch-4:graph-cache-amat-vs-miss-rate",
+        ),
+    )
+
+
+def test_comparch_structured_items_grade():
+    assert_structured_rubric_items(
+        BANK,
+        (
+            "comp-arch-14:cache-dma-rta-trace-audit-structured",
+            "comp-arch-15:wcet-pcp-dma-failure-audit-structured",
         ),
     )
