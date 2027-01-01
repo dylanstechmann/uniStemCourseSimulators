@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "id": "immunology",
   "title": "Immunology",
-  "description": "Quantitative cellular and molecular immunology connecting innate pattern-recognition kinetics, complement cascade amplification, MHC peptide-binding thermodynamics, V(D)J combinatorics, germinal-center affinity maturation, antibody affinity versus avidity, TCR kinetic proofreading, CD4+ toggle switches, cytotoxic effector dynamics, mucosal sIgA transport, bistable tolerance, host-pathogen ODEs, and ELISA/flow immunometrics across synthetic models. Original, unreviewed, and formative-only.",
+  "description": "Quantitative cellular and molecular immunology connecting innate pattern-recognition kinetics, complement cascade amplification, MHC peptide-binding thermodynamics, V(D)J combinatorics, germinal-center affinity maturation, antibody affinity versus avidity, TCR kinetic proofreading, CD4+ toggle switches, cytotoxic effector dynamics, mucosal sIgA transport, bistable tolerance, host-pathogen ODEs, stochastic extinction and establishment, within-host viral escape, and ELISA/flow immunometrics across synthetic models. Original, unreviewed, and formative-only.",
   "domain": "Life sciences",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -16,7 +16,8 @@
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Immunology course package across 14 proposed weeks (16 modules/lessons, 96 practice items across 6 types, 64 retrieval cards, 1 synthetic ELISA/SPR/flow CSV virtual lab, 1 optional integrative screening project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
       "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-12, lessons immunology-1 through immunology-12) to MIT 7.23 / Perelson-Weisbuch / Janeway quantitative derivation rigor with step-by-step first-principles KaTeX proofs, quantitative scaling/regime tables, and model-breakdown confounders; added 12 derivation-level numeric practice items (96 -> 108 total, preserving 36 seeded variants across 18 randomized items), 12 retrieval cards (64 -> 76 total), and a deepened quantitative immunology:case rubric while preserving partial, unreviewed, formative-only status and null workload.",
-      "2026-12-25 (0.3.0): Added 4 original non-clinical formative items (2 AST-allowlisted symbolic rational-expression checks on bivalent avidity K_d,eff and within-host critical effector density E_crit; 2 fixed-axis interactive SVG graph checks on 3-step McKeithan TCR proofreading completion vs. off-rate and within-host R_eff vs. effector density; 108 -> 112 items across 8 item types) across Lessons 6, 7, and 12 while preserving partial, unreviewed, formative-only status and strict non-clinical/non-dosing boundaries."
+      "2026-12-25 (0.3.0): Added 4 original non-clinical formative items (2 AST-allowlisted symbolic rational-expression checks on bivalent avidity K_d,eff and within-host critical effector density E_crit; 2 fixed-axis interactive SVG graph checks on 3-step McKeithan TCR proofreading completion vs. off-rate and within-host R_eff vs. effector density; 108 -> 112 items across 8 item types) across Lessons 6, 7, and 12 while preserving partial, unreviewed, formative-only status and strict non-clinical/non-dosing boundaries.",
+      "2027-01-01 (0.4.0): Added two bounded lessons closing the documented module-12 gaps: immunology-16 (stochastic extinction and establishment via branching-process PGFs, extinction fixed point q, Poisson/geometric comparisons, and early fade-out) and immunology-17 (within-host viral escape and mutation-selection dynamics, emergence probability, time-to-escape, antigenic escape concepts, and explicit model limits), each with three new objectives mapped to a new outcome immunology-outcome-7, 24 new practice items (112 -> 136, including 2 structured analytic-rubric items, 2 symbolic items, 2 graph items, and 14 seeded variants across 7 randomized items; 36 -> 50 variants across 18 -> 25 randomized items), and 8 new retrieval cards (76 -> 84). Remains partial, unreviewed, formative-only, with null workload and strict non-clinical boundaries."
     ]
   },
   "prerequisites": {
@@ -65,6 +66,11 @@
       "id": "immunology-outcome-6",
       "description": "Synthesize coupled immune receptor-assay screening constraints across synthetic candidates and distinguish mechanistic parameter identifiability from empirical correlates under strict non-clinical boundaries.",
       "bloom": "create"
+    },
+    {
+      "id": "immunology-outcome-7",
+      "description": "Analyze stochastic extinction and establishment in early infection using branching-process probability generating functions, and model within-host viral escape under mutation-selection dynamics.",
+      "bloom": "analyze"
     }
   ],
   "lesson_objectives": [
@@ -451,6 +457,54 @@
       "course_outcome_ids": [
         "immunology-outcome-6"
       ]
+    },
+    {
+      "id": "immunology-16-objective-1",
+      "description": "Derive offspring-distribution probability generating functions and compute extinction fixed points and establishment probabilities for synthetic Poisson and geometric branching models.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "immunology-outcome-7"
+      ]
+    },
+    {
+      "id": "immunology-16-objective-2",
+      "description": "Relate offspring mean and variance to extinction probability, early fade-out, and the divergence between stochastic outcomes and deterministic R0 thresholds.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "immunology-outcome-7"
+      ]
+    },
+    {
+      "id": "immunology-16-objective-3",
+      "description": "Evaluate the assumptions and limits of branching-process early-infection models, including independent lineages, fixed offspring distributions, and non-clinical scope.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "immunology-outcome-7"
+      ]
+    },
+    {
+      "id": "immunology-17-objective-1",
+      "description": "Quantify mutant generation during replication and define selective advantage under synthetic antibody or CTL immune pressure.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "immunology-outcome-7"
+      ]
+    },
+    {
+      "id": "immunology-17-objective-2",
+      "description": "Compute emergence probabilities and time-to-escape in two-strain ODE and branching approximations under synthetic escape parameters.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "immunology-outcome-7"
+      ]
+    },
+    {
+      "id": "immunology-17-objective-3",
+      "description": "Distinguish antigenic escape mechanisms and evaluate the explicit limits of single-locus constant-pressure escape models without clinical claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "immunology-outcome-7"
+      ]
     }
   ],
   "duration": {
@@ -569,13 +623,17 @@
       },
       {
         "week": 12,
-        "title": "Quantitative host-pathogen ODEs & ELISA/flow immunometrics",
+        "title": "Quantitative host-pathogen ODEs, stochastic extinction, viral escape & ELISA/flow immunometrics",
         "lesson_ids": [
           "immunology-12",
+          "immunology-16",
+          "immunology-17",
           "immunology-13"
         ],
         "assessment_ids": [
           "immunology-12-practice",
+          "immunology-16-practice",
+          "immunology-17-practice",
           "immunology-13-practice"
         ]
       },
@@ -1215,6 +1273,90 @@
           ]
         }
       ]
+    },
+    {
+      "id": "immunology-module-17",
+      "title": "Stochastic Extinction and Establishment in Early Infection: Branching Processes and Offspring Variance",
+      "source_ids": [
+        "immuno-mit-ocw-hst-176-fall-2005-lectures",
+        "immuno-mit-ocw-7-016-fall-2018-syllabus",
+        "immuno-openstax-biology2e-ch42"
+      ],
+      "lessons": [
+        {
+          "id": "immunology-16",
+          "title": "Stochastic Extinction and Establishment in Early Infection: Branching Processes and Offspring Variance",
+          "reading": "modules/15-stochastic-extinction-establishment.md",
+          "objectives": [
+            "immunology-16-objective-1",
+            "immunology-16-objective-2",
+            "immunology-16-objective-3"
+          ],
+          "worked_example": "In synthetic early-infection branching model SynthBranch-16 with Poisson offspring mean R_0 = 2.000, the extinction fixed point solves q = exp[2.000(q - 1)] and iteration converges to q = 0.2032, so single-founder establishment is 1 - q = 0.7968 (20.32% early fade-out). For a geometric offspring distribution of identical mean R_0 = 2.000, q = 1/2.000 = 0.5000 and establishment is 0.5000, showing that extra offspring variance doubles extinction even though deterministic R_0 > 1 predicts growth with no fade-out probability.",
+          "question_ids": [
+            "immunology-16:poisson-extinction-fixedpoint",
+            "immunology-16:poisson-establishment",
+            "immunology-16:geometric-establishment",
+            "immunology-16:pgf-second-iterate",
+            "immunology-16:offspring-variance-extinction-gap",
+            "immunology-16:geometric-offspring-table",
+            "immunology-16:branching-process-facts",
+            "immunology-16:deterministic-stochastic-threshold",
+            "immunology-16:early-fadeout-concept",
+            "immunology-16:structured-extinction-audit",
+            "immunology-16:symbolic-geometric-establishment",
+            "immunology-16:graph-establishment-vs-r0"
+          ],
+          "card_ids": [
+            "immunology-16-card-1",
+            "immunology-16-card-2",
+            "immunology-16-card-3",
+            "immunology-16-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "immunology-module-18",
+      "title": "Within-Host Viral Escape and Mutation-Selection Dynamics: Emergence, Selective Advantage, and Time-to-Escape",
+      "source_ids": [
+        "immuno-mit-ocw-hst-176-fall-2005-lectures",
+        "immuno-mit-ocw-7-016-fall-2018-syllabus",
+        "immuno-openstax-biology2e-ch42"
+      ],
+      "lessons": [
+        {
+          "id": "immunology-17",
+          "title": "Within-Host Viral Escape and Mutation-Selection Dynamics: Emergence, Selective Advantage, and Time-to-Escape",
+          "reading": "modules/16-within-host-escape-mutation-selection.md",
+          "objectives": [
+            "immunology-17-objective-1",
+            "immunology-17-objective-2",
+            "immunology-17-objective-3"
+          ],
+          "worked_example": "In synthetic escape model SynthEscape-17 with u = 1.0 x 10^-5 per replicated genome, burst B = 1.0 x 10^2, and I_0 = 5.0 x 10^3 infected cells, N_rep = 5.0 x 10^5 gives Lambda_mu = 5.000 and P_mut = 1 - exp(-5.000) = 0.9933. A mutant with relative advantage s = 0.15 has establishment P_est = 2s = 0.3000, giving P_escape = 0.9933 x 0.3000 = 0.2980; from x_0 = 0.002 to x_target = 0.50 at delta_r = 0.15 day^-1, odds ratio 499 gives t_esc = (1/0.15) ln(499) = 41.42 days.",
+          "question_ids": [
+            "immunology-17:mutant-generation-probability",
+            "immunology-17:mutant-emergence-probability",
+            "immunology-17:logistic-escape-time",
+            "immunology-17:growth-advantage-escape-time",
+            "immunology-17:selective-advantage-ratio",
+            "immunology-17:antigenic-escape-concept",
+            "immunology-17:model-limits-select",
+            "immunology-17:mutation-supply-table",
+            "immunology-17:structured-escape-audit",
+            "immunology-17:symbolic-selective-advantage",
+            "immunology-17:graph-escape-time-vs-advantage",
+            "immunology-17:two-strain-ode-regime"
+          ],
+          "card_ids": [
+            "immunology-17-card-1",
+            "immunology-17-card-2",
+            "immunology-17-card-3",
+            "immunology-17-card-4"
+          ]
+        }
+      ]
     }
   ],
   "assessments": [
@@ -1511,6 +1653,64 @@
       "points": 15
     },
     {
+      "id": "immunology-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Stochastic Extinction and Establishment in Early Infection practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "immunology-16-objective-1",
+        "immunology-16-objective-2",
+        "immunology-16-objective-3",
+        "immunology-outcome-7"
+      ],
+      "question_ids": [
+        "immunology-16:poisson-extinction-fixedpoint",
+        "immunology-16:poisson-establishment",
+        "immunology-16:geometric-establishment",
+        "immunology-16:pgf-second-iterate",
+        "immunology-16:offspring-variance-extinction-gap",
+        "immunology-16:geometric-offspring-table",
+        "immunology-16:branching-process-facts",
+        "immunology-16:deterministic-stochastic-threshold",
+        "immunology-16:early-fadeout-concept",
+        "immunology-16:structured-extinction-audit",
+        "immunology-16:symbolic-geometric-establishment",
+        "immunology-16:graph-establishment-vs-r0"
+      ],
+      "points": 22
+    },
+    {
+      "id": "immunology-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Within-Host Viral Escape and Mutation-Selection Dynamics practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "immunology-17-objective-1",
+        "immunology-17-objective-2",
+        "immunology-17-objective-3",
+        "immunology-outcome-7"
+      ],
+      "question_ids": [
+        "immunology-17:mutant-generation-probability",
+        "immunology-17:mutant-emergence-probability",
+        "immunology-17:logistic-escape-time",
+        "immunology-17:growth-advantage-escape-time",
+        "immunology-17:selective-advantage-ratio",
+        "immunology-17:antigenic-escape-concept",
+        "immunology-17:model-limits-select",
+        "immunology-17:mutation-supply-table",
+        "immunology-17:structured-escape-audit",
+        "immunology-17:symbolic-selective-advantage",
+        "immunology-17:graph-escape-time-vs-advantage",
+        "immunology-17:two-strain-ode-regime"
+      ],
+      "points": 22
+    },
+    {
       "id": "immunology-13-practice",
       "type": "practice",
       "mode": "practice",
@@ -1678,10 +1878,15 @@
       "version": "0.3.1",
       "date": "2026-12-28",
       "summary": "Catalog-wide worked-solution arithmetic, rounding, drafting-text, hint, and numeric-tolerance integrity pass verified by tools/worked_arithmetic_audit.py. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.4.0",
+      "date": "2027-01-01",
+      "summary": "Closed documented module-12 stochastic and evolutionary gaps with two bounded lessons (immunology-16 stochastic extinction/establishment in early infection; immunology-17 within-host viral escape and mutation-selection dynamics), 6 new objectives mapped to new outcome immunology-outcome-7, 24 new practice items (112 -> 136, including 2 structured analytic-rubric, 2 symbolic, and 2 graph items; 36 -> 50 seeded variants across 18 -> 25 randomized items), and 8 retrieval cards (76 -> 84). Remains partial, unreviewed, formative-only, null workload, synthetic parameters only, no clinical/diagnostic/dosing claims."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.4.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All antigens, receptors, affinities, ODE parameters, ELISA curves, and cytometer traces are synthetic teaching models rather than physical laboratory measurements.",
     "Theoretical human dosing, clinical immunotherapy or vaccine trials, patient diagnostic cutoffs, medical advice, regulatory approval pathways (FDA/EMA), commercial distribution, and wet-lab recipes are explicitly out of scope.",
