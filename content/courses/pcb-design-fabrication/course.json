@@ -1,0 +1,1467 @@
+{
+  "schema_version": "1.0",
+  "id": "pcb-design-fabrication",
+  "title": "PCB Design, Fabrication and Hardware Bring-Up",
+  "description": "University-level, original partial course on schematic intent and component selection, controlled-impedance stackups, layout and return-path discipline, power integrity, DFM and land patterns, fabrication and assembly outputs, bring-up debugging, signal-integrity measurement, enclosure and thermal integration, and honest open-hardware documentation.",
+  "domain": "Electrical and computer engineering",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "Original AI-assisted course package authored 2027-01-01: readings, derivations, worked examples, synthetic CSV fixtures, practice items, retrieval cards and project records. Third-party MIT OCW, IPC, Ucamco, OSSA, CERN OHL, NIST and eCFR URLs are link-only references and comparators; zero source prose, figures, problems or data were imported.",
+      "All boards, components, candidate records and measurements are synthetic teaching values, not measured hardware data."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "circuits-1",
+      "analog-electronics"
+    ],
+    "recommended_course_ids": [
+      "instrumentation-and-sensors",
+      "materials-engineering-fabrication"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Kirchhoff laws, Thevenin equivalents and first-order RC transients",
+      "Operational-amplifier behaviour and analog front-end basics",
+      "Elementary transmission-line concepts (impedance, propagation, reflection)",
+      "SI units, dimensional analysis and significant-figure arithmetic"
+    ],
+    "statement": "Requires circuit analysis and analog electronics. Instrumentation and materials fabrication are recommended for measurement and manufacturing context. These project-planned relationships establish no university equivalency, accreditation or credit."
+  },
+  "outcomes": [
+    {
+      "id": "pcb-design-fabrication-outcome-1",
+      "description": "Audit a schematic and component set against a written design contract using rating, tolerance and derating arithmetic.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "pcb-design-fabrication-outcome-2",
+      "description": "Select a stackup and controlled-impedance geometry, and derive delay, skew and current-density budgets from it.",
+      "bloom": "apply"
+    },
+    {
+      "id": "pcb-design-fabrication-outcome-3",
+      "description": "Design reference, power and shielding geometry that keeps return currents continuous and coupling loops small.",
+      "bloom": "create"
+    },
+    {
+      "id": "pcb-design-fabrication-outcome-4",
+      "description": "Prepare a manufacturable, assemblable release including design rules, land patterns, fabrication outputs and BOM.",
+      "bloom": "apply"
+    },
+    {
+      "id": "pcb-design-fabrication-outcome-5",
+      "description": "Plan and interpret bring-up and signal-integrity measurements against calculated expectations and instrument limits.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "pcb-design-fabrication-outcome-6",
+      "description": "Document an open-hardware release with provenance, licence awareness and explicit, honest scope limits.",
+      "bloom": "evaluate"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "pcb-design-fabrication-1-objective-1",
+      "description": "State the design contract and net-naming rules that let a reviewer read a schematic without the designer.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-1"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-1-objective-2",
+      "description": "Apply rating, tolerance-corner and Thevenin arithmetic to component selection decisions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-1"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-1-objective-3",
+      "description": "Judge whether a schematic review checklist has enough evidence to accept a block.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-1"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-2-objective-1",
+      "description": "Compare stackup choices for impedance, delay, loss and mechanical balance.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-2"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-2-objective-2",
+      "description": "Compute microstrip and stripline impedance estimates and effective dielectric constant.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-2"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-2-objective-3",
+      "description": "Convert dielectric properties into propagation delay and length budgets.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-2"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-3-objective-1",
+      "description": "Explain why high-frequency return current must follow the signal trace.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-3"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-3-objective-2",
+      "description": "Compute differential impedance, skew and length-matching budgets.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-3"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-3-objective-3",
+      "description": "Size power traces from current and temperature rise and check resistive drop.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-3"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-4-objective-1",
+      "description": "Compute induced loop voltage, ground bounce and skin depth for a stated geometry.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-3"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-4-objective-2",
+      "description": "Compare grounding architectures and predict their return-current behaviour.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-3"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-4-objective-3",
+      "description": "Distinguish shielding estimates from regulatory compliance claims.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-3"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-5-objective-1",
+      "description": "Compute target PDN impedance and the capacitance needed for a transient.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-3"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-5-objective-2",
+      "description": "Analyse capacitor self-resonance, mounting inductance and anti-resonance.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-3"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-5-objective-3",
+      "description": "Choose capacitor placement and via strategy from the frequency band of interest.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-3"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-6-objective-1",
+      "description": "Compute annular ring, mask web and spacing against stated process tolerances.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-6-objective-2",
+      "description": "Translate design geometry into fabricator capability questions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-6-objective-3",
+      "description": "Decide whether a DRC-clean design should be released or revised.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-7-objective-1",
+      "description": "Build land-pattern dimensions from lead geometry and density level.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-7-objective-2",
+      "description": "Compute stencil area ratio and paste volume for a given aperture and thickness.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-7-objective-3",
+      "description": "Design library governance that makes footprint defects visible before assembly.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-8-objective-1",
+      "description": "Identify the outputs a fabrication and assembly release must contain.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-8-objective-2",
+      "description": "Compute order quantities, panel counts and per-board material cost.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-8-objective-3",
+      "description": "Check release consistency across files, revisions and part identification.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-9-objective-1",
+      "description": "Compute reflow ramp rates and compare them with profile windows.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-9-objective-2",
+      "description": "Estimate junction temperature from power and thermal resistance.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-9-objective-3",
+      "description": "Judge paste-volume and rework decisions against assembly evidence.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-10-objective-1",
+      "description": "Plan a power-up sequence with calculated expectations and current limits.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-5"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-10-objective-2",
+      "description": "Compute expected current, cable droop, inrush energy and test-point coverage.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-5"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-10-objective-3",
+      "description": "Interpret first-power measurements and record reproducible evidence.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-5"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-11-objective-1",
+      "description": "Budget oscilloscope bandwidth and rise time against signal edges.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-5"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-11-objective-2",
+      "description": "Quantify probe loading and ground-return effects on a measured waveform.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-5"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-11-objective-3",
+      "description": "Infer impedance discontinuities from TDR reflection coefficients.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-5"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-12-objective-1",
+      "description": "Derate connector current for the enclosure ambient temperature.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-12-objective-2",
+      "description": "Compute enclosure internal temperature and required airflow.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-12-objective-3",
+      "description": "Identify mechanical choices that change electrical behaviour.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-13-objective-1",
+      "description": "Compute documentation completeness and provenance coverage for a release.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-6"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-13-objective-2",
+      "description": "Compare permissive and reciprocal open-hardware licence obligations.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-6"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-13-objective-3",
+      "description": "Separate compliance awareness from demonstration with accredited evidence.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-6"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-14-objective-1",
+      "description": "Compute the five audit screens from a candidate table with consistent units.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-5"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-14-objective-2",
+      "description": "Reconcile rehearsal candidates and explain each failed screen physically.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-5"
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-14-objective-3",
+      "description": "State the scope limits of the audit and the claims it cannot support.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "pcb-design-fabrication-outcome-5"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Schematics, Component Selection & Design Intent",
+        "lesson_ids": [
+          "pcb-design-fabrication-1"
+        ],
+        "assessment_ids": [
+          "pcb-design-fabrication-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Stackup, Dielectrics, Copper Weight & Controlled Impedance",
+        "lesson_ids": [
+          "pcb-design-fabrication-2"
+        ],
+        "assessment_ids": [
+          "pcb-design-fabrication-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Layout and Routing: Differential Pairs, Length Matching & Return Paths",
+        "lesson_ids": [
+          "pcb-design-fabrication-3"
+        ],
+        "assessment_ids": [
+          "pcb-design-fabrication-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Reference Planes, Grounding and EMI/EMC Fundamentals",
+        "lesson_ids": [
+          "pcb-design-fabrication-4"
+        ],
+        "assessment_ids": [
+          "pcb-design-fabrication-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Power Integrity: PDN Impedance, Decoupling & Plane Capacitance",
+        "lesson_ids": [
+          "pcb-design-fabrication-5"
+        ],
+        "assessment_ids": [
+          "pcb-design-fabrication-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Design Rules, DFM/DRC and Fabricator Capability",
+        "lesson_ids": [
+          "pcb-design-fabrication-6"
+        ],
+        "assessment_ids": [
+          "pcb-design-fabrication-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Footprints and Library Management",
+        "lesson_ids": [
+          "pcb-design-fabrication-7"
+        ],
+        "assessment_ids": [
+          "pcb-design-fabrication-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Fabrication Outputs: Gerber, ODB++, Drill, BOM & Pick-and-Place",
+        "lesson_ids": [
+          "pcb-design-fabrication-8"
+        ],
+        "assessment_ids": [
+          "pcb-design-fabrication-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Assembly, Reflow and Hand Soldering",
+        "lesson_ids": [
+          "pcb-design-fabrication-9"
+        ],
+        "assessment_ids": [
+          "pcb-design-fabrication-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Bring-Up and Debug: Test Points, Power Sequencing & Evidence",
+        "lesson_ids": [
+          "pcb-design-fabrication-10"
+        ],
+        "assessment_ids": [
+          "pcb-design-fabrication-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Signal Integrity Measurements: Rise Time, Probing & TDR",
+        "lesson_ids": [
+          "pcb-design-fabrication-11"
+        ],
+        "assessment_ids": [
+          "pcb-design-fabrication-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Enclosure, Connectors and Thermal Integration",
+        "lesson_ids": [
+          "pcb-design-fabrication-12"
+        ],
+        "assessment_ids": [
+          "pcb-design-fabrication-12-practice"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Open-Hardware Documentation, Licensing & Compliance Awareness",
+        "lesson_ids": [
+          "pcb-design-fabrication-13"
+        ],
+        "assessment_ids": [
+          "pcb-design-fabrication-13-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "PCB Bring-Up Audit Project Guide (Optional, Ungraded)",
+        "lesson_ids": [
+          "pcb-design-fabrication-14"
+        ],
+        "assessment_ids": [
+          "pcb-design-fabrication-project-rehearsal-practice",
+          "pcb-design-fabrication-integrative-project",
+          "pcb-design-fabrication-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Workload has not been measured. The 14 proposed weeks are grouped calendar blocks, not measured study hours, and no effort survey has been run."
+  },
+  "modules": [
+    {
+      "id": "pcb-design-fabrication-module-1",
+      "title": "Schematics, Component Selection & Design Intent",
+      "source_ids": [
+        "pcbdf-mit-ocw-6-002",
+        "pcbdf-kicad-docs"
+      ],
+      "lessons": [
+        {
+          "id": "pcb-design-fabrication-1",
+          "title": "Schematics, Component Selection & Design Intent",
+          "reading": "modules/01-schematics-component-selection-and-design-intent.md",
+          "worked_example": "A 3.30 V divider with 10.0 kohm and 4.70 kohm gives 1.055 V nominal, 1.041 V at the 1 percent worst-case corner, and only 6.0 percent of a 0.25 W resistor rating in dissipation.",
+          "objectives": [
+            "pcb-design-fabrication-1-objective-1",
+            "pcb-design-fabrication-1-objective-2",
+            "pcb-design-fabrication-1-objective-3"
+          ],
+          "question_ids": [
+            "pcb-design-fabrication-1:divider-output",
+            "pcb-design-fabrication-1:divider-worst-case",
+            "pcb-design-fabrication-1:sense-power",
+            "pcb-design-fabrication-1:derating-select",
+            "pcb-design-fabrication-1:schematic-review",
+            "pcb-design-fabrication-1:regulator-candidate-table"
+          ],
+          "card_ids": [
+            "pcb-design-fabrication-1-card-1",
+            "pcb-design-fabrication-1-card-2",
+            "pcb-design-fabrication-1-card-3",
+            "pcb-design-fabrication-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-module-2",
+      "title": "Stackup, Dielectrics, Copper Weight & Controlled Impedance",
+      "source_ids": [
+        "pcbdf-ucamco-gerber",
+        "pcbdf-ipc-standards",
+        "pcbdf-kicad-docs"
+      ],
+      "lessons": [
+        {
+          "id": "pcb-design-fabrication-2",
+          "title": "Stackup, Dielectrics, Copper Weight & Controlled Impedance",
+          "reading": "modules/02-stackup-dielectric-copper-and-impedance.md",
+          "worked_example": "A 0.350 mm microstrip on 0.200 mm of er 4.20 laminate estimates 49.0 ohm from the IPC-2141 form, with an effective dielectric constant of 3.171, a delay of 5.94 ns per metre and 0.713 ns of delay over a 120 mm route. The same geometry in stripline gives 39.1 ohm, so the trace must be widened or the core thinned to reach 50 ohm.",
+          "objectives": [
+            "pcb-design-fabrication-2-objective-1",
+            "pcb-design-fabrication-2-objective-2",
+            "pcb-design-fabrication-2-objective-3"
+          ],
+          "question_ids": [
+            "pcb-design-fabrication-2:microstrip-z0",
+            "pcb-design-fabrication-2:stripline-z0",
+            "pcb-design-fabrication-2:microstrip-delay",
+            "pcb-design-fabrication-2:dielectric-select",
+            "pcb-design-fabrication-2:stackup-symmetry",
+            "pcb-design-fabrication-2:graph-microstrip-z0-vs-width"
+          ],
+          "card_ids": [
+            "pcb-design-fabrication-2-card-1",
+            "pcb-design-fabrication-2-card-2",
+            "pcb-design-fabrication-2-card-3",
+            "pcb-design-fabrication-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-module-3",
+      "title": "Layout and Routing: Differential Pairs, Length Matching & Return Paths",
+      "source_ids": [
+        "pcbdf-ipc-standards",
+        "pcbdf-mit-ocw-6-071j",
+        "pcbdf-kicad-docs"
+      ],
+      "lessons": [
+        {
+          "id": "pcb-design-fabrication-3",
+          "title": "Layout and Routing: Differential Pairs, Length Matching & Return Paths",
+          "reading": "modules/03-layout-routing-differential-pairs-and-return-paths.md",
+          "worked_example": "A 4.00 mm stripline mismatch at er 3.60 costs 25.3 ps of skew, against a 24 ps budget that allows only 3.79 mm of mismatch, so the pair is slightly over budget. Separately, a 3.00 A external trace limited to a 10 K rise needs 74.2 square mils of copper, which is 1.37 mm wide at 1 oz.",
+          "objectives": [
+            "pcb-design-fabrication-3-objective-1",
+            "pcb-design-fabrication-3-objective-2",
+            "pcb-design-fabrication-3-objective-3"
+          ],
+          "question_ids": [
+            "pcb-design-fabrication-3:skew-ps",
+            "pcb-design-fabrication-3:length-budget-mm",
+            "pcb-design-fabrication-3:ipc2221-width",
+            "pcb-design-fabrication-3:return-path-select",
+            "pcb-design-fabrication-3:routing-rules",
+            "pcb-design-fabrication-3:symbolic-zdiff"
+          ],
+          "card_ids": [
+            "pcb-design-fabrication-3-card-1",
+            "pcb-design-fabrication-3-card-2",
+            "pcb-design-fabrication-3-card-3",
+            "pcb-design-fabrication-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-module-4",
+      "title": "Reference Planes, Grounding and EMI/EMC Fundamentals",
+      "source_ids": [
+        "pcbdf-ecfr-fcc-part-15",
+        "pcbdf-ipc-standards",
+        "pcbdf-mit-ocw-6-071j"
+      ],
+      "lessons": [
+        {
+          "id": "pcb-design-fabrication-4",
+          "title": "Reference Planes, Grounding and EMI/EMC Fundamentals",
+          "reading": "modules/04-reference-planes-grounding-and-emi-emc.md",
+          "worked_example": "A 15 square centimetre loop in 3.0 microtesla at 50 Hz induces 1.41 microvolts, while 1.5 nH of shared return under 0.30 A per nanosecond produces 0.45 V of ground bounce.",
+          "objectives": [
+            "pcb-design-fabrication-4-objective-1",
+            "pcb-design-fabrication-4-objective-2",
+            "pcb-design-fabrication-4-objective-3"
+          ],
+          "question_ids": [
+            "pcb-design-fabrication-4:loop-pickup-uv",
+            "pcb-design-fabrication-4:ground-bounce-v",
+            "pcb-design-fabrication-4:skin-depth-um",
+            "pcb-design-fabrication-4:shielding-db",
+            "pcb-design-fabrication-4:plane-split-select",
+            "pcb-design-fabrication-4:emi-mitigation"
+          ],
+          "card_ids": [
+            "pcb-design-fabrication-4-card-1",
+            "pcb-design-fabrication-4-card-2",
+            "pcb-design-fabrication-4-card-3",
+            "pcb-design-fabrication-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-module-5",
+      "title": "Power Integrity: PDN Impedance, Decoupling & Plane Capacitance",
+      "source_ids": [
+        "pcbdf-ipc-standards",
+        "pcbdf-kicad-docs",
+        "pcbdf-mit-ocw-6-002"
+      ],
+      "lessons": [
+        {
+          "id": "pcb-design-fabrication-5",
+          "title": "Power Integrity: PDN Impedance, Decoupling & Plane Capacitance",
+          "reading": "modules/05-power-integrity-pdn-decoupling-and-planes.md",
+          "worked_example": "A 1.20 V rail with 3.0 percent ripple and a 1.50 A transient needs 24 milliohm of PDN impedance; a 100 nF capacitor with 0.90 nH self-resonates at 16.8 MHz and the charge requirement is 4.00 microfarads.",
+          "objectives": [
+            "pcb-design-fabrication-5-objective-1",
+            "pcb-design-fabrication-5-objective-2",
+            "pcb-design-fabrication-5-objective-3"
+          ],
+          "question_ids": [
+            "pcb-design-fabrication-5:ztarget-mohm",
+            "pcb-design-fabrication-5:srf-mhz",
+            "pcb-design-fabrication-5:cmin-uf",
+            "pcb-design-fabrication-5:esr-droop-mv",
+            "pcb-design-fabrication-5:cap-placement-select",
+            "pcb-design-fabrication-5:pi-practices",
+            "pcb-design-fabrication-5:pdn-candidate-table"
+          ],
+          "card_ids": [
+            "pcb-design-fabrication-5-card-1",
+            "pcb-design-fabrication-5-card-2",
+            "pcb-design-fabrication-5-card-3",
+            "pcb-design-fabrication-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-module-6",
+      "title": "Design Rules, DFM/DRC and Fabricator Capability",
+      "source_ids": [
+        "pcbdf-ipc-standards",
+        "pcbdf-kicad-docs",
+        "pcbdf-ucamco-gerber"
+      ],
+      "lessons": [
+        {
+          "id": "pcb-design-fabrication-6",
+          "title": "Design Rules, DFM/DRC and Fabricator Capability",
+          "reading": "modules/06-design-rules-dfm-drc-and-capability.md",
+          "worked_example": "A 0.60 mm pad on a 0.30 mm hole gives 0.150 mm nominal ring and 0.075 mm after 0.050 mm drill and 0.025 mm registration tolerance, leaving zero margin at a 0.075 mm shop minimum.",
+          "objectives": [
+            "pcb-design-fabrication-6-objective-1",
+            "pcb-design-fabrication-6-objective-2",
+            "pcb-design-fabrication-6-objective-3"
+          ],
+          "question_ids": [
+            "pcb-design-fabrication-6:annular-ring",
+            "pcb-design-fabrication-6:guaranteed-ring",
+            "pcb-design-fabrication-6:mask-web",
+            "pcb-design-fabrication-6:dfm-classify",
+            "pcb-design-fabrication-6:fab-questions",
+            "pcb-design-fabrication-6:dfm-review"
+          ],
+          "card_ids": [
+            "pcb-design-fabrication-6-card-1",
+            "pcb-design-fabrication-6-card-2",
+            "pcb-design-fabrication-6-card-3",
+            "pcb-design-fabrication-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-module-7",
+      "title": "Footprints and Library Management",
+      "source_ids": [
+        "pcbdf-kicad-docs",
+        "pcbdf-ipc-standards",
+        "pcbdf-ucamco-gerber"
+      ],
+      "lessons": [
+        {
+          "id": "pcb-design-fabrication-7",
+          "title": "Footprints and Library Management",
+          "reading": "modules/07-footprints-and-library-management.md",
+          "worked_example": "A 0.45 mm by 0.25 mm aperture on a 0.120 mm stencil has an area ratio of 0.670, just clearing the 0.66 release guideline, while a 0.060 mm stencil would double it and halve the paste volume.",
+          "objectives": [
+            "pcb-design-fabrication-7-objective-1",
+            "pcb-design-fabrication-7-objective-2",
+            "pcb-design-fabrication-7-objective-3"
+          ],
+          "question_ids": [
+            "pcb-design-fabrication-7:area-ratio",
+            "pcb-design-fabrication-7:pad-length",
+            "pcb-design-fabrication-7:courtyard-purpose",
+            "pcb-design-fabrication-7:library-governance",
+            "pcb-design-fabrication-7:footprint-audit-table"
+          ],
+          "card_ids": [
+            "pcb-design-fabrication-7-card-1",
+            "pcb-design-fabrication-7-card-2",
+            "pcb-design-fabrication-7-card-3",
+            "pcb-design-fabrication-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-module-8",
+      "title": "Fabrication Outputs: Gerber, ODB++, Drill, BOM & Pick-and-Place",
+      "source_ids": [
+        "pcbdf-ucamco-gerber",
+        "pcbdf-kicad-docs",
+        "pcbdf-ipc-standards"
+      ],
+      "lessons": [
+        {
+          "id": "pcb-design-fabrication-8",
+          "title": "Fabrication Outputs: Gerber, ODB++, Drill, BOM & Pick-and-Place",
+          "reading": "modules/08-fabrication-outputs-gerber-odb-bom-and-placement.md",
+          "worked_example": "A 250-board build ordering 500, 300 and 1000 pieces costs 142.50 in purchased material, or 0.57 per board, and 2 oz copper corresponds to 69.6 micrometres. A 300 mm by 200 mm panel with 5 mm rails fits nine 80 mm by 60 mm boards, so the release arithmetic couples quantity, panelisation and copper thickness in one review.",
+          "objectives": [
+            "pcb-design-fabrication-8-objective-1",
+            "pcb-design-fabrication-8-objective-2",
+            "pcb-design-fabrication-8-objective-3"
+          ],
+          "question_ids": [
+            "pcb-design-fabrication-8:bom-per-board",
+            "pcb-design-fabrication-8:copper-um-2oz",
+            "pcb-design-fabrication-8:panel-count",
+            "pcb-design-fabrication-8:release-completeness",
+            "pcb-design-fabrication-8:fab-note-contents"
+          ],
+          "card_ids": [
+            "pcb-design-fabrication-8-card-1",
+            "pcb-design-fabrication-8-card-2",
+            "pcb-design-fabrication-8-card-3",
+            "pcb-design-fabrication-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-module-9",
+      "title": "Assembly, Reflow and Hand Soldering",
+      "source_ids": [
+        "pcbdf-ipc-standards",
+        "pcbdf-kicad-docs",
+        "pcbdf-mit-ocw-6-111"
+      ],
+      "lessons": [
+        {
+          "id": "pcb-design-fabrication-9",
+          "title": "Assembly, Reflow and Hand Soldering",
+          "reading": "modules/09-assembly-reflow-and-hand-soldering.md",
+          "worked_example": "A 25 to 150 degree pre-heat in 60 s averages 2.08 K/s, a 1.20 W part at 45 K/W runs at 79 degrees in 25 degree air, and 60 percent paste coverage on a 4.00 square millimetre pad deposits 0.288 cubic millimetres.",
+          "objectives": [
+            "pcb-design-fabrication-9-objective-1",
+            "pcb-design-fabrication-9-objective-2",
+            "pcb-design-fabrication-9-objective-3"
+          ],
+          "question_ids": [
+            "pcb-design-fabrication-9:preheat-rate",
+            "pcb-design-fabrication-9:tj-estimate",
+            "pcb-design-fabrication-9:paste-volume",
+            "pcb-design-fabrication-9:stencil-select",
+            "pcb-design-fabrication-9:hand-solder-practice",
+            "pcb-design-fabrication-9:graph-reflow-profile"
+          ],
+          "card_ids": [
+            "pcb-design-fabrication-9-card-1",
+            "pcb-design-fabrication-9-card-2",
+            "pcb-design-fabrication-9-card-3",
+            "pcb-design-fabrication-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-module-10",
+      "title": "Bring-Up and Debug: Test Points, Power Sequencing & Evidence",
+      "source_ids": [
+        "pcbdf-mit-ocw-6-111",
+        "pcbdf-mit-ocw-6-071j",
+        "pcbdf-nist-sematech-mpc"
+      ],
+      "lessons": [
+        {
+          "id": "pcb-design-fabrication-10",
+          "title": "Bring-Up and Debug: Test Points, Power Sequencing & Evidence",
+          "reading": "modules/10-bring-up-debug-test-points-and-power-sequencing.md",
+          "worked_example": "A 0.75 W board on a 5.00 V rail draws 150 mA, so a 300 mA first-power limit is used; 0.35 ohm of cable loop at 0.50 A drops 0.175 V and 1000 microfarads at 12 V stores 72 mJ.",
+          "objectives": [
+            "pcb-design-fabrication-10-objective-1",
+            "pcb-design-fabrication-10-objective-2",
+            "pcb-design-fabrication-10-objective-3"
+          ],
+          "question_ids": [
+            "pcb-design-fabrication-10:expected-current-ma",
+            "pcb-design-fabrication-10:cable-droop-v",
+            "pcb-design-fabrication-10:inrush-mj",
+            "pcb-design-fabrication-10:bring-up-sequence",
+            "pcb-design-fabrication-10:debug-instrumentation",
+            "pcb-design-fabrication-10:bring-up-triage"
+          ],
+          "card_ids": [
+            "pcb-design-fabrication-10-card-1",
+            "pcb-design-fabrication-10-card-2",
+            "pcb-design-fabrication-10-card-3",
+            "pcb-design-fabrication-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-module-11",
+      "title": "Signal Integrity Measurements: Rise Time, Probing & TDR",
+      "source_ids": [
+        "pcbdf-nist-sematech-mpc",
+        "pcbdf-mit-ocw-6-071j",
+        "pcbdf-ipc-standards"
+      ],
+      "lessons": [
+        {
+          "id": "pcb-design-fabrication-11",
+          "title": "Signal Integrity Measurements: Rise Time, Probing & TDR",
+          "reading": "modules/11-signal-integrity-measurements-rise-time-probing-tdr.md",
+          "worked_example": "A 1.00 ns edge needs 350 MHz of bandwidth and displays as 1.41 ns on a matched-bandwidth scope, which is a 41 percent broadening. A 0.20 reflection on a 50 ohm line corresponds to 75 ohm at a distance set by the round-trip delay, and a 2 pF probe on an 8 pF node reads 0.80 of the true amplitude.",
+          "objectives": [
+            "pcb-design-fabrication-11-objective-1",
+            "pcb-design-fabrication-11-objective-2",
+            "pcb-design-fabrication-11-objective-3"
+          ],
+          "question_ids": [
+            "pcb-design-fabrication-11:scope-bw-mhz",
+            "pcb-design-fabrication-11:displayed-rise-ns",
+            "pcb-design-fabrication-11:tdr-impedance",
+            "pcb-design-fabrication-11:probe-ratio",
+            "pcb-design-fabrication-11:probing-select",
+            "pcb-design-fabrication-11:measurement-validity",
+            "pcb-design-fabrication-11:symbolic-reflection"
+          ],
+          "card_ids": [
+            "pcb-design-fabrication-11-card-1",
+            "pcb-design-fabrication-11-card-2",
+            "pcb-design-fabrication-11-card-3",
+            "pcb-design-fabrication-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-module-12",
+      "title": "Enclosure, Connectors and Thermal Integration",
+      "source_ids": [
+        "pcbdf-ipc-standards",
+        "pcbdf-nist-sematech-mpc",
+        "pcbdf-kicad-docs"
+      ],
+      "lessons": [
+        {
+          "id": "pcb-design-fabrication-12",
+          "title": "Enclosure, Connectors and Thermal Integration",
+          "reading": "modules/12-enclosure-connectors-and-thermal-integration.md",
+          "worked_example": "A contact rated 3.0 A at 25 degrees with a 105 degree maximum derates to 0.75 A at 85 degrees; 4.0 W into 3.5 K/W raises internal air to 39 degrees and needs 24.9 litres per minute of airflow at an 8 K rise.",
+          "objectives": [
+            "pcb-design-fabrication-12-objective-1",
+            "pcb-design-fabrication-12-objective-2",
+            "pcb-design-fabrication-12-objective-3"
+          ],
+          "question_ids": [
+            "pcb-design-fabrication-12:connector-derate-a",
+            "pcb-design-fabrication-12:enclosure-internal-c",
+            "pcb-design-fabrication-12:airflow-l-min",
+            "pcb-design-fabrication-12:connector-select",
+            "pcb-design-fabrication-12:mechanical-integration"
+          ],
+          "card_ids": [
+            "pcb-design-fabrication-12-card-1",
+            "pcb-design-fabrication-12-card-2",
+            "pcb-design-fabrication-12-card-3",
+            "pcb-design-fabrication-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-module-13",
+      "title": "Open-Hardware Documentation, Licensing & Compliance Awareness",
+      "source_ids": [
+        "pcbdf-oshwa",
+        "pcbdf-cern-ohl",
+        "pcbdf-ecfr-fcc-part-15",
+        "pcbdf-kicad-docs"
+      ],
+      "lessons": [
+        {
+          "id": "pcb-design-fabrication-13",
+          "title": "Open-Hardware Documentation, Licensing & Compliance Awareness",
+          "reading": "modules/13-open-hardware-documentation-licensing-and-compliance.md",
+          "worked_example": "A release with 9 of 12 required artifacts scores 0.75 completeness and 79.3 percent provenance coverage from 46 linked lines out of 58, which blocks the release with named missing items rather than a vague objection. The licence choice then decides whether derivative designs must stay open when they are distributed publicly.",
+          "objectives": [
+            "pcb-design-fabrication-13-objective-1",
+            "pcb-design-fabrication-13-objective-2",
+            "pcb-design-fabrication-13-objective-3"
+          ],
+          "question_ids": [
+            "pcb-design-fabrication-13:completeness-frac",
+            "pcb-design-fabrication-13:provenance-pct",
+            "pcb-design-fabrication-13:licence-select",
+            "pcb-design-fabrication-13:release-package",
+            "pcb-design-fabrication-13:documentation-audit-table"
+          ],
+          "card_ids": [
+            "pcb-design-fabrication-13-card-1",
+            "pcb-design-fabrication-13-card-2",
+            "pcb-design-fabrication-13-card-3",
+            "pcb-design-fabrication-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pcb-design-fabrication-module-14",
+      "title": "PCB Bring-Up Audit Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "pcbdf-ipc-standards",
+        "pcbdf-kicad-docs",
+        "pcbdf-ucamco-gerber"
+      ],
+      "lessons": [
+        {
+          "id": "pcb-design-fabrication-14",
+          "title": "PCB Bring-Up Audit Project Guide (Optional, Ungraded)",
+          "reading": "assignments/pcb-bring-up-audit-project-guide.md",
+          "worked_example": "Rehearsal candidate R1 gives 24.0 milliohm of target impedance, 0.100 mm of guaranteed ring, 16.7 ps of skew, 74.5 degrees junction temperature and 1.31 A of derated connector current, clearing all five screens.",
+          "objectives": [
+            "pcb-design-fabrication-14-objective-1",
+            "pcb-design-fabrication-14-objective-2",
+            "pcb-design-fabrication-14-objective-3"
+          ],
+          "question_ids": [
+            "pcb-design-fabrication-14:rehearsal-r1-ztarget",
+            "pcb-design-fabrication-14:rehearsal-r1-skew",
+            "pcb-design-fabrication-14:rehearsal-r2-tj",
+            "pcb-design-fabrication-14:rehearsal-r2-fails",
+            "pcb-design-fabrication-14:rehearsal-full-reconcile",
+            "pcb-design-fabrication-14:project-scope-boundary"
+          ],
+          "card_ids": [
+            "pcb-design-fabrication-14-card-1",
+            "pcb-design-fabrication-14-card-2",
+            "pcb-design-fabrication-14-card-3",
+            "pcb-design-fabrication-14-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "pcb-design-fabrication-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Schematics, component selection and design intent practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "pcb-design-fabrication-1-objective-1",
+        "pcb-design-fabrication-1-objective-2",
+        "pcb-design-fabrication-1-objective-3",
+        "pcb-design-fabrication-outcome-1"
+      ],
+      "question_ids": [
+        "pcb-design-fabrication-1:divider-output",
+        "pcb-design-fabrication-1:divider-worst-case",
+        "pcb-design-fabrication-1:sense-power",
+        "pcb-design-fabrication-1:derating-select",
+        "pcb-design-fabrication-1:schematic-review",
+        "pcb-design-fabrication-1:regulator-candidate-table"
+      ],
+      "points": 8
+    },
+    {
+      "id": "pcb-design-fabrication-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Stackup, dielectric and controlled-impedance practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "pcb-design-fabrication-2-objective-1",
+        "pcb-design-fabrication-2-objective-2",
+        "pcb-design-fabrication-2-objective-3",
+        "pcb-design-fabrication-outcome-2"
+      ],
+      "question_ids": [
+        "pcb-design-fabrication-2:microstrip-z0",
+        "pcb-design-fabrication-2:stripline-z0",
+        "pcb-design-fabrication-2:microstrip-delay",
+        "pcb-design-fabrication-2:dielectric-select",
+        "pcb-design-fabrication-2:stackup-symmetry",
+        "pcb-design-fabrication-2:graph-microstrip-z0-vs-width"
+      ],
+      "points": 8
+    },
+    {
+      "id": "pcb-design-fabrication-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Layout, routing and return-path practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "pcb-design-fabrication-3-objective-1",
+        "pcb-design-fabrication-3-objective-2",
+        "pcb-design-fabrication-3-objective-3",
+        "pcb-design-fabrication-outcome-3"
+      ],
+      "question_ids": [
+        "pcb-design-fabrication-3:skew-ps",
+        "pcb-design-fabrication-3:length-budget-mm",
+        "pcb-design-fabrication-3:ipc2221-width",
+        "pcb-design-fabrication-3:return-path-select",
+        "pcb-design-fabrication-3:routing-rules",
+        "pcb-design-fabrication-3:symbolic-zdiff"
+      ],
+      "points": 7
+    },
+    {
+      "id": "pcb-design-fabrication-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Reference planes, grounding and EMI practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "pcb-design-fabrication-4-objective-1",
+        "pcb-design-fabrication-4-objective-2",
+        "pcb-design-fabrication-4-objective-3",
+        "pcb-design-fabrication-outcome-3"
+      ],
+      "question_ids": [
+        "pcb-design-fabrication-4:loop-pickup-uv",
+        "pcb-design-fabrication-4:ground-bounce-v",
+        "pcb-design-fabrication-4:skin-depth-um",
+        "pcb-design-fabrication-4:shielding-db",
+        "pcb-design-fabrication-4:plane-split-select",
+        "pcb-design-fabrication-4:emi-mitigation"
+      ],
+      "points": 6
+    },
+    {
+      "id": "pcb-design-fabrication-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Power integrity and decoupling practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "pcb-design-fabrication-5-objective-1",
+        "pcb-design-fabrication-5-objective-2",
+        "pcb-design-fabrication-5-objective-3",
+        "pcb-design-fabrication-outcome-3"
+      ],
+      "question_ids": [
+        "pcb-design-fabrication-5:ztarget-mohm",
+        "pcb-design-fabrication-5:srf-mhz",
+        "pcb-design-fabrication-5:cmin-uf",
+        "pcb-design-fabrication-5:esr-droop-mv",
+        "pcb-design-fabrication-5:cap-placement-select",
+        "pcb-design-fabrication-5:pi-practices",
+        "pcb-design-fabrication-5:pdn-candidate-table"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pcb-design-fabrication-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Design rules, DFM and fabricator capability practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "pcb-design-fabrication-6-objective-1",
+        "pcb-design-fabrication-6-objective-2",
+        "pcb-design-fabrication-6-objective-3",
+        "pcb-design-fabrication-outcome-4"
+      ],
+      "question_ids": [
+        "pcb-design-fabrication-6:annular-ring",
+        "pcb-design-fabrication-6:guaranteed-ring",
+        "pcb-design-fabrication-6:mask-web",
+        "pcb-design-fabrication-6:dfm-classify",
+        "pcb-design-fabrication-6:fab-questions",
+        "pcb-design-fabrication-6:dfm-review"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pcb-design-fabrication-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Footprint and library management practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "pcb-design-fabrication-7-objective-1",
+        "pcb-design-fabrication-7-objective-2",
+        "pcb-design-fabrication-7-objective-3",
+        "pcb-design-fabrication-outcome-4"
+      ],
+      "question_ids": [
+        "pcb-design-fabrication-7:area-ratio",
+        "pcb-design-fabrication-7:pad-length",
+        "pcb-design-fabrication-7:courtyard-purpose",
+        "pcb-design-fabrication-7:library-governance",
+        "pcb-design-fabrication-7:footprint-audit-table"
+      ],
+      "points": 7
+    },
+    {
+      "id": "pcb-design-fabrication-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Fabrication outputs and release arithmetic practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "pcb-design-fabrication-8-objective-1",
+        "pcb-design-fabrication-8-objective-2",
+        "pcb-design-fabrication-8-objective-3",
+        "pcb-design-fabrication-outcome-4"
+      ],
+      "question_ids": [
+        "pcb-design-fabrication-8:bom-per-board",
+        "pcb-design-fabrication-8:copper-um-2oz",
+        "pcb-design-fabrication-8:panel-count",
+        "pcb-design-fabrication-8:release-completeness",
+        "pcb-design-fabrication-8:fab-note-contents"
+      ],
+      "points": 5
+    },
+    {
+      "id": "pcb-design-fabrication-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Assembly, reflow and soldering practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "pcb-design-fabrication-9-objective-1",
+        "pcb-design-fabrication-9-objective-2",
+        "pcb-design-fabrication-9-objective-3",
+        "pcb-design-fabrication-outcome-4"
+      ],
+      "question_ids": [
+        "pcb-design-fabrication-9:preheat-rate",
+        "pcb-design-fabrication-9:tj-estimate",
+        "pcb-design-fabrication-9:paste-volume",
+        "pcb-design-fabrication-9:stencil-select",
+        "pcb-design-fabrication-9:hand-solder-practice",
+        "pcb-design-fabrication-9:graph-reflow-profile"
+      ],
+      "points": 8
+    },
+    {
+      "id": "pcb-design-fabrication-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Bring-up, debug and test-point practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "pcb-design-fabrication-10-objective-1",
+        "pcb-design-fabrication-10-objective-2",
+        "pcb-design-fabrication-10-objective-3",
+        "pcb-design-fabrication-outcome-5"
+      ],
+      "question_ids": [
+        "pcb-design-fabrication-10:expected-current-ma",
+        "pcb-design-fabrication-10:cable-droop-v",
+        "pcb-design-fabrication-10:inrush-mj",
+        "pcb-design-fabrication-10:bring-up-sequence",
+        "pcb-design-fabrication-10:debug-instrumentation",
+        "pcb-design-fabrication-10:bring-up-triage"
+      ],
+      "points": 9
+    },
+    {
+      "id": "pcb-design-fabrication-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Signal integrity measurement practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "pcb-design-fabrication-11-objective-1",
+        "pcb-design-fabrication-11-objective-2",
+        "pcb-design-fabrication-11-objective-3",
+        "pcb-design-fabrication-outcome-5"
+      ],
+      "question_ids": [
+        "pcb-design-fabrication-11:scope-bw-mhz",
+        "pcb-design-fabrication-11:displayed-rise-ns",
+        "pcb-design-fabrication-11:tdr-impedance",
+        "pcb-design-fabrication-11:probe-ratio",
+        "pcb-design-fabrication-11:probing-select",
+        "pcb-design-fabrication-11:measurement-validity",
+        "pcb-design-fabrication-11:symbolic-reflection"
+      ],
+      "points": 8
+    },
+    {
+      "id": "pcb-design-fabrication-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Enclosure, connector and thermal integration practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "pcb-design-fabrication-12-objective-1",
+        "pcb-design-fabrication-12-objective-2",
+        "pcb-design-fabrication-12-objective-3",
+        "pcb-design-fabrication-outcome-4"
+      ],
+      "question_ids": [
+        "pcb-design-fabrication-12:connector-derate-a",
+        "pcb-design-fabrication-12:enclosure-internal-c",
+        "pcb-design-fabrication-12:airflow-l-min",
+        "pcb-design-fabrication-12:connector-select",
+        "pcb-design-fabrication-12:mechanical-integration"
+      ],
+      "points": 5
+    },
+    {
+      "id": "pcb-design-fabrication-13-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Open-hardware documentation and licensing practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "pcb-design-fabrication-13-objective-1",
+        "pcb-design-fabrication-13-objective-2",
+        "pcb-design-fabrication-13-objective-3",
+        "pcb-design-fabrication-outcome-6"
+      ],
+      "question_ids": [
+        "pcb-design-fabrication-13:completeness-frac",
+        "pcb-design-fabrication-13:provenance-pct",
+        "pcb-design-fabrication-13:licence-select",
+        "pcb-design-fabrication-13:release-package",
+        "pcb-design-fabrication-13:documentation-audit-table"
+      ],
+      "points": 7
+    },
+    {
+      "id": "pcb-design-fabrication-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Bring-up audit project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "pcb-design-fabrication-14-objective-1",
+        "pcb-design-fabrication-14-objective-2",
+        "pcb-design-fabrication-14-objective-3",
+        "pcb-design-fabrication-outcome-5"
+      ],
+      "question_ids": [
+        "pcb-design-fabrication-14:rehearsal-r1-ztarget",
+        "pcb-design-fabrication-14:rehearsal-r1-skew",
+        "pcb-design-fabrication-14:rehearsal-r2-tj",
+        "pcb-design-fabrication-14:rehearsal-r2-fails",
+        "pcb-design-fabrication-14:rehearsal-full-reconcile",
+        "pcb-design-fabrication-14:project-scope-boundary"
+      ],
+      "points": 8
+    },
+    {
+      "id": "pcb-design-fabrication-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "PCB bring-up audit project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "pcb-design-fabrication-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "PCB bring-up audit integrative case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/impedance-and-trace-budget-synthetic.csv",
+    "labs/bring-up-log-synthetic.csv",
+    "assignments/bring-up-audit-rehearsal.csv",
+    "assignments/bring-up-audit-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations and tabular descriptions of geometry.",
+    "known_issues": [
+      "LaTeX equations and SVG-free planar descriptions require formal assistive-technology verification.",
+      "Colour-coded board photographs are not used, so no image alt-text review has been performed."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2027-01-01",
+      "summary": "Initial AI-assisted original PCB design, fabrication and hardware bring-up package across 14 proposed weeks (14 modules/lessons, 82 practice items including 2 structured analytic-rubric items, 56 retrieval cards, 4 synthetic CSV fixtures, optional bring-up audit project guide, and 6 Case studio self-checks). Remains partial, unreviewed and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All boards, components, stackups, candidate records and measurements are synthetic teaching models rather than fabricated or measured hardware.",
+    "No board described here has been fabricated, assembled, powered, thermally tested or electromagnetically tested.",
+    "Electromagnetic-compatibility compliance (for example FCC Part 15 or EU EMC Directive conformity), electrical safety certification, production release approval and manufacturing qualification are strictly out of scope.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys."
+  ],
+  "intentionally_omitted": [
+    "Printed-circuit fabrication chemistry, plating process control and laminate qualification.",
+    "Radio, medical, automotive and aerospace compliance testing and technical files.",
+    "Mains-connected, battery-pack and high-energy hardware bring-up and safety programs.",
+    "Production process qualification, workmanship certification and reliability life testing.",
+    "Summative graded examinations, protected assessment keys and qualified human subject-matter review."
+  ]
+}

@@ -1,0 +1,511 @@
+{
+  "schema_version": "1.0",
+  "course_id": "pcb-design-fabrication",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "pcb-design-fabrication-1-card-1",
+      "lesson_id": "pcb-design-fabrication-1",
+      "objective_ids": [
+        "pcb-design-fabrication-1-objective-1"
+      ],
+      "front": "What four parts belong in a written design contract for a board?",
+      "back": "Input range, output range and load, accuracy and timing targets, and the environment or failure modes that must be survived. The contract is written before parts are chosen so that selection is constraint satisfaction rather than habit."
+    },
+    {
+      "id": "pcb-design-fabrication-1-card-2",
+      "lesson_id": "pcb-design-fabrication-1",
+      "objective_ids": [
+        "pcb-design-fabrication-1-objective-1"
+      ],
+      "front": "Why are absolute maximum ratings a poor operating point?",
+      "back": "Absolute maxima are survival limits measured under stated conditions, not guaranteed operating points. Ratings interact with temperature, tolerance and derating, so a part used at its maximum is a part with no margin and no evidence of lifetime."
+    },
+    {
+      "id": "pcb-design-fabrication-1-card-3",
+      "lesson_id": "pcb-design-fabrication-1",
+      "objective_ids": [
+        "pcb-design-fabrication-1-objective-2"
+      ],
+      "front": "What is the Thevenin resistance of a two-resistor divider, and why does it matter?",
+      "back": "R_th is the parallel combination of the two resistors. Input bias current flowing through R_th becomes an offset voltage, so a numerically correct divider can still produce a large error when its Thevenin resistance is large."
+    },
+    {
+      "id": "pcb-design-fabrication-1-card-4",
+      "lesson_id": "pcb-design-fabrication-1",
+      "objective_ids": [
+        "pcb-design-fabrication-1-objective-3"
+      ],
+      "front": "How do you compute a divider's worst-case output from resistor tolerances?",
+      "back": "Evaluate the ratio at the interval corners: R2 high with R1 low gives the maximum, and R2 low with R1 high gives the minimum. This is an interval bound that assumes the tolerances can oppose independently."
+    },
+    {
+      "id": "pcb-design-fabrication-2-card-1",
+      "lesson_id": "pcb-design-fabrication-2",
+      "objective_ids": [
+        "pcb-design-fabrication-2-objective-1"
+      ],
+      "front": "What does a stackup decide before any trace is routed?",
+      "back": "It fixes characteristic impedance per layer, propagation delay through the effective dielectric constant, and the thermal and mechanical behaviour of the finished board. These three trade against each other, so the stackup is a design artifact rather than a default."
+    },
+    {
+      "id": "pcb-design-fabrication-2-card-2",
+      "lesson_id": "pcb-design-fabrication-2",
+      "objective_ids": [
+        "pcb-design-fabrication-2-objective-1"
+      ],
+      "front": "Why is microstrip delay smaller than stripline delay for the same dielectric?",
+      "back": "Part of a microstrip field travels in air, so the effective dielectric constant is lower than the laminate value. Delay scales with the square root of the effective constant, so the partly-air path is faster."
+    },
+    {
+      "id": "pcb-design-fabrication-2-card-3",
+      "lesson_id": "pcb-design-fabrication-2",
+      "objective_ids": [
+        "pcb-design-fabrication-2-objective-2"
+      ],
+      "front": "How does trace width change microstrip impedance?",
+      "back": "Widening the trace increases capacitance per unit length faster than inductance falls, so characteristic impedance decreases. Narrower traces raise impedance and also raise resistive loss."
+    },
+    {
+      "id": "pcb-design-fabrication-2-card-4",
+      "lesson_id": "pcb-design-fabrication-2",
+      "objective_ids": [
+        "pcb-design-fabrication-2-objective-3"
+      ],
+      "front": "State the practical delay constant used for a given stackup.",
+      "back": "For effective dielectric constant er_eff, delay is 3.3356 times the square root of er_eff in nanoseconds per metre. A stripline with er 4.00 therefore delays about 6.67 ns per metre."
+    },
+    {
+      "id": "pcb-design-fabrication-3-card-1",
+      "lesson_id": "pcb-design-fabrication-3",
+      "objective_ids": [
+        "pcb-design-fabrication-3-objective-1"
+      ],
+      "front": "Why must return current be considered part of the signal?",
+      "back": "Signal current returns through the reference plane, following the path of least inductance at high frequency. If that path is blocked or detoured, loop area and inductance rise, producing reflections, crosstalk and radiation."
+    },
+    {
+      "id": "pcb-design-fabrication-3-card-2",
+      "lesson_id": "pcb-design-fabrication-3",
+      "objective_ids": [
+        "pcb-design-fabrication-3-objective-2"
+      ],
+      "front": "What is the differential impedance of a coupled pair in terms of single-ended impedance?",
+      "back": "The differential impedance is twice the odd-mode impedance, approximately 2 Z0 (1 - k) for single-ended impedance Z0 and coupling coefficient k. Strong coupling lowers differential impedance."
+    },
+    {
+      "id": "pcb-design-fabrication-3-card-3",
+      "lesson_id": "pcb-design-fabrication-3",
+      "objective_ids": [
+        "pcb-design-fabrication-3-objective-2"
+      ],
+      "front": "How do you convert a skew budget into a length budget?",
+      "back": "Divide the allowed time by the delay per unit length t_pd. At 6.33 ns/m, a 24 ps budget allows only 3.79 mm, so layer changes and via counts must be accounted for separately."
+    },
+    {
+      "id": "pcb-design-fabrication-3-card-4",
+      "lesson_id": "pcb-design-fabrication-3",
+      "objective_ids": [
+        "pcb-design-fabrication-3-objective-3"
+      ],
+      "front": "What does the IPC-2221 current relation require before it is used?",
+      "back": "A declared temperature rise, an external or internal layer coefficient, and a copper thickness. The result gives a minimum cross-section, but resistive drop along the trace must still be checked independently."
+    },
+    {
+      "id": "pcb-design-fabrication-4-card-1",
+      "lesson_id": "pcb-design-fabrication-4",
+      "objective_ids": [
+        "pcb-design-fabrication-4-objective-1"
+      ],
+      "front": "What two coupling mechanisms dominate electromagnetic compatibility problems?",
+      "back": "Electric-field (capacitive) coupling, controlled by distance, shielding and guards, and magnetic-field (inductive) coupling, controlled by loop area, twisting and orientation. The fixes differ, so the mechanism must be identified first."
+    },
+    {
+      "id": "pcb-design-fabrication-4-card-2",
+      "lesson_id": "pcb-design-fabrication-4",
+      "objective_ids": [
+        "pcb-design-fabrication-4-objective-2"
+      ],
+      "front": "Why is a single continuous ground plane usually quieter than split grounds?",
+      "back": "A split forces return current to detour around the gap, enlarging the loop and raising inductance. A continuous plane lets each signal's return follow directly beneath it, which is the behaviour the layout assumed."
+    },
+    {
+      "id": "pcb-design-fabrication-4-card-3",
+      "lesson_id": "pcb-design-fabrication-4",
+      "objective_ids": [
+        "pcb-design-fabrication-4-objective-1"
+      ],
+      "front": "How does skin depth change with frequency?",
+      "back": "Skin depth falls as the inverse square root of frequency, so higher frequencies confine current closer to the surface. At 100 MHz copper has a skin depth near 6.6 micrometres, comparable to a fraction of 1 oz foil."
+    },
+    {
+      "id": "pcb-design-fabrication-4-card-4",
+      "lesson_id": "pcb-design-fabrication-4",
+      "objective_ids": [
+        "pcb-design-fabrication-4-objective-3"
+      ],
+      "front": "Why is a shielding-effectiveness number from copper thickness usually optimistic?",
+      "back": "Apertures, seams and cable penetrations set the real enclosure performance. Copper absorption can be tens of decibels while a slot of a few centimetres radiates efficiently at the frequencies of interest."
+    },
+    {
+      "id": "pcb-design-fabrication-5-card-1",
+      "lesson_id": "pcb-design-fabrication-5",
+      "objective_ids": [
+        "pcb-design-fabrication-5-objective-1"
+      ],
+      "front": "How is target PDN impedance defined?",
+      "back": "Allowed ripple voltage divided by the worst transient current. A 1.20 V rail with 3 percent ripple and a 1.50 A transient therefore needs 24 milliohm from DC to the highest frequency where the load draws current."
+    },
+    {
+      "id": "pcb-design-fabrication-5-card-2",
+      "lesson_id": "pcb-design-fabrication-5",
+      "objective_ids": [
+        "pcb-design-fabrication-5-objective-2"
+      ],
+      "front": "Why does a capacitor stop behaving like a capacitor above self-resonance?",
+      "back": "Above the series resonance set by its capacitance and mounted inductance, the inductive term dominates and impedance rises with frequency. Adding more of the same capacitor lowers impedance but does not move the resonance far."
+    },
+    {
+      "id": "pcb-design-fabrication-5-card-3",
+      "lesson_id": "pcb-design-fabrication-5",
+      "objective_ids": [
+        "pcb-design-fabrication-5-objective-3"
+      ],
+      "front": "What capacitance is needed for a transient, ignoring parasitics?",
+      "back": "C equals current times duration divided by allowed droop. The result is a low-frequency lower bound, and above the point where inductance limits current delivery, extra capacitance does not help."
+    },
+    {
+      "id": "pcb-design-fabrication-5-card-4",
+      "lesson_id": "pcb-design-fabrication-5",
+      "objective_ids": [
+        "pcb-design-fabrication-5-objective-1"
+      ],
+      "front": "Why do small capacitors belong at the load pins?",
+      "back": "The loop from capacitor to load sets high-frequency impedance. A capacitor placed far away sits behind plane spreading inductance and vias, so its datasheet impedance is not the impedance the load sees."
+    },
+    {
+      "id": "pcb-design-fabrication-6-card-1",
+      "lesson_id": "pcb-design-fabrication-6",
+      "objective_ids": [
+        "pcb-design-fabrication-6-objective-1"
+      ],
+      "front": "How is a guaranteed annular ring computed?",
+      "back": "Take half the difference between pad diameter and finished hole diameter, then subtract both the drill tolerance and the layer-to-layer registration tolerance. A result equal to the shop minimum is zero margin, not a pass."
+    },
+    {
+      "id": "pcb-design-fabrication-6-card-2",
+      "lesson_id": "pcb-design-fabrication-6",
+      "objective_ids": [
+        "pcb-design-fabrication-6-objective-2"
+      ],
+      "front": "What sets the solder mask web between two pads?",
+      "back": "Pitch minus pad width minus twice the mask expansion. A web below the process minimum lifts or scums, so fine pitch forces a choice between thinner mask, less expansion or different pad geometry."
+    },
+    {
+      "id": "pcb-design-fabrication-6-card-3",
+      "lesson_id": "pcb-design-fabrication-6",
+      "objective_ids": [
+        "pcb-design-fabrication-6-objective-3"
+      ],
+      "front": "Why is a DRC-clean design not automatically releasable?",
+      "back": "The rules describe what the fabricator promised, at the limits where they are willing to quote. They do not encode yield margin, thermal cycling, or the physics the design depends on, so passing DRC is one input among several."
+    },
+    {
+      "id": "pcb-design-fabrication-6-card-4",
+      "lesson_id": "pcb-design-fabrication-6",
+      "objective_ids": [
+        "pcb-design-fabrication-6-objective-1"
+      ],
+      "front": "Why does the same minimum feature size yield differently in different areas of a board?",
+      "back": "Yield depends on neighbouring geometry, copper balance and process uniformity. An isolated minimum feature is easier to hold than a dense field of them, so identical minimums do not imply identical acceptance."
+    },
+    {
+      "id": "pcb-design-fabrication-7-card-1",
+      "lesson_id": "pcb-design-fabrication-7",
+      "objective_ids": [
+        "pcb-design-fabrication-7-objective-1"
+      ],
+      "front": "What four layers of information does a complete land pattern carry?",
+      "back": "Copper pads for solderable area and thermal path, mask openings for mask removal, paste apertures for stencil volume, and silkscreen, assembly and courtyard outlines for placement, inspection and collision clearance."
+    },
+    {
+      "id": "pcb-design-fabrication-7-card-2",
+      "lesson_id": "pcb-design-fabrication-7",
+      "objective_ids": [
+        "pcb-design-fabrication-7-objective-2"
+      ],
+      "front": "Why does the area ratio predict paste release?",
+      "back": "It compares aperture area, which pulls paste toward the pad, with wall area, which holds it in the stencil. Below about 0.66 the wall wins often enough to create insufficient or inconsistent deposits."
+    },
+    {
+      "id": "pcb-design-fabrication-7-card-3",
+      "lesson_id": "pcb-design-fabrication-7",
+      "objective_ids": [
+        "pcb-design-fabrication-7-objective-2"
+      ],
+      "front": "What changes when stencil thickness is halved?",
+      "back": "The area ratio doubles, improving release, while the paste volume halves. Thin stencils therefore help fine pitch and hurt large pads, which is why stepped or segmented stencils exist."
+    },
+    {
+      "id": "pcb-design-fabrication-7-card-4",
+      "lesson_id": "pcb-design-fabrication-7",
+      "objective_ids": [
+        "pcb-design-fabrication-7-objective-3"
+      ],
+      "front": "How should a footprint change be recorded in a controlled library?",
+      "back": "As a new revision with a verification record, not as an in-place edit. In-place editing silently changes every board that references the part and breaks reproducibility of earlier builds."
+    },
+    {
+      "id": "pcb-design-fabrication-8-card-1",
+      "lesson_id": "pcb-design-fabrication-8",
+      "objective_ids": [
+        "pcb-design-fabrication-8-objective-1"
+      ],
+      "front": "What does a Gerber X2 file add over older Gerber output?",
+      "back": "Object attributes such as net names and component references, which let the fabricator and assembly house cross-check the data against the netlist instead of trusting layer naming alone."
+    },
+    {
+      "id": "pcb-design-fabrication-8-card-2",
+      "lesson_id": "pcb-design-fabrication-8",
+      "objective_ids": [
+        "pcb-design-fabrication-8-objective-2"
+      ],
+      "front": "Why is the drill file a classic source of scrap?",
+      "back": "It declares its own units and format. A file exported in inches but interpreted as millimetres, or vice versa, produces holes and pads wrong by a factor of 25.4, which no copper check will catch."
+    },
+    {
+      "id": "pcb-design-fabrication-8-card-3",
+      "lesson_id": "pcb-design-fabrication-8",
+      "objective_ids": [
+        "pcb-design-fabrication-8-objective-2"
+      ],
+      "front": "How is order quantity computed when a supplier has an order multiple?",
+      "back": "Q equals the ceiling of requirement divided by the multiple, multiplied by the multiple. Per-board material cost then divides total purchased cost by the build quantity, exposing parts that dominate the BOM."
+    },
+    {
+      "id": "pcb-design-fabrication-8-card-4",
+      "lesson_id": "pcb-design-fabrication-8",
+      "objective_ids": [
+        "pcb-design-fabrication-8-objective-3"
+      ],
+      "front": "What must be consistent between BOM and pick-and-place files?",
+      "back": "The revision, the reference designator set and the board origin. A mismatch produces wrong or shifted placements that look like assembly defects rather than data errors."
+    },
+    {
+      "id": "pcb-design-fabrication-9-card-1",
+      "lesson_id": "pcb-design-fabrication-9",
+      "objective_ids": [
+        "pcb-design-fabrication-9-objective-1"
+      ],
+      "front": "What are the four regions of a reflow profile?",
+      "back": "Pre-heat, soak, reflow above liquidus and cooling. Each has its own rate window, bounded by solvent outgassing, flux activation, intermetallic growth and differential contraction."
+    },
+    {
+      "id": "pcb-design-fabrication-9-card-2",
+      "lesson_id": "pcb-design-fabrication-9",
+      "objective_ids": [
+        "pcb-design-fabrication-9-objective-2"
+      ],
+      "front": "How is junction temperature estimated from power and thermal resistance?",
+      "back": "Junction temperature equals ambient plus dissipated power times junction-to-ambient resistance. Thermal resistances in the path add in series, so the largest term dominates the improvement opportunity."
+    },
+    {
+      "id": "pcb-design-fabrication-9-card-3",
+      "lesson_id": "pcb-design-fabrication-9",
+      "objective_ids": [
+        "pcb-design-fabrication-9-objective-3"
+      ],
+      "front": "What is the paste volume for a given aperture and stencil?",
+      "back": "Aperture area times stencil thickness times release efficiency, or times coverage fraction on a large thermal pad. Full coverage on a large pad commonly floats the part and causes voiding."
+    },
+    {
+      "id": "pcb-design-fabrication-9-card-4",
+      "lesson_id": "pcb-design-fabrication-9",
+      "objective_ids": [
+        "pcb-design-fabrication-9-objective-1"
+      ],
+      "front": "Why is a cold solder joint deceptive?",
+      "back": "It can look like a joint while behaving as a series resistance, because the solder did not wet both surfaces at temperature. Heating the work rather than the solder is the practice that prevents it."
+    },
+    {
+      "id": "pcb-design-fabrication-10-card-1",
+      "lesson_id": "pcb-design-fabrication-10",
+      "objective_ids": [
+        "pcb-design-fabrication-10-objective-1"
+      ],
+      "front": "What should be measured before a board is powered for the first time?",
+      "back": "Resistance from each rail to ground and between rails, plus a visual check for bridges, orientation and connector pinout. These checks catch shorts and reversed parts that would otherwise destroy evidence."
+    },
+    {
+      "id": "pcb-design-fabrication-10-card-2",
+      "lesson_id": "pcb-design-fabrication-10",
+      "objective_ids": [
+        "pcb-design-fabrication-10-objective-1"
+      ],
+      "front": "How is a first-power current limit chosen?",
+      "back": "Roughly twice the expected steady current, so that gross faults are caught while normal transients are tolerated. Boards with large bulk capacitance need a limit-versus-ramp trade studied explicitly."
+    },
+    {
+      "id": "pcb-design-fabrication-10-card-3",
+      "lesson_id": "pcb-design-fabrication-10",
+      "objective_ids": [
+        "pcb-design-fabrication-10-objective-2"
+      ],
+      "front": "Why does the measurement point change the conclusion about a rail?",
+      "back": "Cable and connector resistance drop voltage between the supply and the board. Measuring at the supply hides a drop that can move a rail outside tolerance at the load."
+    },
+    {
+      "id": "pcb-design-fabrication-10-card-4",
+      "lesson_id": "pcb-design-fabrication-10",
+      "objective_ids": [
+        "pcb-design-fabrication-10-objective-3"
+      ],
+      "front": "What makes a bring-up log reproducible?",
+      "back": "Identification, instrument settings, ambient conditions, expected and measured values, and a record of what changed between measurements. Interpretation should be separated from observation and supported by evidence."
+    },
+    {
+      "id": "pcb-design-fabrication-11-card-1",
+      "lesson_id": "pcb-design-fabrication-11",
+      "objective_ids": [
+        "pcb-design-fabrication-11-objective-1"
+      ],
+      "front": "How is oscilloscope bandwidth related to rise time?",
+      "back": "Bandwidth is approximately 0.35 divided by rise time for a single-pole response. The constant is a convention, so it is used for budgeting rather than as a physical law."
+    },
+    {
+      "id": "pcb-design-fabrication-11-card-2",
+      "lesson_id": "pcb-design-fabrication-11",
+      "objective_ids": [
+        "pcb-design-fabrication-11-objective-2"
+      ],
+      "front": "How do two independent rise times combine?",
+      "back": "In quadrature: the square root of the sum of squares. A 1.00 ns signal on a 1.00 ns instrument therefore displays about 1.41 ns, a 41 percent broadening that is instrumentation, not circuit behaviour."
+    },
+    {
+      "id": "pcb-design-fabrication-11-card-3",
+      "lesson_id": "pcb-design-fabrication-11",
+      "objective_ids": [
+        "pcb-design-fabrication-11-objective-2"
+      ],
+      "front": "Why does a passive probe change the waveform?",
+      "back": "Its capacitance forms a divider with the node impedance, reducing amplitude and slowing edges, and its ground lead adds inductance that produces ringing. A short ground return matters more than headline bandwidth."
+    },
+    {
+      "id": "pcb-design-fabrication-11-card-4",
+      "lesson_id": "pcb-design-fabrication-11",
+      "objective_ids": [
+        "pcb-design-fabrication-11-objective-3"
+      ],
+      "front": "How is load impedance inferred from a TDR reflection?",
+      "back": "Z equals Z0 times (1 + gamma) divided by (1 - gamma). A 0.20 reflection on a 50 ohm line therefore indicates 75 ohm, and the reflection time locates the discontinuity."
+    },
+    {
+      "id": "pcb-design-fabrication-12-card-1",
+      "lesson_id": "pcb-design-fabrication-12",
+      "objective_ids": [
+        "pcb-design-fabrication-12-objective-1"
+      ],
+      "front": "How is connector current derated for a higher ambient?",
+      "back": "Interpolate linearly between the rated ambient and the maximum operating temperature. A 3.0 A contact rated at 25 degrees with a 105 degree maximum allows 0.75 A at 85 degrees."
+    },
+    {
+      "id": "pcb-design-fabrication-12-card-2",
+      "lesson_id": "pcb-design-fabrication-12",
+      "objective_ids": [
+        "pcb-design-fabrication-12-objective-2"
+      ],
+      "front": "How does enclosure thermal resistance set internal temperature?",
+      "back": "Internal air temperature equals ambient plus power times enclosure thermal resistance. A sealed 3.5 K/W box with 4.0 W reaches 39 degrees in 25 degree air, and a smaller box can reach far more."
+    },
+    {
+      "id": "pcb-design-fabrication-12-card-3",
+      "lesson_id": "pcb-design-fabrication-12",
+      "objective_ids": [
+        "pcb-design-fabrication-12-objective-2"
+      ],
+      "front": "How much airflow is needed to remove a given power?",
+      "back": "Volumetric flow equals power divided by density, specific heat and allowed air temperature rise. Check the result against the fan curve, not the free-air rating."
+    },
+    {
+      "id": "pcb-design-fabrication-12-card-4",
+      "lesson_id": "pcb-design-fabrication-12",
+      "objective_ids": [
+        "pcb-design-fabrication-12-objective-3"
+      ],
+      "front": "Which mechanical choices change electrical behaviour?",
+      "back": "Standoffs near traces add capacitance, bosses change crystal loading, shield bonding topology creates or avoids ground loops, and sparse fixings allow board flex that cracks joints."
+    },
+    {
+      "id": "pcb-design-fabrication-13-card-1",
+      "lesson_id": "pcb-design-fabrication-13",
+      "objective_ids": [
+        "pcb-design-fabrication-13-objective-1"
+      ],
+      "front": "How is documentation completeness measured?",
+      "back": "As the fraction of a published required-artifact checklist that is present. Defining the required set from the checklist rather than the repository prevents a thin release from scoring well by requiring less."
+    },
+    {
+      "id": "pcb-design-fabrication-13-card-2",
+      "lesson_id": "pcb-design-fabrication-13",
+      "objective_ids": [
+        "pcb-design-fabrication-13-objective-2"
+      ],
+      "front": "What is provenance coverage in a BOM?",
+      "back": "The fraction of BOM lines with a manufacturer part number and a datasheet link. Low coverage signals private parts or informal sourcing, which blocks reproduction even under a permissive licence."
+    },
+    {
+      "id": "pcb-design-fabrication-13-card-3",
+      "lesson_id": "pcb-design-fabrication-13",
+      "objective_ids": [
+        "pcb-design-fabrication-13-objective-2"
+      ],
+      "front": "What distinguishes permissive from reciprocal open-hardware licences?",
+      "back": "Permissive licences allow proprietary derivatives with attribution, while strongly reciprocal licences require distributed derivative designs to keep the same terms. The choice follows project goals, not preference."
+    },
+    {
+      "id": "pcb-design-fabrication-13-card-4",
+      "lesson_id": "pcb-design-fabrication-13",
+      "objective_ids": [
+        "pcb-design-fabrication-13-objective-3"
+      ],
+      "front": "Why must compliance awareness be separated from compliance demonstration?",
+      "back": "Naming applicable regimes and implied tests is honest design work, while claiming conformity requires accredited reports, a technical file and a declaration from the responsible entity."
+    },
+    {
+      "id": "pcb-design-fabrication-14-card-1",
+      "lesson_id": "pcb-design-fabrication-14",
+      "objective_ids": [
+        "pcb-design-fabrication-14-objective-1"
+      ],
+      "front": "What five screens does the bring-up audit apply?",
+      "back": "Target PDN impedance, guaranteed annular ring, length-matching skew, junction temperature and connector current margin. Each is reported separately with units and evidence rather than averaged into one score."
+    },
+    {
+      "id": "pcb-design-fabrication-14-card-2",
+      "lesson_id": "pcb-design-fabrication-14",
+      "objective_ids": [
+        "pcb-design-fabrication-14-objective-2"
+      ],
+      "front": "How does the audit treat a missing CSV value?",
+      "back": "It preserves the blank and states a skip rule. Filling a missing measurement with zero silently creates a passing screen that no data supports."
+    },
+    {
+      "id": "pcb-design-fabrication-14-card-3",
+      "lesson_id": "pcb-design-fabrication-14",
+      "objective_ids": [
+        "pcb-design-fabrication-14-objective-2"
+      ],
+      "front": "Why does candidate R1 clear all screens while R2 fails two?",
+      "back": "R1's 2.50 mm mismatch and 1.10 W dissipation stay inside the skew and thermal screens, while R2's 6.00 mm mismatch and 1.80 W exceed both, even though its other screens pass."
+    },
+    {
+      "id": "pcb-design-fabrication-14-card-4",
+      "lesson_id": "pcb-design-fabrication-14",
+      "objective_ids": [
+        "pcb-design-fabrication-14-objective-3"
+      ],
+      "front": "What claim is justified after a candidate clears all five screens?",
+      "back": "Only that no first-order screen in this audit disqualifies it. Production readiness, electromagnetic compatibility and electrical safety require evidence the audit does not produce."
+    }
+  ]
+}
