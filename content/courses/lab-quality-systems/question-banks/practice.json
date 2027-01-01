@@ -1,0 +1,4059 @@
+{
+  "schema_version": "1.0",
+  "course_id": "lab-quality-systems",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "lab-quality-systems-1:record-elapsed",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems record was created at 08:40 and signed at 09:25 on the same day. How many minutes elapsed between creation and signature?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-1-objective-1",
+        "lab-quality-systems-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 45,
+        "unit": "min",
+        "tolerance": 0.01,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Convert both times to minutes after midnight and subtract.",
+        "solution": "09:25 is 565 minutes and 08:40 is 520 minutes, so the elapsed time is 45 minutes.",
+        "lesson_ids": [
+          "lab-quality-systems-1"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic lab-quality-systems record was created at 09:15 and signed at 10:05 on the same day. How many minutes elapsed between creation and signature?",
+            "solution_spec": {
+              "answer": 50,
+              "unit": "min",
+              "tolerance": 0.01,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Convert both times to minutes after midnight and subtract.",
+              "solution": "10:05 is 605 minutes and 09:15 is 555 minutes, so the elapsed time is 50 minutes.",
+              "lesson_ids": [
+                "lab-quality-systems-1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "lab-quality-systems-1:alcoa-meaning",
+      "type": "single_choice",
+      "prompt": "In the ALCOA record-integrity framework applied to a synthetic laboratory notebook, which description best matches contemporaneous?",
+      "options": [
+        "Recorded at or near the time the activity occurred",
+        "Rewritten from memory after the study is complete",
+        "Signed by a colleague who did not perform the work",
+        "Edited at any later date without preserving the original"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-quality-systems-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Contemporaneous concerns timing of the entry.",
+        "solution": "Contemporaneous means the entry was made at or near the time of the activity, preserving the original observation and any later correction trail.",
+        "lesson_ids": [
+          "lab-quality-systems-1"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-1:audit-red-flags",
+      "type": "multiple_select",
+      "prompt": "Which observations in a synthetic lab-quality-systems audit trail should prompt investigation? Select all that apply.",
+      "options": [
+        "A result value is overwritten after approval with no reason recorded",
+        "The signature time precedes the edit it supposedly approved",
+        "A correction is lined through, initialled, dated and explained",
+        "A shared login is used for multiple analysts",
+        "A failed control run is missing from the summary"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-1-objective-1",
+        "lab-quality-systems-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Look for lost history, impossible timing, lost attribution or omitted results.",
+        "solution": "Overwrites without reasons, impossible timestamps, shared logins and omitted failed runs weaken the record; a transparent single-line correction with initials and reason is the recommended practice.",
+        "lesson_ids": [
+          "lab-quality-systems-1"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-1:record-completeness",
+      "type": "data_interpretation",
+      "prompt": "A synthetic lab-quality-systems record was created at 09:10, signed at 10:00, has 18 of 20 required fields completed, and shows a post-approval edit without a reason. Calculate elapsed time and completeness, then choose the best interpretation.",
+      "response_fields": [
+        {
+          "id": "elapsed",
+          "type": "numeric",
+          "prompt": "How many minutes elapsed between creation at 09:10 and signature at 10:00?",
+          "unit": "min",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "completeness",
+          "type": "numeric",
+          "prompt": "What percentage of the 20 required fields is complete when 18 are present?",
+          "unit": "%",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "verdict",
+          "type": "single_choice",
+          "prompt": "An audit trail also shows a post-approval edit with no reason. Which interpretation is most defensible?",
+          "options": [
+            "The record is fully trustworthy because 18 of 20 fields are present",
+            "The record is not fully trustworthy and the post-approval edit needs investigation",
+            "The record is invalid because any missing field means fraud",
+            "The 90% completeness proves the result is accurate"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "lab-quality-systems-1-objective-1",
+        "lab-quality-systems-1-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "elapsed",
+            "type": "numeric",
+            "answer": 50,
+            "unit": "min",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "completeness",
+            "type": "numeric",
+            "answer": 90,
+            "unit": "%",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "verdict",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use elapsed minutes, (18/20) x 100, and consider the audit trail rather than completeness alone.",
+        "solution": "Elapsed time is 50 minutes and completeness is 90%. Completeness does not cure an unexplained post-approval edit, so the record needs investigation.",
+        "lesson_ids": [
+          "lab-quality-systems-1"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-1:late-entry-minutes",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems notebook entry for a 13:00 activity was written at 15:20. How many minutes late was the entry?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 140,
+        "unit": "min",
+        "tolerance": 0.01,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Subtract 13:00 from 15:20 in minutes.",
+        "solution": "15:20 is 920 minutes and 13:00 is 780 minutes, giving a 140-minute late entry.",
+        "lesson_ids": [
+          "lab-quality-systems-1"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-1:correction-practice",
+      "type": "single_choice",
+      "prompt": "A technician finds a transcription error in a synthetic paper laboratory notebook. Which correction practice best preserves record integrity?",
+      "options": [
+        "Draw a single line through the error, write the correct value, and add initials, date and reason",
+        "Erase the old value so the page looks clean",
+        "Overwrite the file digitally and delete the earlier version",
+        "Discard the page and rewrite it from memory as if new"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-quality-systems-1-objective-2",
+        "lab-quality-systems-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Corrections should remain traceable to the original entry.",
+        "solution": "A single-line correction with the correct value, initials, date and reason keeps the original visible and the change attributable.",
+        "lesson_ids": [
+          "lab-quality-systems-1"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-2:retention-year",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems study record was created in 2024 and a local policy assigns a 7-year retention period from creation. Through which calendar year must it be retained?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-2-objective-1",
+        "lab-quality-systems-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 2031,
+        "unit": "",
+        "tolerance": 0.01,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Add the retention period to the creation year.",
+        "solution": "2024 plus 7 years is 2031, so the record must be retained through 2031 under the stated synthetic policy.",
+        "lesson_ids": [
+          "lab-quality-systems-2"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic lab-quality-systems study record was created in 2025 and a local policy assigns a 10-year retention period from creation. Through which calendar year must it be retained?",
+            "solution_spec": {
+              "answer": 2035,
+              "unit": "",
+              "tolerance": 0.01,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Add the retention period to the creation year.",
+              "solution": "2025 plus 10 years is 2035, so the record must be retained through 2035 under the stated synthetic policy.",
+              "lesson_ids": [
+                "lab-quality-systems-2"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "lab-quality-systems-2:review-practice",
+      "type": "single_choice",
+      "prompt": "Which practice best supports a reproducible review of a synthetic laboratory notebook?",
+      "options": [
+        "A reviewer signs only the final summary table without checking source entries",
+        "A reviewer compares raw data, controls, deviations and corrections against dated entries before signing",
+        "A reviewer silently edits entries while reviewing them",
+        "A reviewer relies on verbal confirmation instead of the record"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-quality-systems-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Notebook review checks the evidence chain, not only the summary.",
+        "solution": "A review should compare raw data, controls, deviations and corrections with the dated entries, documenting questions and conclusions before signature.",
+        "lesson_ids": [
+          "lab-quality-systems-2"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-2:electronic-limits",
+      "type": "multiple_select",
+      "prompt": "Which statements about electronic-record access and attribution are sound for a synthetic lab-quality-systems documentation system? Select all that apply.",
+      "options": [
+        "Each user has a unique account tied to their actions",
+        "The access log records who viewed, entered or changed a record and when",
+        "A shared login is acceptable when staff work quickly",
+        "Backup and retention settings are documented and tested",
+        "A hash or checksum proves the underlying measurement is scientifically correct"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Separate attribution, system controls and scientific proof.",
+        "solution": "Unique accounts, auditable access logs and documented backups support attribution and preservation; a shared login destroys attribution, and a hash detects change rather than proving correctness.",
+        "lesson_ids": [
+          "lab-quality-systems-2"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-2:version-history",
+      "type": "data_interpretation",
+      "prompt": "A synthetic lab-quality-systems document history lists v1.0 effective 2026-01-15, v1.1 effective 2026-04-01 and v2.0 effective 2026-07-15. Calculate the version count and elapsed days, then characterize the history.",
+      "response_fields": [
+        {
+          "id": "version_count",
+          "type": "numeric",
+          "prompt": "How many controlled versions appear in the synthetic history?",
+          "unit": "",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "elapsed_days",
+          "type": "numeric",
+          "prompt": "How many days elapsed between the v1.0 effective date of 2026-01-15 and the v2.0 effective date of 2026-07-15?",
+          "unit": "",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "verdict",
+          "type": "single_choice",
+          "prompt": "Which statement best characterizes the synthetic version history?",
+          "options": [
+            "The latest effective version 2.0 is current, while earlier versions remain traceable and should be marked superseded",
+            "All three versions remain equally current for unrestricted use",
+            "Version 1.1 replaces both 1.0 and 2.0 because it is in the middle",
+            "The history proves the underlying scientific result is valid"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "lab-quality-systems-2-objective-1",
+        "lab-quality-systems-2-objective-2",
+        "lab-quality-systems-2-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "version_count",
+            "type": "numeric",
+            "answer": 3,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "elapsed_days",
+            "type": "numeric",
+            "answer": 181,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "verdict",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Count entries, subtract dates, and separate document control from scientific validity.",
+        "solution": "There are 3 versions and 181 days from 2026-01-15 to 2026-07-15. Version 2.0 is current and earlier versions should be retained as superseded history.",
+        "lesson_ids": [
+          "lab-quality-systems-2"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-2:record-review-structured",
+      "type": "structured",
+      "prompt": "A synthetic lab-quality-systems record review finds a complete summary table but no raw instrument file, a shared login used for two analysts, and a retention label with no schedule. Choose the best judgement for each review field.",
+      "response_fields": [
+        {
+          "id": "retention_status",
+          "type": "single_choice",
+          "prompt": "How should the retention label be judged?",
+          "options": [
+            "Incomplete because no retention schedule or disposition reference is stated",
+            "Acceptable because every record can be kept forever by default",
+            "Acceptable because the summary table exists"
+          ],
+          "points": 2
+        },
+        {
+          "id": "attribution",
+          "type": "single_choice",
+          "prompt": "How should electronic attribution be judged?",
+          "options": [
+            "Weak because a shared login cannot identify which analyst performed the action",
+            "Strong because a shared login is efficient",
+            "Strong because the summary was typed into a spreadsheet"
+          ],
+          "points": 2
+        },
+        {
+          "id": "review_decision",
+          "type": "single_choice",
+          "prompt": "What review decision is most defensible?",
+          "options": [
+            "Approve the summary as a complete original record",
+            "Hold the review until the raw data and attribution trail are supplied or the gap is documented",
+            "Rewrite the raw data from the summary and sign it"
+          ],
+          "points": 2
+        }
+      ],
+      "points": 6,
+      "objective_ids": [
+        "lab-quality-systems-2-objective-1",
+        "lab-quality-systems-2-objective-2",
+        "lab-quality-systems-2-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "retention_status",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "attribution",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "review_decision",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "retention_status",
+            "criterion": "Identifies retention schedule as required documentation rather than a default assumption.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          },
+          {
+            "id": "attribution",
+            "criterion": "Recognizes that shared logins break attribution of electronic actions.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          },
+          {
+            "id": "review_decision",
+            "criterion": "Selects the evidence-preserving review decision rather than reconstruction.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Judge each field from the stated evidence, not from the completeness of the summary alone.",
+        "solution": "Retention lacks a stated schedule, attribution is weak because of the shared login, and the defensible decision is to hold review until raw data and attribution evidence are available or the gap is documented.",
+        "lesson_ids": [
+          "lab-quality-systems-2"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-2:review-interval-days",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems review is scheduled from its 2026-03-01 effective date to 2026-09-01. How many days elapsed between those dates?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 184,
+        "unit": "",
+        "tolerance": 0.01,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Count calendar days month by month from 2026-03-01 to 2026-09-01.",
+        "solution": "From 2026-03-01 to 2026-09-01 there are 184 calendar days in 2026.",
+        "lesson_ids": [
+          "lab-quality-systems-2"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-3:approval-to-effective",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems SOP was approved on 2026-02-02 and made effective on 2026-02-16. How many calendar days separate approval and effective dates?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-3-objective-1",
+        "lab-quality-systems-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 14,
+        "unit": "",
+        "tolerance": 0.01,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Subtract the approval date from the effective date.",
+        "solution": "2026-02-16 minus 2026-02-02 is 14 days.",
+        "lesson_ids": [
+          "lab-quality-systems-3"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic lab-quality-systems SOP was approved on 2026-05-04 and made effective on 2026-05-11. How many calendar days separate approval and effective dates?",
+            "solution_spec": {
+              "answer": 7,
+              "unit": "",
+              "tolerance": 0.01,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Subtract the approval date from the effective date.",
+              "solution": "2026-05-11 minus 2026-05-04 is 7 days.",
+              "lesson_ids": [
+                "lab-quality-systems-3"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "lab-quality-systems-3:sop-lifecycle",
+      "type": "single_choice",
+      "prompt": "Which sequence best describes a controlled SOP lifecycle in a synthetic lab-quality-systems document system?",
+      "options": [
+        "Draft, review, approval, effective date, use, periodic review, and supersession or retirement",
+        "Effective date, use, draft, approval, and retirement",
+        "Approval, effective date, deletion of all prior versions, and first draft",
+        "Draft, use without approval, periodic review, and informal replacement"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-quality-systems-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "A controlled document is approved before use and reviewed while current.",
+        "solution": "The lifecycle moves from draft through review and approval to an effective date, controlled use, periodic review and documented supersession or retirement.",
+        "lesson_ids": [
+          "lab-quality-systems-3"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-3:obsolete-control",
+      "type": "multiple_select",
+      "prompt": "Which controls help prevent use of an obsolete SOP in a synthetic lab-quality-systems document system? Select all that apply.",
+      "options": [
+        "Mark the old version superseded and remove it from active workstations",
+        "Retain an archived copy with version history and withdrawal date",
+        "Reconcile the controlled distribution list and retrieve outstanding copies",
+        "Overwrite the old file in place with no record of the change",
+        "Rely on staff memory to remember which version is current"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Obsolete control combines retrieval, archive and distribution reconciliation.",
+        "solution": "Superseded marking, archived history and distribution reconciliation control obsolete copies; overwriting in place loses history, and memory is not a control.",
+        "lesson_ids": [
+          "lab-quality-systems-3"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-3:sop-distribution-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic lab-quality-systems SOP has 5 distribution sites with 3 copies each plus 1 central master copy. Records show 13 copies current and 3 obsolete. Calculate the total and current percentage, then choose the action.",
+      "response_fields": [
+        {
+          "id": "total_copies",
+          "type": "numeric",
+          "prompt": "How many controlled copies are distributed when 5 sites hold 3 copies each and 1 master copy is kept?",
+          "unit": "",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "current_pct",
+          "type": "numeric",
+          "prompt": "If 13 of the 16 controlled copies are confirmed current, what percentage is current?",
+          "unit": "%",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "action",
+          "type": "single_choice",
+          "prompt": "Which document-control action is most appropriate?",
+          "options": [
+            "Release the distribution update and retrieve the outstanding obsolete copies",
+            "Leave obsolete copies in use because 81.25% are current",
+            "Delete all earlier versions from the archive",
+            "Remove version numbers from future SOPs"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "lab-quality-systems-3-objective-2",
+        "lab-quality-systems-3-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "total_copies",
+            "type": "numeric",
+            "answer": 16,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "current_pct",
+            "type": "numeric",
+            "answer": 81.25,
+            "unit": "%",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "action",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Total copies are 5 x 3 + 1; current percentage is 13/16 x 100.",
+        "solution": "Total controlled copies are 16 and 13/16 is 81.25% current. The missing 3 obsolete copies should be retrieved and the distribution update released.",
+        "lesson_ids": [
+          "lab-quality-systems-3"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-3:controlled-copies-expression",
+      "type": "symbolic",
+      "prompt": "Write an expression for the total number of controlled copies when n_sites distribution sites each hold c_per_site copies and c_master central master copies are kept.",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-3-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "n_sites*c_per_site+c_master",
+        "variables": [
+          "n_sites",
+          "c_per_site",
+          "c_master"
+        ],
+        "assumptions": {
+          "n_sites": {
+            "real": true,
+            "positive": true
+          },
+          "c_per_site": {
+            "real": true,
+            "positive": true
+          },
+          "c_master": {
+            "real": true,
+            "nonnegative": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Multiply sites by copies per site, then add the central master copies.",
+        "solution": "The total is n_sites times c_per_site plus c_master.",
+        "lesson_ids": [
+          "lab-quality-systems-3"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-3:obsolete-copies-outstanding",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems document-control log shows 24 distributed copies and 21 copies returned or destroyed after revision. How many obsolete copies remain outstanding?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3,
+        "unit": "",
+        "tolerance": 0.01,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Subtract returned or destroyed copies from distributed copies.",
+        "solution": "24 minus 21 leaves 3 obsolete copies outstanding.",
+        "lesson_ids": [
+          "lab-quality-systems-3"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-4:retraining-completion",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems protocol revision affects 24 staff and 18 complete the required retraining before the effective date. What percentage has completed?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-4-objective-1",
+        "lab-quality-systems-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 75,
+        "unit": "%",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Divide completed staff by affected staff and multiply by 100.",
+        "solution": "18 divided by 24 is 0.75, or 75% completion.",
+        "lesson_ids": [
+          "lab-quality-systems-4"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic lab-quality-systems protocol revision affects 30 staff and 21 complete the required retraining before the effective date. What percentage has completed?",
+            "solution_spec": {
+              "answer": 70,
+              "unit": "%",
+              "tolerance": 0.05,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Divide completed staff by affected staff and multiply by 100.",
+              "solution": "21 divided by 30 is 0.70, or 70% completion.",
+              "lesson_ids": [
+                "lab-quality-systems-4"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "lab-quality-systems-4:change-trigger",
+      "type": "single_choice",
+      "prompt": "A synthetic lab-quality-systems laboratory changes the extraction buffer ratio in a validated protocol. Which item most directly triggers a change-control record and retraining linkage?",
+      "options": [
+        "A change to the coffee schedule",
+        "A change to a controlled protocol or SOP that affects the validated process",
+        "An undocumented bench suggestion nobody plans to adopt",
+        "A staff vacation request"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-quality-systems-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Change control applies to controlled processes and documents.",
+        "solution": "A change to a controlled protocol or SOP that can affect the validated process triggers impact assessment, approval and linked retraining.",
+        "lesson_ids": [
+          "lab-quality-systems-4"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-4:impact-assessment",
+      "type": "multiple_select",
+      "prompt": "Which elements belong in a synthetic lab-quality-systems change-control impact assessment? Select all that apply.",
+      "options": [
+        "Affected SOPs, protocols and controlled forms",
+        "Training and competency needs for affected staff",
+        "Validation, quality-control and equipment impact",
+        "Implementation plan, effective date and fallback plan",
+        "Deletion of prior version history to simplify the file"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-4-objective-1",
+        "lab-quality-systems-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "A useful impact assessment covers documents, people, evidence and implementation.",
+        "solution": "Documents, training, validation or QC impact and implementation planning belong in impact assessment; deleting version history destroys traceability.",
+        "lesson_ids": [
+          "lab-quality-systems-4"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-4:change-record",
+      "type": "data_interpretation",
+      "prompt": "A synthetic lab-quality-systems change record lists 24 affected staff, 18 trained before the effective date, and no documented exclusion for the rest. Calculate completion and remaining staff, then choose the implementation decision.",
+      "response_fields": [
+        {
+          "id": "completion_pct",
+          "type": "numeric",
+          "prompt": "If 18 of 24 affected staff are trained, what is the completion percentage?",
+          "unit": "%",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "remaining_staff",
+          "type": "numeric",
+          "prompt": "How many affected staff have not completed the required retraining?",
+          "unit": "",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "verdict",
+          "type": "single_choice",
+          "prompt": "Which implementation decision is most defensible before the effective date?",
+          "options": [
+            "Block full use of the change until the remaining 6 staff complete retraining or are formally excluded from the changed process",
+            "Proceed for all staff because 75% is a majority",
+            "Cancel the change and restore the old SOP without documenting the decision",
+            "Allow untrained staff to use the changed process if they sign a blank form"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "lab-quality-systems-4-objective-2",
+        "lab-quality-systems-4-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "completion_pct",
+            "type": "numeric",
+            "answer": 75,
+            "unit": "%",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "remaining_staff",
+            "type": "numeric",
+            "answer": 6,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "verdict",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Completion is 18/24; remaining is 24 - 18.",
+        "solution": "Completion is 75% with 6 staff remaining. Full implementation should wait until those staff are trained or formally excluded from the changed process.",
+        "lesson_ids": [
+          "lab-quality-systems-4"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-4:affected-staff",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems change-control assessment identifies 30 affected staff; 6 are formally excluded from the changed portion. How many staff require retraining?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-4-objective-1",
+        "lab-quality-systems-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 24,
+        "unit": "",
+        "tolerance": 0.01,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Subtract excluded staff from total affected staff.",
+        "solution": "30 affected staff minus 6 excluded leaves 24 requiring retraining.",
+        "lesson_ids": [
+          "lab-quality-systems-4"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-4:controlled-forms",
+      "type": "single_choice",
+      "prompt": "Why should a controlled form be linked to the SOP version that governs it in a synthetic lab-quality-systems quality system?",
+      "options": [
+        "So the form matches current requirements and obsolete versions can be withdrawn",
+        "So staff may keep using any old blank copy without checking",
+        "To avoid assigning version numbers to forms",
+        "Because forms never need to change when an SOP changes"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-quality-systems-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Forms are controlled documents tied to the governing procedure.",
+        "solution": "A controlled form is version-linked to its governing SOP so users have the matching fields and obsolete copies can be withdrawn.",
+        "lesson_ids": [
+          "lab-quality-systems-4"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-5:calibration-overdue-days",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems pipette was calibrated on 2026-01-10 with a 180-day calibration interval. On 2026-07-20, how many days overdue is calibration?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-5-objective-1",
+        "lab-quality-systems-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 11,
+        "unit": "",
+        "tolerance": 0.01,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Add 180 days to the last calibration date and subtract from the evaluation date.",
+        "solution": "2026-01-10 plus 180 days is 2026-07-09, so 2026-07-20 is 11 days overdue.",
+        "lesson_ids": [
+          "lab-quality-systems-5"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-5:iq-oq-pq",
+      "type": "single_choice",
+      "prompt": "Which statement best distinguishes IQ, OQ and PQ for a synthetic lab-quality-systems instrument?",
+      "options": [
+        "IQ verifies installation, OQ verifies operation against specifications, and PQ verifies performance in routine use",
+        "IQ is routine patient testing, OQ is purchasing, and PQ is disposal",
+        "IQ and PQ are identical and OQ is only paperwork",
+        "IQ verifies clinical validity and PQ replaces calibration forever"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-quality-systems-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Qualification progresses from installation to operation to performance.",
+        "solution": "Installation qualification confirms proper installation, operational qualification checks specifications, and performance qualification checks routine use.",
+        "lesson_ids": [
+          "lab-quality-systems-5"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-5:out-of-service",
+      "type": "multiple_select",
+      "prompt": "When a synthetic lab-quality-systems instrument fails calibration tolerance, which actions are appropriate? Select all that apply.",
+      "options": [
+        "Remove or flag the instrument as out of service",
+        "Assess the impact on results since the last acceptable calibration",
+        "Document corrective maintenance and recalibration",
+        "Verify return to service before routine use resumes",
+        "Continue using it while promising to review later"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Contain the equipment, assess impact, fix and verify before reuse.",
+        "solution": "Out-of-service handling requires containment, impact assessment, documented maintenance and recalibration, and return-to-service verification; continuing use is not containment.",
+        "lesson_ids": [
+          "lab-quality-systems-5"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-5:equipment-log",
+      "type": "data_interpretation",
+      "prompt": "A synthetic lab-quality-systems balance log lists target 500, tolerance plus or minus 1.0%, measured 506.5 and status out-of-service. Calculate deviation and percent error, then choose disposition.",
+      "response_fields": [
+        {
+          "id": "deviation",
+          "type": "numeric",
+          "prompt": "Target is 500 and measured is 506.5. What is the absolute deviation?",
+          "unit": "",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "percent_error",
+          "type": "numeric",
+          "prompt": "What percentage error does 6.5 represent relative to the 500 target?",
+          "unit": "%",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "disposition",
+          "type": "single_choice",
+          "prompt": "The stated tolerance is plus or minus 1.0%. What disposition is consistent with the evidence?",
+          "options": [
+            "Keep the balance out of service and investigate the 1.3% error exceeding the 1.0% tolerance",
+            "Return it to service because 1.3% is close to 1.0%",
+            "Accept results without impact assessment",
+            "Widen the tolerance to 2.0% without review"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "lab-quality-systems-5-objective-1",
+        "lab-quality-systems-5-objective-2",
+        "lab-quality-systems-5-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "deviation",
+            "type": "numeric",
+            "answer": 6.5,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "percent_error",
+            "type": "numeric",
+            "answer": 1.3,
+            "unit": "%",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "disposition",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Deviation is 506.5 - 500; percent error is deviation/500 x 100.",
+        "solution": "The deviation is 6.5, which is 1.3% of 500 and exceeds the 1.0% tolerance, so the balance stays out of service for investigation.",
+        "lesson_ids": [
+          "lab-quality-systems-5"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-5:calibration-drift-graph",
+      "type": "graph",
+      "prompt": "The synthetic lab-quality-systems calibration table lists percentage deviation replicates at four check days. Plot the mean deviation at each day.",
+      "points": 4,
+      "objective_ids": [
+        "lab-quality-systems-5-objective-1",
+        "lab-quality-systems-5-objective-3"
+      ],
+      "graph_spec": {
+        "x_axis": {
+          "label": "check day",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "y_axis": {
+          "label": "mean deviation (%)",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "points": [
+          {
+            "id": "d0",
+            "label": "day 0"
+          },
+          {
+            "id": "d30",
+            "label": "day 30"
+          },
+          {
+            "id": "d60",
+            "label": "day 60"
+          },
+          {
+            "id": "d90",
+            "label": "day 90"
+          }
+        ],
+        "observations": [
+          {
+            "id": "d0",
+            "x": 0,
+            "values": [
+              0.1,
+              0.2,
+              0.3
+            ]
+          },
+          {
+            "id": "d30",
+            "x": 30,
+            "values": [
+              0.4,
+              0.5,
+              0.6
+            ]
+          },
+          {
+            "id": "d60",
+            "x": 60,
+            "values": [
+              1.8,
+              2.0,
+              1.9
+            ]
+          },
+          {
+            "id": "d90",
+            "x": 90,
+            "values": [
+              2.2,
+              2.4,
+              2.3
+            ]
+          }
+        ]
+      },
+      "solution_spec": {
+        "points": [
+          {
+            "id": "d0",
+            "x": 0,
+            "y": 0.19999999999999998,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "d30",
+            "x": 30,
+            "y": 0.5,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "d60",
+            "x": 60,
+            "y": 1.9000000000000001,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "d90",
+            "x": 90,
+            "y": 2.3000000000000003,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "d0_x",
+            "criterion": "Uses the correct x coordinate for point d0.",
+            "points": 0.5,
+            "evidence": [
+              "x = 0"
+            ]
+          },
+          {
+            "id": "d0_y",
+            "criterion": "Plots the recalculated mean y value for point d0.",
+            "points": 0.5,
+            "evidence": [
+              "mean y = 0.2"
+            ]
+          },
+          {
+            "id": "d30_x",
+            "criterion": "Uses the correct x coordinate for point d30.",
+            "points": 0.5,
+            "evidence": [
+              "x = 30"
+            ]
+          },
+          {
+            "id": "d30_y",
+            "criterion": "Plots the recalculated mean y value for point d30.",
+            "points": 0.5,
+            "evidence": [
+              "mean y = 0.5"
+            ]
+          },
+          {
+            "id": "d60_x",
+            "criterion": "Uses the correct x coordinate for point d60.",
+            "points": 0.5,
+            "evidence": [
+              "x = 60"
+            ]
+          },
+          {
+            "id": "d60_y",
+            "criterion": "Plots the recalculated mean y value for point d60.",
+            "points": 0.5,
+            "evidence": [
+              "mean y = 1.9"
+            ]
+          },
+          {
+            "id": "d90_x",
+            "criterion": "Uses the correct x coordinate for point d90.",
+            "points": 0.5,
+            "evidence": [
+              "x = 90"
+            ]
+          },
+          {
+            "id": "d90_y",
+            "criterion": "Plots the recalculated mean y value for point d90.",
+            "points": 0.5,
+            "evidence": [
+              "mean y = 2.3"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the replicates at each check day, then plot the four means.",
+        "solution": "The mean deviations are 0.2, 0.5, 1.9 and 2.3 percent at check days 0, 30, 60 and 90.",
+        "lesson_ids": [
+          "lab-quality-systems-5"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-5:maintenance-overdue-days",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems centrifuge was last maintained on 2025-11-20 with a 180-day maintenance interval. On 2026-05-25, how many days overdue is maintenance?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-5-objective-2",
+        "lab-quality-systems-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 6,
+        "unit": "",
+        "tolerance": 0.01,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Add 180 days to the last maintenance date and subtract from the evaluation date.",
+        "solution": "2025-11-20 plus 180 days is 2026-05-19, so 2026-05-25 is 6 days overdue.",
+        "lesson_ids": [
+          "lab-quality-systems-5"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-6:percent-error",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems calibration check has target 100, tolerance plus or minus 2.0%, and measured 103.5. What is the absolute percentage error relative to target?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-6-objective-1",
+        "lab-quality-systems-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.5,
+        "unit": "%",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Take the absolute difference from target, divide by target and multiply by 100.",
+        "solution": "The deviation is 3.5 on a target of 100, which is 3.5% error and exceeds the 2.0% tolerance.",
+        "lesson_ids": [
+          "lab-quality-systems-6"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic lab-quality-systems calibration check has target 200, tolerance plus or minus 1.5%, and measured 204.2. What is the absolute percentage error relative to target?",
+            "solution_spec": {
+              "answer": 2.1,
+              "unit": "%",
+              "tolerance": 0.05,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Take the absolute difference from target, divide by target and multiply by 100.",
+              "solution": "The deviation is 4.2 on a target of 200, which is 2.1% error and exceeds the 1.5% tolerance.",
+              "lesson_ids": [
+                "lab-quality-systems-6"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "lab-quality-systems-6:first-triage",
+      "type": "single_choice",
+      "prompt": "A synthetic lab-quality-systems analyzer calibrates outside tolerance. What is the first triage step?",
+      "options": [
+        "Ignore the result if reagent lots look new",
+        "Confirm the out-of-tolerance result and identify the calibration window and affected runs",
+        "Delete the calibration record and try again",
+        "Repeat until it passes without recording failed attempts"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-quality-systems-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Triage starts by confirming the failure and bounding its impact.",
+        "solution": "Confirm the out-of-tolerance measurement, establish when the instrument was last acceptable and bound the runs and samples affected before choosing corrective action.",
+        "lesson_ids": [
+          "lab-quality-systems-6"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-6:impact-evidence",
+      "type": "multiple_select",
+      "prompt": "Which evidence items support a synthetic lab-quality-systems out-of-tolerance impact assessment? Select all that apply.",
+      "options": [
+        "Time window since the last acceptable calibration",
+        "List and count of runs and samples within that window",
+        "Maintenance and reagent-lot history",
+        "Recalibration result and verification after correction",
+        "An unsupported staff opinion with no record"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-6-objective-1",
+        "lab-quality-systems-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Impact assessment combines time boundaries, affected work and technical history.",
+        "solution": "The calibration window, affected runs and samples, maintenance and reagent history, and recalibration verification are evidence; unsupported opinion is not.",
+        "lesson_ids": [
+          "lab-quality-systems-6"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-6:impact-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic lab-quality-systems analyzer has target 500, tolerance plus or minus 5.0%, measured 532, and a 5-day out-of-tolerance window with 4 runs per day and 6 samples per run. Calculate the impact figures and choose disposition.",
+      "response_fields": [
+        {
+          "id": "deviation",
+          "type": "numeric",
+          "prompt": "Target is 500 and measured is 532. What is the absolute deviation?",
+          "unit": "",
+          "points": 1.0,
+          "significant_figures": null
+        },
+        {
+          "id": "pct_error",
+          "type": "numeric",
+          "prompt": "What is the absolute percentage error of 532 relative to the 500 target?",
+          "unit": "%",
+          "points": 1.0,
+          "significant_figures": null
+        },
+        {
+          "id": "affected_samples",
+          "type": "numeric",
+          "prompt": "The window covers 5 days at 4 runs per day and 6 samples per run. How many samples are affected?",
+          "unit": "",
+          "points": 1.0,
+          "significant_figures": null
+        },
+        {
+          "id": "verdict",
+          "type": "single_choice",
+          "prompt": "The tolerance is plus or minus 5.0%. Which disposition is most defensible?",
+          "options": [
+            "Hold the affected window, keep the analyzer out of service, investigate and assess reported results",
+            "Report all results because 6.4% is close to 5.0%",
+            "Release results after changing the tolerance to 7.0%",
+            "Discard the maintenance history and recalibrate once"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "lab-quality-systems-6-objective-1",
+        "lab-quality-systems-6-objective-2",
+        "lab-quality-systems-6-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "deviation",
+            "type": "numeric",
+            "answer": 32,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pct_error",
+            "type": "numeric",
+            "answer": 6.4,
+            "unit": "%",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "affected_samples",
+            "type": "numeric",
+            "answer": 120,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "verdict",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Deviation and percent error use 532 and 500; samples are 5 x 4 x 6.",
+        "solution": "The deviation is 32 and the error is 6.4%, above the 5.0% tolerance; 120 samples fall in the window and require impact review.",
+        "lesson_ids": [
+          "lab-quality-systems-6"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-6:affected-samples",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems out-of-tolerance window covers 6 days with 8 patient samples per day. How many patient samples require impact review?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 48,
+        "unit": "",
+        "tolerance": 0.01,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Multiply days in the window by samples per day.",
+        "solution": "6 days times 8 samples per day gives 48 samples for impact review.",
+        "lesson_ids": [
+          "lab-quality-systems-6"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-6:due-date-triage",
+      "type": "data_interpretation",
+      "prompt": "A synthetic lab-quality-systems calibration record lists instrument 1 last calibrated 2026-02-01 with a 365-day interval and instrument 2 last calibrated 2026-01-05 with a 90-day interval, evaluated on 2026-04-10. Calculate the date status and choose triage.",
+      "response_fields": [
+        {
+          "id": "days_until_first_due",
+          "type": "numeric",
+          "prompt": "From 2026-02-10, how many days remain until the first instrument's 2027-02-01 due date?",
+          "unit": "",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "second_overdue_days",
+          "type": "numeric",
+          "prompt": "The second instrument was last calibrated 2026-01-05 with a 90-day interval. How many days overdue is it on 2026-04-10?",
+          "unit": "",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "triage",
+          "type": "single_choice",
+          "prompt": "Which triage statement is best supported?",
+          "options": [
+            "The first instrument is not yet due, while the second is out of calibration and needs impact review for the 5-day overdue window",
+            "Both instruments are out of calibration by a month",
+            "Neither instrument needs attention because calibration dates are approximate",
+            "The second instrument is safe because only 5 days have passed"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "lab-quality-systems-6-objective-2",
+        "lab-quality-systems-6-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "days_until_first_due",
+            "type": "numeric",
+            "answer": 356,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "second_overdue_days",
+            "type": "numeric",
+            "answer": 5,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "triage",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Add each interval to its last calibration date and compare with the evaluation dates.",
+        "solution": "Instrument 1 is due 2027-02-01, leaving 356 days from 2026-02-10; instrument 2 was due 2026-04-05 and is 5 days overdue on 2026-04-10.",
+        "lesson_ids": [
+          "lab-quality-systems-6"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-7:upper-control-limit",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems Level 1 control has mean 100 and standard deviation 2.5. Using mean plus 2SD, what is the upper warning control limit?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-7-objective-1",
+        "lab-quality-systems-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 105,
+        "unit": "",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Multiply the SD by 2 and add it to the mean.",
+        "solution": "100 plus 2 times 2.5 equals 105.",
+        "lesson_ids": [
+          "lab-quality-systems-7"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-7:levey-jennings",
+      "type": "single_choice",
+      "prompt": "What does a Levey-Jennings chart display in a synthetic lab-quality-systems quality-control programme?",
+      "options": [
+        "Control measurements over time plotted against a mean and control limits",
+        "Patient names and billing codes",
+        "Instrument purchase prices and vendor addresses",
+        "SOP approval signatures only"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-quality-systems-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "A Levey-Jennings chart is a time series of control results.",
+        "solution": "It plots control measurements over time with a central mean and control limits so shifts, trends and outliers can be examined.",
+        "lesson_ids": [
+          "lab-quality-systems-7"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-7:westgard-rules",
+      "type": "multiple_select",
+      "prompt": "Which statements about Westgard-style control rules are consistent with the synthetic lab-quality-systems lesson? Select all that apply.",
+      "options": [
+        "A 1_3s rule flags a control result beyond 3SD",
+        "A 2_2s pattern can suggest a systematic shift",
+        "A 4_1s pattern can suggest bias",
+        "A single 1_2s result is commonly treated as a warning rather than an automatic rejection",
+        "Control rules by themselves prove the root cause of a failure"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-7-objective-1",
+        "lab-quality-systems-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Rules flag patterns; root cause still needs investigation.",
+        "solution": "The 1_3s, 2_2s and 4_1s patterns flag rejection-worthy results, while 1_2s is often a warning; statistical flags do not identify root cause.",
+        "lesson_ids": [
+          "lab-quality-systems-7"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-7:batch-qc-run",
+      "type": "data_interpretation",
+      "prompt": "A synthetic lab-quality-systems two-level run gives Level 1 measured 104.5 (mean 100, SD 2) and Level 2 measured 53.6 (mean 50, SD 1). Calculate z-scores and choose the batch decision.",
+      "response_fields": [
+        {
+          "id": "l1_z",
+          "type": "numeric",
+          "prompt": "Level 1 has mean 100 and SD 2. If measured 104.5, what is its z-score?",
+          "unit": "",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "l2_z",
+          "type": "numeric",
+          "prompt": "Level 2 has mean 50 and SD 1. If measured 53.6, what is its z-score?",
+          "unit": "",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which batch decision is most defensible?",
+          "options": [
+            "Reject the batch and investigate Level 2 before reporting patient results",
+            "Accept the batch because Level 1 is only a 1_2s warning",
+            "Average the two levels and accept if the average is within limits",
+            "Report results but change the Level 2 mean to 53.6"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "lab-quality-systems-7-objective-1",
+        "lab-quality-systems-7-objective-2",
+        "lab-quality-systems-7-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "l1_z",
+            "type": "numeric",
+            "answer": 2.25,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "l2_z",
+            "type": "numeric",
+            "answer": 3.6,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "z is (measured minus mean) divided by SD.",
+        "solution": "Level 1 z is 2.25 and Level 2 z is 3.6. The Level 2 result exceeds 3SD, so reject the batch and investigate before reporting.",
+        "lesson_ids": [
+          "lab-quality-systems-7"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-7:lower-control-limit",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems control has mean 50 and SD 2. What is the lower mean minus 3SD control limit?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 44,
+        "unit": "",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Multiply the SD by 3 and subtract it from the mean.",
+        "solution": "50 minus 3 times 2 equals 44.",
+        "lesson_ids": [
+          "lab-quality-systems-7"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-7:qc-run-structured",
+      "type": "structured",
+      "prompt": "A synthetic lab-quality-systems two-level QC run gives Level 1 at +1.1SD and Level 2 at -3.2SD with no previous shift or trend. Select the rule interpretation, batch decision and follow-up.",
+      "response_fields": [
+        {
+          "id": "rule_interpretation",
+          "type": "single_choice",
+          "prompt": "Which rule interpretation fits the results?",
+          "options": [
+            "Level 2 exceeds a 1_3s rejection threshold",
+            "Both levels are within warning limits only",
+            "The run meets a 2_2s rule",
+            "No rule is triggered"
+          ],
+          "points": 2
+        },
+        {
+          "id": "batch_decision",
+          "type": "single_choice",
+          "prompt": "What should happen to the batch?",
+          "options": [
+            "Reject or hold the batch pending investigation",
+            "Accept all patient results",
+            "Accept with a comment but report immediately",
+            "Repeat only Level 1 and ignore Level 2"
+          ],
+          "points": 2
+        },
+        {
+          "id": "follow_up",
+          "type": "single_choice",
+          "prompt": "Which follow-up is most defensible?",
+          "options": [
+            "Investigate the Level 2 control and document the event and decision",
+            "Ignore the Level 2 result because Level 1 passed",
+            "Report results while promising to look later",
+            "Change control limits to include the result"
+          ],
+          "points": 2
+        }
+      ],
+      "points": 6,
+      "objective_ids": [
+        "lab-quality-systems-7-objective-2",
+        "lab-quality-systems-7-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "rule_interpretation",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "batch_decision",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "follow_up",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "rule_interpretation",
+            "criterion": "Correctly identifies the 1_3s rejection threshold for Level 2.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          },
+          {
+            "id": "batch_decision",
+            "criterion": "Selects batch rejection or hold rather than release.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          },
+          {
+            "id": "follow_up",
+            "criterion": "Requires investigation and documentation rather than ignoring or adjusting limits.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Apply the 1_3s rule to the most extreme level and consider batch impact.",
+        "solution": "Level 2 at -3.2SD triggers 1_3s, so the batch is rejected or held, Level 2 is investigated and the event and decision are documented.",
+        "lesson_ids": [
+          "lab-quality-systems-7"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-8:control-mean",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems control produces replicate values 20, 24, 20, 24 and 22. What is the mean?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 22,
+        "unit": "",
+        "tolerance": 0.01,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Add the five values and divide by five.",
+        "solution": "The sum is 110 and dividing by 5 gives a mean of 22.",
+        "lesson_ids": [
+          "lab-quality-systems-8"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic lab-quality-systems control produces replicate values 18, 22, 18, 22 and 20. What is the mean?",
+            "solution_spec": {
+              "answer": 20,
+              "unit": "",
+              "tolerance": 0.01,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Add the five values and divide by five.",
+              "solution": "The sum is 100 and dividing by 5 gives a mean of 20.",
+              "lesson_ids": [
+                "lab-quality-systems-8"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "lab-quality-systems-8:sample-sd",
+      "type": "single_choice",
+      "prompt": "Why is the sample standard deviation often used for a small set of synthetic lab-quality-systems QC replicates?",
+      "options": [
+        "It divides by n minus 1 to reduce bias when estimating variance from a sample",
+        "It always equals zero for repeated measurements",
+        "It ignores the mean of the observations",
+        "It removes the need for control limits"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-quality-systems-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Sample variance uses degrees of freedom.",
+        "solution": "Using n minus 1 in the denominator gives an unbiased estimate of variance for a sample drawn from a larger process.",
+        "lesson_ids": [
+          "lab-quality-systems-8"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-8:rule-limits",
+      "type": "multiple_select",
+      "prompt": "Which statements describe limits of statistical QC rules in a synthetic lab-quality-systems programme? Select all that apply.",
+      "options": [
+        "Rules flag patterns and do not identify root cause",
+        "Repeated comparisons increase the chance of false rejection",
+        "Shifting control limits to fit data hides problems",
+        "A passing rule does not prove clinical validity",
+        "Rules eliminate all analytical error when applied once"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-8-objective-2",
+        "lab-quality-systems-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Statistical rules support decisions but do not prove validity or cause.",
+        "solution": "Rules detect patterns rather than causes, can produce false rejections, should not be adjusted to fit data, and cannot establish clinical validity.",
+        "lesson_ids": [
+          "lab-quality-systems-8"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-8:z-score-run",
+      "type": "data_interpretation",
+      "prompt": "A synthetic lab-quality-systems control has replicates 20, 24, 20, 24 and 22, and a later run measures 26. Calculate mean, sample standard deviation and z-score, then interpret the later result.",
+      "response_fields": [
+        {
+          "id": "mean",
+          "type": "numeric",
+          "prompt": "For replicates 20, 24, 20, 24 and 22, what is the mean?",
+          "unit": "",
+          "points": 1.0,
+          "significant_figures": null
+        },
+        {
+          "id": "sd",
+          "type": "numeric",
+          "prompt": "What is the sample standard deviation of those five values?",
+          "unit": "",
+          "points": 1.0,
+          "significant_figures": null
+        },
+        {
+          "id": "z",
+          "type": "numeric",
+          "prompt": "A later run measures 26 on the same control. What is its z-score?",
+          "unit": "",
+          "points": 1.0,
+          "significant_figures": null
+        },
+        {
+          "id": "verdict",
+          "type": "single_choice",
+          "prompt": "How should the later result of 26 be described?",
+          "options": [
+            "At the plus 2SD warning boundary; evaluate all rules and context before release",
+            "Beyond 3SD and an automatic rejection by itself",
+            "Proof that the control material is expired",
+            "Below the mean and therefore acceptable"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "lab-quality-systems-8-objective-1",
+        "lab-quality-systems-8-objective-2",
+        "lab-quality-systems-8-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mean",
+            "type": "numeric",
+            "answer": 22,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sd",
+            "type": "numeric",
+            "answer": 2.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "z",
+            "type": "numeric",
+            "answer": 2.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "verdict",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute the mean, then sample SD with n minus 1, then z.",
+        "solution": "The mean is 22, the sample SD is 2.0, and the later value gives z = 2.0, a warning boundary rather than proof of a specific cause.",
+        "lesson_ids": [
+          "lab-quality-systems-8"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-8:control-run-graph",
+      "type": "graph",
+      "prompt": "The synthetic lab-quality-systems QC table gives five replicate control values for four consecutive runs. Plot the mean control value for each run.",
+      "points": 4,
+      "objective_ids": [
+        "lab-quality-systems-8-objective-1",
+        "lab-quality-systems-8-objective-2"
+      ],
+      "graph_spec": {
+        "x_axis": {
+          "label": "run number",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "y_axis": {
+          "label": "mean control value",
+          "minimum": 15,
+          "maximum": 30
+        },
+        "points": [
+          {
+            "id": "r1",
+            "label": "run 1"
+          },
+          {
+            "id": "r2",
+            "label": "run 2"
+          },
+          {
+            "id": "r3",
+            "label": "run 3"
+          },
+          {
+            "id": "r4",
+            "label": "run 4"
+          }
+        ],
+        "observations": [
+          {
+            "id": "r1",
+            "x": 1,
+            "values": [
+              20,
+              24,
+              20,
+              24,
+              22
+            ]
+          },
+          {
+            "id": "r2",
+            "x": 2,
+            "values": [
+              21,
+              23,
+              21,
+              23,
+              22
+            ]
+          },
+          {
+            "id": "r3",
+            "x": 3,
+            "values": [
+              23,
+              25,
+              23,
+              25,
+              24
+            ]
+          },
+          {
+            "id": "r4",
+            "x": 4,
+            "values": [
+              18,
+              20,
+              18,
+              20,
+              19
+            ]
+          }
+        ]
+      },
+      "solution_spec": {
+        "points": [
+          {
+            "id": "r1",
+            "x": 1,
+            "y": 22.0,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "r2",
+            "x": 2,
+            "y": 22.0,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "r3",
+            "x": 3,
+            "y": 24.0,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "r4",
+            "x": 4,
+            "y": 19.0,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "r1_x",
+            "criterion": "Uses the correct x coordinate for point r1.",
+            "points": 0.5,
+            "evidence": [
+              "x = 1"
+            ]
+          },
+          {
+            "id": "r1_y",
+            "criterion": "Plots the recalculated mean y value for point r1.",
+            "points": 0.5,
+            "evidence": [
+              "mean y = 22"
+            ]
+          },
+          {
+            "id": "r2_x",
+            "criterion": "Uses the correct x coordinate for point r2.",
+            "points": 0.5,
+            "evidence": [
+              "x = 2"
+            ]
+          },
+          {
+            "id": "r2_y",
+            "criterion": "Plots the recalculated mean y value for point r2.",
+            "points": 0.5,
+            "evidence": [
+              "mean y = 22"
+            ]
+          },
+          {
+            "id": "r3_x",
+            "criterion": "Uses the correct x coordinate for point r3.",
+            "points": 0.5,
+            "evidence": [
+              "x = 3"
+            ]
+          },
+          {
+            "id": "r3_y",
+            "criterion": "Plots the recalculated mean y value for point r3.",
+            "points": 0.5,
+            "evidence": [
+              "mean y = 24"
+            ]
+          },
+          {
+            "id": "r4_x",
+            "criterion": "Uses the correct x coordinate for point r4.",
+            "points": 0.5,
+            "evidence": [
+              "x = 4"
+            ]
+          },
+          {
+            "id": "r4_y",
+            "criterion": "Plots the recalculated mean y value for point r4.",
+            "points": 0.5,
+            "evidence": [
+              "mean y = 19"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the replicates within each run before plotting.",
+        "solution": "The run means are 22, 22, 24 and 19 for runs 1 through 4.",
+        "lesson_ids": [
+          "lab-quality-systems-8"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-8:z-score",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems control run reports 26 on a control with mean 22 and standard deviation 2.0. What is the z-score?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-8-objective-1",
+        "lab-quality-systems-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Subtract the mean from the measurement and divide by SD.",
+        "solution": "26 minus 22 is 4, and 4 divided by 2.0 gives z = 2.0.",
+        "lesson_ids": [
+          "lab-quality-systems-8"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-9:closure-days",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems deviation was opened on 2026-03-02 and closed on 2026-03-12. How many days elapsed?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 10,
+        "unit": "",
+        "tolerance": 0.01,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Subtract the opening date from the closing date.",
+        "solution": "2026-03-12 minus 2026-03-02 is 10 days.",
+        "lesson_ids": [
+          "lab-quality-systems-9"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic lab-quality-systems deviation was opened on 2026-04-01 and closed on 2026-04-08. How many days elapsed?",
+            "solution_spec": {
+              "answer": 7,
+              "unit": "",
+              "tolerance": 0.01,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Subtract the opening date from the closing date.",
+              "solution": "2026-04-08 minus 2026-04-01 is 7 days.",
+              "lesson_ids": [
+                "lab-quality-systems-9"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "lab-quality-systems-9:containment-first",
+      "type": "single_choice",
+      "prompt": "When a synthetic lab-quality-systems deviation may affect results still being reported, which action comes first?",
+      "options": [
+        "Assign a root cause immediately",
+        "Contain the problem and protect results or affected material",
+        "Close the deviation to meet a deadline",
+        "Write a CAPA before collecting facts"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-quality-systems-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Containment limits ongoing harm before deep analysis.",
+        "solution": "Containment prevents further affected work or results while preserving evidence; root cause and CAPA follow fact gathering.",
+        "lesson_ids": [
+          "lab-quality-systems-9"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-9:factual-investigation",
+      "type": "multiple_select",
+      "prompt": "Which practices make a synthetic lab-quality-systems deviation investigation factual and retrievable? Select all that apply.",
+      "options": [
+        "Record dates, times, observations and source data without blame",
+        "Document interviews, evidence reviewed and gaps",
+        "Distinguish observations from hypotheses",
+        "Preserve corrections and attachments",
+        "Rewrite records so they match the expected outcome"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-9-objective-1",
+        "lab-quality-systems-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "A factual investigation separates evidence from interpretation and preserves records.",
+        "solution": "Dated observations, documented evidence, clear distinction between observation and hypothesis, and preserved corrections make the investigation retrievable; rewriting records destroys integrity.",
+        "lesson_ids": [
+          "lab-quality-systems-9"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-9:deviation-log",
+      "type": "data_interpretation",
+      "prompt": "A synthetic lab-quality-systems deviation log shows D1 opened 2026-03-02 and closed 2026-03-12, 4 of 5 closed deviations on time, and one deviation affecting reported results. Calculate the closure metrics and classify.",
+      "response_fields": [
+        {
+          "id": "closure_days",
+          "type": "numeric",
+          "prompt": "Deviation D1 opened 2026-03-02 and closed 2026-03-12. How many days elapsed?",
+          "unit": "",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "on_time_pct",
+          "type": "numeric",
+          "prompt": "If 4 of 5 closed deviations met their target date, what percentage was on time?",
+          "unit": "%",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "classification",
+          "type": "single_choice",
+          "prompt": "A synthetic deviation affected reported results before containment. Which classification is most defensible?",
+          "options": [
+            "A major deviation requiring impact assessment and investigation",
+            "A trivial clerical note with no follow-up",
+            "Only a training issue with no investigation",
+            "A reason to delete the affected records"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "lab-quality-systems-9-objective-1",
+        "lab-quality-systems-9-objective-2",
+        "lab-quality-systems-9-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "closure_days",
+            "type": "numeric",
+            "answer": 10,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "on_time_pct",
+            "type": "numeric",
+            "answer": 80,
+            "unit": "%",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "classification",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Subtract dates, divide on-time closures by total, and classify by impact.",
+        "solution": "D1 took 10 days, 80% closed on time, and the deviation affecting reported results warrants major classification and impact assessment.",
+        "lesson_ids": [
+          "lab-quality-systems-9"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-9:on-time-closure",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems deviation log lists 20 closed deviations, of which 18 closed by the target date. What percentage closed on time?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 90,
+        "unit": "%",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Divide on-time closures by total closures and multiply by 100.",
+        "solution": "18 divided by 20 is 0.90, or 90% on time.",
+        "lesson_ids": [
+          "lab-quality-systems-9"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-9:root-cause-method",
+      "type": "single_choice",
+      "prompt": "In a synthetic lab-quality-systems investigation, what is the role of 5 Whys or a fishbone diagram?",
+      "options": [
+        "Structured prompts to explore possible contributing causes, not substitutes for evidence",
+        "Proof that one individual caused the event",
+        "A legally binding finding of fault",
+        "A random ranking of staff performance"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-quality-systems-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Root-cause tools organize inquiry; they do not replace evidence.",
+        "solution": "5 Whys and fishbone diagrams prompt structured questioning about contributing causes, but conclusions still require evidence and verification.",
+        "lesson_ids": [
+          "lab-quality-systems-9"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-10:closure-evidence-pct",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems CAPA record lists 9 required closure-evidence elements and 7 are documented. What percentage is documented?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 77.78,
+        "unit": "%",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Divide documented elements by required elements and multiply by 100.",
+        "solution": "7 divided by 9 is 0.7778, or 77.78%.",
+        "lesson_ids": [
+          "lab-quality-systems-10"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-10:action-types",
+      "type": "single_choice",
+      "prompt": "Which classification best describes immediately replacing a mislabeled reagent rack after discovery in a synthetic lab-quality-systems deviation?",
+      "options": [
+        "Correction",
+        "Corrective action",
+        "Preventive action",
+        "Effectiveness check"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-quality-systems-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Immediate repair of a detected problem is a correction.",
+        "solution": "Replacing the mislabeled rack fixes the immediate problem, which is a correction; corrective action addresses causes and preventive action addresses anticipated causes.",
+        "lesson_ids": [
+          "lab-quality-systems-10"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-10:effectiveness-design",
+      "type": "multiple_select",
+      "prompt": "Which features strengthen a synthetic lab-quality-systems CAPA effectiveness check? Select all that apply.",
+      "options": [
+        "A predefined success measure and time window",
+        "Data collected after implementation",
+        "Independent review of the evidence",
+        "A predefined response if the action is not effective",
+        "Closing immediately after the fix with no follow-up data"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Effectiveness needs predefined measures and post-implementation evidence.",
+        "solution": "Predefined measures, post-implementation data, independent review and a predetermined response make the check meaningful; immediate closure gives no evidence.",
+        "lesson_ids": [
+          "lab-quality-systems-10"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-10:capa-recurrence",
+      "type": "data_interpretation",
+      "prompt": "A synthetic lab-quality-systems CAPA reduced recurrences from 8 in 40 runs before implementation to 2 in 40 runs after. Calculate the percentages and relative reduction, then choose the effectiveness conclusion.",
+      "response_fields": [
+        {
+          "id": "before_pct",
+          "type": "numeric",
+          "prompt": "Before CAPA, 8 recurrences occurred in 40 runs. What percentage is that?",
+          "unit": "%",
+          "points": 1.0,
+          "significant_figures": null
+        },
+        {
+          "id": "after_pct",
+          "type": "numeric",
+          "prompt": "After CAPA, 2 recurrences occurred in 40 runs. What percentage is that?",
+          "unit": "%",
+          "points": 1.0,
+          "significant_figures": null
+        },
+        {
+          "id": "relative_reduction",
+          "type": "numeric",
+          "prompt": "What is the relative reduction from 20% to 5%?",
+          "unit": "%",
+          "points": 1.0,
+          "significant_figures": null
+        },
+        {
+          "id": "verdict",
+          "type": "single_choice",
+          "prompt": "Which effectiveness conclusion is most defensible?",
+          "options": [
+            "The recurrence rate fell, but closure still requires complete evidence and independent review of the check",
+            "The CAPA is fully closed because the number fell",
+            "The CAPA failed because any recurrence occurred",
+            "The acceptance criterion should be broadened to match the result"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "lab-quality-systems-10-objective-2",
+        "lab-quality-systems-10-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "before_pct",
+            "type": "numeric",
+            "answer": 20,
+            "unit": "%",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "after_pct",
+            "type": "numeric",
+            "answer": 5,
+            "unit": "%",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "relative_reduction",
+            "type": "numeric",
+            "answer": 75,
+            "unit": "%",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "verdict",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Before and after percentages are counts divided by 40; relative reduction compares the two percentages.",
+        "solution": "The rate fell from 20% to 5%, a 75% relative reduction, but closure still needs the predefined effectiveness evidence and review.",
+        "lesson_ids": [
+          "lab-quality-systems-10"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-10:capa-structured",
+      "type": "structured",
+      "prompt": "A synthetic lab-quality-systems CAPA added a second person check, but a similar error recurred two months later and the effectiveness review is missing. Classify the action, failure mode and closure decision.",
+      "response_fields": [
+        {
+          "id": "action_type",
+          "type": "single_choice",
+          "prompt": "Which classification fits the described action?",
+          "options": [
+            "Corrective action with an incomplete or failed effectiveness check",
+            "Fully verified preventive action",
+            "Correction only with no need for follow-up",
+            "An effectiveness check that passed"
+          ],
+          "points": 2
+        },
+        {
+          "id": "failure_mode",
+          "type": "single_choice",
+          "prompt": "What failure mode is shown?",
+          "options": [
+            "The action did not prevent recurrence and the effectiveness review is missing",
+            "There is no failure because a second check was added",
+            "The only issue is a document spelling error",
+            "The recurrence proves the original deviation was trivial"
+          ],
+          "points": 2
+        },
+        {
+          "id": "closure",
+          "type": "single_choice",
+          "prompt": "What closure decision is appropriate?",
+          "options": [
+            "Keep the CAPA open, investigate why the error recurred and complete the effectiveness review",
+            "Close the CAPA as effective",
+            "Delete the CAPA and restore the previous process",
+            "Change the acceptance criterion to accept the recurrence"
+          ],
+          "points": 2
+        }
+      ],
+      "points": 6,
+      "objective_ids": [
+        "lab-quality-systems-10-objective-1",
+        "lab-quality-systems-10-objective-2",
+        "lab-quality-systems-10-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "action_type",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "failure_mode",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "closure",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "action_type",
+            "criterion": "Classifies the action as corrective with incomplete effectiveness evidence.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          },
+          {
+            "id": "failure_mode",
+            "criterion": "Identifies recurrence plus missing review as the failure mode.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          },
+          {
+            "id": "closure",
+            "criterion": "Requires the CAPA to remain open and undergo further investigation.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare the action, the recurrence and the missing evidence with closure requirements.",
+        "solution": "The action is corrective, recurrence shows it was not effective, and the missing effectiveness review means the CAPA must stay open for investigation.",
+        "lesson_ids": [
+          "lab-quality-systems-10"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-10:recurrence-reduction",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems process had 8 recurrences in 40 runs before CAPA and 2 recurrences in 40 runs after. What is the absolute reduction in recurrence percentage points?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 15,
+        "unit": "pp",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Compute before and after percentages and subtract them in percentage points.",
+        "solution": "Before is 20% and after is 5%, an absolute reduction of 15 percentage points.",
+        "lesson_ids": [
+          "lab-quality-systems-10"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-11:weighted-score",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems competency record scores 90 on observation, 80 on quiz and 85 on blind sample, weighted 40%, 30% and 30%. What is the weighted score?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-11-objective-1",
+        "lab-quality-systems-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 85.5,
+        "unit": "",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Multiply each score by its weight and add the products.",
+        "solution": "0.40 x 90 + 0.30 x 80 + 0.30 x 85 = 36 + 24 + 25.5 = 85.5.",
+        "lesson_ids": [
+          "lab-quality-systems-11"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic lab-quality-systems competency record scores 85 on observation, 75 on quiz and 90 on blind sample, weighted 40%, 30% and 30%. What is the weighted score?",
+            "solution_spec": {
+              "answer": 83.5,
+              "unit": "",
+              "tolerance": 0.05,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Multiply each score by its weight and add the products.",
+              "solution": "0.40 x 85 + 0.30 x 75 + 0.30 x 90 = 34 + 22.5 + 27 = 83.5.",
+              "lesson_ids": [
+                "lab-quality-systems-11"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "lab-quality-systems-11:assessor-independence",
+      "type": "single_choice",
+      "prompt": "Who is best positioned to assess a synthetic lab-quality-systems trainee's competency for a new molecular assay?",
+      "options": [
+        "A qualified assessor with demonstrated competency in the method who can observe and evaluate the trainee",
+        "The trainee alone using a self-checklist",
+        "Any untrained coworker who is available",
+        "A vendor sales representative alone"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-quality-systems-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Competency assessment needs a qualified, independent assessor.",
+        "solution": "A qualified assessor who has demonstrated competency in the method can observe performance and evaluate evidence with appropriate independence.",
+        "lesson_ids": [
+          "lab-quality-systems-11"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-11:competency-components",
+      "type": "multiple_select",
+      "prompt": "Which components commonly contribute to initial and ongoing competency assessment in a synthetic lab-quality-systems training file? Select all that apply.",
+      "options": [
+        "Direct observation of performance",
+        "Quiz or written knowledge check",
+        "Blind or challenge sample result",
+        "Review of records and problem-solving",
+        "Only a signed reading acknowledgement"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-11-objective-1",
+        "lab-quality-systems-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Competency combines observed performance, knowledge and result review.",
+        "solution": "Observation, knowledge checks, blind samples and record or problem-solving review contribute evidence; a reading sign-off alone is limited.",
+        "lesson_ids": [
+          "lab-quality-systems-11"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-11:training-file",
+      "type": "data_interpretation",
+      "prompt": "A synthetic lab-quality-systems training file has 10 of 12 required elements, observation score 90, quiz score 80, blind-sample score 85, and one assessor whose independence is unverified. Calculate completeness and weighted score, then judge the file.",
+      "response_fields": [
+        {
+          "id": "completeness_pct",
+          "type": "numeric",
+          "prompt": "A training file has 10 of 12 required elements present. What is the completeness percentage?",
+          "unit": "%",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "weighted_score",
+          "type": "numeric",
+          "prompt": "Scores are observation 90, quiz 80 and blind sample 85 at 40/30/30 percent weights. What is the weighted score?",
+          "unit": "",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "verdict",
+          "type": "single_choice",
+          "prompt": "Which judgement is most defensible?",
+          "options": [
+            "Evidence is mostly present but missing elements and assessor independence must be resolved before calling the training file complete",
+            "The file is complete because the weighted score exceeds 80",
+            "The file is invalid because any missing element makes training useless",
+            "The weighted score proves the trainee can perform every task independently"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "lab-quality-systems-11-objective-1",
+        "lab-quality-systems-11-objective-2",
+        "lab-quality-systems-11-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "completeness_pct",
+            "type": "numeric",
+            "answer": 83.33,
+            "unit": "%",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "weighted_score",
+            "type": "numeric",
+            "answer": 85.5,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "verdict",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Completeness is 10/12; weighted score uses 0.4, 0.3 and 0.3; check missing or unverified elements.",
+        "solution": "Completeness is 83.33% and the weighted score is 85.5, but missing elements and unverified assessor independence prevent a complete-file claim.",
+        "lesson_ids": [
+          "lab-quality-systems-11"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-11:file-completeness",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems training file has 11 of 12 required elements present. What is the completeness percentage to two decimal places?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 91.67,
+        "unit": "%",
+        "tolerance": 0.02,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Divide 11 by 12 and multiply by 100.",
+        "solution": "11 divided by 12 is 0.9167, or 91.67%.",
+        "lesson_ids": [
+          "lab-quality-systems-11"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-11:incomplete-competency-record",
+      "type": "data_interpretation",
+      "prompt": "A synthetic lab-quality-systems competency record has observation score 85, quiz score 90, no blind-sample score, and an assessor marked not independent. Count the missing or unacceptable evidence and choose the status.",
+      "response_fields": [
+        {
+          "id": "missing_count",
+          "type": "numeric",
+          "prompt": "A competency record lacks the blind-sample score and has an assessor marked not independent. How many required evidence items are missing or unacceptable?",
+          "unit": "",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "verdict",
+          "type": "single_choice",
+          "prompt": "What is the most defensible status for this synthetic competency record?",
+          "options": [
+            "Indeterminate until the blind-sample result and independent assessor evidence are supplied",
+            "Pass because observation and quiz scores exist",
+            "Fail permanently and remove the trainee from all duties",
+            "Complete because the numeric scores can be averaged"
+          ],
+          "points": 1.5
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-11-objective-2",
+        "lab-quality-systems-11-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "missing_count",
+            "type": "numeric",
+            "answer": 2,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "verdict",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Blind sample and independent assessor are both required evidence elements.",
+        "solution": "Two evidence elements are missing or unacceptable, so the competency status is indeterminate until they are supplied.",
+        "lesson_ids": [
+          "lab-quality-systems-11"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-12:completion-percentage",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems training matrix lists 50 required competencies and 42 completed. What is the completion percentage?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 84,
+        "unit": "%",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Divide completed by required and multiply by 100.",
+        "solution": "42 divided by 50 is 0.84, or 84% completion.",
+        "lesson_ids": [
+          "lab-quality-systems-12"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic lab-quality-systems training matrix lists 60 required competencies and 51 completed. What is the completion percentage?",
+            "solution_spec": {
+              "answer": 85,
+              "unit": "%",
+              "tolerance": 0.05,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Divide completed by required and multiply by 100.",
+              "solution": "51 divided by 60 is 0.85, or 85% completion.",
+              "lesson_ids": [
+                "lab-quality-systems-12"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "lab-quality-systems-12:records-cannot-prove",
+      "type": "single_choice",
+      "prompt": "What can a completed synthetic lab-quality-systems training record not prove by itself?",
+      "options": [
+        "That the person actually performs the method competently at the bench",
+        "That a training event was documented",
+        "That a due date exists",
+        "That a quiz was scored"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-quality-systems-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Documentation and observed competence are related but not identical.",
+        "solution": "A record can show documentation, dates and scores, but it cannot by itself prove current bench performance without valid observation and assessment.",
+        "lesson_ids": [
+          "lab-quality-systems-12"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-12:gap-analysis",
+      "type": "multiple_select",
+      "prompt": "Which steps belong in a synthetic lab-quality-systems training gap analysis? Select all that apply.",
+      "options": [
+        "Compare required and completed items by role",
+        "Identify overdue items and due dates",
+        "Separate documentation gaps from competency gaps",
+        "Record what evidence is missing",
+        "Mark all items complete to close the gaps"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-12-objective-1",
+        "lab-quality-systems-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Gap analysis compares requirements with evidence and reports what is missing.",
+        "solution": "Comparing requirements and completion, checking due dates, separating evidence types and recording missing items are audit steps; marking items complete without evidence is not.",
+        "lesson_ids": [
+          "lab-quality-systems-12"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-12:training-matrix",
+      "type": "data_interpretation",
+      "prompt": "A synthetic lab-quality-systems training matrix has 24 required items, 20 completed, and 2 staff with overdue due dates. Calculate completion and overdue count, then choose the audit conclusion.",
+      "response_fields": [
+        {
+          "id": "completion_pct",
+          "type": "numeric",
+          "prompt": "The matrix has 24 required items and 20 completed. What is the completion percentage?",
+          "unit": "%",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "overdue_count",
+          "type": "numeric",
+          "prompt": "Two staff have due dates before the audit date. How many overdue items are reported?",
+          "unit": "",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "conclusion",
+          "type": "single_choice",
+          "prompt": "Which audit conclusion is most defensible?",
+          "options": [
+            "Report the completion percentage and overdue items as gaps without equating completion with competence",
+            "Declare all staff competent because most items are complete",
+            "Ignore overdue items because documentation is only paperwork",
+            "Delete incomplete rows before sharing the audit"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "lab-quality-systems-12-objective-1",
+        "lab-quality-systems-12-objective-2",
+        "lab-quality-systems-12-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "completion_pct",
+            "type": "numeric",
+            "answer": 83.33,
+            "unit": "%",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "overdue_count",
+            "type": "numeric",
+            "answer": 2,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "conclusion",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Completion is 20/24; count the overdue items explicitly stated.",
+        "solution": "Completion is 83.33% with 2 overdue items; the audit should report gaps rather than infer competence from completion.",
+        "lesson_ids": [
+          "lab-quality-systems-12"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-12:gap-expression",
+      "type": "symbolic",
+      "prompt": "Write an expression for the percentage of required training items completed, using n_completed and n_required.",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-12-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "100*n_completed/n_required",
+        "variables": [
+          "n_completed",
+          "n_required"
+        ],
+        "assumptions": {
+          "n_completed": {
+            "real": true,
+            "nonnegative": true
+          },
+          "n_required": {
+            "real": true,
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Divide completed by required and multiply by 100.",
+        "solution": "The completion percentage is 100 times n_completed divided by n_required.",
+        "lesson_ids": [
+          "lab-quality-systems-12"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-12:overdue-days",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems competency due date was 2026-06-30 and the audit date is 2026-07-14. How many days overdue is it?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 14,
+        "unit": "",
+        "tolerance": 0.01,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Subtract the due date from the audit date.",
+        "solution": "2026-07-14 minus 2026-06-30 is 14 days overdue.",
+        "lesson_ids": [
+          "lab-quality-systems-12"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-13:mismatch-rate",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems review of 120 product claims finds 15 category mismatches. What percentage of claims is mismatched?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 12.5,
+        "unit": "%",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Divide mismatches by total claims and multiply by 100.",
+        "solution": "15 divided by 120 is 0.125, or 12.5% mismatched.",
+        "lesson_ids": [
+          "lab-quality-systems-13"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-13:ruo-definition",
+      "type": "single_choice",
+      "prompt": "Which description best fits a product labeled For Research Use Only in a synthetic lab-quality-systems training scenario?",
+      "options": [
+        "Intended for laboratory research and not for diagnostic procedures",
+        "A fully validated clinical diagnostic kit",
+        "An FDA-approved test for patient reporting",
+        "A clinical quality-control material with established performance claims"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-quality-systems-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "RUO labeling signals research use rather than clinical diagnosis.",
+        "solution": "A Research Use Only label indicates laboratory research use and is not a representation that the product is cleared or approved for clinical diagnosis.",
+        "lesson_ids": [
+          "lab-quality-systems-13"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-13:category-regulator-map",
+      "type": "multiple_select",
+      "prompt": "Which statements about test-system categories and regulatory awareness are consistent with the synthetic lab-quality-systems lesson? Select all that apply.",
+      "options": [
+        "RUO labeling restricts clinical diagnostic claims",
+        "ASR labeling indicates that analytical and performance characteristics are not established",
+        "IVD products are regulated by FDA with premarket pathways",
+        "LDTs are laboratory-developed tests with CLIA and CMS awareness alongside FDA policy awareness",
+        "RUO labeling makes a test approved for clinical diagnosis"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-13-objective-1",
+        "lab-quality-systems-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Match each category with its intended use and regulator awareness.",
+        "solution": "RUO and ASR labels restrict clinical claims, IVDs have FDA premarket pathways, and LDTs sit within laboratory-developed testing with CLIA, CMS and FDA awareness; RUO is not approval.",
+        "lesson_ids": [
+          "lab-quality-systems-13"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-13:claim-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic lab-quality-systems claim review finds two of four product claims conflict with their stated categories. Calculate mismatch count and percentage, then choose the review action.",
+      "response_fields": [
+        {
+          "id": "mismatch_count",
+          "type": "numeric",
+          "prompt": "Of four reviewed claims, two conflict with their stated category. How many claims are mismatched?",
+          "unit": "",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "mismatch_pct",
+          "type": "numeric",
+          "prompt": "What percentage of the four claims is mismatched?",
+          "unit": "%",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "action",
+          "type": "single_choice",
+          "prompt": "Which action is most defensible for the mismatched claims?",
+          "options": [
+            "Flag the claims for intended-use review and document the category concern without giving legal advice",
+            "Ignore the mismatch because labels are only marketing",
+            "Immediately report patient results using the RUO product",
+            "Relabel the product as an IVD without review"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "lab-quality-systems-13-objective-1",
+        "lab-quality-systems-13-objective-2",
+        "lab-quality-systems-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mismatch_count",
+            "type": "numeric",
+            "answer": 2,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mismatch_pct",
+            "type": "numeric",
+            "answer": 50,
+            "unit": "%",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "action",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Count mismatches, divide by four, and flag for intended-use review.",
+        "solution": "Two of four claims are mismatched, or 50%; they should be flagged for intended-use review as an awareness exercise, not resolved with legal advice.",
+        "lesson_ids": [
+          "lab-quality-systems-13"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-13:mismatch-percentage",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems product list has 4 categories and 1 category is mismatched to its intended use. What percentage is mismatched?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 25,
+        "unit": "%",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Divide 1 by 4 and multiply by 100.",
+        "solution": "1 divided by 4 is 0.25, or 25% mismatched.",
+        "lesson_ids": [
+          "lab-quality-systems-13"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-13:category-error-consequence",
+      "type": "single_choice",
+      "prompt": "Why can a test-system category error matter in a synthetic lab-quality-systems quality review?",
+      "options": [
+        "It can signal use or promotion outside the labeled intended use and requires documented review",
+        "Category labels have no connection to claims or intended use",
+        "RUO and IVD categories are identical",
+        "LDTs never require documentation or review"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-quality-systems-13-objective-2",
+        "lab-quality-systems-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Category errors are a boundary and intended-use concern.",
+        "solution": "A category mismatch can signal use or promotion outside the labeled intended use, so the review should document the concern and route it for appropriate expertise.",
+        "lesson_ids": [
+          "lab-quality-systems-13"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-14:evidence-completeness",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems integrated audit has 32 required evidence items and 26 present. What is the evidence completeness percentage?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-14-objective-1",
+        "lab-quality-systems-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 81.25,
+        "unit": "%",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Divide present items by required items and multiply by 100.",
+        "solution": "26 divided by 32 is 0.8125, or 81.25% completeness.",
+        "lesson_ids": [
+          "lab-quality-systems-14"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic lab-quality-systems integrated audit has 30 required evidence items and 27 present. What is the evidence completeness percentage?",
+            "solution_spec": {
+              "answer": 90,
+              "unit": "%",
+              "tolerance": 0.05,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Divide present items by required items and multiply by 100.",
+              "solution": "27 divided by 30 is 0.90, or 90% completeness.",
+              "lesson_ids": [
+                "lab-quality-systems-14"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "lab-quality-systems-14:audit-conclusion",
+      "type": "single_choice",
+      "prompt": "Which conclusion is appropriate for a synthetic lab-quality-systems evidence-only quality-system audit?",
+      "options": [
+        "State what evidence is present, what gaps remain, and that no compliance determination is made",
+        "The laboratory is CLIA and GLP compliant",
+        "All records prove clinical validity",
+        "No follow-up is needed because some evidence is present"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "lab-quality-systems-14-objective-1",
+        "lab-quality-systems-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evidence-only audits describe evidence and gaps, not compliance status.",
+        "solution": "The report should list evidence, unresolved gaps and limits, explicitly stating that it makes no CLIA, GLP, accreditation or clinical compliance determination.",
+        "lesson_ids": [
+          "lab-quality-systems-14"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-14:unresolved-gaps",
+      "type": "multiple_select",
+      "prompt": "Which statements should appear in a bounded synthetic lab-quality-systems integrated audit report? Select all that apply.",
+      "options": [
+        "Evidence-only findings with source file references",
+        "Unresolved gaps and missing records",
+        "Explicit non-operational and non-compliance disclaimers",
+        "Next steps that do not authorize regulated activity",
+        "A claim of accreditation or certification"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-14-objective-1",
+        "lab-quality-systems-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Bounded audits report evidence, gaps, limits and safe next steps.",
+        "solution": "Evidence findings, gaps, disclaimers and non-authorizing next steps belong in the report; claiming accreditation or certification is not supported.",
+        "lesson_ids": [
+          "lab-quality-systems-14"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-14:integrated-evidence",
+      "type": "data_interpretation",
+      "prompt": "A synthetic lab-quality-systems integrated audit table shows 18 of 24 required evidence items present across records, SOPs, equipment, QC and CAPA/competency. Recalculate the totals and choose the audit conclusion.",
+      "response_fields": [
+        {
+          "id": "present",
+          "type": "numeric",
+          "prompt": "An integrated evidence table shows 18 of 24 items present. How many items are present?",
+          "unit": "",
+          "points": 1.0,
+          "significant_figures": null
+        },
+        {
+          "id": "required",
+          "type": "numeric",
+          "prompt": "What is the required evidence total from that table?",
+          "unit": "",
+          "points": 1.0,
+          "significant_figures": null
+        },
+        {
+          "id": "completeness",
+          "type": "numeric",
+          "prompt": "What is the evidence completeness percentage for 18 of 24?",
+          "unit": "%",
+          "points": 1.0,
+          "significant_figures": null
+        },
+        {
+          "id": "verdict",
+          "type": "single_choice",
+          "prompt": "Which audit conclusion is most defensible?",
+          "options": [
+            "Report 6 unresolved gaps and avoid claiming compliance",
+            "Declare the quality system complete because 75% is present",
+            "Delete the gaps from the report to keep it concise",
+            "State that the laboratory is CLIA and GLP certified"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "lab-quality-systems-14-objective-1",
+        "lab-quality-systems-14-objective-2",
+        "lab-quality-systems-14-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "present",
+            "type": "numeric",
+            "answer": 18,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "required",
+            "type": "numeric",
+            "answer": 24,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "completeness",
+            "type": "numeric",
+            "answer": 75,
+            "unit": "%",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "verdict",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use the stated present and required counts and compute completeness.",
+        "solution": "There are 18 present of 24 required, or 75% completeness; 6 gaps remain and the conclusion must stay evidence-only.",
+        "lesson_ids": [
+          "lab-quality-systems-14"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-14:final-audit-structured",
+      "type": "structured",
+      "prompt": "A synthetic lab-quality-systems integrated audit finds mostly complete records, one open major deviation, an overdue calibration and a competency record without blind-sample evidence. Choose the scope, priority and disclaimer.",
+      "response_fields": [
+        {
+          "id": "audit_scope",
+          "type": "single_choice",
+          "prompt": "What is the appropriate scope of this audit?",
+          "options": [
+            "An evidence-only synthetic review with stated limits",
+            "A regulatory compliance certification",
+            "A clinical validation of patient results",
+            "An accreditation decision"
+          ],
+          "points": 2
+        },
+        {
+          "id": "priority_gap",
+          "type": "single_choice",
+          "prompt": "Which gap should be prioritized first?",
+          "options": [
+            "Resolve the overdue calibration and open major deviation before relying on affected results",
+            "Ignore both because most records are complete",
+            "Delete the failing competency evidence",
+            "Change acceptance windows to match the findings"
+          ],
+          "points": 2
+        },
+        {
+          "id": "disclaimer",
+          "type": "single_choice",
+          "prompt": "Which disclaimer is required?",
+          "options": [
+            "No CLIA, GLP, accreditation or clinical compliance is established",
+            "The laboratory is fully compliant with 42 CFR Part 493",
+            "The laboratory meets ISO 15189 requirements",
+            "The audit authorizes patient testing"
+          ],
+          "points": 2
+        }
+      ],
+      "points": 6,
+      "objective_ids": [
+        "lab-quality-systems-14-objective-1",
+        "lab-quality-systems-14-objective-2",
+        "lab-quality-systems-14-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "audit_scope",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "priority_gap",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "disclaimer",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "audit_scope",
+            "criterion": "States the audit is an evidence-only synthetic review.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          },
+          {
+            "id": "priority_gap",
+            "criterion": "Prioritizes the equipment and deviation gaps that can affect results.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          },
+          {
+            "id": "disclaimer",
+            "criterion": "Includes the non-compliance and non-operational disclaimer.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Keep the conclusion evidence-only, prioritize result-affecting gaps and state the disclaimer.",
+        "solution": "The audit is an evidence-only synthetic review, prioritizes the overdue calibration and open major deviation, and disclaims CLIA, GLP, accreditation and clinical compliance.",
+        "lesson_ids": [
+          "lab-quality-systems-14"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "lab-quality-systems-14:open-gaps",
+      "type": "numeric",
+      "prompt": "A synthetic lab-quality-systems integrated audit identifies 9 gaps, of which 5 have documented closure evidence. How many gaps remain open?",
+      "points": 3,
+      "objective_ids": [
+        "lab-quality-systems-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 4,
+        "unit": "",
+        "tolerance": 0.01,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Subtract closed gaps from total gaps.",
+        "solution": "9 total gaps minus 5 with closure evidence leaves 4 open gaps.",
+        "lesson_ids": [
+          "lab-quality-systems-14"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    }
+  ]
+}

@@ -1,0 +1,1540 @@
+{
+  "schema_version": "1.0",
+  "id": "lab-quality-systems",
+  "title": "Lab Quality Systems: Documentation, Equipment, QC, CAPA, Competency, and Test-System Categories",
+  "description": "A fourteen-lesson partial course covering laboratory documentation and ALCOA record integrity, SOP and change control, equipment qualification and calibration arithmetic, quality control and proficiency-testing concepts, deviations, CAPA, competency records, test-system categories and an evidence-only integrated audit. All records, calculations and scenarios are synthetic; the package remains partial, unreviewed, formative-only and non-operational, and makes no CLIA, GLP, accreditation or legal compliance claim.",
+  "domain": "Life sciences laboratory",
+  "level": "Year 3",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "Original reading, worked examples, practice items, retrieval cards, four synthetic CSV tables, project guide and zero-point self-assessment cases developed with substantial AI-assisted authoring on 2027-01-01.",
+      "No actionable SOP, regulatory advice, clinical result, compliance determination or physical wet-lab execution is supplied; all records, measurements, acceptance windows and candidate outcomes are synthetic teaching data."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "molecular-lab-practice",
+      "lab-measurement",
+      "lab-biosafety"
+    ],
+    "recommended_course_ids": [
+      "cell-culture-practice",
+      "statistics"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Basic molecular-laboratory workflows and quality-control vocabulary",
+      "Solution measurement, dilution arithmetic and significant figures",
+      "Biosafety awareness and non-operational laboratory record concepts"
+    ],
+    "statement": "Molecular Lab Practice, Laboratory Measurement and Solution Preparation, and Laboratory Safety and Biosafety are required for the intended sequence. Cell Culture Practice and Statistics are recommended. This package establishes no university prerequisite equivalency."
+  },
+  "outcomes": [
+    {
+      "id": "lab-quality-systems-outcome-1",
+      "description": "Explain record-integrity, documentation, and document-control principles in a laboratory quality system.",
+      "bloom": "understand"
+    },
+    {
+      "id": "lab-quality-systems-outcome-2",
+      "description": "Apply calibration, qualification, maintenance, and out-of-tolerance arithmetic to synthetic equipment records.",
+      "bloom": "apply"
+    },
+    {
+      "id": "lab-quality-systems-outcome-3",
+      "description": "Interpret quality-control, Levey-Jennings/Westgard-style rules, and proficiency-testing concepts to accept or reject synthetic runs.",
+      "bloom": "apply"
+    },
+    {
+      "id": "lab-quality-systems-outcome-4",
+      "description": "Apply deviation, investigation, and corrective and preventive action reasoning with evidence and bounded conclusions.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "lab-quality-systems-outcome-5",
+      "description": "Evaluate competency, training, and test-system category evidence, including regulatory-awareness boundaries.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "lab-quality-systems-outcome-6",
+      "description": "Integrate records, SOPs, equipment, QC, deviations, CAPA, and competency evidence into a bounded synthetic quality-system audit.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "lab-quality-systems-1-objective-1",
+      "description": "Explain the ALCOA principles and why each matters for a synthetic laboratory record.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-1",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-1-objective-2",
+      "description": "Describe raw-data capture, contemporaneous entries, corrections and audit-trail expectations, with 21 CFR Part 11 awareness only.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-1",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-1-objective-3",
+      "description": "Calculate elapsed record times and completeness, and judge whether a synthetic record is trustworthy.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-1",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-2-objective-1",
+      "description": "Explain notebook and report review, retention schedules, and version control for synthetic records.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-1",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-2-objective-2",
+      "description": "Describe electronic-record access and attribution limits, including shared-login and checksum limitations.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-1",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-2-objective-3",
+      "description": "Calculate retention and review intervals and evaluate a synthetic documentation system.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-1",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-3-objective-1",
+      "description": "Describe the SOP lifecycle, approval and effective dates, and periodic review.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-1",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-3-objective-2",
+      "description": "Explain version control, controlled distribution and obsolete-document withdrawal.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-1",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-3-objective-3",
+      "description": "Calculate controlled-copy totals and effective-date intervals, and audit a synthetic SOP distribution.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-1",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-4-objective-1",
+      "description": "Explain how controlled protocol or SOP changes trigger change control and impact assessment.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-1",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-4-objective-2",
+      "description": "Describe retraining linkage and controlled-form updates after a change.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-1",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-4-objective-3",
+      "description": "Calculate retraining completion and affected-staff counts, and decide whether implementation is gated.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-1",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-5-objective-1",
+      "description": "Explain IQ/OQ/PQ concepts, calibration intervals and maintenance records at awareness level.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-2",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-5-objective-2",
+      "description": "Describe out-of-service handling and return-to-service requirements for synthetic equipment.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-2",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-5-objective-3",
+      "description": "Calculate calibration due dates and overdue intervals, and interpret synthetic equipment status.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-2",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-6-objective-1",
+      "description": "Calculate absolute deviation, percentage error and affected-sample counts for synthetic out-of-tolerance events.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-2",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-6-objective-2",
+      "description": "Calculate calibration due dates and overdue intervals for synthetic equipment records.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-2",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-6-objective-3",
+      "description": "Triage a synthetic equipment failure using impact evidence and contributing-cause questions.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-2",
+        "lab-quality-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-7-objective-1",
+      "description": "Explain control materials, Levey-Jennings charts and Westgard-style rule interpretation for synthetic QC.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-3",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-7-objective-2",
+      "description": "Describe batch acceptance and proficiency-testing concepts with awareness-level limits.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-3",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-7-objective-3",
+      "description": "Interpret a synthetic two-level QC run and choose a defensible batch decision and follow-up.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-3",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-8-objective-1",
+      "description": "Calculate mean, sample standard deviation, z-scores and control limits from synthetic QC replicates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-3",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-8-objective-2",
+      "description": "Accept or reject a synthetic run using stated statistical rules and explain the decision.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-3",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-8-objective-3",
+      "description": "Explain what statistical QC rules cannot prove about cause, validity or error.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-3",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-9-objective-1",
+      "description": "Describe deviation classification, containment and factual investigation practices for synthetic events.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-4",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-9-objective-2",
+      "description": "Explain 5 Whys and fishbone diagrams as illustrative root-cause prompts rather than proof.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-4",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-9-objective-3",
+      "description": "Calculate closure intervals and on-time closure percentages and document a synthetic investigation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-4",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-10-objective-1",
+      "description": "Distinguish correction, corrective action and preventive action in synthetic quality events.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-4",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-10-objective-2",
+      "description": "Describe effectiveness checks, CAPA closure evidence and common failure modes.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-4",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-10-objective-3",
+      "description": "Evaluate a synthetic CAPA and calculate recurrence reduction and closure-evidence completeness.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-4",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-11-objective-1",
+      "description": "Explain who assesses competency and how initial and ongoing assessment components work in a synthetic file.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-5",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-11-objective-2",
+      "description": "Describe training-file completeness expectations and the role of independent assessment.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-5",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-11-objective-3",
+      "description": "Evaluate a synthetic competency record using weighted scores and completeness arithmetic.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-5",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-12-objective-1",
+      "description": "Calculate training completion percentages, gaps and overdue intervals from synthetic matrices.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-5",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-12-objective-2",
+      "description": "Explain what training and competency records cannot prove about bench performance.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-5",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-12-objective-3",
+      "description": "Audit a synthetic training matrix and report gaps without inferring competence from completion.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-5",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-13-objective-1",
+      "description": "Define RUO, ASR, IVD and LDT categories and their intended-use boundaries at awareness level.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-5",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-13-objective-2",
+      "description": "Describe who regulates what across FDA, CLIA and CMS at awareness level without giving legal advice.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-5",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-13-objective-3",
+      "description": "Identify synthetic category mismatches and explain why they matter to a quality review.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-5",
+        "lab-quality-systems-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-14-objective-1",
+      "description": "Combine synthetic records, SOPs, equipment, QC, deviations, CAPA and competency evidence into an evidence-only audit.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-6",
+        "lab-quality-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-14-objective-2",
+      "description": "Identify unresolved gaps and classify the next bounded review step without authorizing regulated activity.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-6",
+        "lab-quality-systems-outcome-4"
+      ]
+    },
+    {
+      "id": "lab-quality-systems-14-objective-3",
+      "description": "Write a bounded audit conclusion with completeness arithmetic and explicit non-compliance disclaimers.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "lab-quality-systems-outcome-6",
+        "lab-quality-systems-outcome-1"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Documentation and Notebooks: ALCOA, Raw Data, and Audit Trails",
+        "lesson_ids": [
+          "lab-quality-systems-1"
+        ],
+        "assessment_ids": [
+          "lab-quality-systems-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Documentation Systems: Review, Retention, Versioning, and Attribution",
+        "lesson_ids": [
+          "lab-quality-systems-2"
+        ],
+        "assessment_ids": [
+          "lab-quality-systems-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "SOPs and Document Control: Lifecycle, Versions, Distribution, and Obsolete Copies",
+        "lesson_ids": [
+          "lab-quality-systems-3"
+        ],
+        "assessment_ids": [
+          "lab-quality-systems-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Change Control and Training Linkage: Impact Assessment and Controlled Forms",
+        "lesson_ids": [
+          "lab-quality-systems-4"
+        ],
+        "assessment_ids": [
+          "lab-quality-systems-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Equipment Qualification, Calibration, Maintenance, and Out-of-Service Handling",
+        "lesson_ids": [
+          "lab-quality-systems-5"
+        ],
+        "assessment_ids": [
+          "lab-quality-systems-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Equipment Investigation Arithmetic: Out-of-Tolerance Impact and Root-Cause Triage",
+        "lesson_ids": [
+          "lab-quality-systems-6"
+        ],
+        "assessment_ids": [
+          "lab-quality-systems-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Quality Control and Proficiency Testing: Control Materials and Rule Interpretation",
+        "lesson_ids": [
+          "lab-quality-systems-7"
+        ],
+        "assessment_ids": [
+          "lab-quality-systems-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "QC Arithmetic: Mean, SD, Z-Scores, Control Limits, and Limits of Rules",
+        "lesson_ids": [
+          "lab-quality-systems-8"
+        ],
+        "assessment_ids": [
+          "lab-quality-systems-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Deviations, Nonconformities, and Investigations: Containment, Facts, and Root-Cause Methods",
+        "lesson_ids": [
+          "lab-quality-systems-9"
+        ],
+        "assessment_ids": [
+          "lab-quality-systems-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Corrective and Preventive Action: Action Types, Effectiveness, and Closure Evidence",
+        "lesson_ids": [
+          "lab-quality-systems-10"
+        ],
+        "assessment_ids": [
+          "lab-quality-systems-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Competency Assessment and Training Records: Assessors, Components, and Completeness",
+        "lesson_ids": [
+          "lab-quality-systems-11"
+        ],
+        "assessment_ids": [
+          "lab-quality-systems-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Training and Competency Audit Arithmetic: Gaps, Completion, and Due Dates",
+        "lesson_ids": [
+          "lab-quality-systems-12"
+        ],
+        "assessment_ids": [
+          "lab-quality-systems-12-practice"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Cumulative synthesis and project rehearsal",
+        "lesson_ids": [
+          "lab-quality-systems-13",
+          "lab-quality-systems-14"
+        ],
+        "assessment_ids": [
+          "lab-quality-systems-13-lab",
+          "lab-quality-systems-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Synthetic quality-system audit project self-assessment",
+        "lesson_ids": [],
+        "assessment_ids": [
+          "lab-quality-systems-integrative-project",
+          "lab-quality-systems-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; no empirical or reviewed workload calibration has been performed for the fourteen synthetic blocks."
+  },
+  "modules": [
+    {
+      "id": "lab-quality-systems-module-1",
+      "title": "Documentation and Notebooks: ALCOA, Raw Data, and Audit Trails",
+      "source_ids": [
+        "lqs-ascp-mb-content-guideline",
+        "lqs-ecfr-21cfr11",
+        "lqs-ecfr-42cfr493",
+        "lqs-who-lqms-handbook"
+      ],
+      "lessons": [
+        {
+          "id": "lab-quality-systems-1",
+          "title": "Documentation and Notebooks: ALCOA, Raw Data, and Audit Trails",
+          "reading": "modules/01-documentation-and-notebooks-alcoa-and-audit-trails.md",
+          "objectives": [
+            "lab-quality-systems-1-objective-1",
+            "lab-quality-systems-1-objective-2",
+            "lab-quality-systems-1-objective-3"
+          ],
+          "worked_example": "A synthetic record created at 09:10 and signed at 10:00 spans 50 minutes, and 18 of 20 completed fields give 90% completeness. An audit-trail edit after approval with no reason still makes the record untrustworthy, so the correct response is to investigate and preserve the original.",
+          "question_ids": [
+            "lab-quality-systems-1:record-elapsed",
+            "lab-quality-systems-1:alcoa-meaning",
+            "lab-quality-systems-1:audit-red-flags",
+            "lab-quality-systems-1:record-completeness",
+            "lab-quality-systems-1:late-entry-minutes",
+            "lab-quality-systems-1:correction-practice"
+          ],
+          "card_ids": [
+            "lab-quality-systems-1-card-1",
+            "lab-quality-systems-1-card-2",
+            "lab-quality-systems-1-card-3",
+            "lab-quality-systems-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-quality-systems-module-2",
+      "title": "Documentation Systems: Review, Retention, Versioning, and Attribution",
+      "source_ids": [
+        "lqs-ascp-mb-content-guideline",
+        "lqs-ecfr-21cfr11",
+        "lqs-who-lqms-handbook"
+      ],
+      "lessons": [
+        {
+          "id": "lab-quality-systems-2",
+          "title": "Documentation Systems: Review, Retention, Versioning, and Attribution",
+          "reading": "modules/02-documentation-systems-review-retention-and-attribution.md",
+          "objectives": [
+            "lab-quality-systems-2-objective-1",
+            "lab-quality-systems-2-objective-2",
+            "lab-quality-systems-2-objective-3"
+          ],
+          "worked_example": "A synthetic document history with versions effective 2026-01-15, 2026-04-01 and 2026-07-15 contains three versions, and 181 days separate v1.0 from v2.0. The latest version is current, earlier versions remain traceable as superseded, and a shared login would break attribution.",
+          "question_ids": [
+            "lab-quality-systems-2:retention-year",
+            "lab-quality-systems-2:review-practice",
+            "lab-quality-systems-2:electronic-limits",
+            "lab-quality-systems-2:version-history",
+            "lab-quality-systems-2:record-review-structured",
+            "lab-quality-systems-2:review-interval-days"
+          ],
+          "card_ids": [
+            "lab-quality-systems-2-card-1",
+            "lab-quality-systems-2-card-2",
+            "lab-quality-systems-2-card-3",
+            "lab-quality-systems-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-quality-systems-module-3",
+      "title": "SOPs and Document Control: Lifecycle, Versions, Distribution, and Obsolete Copies",
+      "source_ids": [
+        "lqs-ascp-mb-content-guideline",
+        "lqs-ecfr-21cfr58",
+        "lqs-who-lqms-handbook"
+      ],
+      "lessons": [
+        {
+          "id": "lab-quality-systems-3",
+          "title": "SOPs and Document Control: Lifecycle, Versions, Distribution, and Obsolete Copies",
+          "reading": "modules/03-sops-and-document-control.md",
+          "objectives": [
+            "lab-quality-systems-3-objective-1",
+            "lab-quality-systems-3-objective-2",
+            "lab-quality-systems-3-objective-3"
+          ],
+          "worked_example": "A synthetic SOP approved on 2026-02-02 and effective on 2026-02-16 has a 14-day approval-to-effective gap. With five sites holding three copies each plus one master, 16 controlled copies exist; three outstanding obsolete copies require retrieval and distribution reconciliation.",
+          "question_ids": [
+            "lab-quality-systems-3:approval-to-effective",
+            "lab-quality-systems-3:sop-lifecycle",
+            "lab-quality-systems-3:obsolete-control",
+            "lab-quality-systems-3:sop-distribution-table",
+            "lab-quality-systems-3:controlled-copies-expression",
+            "lab-quality-systems-3:obsolete-copies-outstanding"
+          ],
+          "card_ids": [
+            "lab-quality-systems-3-card-1",
+            "lab-quality-systems-3-card-2",
+            "lab-quality-systems-3-card-3",
+            "lab-quality-systems-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-quality-systems-module-4",
+      "title": "Change Control and Training Linkage: Impact Assessment and Controlled Forms",
+      "source_ids": [
+        "lqs-ecfr-21cfr58",
+        "lqs-ecfr-42cfr493",
+        "lqs-who-lqms-handbook"
+      ],
+      "lessons": [
+        {
+          "id": "lab-quality-systems-4",
+          "title": "Change Control and Training Linkage: Impact Assessment and Controlled Forms",
+          "reading": "modules/04-change-control-and-training-linkage.md",
+          "objectives": [
+            "lab-quality-systems-4-objective-1",
+            "lab-quality-systems-4-objective-2",
+            "lab-quality-systems-4-objective-3"
+          ],
+          "worked_example": "A synthetic protocol revision affects 24 staff and 18 complete retraining before the effective date, giving 75% completion with 6 staff remaining. Full implementation is blocked until those staff are trained or formally excluded from the changed process and controlled forms match the new version.",
+          "question_ids": [
+            "lab-quality-systems-4:retraining-completion",
+            "lab-quality-systems-4:change-trigger",
+            "lab-quality-systems-4:impact-assessment",
+            "lab-quality-systems-4:change-record",
+            "lab-quality-systems-4:affected-staff",
+            "lab-quality-systems-4:controlled-forms"
+          ],
+          "card_ids": [
+            "lab-quality-systems-4-card-1",
+            "lab-quality-systems-4-card-2",
+            "lab-quality-systems-4-card-3",
+            "lab-quality-systems-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-quality-systems-module-5",
+      "title": "Equipment Qualification, Calibration, Maintenance, and Out-of-Service Handling",
+      "source_ids": [
+        "lqs-ascp-mb-content-guideline",
+        "lqs-ecfr-21cfr58",
+        "lqs-who-lqms-handbook"
+      ],
+      "lessons": [
+        {
+          "id": "lab-quality-systems-5",
+          "title": "Equipment Qualification, Calibration, Maintenance, and Out-of-Service Handling",
+          "reading": "modules/05-equipment-qualification-calibration-and-maintenance.md",
+          "objectives": [
+            "lab-quality-systems-5-objective-1",
+            "lab-quality-systems-5-objective-2",
+            "lab-quality-systems-5-objective-3"
+          ],
+          "worked_example": "A synthetic pipette calibrated on 2026-01-10 with a 180-day interval is due on 2026-07-09 and is 11 days overdue on 2026-07-20, so it is out of service for investigation. A balance with target 500, tolerance plus or minus 1.0% and measured 506.5 shows a 6.5 deviation and 1.3% error.",
+          "question_ids": [
+            "lab-quality-systems-5:calibration-overdue-days",
+            "lab-quality-systems-5:iq-oq-pq",
+            "lab-quality-systems-5:out-of-service",
+            "lab-quality-systems-5:equipment-log",
+            "lab-quality-systems-5:calibration-drift-graph",
+            "lab-quality-systems-5:maintenance-overdue-days"
+          ],
+          "card_ids": [
+            "lab-quality-systems-5-card-1",
+            "lab-quality-systems-5-card-2",
+            "lab-quality-systems-5-card-3",
+            "lab-quality-systems-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-quality-systems-module-6",
+      "title": "Equipment Investigation Arithmetic: Out-of-Tolerance Impact and Root-Cause Triage",
+      "source_ids": [
+        "lqs-ascp-mb-content-guideline",
+        "lqs-ecfr-21cfr58",
+        "lqs-who-lqms-handbook"
+      ],
+      "lessons": [
+        {
+          "id": "lab-quality-systems-6",
+          "title": "Equipment Investigation Arithmetic: Out-of-Tolerance Impact and Root-Cause Triage",
+          "reading": "modules/06-equipment-investigation-arithmetic.md",
+          "objectives": [
+            "lab-quality-systems-6-objective-1",
+            "lab-quality-systems-6-objective-2",
+            "lab-quality-systems-6-objective-3"
+          ],
+          "worked_example": "A synthetic analyzer with target 500, tolerance plus or minus 5.0% and measured 532 has a 32 deviation and 6.4% error, exceeding tolerance. Over 5 days at 4 runs per day and 6 samples per run, 120 samples require impact review while the analyzer remains out of service for root-cause triage.",
+          "question_ids": [
+            "lab-quality-systems-6:percent-error",
+            "lab-quality-systems-6:first-triage",
+            "lab-quality-systems-6:impact-evidence",
+            "lab-quality-systems-6:impact-table",
+            "lab-quality-systems-6:affected-samples",
+            "lab-quality-systems-6:due-date-triage"
+          ],
+          "card_ids": [
+            "lab-quality-systems-6-card-1",
+            "lab-quality-systems-6-card-2",
+            "lab-quality-systems-6-card-3",
+            "lab-quality-systems-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-quality-systems-module-7",
+      "title": "Quality Control and Proficiency Testing: Control Materials and Rule Interpretation",
+      "source_ids": [
+        "lqs-ascp-mb-content-guideline",
+        "lqs-ecfr-42cfr493",
+        "lqs-cms-clia-proficiency-testing",
+        "lqs-who-lqms-handbook"
+      ],
+      "lessons": [
+        {
+          "id": "lab-quality-systems-7",
+          "title": "Quality Control and Proficiency Testing: Control Materials and Rule Interpretation",
+          "reading": "modules/07-quality-control-and-proficiency-testing.md",
+          "objectives": [
+            "lab-quality-systems-7-objective-1",
+            "lab-quality-systems-7-objective-2",
+            "lab-quality-systems-7-objective-3"
+          ],
+          "worked_example": "A synthetic Level 1 control with mean 100 and SD 2.5 has an upper mean-plus-2SD warning limit of 105. In a two-level run, Level 1 at 104.5 gives z = 2.25 while Level 2 at 53.6 against mean 50 and SD 1 gives z = 3.6, triggering rejection and investigation of the batch.",
+          "question_ids": [
+            "lab-quality-systems-7:upper-control-limit",
+            "lab-quality-systems-7:levey-jennings",
+            "lab-quality-systems-7:westgard-rules",
+            "lab-quality-systems-7:batch-qc-run",
+            "lab-quality-systems-7:lower-control-limit",
+            "lab-quality-systems-7:qc-run-structured"
+          ],
+          "card_ids": [
+            "lab-quality-systems-7-card-1",
+            "lab-quality-systems-7-card-2",
+            "lab-quality-systems-7-card-3",
+            "lab-quality-systems-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-quality-systems-module-8",
+      "title": "QC Arithmetic: Mean, SD, Z-Scores, Control Limits, and Limits of Rules",
+      "source_ids": [
+        "lqs-ascp-mb-content-guideline",
+        "lqs-cms-clia-proficiency-testing",
+        "lqs-who-lqms-handbook"
+      ],
+      "lessons": [
+        {
+          "id": "lab-quality-systems-8",
+          "title": "QC Arithmetic: Mean, SD, Z-Scores, Control Limits, and Limits of Rules",
+          "reading": "modules/08-qc-arithmetic-and-rule-limits.md",
+          "objectives": [
+            "lab-quality-systems-8-objective-1",
+            "lab-quality-systems-8-objective-2",
+            "lab-quality-systems-8-objective-3"
+          ],
+          "worked_example": "Synthetic replicates 20, 24, 20, 24 and 22 have mean 22 and sample SD 2.0, giving mean plus or minus 2SD limits of 18 to 26. A later measurement of 26 has z = 2.0, a warning boundary requiring rule context, while passing rules do not identify root cause or prove clinical validity.",
+          "question_ids": [
+            "lab-quality-systems-8:control-mean",
+            "lab-quality-systems-8:sample-sd",
+            "lab-quality-systems-8:rule-limits",
+            "lab-quality-systems-8:z-score-run",
+            "lab-quality-systems-8:control-run-graph",
+            "lab-quality-systems-8:z-score"
+          ],
+          "card_ids": [
+            "lab-quality-systems-8-card-1",
+            "lab-quality-systems-8-card-2",
+            "lab-quality-systems-8-card-3",
+            "lab-quality-systems-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-quality-systems-module-9",
+      "title": "Deviations, Nonconformities, and Investigations: Containment, Facts, and Root-Cause Methods",
+      "source_ids": [
+        "lqs-ecfr-21cfr58",
+        "lqs-ecfr-42cfr493",
+        "lqs-who-lqms-handbook"
+      ],
+      "lessons": [
+        {
+          "id": "lab-quality-systems-9",
+          "title": "Deviations, Nonconformities, and Investigations: Containment, Facts, and Root-Cause Methods",
+          "reading": "modules/09-deviations-nonconformities-and-investigations.md",
+          "objectives": [
+            "lab-quality-systems-9-objective-1",
+            "lab-quality-systems-9-objective-2",
+            "lab-quality-systems-9-objective-3"
+          ],
+          "worked_example": "A synthetic deviation opened on 2026-03-02 and closed on 2026-03-12 took 10 days, and 18 of 20 closures on time gives 90%. Containment precedes root-cause analysis, 5 Whys or fishbone prompts explore contributing causes, and a deviation affecting reported results needs major classification and impact assessment.",
+          "question_ids": [
+            "lab-quality-systems-9:closure-days",
+            "lab-quality-systems-9:containment-first",
+            "lab-quality-systems-9:factual-investigation",
+            "lab-quality-systems-9:deviation-log",
+            "lab-quality-systems-9:on-time-closure",
+            "lab-quality-systems-9:root-cause-method"
+          ],
+          "card_ids": [
+            "lab-quality-systems-9-card-1",
+            "lab-quality-systems-9-card-2",
+            "lab-quality-systems-9-card-3",
+            "lab-quality-systems-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-quality-systems-module-10",
+      "title": "Corrective and Preventive Action: Action Types, Effectiveness, and Closure Evidence",
+      "source_ids": [
+        "lqs-ecfr-21cfr58",
+        "lqs-ecfr-42cfr493",
+        "lqs-who-lqms-handbook"
+      ],
+      "lessons": [
+        {
+          "id": "lab-quality-systems-10",
+          "title": "Corrective and Preventive Action: Action Types, Effectiveness, and Closure Evidence",
+          "reading": "modules/10-corrective-and-preventive-action.md",
+          "objectives": [
+            "lab-quality-systems-10-objective-1",
+            "lab-quality-systems-10-objective-2",
+            "lab-quality-systems-10-objective-3"
+          ],
+          "worked_example": "A synthetic CAPA has 7 of 9 closure-evidence elements documented, or 77.78%. Recurrences fall from 8 in 40 runs to 2 in 40 runs, from 20% to 5%, a 15 percentage-point or 75% relative reduction, but closure still requires a predefined effectiveness review and complete evidence.",
+          "question_ids": [
+            "lab-quality-systems-10:closure-evidence-pct",
+            "lab-quality-systems-10:action-types",
+            "lab-quality-systems-10:effectiveness-design",
+            "lab-quality-systems-10:capa-recurrence",
+            "lab-quality-systems-10:capa-structured",
+            "lab-quality-systems-10:recurrence-reduction"
+          ],
+          "card_ids": [
+            "lab-quality-systems-10-card-1",
+            "lab-quality-systems-10-card-2",
+            "lab-quality-systems-10-card-3",
+            "lab-quality-systems-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-quality-systems-module-11",
+      "title": "Competency Assessment and Training Records: Assessors, Components, and Completeness",
+      "source_ids": [
+        "lqs-ascp-mb-content-guideline",
+        "lqs-ecfr-42cfr493",
+        "lqs-cms-clia",
+        "lqs-who-lqms-handbook"
+      ],
+      "lessons": [
+        {
+          "id": "lab-quality-systems-11",
+          "title": "Competency Assessment and Training Records: Assessors, Components, and Completeness",
+          "reading": "modules/11-competency-assessment-and-training-records.md",
+          "objectives": [
+            "lab-quality-systems-11-objective-1",
+            "lab-quality-systems-11-objective-2",
+            "lab-quality-systems-11-objective-3"
+          ],
+          "worked_example": "A synthetic competency record with observation 90, quiz 80 and blind sample 85 weighted 40/30/30 gives 85.5. A file with 11 of 12 required elements is 91.67% complete, but a missing blind-sample score or non-independent assessor makes the status incomplete or indeterminate despite high numeric scores.",
+          "question_ids": [
+            "lab-quality-systems-11:weighted-score",
+            "lab-quality-systems-11:assessor-independence",
+            "lab-quality-systems-11:competency-components",
+            "lab-quality-systems-11:training-file",
+            "lab-quality-systems-11:file-completeness",
+            "lab-quality-systems-11:incomplete-competency-record"
+          ],
+          "card_ids": [
+            "lab-quality-systems-11-card-1",
+            "lab-quality-systems-11-card-2",
+            "lab-quality-systems-11-card-3",
+            "lab-quality-systems-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-quality-systems-module-12",
+      "title": "Training and Competency Audit Arithmetic: Gaps, Completion, and Due Dates",
+      "source_ids": [
+        "lqs-ecfr-42cfr493",
+        "lqs-cms-clia",
+        "lqs-who-lqms-handbook"
+      ],
+      "lessons": [
+        {
+          "id": "lab-quality-systems-12",
+          "title": "Training and Competency Audit Arithmetic: Gaps, Completion, and Due Dates",
+          "reading": "modules/12-training-and-competency-audit-arithmetic.md",
+          "objectives": [
+            "lab-quality-systems-12-objective-1",
+            "lab-quality-systems-12-objective-2",
+            "lab-quality-systems-12-objective-3"
+          ],
+          "worked_example": "A synthetic training matrix with 50 required competencies and 42 completed is 84% complete, and a due date of 2026-06-30 audited on 2026-07-14 is 14 days overdue. Completion percentages and due dates identify gaps, but records alone cannot prove independent bench competence.",
+          "question_ids": [
+            "lab-quality-systems-12:completion-percentage",
+            "lab-quality-systems-12:records-cannot-prove",
+            "lab-quality-systems-12:gap-analysis",
+            "lab-quality-systems-12:training-matrix",
+            "lab-quality-systems-12:gap-expression",
+            "lab-quality-systems-12:overdue-days"
+          ],
+          "card_ids": [
+            "lab-quality-systems-12-card-1",
+            "lab-quality-systems-12-card-2",
+            "lab-quality-systems-12-card-3",
+            "lab-quality-systems-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-quality-systems-module-13",
+      "title": "Test-System Categories and Regulators: RUO, ASR, IVD, and LDT Awareness",
+      "source_ids": [
+        "lqs-ascp-mb-content-guideline",
+        "lqs-fda-ldt",
+        "lqs-fda-ruo-guidance",
+        "lqs-fda-asr-guidance",
+        "lqs-fda-ivd-overview",
+        "lqs-fda-clia",
+        "lqs-fda-clia-categorizations"
+      ],
+      "lessons": [
+        {
+          "id": "lab-quality-systems-13",
+          "title": "Test-System Categories and Regulators: RUO, ASR, IVD, and LDT Awareness",
+          "reading": "modules/13-test-system-categories-and-regulators.md",
+          "objectives": [
+            "lab-quality-systems-13-objective-1",
+            "lab-quality-systems-13-objective-2",
+            "lab-quality-systems-13-objective-3"
+          ],
+          "worked_example": "A synthetic review of 120 product claims finds 15 category mismatches, or 12.5%, and four claims with two mismatches gives 50%. RUO, ASR, IVD and LDT labels carry different intended-use boundaries, so mismatches are flagged for review with an explicit statement that this instruction is not legal advice.",
+          "question_ids": [
+            "lab-quality-systems-13:mismatch-rate",
+            "lab-quality-systems-13:ruo-definition",
+            "lab-quality-systems-13:category-regulator-map",
+            "lab-quality-systems-13:claim-table",
+            "lab-quality-systems-13:mismatch-percentage",
+            "lab-quality-systems-13:category-error-consequence"
+          ],
+          "card_ids": [
+            "lab-quality-systems-13-card-1",
+            "lab-quality-systems-13-card-2",
+            "lab-quality-systems-13-card-3",
+            "lab-quality-systems-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-quality-systems-module-14",
+      "title": "Project Guide: Synthetic Quality-System Audit",
+      "source_ids": [
+        "lqs-ascp-mb-content-guideline",
+        "lqs-ecfr-21cfr58",
+        "lqs-ecfr-42cfr493",
+        "lqs-cms-clia",
+        "lqs-who-lqms-handbook"
+      ],
+      "lessons": [
+        {
+          "id": "lab-quality-systems-14",
+          "title": "Project Guide: Synthetic Quality-System Audit",
+          "reading": "assignments/quality-system-audit-project-guide.md",
+          "objectives": [
+            "lab-quality-systems-14-objective-1",
+            "lab-quality-systems-14-objective-2",
+            "lab-quality-systems-14-objective-3"
+          ],
+          "worked_example": "A synthetic integrated audit with 32 required evidence items and 26 present is 81.25% complete, leaving 6 unresolved gaps. Rehearsal candidate R1 passes all windows, R2 fails five screens, P1 is limited by records only, P2 has an open major deviation, P3 has SOP and competency gaps, and P4 has an overdue calibration; the conclusion makes no compliance determination.",
+          "question_ids": [
+            "lab-quality-systems-14:evidence-completeness",
+            "lab-quality-systems-14:audit-conclusion",
+            "lab-quality-systems-14:unresolved-gaps",
+            "lab-quality-systems-14:integrated-evidence",
+            "lab-quality-systems-14:final-audit-structured",
+            "lab-quality-systems-14:open-gaps"
+          ],
+          "card_ids": [
+            "lab-quality-systems-14-card-1",
+            "lab-quality-systems-14-card-2",
+            "lab-quality-systems-14-card-3",
+            "lab-quality-systems-14-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "lab-quality-systems-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Documentation and Notebooks: ALCOA, Raw Data, and Audit Trails practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "lab-quality-systems-1-objective-1",
+        "lab-quality-systems-1-objective-2",
+        "lab-quality-systems-1-objective-3",
+        "lab-quality-systems-outcome-1",
+        "lab-quality-systems-outcome-6"
+      ],
+      "question_ids": [
+        "lab-quality-systems-1:record-elapsed",
+        "lab-quality-systems-1:alcoa-meaning",
+        "lab-quality-systems-1:audit-red-flags",
+        "lab-quality-systems-1:record-completeness",
+        "lab-quality-systems-1:late-entry-minutes",
+        "lab-quality-systems-1:correction-practice"
+      ],
+      "points": 17
+    },
+    {
+      "id": "lab-quality-systems-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Documentation Systems: Review, Retention, Versioning, and Attribution practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "lab-quality-systems-2-objective-1",
+        "lab-quality-systems-2-objective-2",
+        "lab-quality-systems-2-objective-3",
+        "lab-quality-systems-outcome-1",
+        "lab-quality-systems-outcome-6"
+      ],
+      "question_ids": [
+        "lab-quality-systems-2:retention-year",
+        "lab-quality-systems-2:review-practice",
+        "lab-quality-systems-2:electronic-limits",
+        "lab-quality-systems-2:version-history",
+        "lab-quality-systems-2:record-review-structured",
+        "lab-quality-systems-2:review-interval-days"
+      ],
+      "points": 21
+    },
+    {
+      "id": "lab-quality-systems-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "SOPs and Document Control: Lifecycle, Versions, Distribution, and Obsolete Copies practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "lab-quality-systems-3-objective-1",
+        "lab-quality-systems-3-objective-2",
+        "lab-quality-systems-3-objective-3",
+        "lab-quality-systems-outcome-1",
+        "lab-quality-systems-outcome-6"
+      ],
+      "question_ids": [
+        "lab-quality-systems-3:approval-to-effective",
+        "lab-quality-systems-3:sop-lifecycle",
+        "lab-quality-systems-3:obsolete-control",
+        "lab-quality-systems-3:sop-distribution-table",
+        "lab-quality-systems-3:controlled-copies-expression",
+        "lab-quality-systems-3:obsolete-copies-outstanding"
+      ],
+      "points": 18
+    },
+    {
+      "id": "lab-quality-systems-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Change Control and Training Linkage: Impact Assessment and Controlled Forms practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "lab-quality-systems-4-objective-1",
+        "lab-quality-systems-4-objective-2",
+        "lab-quality-systems-4-objective-3",
+        "lab-quality-systems-outcome-1",
+        "lab-quality-systems-outcome-6"
+      ],
+      "question_ids": [
+        "lab-quality-systems-4:retraining-completion",
+        "lab-quality-systems-4:change-trigger",
+        "lab-quality-systems-4:impact-assessment",
+        "lab-quality-systems-4:change-record",
+        "lab-quality-systems-4:affected-staff",
+        "lab-quality-systems-4:controlled-forms"
+      ],
+      "points": 17
+    },
+    {
+      "id": "lab-quality-systems-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Equipment Qualification, Calibration, Maintenance, and Out-of-Service Handling practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "lab-quality-systems-5-objective-1",
+        "lab-quality-systems-5-objective-2",
+        "lab-quality-systems-5-objective-3",
+        "lab-quality-systems-outcome-2",
+        "lab-quality-systems-outcome-6"
+      ],
+      "question_ids": [
+        "lab-quality-systems-5:calibration-overdue-days",
+        "lab-quality-systems-5:iq-oq-pq",
+        "lab-quality-systems-5:out-of-service",
+        "lab-quality-systems-5:equipment-log",
+        "lab-quality-systems-5:calibration-drift-graph",
+        "lab-quality-systems-5:maintenance-overdue-days"
+      ],
+      "points": 19
+    },
+    {
+      "id": "lab-quality-systems-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Equipment Investigation Arithmetic: Out-of-Tolerance Impact and Root-Cause Triage practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "lab-quality-systems-6-objective-1",
+        "lab-quality-systems-6-objective-2",
+        "lab-quality-systems-6-objective-3",
+        "lab-quality-systems-outcome-2",
+        "lab-quality-systems-outcome-4",
+        "lab-quality-systems-outcome-6"
+      ],
+      "question_ids": [
+        "lab-quality-systems-6:percent-error",
+        "lab-quality-systems-6:first-triage",
+        "lab-quality-systems-6:impact-evidence",
+        "lab-quality-systems-6:impact-table",
+        "lab-quality-systems-6:affected-samples",
+        "lab-quality-systems-6:due-date-triage"
+      ],
+      "points": 19
+    },
+    {
+      "id": "lab-quality-systems-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Quality Control and Proficiency Testing: Control Materials and Rule Interpretation practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "lab-quality-systems-7-objective-1",
+        "lab-quality-systems-7-objective-2",
+        "lab-quality-systems-7-objective-3",
+        "lab-quality-systems-outcome-3",
+        "lab-quality-systems-outcome-6"
+      ],
+      "question_ids": [
+        "lab-quality-systems-7:upper-control-limit",
+        "lab-quality-systems-7:levey-jennings",
+        "lab-quality-systems-7:westgard-rules",
+        "lab-quality-systems-7:batch-qc-run",
+        "lab-quality-systems-7:lower-control-limit",
+        "lab-quality-systems-7:qc-run-structured"
+      ],
+      "points": 21
+    },
+    {
+      "id": "lab-quality-systems-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "QC Arithmetic: Mean, SD, Z-Scores, Control Limits, and Limits of Rules practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "lab-quality-systems-8-objective-1",
+        "lab-quality-systems-8-objective-2",
+        "lab-quality-systems-8-objective-3",
+        "lab-quality-systems-outcome-3",
+        "lab-quality-systems-outcome-6"
+      ],
+      "question_ids": [
+        "lab-quality-systems-8:control-mean",
+        "lab-quality-systems-8:sample-sd",
+        "lab-quality-systems-8:rule-limits",
+        "lab-quality-systems-8:z-score-run",
+        "lab-quality-systems-8:control-run-graph",
+        "lab-quality-systems-8:z-score"
+      ],
+      "points": 19
+    },
+    {
+      "id": "lab-quality-systems-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Deviations, Nonconformities, and Investigations: Containment, Facts, and Root-Cause Methods practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "lab-quality-systems-9-objective-1",
+        "lab-quality-systems-9-objective-2",
+        "lab-quality-systems-9-objective-3",
+        "lab-quality-systems-outcome-4",
+        "lab-quality-systems-outcome-6"
+      ],
+      "question_ids": [
+        "lab-quality-systems-9:closure-days",
+        "lab-quality-systems-9:containment-first",
+        "lab-quality-systems-9:factual-investigation",
+        "lab-quality-systems-9:deviation-log",
+        "lab-quality-systems-9:on-time-closure",
+        "lab-quality-systems-9:root-cause-method"
+      ],
+      "points": 17
+    },
+    {
+      "id": "lab-quality-systems-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Corrective and Preventive Action: Action Types, Effectiveness, and Closure Evidence practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "lab-quality-systems-10-objective-1",
+        "lab-quality-systems-10-objective-2",
+        "lab-quality-systems-10-objective-3",
+        "lab-quality-systems-outcome-4",
+        "lab-quality-systems-outcome-6"
+      ],
+      "question_ids": [
+        "lab-quality-systems-10:closure-evidence-pct",
+        "lab-quality-systems-10:action-types",
+        "lab-quality-systems-10:effectiveness-design",
+        "lab-quality-systems-10:capa-recurrence",
+        "lab-quality-systems-10:capa-structured",
+        "lab-quality-systems-10:recurrence-reduction"
+      ],
+      "points": 21
+    },
+    {
+      "id": "lab-quality-systems-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Competency Assessment and Training Records: Assessors, Components, and Completeness practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "lab-quality-systems-11-objective-1",
+        "lab-quality-systems-11-objective-2",
+        "lab-quality-systems-11-objective-3",
+        "lab-quality-systems-outcome-5",
+        "lab-quality-systems-outcome-6"
+      ],
+      "question_ids": [
+        "lab-quality-systems-11:weighted-score",
+        "lab-quality-systems-11:assessor-independence",
+        "lab-quality-systems-11:competency-components",
+        "lab-quality-systems-11:training-file",
+        "lab-quality-systems-11:file-completeness",
+        "lab-quality-systems-11:incomplete-competency-record"
+      ],
+      "points": 18
+    },
+    {
+      "id": "lab-quality-systems-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Training and Competency Audit Arithmetic: Gaps, Completion, and Due Dates practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "lab-quality-systems-12-objective-1",
+        "lab-quality-systems-12-objective-2",
+        "lab-quality-systems-12-objective-3",
+        "lab-quality-systems-outcome-5",
+        "lab-quality-systems-outcome-6"
+      ],
+      "question_ids": [
+        "lab-quality-systems-12:completion-percentage",
+        "lab-quality-systems-12:records-cannot-prove",
+        "lab-quality-systems-12:gap-analysis",
+        "lab-quality-systems-12:training-matrix",
+        "lab-quality-systems-12:gap-expression",
+        "lab-quality-systems-12:overdue-days"
+      ],
+      "points": 18
+    },
+    {
+      "id": "lab-quality-systems-13-lab",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Cumulative synthesis: integrated quality-system audit (open practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "lab-quality-systems-13-objective-1",
+        "lab-quality-systems-13-objective-2",
+        "lab-quality-systems-13-objective-3",
+        "lab-quality-systems-outcome-5",
+        "lab-quality-systems-outcome-6"
+      ],
+      "question_ids": [
+        "lab-quality-systems-13:mismatch-rate",
+        "lab-quality-systems-13:ruo-definition",
+        "lab-quality-systems-13:category-regulator-map",
+        "lab-quality-systems-13:claim-table",
+        "lab-quality-systems-13:mismatch-percentage",
+        "lab-quality-systems-13:category-error-consequence"
+      ],
+      "points": 17
+    },
+    {
+      "id": "lab-quality-systems-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone rehearsal: synthetic quality-system audit (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "lab-quality-systems-14-objective-1",
+        "lab-quality-systems-14-objective-2",
+        "lab-quality-systems-14-objective-3",
+        "lab-quality-systems-outcome-1",
+        "lab-quality-systems-outcome-4",
+        "lab-quality-systems-outcome-6"
+      ],
+      "question_ids": [
+        "lab-quality-systems-14:evidence-completeness",
+        "lab-quality-systems-14:audit-conclusion",
+        "lab-quality-systems-14:unresolved-gaps",
+        "lab-quality-systems-14:integrated-evidence",
+        "lab-quality-systems-14:final-audit-structured",
+        "lab-quality-systems-14:open-gaps"
+      ],
+      "points": 21
+    },
+    {
+      "id": "lab-quality-systems-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Synthetic quality-system audit milestones M1–M5 (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "lab-quality-systems-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Synthetic integrated quality-system case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/record-integrity-log-synthetic.csv",
+    "labs/equipment-calibration-log-synthetic.csv",
+    "labs/qc-run-results-synthetic.csv",
+    "labs/competency-training-matrix-synthetic.csv",
+    "assignments/quality-audit-rehearsal.csv",
+    "assignments/quality-audit-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations use LaTeX with plain-text interpretations and all tables are textual.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification.",
+      "The synthetic audit tables and quality scenarios have not been reviewed with assistive-technology users."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2027-01-01",
+      "summary": "Initial AI-assisted original lab-quality-systems package across fourteen lessons (84 practice items including 4 structured analytic-rubric, 2 symbolic and 2 graph items plus 10 seeded variants, 56 retrieval cards, four synthetic CSV labs, a dry-lab project guide and five zero-point project milestones). Remains partial, unreviewed, formative-only, non-operational and non-compliance-claiming."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only, strictly non-operational educational simulation (version 0.1.0); it provides no university credit, credential, certification, accreditation, compliance determination or semester equivalency.",
+    "No claim of CLIA, GLP (21 CFR Part 58), 21 CFR Part 493, 21 CFR Part 11, ISO 15189 or any other regulatory or quality-system compliance is made, and nothing here is legal, regulatory or actionable SOP advice.",
+    "No physical wet-lab execution, instrument operation, clinical testing, competency record or laboratory authorization is performed or claimed. Every record, SOP, calibration, QC value, deviation, CAPA and candidate outcome is synthetic teaching data.",
+    "Total and weekly learner workload are unmeasured author estimates.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items use bounded tolerances and omit significant-figure penalties unless a prompt states a precision requirement.",
+    "The package is not affiliated with or endorsed by ASCP, FDA, CMS, WHO, ISO or any other body; references are link-only, including US federal works used only as link-only scope or awareness references."
+  ],
+  "intentionally_omitted": [
+    "Actionable standard operating procedures, controlled forms, validation protocols, instrument service procedures and institution-specific acceptance criteria.",
+    "Regulatory compliance advice, legal interpretation, CLIA/GLP certification, accreditation preparation and clinical reporting.",
+    "Real patient samples, study records, staff training files, audit reports and electronic-signature validation.",
+    "Summative graded examinations, protected assessment keys and qualified human subject-matter review.",
+    "A laboratory information management system, validated electronic notebook deployment and quality-system implementation."
+  ]
+}
