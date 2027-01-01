@@ -1,6 +1,6 @@
 # Materials Engineering for Fabrication
 
-**Maturity: partial. Version: 0.5.1.**
+**Maturity: partial. Version: 0.6.0.**
 
 This original package is an **explicitly partial advanced university/industry design-review survey**, not a complete or measured course. It offers **fourteen lesson routes in twelve thematic modules** across a fourteen-week semester sequence: service-driven selection; process–structure–property/defects; comparative fabrication/joining and DFM/DFA; datums/GD&T/fits/stacks; metrology/SPC/capability/yield; drawing-to-release governance with a synthetic evidence lab and optional release-evidence gap-analysis project in module six; R0–R5 fabrication readiness levels, physical bounds and fail-closed release-gate holds in module seven; solidification, casting shrinkage and thermal-mismatch stress in module eight; polymer cure conversion, shrinkage warpage and composite laminate stiffness bounds in module nine; subtractive mechanics, surface-integrity geometry and fatigue-notch sensitivity in module ten; joining mechanics, dilution and NDE flaw detectability in module eleven; and Weibull lot reliability, environmental margin and digital-thread DFM synthesis in module twelve.
 

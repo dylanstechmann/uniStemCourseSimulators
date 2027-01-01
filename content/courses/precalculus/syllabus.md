@@ -1,6 +1,6 @@
 # Precalculus and Quantitative Foundations
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.4.0.**
 
 First-principles quantitative precalculus linking function domains, difference quotients, coordinate transformations, and inverse mappings; linear, piecewise, and absolute-value tolerance models; quadratic optimization, polynomial division, and complex conjugate roots; rational asymptotes and sign-chart inequalities; exponential scaling, logarithms, and log-linearization; unit-circle and sinusoidal modeling, inverse trigonometric principal branches, and analytic identities; oblique triangle laws, 2D vectors, polar/parametric curves, and De Moivre's Theorem; conic sections, matrix systems, partial fractions, sequences/series, the Binomial Theorem, mathematical induction, coupled multi-constraint trade-offs, and precalculus algebraic limits and continuity foundations.
 

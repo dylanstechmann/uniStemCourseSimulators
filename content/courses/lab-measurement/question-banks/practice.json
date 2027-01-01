@@ -3342,6 +3342,119 @@
           "2026-12-25 (0.3.0): Original synthetic laboratory measurement interactive graph formative item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "lab-measurement-6:spectrophotometry-standard-curve-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion spectrophotometry QC audit covering stray light, interpolation with dilution back-calculation, and standard-curve currency.",
+      "response_fields": [
+        {
+          "id": "stray_light_apparent_absorbance",
+          "type": "single_choice",
+          "prompt": "A spectrophotometer has a stray-light fraction of 2.00 percent. For a concentrated sample whose true Beer-Lambert absorbance is 2.00, what apparent absorbance is displayed, and how should it be interpreted?",
+          "options": [
+            "The displayed value is 1.7000, so absorbance is under-reported by a fixed 0.300 offset that can be added back",
+            "The displayed value is 2.0000, because stray light and sample absorbance cancel at high optical density",
+            "The displayed value is 0.5229, so the concentration must be reported with a negative correction",
+            "The displayed value is 1.5229, so the reading falls far below the true absorbance and the flattened top of the working range is a stray-light artifact rather than a chemical effect"
+          ],
+          "points": 1
+        },
+        {
+          "id": "interpolate_and_dilute_back",
+          "type": "single_choice",
+          "prompt": "A sample diluted 1:20 reads a blank-corrected absorbance of 0.415 against a standard curve with slope 0.0124 per (ug/mL) and intercept 0.0030. What are the cuvette and undiluted concentrations, and is interpolation defensible?",
+          "options": [
+            "33.4 ug/mL and 668 ug/mL, because the intercept must be dropped before dividing by the slope",
+            "33.2 ug/mL in the cuvette and 665 ug/mL once the 1:20 dilution is undone, and the interpolation is defensible because 0.415 sits inside the calibrated standard range",
+            "33.2 ug/mL in both cases, because dilution changes absorbance only, not the reported concentration",
+            "34.3 ug/mL and 686 ug/mL, because the dilution factor is added to the interpolated value"
+          ],
+          "points": 1
+        },
+        {
+          "id": "curve_currency_and_residuals",
+          "type": "single_choice",
+          "prompt": "Residuals from the straight-line fit are positive across the middle standards and negative at both ends. Which action is correct for the reported concentrations?",
+          "options": [
+            "Keep the linear fit unchanged and extrapolate above the top standard to avoid another dilution",
+            "Force the fit through the origin, since a blank is measured anyway, and report the unknowns unchanged",
+            "Treat the systematic residual pattern as curvature, so the working range must be narrowed or the fit re-specified, and a fresh standard curve must be run with each assay batch on the same instrument and reagent lot",
+            "Average the residuals and add that mean to every reported concentration as a bias correction"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "lab-measurement-6-objective-1",
+        "lab-measurement-6-objective-2",
+        "lab-measurement-6-objective-3",
+        "lab-measurement-6-objective-4"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "stray_light_apparent_absorbance",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "interpolate_and_dilute_back",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "curve_currency_and_residuals",
+            "type": "single_choice",
+            "answer": 2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "stray_light_apparent_absorbance",
+            "criterion": "Computes the stray-light-limited apparent absorbance and reads it as a saturation artifact.",
+            "points": 1,
+            "evidence": [
+              "Apparent absorbance is 1.5229 for a true 2.00 at 2.00 percent stray light",
+              "The gap widens with concentration, so the upper range is artifact-limited"
+            ]
+          },
+          {
+            "id": "interpolate_and_dilute_back",
+            "criterion": "Interpolates inside the calibrated range and back-calculates the undiluted concentration multiplicatively.",
+            "points": 1,
+            "evidence": [
+              "(0.415 - 0.0030) / 0.0124 = 33.2 ug/mL in the cuvette",
+              "33.2 ug/mL x 20 = 665 ug/mL in the undiluted sample"
+            ]
+          },
+          {
+            "id": "curve_currency_and_residuals",
+            "criterion": "Reads a systematic residual pattern as curvature and requires a run-matched standard curve.",
+            "points": 1,
+            "evidence": [
+              "Residual signs at both ends with positive middle values indicate curvature",
+              "Curves are re-run per batch on the same instrument and reagent lot"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use the stray-light fraction in the apparent-absorbance expression, subtract the intercept before dividing by the slope, then multiply by the dilution factor.",
+        "solution": "A 2.00 percent stray-light fraction limits the displayed absorbance of a true 2.00 sample to 1.5229, so the top of the range is artifact-limited. The diluted sample interpolates to 33.2 ug/mL, and undoing the 1:20 dilution gives 665 ug/mL in the original material. A residual pattern that is positive in the middle and negative at both ends signals curvature, so the range is narrowed or the fit re-specified and a fresh curve is run with each batch.",
+        "lesson_ids": [
+          "lab-measurement-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Wave 22D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, rigs, models, and entities are synthetic teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
     }
   ]
 }

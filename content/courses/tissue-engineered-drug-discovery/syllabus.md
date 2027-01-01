@@ -1,6 +1,6 @@
 # Tissue-Engineered Systems for Drug Discovery
 
-**Maturity: partial. Version: 0.3.1.**
+**Maturity: partial. Version: 0.4.0.**
 
 Quantitative Year 4 biomedical engineering connecting 2D vs. 3D media-to-cell dilution and receptor depletion, organ-on-a-chip allometric and residence-time scaling, 3D hydrogel Damkohler and Thiele oxygen diffusion limits, microfluidic Poiseuille wall shear stress and Peclet transport, TEER and Randles barrier impedance, apparent permeability $P_{\text{app}}$ and efflux polarity, PDMS hydrophobic sorption free-fraction corrections, well-stirred vs. parallel-tube hepatic clearance models, Hill concentration–response selectivity, HTS $Z'$-factor and SSMD assay quality control, multi-organ recirculating loop coupling, conceptual IVIVE scaling bounds, synthetic MPS trace reconciliation, and parameter identifiability case analysis. Original, unreviewed, and formative-only.
 
