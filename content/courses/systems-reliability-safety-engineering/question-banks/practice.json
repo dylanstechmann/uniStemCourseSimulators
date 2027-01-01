@@ -1,0 +1,4357 @@
+{
+  "schema_version": "1.0",
+  "course_id": "systems-reliability-safety-engineering",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "systems-reliability-safety-engineering-1:exponential-reliability",
+      "type": "numeric",
+      "prompt": "A synthetic coolant pump is modeled with a constant failure rate of 0.002 per operating hour. What is its modeled reliability over 250 operating hours? Give the dimensionless probability to five decimal places.",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-1-objective-1",
+        "systems-reliability-safety-engineering-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.6065306597126334,
+        "unit": "dimensionless",
+        "tolerance": 0.001,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Use the exponential survival expression exp(-lambda times time).",
+        "solution": "With lambda 0.002 per hour and t 250 hours, the exponent is -0.5 and the reliability is 0.606531.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-1"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic coolant pump in line B is modeled with a constant failure rate of 0.0015 per operating hour. What is its modeled reliability over 400 operating hours? Give the dimensionless probability to five decimal places.",
+            "solution_spec": {
+              "answer": 0.5488116360940264,
+              "unit": "dimensionless",
+              "tolerance": 0.001,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Use the exponential survival expression exp(-lambda times time).",
+              "solution": "With lambda 0.0015 per hour and t 400 hours, the exponent is -0.6 and the reliability is 0.548812.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-1"
+              ]
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic coolant pump in line C is modeled with a constant failure rate of 0.003 per operating hour. What is its modeled reliability over 100 operating hours? Give the dimensionless probability to five decimal places.",
+            "solution_spec": {
+              "answer": 0.7408182206817179,
+              "unit": "dimensionless",
+              "tolerance": 0.001,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Use the exponential survival expression exp(-lambda times time).",
+              "solution": "With lambda 0.003 per hour and t 100 hours, the exponent is -0.3 and the reliability is 0.740818.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "systems-reliability-safety-engineering-1:mttf-constant-rate",
+      "type": "numeric",
+      "prompt": "A synthetic valve actuator has a constant failure rate of 0.0025 per hour. What is its mean time to failure in hours under the exponential model?",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-1-objective-2",
+        "systems-reliability-safety-engineering-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 400.0,
+        "unit": "h",
+        "tolerance": 0.5,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "For a constant failure rate, MTTF is the reciprocal of the rate.",
+        "solution": "The mean time to failure is 1 divided by 0.0025 per hour, which equals 400 hours.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-1"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-1:exponential-meaning",
+      "type": "single_choice",
+      "prompt": "Which statement best describes the exponential failure-time model in a synthetic reliability analysis?",
+      "options": [
+        "It has a constant hazard rate and implies the memoryless property.",
+        "It requires a wear-out hazard that increases with time.",
+        "It can only be used when every unit has been tested to failure.",
+        "It guarantees that the observed failure rate is known exactly."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-1-objective-1",
+        "systems-reliability-safety-engineering-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Constant hazard is the defining assumption of the exponential model.",
+        "solution": "The exponential model has a constant hazard rate, gives the memoryless property, and does not by itself prove that a real population follows it.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-1"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-1:bathtub-phase",
+      "type": "single_choice",
+      "prompt": "In the bathtub framing of a synthetic asset life cycle, which phase is associated with a roughly constant random-failure hazard between early defects and late wear-out?",
+      "options": [
+        "Infant-mortality phase",
+        "Useful-life phase",
+        "Wear-out phase",
+        "Storage-only phase"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "The bathtub curve has a flat middle region.",
+        "solution": "The useful-life region is conventionally drawn with a roughly constant hazard between decreasing infant mortality and increasing wear-out.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-1"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-1:constant-hazard-claims",
+      "type": "multiple_select",
+      "prompt": "Which statements about a constant-hazard exponential model in synthetic reliability work are defensible? Select all that apply.",
+      "options": [
+        "It implies the hazard rate does not change with age.",
+        "It implies memorylessness of residual life under the model.",
+        "It guarantees infant-mortality defects are absent in a real population.",
+        "Its MTTF equals the reciprocal of the constant failure rate.",
+        "It remains valid when wear-out dominates after long operation."
+      ],
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-1-objective-1",
+        "systems-reliability-safety-engineering-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Separate model implications from real-world guarantees.",
+        "solution": "The model implies constant hazard, memorylessness and MTTF equal to one over lambda; it does not guarantee absence of defects or remain valid under wear-out.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-1"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-1:field-log",
+      "type": "data_interpretation",
+      "prompt": "A synthetic field log reports an exponential failure model with a constant rate of 0.003 per hour over 200 operating hours. Calculate reliability and unreliability, then choose the best interpretation of the assumption.",
+      "response_fields": [
+        {
+          "id": "reliability",
+          "type": "numeric",
+          "prompt": "What is the modeled reliability over 200 hours for the constant rate 0.003 per hour?",
+          "unit": "dimensionless",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "unreliability",
+          "type": "numeric",
+          "prompt": "What is the modeled unreliability over the same 200 hours?",
+          "unit": "dimensionless",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "assumption",
+          "type": "single_choice",
+          "prompt": "Which interpretation is most defensible?",
+          "options": [
+            "The model assumes an increasing wear-out hazard",
+            "The model assumes a constant hazard and its reliability estimate is only as good as that assumption",
+            "The calculation proves the real asset has this exact failure rate",
+            "Unreliability must always equal reliability"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-1-objective-1",
+        "systems-reliability-safety-engineering-1-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "reliability",
+            "type": "numeric",
+            "answer": 0.5488116360940264,
+            "unit": "dimensionless",
+            "tolerance": 0.001,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "unreliability",
+            "type": "numeric",
+            "answer": 0.4511883639059736,
+            "unit": "dimensionless",
+            "tolerance": 0.001,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "assumption",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Apply exp(-0.6) and its complement, and remember the constant-hazard assumption.",
+        "solution": "Reliability is exp(-0.6), approximately 0.54881, and unreliability is approximately 0.45119; both inherit the constant-hazard assumption and do not validate a real asset.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-1"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-2:weibull-reliability",
+      "type": "numeric",
+      "prompt": "A synthetic bearing life model uses a Weibull scale parameter of 1200 hours and shape parameter 2.0. What is the modeled reliability at 600 hours? Give the dimensionless probability to five decimal places.",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-2-objective-1",
+        "systems-reliability-safety-engineering-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.7788007830714049,
+        "unit": "dimensionless",
+        "tolerance": 0.001,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Form the ratio of time to scale, raise it to the shape parameter, then exponentiate the negative.",
+        "solution": "With t 600 hours, eta 1200 hours and beta 2.0, the ratio is 0.5, its square is 0.25, and the reliability is exp(-0.25), approximately 0.778801.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-2"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic bearing life model in test batch B uses a Weibull scale parameter of 1000 hours and shape parameter 3.0. What is the modeled reliability at 500 hours? Give the dimensionless probability to five decimal places.",
+            "solution_spec": {
+              "answer": 0.8824969025845955,
+              "unit": "dimensionless",
+              "tolerance": 0.001,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Form the ratio of time to scale, raise it to the shape parameter, then exponentiate the negative.",
+              "solution": "With t 500 hours, eta 1000 hours and beta 3.0, the ratio is 0.5, its cube is 0.125, and the reliability is exp(-0.125), approximately 0.882497.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-2"
+              ]
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic bearing life model in test batch C uses a Weibull scale parameter of 800 hours and shape parameter 2.0. What is the modeled reliability at 600 hours? Give the dimensionless probability to five decimal places.",
+            "solution_spec": {
+              "answer": 0.569782824730923,
+              "unit": "dimensionless",
+              "tolerance": 0.001,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Form the ratio of time to scale, raise it to the shape parameter, then exponentiate the negative.",
+              "solution": "With t 600 hours, eta 800 hours and beta 2.0, the ratio is 0.75, its square is 0.5625, and the reliability is exp(-0.5625), approximately 0.569783.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-2"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "systems-reliability-safety-engineering-2:weibull-hazard",
+      "type": "numeric",
+      "prompt": "A synthetic Weibull model has shape parameter 2.0 and scale parameter 500 hours. What is the instantaneous hazard rate at 1000 hours, in reciprocal hours?",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-2-objective-1",
+        "systems-reliability-safety-engineering-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.008,
+        "unit": "1/h",
+        "tolerance": 0.0005,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Evaluate beta divided by eta times the ratio of time to eta raised to beta minus one.",
+        "solution": "The hazard is (2.0 divided by 500) times (1000 divided by 500) raised to the power 1, which equals 0.008 per hour.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-2"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-2:right-censoring",
+      "type": "single_choice",
+      "prompt": "A synthetic life test is stopped at 500 hours while two units are still running without failure. How should those two units be handled in a conceptual Weibull analysis?",
+      "options": [
+        "Discard them because they did not fail",
+        "Treat them as right-censored observations carrying survival information to 500 hours",
+        "Treat them as failures at 500 hours",
+        "Treat them as failed at time zero"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "A unit that survives past the stopping time still contains information.",
+        "solution": "The units are right-censored: they are not failures, but their survival to 500 hours informs the estimate and must not be discarded or counted as failures.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-2"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-2:small-sample-issues",
+      "type": "multiple_select",
+      "prompt": "Which issues increase uncertainty in a synthetic Weibull life-data estimate? Select all that apply.",
+      "options": [
+        "Small number of observed failures",
+        "Right-censored units with different operating times",
+        "Treating every censored unit as an exact failure",
+        "Sensitivity to probability-plot scaling choices",
+        "An infinite sample size with no censoring"
+      ],
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-2-objective-1",
+        "systems-reliability-safety-engineering-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Think about sample size, censoring information and plot interpretation.",
+        "solution": "Small failure counts, heterogeneous censoring, mishandling censored units and probability-plot scaling all add uncertainty; an infinite uncensored sample would not.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-2"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-2:life-data-review",
+      "type": "structured",
+      "prompt": "A synthetic Weibull life-data review notes six tested units, four observed failures, two right-censored units, and no claim that software performed a fit. Choose the best judgement for each review field.",
+      "response_fields": [
+        {
+          "id": "censoring",
+          "type": "single_choice",
+          "prompt": "How should the two censored units be treated in the conceptual analysis?",
+          "options": [
+            "Exclude the two censored units from all consideration",
+            "Treat the two censored units as right-censored observations carrying survival information",
+            "Treat the two censored units as failures at their stop times"
+          ],
+          "points": 2
+        },
+        {
+          "id": "sample_uncertainty",
+          "type": "single_choice",
+          "prompt": "What does a six-unit sample with two censored observations support?",
+          "options": [
+            "A small-sample estimate with material uncertainty that should be reported",
+            "An exact population Weibull parameter pair",
+            "Lower uncertainty because fewer failures were observed"
+          ],
+          "points": 2
+        },
+        {
+          "id": "software_claim",
+          "type": "single_choice",
+          "prompt": "Which description matches the arithmetic-only review?",
+          "options": [
+            "A conceptual and arithmetic review with no software-fit or validation claim",
+            "Proof that commercial software produced the estimate",
+            "An argument that a probability plot removes the need for assumptions"
+          ],
+          "points": 2
+        }
+      ],
+      "points": 6,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-2-objective-1",
+        "systems-reliability-safety-engineering-2-objective-2",
+        "systems-reliability-safety-engineering-2-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "censoring",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "sample_uncertainty",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "software_claim",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "censoring",
+            "criterion": "Recognizes right-censored observations as survival information rather than failures or discarded units.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          },
+          {
+            "id": "sample_uncertainty",
+            "criterion": "States that a small censored sample yields uncertain estimates rather than exact parameters.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          },
+          {
+            "id": "software_claim",
+            "criterion": "Avoids claiming software execution or validation from a conceptual review.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Censoring is not failure, small samples remain uncertain, and conceptual arithmetic does not claim a software fit.",
+        "solution": "The censored units remain right-censored, the six-unit sample has substantial uncertainty, and the review makes no software-fit or validation claim.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-2"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-2:life-test",
+      "type": "data_interpretation",
+      "prompt": "A synthetic life test starts with 6 units, observes 4 failures and right-censors 2 units at study end. Compute the observed failure and censoring fractions, then judge the interpretation.",
+      "response_fields": [
+        {
+          "id": "failed_fraction",
+          "type": "numeric",
+          "prompt": "What percentage of the 6 units are observed failures?",
+          "unit": "%",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "censored_fraction",
+          "type": "numeric",
+          "prompt": "What percentage of the 6 units are right-censored?",
+          "unit": "%",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "interpretation",
+          "type": "single_choice",
+          "prompt": "How should the two censored units be interpreted?",
+          "options": [
+            "As failures at study end",
+            "As right-censored observations that contribute survival time but are not failures",
+            "As units that should be deleted with no information",
+            "As duplicate counts of the failures"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-2-objective-2",
+        "systems-reliability-safety-engineering-2-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "failed_fraction",
+            "type": "numeric",
+            "answer": 66.66666666666666,
+            "unit": "%",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "censored_fraction",
+            "type": "numeric",
+            "answer": 33.33333333333333,
+            "unit": "%",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "interpretation",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Divide each count by 6, and remember that censored units are not failures.",
+        "solution": "The observed failure fraction is 66.67% and the censored fraction is 33.33%; the censored units are right-censored observations rather than failures.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-2"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-3:series-reliability",
+      "type": "numeric",
+      "prompt": "A synthetic series subsystem has three independent components with reliabilities 0.98, 0.95 and 0.99. What is the subsystem reliability? Give the dimensionless probability to five decimal places.",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-3-objective-1",
+        "systems-reliability-safety-engineering-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.9216899999999999,
+        "unit": "dimensionless",
+        "tolerance": 0.001,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Multiply the independent component reliabilities.",
+        "solution": "The series reliability is the product 0.98 times 0.95 times 0.99, which equals 0.92169.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-3"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic series subsystem in configuration B has three independent components with reliabilities 0.99, 0.97 and 0.98. What is the subsystem reliability? Give the dimensionless probability to five decimal places.",
+            "solution_spec": {
+              "answer": 0.9410939999999999,
+              "unit": "dimensionless",
+              "tolerance": 0.001,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Multiply the independent component reliabilities.",
+              "solution": "The series reliability is the product 0.99 times 0.97 times 0.98, which equals 0.941094.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-3"
+              ]
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic series subsystem in configuration C has three independent components with reliabilities 0.95, 0.92 and 0.97. What is the subsystem reliability? Give the dimensionless probability to five decimal places.",
+            "solution_spec": {
+              "answer": 0.84778,
+              "unit": "dimensionless",
+              "tolerance": 0.001,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Multiply the independent component reliabilities.",
+              "solution": "The series reliability is the product 0.95 times 0.92 times 0.97, which equals 0.84778.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-3"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "systems-reliability-safety-engineering-3:kofn-reliability",
+      "type": "numeric",
+      "prompt": "A synthetic 2-of-3 voting subsystem has three independent identical units, each with reliability 0.90. What is the probability that at least two units function? Give the dimensionless probability to five decimal places.",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-3-objective-2",
+        "systems-reliability-safety-engineering-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.9720000000000001,
+        "unit": "dimensionless",
+        "tolerance": 0.001,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Sum the binomial probabilities for exactly two and exactly three working units.",
+        "solution": "The probability is 3 times 0.9 squared times 0.1 plus 0.9 cubed, which equals 0.972.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-3"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-3:standby-switchover",
+      "type": "single_choice",
+      "prompt": "Which assumption is most important when treating a standby redundant unit as perfectly available on switchover in a synthetic block diagram?",
+      "options": [
+        "The switchover mechanism and standby unit have negligible failure probability and are tested.",
+        "The standby unit is assumed to fail while waiting without detection.",
+        "The primary and standby units share the same power supply.",
+        "The standby unit has a higher failure rate than the primary."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-3-objective-1",
+        "systems-reliability-safety-engineering-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Perfect standby usually hides a switchover assumption.",
+        "solution": "A perfect standby model assumes negligible switchover and standby failure probability; shared supplies would break independence and add common-cause failure.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-3"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-3:rbd-claims",
+      "type": "multiple_select",
+      "prompt": "Which statements about synthetic reliability block diagrams are correct? Select all that apply.",
+      "options": [
+        "Series reliability is the product of independent component reliabilities.",
+        "Parallel reliability is one minus the product of component unreliabilities.",
+        "A k-of-n system requires at least k of n units to function.",
+        "Active and standby redundancy always have identical switchover assumptions.",
+        "A series model assumes any single component failure fails the system."
+      ],
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-3-objective-2",
+        "systems-reliability-safety-engineering-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check each formula and the active versus standby distinction.",
+        "solution": "Series uses a product, parallel uses one minus the product of unreliabilities, k-of-n needs at least k units, and series fails on any single failure; active and standby differ in switchover assumptions.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-3"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-3:parallel-pair-expression",
+      "type": "symbolic",
+      "prompt": "Write an algebraic expression for the reliability of two independent identical components in parallel, each with reliability r. Use the variable r.",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-3-objective-1",
+        "systems-reliability-safety-engineering-3-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "1-(1-r)**2",
+        "variables": [
+          "r"
+        ],
+        "assumptions": {
+          "r": {
+            "real": true,
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Parallel reliability is one minus the product of the two unreliabilities.",
+        "solution": "For two identical components in parallel, the expression is 1 minus (1 minus r) squared, which equals 2r minus r squared.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-3"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-3:rbd-subsystem",
+      "type": "data_interpretation",
+      "prompt": "A synthetic subsystem has component A with reliability 0.95 in series with a parallel pair B and C, each with reliability 0.80 and assumed independent. Compute the parallel-pair reliability and subsystem reliability, then choose the assumption statement.",
+      "response_fields": [
+        {
+          "id": "pair_reliability",
+          "type": "numeric",
+          "prompt": "What is the reliability of the parallel pair B and C?",
+          "unit": "dimensionless",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "system_reliability",
+          "type": "numeric",
+          "prompt": "What is the reliability of the series combination of A with the parallel pair?",
+          "unit": "dimensionless",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "assumption",
+          "type": "single_choice",
+          "prompt": "Which assumption is required for multiplying these block reliabilities?",
+          "options": [
+            "Components must be positively correlated",
+            "Components must be independent with constant reliability over the mission",
+            "Parallel units must share one failure cause",
+            "Series components must have identical reliabilities"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-3-objective-1",
+        "systems-reliability-safety-engineering-3-objective-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "pair_reliability",
+            "type": "numeric",
+            "answer": 0.96,
+            "unit": "dimensionless",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "system_reliability",
+            "type": "numeric",
+            "answer": 0.9119999999999999,
+            "unit": "dimensionless",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "assumption",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute the parallel pair as 1 minus 0.2 squared, then multiply by 0.95.",
+        "solution": "The pair reliability is 0.96 and the subsystem reliability is 0.912; the product requires independence across blocks over the stated mission.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-3"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-4:and-gate-probability",
+      "type": "numeric",
+      "prompt": "A synthetic fault tree has an AND gate over three independent basic events with probabilities 0.1, 0.2 and 0.4. What is the top-event probability? Give the dimensionless probability to four decimal places.",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-4-objective-1",
+        "systems-reliability-safety-engineering-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.008000000000000002,
+        "unit": "dimensionless",
+        "tolerance": 0.0005,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "An AND gate probability is the product of independent event probabilities.",
+        "solution": "The AND top-event probability is 0.1 times 0.2 times 0.4, which equals 0.008.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-4"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic fault tree in case B has an AND gate over three independent basic events with probabilities 0.2, 0.3 and 0.5. What is the top-event probability? Give the dimensionless probability to four decimal places.",
+            "solution_spec": {
+              "answer": 0.03,
+              "unit": "dimensionless",
+              "tolerance": 0.0005,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "An AND gate probability is the product of independent event probabilities.",
+              "solution": "The AND top-event probability is 0.2 times 0.3 times 0.5, which equals 0.03.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-4"
+              ]
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic fault tree in case C has an AND gate over three independent basic events with probabilities 0.05, 0.4 and 0.5. What is the top-event probability? Give the dimensionless probability to four decimal places.",
+            "solution_spec": {
+              "answer": 0.010000000000000002,
+              "unit": "dimensionless",
+              "tolerance": 0.0005,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "An AND gate probability is the product of independent event probabilities.",
+              "solution": "The AND top-event probability is 0.05 times 0.4 times 0.5, which equals 0.01.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-4"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "systems-reliability-safety-engineering-4:or-gate-probability",
+      "type": "numeric",
+      "prompt": "A synthetic fault tree has an OR gate over two independent basic events with probabilities 0.05 and 0.08. What is the top-event probability? Give the dimensionless probability to four decimal places.",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-4-objective-2",
+        "systems-reliability-safety-engineering-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.126,
+        "unit": "dimensionless",
+        "tolerance": 0.001,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "For an OR gate, subtract the product of the non-occurrence probabilities from one.",
+        "solution": "The OR top-event probability is 1 minus 0.95 times 0.92, which equals 0.126.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-4"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-4:single-point-failure",
+      "type": "single_choice",
+      "prompt": "What is a single-point failure in a synthetic fault-tree or reliability model?",
+      "options": [
+        "A component whose failure alone, with no other failure, can produce the undesired top event.",
+        "A failure that requires two independent components to fail together.",
+        "Any failure that occurs during maintenance.",
+        "A failure that appears only in the probability plot."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Single-point means one failure path is sufficient.",
+        "solution": "A single-point failure corresponds to a one-event minimal cut set whose occurrence is enough to cause the top event.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-4"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-4:cut-set-claims",
+      "type": "multiple_select",
+      "prompt": "Which statements about fault-tree minimal cut sets are correct? Select all that apply.",
+      "options": [
+        "A minimal cut set is a set of basic events whose joint occurrence causes the top event.",
+        "Removing any event from a minimal cut set destroys its cut-set property.",
+        "A single-event minimal cut set indicates a single-point failure path.",
+        "Minimal cut sets require exhaustive event-tree enumeration to exist.",
+        "Structural importance ranks basic events by their structural position in the tree."
+      ],
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-4-objective-1",
+        "systems-reliability-safety-engineering-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Minimality means no proper subset is enough.",
+        "solution": "Minimal cut sets are minimal sufficient event sets, one-event sets reveal single-point paths, and structural importance uses tree position; event trees are not required to define cut sets.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-4"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-4:fault-tree-review",
+      "type": "structured",
+      "prompt": "A synthetic fault-tree review finds a single top event supported by an OR gate with two basic events, an AND branch with three events, and one basic event that appears alone on a branch. Choose the best judgement for each field.",
+      "response_fields": [
+        {
+          "id": "single_point",
+          "type": "single_choice",
+          "prompt": "How should the one-event branch be judged?",
+          "options": [
+            "It is a single-point failure path requiring attention",
+            "It is negligible because the tree is synthetic",
+            "Single-event branches cannot exist in fault trees"
+          ],
+          "points": 2
+        },
+        {
+          "id": "minimal_cut",
+          "type": "single_choice",
+          "prompt": "Which statement about minimal cut sets is correct?",
+          "options": [
+            "The one-event branch is already a minimal cut set; adding other events cannot make it minimal",
+            "A minimal cut set must contain every basic event in the tree",
+            "Minimal cut sets require the top event to be false"
+          ],
+          "points": 2
+        },
+        {
+          "id": "importance",
+          "type": "single_choice",
+          "prompt": "How should structural or Birnbaum importance be interpreted?",
+          "options": [
+            "It can rank events, but it does not prove real-world reliability",
+            "Importance ranking proves the physical system cannot fail",
+            "Importance depends only on the colours used in the diagram"
+          ],
+          "points": 2
+        }
+      ],
+      "points": 6,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-4-objective-2",
+        "systems-reliability-safety-engineering-4-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "single_point",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "minimal_cut",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "importance",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "single_point",
+            "criterion": "Identifies the one-event branch as a single-point failure path.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          },
+          {
+            "id": "minimal_cut",
+            "criterion": "Recognizes a single-event branch as a minimal cut set that cannot be enlarged while remaining minimal.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          },
+          {
+            "id": "importance",
+            "criterion": "Treats importance measures as ranking aids rather than proof of physical reliability.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Look for the one-event path, apply minimality, and keep importance in its analytical role.",
+        "solution": "The one-event branch is a single-point failure and a minimal cut set; structural importance ranks events but does not prove real-world reliability.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-4"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-4:fault-tree-simple",
+      "type": "data_interpretation",
+      "prompt": "A synthetic fault tree has an AND gate over two independent basic events with probabilities 0.02 and 0.05, and a separate OR gate over three independent events each with probability 0.01. Compute each top-event probability, then judge independence.",
+      "response_fields": [
+        {
+          "id": "and_top",
+          "type": "numeric",
+          "prompt": "What is the AND-gate top-event probability?",
+          "unit": "dimensionless",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "or_top",
+          "type": "numeric",
+          "prompt": "What is the OR-gate top-event probability?",
+          "unit": "dimensionless",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "common_cause",
+          "type": "single_choice",
+          "prompt": "What happens if the OR gate events share a common cause?",
+          "options": [
+            "The independent OR probability remains exact",
+            "The true top-event probability can exceed the independent calculation",
+            "The top-event probability becomes zero",
+            "AND and OR gates become interchangeable"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-4-objective-2",
+        "systems-reliability-safety-engineering-4-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "and_top",
+            "type": "numeric",
+            "answer": 0.001,
+            "unit": "dimensionless",
+            "tolerance": 5e-05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "or_top",
+            "type": "numeric",
+            "answer": 0.02970100000000009,
+            "unit": "dimensionless",
+            "tolerance": 0.0005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "common_cause",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Multiply for AND, use one minus 0.99 cubed for OR, and consider shared causes.",
+        "solution": "The AND probability is 0.001 and the OR probability is 0.029701; common-cause dependence can raise the true OR probability above the independent calculation.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-4"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-5:beta-factor-unreliability",
+      "type": "numeric",
+      "prompt": "A synthetic redundant pair has individual channel unreliability 0.05 and a beta factor of 0.1. Using the beta-factor model, what is the pair unreliability? Give the dimensionless probability to five decimal places.",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-5-objective-1",
+        "systems-reliability-safety-engineering-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.007250000000000001,
+        "unit": "dimensionless",
+        "tolerance": 0.0002,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Combine the independent two-channel term with the common-cause term beta times q.",
+        "solution": "Pair unreliability is (1 minus 0.1) times 0.05 squared plus 0.1 times 0.05, which equals 0.00725.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-5"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic redundant pair in train B has individual channel unreliability 0.10 and a beta factor of 0.1. Using the beta-factor model, what is the pair unreliability? Give the dimensionless probability to five decimal places.",
+            "solution_spec": {
+              "answer": 0.019000000000000003,
+              "unit": "dimensionless",
+              "tolerance": 0.0002,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Combine the independent two-channel term with the common-cause term beta times q.",
+              "solution": "Pair unreliability is (1 minus 0.1) times 0.10 squared plus 0.1 times 0.10, which equals 0.019.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-5"
+              ]
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic redundant pair in train C has individual channel unreliability 0.04 and a beta factor of 0.2. Using the beta-factor model, what is the pair unreliability? Give the dimensionless probability to five decimal places.",
+            "solution_spec": {
+              "answer": 0.00928,
+              "unit": "dimensionless",
+              "tolerance": 0.0002,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Combine the independent two-channel term with the common-cause term beta times q.",
+              "solution": "Pair unreliability is (1 minus 0.2) times 0.04 squared plus 0.2 times 0.04, which equals 0.00928.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-5"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "systems-reliability-safety-engineering-5:alpha-factor-share",
+      "type": "numeric",
+      "prompt": "A synthetic common-cause event table records 50 total failure events, of which 10 involve two components jointly. What is the alpha factor for two-component common-cause events as a percentage?",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-5-objective-1",
+        "systems-reliability-safety-engineering-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 20.0,
+        "unit": "%",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "An alpha factor is a share of total failure events.",
+        "solution": "The alpha factor is 10 divided by 50 times 100%, which equals 20%.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-5"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-5:beta-meaning",
+      "type": "single_choice",
+      "prompt": "What does a beta factor of 0.1 mean in a synthetic common-cause model for redundant channels?",
+      "options": [
+        "Ten percent of the total failure rate is assigned to a shared common-cause contribution affecting multiple channels together.",
+        "Ten percent of redundant channels are expected to be spare units.",
+        "Each channel fails ten times more often than its independent estimate.",
+        "The pair reliability is always exactly 0.9."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-5-objective-1",
+        "systems-reliability-safety-engineering-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Beta partitions the total failure rate into independent and shared parts.",
+        "solution": "A beta factor of 0.1 assigns ten percent of the total failure rate to common-cause events shared across channels.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-5"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-5:dependence-warnings",
+      "type": "multiple_select",
+      "prompt": "Which observations suggest that independence assumptions in a synthetic redundancy analysis may be unsafe? Select all that apply.",
+      "options": [
+        "Redundant channels share one power supply and one sensor.",
+        "Common maintenance procedures introduce the same calibration error in both channels.",
+        "Each channel has a documented, independent test history.",
+        "A beta-factor estimate is large relative to the random-failure term.",
+        "Shared environmental stressors affect both channels at once."
+      ],
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-5-objective-1",
+        "systems-reliability-safety-engineering-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Shared resources, maintenance and environment create dependence.",
+        "solution": "Shared supply and sensor, common maintenance errors, large beta estimates and shared stressors all challenge independence; documented independent test history supports independence.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-5"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-5:beta-review-graph",
+      "type": "graph",
+      "prompt": "A synthetic common-cause review recorded three independent analyst beta estimates in percent at each redundancy level. Plot the mean beta estimate at each level.",
+      "points": 4,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-5-objective-2",
+        "systems-reliability-safety-engineering-5-objective-3"
+      ],
+      "graph_spec": {
+        "x_axis": {
+          "label": "redundancy level (components)",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "y_axis": {
+          "label": "mean beta estimate (%)",
+          "minimum": 0,
+          "maximum": 30
+        },
+        "points": [
+          {
+            "id": "c2",
+            "label": "2 components"
+          },
+          {
+            "id": "c3",
+            "label": "3 components"
+          },
+          {
+            "id": "c4",
+            "label": "4 components"
+          },
+          {
+            "id": "c5",
+            "label": "5 components"
+          }
+        ],
+        "observations": [
+          {
+            "id": "c2",
+            "x": 2,
+            "values": [
+              8.0,
+              8.4,
+              8.6
+            ]
+          },
+          {
+            "id": "c3",
+            "x": 3,
+            "values": [
+              10.0,
+              10.5,
+              10.7
+            ]
+          },
+          {
+            "id": "c4",
+            "x": 4,
+            "values": [
+              12.0,
+              12.2,
+              12.4
+            ]
+          },
+          {
+            "id": "c5",
+            "x": 5,
+            "values": [
+              15.0,
+              15.3,
+              15.3
+            ]
+          }
+        ]
+      },
+      "solution_spec": {
+        "points": [
+          {
+            "id": "c2",
+            "x": 2,
+            "y": 8.333333333333334,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "c3",
+            "x": 3,
+            "y": 10.4,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "c4",
+            "x": 4,
+            "y": 12.200000000000001,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "c5",
+            "x": 5,
+            "y": 15.200000000000001,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "c2_x",
+            "criterion": "Uses the correct x coordinate for point c2.",
+            "points": 0.5,
+            "evidence": [
+              "x = 2"
+            ]
+          },
+          {
+            "id": "c2_y",
+            "criterion": "Plots the recalculated mean y value for point c2.",
+            "points": 0.5,
+            "evidence": [
+              "mean y = 8.3333"
+            ]
+          },
+          {
+            "id": "c3_x",
+            "criterion": "Uses the correct x coordinate for point c3.",
+            "points": 0.5,
+            "evidence": [
+              "x = 3"
+            ]
+          },
+          {
+            "id": "c3_y",
+            "criterion": "Plots the recalculated mean y value for point c3.",
+            "points": 0.5,
+            "evidence": [
+              "mean y = 10.4"
+            ]
+          },
+          {
+            "id": "c4_x",
+            "criterion": "Uses the correct x coordinate for point c4.",
+            "points": 0.5,
+            "evidence": [
+              "x = 4"
+            ]
+          },
+          {
+            "id": "c4_y",
+            "criterion": "Plots the recalculated mean y value for point c4.",
+            "points": 0.5,
+            "evidence": [
+              "mean y = 12.2"
+            ]
+          },
+          {
+            "id": "c5_x",
+            "criterion": "Uses the correct x coordinate for point c5.",
+            "points": 0.5,
+            "evidence": [
+              "x = 5"
+            ]
+          },
+          {
+            "id": "c5_y",
+            "criterion": "Plots the recalculated mean y value for point c5.",
+            "points": 0.5,
+            "evidence": [
+              "mean y = 15.2"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three estimates at each redundancy level, then plot points at their x values.",
+        "solution": "The mean beta estimates are about 8.33%, 10.4%, 12.2% and 15.2% at redundancy levels 2, 3, 4 and 5.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-5"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-5:ccf-pair",
+      "type": "data_interpretation",
+      "prompt": "A synthetic redundant pair has individual channel unreliability 0.02 and a beta factor of 0.15. Compute the beta-factor model unreliability and the independent-pair unreliability, then judge the dependence.",
+      "response_fields": [
+        {
+          "id": "ccf_unreliability",
+          "type": "numeric",
+          "prompt": "What is the beta-factor pair unreliability?",
+          "unit": "dimensionless",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "independent_unreliability",
+          "type": "numeric",
+          "prompt": "What is the independent-pair unreliability 0.02 squared?",
+          "unit": "dimensionless",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "interpretation",
+          "type": "single_choice",
+          "prompt": "Which statement best interprets the comparison?",
+          "options": [
+            "Common-cause dependence makes the pair less reliable than independent multiplication suggests",
+            "The beta-factor model always predicts lower unreliability than independence",
+            "Common-cause failure only affects three or more channels",
+            "The beta factor replaces individual channel failure probabilities entirely"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-5-objective-2",
+        "systems-reliability-safety-engineering-5-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ccf_unreliability",
+            "type": "numeric",
+            "answer": 0.00334,
+            "unit": "dimensionless",
+            "tolerance": 5e-05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "independent_unreliability",
+            "type": "numeric",
+            "answer": 0.0004,
+            "unit": "dimensionless",
+            "tolerance": 5e-05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "interpretation",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute (1 minus beta)q squared plus beta q and compare with q squared.",
+        "solution": "The beta-factor unreliability is 0.00334 versus 0.0004 under independence, so common-cause dependence makes the pair less reliable than the independent product suggests.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-5"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-6:steady-state-availability",
+      "type": "numeric",
+      "prompt": "A synthetic repairable unit has failure rate 0.002 per hour and repair rate 0.1 per hour. What is its steady-state availability? Give the dimensionless probability to five decimal places.",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-6-objective-1",
+        "systems-reliability-safety-engineering-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.9803921568627451,
+        "unit": "dimensionless",
+        "tolerance": 0.001,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Availability is repair rate divided by the sum of failure and repair rates.",
+        "solution": "Availability is 0.1 divided by the sum 0.102, which equals 0.980392.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-6"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic repairable unit in line B has failure rate 0.005 per hour and repair rate 0.1 per hour. What is its steady-state availability? Give the dimensionless probability to five decimal places.",
+            "solution_spec": {
+              "answer": 0.9523809523809523,
+              "unit": "dimensionless",
+              "tolerance": 0.001,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Availability is repair rate divided by the sum of failure and repair rates.",
+              "solution": "Availability is 0.1 divided by the sum 0.105, which equals 0.952381.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-6"
+              ]
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic repairable unit in line C has failure rate 0.01 per hour and repair rate 0.09 per hour. What is its steady-state availability? Give the dimensionless probability to five decimal places.",
+            "solution_spec": {
+              "answer": 0.9,
+              "unit": "dimensionless",
+              "tolerance": 0.001,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Availability is repair rate divided by the sum of failure and repair rates.",
+              "solution": "Availability is 0.09 divided by the sum 0.10, which equals 0.9.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-6"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "systems-reliability-safety-engineering-6:mttr-hours",
+      "type": "numeric",
+      "prompt": "A synthetic repairable system has a constant repair rate of 0.08 per hour. What is its mean time to repair in hours?",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-6-objective-2",
+        "systems-reliability-safety-engineering-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 12.5,
+        "unit": "h",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "MTTR is the reciprocal of the repair rate.",
+        "solution": "The mean time to repair is 1 divided by 0.08 per hour, which equals 12.5 hours.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-6"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-6:two-state-assumption",
+      "type": "single_choice",
+      "prompt": "What does the two-state Markov repairable-system model assume about failure and repair transitions?",
+      "options": [
+        "Failures occur at constant rate lambda and repairs restore the system at constant rate mu, with exponential holding times.",
+        "Failure rates must increase with age while repair rates stay zero.",
+        "The system can occupy only a failed state.",
+        "Repairs are always instantaneous and have no downtime."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-6-objective-1",
+        "systems-reliability-safety-engineering-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Two-state means operating and failed states with constant transition rates.",
+        "solution": "The model uses operating and failed states with constant transition rates lambda and mu, which implies exponential holding times.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-6"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-6:mtbf-vs-mttf",
+      "type": "single_choice",
+      "prompt": "How does MTBF differ from MTTF in a synthetic repairable-system discussion?",
+      "options": [
+        "MTTF usually describes time to first failure of a non-repaired item, while MTBF describes mean operating time between failures for a repairable system.",
+        "MTBF and MTTF are always identical definitions for every system.",
+        "MTBF is the reciprocal of the repair rate.",
+        "MTTF includes repair time while MTBF excludes operating time."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-6-objective-1",
+        "systems-reliability-safety-engineering-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Think about first failure versus repeated failures with repair.",
+        "solution": "MTTF usually refers to an unrepaired time to first failure, while MTBF refers to mean time between failures in a repairable system and excludes repair downtime.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-6"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-6:availability-claims",
+      "type": "multiple_select",
+      "prompt": "Which statements about a synthetic two-state repairable-system availability model are correct? Select all that apply.",
+      "options": [
+        "Steady-state availability is mu divided by lambda plus mu.",
+        "Unavailability is lambda divided by lambda plus mu.",
+        "MTTR equals the reciprocal of the repair rate mu.",
+        "Availability can exceed one if the repair rate is large enough.",
+        "The steady-state formula assumes constant failure and repair rates."
+      ],
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-6-objective-1",
+        "systems-reliability-safety-engineering-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check each ratio and the constant-rate assumption.",
+        "solution": "Availability and unavailability split one as mu and lambda over their sum, MTTR is one over mu, and the steady-state formula requires constant rates; availability cannot exceed one.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-6"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-6:availability-state",
+      "type": "data_interpretation",
+      "prompt": "A synthetic repairable unit has failure rate 0.01 per hour and repair rate 0.04 per hour in a two-state model. Compute steady-state availability and mean time to repair, then judge the model.",
+      "response_fields": [
+        {
+          "id": "availability",
+          "type": "numeric",
+          "prompt": "What is the steady-state availability?",
+          "unit": "dimensionless",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "mttr",
+          "type": "numeric",
+          "prompt": "What is the mean time to repair in hours when mu is 0.04 per hour?",
+          "unit": "h",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "interpretation",
+          "type": "single_choice",
+          "prompt": "Which statement about the steady-state result is most defensible?",
+          "options": [
+            "Availability of 0.8 holds exactly during every startup transient",
+            "The value is a steady-state arithmetic result under constant-rate assumptions",
+            "MTTR is the reciprocal of the failure rate",
+            "The model requires Weibull wear-out to be valid"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-6-objective-2",
+        "systems-reliability-safety-engineering-6-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "availability",
+            "type": "numeric",
+            "answer": 0.7999999999999999,
+            "unit": "dimensionless",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mttr",
+            "type": "numeric",
+            "answer": 25.0,
+            "unit": "h",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "interpretation",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use mu over lambda plus mu and one over mu.",
+        "solution": "Availability is 0.8 and MTTR is 25 hours; the availability value is a steady-state result under constant-rate assumptions rather than a transient guarantee.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-6"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-7:expected-failures-interval",
+      "type": "numeric",
+      "prompt": "A synthetic asset has an assumed constant failure rate of 0.005 per operating hour. What is the expected number of failures in a 400-hour interval?",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "dimensionless",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Expected failures equal the rate multiplied by exposure time.",
+        "solution": "The expected failures are 0.005 per hour times 400 hours, which equals 2.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-7"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic asset in area B has an assumed constant failure rate of 0.002 per operating hour. What is the expected number of failures in a 750-hour interval?",
+            "solution_spec": {
+              "answer": 1.5,
+              "unit": "dimensionless",
+              "tolerance": 0.05,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Expected failures equal the rate multiplied by exposure time.",
+              "solution": "The expected failures are 0.002 per hour times 750 hours, which equals 1.5.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-7"
+              ]
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic asset in area C has an assumed constant failure rate of 0.0008 per operating hour. What is the expected number of failures in a 500-hour interval?",
+            "solution_spec": {
+              "answer": 0.4,
+              "unit": "dimensionless",
+              "tolerance": 0.05,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Expected failures equal the rate multiplied by exposure time.",
+              "solution": "The expected failures are 0.0008 per hour times 500 hours, which equals 0.4.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-7"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "systems-reliability-safety-engineering-7:condition-threshold",
+      "type": "numeric",
+      "prompt": "A synthetic condition indicator starts at a baseline of 1.5 percent and drifts at 0.02 percentage points per day. What is the predicted indicator value after 60 days, in percent?",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.7,
+        "unit": "%",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Add baseline to drift rate multiplied by elapsed time.",
+        "solution": "The predicted value is 1.5% plus 0.02 percentage points per day times 60 days, which equals 2.7%.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-7"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-7:strategy-choice",
+      "type": "single_choice",
+      "prompt": "Which maintenance strategy is most directly supported by a condition indicator that crosses a pre-defined alarm threshold before functional failure?",
+      "options": [
+        "Condition-based maintenance triggered by the indicator",
+        "Run-to-failure maintenance with no monitoring",
+        "Calendar-only replacement regardless of condition",
+        "Deferred corrective maintenance after functional failure"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-7-objective-1",
+        "systems-reliability-safety-engineering-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "The indicator is evidence about condition, not just calendar time.",
+        "solution": "A condition indicator crossing a defined threshold supports condition-based maintenance, provided the threshold and degradation relationship are justified.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-7"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-7:maintenance-claims",
+      "type": "multiple_select",
+      "prompt": "Which claims about synthetic maintenance strategy evidence should be treated cautiously? Select all that apply.",
+      "options": [
+        "A condition-based threshold needs a validated relationship to degradation and failure.",
+        "Preventive replacement always lowers total failures regardless of age assumptions.",
+        "Delay-time reasoning distinguishes defects detectable at inspection from failures.",
+        "An interval chosen only from vendor marketing is operational evidence.",
+        "Corrective maintenance costs should include downtime and secondary damage."
+      ],
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-7-objective-1",
+        "systems-reliability-safety-engineering-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Not every preventive action helps, and cost includes consequences.",
+        "solution": "Threshold validity, delay-time distinctions and full corrective costs are relevant cautions; preventive replacement does not always reduce failures, and marketing alone is weak evidence.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-7"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-7:expected-failures-expression",
+      "type": "symbolic",
+      "prompt": "Write an algebraic expression for the expected number of failures over an operating interval T when the constant failure rate is lam. Use the variables lam and T.",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-7-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "lam*T",
+        "variables": [
+          "lam",
+          "T"
+        ],
+        "assumptions": {
+          "lam": {
+            "real": true,
+            "positive": true
+          },
+          "T": {
+            "real": true,
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Expected failures equal rate times interval length.",
+        "solution": "The expected count is lam times T.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-7"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-7:maintenance-compare",
+      "type": "data_interpretation",
+      "prompt": "A synthetic asset experiences 14 corrective failures of 6 hours downtime each under a run-to-failure policy, while a preventive policy needs 4 scheduled services of 3 hours plus 3 corrective failures of 6 hours. Compute downtime for each policy and judge the comparison.",
+      "response_fields": [
+        {
+          "id": "downtime_a",
+          "type": "numeric",
+          "prompt": "What is the total downtime in hours for the run-to-failure policy?",
+          "unit": "h",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "downtime_b",
+          "type": "numeric",
+          "prompt": "What is the total downtime in hours for the preventive policy?",
+          "unit": "h",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "conclusion",
+          "type": "single_choice",
+          "prompt": "What is the most defensible conclusion from these synthetic numbers?",
+          "options": [
+            "The preventive policy has lower modeled downtime in this table but needs assumptions about inspection effectiveness and failure prevention",
+            "Preventive maintenance always guarantees zero failures",
+            "Run-to-failure is always cheaper because it needs no planning",
+            "Downtime alone proves the maintenance strategy is optimal"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-7-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "downtime_a",
+            "type": "numeric",
+            "answer": 84,
+            "unit": "h",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "downtime_b",
+            "type": "numeric",
+            "answer": 30,
+            "unit": "h",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "conclusion",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Multiply failures by hours and add scheduled plus corrective downtime.",
+        "solution": "Run-to-failure downtime is 84 hours and preventive downtime is 30 hours; the table favors prevention but depends on stated assumptions and does not prove an optimum.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-7"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-8:rpn-score",
+      "type": "numeric",
+      "prompt": "A synthetic FMEA row has severity 9, occurrence 4 and detection 5. What is its risk priority number?",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 180,
+        "unit": "dimensionless",
+        "tolerance": 1,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Multiply severity, occurrence and detection scores.",
+        "solution": "The risk priority number is 9 times 4 times 5, which equals 180.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-8"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic FMEA row in worksheet B has severity 8, occurrence 5 and detection 4. What is its risk priority number?",
+            "solution_spec": {
+              "answer": 160,
+              "unit": "dimensionless",
+              "tolerance": 1,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Multiply severity, occurrence and detection scores.",
+              "solution": "The risk priority number is 8 times 5 times 4, which equals 160.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-8"
+              ]
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic FMEA row in worksheet C has severity 7, occurrence 4 and detection 3. What is its risk priority number?",
+            "solution_spec": {
+              "answer": 84,
+              "unit": "dimensionless",
+              "tolerance": 1,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Multiply severity, occurrence and detection scores.",
+              "solution": "The risk priority number is 7 times 4 times 3, which equals 84.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-8"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "systems-reliability-safety-engineering-8:criticality-score",
+      "type": "numeric",
+      "prompt": "A synthetic failure mode has rate 0.0005 per hour, an exposure time of 1000 hours and a severity score of 8. Using the teaching criticality product, what is the criticality score?",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-8-objective-1",
+        "systems-reliability-safety-engineering-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 4.0,
+        "unit": "dimensionless",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Multiply rate, exposure time and severity.",
+        "solution": "The criticality product is 0.0005 per hour times 1000 hours times 8, which equals 4.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-8"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-8:rpn-pathology",
+      "type": "single_choice",
+      "prompt": "Why can an RPN ordering be misleading in a synthetic FMEA critique?",
+      "options": [
+        "A low-occurrence, moderate-detection failure with high severity can receive a lower RPN than a frequent low-severity failure, hiding the severe outcome.",
+        "RPN cannot be computed from three whole-number scores.",
+        "A higher RPN always means the failure mode is more severe.",
+        "Detection scores have no effect on RPN."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "RPN multiplies three scores and can trade severity against frequency.",
+        "solution": "RPN multiplication can rank a frequent low-severity mode above a rare high-severity one, which is why severity and criticality should be inspected separately.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-8"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-8:fmea-critiques",
+      "type": "multiple_select",
+      "prompt": "Which critiques of synthetic FMEA scoring are valid? Select all that apply.",
+      "options": [
+        "RPN multiplication can hide high-severity failure modes behind high-frequency low-severity ones.",
+        "Severity, occurrence and detection scores can be subjective and inconsistently anchored.",
+        "A high RPN always means the failure mode must be the first action.",
+        "Criticality methods may weight severity differently than RPN.",
+        "Re-scoring after actions without independent evidence can inflate apparent benefit."
+      ],
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-8-objective-1",
+        "systems-reliability-safety-engineering-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check for ordering, anchoring and evidence issues.",
+        "solution": "RPN can obscure severity, scoring is subjective, criticality weights differ, and unsupported re-scoring inflates benefit; a high RPN is a prompt for review rather than an automatic first action.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-8"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-8:criticality-review-graph",
+      "type": "graph",
+      "prompt": "A synthetic FMEA review recorded three independent auditor criticality ratings at four occurrence scores. Plot the mean rating at each occurrence score.",
+      "points": 4,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-8-objective-1",
+        "systems-reliability-safety-engineering-8-objective-3"
+      ],
+      "graph_spec": {
+        "x_axis": {
+          "label": "occurrence score",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "y_axis": {
+          "label": "mean criticality rating",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "points": [
+          {
+            "id": "m1",
+            "label": "occurrence 2"
+          },
+          {
+            "id": "m2",
+            "label": "occurrence 4"
+          },
+          {
+            "id": "m3",
+            "label": "occurrence 6"
+          },
+          {
+            "id": "m4",
+            "label": "occurrence 8"
+          }
+        ],
+        "observations": [
+          {
+            "id": "m1",
+            "x": 2,
+            "values": [
+              3.0,
+              3.2,
+              3.4
+            ]
+          },
+          {
+            "id": "m2",
+            "x": 4,
+            "values": [
+              4.3,
+              4.5,
+              4.7
+            ]
+          },
+          {
+            "id": "m3",
+            "x": 6,
+            "values": [
+              6.0,
+              6.2,
+              6.4
+            ]
+          },
+          {
+            "id": "m4",
+            "x": 8,
+            "values": [
+              7.8,
+              8.0,
+              8.2
+            ]
+          }
+        ]
+      },
+      "solution_spec": {
+        "points": [
+          {
+            "id": "m1",
+            "x": 2,
+            "y": 3.1999999999999997,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "m2",
+            "x": 4,
+            "y": 4.5,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "m3",
+            "x": 6,
+            "y": 6.2,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "m4",
+            "x": 8,
+            "y": 8.0,
+            "x_tolerance": 0.01,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "m1_x",
+            "criterion": "Uses the correct x coordinate for point m1.",
+            "points": 0.5,
+            "evidence": [
+              "x = 2"
+            ]
+          },
+          {
+            "id": "m1_y",
+            "criterion": "Plots the recalculated mean y value for point m1.",
+            "points": 0.5,
+            "evidence": [
+              "mean y = 3.2"
+            ]
+          },
+          {
+            "id": "m2_x",
+            "criterion": "Uses the correct x coordinate for point m2.",
+            "points": 0.5,
+            "evidence": [
+              "x = 4"
+            ]
+          },
+          {
+            "id": "m2_y",
+            "criterion": "Plots the recalculated mean y value for point m2.",
+            "points": 0.5,
+            "evidence": [
+              "mean y = 4.5"
+            ]
+          },
+          {
+            "id": "m3_x",
+            "criterion": "Uses the correct x coordinate for point m3.",
+            "points": 0.5,
+            "evidence": [
+              "x = 6"
+            ]
+          },
+          {
+            "id": "m3_y",
+            "criterion": "Plots the recalculated mean y value for point m3.",
+            "points": 0.5,
+            "evidence": [
+              "mean y = 6.2"
+            ]
+          },
+          {
+            "id": "m4_x",
+            "criterion": "Uses the correct x coordinate for point m4.",
+            "points": 0.5,
+            "evidence": [
+              "x = 8"
+            ]
+          },
+          {
+            "id": "m4_y",
+            "criterion": "Plots the recalculated mean y value for point m4.",
+            "points": 0.5,
+            "evidence": [
+              "mean y = 8"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three ratings at each occurrence score and plot the result.",
+        "solution": "The mean criticality ratings are 3.2, 4.5, 6.2 and 8.0 at occurrence scores 2, 4, 6 and 8.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-8"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-8:fmea-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic FMEA worksheet lists mode A with severity 9, occurrence 4 and detection 5, and mode B with severity 7, occurrence 8 and detection 5. Compute both RPN values and choose the critique.",
+      "response_fields": [
+        {
+          "id": "rpn_a",
+          "type": "numeric",
+          "prompt": "What is the RPN for mode A?",
+          "unit": "dimensionless",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "rpn_b",
+          "type": "numeric",
+          "prompt": "What is the RPN for mode B?",
+          "unit": "dimensionless",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "critique",
+          "type": "single_choice",
+          "prompt": "Which critique is best supported by the two scores?",
+          "options": [
+            "Mode A should be reviewed carefully despite its lower RPN because its severity is higher, showing an RPN ordering pathology",
+            "Mode B is automatically harmless because its RPN is higher",
+            "Severity can be ignored whenever RPN is computed",
+            "RPN values are compliance certifications"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-8-objective-2",
+        "systems-reliability-safety-engineering-8-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "rpn_a",
+            "type": "numeric",
+            "answer": 180,
+            "unit": "dimensionless",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rpn_b",
+            "type": "numeric",
+            "answer": 280,
+            "unit": "dimensionless",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "critique",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Multiply the three scores for each mode and compare severity separately.",
+        "solution": "Mode A has RPN 180 and mode B has RPN 280; mode A still warrants review because its severity score of 9 is higher, illustrating an RPN ordering pathology.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-8"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-9:lopa-pfd-total",
+      "type": "numeric",
+      "prompt": "A synthetic LOPA-style calculation assumes two independent protection layers with PFD values 0.05 and 0.02. What is the combined PFD? Give the dimensionless value to four decimal places.",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-9-objective-1",
+        "systems-reliability-safety-engineering-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.001,
+        "unit": "dimensionless",
+        "tolerance": 0.0001,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Multiply the independent protection-layer PFD values.",
+        "solution": "The combined PFD is 0.05 times 0.02, which equals 0.001.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-9"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic LOPA-style calculation in case B assumes two independent protection layers with PFD values 0.04 and 0.05. What is the combined PFD? Give the dimensionless value to four decimal places.",
+            "solution_spec": {
+              "answer": 0.002,
+              "unit": "dimensionless",
+              "tolerance": 0.0001,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Multiply the independent protection-layer PFD values.",
+              "solution": "The combined PFD is 0.04 times 0.05, which equals 0.002.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-9"
+              ]
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic LOPA-style calculation in case C assumes two independent protection layers with PFD values 0.02 and 0.04. What is the combined PFD? Give the dimensionless value to four decimal places.",
+            "solution_spec": {
+              "answer": 0.0008,
+              "unit": "dimensionless",
+              "tolerance": 0.0001,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Multiply the independent protection-layer PFD values.",
+              "solution": "The combined PFD is 0.02 times 0.04, which equals 0.0008.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-9"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "systems-reliability-safety-engineering-9:lopa-rrf",
+      "type": "numeric",
+      "prompt": "A synthetic protection-layer set has independent PFD values 0.1 and 0.02. What is its risk-reduction factor?",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-9-objective-2",
+        "systems-reliability-safety-engineering-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 500.0,
+        "unit": "dimensionless",
+        "tolerance": 5,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Multiply the PFD values, then take the reciprocal for the risk-reduction factor.",
+        "solution": "The combined PFD is 0.1 times 0.02, which is 0.002, so the risk-reduction factor is 1 divided by 0.002, which equals 500.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-9"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-9:lopa-role",
+      "type": "single_choice",
+      "prompt": "What is the appropriate role of LOPA PFD arithmetic in this synthetic course?",
+      "options": [
+        "A bounded arithmetic check of stated layer assumptions and risk-reduction factors, not a SIL determination or compliance finding.",
+        "A certification that a safety instrumented function meets a target SIL.",
+        "A regulatory compliance determination for a real facility.",
+        "An operational release authorization for a process unit."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-9-objective-1",
+        "systems-reliability-safety-engineering-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Keep the scope to arithmetic and evidence awareness.",
+        "solution": "The course uses LOPA-style arithmetic as a bounded check of stated assumptions and risk-reduction factors, without making SIL, compliance or release findings.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-9"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-9:layer-independence",
+      "type": "single_choice",
+      "prompt": "Why must independent protection layers be genuinely independent in a synthetic LOPA calculation?",
+      "options": [
+        "Shared sensors, power supplies or maintenance actions create common-cause dependence that invalidates simple PFD multiplication.",
+        "Independence is a formatting requirement for the worksheet table.",
+        "Independence guarantees that every layer has zero failure probability.",
+        "Without independence the risk-reduction factor becomes undefined."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-9-objective-1",
+        "systems-reliability-safety-engineering-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Look for shared components or common maintenance.",
+        "solution": "Simple PFD multiplication assumes independence; shared sensors, supplies or maintenance create common-cause coupling that can make the product optimistic.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-9"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-9:lopa-claims",
+      "type": "multiple_select",
+      "prompt": "Which statements about synthetic LOPA arithmetic and its limits are correct? Select all that apply.",
+      "options": [
+        "Total PFD for independent layers is the product of layer PFD values.",
+        "Risk-reduction factor is the reciprocal of the combined PFD.",
+        "A compliant layer count alone proves a safety instrumented function meets a SIL.",
+        "Shared sensors or maintenance can invalidate independence assumptions.",
+        "The arithmetic is a teaching check, not a regulatory compliance finding."
+      ],
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-9-objective-1",
+        "systems-reliability-safety-engineering-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Separate arithmetic identities from compliance claims.",
+        "solution": "Products, reciprocals and dependence cautions are correct; a layer count or arithmetic result does not prove SIL compliance.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-9"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-9:lopa-case",
+      "type": "data_interpretation",
+      "prompt": "A synthetic LOPA-style calculation starts from an initiating-event frequency of 0.2 per year and assumes two independent protection layers with PFD values 0.1 and 0.05. Compute the mitigated frequency and risk-reduction factor, then judge the boundary.",
+      "response_fields": [
+        {
+          "id": "mitigated_frequency",
+          "type": "numeric",
+          "prompt": "What is the mitigated frequency per year?",
+          "unit": "dimensionless",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "rrf",
+          "type": "numeric",
+          "prompt": "What is the risk-reduction factor for the two layers?",
+          "unit": "dimensionless",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "boundary",
+          "type": "single_choice",
+          "prompt": "Which boundary statement is correct for this synthetic calculation?",
+          "options": [
+            "The result establishes a SIL compliance finding for a real system",
+            "The result is a bounded arithmetic illustration and does not establish compliance, certification or operational authorization",
+            "The PFD values prove the layers are independent in practice",
+            "The risk-reduction factor is a regulatory classification"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-9-objective-2",
+        "systems-reliability-safety-engineering-9-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mitigated_frequency",
+            "type": "numeric",
+            "answer": 0.0010000000000000002,
+            "unit": "dimensionless",
+            "tolerance": 5e-05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rrf",
+            "type": "numeric",
+            "answer": 199.99999999999997,
+            "unit": "dimensionless",
+            "tolerance": 1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "boundary",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Multiply starting frequency by both PFDs, take the reciprocal of the PFD product, and keep the boundary explicit.",
+        "solution": "The mitigated frequency is 0.001 per year and the risk-reduction factor is 200; the result is a bounded arithmetic illustration, not a compliance finding or operational authorization.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-9"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-10:combined-hep",
+      "type": "numeric",
+      "prompt": "A synthetic procedure has two independent human steps with nominal HEP values 0.01 and 0.02. What is the combined HEP for the two steps? Give the dimensionless probability to five decimal places.",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-10-objective-1",
+        "systems-reliability-safety-engineering-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.02980000000000005,
+        "unit": "dimensionless",
+        "tolerance": 0.0005,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Combine independent HEP values with one minus the product of success probabilities.",
+        "solution": "The combined HEP is 1 minus 0.99 times 0.98, which equals 0.0298.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-10"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic procedure in scenario B has two independent human steps with nominal HEP values 0.02 and 0.03. What is the combined HEP for the two steps? Give the dimensionless probability to five decimal places.",
+            "solution_spec": {
+              "answer": 0.0494,
+              "unit": "dimensionless",
+              "tolerance": 0.0005,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Combine independent HEP values with one minus the product of success probabilities.",
+              "solution": "The combined HEP is 1 minus 0.98 times 0.97, which equals 0.0494.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-10"
+              ]
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic procedure in scenario C has two independent human steps with nominal HEP values 0.005 and 0.01. What is the combined HEP for the two steps? Give the dimensionless probability to five decimal places.",
+            "solution_spec": {
+              "answer": 0.014950000000000019,
+              "unit": "dimensionless",
+              "tolerance": 0.0005,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Combine independent HEP values with one minus the product of success probabilities.",
+              "solution": "The combined HEP is 1 minus 0.995 times 0.99, which equals 0.01495.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-10"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "systems-reliability-safety-engineering-10:recovery-adjusted-hep",
+      "type": "numeric",
+      "prompt": "A synthetic human step has nominal HEP 0.02 and a proposed recovery probability of 0.4. If the recovery credit is accepted as stated, what is the recovery-adjusted HEP? Give the dimensionless probability to five decimal places.",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-10-objective-1",
+        "systems-reliability-safety-engineering-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.012,
+        "unit": "dimensionless",
+        "tolerance": 0.0005,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Multiply nominal HEP by one minus the recovery probability.",
+        "solution": "The recovery-adjusted HEP is 0.02 times (1 minus 0.4), which equals 0.012.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-10"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-10:recovery-limit",
+      "type": "single_choice",
+      "prompt": "What is the main limitation of granting full recovery credit for an operator action in a synthetic human-reliability analysis?",
+      "options": [
+        "Recovery credit depends on time, cues, training and independence, so generous credit can hide dependency and underestimate HEP.",
+        "Recovery credit is only a formatting choice in the worksheet.",
+        "Recovery credit always increases the effective HEP.",
+        "Recovery actions cannot be described in procedures."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-10-objective-1",
+        "systems-reliability-safety-engineering-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recovery credit must be justified by evidence of opportunity and capability.",
+        "solution": "Recovery credit depends on available time, cues, training and independence from the initiating failure; taking it for granted can underestimate HEP.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-10"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-10:hep-limits",
+      "type": "multiple_select",
+      "prompt": "Which factors limit recovery credit in a synthetic human-reliability analysis? Select all that apply.",
+      "options": [
+        "Available time and clear cues may be absent in the scenario.",
+        "Operator training and procedures may not cover the recovery action.",
+        "Recovery actions can depend on the same failed indication as the initiating event.",
+        "Any recovery action fully eliminates all human error probability.",
+        "Dependence between steps can make simple multiplication optimistic."
+      ],
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-10-objective-1",
+        "systems-reliability-safety-engineering-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recovery needs opportunity, knowledge and independence; it never guarantees zero error.",
+        "solution": "Time and cues, training, shared indications and inter-step dependence all bound recovery credit; no recovery action eliminates all human error probability.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-10"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-10:human-review",
+      "type": "structured",
+      "prompt": "A synthetic human-reliability review considers two procedural steps with nominal HEP values 0.02 and 0.05 and proposes a recovery credit of 0.5 for the second step. Choose the best judgement for each field.",
+      "response_fields": [
+        {
+          "id": "nominal_combined",
+          "type": "single_choice",
+          "prompt": "What is the independent combined HEP?",
+          "options": [
+            "The independent combined HEP is 1 minus (0.98 times 0.95), which is 0.069",
+            "The combined HEP is the average 0.035 regardless of independence",
+            "The combined HEP is 0.02 plus 0.05 without adjustment"
+          ],
+          "points": 2
+        },
+        {
+          "id": "recovery_credit",
+          "type": "single_choice",
+          "prompt": "How should the recovery credit of 0.5 be judged?",
+          "options": [
+            "Recovery credit should be limited by evidence of time, cues, training and independence",
+            "Full recovery credit is always justified once a procedure exists",
+            "Recovery credit increases the effective HEP above nominal"
+          ],
+          "points": 2
+        },
+        {
+          "id": "dependency",
+          "type": "single_choice",
+          "prompt": "How should dependence between the two steps be handled?",
+          "options": [
+            "Dependence can make the independent product optimistic and should be stated as a limitation",
+            "Dependence is irrelevant to human reliability arithmetic",
+            "A dependency correction always reduces HEP to zero"
+          ],
+          "points": 2
+        }
+      ],
+      "points": 6,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-10-objective-1",
+        "systems-reliability-safety-engineering-10-objective-2",
+        "systems-reliability-safety-engineering-10-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "nominal_combined",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "recovery_credit",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "dependency",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "nominal_combined",
+            "criterion": "Applies the independent combined HEP formula rather than averaging or naive summing.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          },
+          {
+            "id": "recovery_credit",
+            "criterion": "Bounds recovery credit by evidence of opportunity, cues, training and independence.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          },
+          {
+            "id": "dependency",
+            "criterion": "States that dependence can make independent multiplication optimistic and must be reported.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use one minus the product of step success probabilities, bound recovery credit and report dependence.",
+        "solution": "The independent combined HEP is 0.069, recovery credit requires supporting evidence and dependence can make the independent product optimistic.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-10"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-10:human-steps",
+      "type": "data_interpretation",
+      "prompt": "A synthetic procedure has two independent human steps with nominal HEP values 0.02 and 0.05. A recovery action for the second step is assigned probability 0.5. Compute the independent combined HEP and the recovery-adjusted second-step HEP, then judge the credit.",
+      "response_fields": [
+        {
+          "id": "combined_hep",
+          "type": "numeric",
+          "prompt": "What is the independent combined HEP for the two steps?",
+          "unit": "dimensionless",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "effective_hep_b",
+          "type": "numeric",
+          "prompt": "What is the recovery-adjusted HEP for the second step?",
+          "unit": "dimensionless",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "credit_limit",
+          "type": "single_choice",
+          "prompt": "What limits the recovery credit?",
+          "options": [
+            "Recovery credit is unlimited once a procedure names a recovery step",
+            "Recovery credit depends on time, cues, training and independence, so it must be justified and bounded",
+            "Recovery credit removes the need to model the first step",
+            "Recovery credit always increases HEP"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-10-objective-2",
+        "systems-reliability-safety-engineering-10-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "combined_hep",
+            "type": "numeric",
+            "answer": 0.06900000000000006,
+            "unit": "dimensionless",
+            "tolerance": 0.001,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "effective_hep_b",
+            "type": "numeric",
+            "answer": 0.025,
+            "unit": "dimensionless",
+            "tolerance": 0.001,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "credit_limit",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Combine with one minus the product of success probabilities, then multiply the second HEP by one minus recovery probability.",
+        "solution": "The independent combined HEP is 0.069 and the recovery-adjusted second-step HEP is 0.025; recovery credit must still be justified and bounded by evidence.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-10"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-11:poisson-fill-rate",
+      "type": "numeric",
+      "prompt": "A synthetic spares model assumes Poisson demand with mean 2.0 units per replenishment period and a reorder point of 3 units. What is the probability that demand is at most 3 units? Give the dimensionless probability to five decimal places.",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-11-objective-1",
+        "systems-reliability-safety-engineering-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.8571234604985472,
+        "unit": "dimensionless",
+        "tolerance": 0.001,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Sum the Poisson probabilities for demand counts from zero through three.",
+        "solution": "The fill-rate probability is sum of Poisson terms through 3 with mean 2.0, which equals 0.857123.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-11"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic spares model in region B assumes Poisson demand with mean 1.5 units per replenishment period and a reorder point of 2 units. What is the probability that demand is at most 2 units? Give the dimensionless probability to five decimal places.",
+            "solution_spec": {
+              "answer": 0.8088468305380581,
+              "unit": "dimensionless",
+              "tolerance": 0.001,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Sum the Poisson probabilities for demand counts from zero through three.",
+              "solution": "The fill-rate probability is sum of Poisson terms through 2 with mean 1.5, which equals 0.808847.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-11"
+              ]
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic spares model in region C assumes Poisson demand with mean 3.0 units per replenishment period and a reorder point of 4 units. What is the probability that demand is at most 4 units? Give the dimensionless probability to five decimal places.",
+            "solution_spec": {
+              "answer": 0.8152632445237721,
+              "unit": "dimensionless",
+              "tolerance": 0.001,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Sum the Poisson probabilities for demand counts from zero through three.",
+              "solution": "The fill-rate probability is sum of Poisson terms through 4 with mean 3.0, which equals 0.815263.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-11"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "systems-reliability-safety-engineering-11:safety-stock",
+      "type": "numeric",
+      "prompt": "A synthetic (s, S) spares policy has reorder point 4 units, an average demand rate of 5 units per month and a lead time of 0.6 month. What is the safety stock in units under the stated mean-demand arithmetic?",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.0,
+        "unit": "dimensionless",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Subtract expected lead-time demand from the reorder point.",
+        "solution": "Expected lead-time demand is 5 times 0.6, which is 3 units, so safety stock is 4 minus 3, which equals 1 units.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-11"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-11:ss-policy",
+      "type": "single_choice",
+      "prompt": "In a synthetic (s, S) spares policy, what happens when stock falls to the reorder point s?",
+      "options": [
+        "A replenishment order is placed to bring inventory up to the order-up-to level S.",
+        "All spare stock is discarded and demand is refused.",
+        "The reorder point is increased permanently by S.",
+        "Lead time becomes zero automatically."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-11-objective-1",
+        "systems-reliability-safety-engineering-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "The two parameters are reorder point and order-up-to level.",
+        "solution": "When inventory reaches s, an order is placed to raise the position to S; the lead time still delays receipt.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-11"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-11:poisson-assumptions",
+      "type": "multiple_select",
+      "prompt": "Which assumptions underlie a simple synthetic Poisson spares model? Select all that apply.",
+      "options": [
+        "Demands arrive independently at a roughly constant average rate.",
+        "Demand counts over an interval follow a Poisson distribution.",
+        "Lead time and demand rate are known without uncertainty.",
+        "Spare units are consumed on demand and replenishment is instantaneous in the simple model.",
+        "Demand is always deterministic and equal to the mean."
+      ],
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-11-objective-1",
+        "systems-reliability-safety-engineering-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Poisson demand is random and memoryless; the simplest model ignores uncertainty in parameters and lead time.",
+        "solution": "Independent constant-rate demand, Poisson counts, known parameters and simple replenishment are assumptions of the basic model; demand is not deterministic.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-11"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-11:spares-demand",
+      "type": "data_interpretation",
+      "prompt": "A synthetic spares model uses a Poisson demand mean of 2 units per replenishment period and a reorder point of 3 units. Compute the probability of demand exactly 2 and the fill-rate probability of demand at most 3, then judge the model.",
+      "response_fields": [
+        {
+          "id": "pmf_at_2",
+          "type": "numeric",
+          "prompt": "What is the probability of demand exactly 2 units when the mean is 2?",
+          "unit": "dimensionless",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "fill_rate",
+          "type": "numeric",
+          "prompt": "What is the probability of demand at most 3 units when the mean is 2?",
+          "unit": "dimensionless",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "model_judgement",
+          "type": "single_choice",
+          "prompt": "Which statement about the simple Poisson spares model is most defensible?",
+          "options": [
+            "It assumes independent random demands with a constant mean rate and known parameters",
+            "It guarantees that stockouts cannot occur",
+            "It requires demand to be deterministic",
+            "It is a certification of logistics readiness"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-11-objective-1",
+        "systems-reliability-safety-engineering-11-objective-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "pmf_at_2",
+            "type": "numeric",
+            "answer": 0.2706705664732254,
+            "unit": "dimensionless",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "fill_rate",
+            "type": "numeric",
+            "answer": 0.8571234604985472,
+            "unit": "dimensionless",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "model_judgement",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use exp(-2) times 2 squared over 2 for the point probability, and sum terms through 3 for the fill rate.",
+        "solution": "The point probability is about 0.27067 and the fill-rate probability is about 0.85712; the model depends on independent random demand with known parameters.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-11"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-11:ss-safety-stock",
+      "type": "data_interpretation",
+      "prompt": "A synthetic (s, S) spares policy has monthly demand history 2, 3, 5 and 2 units, lead time 0.5 month and reorder point 3 units. Compute mean monthly demand and safety stock, then judge the policy arithmetic.",
+      "response_fields": [
+        {
+          "id": "mean_demand",
+          "type": "numeric",
+          "prompt": "What is the mean monthly demand across the four periods?",
+          "unit": "dimensionless",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "safety_stock",
+          "type": "numeric",
+          "prompt": "What is the safety stock in units from reorder point minus expected lead-time demand?",
+          "unit": "dimensionless",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "policy_meaning",
+          "type": "single_choice",
+          "prompt": "What does the safety stock arithmetic represent?",
+          "options": [
+            "The reorder point minus expected lead-time demand under the stated mean demand",
+            "A guaranteed stockout-free inventory level",
+            "The maximum order-up-to quantity S",
+            "The total annual demand"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-11-objective-2",
+        "systems-reliability-safety-engineering-11-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mean_demand",
+            "type": "numeric",
+            "answer": 3.0,
+            "unit": "dimensionless",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "safety_stock",
+            "type": "numeric",
+            "answer": 1.5,
+            "unit": "dimensionless",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "policy_meaning",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the four demand values, then subtract mean demand times lead time from the reorder point.",
+        "solution": "Mean demand is 3 units per month and safety stock is 1.5 units; this is an arithmetic buffer relative to mean lead-time demand, not a stockout guarantee.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-11"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-12:evidence-completeness",
+      "type": "numeric",
+      "prompt": "A synthetic software assurance register has 18 present evidence items out of 24 required items. What is the evidence completeness percentage?",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-12-objective-1",
+        "systems-reliability-safety-engineering-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 75.0,
+        "unit": "%",
+        "tolerance": 0.1,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Divide present items by required items and multiply by 100.",
+        "solution": "Evidence completeness is 18 divided by 24 times 100%, which equals 75%.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-12"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic software assurance register in project B has 17 present evidence items out of 25 required items. What is the evidence completeness percentage?",
+            "solution_spec": {
+              "answer": 68.0,
+              "unit": "%",
+              "tolerance": 0.1,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Divide present items by required items and multiply by 100.",
+              "solution": "Evidence completeness is 17 divided by 25 times 100%, which equals 68%.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-12"
+              ]
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic software assurance register in project C has 19 present evidence items out of 20 required items. What is the evidence completeness percentage?",
+            "solution_spec": {
+              "answer": 95.0,
+              "unit": "%",
+              "tolerance": 0.1,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Divide present items by required items and multiply by 100.",
+              "solution": "Evidence completeness is 19 divided by 20 times 100%, which equals 95%.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-12"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "systems-reliability-safety-engineering-12:missing-evidence-items",
+      "type": "numeric",
+      "prompt": "A synthetic firmware lifecycle review requires 20 evidence items and records 14 as present. How many evidence items are missing?",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 6,
+        "unit": "dimensionless",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Subtract present items from required items.",
+        "solution": "The number of missing evidence items is 20 minus 14, which equals 6.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-12"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-12:lifecycle-mapping",
+      "type": "single_choice",
+      "prompt": "How should lifecycle evidence mapping for synthetic software or firmware be described?",
+      "options": [
+        "A traceability exercise linking requirements, design, verification and operational evidence with explicit uncertainty, not a certification or compliance finding.",
+        "A certification that the software meets a safety standard.",
+        "A guarantee that no firmware defects remain.",
+        "A replacement for independent verification."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-12-objective-1",
+        "systems-reliability-safety-engineering-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Mapping shows links and gaps; it does not certify.",
+        "solution": "Lifecycle evidence mapping traces claims to requirements, design, verification and operational evidence while recording gaps and uncertainty; it is not certification.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-12"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-12:software-evidence-issues",
+      "type": "multiple_select",
+      "prompt": "Which evidence issues should be flagged in a synthetic software and firmware assurance review? Select all that apply.",
+      "options": [
+        "A requirement has no linked verification evidence.",
+        "A test report is undated and has no configuration identifier.",
+        "A firmware change was deployed without an impact or regression assessment.",
+        "Every lifecycle stage is claimed complete solely by a slide deck.",
+        "Independent verification evidence exists with traceable configuration and results."
+      ],
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-12-objective-1",
+        "systems-reliability-safety-engineering-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Look for untraced requirements, missing configuration, uncontrolled change and unsupported claims.",
+        "solution": "Untraced requirements, undated reports, uncontrolled firmware change and slide-deck-only claims are gaps; traceable independent verification is supporting evidence.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-12"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-12:software-review",
+      "type": "structured",
+      "prompt": "A synthetic software and firmware assurance review examines a requirements list, verification records, a configuration identifier and an open defect. Choose the best judgement for each field.",
+      "response_fields": [
+        {
+          "id": "traceability",
+          "type": "single_choice",
+          "prompt": "How should requirements without linked verification evidence be judged?",
+          "options": [
+            "They are traceability gaps that should be reported",
+            "An undated slide deck is sufficient verification evidence",
+            "A configuration identifier is unnecessary for firmware evidence"
+          ],
+          "points": 2
+        },
+        {
+          "id": "independence",
+          "type": "single_choice",
+          "prompt": "How should independent review evidence be interpreted?",
+          "options": [
+            "Independent review evidence should be identified, but it does not by itself certify the product",
+            "Independent review guarantees zero defects",
+            "Independence is only a documentation style choice"
+          ],
+          "points": 2
+        },
+        {
+          "id": "scope",
+          "type": "single_choice",
+          "prompt": "What is the scope of this review?",
+          "options": [
+            "It maps lifecycle evidence and uncertainty without claiming standards certification",
+            "Passing this review establishes regulatory certification",
+            "The review authorizes operational release"
+          ],
+          "points": 2
+        }
+      ],
+      "points": 6,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-12-objective-1",
+        "systems-reliability-safety-engineering-12-objective-2",
+        "systems-reliability-safety-engineering-12-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "traceability",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "independence",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "scope",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "traceability",
+            "criterion": "Identifies untraced requirements as evidence gaps rather than accepting unsupported claims.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          },
+          {
+            "id": "independence",
+            "criterion": "Treats independent review as supporting evidence rather than a zero-defect or certification guarantee.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          },
+          {
+            "id": "scope",
+            "criterion": "States the mapping-only scope and avoids certification or release claims.",
+            "points": 2,
+            "evidence": [
+              "match field choice to the evidence stated in the prompt"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Report trace gaps, keep independence as supporting evidence, and keep certification out of scope.",
+        "solution": "Missing verification links are gaps, independent review supports but does not certify, and the review maps evidence and uncertainty without making certification or release claims.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-12"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-12:software-register",
+      "type": "data_interpretation",
+      "prompt": "A synthetic software evidence register has 20 requirements with 15 traced to verification evidence, and a firmware change log has 6 planned verification checks with 4 independently verified. Compute trace and verified percentages, then judge the evidence.",
+      "response_fields": [
+        {
+          "id": "trace_pct",
+          "type": "numeric",
+          "prompt": "What percentage of the 20 requirements are traced to verification evidence?",
+          "unit": "%",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "verified_pct",
+          "type": "numeric",
+          "prompt": "What percentage of the 6 planned checks are independently verified?",
+          "unit": "%",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "interpretation",
+          "type": "single_choice",
+          "prompt": "Which interpretation is most defensible?",
+          "options": [
+            "The percentages summarize evidence mapping but do not certify the software or firmware",
+            "A trace percentage of 75% proves safe operation",
+            "Independent verification is unnecessary when requirements are traced",
+            "Undated evidence is acceptable if the percentage is high"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-12-objective-2",
+        "systems-reliability-safety-engineering-12-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "trace_pct",
+            "type": "numeric",
+            "answer": 75.0,
+            "unit": "%",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "verified_pct",
+            "type": "numeric",
+            "answer": 66.66666666666666,
+            "unit": "%",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "interpretation",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 15/20 and 4/6 as percentages, and keep the mapping scope.",
+        "solution": "Trace completeness is 75% and independent verification is 66.67%; these summarize evidence mapping without certifying the software or firmware.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-12"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-13:supported-claim-share",
+      "type": "numeric",
+      "prompt": "A synthetic assurance case lists 12 claims with supporting evidence for 9 of them. What percentage of claims has supporting evidence?",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-13-objective-1",
+        "systems-reliability-safety-engineering-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 75.0,
+        "unit": "%",
+        "tolerance": 0.1,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Divide supported claims by total claims and multiply by 100.",
+        "solution": "The supported claim share is 9 divided by 12 times 100%, which equals 75%.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-13"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic assurance case in review B lists 10 claims with supporting evidence for 8 of them. What percentage of claims has supporting evidence?",
+            "solution_spec": {
+              "answer": 80.0,
+              "unit": "%",
+              "tolerance": 0.1,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Divide supported claims by total claims and multiply by 100.",
+              "solution": "The supported claim share is 8 divided by 10 times 100%, which equals 80%.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-13"
+              ]
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic assurance case in review C lists 20 claims with supporting evidence for 14 of them. What percentage of claims has supporting evidence?",
+            "solution_spec": {
+              "answer": 70.0,
+              "unit": "%",
+              "tolerance": 0.1,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Divide supported claims by total claims and multiply by 100.",
+              "solution": "The supported claim share is 14 divided by 20 times 100%, which equals 70%.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-13"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "systems-reliability-safety-engineering-13:unsupported-evidence-items",
+      "type": "numeric",
+      "prompt": "A synthetic assurance case lists 18 evidence items: 11 supported, 4 defeated and 3 untested. How many evidence items are not supported?",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-13-objective-2",
+        "systems-reliability-safety-engineering-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 7,
+        "unit": "dimensionless",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Add the defeated and untested counts.",
+        "solution": "The unsupported items are 4 defeated plus 3 untested, which equals 7.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-13"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-13:assurance-structure",
+      "type": "single_choice",
+      "prompt": "What roles do goals, strategies and evidence play in a synthetic assurance case?",
+      "options": [
+        "The goal states the claim, strategies explain how evidence supports it, and evidence items provide supporting observations or analysis.",
+        "The goal is a numerical score, strategies are optional, and evidence is a single test report.",
+        "Goals and strategies are identical lists of files.",
+        "Evidence replaces the need to state any claim."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the goal-strategy-evidence hierarchy.",
+        "solution": "The goal states what is claimed, strategies give the reasoning that links evidence to the goal, and evidence supplies the supporting results.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-13"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-13:counter-evidence",
+      "type": "single_choice",
+      "prompt": "Why must a counter-evidence audit be included in a synthetic assurance case review?",
+      "options": [
+        "Defeaters and contrary observations can weaken or refute a claim even when supporting evidence is present.",
+        "Counter-evidence is only a formatting appendix with no effect on claims.",
+        "Supporting evidence is always sufficient once one test passes.",
+        "Counter-evidence replaces the need to check configuration."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Look for defeaters that could undermine a claim.",
+        "solution": "A counter-evidence audit records defeaters and contrary observations because supporting evidence alone can leave a claim weakened or refuted.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-13"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-13:assurance-weaknesses",
+      "type": "multiple_select",
+      "prompt": "Which findings weaken a synthetic goal-strategy-evidence assurance case? Select all that apply.",
+      "options": [
+        "A strategy asserts support without specifying how evidence links to the goal.",
+        "Evidence is present but a known defeater remains unresolved.",
+        "A claim cites only a summary slide with no underlying analysis.",
+        "Counter-evidence is logged and addressed with explicit reasoning.",
+        "An evidence item applies to a different configuration than the claimed system."
+      ],
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-13-objective-1",
+        "systems-reliability-safety-engineering-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Weak cases have unsupported links, open defeaters, shallow evidence or mismatched configuration.",
+        "solution": "Unspecified links, unresolved defeaters, slide-only evidence and configuration mismatch weaken a case; logging and addressing counter-evidence strengthens it.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-13"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-13:assurance-map",
+      "type": "data_interpretation",
+      "prompt": "A synthetic assurance case lists 24 required evidence items with 18 linked to claims and strategies. Compute linkage completeness and unresolved items, then judge the mapping.",
+      "response_fields": [
+        {
+          "id": "linked_pct",
+          "type": "numeric",
+          "prompt": "What percentage of the 24 required evidence items are linked?",
+          "unit": "%",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "unresolved",
+          "type": "numeric",
+          "prompt": "How many required evidence items remain unlinked?",
+          "unit": "dimensionless",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "meaning",
+          "type": "single_choice",
+          "prompt": "What does the mapping support?",
+          "options": [
+            "A statement of linkage completeness and unresolved items, not proof that the claims are true",
+            "Proof that every counter-evidence item has been defeated",
+            "A certification that the assurance case is complete",
+            "A guarantee that no incidents can occur"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-13-objective-2",
+        "systems-reliability-safety-engineering-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "linked_pct",
+            "type": "numeric",
+            "answer": 75.0,
+            "unit": "%",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "unresolved",
+            "type": "numeric",
+            "answer": 6,
+            "unit": "dimensionless",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "meaning",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 18/24 and the difference 24 minus 18.",
+        "solution": "Linkage completeness is 75% with 6 unresolved items; this describes mapping status and does not prove the claims are true or certify the case.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-13"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-14:integrated-completeness",
+      "type": "numeric",
+      "prompt": "A synthetic integrated evidence audit has 26 present evidence items out of 32 required items. What is the evidence completeness percentage?",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-14-objective-1",
+        "systems-reliability-safety-engineering-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 81.25,
+        "unit": "%",
+        "tolerance": 0.05,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Divide present items by required items and multiply by 100.",
+        "solution": "Evidence completeness is 26 divided by 32 times 100%, which equals 81.25%.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-14"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "A synthetic integrated evidence audit in case B has 28 present evidence items out of 35 required items. What is the evidence completeness percentage?",
+            "solution_spec": {
+              "answer": 80.0,
+              "unit": "%",
+              "tolerance": 0.05,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Divide present items by required items and multiply by 100.",
+              "solution": "Evidence completeness is 28 divided by 35 times 100%, which equals 80%.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-14"
+              ]
+            }
+          },
+          {
+            "id": "v2",
+            "prompt": "A synthetic integrated evidence audit in case C has 22 present evidence items out of 25 required items. What is the evidence completeness percentage?",
+            "solution_spec": {
+              "answer": 88.0,
+              "unit": "%",
+              "tolerance": 0.05,
+              "significant_figures": null,
+              "dimensions": null,
+              "unit_required": false
+            },
+            "feedback": {
+              "hint": "Divide present items by required items and multiply by 100.",
+              "solution": "Evidence completeness is 22 divided by 25 times 100%, which equals 88%.",
+              "lesson_ids": [
+                "systems-reliability-safety-engineering-14"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "systems-reliability-safety-engineering-14:joint-readiness-product",
+      "type": "numeric",
+      "prompt": "A synthetic teaching metric multiplies modeled reliability 0.90 by steady-state availability 0.95. What is the resulting joint readiness metric? Give the dimensionless value to four decimal places.",
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-14-objective-1",
+        "systems-reliability-safety-engineering-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.855,
+        "unit": "dimensionless",
+        "tolerance": 0.001,
+        "significant_figures": null,
+        "dimensions": null,
+        "unit_required": false
+      },
+      "feedback": {
+        "hint": "Multiply the two stated factors.",
+        "solution": "The joint readiness metric is 0.90 times 0.95, which equals 0.855.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-14"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-14:bounded-conclusion",
+      "type": "single_choice",
+      "prompt": "Which conclusion is appropriate after a synthetic integrated reliability-availability-safety evidence audit?",
+      "options": [
+        "A bounded evidence summary stating present items, unresolved gaps and uncertainty, with no certification or operational release authorization.",
+        "A certification finding that the system is safe for release.",
+        "A statement that 100% completeness proves operational readiness.",
+        "A compliance finding for a real facility."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Keep the conclusion bounded and avoid release or certification claims.",
+        "solution": "The appropriate conclusion summarizes evidence completeness, unresolved gaps and uncertainty while explicitly declining certification, compliance findings and operational release authorization.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-14"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-14:audit-conclusion-features",
+      "type": "multiple_select",
+      "prompt": "Which features belong in a bounded synthetic integrated evidence audit conclusion? Select all that apply.",
+      "options": [
+        "Explicit completeness arithmetic for evidence items present versus required.",
+        "A list of unresolved gaps and open defeaters.",
+        "A statement that synthetic analysis does not validate a real system or authorize operation.",
+        "A certification finding that the system is safe for release.",
+        "Separate reporting of reliability, availability, safety and logistics evidence rather than one collapsed score."
+      ],
+      "points": 3,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-14-objective-1",
+        "systems-reliability-safety-engineering-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Include arithmetic, gaps, limits and separated streams; exclude certification.",
+        "solution": "A bounded conclusion reports completeness arithmetic, unresolved gaps and defeaters, explicit limits and separate evidence streams; it does not certify or authorize release.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-14"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-14:integrated-audit",
+      "type": "data_interpretation",
+      "prompt": "A synthetic integrated evidence audit has 30 required evidence items with 24 present. Compute completeness and open gaps, then choose the bounded conclusion.",
+      "response_fields": [
+        {
+          "id": "completeness",
+          "type": "numeric",
+          "prompt": "What percentage of the 30 required evidence items is present?",
+          "unit": "%",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "open_gaps",
+          "type": "numeric",
+          "prompt": "How many required evidence items remain open gaps?",
+          "unit": "dimensionless",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "conclusion",
+          "type": "single_choice",
+          "prompt": "Which conclusion is bounded and defensible?",
+          "options": [
+            "Synthetic evidence completeness is 80% with 6 open gap items, and no certification, compliance finding or operational release is established",
+            "The system is certified because 80% of evidence is present",
+            "The 6 open gaps can be ignored because the majority is present",
+            "Completeness proves the real system is safe"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-14-objective-1",
+        "systems-reliability-safety-engineering-14-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "completeness",
+            "type": "numeric",
+            "answer": 80.0,
+            "unit": "%",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "open_gaps",
+            "type": "numeric",
+            "answer": 6,
+            "unit": "dimensionless",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "conclusion",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 24/30 and 30 minus 24, and keep the conclusion bounded.",
+        "solution": "Completeness is 80% with 6 open gaps, and the bounded conclusion states that no certification, compliance finding or operational release is established.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-14"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    },
+    {
+      "id": "systems-reliability-safety-engineering-14:candidate-screen",
+      "type": "data_interpretation",
+      "prompt": "A synthetic candidate screen uses an 85% evidence completeness threshold. Candidate P1 has 18 of 20 evidence items present and candidate P2 has 24 of 30. Compute both percentages and choose the screening result.",
+      "response_fields": [
+        {
+          "id": "p1_pct",
+          "type": "numeric",
+          "prompt": "What percentage of the 20 required items is present for candidate P1?",
+          "unit": "%",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "p2_pct",
+          "type": "numeric",
+          "prompt": "What percentage of the 30 required items is present for candidate P2?",
+          "unit": "%",
+          "points": 1.5,
+          "significant_figures": null
+        },
+        {
+          "id": "screen",
+          "type": "single_choice",
+          "prompt": "Which screening statement is correct under the 85% teaching threshold?",
+          "options": [
+            "P1 passes the evidence threshold at 90% while P2 fails at 80%",
+            "P2 passes because 24 is a larger count than 18",
+            "Both candidates pass because counts exceed 15",
+            "Neither candidate can be screened from counts"
+          ],
+          "points": 1.0
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "systems-reliability-safety-engineering-14-objective-2",
+        "systems-reliability-safety-engineering-14-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "p1_pct",
+            "type": "numeric",
+            "answer": 90.0,
+            "unit": "%",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p2_pct",
+            "type": "numeric",
+            "answer": 80.0,
+            "unit": "%",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "screen",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 18/20 and 24/30, then compare with 85%.",
+        "solution": "P1 is 90% and passes the teaching threshold, while P2 is 80% and fails; the threshold is a teaching choice, not a compliance criterion.",
+        "lesson_ids": [
+          "systems-reliability-safety-engineering-14"
+        ]
+      },
+      "visibility": "public-practice-authoring"
+    }
+  ]
+}
