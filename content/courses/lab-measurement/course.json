@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "id": "lab-measurement",
   "title": "Laboratory Measurement and Solution Preparation",
-  "description": "Prepare solutions and dilution series, measure volume and mass with checked instruments, calibrate and use pH meters and spectrophotometers, and rehearse real bench procedures before doing them in a laboratory.",
+  "description": "Prepare solutions and dilution series, measure volume and mass with checked instruments, calibrate and use pH meters and spectrophotometers, perform introductory titration calculations, and build a simple measurement-uncertainty budget, rehearsing real bench procedures before doing them in a laboratory.",
   "domain": "Life sciences laboratory",
   "level": "Year 1",
   "maturity": "partial",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -16,7 +16,8 @@
     "modifications": [
       "Original readings, worked examples, practice and cards developed with substantial AI assistance on 2026-10-30 as layer 0 of the wet-lab practice track (docs/WET_LAB_PRACTICE_PLAN.md).",
       "2026-12-21 (0.2.0): Wave 6M quantitative deepening of core modules 01–06 with first-principles KaTeX derivations (molarity/molality/mass-fraction conversions, hydrate stoichiometry & partial molar volume; geometric serial dilution quadrature & carryover; ISO 8655 Z(T) force balance & thermal expansion; differential air buoyancy, USP-style minimum weight & √2 tare-difference variance; Henderson–Hasselbalch activity shift, Van Slyke buffer capacity β & Nernst/van 't Hoff temperature drift; Beer–Lambert photon attenuation, stray-light ceiling, Ringbom optimum & OLS inverse uncertainty s_(x0)), quantitative regime-scaling tables, and bench confounders; added 6 derivation-level numeric practice items (64 -> 70; 38 -> 44 numeric; 35 -> 41 sigfig), 6 retrieval cards (26 -> 32), and deepened lab-measurement:case self-check rubric. Remains partial, unreviewed, and formative-only.",
-      "2026-12-25 (0.3.0): Wave 18D added 4 original formative items (2 AST-allowlisted symbolic rational-expression checks on purity-corrected reagent mass C*V*M/p and air-buoyancy-corrected true mass m_app*(1 - rho_a/rho_w)/(1 - rho_a/rho_s); 2 fixed-axis interactive SVG graph checks on Z-corrected micropipette gravimetric linearity V_del vs. V_nom and a Beer-Lambert protein standard curve A(c) vs. c; 70 -> 74 items, preserving exactly 44 numeric items) across Lessons 1, 3, 4, and 6 while preserving partial, unreviewed, formative-only status and null workload."
+      "2026-12-25 (0.3.0): Wave 18D added 4 original formative items (2 AST-allowlisted symbolic rational-expression checks on purity-corrected reagent mass C*V*M/p and air-buoyancy-corrected true mass m_app*(1 - rho_a/rho_w)/(1 - rho_a/rho_s); 2 fixed-axis interactive SVG graph checks on Z-corrected micropipette gravimetric linearity V_del vs. V_nom and a Beer-Lambert protein standard curve A(c) vs. c; 70 -> 74 items, preserving exactly 44 numeric items) across Lessons 1, 3, 4, and 6 while preserving partial, unreviewed, formative-only status and null workload.",
+      "2027-01-01 (0.5.0): Wave 23 added two bounded lessons closing the documented scope gaps: lab-measurement-7 (titration and volumetric analysis: equivalence vs endpoint, primary standards, burette reading, indicator selection, error sources, synthetic KHP standardization and weak-acid assay with labs/titration-standardization.csv) and lab-measurement-8 (formal uncertainty at the bench: Type A/Type B components, sensitivity coefficients, combined and expanded uncertainty with a stated coverage factor, significant-figure reporting and a synthetic uncertainty budget). Added 24 practice items (75 -> 99; 44 -> 57 numeric; 2 -> 4 symbolic; 1 -> 3 structured), 8 retrieval cards (32 -> 40), two course outcomes and six lesson objectives; extended the schedule to eight weeks and updated project-guide references. Remains partial, unreviewed and formative-only with null workload."
     ]
   },
   "prerequisites": {
@@ -50,6 +51,16 @@
     {
       "id": "lab-measurement-outcome-4",
       "description": "Connect bench technique to measured results by rehearsing procedures and debriefing their errors.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "lab-measurement-outcome-5",
+      "description": "Perform stoichiometric titration calculations, distinguish equivalence from endpoint, and select indicators and primary standards appropriate to a volumetric analysis.",
+      "bloom": "apply"
+    },
+    {
+      "id": "lab-measurement-outcome-6",
+      "description": "Construct and interpret a simple measurement-uncertainty budget, combining Type A and Type B components and reporting an expanded uncertainty with a coverage factor.",
       "bloom": "analyze"
     }
   ],
@@ -251,11 +262,63 @@
         "lab-measurement-outcome-3",
         "lab-measurement-outcome-1"
       ]
+    },
+    {
+      "id": "lab-measurement-7-objective-1",
+      "description": "Distinguish the equivalence point from the endpoint, and choose an indicator whose transition range brackets the equivalence pH.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "lab-measurement-outcome-5"
+      ]
+    },
+    {
+      "id": "lab-measurement-7-objective-2",
+      "description": "Standardize a solution against a primary standard, and calculate analyte concentration from burette readings and reaction stoichiometry.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "lab-measurement-outcome-5",
+        "lab-measurement-outcome-1"
+      ]
+    },
+    {
+      "id": "lab-measurement-7-objective-3",
+      "description": "Read a burette to the stated precision and explain the principal systematic and random error sources in a titration.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "lab-measurement-outcome-5",
+        "lab-measurement-outcome-2"
+      ]
+    },
+    {
+      "id": "lab-measurement-8-objective-1",
+      "description": "Classify Type A and Type B uncertainty components and combine independent standard uncertainties in quadrature.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "lab-measurement-outcome-6",
+        "lab-measurement-outcome-2"
+      ]
+    },
+    {
+      "id": "lab-measurement-8-objective-2",
+      "description": "Compute sensitivity coefficients and propagate uncertainty through simple calculations such as concentration = mass/volume.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "lab-measurement-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-measurement-8-objective-3",
+      "description": "Report a result with an expanded uncertainty, a stated coverage factor and appropriate significant figures, and interpret a synthetic uncertainty budget.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "lab-measurement-outcome-6",
+        "lab-measurement-outcome-2"
+      ]
     }
   ],
   "duration": {
-    "instructional_weeks": 6,
-    "equivalent_structure": "Proposed six-week short course of one reading, one practice set and, in weeks 2 and 3, one bench-practice simulation per week. It is a foundation module for later laboratory packages, not a full semester course, and the schedule has not been measured or reviewed.",
+    "instructional_weeks": 8,
+    "equivalent_structure": "Proposed eight-week short course of one reading and one practice set per week, plus one bench-practice simulation in weeks 2 and 3. Weeks 7 and 8 add titration and uncertainty-budget lessons, and the optional qualification project guide sits in week 8. It is a foundation module for later laboratory packages, not a full semester course, and the schedule has not been measured or reviewed.",
     "weeks": [
       {
         "week": 1,
@@ -309,13 +372,33 @@
       },
       {
         "week": 6,
-        "title": "Spectrophotometry, blanks and standard curves; optional reagent and assay qualification project",
+        "title": "Spectrophotometry, blanks and standard curves",
         "lesson_ids": [
-          "lab-measurement-6",
+          "lab-measurement-6"
+        ],
+        "assessment_ids": [
+          "lab-measurement-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Titration and volumetric analysis",
+        "lesson_ids": [
+          "lab-measurement-7"
+        ],
+        "assessment_ids": [
+          "lab-measurement-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Formal uncertainty at the bench; optional reagent and assay qualification project",
+        "lesson_ids": [
+          "lab-measurement-8",
           "lab-measurement-project-guide"
         ],
         "assessment_ids": [
-          "lab-measurement-6-practice",
+          "lab-measurement-8-practice",
           "lab-measurement-project-rehearsal-practice",
           "lab-measurement-qualification-project"
         ]
@@ -583,6 +666,86 @@
       ]
     },
     {
+      "id": "lab-measurement-module-7",
+      "title": "Titration and volumetric analysis",
+      "source_ids": [
+        "lab-chemistry-mit-5310"
+      ],
+      "lessons": [
+        {
+          "id": "lab-measurement-7",
+          "title": "Titration and volumetric analysis",
+          "reading": "modules/07-titration-and-volumetric-analysis.md",
+          "objectives": [
+            "lab-measurement-7-objective-1",
+            "lab-measurement-7-objective-2",
+            "lab-measurement-7-objective-3"
+          ],
+          "worked_example": "From three KHP trials (0.5120 g, 0.5118 g and 0.5122 g; 25.04, 25.03 and 25.04 mL), NaOH is 0.10014 M, reported as 0.1001 M; a 25.00 mL acetic acid aliquot averaging 19.80 mL gives 0.07931 M, with equivalence at pH 8.70 and phenolphthalein as indicator.",
+          "question_ids": [
+            "lab-measurement-7:khp-molarity",
+            "lab-measurement-7:acid-molarity",
+            "lab-measurement-7:diprotic-stoich",
+            "lab-measurement-7:equivalence-ph",
+            "lab-measurement-7:primary-standard-mass",
+            "lab-measurement-7:burette-delivered",
+            "lab-measurement-7:symbolic-titration-molarity",
+            "lab-measurement-7:equivalence-vs-endpoint",
+            "lab-measurement-7:indicator-choice",
+            "lab-measurement-7:primary-standard-why",
+            "lab-measurement-7:titration-errors",
+            "lab-measurement-7:titration-audit-structured"
+          ],
+          "card_ids": [
+            "lab-measurement-7-card-1",
+            "lab-measurement-7-card-2",
+            "lab-measurement-7-card-3",
+            "lab-measurement-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-measurement-module-8",
+      "title": "Formal uncertainty treatment at the bench",
+      "source_ids": [
+        "lab-chemistry-mit-5310"
+      ],
+      "lessons": [
+        {
+          "id": "lab-measurement-8",
+          "title": "Formal uncertainty treatment at the bench",
+          "reading": "modules/08-formal-uncertainty-at-the-bench.md",
+          "objectives": [
+            "lab-measurement-8-objective-1",
+            "lab-measurement-8-objective-2",
+            "lab-measurement-8-objective-3"
+          ],
+          "worked_example": "For c = m/V with m = 500.00 mg (u_m = 0.0511 mg) and V = 500.0 mL (u_V = 0.325 mL), u_c/c = 0.000659, u_c = 0.000659 g/L, and U = 2u_c = 0.0013 g/L, reported as (1.000 ± 0.001) g/L with k = 2; the temperature term carries 84.6% of the variance.",
+          "question_ids": [
+            "lab-measurement-8:type-a-standard-uncertainty",
+            "lab-measurement-8:rectangular-type-b",
+            "lab-measurement-8:combined-relative-uncertainty",
+            "lab-measurement-8:concentration-uncertainty",
+            "lab-measurement-8:expanded-uncertainty",
+            "lab-measurement-8:sensitivity-volume",
+            "lab-measurement-8:budget-variance-share",
+            "lab-measurement-8:symbolic-relative-variance",
+            "lab-measurement-8:type-a-vs-type-b",
+            "lab-measurement-8:coverage-factor-reporting",
+            "lab-measurement-8:uncertainty-statements",
+            "lab-measurement-8:uncertainty-budget-audit-structured"
+          ],
+          "card_ids": [
+            "lab-measurement-8-card-1",
+            "lab-measurement-8-card-2",
+            "lab-measurement-8-card-3",
+            "lab-measurement-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
       "id": "lab-measurement-module-project",
       "title": "Reagent and assay qualification project guide (optional, ungraded)",
       "source_ids": [
@@ -794,6 +957,65 @@
       "points": 18
     },
     {
+      "id": "lab-measurement-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Practice: titration and volumetric analysis",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "lab-measurement-7-objective-1",
+        "lab-measurement-7-objective-2",
+        "lab-measurement-7-objective-3",
+        "lab-measurement-outcome-1",
+        "lab-measurement-outcome-2",
+        "lab-measurement-outcome-5"
+      ],
+      "question_ids": [
+        "lab-measurement-7:khp-molarity",
+        "lab-measurement-7:acid-molarity",
+        "lab-measurement-7:diprotic-stoich",
+        "lab-measurement-7:equivalence-ph",
+        "lab-measurement-7:primary-standard-mass",
+        "lab-measurement-7:burette-delivered",
+        "lab-measurement-7:symbolic-titration-molarity",
+        "lab-measurement-7:equivalence-vs-endpoint",
+        "lab-measurement-7:indicator-choice",
+        "lab-measurement-7:primary-standard-why",
+        "lab-measurement-7:titration-errors",
+        "lab-measurement-7:titration-audit-structured"
+      ],
+      "points": 16
+    },
+    {
+      "id": "lab-measurement-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Practice: formal uncertainty treatment at the bench",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "lab-measurement-8-objective-1",
+        "lab-measurement-8-objective-2",
+        "lab-measurement-8-objective-3",
+        "lab-measurement-outcome-2",
+        "lab-measurement-outcome-6"
+      ],
+      "question_ids": [
+        "lab-measurement-8:type-a-standard-uncertainty",
+        "lab-measurement-8:rectangular-type-b",
+        "lab-measurement-8:combined-relative-uncertainty",
+        "lab-measurement-8:concentration-uncertainty",
+        "lab-measurement-8:expanded-uncertainty",
+        "lab-measurement-8:sensitivity-volume",
+        "lab-measurement-8:budget-variance-share",
+        "lab-measurement-8:symbolic-relative-variance",
+        "lab-measurement-8:type-a-vs-type-b",
+        "lab-measurement-8:coverage-factor-reporting",
+        "lab-measurement-8:uncertainty-statements",
+        "lab-measurement-8:uncertainty-budget-audit-structured"
+      ],
+      "points": 16
+    },
+    {
       "id": "lab-measurement-project-rehearsal-practice",
       "type": "practice",
       "mode": "practice",
@@ -876,20 +1098,27 @@
       "version": "0.4.0",
       "date": "2027-01-01",
       "summary": "Wave 22D: added 1 three-criterion structured analytic-rubric item (3 points; 74 -> 75 practice items) to lab-measurement-6. Remains partial, unreviewed, and formative-only with null workload."
+    },
+    {
+      "version": "0.5.0",
+      "date": "2027-01-01",
+      "summary": "Wave 23: added lab-measurement-7 (titration and volumetric analysis) and lab-measurement-8 (formal uncertainty at the bench), closing the two documented scope gaps, with a synthetic titration CSV, an in-lesson synthetic uncertainty budget, 24 practice items (75 -> 99; 44 -> 57 numeric, 2 -> 4 symbolic, 1 -> 3 structured), 8 retrieval cards (32 -> 40), two outcomes, six lesson objectives and an eight-week schedule. Remains partial, unreviewed and formative-only with null workload."
     }
   ],
   "limitations": [
-    "A six-week foundation module, not a semester course; the schedule is proposed, not measured, and has not been reviewed by a laboratory instructor.",
+    "An eight-week foundation module, not a semester course; the schedule is proposed, not measured, and has not been reviewed by a laboratory instructor.",
     "Practice items are short formative checks of about ten to twelve per lesson. They test calculations and decisions, not hand skill, which only bench work under supervision can train.",
-    "Of the 44 numerical answers, 0 require units, 41 check significant figures and 0 check dimensions.",
+    "Of the 57 numerical answers, 0 require units, 54 check significant figures and 0 check dimensions.",
     "Acceptance limits for pipettes, balances and pH electrodes are examples or practice values; real limits come from each laboratory's SOPs, manufacturers and standards such as ISO 8655, which were not read.",
     "All data are synthetic. Buffer pKa values, the Tris temperature coefficient and the NADH extinction coefficient are rounded standard values used for illustration."
   ],
   "intentionally_omitted": [
     "Graded assessments, measured workload and review by a qualified person; the qualification project is an optional, ungraded self-check.",
     "Biosafety, aseptic technique and cell culture, which belong to later layers of the wet-lab track (the biological safety cabinet simulation is already available on the bench practice page).",
-    "Titration, chromatography and instrumental spectroscopy beyond UV–visible absorbance, which the MIT 5.310 comparator teaches; see the scope crosswalk.",
-    "Formal measurement-uncertainty budgets, weighted and non-linear calibration fits, and ISO 8655 and pharmacopoeial balance requirements."
+    "Chromatography, IR, NMR, mass spectrometry, kinetics and instrumental spectroscopy beyond UV–visible absorbance, which the MIT 5.310 comparator teaches; see the scope crosswalk.",
+    "Weighted and non-linear calibration fits, covariance terms, Monte Carlo uncertainty propagation, and ISO 8655 and pharmacopoeial balance requirements."
   ],
-  "learner_resources": []
+  "learner_resources": [
+    "labs/titration-standardization.csv"
+  ]
 }

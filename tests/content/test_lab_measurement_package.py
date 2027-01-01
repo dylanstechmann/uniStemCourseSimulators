@@ -1,13 +1,15 @@
-"""Laboratory Measurement 0.3.0: recomputed keys, stated numbers, schedule, project route, comparator and grading.
+"""Laboratory Measurement 0.5.0: recomputed keys, stated numbers, schedule, project route, comparator and grading.
 
 Each numeric key is recomputed here from its formula (C × V × M, molarity-to-molality conversion, C₁V₁ = C₂V₂,
 serial-dilution quadrature propagation, the Tanaka water-density formula and the buoyancy factor Z, tare-difference
 minimum weight, the Nernst slope, Henderson–Hasselbalch, Van Slyke buffer capacity, Beer–Lambert, stray-light
-ceiling, least squares), not read from the item. Same-AI checks, not human review.
+ceiling, least squares, titration stoichiometry/equivalence pH, and Type A/Type B uncertainty propagation), not read
+from the item. Same-AI checks, not human review.
 """
 
 from __future__ import annotations
 
+import csv
 import json
 import math
 import re
@@ -19,7 +21,7 @@ import pytest
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
 from courselab.variants import resolve_variant
-from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
+from tests.content._symbolic_graph_helpers import assert_structured_rubric_items, assert_symbolic_and_graph_items
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/lab-measurement"
@@ -51,6 +53,12 @@ def fit(xs, ys):
     mx, my = statistics.fmean(xs), statistics.fmean(ys)
     slope = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)
     return slope, my - slope * mx
+
+
+def weak_acid_equivalence_ph(c_acid, v_acid, v_base, ka=1.8e-5, kw=1.0e-14):
+    c_salt = c_acid * v_acid / (v_acid + v_base)
+    oh = math.sqrt(kw / ka * c_salt)
+    return 14.0 + math.log10(oh)
 
 
 NERNST_25 = 8.314462618 * 298.15 * math.log(10) / 96485.33212 * 1000
@@ -110,6 +118,29 @@ KEYS = {
         math.log(10) / 4 * 150.0,  # peak capacity at pH = pKa
     ),
     "6:stray-light-apparent-absorbance": (-math.log10((10 ** (-2.00) + 0.0200) / (1 + 0.0200)), 2.00),  # no stray light
+    # Wave 23 additions: titration and formal uncertainty.
+    "7:khp-molarity": ((0.5000 / 204.22) / 0.02450, 0.5000 / 0.02450),  # omitting molar mass
+    "7:acid-molarity": (0.1001 * 19.80 / 25.00, 0.1001 * 25.00 / 19.80),  # inverted volumes
+    "7:diprotic-stoich": (0.1000 * 24.40 / (2 * 20.00), 0.1000 * 24.40 / 20.00),  # omitting stoichiometric factor
+    "7:equivalence-ph": (weak_acid_equivalence_ph(0.07928, 25.00, 19.80), 5.30),  # reporting pOH as pH
+    "7:primary-standard-mass": (0.1020 * 0.02500 * 204.22, 0.1020 * 25.00 * 204.22),  # volume left in mL
+    "7:burette-delivered": (24.06 - 0.42, 24.06 + 0.42),  # adding readings
+    "8:type-a-standard-uncertainty": (0.120 / math.sqrt(10), 0.120),  # using s instead of s/sqrt(n)
+    "8:rectangular-type-b": (0.20 / math.sqrt(3), 0.200),  # tolerance taken as standard uncertainty
+    "8:combined-relative-uncertainty": (
+        math.sqrt((0.000050 / 0.5000) ** 2 + (0.20 / 500.0) ** 2) * 100,
+        0.0500,  # adding relative terms linearly
+    ),
+    "8:concentration-uncertainty": (
+        25.00 / 0.5000 * math.sqrt((0.080 / 25.00) ** 2 + (0.0010 / 0.5000) ** 2),
+        0.260,  # adding relative terms linearly
+    ),
+    "8:expanded-uncertainty": (2 * 0.0470, 0.0470 / 2),  # dividing by k
+    "8:sensitivity-volume": (2.00 / 0.500 ** 2, 1 / 0.500),  # using inverse volume instead of m/V^2
+    "8:budget-variance-share": (
+        0.040 ** 2 / (0.030 ** 2 + 0.040 ** 2) * 100,
+        0.040 / (0.030 + 0.040) * 100,  # linear ratio instead of variance share
+    ),
 }
 
 
@@ -264,10 +295,11 @@ def test_project_dataset_curvature_and_results():
 
 def test_schedule_project_route_and_formative_policy():
     weeks = MANIFEST["duration"]["weeks"]
-    assert MANIFEST["duration"]["instructional_weeks"] == 6 == len(weeks)
+    assert MANIFEST["duration"]["instructional_weeks"] == 8 == len(weeks)
     scheduled = [lesson for week in weeks for lesson in week["lesson_ids"]]
     lessons = [lesson["id"] for module in MANIFEST["modules"] for lesson in module["lessons"]]
-    assert sorted(scheduled) == sorted(lessons) and len(set(scheduled)) == 7
+    assert sorted(scheduled) == sorted(lessons) and len(set(scheduled)) == 9
+    assert "lab-measurement-project-guide" in weeks[-1]["lesson_ids"]
     assert MANIFEST["maturity"] == "partial" and MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     milestones = [case for case in CASES if ":project-m" in case["id"]]
@@ -294,15 +326,15 @@ def test_bench_links_and_comparator():
 
 
 def test_wave_6m_deepening_inventory_and_derivations():
-    assert MANIFEST["version"] == "0.4.0"
-    assert len(BANK) == 75
-    assert len([q for q in BANK.values() if q["type"] == "numeric"]) == 44
-    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert MANIFEST["version"] == "0.5.0"
+    assert len(BANK) == 99
+    assert len([q for q in BANK.values() if q["type"] == "numeric"]) == 57
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 4
     assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
-    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 1
-    assert len(CARDS) == 32
+    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 3
+    assert len(CARDS) == 40
     assert len(CASES) == 6
-    for i in range(1, 7):
+    for i in range(1, 9):
         text = READINGS[f"lab-measurement-{i}"]
         dd = text.count("$$")
         assert dd >= 6 and dd % 2 == 0
@@ -328,10 +360,86 @@ def test_lab_measurement_symbolic_and_graph_items_grade():
                 "m_app * (rho_s * (rho_w - rho_a)) / (rho_w * (rho_s - rho_a))",
                 "m_app * (1 - rho_a / rho_s) / (1 - rho_a / rho_w)",
             ),
+            (
+                "lab-measurement-7:symbolic-titration-molarity",
+                "(C_b * V_b) / V_a",
+                "(C_b * V_a) / V_b",
+            ),
+            (
+                "lab-measurement-8:symbolic-relative-variance",
+                "u_m^2 / m^2 + u_V^2 / V^2",
+                "(u_m / m + u_V / V)^2",
+            ),
         ],
         (
             "lab-measurement-3:graph-pipette-gravimetric-linearity",
             "lab-measurement-6:graph-beer-lambert-standard-curve",
         ),
     )
+
+
+def test_structured_items_grade_with_partial_credit():
+    assert_structured_rubric_items(
+        BANK,
+        [
+            "lab-measurement-6:spectrophotometry-standard-curve-audit-structured",
+            "lab-measurement-7:titration-audit-structured",
+            "lab-measurement-8:uncertainty-budget-audit-structured",
+        ],
+    )
+
+
+def test_lesson_seven_titration_csv_and_worked_example():
+    path = COURSE / "labs/titration-standardization.csv"
+    rows = list(csv.DictReader(path.read_text(encoding="utf-8").splitlines()))
+    assert len(rows) == 6
+    khp = [row for row in rows if row["analyte"] == "KHP"]
+    acid = [row for row in rows if row["analyte"] == "acetic acid"]
+    assert len(khp) == 3 and len(acid) == 3
+    molarities = []
+    for row in khp:
+        delivered = float(row["final_reading_ml"]) - float(row["initial_reading_ml"])
+        molarities.append((float(row["mass_g"]) / 204.22) / (delivered / 1000))
+    mean_molarity = statistics.fmean(molarities)
+    assert round(mean_molarity, 4) == 0.1001 and round(mean_molarity, 5) == 0.10014
+    volumes = [float(row["final_reading_ml"]) - float(row["initial_reading_ml"]) for row in acid]
+    assert volumes == [pytest.approx(19.78), pytest.approx(19.82), pytest.approx(19.80)]
+    mean_volume = statistics.fmean(volumes)
+    assert round(mean_volume, 2) == 19.80
+    for row in acid:
+        assert float(row["sample_volume_ml"]) == 25.00
+    acid_molarity = mean_molarity * mean_volume / 25.00
+    assert round(acid_molarity, 5) == 0.07931
+    ph = weak_acid_equivalence_ph(acid_molarity, 25.00, mean_volume)
+    assert round(ph, 2) == 8.70
+    text = READINGS["lab-measurement-7"]
+    stated(text, "0.1001 M", "0.07931 M", "8.70", "labs/titration-standardization.csv")
+    assert "labs/titration-standardization.csv" in MANIFEST["learner_resources"]
+
+
+def test_lesson_eight_uncertainty_budget_worked_example():
+    m_mg, v_ml = 500.00, 500.0
+    u_a_m = 0.100 / math.sqrt(10)
+    u_cal = 0.080 / 2
+    u_res = 0.010 / (2 * math.sqrt(3))
+    u_m = math.sqrt(u_a_m ** 2 + u_cal ** 2 + u_res ** 2)
+    assert round(u_m, 4) == 0.0511 and round(u_m / m_mg * 100, 4) == 0.0102
+    u_flask = 0.20 / math.sqrt(3)
+    u_temp = 0.525 / math.sqrt(3)
+    u_fill = 0.060 / math.sqrt(5)
+    u_v = math.sqrt(u_flask ** 2 + u_temp ** 2 + u_fill ** 2)
+    assert round(u_v, 3) == 0.325 and round(u_v / v_ml * 100, 3) == 0.065
+    rel = math.sqrt((u_m / m_mg) ** 2 + (u_v / v_ml) ** 2)
+    assert round(rel, 6) == 0.000659 and round(rel * 100, 4) == 0.0659
+    u_c = 1.000 * rel
+    expanded = 2 * u_c
+    assert round(u_c, 6) == 0.000659
+    assert round(expanded, 4) == 0.0013
+    shares = [(u_m / m_mg) ** 2 / rel ** 2 * 100, (u_v / v_ml) ** 2 / rel ** 2 * 100]
+    assert round(shares[0], 1) == 2.4 and round(shares[1], 1) == 97.6
+    assert round(u_temp ** 2 / v_ml ** 2 / rel ** 2 * 100, 1) == 84.6
+    text = READINGS["lab-measurement-8"]
+    stated(text, "0.0511 mg", "0.325 mL", "0.000659 g/L", "0.0013 g/L",
+           "(1.000 \u00b1 0.001) g/L", "k = 2", "Type A", "Type B", "sensitivity coefficient")
+    assert "uncertainty-propagation-sigfigs" in text
 

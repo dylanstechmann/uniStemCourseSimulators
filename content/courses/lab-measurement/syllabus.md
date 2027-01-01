@@ -1,8 +1,8 @@
 # Laboratory Measurement and Solution Preparation
 
-**Maturity: partial. Version: 0.4.0.**
+**Maturity: partial. Version: 0.5.0.**
 
-Prepare solutions and dilution series, measure volume and mass with checked instruments, calibrate and use pH meters and spectrophotometers, and rehearse real bench procedures before doing them in a laboratory. This is layer 0 of the wet-lab practice track described in the repository's wet-lab practice plan: the measurement skills every later laboratory package assumes.
+Prepare solutions and dilution series, measure volume and mass with checked instruments, calibrate and use pH meters and spectrophotometers, perform introductory titration calculations, and build a simple measurement-uncertainty budget, rehearsing real bench procedures before doing them in a laboratory. This is layer 0 of the wet-lab practice track described in the repository's wet-lab practice plan: the measurement skills every later laboratory package assumes.
 
 This package was written with substantial AI assistance. It has not been reviewed by a laboratory instructor or any certifying body, and it confers no credit, competency record or certification.
 
@@ -16,8 +16,10 @@ General Chemistry I recommended; algebra and the mole concept are assumed. This 
 - Measure volume and mass with checked instruments, and quantify accuracy and precision from replicate measurements.
 - Calibrate and use a pH meter and a spectrophotometer, prepare buffers, and build and use standard curves.
 - Connect bench technique to measured results by rehearsing procedures and debriefing their errors.
+- Perform stoichiometric titration calculations, distinguish equivalence from endpoint, and select indicators and primary standards appropriate to a volumetric analysis.
+- Construct and interpret a simple measurement-uncertainty budget, combining Type A and Type B components and reporting an expanded uncertainty with a coverage factor.
 
-## Proposed six-week schedule
+## Proposed eight-week schedule
 
 This is a proposed scope, not a measured or reviewed schedule. Each week has one reading with first-principles derivations, quantitative regime-scaling tables, bench confounders, and a worked example, paired with a formative practice set and retrieval cards. Weeks 2 and 3 add a bench-practice simulation.
 
@@ -28,7 +30,9 @@ This is a proposed scope, not a measured or reviewed schedule. Each week has one
 | 3 | [Measuring volume and checking pipettes](modules/03-measuring-volume-and-checking-pipettes.md); [bench practice: gravimetric verification of a micropipette](#/bench/micropipette-gravimetric-verification) |
 | 4 | [Balances and weighing](modules/04-balances-and-weighing.md) |
 | 5 | [pH measurement and buffer preparation](modules/05-ph-measurement-and-buffer-preparation.md) |
-| 6 | [Spectrophotometry and standard curves](modules/06-spectrophotometry-and-standard-curves.md); [optional qualification project guide](assignments/reagent-and-assay-qualification-project-guide.md) |
+| 6 | [Spectrophotometry and standard curves](modules/06-spectrophotometry-and-standard-curves.md) |
+| 7 | [Titration and volumetric analysis](modules/07-titration-and-volumetric-analysis.md); [synthetic titration data](labs/titration-standardization.csv) |
+| 8 | [Formal uncertainty treatment at the bench](modules/08-formal-uncertainty-at-the-bench.md); [optional qualification project guide](assignments/reagent-and-assay-qualification-project-guide.md) |
 
 ## Bench practice
 
@@ -36,11 +40,11 @@ The bench simulations replay a procedure from your own choices of action, with r
 
 ## Optional qualification project (ungraded)
 
-The [project guide](assignments/reagent-and-assay-qualification-project-guide.md) joins the six lessons: plan a HEPES buffer, check a pipette and a balance, calibrate a pH meter, choose the usable range of a curving protein standard curve and report two samples. Four rehearsal items with different numbers sit in week 6, and five Case studio milestones give zero-point self-checks. The data are synthetic.
+The [project guide](assignments/reagent-and-assay-qualification-project-guide.md) joins the eight lessons: plan a HEPES buffer, check a pipette and a balance, calibrate a pH meter, choose the usable range of a curving protein standard curve and report two samples; an optional tie-in extends the record to a titration check and a one-page uncertainty budget. Four rehearsal items with different numbers sit in week 8, and five Case studio milestones give zero-point self-checks. The data are synthetic.
 
 ## Assessment and study policy
 
-Current formative inventory (version `0.3.1`): 74 public formative items (44 numeric, 2 AST-allowlisted symbolic, 2 fixed-axis interactive graph, single-choice, and multiple-select, including 2 symbolic and 2 interactive graph items added in 0.3.0) mapped to lesson objectives, plus 32 retrieval cards for the review queue. One zero-point case-studio prompt asks for a preparation and verification plan. Nothing is graded.
+Current formative inventory (version `0.5.0`): 99 public formative items (57 numeric, 4 AST-allowlisted symbolic, 2 fixed-axis interactive graph, 3 structured analytic-rubric, plus single-choice and multiple-select) mapped to lesson objectives, plus 40 retrieval cards for the review queue. One zero-point integrative case-studio prompt and five optional project milestones support self-checking. Nothing is graded.
 
 ## Current limitations
 
