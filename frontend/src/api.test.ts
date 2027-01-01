@@ -88,7 +88,7 @@ describe("API session and ownership boundaries", () => {
     vi.unstubAllGlobals();
   });
 
-  it("forwards AbortSignal options across GET helpers and benchReplay", async () => {
+  it("forwards AbortSignal options across GET helpers, benchReplay, and reviewCard", async () => {
     const fetchMock = vi.fn().mockImplementation(
       async () =>
         new Response(JSON.stringify({}), {
@@ -108,8 +108,9 @@ describe("API session and ownership boundaries", () => {
       await api.caseDrafts("genetics", options);
       await api.courses(options);
       await api.benchReplay("pipette", 42, "guided", [], options);
+      await api.reviewCard("genetics", "card-1", "good", options);
 
-      expect(fetchMock).toHaveBeenCalledTimes(7);
+      expect(fetchMock).toHaveBeenCalledTimes(8);
       const expectedPaths = [
         ["/api/v1/enrollments", "GET"],
         ["/api/v1/bookmarks", "GET"],
@@ -118,6 +119,7 @@ describe("API session and ownership boundaries", () => {
         ["/api/v1/case-drafts/genetics", "GET"],
         ["/api/v1/courses", "GET"],
         ["/api/v1/bench/protocols/pipette/replay", "POST"],
+        ["/api/v1/courses/genetics/cards/card-1/reviews", "POST"],
       ];
       for (let i = 0; i < expectedPaths.length; i += 1) {
         const [url, method] = expectedPaths[i];

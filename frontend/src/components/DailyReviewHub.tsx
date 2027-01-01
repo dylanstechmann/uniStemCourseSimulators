@@ -71,19 +71,23 @@ export function DailyReviewHub({
   const [ratingBusy, setRatingBusy] = useState(false);
   const [reviewedCount, setReviewedCount] = useState(0);
   const [statusMessage, setStatusMessage] = useState("");
-  const [statusState, setStatusState] = useState<"idle" | "saved" | "failed">(
-    "idle",
-  );
+  const [statusState, setStatusState] = useState<
+    "idle" | "saved" | "failed" | "cancelled"
+  >("idle");
   const [focusRatingError, setFocusRatingError] = useState("");
   const [listRatingError, setListRatingError] = useState<{
     cardKey: string;
     message: string;
   } | null>(null);
   const [focusRestoreTick, setFocusRestoreTick] = useState(0);
+  const [refreshCancelled, setRefreshCancelled] = useState(false);
 
   const lastStatusRef = useRef("");
   const queueEpochRef = useRef(0);
   const ratingInFlightRef = useRef(false);
+  const ratingTokenRef = useRef(0);
+  const queueAbortRef = useRef<AbortController | null>(null);
+  const ratingAbortRef = useRef<AbortController | null>(null);
   const trackFilterRef = useRef<HTMLSelectElement>(null);
   const courseFilterRef = useRef<HTMLSelectElement>(null);
   const focusHeadingRef = useRef<HTMLHeadingElement>(null);
@@ -156,12 +160,16 @@ export function DailyReviewHub({
   useEffect(() => {
     function resetInFlightState() {
       queueEpochRef.current += 1;
+      ratingTokenRef.current += 1;
+      ratingAbortRef.current?.abort();
+      ratingAbortRef.current = null;
       ratingInFlightRef.current = false;
       pendingFocusRef.current = null;
     }
 
     resetInFlightState();
     setRatingBusy(false);
+    setRefreshCancelled(false);
 
     if (!hasSession) {
       pendingBatchFocusRef.current = false;
@@ -200,6 +208,7 @@ export function DailyReviewHub({
 
     setQueue(null);
     const controller = new AbortController();
+    queueAbortRef.current = controller;
     const requestEpoch = queueEpochRef.current;
     setLoading(true);
 
@@ -239,6 +248,9 @@ export function DailyReviewHub({
 
     return () => {
       controller.abort();
+      if (queueAbortRef.current === controller) {
+        queueAbortRef.current = null;
+      }
       resetInFlightState();
     };
   }, [
@@ -318,6 +330,36 @@ export function DailyReviewHub({
     setStatusMessage(next);
   }, []);
 
+  const cancelQueueRefresh = useCallback(() => {
+    const controller = queueAbortRef.current;
+    if (!controller || controller.signal.aborted) return;
+    queueAbortRef.current = null;
+    controller.abort();
+    queueEpochRef.current += 1;
+    ratingInFlightRef.current = false;
+    setRatingBusy(false);
+    setLoading(false);
+    setQueue(null);
+    setFocusRatingError("");
+    setListRatingError(null);
+    setRefreshCancelled(true);
+    setStatusMessage("");
+    setStatusState("idle");
+  }, []);
+
+  const cancelRating = useCallback(() => {
+    ratingTokenRef.current += 1;
+    const controller = ratingAbortRef.current;
+    ratingAbortRef.current = null;
+    controller?.abort();
+    ratingInFlightRef.current = false;
+    setRatingBusy(false);
+    setStatusState("cancelled");
+    setFocusRatingError("");
+    setListRatingError(null);
+    announceStatus("Rating cancelled. Nothing was saved.");
+  }, [announceStatus]);
+
   const handleRateCard = useCallback(
     async (
       card: DailyReviewCard,
@@ -328,6 +370,9 @@ export function DailyReviewHub({
       if (ratingInFlightRef.current) return;
       ratingInFlightRef.current = true;
       const rateEpoch = queueEpochRef.current;
+      const rateToken = ++ratingTokenRef.current;
+      const controller = new AbortController();
+      ratingAbortRef.current = controller;
       setRatingBusy(true);
       setStatusMessage("");
       setStatusState("idle");
@@ -338,8 +383,12 @@ export function DailyReviewHub({
           card.course_id,
           card.card_id,
           rating,
+          { signal: controller.signal },
         );
-        if (queueEpochRef.current !== rateEpoch) {
+        if (
+          queueEpochRef.current !== rateEpoch ||
+          ratingTokenRef.current !== rateToken
+        ) {
           return;
         }
         const key = cardKey(card);
@@ -385,6 +434,17 @@ export function DailyReviewHub({
         );
         return result;
       } catch (reason) {
+        if (ratingTokenRef.current !== rateToken) {
+          return;
+        }
+        if (controller.signal.aborted || isAbortError(reason)) {
+          ratingInFlightRef.current = false;
+          setFocusRatingError("");
+          setListRatingError(null);
+          setStatusState("cancelled");
+          announceStatus("Rating cancelled. Nothing was saved.");
+          return;
+        }
         if (queueEpochRef.current !== rateEpoch) {
           return;
         }
@@ -398,7 +458,13 @@ export function DailyReviewHub({
         }
         return;
       } finally {
-        if (queueEpochRef.current === rateEpoch) {
+        if (ratingAbortRef.current === controller) {
+          ratingAbortRef.current = null;
+        }
+        if (
+          queueEpochRef.current === rateEpoch &&
+          ratingTokenRef.current === rateToken
+        ) {
           ratingInFlightRef.current = false;
           setRatingBusy(false);
         }
@@ -442,6 +508,22 @@ export function DailyReviewHub({
     ratingBusy,
     handleRateCard,
   ]);
+
+  useEffect(() => {
+    if (!ratingBusy && !loading) return;
+    function handleCancelKey(event: KeyboardEvent) {
+      if (event.key !== "Escape" || event.isComposing) return;
+      event.preventDefault();
+      if (ratingBusy) {
+        cancelRating();
+      } else {
+        cancelQueueRefresh();
+      }
+    }
+
+    window.addEventListener("keydown", handleCancelKey);
+    return () => window.removeEventListener("keydown", handleCancelKey);
+  }, [ratingBusy, loading, cancelRating, cancelQueueRefresh]);
 
   const resolveCourseTitle = useCallback(
     (card: DailyReviewCard): string =>
@@ -636,7 +718,33 @@ export function DailyReviewHub({
           </section>
 
           {loading ? (
-            <p role="status">Loading your daily review queue…</p>
+            <div className="review-hub-loading">
+              <p role="status">Loading your daily review queue…</p>
+              <button
+                type="button"
+                className="review-cancel-button"
+                onClick={cancelQueueRefresh}
+              >
+                Cancel loading
+              </button>
+            </div>
+          ) : null}
+
+          {refreshCancelled && !loading ? (
+            <div className="notice review-hub-cancelled">
+              <p role="status">
+                Queue refresh cancelled. Your review queue was not changed.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setRefreshCancelled(false);
+                  setRefreshKey((value) => value + 1);
+                }}
+              >
+                Reload queue
+              </button>
+            </div>
           ) : null}
 
           {error ? (
@@ -746,6 +854,15 @@ export function DailyReviewHub({
                   >
                     Export queue (.json)
                   </button>
+                  {ratingBusy && (
+                    <button
+                      type="button"
+                      className="review-cancel-button"
+                      onClick={cancelRating}
+                    >
+                      Cancel rating
+                    </button>
+                  )}
                 </div>
                 {exportScopeNote && (
                   <p id={exportScopeNoteId} className="muted">
