@@ -1,6 +1,6 @@
 # Laboratory Safety and Biosafety
 
-**Maturity: partial. Version: 0.3.0.**
+**Maturity: partial. Version: 0.4.0.**
 
 Assess biological risk, apply Biosafety Level 1 and 2 practices, select and use biological safety cabinets, decontaminate and sterilize with verification, work safely with human materials and hazardous chemicals, and respond to exposures. This is layer 1 of the wet-lab practice track: the safety foundation the cell-culture and molecular layers assume.
 

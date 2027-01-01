@@ -1,6 +1,6 @@
 # Laboratory Measurement and Solution Preparation
 
-**Maturity: partial. Version: 0.3.1.**
+**Maturity: partial. Version: 0.4.0.**
 
 Prepare solutions and dilution series, measure volume and mass with checked instruments, calibrate and use pH meters and spectrophotometers, and rehearse real bench procedures before doing them in a laboratory. This is layer 0 of the wet-lab practice track described in the repository's wet-lab practice plan: the measurement skills every later laboratory package assumes.
 

@@ -4146,6 +4146,118 @@
       }
     },
     {
+      "id": "precalculus-13:envelope-period-signal-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion audit of synthetic records PC01-PC06 in labs/function-signal-traces.csv: envelope decay, an unrecorded sampled signal, and sweep provenance for the damped harmonic model.",
+      "response_fields": [
+        {
+          "id": "pc04_envelope_discrepancy",
+          "type": "single_choice",
+          "prompt": "PC04 has initial amplitude 18.0, decay rate 0.120 per s, angular frequency 2.500 rad/s, phase 0.750 rad and sample time 4.00 s, logging measured_period_s = 2.51327 and measured_envelope = 14.20000. Which statement is correct?",
+          "options": [
+            "The period 2 pi / 2.500 = 2.5133 s matches, but the predicted envelope 18.0 exp(-0.480) = 11.138 misses the logged 14.200 by 3.062 (1.27x), so the decay constant is mis-specified rather than the frequency",
+            "Both the period and the envelope reconcile, so PC04 is an independent replicate of PC01",
+            "The period 2 pi / 2.500 = 1.5708 s is wrong, which explains the envelope gap",
+            "The envelope 18.0 exp(-0.480) = 14.200 matches exactly, so the logged column is redundant"
+          ],
+          "points": 1
+        },
+        {
+          "id": "pc05_blank_signal_channel",
+          "type": "single_choice",
+          "prompt": "PC05 leaves measured_signal blank with evidence_status = signal-channel-unrecorded at a sample time of 6.00 s. Which handling is correct?",
+          "options": [
+            "Fill 0.0000 because a sinusoid crosses zero somewhere near every sample",
+            "Fill the model value -0.986 and relabel the column as measured",
+            "Drop PC05, because one missing sample invalidates the beta sweep",
+            "Keep the sample unrecorded; the model value 18.0 exp(-0.720) cos(14.250) = -0.986 is an expectation, and writing 0 would assert a false zero crossing that shifts any fitted phase"
+          ],
+          "points": 1
+        },
+        {
+          "id": "pc01_pc03_sweep_provenance",
+          "type": "single_choice",
+          "prompt": "PC01-PC03 hold amplitude 12.0, decay 0.080 per s, angular frequency 2.000 rad/s and phase 0.400 rad while the sample time runs 2.50, 5.00 and 7.50 s. Which statement is correct?",
+          "options": [
+            "Each row has its own half-life because the sample time differs, so the three rows are independent replicates whose average reduces noise by root three",
+            "The half-life is 0.080 s because the decay constant is stated per second, and the three rows are independent trials",
+            "The half-life ln(2)/0.080 = 8.664 s and period 3.1416 s are shared across the sweep, the three rows are correlated sample-time points of one model rather than independent experiments, and the damped signal uses cos(2.000 t - 0.400), which is -0.1122 at PC01",
+            "PC01-PC03 are three independent physical oscillators with different decay constants"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "precalculus-13-objective-1",
+        "precalculus-13-objective-2",
+        "precalculus-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "pc04_envelope_discrepancy",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "pc05_blank_signal_channel",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "pc01_pc03_sweep_provenance",
+            "type": "single_choice",
+            "answer": 2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "pc04_envelope_discrepancy",
+            "criterion": "Reconciles the period and isolates the envelope discrepancy to the decay constant.",
+            "points": 1,
+            "evidence": [
+              "2 pi / 2.500 = 2.5133 s matches measured_period_s",
+              "18.0 exp(-0.480) = 11.138 vs logged 14.200, a gap of 3.062 (1.27x)"
+            ]
+          },
+          {
+            "id": "pc05_blank_signal_channel",
+            "criterion": "Preserves the unrecorded sample and separates the model value from a measurement.",
+            "points": 1,
+            "evidence": [
+              "Model signal at 6.00 s is -0.986, not a measured value",
+              "Zero-imputation would fabricate a zero crossing and bias the phase fit"
+            ]
+          },
+          {
+            "id": "pc01_pc03_sweep_provenance",
+            "criterion": "Recomputes the shared half-life and period and rules out false independence.",
+            "points": 1,
+            "evidence": [
+              "ln(2)/0.080 = 8.664 s and 2 pi / 2.000 = 3.1416 s are common to PC01-PC03",
+              "cos(2.000 x 2.50 - 0.400) = -0.1122 gives the logged PC01 signal"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use ln(2)/k for the half-life, 2 pi / omega for the period, and evaluate the envelope and cos(omega t - phase) at the sampled time.",
+        "solution": "PC04's period of 2.5133 s matches, but its predicted envelope of 11.138 falls 3.062 below the logged 14.200, so the decay constant rather than the frequency is mis-specified. PC05 keeps its signal unrecorded: the model value is -0.986, and 0 would fabricate a zero crossing. PC01-PC03 share a half-life of 8.664 s and a period of 3.1416 s, are correlated sample-time points rather than independent experiments, and follow cos(2.000 t - 0.400).",
+        "lesson_ids": [
+          "precalculus-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Wave 22D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, rigs, models, and entities are synthetic teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "precalculus-14:coupled-apex-m",
       "type": "numeric",
       "prompt": "A synthetic trajectory parabola has coefficients a = 2.0, b = 14.0, and c = 6.0 in h(t) = -a*t^2 + b*t + c (meters). Compute apex height h_max = c + b^2/(4a) in meters. Enter the value and unit.",

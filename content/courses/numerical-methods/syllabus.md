@@ -1,6 +1,6 @@
 # Numerical Methods for Scientific Computing
 
-**Maturity: partial. Version: 0.3.1.**
+**Maturity: partial. Version: 0.4.0.**
 
 First-principles quantitative numerical analysis linking IEEE-754 floating-point arithmetic, backward error and problem conditioning, bracketing/fixed-point/Newton/secant root finding, LU/Cholesky/QR/SVD direct solvers, Jacobi/Gauss-Seidel/CG/QR eigenvalue iterations, Lagrange/Newton/Chebyshev polynomial interpolation, cubic splines, Richardson differentiation and Gauss-Legendre quadrature, explicit/adaptive Runge-Kutta and stiff A/L-stable BDF ODE integrators, multivariate Newton/BFGS optimization, FFT aliasing and spectral differentiation, and finite-difference PDE stability across synthetic models.
 

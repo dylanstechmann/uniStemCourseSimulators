@@ -4102,6 +4102,118 @@
       }
     },
     {
+      "id": "tissue-engineered-drug-discovery-13:sorption-teer-zprime-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion audit of synthetic microphysiological records MPS01-MPS06 in labs/mps-assay-traces.csv: sorption-corrected permeability, an unrecorded TEER channel, and Z-prime assay quality with batch provenance.",
+      "response_fields": [
+        {
+          "id": "mps04_sorption_correction",
+          "type": "single_choice",
+          "prompt": "MPS04 runs on a COC chip with k_PDMS = 10.0 and a PDMS-to-medium volume ratio of 0.10, logging flux 0.100 pmol per square centimetre per second and P_app = 1.0000x10^-5 cm/s from the nominal concentration. Which statement is correct?",
+          "options": [
+            "f_free = 1/(1 + 10.0 x 0.10) = 0.500 halves the free concentration, so the sorption-corrected P_app is 2.000x10^-5 cm/s, twice the reported value, and the record must be flagged rather than treated as a clean replicate",
+            "f_free = 0.100 gives P_app = 1.000x10^-6 cm/s, so the reported value is ten times too high",
+            "PDMS sorption does not change the free concentration, so the reported 1.0000x10^-5 cm/s stands",
+            "f_free = 0.500 halves the flux as well, so the reported value is already sorption-corrected"
+          ],
+          "points": 1
+        },
+        {
+          "id": "mps05_blank_teer",
+          "type": "single_choice",
+          "prompt": "MPS05 leaves r_total_ohm and measured_teer_ohm_cm2 blank with evidence_status = teer-channel-unrecorded. Which handling is correct?",
+          "options": [
+            "Fill 0.0 Ohm cm squared so the COC batch has a complete TEER series",
+            "Keep TEER unrecorded, because coercing it to 0 Ohm cm squared would falsely indicate complete barrier lysis, while the chip's shear, permeability and Z-prime channels stay usable",
+            "Copy MPS06's 396.0 Ohm cm squared into MPS05 because both are COC chips",
+            "Discard the whole MPS05 row because one missing electrode reading invalidates every channel"
+          ],
+          "points": 1
+        },
+        {
+          "id": "mps06_zprime_and_batch_provenance",
+          "type": "single_choice",
+          "prompt": "MPS06 logs positive-control mean 1300 and negative-control mean 300 with standard deviations 85 and 35, plus measured TEER of 396.0 Ohm cm squared, while MPS01-MPS03 vary only flow on one chip geometry. Which pair is correct?",
+          "options": [
+            "Z-prime = 0.640 falls below the 0.5 threshold, and the PDMS rows are independent fabrication lots",
+            "Z-prime = 1 - 3 x 120/1600 = 0.775, and each flow point is an independent chip",
+            "Z-prime = 1 - 3(85 + 35)/|1300 - 300| = 0.640 clears the 0.5 HTS threshold, and MPS01-MPS03 are correlated flow points of one geometry rather than independent fabrication lots",
+            "Z-prime cannot be computed without a positive and a negative control on the same plate, so MPS06 is void"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-13-objective-1",
+        "tissue-engineered-drug-discovery-13-objective-2",
+        "tissue-engineered-drug-discovery-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mps04_sorption_correction",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "mps05_blank_teer",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "mps06_zprime_and_batch_provenance",
+            "type": "single_choice",
+            "answer": 2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "mps04_sorption_correction",
+            "criterion": "Computes the free fraction and doubles the nominal-concentration permeability.",
+            "points": 1,
+            "evidence": [
+              "f_free = 1/(1 + 10.0 x 0.10) = 0.500",
+              "Nominal C gives 1.000x10^-5 cm/s, so the free-concentration value is 2.000x10^-5 cm/s"
+            ]
+          },
+          {
+            "id": "mps05_blank_teer",
+            "criterion": "Preserves the blank TEER without zero-imputation and keeps the other channels usable.",
+            "points": 1,
+            "evidence": [
+              "Zero TEER would read as barrier lysis, which no electrode measured",
+              "MPS05's shear and permeability channels remain valid"
+            ]
+          },
+          {
+            "id": "mps06_zprime_and_batch_provenance",
+            "criterion": "Computes Z-prime from the control statistics and rejects false independence of the flow sweep.",
+            "points": 1,
+            "evidence": [
+              "1 - 3 x 120/1000 = 0.640 exceeds the 0.5 HTS threshold",
+              "MPS01-MPS03 share one chip geometry and vary only flow"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use f_free = 1/(1 + k V_PDMS/V_med) before dividing flux by concentration, keep blank TEER unrecorded, and apply the three-sigma Z-prime definition.",
+        "solution": "MPS04's free fraction is 0.500, so its sorption-corrected permeability is 2.000x10^-5 cm/s, twice the nominal-concentration value, and the row is flagged. MPS05 keeps TEER unrecorded rather than 0 Ohm cm squared, which would read as barrier lysis. MPS06's Z-prime of 0.640 clears the 0.5 threshold, and MPS01-MPS03 are correlated flow points of one geometry rather than independent lots.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Wave 22D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, rigs, models, and entities are synthetic teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "tissue-engineered-drug-discovery-14:coupled-tau",
       "type": "numeric",
       "prompt": "A synthetic coupled MPS concept operates at Q = 16.0 uL/min (w = 500 um, h = 100 um, mu = 0.00080 Pa*s). Calculate wall shear stress tau_w in Pa. Enter the numerical value only.",
