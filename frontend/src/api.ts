@@ -329,11 +329,17 @@ export const api = {
   },
   reviewQueue: (id: string, options?: RequestOptions) =>
     get<ReviewQueue>(`/reviews/${encode(id)}`, options),
-  reviewCard: (id: string, cardId: string, rating: CardRating) =>
+  reviewCard: (
+    id: string,
+    cardId: string,
+    rating: CardRating,
+    options?: RequestOptions,
+  ) =>
     request<CardReviewResult>(
       `/courses/${encode(id)}/cards/${encode(cardId)}/reviews`,
       "POST",
       { rating },
+      options,
     ),
   exportData: (options?: RequestOptions) =>
     get<unknown>("/learner/export", options),

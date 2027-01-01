@@ -2791,7 +2791,12 @@ describe("course schedule activity deep links", () => {
     await user.click(screen.getByText("Reveal answer"));
     await user.click(screen.getByRole("button", { name: /^Good:/ }));
     expect(reviewCardSpy).toHaveBeenCalledTimes(1);
-    expect(reviewCardSpy).toHaveBeenCalledWith("course-a", "card-a1", "good");
+    expect(reviewCardSpy).toHaveBeenCalledWith(
+      "course-a",
+      "card-a1",
+      "good",
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    );
 
     // Switch to Course B while Course A's api.reviewCard is still in flight
     rerender(
@@ -4820,4 +4825,108 @@ describe("course schedule activity deep links", () => {
     ).toBeInTheDocument();
     expect(screen.queryByRole("alert")).toBeNull();
   }, 15_000);
+});
+
+describe("course workspace review cancellation", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("passes an AbortSignal to api.reviewCard and skips the queue refetch after a cancelled rating", async () => {
+    const user = userEvent.setup();
+    const initialQueue: ReviewQueue = {
+      ...reviewQueue,
+      counts: { due: 1, new: 0, upcoming: 0 },
+      due: [
+        {
+          card_id: "card-1",
+          lesson_id: "l1",
+          lesson_title: "Lesson One",
+          front: "Front of card-1",
+          back: "Back of card-1",
+          learning_objective_ids: [],
+          schedule: null,
+          content_changed_since_last_review: false,
+        },
+      ],
+    };
+    vi.spyOn(api, "course").mockResolvedValue(course);
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "progress").mockResolvedValue([]);
+    vi.spyOn(api, "notes").mockResolvedValue([]);
+    vi.spyOn(api, "attempts").mockResolvedValue([]);
+    vi.spyOn(api, "gradebook").mockResolvedValue(gradebook);
+    vi.spyOn(api, "assessmentPlan").mockResolvedValue(assessmentPlan);
+    vi.spyOn(api, "gradedSubmissions").mockResolvedValue([]);
+    const queueSpy = vi
+      .spyOn(api, "reviewQueue")
+      .mockResolvedValue(initialQueue);
+    let capturedSignal: AbortSignal | undefined;
+    let resolveReview!: (
+      value: Awaited<ReturnType<typeof api.reviewCard>>,
+    ) => void;
+    const reviewCardSpy = vi
+      .spyOn(api, "reviewCard")
+      .mockImplementation((_courseId, _cardId, _rating, options) => {
+        capturedSignal = options?.signal;
+        return new Promise((resolve) => {
+          resolveReview = resolve;
+        });
+      });
+
+    render(
+      <CourseWorkspace
+        id={course.id}
+        showGradebook={false}
+        showReview
+        enrollmentVersion={course.version}
+        catalog={[course]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    expect(
+      await screen.findByText("Front of card-1", {}, { timeout: 10000 }),
+    ).toBeInTheDocument();
+    await user.click(screen.getByText("Reveal answer"));
+    await user.click(screen.getByRole("button", { name: /^Good:/ }));
+
+    expect(capturedSignal).toBeInstanceOf(AbortSignal);
+    expect(capturedSignal?.aborted).toBe(false);
+    expect(queueSpy).toHaveBeenCalledTimes(1);
+
+    await user.click(screen.getByRole("button", { name: "Cancel rating" }));
+    expect(capturedSignal?.aborted).toBe(true);
+
+    // A late settlement of the cancelled rating must not refetch the queue or show an error
+    await act(async () => {
+      resolveReview({
+        card_id: "card-1",
+        lesson_id: "l1",
+        rating: "good",
+        schedule: {
+          policy_version: "retrieval-schedule-v1",
+          last_rating: "good",
+          review_count: 1,
+          repetitions: 1,
+          ease: 2.5,
+          interval_days: 6,
+          due_at: "2026-10-16T12:00:00Z",
+          reviewed_at: "2026-10-10T12:00:00Z",
+          due: false,
+        },
+      });
+    });
+
+    expect(queueSpy).toHaveBeenCalledTimes(1);
+    expect(reviewCardSpy).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.getByText("Front of card-1")).toBeInTheDocument();
+  });
 });

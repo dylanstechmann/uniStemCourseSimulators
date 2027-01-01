@@ -172,6 +172,7 @@ export function CourseWorkspace({
   showGradebookRef.current = showGradebook;
   const reviewRetryingRef = useRef(false);
   const reviewRetryButtonRef = useRef<HTMLButtonElement>(null);
+  const reviewRetryAbortRef = useRef<AbortController | null>(null);
   const readingProgressLabelId = useId();
   useEffect(() => {
     isMountedRef.current = true;
@@ -284,6 +285,8 @@ export function CourseWorkspace({
     const epoch = ++courseEpochRef.current;
     const seq = ++rateSeqRef.current;
     reviewRetryingRef.current = false;
+    reviewRetryAbortRef.current?.abort();
+    reviewRetryAbortRef.current = null;
     setReviewRetrying(false);
     setReviewFocusToken(0);
     if (!isCurrentEnrolled) {
@@ -834,14 +837,25 @@ export function CourseWorkspace({
     }
     return appeal;
   }
+  function cancelReviewRetry() {
+    reviewRetryAbortRef.current?.abort();
+    reviewRetryAbortRef.current = null;
+    reviewRetryingRef.current = false;
+    setReviewRetrying(false);
+  }
   async function retryReviewQueue() {
     if (!isCurrentEnrolled || reviewRetryingRef.current) return;
     const epoch = courseEpochRef.current;
     const seq = ++rateSeqRef.current;
     reviewRetryingRef.current = true;
     setReviewRetrying(true);
+    reviewRetryAbortRef.current?.abort();
+    const controller = new AbortController();
+    reviewRetryAbortRef.current = controller;
     try {
-      const nextQueue = await api.reviewQueue(id);
+      const nextQueue = await api.reviewQueue(id, {
+        signal: controller.signal,
+      });
       if (courseEpochRef.current === epoch && rateSeqRef.current === seq) {
         const active = document.activeElement;
         const shouldRestoreFocus =
@@ -855,31 +869,50 @@ export function CourseWorkspace({
         }
       }
     } catch (error) {
+      if (controller.signal.aborted || isAbortError(error)) {
+        return;
+      }
       if (courseEpochRef.current === epoch && rateSeqRef.current === seq) {
         setReviewError(errorMessage(error));
         setReviewErrorAttempt((count) => count + 1);
       }
     } finally {
+      if (reviewRetryAbortRef.current === controller) {
+        reviewRetryAbortRef.current = null;
+      }
       if (courseEpochRef.current === epoch) {
         reviewRetryingRef.current = false;
         setReviewRetrying(false);
       }
     }
   }
-  async function rateCard(cardId: string, rating: CardRating) {
+  async function rateCard(
+    cardId: string,
+    rating: CardRating,
+    options?: { signal?: AbortSignal },
+  ) {
     const epoch = courseEpochRef.current;
-    const result = await api.reviewCard(id, cardId, rating);
+    const result = await api.reviewCard(id, cardId, rating, options);
     if (courseEpochRef.current !== epoch) {
+      return result;
+    }
+    if (options?.signal?.aborted) {
       return result;
     }
     const seq = ++rateSeqRef.current;
     try {
-      const nextQueue = await api.reviewQueue(id);
+      const nextQueue = await api.reviewQueue(
+        id,
+        options?.signal ? { signal: options.signal } : undefined,
+      );
       if (courseEpochRef.current === epoch && rateSeqRef.current === seq) {
         setReviewQueue(nextQueue);
         setReviewError("");
       }
     } catch (error) {
+      if (options?.signal?.aborted || isAbortError(error)) {
+        return result;
+      }
       if (courseEpochRef.current === epoch && rateSeqRef.current === seq) {
         setReviewError(errorMessage(error));
         setReviewErrorAttempt((count) => count + 1);
@@ -1640,6 +1673,15 @@ export function CourseWorkspace({
                     >
                       {reviewRetrying ? "Retrying…" : "Retry loading queue"}
                     </button>
+                    {reviewRetrying && (
+                      <button
+                        type="button"
+                        className="review-cancel-button"
+                        onClick={cancelReviewRetry}
+                      >
+                        Cancel retry
+                      </button>
+                    )}
                   </div>
                 )}
                 <ChunkErrorBoundary
@@ -1675,6 +1717,15 @@ export function CourseWorkspace({
                         onClick={() => void retryReviewQueue()}
                       >
                         {reviewRetrying ? "Retrying…" : "Retry loading queue"}
+                      </button>
+                    )}
+                    {enrolled && !needsVersionReview && reviewRetrying && (
+                      <button
+                        type="button"
+                        className="review-cancel-button"
+                        onClick={cancelReviewRetry}
+                      >
+                        Cancel retry
                       </button>
                     )}
                   </div>

@@ -1239,3 +1239,186 @@ describe("MyLearningView personal study dashboard", () => {
     expect(screen.queryByRole("link", { name: /daily review/i })).toBeNull();
   });
 });
+
+describe("MyLearningView study portfolio export", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  function stubDownload() {
+    const createObjectURL = vi.fn(() => "blob:portfolio");
+    const revokeObjectURL = vi.fn();
+    const originalCreate = URL.createObjectURL;
+    const originalRevoke = URL.revokeObjectURL;
+    Object.defineProperty(URL, "createObjectURL", {
+      configurable: true,
+      value: createObjectURL,
+    });
+    Object.defineProperty(URL, "revokeObjectURL", {
+      configurable: true,
+      value: revokeObjectURL,
+    });
+    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    let capturedAnchor: HTMLAnchorElement | null = null;
+    const originalAppend = document.body.append.bind(document.body);
+    vi.spyOn(document.body, "append").mockImplementation((...nodes) => {
+      for (const node of nodes) {
+        if (node instanceof HTMLAnchorElement) capturedAnchor = node;
+      }
+      originalAppend(...nodes);
+    });
+    return {
+      createObjectURL,
+      getAnchor: () => capturedAnchor as HTMLAnchorElement | null,
+      restore: () => {
+        Object.defineProperty(URL, "createObjectURL", {
+          configurable: true,
+          value: originalCreate,
+        });
+        Object.defineProperty(URL, "revokeObjectURL", {
+          configurable: true,
+          value: originalRevoke,
+        });
+      },
+    };
+  }
+
+  it("downloads a Markdown study portfolio with live-region feedback from existing props", async () => {
+    const user = userEvent.setup();
+    const stub = stubDownload();
+    try {
+      const { container } = render(
+        <MyLearningView
+          courses={courses}
+          enrollments={[
+            {
+              course_id: "cell-biology",
+              content_version: "0.3.0",
+              created_at: "2026-01-01T00:00:00Z",
+            },
+          ]}
+          learningSummary={{
+            "cell-biology": {
+              course_id: "cell-biology",
+              completed_lessons: 3,
+              total_lessons: 14,
+              due_cards: 4,
+              new_cards: 2,
+              scheduled_cards: 8,
+              total_cards: 14,
+              attempted_questions: 5,
+              total_questions: 20,
+              provisional_mastered_objectives: 2,
+              total_objectives: 6,
+              next_lesson_id: "cell-biology-4",
+              next_lesson_title: "Controls and confounders",
+            },
+          }}
+          bookmarks={["circuits"]}
+          hasSession
+          needsVersionReview={false}
+          curriculum={{
+            schema_version: "1.0",
+            description: "Portfolio export fixture.",
+            nodes: [],
+            pathways: [],
+            alignment_maps: [],
+            degree_tracks: [
+              {
+                id: "track-regen",
+                title: "Regenerative Medicine & Bioengineering",
+                goal: "Cell biology to biofabrication.",
+                non_credential_disclaimer: "Self-study planning track only.",
+                foundation_course_ids: ["cell-biology"],
+                core_course_ids: [],
+                advanced_or_queued_course_ids: [],
+                hands_on_projects: [],
+              },
+            ],
+          }}
+          pinnedTrackIds={["track-regen"]}
+        />,
+      );
+
+      const button = screen.getByRole("button", {
+        name: "Download portfolio (.md)",
+      });
+      await user.click(button);
+
+      expect(stub.createObjectURL).toHaveBeenCalledTimes(1);
+      const blob = (stub.createObjectURL.mock.calls[0] as unknown[])[0] as Blob;
+      expect(blob.type).toBe("text/markdown;charset=utf-8");
+      expect(stub.getAnchor()?.download).toBe(
+        "uniStemCourseSimulators-study-portfolio.md",
+      );
+
+      const status = container.querySelector(
+        ".portfolio-status",
+      ) as HTMLElement;
+      expect(status).toHaveAttribute("aria-live", "polite");
+      expect(status).toHaveAttribute("data-state", "downloaded");
+      expect(status).toHaveTextContent(
+        "Downloaded study portfolio as Markdown.",
+      );
+      expect(button).toHaveAttribute("data-downloaded", "");
+
+      const markdown = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsText(blob);
+      });
+      expect(markdown).toContain("# uniStemCourseSimulators — Study Portfolio");
+      expect(markdown).toContain("not an academic transcript");
+      expect(markdown).toContain("### Regenerative Medicine & Bioengineering");
+      expect(markdown).toContain(
+        "- **Reading progress:** 3 / 14 lessons marked read (21%)",
+      );
+      expect(markdown).toContain(
+        "- **Next lesson:** Controls and confounders (`cell-biology-4`)",
+      );
+      expect(markdown).toContain("## Bookmarked for later");
+      expect(markdown).toContain("- Circuits I (`circuits`)");
+    } finally {
+      stub.restore();
+    }
+  });
+
+  it("keeps a failure message in the live region when the download cannot be created", async () => {
+    const user = userEvent.setup();
+    const originalCreate = URL.createObjectURL;
+    Object.defineProperty(URL, "createObjectURL", {
+      configurable: true,
+      value: vi.fn(() => {
+        throw new Error("Blob blocked");
+      }),
+    });
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      const { container } = render(
+        <MyLearningView
+          courses={courses}
+          enrollments={[]}
+          bookmarks={[]}
+          hasSession
+          needsVersionReview={false}
+        />,
+      );
+      const button = screen.getByRole("button", {
+        name: "Download portfolio (.md)",
+      });
+      await user.click(button);
+      const status = container.querySelector(
+        ".portfolio-status",
+      ) as HTMLElement;
+      expect(status).toHaveAttribute("data-state", "failed");
+      expect(status).toHaveTextContent("Download failed");
+      expect(button).toHaveAttribute("data-failed", "");
+    } finally {
+      Object.defineProperty(URL, "createObjectURL", {
+        configurable: true,
+        value: originalCreate,
+      });
+    }
+  });
+});

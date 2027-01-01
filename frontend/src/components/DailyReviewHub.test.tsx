@@ -366,7 +366,12 @@ describe("DailyReviewHub cross-course spaced retrieval", () => {
     hideBtn.focus();
     expect(hideBtn).toHaveFocus();
     await user.keyboard("3");
-    expect(reviewSpy).toHaveBeenCalledWith("cryobiology", "cryo-due-1", "good");
+    expect(reviewSpy).toHaveBeenCalledWith(
+      "cryobiology",
+      "cryo-due-1",
+      "good",
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    );
     const nextCardHeading = await screen.findByRole("heading", {
       name: "Question for ms-new-1",
       level: 3,
@@ -387,7 +392,12 @@ describe("DailyReviewHub cross-course spaced retrieval", () => {
     await user.keyboard(" ");
     expect(screen.getByText("Answer for ms-new-1")).toBeInTheDocument();
     await user.keyboard("4");
-    expect(reviewSpy).toHaveBeenCalledWith("mass-spec", "ms-new-1", "easy");
+    expect(reviewSpy).toHaveBeenCalledWith(
+      "mass-spec",
+      "ms-new-1",
+      "easy",
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    );
     const caughtUpHeading = await screen.findByRole("heading", {
       name: /All active cards in this view are caught up/,
       level: 3,
@@ -746,7 +756,12 @@ describe("DailyReviewHub cross-course spaced retrieval", () => {
     await user.click(
       within(firstCardItem).getByRole("button", { name: /^Good:/ }),
     );
-    expect(reviewSpy).toHaveBeenCalledWith("cryobiology", "cryo-due-1", "good");
+    expect(reviewSpy).toHaveBeenCalledWith(
+      "cryobiology",
+      "cryo-due-1",
+      "good",
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    );
     const remainingHeading = await screen.findByRole("heading", {
       name: "Question for ms-new-1",
       level: 3,
@@ -1188,7 +1203,12 @@ describe("DailyReviewHub cross-course spaced retrieval", () => {
     dialog.removeAttribute("open");
     await user.keyboard("3");
     expect(reviewSpy).toHaveBeenCalledTimes(1);
-    expect(reviewSpy).toHaveBeenCalledWith("cryobiology", "cryo-due-1", "good");
+    expect(reviewSpy).toHaveBeenCalledWith(
+      "cryobiology",
+      "cryo-due-1",
+      "good",
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    );
   });
 
   it("exports visible filtered queue cards as Anki TSV and JSON via the existing persistent polite live region and disables export when 0 cards", async () => {
@@ -1586,5 +1606,226 @@ describe("DailyReviewHub cross-course spaced retrieval", () => {
     await user.click(focusToggle);
     expect(focusToggle).toHaveAttribute("aria-pressed", "true");
     expect(screen.queryByRole("alert")).toBeNull();
+  });
+});
+
+describe("DailyReviewHub review cancellation", () => {
+  function pendingReview() {
+    let resolveReview!: (value: CardReviewResult) => void;
+    let capturedSignal: AbortSignal | undefined;
+    const spy = vi
+      .spyOn(api, "reviewCard")
+      .mockImplementation((_courseId, _cardId, _rating, options) => {
+        capturedSignal = options?.signal;
+        return new Promise<CardReviewResult>((resolve) => {
+          resolveReview = resolve;
+        });
+      });
+    return {
+      spy,
+      getSignal: () => capturedSignal,
+      resolve: (value: CardReviewResult) => resolveReview(value),
+    };
+  }
+
+  it("cancels an in-flight rating, ignores the late settlement, and shows a neutral status", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(api, "dailyReviewQueue").mockResolvedValue(makeQueue());
+    const pending = pendingReview();
+
+    const { container } = render(
+      <DailyReviewHub
+        hasSession
+        courses={courses}
+        enrollments={enrollments}
+        curriculum={curriculum}
+      />,
+    );
+
+    await screen.findByText("Question for cryo-due-1");
+    await user.click(screen.getByRole("button", { name: "Reveal answer" }));
+    const controls = screen.getByRole("group", {
+      name: "Rate your recall for card cryo-due-1",
+    });
+    await user.click(within(controls).getByRole("button", { name: /^Good:/ }));
+    expect(pending.getSignal()?.aborted).toBe(false);
+
+    const cancelButton = screen.getByRole("button", {
+      name: "Cancel rating",
+    });
+    await user.click(cancelButton);
+
+    expect(pending.getSignal()?.aborted).toBe(true);
+    const status = container.querySelector(".review-hub-status") as HTMLElement;
+    expect(status).toHaveAttribute("data-state", "cancelled");
+    expect(status).toHaveTextContent("Rating cancelled. Nothing was saved.");
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Cancel rating" })).toBeNull();
+
+    // Optimistic queue state was never applied, so the card and counts stay intact
+    expect(screen.getByText("Question for cryo-due-1")).toBeInTheDocument();
+    const summary = screen.getByLabelText("Daily review summary");
+    expect(
+      within(summary).getByText("Due now").nextElementSibling,
+    ).toHaveTextContent("1");
+    expect(
+      screen.getByRole("progressbar", {
+        name: "Session progress: 0 of 2 active cards reviewed",
+      }),
+    ).toHaveAttribute("value", "0");
+
+    // A late settlement from the cancelled request must be ignored
+    await act(async () => {
+      pending.resolve({
+        card_id: "cryo-due-1",
+        lesson_id: "cryobiology-1",
+        rating: "good",
+        schedule: makeSchedule({ interval_days: 6, review_count: 2 }),
+      });
+    });
+    expect(status).toHaveAttribute("data-state", "cancelled");
+    expect(status).toHaveTextContent("Rating cancelled. Nothing was saved.");
+    expect(
+      within(summary).getByText("Due now").nextElementSibling,
+    ).toHaveTextContent("1");
+    expect(container.querySelector(".review-hub-status")).toBe(status);
+  });
+
+  it("cancels an in-flight rating with the Escape key", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(api, "dailyReviewQueue").mockResolvedValue(makeQueue());
+    const pending = pendingReview();
+
+    const { container } = render(
+      <DailyReviewHub
+        hasSession
+        courses={courses}
+        enrollments={enrollments}
+        curriculum={curriculum}
+      />,
+    );
+
+    await screen.findByText("Question for cryo-due-1");
+    await user.click(screen.getByRole("button", { name: "Reveal answer" }));
+    await user.click(
+      within(
+        screen.getByRole("group", {
+          name: "Rate your recall for card cryo-due-1",
+        }),
+      ).getByRole("button", { name: /^Hard:/ }),
+    );
+    expect(pending.getSignal()?.aborted).toBe(false);
+
+    await act(async () => {
+      fireEvent.keyDown(window, { key: "Escape" });
+    });
+
+    expect(pending.getSignal()?.aborted).toBe(true);
+    const status = container.querySelector(".review-hub-status") as HTMLElement;
+    expect(status).toHaveAttribute("data-state", "cancelled");
+    expect(status).toHaveTextContent("Rating cancelled. Nothing was saved.");
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("aborts an in-flight rating request when the hub unmounts", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(api, "dailyReviewQueue").mockResolvedValue(makeQueue());
+    const pending = pendingReview();
+
+    const { unmount } = render(
+      <DailyReviewHub
+        hasSession
+        courses={courses}
+        enrollments={enrollments}
+        curriculum={curriculum}
+      />,
+    );
+
+    await screen.findByText("Question for cryo-due-1");
+    await user.click(screen.getByRole("button", { name: "Reveal answer" }));
+    await user.click(
+      within(
+        screen.getByRole("group", {
+          name: "Rate your recall for card cryo-due-1",
+        }),
+      ).getByRole("button", { name: /^Easy:/ }),
+    );
+    expect(pending.getSignal()?.aborted).toBe(false);
+
+    unmount();
+    expect(pending.getSignal()?.aborted).toBe(true);
+  });
+
+  it("cancels a pending queue refresh without an error, ignores the late response, and reloads on demand", async () => {
+    const user = userEvent.setup();
+    let capturedSignal: AbortSignal | undefined;
+    let resolveRefresh!: (value: DailyReviewQueue) => void;
+    const queueSpy = vi
+      .spyOn(api, "dailyReviewQueue")
+      .mockResolvedValueOnce(makeQueue())
+      .mockImplementationOnce((options) => {
+        capturedSignal = options?.signal;
+        return new Promise<DailyReviewQueue>((resolve, reject) => {
+          resolveRefresh = resolve;
+          options?.signal?.addEventListener("abort", () => {
+            reject(new DOMException("Aborted", "AbortError"));
+          });
+        });
+      })
+      .mockResolvedValueOnce(
+        makeQueue({
+          counts: { due: 0, new: 0, upcoming: 0 },
+          due: [],
+          new: [],
+        }),
+      );
+
+    render(
+      <DailyReviewHub
+        hasSession
+        courses={courses}
+        enrollments={enrollments}
+        curriculum={curriculum}
+      />,
+    );
+
+    await screen.findByText("Question for cryo-due-1");
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Course" }),
+      "mass-spec",
+    );
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Loading your daily review queue…",
+    );
+    expect(capturedSignal?.aborted).toBe(false);
+
+    await user.click(screen.getByRole("button", { name: "Cancel loading" }));
+    expect(capturedSignal?.aborted).toBe(true);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Queue refresh cancelled. Your review queue was not changed.",
+    );
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.queryByText("Question for cryo-due-1")).toBeNull();
+
+    // A late settlement of the aborted refresh must not re-render a queue
+    await act(async () => {
+      resolveRefresh(makeQueue());
+    });
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Queue refresh cancelled. Your review queue was not changed.",
+    );
+    expect(screen.queryByText("Question for cryo-due-1")).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "Reload queue" }));
+    expect(
+      await screen.findByText(
+        /No retrieval cards match the current course/,
+        {},
+        { timeout: 5000 },
+      ),
+    ).toBeInTheDocument();
+    expect(queueSpy).toHaveBeenCalledTimes(3);
+    expect(screen.queryByText(/Queue refresh cancelled/)).toBeNull();
+    expect(screen.getByLabelText("Daily review summary")).toBeInTheDocument();
   });
 });

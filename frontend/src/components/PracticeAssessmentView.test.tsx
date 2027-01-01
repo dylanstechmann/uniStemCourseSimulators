@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { api } from "../api";
@@ -280,6 +280,232 @@ describe("public cumulative practice set", () => {
     expect(alert).toHaveTextContent("Practice set temporarily unavailable");
     expect(
       screen.getByRole("heading", { name: "Practice set", level: 2 }),
+    ).toBeInTheDocument();
+  });
+});
+
+const multiQuestionPracticeSet: PracticeAssessment = {
+  ...practiceSet,
+  points: 3,
+  questions: [
+    practiceSet.questions[0],
+    {
+      id: "dilution-factor",
+      type: "numeric",
+      prompt: "Compute the dilution factor for the sample.",
+      options: [],
+      points: 1,
+      learning_objective_ids: ["dilution"],
+      assessment_role: "formative",
+    },
+    {
+      id: "evidence-select",
+      type: "multiple_select",
+      prompt: "Select every valid evidence source.",
+      options: ["Replicate", "Anecdote"],
+      selection: "multiple",
+      points: 1,
+      learning_objective_ids: ["evidence"],
+      assessment_role: "formative",
+    },
+  ],
+};
+
+function renderPracticeView(attempts: Attempt[] = [], onSubmit = vi.fn()) {
+  return render(
+    <PracticeAssessmentView
+      courseId="cell-biology"
+      assessmentId="week-8-review"
+      enabled
+      attempts={attempts}
+      onSubmit={onSubmit}
+      onAppeal={vi.fn()}
+      onClose={vi.fn()}
+    />,
+  );
+}
+
+describe("practice set filters", () => {
+  beforeEach(() => {
+    vi.spyOn(api, "practiceAssessment").mockResolvedValue(
+      multiQuestionPracticeSet,
+    );
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("filters by prompt text and objective ids, reports the visible count, and exposes labelled controls", async () => {
+    const user = userEvent.setup();
+    renderPracticeView();
+
+    await screen.findByRole("heading", {
+      name: multiQuestionPracticeSet.title,
+    });
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Showing all 3 questions",
+    );
+    expect(
+      screen.getByRole("searchbox", { name: "Search practice questions" }),
+    ).toBeInTheDocument();
+    const typeSelect = screen.getByRole("combobox", {
+      name: "Question type",
+    });
+    // Only question types present in the set are offered
+    expect(
+      within(typeSelect).getByRole("option", { name: "All question types" }),
+    ).toBeInTheDocument();
+    expect(
+      within(typeSelect).getByRole("option", { name: "Single choice" }),
+    ).toBeInTheDocument();
+    expect(
+      within(typeSelect).getByRole("option", { name: "Numeric" }),
+    ).toBeInTheDocument();
+    expect(
+      within(typeSelect).getByRole("option", { name: "Multiple select" }),
+    ).toBeInTheDocument();
+    expect(
+      within(typeSelect).queryByRole("option", { name: "Graph" }),
+    ).toBeNull();
+
+    await user.type(
+      screen.getByRole("searchbox", { name: "Search practice questions" }),
+      "vehicle",
+    );
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Showing 1 of 3 questions",
+    );
+    expect(
+      screen.getByRole("heading", { name: "Question 1 of 3" }),
+    ).toBeVisible();
+    expect(screen.getByText("Question 2 of 3")).not.toBeVisible();
+    expect(
+      screen.getByRole("button", { name: "Clear filters" }),
+    ).toBeInTheDocument();
+  });
+
+  it("matches learning objective ids, filters by question type, clears filters, and restores focus", async () => {
+    const user = userEvent.setup();
+    renderPracticeView();
+    await screen.findByRole("heading", {
+      name: multiQuestionPracticeSet.title,
+    });
+
+    const search = screen.getByRole("searchbox", {
+      name: "Search practice questions",
+    });
+    // "controls" is a learning objective id, not part of any prompt
+    await user.type(search, "controls");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Showing 1 of 3 questions",
+    );
+    expect(
+      screen.getByRole("heading", { name: "Question 1 of 3" }),
+    ).toBeVisible();
+
+    await user.click(screen.getByRole("button", { name: "Clear filters" }));
+    expect(search).toHaveValue("");
+    expect(search).toHaveFocus();
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Showing all 3 questions",
+    );
+
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Question type" }),
+      "multiple_select",
+    );
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Showing 1 of 3 questions",
+    );
+    expect(
+      screen.getByRole("heading", { name: "Question 3 of 3" }),
+    ).toBeVisible();
+    expect(
+      screen.queryByRole("heading", { name: "Question 1 of 3" }),
+    ).toBeNull();
+  });
+
+  it("shows an empty-result message and no questions when nothing matches", async () => {
+    const user = userEvent.setup();
+    const { container } = renderPracticeView();
+    await screen.findByRole("heading", {
+      name: multiQuestionPracticeSet.title,
+    });
+
+    await user.type(
+      screen.getByRole("searchbox", { name: "Search practice questions" }),
+      "zzz-nothing",
+    );
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Showing 0 of 3 questions",
+    );
+    expect(
+      screen.getByText(
+        /No practice questions match the current filters\. Clear filters to review all 3 questions\./,
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryAllByRole("heading", { level: 3 })).toHaveLength(0);
+    // Items stay mounted (answers preserved) but are hidden from assistive tech
+    expect(
+      container.querySelectorAll(".practice-set-item[hidden]"),
+    ).toHaveLength(3);
+  });
+
+  it("toggles the unattempted-only filter with aria-pressed and keeps attempts out of hidden questions", async () => {
+    const user = userEvent.setup();
+    renderPracticeView([attempt]);
+    await screen.findByRole("heading", {
+      name: multiQuestionPracticeSet.title,
+    });
+
+    const toggle = screen.getByRole("button", { name: "Unattempted only" });
+    expect(toggle).toHaveAttribute("aria-pressed", "false");
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Showing 2 of 3 questions",
+    );
+    expect(
+      screen.queryByRole("heading", { name: "Question 1 of 3" }),
+    ).toBeNull();
+    expect(
+      screen.getByRole("heading", { name: "Question 2 of 3" }),
+    ).toBeVisible();
+
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Showing all 3 questions",
+    );
+  });
+
+  it("keeps submitting practice attempts working while a filter is applied", async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn().mockResolvedValue(attempt);
+    renderPracticeView([], onSubmit);
+    await screen.findByRole("heading", {
+      name: multiQuestionPracticeSet.title,
+    });
+
+    await user.type(
+      screen.getByRole("searchbox", { name: "Search practice questions" }),
+      "vehicle",
+    );
+    await user.click(screen.getByRole("radio", { name: "Vehicle" }));
+    await user.click(
+      screen.getByRole("button", { name: "Submit practice response" }),
+    );
+    expect(onSubmit).toHaveBeenCalledWith(
+      "control-check",
+      0,
+      undefined,
+      undefined,
+    );
+    expect(
+      await screen.findByText(
+        "Correct result. Reasoning has not been assessed.",
+      ),
     ).toBeInTheDocument();
   });
 });
