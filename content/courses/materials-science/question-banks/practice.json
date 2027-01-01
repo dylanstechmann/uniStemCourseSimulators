@@ -4506,6 +4506,1526 @@
           "2026-12-28 (0.5.0): Wave 20D-2 original synthetic materials science four-criterion structured analytic-rubric item authored with AI assistance; all materials and candidate lots are synthetic fictional teaching constructions; no external problem, code or dataset imported."
         ]
       }
+    },
+    {
+      "id": "materials-science-15:tight-binding-bandwidth",
+      "type": "numeric",
+      "prompt": "For a fictional one-dimensional nearest-neighbor tight-binding chain with hopping energy t = 0.50 eV and dispersion E(k) = E0 − 2t cos(ka), what is the allowed band width 4t in eV? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-15-objective-2"
+      ],
+      "feedback": {
+        "hint": "Band width spans E(π/a) − E(0) = 4t; do not use the single-neighbor shift 2t.",
+        "solution": "The maximum at ka = π is E0 + 2t and the minimum at ka = 0 is E0 − 2t, so the width is 4t = 4 × 0.50 = 2.00 eV.",
+        "lesson_ids": [
+          "materials-science-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-15 numeric practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional one-dimensional nearest-neighbor tight-binding chain has hopping energy t = 0.35 eV and dispersion E(k) = E0 − 2t cos(ka). What is its band width 4t in eV? Enter the number only.",
+            "solution_spec": {
+              "answer": 1.4,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate the span from E0 − 2t at k = 0 to E0 + 2t at k = π/a.",
+              "solution": "The bandwidth is 4t = 4 × 0.35 = 1.40 eV.",
+              "lesson_ids": [
+                "materials-science-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-science-15:zone-boundary-wavevector",
+      "type": "numeric",
+      "prompt": "A fictional one-dimensional tight-binding crystal has lattice constant a = 0.40 nm. What is the magnitude of the first Brillouin-zone boundary wavevector π/a in nm⁻¹? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-15-objective-1"
+      ],
+      "feedback": {
+        "hint": "The first zone boundary lies at k = ±π/a, so divide π by the lattice constant in nanometres.",
+        "solution": "k_zone = π/a = π/0.40 = 7.85398 nm⁻¹ in the synthetic chain.",
+        "lesson_ids": [
+          "materials-science-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-15 numeric practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 7.853981633974483,
+        "unit": "",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional one-dimensional tight-binding crystal has lattice constant a = 0.50 nm. What is the magnitude of the first Brillouin-zone boundary wavevector π/a in nm⁻¹? Enter the number only.",
+            "solution_spec": {
+              "answer": 6.283185307179586,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide π by the stipulated lattice constant a = 0.50 nm.",
+              "solution": "k_zone = π/0.50 = 6.28319 nm⁻¹.",
+              "lesson_ids": [
+                "materials-science-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-science-15:group-velocity",
+      "type": "numeric",
+      "prompt": "A fictional one-dimensional tight-binding chain has hopping t = 0.50 eV, lattice constant a = 0.40 nm and dispersion E(k) = E0 − 2t cos(ka). Using ħ = 1.0546×10⁻³⁴ J·s and 1 eV = 1.602×10⁻¹⁹ J, what is the group velocity magnitude |v_g| = |(1/ħ)dE/dk| at ka = π/2 in m/s? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-15-objective-2"
+      ],
+      "feedback": {
+        "hint": "Differentiate E(k) = E0 − 2t cos(ka): v_g = (2ta/ħ) sin(ka), and sin(π/2) = 1.",
+        "solution": "Converting t gives 0.50 × 1.602×10⁻¹⁹ = 8.01×10⁻²⁰ J; then |v_g| = 2(8.01×10⁻²⁰)(0.40×10⁻⁹)/(1.0546×10⁻³⁴) ≈ 6.076×10⁵ m/s.",
+        "lesson_ids": [
+          "materials-science-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-15 numeric practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 607623.7435994691,
+        "unit": "",
+        "tolerance": 100.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional one-dimensional tight-binding chain has hopping t = 0.40 eV, lattice constant a = 0.35 nm and dispersion E(k) = E0 − 2t cos(ka). Using ħ = 1.0546×10⁻³⁴ J·s and 1 eV = 1.602×10⁻¹⁹ J, what is |v_g| = |(1/ħ)dE/dk| at ka = π/2 in m/s? Enter the number only.",
+            "solution_spec": {
+              "answer": 425336.6205196282,
+              "unit": "",
+              "tolerance": 100.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "At ka = π/2 the sine factor is one, so evaluate 2ta/ħ after converting t from eV to joules.",
+              "solution": "With t = 6.408×10⁻²⁰ J and a = 0.35×10⁻⁹ m, |v_g| = 2(6.408×10⁻²⁰)(0.35×10⁻⁹)/(1.0546×10⁻³⁴) ≈ 4.253×10⁵ m/s.",
+              "lesson_ids": [
+                "materials-science-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-science-15:effective-mass-ratio",
+      "type": "numeric",
+      "prompt": "For a fictional one-dimensional tight-binding chain with t = 0.50 eV, a = 0.40 nm, ħ = 1.0546×10⁻³⁴ J·s, 1 eV = 1.602×10⁻¹⁹ J and m_e = 9.109×10⁻³¹ kg, what is the band-bottom effective mass m* = ħ²/(2ta²) at k = 0 expressed in free-electron masses m_e? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-15-objective-2"
+      ],
+      "feedback": {
+        "hint": "Use the curvature at k = 0, where d²E/dk² = 2ta²; convert t to joules and include the square of a.",
+        "solution": "m* = (1.0546×10⁻³⁴)² / [2(0.50×1.602×10⁻¹⁹)(0.40×10⁻⁹)²] = 4.339×10⁻³¹ kg = 0.4763 m_e.",
+        "lesson_ids": [
+          "materials-science-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-15 numeric practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.47634579689538914,
+        "unit": "",
+        "tolerance": 0.0005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional one-dimensional tight-binding chain has t = 0.35 eV, a = 0.45 nm, ħ = 1.0546×10⁻³⁴ J·s, 1 eV = 1.602×10⁻¹⁹ J and m_e = 9.109×10⁻³¹ kg. What is the band-bottom effective mass m* = ħ²/(2ta²) at k = 0 in units of m_e? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.5376742681006158,
+              "unit": "",
+              "tolerance": 0.0005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate ħ²/(2ta²) with t converted to joules and divide by the free-electron mass m_e.",
+              "solution": "Using t = 5.607×10⁻²⁰ J and a = 0.45×10⁻⁹ m gives m* = 4.898×10⁻³¹ kg = 0.5377 m_e.",
+              "lesson_ids": [
+                "materials-science-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-science-15:2d-corner-energy",
+      "type": "numeric",
+      "prompt": "A fictional two-dimensional square nearest-neighbor tight-binding lattice with hopping t = 0.40 eV has dispersion E(kx,ky) = E0 − 2t[cos(kx a) + cos(ky a)]. What is the energy offset E(π/a, π/a) − E0 at the square-zone corner in eV? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-15-objective-2"
+      ],
+      "feedback": {
+        "hint": "At the corner kx a = ky a = π, each cosine equals −1, so each term contributes +2t.",
+        "solution": "E(π/a, π/a) − E0 = −2t(−1 − 1) = 4t = 4 × 0.40 = 1.60 eV.",
+        "lesson_ids": [
+          "materials-science-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-15 numeric practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1.6,
+        "unit": "",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional two-dimensional square tight-binding lattice with hopping t = 0.30 eV has dispersion E(kx,ky) = E0 − 2t[cos(kx a) + cos(ky a)]. What is E(π/a, π/a) − E0 in eV? Enter the number only.",
+            "solution_spec": {
+              "answer": 1.2,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "At the square-zone corner both cosines are −1, giving an offset of +4t.",
+              "solution": "The corner offset is 4t = 4 × 0.30 = 1.20 eV.",
+              "lesson_ids": [
+                "materials-science-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-science-15:bloch-wave-form",
+      "type": "single_choice",
+      "prompt": "Which statement correctly expresses Bloch's theorem for a fictional electron in a crystalline lattice with translation vector R and reciprocal lattice vector G?",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-15-objective-1"
+      ],
+      "feedback": {
+        "hint": "Recall that a Bloch state combines a plane-wave phase e^{ik·R} with a cell-periodic function u_nk(r).",
+        "solution": "Bloch's theorem gives ψ_nk(r + R) = e^{ik·R} ψ_nk(r) and ψ_nk(r) = e^{ik·r}u_nk(r) with u_nk(r + R) = u_nk(r); k is defined modulo reciprocal lattice vectors G.",
+        "lesson_ids": [
+          "materials-science-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-15 decision practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "ψ_nk(r + R) = e^{ik·R} ψ_nk(r), equivalently ψ_nk(r) = e^{ik·r} u_nk(r) with u_nk periodic in R.",
+        "ψ_nk(r + R) = ψ_nk(r) for every k, so crystal momentum is always identically zero.",
+        "ψ_nk(r) = e^{ik·r} with no lattice-periodic modulation for any periodic crystal potential.",
+        "ψ_nk(r + G) = e^{ik·R} ψ_nk(r), directly coupling reciprocal translations to real-space phase."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "materials-science-15:zone-boundary-gap",
+      "type": "single_choice",
+      "prompt": "In the nearly-free-electron picture of a fictional one-dimensional crystal, why does an avoided crossing at the Brillouin-zone boundary k = ±π/a open a band gap?",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-15-objective-3"
+      ],
+      "feedback": {
+        "hint": "At k = π/a the waves e^{ikx} and e^{-ikx} are degenerate; ask what a periodic potential component V_G does to that pair.",
+        "solution": "The periodic potential component V_G couples the degenerate ±π/a plane waves into cos(πx/a) and sin(πx/a) standing waves with different electrostatic energies, opening a zone-boundary gap near 2|V_G|.",
+        "lesson_ids": [
+          "materials-science-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-15 decision practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Because the free-electron kinetic energy vanishes at every zone boundary regardless of the lattice potential.",
+        "A nonzero Fourier component of the periodic potential mixes the degenerate forward and backward traveling waves at the zone boundary, splitting them into standing waves of different energy.",
+        "Because electron spin flips at the zone boundary and removes all states from the Brillouin zone.",
+        "Because the reciprocal lattice vector G = 0 couples each plane wave only to itself, shifting its energy without mixing."
+      ],
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "materials-science-15:zone-edge-effective-mass",
+      "type": "single_choice",
+      "prompt": "For a fictional one-dimensional tight-binding chain E(k) = E0 − 2t cos(ka) with t > 0, what are the curvature at the zone boundary k = π/a and its carrier interpretation?",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-15-objective-2",
+        "materials-science-15-objective-3"
+      ],
+      "feedback": {
+        "hint": "Differentiate E(k) twice: the cosine at ka = π equals −1, and negative curvature corresponds to a negative effective mass near a band top.",
+        "solution": "At k = π/a, cos(ka) = −1, so d²E/dk² = 2ta² cos(ka) = −2ta² and m* = −ħ²/(2ta²); a missing electron near the band top behaves as a hole with positive effective mass.",
+        "lesson_ids": [
+          "materials-science-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-15 decision practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "d²E/dk² = +2ta² > 0, so m* = +ħ²/(2ta²) is positive and electron-like at the band maximum.",
+        "d²E/dk² = 0 exactly, so the effective mass is zero while the group velocity remains nonzero.",
+        "d²E/dk² = −2ta² < 0, so m* = −ħ²/(2ta²) is negative, describing hole-like response near the band maximum.",
+        "d²E/dk² = +2ta² > 0 at k = π/a and vanishes at k = 0, reversing the usual band-edge signs."
+      ],
+      "solution_spec": {
+        "answer": 2
+      }
+    },
+    {
+      "id": "materials-science-15:tight-binding-model-limits",
+      "type": "multiple_select",
+      "prompt": "Which statements about the synthetic single-band nearest-neighbor tight-binding model and Bloch dispersion are valid? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "materials-science-15-objective-1",
+        "materials-science-15-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate reciprocal-space periodicity and curvature facts from claims that a one-parameter toy band predicts all real material properties.",
+        "solution": "Bloch states are periodic in k modulo reciprocal lattice vectors; group velocity vanishes at band edges while curvature sets a finite effective mass; the nearest-neighbor single-band model omits interactions, additional orbitals, longer-range hopping and scattering, so it cannot predict every real bandgap or mobility.",
+        "lesson_ids": [
+          "materials-science-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-15 evidence practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "E(k) is periodic in reciprocal space under k → k + G for reciprocal lattice vector G, so the first Brillouin zone carries the distinct crystal-momentum labels.",
+        "A nearest-neighbor bandwidth 4t uniquely predicts the measured bandgap and carrier mobility of every real semiconductor.",
+        "The group velocity vanishes at both k = 0 and k = ±π/a even though the band-edge effective mass remains finite there.",
+        "Bloch and tight-binding calculations are single-particle idealizations that omit electron–electron interactions, multi-orbital mixing and electron–phonon scattering unless added separately."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "materials-science-15:symbolic-band-edge-effective-mass",
+      "type": "symbolic",
+      "prompt": "For a fictional one-dimensional nearest-neighbor tight-binding chain E(k) = E0 − 2t cos(ka), enter a symbolic expression for the band-bottom effective mass m* at k = 0 in terms of ħ (entered as hbar), hopping t, and lattice constant a, using m* = ħ²/(d²E/dk²).",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-15-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "hbar**2 / (2 * t * a**2)",
+        "variables": [
+          "hbar",
+          "t",
+          "a"
+        ],
+        "assumptions": {
+          "hbar": {
+            "positive": true
+          },
+          "t": {
+            "positive": true
+          },
+          "a": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Differentiate twice at k = 0 to get d²E/dk² = 2ta², then substitute into m* = ħ²/(d²E/dk²).",
+        "solution": "At k = 0 the curvature is 2ta², so m* = hbar**2 / (2 * t * a**2).",
+        "lesson_ids": [
+          "materials-science-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-15 symbolic practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "materials-science-15:graph-tight-binding-dispersion",
+      "type": "graph",
+      "prompt": "Using the synthetic one-dimensional tight-binding energy replicates below for a fictional chain with E(k) = E0 − 2t cos(ka), E0 = 0 eV, t = 0.50 eV and lattice constant a = 0.40 nm, compute each normalized wavevector's mean energy E and plot the three (ka/π, E) coordinates at ka/π = 0, 0.5 and 1.0.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Normalized wavevector ka/π (dimensionless)",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y_axis": {
+          "label": "Mean tight-binding energy E (eV)",
+          "minimum": -1.5,
+          "maximum": 1.5
+        },
+        "points": [
+          {
+            "id": "ka_0",
+            "label": "ka/π = 0 (Γ)"
+          },
+          {
+            "id": "ka_0p5",
+            "label": "ka/π = 0.5 (mid-zone)"
+          },
+          {
+            "id": "ka_1",
+            "label": "ka/π = 1.0 (zone boundary)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "ka_0",
+            "x": 0.0,
+            "values": [
+              -1.02,
+              -1.0,
+              -0.98
+            ]
+          },
+          {
+            "id": "ka_0p5",
+            "x": 0.5,
+            "values": [
+              -0.03,
+              0.0,
+              0.03
+            ]
+          },
+          {
+            "id": "ka_1",
+            "x": 1.0,
+            "values": [
+              0.98,
+              1.0,
+              1.02
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "materials-science-15-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "ka_0",
+            "x": 0.0,
+            "y": -1.0,
+            "x_tolerance": 0.0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "ka_0p5",
+            "x": 0.5,
+            "y": 0.0,
+            "x_tolerance": 0.0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "ka_1",
+            "x": 1.0,
+            "y": 1.0,
+            "x_tolerance": 0.0,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "ka_0_x",
+            "criterion": "Zone-center normalized wavevector coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The band bottom is plotted at ka/π = 0."
+            ]
+          },
+          {
+            "id": "ka_0_y",
+            "criterion": "Zone-center mean tight-binding energy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [-1.02, -1.00, -0.98] average to E = -1.00 eV = E0 − 2t."
+            ]
+          },
+          {
+            "id": "ka_0p5_x",
+            "criterion": "Mid-zone normalized wavevector coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The mid-zone point is plotted at ka/π = 0.5."
+            ]
+          },
+          {
+            "id": "ka_0p5_y",
+            "criterion": "Mid-zone mean tight-binding energy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [-0.03, 0.00, 0.03] average to E = 0.00 eV where cos(π/2) = 0."
+            ]
+          },
+          {
+            "id": "ka_1_x",
+            "criterion": "Zone-boundary normalized wavevector coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The band maximum is plotted at ka/π = 1.0."
+            ]
+          },
+          {
+            "id": "ka_1_y",
+            "criterion": "Zone-boundary mean tight-binding energy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.98, 1.00, 1.02] average to E = +1.00 eV = E0 + 2t."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three synthetic energy replicates at each normalized wavevector and check E = -2t cos(ka) with 2t = 1.00 eV.",
+        "solution": "The mean energies are -1.00 eV at ka/π = 0, 0.00 eV at ka/π = 0.5 and +1.00 eV at ka/π = 1.0, tracing the cosine tight-binding band with bandwidth 2.00 eV.",
+        "lesson_ids": [
+          "materials-science-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-15 graph practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "materials-science-15:tight-binding-bloch-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion synthetic tight-binding and Bloch-band audit for a fictional one-dimensional chain with E0 = 0 eV, t = 0.50 eV, a = 0.40 nm and its two-dimensional square analogue with t2 = 0.40 eV.",
+      "response_fields": [
+        {
+          "id": "bandwidth_and_zone",
+          "type": "single_choice",
+          "prompt": "For the fictional one-dimensional chain with t = 0.50 eV and a = 0.40 nm, which pair gives the bandwidth and first-zone-boundary wavevector magnitude?",
+          "options": [
+            "Bandwidth 4t = 2.00 eV and |k_zone| = π/a = 7.854 nm⁻¹",
+            "Bandwidth 2t = 1.00 eV and |k_zone| = 2π/a = 15.71 nm⁻¹",
+            "Bandwidth 4t = 2.00 eV and |k_zone| = a/π = 0.1273 nm⁻¹",
+            "Bandwidth t = 0.50 eV and |k_zone| = π/(2a) = 3.927 nm⁻¹"
+          ],
+          "points": 1
+        },
+        {
+          "id": "velocity_and_mass",
+          "type": "single_choice",
+          "prompt": "For the same fictional chain with t = 0.50 eV, a = 0.40 nm, ħ = 1.0546×10⁻³⁴ J·s and 1 eV = 1.602×10⁻¹⁹ J, which statement correctly reports the group velocity and effective mass?",
+          "options": [
+            "v_g is 6.076×10⁵ m/s at k = 0 and vanishes at ka = π/2; m* is negative at k = 0.",
+            "v_g vanishes at k = 0 and at ka = π, reaches 6.076×10⁵ m/s at ka = π/2, while m* ≈ +0.476 m_e at k = 0 and diverges where curvature vanishes at ka = π/2.",
+            "v_g is constant at 6.076×10⁵ m/s across the whole zone and m* = +0.476 m_e everywhere.",
+            "v_g vanishes at k = 0 and equals 6.076×10⁵ m/s at ka = π, with m* = 0 at the zone boundary."
+          ],
+          "points": 1
+        },
+        {
+          "id": "twod_corner_and_gap_origin",
+          "type": "single_choice",
+          "prompt": "For the fictional 2D square tight-binding lattice with t2 = 0.40 eV, what is E(π/a, π/a) − E0, and what opens a band gap at a zone boundary?",
+          "options": [
+            "The 2D corner energy offset is -4t2 = -1.60 eV because both cosines equal +1, and a gap opens when the hopping t is set to zero.",
+            "The 2D corner energy offset is 0 eV because the two cosine terms cancel, and gaps arise only from electron spin.",
+            "The 2D corner energy offset is +4t2 = +1.60 eV; a periodic potential mixes degenerate ± zone-boundary waves into standing waves split by a band gap.",
+            "The 2D corner energy offset is +2t2 = +0.80 eV, and band gaps are simply the single-band tight-binding bandwidth 4t."
+          ],
+          "points": 1
+        },
+        {
+          "id": "tight_binding_boundary",
+          "type": "single_choice",
+          "prompt": "Which statement respects the synthetic model boundary after these tight-binding and Bloch calculations?",
+          "options": [
+            "The computed bandwidth and effective mass qualify a real semiconductor for device fabrication and reliability sign-off.",
+            "The 0.476 m_e mass is a measured cyclotron mass suitable for foundry process control.",
+            "The single-band nearest-neighbor model is exact for every crystal because reciprocal space is periodic.",
+            "The values come from a nearest-neighbor single-band synthetic teaching model; longer-range hoppings, DFT band structure, many-body effects, transport scattering and any device qualification remain outside this package."
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "materials-science-15-objective-1",
+        "materials-science-15-objective-2",
+        "materials-science-15-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "bandwidth_and_zone",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "velocity_and_mass",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "twod_corner_and_gap_origin",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "tight_binding_boundary",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "bandwidth_and_zone",
+            "criterion": "Computes the 1D tight-binding bandwidth 4t = 2.00 eV and zone-boundary wavevector π/a = 7.854 nm⁻¹.",
+            "points": 1,
+            "evidence": [
+              "4t = 4 × 0.50 = 2.00 eV",
+              "|k_zone| = π/0.40 = 7.854 nm⁻¹"
+            ]
+          },
+          {
+            "id": "velocity_and_mass",
+            "criterion": "Distinguishes vanishing group velocity at band edges from maximum velocity at ka = π/2 and reports positive band-bottom mass 0.476 m_e with divergence at zero curvature.",
+            "points": 1,
+            "evidence": [
+              "v_g = (2ta/ħ) sin(ka) vanishes at ka = 0 and π and peaks at 6.076×10⁵ m/s at ka = π/2",
+              "m* = ħ²/(2ta² cos(ka)) = +0.476 m_e at k = 0 and diverges at ka = π/2"
+            ]
+          },
+          {
+            "id": "twod_corner_and_gap_origin",
+            "criterion": "Computes the 2D corner offset +4t2 = +1.60 eV and attributes zone-boundary gaps to periodic-potential mixing of degenerate waves.",
+            "points": 1,
+            "evidence": [
+              "E(π/a, π/a) − E0 = +4(0.40) = +1.60 eV",
+              "Bragg/zone-boundary mixing splits standing waves by approximately 2|V_G|"
+            ]
+          },
+          {
+            "id": "tight_binding_boundary",
+            "criterion": "Keeps the synthetic nearest-neighbor single-band model boundary and excludes real-material qualification or fabrication claims.",
+            "points": 1,
+            "evidence": [
+              "No DFT/many-body or transport-scattering evidence is present",
+              "No process recipe, device qualification, compliance or material approval"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check the four criteria separately: band width 4t and zone boundary π/a; velocity and curvature at band edges; 2D corner sign and gap origin; then state the tight-binding model boundary.",
+        "solution": "The audit yields bandwidth 2.00 eV and |k_zone| = 7.854 nm⁻¹, v_g = 0 at band edges with 6.076×10⁵ m/s at ka = π/2, m* = +0.476 m_e at k = 0 and divergence at ka = π/2, 2D corner +1.60 eV with zone-boundary gap from periodic-potential mixing, and explicit single-band synthetic model limits.",
+        "lesson_ids": [
+          "materials-science-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-15 structured analytic-rubric practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "materials-science-16:symmetric-depletion-width",
+      "type": "numeric",
+      "prompt": "For a fictional symmetric abrupt p–n junction with Na = Nd = 1.0×10²² m⁻³, permittivity εs = 1.0×10⁻¹⁰ F/m, built-in potential Vbi = 0.80 V and q = 1.602×10⁻¹⁹ C, use the depletion approximation to compute the total depletion width W = 2√(εs Vbi/(qN)) in nm. Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-16-objective-1"
+      ],
+      "feedback": {
+        "hint": "Use the symmetric result W = 2√(εs Vbi/(qN)) with N = Na = Nd, then convert metres to nanometres.",
+        "solution": "εs Vbi/(qN) = (1.0×10⁻¹⁰ × 0.80)/(1.602×10⁻¹⁹ × 1.0×10²²) = 4.9938×10⁻¹⁴ m², so W = 2√(4.9938×10⁻¹⁴) = 4.469×10⁻⁷ m = 446.9 nm.",
+        "lesson_ids": [
+          "materials-science-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-16 numeric practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 446.9343487693273,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional symmetric abrupt p–n junction has Na = Nd = 1.5×10²² m⁻³, permittivity εs = 1.2×10⁻¹⁰ F/m, built-in potential Vbi = 0.60 V and q = 1.602×10⁻¹⁹ C. Compute the total depletion width W = 2√(εs Vbi/(qN)) in nm. Enter the number only.",
+            "solution_spec": {
+              "answer": 346.1938579263323,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 2√(εs Vbi/(qN)) with N = 1.5×10²² m⁻³ and convert metres to nanometres.",
+              "solution": "εs Vbi/(qN) = (1.2×10⁻¹⁰ × 0.60)/(1.602×10⁻¹⁹ × 1.5×10²²) = 2.9963×10⁻¹⁴ m², so W = 2√(2.9963×10⁻¹⁴) = 3.462×10⁻⁷ m = 346.2 nm.",
+              "lesson_ids": [
+                "materials-science-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-science-16:built-in-potential",
+      "type": "numeric",
+      "prompt": "A fictional symmetric p–n junction has Na = Nd = 1.0×10²² m⁻³, intrinsic carrier density ni = 1.0×10¹⁶ m⁻³ and thermal voltage kBT/q = 0.025 V. Using Vbi = (kBT/q) ln(Na Nd/ni²), what is Vbi in V? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-16-objective-1"
+      ],
+      "feedback": {
+        "hint": "Compute Na Nd/ni² = 10¹² and take the natural logarithm ln(10¹²), not log₁₀.",
+        "solution": "Vbi = 0.025 × ln(10¹²) = 0.025 × 27.63102 = 0.690776 V.",
+        "lesson_ids": [
+          "materials-science-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-16 numeric practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.6907755278982137,
+        "unit": "",
+        "tolerance": 0.0005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional symmetric p–n junction has Na = 2.0×10²² m⁻³, Nd = 5.0×10²¹ m⁻³, ni = 2.0×10¹⁶ m⁻³ and kBT/q = 0.026 V. Using Vbi = (kBT/q) ln(Na Nd/ni²), what is Vbi in V? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.6823628956250251,
+              "unit": "",
+              "tolerance": 0.0005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute Na Nd = 1.0×10⁴⁴ and ni² = 4.0×10³², then multiply the natural logarithm of the ratio by 0.026 V.",
+              "solution": "The ratio is 1.0×10⁴⁴/4.0×10³² = 2.5×10¹¹, so Vbi = 0.026 × ln(2.5×10¹¹) = 0.026 × 26.2446 = 0.682363 V.",
+              "lesson_ids": [
+                "materials-science-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-science-16:depletion-capacitance",
+      "type": "numeric",
+      "prompt": "For a fictional symmetric step junction with Na = Nd = 1.0×10²² m⁻³, εs = 1.0×10⁻¹⁰ F/m, Vbi = 0.80 V and q = 1.602×10⁻¹⁹ C, compute the small-signal depletion capacitance per unit area C′ = εs/W = ½√(q εs N / Vbi) in F/m². Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-16-objective-1"
+      ],
+      "feedback": {
+        "hint": "First obtain W = 2√(εs Vbi/(qN)), then divide εs by W, or equivalently use C′ = ½√(q εs N/Vbi).",
+        "solution": "W = 446.9 nm, so C′ = εs/W = 1.0×10⁻¹⁰ / 4.469×10⁻⁷ = 2.237×10⁻⁴ F/m² in the synthetic junction.",
+        "lesson_ids": [
+          "materials-science-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-16 numeric practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.00022374650835264447,
+        "unit": "",
+        "tolerance": 1e-07,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional symmetric step junction has Na = Nd = 1.5×10²² m⁻³, εs = 1.2×10⁻¹⁰ F/m, Vbi = 0.60 V and q = 1.602×10⁻¹⁹ C. Compute C′ = εs/W = ½√(q εs N/Vbi) in F/m². Enter the number only.",
+            "solution_spec": {
+              "answer": 0.0003466266002487403,
+              "unit": "",
+              "tolerance": 1e-07,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use W = 2√(εs Vbi/(qN)) and then divide εs by that width.",
+              "solution": "With W = 346.2 nm, C′ = 1.2×10⁻¹⁰ / 3.462×10⁻⁷ = 3.466×10⁻⁴ F/m².",
+              "lesson_ids": [
+                "materials-science-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-science-16:ideal-diode-current",
+      "type": "numeric",
+      "prompt": "A fictional ideal diode with reverse saturation current I0 = 2.0×10⁻¹² A follows I = I0[exp(V/(n kBT/q)) − 1] with ideality factor n = 1 and kBT/q = 0.025 V. What is the forward current I in A at V = 0.50 V? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-16-objective-2"
+      ],
+      "feedback": {
+        "hint": "Compute V/(n kBT/q) = 20, then evaluate I0(e²⁰ − 1) keeping I in amperes.",
+        "solution": "V/(n kBT/q) = 0.50/0.025 = 20 and e²⁰ − 1 = 4.85165×10⁸, so I = 2.0×10⁻¹² × 4.85165×10⁸ = 9.7033×10⁻⁴ A.",
+        "lesson_ids": [
+          "materials-science-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-16 numeric practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.0009703303888195805,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional ideal diode with I0 = 5.0×10⁻¹² A follows I = I0[exp(V/(n kBT/q)) − 1] with n = 1 and kBT/q = 0.026 V. What is the forward current I in A at V = 0.52 V? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.0024258259720489513,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "The exponent is 0.52/0.026 = 20; multiply I0 by e²⁰ − 1.",
+              "solution": "The exponent is 20, so I = 5.0×10⁻¹² × 4.85165×10⁸ = 2.4258×10⁻³ A.",
+              "lesson_ids": [
+                "materials-science-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-science-16:transistor-current-gain",
+      "type": "numeric",
+      "prompt": "A fictional bipolar transistor operating in forward-active mode has collector current IC = 6.0 mA and base current IB = 50 µA. What is its common-emitter current gain β = IC/IB? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-16-objective-3"
+      ],
+      "feedback": {
+        "hint": "Convert 50 µA to 0.050 mA or 50×10⁻⁶ A before dividing IC by IB.",
+        "solution": "β = IC/IB = (6.0×10⁻³ A)/(50×10⁻⁶ A) = 120.",
+        "lesson_ids": [
+          "materials-science-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-16 numeric practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 120.0,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional bipolar transistor operating in forward-active mode has collector current IC = 9.0 mA and base current IB = 60 µA. What is its common-emitter current gain β = IC/IB? Enter the number only.",
+            "solution_spec": {
+              "answer": 150.0,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert 60 µA to 0.060 mA, then divide 9.0 mA by that base current.",
+              "solution": "β = IC/IB = (9.0×10⁻³ A)/(60×10⁻⁶ A) = 150.",
+              "lesson_ids": [
+                "materials-science-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-science-16:depletion-approximation-assumptions",
+      "type": "single_choice",
+      "prompt": "Which set correctly describes the assumptions of the idealized depletion approximation applied to a fictional abrupt p–n junction?",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-16-objective-1"
+      ],
+      "feedback": {
+        "hint": "The depletion approximation removes mobile carriers inside the depletion zone and places fixed ionized dopant charge on each side.",
+        "solution": "The depletion approximation assumes fully depleted abrupt regions with fixed ionized acceptor and donor charge densities, zero field outside the depletion edges, and a built-in potential support across the junction.",
+        "lesson_ids": [
+          "materials-science-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-16 decision practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "The depletion region contains a uniform mobile-carrier plasma, its edges are graded smoothly, and the electric field extends to infinity outside the junction.",
+        "The depletion region is fully depleted of mobile carriers with abrupt edges, fixed ionized dopant charge density on each side, and zero electric field outside it.",
+        "Both sides have identical charge polarity, so the depletion electric field is constant rather than triangular.",
+        "The built-in potential is assumed to be zero, and the depletion width is independent of doping and applied voltage."
+      ],
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "materials-science-16:diode-recombination-ideality",
+      "type": "single_choice",
+      "prompt": "In a fictional forward-biased p–n diode, what change in the diode equation is associated with carrier recombination inside the depletion region?",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-16-objective-2"
+      ],
+      "feedback": {
+        "hint": "Distinguish neutral-region diffusion (n = 1) from Shockley–Read–Hall recombination within the depletion region (n ≈ 2).",
+        "solution": "Depletion-region recombination contributes a current component with ideality factor near n = 2; at low forward bias it can dominate and make ln I versus V less steep than the ideal n = 1 diffusion line.",
+        "lesson_ids": [
+          "materials-science-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-16 decision practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Recombination removes the exponential dependence completely, making the diode current exactly linear in reverse bias only.",
+        "Recombination forces the ideality factor to zero so the current becomes voltage-independent.",
+        "Recombination adds a current component with an ideality factor near n = 2, so ln I versus V can bend below the ideal n = 1 diffusion slope at low forward bias.",
+        "Recombination doubles the reverse saturation current while leaving the n = 1 exponential slope unchanged at every bias."
+      ],
+      "solution_spec": {
+        "answer": 2
+      }
+    },
+    {
+      "id": "materials-science-16:transistor-alpha-beta",
+      "type": "single_choice",
+      "prompt": "For a fictional forward-active bipolar transistor with common-base current gain α = 0.980, what are the common-emitter gain β and the terminal-current relation?",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-16-objective-3"
+      ],
+      "feedback": {
+        "hint": "Use β = α/(1 − α) and recall that emitter current splits into collector plus base current.",
+        "solution": "β = 0.980/(1 − 0.980) = 0.980/0.020 = 49, and Kirchhoff's current law gives IE = IC + IB for the transistor.",
+        "lesson_ids": [
+          "materials-science-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-16 decision practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "β = α/(1 − α) = 49 and IE = IC + IB.",
+        "β = (1 − α)/α = 0.0204 and IE = IC − IB.",
+        "β = α = 0.980 and IB = IC + IE.",
+        "β = 1/(1 − α) = 50 and IC = IE + IB."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "materials-science-16:junction-device-model-limits",
+      "type": "multiple_select",
+      "prompt": "Which statements correctly bound the synthetic depletion-junction, ideal-diode and transistor-gain models used in this lesson? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "materials-science-16-objective-1",
+        "materials-science-16-objective-2",
+        "materials-science-16-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate valid electrostatic and ideal-device statements from claims that a synthetic gain or diode equation guarantees real design or reliability.",
+        "solution": "The models are synthetic teaching arithmetic with explicit non-foundry, non-reliability and non-design boundaries; the ideal diode omits series resistance, recombination, high-level injection and breakdown; reverse bias widens W and lowers C′; dimensionless gain does not guarantee safe operating area.",
+        "lesson_ids": [
+          "materials-science-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-16 evidence practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "The synthetic parameters support teaching arithmetic only and exclude foundry process recipes, reliability qualification, fabrication instructions and operational device-design claims.",
+        "The ideal diode equation omits series resistance, generation–recombination current, high-level injection and breakdown, so it cannot predict real diode reliability.",
+        "Because β = IC/IB is dimensionless, a small base current can be selected to guarantee any real transistor's safe operating area.",
+        "Reverse bias widens the depletion region and lowers the depletion capacitance per unit area C′ = εs/W under the depletion approximation."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "materials-science-16:symbolic-common-emitter-gain",
+      "type": "symbolic",
+      "prompt": "For a fictional bipolar transistor in forward-active mode with common-base current gain alpha (0 < alpha < 1), enter a symbolic expression for the common-emitter current gain beta in terms of alpha, using IE = IC + IB and IC = alpha·IE.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-16-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "alpha / (1 - alpha)",
+        "variables": [
+          "alpha"
+        ],
+        "assumptions": {
+          "alpha": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Write IB = IE − IC = (1 − alpha)IE, then form beta = IC/IB.",
+        "solution": "Since IC = alpha·IE and IB = (1 − alpha)IE, beta = IC/IB = alpha / (1 - alpha).",
+        "lesson_ids": [
+          "materials-science-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-16 symbolic practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "materials-science-16:graph-ideal-diode-log-current",
+      "type": "graph",
+      "prompt": "Using the synthetic diode-response replicates below for a fictional ideal diode with I = I0[exp(V/(n kBT/q)) − 1], n = 1 and kBT/q = 0.025 V, compute each bias point's mean ln(1 + I/I0) and plot the three (V, ln(1 + I/I0)) coordinates at V = 0.10, 0.20 and 0.30 V.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Forward bias V (V)",
+          "minimum": 0,
+          "maximum": 0.35
+        },
+        "y_axis": {
+          "label": "Mean ln(1 + I/I0) (dimensionless)",
+          "minimum": 0,
+          "maximum": 14
+        },
+        "points": [
+          {
+            "id": "v_0p10",
+            "label": "V = 0.10 V"
+          },
+          {
+            "id": "v_0p20",
+            "label": "V = 0.20 V"
+          },
+          {
+            "id": "v_0p30",
+            "label": "V = 0.30 V"
+          }
+        ],
+        "observations": [
+          {
+            "id": "v_0p10",
+            "x": 0.1,
+            "values": [
+              3.96,
+              4.0,
+              4.04
+            ]
+          },
+          {
+            "id": "v_0p20",
+            "x": 0.2,
+            "values": [
+              7.92,
+              8.0,
+              8.08
+            ]
+          },
+          {
+            "id": "v_0p30",
+            "x": 0.3,
+            "values": [
+              11.88,
+              12.0,
+              12.12
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "materials-science-16-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "v_0p10",
+            "x": 0.1,
+            "y": 4.0,
+            "x_tolerance": 0.0,
+            "y_tolerance": 0.15
+          },
+          {
+            "id": "v_0p20",
+            "x": 0.2,
+            "y": 8.0,
+            "x_tolerance": 0.0,
+            "y_tolerance": 0.15
+          },
+          {
+            "id": "v_0p30",
+            "x": 0.3,
+            "y": 12.0,
+            "x_tolerance": 0.0,
+            "y_tolerance": 0.15
+          }
+        ],
+        "rubric": [
+          {
+            "id": "v_0p10_x",
+            "criterion": "Low forward-bias voltage coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The low-bias diode point is plotted at V = 0.10 V."
+            ]
+          },
+          {
+            "id": "v_0p10_y",
+            "criterion": "Low forward-bias mean log-current coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [3.96, 4.00, 4.04] average to 4.00 = 0.10/0.025."
+            ]
+          },
+          {
+            "id": "v_0p20_x",
+            "criterion": "Mid forward-bias voltage coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The mid-bias diode point is plotted at V = 0.20 V."
+            ]
+          },
+          {
+            "id": "v_0p20_y",
+            "criterion": "Mid forward-bias mean log-current coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [7.92, 8.00, 8.08] average to 8.00 = 0.20/0.025."
+            ]
+          },
+          {
+            "id": "v_0p30_x",
+            "criterion": "High forward-bias voltage coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The high-bias diode point is plotted at V = 0.30 V."
+            ]
+          },
+          {
+            "id": "v_0p30_y",
+            "criterion": "High forward-bias mean log-current coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [11.88, 12.00, 12.12] average to 12.00 = 0.30/0.025."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Since ln(1 + I/I0) = V/(n kBT/q) for the ideal diode, divide each bias by 0.025 V and average the three synthetic replicates.",
+        "solution": "The mean coordinates are (0.10, 4.00), (0.20, 8.00) and (0.30, 12.00), forming the ideal n = 1 exponential slope ln(1 + I/I0) = V/(kBT/q).",
+        "lesson_ids": [
+          "materials-science-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-16 graph practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "materials-science-16:pn-junction-device-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a four-criterion synthetic p–n junction and device-physics audit using the stipulated parameters: symmetric abrupt junction Na = Nd = 1.0×10²² m⁻³, εs = 1.0×10⁻¹⁰ F/m, Vbi = 0.80 V, q = 1.602×10⁻¹⁹ C; ideal diode I0 = 2.0×10⁻¹² A at kBT/q = 0.025 V; transistor IC = 6.0 mA and IB = 50 µA.",
+      "response_fields": [
+        {
+          "id": "depletion_width_peak_field",
+          "type": "single_choice",
+          "prompt": "Which pair correctly reports the symmetric depletion width W = 2√(εs Vbi/(qN)) and peak junction field Emax = 2Vbi/W for this synthetic junction?",
+          "options": [
+            "W = 893.9 nm and Emax ≈ 1.79×10⁶ V/m",
+            "W = 446.9 nm and Emax ≈ 3.58×10⁶ V/m",
+            "W = 223.5 nm and Emax ≈ 7.16×10⁶ V/m",
+            "W = 446.9 nm and Emax ≈ 0.80 V/m"
+          ],
+          "points": 1
+        },
+        {
+          "id": "builtin_potential_capacitance_trend",
+          "type": "single_choice",
+          "prompt": "For a separate fictional symmetric junction with Na = Nd = 1.0×10²² m⁻³, ni = 1.0×10¹⁶ m⁻³ and kBT/q = 0.025 V, which statement gives Vbi and the reverse-bias capacitance trend?",
+          "options": [
+            "Vbi = 0.6908 V; increasing reverse bias widens W and lowers C′ = εs/W.",
+            "Vbi = 0.6908 V; increasing reverse bias narrows W and raises C′ = εs/W.",
+            "Vbi = 0.3000 V because log₁₀ replaces ln in the built-in relation.",
+            "Vbi = 1.3820 V; depletion capacitance is independent of reverse bias."
+          ],
+          "points": 1
+        },
+        {
+          "id": "ideal_diode_and_recombination",
+          "type": "single_choice",
+          "prompt": "For the synthetic ideal diode at V = 0.50 V, which statement gives I and the correct recombination boundary?",
+          "options": [
+            "I = 9.703×10⁻⁴ A; depletion-region recombination can add an n ≈ 2 contribution omitted by the ideal n = 1 equation.",
+            "I = 1.000×10⁻¹² A because the diode current saturates in forward bias.",
+            "I = 4.853×10⁻¹⁰ A from omitting the exponentiation and multiplying I0 by 20.",
+            "I = 9.703×10⁻⁴ A and the ideal n = 1 equation already includes series resistance, breakdown and reliability qualification."
+          ],
+          "points": 1
+        },
+        {
+          "id": "transistor_gain_and_nonoperational_limit",
+          "type": "single_choice",
+          "prompt": "For the synthetic transistor with IC = 6.0 mA and IB = 50 µA, which result and scope boundary are correct?",
+          "options": [
+            "β = 0.00833, α = 0.9917 and IE = 5.95 mA, suitable for foundry process release.",
+            "β = 120 and IE = 6.05 mA, and the calculation qualifies the device for reliability sign-off.",
+            "β = 120, α = 0.9917 and IE = 6.05 mA; these idealized gains are not foundry recipes, reliability qualification, fabrication instructions or operational device-design claims.",
+            "β = 120 and α = 120/121, but the dimensionless gain alone guarantees safe operating area and breakdown margin."
+          ],
+          "points": 1
+        }
+      ],
+      "points": 4,
+      "objective_ids": [
+        "materials-science-16-objective-1",
+        "materials-science-16-objective-2",
+        "materials-science-16-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "depletion_width_peak_field",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "builtin_potential_capacitance_trend",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "ideal_diode_and_recombination",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "transistor_gain_and_nonoperational_limit",
+            "type": "single_choice",
+            "answer": 2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "depletion_width_peak_field",
+            "criterion": "Computes W = 446.9 nm from the symmetric depletion relation and peak field 3.58×10⁶ V/m.",
+            "points": 1,
+            "evidence": [
+              "W = 2√(εs Vbi/(qN)) = 2√(4.9938×10⁻¹⁴) = 4.469×10⁻⁷ m = 446.9 nm",
+              "Emax = 2Vbi/W = 2(0.80)/(4.469×10⁻⁷) ≈ 3.58×10⁶ V/m"
+            ]
+          },
+          {
+            "id": "builtin_potential_capacitance_trend",
+            "criterion": "Computes Vbi = 0.6908 V with natural logarithm and states that reverse bias widens W and lowers C′ = εs/W.",
+            "points": 1,
+            "evidence": [
+              "Vbi = 0.025 ln(10¹²) = 0.6908 V",
+              "Increasing reverse bias increases W, so C′ = εs/W decreases"
+            ]
+          },
+          {
+            "id": "ideal_diode_and_recombination",
+            "criterion": "Computes ideal diode current 9.703×10⁻⁴ A at 0.50 V and identifies depletion-region recombination with n ≈ 2 as a model extension.",
+            "points": 1,
+            "evidence": [
+              "I = 2.0×10⁻¹²(e²⁰ − 1) = 9.703×10⁻⁴ A",
+              "Shockley–Read–Hall recombination in the depletion region gives an n ≈ 2 component"
+            ]
+          },
+          {
+            "id": "transistor_gain_and_nonoperational_limit",
+            "criterion": "Computes β = 120, α = 0.9917 and IE = 6.05 mA while enforcing the non-foundry, non-reliability, non-design boundary.",
+            "points": 1,
+            "evidence": [
+              "β = IC/IB = 6.0 mA/0.050 mA = 120; α = 120/121 = 0.9917; IE = 6.05 mA",
+              "No foundry process recipe, reliability qualification, fabrication instruction or operational design claim"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check the four criteria separately: depletion width and peak field; built-in potential and reverse-bias capacitance trend; ideal diode current and recombination; transistor gain and the non-operational boundary.",
+        "solution": "The audit yields W = 446.9 nm with Emax ≈ 3.58×10⁶ V/m, Vbi = 0.6908 V with reverse bias widening W and lowering C′, ideal diode current 9.703×10⁻⁴ A with n ≈ 2 recombination omitted, and β = 120 with α = 0.9917, IE = 6.05 mA under explicit non-foundry and non-reliability boundaries.",
+        "lesson_ids": [
+          "materials-science-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.6.0): Original synthetic materials-science-16 structured analytic-rubric practice developed with substantial AI assistance; all scenarios and values are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
     }
   ]
 }

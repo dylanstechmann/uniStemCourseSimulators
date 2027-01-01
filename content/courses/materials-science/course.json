@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "id": "materials-science",
   "title": "Materials Science",
-  "description": "An explicitly partial foundational university survey of materials science: fourteen routes in twelve thematic modules spanning bonding and structure, crystallography and XRD, defects and strengthening, phases and transformations, failure and degradation, polymers/ceramics/composites, nonsteady diffusion, solution thermodynamics and spinodal stability, electronic band structure and semiconductor carriers, dielectric/magnetic/optical functional properties, quantitative electrochemistry and corrosion kinetics, a synthetic multi-technique lab, an optional constraints-based selection project, and a cumulative synthesis assignment. It is original, unreviewed and formative-only.",
+  "description": "An explicitly partial foundational university survey of materials science: sixteen routes in twelve thematic modules spanning bonding and structure, crystallography and XRD, defects and strengthening, phases and transformations, failure and degradation, polymers/ceramics/composites, nonsteady diffusion, solution thermodynamics and spinodal stability, electronic band structure, Bloch reciprocal-space and tight-binding bands, p–n junction electrostatics and ideal diode/transistor device physics, semiconductor carriers, dielectric/magnetic/optical functional properties, quantitative electrochemistry and corrosion kinetics, a synthetic multi-technique lab, an optional constraints-based selection project, and a cumulative synthesis assignment. It is original, unreviewed and formative-only.",
   "domain": "Materials science",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -17,7 +17,8 @@
       "Original readings, fictional materials, synthetic datasets, worked examples, practice, retrieval cards and zero-point cases developed with substantial AI assistance on 2026-11-26. All third-party sources are link-only; no source content, code, figure, table, problem or data imported.",
       "Version 0.3.0 deepening on 2026-12-22: expanded all 11 core module readings (modules 01–11) to first-principles KaTeX derivation rigor with quantitative scaling/regime tables and explicit failure/model-boundary diagnostics; appended 12 derivation-level numeric practice items (84 -> 96 total, 54 numeric, 110 points) with authored-variants-v1 alternate-1 forms, added alternate-1 seeded variants to 12 existing numeric items (24 total seeded-variant items, closing the zero-variant gap), and appended 12 retrieval cards (42 -> 54) while preserving all 0.1.0/0.2.0 routes, worked examples, CSVs, zero-point cases, and non-operational boundaries.",
       "2026-12-24 (0.4.0): Added 4 original synthetic formative items (2 symbolic rational-expression checks on engineering uniaxial stress and Voigt isostrain composite modulus; 2 interactive SVG coordinate-graph checks on linear elastic-plastic stress vs. strain and Voigt composite modulus vs. fiber volume fraction; 96 -> 100 items, 110 -> 118 practice points) across Lessons 5 and 6 while preserving partial, unreviewed, formative-only status and non-operational boundaries.",
-      "2026-12-28 (0.5.0): Wave 20D-2 added 2 original four-criterion structured analytic-rubric items (4 points each; multi-technique characterization CSV audit in Lesson 7 and cumulative lot-screening/Weibull/Ashby synthesis audit in Lesson 14; 100 -> 102 items, 118 -> 126 practice points) while preserving partial, unreviewed, formative-only status, 24 seeded numeric variants, and strict non-operational boundaries."
+      "2026-12-28 (0.5.0): Wave 20D-2 added 2 original four-criterion structured analytic-rubric items (4 points each; multi-technique characterization CSV audit in Lesson 7 and cumulative lot-screening/Weibull/Ashby synthesis audit in Lesson 14; 100 -> 102 items, 118 -> 126 practice points) while preserving partial, unreviewed, formative-only status, 24 seeded numeric variants, and strict non-operational boundaries.",
+      "2027-01-01 (0.6.0): Added two bounded gap-closing lessons in existing Module 9 (lesson 15: Bloch theorem, reciprocal space and tight-binding bands; lesson 16: p–n junction electrostatics and ideal diode/transistor device physics) with 24 original formative items (10 seeded numeric items each with authored-variants-v1 alternate-1 forms, 6 single-choice, 2 multiple-select, 2 symbolic, 2 graph and 2 four-criterion structured analytic-rubric audits; 102 -> 126 items, 126 -> 162 practice points), 8 retrieval cards (54 -> 62), and 2 course outcomes/6 lesson objectives, keeping 12 modules and 14 proposed periods with week 9 regrouping lessons 11, 15 and 16. Synthetic parameters only; explicitly excludes foundry process recipes, reliability qualification, fabrication instructions and operational/device-design claims while remaining partial, unreviewed and formative-only with null workload."
     ]
   },
   "prerequisites": {
@@ -105,6 +106,16 @@
       "id": "materials-science-outcome-14",
       "description": "Synthesize XRD, nonsteady diffusion, corrosion budgets and Weibull brittle failure statistics across fictional candidate lots with explicit unknown preservation.",
       "bloom": "create"
+    },
+    {
+      "id": "materials-science-outcome-15",
+      "description": "Apply Bloch-wave reasoning, reciprocal-space geometry and nearest-neighbor tight-binding dispersion to compute synthetic band widths, group velocities and effective masses while identifying model limits.",
+      "bloom": "apply"
+    },
+    {
+      "id": "materials-science-outcome-16",
+      "description": "Quantify idealized p–n junction electrostatics, ideal diode conduction and transistor current-gain concepts for synthetic devices while excluding foundry recipes, reliability qualification, fabrication instructions and device-design claims.",
+      "bloom": "evaluate"
     }
   ],
   "lesson_objectives": [
@@ -443,11 +454,59 @@
       "course_outcome_ids": [
         "materials-science-outcome-14"
       ]
+    },
+    {
+      "id": "materials-science-15-objective-1",
+      "description": "State the Bloch wave form for a periodic crystal and interpret reciprocal-space periodicity and Brillouin-zone boundaries in one and two dimensions.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "materials-science-outcome-15"
+      ]
+    },
+    {
+      "id": "materials-science-15-objective-2",
+      "description": "Derive and evaluate one- and two-dimensional nearest-neighbor tight-binding dispersion, bandwidth, group velocity and band-edge effective mass for synthetic chains.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "materials-science-outcome-15"
+      ]
+    },
+    {
+      "id": "materials-science-15-objective-3",
+      "description": "Explain how periodic-potential zone-boundary mixing opens band gaps and identify the limiting assumptions of single-band tight-binding models.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "materials-science-outcome-15"
+      ]
+    },
+    {
+      "id": "materials-science-16-objective-1",
+      "description": "Apply the depletion approximation and one-dimensional Poisson solution to a symmetric step junction to compute built-in potential, depletion width, peak field and depletion capacitance.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "materials-science-outcome-16"
+      ]
+    },
+    {
+      "id": "materials-science-16-objective-2",
+      "description": "Use the ideal diode current–voltage relation and explain carrier injection and recombination concepts without extrapolating to real device reliability.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "materials-science-outcome-16"
+      ]
+    },
+    {
+      "id": "materials-science-16-objective-3",
+      "description": "Relate transistor terminal currents and common-base/common-emitter gain concepts to a bounded synthetic model and state explicit non-operational, non-foundry limits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "materials-science-outcome-16"
+      ]
     }
   ],
   "duration": {
     "instructional_weeks": 14,
-    "equivalent_structure": "A proposed, unmeasured fourteen-week sequence of fourteen lesson routes grouped into twelve thematic modules. Weeks 1–6 cover foundational structure, crystallography, defects, binary phases, failure and polymers/ceramics/composites; Weeks 7–11 develop nonsteady diffusion, solution thermodynamics/spinodal stability, electronic bands/semiconductors, dielectric/magnetic/optical properties, and quantitative electrochemistry/corrosion; Week 12 houses the multi-technique characterization lab; Week 13 houses the optional material-selection project guide; and Week 14 integrates all channels in a cumulative quantitative synthesis assignment. This remains an explicitly partial, unreviewed, formative-only package.",
+    "equivalent_structure": "A proposed, unmeasured fourteen-week sequence of sixteen lesson routes grouped into twelve thematic modules. Weeks 1–6 cover foundational structure, crystallography, defects, binary phases, failure and polymers/ceramics/composites; Weeks 7–11 develop nonsteady diffusion, solution thermodynamics and spinodal stability, electronic band structure, Bloch/tight-binding bands, semiconductor carriers, p–n junction and ideal diode/transistor models, dielectric/magnetic/optical properties, and quantitative electrochemistry/corrosion kinetics; Week 12 houses the multi-technique characterization lab; Week 13 houses the optional material-selection project guide; and Week 14 integrates all channels in a cumulative quantitative synthesis assignment. Week 9 groups Lesson 11 with the two bounded 0.6.0 gap-closing lessons 15 and 16. This remains an explicitly partial, unreviewed, formative-only package.",
     "weeks": [
       {
         "week": 1,
@@ -531,12 +590,16 @@
       },
       {
         "week": 9,
-        "title": "Electronic band structure and semiconductor carrier statistics",
+        "title": "Electronic band structure, tight-binding bands, semiconductor carriers and junction devices",
         "lesson_ids": [
-          "materials-science-11"
+          "materials-science-11",
+          "materials-science-15",
+          "materials-science-16"
         ],
         "assessment_ids": [
-          "materials-science-11-practice"
+          "materials-science-11-practice",
+          "materials-science-15-practice",
+          "materials-science-16-practice"
         ]
       },
       {
@@ -943,7 +1006,7 @@
     },
     {
       "id": "materials-science-module-9",
-      "title": "Electronic band structure and semiconductor carrier statistics",
+      "title": "Electronic band structure, tight-binding bands, semiconductor carriers and junction devices",
       "source_ids": [
         "mit-ocw-3-024-spring-2013-syllabus",
         "mit-ocw-3-091sc-fall-2010-syllabus"
@@ -973,6 +1036,68 @@
             "materials-science-11-card-2",
             "materials-science-11-card-3",
             "materials-science-11-card-4"
+          ]
+        },
+        {
+          "id": "materials-science-15",
+          "title": "Bloch theorem, reciprocal space and tight-binding bands",
+          "reading": "modules/12-bloch-reciprocal-space-tight-binding-bands.md",
+          "objectives": [
+            "materials-science-15-objective-1",
+            "materials-science-15-objective-2",
+            "materials-science-15-objective-3"
+          ],
+          "worked_example": "For a fictional 1D chain with E0 = 0, hopping t = 0.50 eV and spacing a = 0.40 nm, E(k) = -2t cos(ka) spans -1.00 eV at k = 0 to +1.00 eV at the zone boundary k = π/a = 7.854 nm⁻¹, giving bandwidth 4t = 2.00 eV. At ka = π/2 the group velocity is 2ta/ħ ≈ 6.076×10⁵ m/s, while m* = ħ²/(2ta²) ≈ 0.476 m_e is positive at k = 0 and negative at k = π/a. These synthetic model values confer no material approval.",
+          "question_ids": [
+            "materials-science-15:tight-binding-bandwidth",
+            "materials-science-15:zone-boundary-wavevector",
+            "materials-science-15:group-velocity",
+            "materials-science-15:effective-mass-ratio",
+            "materials-science-15:2d-corner-energy",
+            "materials-science-15:bloch-wave-form",
+            "materials-science-15:zone-boundary-gap",
+            "materials-science-15:zone-edge-effective-mass",
+            "materials-science-15:tight-binding-model-limits",
+            "materials-science-15:symbolic-band-edge-effective-mass",
+            "materials-science-15:graph-tight-binding-dispersion",
+            "materials-science-15:tight-binding-bloch-audit-structured"
+          ],
+          "card_ids": [
+            "materials-science-15-card-1",
+            "materials-science-15-card-2",
+            "materials-science-15-card-3",
+            "materials-science-15-card-4"
+          ]
+        },
+        {
+          "id": "materials-science-16",
+          "title": "p–n junction electrostatics and idealized diode–transistor device physics",
+          "reading": "modules/13-pn-junction-depletion-diode-transistor.md",
+          "objectives": [
+            "materials-science-16-objective-1",
+            "materials-science-16-objective-2",
+            "materials-science-16-objective-3"
+          ],
+          "worked_example": "For a fictional symmetric step junction with Na = Nd = 1.0×10²² m⁻³, εs = 1.0×10⁻¹⁰ F/m, Vbi = 0.80 V and q = 1.602×10⁻¹⁹ C, Poisson's equation gives W = 2√(εs Vbi/(qN)) = 446.9 nm, peak field Emax = 2Vbi/W ≈ 3.58×10⁶ V/m and C′ = εs/W ≈ 2.24×10⁻⁴ F/m². A separate ideal diode with I0 = 2.0×10⁻¹² A at kBT/q = 0.025 V carries ≈ 0.970 mA at 0.50 V, while a transistor with IC = 6.0 mA and IB = 50 µA has β = 120. These idealized values are not foundry recipes, reliability qualifications, fabrication instructions or device-design claims.",
+          "question_ids": [
+            "materials-science-16:symmetric-depletion-width",
+            "materials-science-16:built-in-potential",
+            "materials-science-16:depletion-capacitance",
+            "materials-science-16:ideal-diode-current",
+            "materials-science-16:transistor-current-gain",
+            "materials-science-16:depletion-approximation-assumptions",
+            "materials-science-16:diode-recombination-ideality",
+            "materials-science-16:transistor-alpha-beta",
+            "materials-science-16:junction-device-model-limits",
+            "materials-science-16:symbolic-common-emitter-gain",
+            "materials-science-16:graph-ideal-diode-log-current",
+            "materials-science-16:pn-junction-device-audit-structured"
+          ],
+          "card_ids": [
+            "materials-science-16-card-1",
+            "materials-science-16-card-2",
+            "materials-science-16-card-3",
+            "materials-science-16-card-4"
           ]
         }
       ]
@@ -1424,6 +1549,62 @@
         "materials-science-14:lot-screening-weibull-synthesis-audit-structured"
       ],
       "points": 12
+    },
+    {
+      "id": "materials-science-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Formative practice: Bloch theorem, reciprocal space and tight-binding bands",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "materials-science-15-objective-1",
+        "materials-science-15-objective-2",
+        "materials-science-15-objective-3",
+        "materials-science-outcome-15"
+      ],
+      "question_ids": [
+        "materials-science-15:tight-binding-bandwidth",
+        "materials-science-15:zone-boundary-wavevector",
+        "materials-science-15:group-velocity",
+        "materials-science-15:effective-mass-ratio",
+        "materials-science-15:2d-corner-energy",
+        "materials-science-15:bloch-wave-form",
+        "materials-science-15:zone-boundary-gap",
+        "materials-science-15:zone-edge-effective-mass",
+        "materials-science-15:tight-binding-model-limits",
+        "materials-science-15:symbolic-band-edge-effective-mass",
+        "materials-science-15:graph-tight-binding-dispersion",
+        "materials-science-15:tight-binding-bloch-audit-structured"
+      ],
+      "points": 18
+    },
+    {
+      "id": "materials-science-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Formative practice: p–n junction electrostatics and idealized diode–transistor device physics",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "materials-science-16-objective-1",
+        "materials-science-16-objective-2",
+        "materials-science-16-objective-3",
+        "materials-science-outcome-16"
+      ],
+      "question_ids": [
+        "materials-science-16:symmetric-depletion-width",
+        "materials-science-16:built-in-potential",
+        "materials-science-16:depletion-capacitance",
+        "materials-science-16:ideal-diode-current",
+        "materials-science-16:transistor-current-gain",
+        "materials-science-16:depletion-approximation-assumptions",
+        "materials-science-16:diode-recombination-ideality",
+        "materials-science-16:transistor-alpha-beta",
+        "materials-science-16:junction-device-model-limits",
+        "materials-science-16:symbolic-common-emitter-gain",
+        "materials-science-16:graph-ideal-diode-log-current",
+        "materials-science-16:pn-junction-device-audit-structured"
+      ],
+      "points": 18
     }
   ],
   "grading_policy": {
@@ -1489,25 +1670,32 @@
       "version": "0.5.1",
       "date": "2026-12-28",
       "summary": "Catalog-wide worked-solution arithmetic, rounding, drafting-text, hint, and numeric-tolerance integrity pass verified by tools/worked_arithmetic_audit.py. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.6.0",
+      "date": "2027-01-01",
+      "summary": "Wave 24 added two bounded gap-closing lessons in existing Module 9: lesson 15 (Bloch theorem, reciprocal space, 1D/2D tight-binding dispersion, zone boundaries, group velocity, effective mass, band-gap origin and worked synthetic 1D-chain arithmetic) and lesson 16 (depletion approximation, symmetric-step Poisson solution, built-in potential, depletion width/capacitance, ideal diode I–V, carrier injection/recombination concepts and transistor gain concept), with 24 new formative items (102 -> 126 items, 126 -> 162 practice points; 10 seeded numeric base items each with authored-variants-v1 alternate-1 forms, 2 symbolic, 2 graph and 2 four-criterion structured analytic-rubric items), 8 retrieval cards (54 -> 62), and 2 course outcomes/6 lesson objectives (14 -> 16 outcomes, 42 -> 48 objectives) while keeping twelve modules, fourteen proposed periods, partial/unreviewed/formative-only status and null workload. All parameters are synthetic; foundry process recipes, reliability qualification, fabrication instructions and operational/device-design claims are explicitly excluded."
     }
   ],
   "limitations": [
-    "This fourteen-route, twelve-module package is an explicitly partial university survey, not a complete or measured course. It is unreviewed and formative-only; no competency, credit, qualification or institutional authorization is established.",
+    "This sixteen-route, twelve-module package is an explicitly partial university survey, not a complete or measured course. It is unreviewed and formative-only; no competency, credit, qualification or institutional authorization is established.",
     "All named materials, scenarios, measurements, properties, microstructures, candidate lots and CSV rows are original synthetic fictional teaching constructions. Arithmetic consistency is not experimental validation, material identification or engineering approval.",
     "Crystallography and characterization work uses supplied records only. No instrument operating procedure, acquisition settings, specimen preparation protocol or laboratory instruction is provided.",
     "Phase-transformation, nonsteady diffusion and heat-treatment discussion is conceptual and model-based. No heat-treatment recipe, thermal cycle, fabrication settings or process qualification is provided.",
     "Mechanical, semiconductor, functional and corrosion examples are idealized evidence exercises. They supply no fatigue-life, fracture-life, device-reliability, corrosion-compatibility, fitness-for-service or safety prediction.",
     "Material selection and lot synthesis screen fictional rows against declared teaching constraints only. They supply no standard-specific compliance, certification, procurement decision, design release or material approval.",
     "Statics & Mechanics of Materials retains stress/strain, beam, structural failure and related derivations; this package links that prerequisite/continuation rather than duplicating its derivations.",
-    "Of the 54 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions. Every numeric key has an authored absolute tolerance and independent arithmetic/misconception tests; learners must still show units and derivations.",
-    "Twenty-four numeric items (12 existing and 12 derivation-level items added in version 0.3.0) carry seeded authored randomization variants (authored-variants-v1, alternate-1); all 54 base numeric keys, all 24 alternate-1 variants and both public CSV relationships are independently recomputed by the package tests.",
+    "Of the 64 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions. Every numeric key has an authored absolute tolerance and independent arithmetic/misconception tests; learners must still show units and derivations.",
+    "Thirty-four numeric items (12 existing, 12 derivation-level items added in 0.3.0, and 10 lesson 15–16 items added in 0.6.0) carry seeded authored randomization variants (authored-variants-v1, alternate-1); all 64 base numeric keys, all 34 alternate-1 variants and both public CSV relationships are independently recomputed by the package tests.",
+    "Bloch/tight-binding band calculations and p–n junction, ideal-diode and transistor-gain models are idealized synthetic teaching exercises. They exclude foundry process recipes, reliability qualification, fabrication instructions and operational or device-design claims; they supply no real device performance, reliability, fabrication or design-release prediction.",
     "Official MIT and reused mechanics, chemistry and biomaterials records are link-only. No third-party prose, figure, table, problem, dataset or asset is imported, and no endorsement or qualified review is implied."
   ],
   "intentionally_omitted": [
     "Instrument operation, acquisition settings, specimen-preparation procedures and physical laboratory work.",
     "Heat-treatment recipes, fabrication settings, process qualification and real manufacturing instructions.",
+    "Foundry process recipes, reliability qualification, fabrication instructions and operational or device-design claims.",
     "Standard-specific compliance, material approval, fitness-for-service sign-off and real component-life prediction.",
-    "Full quantum mechanics, statistical thermodynamics, tensor crystallography, semiconductor-device design and advanced characterization theory.",
+    "Full quantum many-body and DFT band calculations, statistical thermodynamics, tensor crystallography, advanced characterization theory and operational semiconductor-device design.",
     "Duplicated statics/mechanics-of-materials derivations, graded assessment, measured workload, qualified review and independently collected physical data."
   ]
 }
