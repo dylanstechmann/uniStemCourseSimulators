@@ -5769,6 +5769,230 @@
           "2026-12-25 (0.3.0): Original synthetic biomedical engineering design interactive graph formative item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "biomedical-engineering-design-13:verification-trace-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion multi-channel verification audit across labs/verification-trace-records.csv (records BM01–BM06, bench-sweep-a and bench-sweep-b).",
+      "response_fields": [
+        {
+          "id": "bm04_cmrr_divider_diagnosis",
+          "type": "single_choice",
+          "prompt": "In BM04 (CMRR_amp = 100.0 dB, delta_Ze = 10.0 kOhm, Z_in,cm = 10.0 MOhm), how does true bridge-degraded CMRR_eff compare with reported_cmrr_eff_db = 100.0000 dB, and what do the remaining channels show?",
+          "options": [
+            "CMRR_eff_pred equals 100.0000 dB because electrode mismatch does not couple into differential inputs",
+            "CMRR_eff_pred is 59.9136 dB (40.09 dB below logged 100.0000 dB because the 10 kOhm / 10 MOhm divider dominates), while I_leak = 6.7858 uA and %GRR = 7.4790% reconcile",
+            "CMRR_eff_pred is 79.1721 dB, exposing a 20.83 dB error while I_leak fails reconciliation",
+            "CMRR_eff_pred is 40.0000 dB because bare CMRR_amp is subtracted from the divider term"
+          ],
+          "points": 1
+        },
+        {
+          "id": "bm05_thermal_blank_preservation",
+          "type": "single_choice",
+          "prompt": "Record BM05 has a blank measured_temp_rise_k cell (evidence_status = thermal-channel-unrecorded). What is the proper reconciliation action?",
+          "options": [
+            "Substitute 0.0 K so thermal safety margin looks optimal across bench-sweep-b",
+            "Interpolate 1.35 K from BM04 and BM06 and label BM05 complete",
+            "Discard BM05's leakage, CMRR, and Gage R&R channels because thermal telemetry is missing",
+            "Keep BM05's thermal rise explicitly unrecorded (never imputing 0.0 K, which would imply infinite perfusion cooling) while retaining verified I_leak = 8.2938 uA, CMRR_eff = 67.7443 dB, and %GRR = 9.9504%"
+          ],
+          "points": 1
+        },
+        {
+          "id": "sweep_provenance_and_scope_limit",
+          "type": "single_choice",
+          "prompt": "How must an auditor classify bench-sweep-a (BM01–BM03) and bench-sweep-b (BM04–BM06) and bound this verification lab?",
+          "options": [
+            "Treat bench-sweep-a and bench-sweep-b as correlated parameter sweeps sharing fixed mains, op-amp, and tissue baselines—not six independent replicate instruments—within a synthetic, unreviewed, formative-only package excluding IEC certification or regulatory filings",
+            "Pool all six rows as independent prototype units to claim 95% fleet reliability",
+            "Use BM01–BM03 passing leakage and CMRR values as medical electrical safety qualification",
+            "Treat synthetic bioheat rise below 2.0 K as proof of safe patient exposure"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "biomedical-engineering-design-13-objective-1",
+        "biomedical-engineering-design-13-objective-2",
+        "biomedical-engineering-design-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "bm04_cmrr_divider_diagnosis",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "bm05_thermal_blank_preservation",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "sweep_provenance_and_scope_limit",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "bm04_cmrr_divider_diagnosis",
+            "criterion": "Computes BM04 CMRR_eff_pred = 59.9136 dB vs logged 100.0000 dB (40.09 dB divider omission) while confirming leakage and %GRR consistency.",
+            "points": 1,
+            "evidence": [
+              "1/CMRR_eff = 1e-5 + 1e-3 = 1.010e-3 -> 59.9136 dB vs logged 100.0000 dB",
+              "BM04 I_leak = 6.7858 uA and %GRR = 7.4790% match governing equations"
+            ]
+          },
+          {
+            "id": "bm05_thermal_blank_preservation",
+            "criterion": "Preserves blank BM05 thermal rise without zero-imputation while retaining valid electrical and metrology channels.",
+            "points": 1,
+            "evidence": [
+              "BM05 measured_temp_rise_k kept unrecorded (never 0.0 K)",
+              "BM05 I_leak = 8.2938 uA, CMRR_eff = 67.7443 dB, %GRR = 9.9504% retained"
+            ]
+          },
+          {
+            "id": "sweep_provenance_and_scope_limit",
+            "criterion": "Separates correlated bench sweeps from independent replicates and enforces non-operational, non-certification boundaries.",
+            "points": 1,
+            "evidence": [
+              "bench-sweep-a and bench-sweep-b share fixed baselines (not independent instruments)",
+              "Excludes IEC certification, regulatory submission evidence, and clinical use"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Sum 10^(-CMRR_amp/20) and delta_Ze/Z_in,cm in BM04, keep blank BM05 thermal rise unrecorded instead of 0.0 K, and do not pool correlated bench sweeps as independent replicates.",
+        "solution": "In BM04, 1/CMRR_eff = 10^(-5) + 10000/(10^7) = 0.00101 gives CMRR_eff_pred = 59.9136 dB (40.09 dB below logged 100.0000 dB), while I_leak = 6.7858 uA and %GRR = 7.4790% reconcile. In BM05, the blank temperature rise remains unrecorded rather than 0.0 K while retaining I_leak = 8.2938 uA, CMRR_eff = 67.7443 dB, and %GRR = 9.9504%. Both sweeps are correlated parameter runs in an unreviewed, formative-only synthetic lab with no certification or regulatory authority.",
+        "lesson_ids": [
+          "biomedical-engineering-design-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomedical-engineering-design-16:model-identifiability-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion parameter-identifiability and orthogonal-probe audit for lumped biomedical instrument models.",
+      "response_fields": [
+        {
+          "id": "cmrr_impedance_degeneracy_break",
+          "type": "single_choice",
+          "prompt": "Front-end Model M1 (CMRR_amp = 95.0 dB, Z_in,cm = 21.69 MOhm) and Model M2 (110.0 dB, 18.72 MOhm) both tie at CMRR_eff = 79.17 dB when delta_Ze = 2.0 kOhm. What separates them cleanly?",
+          "options": [
+            "Repeating measurements at delta_Ze = 2.0 kOhm with a higher-resolution voltmeter",
+            "Sweeping delta_Ze to 10.0 kOhm leaves both models tied at 65.85 dB because impedance ratios cancel",
+            "Stepping delta_Ze to 10.0 kOhm separates M1 (66.40 dB) from M2 (65.39 dB) by 1.00 dB, and shorting inputs (delta_Ze = 0) exposes the full 15.0 dB bare amplifier gap",
+            "Changing mains frequency from 60 Hz to 50 Hz isolates resistive CMRR_amp without varying delta_Ze"
+          ],
+          "points": 1
+        },
+        {
+          "id": "orthogonal_leakage_grr_krogh_probes",
+          "type": "single_choice",
+          "prompt": "Which set of orthogonal probes breaks the remaining three lumped degeneracies—(C_iso vs R_iso leakage), (sigma_repeat vs sigma_reprod in %GRR), and (Krogh Q_0 vs D)?",
+          "options": [
+            "Repeat all three single-point measurements ten times under identical conditions to shrink standard error",
+            "Sweep test frequency f (separating frequency-proportional capacitive current from Ohmic leakage), run crossed multi-operator ANOVA (separating repeatability from reproducibility), and measure wall flux J(R_c) or perturb annulus radius R_t (breaking Q_0/D)",
+            "Measure only 60 Hz RMS current, single-operator repeats, and single-radius concentration drop",
+            "Increase amplifier gain by 20 dB so all three degeneracies become linearly independent"
+          ],
+          "points": 1
+        },
+        {
+          "id": "nonoperational_design_boundary",
+          "type": "single_choice",
+          "prompt": "After orthogonal probes uniquely recover parameters in these synthetic instrument models, what strict scope boundary still applies?",
+          "options": [
+            "Algebraic identifiability demonstrates model recoverability across idealized equations only—excluding human validation, regulatory 510(k)/PMA/EMA pathways, and commercial release",
+            "Recovering (CMRR_amp, Z_in,cm) uniquely satisfies IEC 60601 electrical-safety verification",
+            "Resolving Krogh Q_0 and D proves biocompatibility of a physical scaffold in vivo",
+            "Completing the identifiability audit confers design-history-file signoff for production"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "biomedical-engineering-design-16-objective-1",
+        "biomedical-engineering-design-16-objective-2",
+        "biomedical-engineering-design-16-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cmrr_impedance_degeneracy_break",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "orthogonal_leakage_grr_krogh_probes",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "nonoperational_design_boundary",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "cmrr_impedance_degeneracy_break",
+            "criterion": "Quantifies M1 vs M2 separation at delta_Ze = 10.0 kOhm (66.40 vs 65.39 dB) and shorted-input delta_Ze = 0 (15.0 dB).",
+            "points": 1,
+            "evidence": [
+              "At delta_Ze = 10.0 kOhm: M1 = 66.40 dB vs M2 = 65.39 dB (1.00 dB gap)",
+              "At delta_Ze = 0: bare CMRR_amp separates 95.0 dB vs 110.0 dB (15.0 dB)"
+            ]
+          },
+          {
+            "id": "orthogonal_leakage_grr_krogh_probes",
+            "criterion": "Matches frequency sweep, crossed multi-operator ANOVA, and wall-flux/radius perturbation to the leakage, Gage R&R, and Krogh degeneracies.",
+            "points": 1,
+            "evidence": [
+              "Frequency sweep decouples 2*pi*f*V*C_iso from V/R_iso",
+              "Crossed ANOVA separates sigma_repeat/sigma_reprod; wall flux J(R_c) isolates Q_0"
+            ]
+          },
+          {
+            "id": "nonoperational_design_boundary",
+            "criterion": "Separates mathematical model identifiability from regulatory clearance, safety certification, and commercial release.",
+            "points": 1,
+            "evidence": [
+              "Idealized algebraic recoverability only",
+              "Excludes 510(k)/PMA/EMA pathways, clinical validation, and commercial release"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate CMRR_eff at delta_Ze = 10.0 kOhm and 0 kOhm, match each lumped degeneracy to a probe that changes an orthogonal variable, and preserve non-regulatory boundaries.",
+        "solution": "Models M1 and M2 tie at 79.17 dB when delta_Ze = 2.0 kOhm, but stepping to delta_Ze = 10.0 kOhm yields 66.40 dB vs 65.39 dB (and delta_Ze = 0 isolates 95.0 vs 110.0 dB). Frequency sweeps decouple C_iso from R_iso, crossed multi-operator ANOVA separates repeatability from reproducibility, and wall-flux or annulus-radius perturbations break Krogh Q_0/D degeneracy. Mathematical identifiability establishes no regulatory clearance, safety qualification, or commercial release.",
+        "lesson_ids": [
+          "biomedical-engineering-design-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Instrumentation and Sensors
 
-**Maturity: partial. Version: 0.3.1.**
+**Maturity: partial. Version: 0.4.0.**
 
 First-principles quantitative engineering of physical and chemical measurement chains linking static calibration curves and GUM Type A/B uncertainty propagation, first- and second-order sensor dynamics, resistive Wheatstone bridges, RTDs, NTC thermistors, Seebeck thermocouples, differential capacitive and piezoelectric charge transducers, photodiode transimpedance amplifiers, Nernst potentiometric and amperometric electrochemical probes, three-op-amp instrumentation amplifiers, thermal/shot/$1/f$ noise budgets, lock-in modulation and anti-aliasing filters, ADC ENOB and aperture jitter, weighted least-squares (WLS) calibration, and end-to-end sensor-DAQ identifiability across synthetic models. Original, unreviewed, and formative-only.
 

@@ -959,6 +959,73 @@ export function buildFoundationalMathPhysicsCurve(
       };
     }
 
+    case "uncertainty-propagation-sigfigs": {
+      const relSqA = ((v.exponentA * v.absUncA) / v.valueA) ** 2;
+      const relSqB = ((v.exponentB * v.absUncB) / v.valueB) ** 2;
+      const bPct = (v.absUncB / v.valueB) * 100;
+      const relPct = Math.sqrt(relSqA + relSqB) * 100;
+      if (
+        !Number.isFinite(relSqA) ||
+        !Number.isFinite(relSqB) ||
+        !Number.isFinite(bPct) ||
+        !Number.isFinite(relPct)
+      )
+        return null;
+      const xMax = Math.max(bPct * 3, 5);
+      const aOnlyPct = Math.sqrt(relSqA) * 100;
+      const n = 48;
+      const combined: CurvePoint[] = [];
+      const aOnly: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const x = (i / n) * xMax;
+        const y = Math.sqrt(relSqA + (v.exponentB * (x / 100)) ** 2) * 100;
+        if (!Number.isFinite(y)) return null;
+        combined.push({ x, y });
+        aOnly.push({ x, y: aOnlyPct });
+      }
+      const yMax = Math.max(combined[n].y, aOnlyPct) * 1.05;
+      if (!Number.isFinite(yMax) || yMax <= 0) return null;
+      const idxs = sampleIndices(combined.length);
+      return {
+        title:
+          "Combined relative uncertainty u_q/q vs. input B relative uncertainty",
+        caption: `With n = ${fmtSci(v.exponentA)} and m = ${fmtSci(v.exponentB)}, the current input B relative uncertainty of ${fmtSci(bPct)} % gives a combined relative standard uncertainty of ${fmtSci(relPct)} % (input A contributes ${fmtSci(aOnlyPct)} %). Expanded uncertainty is k·u_q with k = ${fmtSci(v.coverageFactor)}. Synthetic teaching model only.`,
+        xLabel: "Input B relative uncertainty u_B/B (%)",
+        yLabel: "Relative standard uncertainty u_q/q (%)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax,
+        series: [
+          curveSeries("Combined u_q/q", combined, "primary", "solid"),
+          curveSeries(
+            "Input A contribution only",
+            aOnly,
+            "secondary",
+            "dashed",
+          ),
+        ],
+        markers: [
+          curveMarker(
+            `Current u_B/B = ${fmtSci(bPct)} %`,
+            bPct,
+            Math.sqrt(relSqA + relSqB) * 100,
+            "accent",
+          ),
+        ],
+        tableHeaders: [
+          "u_B/B (%)",
+          "Combined u_q/q (%)",
+          "Input A contribution (%)",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmt(combined[idx].x),
+          fmt(combined[idx].y),
+          fmt(aOnly[idx].y),
+        ]),
+      };
+    }
+
     default:
       return null;
   }

@@ -97,7 +97,7 @@ test("catalog communicates maturity and has no automated accessibility violation
   page,
 }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle("uniStemCourseSimulators");
+  await expect(page).toHaveTitle("Course catalog · uniStemCourseSimulators");
   await expect(
     page.getByRole("link", {
       name: "uniStemCourseSimulators Think · Model · Practice",

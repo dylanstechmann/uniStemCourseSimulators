@@ -8,7 +8,7 @@ from fastapi import Depends, HTTPException, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from .content import ContentRepository
+from .content import ContentRepository, CourseManifestMetadata
 from .db import Enrollment, SessionToken, User, now
 
 COOKIE = "courselab_session"
@@ -50,19 +50,22 @@ def require_csrf(request: Request, identity: tuple[User, SessionToken]) -> None:
         raise HTTPException(403, "CSRF token missing or invalid")
 
 
+def require_enrollment_with_metadata(
+    db: Session, user: User, course_id: str, content: ContentRepository
+) -> tuple[Enrollment, CourseManifestMetadata]:
+    enrollment = require_course_enrollment(db, user, course_id)
+    metadata = content.course_manifest_metadata(course_id)
+    if enrollment.content_version != metadata.version:
+        raise HTTPException(
+            409, "The course version changed; a reviewed enrollment migration is required"
+        )
+    return enrollment, metadata
+
+
 def require_enrollment(
     db: Session, user: User, course_id: str, content: ContentRepository
 ) -> Enrollment:
-    enrollment = db.scalar(
-        select(Enrollment).where(
-            Enrollment.user_id == user.id, Enrollment.course_id == course_id
-        )
-    )
-    if not enrollment:
-        raise HTTPException(403, "Enroll in this course first")
-    current_version = content.manifest(course_id)["version"]
-    if enrollment.content_version != current_version:
-        raise HTTPException(409, "The course version changed; a reviewed enrollment migration is required")
+    enrollment, _ = require_enrollment_with_metadata(db, user, course_id, content)
     return enrollment
 
 

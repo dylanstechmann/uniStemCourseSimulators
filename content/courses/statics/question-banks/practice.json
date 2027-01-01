@@ -4333,6 +4333,118 @@
       }
     },
     {
+      "id": "statics-13:capstan-truss-beam-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion audit of synthetic rig traces ST01-ST06 in labs/equilibrium-friction-traces.csv: capstan reconciliation, premature-slip diagnosis, and an unrecorded tension across a truss geometry sweep.",
+      "response_fields": [
+        {
+          "id": "st06_capstan_reconciliation",
+          "type": "single_choice",
+          "prompt": "ST06 has a slack-side tension of 4.00 kN, mu_s = 0.350 and a wrap of 3.926991 rad, logging measured_t2 = 15.8116 kN. Which statement is correct?",
+          "options": [
+            "T2 = 4.00 exp(0.350 x 3.926991) = 8.606 kN, so the rig must have exceeded the capstan limit",
+            "T2 = 4.00 + 0.350 x 3.926991 = 5.374 kN, so the log is wrong by a factor of three",
+            "T2 = 4.00 exp(0.350 x 3.926991) = 15.812 kN matches the log, consistent with the Euler-Eytelwein expression being the limiting transferable tension",
+            "T2 = 4.00 x 1.350 x 3.926991 = 21.21 kN, showing the wrap angle was entered in degrees"
+          ],
+          "points": 1
+        },
+        {
+          "id": "st04_premature_slip",
+          "type": "single_choice",
+          "prompt": "ST04 has a slack-side tension of 3.00 kN, mu_s = 0.250 and a half-turn wrap, logging measured_t2 = 3.9479 kN. What is the diagnosis?",
+          "options": [
+            "The 3.948 kN reading matches the prediction, so ST04 is a clean replicate of ST01",
+            "The predicted T2 = 3.00 exp(0.250 x pi) = 2.193 kN lies below the log, so friction is over-reported",
+            "The capstan relation does not apply to a half-turn wrap, so ST04 carries no information",
+            "The predicted T2 = 3.00 exp(0.250 x pi) = 6.580 kN sits 1.67x above the logged 3.948 kN, so the rope slipped well before the predicted limit from contamination, a miscounted wrap, or drum slip, and the record must be flagged rather than averaged"
+          ],
+          "points": 1
+        },
+        {
+          "id": "st05_blank_and_truss_sweep",
+          "type": "single_choice",
+          "prompt": "ST05 leaves measured_t2 blank with evidence_status = capstan-channel-unrecorded at a wrap of 4.712389 rad, while ST01-ST03 keep the span and midspan load fixed and vary only the truss height. Which pair is correct?",
+          "options": [
+            "Record 0 kN for ST05 because a missing reading means no tension, and average ST01-ST03 to reduce measurement noise",
+            "Keep ST05's tension unrecorded, noting the limit 3.00 exp(0.320 x 4.712389) = 13.55 kN, and treat ST01-ST03 as correlated geometry points whose end-diagonal force grows as the truss gets shallower",
+            "Copy ST06's 15.8116 kN into ST05 because both are friction-sweep records",
+            "ST01-ST03 are independent rigs, so their support reactions can be pooled into a single uncertainty estimate"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "statics-13-objective-1",
+        "statics-13-objective-2",
+        "statics-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "st06_capstan_reconciliation",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "st04_premature_slip",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "st05_blank_and_truss_sweep",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "st06_capstan_reconciliation",
+            "criterion": "Applies the Euler-Eytelwein relation with the wrap in radians and matches the logged tension.",
+            "points": 1,
+            "evidence": [
+              "4.00 kN x exp(0.350 x 3.926991) = 15.812 kN",
+              "The expression bounds the transferable tension at the slip limit"
+            ]
+          },
+          {
+            "id": "st04_premature_slip",
+            "criterion": "Compares the logged tension with the capstan limit and diagnoses premature slip.",
+            "points": 1,
+            "evidence": [
+              "3.00 kN x exp(0.250 x pi) = 6.580 kN vs 3.948 kN logged",
+              "The ratio 1.67 indicates slip before the predicted limit"
+            ]
+          },
+          {
+            "id": "st05_blank_and_truss_sweep",
+            "criterion": "Preserves the blank tension, evaluates the slip limit, and rejects false independence of the geometry sweep.",
+            "points": 1,
+            "evidence": [
+              "3.00 kN x exp(0.320 x 4.712389) = 13.55 kN is a limit, not a measurement",
+              "ST01-ST03 share span and load, so they are correlated geometry points"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use T2 = T1 exp(mu beta) with beta in radians for both capstan records, and expand the end-diagonal force from vertical equilibrium of half the truss.",
+        "solution": "ST06 matches the capstan limit with 4.00 exp(0.350 x 3.926991) = 15.812 kN. ST04's predicted limit of 6.580 kN is 1.67x the logged 3.948 kN, so it slipped early and must be flagged. ST05 keeps its tension unrecorded with a 13.55 kN limit, and ST01-ST03 are correlated geometry points in which the end-diagonal force rises as the truss height falls.",
+        "lesson_ids": [
+          "statics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Wave 22D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, rigs, models, and entities are synthetic teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "statics-14:parallel-axis-t-ix",
       "type": "numeric",
       "prompt": "A T-section has a vertical web (width 2.00 cm, height 10.0 cm, y = 0 to 10.0 cm) and top horizontal flange (width 12.0 cm, height 2.00 cm, y = 10.0 to 12.0 cm), placing its centroid at y_bar = 8.2727 cm. Using the parallel-axis theorem, calculate the centroidal area moment of inertia I_x_bar in cm^4. Enter the value and unit.",
@@ -5524,7 +5636,7 @@
       "type": "single_choice",
       "prompt": "Which boundary strictly separates this Engineering Statics package from licensed structural engineering practice?",
       "options": [
-        "Equilibrium calculations and synthetic screening models here are unreviewed educational tools\u2014not PE certification, building-code compliance, or construction approval.",
+        "Equilibrium calculations and synthetic screening models here are unreviewed educational tools—not PE certification, building-code compliance, or construction approval.",
         "Completing this package qualifies a learner to stamp residential beam drawings.",
         "Statics equations replace material yield testing and seismic building codes.",
         "Three equilibrium equations ensure safety against buckling and fatigue."

@@ -81,7 +81,15 @@ export type StudyToolId =
   | "neuro-hodgkin-huxley-cable-length"
   | "algo-complexity-amdahl-roofline-queue"
   | "rf-smith-vswr-friis-link-budget"
-  | "fea-cfd-mesh-gci-cfl-peclet";
+  | "fea-cfd-mesh-gci-cfl-peclet"
+  | "pkpd-two-compartment-emax"
+  | "flow-cytometry-compensation-poisson"
+  | "rtos-rms-edf-schedulability-jitter"
+  | "hydrogel-flory-rehner-bioink-shear"
+  | "uncertainty-propagation-sigfigs"
+  | "bioreactor-kla-otr"
+  | "servo-actuator-torque-inertia"
+  | "pv-array-battery-autonomy";
 
 export type StudyToolCategory =
   "foundational" | "regenerative" | "autonomous-labs" | "facilities-nuclear";
@@ -91,9 +99,11 @@ export type StudyToolChunkKey =
   | "foundational-chem-analytical"
   | "regenerative-bio"
   | "regenerative-delivery-tissue"
-  | "autonomous-labs"
+  | "autonomous-robotics"
+  | "autonomous-computing"
   | "facilities-core"
-  | "facilities-energy-nuclear";
+  | "facilities-nuclear-reactor"
+  | "facilities-radiation-energy";
 
 export const studyToolCategories: { id: StudyToolCategory; label: string }[] = [
   {
@@ -174,7 +184,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
     chunk: "foundational-math-physics",
     title: "Ohm’s law",
     description: "Calculate current and dissipated power for a resistive load.",
-    courseIds: ["circuits", "physics-em"],
+    courseIds: ["circuits", "physics-em", "pcb-design-fabrication"],
   },
   {
     id: "crystal-diffraction",
@@ -213,6 +223,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
     courseIds: [
       "materials-engineering-fabrication",
       "chemical-process-design-scale-up",
+      "lab-quality-systems",
     ],
   },
   {
@@ -240,7 +251,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "workspace-overlap",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-robotics",
     title: "Shared workspace timing",
     description:
       "Check whether two tasks reserve the same exclusive zone at overlapping times.",
@@ -310,7 +321,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "reactor-six-factor",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-nuclear-reactor",
     title: "Six-factor neutron multiplication",
     description:
       "Evaluate infinite and effective multiplication factors, reactivity in pcm and dollars, and prompt-critical margin for a synthetic lumped core.",
@@ -319,7 +330,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "gamma-shielding-attenuation",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-radiation-energy",
     title: "Gamma attenuation & buildup",
     description:
       "Compare narrow-beam exponential attenuation with a buildup-adjusted synthetic transmission rate, half-value layer, and tenth-value layer.",
@@ -328,7 +339,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "carnot-rankine-cycle",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-radiation-energy",
     title: "Carnot limit & cycle entropy balance",
     description:
       "Compare the reversible Carnot ceiling against an irreversible heat-engine cycle, tracking net power, rejected heat, and entropy generation.",
@@ -359,12 +370,13 @@ export const studyToolCatalog: StudyToolMeta[] = [
       "mechanics-of-materials",
       "construction-engineering",
       "structural-design-site-systems",
+      "metallurgy-materials-processing",
     ],
   },
   {
     id: "second-order-control-response",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-robotics",
     title: "Second-order step & frequency response",
     description:
       "Compute damped oscillation frequency, percent overshoot, peak time, 2% settling estimate, and resonant peak for a canonical second-order system.",
@@ -378,7 +390,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "adc-quantization-nyquist",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-computing",
     title: "ADC quantization, Nyquist & RC settling",
     description:
       "Calculate ideal LSB step size, RMS quantization noise, sinusoidal SQNR, Nyquist oversampling ratio, and half-LSB sample-and-hold RC settling time.",
@@ -401,6 +413,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
       "medicinal-chemistry",
       "drug-discovery-translation",
       "tissue-engineered-drug-discovery",
+      "molecular-oncology",
     ],
   },
   {
@@ -440,6 +453,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
       "lab-measurement",
       "organic-chemistry-2",
       "biotherapeutic-manufacturing",
+      "molecular-lab-practice",
     ],
   },
   {
@@ -455,21 +469,28 @@ export const studyToolCatalog: StudyToolMeta[] = [
       "physical-chemistry",
       "medicinal-chemistry",
       "biotherapeutic-manufacturing",
+      "metallurgy-materials-processing",
     ],
   },
   {
     id: "rlc-impedance-resonance",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-robotics",
     title: "Series RLC impedance & resonance",
     description:
       "Compute resonant frequency, inductive/capacitive reactances, total impedance magnitude and phase, quality factor Q, and −3 dB bandwidth.",
-    courseIds: ["circuits-1", "circuits-2", "analog-electronics", "physics-em"],
+    courseIds: [
+      "circuits-1",
+      "circuits-2",
+      "analog-electronics",
+      "physics-em",
+      "pcb-design-fabrication",
+    ],
   },
   {
     id: "opamp-gain-gbw-margin",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-robotics",
     title: "Op-amp gain, GBW & slew-rate limit",
     description:
       "Compare signal gain, noise gain, small-signal −3 dB bandwidth, and full-power slew-rate bandwidth for inverting and non-inverting op-amp stages.",
@@ -478,12 +499,13 @@ export const studyToolCatalog: StudyToolMeta[] = [
       "circuits-2",
       "instrumentation-and-sensors",
       "biomedical-engineering-design",
+      "pcb-design-fabrication",
     ],
   },
   {
     id: "digital-logic-timing-power",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-computing",
     title: "Digital timing slack & CMOS power",
     description:
       "Evaluate synchronous setup and hold timing slacks, maximum clock frequency, and dynamic CMOS switching power.",
@@ -607,7 +629,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "bateman-decay-counting",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-nuclear-reactor",
     title: "Bateman two-member decay & counting",
     description:
       "Track parent and daughter activities through a synthetic A → B → stable chain and integrate the expected detector counts over a counting window.",
@@ -620,7 +642,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "one-group-inhour-prompt-jump",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-nuclear-reactor",
     title: "One-group inhour & prompt jump",
     description:
       "Solve the one-delayed-group inhour equation for asymptotic reactor period, prompt-jump amplitude, reactivity in dollars and sub-prompt margin.",
@@ -629,7 +651,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "counting-statistics-mda",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-radiation-energy",
     title: "Counting statistics & Currie MDA",
     description:
       "Compute net count rate, Poisson uncertainty, signal-to-noise ratio, Currie decision/detection limits and efficiency-corrected MDA for a synthetic counting measurement.",
@@ -642,7 +664,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "dnbr-quality-margin",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-nuclear-reactor",
     title: "Quality-dependent DNBR margin",
     description:
       "Evaluate a local equilibrium-quality, uniform and Tong-corrected CHF proxy, local DNBR, allowable heat flux and margin to a synthetic screening bound for user-supplied cumulative power and local heat flux.",
@@ -651,7 +673,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "natural-circulation-margin",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-nuclear-reactor",
     title: "Closed-loop natural-circulation margin",
     description:
       "Estimate single-phase Boussinesq loop mass flow, core temperature rise, buoyancy head, hot-leg subcooling margin and passive decay-heat capacity.",
@@ -660,7 +682,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "decay-heat-shutdown-budget",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-nuclear-reactor",
     title: "Decay-heat shutdown budget",
     description:
       "Estimate a single-exponential decay-heat proxy after shutdown, integrated removed energy, remaining energy and time to cross a declared screening threshold.",
@@ -672,7 +694,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "activation-saturation-activity",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-nuclear-reactor",
     title: "Activation saturation & cooling activity",
     description:
       "Compute constant-flux activation production rate, saturation activity, build-up during irradiation and activity after a decay interval under a single-product model.",
@@ -684,7 +706,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "fuel-pin-radial-conduction",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-nuclear-reactor",
     title: "Fuel-pin radial conduction",
     description:
       "Estimate cylindrical fuel-pin volumetric heat generation, centerline temperature, mid-radius temperature, surface heat flux and margin to a declared centerline screening limit.",
@@ -696,7 +718,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "multilayer-shield-transmission",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-radiation-energy",
     title: "Multilayer slab shield transmission",
     description:
       "Evaluate narrow-beam transmission through up to three slabs with layer thicknesses and linear attenuation coefficients, optional declared buildup factor, total optical depth and transmitted rate.",
@@ -718,6 +740,8 @@ export const studyToolCatalog: StudyToolMeta[] = [
       "gene-therapy",
       "biotherapeutic-manufacturing",
       "cell-culture-stem-cell-lab",
+      "molecular-oncology",
+      "molecular-lab-practice",
     ],
   },
   {
@@ -753,7 +777,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "planar-2link-kinematics-jacobian",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-robotics",
     title: "Planar 2-link kinematics & Jacobian",
     description:
       "Compute planar 2-DOF forward kinematics, Jacobian determinant (manipulability), radial reach, and static joint torques from an applied end-effector force.",
@@ -768,7 +792,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "cache-amat-amdahl-roofline",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-computing",
     title: "Cache AMAT, Amdahl & roofline",
     description:
       "Combine Amdahl parallel speedup, two-level cache Average Memory Access Time (AMAT), and roofline ridge-point throughput bounds.",
@@ -874,7 +898,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "bayes-opt-gp-acquisition",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-computing",
     title:
       "Bayesian optimization UCB acquisition, F1/Dice metrics & ridge shrinkage",
     description:
@@ -889,7 +913,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "electrochem-nernst-butler-volmer",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-radiation-energy",
     title:
       "Electrochemical Nernst potential, cell polarization & round-trip efficiency",
     description:
@@ -904,7 +928,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "manufacturing-taylor-mrr-abbe",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-robotics",
     title:
       "CNC cutting speed (Taylor life), MRR, roughness & Abbe/thermal error",
     description:
@@ -948,7 +972,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "semiconductor-pn-mosfet-lithography",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-computing",
     title: "MOSFET saturation transfer & Rayleigh lithography resolution",
     description:
       "Compute long-channel MOSFET saturation drain current and transconductance alongside Rayleigh photolithography minimum half-pitch and depth of focus.",
@@ -978,7 +1002,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "vision-stereo-depth-ransac",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-computing",
     title: "Stereo vision disparity, depth uncertainty & RANSAC trials",
     description:
       "Compute rectified stereo pixel disparity, quadratic standoff depth uncertainty, lateral pixel footprint, and minimum RANSAC iterations for a target confidence probability.",
@@ -1024,7 +1048,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "power-buck-mosfet-bldc-drive",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-robotics",
     title: "Buck converter ripple, MOSFET switching loss & thermal margin",
     description:
       "Compute ideal buck duty cycle, inductor peak-to-peak current ripple and CCM/DCM margin, high-side MOSFET conduction and switching power losses, and steady-state junction temperature margin.",
@@ -1102,7 +1126,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "control-lqr-kalman-mpc-horizon",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-robotics",
     title:
       "Optimal control: scalar DARE LQR, steady-state Kalman gain & decay horizon",
     description:
@@ -1117,7 +1141,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "plasma-lawson-vacuum-conductance",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-radiation-energy",
     title:
       "Plasma physics: Debye length, Lawson triple product & UHV pump-down",
     description:
@@ -1145,7 +1169,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "algo-complexity-amdahl-roofline-queue",
     category: "autonomous-labs",
-    chunk: "autonomous-labs",
+    chunk: "autonomous-computing",
     title: "Parallel scaling (Amdahl), roofline throughput & M/M/1 queue",
     description:
       "Evaluate Amdahl parallel speedup, roofline attainable GFLOP/s and ridge intensity, and single-server M/M/1 autonomous-lab job queue utilization, mean waiting time, and response time.",
@@ -1183,6 +1207,123 @@ export const studyToolCatalog: StudyToolMeta[] = [
       "fluid-mechanics",
       "mechanics-of-materials",
       "heat-mass-transfer",
+    ],
+  },
+  {
+    id: "pkpd-two-compartment-emax",
+    category: "regenerative",
+    chunk: "regenerative-delivery-tissue",
+    title: "Two-compartment PK & Hill Emax pharmacodynamics",
+    description:
+      "Solve exact linear two-compartment IV bolus macro constants (α, β), terminal half-life, steady-state volume, AUC₀→∞, central concentration C₁(t), and Hill Emax effect for a synthetic probe.",
+    courseIds: [
+      "systems-pharmacology-pkpd-drug-metabolism",
+      "pharmacology",
+      "medicinal-chemistry",
+      "nanomedicine",
+      "geroscience",
+    ],
+  },
+  {
+    id: "flow-cytometry-compensation-poisson",
+    category: "regenerative",
+    chunk: "regenerative-bio",
+    title: "Flow cytometry stain index, spillover & droplet Poisson loading",
+    description:
+      "Compute fluorophore stain index, two-channel fluorescence spillover compensation, and single-cell droplet Poisson empty, singlet, multiplet, and occupied-multiplet fractions.",
+    courseIds: [
+      "flow-cytometry-single-cell-spatial-omics",
+      "cell-biology",
+      "immunology",
+      "optics-photonics-microscopy",
+      "epigenetics-multiomics-aging-biomarkers",
+    ],
+  },
+  {
+    id: "rtos-rms-edf-schedulability-jitter",
+    category: "autonomous-labs",
+    chunk: "autonomous-computing",
+    title: "RTOS RMS/EDF schedulability, exact RTA & ring-buffer headroom",
+    description:
+      "Evaluate total CPU utilization against the Liu–Layland RMS bound and EDF ceiling, compute exact worst-case response times R₁ and R₂ with priority-inversion blocking, and estimate ring-buffer overrun headroom.",
+    courseIds: [
+      "operating-systems-realtime-distributed-lab-computing",
+      "embedded-systems",
+      "computer-architecture-embedded-systems",
+      "algorithms-data-structures-scientific-software",
+      "autonomous-labs-automation",
+    ],
+  },
+  {
+    id: "hydrogel-flory-rehner-bioink-shear",
+    category: "regenerative",
+    chunk: "regenerative-delivery-tissue",
+    title:
+      "Hydrogel mesh size, DLP photopolymer cure depth & bioink wall shear",
+    description:
+      "Estimate hydrogel volumetric swelling ratio and Canal–Peppas mesh size, Beer–Lambert DLP photopolymerization cure depth, and power-law/Herschel–Bulkley bioprinting nozzle wall shear rate and shear stress.",
+    courseIds: [
+      "polymer-science-hydrogels-biofabrication-3d-printing",
+      "biomaterials",
+      "materials-engineering-fabrication",
+      "fluid-mechanics",
+      "bioreactors",
+    ],
+  },
+  {
+    id: "uncertainty-propagation-sigfigs",
+    category: "foundational",
+    chunk: "foundational-math-physics",
+    title: "Measurement uncertainty propagation & reporting",
+    description:
+      "Propagate independent standard uncertainties through a power-law product, split each input's variance share, and report the combined and expanded (k = 2) uncertainty.",
+    courseIds: [
+      "lab-measurement",
+      "engineering-design-experimental-methods",
+      "general-chemistry-1",
+      "physics-mechanics",
+    ],
+  },
+  {
+    id: "bioreactor-kla-otr",
+    category: "regenerative",
+    chunk: "regenerative-delivery-tissue",
+    title: "Bioreactor kLa oxygen transfer & uptake balance",
+    description:
+      "Estimate the volumetric oxygen mass-transfer coefficient from the Van ’t Riet power-per-volume and superficial-gas-velocity correlation, then compare oxygen transfer with cell oxygen uptake and size the agitation needed to hold a target cell density.",
+    courseIds: [
+      "bioreactors",
+      "biotherapeutic-manufacturing",
+      "cell-culture-practice",
+      "chemical-engineering-foundations",
+    ],
+  },
+  {
+    id: "servo-actuator-torque-inertia",
+    category: "autonomous-labs",
+    chunk: "autonomous-robotics",
+    title: "Servo sizing: reflected inertia, peak & RMS torque",
+    description:
+      "Reflect load inertia through a gearbox, compare it with motor inertia, and size peak, cruise, deceleration and RMS torque for a trapezoidal move with a dwell.",
+    courseIds: [
+      "robotics-mechatronics",
+      "robotics",
+      "power-electronics-motor-drives-actuation",
+      "precision-manufacturing-open-hardware-fabrication",
+    ],
+  },
+  {
+    id: "pv-array-battery-autonomy",
+    category: "facilities-nuclear",
+    chunk: "facilities-radiation-energy",
+    title: "PV array yield & battery autonomy sizing",
+    description:
+      "Convert array rating, peak sun hours and derating into daily and annual energy yield, then size usable battery energy, autonomy days and the array needed to close the daily load gap.",
+    courseIds: [
+      "power-systems-lab-energy",
+      "electrochemistry-batteries-energy-storage",
+      "water-resources-closed-loop-environmental-engineering",
+      "agriculture-construction-habitats",
     ],
   },
 ];

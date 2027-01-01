@@ -27,7 +27,7 @@ describe("benchCatalog parity with content/bench/protocols", () => {
       return { id: parsed.id, title: parsed.title };
     });
 
-    expect(benchCatalog).toHaveLength(47);
+    expect(benchCatalog).toHaveLength(53);
     expect(benchCatalog).toHaveLength(diskProtocols.length);
 
     const diskById = new Map(
@@ -194,6 +194,48 @@ describe("benchCatalog parity with content/bench/protocols", () => {
         "algorithms-data-structures-scientific-software",
       ).map((item) => item.id),
     ).toContain("rf-vna-s11-matching-and-emi-triage");
+
+    expect(
+      benchCategoryForProtocol(
+        "flow-cytometry-facs-compensation-and-gating-triage",
+      ),
+    ).toBe("wet-lab-biosafety");
+    expect(
+      benchProtocolsForCourse("flow-cytometry-single-cell-spatial-omics").map(
+        (item) => item.id,
+      ),
+    ).toContain("flow-cytometry-facs-compensation-and-gating-triage");
+
+    expect(
+      benchCategoryForProtocol(
+        "hydrogel-dlp-bioprinter-cure-depth-and-shear-triage",
+      ),
+    ).toBe("automation-electronics-biofab");
+    expect(
+      benchProtocolsForCourse(
+        "polymer-science-hydrogels-biofabrication-3d-printing",
+      ).map((item) => item.id),
+    ).toContain("hydrogel-dlp-bioprinter-cure-depth-and-shear-triage");
+
+    expect(
+      benchCategoryForProtocol("rtos-can-bus-watchdog-and-jitter-triage"),
+    ).toBe("automation-electronics-biofab");
+    expect(
+      benchProtocolsForCourse(
+        "operating-systems-realtime-distributed-lab-computing",
+      ).map((item) => item.id),
+    ).toContain("rtos-can-bus-watchdog-and-jitter-triage");
+
+    expect(
+      benchProtocolsForCourse("systems-pharmacology-pkpd-drug-metabolism").map(
+        (item) => item.id,
+      ),
+    ).toEqual(
+      expect.arrayContaining([
+        "elisa-standard-curve-and-hook-effect-triage",
+        "enzyme-kinetics-and-uv-vis-unknown-triage",
+      ]),
+    );
   });
 
   it("references only existing disk course directories and covers every authored course", () => {
@@ -203,7 +245,7 @@ describe("benchCatalog parity with content/bench/protocols", () => {
         .filter((entry) => entry.isDirectory())
         .map((entry) => entry.name),
     );
-    expect(diskCourses.size).toBe(106);
+    expect(diskCourses.size).toBe(115);
 
     const coveredCourses = new Set<string>();
     for (const item of benchCatalog) {

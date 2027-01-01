@@ -1,0 +1,1527 @@
+{
+  "schema_version": "1.0",
+  "id": "molecular-lab-practice",
+  "title": "Molecular Lab Practice: Nucleic Acid Methods, Assay Validation, and Contamination Control",
+  "description": "A fourteen-module partial course covering nucleic-acid isolation, quantitation and quality control, gel and capillary electrophoresis, PCR and qPCR design, sequencing libraries, contamination control, assay validation, biosafety and ethics, reproducible documentation, troubleshooting, plate-based automation and an integrated dry-lab audit. All examples, measurements and samples are synthetic; the package remains partial, unreviewed and formative-only, with no physical wet-lab execution or accreditation.",
+  "domain": "Life sciences laboratory",
+  "level": "Year 3",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "Original reading, worked examples, practice, retrieval cards, synthetic CSV tables, project guide and zero-point self-assessment cases developed with substantial AI-assisted authoring on 2027-01-01.",
+      "No wet-lab protocol, instrument instruction, clinical result or accreditation claim is supplied; all samples, measurements, acceptance windows and candidate outcomes are synthetic teaching data."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "molecular-biology",
+      "lab-measurement",
+      "lab-biosafety"
+    ],
+    "recommended_course_ids": [
+      "biochemistry",
+      "microbiology"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Nucleic-acid structure, base pairing and the central dogma",
+      "Solution concentration, dilution factors and significant figures",
+      "Biosafety Level 2 practices and laboratory waste awareness"
+    ],
+    "statement": "Foundations of Cell and Molecular Biology, Laboratory Measurement and Solution Preparation, and Laboratory Safety and Biosafety are required for the intended sequence. Biochemistry and Microbiology are recommended. This package establishes no university prerequisite equivalency."
+  },
+  "outcomes": [
+    {
+      "id": "molecular-lab-practice-outcome-1",
+      "description": "Explain nucleic-acid chemistry and isolation trade-offs, and calculate concentration, purity and yield.",
+      "bloom": "understand"
+    },
+    {
+      "id": "molecular-lab-practice-outcome-2",
+      "description": "Evaluate quantitation and quality-control evidence from orthogonal methods and decide whether a sample proceeds.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "molecular-lab-practice-outcome-3",
+      "description": "Design and interpret PCR and qPCR experiments, including efficiency, controls and quantification.",
+      "bloom": "apply"
+    },
+    {
+      "id": "molecular-lab-practice-outcome-4",
+      "description": "Interpret electrophoresis, Sanger and next-generation sequencing evidence, including size, coverage and quality.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "molecular-lab-practice-outcome-5",
+      "description": "Apply contamination-control, biosafety and sample-handling principles to molecular workflows.",
+      "bloom": "apply"
+    },
+    {
+      "id": "molecular-lab-practice-outcome-6",
+      "description": "Validate molecular assays, interpret limits and analyze failures with evidence.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "molecular-lab-practice-outcome-7",
+      "description": "Document molecular work reproducibly and evaluate data integrity.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "molecular-lab-practice-outcome-8",
+      "description": "Integrate isolation, measurement, amplification, sequencing, validation, automation and records in a bounded audit.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "molecular-lab-practice-1-objective-1",
+      "description": "Explain lysis chemistry and the role of chaotropic salts, alcohol and pH in nucleic-acid purification.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-1",
+        "molecular-lab-practice-outcome-2"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-1-objective-2",
+      "description": "Compare column, bead and precipitation methods by binding surface, wash stringency and elution.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-1",
+        "molecular-lab-practice-outcome-2"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-1-objective-3",
+      "description": "Calculate concentration and total yield from absorbance, dilution and elution volume, and decide whether a synthetic extract should proceed.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-1",
+        "molecular-lab-practice-outcome-2"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-2-objective-1",
+      "description": "Convert absorbance and dilution into concentration and total yield for DNA and RNA.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-2",
+        "molecular-lab-practice-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-2-objective-2",
+      "description": "Interpret A260/A280, A260/A230 and integrity evidence, including their limitations.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-2",
+        "molecular-lab-practice-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-2-objective-3",
+      "description": "Combine ultraviolet, fluorometric and integrity evidence to decide whether a synthetic sample proceeds, is re-purified or is rejected.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-2",
+        "molecular-lab-practice-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-3-objective-1",
+      "description": "Choose an agarose percentage and running condition for a stated size range.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-4",
+        "molecular-lab-practice-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-3-objective-2",
+      "description": "Convert migration distance into an approximate fragment size using a ladder calibration.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-4",
+        "molecular-lab-practice-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-3-objective-3",
+      "description": "Recognise overloading, degradation, smiling and other artefacts, and interpret a synthetic gel or electropherogram.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-4",
+        "molecular-lab-practice-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-4-objective-1",
+      "description": "Apply primer-length, GC-content, melting-temperature and specificity considerations to a synthetic design.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-3",
+        "molecular-lab-practice-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-4-objective-2",
+      "description": "Estimate a short primer's melting temperature and choose an annealing temperature.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-3",
+        "molecular-lab-practice-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-4-objective-3",
+      "description": "Calculate primer dilutions and master-mix volumes, and specify no-template, positive and no-reverse-transcriptase controls.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-3",
+        "molecular-lab-practice-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-5-objective-1",
+      "description": "Estimate amplification efficiency from a standard-curve slope and interpret its deviation from 100%.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-3",
+        "molecular-lab-practice-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-5-objective-2",
+      "description": "Convert mass into copy number and calculate relative fold change with or without efficiency correction.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-3",
+        "molecular-lab-practice-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-5-objective-3",
+      "description": "Interpret melt curves, no-template controls and no-reverse-transcriptase controls, and apply MIQE-style reporting.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-3",
+        "molecular-lab-practice-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-6-objective-1",
+      "description": "Describe the Sanger chain-termination principle and read a synthetic trace for a variant call.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-4",
+        "molecular-lab-practice-outcome-8"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-6-objective-2",
+      "description": "Explain the main next-generation library steps, including fragmentation, adapter ligation and size selection.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-4",
+        "molecular-lab-practice-outcome-8"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-6-objective-3",
+      "description": "Calculate library molarity and sequencing coverage, and interpret quality scores, indexes and coverage uniformity.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-4",
+        "molecular-lab-practice-outcome-8"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-7-objective-1",
+      "description": "Explain pre- and post-amplification contamination routes and the purpose of a unidirectional workflow.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-5",
+        "molecular-lab-practice-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-7-objective-2",
+      "description": "Describe dUTP/UNG, physical separation, dedicated equipment and decontamination as complementary controls.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-5",
+        "molecular-lab-practice-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-7-objective-3",
+      "description": "Interpret no-template controls, calculate carry-over dilutions and trace a synthetic contamination event to a likely source.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-5",
+        "molecular-lab-practice-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-8-objective-1",
+      "description": "Distinguish accuracy, precision, specificity, sensitivity, limit of detection and limit of quantification.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-6",
+        "molecular-lab-practice-outcome-8"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-8-objective-2",
+      "description": "Calculate LOD, LOQ, coefficient of variation and recovery from replicate data.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-6",
+        "molecular-lab-practice-outcome-8"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-8-objective-3",
+      "description": "Evaluate a synthetic validation package and decide whether it supports release, restriction or rejection.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-6",
+        "molecular-lab-practice-outcome-8"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-9-objective-1",
+      "description": "Apply risk-group and containment concepts to a stated sample and procedure.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-5",
+        "molecular-lab-practice-outcome-7"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-9-objective-2",
+      "description": "Explain consent, de-identification, residual-sample use and return-of-results issues.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-5",
+        "molecular-lab-practice-outcome-7"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-9-objective-3",
+      "description": "Calculate pool and disinfectant volumes, and evaluate a synthetic incident with notification, containment and waste handling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-5",
+        "molecular-lab-practice-outcome-7"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-10-objective-1",
+      "description": "Apply the ALCOA principles to a synthetic laboratory record.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-7",
+        "molecular-lab-practice-outcome-8"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-10-objective-2",
+      "description": "Identify the metadata needed to reconstruct a molecular assay.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-7",
+        "molecular-lab-practice-outcome-8"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-10-objective-3",
+      "description": "Interpret an audit trail, detect a gap or overwritten value, and evaluate whether a synthetic record is trustworthy.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-7",
+        "molecular-lab-practice-outcome-8"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-11-objective-1",
+      "description": "Frame a failure as a question with competing hypotheses and distinguishing controls.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-6",
+        "molecular-lab-practice-outcome-7"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-11-objective-2",
+      "description": "Calculate an expected Cq shift and recovery, and compare them with observations.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-6",
+        "molecular-lab-practice-outcome-7"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-11-objective-3",
+      "description": "Localise a synthetic fault, specify a corrective action and record the evidence.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-6",
+        "molecular-lab-practice-outcome-7"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-12-objective-1",
+      "description": "Calculate master-mix volumes with overage and dead volume for a multi-well plate.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-8",
+        "molecular-lab-practice-outcome-7"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-12-objective-2",
+      "description": "Calculate the volumes needed to normalise samples or libraries to a target concentration.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-8",
+        "molecular-lab-practice-outcome-7"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-12-objective-3",
+      "description": "Identify carry-over, evaporation and edge-effect risks, and evaluate a synthetic plate run.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-8",
+        "molecular-lab-practice-outcome-7"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-13-objective-1",
+      "description": "Combine yield, purity, efficiency, library quality, coverage and control evidence into one decision.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-8",
+        "molecular-lab-practice-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-13-objective-2",
+      "description": "Identify the observation that most strongly limits a synthetic workflow and distinguish sample from system failure.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-8",
+        "molecular-lab-practice-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-13-objective-3",
+      "description": "Specify a bounded release, rework or rejection decision with the evidence and uncertainty that support it.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-8",
+        "molecular-lab-practice-outcome-6"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-14-objective-1",
+      "description": "Build a unit-consistent audit pipeline that preserves missing values and records formula choices.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-8",
+        "molecular-lab-practice-outcome-7"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-14-objective-2",
+      "description": "Rehearse and screen synthetic candidates against explicit acceptance windows.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-8",
+        "molecular-lab-practice-outcome-7"
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-14-objective-3",
+      "description": "Write a bounded audit memo that states the decision, evidence, uncertainty and what the audit cannot establish.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "molecular-lab-practice-outcome-8",
+        "molecular-lab-practice-outcome-7"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Nucleic Acid Isolation: Chemistry, Binding and Yield",
+        "lesson_ids": [
+          "molecular-lab-practice-1"
+        ],
+        "assessment_ids": [
+          "molecular-lab-practice-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Quantity and Quality of Nucleic Acid",
+        "lesson_ids": [
+          "molecular-lab-practice-2"
+        ],
+        "assessment_ids": [
+          "molecular-lab-practice-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Gel and Capillary Electrophoresis",
+        "lesson_ids": [
+          "molecular-lab-practice-3"
+        ],
+        "assessment_ids": [
+          "molecular-lab-practice-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "PCR Design and Optimization",
+        "lesson_ids": [
+          "molecular-lab-practice-4"
+        ],
+        "assessment_ids": [
+          "molecular-lab-practice-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Real-Time PCR and RT-qPCR",
+        "lesson_ids": [
+          "molecular-lab-practice-5"
+        ],
+        "assessment_ids": [
+          "molecular-lab-practice-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Sequencing: Sanger Traces and Next-Generation Libraries",
+        "lesson_ids": [
+          "molecular-lab-practice-6"
+        ],
+        "assessment_ids": [
+          "molecular-lab-practice-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Contamination Control and One-Way Workflow",
+        "lesson_ids": [
+          "molecular-lab-practice-7"
+        ],
+        "assessment_ids": [
+          "molecular-lab-practice-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Assay Validation and Limits",
+        "lesson_ids": [
+          "molecular-lab-practice-8"
+        ],
+        "assessment_ids": [
+          "molecular-lab-practice-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Biosafety, Ethics and Sample Handling",
+        "lesson_ids": [
+          "molecular-lab-practice-9"
+        ],
+        "assessment_ids": [
+          "molecular-lab-practice-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Reproducible Documentation, Electronic Notebooks and Data Integrity",
+        "lesson_ids": [
+          "molecular-lab-practice-10"
+        ],
+        "assessment_ids": [
+          "molecular-lab-practice-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Troubleshooting and Failure Analysis",
+        "lesson_ids": [
+          "molecular-lab-practice-11"
+        ],
+        "assessment_ids": [
+          "molecular-lab-practice-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Automation and Plate-Based Practice",
+        "lesson_ids": [
+          "molecular-lab-practice-12"
+        ],
+        "assessment_ids": [
+          "molecular-lab-practice-12-practice"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Cumulative synthesis and project audit rehearsal",
+        "lesson_ids": [
+          "molecular-lab-practice-13",
+          "molecular-lab-practice-14"
+        ],
+        "assessment_ids": [
+          "molecular-lab-practice-13-lab",
+          "molecular-lab-practice-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Synthetic molecular workflow project self-assessment",
+        "lesson_ids": [],
+        "assessment_ids": [
+          "molecular-lab-practice-integrative-project",
+          "molecular-lab-practice-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; an author estimate of 14 blocks at about ten learner hours each has not been empirically calibrated or reviewed."
+  },
+  "modules": [
+    {
+      "id": "molecular-lab-practice-module-1",
+      "title": "Nucleic Acid Isolation: Chemistry, Binding and Yield",
+      "source_ids": [
+        "mlp-mit-ocw-7-002",
+        "mlp-thermo-nanodrop-nucleic-acid",
+        "mlp-openstax-biology-dna"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-lab-practice-1",
+          "title": "Nucleic Acid Isolation: Chemistry, Binding and Yield",
+          "reading": "modules/01-nucleic-acid-isolation-chemistry-and-yield.md",
+          "objectives": [
+            "molecular-lab-practice-1-objective-1",
+            "molecular-lab-practice-1-objective-2",
+            "molecular-lab-practice-1-objective-3"
+          ],
+          "worked_example": "A 1:10 dilution with A260 0.42 gives 210 ng/µL using 50 ng/µL per A260 unit, and a 50 µL elution yields 10.5 µg. With the RNA factor 40 the same reading gives 168 ng/µL and 8.4 µg, so the conversion factor and the biological interpretation must match.",
+          "question_ids": [
+            "molecular-lab-practice-1:dsdna-concentration",
+            "molecular-lab-practice-1:total-yield",
+            "molecular-lab-practice-1:lysis-chemistry",
+            "molecular-lab-practice-1:binding-and-elution",
+            "molecular-lab-practice-1:sample-qc-table"
+          ],
+          "card_ids": [
+            "molecular-lab-practice-1-card-1",
+            "molecular-lab-practice-1-card-2",
+            "molecular-lab-practice-1-card-3",
+            "molecular-lab-practice-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-module-2",
+      "title": "Quantity and Quality of Nucleic Acid",
+      "source_ids": [
+        "mlp-thermo-nanodrop-nucleic-acid",
+        "mlp-mit-ocw-7-002",
+        "mlp-nist-tn1297"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-lab-practice-2",
+          "title": "Quantity and Quality of Nucleic Acid",
+          "reading": "modules/02-quantitation-and-quality-control.md",
+          "objectives": [
+            "molecular-lab-practice-2-objective-1",
+            "molecular-lab-practice-2-objective-2",
+            "molecular-lab-practice-2-objective-3"
+          ],
+          "worked_example": "A 1:20 dilution with A260 0.35 gives 350 ng/µL, and a 60 µL eluate yields 21 µg. The A260/A280 ratio is 1.84 and the A260/A230 ratio is 2.19, but the ratios must be read alongside integrity, the blank and an orthogonal quantitation method.",
+          "question_ids": [
+            "molecular-lab-practice-2:a260-concentration",
+            "molecular-lab-practice-2:a260-a230-ratio",
+            "molecular-lab-practice-2:fluorometry-versus-uv",
+            "molecular-lab-practice-2:integrity-evidence",
+            "molecular-lab-practice-2:qc-decision-audit"
+          ],
+          "card_ids": [
+            "molecular-lab-practice-2-card-1",
+            "molecular-lab-practice-2-card-2",
+            "molecular-lab-practice-2-card-3",
+            "molecular-lab-practice-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-module-3",
+      "title": "Gel and Capillary Electrophoresis",
+      "source_ids": [
+        "mlp-mit-ocw-7-002",
+        "mlp-openstax-biology-dna"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-lab-practice-3",
+          "title": "Gel and Capillary Electrophoresis",
+          "reading": "modules/03-gel-and-capillary-electrophoresis.md",
+          "objectives": [
+            "molecular-lab-practice-3-objective-1",
+            "molecular-lab-practice-3-objective-2",
+            "molecular-lab-practice-3-objective-3"
+          ],
+          "worked_example": "A gel calibrated with 100 bp at 40 mm and 1000 bp at 10 mm estimates a 25 mm band at 316 bp. Loading 5 µL of an 80 ng/µL sample puts 400 ng in the lane, and overloading or a smear with a clean ladder changes the interpretation.",
+          "question_ids": [
+            "molecular-lab-practice-3:fragment-size",
+            "molecular-lab-practice-3:lane-mass",
+            "molecular-lab-practice-3:agarose-choice",
+            "molecular-lab-practice-3:gel-artefacts",
+            "molecular-lab-practice-3:ladder-sizing"
+          ],
+          "card_ids": [
+            "molecular-lab-practice-3-card-1",
+            "molecular-lab-practice-3-card-2",
+            "molecular-lab-practice-3-card-3",
+            "molecular-lab-practice-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-module-4",
+      "title": "PCR Design and Optimization",
+      "source_ids": [
+        "mlp-nhgri-pcr",
+        "mlp-mit-ocw-7-002",
+        "mlp-bustin-2009-miqe"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-lab-practice-4",
+          "title": "PCR Design and Optimization",
+          "reading": "modules/04-pcr-primer-design-and-optimization.md",
+          "objectives": [
+            "molecular-lab-practice-4-objective-1",
+            "molecular-lab-practice-4-objective-2",
+            "molecular-lab-practice-4-objective-3"
+          ],
+          "worked_example": "An 11 G/C, 9 A/T primer has a Wallace Tm of 62 °C, so a first annealing trial sits near 57 °C. Preparing 200 µL of 5 µM primer from a 100 µM stock needs 10 µL, and 24 reactions plus one overage at 20 µL need 500 µL of master mix.",
+          "question_ids": [
+            "molecular-lab-practice-4:wallace-tm",
+            "molecular-lab-practice-4:primer-dilution",
+            "molecular-lab-practice-4:annealing-temperature",
+            "molecular-lab-practice-4:pcr-controls",
+            "molecular-lab-practice-4:gradient-pcr",
+            "molecular-lab-practice-4:master-mix-expression"
+          ],
+          "card_ids": [
+            "molecular-lab-practice-4-card-1",
+            "molecular-lab-practice-4-card-2",
+            "molecular-lab-practice-4-card-3",
+            "molecular-lab-practice-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-module-5",
+      "title": "Real-Time PCR and RT-qPCR",
+      "source_ids": [
+        "mlp-bustin-2009-miqe",
+        "mlp-mit-ocw-7-002",
+        "mlp-nist-sematech-handbook"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-lab-practice-5",
+          "title": "Real-Time PCR and RT-qPCR",
+          "reading": "modules/05-real-time-pcr-and-rt-qpcr.md",
+          "objectives": [
+            "molecular-lab-practice-5-objective-1",
+            "molecular-lab-practice-5-objective-2",
+            "molecular-lab-practice-5-objective-3"
+          ],
+          "worked_example": "A slope of −3.45 gives 94.9% efficiency. A 10 ng/µL sample of a 500 bp template is about 1.82 × 10^10 copies/µL, and ΔΔCq 1.5 gives a 0.354-fold change before efficiency correction and 0.365 after correction at 94.9%.",
+          "question_ids": [
+            "molecular-lab-practice-5:efficiency",
+            "molecular-lab-practice-5:dilution-expression",
+            "molecular-lab-practice-5:standard-curve",
+            "molecular-lab-practice-5:melt-curve",
+            "molecular-lab-practice-5:miqe-reporting",
+            "molecular-lab-practice-5:copy-number",
+            "molecular-lab-practice-5:fold-change"
+          ],
+          "card_ids": [
+            "molecular-lab-practice-5-card-1",
+            "molecular-lab-practice-5-card-2",
+            "molecular-lab-practice-5-card-3",
+            "molecular-lab-practice-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-module-6",
+      "title": "Sequencing: Sanger Traces and Next-Generation Libraries",
+      "source_ids": [
+        "mlp-mit-ocw-7-002",
+        "mlp-illumina-ngs-library-prep",
+        "mlp-thermo-dna-seq-library-prep"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-lab-practice-6",
+          "title": "Sequencing: Sanger Traces and Next-Generation Libraries",
+          "reading": "modules/06-sequencing-library-prep-and-workflows.md",
+          "objectives": [
+            "molecular-lab-practice-6-objective-1",
+            "molecular-lab-practice-6-objective-2",
+            "molecular-lab-practice-6-objective-3"
+          ],
+          "worked_example": "Twenty million 150 bp reads over 3.0 billion bp give 1.0× coverage, and 15 ng/µL of a 350 bp library is 64.9 nM. Index collisions, over-amplification or a low Q30 fraction can invalidate an otherwise adequate run.",
+          "question_ids": [
+            "molecular-lab-practice-6:coverage",
+            "molecular-lab-practice-6:library-molarity",
+            "molecular-lab-practice-6:sanger-trace",
+            "molecular-lab-practice-6:library-and-index-risks",
+            "molecular-lab-practice-6:run-qc",
+            "molecular-lab-practice-6:coverage-scaling"
+          ],
+          "card_ids": [
+            "molecular-lab-practice-6-card-1",
+            "molecular-lab-practice-6-card-2",
+            "molecular-lab-practice-6-card-3",
+            "molecular-lab-practice-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-module-7",
+      "title": "Contamination Control and One-Way Workflow",
+      "source_ids": [
+        "mlp-aslanzadeh-2004-contamination",
+        "mlp-bustin-2009-miqe",
+        "mlp-mit-ocw-7-002"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-lab-practice-7",
+          "title": "Contamination Control and One-Way Workflow",
+          "reading": "modules/07-contamination-control-and-one-way-workflow.md",
+          "objectives": [
+            "molecular-lab-practice-7-objective-1",
+            "molecular-lab-practice-7-objective-2",
+            "molecular-lab-practice-7-objective-3"
+          ],
+          "worked_example": "A 1 µL droplet of 10^9 copies/mL into 1 mL leaves 10^6 copies/mL, and a 10 µL aliquot carries 10^4 copies. Diluting 5.25% hypochlorite 1:10 gives 0.525%, but workflow separation and controls remain the primary safeguards.",
+          "question_ids": [
+            "molecular-lab-practice-7:carryover-copies",
+            "molecular-lab-practice-7:bleach-concentration",
+            "molecular-lab-practice-7:ung-mechanism",
+            "molecular-lab-practice-7:one-way-workflow",
+            "molecular-lab-practice-7:contamination-trace"
+          ],
+          "card_ids": [
+            "molecular-lab-practice-7-card-1",
+            "molecular-lab-practice-7-card-2",
+            "molecular-lab-practice-7-card-3",
+            "molecular-lab-practice-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-module-8",
+      "title": "Assay Validation and Limits",
+      "source_ids": [
+        "mlp-clsi-ep17",
+        "mlp-nist-tn1297",
+        "mlp-nist-sematech-handbook",
+        "mlp-bustin-2009-miqe"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-lab-practice-8",
+          "title": "Assay Validation and Limits",
+          "reading": "modules/08-assay-validation-and-limits.md",
+          "objectives": [
+            "molecular-lab-practice-8-objective-1",
+            "molecular-lab-practice-8-objective-2",
+            "molecular-lab-practice-8-objective-3"
+          ],
+          "worked_example": "Blank mean 0.08 and SD 0.02 give an LOD of 0.14 and an LOQ of 0.28. Mean 50 with SD 2.5 gives a 5.0% CV, and 48 measured against 50 nominal gives 96% recovery, all judged against criteria defined before the experiment.",
+          "question_ids": [
+            "molecular-lab-practice-8:lod",
+            "molecular-lab-practice-8:cv",
+            "molecular-lab-practice-8:recovery",
+            "molecular-lab-practice-8:specificity",
+            "molecular-lab-practice-8:validation-elements",
+            "molecular-lab-practice-8:validation-audit"
+          ],
+          "card_ids": [
+            "molecular-lab-practice-8-card-1",
+            "molecular-lab-practice-8-card-2",
+            "molecular-lab-practice-8-card-3",
+            "molecular-lab-practice-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-module-9",
+      "title": "Biosafety, Ethics and Sample Handling",
+      "source_ids": [
+        "mlp-who-lbs4",
+        "mlp-mit-ocw-7-002"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-lab-practice-9",
+          "title": "Biosafety, Ethics and Sample Handling",
+          "reading": "modules/09-biosafety-ethics-and-sample-handling.md",
+          "objectives": [
+            "molecular-lab-practice-9-objective-1",
+            "molecular-lab-practice-9-objective-2",
+            "molecular-lab-practice-9-objective-3"
+          ],
+          "worked_example": "Pooling five 200 µL samples with one at 100 copies/µL gives 20 copies/µL in 1000 µL. Preparing 500 mL of 0.5% hypochlorite needs 50 mL of 5% stock, and containment, notification and waste routes follow the risk assessment.",
+          "question_ids": [
+            "molecular-lab-practice-9:pool-concentration",
+            "molecular-lab-practice-9:bleach-volume",
+            "molecular-lab-practice-9:containment",
+            "molecular-lab-practice-9:ethics-and-handling",
+            "molecular-lab-practice-9:spill-response"
+          ],
+          "card_ids": [
+            "molecular-lab-practice-9-card-1",
+            "molecular-lab-practice-9-card-2",
+            "molecular-lab-practice-9-card-3",
+            "molecular-lab-practice-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-module-10",
+      "title": "Reproducible Documentation, Electronic Notebooks and Data Integrity",
+      "source_ids": [
+        "mlp-ecfr-21cfr11",
+        "mlp-mit-ocw-7-002",
+        "mlp-nist-tn1297"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-lab-practice-10",
+          "title": "Reproducible Documentation, Electronic Notebooks and Data Integrity",
+          "reading": "modules/10-reproducible-documentation-and-eln.md",
+          "objectives": [
+            "molecular-lab-practice-10-objective-1",
+            "molecular-lab-practice-10-objective-2",
+            "molecular-lab-practice-10-objective-3"
+          ],
+          "worked_example": "A record created at 09:15 and signed at 10:05 spans 50 minutes. Seventeen of 20 required fields give 85% completeness, but a post-approval control edit without a documented correction makes the record untrustworthy despite the complete fields.",
+          "question_ids": [
+            "molecular-lab-practice-10:elapsed-minutes",
+            "molecular-lab-practice-10:completeness",
+            "molecular-lab-practice-10:alcoa",
+            "molecular-lab-practice-10:record-metadata",
+            "molecular-lab-practice-10:audit-trail-review"
+          ],
+          "card_ids": [
+            "molecular-lab-practice-10-card-1",
+            "molecular-lab-practice-10-card-2",
+            "molecular-lab-practice-10-card-3",
+            "molecular-lab-practice-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-module-11",
+      "title": "Troubleshooting and Failure Analysis",
+      "source_ids": [
+        "mlp-bustin-2009-miqe",
+        "mlp-clsi-ep17",
+        "mlp-mit-ocw-7-002"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-lab-practice-11",
+          "title": "Troubleshooting and Failure Analysis",
+          "reading": "modules/11-troubleshooting-and-failure-analysis.md",
+          "objectives": [
+            "molecular-lab-practice-11-objective-1",
+            "molecular-lab-practice-11-objective-2",
+            "molecular-lab-practice-11-objective-3"
+          ],
+          "worked_example": "At 90% efficiency a tenfold dilution shifts Cq by 3.59 cycles. An observed 4.5-cycle shift suggests inhibition or a dilution error, and 72 ng recovered from 90 ng expected is 80% recovery against a predefined acceptance window.",
+          "question_ids": [
+            "molecular-lab-practice-11:expected-cq-shift",
+            "molecular-lab-practice-11:recovery",
+            "molecular-lab-practice-11:first-step",
+            "molecular-lab-practice-11:failure-modes",
+            "molecular-lab-practice-11:failure-tree"
+          ],
+          "card_ids": [
+            "molecular-lab-practice-11-card-1",
+            "molecular-lab-practice-11-card-2",
+            "molecular-lab-practice-11-card-3",
+            "molecular-lab-practice-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-module-12",
+      "title": "Automation and Plate-Based Practice",
+      "source_ids": [
+        "mlp-illumina-ngs-library-prep",
+        "mlp-thermo-dna-seq-library-prep",
+        "mlp-nist-sematech-handbook"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-lab-practice-12",
+          "title": "Automation and Plate-Based Practice",
+          "reading": "modules/12-automation-and-plate-based-practice.md",
+          "objectives": [
+            "molecular-lab-practice-12-objective-1",
+            "molecular-lab-practice-12-objective-2",
+            "molecular-lab-practice-12-objective-3"
+          ],
+          "worked_example": "A 96-well plate at 20 µL per well with 10% overage and 150 µL dead volume needs 2262 µL. A 20 nM library normalised to 4 nM in 50 µL needs 10 µL of stock, while a 2 nM stock cannot reach the target by dilution.",
+          "question_ids": [
+            "molecular-lab-practice-12:master-mix",
+            "molecular-lab-practice-12:normalization",
+            "molecular-lab-practice-12:automation-verification",
+            "molecular-lab-practice-12:plate-practice",
+            "molecular-lab-practice-12:plate-map",
+            "molecular-lab-practice-12:master-mix-general"
+          ],
+          "card_ids": [
+            "molecular-lab-practice-12-card-1",
+            "molecular-lab-practice-12-card-2",
+            "molecular-lab-practice-12-card-3",
+            "molecular-lab-practice-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-module-13",
+      "title": "Cumulative Synthesis: An Integrated Molecular Workflow Audit",
+      "source_ids": [
+        "mlp-clsi-ep17",
+        "mlp-bustin-2009-miqe",
+        "mlp-nist-tn1297"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-lab-practice-13",
+          "title": "Cumulative Synthesis: An Integrated Molecular Workflow Audit",
+          "reading": "modules/13-cumulative-synthesis-integrated-workflow-audit.md",
+          "objectives": [
+            "molecular-lab-practice-13-objective-1",
+            "molecular-lab-practice-13-objective-2",
+            "molecular-lab-practice-13-objective-3"
+          ],
+          "worked_example": "A260 0.30 at 1:10 gives 150 ng/µL and 7.5 µg in 50 µL. With E = 0.92 and ΔΔCq 2.0 the efficiency-corrected fold change is 0.271, but a positive no-template control gates the run before yield or purity can support release.",
+          "question_ids": [
+            "molecular-lab-practice-13:integrated-yield",
+            "molecular-lab-practice-13:efficiency-fold",
+            "molecular-lab-practice-13:priority-action",
+            "molecular-lab-practice-13:integrated-audit",
+            "molecular-lab-practice-13:audit-table"
+          ],
+          "card_ids": [
+            "molecular-lab-practice-13-card-1",
+            "molecular-lab-practice-13-card-2",
+            "molecular-lab-practice-13-card-3",
+            "molecular-lab-practice-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "molecular-lab-practice-module-14",
+      "title": "Project Guide: Synthetic Molecular Workflow Audit",
+      "source_ids": [
+        "mlp-mit-ocw-7-002",
+        "mlp-mit-ocw-7-002-syllabus",
+        "mlp-clsi-ep17",
+        "mlp-nist-tn1297",
+        "mlp-bustin-2009-miqe"
+      ],
+      "lessons": [
+        {
+          "id": "molecular-lab-practice-14",
+          "title": "Project Guide: Synthetic Molecular Workflow Audit",
+          "reading": "assignments/synthetic-molecular-qc-audit-project-guide.md",
+          "objectives": [
+            "molecular-lab-practice-14-objective-1",
+            "molecular-lab-practice-14-objective-2",
+            "molecular-lab-practice-14-objective-3"
+          ],
+          "worked_example": "R1 gives 250 ng/µL and 12.5 µg; P3 gives 60 ng/µL and 3.0 µg, below the 5 µg gate. P2 has a 1.82 ratio but a positive no-template control, and P4's 12 nM library and 85% efficiency require rework before sequencing.",
+          "question_ids": [
+            "molecular-lab-practice-14:rehearsal-r1-yield",
+            "molecular-lab-practice-14:candidate-p3-yield",
+            "molecular-lab-practice-14:candidate-p2-ratio",
+            "molecular-lab-practice-14:project-scope",
+            "molecular-lab-practice-14:project-milestones",
+            "molecular-lab-practice-14:candidate-screen",
+            "molecular-lab-practice-14:final-audit-memo"
+          ],
+          "card_ids": [
+            "molecular-lab-practice-14-card-1",
+            "molecular-lab-practice-14-card-2",
+            "molecular-lab-practice-14-card-3",
+            "molecular-lab-practice-14-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "molecular-lab-practice-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Nucleic Acid Isolation: Chemistry, Binding and Yield practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "molecular-lab-practice-1-objective-1",
+        "molecular-lab-practice-1-objective-2",
+        "molecular-lab-practice-1-objective-3",
+        "molecular-lab-practice-outcome-1",
+        "molecular-lab-practice-outcome-2"
+      ],
+      "question_ids": [
+        "molecular-lab-practice-1:dsdna-concentration",
+        "molecular-lab-practice-1:total-yield",
+        "molecular-lab-practice-1:lysis-chemistry",
+        "molecular-lab-practice-1:binding-and-elution",
+        "molecular-lab-practice-1:sample-qc-table"
+      ],
+      "points": 15
+    },
+    {
+      "id": "molecular-lab-practice-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Quantity and Quality of Nucleic Acid practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "molecular-lab-practice-2-objective-1",
+        "molecular-lab-practice-2-objective-2",
+        "molecular-lab-practice-2-objective-3",
+        "molecular-lab-practice-outcome-2",
+        "molecular-lab-practice-outcome-6"
+      ],
+      "question_ids": [
+        "molecular-lab-practice-2:a260-concentration",
+        "molecular-lab-practice-2:a260-a230-ratio",
+        "molecular-lab-practice-2:fluorometry-versus-uv",
+        "molecular-lab-practice-2:integrity-evidence",
+        "molecular-lab-practice-2:qc-decision-audit"
+      ],
+      "points": 17
+    },
+    {
+      "id": "molecular-lab-practice-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Gel and Capillary Electrophoresis practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "molecular-lab-practice-3-objective-1",
+        "molecular-lab-practice-3-objective-2",
+        "molecular-lab-practice-3-objective-3",
+        "molecular-lab-practice-outcome-4",
+        "molecular-lab-practice-outcome-6"
+      ],
+      "question_ids": [
+        "molecular-lab-practice-3:fragment-size",
+        "molecular-lab-practice-3:lane-mass",
+        "molecular-lab-practice-3:agarose-choice",
+        "molecular-lab-practice-3:gel-artefacts",
+        "molecular-lab-practice-3:ladder-sizing"
+      ],
+      "points": 15
+    },
+    {
+      "id": "molecular-lab-practice-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "PCR Design and Optimization practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "molecular-lab-practice-4-objective-1",
+        "molecular-lab-practice-4-objective-2",
+        "molecular-lab-practice-4-objective-3",
+        "molecular-lab-practice-outcome-3",
+        "molecular-lab-practice-outcome-6"
+      ],
+      "question_ids": [
+        "molecular-lab-practice-4:wallace-tm",
+        "molecular-lab-practice-4:primer-dilution",
+        "molecular-lab-practice-4:annealing-temperature",
+        "molecular-lab-practice-4:pcr-controls",
+        "molecular-lab-practice-4:gradient-pcr",
+        "molecular-lab-practice-4:master-mix-expression"
+      ],
+      "points": 18
+    },
+    {
+      "id": "molecular-lab-practice-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Real-Time PCR and RT-qPCR practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "molecular-lab-practice-5-objective-1",
+        "molecular-lab-practice-5-objective-2",
+        "molecular-lab-practice-5-objective-3",
+        "molecular-lab-practice-outcome-3",
+        "molecular-lab-practice-outcome-6"
+      ],
+      "question_ids": [
+        "molecular-lab-practice-5:efficiency",
+        "molecular-lab-practice-5:dilution-expression",
+        "molecular-lab-practice-5:standard-curve",
+        "molecular-lab-practice-5:melt-curve",
+        "molecular-lab-practice-5:miqe-reporting",
+        "molecular-lab-practice-5:copy-number",
+        "molecular-lab-practice-5:fold-change"
+      ],
+      "points": 21
+    },
+    {
+      "id": "molecular-lab-practice-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Sequencing: Sanger Traces and Next-Generation Libraries practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "molecular-lab-practice-6-objective-1",
+        "molecular-lab-practice-6-objective-2",
+        "molecular-lab-practice-6-objective-3",
+        "molecular-lab-practice-outcome-4",
+        "molecular-lab-practice-outcome-8"
+      ],
+      "question_ids": [
+        "molecular-lab-practice-6:coverage",
+        "molecular-lab-practice-6:library-molarity",
+        "molecular-lab-practice-6:sanger-trace",
+        "molecular-lab-practice-6:library-and-index-risks",
+        "molecular-lab-practice-6:run-qc",
+        "molecular-lab-practice-6:coverage-scaling"
+      ],
+      "points": 19
+    },
+    {
+      "id": "molecular-lab-practice-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Contamination Control and One-Way Workflow practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "molecular-lab-practice-7-objective-1",
+        "molecular-lab-practice-7-objective-2",
+        "molecular-lab-practice-7-objective-3",
+        "molecular-lab-practice-outcome-5",
+        "molecular-lab-practice-outcome-6"
+      ],
+      "question_ids": [
+        "molecular-lab-practice-7:carryover-copies",
+        "molecular-lab-practice-7:bleach-concentration",
+        "molecular-lab-practice-7:ung-mechanism",
+        "molecular-lab-practice-7:one-way-workflow",
+        "molecular-lab-practice-7:contamination-trace"
+      ],
+      "points": 15
+    },
+    {
+      "id": "molecular-lab-practice-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Assay Validation and Limits practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "molecular-lab-practice-8-objective-1",
+        "molecular-lab-practice-8-objective-2",
+        "molecular-lab-practice-8-objective-3",
+        "molecular-lab-practice-outcome-6",
+        "molecular-lab-practice-outcome-8"
+      ],
+      "question_ids": [
+        "molecular-lab-practice-8:lod",
+        "molecular-lab-practice-8:cv",
+        "molecular-lab-practice-8:recovery",
+        "molecular-lab-practice-8:specificity",
+        "molecular-lab-practice-8:validation-elements",
+        "molecular-lab-practice-8:validation-audit"
+      ],
+      "points": 20
+    },
+    {
+      "id": "molecular-lab-practice-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Biosafety, Ethics and Sample Handling practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "molecular-lab-practice-9-objective-1",
+        "molecular-lab-practice-9-objective-2",
+        "molecular-lab-practice-9-objective-3",
+        "molecular-lab-practice-outcome-5",
+        "molecular-lab-practice-outcome-7"
+      ],
+      "question_ids": [
+        "molecular-lab-practice-9:pool-concentration",
+        "molecular-lab-practice-9:bleach-volume",
+        "molecular-lab-practice-9:containment",
+        "molecular-lab-practice-9:ethics-and-handling",
+        "molecular-lab-practice-9:spill-response"
+      ],
+      "points": 15
+    },
+    {
+      "id": "molecular-lab-practice-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Reproducible Documentation, Electronic Notebooks and Data Integrity practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "molecular-lab-practice-10-objective-1",
+        "molecular-lab-practice-10-objective-2",
+        "molecular-lab-practice-10-objective-3",
+        "molecular-lab-practice-outcome-7",
+        "molecular-lab-practice-outcome-8"
+      ],
+      "question_ids": [
+        "molecular-lab-practice-10:elapsed-minutes",
+        "molecular-lab-practice-10:completeness",
+        "molecular-lab-practice-10:alcoa",
+        "molecular-lab-practice-10:record-metadata",
+        "molecular-lab-practice-10:audit-trail-review"
+      ],
+      "points": 15
+    },
+    {
+      "id": "molecular-lab-practice-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Troubleshooting and Failure Analysis practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "molecular-lab-practice-11-objective-1",
+        "molecular-lab-practice-11-objective-2",
+        "molecular-lab-practice-11-objective-3",
+        "molecular-lab-practice-outcome-6",
+        "molecular-lab-practice-outcome-7"
+      ],
+      "question_ids": [
+        "molecular-lab-practice-11:expected-cq-shift",
+        "molecular-lab-practice-11:recovery",
+        "molecular-lab-practice-11:first-step",
+        "molecular-lab-practice-11:failure-modes",
+        "molecular-lab-practice-11:failure-tree"
+      ],
+      "points": 15
+    },
+    {
+      "id": "molecular-lab-practice-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Automation and Plate-Based Practice practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "molecular-lab-practice-12-objective-1",
+        "molecular-lab-practice-12-objective-2",
+        "molecular-lab-practice-12-objective-3",
+        "molecular-lab-practice-outcome-8",
+        "molecular-lab-practice-outcome-7"
+      ],
+      "question_ids": [
+        "molecular-lab-practice-12:master-mix",
+        "molecular-lab-practice-12:normalization",
+        "molecular-lab-practice-12:automation-verification",
+        "molecular-lab-practice-12:plate-practice",
+        "molecular-lab-practice-12:plate-map",
+        "molecular-lab-practice-12:master-mix-general"
+      ],
+      "points": 18
+    },
+    {
+      "id": "molecular-lab-practice-13-lab",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Cumulative synthesis: integrated molecular workflow audit (open practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "molecular-lab-practice-13-objective-1",
+        "molecular-lab-practice-13-objective-2",
+        "molecular-lab-practice-13-objective-3",
+        "molecular-lab-practice-outcome-8",
+        "molecular-lab-practice-outcome-6"
+      ],
+      "question_ids": [
+        "molecular-lab-practice-13:integrated-yield",
+        "molecular-lab-practice-13:efficiency-fold",
+        "molecular-lab-practice-13:priority-action",
+        "molecular-lab-practice-13:integrated-audit",
+        "molecular-lab-practice-13:audit-table"
+      ],
+      "points": 15
+    },
+    {
+      "id": "molecular-lab-practice-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone rehearsal: synthetic molecular workflow audit (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "molecular-lab-practice-14-objective-1",
+        "molecular-lab-practice-14-objective-2",
+        "molecular-lab-practice-14-objective-3",
+        "molecular-lab-practice-outcome-8",
+        "molecular-lab-practice-outcome-7"
+      ],
+      "question_ids": [
+        "molecular-lab-practice-14:rehearsal-r1-yield",
+        "molecular-lab-practice-14:candidate-p3-yield",
+        "molecular-lab-practice-14:candidate-p2-ratio",
+        "molecular-lab-practice-14:project-scope",
+        "molecular-lab-practice-14:project-milestones",
+        "molecular-lab-practice-14:candidate-screen",
+        "molecular-lab-practice-14:final-audit-memo"
+      ],
+      "points": 24
+    },
+    {
+      "id": "molecular-lab-practice-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Synthetic molecular workflow audit milestones M1–M5 (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "molecular-lab-practice-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Synthetic contamination and validation case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/nucleic-acid-qc-synthetic.csv",
+    "labs/qpcr-standard-curve-synthetic.csv",
+    "labs/library-prep-index-synthetic.csv",
+    "labs/assay-validation-precision-synthetic.csv",
+    "assignments/molecular-audit-rehearsal.csv",
+    "assignments/molecular-audit-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations use LaTeX with plain-text interpretations and all tables are textual.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification.",
+      "The synthetic tables and audit workflow have not been reviewed with assistive-technology users."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2027-01-01",
+      "summary": "Initial AI-assisted original molecular laboratory practice package across fourteen blocks (78 practice items including 3 structured, 3 symbolic and 2 graph items plus 6 seeded variants, 56 retrieval cards, four synthetic CSV labs, a dry-lab project guide and five zero-point project milestones). Remains partial, unreviewed, formative-only and non-operational."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only, strictly non-operational educational simulation (version 0.1.0); it provides no university credit, credential, certification, accreditation or semester equivalency.",
+    "No physical wet-lab execution is performed, supervised or claimed. Every sample, measurement, instrument output, acceptance window and candidate outcome in the readings, tables and project is synthetic teaching data.",
+    "The package does not establish molecular-bench competency, clinical validity, regulatory compliance, CLIA/GLP certification or laboratory authorization.",
+    "Total and weekly learner workload are unmeasured author estimates.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items use bounded tolerances and omit significant-figure penalties unless a prompt states a precision requirement.",
+    "The package is not affiliated with or endorsed by MIT, WHO, CLSI, NIST, NHGRI, Thermo Fisher or Illumina; references are link-only unless a US federal work is identified."
+  ],
+  "intentionally_omitted": [
+    "Physical wet-lab protocols, instrument operation instructions, reagent recipes, biosafety authorization, ethics approval and clinical reporting.",
+    "Validated primer sequences, kit-specific extraction protocols, instrument calibration procedures and regulated acceptance criteria.",
+    "Summative graded examinations, protected assessment keys and qualified human subject-matter review.",
+    "A laboratory information management system, electronic-signature validation and regulatory compliance determination."
+  ]
+}

@@ -15,7 +15,7 @@
     "domain": {"type": "string", "minLength": 2},
     "level": {"type": "string", "minLength": 2},
     "maturity": {"enum": ["catalog-only", "outlined", "partial", "beta", "complete", "externally reviewed"]},
-    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "version": {"type": "string", "maxLength": 100, "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
     "license": {"type": "string", "minLength": 1},
     "content_origin": {
       "type": "object", "additionalProperties": false,
@@ -47,7 +47,7 @@
         "equivalent_structure": {"type": ["string", "null"]},
         "weeks": {"type": "array", "items": {
           "type": "object", "additionalProperties": false, "required": ["week", "title", "lesson_ids", "assessment_ids"],
-          "properties": {"week": {"type": "integer", "minimum": 1, "maximum": 52}, "title": {"type": "string", "minLength": 3}, "lesson_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}, "assessment_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}}
+          "properties": {"week": {"type": "integer", "minimum": 1, "maximum": 52}, "title": {"type": "string", "minLength": 3}, "lesson_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}, "assessment_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/extended_id"}}}
         }}
       }
     },
@@ -112,18 +112,19 @@
     "validation_evidence": {"type": "object", "additionalProperties": false, "properties": {"report": {"$ref": "#/$defs/path"}, "checks": {"type": "object", "additionalProperties": false, "properties": {"broken_links": {"type": "boolean"}, "numerical_recalculation": {"type": "boolean"}, "unit_tolerance": {"type": "boolean"}, "grader_mutation": {"type": "boolean"}, "accessibility": {"type": "boolean"}, "frontend_tests": {"type": "boolean"}, "backend_tests": {"type": "boolean"}}}}}
   },
   "$defs": {
-    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]*$"},
+    "id": {"type": "string", "maxLength": 100, "pattern": "^[a-z0-9][a-z0-9._:-]*$"},
+    "extended_id": {"type": "string", "maxLength": 120, "pattern": "^[a-z0-9][a-z0-9._:-]*$"},
     "path": {"type": "string", "minLength": 1},
     "objective": {"type": "object", "additionalProperties": false, "required": ["id", "description", "bloom"], "properties": {"id": {"$ref": "#/$defs/id"}, "description": {"type": "string", "minLength": 10}, "bloom": {"enum": ["remember", "understand", "apply", "analyze", "evaluate", "create"]}, "course_outcome_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}}},
     "lesson": {
       "type": "object", "additionalProperties": false, "required": ["id", "title", "reading", "objectives", "worked_example", "question_ids", "card_ids"],
-      "properties": {"id": {"$ref": "#/$defs/id"}, "title": {"type": "string", "minLength": 3}, "reading": {"$ref": "#/$defs/path"}, "objectives": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}, "worked_example": {"type": "string", "minLength": 10}, "question_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}, "card_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}}
+      "properties": {"id": {"$ref": "#/$defs/id"}, "title": {"type": "string", "minLength": 3}, "reading": {"$ref": "#/$defs/path"}, "objectives": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}, "worked_example": {"type": "string", "minLength": 10}, "question_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}}, "card_ids": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/extended_id"}}}
     },
     "assessment": {
       "type": "object", "additionalProperties": false, "required": ["id", "type", "mode", "path", "objective_ids", "question_ids", "points"],
       "properties": {
-        "id": {"$ref": "#/$defs/id"}, "type": {"enum": ["practice", "homework", "lab", "simulation", "data-analysis", "design", "midterm", "final", "project", "case"]},
-        "mode": {"enum": ["practice", "graded", "self-assessment"]}, "title": {"type": "string", "minLength": 3},
+        "id": {"$ref": "#/$defs/extended_id"}, "type": {"enum": ["practice", "homework", "lab", "simulation", "data-analysis", "design", "midterm", "final", "project", "case"]},
+        "mode": {"enum": ["practice", "graded", "self-assessment"]}, "title": {"type": "string", "minLength": 3, "maxLength": 240},
         "path": {"$ref": "#/$defs/path"}, "week": {"type": "integer", "minimum": 1, "maximum": 52},
         "category_id": {"$ref": "#/$defs/id"}, "release_at": {"type": ["string", "null"], "format": "date-time"},
         "due_at": {"type": ["string", "null"], "format": "date-time"},

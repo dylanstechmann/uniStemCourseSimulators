@@ -6383,6 +6383,230 @@
           "2026-12-24 (0.3.0): Original synthetic engineering dynamics interactive graph item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "dynamics-13:kinetics-vibration-trace-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion Coriolis, impact-energy, and damped-oscillation reconciliation audit across labs/dynamics-motion-traces.csv (records DY01–DY06).",
+      "response_fields": [
+        {
+          "id": "dy04_impact_loss_mismatch_diagnosis",
+          "type": "single_choice",
+          "prompt": "In DY04 (m = 3.0 kg, v_in = 8.0 m/s, e = 0.80, omega = 4.5 rad/s, v_rel = 1.60 m/s), how does predicted rigid-wall impact KE loss compare with measured_rebound_ke_loss_j = 52.800 J?",
+          "options": [
+            "Delta_T_loss_pred = 52.800 J matches the log, while Coriolis acceleration fails reconciliation",
+            "Delta_T_loss_pred = 19.200 J (using (1 - e) instead of (1 - e^2)), exposing a +33.600 J excess",
+            "Delta_T_loss_pred = 0.5*3.0*64.0*(1 - 0.64) = 34.560 J, flagging a +18.240 J excess in logged 52.800 J (unmodeled tangential friction or fixture compliance) while a_Cor = 14.400 m/s^2 and x_3 = 3.309 mm reconcile",
+            "Delta_T_loss_pred = 61.440 J exceeds logged 52.800 J, implying energy creation during rebound"
+          ],
+          "points": 1
+        },
+        {
+          "id": "dy05_blank_decay_preservation",
+          "type": "single_choice",
+          "prompt": "Record DY05 logs a blank measured_x3_mm cell (evidence_status = decay-channel-unrecorded). Which data-hygiene treatment is accurate?",
+          "options": [
+            "Keep DY05's 3-cycle decay amplitude explicitly unrecorded (never imputing 0.0 mm, which would falsely imply critical or infinite damping instead of nominal x_3_pred = 2.399 mm at zeta = 0.1118) while retaining reconciled a_Cor = 23.100 m/s^2 and Delta_T_loss = 48.960 J",
+            "Substitute measured_x3_mm = 0.000 mm so all six rows report numeric decay envelopes",
+            "Copy DY04's 3.309 mm into DY05 because both have mass m = 3.0 kg",
+            "Discard DY05's Coriolis and impact channels because free-decay amplitude was unrecorded"
+          ],
+          "points": 1
+        },
+        {
+          "id": "correlated_rig_sweeps_boundary",
+          "type": "single_choice",
+          "prompt": "How must an auditor classify mass-sweep (DY01–DY03) and stiffness-sweep (DY04–DY06) and bound this virtual lab?",
+          "options": [
+            "Pool DY01–DY06 as six independent prototype rigs to compute population vibration limits",
+            "Use DY01–DY03 free-decay consistency as industrial crashworthiness certification",
+            "Treat fixed k = 800 N/m across DY01–DY03 as three independent measurements of spring tolerance",
+            "Treat mass-sweep (fixed k = 800 N/m) and stiffness-sweep (fixed m = 3.0 kg) as correlated parameter sweeps—not independent replicate rigs—within a synthetic, unreviewed, formative-only lab conferring no hardware qualification or safety certification"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "dynamics-13-objective-1",
+        "dynamics-13-objective-2",
+        "dynamics-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "dy04_impact_loss_mismatch_diagnosis",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "dy05_blank_decay_preservation",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "correlated_rig_sweeps_boundary",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "dy04_impact_loss_mismatch_diagnosis",
+            "criterion": "Computes DY04 Delta_T_loss_pred = 34.560 J vs logged 52.800 J (+18.240 J excess) while confirming Coriolis and x_3 reconciliation.",
+            "points": 1,
+            "evidence": [
+              "DY04 Delta_T_loss_pred = 0.5*3.0*8.0^2*(1 - 0.80^2) = 34.560 J vs logged 52.800 J",
+              "Excess +18.240 J points to friction/fixture loss; a_Cor = 14.400 m/s^2 and x_3 = 3.309 mm match"
+            ]
+          },
+          {
+            "id": "dy05_blank_decay_preservation",
+            "criterion": "Preserves blank DY05 x_3 without zero-imputation (noting nominal 2.399 mm at zeta = 0.1118) while retaining Coriolis and impact channels.",
+            "points": 1,
+            "evidence": [
+              "DY05 measured_x3_mm kept unrecorded (never 0.0 mm; nominal predicts 2.399 mm)",
+              "DY05 a_Cor = 23.100 m/s^2 and Delta_T_loss = 48.960 J retained"
+            ]
+          },
+          {
+            "id": "correlated_rig_sweeps_boundary",
+            "criterion": "Distinguishes correlated mass/stiffness sweeps from independent rigs and enforces non-certification scope.",
+            "points": 1,
+            "evidence": [
+              "mass-sweep holds k = 800 N/m; stiffness-sweep holds m = 3.0 kg",
+              "No crashworthiness certification, machine qualification, or safety approval"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 0.5*m*v_in^2*(1 - e^2) on DY04, keep blank DY05 x_3 unrecorded instead of 0.0 mm, and separate correlated sweeps from independent replicates.",
+        "solution": "In DY04, rigid-wall impact loss is 0.5*3.0*8.0^2*(1 - 0.80^2) = 34.560 J against logged 52.800 J (+18.240 J excess from unmodeled friction/fixture compliance), while a_Cor = 14.400 m/s^2 and x_3 = 3.309 mm match. In DY05, blank x_3 stays unrecorded rather than 0.0 mm (nominal zeta = 0.1118 gives x_3_pred = 2.399 mm) while retaining a_Cor = 23.100 m/s^2 and Delta_T_loss = 48.960 J. Both sweeps are correlated synthetic runs providing no machine qualification or safety certification.",
+        "lesson_ids": [
+          "dynamics-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "dynamics-16:mechanical-identifiability-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion mechanical model-discrimination and parameter-identifiability audit for synthetic vibration, rolling, and gyroscopic rigs.",
+      "response_fields": [
+        {
+          "id": "sdof_frequency_transmissibility_break",
+          "type": "single_choice",
+          "prompt": "Two m = 20.0 kg SDOF mounts under F_0 = 50.0 N—M_1 (k = 8000 N/m, zeta = 0.15) and M_2 (k = 9000 N/m, zeta = 0.10)—are excited at omega = 30.0 rad/s. How do their displacement amplitudes and transmissibilities compare, and what isolates omega_n and zeta?",
+          "options": [
+            "Both mounts give T_R = 1.0000 at 30.0 rad/s because frequency exceeds 20 rad/s for both",
+            "M_1 yields X_1 = 4.704 mm and T_R,1 = 0.8254 (isolating at r_1 = 1.500 > sqrt(2)) vs M_2 X_2 = 5.346 mm and T_R,2 = 1.0000 (on the r_2 = sqrt(2) crossover); sweeping omega across 20–22 rad/s for 90-degree phase isolates omega_n and peak height/decay isolates zeta",
+            "M_1 gives larger transmissibility (1.0000 vs 0.8254) because higher damping always prevents isolation",
+            "Measuring X at omega = 30.0 rad/s alone uniquely solves for both k and c without a frequency sweep"
+          ],
+          "points": 1
+        },
+        {
+          "id": "rolling_and_gyroscopic_orthogonal_probes",
+          "type": "single_choice",
+          "prompt": "Which orthogonal measurements break (a) rolling-inertia I_G vs kinetic friction mu_k degeneracy from a single ramp exit speed v_G, and (b) spin-inertia I_a vs spin rate omega_s degeneracy from steady gyroscopic torque M = I_a*omega_s*omega_p?",
+          "options": [
+            "Repeat the single ramp drop and single precession torque reading five times under identical speeds",
+            "Weigh the roller mass m alone and double the precession torque M",
+            "Assume v_G = omega*R without measuring rotation, and infer I_a directly from M/omega_p",
+            "Measure angular velocity omega alongside v_G (testing v_G/omega = R to separate pure rolling from slip) and measure spin speed omega_s directly with a tachometer (or run an independent inertia swing test) to decouple I_a*omega_s"
+          ],
+          "points": 1
+        },
+        {
+          "id": "synthetic_dynamics_scope_limit",
+          "type": "single_choice",
+          "prompt": "Which honest scope limit governs these deterministic mechanical-identifiability case checks?",
+          "options": [
+            "Noise-free algebraic identifiability omits spectral coherence, sensor-noise covariance, and formal uncertainty quantification, and establishes no physical hardware certification or machine-safety qualification",
+            "Separating M_1 from M_2 at 30.0 rad/s certifies vibration isolator fatigue life in service",
+            "Measuring phase phi = 90 degrees guarantees linear SDOF behavior at arbitrarily large deflections",
+            "Breaking gyroscopic I_a*omega_s degeneracy replaces structural safety testing on rotating machinery"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "dynamics-16-objective-1",
+        "dynamics-16-objective-2",
+        "dynamics-16-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "sdof_frequency_transmissibility_break",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "rolling_and_gyroscopic_orthogonal_probes",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "synthetic_dynamics_scope_limit",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "sdof_frequency_transmissibility_break",
+            "criterion": "Computes M_1 (X_1 = 4.704 mm, T_R,1 = 0.8254) vs M_2 (X_2 = 5.346 mm, T_R,2 = 1.0000) at 30 rad/s and specifies 90-degree phase sweep + decay/peak checks.",
+            "points": 1,
+            "evidence": [
+              "M_1 (r_1 = 1.500): X_1 = 4.704 mm, T_R,1 = 0.8254 vs M_2 (r_2 = sqrt(2)): X_2 = 5.346 mm, T_R,2 = 1.0000",
+              "Frequency sweep across 20–22 rad/s (phi = 90 deg) isolates omega_n; peak or free decay isolates zeta"
+            ]
+          },
+          {
+            "id": "rolling_and_gyroscopic_orthogonal_probes",
+            "criterion": "Matches v_G/omega = R check to rolling-vs-slip degeneracy and spin tachometer/swing test to gyroscopic I_a*omega_s.",
+            "points": 1,
+            "evidence": [
+              "Checking v_G/omega = R decouples pure rolling inertia I_G from slip loss mu_k",
+              "Independent omega_s tachometer or inertia swing test decouples I_a*omega_s"
+            ]
+          },
+          {
+            "id": "synthetic_dynamics_scope_limit",
+            "criterion": "Enforces idealized noise-free scope excluding spectral noise covariance and hardware/safety certification.",
+            "points": 1,
+            "evidence": [
+              "Noise-free algebraic models omit coherence and sensor-noise covariance",
+              "No industrial hardware certification or machine-safety approval"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate r = omega/sqrt(k/m), X, and T_R at 30 rad/s for M_1 and M_2, verify what separates pure rolling from slip and I_a from omega_s, and state non-certification boundaries.",
+        "solution": "At omega = 30.0 rad/s, M_1 (r_1 = 1.500) gives X_1 = 4.704 mm and T_R,1 = 0.8254 (isolating), while M_2 (r_2 = 1.4142 = sqrt(2)) gives X_2 = 5.346 mm and T_R,2 = 1.0000; sweeping omega across 20–22 rad/s for phi = 90 degrees isolates omega_n and peak/decay isolates zeta. Checking v_G/omega = R separates rolling inertia from slip friction, and a spin tachometer breaks I_a*omega_s. All checks evaluate noise-free synthetic equations and confer no hardware or safety certification.",
+        "lesson_ids": [
+          "dynamics-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
     }
   ]
 }

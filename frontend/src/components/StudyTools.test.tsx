@@ -566,11 +566,11 @@ describe("materials and chemical engineering tools", () => {
       name: "Filter calculators by track",
     });
     expect(filterGroup).toBeInTheDocument();
-    const allBtn = screen.getByRole("button", { name: /All tools \(83\)/ });
+    const allBtn = screen.getByRole("button", { name: /All tools \(91\)/ });
     expect(allBtn).toHaveAttribute("aria-pressed", "true");
 
     const regenBtn = screen.getByRole("button", {
-      name: /Regenerative & Bioengineering \(18\)/,
+      name: /Regenerative & Bioengineering \(22\)/,
     });
     await user.click(regenBtn);
     expect(regenBtn).toHaveAttribute("aria-pressed", "true");
@@ -590,7 +590,7 @@ describe("materials and chemical engineering tools", () => {
     );
 
     const nuclearBtn = screen.getByRole("button", {
-      name: /Facilities, Energy & Nuclear \(27\)/,
+      name: /Facilities, Energy & Nuclear \(28\)/,
     });
     await user.click(nuclearBtn);
     expect(
@@ -598,7 +598,7 @@ describe("materials and chemical engineering tools", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        /Showing 27 calculators in Facilities, Energy & Nuclear/,
+        /Showing 28 calculators in Facilities, Energy & Nuclear/,
       ),
     ).toBeInTheDocument();
   });
@@ -630,8 +630,8 @@ describe("materials and chemical engineering tools", () => {
     ).toBeInTheDocument();
   });
 
-  it("provides valid KaTeX equationTex for all 83 study tools and renders KaTeX equations cleanly", async () => {
-    expect(studyTools).toHaveLength(83);
+  it("provides valid KaTeX equationTex for all 91 study tools and renders KaTeX equations cleanly", async () => {
+    expect(studyTools).toHaveLength(91);
     for (const tool of studyTools) {
       expect(tool.equationTex.trim().length).toBeGreaterThan(0);
       const html = katex.renderToString(tool.equationTex, {
@@ -923,7 +923,7 @@ describe("materials and chemical engineering tools", () => {
       "Layer 2 thickness x₂ (cm)",
       "Layer 3 thickness x₃ (cm)",
     ]) {
-      const input = screen.getByRole("spinbutton", { name });
+      const input = await screen.findByRole("spinbutton", { name });
       await user.clear(input);
       await user.type(input, "0");
     }
@@ -1088,7 +1088,7 @@ describe("materials and chemical engineering tools", () => {
       ).toBeInTheDocument();
       expect(screen.queryByText(/Loading Buffer pH calculator/)).toBeNull();
 
-      // Opening a facilities-core tool loads only facilities-core, not facilities-energy-nuclear
+      // Opening a facilities-core tool loads only facilities-core, not the reactor or radiation-energy sub-chunks
       rerender(<StudyTools toolId="habitat-ledger" courses={[]} />);
       expect(
         await screen.findByRole("button", { name: "Calculate" }),
@@ -1098,7 +1098,7 @@ describe("materials and chemical engineering tools", () => {
         getCachedStudyToolChunkForTool("plasma-lawson-vacuum-conductance"),
       ).toBeNull();
 
-      // Switching to a facilities-energy-nuclear tool loads its separate sub-chunk on demand
+      // Switching to a facilities-radiation-energy tool loads its separate sub-chunk on demand
       rerender(
         <StudyTools toolId="plasma-lawson-vacuum-conductance" courses={[]} />,
       );

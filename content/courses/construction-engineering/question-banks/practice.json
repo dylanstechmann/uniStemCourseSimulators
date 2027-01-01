@@ -5306,6 +5306,230 @@
           "2026-12-25 (0.3.0): Original synthetic construction engineering interactive graph item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "construction-engineering-13:structural-site-trace-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion footing-bearing, concrete-beam Whitney flexure, and site-runoff reconciliation audit across labs/structural-site-traces.csv (records CE01–CE06).",
+      "response_fields": [
+        {
+          "id": "ce04_bearing_mismatch_and_beam_mn",
+          "type": "single_choice",
+          "prompt": "In CE04 (B = 2.0 m, P = 360.0 kN, M = 40.0 kN*m; beam b = 300 mm, d = 500 mm, A_s = 1600 mm^2, f'_c = 30.0 MPa, f_y = 420.0 MPa), how does predicted planar footing pressure compare with reported_qmax_kpa = 195.0 kPa, and what is Whitney M_n?",
+          "options": [
+            "q_max_pred = 195.0 kPa matches the log, while beam M_n = 235.4 kN*m fails equilibrium",
+            "e = 0.1111 m <= B/6 gives q_max_pred = 120.0 kPa (exposing a +75.0 kPa excess in logged 195.0 kPa), while Whitney a = 87.84 mm gives M_n = 306.5 kN*m and runoff Q_p = 0.400 m^3/s reconciles",
+            "e = 0.1111 m exceeds B/6 = 0.333 m, forcing lift-off to 195.0 kPa and M_n = 336.0 kN*m",
+            "q_max_pred = 90.0 kPa (omitting moment eccentricity) and M_n = 306.5 kN*m"
+          ],
+          "points": 1
+        },
+        {
+          "id": "ce05_unrecorded_hydrology_preservation",
+          "type": "single_choice",
+          "prompt": "Record CE05 has blank runoff_coeff_c and measured_peak_q_m3_s cells (evidence_status = hydrology-channel-unrecorded). Which reconciliation treatment preserves integrity?",
+          "options": [
+            "Substitute C = 0.0 and Q_p = 0.0 m^3/s so stormwater sizing reflects zero runoff",
+            "Copy C = 0.80 from CE04 so CE05 computes a full site discharge",
+            "Keep CE05's runoff coefficient and peak discharge explicitly unrecorded (never imputing 0) while retaining reconciled footing q_max = 127.5 kPa and Whitney beam capacity M_n = 285.9 kN*m",
+            "Discard CE05's footing and beam channels because catchment runoff was unrecorded"
+          ],
+          "points": 1
+        },
+        {
+          "id": "correlated_pad_sweeps_boundary",
+          "type": "single_choice",
+          "prompt": "How must an auditor classify footing-sweep (CE01–CE03) and beam-hydrology-sweep (CE04–CE06) and bound this virtual lab?",
+          "options": [
+            "Treat footing-sweep and beam-hydrology-sweep as correlated parametric facility sweeps rather than six independent field boring logs, and affirm synthetic, unreviewed, formative-only scope with no PE seal, geotechnical exploration standard, or stormwater permit",
+            "Pool all six rows as independent soil borings to issue a site bearing-capacity certification",
+            "Use CE01–CE03 bearing safety factors above 4.0 as stamped foundation approval",
+            "Treat deterministic Rational runoff in CE06 as municipal drainage permit compliance"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "construction-engineering-13-objective-1",
+        "construction-engineering-13-objective-2",
+        "construction-engineering-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ce04_bearing_mismatch_and_beam_mn",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "ce05_unrecorded_hydrology_preservation",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "correlated_pad_sweeps_boundary",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "ce04_bearing_mismatch_and_beam_mn",
+            "criterion": "Computes CE04 q_max_pred = 120.0 kPa vs logged 195.0 kPa (+75.0 kPa mismatch) and Whitney a = 87.84 mm, M_n = 306.5 kN*m.",
+            "points": 1,
+            "evidence": [
+              "CE04: q_max_pred = (360/4)*(1 + 6*40/(360*2)) = 120.0 kPa vs logged 195.0 kPa (+75.0 kPa)",
+              "CE04 Whitney a = 87.84 mm, M_n = 306.5 kN*m; Q_p = 0.400 m^3/s"
+            ]
+          },
+          {
+            "id": "ce05_unrecorded_hydrology_preservation",
+            "criterion": "Preserves blank CE05 hydrology channels as unknown without zero-imputation while retaining reconciled footing and beam capacities.",
+            "points": 1,
+            "evidence": [
+              "CE05 runoff_coeff_c and measured_peak_q_m3_s kept unrecorded (never 0)",
+              "CE05 q_max = 127.5 kPa and Whitney M_n = 285.9 kN*m retained"
+            ]
+          },
+          {
+            "id": "correlated_pad_sweeps_boundary",
+            "criterion": "Distinguishes correlated facility sweeps from independent field borings and enforces non-PE, non-permit boundaries.",
+            "points": 1,
+            "evidence": [
+              "footing-sweep and beam-hydrology-sweep share model assumptions (not field replicates)",
+              "No PE stamp, geotechnical exploration standard, or municipal stormwater permit"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute q_max = (P/B^2)*(1 + 6*e/B) and Whitney M_n on CE04, keep blank CE05 hydrology unrecorded instead of 0, and do not treat correlated sweeps as independent borings.",
+        "solution": "In CE04, e = 40.0/360.0 = 0.1111 m <= B/6 gives q_max_pred = 120.0 kPa against logged 195.0 kPa (+75.0 kPa mismatch), while Whitney a = 87.84 mm yields M_n = 306.5 kN*m and Q_p = 0.400 m^3/s. In CE05, blank C and Q_p stay unrecorded rather than 0 while retaining q_max = 127.5 kPa and M_n = 285.9 kN*m. Both sweeps are correlated synthetic runs providing no PE stamp, geotechnical standard, or stormwater permit.",
+        "lesson_ids": [
+          "construction-engineering-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-15:load-path-identifiability-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion inverse load-path, bearing-pressure, and consolidation identifiability audit for synthetic modular sites.",
+      "response_fields": [
+        {
+          "id": "opposite_edge_pressure_decoupling",
+          "type": "single_choice",
+          "prompt": "Square footings A (P = 900.0 kN, M = 0) and B (P = 562.5 kN, M = 140.625 kN*m) both have width B = 2.50 m and tie at q_max = 144.0 kPa on one edge. How does adding opposite-edge pressure q_min break the degeneracy?",
+          "options": [
+            "Both footings still tie at q_min = 144.0 kPa because both share the same footprint area 6.25 m^2",
+            "Footing B reads q_min = 0.0 kPa because eccentricity hits the kern limit B/6 = 0.417 m",
+            "Measuring q_min identifies P only, leaving M unidentifiable without soil coring",
+            "Footing A reads q_min = 144.0 kPa whereas Footing B drops to q_min = 36.0 kPa (a 108.0 kPa gradient), inverting P = (B^2/2)*(q_max + q_min) and M = (B^3/12)*(q_max - q_min) uniquely"
+          ],
+          "points": 1
+        },
+        {
+          "id": "drainage_diffusivity_and_flexure_probes",
+          "type": "single_choice",
+          "prompt": "Clay strata 1 (doubly drained H_dr = 2.00 m, c_v = 2.00 m^2/yr) and 2 (singly drained H_dr = 4.00 m, c_v = 8.00 m^2/yr) both yield t_50 = 0.394 yr. What decouples H_dr from c_v, and why does small elastic beam deflection not establish flexural strength M_n?",
+          "options": [
+            "Monitoring surface settlement longer separates H_dr from c_v, and small elastic deflection proves ample yield capacity M_n",
+            "Piezometer pore-pressure isochrones u_e(z, t) verifying whether the bottom boundary drains (u_e = 0 vs zero-flux) break the 4x c_v ambiguity, while elastic deflection reflects stiffness EI rather than steel-yield capacity M_n = A_s*f_y*(d - a/2)",
+            "Doubling surface load breaks the H_dr^2/c_v ratio, and flexural stiffness EI equals M_n divided by span length",
+            "Single-boundary drainage always doubles t_50 regardless of c_v"
+          ],
+          "points": 1
+        },
+        {
+          "id": "nonforensic_engineering_boundary",
+          "type": "single_choice",
+          "prompt": "Which strict boundary applies to inverse identifiability exercises in this construction-engineering case analysis?",
+          "options": [
+            "Idealized 1D/planar inverse checks never replace material coring, non-destructive testing, licensed PE judgment, forensic legal assessments, or building-code certification",
+            "Recovering (P, M) from opposite-edge sensors constitutes a legally binding forensic structural report",
+            "Resolving c_v via piezometer isochrones substitutes for licensed geotechnical site investigation",
+            "Completing this case analysis authorizes municipal remediation plans and code signoff"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "construction-engineering-15-objective-1",
+        "construction-engineering-15-objective-2",
+        "construction-engineering-15-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "opposite_edge_pressure_decoupling",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "drainage_diffusivity_and_flexure_probes",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "nonforensic_engineering_boundary",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "opposite_edge_pressure_decoupling",
+            "criterion": "Separates Footing A (q_min = 144.0 kPa) from Footing B (q_min = 36.0 kPa, 108.0 kPa gradient) and states exact (P, M) inversion.",
+            "points": 1,
+            "evidence": [
+              "Footing B: (562.5/6.25)*(1 - 0.60) = 36.0 kPa vs Footing A 144.0 kPa",
+              "P = (B^2/2)*(q_max + q_min) and M = (B^3/12)*(q_max - q_min)"
+            ]
+          },
+          {
+            "id": "drainage_diffusivity_and_flexure_probes",
+            "criterion": "Applies piezometer pore-pressure isochrones to break the 4x (H_dr^2/c_v) tie (t_50 = 0.394 yr) and separates elastic stiffness EI from ultimate strength M_n.",
+            "points": 1,
+            "evidence": [
+              "Both strata share H_dr^2/c_v = 2.00 yr -> t_50 = 0.394 yr; bottom drainage check breaks 4x c_v tie",
+              "Service deflection depends on EI, not steel-yield strength M_n"
+            ]
+          },
+          {
+            "id": "nonforensic_engineering_boundary",
+            "criterion": "Enforces non-forensic, non-PE, non-certification scope boundaries.",
+            "points": 1,
+            "evidence": [
+              "Idealized planar/1D synthetic equations only",
+              "Excludes material coring, PE seal, forensic legal opinions, and code certification"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute q_min = (P/B^2)*(1 - 6*e/B) for Footing B, test how bottom boundary pore pressure separates H_dr from c_v, and distinguish EI deflection from M_n strength.",
+        "solution": "Adding opposite-edge pressure breaks the 144.0 kPa tie because Footing A reads q_min = 144.0 kPa while Footing B drops to 36.0 kPa (108.0 kPa gradient), allowing unique inversion of P and M. Both clay strata share H_dr^2/c_v = 2.00 yr (t_50 = 0.394 yr), so piezometer isochrones testing bottom drainage (u_e = 0 vs zero-flux) are needed to resolve the 4x c_v ambiguity, while elastic deflection measures EI rather than yield strength M_n. All checks remain synthetic and exclude PE seals, forensic legal opinions, or code certification.",
+        "lesson_ids": [
+          "construction-engineering-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.4.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
     }
   ]
 }

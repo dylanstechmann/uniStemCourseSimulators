@@ -149,6 +149,7 @@ export function QuickJumpDialog({
   const optionRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const titleId = useId();
   const searchInputId = useId();
+  const hintId = useId();
   const listboxId = useId();
   const optionIdPrefix = useId();
 
@@ -431,6 +432,7 @@ export function QuickJumpDialog({
           aria-controls={listboxId}
           aria-activedescendant={activeOptionId}
           aria-autocomplete="list"
+          aria-describedby={hintId}
           inputMode="search"
           enterKeyHint="go"
           value={query}
@@ -442,6 +444,9 @@ export function QuickJumpDialog({
           placeholder="Type a workspace page, degree track, course, calculator, or bench simulation…"
           autoComplete="off"
         />
+        <p id={hintId} className="muted quick-jump-hint">
+          Use ↑/↓ to select, Enter to open, Esc to close
+        </p>
       </div>
       <p className="muted quick-jump-count" aria-live="polite">
         {normalizedQuery

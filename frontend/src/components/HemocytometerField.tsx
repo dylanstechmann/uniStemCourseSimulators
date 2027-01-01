@@ -52,9 +52,10 @@ export default function HemocytometerField({
     ?.title.slice(-1);
   const tally = tallyCells(cells);
   const selectedCell = cells.find((cell) => cell.id === selected);
+  const controlsDisabled = busy || run.finished;
 
   function classify(classification: CellDecision) {
-    if (!selectedCell) return;
+    if (!selectedCell || controlsDisabled) return;
     onAct({
       name: "mark_cell",
       params: { cell_id: selectedCell.id, classification },
@@ -74,7 +75,7 @@ export default function HemocytometerField({
         Select a cell, then classify it. Include top/left boundary cells;
         exclude bottom/right. Stain and boundary decisions are separate.
       </p>
-      <div className="tabs" aria-label="Loaded counting chambers">
+      <div className="tabs" role="group" aria-label="Loaded counting chambers">
         {["A", "B"].map((name) => {
           const loaded = run.panels.some((panel) =>
             panel.rows.some(
@@ -85,9 +86,11 @@ export default function HemocytometerField({
           return loaded ? (
             <button
               key={name}
-              aria-current={chamber === name ? "page" : undefined}
-              disabled={busy}
+              type="button"
+              aria-pressed={chamber === name}
+              disabled={controlsDisabled}
               onClick={() => {
+                if (controlsDisabled) return;
                 setSelected(null);
                 onAct({ name: "select_chamber", params: { chamber: name } });
               }}
@@ -148,7 +151,10 @@ export default function HemocytometerField({
                 }
               }}
             >
-              <circle r="0.025" />
+              <circle className="chamber-cell-focus-ring" r="0.046" />
+              <circle className="chamber-cell-selection-halo" r="0.036" />
+              <circle className="chamber-cell-selection-ring" r="0.036" />
+              <circle className="chamber-cell-body" r="0.025" />
               <text y="0.009">{cell.id.split("-")[1]}</text>
             </g>
           ))}
@@ -162,21 +168,28 @@ export default function HemocytometerField({
             {tally.unstained} unstained · {tally.stained} stained ·{" "}
             {tally.excluded} excluded
           </p>
-          <div className="cell-decisions" aria-label="Cell classification">
+          <div
+            className="cell-decisions"
+            role="group"
+            aria-label="Cell classification"
+          >
             <button
-              disabled={busy || !selectedCell}
+              type="button"
+              disabled={controlsDisabled || !selectedCell}
               onClick={() => classify("unstained")}
             >
               Include unstained
             </button>
             <button
-              disabled={busy || !selectedCell}
+              type="button"
+              disabled={controlsDisabled || !selectedCell}
               onClick={() => classify("stained")}
             >
               Include stained
             </button>
             <button
-              disabled={busy || !selectedCell}
+              type="button"
+              disabled={controlsDisabled || !selectedCell}
               onClick={() => classify("exclude")}
             >
               Exclude boundary
@@ -193,6 +206,7 @@ export default function HemocytometerField({
               {cell.stained ? "stained" : "unstained"};{" "}
               {cell.decision || "pending"}{" "}
               <button
+                type="button"
                 aria-label={`Select cell ${cell.id} from text list`}
                 aria-pressed={selected === cell.id}
                 onClick={() => setSelected(cell.id)}

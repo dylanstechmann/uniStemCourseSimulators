@@ -4071,6 +4071,1614 @@
           "2026-12-25 (0.6.0): Original synthetic cell-culture passaging interactive graph formative item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "cell-culture-practice-7:hpsc-qc-maintenance-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion synthetic hPSC maintenance, clump-allocation, and QC governance audit for Lesson 7.",
+      "response_fields": [
+        {
+          "id": "matrix_degradation_and_density_loop",
+          "type": "single_choice",
+          "prompt": "A feeder-free synthetic hPSC culture on MAT_SYNTH_OLD reaches 78% density (inside the 70–85% window) after progressing 42% -> 60% -> 78%, yet a larger differentiated patch recurs the day after complete manual removal. Which response is accurate?",
+          "options": [
+            "Treat the defined matrix as a feeder layer and simply repeat aggressive scraping without checking coating provenance",
+            "Investigate a degrading source matrix, document a deviation, and prepare a fresh cold-liquid, complete, even, moist destination coating (MAT_SYNTH_NEW) while recording the actual lot used",
+            "Skip daily feeding on day 2 to slow differentiation, since missed feeds carry no viability or differentiation penalty",
+            "Proceed with a warmed, partially dried coating because basal medium rescues uneven matrix coverage"
+          ],
+          "points": 1
+        },
+        {
+          "id": "clump_allocation_and_qc_cadence",
+          "type": "single_choice",
+          "prompt": "A synthetic routine hPSC harvest yields 180 small clumps for 6 destination wells, and periodic QC is scheduled every 5 passages after a prior check at passage 10. Which passaging plan and QC schedule match the workflow?",
+          "options": [
+            "Dissociate to a single-cell suspension by default, seed 180 clumps per well, and defer QC until passage 20",
+            "Allocate 15 clumps per well across 6 wells using vigorous pipetting and schedule QC at passage 12",
+            "Preserve gentle small clumps (2–3 triturations, avoiding default single-cell dissociation), allocate 180 / 6 = 30 clumps per well evenly, and schedule the next periodic QC at passage 15",
+            "Skip destination matrix coating before clump passaging and count passage 10 + 5 = 14"
+          ],
+          "points": 1
+        },
+        {
+          "id": "qc_assay_limits_and_governance_boundary",
+          "type": "single_choice",
+          "prompt": "How must an analyst interpret unrequested QC panels, STR identity results, consent restrictions, and the authorization scope of this lesson?",
+          "options": [
+            "Unrequested assays remain not_requested (never passes); STR identity checks human-line match without proving karyotype stability, sterility, or pluripotency; consent/transfer limits govern permissible use; and this synthetic exercise does not authorize or certify hPSC work",
+            "A passing STR profile proves genomic stability, mycoplasma freedom, and functional pluripotency simultaneously",
+            "Excellent colony morphology waives intake quarantine and consent/transfer verification",
+            "Completing all 17 checkpoints in the synthetic hPSC simulation certifies independent laboratory competency"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "cell-culture-practice-7-objective-1",
+        "cell-culture-practice-7-objective-3",
+        "cell-culture-practice-7-objective-4"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "matrix_degradation_and_density_loop",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "clump_allocation_and_qc_cadence",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "qc_assay_limits_and_governance_boundary",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "matrix_degradation_and_density_loop",
+            "criterion": "Diagnoses recurring post-removal differentiation on MAT_SYNTH_OLD as a matrix-investigation trigger requiring fresh cold-liquid, complete, moist coating and actual lot recording.",
+            "points": 1,
+            "evidence": [
+              "Recurrence after complete removal signals degrading source matrix deviation",
+              "Fresh cold-liquid complete moist coating required; defined matrix is not a feeder layer"
+            ]
+          },
+          {
+            "id": "clump_allocation_and_qc_cadence",
+            "criterion": "Justifies gentle small-clump passaging and computes 180 / 6 = 30 clumps/well plus periodic QC at passage 10 + 5 = 15.",
+            "points": 1,
+            "evidence": [
+              "180 / 6 = 30 small clumps per well (no default single-cell dissociation)",
+              "Next periodic QC at passage 10 + 5 = 15"
+            ]
+          },
+          {
+            "id": "qc_assay_limits_and_governance_boundary",
+            "criterion": "Separates STR identity from karyotype/sterility/pluripotency, preserves not_requested scoping, enforces consent limits, and states non-authorization boundaries.",
+            "points": 1,
+            "evidence": [
+              "Unrequested assays stay not_requested; STR does not prove stability or pluripotency",
+              "Consent/transfer limits apply; synthetic lesson does not authorize or certify hPSC work"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Link recurring post-removal differentiation to source-matrix integrity, divide 180 clumps evenly across 6 wells with 5-passage QC cadence, and keep assay meanings and consent boundaries distinct.",
+        "solution": "Recurring differentiation after full manual removal on MAT_SYNTH_OLD points to a degrading source matrix requiring documented deviation and a fresh cold-liquid, complete, moist destination coating with actual lot entry. Routine synthetic hPSC passaging preserves small clumps (180 / 6 = 30 clumps/well) and advances periodic QC from passage 10 to 10 + 5 = 15. Unrequested assays remain not_requested, STR identity does not establish karyotype stability or pluripotency, and consent/transfer limits govern use. Misconception addressed: aggressive scraping, default single-cell dissociation, or a single STR identity pass cannot substitute for matrix integrity, orthogonal QC assays, consent verification, or institutional authorization.",
+        "lesson_ids": [
+          "cell-culture-practice-7"
+        ],
+        "misconception_ids": [
+          "hpsc-maintenance-composite-misconception"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.8.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-8:genealogy-alcoa-trace-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion synthetic genealogy, PDL ledger, three-table lot-join, and ALCOA record-integrity audit for Lesson 8.",
+      "response_fields": [
+        {
+          "id": "mcb_wcb_and_pdl_reconciliation",
+          "type": "single_choice",
+          "prompt": "Synthetic working bank LUMO-A-WCB-W03 (derived from LUMO-A-MCB-M07) enters passage 9 at cumulative PDL 12.0. Passage 9 expands 1.00 x 10^6 to 4.00 x 10^6 viable cells, and passage 10 expands 0.80 x 10^6 to 3.20 x 10^6 viable cells. Which ledger record is accurate?",
+          "options": [
+            "List LUMO-A-MCB-M07 as immediate parent of every routine flask and set cumulative PDL to 14.0 (one doubling per passage)",
+            "Discard raw N0 and Nf counts once rounded PDL is recorded and set cumulative PDL to 4.0",
+            "Record LUMO-A-WCB-W03 as immediate bank parent (preserving M07 as master ancestor), retain raw N0 and Nf, and reconcile cumulative PDL = 12.0 + 2.0 + 2.0 = 16.0",
+            "Silently redesignate W03 as a new master bank and compute PDL from the passage count difference (10 - 9 = 1.0)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "three_table_lot_join_and_causation",
+          "type": "single_choice",
+          "prompt": "In Lesson 8's synthetic three-table join (positive vessels V-101, V-102, V-103, V-105; negative V-104, V-106), which shared-exposure conclusion is defensible?",
+          "options": [
+            "All four positive vessels share basal medium lot BM-24-118 (whereas MX-07 misses V-105 and S-09 misses V-101/V-102/V-105), yet negative comparison V-104 also received F-32/BM-24-118—supporting BM-24-118 as a priority investigation lead without proving causation",
+            "Because all four positive vessels used BM-24-118, the table join proves BM-24-118 caused the contamination and V-104 can be deleted as an outlier",
+            "Matrix lot MX-07 is the single lot shared across all four positive vessels V-101, V-102, V-103, and V-105",
+            "Supplement lot S-09 is uniquely shared by all four positive vessels and excluded from all negative vessels"
+          ],
+          "points": 1
+        },
+        {
+          "id": "alcoa_correction_and_layer4_handoff",
+          "type": "single_choice",
+          "prompt": "Two days after entry, an operator notices medium lot F-13 was entered instead of F-31. Which correction workflow and scope boundary follow ALCOA and Lesson 8?",
+          "options": [
+            "Overwrite F-13 directly with F-31 without a trace so the table looks clean during audit",
+            "Backdate a replacement sheet to the original timestamp and discard the original entry",
+            "Treat this outline-only handoff as complete GLP/CLIA quality-system certification",
+            "Preserve the original F-13 entry alongside an attributed, dated, reason-documented correction to F-31 under ALCOA principles, and prepare an outline-only deviation handoff while deferring deeper quality-system, GLP, and CLIA instruction to planned layer 4"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "cell-culture-practice-8-objective-2",
+        "cell-culture-practice-8-objective-3",
+        "cell-culture-practice-8-objective-4"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mcb_wcb_and_pdl_reconciliation",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "three_table_lot_join_and_causation",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "alcoa_correction_and_layer4_handoff",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ],
+        "rubric": [
+          {
+            "id": "mcb_wcb_and_pdl_reconciliation",
+            "criterion": "Preserves MCB->WCB parent-child provenance, retains raw counts, and computes cumulative PDL = 12.0 + log2(4) + log2(4) = 16.0.",
+            "points": 1,
+            "evidence": [
+              "W03 recorded as immediate parent; M07 retained as master ancestor",
+              "PDL increments: log2(4.00/1.00) = 2.0 and log2(3.20/0.80) = 2.0 -> 16.0"
+            ]
+          },
+          {
+            "id": "three_table_lot_join_and_causation",
+            "criterion": "Identifies BM-24-118 as the sole lot shared by all four positive vessels while preserving negative comparison V-104 to prevent causal overclaiming.",
+            "points": 1,
+            "evidence": [
+              "Intersection across V-101, V-102, V-103, V-105 is BM-24-118",
+              "V-104 is negative despite BM-24-118 exposure, so join is a lead, not proof of causation"
+            ]
+          },
+          {
+            "id": "alcoa_correction_and_layer4_handoff",
+            "criterion": "Applies non-destructive attributed ALCOA corrections and respects the outline-only handoff boundary before layer 4.",
+            "points": 1,
+            "evidence": [
+              "Original F-13 preserved with attributed, dated, reasoned correction to F-31",
+              "Outline-only deviation handoff defers GLP/CLIA/QMS depth to planned layer 4"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute log2(Nf/N0) for each passage instead of counting passages, intersect lots across all four positive vessels while keeping V-104 visible, and preserve original entries during ALCOA corrections.",
+        "solution": "Routine vessels trace immediately to LUMO-A-WCB-W03 (master ancestor M07), retain raw N0 and Nf, and accumulate PDL = 12.0 + log2(4.00/1.00) + log2(3.20/0.80) = 12.0 + 2.0 + 2.0 = 16.0. Joining Tables 1–3 isolates BM-24-118 across all four positive vessels (V-101, V-102, V-103, V-105) while V-104 stays negative despite BM-24-118 exposure, framing an investigation lead rather than causal proof. Under ALCOA, F-13 is preserved with an attributed, dated, reason-documented correction to F-31, and deeper QMS/GLP/CLIA instruction is deferred to planned layer 4. Misconception: equating one passage with one doubling, treating a shared lot join as proof of causation, or silently overwriting errors breaks traceability.",
+        "lesson_ids": [
+          "cell-culture-practice-8"
+        ],
+        "misconception_ids": [
+          "cell-culture-practice-8:genealogy-alcoa-trace-misconception"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-29 (0.8.0): Wave 21D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, models, and entities are synthetic teaching constructions; no external problem, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-9:growth-mode-contrast",
+      "type": "single_choice",
+      "prompt": "Which statement best contrasts adherent and suspension cell growth modes for passage planning?",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-practice-9-objective-1"
+      ],
+      "options": [
+        "Adherent cultures are judged by confluence and need wash, dissociation and neutralisation; suspension cultures are judged by viable-cell density after mixing and passaged by direct dilution or transfer of a portion.",
+        "Both growth modes use the same substrate-detachment sequence; only the flask shape differs.",
+        "Suspension cultures are assessed by surface confluence, whereas adherent cultures are counted only in suspension.",
+        "A suspension culture needs no mixing or representative sampling because its cells are already dispersed."
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Ask which mode needs a surface and which is measured as cells per mL after mixing.",
+        "solution": "Adherent cells need a surface, are judged partly by confluence and require wash, dissociation and neutralisation before counting and seeding. Suspension cells grow dispersed, are judged by viable-cell density from a representative mixed sample and are passaged by dilution or transfer of a portion. Treating suspension passages as detachment workflows or assuming no mixing is needed is incorrect. Misconception addressed: the two growth modes require different observations and transfer logic.",
+        "lesson_ids": [
+          "cell-culture-practice-9"
+        ],
+        "misconception_ids": [
+          "suspension-growth-mode-misconception"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic suspension-culture conceptual and arithmetic practice authored with AI assistance; no external problem, dataset, figure or protocol imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-9:vessel-aggregate-sampling-awareness",
+      "type": "multiple_select",
+      "prompt": "At awareness level, which statements about suspension vessels, aggregates and sampling are accurate? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "cell-culture-practice-9-objective-1",
+        "cell-culture-practice-9-objective-3"
+      ],
+      "options": [
+        "Shake flasks mix by platform motion, and mixing or gas exchange depends on the vessel, fill, cap and platform.",
+        "A spinner or stirred vessel mixes with an impeller and can introduce shear near the impeller and the air–liquid interface.",
+        "Aggregates or clumps can settle faster than single cells, so representative sampling needs gentle but thorough mixing before withdrawal.",
+        "Because a stirred vessel mixes the culture, aggregate size can be ignored when interpreting a count.",
+        "A count of an unresolved clump always represents exactly one cell, whether the count is manual or automated.",
+        "Published bench comparisons show that platform and inoculum concentration can influence aggregate formation, so vessel and seeding conditions belong in the culture description."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish mixing concepts from claims that mixing removes clumping or that a clump is always one cell.",
+        "solution": "Shake flasks mix through platform motion and their mixing and gas exchange depend on vessel, fill, cap and platform. Spinner or stirred vessels use an impeller and bring shear near the impeller and air–liquid interface. Aggregates settle faster and bias sampling unless the culture is gently but thoroughly mixed, and bench comparisons show platform and inoculum concentration affect aggregation, so those conditions are recorded. Mixing does not make aggregate size ignorable, and an unresolved clump is not automatically one cell. Misconception addressed: mixing does not remove aggregation or guarantee a representative count.",
+        "lesson_ids": [
+          "cell-culture-practice-9"
+        ],
+        "misconception_ids": [
+          "suspension-aggregate-misconception"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic suspension-culture conceptual and arithmetic practice authored with AI assistance; no external problem, dataset, figure or protocol imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-9:seeding-volume",
+      "type": "numeric",
+      "prompt": "A synthetic suspension has a viable-cell density of 1.80 × 10⁶ viable cells/mL. To prepare 40.0 mL at a target of 0.45 × 10⁶ viable cells/mL, what volume of suspension, in mL, must be seeded? Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-practice-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 10.0,
+        "unit": "",
+        "tolerance": 0.0,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply target viable density by final volume, then divide by the source viable-cell density.",
+        "solution": "N_target = 0.45 × 10⁶ × 40.0 = 18.0 × 10⁶ viable cells; V_cells = 18.0 × 10⁶ / 1.80 × 10⁶ = 10.0 mL. Using total rather than viable density gives the wrong volume.",
+        "lesson_ids": [
+          "cell-culture-practice-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic suspension-culture conceptual and arithmetic practice authored with AI assistance; no external problem, dataset, figure or protocol imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A synthetic suspension has a viable-cell density of 2.40 × 10⁶ viable cells/mL. To prepare 30.0 mL at a target of 0.60 × 10⁶ viable cells/mL, what volume of suspension, in mL, must be seeded? Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+            "solution_spec": {
+              "answer": 7.5,
+              "unit": "",
+              "tolerance": 0.0,
+              "unit_required": false,
+              "significant_figures": 3,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply target viable density by final volume, then divide by the source viable-cell density.",
+              "solution": "N_target = 0.60 × 10⁶ × 30.0 = 18.0 × 10⁶ viable cells; V_cells = 18.0 × 10⁶ / 2.40 × 10⁶ = 7.50 mL.",
+              "lesson_ids": [
+                "cell-culture-practice-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-9:fresh-medium-volume",
+      "type": "numeric",
+      "prompt": "For the same synthetic preparation, 40.0 mL is the final culture volume and 10.0 mL of suspension is seeded. What volume of fresh medium, in mL, brings the culture to its final volume? Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-practice-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 30.0,
+        "unit": "",
+        "tolerance": 0.0,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Fresh medium is the final culture volume minus the seeding suspension volume.",
+        "solution": "V_fresh = V_final − V_cells = 40.0 − 10.0 = 30.0 mL.",
+        "lesson_ids": [
+          "cell-culture-practice-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic suspension-culture conceptual and arithmetic practice authored with AI assistance; no external problem, dataset, figure or protocol imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-9:split-ratio",
+      "type": "numeric",
+      "prompt": "A synthetic suspension harvest is 30.0 mL at 1.80 × 10⁶ viable cells/mL, and 18.0 × 10⁶ viable cells are seeded into the next culture. Using the yield-based convention S = N_harvest / N_seeded, what is the split denominator S (the number in 1:S)? Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-practice-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.0,
+        "unit": "",
+        "tolerance": 0.0,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First calculate total viable harvest from volume × viable concentration, then divide by viable cells seeded.",
+        "solution": "N_harvest = 30.0 × 1.80 × 10⁶ = 54.0 × 10⁶ viable cells; S = 54.0 × 10⁶ / 18.0 × 10⁶ = 3.00, a yield-based 1:3.00 split.",
+        "lesson_ids": [
+          "cell-culture-practice-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic suspension-culture conceptual and arithmetic practice authored with AI assistance; no external problem, dataset, figure or protocol imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-9:pdl-increment",
+      "type": "numeric",
+      "prompt": "A synthetic suspension interval starts with N0 = 6.75 × 10⁶ viable cells and ends with Nf = 54.0 × 10⁶ viable cells. What is the population-doubling increment ΔPDL = log₂(Nf/N0)? Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-practice-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 3.0,
+        "unit": "",
+        "tolerance": 0.0,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide final by starting viable cells, then take the base-2 logarithm.",
+        "solution": "Nf/N0 = 54.0/6.75 = 8; ΔPDL = log₂(8) = 3.00.",
+        "lesson_ids": [
+          "cell-culture-practice-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic suspension-culture conceptual and arithmetic practice authored with AI assistance; no external problem, dataset, figure or protocol imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A synthetic suspension interval starts with N0 = 5.00 × 10⁶ viable cells and ends with Nf = 20.0 × 10⁶ viable cells. What is the population-doubling increment ΔPDL = log₂(Nf/N0)? Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+            "solution_spec": {
+              "answer": 2.0,
+              "unit": "",
+              "tolerance": 0.0,
+              "unit_required": false,
+              "significant_figures": 3,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide final by starting viable cells, then take the base-2 logarithm.",
+              "solution": "Nf/N0 = 20.0/5.00 = 4; ΔPDL = log₂(4) = 2.00.",
+              "lesson_ids": [
+                "cell-culture-practice-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-9:cumulative-pdl",
+      "type": "numeric",
+      "prompt": "A synthetic suspension interval has a previous cumulative PDL of 12.50 and a doubling increment of 3.00. What is the new cumulative PDL? Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-practice-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 15.5,
+        "unit": "",
+        "tolerance": 0.0,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Add the interval increment to the previous cumulative value.",
+        "solution": "PDL_new = 12.50 + 3.00 = 15.50, reported to three significant figures as 15.5.",
+        "lesson_ids": [
+          "cell-culture-practice-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic suspension-culture conceptual and arithmetic practice authored with AI assistance; no external problem, dataset, figure or protocol imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-9:doubling-time",
+      "type": "numeric",
+      "prompt": "A synthetic suspension interval lasts 48.0 h and adds 3.00 population doublings. What is the estimated exponential doubling time, in hours? Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-practice-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 16.0,
+        "unit": "",
+        "tolerance": 0.0,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide the growth duration by the number of population doublings.",
+        "solution": "t_d = Δt / ΔPDL = 48.0 / 3.00 = 16.0 h.",
+        "lesson_ids": [
+          "cell-culture-practice-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic suspension-culture conceptual and arithmetic practice authored with AI assistance; no external problem, dataset, figure or protocol imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-9:total-versus-viable-density",
+      "type": "numeric",
+      "prompt": "A synthetic suspension has a total cell density of 2.00 × 10⁶ cells/mL and 90.0% viability. What is the viable-cell density in units of 10⁶ viable cells/mL? Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-practice-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.8,
+        "unit": "",
+        "tolerance": 0.0,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply total cell density by the viability fraction.",
+        "solution": "C_viable = 2.00 × 10⁶ × 90.0/100 = 1.80 × 10⁶ viable cells/mL, so the value is 1.80.",
+        "lesson_ids": [
+          "cell-culture-practice-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic suspension-culture conceptual and arithmetic practice authored with AI assistance; no external problem, dataset, figure or protocol imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-9:symbolic-suspension-seed-volume",
+      "type": "symbolic",
+      "prompt": "In a synthetic suspension passage, N_target viable cells are required and the source suspension contains C_viable viable cells/mL. Enter a rational symbolic expression for the seeding suspension volume V_cells (in mL) in terms of N_target and C_viable.",
+      "points": 2,
+      "objective_ids": [
+        "cell-culture-practice-9-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "N_target / C_viable",
+        "variables": [
+          "N_target",
+          "C_viable"
+        ],
+        "assumptions": {
+          "N_target": {
+            "positive": true
+          },
+          "C_viable": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Rearrange N_target = C_viable × V_cells for V_cells.",
+        "solution": "From N_target = C_viable · V_cells, the seeding suspension volume is V_cells = N_target / C_viable. Multiplying instead of dividing would wrongly increase the volume when stock concentration rises.",
+        "lesson_ids": [
+          "cell-culture-practice-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic suspension-culture conceptual and arithmetic practice authored with AI assistance; no external problem, dataset, figure or protocol imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-9:graph-suspension-seed-volume",
+      "type": "graph",
+      "prompt": "For a synthetic suspension stock at 1.80 × 10⁶ viable cells/mL, seeding volume follows V_cells = N_target / C_viable. Using the three target viable-cell triplicates below, compute each target's mean seeding volume and plot the three (target viable cells in 10⁶ cells, mean seeding volume in mL) coordinates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Target viable cells (10⁶ cells)",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "y_axis": {
+          "label": "Mean seed suspension volume (mL)",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "points": [
+          {
+            "id": "target_3_6m",
+            "label": "3.6 × 10⁶ viable cells"
+          },
+          {
+            "id": "target_7_2m",
+            "label": "7.2 × 10⁶ viable cells"
+          },
+          {
+            "id": "target_10_8m",
+            "label": "10.8 × 10⁶ viable cells"
+          }
+        ],
+        "observations": [
+          {
+            "id": "target_3_6m",
+            "x": 3.6,
+            "values": [
+              1.98,
+              2.0,
+              2.02
+            ]
+          },
+          {
+            "id": "target_7_2m",
+            "x": 7.2,
+            "values": [
+              3.96,
+              4.0,
+              4.04
+            ]
+          },
+          {
+            "id": "target_10_8m",
+            "x": 10.8,
+            "values": [
+              5.94,
+              6.0,
+              6.06
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "cell-culture-practice-9-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "target_3_6m",
+            "x": 3.6,
+            "y": 2.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "target_7_2m",
+            "x": 7.2,
+            "y": 4.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "target_10_8m",
+            "x": 10.8,
+            "y": 6.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "target_3_6m_x",
+            "criterion": "Target viable-cell coordinate at 3.6 × 10⁶ cells",
+            "points": 0.5,
+            "evidence": [
+              "The target is plotted at x = 3.6 on the 10⁶ cells axis."
+            ]
+          },
+          {
+            "id": "target_3_6m_y",
+            "criterion": "Mean seeding volume at 3.6 × 10⁶ target cells",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.98, 2.00, 2.02] average to 2.00 mL (3.6/1.8)."
+            ]
+          },
+          {
+            "id": "target_7_2m_x",
+            "criterion": "Target viable-cell coordinate at 7.2 × 10⁶ cells",
+            "points": 0.5,
+            "evidence": [
+              "The target is plotted at x = 7.2 on the 10⁶ cells axis."
+            ]
+          },
+          {
+            "id": "target_7_2m_y",
+            "criterion": "Mean seeding volume at 7.2 × 10⁶ target cells",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [3.96, 4.00, 4.04] average to 4.00 mL (7.2/1.8)."
+            ]
+          },
+          {
+            "id": "target_10_8m_x",
+            "criterion": "Target viable-cell coordinate at 10.8 × 10⁶ cells",
+            "points": 0.5,
+            "evidence": [
+              "The target is plotted at x = 10.8 on the 10⁶ cells axis."
+            ]
+          },
+          {
+            "id": "target_10_8m_y",
+            "criterion": "Mean seeding volume at 10.8 × 10⁶ target cells",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [5.94, 6.00, 6.06] average to 6.00 mL (10.8/1.8)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Divide each target viable-cell number by 1.80 × 10⁶ viable cells/mL and average the three volume replicates.",
+        "solution": "The mean seeding volumes are (3.6 × 10⁶)/(1.80 × 10⁶) = 2.00 mL, (7.2 × 10⁶)/(1.80 × 10⁶) = 4.00 mL and (10.8 × 10⁶)/(1.80 × 10⁶) = 6.00 mL, giving points (3.6, 2.00), (7.2, 4.00) and (10.8, 6.00). The linear relation illustrates volume conservation, not a recommended dosing schedule.",
+        "lesson_ids": [
+          "cell-culture-practice-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic suspension-culture conceptual and arithmetic practice authored with AI assistance; no external problem, dataset, figure or protocol imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-9:suspension-plan-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion synthetic suspension-culture planning and limits audit for Lesson 9.",
+      "response_fields": [
+        {
+          "id": "growth_mode_and_vessel",
+          "type": "single_choice",
+          "prompt": "Which statement correctly frames a synthetic suspension passage and its vessel awareness?",
+          "options": [
+            "Treat suspension passaging as adherent detachment, judge it by confluence, and ignore vessel mixing because the cells never attach.",
+            "Judge the culture by viable-cell density from a representative mixed sample, passage by dilution or transfer without substrate detachment, and treat shake-flask versus spinner/shear differences as awareness-level concepts without setting operating parameters.",
+            "Assume a spinner flask eliminates aggregate formation and makes sampling unnecessary.",
+            "Report aggregate size as irrelevant because only total cell counts matter for suspension cultures."
+          ],
+          "points": 1
+        },
+        {
+          "id": "seeding_split_and_doubling",
+          "type": "single_choice",
+          "prompt": "A synthetic suspension has total density 2.00 × 10⁶ cells/mL, 90.0% viability, a 30.0 mL harvest, and a planned 40.0 mL culture at 0.45 × 10⁶ viable cells/mL seeded from 18.0 × 10⁶ viable cells out of 54.0 × 10⁶ harvested; the interval runs from N0 = 6.75 × 10⁶ to Nf = 54.0 × 10⁶ viable cells over 48.0 h. Which calculation set is correct?",
+          "options": [
+            "Viable density 2.00 × 10⁶ cells/mL; seed volume 9.00 mL; fresh medium 31.0 mL; split 1:3.00; ΔPDL 3.00; doubling time 16.0 h.",
+            "Viable density 1.80 × 10⁶ cells/mL; seed volume 10.0 mL; fresh medium 30.0 mL; split 1:3.00; ΔPDL 3.00; doubling time 16.0 h, with aggregate/sampling caveats recorded.",
+            "Viable density 1.80 × 10⁶ cells/mL; seed volume 10.0 mL; fresh medium 40.0 mL; split 1:8.00; ΔPDL 2.00; doubling time 24.0 h.",
+            "Viable density 1.80 × 10⁶ cells/mL; seed volume 0.10 mL; fresh medium 39.9 mL; split 1:1.80; ΔPDL 0.33; doubling time 144 h."
+          ],
+          "points": 1
+        },
+        {
+          "id": "aggregate_sampling_and_limits",
+          "type": "single_choice",
+          "prompt": "A synthetic suspension sample contains visible clumps and the analyst wants to compare a result with a bioreactor run. Which response respects sampling awareness and this lesson's limits?",
+          "options": [
+            "Record clumping, mix gently but thoroughly before withdrawing a representative sample, apply a stated clump convention, and keep the lesson's arithmetic conceptual with no actionable bioreactor settings or simulated growth prediction.",
+            "Assume clumps count as single cells for every method and set agitation speed from the lesson's worked example.",
+            "Sample the top layer without mixing so clumps are avoided, then treat the count as whole-culture density.",
+            "Use the 1:3 split ratio to claim the culture is validated for stirred-vessel production and ignore aggregate size distribution."
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "cell-culture-practice-9-objective-1",
+        "cell-culture-practice-9-objective-2",
+        "cell-culture-practice-9-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "growth_mode_and_vessel",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "seeding_split_and_doubling",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "aggregate_sampling_and_limits",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "growth_mode_and_vessel",
+            "criterion": "Contrasts suspension density/dilution passage with adherent detachment and treats vessel and shear differences as awareness only.",
+            "points": 1,
+            "evidence": [
+              "Suspension uses viable-cell density and dilution/transfer without substrate detachment",
+              "Shake-flask and spinner/shear differences are awareness-level, with no operating parameters"
+            ]
+          },
+          {
+            "id": "seeding_split_and_doubling",
+            "criterion": "Computes viable density 1.80 × 10⁶/mL, seed 10.0 mL, fresh medium 30.0 mL, yield split 1:3.00, ΔPDL 3.00 and doubling time 16.0 h.",
+            "points": 1,
+            "evidence": [
+              "2.00 × 10⁶ × 0.900 = 1.80 × 10⁶/mL; 18.0/1.80 = 10.0 mL; 40.0 − 10.0 = 30.0 mL",
+              "54.0/18.0 = 3.00; log₂(54/6.75) = 3.00; 48.0/3.00 = 16.0 h"
+            ]
+          },
+          {
+            "id": "aggregate_sampling_and_limits",
+            "criterion": "Records clumping, uses representative mixed sampling with a stated clump convention, and keeps bioreactor parameters and growth prediction outside the lesson.",
+            "points": 1,
+            "evidence": [
+              "Gentle thorough mixing before withdrawal; clump state and convention recorded",
+              "No actionable bioreactor settings and no simulated growth or physical validation"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Separate suspension dilution arithmetic from adherent detachment, calculate viable density before seeding, and retain aggregate/sampling and awareness-only boundaries.",
+        "solution": "Suspension passages use viable-cell density and dilution or transfer of a portion, judged from a representative mixed sample; vessel mixing and shear are awareness-level concepts without operating settings. The synthetic arithmetic gives 1.80 × 10⁶ viable cells/mL, 10.0 mL seed, 30.0 mL fresh medium, yield-based split 1:3.00 (54.0/18.0), ΔPDL 3.00 (log₂ 8) and doubling time 16.0 h (48.0/3.00). Record clumping and use gentle thorough mixing with a stated clump convention; the lesson provides no actionable bioreactor parameters, growth model or physical validation. Misconception addressed: treating suspension passages as adhesion workflows, using total density for seeding, ignoring clumps, or reading the arithmetic as bioreactor operating guidance.",
+        "lesson_ids": [
+          "cell-culture-practice-9"
+        ],
+        "misconception_ids": [
+          "suspension-plan-composite-misconception"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic suspension-culture conceptual and arithmetic practice authored with AI assistance; no external problem, dataset, figure or protocol imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-10:method-principles",
+      "type": "multiple_select",
+      "prompt": "At awareness level, which statements compare manual hemocytometer, automated image-based and fluorescent viability counting accurately? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "cell-culture-practice-10-objective-1"
+      ],
+      "options": [
+        "Manual hemocytometer counting classifies boundary and stain decisions by eye and typically counts fewer cells, so Poisson counting uncertainty is comparatively large.",
+        "An automated image-based counter removes all systematic bias because it counts more objects.",
+        "Automated image-based counters segment objects using size, brightness, shape or stain criteria that must suit the cell type and matrix.",
+        "Fluorescent AO/PI-type counting uses membrane-permeability differences to distinguish live and dead nucleated events, but remains a membrane-integrity estimate.",
+        "A fluorescent viability count proves that cells will grow and function because dead cells take up PI.",
+        "A high correlation coefficient between two counting methods is sufficient proof that they agree."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Separate counting convenience from accuracy and remember that viability is not growth or function.",
+        "solution": "Manual counts observe fewer cells by eye and carry larger Poisson counting uncertainty. Automated image-based counters count more objects but use segmentation thresholds that can bias results and must fit the cell type and matrix; counting more cells does not remove systematic bias. Fluorescent AO/PI-type two-dye logic reports a membrane-integrity-based viable fraction, not growth or function. Correlation does not demonstrate agreement. Misconception addressed: equating automation, fluorescence or correlation with accuracy.",
+        "lesson_ids": [
+          "cell-culture-practice-10"
+        ],
+        "misconception_ids": [
+          "counting-method-automation-misconception"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic automated/fluorescent counting method-comparison practice authored with AI assistance; the paired CSV is original synthetic teaching data and no external dataset, problem, figure or protocol was imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-10:ao-pi-awareness",
+      "type": "single_choice",
+      "prompt": "Which statement best describes AO/PI-type fluorescent viability counting at awareness level?",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-practice-10-objective-1"
+      ],
+      "options": [
+        "AO is membrane-permeant and labels nucleated cells green, whereas PI is membrane-impermeant and labels damaged cells red; spillover, background and stain timing matter, and the result is still a membrane-integrity estimate without vendor settings or a growth claim.",
+        "AO only enters dead cells and PI only enters live cells, so spectral overlap and exposure time are irrelevant.",
+        "AO/PI fluorescence measures doubling time directly and proves functional pluripotency.",
+        "The two dyes can be read with any fixed instrument settings, so cell type and matrix do not need validation."
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall membrane permeability of each dye and the limits of a viability stain.",
+        "solution": "AO is membrane-permeant and gives green nuclear fluorescence in nucleated cells; PI is membrane-impermeant and enters damaged cells to give red fluorescence, with energy transfer or overlap affecting signals. Spillover, autofluorescence, background, stain timing and cell state all matter; instrument settings must be validated for the sample. A viable fraction is not a growth or function assay, and this lesson supplies no vendor settings. Misconception addressed: treating fluorescence as a direct function measurement or as setting-independent.",
+        "lesson_ids": [
+          "cell-culture-practice-10"
+        ],
+        "misconception_ids": [
+          "ao-pi-misconception"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic automated/fluorescent counting method-comparison practice authored with AI assistance; the paired CSV is original synthetic teaching data and no external dataset, problem, figure or protocol was imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-10:interference-sources",
+      "type": "multiple_select",
+      "prompt": "Which interference sources can bias manual, automated image-based or fluorescent counting? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "cell-culture-practice-10-objective-1",
+        "cell-culture-practice-10-objective-3"
+      ],
+      "options": [
+        "Debris or non-cell particles can be counted as cells or mistaken for stained cells.",
+        "Aggregates and clumps can be split, merged or excluded differently by manual rules and image algorithms.",
+        "Prolonged stain exposure or different staining times can change apparent viability.",
+        "Fluorescence spillover, energy transfer, autofluorescence and background can bias colour-channel classification.",
+        "Serum, medium components and changes in cell size or morphology can affect threshold-based classification.",
+        "Because automated counters use fixed thresholds, interference is eliminated once an instrument is used."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Consider particles, clumps, staining history, optical overlap and matrix effects; automation does not remove them.",
+        "solution": "Debris and particles can be miscounted; clumps are handled inconsistently by manual rules and image segmentation; stain timing affects apparent viability; fluorescence spillover, energy transfer, autofluorescence and background affect channels; and matrix or cell-state changes shift thresholds. Fixed automated thresholds do not eliminate interference; they can encode it. Misconception addressed: assuming automation removes interference.",
+        "lesson_ids": [
+          "cell-culture-practice-10"
+        ],
+        "misconception_ids": [
+          "counting-interference-misconception"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic automated/fluorescent counting method-comparison practice authored with AI assistance; the paired CSV is original synthetic teaching data and no external dataset, problem, figure or protocol was imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-10:bias-concentration",
+      "type": "numeric",
+      "prompt": "Using the synthetic CSV dataset in labs/paired-hemocytometer-automated-counts-synthetic.csv, compute the mean paired bias (automated minus manual) of viable-cell concentration in units of 10³ viable cells/mL. Average each sample's two replicates first. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-practice-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 6.75,
+        "unit": "",
+        "tolerance": 0.0,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Average the two replicates per sample for each method, subtract manual from automated, then average the eight differences and convert units.",
+        "solution": "Sample means give paired differences 0.04, 0.06, 0.03, 0.06, 0.05, 0.10, 0.08 and 0.12 in units of 10⁵ cells/mL; mean = 0.54/8 = 0.0675 in units of 10⁵ cells/mL, that is 6.75 × 10³ viable cells/mL, so the value is 6.75.",
+        "lesson_ids": [
+          "cell-culture-practice-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic automated/fluorescent counting method-comparison practice authored with AI assistance; the paired CSV is original synthetic teaching data and no external dataset, problem, figure or protocol was imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-10:bias-percent",
+      "type": "numeric",
+      "prompt": "Using the same synthetic paired CSV, express the mean paired bias (automated minus manual) as a percentage of the mean manual viable-cell concentration. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-practice-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.38,
+        "unit": "",
+        "tolerance": 0.0,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide the mean difference by the mean manual concentration and multiply by 100.",
+        "solution": "Mean manual = 4.88 × 10⁵ cells/mL; mean bias = 0.0675 × 10⁵ cells/mL; percent bias = 100 × 0.0675/4.88 = 1.3832% ≈ 1.38%.",
+        "lesson_ids": [
+          "cell-culture-practice-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic automated/fluorescent counting method-comparison practice authored with AI assistance; the paired CSV is original synthetic teaching data and no external dataset, problem, figure or protocol was imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-10:limits-of-agreement-upper",
+      "type": "numeric",
+      "prompt": "Using the same synthetic paired CSV and the approximate 95% limits of agreement bias ± 1.96 × SD of paired differences, what is the upper limit of agreement in units of 10³ viable cells/mL? Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-practice-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 12.7,
+        "unit": "",
+        "tolerance": 0.0,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute the standard deviation of the eight paired differences, multiply by 1.96, and add the mean bias.",
+        "solution": "Mean bias is 0.0675 and SD of differences is 0.030589, both in units of 10⁵ cells/mL; upper limit = 0.0675 + 1.96 × 0.030589 = 0.127455 in units of 10⁵ cells/mL, that is 1.27455 × 10⁴ = 12.7 × 10³ viable cells/mL (to three significant figures).",
+        "lesson_ids": [
+          "cell-culture-practice-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic automated/fluorescent counting method-comparison practice authored with AI assistance; the paired CSV is original synthetic teaching data and no external dataset, problem, figure or protocol was imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-10:repeatability-sd",
+      "type": "numeric",
+      "prompt": "For the automated duplicate pairs in the same synthetic CSV, compute the simplified repeatability standard deviation s_repeat = SD of within-pair differences / √2, in units of 10³ viable cells/mL. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-practice-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 4.41,
+        "unit": "",
+        "tolerance": 0.0,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Take run1 − run2 for each automated pair, compute their standard deviation, divide by √2, and convert units.",
+        "solution": "Within-pair automated differences are −0.04, 0.04, 0.06, 0.12, 0.06, −0.04, 0.08 and −0.04 in units of 10⁵ cells/mL; SD = 0.062335 × 10⁵; s_repeat = 0.062335/√2 = 0.044078 × 10⁵ = 4.41 × 10³ viable cells/mL.",
+        "lesson_ids": [
+          "cell-culture-practice-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic automated/fluorescent counting method-comparison practice authored with AI assistance; the paired CSV is original synthetic teaching data and no external dataset, problem, figure or protocol was imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-10:poisson-manual",
+      "type": "numeric",
+      "prompt": "A manual hemocytometer count includes 400 cells. Under the Poisson approximation, what is the relative counting uncertainty in percent? Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-practice-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 5.0,
+        "unit": "",
+        "tolerance": 0.0,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use 100/√N with N = 400 counted cells.",
+        "solution": "Relative Poisson uncertainty = 100/√N = 100/√400 = 100/20 = 5.00%.",
+        "lesson_ids": [
+          "cell-culture-practice-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic automated/fluorescent counting method-comparison practice authored with AI assistance; the paired CSV is original synthetic teaching data and no external dataset, problem, figure or protocol was imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A manual hemocytometer count includes 900 cells. Under the Poisson approximation, what is the relative counting uncertainty in percent? Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+            "solution_spec": {
+              "answer": 3.33,
+              "unit": "",
+              "tolerance": 0.0,
+              "unit_required": false,
+              "significant_figures": 3,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use 100/√N with N = 900 counted cells.",
+              "solution": "Relative Poisson uncertainty = 100/√N = 100/√900 = 100/30 = 3.333...% ≈ 3.33%.",
+              "lesson_ids": [
+                "cell-culture-practice-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-10:poisson-automated",
+      "type": "numeric",
+      "prompt": "An automated image count records 10,000 independent events under Poisson assumptions. What is the relative counting uncertainty in percent? Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-practice-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.0,
+        "unit": "",
+        "tolerance": 0.0,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use 100/√N with N = 10,000 events.",
+        "solution": "Relative Poisson uncertainty = 100/√N = 100/√10,000 = 100/100 = 1.00%.",
+        "lesson_ids": [
+          "cell-culture-practice-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic automated/fluorescent counting method-comparison practice authored with AI assistance; the paired CSV is original synthetic teaching data and no external dataset, problem, figure or protocol was imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-10:symbolic-bias-percent",
+      "type": "symbolic",
+      "prompt": "For paired counting methods with automated concentration C_auto and manual concentration C_manual, enter a rational symbolic expression for the percent bias (automated minus manual) expressed as a percentage of the manual value.",
+      "points": 2,
+      "objective_ids": [
+        "cell-culture-practice-10-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "100 * (C_auto - C_manual) / C_manual",
+        "variables": [
+          "C_auto",
+          "C_manual"
+        ],
+        "assumptions": {
+          "C_auto": {
+            "positive": true
+          },
+          "C_manual": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Form the difference C_auto − C_manual, divide by the manual value, and multiply by 100.",
+        "solution": "Percent bias = 100 · (C_auto − C_manual)/C_manual. Omitting the 100 gives a fraction, and dividing by C_auto instead of C_manual changes the reference denominator.",
+        "lesson_ids": [
+          "cell-culture-practice-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic automated/fluorescent counting method-comparison practice authored with AI assistance; the paired CSV is original synthetic teaching data and no external dataset, problem, figure or protocol was imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-10:graph-bias-by-level",
+      "type": "graph",
+      "prompt": "Using the synthetic method-comparison replicates below for percent bias (automated − hemocytometer), compute each nominal concentration's mean percent bias and plot the four (nominal concentration in 10⁵ cells/mL, mean percent bias) coordinates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Nominal viable-cell concentration (10⁵ cells/mL)",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "y_axis": {
+          "label": "Mean percent bias (automated − hemocytometer)",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "points": [
+          {
+            "id": "level_2",
+            "label": "Nominal 2 × 10⁵ cells/mL"
+          },
+          {
+            "id": "level_4",
+            "label": "Nominal 4 × 10⁵ cells/mL"
+          },
+          {
+            "id": "level_6",
+            "label": "Nominal 6 × 10⁵ cells/mL"
+          },
+          {
+            "id": "level_8",
+            "label": "Nominal 8 × 10⁵ cells/mL"
+          }
+        ],
+        "observations": [
+          {
+            "id": "level_2",
+            "x": 2,
+            "values": [
+              1.7,
+              1.9,
+              2.1
+            ]
+          },
+          {
+            "id": "level_4",
+            "x": 4,
+            "values": [
+              1.8,
+              2.0,
+              2.2
+            ]
+          },
+          {
+            "id": "level_6",
+            "x": 6,
+            "values": [
+              1.4,
+              1.6,
+              1.8
+            ]
+          },
+          {
+            "id": "level_8",
+            "x": 8,
+            "values": [
+              1.1,
+              1.3,
+              1.5
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "cell-culture-practice-10-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "level_2",
+            "x": 2,
+            "y": 1.9,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "level_4",
+            "x": 4,
+            "y": 2.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "level_6",
+            "x": 6,
+            "y": 1.6,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "level_8",
+            "x": 8,
+            "y": 1.3,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "level_2_x",
+            "criterion": "Nominal concentration coordinate at 2 × 10⁵ cells/mL",
+            "points": 0.375,
+            "evidence": [
+              "The point is plotted at x = 2."
+            ]
+          },
+          {
+            "id": "level_2_y",
+            "criterion": "Mean percent bias at nominal 2 × 10⁵ cells/mL",
+            "points": 0.375,
+            "evidence": [
+              "Replicates [1.7, 1.9, 2.1] average to 1.9%."
+            ]
+          },
+          {
+            "id": "level_4_x",
+            "criterion": "Nominal concentration coordinate at 4 × 10⁵ cells/mL",
+            "points": 0.375,
+            "evidence": [
+              "The point is plotted at x = 4."
+            ]
+          },
+          {
+            "id": "level_4_y",
+            "criterion": "Mean percent bias at nominal 4 × 10⁵ cells/mL",
+            "points": 0.375,
+            "evidence": [
+              "Replicates [1.8, 2.0, 2.2] average to 2.0%."
+            ]
+          },
+          {
+            "id": "level_6_x",
+            "criterion": "Nominal concentration coordinate at 6 × 10⁵ cells/mL",
+            "points": 0.375,
+            "evidence": [
+              "The point is plotted at x = 6."
+            ]
+          },
+          {
+            "id": "level_6_y",
+            "criterion": "Mean percent bias at nominal 6 × 10⁵ cells/mL",
+            "points": 0.375,
+            "evidence": [
+              "Replicates [1.4, 1.6, 1.8] average to 1.6%."
+            ]
+          },
+          {
+            "id": "level_8_x",
+            "criterion": "Nominal concentration coordinate at 8 × 10⁵ cells/mL",
+            "points": 0.375,
+            "evidence": [
+              "The point is plotted at x = 8."
+            ]
+          },
+          {
+            "id": "level_8_y",
+            "criterion": "Mean percent bias at nominal 8 × 10⁵ cells/mL",
+            "points": 0.375,
+            "evidence": [
+              "Replicates [1.1, 1.3, 1.5] average to 1.3%."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three percent-bias replicates at each nominal level and plot the four (x, mean bias) points.",
+        "solution": "The mean percent biases are 1.9%, 2.0%, 1.6% and 1.3% at nominal concentrations 2, 4, 6 and 8 × 10⁵ cells/mL, giving (2, 1.9), (4, 2.0), (6, 1.6) and (8, 1.3). Plotting bias against concentration helps reveal proportional or concentration-dependent bias; it does not by itself establish acceptance.",
+        "lesson_ids": [
+          "cell-culture-practice-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic automated/fluorescent counting method-comparison practice authored with AI assistance; the paired CSV is original synthetic teaching data and no external dataset, problem, figure or protocol was imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-10:validation-linearity",
+      "type": "single_choice",
+      "prompt": "Why do linearity and method validation matter for automated or fluorescent counting?",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-practice-10-objective-3"
+      ],
+      "options": [
+        "Linearity tests proportional response across the working range; validation fixes intended use, accuracy, precision, specificity, range and method version for a cell type and matrix; a high R² or low Poisson error does not remove systematic bias.",
+        "A high R² correlation between two methods proves they agree and makes confidence limits unnecessary.",
+        "Once an instrument passes a single cell-line check, its settings are valid for every cell type, medium and stain lot.",
+        "Poisson uncertainty from 10,000 events includes debris, clumping and calibration error, so separate validation is redundant."
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Separate proportional response and method performance attributes from correlation or counting statistics alone.",
+        "solution": "Linearity examines whether reported concentration responds proportionally to dilution over the intended range. Validation defines intended use and checks accuracy, precision, specificity, range and method version for a particular cell type and matrix. Correlation or R² does not prove agreement, one cell line does not qualify all matrices, and Poisson error does not include debris, clumping, segmentation or calibration bias. Misconception addressed: treating a high correlation or low Poisson error as full validation.",
+        "lesson_ids": [
+          "cell-culture-practice-10"
+        ],
+        "misconception_ids": [
+          "method-validation-misconception"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic automated/fluorescent counting method-comparison practice authored with AI assistance; the paired CSV is original synthetic teaching data and no external dataset, problem, figure or protocol was imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-practice-10:method-comparison-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion synthetic method-comparison and validation audit for Lesson 10.",
+      "response_fields": [
+        {
+          "id": "method_selection_and_interference",
+          "type": "single_choice",
+          "prompt": "A laboratory compares manual hemocytometer, automated image-based and AO/PI fluorescent counts on a clumped, debris-containing suspension. Which interpretation is most accurate?",
+          "options": [
+            "Automated and fluorescent methods cannot be biased, so the manual count should be discarded without checking interference.",
+            "Each method has distinct interference sources—debris, clumps, stain timing, fluorescence spillover and matrix thresholds—so the comparison needs a controlled sample, stated method version and awareness of what each method measures.",
+            "AO/PI fluorescence proves functional cell health, so debris and spectral overlap can be ignored.",
+            "Because all three methods count cells, they must give identical concentrations and viabilities within Poisson error."
+          ],
+          "points": 1
+        },
+        {
+          "id": "bias_precision_loa_interpretation",
+          "type": "single_choice",
+          "prompt": "In the synthetic paired dataset, automated minus manual bias is +6.75 × 10³ cells/mL, the SD of paired differences is 3.06 × 10³, approximate 95% limits of agreement are about 0.75 × 10³ to 12.7 × 10³ cells/mL, and automated repeatability is about 4.41 × 10³ cells/mL. Which statement is correct?",
+          "options": [
+            "Because bias is only about 1.38%, the methods are interchangeable without considering the limits of agreement or intended use.",
+            "The analysis reports bias, precision and limits of agreement separately; a small relative bias or a low Poisson error does not by itself show interchangeability, and acceptance criteria must be pre-specified for the intended use.",
+            "The limits of agreement prove that every future sample will differ by less than 12.7 × 10³ cells/mL with certainty.",
+            "The automated method is more precise because its Poisson uncertainty could be 1%, so its bias can be ignored."
+          ],
+          "points": 1
+        },
+        {
+          "id": "validation_linearity_and_boundaries",
+          "type": "single_choice",
+          "prompt": "Which validation and boundary statement fits this lesson?",
+          "options": [
+            "Linearity and validation are cell-type- and matrix-specific, include accuracy, precision, specificity, range and method version, and this lesson supplies no vendor settings, operating procedure or authority to run an instrument.",
+            "One dilution check on any cell line validates every instrument setting, stain lot and matrix forever.",
+            "A correlation of 0.99 between methods proves accuracy and linearity, so limits of agreement are unnecessary.",
+            "The worked CSV is an experimental validation dataset that can be used as a laboratory acceptance standard."
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "cell-culture-practice-10-objective-1",
+        "cell-culture-practice-10-objective-2",
+        "cell-culture-practice-10-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "method_selection_and_interference",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "bias_precision_loa_interpretation",
+            "type": "single_choice",
+            "answer": 1
+          },
+          {
+            "id": "validation_linearity_and_boundaries",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "method_selection_and_interference",
+            "criterion": "Recognises method-specific interference (debris, clumps, stain timing, fluorescence spillover, matrix thresholds) and keeps the comparison controlled and awareness-level.",
+            "points": 1,
+            "evidence": [
+              "Distinct interference sources for manual, image-based and fluorescent counting",
+              "Controlled sample, stated method version and awareness of what each method measures"
+            ]
+          },
+          {
+            "id": "bias_precision_loa_interpretation",
+            "criterion": "Interprets bias (+6.75 × 10³ cells/mL; 1.38%), repeatability (4.41 × 10³) and approximate limits of agreement (0.75–12.7 × 10³) as separate descriptive results without claiming interchangeability.",
+            "points": 1,
+            "evidence": [
+              "Bias, precision and limits of agreement address different questions",
+              "Acceptance depends on pre-specified intended use; Poisson error does not cancel bias"
+            ]
+          },
+          {
+            "id": "validation_linearity_and_boundaries",
+            "criterion": "States that linearity and validation are cell-type/matrix-specific, cover accuracy, precision, specificity, range and version, and provide no vendor settings, protocol or operating authority.",
+            "points": 1,
+            "evidence": [
+              "Dilution-series proportional response and method-performance attributes",
+              "No vendor settings, actionable protocol, physical validation or instrument authority"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Separate method-specific interference, descriptive bias/precision/limits-of-agreement results, and validation/boundary statements.",
+        "solution": "Manual, automated image-based and AO/PI fluorescent methods have different interference sources, so comparison needs controlled samples, stated method version and awareness that fluorescence remains a membrane-integrity estimate. The synthetic dataset reports bias +6.75 × 10³ cells/mL (1.38%), SD of differences 3.06 × 10³, approximate 95% limits of agreement 0.75–12.7 × 10³ cells/mL and automated repeatability 4.41 × 10³ cells/mL; these are separate descriptive results and do not establish interchangeability without pre-specified intended-use criteria. Linearity and validation are cell-type/matrix-specific and cover accuracy, precision, specificity, range and method version; no vendor settings, operating procedure, acceptance threshold or instrument authority is supplied. Misconception addressed: equating automation, fluorescence, correlation, small relative bias or low Poisson error with validated interchangeability.",
+        "lesson_ids": [
+          "cell-culture-practice-10"
+        ],
+        "misconception_ids": [
+          "method-comparison-composite-misconception"
+        ]
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.9.0): Wave 23 original synthetic automated/fluorescent counting method-comparison practice authored with AI assistance; the paired CSV is original synthetic teaching data and no external dataset, problem, figure or protocol was imported."
+        ]
+      }
     }
   ]
 }

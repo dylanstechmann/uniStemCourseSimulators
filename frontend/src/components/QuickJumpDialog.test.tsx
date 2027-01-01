@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useRef } from "react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { benchCatalog } from "../benchCatalog";
 import { studyToolCatalog } from "../studyToolCatalog";
 import type { CourseSummary, DegreeTrack } from "../types";
@@ -51,6 +51,10 @@ function Harness({ degreeTracks }: { degreeTracks?: DegreeTrack[] } = {}) {
   );
 }
 
+beforeEach(() => {
+  window.location.hash = "";
+});
+
 afterEach(() => {
   window.location.hash = "";
   vi.restoreAllMocks();
@@ -58,7 +62,7 @@ afterEach(() => {
 
 describe("QuickJumpDialog native modal palette", () => {
   it("uses native dialog semantics with closedby='any', ARIA combobox/listbox, autofocus, and dynamic counts", async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { container } = render(<Harness />);
     const dialog = container.querySelector("dialog") as HTMLDialogElement;
 
@@ -76,6 +80,11 @@ describe("QuickJumpDialog native modal palette", () => {
     expect(searchInput).toHaveAttribute("autofocus");
     expect(searchInput).toHaveAttribute("aria-expanded", "true");
     expect(searchInput).toHaveAttribute("aria-autocomplete", "list");
+    const keyboardHint = screen.getByText(
+      "Use ↑/↓ to select, Enter to open, Esc to close",
+    );
+    expect(keyboardHint).toBeInTheDocument();
+    expect(searchInput).toHaveAttribute("aria-describedby", keyboardHint.id);
     const listbox = screen.getByRole("listbox", {
       name: "Quick jump results",
     });
@@ -87,44 +96,39 @@ describe("QuickJumpDialog native modal palette", () => {
     ).toBeInTheDocument();
 
     // Workspace shortcuts are immediately listed
-    expect(
-      within(listbox).getByRole("option", { name: /My learning.*Workspace/ }),
-    ).toHaveAttribute("href", "#/learning");
-    expect(
-      within(listbox).getByRole("option", { name: /Daily review.*Workspace/ }),
-    ).toHaveAttribute("href", "#/review");
-    expect(
-      within(listbox).getByRole("option", { name: /My notes.*Workspace/ }),
-    ).toHaveAttribute("href", "#/notebook");
-    expect(
-      within(listbox).getByRole("option", { name: /Study tools.*Workspace/ }),
-    ).toHaveAttribute("href", "#/tools");
-    expect(
-      within(listbox).getByRole("option", {
-        name: /Bench practice.*Workspace/,
-      }),
-    ).toHaveAttribute("href", "#/bench");
-    expect(
-      within(listbox).getByRole("option", { name: /Account.*Workspace/ }),
-    ).toHaveAttribute("href", "#/account");
-    expect(
-      within(listbox).getByRole("option", { name: /Catalog.*Workspace/ }),
-    ).toHaveAttribute("href", "#/courses");
+    const initialOptions = within(listbox).getAllByRole("option");
+    const expectedShortcuts: [RegExp, string][] = [
+      [/My learning.*Workspace/, "#/learning"],
+      [/Daily review.*Workspace/, "#/review"],
+      [/My notes.*Workspace/, "#/notebook"],
+      [/Study tools.*Workspace/, "#/tools"],
+      [/Bench practice.*Workspace/, "#/bench"],
+      [/Account.*Workspace/, "#/account"],
+      [/Catalog.*Workspace/, "#/courses"],
+    ];
+    for (const [labelPattern, href] of expectedShortcuts) {
+      const match = initialOptions.find((option) =>
+        labelPattern.test(option.textContent ?? ""),
+      );
+      expect(match).toBeDefined();
+      expect(match).toHaveAttribute("href", href);
+    }
 
     // Filter across courses, study tools, and bench protocols
-    await user.type(searchInput, "Biophysics");
+    searchInput.focus();
+    await user.paste("Biophysics");
     const courseResult = screen.getByRole("option", { name: /Biophysics/ });
     expect(courseResult).toHaveAttribute("href", "#/course/biophysics");
 
     await user.clear(searchInput);
-    await user.type(searchInput, "Diffusion timescale");
+    await user.paste("Diffusion timescale");
     const toolResult = screen.getByRole("option", {
       name: /Diffusion timescale/,
     });
     expect(toolResult).toHaveAttribute("href", "#/tools/diffusion");
 
     await user.clear(searchInput);
-    await user.type(searchInput, "Van Deemter");
+    await user.paste("Van Deemter");
     const benchResult = screen.getByRole("option", {
       name: /RP-HPLC Van Deemter efficiency & column\/detector triage/,
     });
@@ -139,7 +143,7 @@ describe("QuickJumpDialog native modal palette", () => {
   });
 
   it("supports ArrowDown, ArrowUp, query reset, scrollIntoView, Enter navigation, native Home/End, modifier passthrough, scrollTop reset, and zero-match no-ops", async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const scrollIntoView = vi.fn();
     Object.defineProperty(Element.prototype, "scrollIntoView", {
       configurable: true,
@@ -223,7 +227,8 @@ describe("QuickJumpDialog native modal palette", () => {
     expect(options[0]).toHaveAttribute("aria-selected", "true");
 
     // Zero-match query sets aria-expanded="false", omits aria-activedescendant, and ArrowDown/Enter are no-ops
-    await user.type(combobox, "zzz-no-match-anywhere");
+    combobox.focus();
+    await user.paste("zzz-no-match-anywhere");
     expect(combobox).toHaveAttribute("aria-expanded", "false");
     expect(combobox).not.toHaveAttribute("aria-activedescendant");
     await user.keyboard("{ArrowDown}{ArrowUp}{Enter}");
@@ -245,7 +250,8 @@ describe("QuickJumpDialog native modal palette", () => {
 
     // Typing resets active index to 0 and Enter activates the highlighted option
     await user.keyboard("{ArrowDown}");
-    await user.type(combobox, "My notes");
+    combobox.focus();
+    await user.paste("My notes");
     const filteredOptions = screen.getAllByRole("option");
     expect(filteredOptions[0]).toHaveAttribute("aria-selected", "true");
     expect(filteredOptions[0]).toHaveAttribute("href", "#/notebook");
@@ -260,7 +266,7 @@ describe("QuickJumpDialog native modal palette", () => {
   });
 
   it("opens on Ctrl+K / Cmd+K and closes on Close button or outside pointer click fallback", async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { container } = render(<Harness />);
     const dialog = container.querySelector("dialog") as HTMLDialogElement;
     const showModalSpy = vi.fn(() => {
@@ -313,7 +319,7 @@ describe("QuickJumpDialog native modal palette", () => {
   });
 
   it("indexes Degree tracks with dynamic scope count and #/courses?track= deep links", async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const degreeTracks: DegreeTrack[] = [
       {
         id: "track-nuclear-engineering-radiation-systems",
@@ -371,7 +377,7 @@ describe("QuickJumpDialog native modal palette", () => {
   });
 
   it("matches the Daily review workspace shortcut by title and spaced-retrieval keywords", async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     const { container } = render(<Harness />);
     const dialog = container.querySelector("dialog") as HTMLDialogElement;
 

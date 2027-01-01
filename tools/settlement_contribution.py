@@ -251,6 +251,16 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "secondary_zones": ("farm", "medical-research"),
         "rationale": "Volumetric/gravimetric verification, dilution arithmetic, and solution preparation.",
     },
+    "lab-quality-systems": {
+        "primary_zone": "bio-lab",
+        "secondary_zones": ("medical-research", "gene-editing-evidence"),
+        "rationale": (
+            "Quality-system documentation, equipment qualification and calibration, QC rules, "
+            "deviations, CAPA and competency evidence anchor bio-lab laboratory practice while "
+            "informing medical-research evidence governance and gene-editing-evidence documentation "
+            "boundaries."
+        ),
+    },
     "stem-cell-biology": {
         "primary_zone": "bio-lab",
         "secondary_zones": ("medical-research", "gene-editing-evidence"),
@@ -692,6 +702,46 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "primary_zone": "life-support",
         "secondary_zones": ("fabrication-yard", "training-center"),
         "rationale": "Synthetic Debye shielding, guiding-center drifts, ideal/resistive MHD equilibrium and stability, D-T Lawson power balance, Knudsen free-molecular UHV conductance/pump-down ODEs, and NbTi/Nb3Sn/REBCO superconducting magnet quench and MLI cryoplant budgets anchor advanced energy, vacuum, and cryogenic facility modeling in life-support alongside fabrication-yard UHV/PVD hardware and training-center plasma physics literacy.",
+    },
+    "systems-pharmacology-pkpd-drug-metabolism": {
+        "primary_zone": "medical-research",
+        "secondary_zones": ("bio-lab", "training-center"),
+        "rationale": "Synthetic compartmental PK/PD, PBPK organ partitioning, CYP/UGT inhibition kinetics, Hill Emax/indirect-response hysteresis, and ADME/Tox exposure-margin dossiers anchor non-clinical computational pharmacology modeling in medical-research alongside bio-lab IVIVE assays and training-center ODE/sensitivity analysis.",
+    },
+    "flow-cytometry-single-cell-spatial-omics": {
+        "primary_zone": "bio-lab",
+        "secondary_zones": ("medical-research", "gene-editing-evidence"),
+        "rationale": "Synthetic laminar flow-cytometry optics, fluorescence spillover compensation and spectral unmixing, FACS droplet sorting, microfluidic Poisson single-cell loading, donor-level pseudobulk DE, and spatial multi-omics QC anchor cellular phenotyping metrology in bio-lab alongside medical-research aging cohorts and gene-editing-evidence workflows.",
+    },
+    "operating-systems-realtime-distributed-lab-computing": {
+        "primary_zone": "robotics-bay",
+        "secondary_zones": ("training-center", "fabrication-yard"),
+        "rationale": "Synthetic kernel trap/VM/TLB budgets, lock-free SPSC ring buffers, RMS/EDF/IPCP real-time scheduling, DMA/ISR jitter decomposition, crash-consistent WAL telemetry, CAN-FD framing, PTP synchronization, and Raft/watchdog coordination anchor deterministic autonomous-lab controller literacy in robotics-bay alongside training-center systems computing and fabrication-yard instrumentation.",
+    },
+    "polymer-science-hydrogels-biofabrication-3d-printing": {
+        "primary_zone": "bio-lab",
+        "secondary_zones": ("fabrication-yard", "medical-research"),
+        "rationale": "Synthetic step- and chain-growth polymerization, Flory-Huggins mixing, Flory-Rehner hydrogel swelling and mesh diffusivity, linear viscoelasticity, Herschel-Bulkley bioink nozzle shear, Jacobs Beer-Lambert DLP working curves, and sacrificial-channel fidelity audits anchor open biofabrication modeling in bio-lab alongside fabrication-yard additive hardware and medical-research tissue constructs.",
+    },
+    "metallurgy-materials-processing": {
+        "primary_zone": "fabrication-yard",
+        "secondary_zones": ("life-support", "robotics-bay"),
+        "rationale": "Synthetic crystal-structure, phase-diagram, diffusion, heat-treatment, solidification, welding, corrosion, fracture and creep models anchor alloy and process selection for fabrication-yard hardware while supporting life-support thermal/structural materials and robotics-bay actuator/machine hardware.",
+    },
+    "molecular-lab-practice": {
+        "primary_zone": "bio-lab",
+        "secondary_zones": ("medical-research", "gene-editing-evidence"),
+        "rationale": "Synthetic nucleic-acid isolation, quantitation QC, electrophoresis, PCR/qPCR, sequencing-library, contamination-control, assay-validation and plate-automation audits anchor molecular bench practice and assay rigor in bio-lab alongside medical-research and gene-editing-evidence workflows.",
+    },
+    "molecular-oncology": {
+        "primary_zone": "medical-research",
+        "secondary_zones": ("bio-lab", "gene-editing-evidence"),
+        "rationale": "Synthetic tumor growth kinetics, oncogene/tumor-suppressor two-hit logic, mutational signatures, tumor-microenvironment diffusion, immune-killing arithmetic, biomarker predictive values, ctDNA counts and variant interpretation anchor non-clinical computational oncology modeling in medical-research alongside bio-lab assays and gene-editing-evidence workflows.",
+    },
+    "pcb-design-fabrication": {
+        "primary_zone": "robotics-bay",
+        "secondary_zones": ("fabrication-yard", "bio-lab"),
+        "rationale": "Synthetic controlled-impedance stackups, return-path discipline, power-integrity budgeting, DFM/land-pattern review, fabrication/assembly outputs, bring-up debugging and signal-integrity measurement anchor electronics hardware design in robotics-bay while supporting fabrication-yard release outputs and bio-lab instrumentation bring-up.",
     },
 }
 

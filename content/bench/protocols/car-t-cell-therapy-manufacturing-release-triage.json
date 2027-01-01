@@ -1,0 +1,405 @@
+{
+  "schema_version": "1.0",
+  "id": "car-t-cell-therapy-manufacturing-release-triage",
+  "version": "0.1.0",
+  "title": "CAR-T cell-therapy manufacturing, expansion & release-awareness triage",
+  "layer": 2,
+  "summary": "Triage a synthetic CAR-T manufacturing awareness bench using benign immortalized teaching T cells and a non-replicating model vector: verify non-operational scope and gowning, thaw and activate T cells across the CD3/CD28 bead window, transduce inside the lentiviral MOI window, expand inside the 7–14 day window, sample viability and exhaustion, measure CAR expression by flow, run a release-awareness panel, audit chain of identity and traceability, park the bioreactor, and isolate suboptimal activation, low-MOI transduction, excessive expansion/exhaustion, or a release-panel out-of-specification result.",
+  "scenario": "A synthetic cell-therapy manufacturing teaching suite reports a CAR-T batch that cannot proceed to its mock release review. The culture uses benign immortalized teaching T cells and a non-replicating model vector; no patient cells, no replication-competent lentivirus, and no product is administered. Verify non-operational scope, gowning and waste segregation first, activate with CD3/CD28 beads at a 1.0–2.0 bead-to-cell ratio, transduce at MOI 5–20, expand for 7–14 days, confirm viability (≥ 80%), expansion (≥ 50-fold), CAR expression (≥ 40%) and exhausted fraction (≤ 20%), run the release-awareness panel (sterility negative, endotoxin ≤ 0.5 EU/mL, vector copy number ≤ 5 per cell), audit chain of identity, park the bioreactor, and submit your fault classification and corrective action.",
+  "guided_steps": [
+    "Verify non-operational manufacturing scope, gowning, waste segregation, and the benign teaching-cell/model-vector boundary.",
+    "Thaw and activate teaching T cells with CD3/CD28 beads inside the rated 1.0–2.0 bead-to-cell ratio (e.g. 1.0).",
+    "Transduce with the non-replicating model vector inside the rated MOI 5–20 window (e.g. 10).",
+    "Expand in the instrumented bioreactor inside the rated 7–14 day window (e.g. 10 days).",
+    "Sample and count cells to assess viability (≥ 80%), expansion fold (≥ 50×), and exhausted fraction (≤ 20%).",
+    "Measure CAR surface expression by flow cytometry (≥ 40% CAR-positive).",
+    "Run the release-awareness panel: sterility negative, endotoxin ≤ 0.5 EU/mL, viability ≥ 80%, and vector copy number ≤ 5 per cell.",
+    "Audit chain of identity, batch records, and traceability from thaw to harvest.",
+    "Park the bioreactor, segregate waste, and return the suite to safe standby.",
+    "Submit whether the fault is suboptimal CD3/CD28 activation, low-MOI transduction, excessive expansion/T-cell exhaustion, or a release-panel out-of-specification result, with the matching corrective action."
+  ],
+  "parameters": [
+    {
+      "name": "bead_ratio_min",
+      "value": 1.0,
+      "unit": "beads/cell",
+      "label": "Minimum rated CD3/CD28 bead-to-cell activation ratio",
+      "source": {
+        "kind": "cited",
+        "source_id": "immuno-mit-ocw-hst-176-fall-2005-syllabus",
+        "location": "T-cell activation, co-stimulation, and ex vivo expansion"
+      }
+    },
+    {
+      "name": "bead_ratio_max",
+      "value": 2.0,
+      "unit": "beads/cell",
+      "label": "Maximum rated CD3/CD28 bead-to-cell activation ratio before over-stimulation",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic upper bead ratio preserving the teaching-cell expansion model."
+      }
+    },
+    {
+      "name": "moi_min",
+      "value": 5.0,
+      "unit": "TU/cell",
+      "label": "Minimum rated lentiviral MOI for CAR transduction",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic lower MOI bound for detectable CAR expression."
+      }
+    },
+    {
+      "name": "moi_max",
+      "value": 20.0,
+      "unit": "TU/cell",
+      "label": "Maximum rated lentiviral MOI before vector-related toxicity",
+      "source": {
+        "kind": "cited",
+        "source_id": "biotherapeutic-manufacturing-ref-mit-10-442-readings",
+        "location": "Viral-vector dose, transduction efficiency, and cell-health trade-offs"
+      }
+    },
+    {
+      "name": "expansion_days_min",
+      "value": 7.0,
+      "unit": "days",
+      "label": "Minimum rated ex vivo expansion time",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic lower expansion window for the teaching-cell model."
+      }
+    },
+    {
+      "name": "expansion_days_max",
+      "value": 14.0,
+      "unit": "days",
+      "label": "Maximum rated ex vivo expansion time before exhaustion dominates",
+      "source": {
+        "kind": "cited",
+        "source_id": "immuno-mit-ocw-hst-176-fall-2005-syllabus",
+        "location": "Ex vivo T-cell expansion, differentiation, and exhaustion"
+      }
+    },
+    {
+      "name": "viability_min_pct",
+      "value": 80.0,
+      "unit": "%",
+      "label": "Minimum acceptable harvest viability",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic viability release threshold for the teaching batch."
+      }
+    },
+    {
+      "name": "expansion_fold_min",
+      "value": 50.0,
+      "unit": "fold",
+      "label": "Minimum acceptable viable-cell expansion fold",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic expansion release threshold."
+      }
+    },
+    {
+      "name": "car_expression_min_pct",
+      "value": 40.0,
+      "unit": "%",
+      "label": "Minimum acceptable CAR-positive fraction by flow cytometry",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic CAR expression release threshold."
+      }
+    },
+    {
+      "name": "exhausted_fraction_max_pct",
+      "value": 20.0,
+      "unit": "%",
+      "label": "Maximum acceptable exhausted-phenotype fraction",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic exhaustion ceiling for the mock release review."
+      }
+    },
+    {
+      "name": "endotoxin_max_eu_ml",
+      "value": 0.5,
+      "unit": "EU/mL",
+      "label": "Maximum acceptable release-panel endotoxin concentration",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic endotoxin awareness threshold; NOT a clinical release specification."
+      }
+    },
+    {
+      "name": "vector_copy_max_per_cell",
+      "value": 5.0,
+      "unit": "copies/cell",
+      "label": "Maximum acceptable average vector copy number",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic vector-copy awareness ceiling."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_manufacturing_awareness_and_scope",
+      "label": "Verify non-operational scope, gowning & waste rules",
+      "params": []
+    },
+    {
+      "name": "thaw_and_activate_t_cells",
+      "label": "Thaw & activate T cells with CD3/CD28 beads",
+      "params": [
+        {
+          "name": "bead_to_cell_ratio",
+          "label": "CD3/CD28 bead-to-cell ratio",
+          "type": "number",
+          "min": 0.25,
+          "max": 5.0,
+          "unit": "beads/cell"
+        }
+      ]
+    },
+    {
+      "name": "transduce_with_model_vector",
+      "label": "Transduce with non-replicating model vector",
+      "params": [
+        {
+          "name": "moi",
+          "label": "Lentiviral model-vector MOI",
+          "type": "number",
+          "min": 1.0,
+          "max": 50.0,
+          "unit": "TU/cell"
+        }
+      ]
+    },
+    {
+      "name": "expand_in_instrumented_bioreactor",
+      "label": "Expand in instrumented bioreactor",
+      "params": [
+        {
+          "name": "expansion_days",
+          "label": "Ex vivo expansion time",
+          "type": "number",
+          "min": 3.0,
+          "max": 21.0,
+          "unit": "days"
+        }
+      ]
+    },
+    {
+      "name": "sample_and_count_viability",
+      "label": "Sample, count viability & expansion fold",
+      "params": []
+    },
+    {
+      "name": "measure_car_expression_by_flow",
+      "label": "Measure CAR expression by flow cytometry",
+      "params": []
+    },
+    {
+      "name": "run_release_awareness_panel",
+      "label": "Run release-awareness panel",
+      "params": []
+    },
+    {
+      "name": "audit_chain_of_identity_and_traceability",
+      "label": "Audit chain of identity & traceability",
+      "params": []
+    },
+    {
+      "name": "park_bioreactor_and_segregate_waste",
+      "label": "Park bioreactor & segregate waste",
+      "params": []
+    },
+    {
+      "name": "submit_cell_therapy_manufacturing_triage",
+      "label": "Submit CAR-T manufacturing diagnosis & corrective action",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Primary manufacturing fault mode",
+          "type": "choice",
+          "options": [
+            {
+              "value": "suboptimal-cd3-cd28-activation",
+              "label": "Suboptimal CD3/CD28 activation (low expansion and low CAR expression)"
+            },
+            {
+              "value": "low-moi-vector-transduction",
+              "label": "Low-MOI vector transduction (low CAR expression despite adequate expansion)"
+            },
+            {
+              "value": "excessive-expansion-t-cell-exhaustion",
+              "label": "Excessive expansion/T-cell exhaustion (high fold but exhausted fraction > 20%)"
+            },
+            {
+              "value": "release-panel-out-of-specification",
+              "label": "Release-panel out-of-specification (sterility/endotoxin/vector-copy result out of window)"
+            }
+          ]
+        },
+        {
+          "name": "corrective_action",
+          "label": "Corrective action & disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "re-establish-cd3-cd28-activation-at-1-to-1-ratio",
+              "label": "Re-establish CD3/CD28 bead activation at the 1.0–2.0 ratio and repeat the batch"
+            },
+            {
+              "value": "raise-lentiviral-moi-into-5-to-20-window-and-recheck-car-expression",
+              "label": "Raise the model-vector MOI into the 5–20 window and re-check CAR expression"
+            },
+            {
+              "value": "shorten-expansion-to-7-to-14-days-and-rest-exhausted-phenotype",
+              "label": "Shorten expansion into the 7–14 day window and rest the exhausted phenotype before harvest"
+            },
+            {
+              "value": "hold-the-batch-and-investigate-sterility-endotoxin-vector-copy-before-release",
+              "label": "Hold the batch and investigate sterility, endotoxin, and vector-copy results before any mock release"
+            },
+            {
+              "value": "release-the-batch-on-expansion-fold-alone",
+              "label": "Release the batch on expansion fold alone and skip the release panel"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "manufacturing-awareness-and-scope-verified",
+      "severity": "critical",
+      "description": "Verify non-operational scope, gowning, waste segregation, and the benign teaching-cell/model-vector boundary.",
+      "rationale": "Cell-therapy manufacturing carries identity, contamination, and vector-handling risks that require clear boundaries even in an awareness exercise.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Mandatory manufacturing-awareness safety and scope gate."
+      }
+    },
+    {
+      "id": "activation-bead-ratio-in-window",
+      "severity": "critical",
+      "description": "Activate teaching T cells inside the rated 1.0–2.0 CD3/CD28 bead-to-cell ratio.",
+      "rationale": "Insufficient activation limits expansion and transduction; excess stimulation drives exhaustion.",
+      "source": {
+        "kind": "cited",
+        "source_id": "immuno-mit-ocw-hst-176-fall-2005-syllabus",
+        "location": "T-cell activation and co-stimulation in ex vivo culture"
+      }
+    },
+    {
+      "id": "transduction-moi-in-window",
+      "severity": "critical",
+      "description": "Transduce at MOI 5–20 with the non-replicating model vector.",
+      "rationale": "Low MOI leaves too few integrated CAR cassettes, while high MOI increases vector-copy and toxicity risk.",
+      "source": {
+        "kind": "cited",
+        "source_id": "biotherapeutic-manufacturing-ref-mit-10-442-readings",
+        "location": "Viral-vector dose and transduction efficiency"
+      }
+    },
+    {
+      "id": "expansion-window-and-fold-assessed",
+      "severity": "critical",
+      "description": "Expand for 7–14 days and assess viability (≥ 80%), expansion fold (≥ 50×), and exhausted fraction (≤ 20%).",
+      "rationale": "Expansion fold alone can hide a dying or exhausted culture; growth and phenotype must be read together.",
+      "source": {
+        "kind": "cited",
+        "source_id": "immuno-mit-ocw-hst-176-fall-2005-syllabus",
+        "location": "Ex vivo expansion, viability, and T-cell exhaustion"
+      }
+    },
+    {
+      "id": "car-expression-measured",
+      "severity": "critical",
+      "description": "Measure CAR surface expression by flow cytometry and confirm ≥ 40% CAR-positive cells.",
+      "rationale": "Expansion does not establish that the transgene is expressed or that the product is CAR-positive.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic flow-cytometry CAR expression release threshold."
+      }
+    },
+    {
+      "id": "release-panel-assessed",
+      "severity": "critical",
+      "description": "Run the release-awareness panel: sterility negative, endotoxin ≤ 0.5 EU/mL, viability ≥ 80%, and vector copy number ≤ 5 per cell.",
+      "rationale": "A single out-of-specification release result blocks a mock release regardless of expansion or CAR expression.",
+      "source": {
+        "kind": "cited",
+        "source_id": "fda-2011-process-validation",
+        "location": "Process validation, in-process controls, and release testing principles"
+      }
+    },
+    {
+      "id": "identity-chain-audited",
+      "severity": "major",
+      "description": "Audit chain of identity, batch records, and traceability from thaw to harvest.",
+      "rationale": "Cell-therapy batches are defined by their documented identity and chain of custody, not just assay results.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic chain-of-identity and traceability audit check."
+      }
+    },
+    {
+      "id": "bioreactor-parked-safe",
+      "severity": "critical",
+      "description": "Park the bioreactor, segregate waste, and return the suite to safe standby.",
+      "rationale": "Residual culture and vector-containing waste are contamination and exposure risks.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Safe bioreactor shutdown and waste-segregation gate."
+      }
+    },
+    {
+      "id": "manufacturing-fault-classified",
+      "severity": "major",
+      "description": "Classify the hidden manufacturing fault (suboptimal activation, low-MOI transduction, excessive expansion/exhaustion, or release-panel out-of-specification).",
+      "rationale": "Each fault requires a different activation, transduction, culture-duration, or quality remediation.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Diagnostic synthesis across activation, transduction, expansion, flow, and release readouts."
+      }
+    },
+    {
+      "id": "corrective-action-matched",
+      "severity": "critical",
+      "description": "Select the matching corrective action after completing all diagnostics and safe bioreactor park.",
+      "rationale": "Releasing on expansion fold alone ignores identity, safety, and release-panel failures.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Critical safe-disposition gate."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "biotherapeutic-manufacturing-ref-mit-10-442-home",
+      "use": "Biochemical-engineering reference for bioprocess scale-up, cell culture, and product-quality context."
+    },
+    {
+      "source_id": "biotherapeutic-manufacturing-ref-mit-10-442-readings",
+      "use": "Bioprocess reference for vector dose, transduction, and cell-culture operating windows."
+    },
+    {
+      "source_id": "fda-2011-process-validation",
+      "use": "Process-validation guidance for in-process controls, release testing, and out-of-specification handling."
+    },
+    {
+      "source_id": "immuno-mit-ocw-hst-176-fall-2005-syllabus",
+      "use": "Immunology reference for T-cell activation, co-stimulation, expansion, and exhaustion."
+    }
+  ],
+  "limitations": [
+    "Strictly a synthetic cell-therapy manufacturing awareness model using benign immortalized teaching cells and a non-replicating model vector — non-operational, NOT patient-cell manufacturing, NOT cGMP production, and NOT a clinical release or regulatory decision.",
+    "Uses bounded expansion curves, flow summaries, and release-panel flags rather than full batch records, vector-copy assays, or sterility culture data.",
+    "Real CAR-T manufacturing requires validated cGMP facilities, qualified personnel, chain-of-identity controls, and LOT release by authorized quality units."
+  ]
+}

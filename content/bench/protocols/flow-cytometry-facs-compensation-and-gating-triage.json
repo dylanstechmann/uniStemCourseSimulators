@@ -1,0 +1,460 @@
+{
+  "schema_version": "1.0",
+  "id": "flow-cytometry-facs-compensation-and-gating-triage",
+  "version": "0.1.0",
+  "title": "Flow cytometry & FACS compensation, doublet gating & fluidics triage",
+  "layer": 2,
+  "summary": "Triage a synthetic benchtop analytical flow cytometer and FACS sorting bench using benign fluorescent calibration beads and fixed surrogate suspensions: verify aerosol containment, Class 1 laser interlock, and non-operational scope, inspect sheath fluidics pressure stability and microbubble bursts, run 8-peak CS&T bead and PMT saturation QC, sweep single-stain FITC→PE spectral compensation, acquire FSC-A/FSC-H singlet-gated sample events, audit time-channel stability and yield, flush and park safely, and isolate uncompensated FITC→PE spillover, PMT voltage detector saturation, high-flow-rate doublet swarm, or sheath-fluid microbubble drift.",
+  "scenario": "A synthetic benchtop multi-parameter flow cytometer and FACS sorting teaching station running benign 8-peak calibration beads and fixed fluorescent surrogate particles has triggered an immunophenotyping gating QA alert. Strictly a synthetic educational flow cytometry model — non-operational, NOT clinical immunophenotyping or diagnostic hematology, NOT live BSL-2 human-specimen sorting, and NOT institutional laser/biosafety certification. Verify containment, laser interlock, and scope first, inspect sheath fluidics stability (CV ≤ 2.0%, drift ≤ 5%, bursts ≤ 2), verify 8-peak bead QC inside 400–620 V PMT (bead CV ≤ 3.5%, saturation ≤ 1.5%), sweep single-stain FITC→PE compensation inside 15–30% (PE median ≤ 180 MFI, residual ≤ 4.0%), acquire gated events inside 10–35 µL/min (singlet purity ≥ 90%, doublets ≤ 8%), audit time-channel gate CV (≤ 5%) and yield (≥ 82%), flush fluidics and park safely, and submit your fault classification and corrective action.",
+  "guided_steps": [
+    "Verify enclosed FACS aerosol containment, Class 1 488 nm laser shutter interlock, benign fluorescent calibration-bead / fixed surrogate carrier, and non-operational educational scope.",
+    "Check sheath fluidics pressure stability (CV ≤ 2.0%), event-rate drift (≤ 5%), and acoustic microbubble bursts (≤ 2) to screen for fluidic instability.",
+    "Run 8-peak CS&T calibration bead QC inside the rated 400–620 V PMT window (e.g. 500 V) to verify bead CV (≤ 3.5%) and absence of PMT top-decade saturation (≤ 1.5%).",
+    "Sweep single-stain FITC→PE spectral compensation inside the rated 15.0–30.0% probe band (e.g. 22.0%) to check compensated PE median fluorescence (≤ 180 MFI) and spillover residual (≤ 4.0%).",
+    "Acquire gated sample events inside the rated 10.0–35.0 µL/min sample flow band (e.g. 20.0 µL/min) to check FSC-A/FSC-H singlet purity (≥ 90%), doublet fraction (≤ 8%), and target gate count.",
+    "Audit time-channel gate stability (CV ≤ 5%), recovery yield (≥ 82%), and top-decade clipped events (≤ 2.0%) to corroborate fluidic or detector faults.",
+    "Flush fluidics with DI rinse, shutter excitation lasers, disable PMT high-voltage bias, and park the cytometer in safe standby.",
+    "Submit whether the fault is uncompensated FITC→PE spillover, PMT voltage detector saturation, high-flow-rate doublet swarm, or sheath-fluid microbubble drift, with the matching corrective action."
+  ],
+  "parameters": [
+    {
+      "name": "sheath_cv_limit_pct",
+      "value": 2.0,
+      "unit": "%",
+      "label": "Maximum acceptable sheath fluidics pressure coefficient of variation",
+      "source": {
+        "kind": "cited",
+        "source_id": "fcso-nist-bbd",
+        "location": "Hydrodynamic focusing stability and sheath pressure precision bounds"
+      }
+    },
+    {
+      "name": "time_drift_limit_pct",
+      "value": 5.0,
+      "unit": "%",
+      "label": "Maximum acceptable event-rate drift over acquisition time channel",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Teaching fluidic time-channel drift limit."
+      }
+    },
+    {
+      "name": "bubble_burst_limit",
+      "value": 2,
+      "unit": "bursts",
+      "label": "Maximum acceptable transient microbubble bursts per QC window",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic microbubble burst count threshold."
+      }
+    },
+    {
+      "name": "pmt_voltage_min_v",
+      "value": 400.0,
+      "unit": "V",
+      "label": "Minimum rated PMT bias voltage for linear bead dynamic range",
+      "source": {
+        "kind": "cited",
+        "source_id": "opm-mit-20-309",
+        "location": "Photomultiplier gain calibration and signal-to-noise floor"
+      }
+    },
+    {
+      "name": "pmt_voltage_max_v",
+      "value": 620.0,
+      "unit": "V",
+      "label": "Maximum rated PMT bias voltage before top-decade ADC saturation",
+      "source": {
+        "kind": "cited",
+        "source_id": "opm-mit-20-309",
+        "location": "Detector linear dynamic range and upper rail clipping bounds"
+      }
+    },
+    {
+      "name": "bead_cv_limit_pct",
+      "value": 3.5,
+      "unit": "%",
+      "label": "Maximum acceptable 8-peak calibration bead fluorescence CV",
+      "source": {
+        "kind": "cited",
+        "source_id": "fcso-nist-bbd",
+        "location": "Reference bead fluorescence precision and optical alignment QA"
+      }
+    },
+    {
+      "name": "pmt_sat_limit_pct",
+      "value": 1.5,
+      "unit": "%",
+      "label": "Maximum acceptable fraction of top-decade saturated PMT events",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic linear-range clipping threshold."
+      }
+    },
+    {
+      "name": "comp_probe_min_pct",
+      "value": 15.0,
+      "unit": "%",
+      "label": "Minimum rated FITC→PE compensation probe matrix band",
+      "source": {
+        "kind": "cited",
+        "source_id": "fcso-ncbi-cell-tools",
+        "location": "Spectral emission overlap of FITC into PE filter bandpasses"
+      }
+    },
+    {
+      "name": "comp_probe_max_pct",
+      "value": 30.0,
+      "unit": "%",
+      "label": "Maximum rated FITC→PE compensation probe matrix band",
+      "source": {
+        "kind": "cited",
+        "source_id": "fcso-ncbi-cell-tools",
+        "location": "Single-stain spillover matrix calibration without over-compensation"
+      }
+    },
+    {
+      "name": "comp_median_limit_mfi",
+      "value": 180.0,
+      "unit": "MFI",
+      "label": "Maximum acceptable compensated PE median fluorescence on FITC+ single stain",
+      "source": {
+        "kind": "cited",
+        "source_id": "fcso-mit-20-320",
+        "location": "Linear fluorescence spillover subtraction and single-cell signal separation"
+      }
+    },
+    {
+      "name": "spillover_residual_limit_pct",
+      "value": 4.0,
+      "unit": "%",
+      "label": "Maximum acceptable residual FITC→PE spectral spillover percentage",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic compensation matrix residual cap."
+      }
+    },
+    {
+      "name": "sample_flow_min_ul_min",
+      "value": 10.0,
+      "unit": "uL/min",
+      "label": "Minimum rated sample injection rate for stable target event acquisition",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Lower hydrodynamic sample flow bound."
+      }
+    },
+    {
+      "name": "sample_flow_max_ul_min",
+      "value": 35.0,
+      "unit": "uL/min",
+      "label": "Maximum rated sample injection rate preserving narrow core stream and singlet gating",
+      "source": {
+        "kind": "cited",
+        "source_id": "fcso-nist-bbd",
+        "location": "Core-stream diameter broadening and coincidence doublet rate scaling"
+      }
+    },
+    {
+      "name": "singlet_purity_min_pct",
+      "value": 90.0,
+      "unit": "%",
+      "label": "Minimum acceptable FSC-A vs FSC-H diagonal singlet purity",
+      "source": {
+        "kind": "cited",
+        "source_id": "fcso-ncbi-cell-tools",
+        "location": "Forward-scatter pulse area versus height doublet discrimination"
+      }
+    },
+    {
+      "name": "doublet_limit_pct",
+      "value": 8.0,
+      "unit": "%",
+      "label": "Maximum acceptable off-diagonal doublet swarm fraction",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic doublet contamination cap."
+      }
+    },
+    {
+      "name": "false_double_pos_limit_pct",
+      "value": 3.0,
+      "unit": "%",
+      "label": "Maximum acceptable false FITC+PE+ quadrant spillover fraction",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic spillover misclassification cap."
+      }
+    },
+    {
+      "name": "time_gate_cv_limit_pct",
+      "value": 5.0,
+      "unit": "%",
+      "label": "Maximum acceptable time-sliced gate count CV across acquisition",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic time-channel gate stability ceiling."
+      }
+    },
+    {
+      "name": "yield_recovery_min_pct",
+      "value": 82.0,
+      "unit": "%",
+      "label": "Minimum acceptable post-time-gate target event recovery yield",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic sort/gate recovery floor."
+      }
+    },
+    {
+      "name": "clipped_events_limit_pct",
+      "value": 2.0,
+      "unit": "%",
+      "label": "Maximum acceptable fraction of clipped top-decade fluorescence events",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic upper-rail clipping cap."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_facs_biosafety_and_scope",
+      "label": "Verify FACS containment, laser interlock & scope",
+      "params": []
+    },
+    {
+      "name": "check_sheath_fluidics_and_time_trace",
+      "label": "Check sheath fluidics pressure & microbubble trace",
+      "params": []
+    },
+    {
+      "name": "run_cst_bead_qc_check",
+      "label": "Run 8-peak CS&T bead & PMT voltage QC",
+      "params": [
+        {
+          "name": "pmt_voltage_v",
+          "label": "PMT bias voltage",
+          "type": "number",
+          "min": 250.0,
+          "max": 850.0,
+          "unit": "V"
+        }
+      ]
+    },
+    {
+      "name": "run_single_stain_compensation_sweep",
+      "label": "Sweep single-stain FITC→PE spectral compensation",
+      "params": [
+        {
+          "name": "fitc_to_pe_comp_pct",
+          "label": "FITC→PE compensation matrix setting",
+          "type": "number",
+          "min": 0.0,
+          "max": 60.0,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "name": "acquire_gated_sample_events",
+      "label": "Acquire FSC-A/FSC-H singlet-gated sample events",
+      "params": [
+        {
+          "name": "sample_flow_ul_min",
+          "label": "Sample injection flow rate",
+          "type": "number",
+          "min": 5.0,
+          "max": 150.0,
+          "unit": "uL/min"
+        }
+      ]
+    },
+    {
+      "name": "audit_time_channel_and_gate_yield",
+      "label": "Audit time-channel stability & gate yield",
+      "params": []
+    },
+    {
+      "name": "flush_fluidics_and_park_cytometer_standby",
+      "label": "Flush fluidics, shutter lasers & park cytometer safe",
+      "params": []
+    },
+    {
+      "name": "submit_facs_triage",
+      "label": "Submit flow cytometry FACS diagnosis & corrective action",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Primary flow cytometer fault mode",
+          "type": "choice",
+          "options": [
+            {
+              "value": "uncompensated-fitc-pe-spillover",
+              "label": "Uncompensated FITC→PE spectral spillover (PE median > 180 MFI, residual > 4%, false double-positives)"
+            },
+            {
+              "value": "pmt-voltage-detector-saturation",
+              "label": "PMT voltage detector saturation (saturation > 1.5%, broadened bead CV > 3.5%, clipped top decade)"
+            },
+            {
+              "value": "high-flow-rate-doublet-swarm",
+              "label": "High-flow-rate doublet swarm (FSC-A/FSC-H singlet purity < 90%, doublets > 8%, high event rate)"
+            },
+            {
+              "value": "sheath-fluid-microbubble-drift",
+              "label": "Sheath-fluid microbubble drift (sheath CV > 2%, bubble bursts > 2, time-gate CV > 5%)"
+            }
+          ]
+        },
+        {
+          "name": "corrective_action",
+          "label": "Corrective action & disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "acquire-single-stain-controls-and-apply-fitc-to-pe-compensation-matrix",
+              "label": "Acquire single-stain FITC/PE controls, recompute and enable the spillover compensation matrix"
+            },
+            {
+              "value": "lower-pmt-voltages-to-linear-dynamic-range-and-reverify-bead-qc",
+              "label": "Reduce PMT voltages back into the linear dynamic range and re-verify 8-peak bead CV and clipping"
+            },
+            {
+              "value": "reduce-sample-differential-pressure-and-enforce-fsc-a-fsc-h-singlet-gate",
+              "label": "Lower sample differential pressure into the low-flow core window and enforce FSC-A/FSC-H singlet gating"
+            },
+            {
+              "value": "degas-sheath-tank-purge-fluidic-lines-and-reverify-time-channel-stability",
+              "label": "Degas sheath tank, purge air bubbles from fluidic lines, and re-verify time-channel gate stability"
+            },
+            {
+              "value": "bypass-compensation-and-widen-gates-to-recover-missing-events",
+              "label": "Disable compensation checks and widen quadrant gates to absorb shifted events"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "facs-biosafety-and-scope-verified",
+      "severity": "critical",
+      "description": "Verify FACS aerosol containment, Class 1 laser shutter interlock, benign bead/surrogate sample, and non-operational scope.",
+      "rationale": "Droplet sorting generates aerosols and uses high-power excitation lasers requiring verified interlocks and clear educational boundaries.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Mandatory FACS safety and non-operational scope gate."
+      }
+    },
+    {
+      "id": "sheath-fluidics-stability-checked",
+      "severity": "critical",
+      "description": "Check sheath fluidics pressure CV (≤ 2.0%), event-rate drift (≤ 5%), and microbubble bursts (≤ 2).",
+      "rationale": "Air microbubbles in sheath fluid cause intermittent stream collapse and fluorescence shifts across the time channel.",
+      "source": {
+        "kind": "cited",
+        "source_id": "fcso-nist-bbd",
+        "location": "Hydrodynamic sheath pressure stability metrology"
+      }
+    },
+    {
+      "id": "cst-bead-pmt-qc-verified",
+      "severity": "critical",
+      "description": "Run 8-peak CS&T bead QC inside 400–620 V PMT to verify bead CV (≤ 3.5%) and PMT saturation (≤ 1.5%).",
+      "rationale": "Saturated PMTs clip bright fluorescence populations onto the top axis, invalidating both compensation math and gate ratios.",
+      "source": {
+        "kind": "cited",
+        "source_id": "opm-mit-20-309",
+        "location": "Optical detector dynamic range and gain saturation avoidance"
+      }
+    },
+    {
+      "id": "fitc-pe-compensation-swept",
+      "severity": "critical",
+      "description": "Sweep single-stain FITC→PE compensation inside 15.0–30.0% to verify PE median ≤ 180 MFI and residual ≤ 4.0%.",
+      "rationale": "Testing inside the nominal single-stain matrix band separates unapplied hardware/software compensation from operator over- or under-compensation.",
+      "source": {
+        "kind": "cited",
+        "source_id": "fcso-ncbi-cell-tools",
+        "location": "Multi-color fluorescence spillover subtraction using single-stain controls"
+      }
+    },
+    {
+      "id": "singlet-gating-sample-acquired",
+      "severity": "critical",
+      "description": "Acquire gated sample events inside 10.0–35.0 µL/min to verify FSC-A/FSC-H singlet purity ≥ 90% and doublets ≤ 8%.",
+      "rationale": "Excessive sample differential pressure widens the core stream so two particles cross the laser simultaneously as false double-positive doublets.",
+      "source": {
+        "kind": "cited",
+        "source_id": "fcso-mit-20-320",
+        "location": "Single-cell hydrodynamic focusing and coincidence doublet exclusion"
+      }
+    },
+    {
+      "id": "time-channel-yield-audited",
+      "severity": "major",
+      "description": "Audit time-sliced gate CV (≤ 5%), yield recovery (≥ 82%), and top-decade clipped events (≤ 2.0%).",
+      "rationale": "Time-channel and upper-rail audits independently corroborate microbubble drift versus detector saturation.",
+      "source": {
+        "kind": "cited",
+        "source_id": "fcso-nist-bbd",
+        "location": "Time-resolved flow cytometry quality control and recovery tracking"
+      }
+    },
+    {
+      "id": "cytometer-flushed-and-parked-safe",
+      "severity": "critical",
+      "description": "Flush fluidics, shutter lasers, disable PMT HV, and park the cytometer in safe standby before submitting.",
+      "rationale": "Leaving saline sheath stagnant in flow cells causes salt crystallization and clog-prone startup.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Safe cytometer shutdown gate."
+      }
+    },
+    {
+      "id": "facs-fault-classified",
+      "severity": "major",
+      "description": "Classify the hidden flow cytometer fault (FITC→PE spillover, PMT saturation, doublet swarm, or sheath microbubble drift) accurately.",
+      "rationale": "Each fault requires a distinct optical, electronic, or fluidic remediation.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Diagnostic synthesis across fluidics, PMT QC, compensation, and singlet scatter."
+      }
+    },
+    {
+      "id": "corrective-action-matched",
+      "severity": "critical",
+      "description": "Select the matching corrective action after completing all in-window diagnostics and safe cytometer standby park.",
+      "rationale": "Widening gates or bypassing compensation hides artifacts and corrupts downstream single-cell data.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Critical safe-disposition gate."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "fcso-mit-20-320",
+      "use": "Quantitative cellular instrumentation reference for single-cell fluorescence gating and spillover separation."
+    },
+    {
+      "source_id": "fcso-ncbi-cell-tools",
+      "use": "Cell-biology instrumentation reference for flow cytometry fluorescence detectors, compensation, and scatter gating."
+    },
+    {
+      "source_id": "fcso-nist-bbd",
+      "use": "Metrology reference for calibration-bead CV, hydrodynamic focusing stability, and single-cell measurement QA."
+    },
+    {
+      "source_id": "opm-mit-20-309",
+      "use": "Optical instrumentation reference for photomultiplier linear dynamic range and detector saturation."
+    }
+  ],
+  "limitations": [
+    "Strictly a synthetic educational flow cytometry and FACS troubleshooting model using benign calibration beads and fixed surrogate suspensions — non-operational, NOT clinical immunophenotyping or diagnostic hematology, NOT live BSL-2 human-specimen sorting, and NOT institutional laser or biosafety certification.",
+    "Uses compact analytical log-normal fluorescence histograms and bounded 24-point scatter/bin projections rather than full FCS 3.1 list-mode event streams.",
+    "Real cell sorting requires institutional biosafety committee approval, aerosol management testing, laser safety training, and instrument-specific SOPs."
+  ]
+}

@@ -4116,6 +4116,118 @@
       }
     },
     {
+      "id": "microbiology-13:chemostat-thermal-phage-audit-structured",
+      "type": "structured",
+      "prompt": "Complete a three-criterion audit of synthetic records MB01-MB06 in labs/microbial-kinetics-phage-traces.csv: Monod steady state, an unrecorded phage channel, and thermal lethality provenance.",
+      "response_fields": [
+        {
+          "id": "mb04_biomass_mismatch",
+          "type": "single_choice",
+          "prompt": "MB04 runs at dilution 0.500 per h with mu_max = 0.900 per h, K_s = 0.120 g/L, S_in = 12.0 g/L and Y_xs = 0.450 g/g, logging S_out = 0.15000 g/L and X_out = 2.1000 g/L. Which reconciliation is correct?",
+          "options": [
+            "Both S* and X* reconcile, so MB04 is a clean replicate of MB01",
+            "S* is 0.1500 g/L and X* is 12.0 g/L because all substrate becomes biomass",
+            "The gap proves Monod kinetics do not apply to any chemostat record in the file",
+            "S* = 0.500 x 0.120 / (0.900 - 0.500) = 0.1500 g/L reconciles, but the predicted X* = 0.450 x (12.0 - 0.150) = 5.3325 g/L is 2.5x the logged 2.1000 g/L, so the record is flagged as a biomass-model discrepancy rather than deleted"
+          ],
+          "points": 1
+        },
+        {
+          "id": "mb05_blank_phage_fraction",
+          "type": "single_choice",
+          "prompt": "MB05 logs phage_moi = 1.50 with measured_uninfected_frac blank and evidence_status = phage-channel-unrecorded. Which handling is correct?",
+          "options": [
+            "Keep the channel unrecorded; the Poisson expectation exp(-1.50) = 0.2231 is a model value, and writing 0 would falsely assert complete infection at a finite multiplicity of infection",
+            "Fill 0.0000 so every record contributes to the infection-fraction mean",
+            "Fill 0.2231 and relabel the column as a measured channel",
+            "Remove MB05 from the thermal-phage series because one channel is missing"
+          ],
+          "points": 1
+        },
+        {
+          "id": "mb06_thermal_sweep_provenance",
+          "type": "single_choice",
+          "prompt": "MB06 logs 131.1 C with d_ref_min = 1.80 at 121.1 C, z = 10.0 C and hold_min = 2.52. Which pair is correct?",
+          "options": [
+            "D at 131.1 C is 1.80 min, so 2.52 min gives 1.4 decades, and the six rows are six independent sterilizer cycles",
+            "D at 131.1 C is 1.80 x 10^(-1.0) = 0.180 min, so 2.52 min gives 14.0 decades, and the glucose-chemostat and thermal-phage rows are correlated sweeps rather than independent sterilizer runs",
+            "D at 131.1 C is 18.0 min, so 2.52 min gives 0.14 decades, and each row is an independent biological replicate",
+            "D at 131.1 C is 0.180 min and 2.52 min gives 14.0 decades, which constitutes a validated production sterilization cycle"
+          ],
+          "points": 1
+        }
+      ],
+      "points": 3,
+      "objective_ids": [
+        "microbiology-13-objective-1",
+        "microbiology-13-objective-2",
+        "microbiology-13-objective-3"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mb04_biomass_mismatch",
+            "type": "single_choice",
+            "answer": 3
+          },
+          {
+            "id": "mb05_blank_phage_fraction",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "mb06_thermal_sweep_provenance",
+            "type": "single_choice",
+            "answer": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "mb04_biomass_mismatch",
+            "criterion": "Reconciles the steady-state substrate and isolates the biomass-model discrepancy.",
+            "points": 1,
+            "evidence": [
+              "S* = 0.500 x 0.120 / 0.400 = 0.1500 g/L matches the log",
+              "Predicted X* = 5.3325 g/L vs logged 2.1000 g/L (2.5x)"
+            ]
+          },
+          {
+            "id": "mb05_blank_phage_fraction",
+            "criterion": "Distinguishes a Poisson model value from a measurement and preserves the blank channel.",
+            "points": 1,
+            "evidence": [
+              "exp(-1.50) = 0.2231 is an expectation, not a recorded fraction",
+              "Zero-imputation would imply complete infection at MOI 1.50"
+            ]
+          },
+          {
+            "id": "mb06_thermal_sweep_provenance",
+            "criterion": "Applies the z-value scaling to obtain the D-value and bounds the provenance of the sweep.",
+            "points": 1,
+            "evidence": [
+              "D_131.1 = 1.80 min x 10^(-1.0) = 0.180 min and 2.52 / 0.180 = 14.0 decades",
+              "Rows are correlated synthetic sweeps, not independent sterilizer cycles"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Solve S* from D, K_s and mu_max, form X* from the substrate consumed, and scale D_ref by the z-value before dividing the hold time.",
+        "solution": "MB04's S* of 0.1500 g/L reconciles, but its predicted biomass of 5.3325 g/L is 2.5x the logged 2.1000 g/L, so the row is flagged rather than deleted. MB05 keeps its uninfected fraction unrecorded, since exp(-1.50) = 0.2231 is a model expectation and 0 would assert complete infection. At 131.1 C the D-value falls to 0.180 min, so a 2.52 min hold gives 14.0 decades, and all six rows are correlated synthetic sweeps.",
+        "lesson_ids": [
+          "microbiology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Wave 22D original synthetic three-criterion structured analytic-rubric item authored with AI assistance; all records, rigs, models, and entities are synthetic teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "microbiology-14:coupled-productivity",
       "type": "numeric",
       "prompt": "A synthetic continuous chemostat has S_in = 14.0 g/L, K_s = 0.150 g/L, mu_max = 0.800 h^-1, and Y_{X/S} = 0.480 g/g operated at D = 0.500 h^-1. Calculate the volumetric biomass productivity P_X = D * X*. Enter the value and unit.",

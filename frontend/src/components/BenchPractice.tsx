@@ -10,7 +10,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { api, errorMessage } from "../api";
+import { api, errorMessage, isAbortError } from "../api";
 import { retryableLazy } from "../retryableLazy";
 import {
   benchCatalog,
@@ -19,6 +19,10 @@ import {
   benchProtocolsForCourse,
   type BenchCategory,
 } from "../benchCatalog";
+import {
+  buildBenchChecklistMarkdown,
+  downloadBenchChecklistMarkdown,
+} from "../benchChecklistExport";
 import { getTrackCourseIds } from "../curriculumGraph";
 import { downloadTextFile } from "../downloadFile";
 import {
@@ -99,17 +103,26 @@ function parseReplaySeed(
 
 function CopySeedButton({ seed }: { seed: number }) {
   const [feedback, setFeedback] = useState<{
+    seed: number;
     state: "idle" | "copied" | "failed";
     message: string;
-  }>({ state: "idle", message: "" });
+  }>({ seed, state: "idle", message: "" });
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copySeqRef = useRef(0);
   const lastMessageRef = useRef("");
+  const currentSeedRef = useRef(seed);
+  currentSeedRef.current = seed;
   const previousSeedRef = useRef(seed);
+  const visibleFeedback =
+    feedback.seed === seed
+      ? feedback
+      : { seed, state: "idle" as const, message: "" };
 
   useEffect(() => {
     if (previousSeedRef.current === seed) return;
     previousSeedRef.current = seed;
-    setFeedback({ state: "idle", message: "" });
+    copySeqRef.current += 1;
+    setFeedback({ seed, state: "idle", message: "" });
     if (timerRef.current !== null) {
       clearTimeout(timerRef.current);
       timerRef.current = null;
@@ -118,13 +131,17 @@ function CopySeedButton({ seed }: { seed: number }) {
 
   useEffect(() => {
     return () => {
+      copySeqRef.current += 1;
       if (timerRef.current !== null) {
         clearTimeout(timerRef.current);
+        timerRef.current = null;
       }
     };
   }, []);
 
   async function handleCopy() {
+    const copySeed = seed;
+    const seq = ++copySeqRef.current;
     if (timerRef.current !== null) {
       clearTimeout(timerRef.current);
       timerRef.current = null;
@@ -132,21 +149,33 @@ function CopySeedButton({ seed }: { seed: number }) {
     let ok = false;
     try {
       if (typeof navigator.clipboard?.writeText === "function") {
-        await navigator.clipboard.writeText(String(seed));
+        await navigator.clipboard.writeText(String(copySeed));
         ok = true;
       }
     } catch {
       // Clipboard access denied or unavailable; fall through with ok = false.
+    }
+    if (copySeqRef.current !== seq || currentSeedRef.current !== copySeed) {
+      return;
     }
     let message = ok ? "Copied seed" : "Copy failed";
     if (message === lastMessageRef.current) {
       message += "\u00A0";
     }
     lastMessageRef.current = message;
-    setFeedback({ state: ok ? "copied" : "failed", message });
+    setFeedback({
+      seed: copySeed,
+      state: ok ? "copied" : "failed",
+      message,
+    });
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+    }
     timerRef.current = setTimeout(() => {
-      setFeedback({ state: "idle", message: "" });
-      timerRef.current = null;
+      if (copySeqRef.current === seq) {
+        setFeedback({ seed: copySeed, state: "idle", message: "" });
+        timerRef.current = null;
+      }
     }, 2000);
   }
 
@@ -156,8 +185,8 @@ function CopySeedButton({ seed }: { seed: number }) {
         type="button"
         className="copy-button"
         onClick={() => void handleCopy()}
-        data-copied={feedback.state === "copied" ? "" : undefined}
-        data-failed={feedback.state === "failed" ? "" : undefined}
+        data-copied={visibleFeedback.state === "copied" ? "" : undefined}
+        data-failed={visibleFeedback.state === "failed" ? "" : undefined}
       >
         Copy seed
       </button>
@@ -165,9 +194,9 @@ function CopySeedButton({ seed }: { seed: number }) {
         className="copy-status"
         role="status"
         aria-atomic="true"
-        data-state={feedback.state}
+        data-state={visibleFeedback.state}
       >
-        {feedback.message}
+        {visibleFeedback.message}
       </span>
     </span>
   );
@@ -298,14 +327,26 @@ function CopyTextButton({
   resetKey?: string | number;
 }) {
   const [feedback, setFeedback] = useState<{
+    resetKey: string | number | undefined;
     state: "idle" | "copied" | "failed";
     message: string;
-  }>({ state: "idle", message: "" });
+  }>({ resetKey, state: "idle", message: "" });
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copySeqRef = useRef(0);
   const lastMessageRef = useRef("");
+  const currentResetKeyRef = useRef(resetKey);
+  currentResetKeyRef.current = resetKey;
+  const previousResetKeyRef = useRef(resetKey);
+  const visibleFeedback =
+    feedback.resetKey === resetKey
+      ? feedback
+      : { resetKey, state: "idle" as const, message: "" };
 
   useEffect(() => {
-    setFeedback({ state: "idle", message: "" });
+    if (previousResetKeyRef.current === resetKey) return;
+    previousResetKeyRef.current = resetKey;
+    copySeqRef.current += 1;
+    setFeedback({ resetKey, state: "idle", message: "" });
     if (timerRef.current !== null) {
       clearTimeout(timerRef.current);
       timerRef.current = null;
@@ -314,13 +355,17 @@ function CopyTextButton({
 
   useEffect(() => {
     return () => {
+      copySeqRef.current += 1;
       if (timerRef.current !== null) {
         clearTimeout(timerRef.current);
+        timerRef.current = null;
       }
     };
   }, []);
 
   async function handleCopy() {
+    const copyResetKey = resetKey;
+    const seq = ++copySeqRef.current;
     if (timerRef.current !== null) {
       clearTimeout(timerRef.current);
       timerRef.current = null;
@@ -334,15 +379,30 @@ function CopyTextButton({
     } catch {
       // Clipboard access denied or unavailable; fall through with ok = false.
     }
+    if (
+      copySeqRef.current !== seq ||
+      currentResetKeyRef.current !== copyResetKey
+    ) {
+      return;
+    }
     let message = ok ? copiedMessage : "Copy failed";
     if (message === lastMessageRef.current) {
       message += "\u00A0";
     }
     lastMessageRef.current = message;
-    setFeedback({ state: ok ? "copied" : "failed", message });
+    setFeedback({
+      resetKey: copyResetKey,
+      state: ok ? "copied" : "failed",
+      message,
+    });
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+    }
     timerRef.current = setTimeout(() => {
-      setFeedback({ state: "idle", message: "" });
-      timerRef.current = null;
+      if (copySeqRef.current === seq) {
+        setFeedback({ resetKey: copyResetKey, state: "idle", message: "" });
+        timerRef.current = null;
+      }
     }, 2000);
   }
 
@@ -352,8 +412,8 @@ function CopyTextButton({
         type="button"
         className="copy-button"
         onClick={() => void handleCopy()}
-        data-copied={feedback.state === "copied" ? "" : undefined}
-        data-failed={feedback.state === "failed" ? "" : undefined}
+        data-copied={visibleFeedback.state === "copied" ? "" : undefined}
+        data-failed={visibleFeedback.state === "failed" ? "" : undefined}
       >
         {label}
       </button>
@@ -361,9 +421,9 @@ function CopyTextButton({
         className="copy-status"
         aria-live="polite"
         aria-atomic="true"
-        data-state={feedback.state}
+        data-state={visibleFeedback.state}
       >
-        {feedback.message}
+        {visibleFeedback.message}
       </span>
     </span>
   );
@@ -427,6 +487,13 @@ export function BenchPractice({
     string | null
   >(null);
   const [error, setError] = useState("");
+  const [protocolsErrorCount, setProtocolsErrorCount] = useState(0);
+  const [protocolsRetryKey, setProtocolsRetryKey] = useState(0);
+  const [protocolsRetrying, setProtocolsRetrying] = useState(false);
+  const protocolsRetryingRef = useRef(false);
+  const pendingProtocolsRetryFocusRef = useRef(false);
+  const protocolsRetryButtonRef = useRef<HTMLButtonElement>(null);
+  const pageHeadingRef = useRef<HTMLHeadingElement>(null);
   const searchId = useId();
   const trackSelectId = useId();
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -474,11 +541,41 @@ export function BenchPractice({
   }, [initialTrackId, degreeTracks]);
 
   useEffect(() => {
+    const controller = new AbortController();
     api
-      .benchProtocols()
-      .then(setProtocols)
-      .catch((reason) => setError(errorMessage(reason)));
-  }, []);
+      .benchProtocols({ signal: controller.signal })
+      .then((items) => {
+        if (!controller.signal.aborted) {
+          const active = document.activeElement;
+          const shouldRestoreFocus =
+            pendingProtocolsRetryFocusRef.current &&
+            (!active ||
+              active === document.body ||
+              active === protocolsRetryButtonRef.current);
+          pendingProtocolsRetryFocusRef.current = false;
+          protocolsRetryingRef.current = false;
+          setProtocols(items);
+          setError("");
+          setProtocolsRetrying(false);
+          if (shouldRestoreFocus) {
+            pageHeadingRef.current?.focus();
+          }
+        }
+      })
+      .catch((reason) => {
+        if (!controller.signal.aborted && !isAbortError(reason)) {
+          pendingProtocolsRetryFocusRef.current = false;
+          protocolsRetryingRef.current = false;
+          setError(errorMessage(reason));
+          setProtocolsErrorCount((count) => count + 1);
+          setProtocolsRetrying(false);
+        }
+      });
+    return () => {
+      controller.abort();
+      protocolsRetryingRef.current = false;
+    };
+  }, [protocolsRetryKey]);
   const courseIdsByProtocol = useMemo(
     () => new Map(benchCatalog.map((meta) => [meta.id, meta.courseIds])),
     [],
@@ -688,7 +785,9 @@ export function BenchPractice({
   return (
     <>
       <span className="eyebrow">Rehearse · decide · debrief</span>
-      <h1>Bench practice</h1>
+      <h1 ref={pageHeadingRef} tabIndex={-1}>
+        Bench practice
+      </h1>
       <p className="lead">
         Rehearse real laboratory procedures before doing them at a bench. Choose
         each action yourself; the simulation keeps track of what a real bench
@@ -700,9 +799,25 @@ export function BenchPractice({
         laboratory&apos;s procedures and supervisors at a real bench.
       </p>
       {error && (
-        <p className="error" role="alert">
-          {error}
-        </p>
+        <div className="error">
+          <p key={protocolsErrorCount} role="alert">
+            {error}
+          </p>
+          <button
+            ref={protocolsRetryButtonRef}
+            type="button"
+            aria-disabled={protocolsRetrying}
+            onClick={() => {
+              if (protocolsRetrying || protocolsRetryingRef.current) return;
+              protocolsRetryingRef.current = true;
+              pendingProtocolsRetryFocusRef.current = true;
+              setProtocolsRetrying(true);
+              setProtocolsRetryKey((count) => count + 1);
+            }}
+          >
+            {protocolsRetrying ? "Retrying…" : "Retry"}
+          </button>
+        </div>
       )}
       {protocols.length > 0 && (
         <search
@@ -945,7 +1060,21 @@ function ProtocolRunner({
     generation: number;
   } | null>(null);
   const [error, setError] = useState("");
+  const [protocolErrorCount, setProtocolErrorCount] = useState(0);
+  const [protocolRetryKey, setProtocolRetryKey] = useState(0);
+  const [protocolRetrying, setProtocolRetrying] = useState(false);
+  const [checklistFeedback, setChecklistFeedback] = useState<{
+    state: "idle" | "downloaded" | "failed";
+    message: string;
+  }>({ state: "idle", message: "" });
   const [busy, setBusy] = useState(false);
+  const busyRef = useRef(false);
+  const lastChecklistMessageRef = useRef("");
+  const replayAbortRef = useRef<AbortController | null>(null);
+  const protocolRetryingRef = useRef(false);
+  const retryFocusHeadingRef = useRef(false);
+  const protocolRetryButtonRef = useRef<HTMLButtonElement>(null);
+  const protocolErrorContainerRef = useRef<HTMLDivElement | null>(null);
   const modeId = useId();
   const seedId = useId();
   const run = session?.run ?? null;
@@ -958,30 +1087,75 @@ function ProtocolRunner({
     },
     [headingRef],
   );
+  const assignErrorContainerRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      protocolErrorContainerRef.current = node;
+      if (headingRef) {
+        headingRef.current = node;
+      }
+    },
+    [headingRef],
+  );
 
   useEffect(() => {
-    let active = true;
+    setChecklistFeedback({ state: "idle", message: "" });
+    lastChecklistMessageRef.current = "";
+  }, [id]);
+
+  useEffect(() => {
+    const controller = new AbortController();
     api
-      .benchProtocol(id)
+      .benchProtocol(id, { signal: controller.signal })
       .then((data) => {
-        if (active) setProtocol(data);
+        if (!controller.signal.aborted) {
+          if (retryFocusHeadingRef.current) {
+            const active = document.activeElement;
+            const shouldFocusAfterRetry =
+              !active ||
+              active === document.body ||
+              active === protocolRetryButtonRef.current ||
+              active === protocolErrorContainerRef.current ||
+              active === headingRef?.current;
+            if (!shouldFocusAfterRetry) {
+              retryFocusHeadingRef.current = false;
+            }
+          }
+          protocolRetryingRef.current = false;
+          setProtocol(data);
+          setError("");
+          setProtocolRetrying(false);
+        }
       })
       .catch((reason) => {
-        if (active) setError(errorMessage(reason));
+        if (!controller.signal.aborted && !isAbortError(reason)) {
+          retryFocusHeadingRef.current = false;
+          protocolRetryingRef.current = false;
+          setError(errorMessage(reason));
+          setProtocolErrorCount((count) => count + 1);
+          setProtocolRetrying(false);
+        }
       });
     return () => {
-      active = false;
+      controller.abort();
+      replayAbortRef.current?.abort();
+      replayAbortRef.current = null;
+      protocolRetryingRef.current = false;
+      busyRef.current = false;
+      setBusy(false);
     };
-  }, [id]);
+  }, [id, protocolRetryKey, headingRef]);
 
   const loadingHadFocusRef = useRef(false);
 
   useEffect(() => {
     if (
       (protocol || error) &&
-      (shouldFocusHeading || loadingHadFocusRef.current)
+      (shouldFocusHeading ||
+        loadingHadFocusRef.current ||
+        (Boolean(protocol) && retryFocusHeadingRef.current))
     ) {
       loadingHadFocusRef.current = false;
+      retryFocusHeadingRef.current = false;
       headingRef?.current?.focus();
       if (shouldFocusHeading) {
         onHeadingFocused?.();
@@ -993,8 +1167,13 @@ function ProtocolRunner({
     next: BenchAction[],
     restart?: { seed: number; mode: Mode },
   ) {
+    if (busy || busyRef.current) return;
     const request = restart ?? run;
     if (!request) return;
+    replayAbortRef.current?.abort();
+    const controller = new AbortController();
+    replayAbortRef.current = controller;
+    busyRef.current = true;
     setBusy(true);
     setError("");
     try {
@@ -1003,17 +1182,41 @@ function ProtocolRunner({
         request.seed,
         request.mode,
         next,
+        { signal: controller.signal },
       );
+      if (controller.signal.aborted) return;
       setSession((previous) => ({
         run: result,
         actions: next,
         generation: (previous?.generation ?? 0) + (restart ? 1 : 0),
       }));
     } catch (reason) {
+      if (controller.signal.aborted || isAbortError(reason)) {
+        return;
+      }
       setError(errorMessage(reason));
     } finally {
-      setBusy(false);
+      if (replayAbortRef.current === controller) {
+        replayAbortRef.current = null;
+        busyRef.current = false;
+        setBusy(false);
+      }
     }
+  }
+
+  function handleDownloadChecklist() {
+    if (!protocol) return;
+    const markdown = buildBenchChecklistMarkdown(protocol);
+    const ok = downloadBenchChecklistMarkdown(protocol, markdown);
+    let message = ok ? "Downloaded checklist." : "Download failed";
+    if (message === lastChecklistMessageRef.current) {
+      message += "\u00A0";
+    }
+    lastChecklistMessageRef.current = message;
+    setChecklistFeedback({
+      state: ok ? "downloaded" : "failed",
+      message,
+    });
   }
 
   function start() {
@@ -1027,15 +1230,30 @@ function ProtocolRunner({
 
   if (!protocol) {
     return error ? (
-      <p
+      <div
         id="active-bench-protocol"
-        ref={assignHeadingRef}
+        ref={assignErrorContainerRef}
         tabIndex={-1}
         className="error"
-        role="alert"
       >
-        {error}
-      </p>
+        <p key={protocolErrorCount} role="alert">
+          {error}
+        </p>
+        <button
+          ref={protocolRetryButtonRef}
+          type="button"
+          aria-disabled={protocolRetrying}
+          onClick={() => {
+            if (protocolRetrying || protocolRetryingRef.current) return;
+            protocolRetryingRef.current = true;
+            retryFocusHeadingRef.current = true;
+            setProtocolRetrying(true);
+            setProtocolRetryKey((count) => count + 1);
+          }}
+        >
+          {protocolRetrying ? "Retrying…" : "Retry"}
+        </button>
+      </div>
     ) : (
       <p
         id="active-bench-protocol"
@@ -1066,6 +1284,27 @@ function ProtocolRunner({
         <p>
           <strong>Scenario.</strong> {protocol.scenario}
         </p>
+        <div className="bench-protocol-actions">
+          <button
+            type="button"
+            className="copy-button"
+            onClick={handleDownloadChecklist}
+            data-downloaded={
+              checklistFeedback.state === "downloaded" ? "" : undefined
+            }
+            data-failed={checklistFeedback.state === "failed" ? "" : undefined}
+          >
+            Download checklist (.md)
+          </button>
+          <span
+            className="copy-status"
+            aria-live="polite"
+            aria-atomic="true"
+            data-state={checklistFeedback.state}
+          >
+            {checklistFeedback.message}
+          </span>
+        </div>
         <div className="bench-start">
           <label htmlFor={modeId}>
             Mode{" "}
@@ -1208,17 +1447,25 @@ function ProtocolRunner({
                 </span>
               </h3>
               {run.panels.map((panel) => (
-                <table key={panel.title} className="bench-panel">
-                  <caption>{panel.title}</caption>
-                  <tbody>
-                    {panel.rows.map(([label, value], index) => (
-                      <tr key={`${label}:${index}`}>
-                        <th scope="row">{label}</th>
-                        <td>{value}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                <div
+                  key={panel.title}
+                  className="table-scroll"
+                  role="region"
+                  aria-label={`${panel.title} bench state`}
+                  tabIndex={0}
+                >
+                  <table className="bench-panel">
+                    <caption>{panel.title}</caption>
+                    <tbody>
+                      {panel.rows.map(([label, value], index) => (
+                        <tr key={`${label}:${index}`}>
+                          <th scope="row">{label}</th>
+                          <td>{value}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               ))}
             </section>
           </div>
@@ -1523,35 +1770,42 @@ function Debrief({
           </ul>
         </>
       )}
-      <table className="bench-checkpoints">
-        <thead>
-          <tr>
-            <th scope="col">Checkpoint</th>
-            <th scope="col">Severity</th>
-            <th scope="col">Result</th>
-          </tr>
-        </thead>
-        <tbody>
-          {debrief.checkpoints.map((row) => (
-            <tr key={row.id} className={`bench-met-${String(row.met)}`}>
-              <td>
-                <strong>{row.description}</strong>
-                <br />
-                {row.detail}
-                <br />
-                <span className="muted">
-                  Why: {row.rationale}
-                  {row.source.kind === "cited"
-                    ? ` Source: ${row.source.source_id}, ${row.source.location}.`
-                    : " Source: a typical value or model chosen for this simulation."}
-                </span>
-              </td>
-              <td>{row.severity}</td>
-              <td>{label(row.met)}</td>
+      <div
+        className="table-scroll"
+        role="region"
+        aria-label="Debrief checkpoints"
+        tabIndex={0}
+      >
+        <table className="bench-checkpoints">
+          <thead>
+            <tr>
+              <th scope="col">Checkpoint</th>
+              <th scope="col">Severity</th>
+              <th scope="col">Result</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {debrief.checkpoints.map((row) => (
+              <tr key={row.id} className={`bench-met-${String(row.met)}`}>
+                <td>
+                  <strong>{row.description}</strong>
+                  <br />
+                  {row.detail}
+                  <br />
+                  <span className="muted">
+                    Why: {row.rationale}
+                    {row.source.kind === "cited"
+                      ? ` Source: ${row.source.source_id}, ${row.source.location}.`
+                      : " Source: a typical value or model chosen for this simulation."}
+                  </span>
+                </td>
+                <td>{row.severity}</td>
+                <td>{label(row.met)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <p className="muted">{debrief.note}</p>
     </section>
   );

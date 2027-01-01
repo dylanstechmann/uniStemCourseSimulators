@@ -118,7 +118,11 @@ describe("spaced retrieval review queue", () => {
     await userEvent.click(
       within(controls).getByRole("button", { name: /^Good:/ }),
     );
-    expect(onRate).toHaveBeenCalledWith("due-card", "good");
+    expect(onRate).toHaveBeenCalledWith(
+      "due-card",
+      "good",
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    );
     expect(await screen.findByRole("status")).toHaveTextContent(
       /Saved “good”\. Next review in 6 days/,
     );
@@ -262,7 +266,11 @@ describe("spaced retrieval review queue", () => {
     // Rating shortcut fires when revealed and focus is outside editable inputs
     externalInput.blur();
     await user.keyboard("3");
-    expect(onRate).toHaveBeenCalledWith("due-card", "good");
+    expect(onRate).toHaveBeenCalledWith(
+      "due-card",
+      "good",
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    );
     expect(await screen.findByRole("status")).toHaveTextContent(
       /Saved “good”\. Next review in 6 days/,
     );
@@ -347,7 +355,11 @@ describe("spaced retrieval review queue", () => {
     // Pressing "3" while focused on Hide answer button rates the card immediately
     await user.keyboard("3");
     expect(onRate).toHaveBeenCalledTimes(1);
-    expect(onRate).toHaveBeenCalledWith("due-card", "good");
+    expect(onRate).toHaveBeenCalledWith(
+      "due-card",
+      "good",
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    );
   });
 
   it("shares a single focusBusyRef guard between rating button clicks and 1–4 shortcuts so click + key while pending invokes onRate only once", async () => {
@@ -375,7 +387,11 @@ describe("spaced retrieval review queue", () => {
     fireEvent.click(goodBtn);
     fireEvent.keyDown(window, { key: "3" });
     expect(onRate).toHaveBeenCalledTimes(1);
-    expect(onRate).toHaveBeenCalledWith("due-card", "good");
+    expect(onRate).toHaveBeenCalledWith(
+      "due-card",
+      "good",
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    );
 
     // All rating buttons are disabled while pending
     for (const btn of within(
@@ -863,5 +879,141 @@ describe("spaced retrieval review queue", () => {
       /Saved “easy”\. Next review in 10 days/,
     );
     expect(onRateSpy).toHaveBeenCalledTimes(3);
+  });
+});
+
+describe("review queue cancellation", () => {
+  function pendingRating() {
+    let resolveRate!: (value: CardReviewResult) => void;
+    let capturedSignal: AbortSignal | undefined;
+    const onRate = vi.fn(
+      (
+        _cardId: string,
+        _rating: CardRating,
+        options?: { signal?: AbortSignal },
+      ) => {
+        capturedSignal = options?.signal;
+        return new Promise<CardReviewResult>((resolve) => {
+          resolveRate = resolve;
+        });
+      },
+    );
+    return {
+      onRate,
+      getSignal: () => capturedSignal,
+      resolve: (value: CardReviewResult) => resolveRate(value),
+    };
+  }
+
+  it("cancels an in-flight rating, keeps the card, ignores the late settlement, and reports a neutral status", async () => {
+    const pending = pendingRating();
+    const { container } = render(
+      <ReviewQueueView
+        courseId="cell-biology"
+        queue={queue({
+          counts: { due: 1, new: 0, upcoming: 0 },
+          new: [],
+          upcoming: [],
+        })}
+        enabled
+        onRate={pending.onRate}
+      />,
+    );
+
+    await userEvent.click(screen.getByText("Reveal answer"));
+    const controls = screen.getByRole("group", {
+      name: "Rate your recall for card due-card",
+    });
+    await userEvent.click(
+      within(controls).getByRole("button", { name: /^Good:/ }),
+    );
+    expect(pending.getSignal()?.aborted).toBe(false);
+
+    const cancelButton = screen.getByRole("button", {
+      name: "Cancel rating",
+    });
+    await userEvent.click(cancelButton);
+
+    expect(pending.getSignal()?.aborted).toBe(true);
+    const status = container.querySelector(".review-hub-status") as HTMLElement;
+    expect(status).toHaveAttribute("data-state", "cancelled");
+    expect(status).toHaveTextContent("Rating cancelled. Nothing was saved.");
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Cancel rating" })).toBeNull();
+    expect(screen.getByText("Front of due-card")).toBeInTheDocument();
+
+    // Late settlement after cancellation is ignored
+    await act(async () => {
+      pending.resolve({
+        card_id: "due-card",
+        lesson_id: "cell-biology-1",
+        rating: "good",
+        schedule: schedule({ interval_days: 6, review_count: 2 }),
+      });
+    });
+    expect(status).toHaveAttribute("data-state", "cancelled");
+    expect(status).toHaveTextContent("Rating cancelled. Nothing was saved.");
+    expect(container.querySelector(".review-hub-status")).toBe(status);
+  });
+
+  it("cancels an in-flight rating with Escape", async () => {
+    const pending = pendingRating();
+    render(
+      <ReviewQueueView
+        courseId="cell-biology"
+        queue={queue()}
+        enabled
+        onRate={pending.onRate}
+      />,
+    );
+
+    await userEvent.click(screen.getAllByText("Reveal answer")[0]);
+    await userEvent.click(
+      within(
+        screen.getByRole("group", {
+          name: "Rate your recall for card due-card",
+        }),
+      ).getByRole("button", { name: /^Hard:/ }),
+    );
+    expect(pending.getSignal()?.aborted).toBe(false);
+
+    await act(async () => {
+      fireEvent.keyDown(window, { key: "Escape" });
+    });
+
+    expect(pending.getSignal()?.aborted).toBe(true);
+    expect(screen.getByRole("status")).toHaveAttribute(
+      "data-state",
+      "cancelled",
+    );
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Rating cancelled. Nothing was saved.",
+    );
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("aborts an in-flight rating when the view unmounts", async () => {
+    const pending = pendingRating();
+    const { unmount } = render(
+      <ReviewQueueView
+        courseId="cell-biology"
+        queue={queue()}
+        enabled
+        onRate={pending.onRate}
+      />,
+    );
+
+    await userEvent.click(screen.getAllByText("Reveal answer")[0]);
+    await userEvent.click(
+      within(
+        screen.getByRole("group", {
+          name: "Rate your recall for card due-card",
+        }),
+      ).getByRole("button", { name: /^Easy:/ }),
+    );
+    expect(pending.getSignal()?.aborted).toBe(false);
+
+    unmount();
+    expect(pending.getSignal()?.aborted).toBe(true);
   });
 });

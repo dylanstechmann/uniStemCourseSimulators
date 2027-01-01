@@ -1,7 +1,7 @@
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { api } from "../api";
+import { api, ApiError } from "../api";
 import type {
   AssessmentPlan,
   Course,
@@ -9,6 +9,8 @@ import type {
   Gradebook,
   GradedSubmission,
   Lesson,
+  Note,
+  Progress,
   ReviewQueue,
 } from "../types";
 import { CourseWorkspace } from "./CourseWorkspace";
@@ -238,11 +240,13 @@ describe("course schedule activity deep links", () => {
     expect(archivedCourseRequest).toHaveBeenCalledWith(
       "cell-biology",
       "0.34.0",
+      { signal: expect.any(AbortSignal) },
     );
     expect(archivedLessonRequest).toHaveBeenCalledWith(
       "cell-biology",
       "0.34.0",
       "lesson-one",
+      { signal: expect.any(AbortSignal) },
     );
     expect(currentCourseRequest).not.toHaveBeenCalled();
     expect(progressRequest).not.toHaveBeenCalled();
@@ -1404,7 +1408,9 @@ describe("course schedule activity deep links", () => {
     expect(alert).toHaveTextContent("Gradebook service unavailable");
     expect(screen.queryByText("Loading saved practice evidence…")).toBeNull();
 
-    await user.click(within(alert).getByRole("button", { name: "Retry" }));
+    const retryButton = screen.getByRole("button", { name: "Retry" });
+    expect(alert.contains(retryButton)).toBe(false);
+    await user.click(retryButton);
     expect(
       await screen.findByText(gradebook.limitations, {}, { timeout: 5000 }),
     ).toBeInTheDocument();
@@ -1594,7 +1600,9 @@ describe("course schedule activity deep links", () => {
     expect(screen.queryByText(gradebook.limitations)).toBeNull();
     expect(screen.queryByText("Control-selection practice")).toBeNull();
 
-    await user.click(within(alert).getByRole("button", { name: "Retry" }));
+    const retryButton = screen.getByRole("button", { name: "Retry" });
+    expect(alert.contains(retryButton)).toBe(false);
+    await user.click(retryButton);
     expect(
       await screen.findByText(gradebook.limitations, {}, { timeout: 5000 }),
     ).toBeInTheDocument();
@@ -2783,7 +2791,12 @@ describe("course schedule activity deep links", () => {
     await user.click(screen.getByText("Reveal answer"));
     await user.click(screen.getByRole("button", { name: /^Good:/ }));
     expect(reviewCardSpy).toHaveBeenCalledTimes(1);
-    expect(reviewCardSpy).toHaveBeenCalledWith("course-a", "card-a1", "good");
+    expect(reviewCardSpy).toHaveBeenCalledWith(
+      "course-a",
+      "card-a1",
+      "good",
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    );
 
     // Switch to Course B while Course A's api.reviewCard is still in flight
     rerender(
@@ -3111,5 +3124,1809 @@ describe("course schedule activity deep links", () => {
     expect(
       screen.queryByRole("region", { name: "Graded assignment" }),
     ).toBeNull();
+  });
+
+  it("demotes syllabus headings inside <h2>Syllabus</h2> so only one <h1> exists on the page and omits aria-pressed on action-verb bookmark button", async () => {
+    const courseWithH1Syllabus: Course = {
+      ...course,
+      syllabus_markdown:
+        "# Foundations of Cell and Molecular Biology\n\n## Weekly Overview\n\nDetailed syllabus notes.",
+    };
+    vi.spyOn(api, "course").mockResolvedValue(courseWithH1Syllabus);
+
+    const { container } = render(
+      <CourseWorkspace
+        id={course.id}
+        showGradebook={false}
+        catalog={[courseWithH1Syllabus]}
+        enrolled={false}
+        hasSession
+        bookmarked
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    await screen.findByText("Detailed syllabus notes.");
+    expect(container.querySelectorAll("h1")).toHaveLength(1);
+    expect(
+      screen.getByRole("heading", {
+        name: "Foundations of Cell and Molecular Biology",
+        level: 3,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Weekly Overview", level: 4 }),
+    ).toBeInTheDocument();
+    const bookmarkBtn = screen.getByRole("button", { name: "Remove bookmark" });
+    expect(bookmarkBtn).not.toHaveAttribute("aria-pressed");
+  });
+
+  it("keeps gradebook intact and refreshes it instead of wiping to null when switching to gradebook while a practice attempt is in flight", async () => {
+    const user = userEvent.setup();
+    const courseWithLesson: Course = {
+      ...course,
+      modules: [
+        {
+          id: "mod-1",
+          title: "Module 1",
+          source_ids: [],
+          lessons: [
+            { id: "l1", title: "Lesson One", learning_objective_ids: [] },
+          ],
+        },
+      ],
+    };
+    const lessonWithQuestion: Lesson = {
+      id: "l1",
+      title: "Lesson One",
+      markdown: "Lesson body text.",
+      learning_objective_ids: [],
+      source_ids: [],
+      worked_example: "",
+      questions: [
+        {
+          id: "q1",
+          type: "single_choice",
+          prompt: "Pick the first option.",
+          options: ["Option A", "Option B"],
+          points: 1,
+          learning_objective_ids: [],
+          assessment_role: "formative",
+        },
+      ],
+      retrieval_cards: [],
+    };
+    vi.spyOn(api, "course").mockResolvedValue(courseWithLesson);
+    vi.spyOn(api, "lesson").mockResolvedValue(lessonWithQuestion);
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "progress").mockResolvedValue([]);
+    vi.spyOn(api, "reviewQueue").mockResolvedValue(reviewQueue);
+    vi.spyOn(api, "notes").mockResolvedValue([]);
+    vi.spyOn(api, "attempts").mockResolvedValue([]);
+    const gradebookSpy = vi
+      .spyOn(api, "gradebook")
+      .mockResolvedValueOnce(gradebook)
+      .mockResolvedValueOnce({ ...gradebook, attempt_count: 1, score: 1 });
+    vi.spyOn(api, "assessmentPlan").mockResolvedValue(assessmentPlan);
+    vi.spyOn(api, "gradedSubmissions").mockResolvedValue([]);
+
+    let resolveAttempt!: (
+      value: Awaited<ReturnType<typeof api.attempt>>,
+    ) => void;
+    vi.spyOn(api, "attempt").mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          resolveAttempt = resolve;
+        }),
+    );
+
+    const { rerender } = render(
+      <CourseWorkspace
+        id={courseWithLesson.id}
+        lessonId="l1"
+        showGradebook={false}
+        enrollmentVersion={courseWithLesson.version}
+        catalog={[courseWithLesson]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    await screen.findByRole("heading", { name: "Lesson One" });
+    await user.click(screen.getByLabelText("Option A"));
+    await user.click(
+      screen.getByRole("button", { name: "Submit practice response" }),
+    );
+
+    // Switch to Practice gradebook while api.attempt is still in flight
+    rerender(
+      <CourseWorkspace
+        id={courseWithLesson.id}
+        showGradebook
+        enrollmentVersion={courseWithLesson.version}
+        catalog={[courseWithLesson]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    expect(
+      await screen.findByText(gradebook.limitations, {}, { timeout: 5000 }),
+    ).toBeInTheDocument();
+    expect(gradebookSpy).toHaveBeenCalledTimes(1);
+
+    // Resolving the earlier lesson attempt must NOT wipe gradebook to null; it refreshes cleanly
+    await act(async () => {
+      resolveAttempt({
+        id: "att-in-flight",
+        course_id: courseWithLesson.id,
+        question_id: "q1",
+        content_version: courseWithLesson.version,
+        response: { response: 0 },
+        score: 1,
+        effective_score: 1,
+        max_score: 1,
+        appeal: null,
+        result: {
+          score: 1,
+          max_score: 1,
+          correct: true,
+          assessment_role: "formative",
+          grading_policy_version: "practice-v1",
+          feedback: {
+            diagnosis: "correct_result_reasoning_not_assessed",
+            misconception: null,
+            next_step: "Continue.",
+            lesson_id: "l1",
+            reasoning_assessed: false,
+            provisional: false,
+          },
+        },
+        objective_ids: [],
+        created_at: "2026-12-26T12:00:00Z",
+      });
+    });
+
+    await waitFor(() => expect(gradebookSpy).toHaveBeenCalledTimes(2));
+    expect(screen.getByText(gradebook.limitations)).toBeInTheDocument();
+  });
+
+  it("aborts in-flight fetches on course switch without AbortError alerts, ignores late course-A attempts, and retains PracticeAssessmentView on background gradebook refresh failure", async () => {
+    const user = userEvent.setup({ delay: null });
+    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const courseA: Course = {
+      ...course,
+      id: "course-a",
+      title: "Course Alpha",
+      modules: [
+        {
+          id: "mod-a",
+          title: "Module A",
+          source_ids: [],
+          lessons: [
+            { id: "la-1", title: "Alpha Lesson", learning_objective_ids: [] },
+          ],
+        },
+      ],
+    };
+    const courseB: Course = {
+      ...course,
+      id: "course-b",
+      title: "Course Beta",
+      modules: [],
+    };
+    const courseBPlan: AssessmentPlan = {
+      ...assessmentPlan,
+      course_id: courseB.id,
+      assessments: [
+        {
+          ...assessmentPlan.assessments[0],
+          id: "beta-practice",
+          title: "Beta practice set",
+        },
+      ],
+    };
+    const courseBGradebook: Gradebook = {
+      ...gradebook,
+      course_id: courseB.id,
+      limitations: "Beta gradebook remains intact during transient failures.",
+    };
+
+    const abortedSignals: AbortSignal[] = [];
+    const rejectOnAbort = <T,>(signal?: AbortSignal) =>
+      new Promise<T>((_resolve, reject) => {
+        if (!signal) return;
+        abortedSignals.push(signal);
+        signal.addEventListener("abort", () => {
+          reject(new DOMException("Aborted", "AbortError"));
+        });
+      });
+
+    vi.spyOn(api, "course").mockImplementation(async (id) =>
+      id === courseB.id ? courseB : courseA,
+    );
+    vi.spyOn(api, "lesson").mockImplementation((id, _lessonId, options) => {
+      if (id === courseA.id) {
+        return Promise.resolve({
+          id: "la-1",
+          title: "Alpha Lesson",
+          markdown: "Alpha reading.",
+          learning_objective_ids: [],
+          source_ids: [],
+          worked_example: "",
+          questions: [
+            {
+              id: "qa-1",
+              type: "single_choice",
+              prompt: "Alpha question",
+              options: ["Yes", "No"],
+              points: 1,
+              learning_objective_ids: [],
+              assessment_role: "formative",
+            },
+          ],
+          retrieval_cards: [],
+        });
+      }
+      return rejectOnAbort(options?.signal);
+    });
+    vi.spyOn(api, "archivedCourseVersions").mockImplementation(
+      (id, options) => {
+        if (id === courseA.id) return rejectOnAbort(options?.signal);
+        return Promise.reject(new ApiError("Versions unavailable", 503));
+      },
+    );
+    vi.spyOn(api, "reviewQueue").mockImplementation((id, options) =>
+      id === courseA.id
+        ? rejectOnAbort(options?.signal)
+        : Promise.resolve({ ...reviewQueue, course_id: courseB.id }),
+    );
+    vi.spyOn(api, "progress").mockImplementation((id, options) =>
+      id === courseA.id ? rejectOnAbort(options?.signal) : Promise.resolve([]),
+    );
+    vi.spyOn(api, "notes").mockResolvedValue([]);
+    vi.spyOn(api, "attempts").mockResolvedValue([]);
+    const planSpy = vi
+      .spyOn(api, "assessmentPlan")
+      .mockResolvedValue(courseBPlan);
+    const gradedSubsSpy = vi
+      .spyOn(api, "gradedSubmissions")
+      .mockResolvedValue([]);
+    const gradebookSpy = vi
+      .spyOn(api, "gradebook")
+      .mockResolvedValueOnce(courseBGradebook)
+      .mockRejectedValueOnce(new Error("Transient gradebook timeout"));
+    vi.spyOn(api, "practiceAssessment").mockResolvedValue({
+      course_id: courseB.id,
+      assessment_id: "beta-practice",
+      title: "Beta practice set",
+      content_version: courseB.version,
+      points: 1,
+      questions: [
+        {
+          id: "qb-1",
+          type: "single_choice",
+          prompt: "Beta practice question",
+          options: ["First", "Second"],
+          points: 1,
+          learning_objective_ids: [],
+          assessment_role: "formative",
+        },
+      ],
+    });
+
+    let resolveCourseAAttempt!: (
+      value: Awaited<ReturnType<typeof api.attempt>>,
+    ) => void;
+    const attemptSpy = vi
+      .spyOn(api, "attempt")
+      .mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            resolveCourseAAttempt = resolve;
+          }),
+      )
+      .mockResolvedValueOnce({
+        id: "att-b-1",
+        course_id: courseB.id,
+        question_id: "qb-1",
+        content_version: courseB.version,
+        response: { response: 0 },
+        score: 1,
+        effective_score: 1,
+        max_score: 1,
+        appeal: null,
+        result: {
+          score: 1,
+          max_score: 1,
+          correct: true,
+          assessment_role: "formative",
+          grading_policy_version: "practice-v1",
+          feedback: {
+            diagnosis: "correct_result_reasoning_not_assessed",
+            misconception: null,
+            next_step: "Next.",
+            lesson_id: null,
+            reasoning_assessed: false,
+            provisional: false,
+          },
+        },
+        objective_ids: [],
+        created_at: "2026-12-26T12:00:00Z",
+      });
+
+    const { rerender } = render(
+      <CourseWorkspace
+        id={courseA.id}
+        lessonId="la-1"
+        showGradebook={false}
+        enrollmentVersion={courseA.version}
+        catalog={[courseA, courseB]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    await screen.findByRole("heading", { name: "Alpha Lesson" });
+    await user.click(screen.getByLabelText("Yes"));
+    await user.click(
+      screen.getByRole("button", { name: "Submit practice response" }),
+    );
+    expect(attemptSpy).toHaveBeenCalledTimes(1);
+
+    // Switch to Course B Practice gradebook while Course A fetches + attempt are still in flight
+    rerender(
+      <CourseWorkspace
+        id={courseB.id}
+        assessmentId="beta-practice"
+        showGradebook
+        enrollmentVersion={courseB.version}
+        catalog={[courseA, courseB]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    expect(
+      await screen.findByRole(
+        "heading",
+        { name: "Beta practice set" },
+        { timeout: 10000 },
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByText(courseBGradebook.limitations)).toBeInTheDocument();
+    expect(abortedSignals.length).toBeGreaterThanOrEqual(3);
+    expect(abortedSignals.every((signal) => signal.aborted)).toBe(true);
+    // AbortErrors must NOT flash any role="alert"
+    expect(screen.queryByRole("alert")).toBeNull();
+    // Non-abort archivedCourseVersions failure logs sanitized status only
+    expect(warnSpy).toHaveBeenCalledWith(
+      "Unable to load archived course versions",
+      503,
+    );
+
+    // Late resolution of Course A's attempt must NOT trigger a Course B gradebook refresh
+    await act(async () => {
+      resolveCourseAAttempt({
+        id: "att-a-stale",
+        course_id: courseA.id,
+        question_id: "qa-1",
+        content_version: courseA.version,
+        response: { response: 0 },
+        score: 1,
+        effective_score: 1,
+        max_score: 1,
+        appeal: null,
+        result: {
+          score: 1,
+          max_score: 1,
+          correct: true,
+          assessment_role: "formative",
+          grading_policy_version: "practice-v1",
+          feedback: {
+            diagnosis: "correct_result_reasoning_not_assessed",
+            misconception: null,
+            next_step: "Next.",
+            lesson_id: "la-1",
+            reasoning_assessed: false,
+            provisional: false,
+          },
+        },
+        objective_ids: [],
+        created_at: "2026-12-26T12:00:00Z",
+      });
+    });
+    expect(gradebookSpy).toHaveBeenCalledTimes(1);
+
+    // Submitting inside PracticeAssessmentView triggers ONLY api.gradebook (not plan/submissions),
+    // and a transient refresh failure retains both gradebook and mounted PracticeAssessmentView
+    await user.click(screen.getByLabelText("First"));
+    await user.click(
+      screen.getByRole("button", { name: "Submit practice response" }),
+    );
+    await waitFor(() => expect(gradebookSpy).toHaveBeenCalledTimes(2));
+    expect(planSpy).toHaveBeenCalledTimes(1);
+    expect(gradedSubsSpy).toHaveBeenCalledTimes(1);
+    expect(
+      screen.getByRole("heading", { name: "Beta practice set" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(courseBGradebook.limitations)).toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Transient gradebook timeout",
+    );
+  }, 15_000);
+
+  it("defers course-b progress, gradebook, and attempts fetches until api.course('course-b') resolves across a v1-to-v2 switch", async () => {
+    const courseA: Course = {
+      ...course,
+      id: "course-a",
+      title: "Course Alpha",
+      version: "1.0.0",
+    };
+    const courseB: Course = {
+      ...course,
+      id: "course-b",
+      title: "Course Beta",
+      version: "2.0.0",
+    };
+
+    let resolveCourseB!: (value: Course) => void;
+    vi.spyOn(api, "course").mockImplementation((id) => {
+      if (id === courseB.id) {
+        return new Promise<Course>((resolve) => {
+          resolveCourseB = resolve;
+        });
+      }
+      return Promise.resolve(courseA);
+    });
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    const reviewSpy = vi
+      .spyOn(api, "reviewQueue")
+      .mockImplementation(async (id) => ({
+        ...reviewQueue,
+        course_id: id,
+        content_version: id === courseB.id ? courseB.version : courseA.version,
+      }));
+    const progressSpy = vi.spyOn(api, "progress").mockResolvedValue([]);
+    const attemptsSpy = vi.spyOn(api, "attempts").mockResolvedValue([]);
+    const gradebookSpy = vi
+      .spyOn(api, "gradebook")
+      .mockImplementation(async (id) => ({
+        ...gradebook,
+        course_id: id,
+        limitations:
+          id === courseB.id ? "Beta v2 gradebook" : "Alpha v1 gradebook",
+      }));
+    const planSpy = vi
+      .spyOn(api, "assessmentPlan")
+      .mockImplementation(async (id) => ({
+        ...assessmentPlan,
+        course_id: id,
+        content_version: id === courseB.id ? courseB.version : courseA.version,
+      }));
+    const subsSpy = vi.spyOn(api, "gradedSubmissions").mockResolvedValue([]);
+
+    const { rerender } = render(
+      <CourseWorkspace
+        id={courseA.id}
+        showGradebook
+        enrollmentVersion={courseA.version}
+        catalog={[courseA, courseB]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    expect(
+      await screen.findByText("Alpha v1 gradebook", {}, { timeout: 5000 }),
+    ).toBeInTheDocument();
+
+    // Switch to course-b (v2) while api.course("course-b") is still pending
+    rerender(
+      <CourseWorkspace
+        id={courseB.id}
+        showGradebook
+        enrollmentVersion={courseB.version}
+        catalog={[courseA, courseB]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    expect(await screen.findByText("Loading course…")).toBeInTheDocument();
+    expect(
+      progressSpy.mock.calls.filter(([cid]) => cid === courseB.id),
+    ).toHaveLength(0);
+    expect(
+      gradebookSpy.mock.calls.filter(([cid]) => cid === courseB.id),
+    ).toHaveLength(0);
+    expect(
+      attemptsSpy.mock.calls.filter(([cid]) => cid === courseB.id),
+    ).toHaveLength(0);
+    expect(
+      planSpy.mock.calls.filter(([cid]) => cid === courseB.id),
+    ).toHaveLength(0);
+    expect(
+      subsSpy.mock.calls.filter(([cid]) => cid === courseB.id),
+    ).toHaveLength(0);
+    expect(
+      reviewSpy.mock.calls.filter(([cid]) => cid === courseB.id),
+    ).toHaveLength(0);
+
+    await act(async () => {
+      resolveCourseB(courseB);
+    });
+    expect(
+      await screen.findByText("Beta v2 gradebook", {}, { timeout: 5000 }),
+    ).toBeInTheDocument();
+    expect(
+      progressSpy.mock.calls.filter(([cid]) => cid === courseB.id),
+    ).toHaveLength(1);
+    expect(
+      gradebookSpy.mock.calls.filter(([cid]) => cid === courseB.id),
+    ).toHaveLength(1);
+    expect(
+      attemptsSpy.mock.calls.filter(([cid]) => cid === courseB.id),
+    ).toHaveLength(1);
+  });
+
+  it("ignores late submitGradedAssessment, saveNote, markProgress, and aborted gradebook refreshes across course switch and unmount", async () => {
+    const user = userEvent.setup({ delay: null });
+    const courseA: Course = {
+      ...course,
+      id: "course-a",
+      title: "Course Alpha",
+      modules: [
+        {
+          id: "mod-a",
+          title: "Module A",
+          source_ids: [],
+          lessons: [
+            { id: "la-1", title: "Alpha Lesson", learning_objective_ids: [] },
+          ],
+        },
+      ],
+    };
+    const courseB: Course = {
+      ...course,
+      id: "course-b",
+      title: "Course Beta",
+      modules: [
+        {
+          id: "mod-b",
+          title: "Module B",
+          source_ids: [],
+          lessons: [
+            { id: "lb-1", title: "Beta Lesson", learning_objective_ids: [] },
+          ],
+        },
+      ],
+    };
+    const gradedPlanFor = (cid: string): AssessmentPlan => ({
+      ...assessmentPlan,
+      course_id: cid,
+      grading_mode: "graded-course",
+      course_grade_status: "configured_no_submissions",
+      assessments: [
+        {
+          id: "hw-1",
+          title: `${cid} homework`,
+          type: "homework",
+          mode: "graded",
+          category_id: "homework",
+          week: 1,
+          points: 2,
+          item_count: 1,
+          objective_count: 1,
+          release_at: null,
+          due_at: null,
+          attempt_limit: 2,
+          attempt_scoring: "highest",
+          schedule_status: "open",
+        },
+      ],
+    });
+    const submissionA: GradedSubmission = {
+      id: "sub-a-1",
+      course_id: courseA.id,
+      assessment_id: "hw-1",
+      content_version: courseA.version,
+      attempt_number: 1,
+      responses: { choice: { response: 0 } },
+      results: [
+        {
+          question_id: "choice",
+          score: 2,
+          max_score: 2,
+          feedback: {
+            diagnosis: "correct_result_reasoning_not_assessed",
+            misconception: null,
+            next_step: "Done.",
+            lesson_id: "la-1",
+            reasoning_assessed: false,
+            provisional: false,
+          },
+        },
+      ],
+      score: 2,
+      effective_score: 2,
+      max_score: 2,
+      score_percent: 100,
+      effective_score_percent: 100,
+      submitted_at: "2026-12-26T12:00:00Z",
+      appeal: null,
+    };
+
+    vi.spyOn(api, "course").mockImplementation(async (id) =>
+      id === courseB.id ? courseB : courseA,
+    );
+    vi.spyOn(api, "lesson").mockImplementation(async (_id, lessonId) => ({
+      id: lessonId,
+      title: lessonId === "lb-1" ? "Beta Lesson" : "Alpha Lesson",
+      markdown: "Lesson reading.",
+      learning_objective_ids: [],
+      source_ids: [],
+      worked_example: "",
+      questions: [
+        {
+          id: `${lessonId}:q1`,
+          type: "single_choice",
+          prompt: "Pick one",
+          options: ["One", "Two"],
+          points: 1,
+          learning_objective_ids: [],
+          assessment_role: "formative",
+        },
+      ],
+      retrieval_cards: [],
+    }));
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "reviewQueue").mockResolvedValue(reviewQueue);
+    vi.spyOn(api, "progress").mockResolvedValue([]);
+    vi.spyOn(api, "notes").mockResolvedValue([]);
+    vi.spyOn(api, "attempts").mockResolvedValue([]);
+    const planSpy = vi
+      .spyOn(api, "assessmentPlan")
+      .mockImplementation(async (id) => gradedPlanFor(id));
+    const subsSpy = vi.spyOn(api, "gradedSubmissions").mockResolvedValue([]);
+    vi.spyOn(api, "gradedAssessment").mockImplementation(async (id) => ({
+      course_id: id,
+      assessment_id: "hw-1",
+      title: `${id} homework`,
+      content_version: course.version,
+      points: 2,
+      attempts_used: 0,
+      attempt_limit: 2,
+      schedule_status: "open",
+      questions: [
+        {
+          id: "choice",
+          type: "single_choice",
+          prompt: "Select the control.",
+          options: ["Vehicle", "Drug"],
+          points: 2,
+          learning_objective_ids: [],
+          assessment_role: "graded",
+        },
+      ],
+    }));
+
+    let resolveNoteA!: (value: Note) => void;
+    vi.spyOn(api, "saveNote").mockImplementationOnce(
+      () =>
+        new Promise<Note>((resolve) => {
+          resolveNoteA = resolve;
+        }),
+    );
+    let resolveProgressA!: (value: Progress) => void;
+    vi.spyOn(api, "setProgress").mockImplementationOnce(
+      () =>
+        new Promise<Progress>((resolve) => {
+          resolveProgressA = resolve;
+        }),
+    );
+
+    const refreshSignals: AbortSignal[] = [];
+    let deferCourseAGradebookRefresh = false;
+    const gradebookSpy = vi
+      .spyOn(api, "gradebook")
+      .mockImplementation((id, options) => {
+        if (id === courseA.id && deferCourseAGradebookRefresh) {
+          return new Promise<Gradebook>((_resolve, reject) => {
+            if (options?.signal) {
+              refreshSignals.push(options.signal);
+              options.signal.addEventListener("abort", () => {
+                reject(new DOMException("Aborted", "AbortError"));
+              });
+            }
+          });
+        }
+        return Promise.resolve({
+          ...gradebook,
+          course_id: id,
+          limitations: `${id} gradebook`,
+        });
+      });
+
+    let resolveSubmitA!: (value: GradedSubmission) => void;
+    let resolveSubmitUnmount!: (value: GradedSubmission) => void;
+    vi.spyOn(api, "submitGradedAssessment")
+      .mockImplementationOnce(
+        () =>
+          new Promise<GradedSubmission>((resolve) => {
+            resolveSubmitA = resolve;
+          }),
+      )
+      .mockResolvedValueOnce(submissionA)
+      .mockImplementationOnce(
+        () =>
+          new Promise<GradedSubmission>((resolve) => {
+            resolveSubmitUnmount = resolve;
+          }),
+      );
+
+    // 1. Pending saveNote + markProgress on Course A switched to Course B
+    const { rerender, unmount } = render(
+      <CourseWorkspace
+        id={courseA.id}
+        lessonId="la-1"
+        showGradebook={false}
+        enrollmentVersion={courseA.version}
+        catalog={[courseA, courseB]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    await screen.findByRole("heading", { name: "Alpha Lesson" });
+    await user.type(
+      screen.getByRole("textbox", { name: "Your private note" }),
+      "Course A note",
+    );
+    await user.click(screen.getByRole("button", { name: "Save note" }));
+    await user.click(screen.getByRole("button", { name: "Mark as read" }));
+
+    rerender(
+      <CourseWorkspace
+        id={courseB.id}
+        lessonId="lb-1"
+        showGradebook={false}
+        enrollmentVersion={courseB.version}
+        catalog={[courseA, courseB]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    await screen.findByRole("heading", { name: "Beta Lesson" });
+
+    // Resolving Course A's note & progress late must not pollute Course B's note or reading progress
+    await act(async () => {
+      resolveNoteA({ lesson_id: "la-1", body: "Course A note" });
+      resolveProgressA({
+        lesson_id: "la-1",
+        completed: true,
+        evidence: "learner-marked",
+      });
+    });
+    expect(
+      screen.getByRole("textbox", { name: "Your private note" }),
+    ).toHaveValue("");
+    expect(
+      screen.getByText("0 marked read. This is self-reported progress."),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+
+    // 2. Pending background gradebook refresh + submitGradedAssessment on Course A switched to Course B
+    rerender(
+      <CourseWorkspace
+        id={courseA.id}
+        assessmentId="hw-1"
+        showGradebook
+        enrollmentVersion={courseA.version}
+        catalog={[courseA, courseB]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    const regionA = await screen.findByRole("region", {
+      name: "Graded assignment",
+    });
+    await within(regionA).findByText("Select the control.");
+    deferCourseAGradebookRefresh = true;
+
+    // Trigger a pending submitGradedAssessment on Course A
+    await user.click(within(regionA).getByRole("radio", { name: "Vehicle" }));
+    await user.click(
+      within(regionA).getByRole("button", { name: "Submit assignment" }),
+    );
+
+    // Also start a pending background gradebook refresh via an appeal on a practice attempt? Instead, trigger one via Course B switch after a pending refresh!
+    // First switch to Course B while Course A's submitGradedAssessment is still pending
+    rerender(
+      <CourseWorkspace
+        id={courseB.id}
+        showGradebook
+        enrollmentVersion={courseB.version}
+        catalog={[courseA, courseB]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    expect(
+      await screen.findByText("course-b gradebook", {}, { timeout: 5000 }),
+    ).toBeInTheDocument();
+    const gbCountBeforeLateSubmit = gradebookSpy.mock.calls.length;
+    const planCountBeforeLateSubmit = planSpy.mock.calls.length;
+    const subsCountBeforeLateSubmit = subsSpy.mock.calls.length;
+
+    await act(async () => {
+      resolveSubmitA(submissionA);
+    });
+    expect(gradebookSpy).toHaveBeenCalledTimes(gbCountBeforeLateSubmit);
+    expect(planSpy).toHaveBeenCalledTimes(planCountBeforeLateSubmit);
+    expect(subsSpy).toHaveBeenCalledTimes(subsCountBeforeLateSubmit);
+    expect(screen.queryByRole("alert")).toBeNull();
+
+    // 3. Pending background gradebook refresh aborts cleanly on course switch without alert
+    deferCourseAGradebookRefresh = false;
+    rerender(
+      <CourseWorkspace
+        id={courseA.id}
+        showGradebook
+        enrollmentVersion={courseA.version}
+        catalog={[courseA, courseB]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    expect(
+      await screen.findByText("course-a gradebook", {}, { timeout: 5000 }),
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Open assignment" }));
+    const openRegionA = await screen.findByRole("region", {
+      name: "Graded assignment",
+    });
+    await within(openRegionA).findByText("Select the control.");
+    deferCourseAGradebookRefresh = true;
+    await user.click(
+      within(openRegionA).getByRole("radio", { name: "Vehicle" }),
+    );
+    await user.click(
+      within(openRegionA).getByRole("button", { name: "Submit assignment" }),
+    );
+    await waitFor(() =>
+      expect(refreshSignals.length).toBeGreaterThanOrEqual(1),
+    );
+    expect(refreshSignals[0].aborted).toBe(false);
+
+    rerender(
+      <CourseWorkspace
+        id={courseB.id}
+        showGradebook
+        enrollmentVersion={courseB.version}
+        catalog={[courseA, courseB]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    expect(refreshSignals[0].aborted).toBe(true);
+    expect(
+      await screen.findByText("course-b gradebook", {}, { timeout: 5000 }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+
+    // 4. Unmounting while submitGradedAssessment is pending triggers ZERO background GETs on late resolution
+    await user.click(screen.getByRole("button", { name: "Open assignment" }));
+    const regionB = await screen.findByRole("region", {
+      name: "Graded assignment",
+    });
+    await within(regionB).findByText("Select the control.");
+    await user.click(within(regionB).getByRole("radio", { name: "Vehicle" }));
+    await user.click(
+      within(regionB).getByRole("button", { name: "Submit assignment" }),
+    );
+
+    const gbBeforeUnmount = gradebookSpy.mock.calls.length;
+    const planBeforeUnmount = planSpy.mock.calls.length;
+    const subsBeforeUnmount = subsSpy.mock.calls.length;
+    unmount();
+
+    await act(async () => {
+      resolveSubmitUnmount({
+        ...submissionA,
+        id: "sub-b-unmount",
+        course_id: courseB.id,
+      });
+    });
+    expect(gradebookSpy).toHaveBeenCalledTimes(gbBeforeUnmount);
+    expect(planSpy).toHaveBeenCalledTimes(planBeforeUnmount);
+    expect(subsSpy).toHaveBeenCalledTimes(subsBeforeUnmount);
+  }, 15_000);
+
+  it("refreshes assessmentPlan, gradedSubmissions, and gradebook after requestGradedAppeal while showGradebook is enabled", async () => {
+    const user = userEvent.setup({ delay: null });
+    const gradedPlan: AssessmentPlan = {
+      ...assessmentPlan,
+      grading_mode: "graded-course",
+      course_grade_status: "configured_with_submissions",
+      assessments: [
+        {
+          id: "hw-appeal",
+          title: "Appeal homework",
+          type: "homework",
+          mode: "graded",
+          category_id: "homework",
+          week: 1,
+          points: 2,
+          item_count: 1,
+          objective_count: 1,
+          release_at: null,
+          due_at: null,
+          attempt_limit: 2,
+          attempt_scoring: "highest",
+          schedule_status: "open",
+        },
+      ],
+    };
+    const existingSubmission: GradedSubmission = {
+      id: "sub-appeal-1",
+      course_id: course.id,
+      assessment_id: "hw-appeal",
+      content_version: course.version,
+      attempt_number: 1,
+      responses: { choice: { response: 1 } },
+      results: [
+        {
+          question_id: "choice",
+          score: 0,
+          max_score: 2,
+          feedback: {
+            diagnosis: "incorrect_result",
+            misconception: null,
+            next_step: "Check the control.",
+            lesson_id: "lesson-one",
+            reasoning_assessed: false,
+            provisional: false,
+          },
+        },
+      ],
+      score: 0,
+      effective_score: 0,
+      max_score: 2,
+      score_percent: 0,
+      effective_score_percent: 0,
+      submitted_at: "2026-12-26T12:00:00Z",
+      appeal: null,
+    };
+
+    vi.spyOn(api, "course").mockResolvedValue(course);
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "reviewQueue").mockResolvedValue(reviewQueue);
+    vi.spyOn(api, "progress").mockResolvedValue([]);
+    vi.spyOn(api, "attempts").mockResolvedValue([]);
+    const gradebookSpy = vi
+      .spyOn(api, "gradebook")
+      .mockResolvedValue(gradebook);
+    const planSpy = vi
+      .spyOn(api, "assessmentPlan")
+      .mockResolvedValue(gradedPlan);
+    const subsSpy = vi
+      .spyOn(api, "gradedSubmissions")
+      .mockResolvedValue([existingSubmission]);
+    vi.spyOn(api, "gradedAssessment").mockResolvedValue({
+      course_id: course.id,
+      assessment_id: "hw-appeal",
+      title: "Appeal homework",
+      content_version: course.version,
+      points: 2,
+      attempts_used: 1,
+      attempt_limit: 2,
+      schedule_status: "open",
+      questions: [
+        {
+          id: "choice",
+          type: "single_choice",
+          prompt: "Select the control.",
+          options: ["Vehicle", "Drug"],
+          points: 2,
+          learning_objective_ids: [],
+          assessment_role: "graded",
+        },
+      ],
+    });
+    const appealSpy = vi
+      .spyOn(api, "requestGradedAppeal")
+      .mockResolvedValueOnce({
+        id: "graded-appeal-1",
+        submission_id: existingSubmission.id,
+        course_id: course.id,
+        assessment_id: "hw-appeal",
+        attempt_number: 1,
+        reason: "Please review my selected comparison condition carefully.",
+        status: "open",
+        decision: null,
+        review_note: null,
+        original_score: 0,
+        effective_score: 0,
+        max_score: 2,
+        created_at: "2026-12-26T12:05:00Z",
+        reviewed_at: null,
+      });
+
+    render(
+      <CourseWorkspace
+        id={course.id}
+        assessmentId="hw-appeal"
+        showGradebook
+        enrollmentVersion={course.version}
+        catalog={[course]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    const appealInput = await screen.findByLabelText("Request human review");
+    await user.type(
+      appealInput,
+      "Please review my selected comparison condition carefully.",
+    );
+    await user.click(
+      screen.getByRole("button", { name: "Send for human review" }),
+    );
+
+    await waitFor(() => expect(appealSpy).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(gradebookSpy).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(planSpy).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(subsSpy).toHaveBeenCalledTimes(2));
+  });
+
+  it("renders a non-destructive inline gradebook refresh alert with Retry while keeping PracticeAssessmentView mounted and recovers cleanly", async () => {
+    const user = userEvent.setup({ delay: null });
+    let resolveRetry!: (value: Gradebook) => void;
+    vi.spyOn(api, "course").mockResolvedValue(course);
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "reviewQueue").mockResolvedValue(reviewQueue);
+    vi.spyOn(api, "progress").mockResolvedValue([]);
+    vi.spyOn(api, "attempts").mockResolvedValue([]);
+    vi.spyOn(api, "assessmentPlan").mockResolvedValue(assessmentPlan);
+    vi.spyOn(api, "gradedSubmissions").mockResolvedValue([]);
+    vi.spyOn(api, "practiceAssessment").mockResolvedValue({
+      course_id: course.id,
+      assessment_id: "practice-one",
+      title: "Control-selection practice",
+      content_version: course.version,
+      points: 1,
+      questions: [
+        {
+          id: "q-practice",
+          type: "single_choice",
+          prompt: "Choose the control",
+          options: ["Vehicle", "Active"],
+          points: 1,
+          learning_objective_ids: [],
+          assessment_role: "formative",
+        },
+      ],
+    });
+    vi.spyOn(api, "attempt").mockResolvedValueOnce({
+      id: "att-refresh-err",
+      course_id: course.id,
+      question_id: "q-practice",
+      content_version: course.version,
+      response: { response: 0 },
+      score: 1,
+      effective_score: 1,
+      max_score: 1,
+      appeal: null,
+      result: {
+        score: 1,
+        max_score: 1,
+        correct: true,
+        assessment_role: "formative",
+        grading_policy_version: "practice-v1",
+        feedback: {
+          diagnosis: "correct_result_reasoning_not_assessed",
+          misconception: null,
+          next_step: "Next.",
+          lesson_id: null,
+          reasoning_assessed: false,
+          provisional: false,
+        },
+      },
+      objective_ids: [],
+      created_at: "2026-12-26T12:00:00Z",
+    });
+    const gradebookSpy = vi
+      .spyOn(api, "gradebook")
+      .mockResolvedValueOnce(gradebook)
+      .mockRejectedValueOnce(new Error("Gradebook service timed out"))
+      .mockImplementationOnce(
+        () =>
+          new Promise<Gradebook>((resolve) => {
+            resolveRetry = resolve;
+          }),
+      );
+
+    render(
+      <CourseWorkspace
+        id={course.id}
+        assessmentId="practice-one"
+        showGradebook
+        enrollmentVersion={course.version}
+        catalog={[course]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    expect(
+      await screen.findByRole(
+        "heading",
+        { name: "Control-selection practice" },
+        { timeout: 10000 },
+      ),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByLabelText("Vehicle"));
+    await user.click(
+      screen.getByRole("button", { name: "Submit practice response" }),
+    );
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent(
+      "Your update was saved, but gradebook totals could not refresh: Gradebook service timed out",
+    );
+    // PracticeAssessmentView and GradebookView both remain mounted
+    expect(
+      screen.getByRole("heading", { name: "Control-selection practice" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(gradebook.limitations)).toBeInTheDocument();
+
+    // Retry button sits outside role="alert", uses aria-disabled + Retrying…, suppresses duplicates, and recovers cleanly
+    const retryButton = screen.getByRole("button", { name: "Retry" });
+    expect(alert.contains(retryButton)).toBe(false);
+    retryButton.focus();
+    await user.click(retryButton);
+    expect(gradebookSpy).toHaveBeenCalledTimes(3);
+    expect(retryButton).toHaveAttribute("aria-disabled", "true");
+    expect(retryButton).toHaveTextContent("Retrying…");
+    expect(retryButton).toHaveFocus();
+
+    await user.click(retryButton);
+    expect(gradebookSpy).toHaveBeenCalledTimes(3);
+
+    await act(async () => {
+      resolveRetry({ ...gradebook, score: 1, max_score: 1, attempt_count: 1 });
+    });
+    await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
+    expect(
+      screen.getByText("1 / 1 practice points", { selector: "strong.score" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Control-selection practice" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Course assessment plan", level: 2 }),
+    ).toHaveFocus();
+  }, 15_000);
+
+  it("retries a failed full refresh after submitGradedAssessment across a repeat failure, re-fetches plan and submissions, and does not steal focus when moved elsewhere", async () => {
+    const user = userEvent.setup({ delay: null });
+    const initialPlan: AssessmentPlan = {
+      ...assessmentPlan,
+      grading_mode: "graded-course",
+      course_grade_status: "configured_no_submissions",
+      assessments: [
+        {
+          id: "hw-full-retry",
+          title: "Full-refresh homework",
+          type: "homework",
+          mode: "graded",
+          category_id: "homework",
+          week: 1,
+          points: 2,
+          item_count: 1,
+          objective_count: 1,
+          release_at: null,
+          due_at: null,
+          attempt_limit: 2,
+          attempt_scoring: "highest",
+          schedule_status: "open",
+        },
+      ],
+    };
+    const refreshedPlan: AssessmentPlan = {
+      ...initialPlan,
+      course_grade_status: "configured_with_submissions",
+    };
+    const savedSubmission: GradedSubmission = {
+      id: "sub-full-retry-1",
+      course_id: course.id,
+      assessment_id: "hw-full-retry",
+      content_version: course.version,
+      attempt_number: 1,
+      responses: { choice: { response: 0 } },
+      results: [
+        {
+          question_id: "choice",
+          score: 2,
+          max_score: 2,
+          feedback: {
+            diagnosis: "correct_result_reasoning_not_assessed",
+            hint: "Match controls.",
+            misconception: null,
+            next_step: "Continue.",
+            lesson_id: "lesson-one",
+            reasoning_assessed: false,
+            provisional: false,
+          },
+        },
+      ],
+      score: 2,
+      effective_score: 2,
+      max_score: 2,
+      score_percent: 100,
+      effective_score_percent: 100,
+      submitted_at: "2026-12-26T12:00:00Z",
+      appeal: null,
+    };
+
+    let rejectFirstRetry!: (reason: Error) => void;
+    let resolveSecondRetry!: (value: Gradebook) => void;
+
+    vi.spyOn(api, "course").mockResolvedValue(course);
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "reviewQueue").mockResolvedValue(reviewQueue);
+    vi.spyOn(api, "progress").mockResolvedValue([]);
+    vi.spyOn(api, "attempts").mockResolvedValue([]);
+    vi.spyOn(api, "gradedAssessment").mockResolvedValue({
+      course_id: course.id,
+      assessment_id: "hw-full-retry",
+      title: "Full-refresh homework",
+      content_version: course.version,
+      points: 2,
+      attempts_used: 0,
+      attempt_limit: 2,
+      schedule_status: "open",
+      questions: [
+        {
+          id: "choice",
+          type: "single_choice",
+          prompt: "Pick the matched control.",
+          options: ["Vehicle", "Drug"],
+          points: 2,
+          learning_objective_ids: ["objective"],
+          assessment_role: "graded",
+        },
+      ],
+    });
+    vi.spyOn(api, "submitGradedAssessment").mockResolvedValueOnce(
+      savedSubmission,
+    );
+
+    const gradebookSpy = vi
+      .spyOn(api, "gradebook")
+      .mockResolvedValueOnce(gradebook)
+      .mockRejectedValueOnce(new Error("Refresh failed after submission"))
+      .mockImplementationOnce(
+        () =>
+          new Promise<Gradebook>((_resolve, reject) => {
+            rejectFirstRetry = reject;
+          }),
+      )
+      .mockImplementationOnce(
+        () =>
+          new Promise<Gradebook>((resolve) => {
+            resolveSecondRetry = resolve;
+          }),
+      );
+    const planSpy = vi
+      .spyOn(api, "assessmentPlan")
+      .mockResolvedValueOnce(initialPlan)
+      .mockResolvedValue(refreshedPlan);
+    const subsSpy = vi
+      .spyOn(api, "gradedSubmissions")
+      .mockResolvedValueOnce([])
+      .mockResolvedValue([savedSubmission]);
+
+    render(
+      <CourseWorkspace
+        id={course.id}
+        assessmentId="hw-full-retry"
+        showGradebook
+        enrollmentVersion={course.version}
+        catalog={[course]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    const assignmentRegion = await screen.findByRole(
+      "region",
+      { name: "Graded assignment" },
+      { timeout: 10000 },
+    );
+    await within(assignmentRegion).findByText("Pick the matched control.");
+
+    await user.click(
+      within(assignmentRegion).getByRole("radio", { name: "Vehicle" }),
+    );
+    await user.click(
+      within(assignmentRegion).getByRole("button", {
+        name: "Submit assignment",
+      }),
+    );
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent(
+      "Your update was saved, but gradebook totals could not refresh: Refresh failed after submission",
+    );
+    expect(gradebookSpy).toHaveBeenCalledTimes(2);
+    expect(planSpy).toHaveBeenCalledTimes(2);
+    expect(subsSpy).toHaveBeenCalledTimes(2);
+
+    // Click inline Retry -> fails once; Retry stays mounted with aria-disabled, then re-enables and retains focus while staying in "full" mode
+    const retryButton = screen.getByRole("button", { name: "Retry" });
+    retryButton.focus();
+    await user.click(retryButton);
+    expect(gradebookSpy).toHaveBeenCalledTimes(3);
+    expect(planSpy).toHaveBeenCalledTimes(3);
+    expect(subsSpy).toHaveBeenCalledTimes(3);
+    expect(retryButton).toHaveAttribute("aria-disabled", "true");
+    expect(retryButton).toHaveTextContent("Retrying…");
+    expect(retryButton).toHaveFocus();
+
+    await act(async () => {
+      rejectFirstRetry(new Error("Still offline on retry"));
+    });
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Your update was saved, but gradebook totals could not refresh: Still offline on retry",
+    );
+    expect(retryButton).toHaveAttribute("aria-disabled", "false");
+    expect(retryButton).toHaveTextContent("Retry");
+    expect(retryButton).toHaveFocus();
+
+    // Retry a second time, move focus elsewhere before it resolves, and confirm full re-fetch + no focus stealing
+    await user.click(retryButton);
+    expect(gradebookSpy).toHaveBeenCalledTimes(4);
+    expect(planSpy).toHaveBeenCalledTimes(4);
+    expect(subsSpy).toHaveBeenCalledTimes(4);
+
+    const bookmarkButton = screen.getByRole("button", {
+      name: "Bookmark course",
+    });
+    bookmarkButton.focus();
+    expect(bookmarkButton).toHaveFocus();
+
+    await act(async () => {
+      resolveSecondRetry({
+        ...gradebook,
+        score: 2,
+        max_score: 2,
+        attempt_count: 1,
+      });
+    });
+    await waitFor(() => expect(screen.queryByRole("alert")).toBeNull());
+    expect(
+      screen.getByText("2 / 2 practice points", { selector: "strong.score" }),
+    ).toBeInTheDocument();
+    expect(bookmarkButton).toHaveFocus();
+  }, 15_000);
+
+  it("keeps initial gradebookError Retry mounted with aria-disabled, aborts older needsGradebook loads when runGradebookRefresh starts, and manages recovery focus safely", async () => {
+    const user = userEvent.setup({ delay: null });
+    let rejectFirstRetry!: (reason: Error) => void;
+    let resolveSecondRetry!: (value: Gradebook) => void;
+    const loadSignals: AbortSignal[] = [];
+
+    const courseWithLesson: Course = {
+      ...course,
+      modules: [
+        {
+          id: "mod-1",
+          title: "Module 1",
+          source_ids: [],
+          lessons: [
+            { id: "l1", title: "Lesson One", learning_objective_ids: [] },
+          ],
+        },
+      ],
+    };
+    const lessonWithQuestion: Lesson = {
+      id: "l1",
+      title: "Lesson One",
+      markdown: "Lesson reading.",
+      learning_objective_ids: [],
+      source_ids: [],
+      worked_example: "",
+      questions: [
+        {
+          id: "q1",
+          type: "single_choice",
+          prompt: "Choose A",
+          options: ["Option A", "Option B"],
+          points: 1,
+          learning_objective_ids: [],
+          assessment_role: "formative",
+        },
+      ],
+      retrieval_cards: [],
+    };
+
+    let resolveAttempt!: (
+      value: Awaited<ReturnType<typeof api.attempt>>,
+    ) => void;
+    vi.spyOn(api, "attempt").mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveAttempt = resolve;
+        }),
+    );
+
+    vi.spyOn(api, "course").mockResolvedValue(courseWithLesson);
+    vi.spyOn(api, "lesson").mockResolvedValue(lessonWithQuestion);
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "reviewQueue").mockResolvedValue(reviewQueue);
+    vi.spyOn(api, "progress").mockResolvedValue([]);
+    vi.spyOn(api, "notes").mockResolvedValue([]);
+    vi.spyOn(api, "attempts").mockResolvedValue([]);
+    vi.spyOn(api, "assessmentPlan").mockResolvedValue(assessmentPlan);
+    vi.spyOn(api, "gradedSubmissions").mockResolvedValue([]);
+
+    let rejectStaleNeedsGradebook!: (reason: Error) => void;
+    const gradebookSpy = vi
+      .spyOn(api, "gradebook")
+      .mockRejectedValueOnce(new Error("Initial gradebook unavailable"))
+      .mockImplementationOnce(
+        () =>
+          new Promise<Gradebook>((_resolve, reject) => {
+            rejectFirstRetry = reject;
+          }),
+      )
+      .mockImplementationOnce(
+        () =>
+          new Promise<Gradebook>((resolve) => {
+            resolveSecondRetry = resolve;
+          }),
+      )
+      .mockImplementationOnce(
+        (_id, options) =>
+          new Promise<Gradebook>((_resolve, reject) => {
+            if (options?.signal) loadSignals.push(options.signal);
+            rejectStaleNeedsGradebook = reject;
+          }),
+      )
+      .mockResolvedValueOnce({
+        ...gradebook,
+        score: 1,
+        max_score: 1,
+        attempt_count: 1,
+        limitations: "Fresh post-attempt gradebook",
+      });
+
+    const { rerender } = render(
+      <CourseWorkspace
+        id={courseWithLesson.id}
+        showGradebook
+        enrollmentVersion={courseWithLesson.version}
+        catalog={[courseWithLesson]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    // 1. Accessible initial gradebookError Retry: stays mounted with aria-disabled, retains focus on repeat failure, restores focus on recovery
+    const initialAlert = await screen.findByRole("alert");
+    expect(initialAlert).toHaveTextContent("Initial gradebook unavailable");
+    const retryBtn = screen.getByRole("button", { name: "Retry" });
+    expect(initialAlert.contains(retryBtn)).toBe(false);
+    retryBtn.focus();
+    await user.click(retryBtn);
+    expect(gradebookSpy).toHaveBeenCalledTimes(2);
+    expect(retryBtn).toHaveAttribute("aria-disabled", "true");
+    expect(retryBtn).toHaveTextContent("Retrying…");
+    expect(retryBtn).toHaveFocus();
+    // Duplicate click suppressed while in flight
+    await user.click(retryBtn);
+    expect(gradebookSpy).toHaveBeenCalledTimes(2);
+
+    await act(async () => {
+      rejectFirstRetry(new Error("Still down"));
+    });
+    expect(await screen.findByRole("alert")).toHaveTextContent("Still down");
+    expect(retryBtn).toHaveAttribute("aria-disabled", "false");
+    expect(retryBtn).toHaveTextContent("Retry");
+    expect(retryBtn).toHaveFocus();
+
+    await user.click(retryBtn);
+    expect(gradebookSpy).toHaveBeenCalledTimes(3);
+    await act(async () => {
+      resolveSecondRetry(gradebook);
+    });
+    expect(
+      await screen.findByText(gradebook.limitations, {}, { timeout: 5000 }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+    await waitFor(() => {
+      expect(
+        screen.getByRole("heading", {
+          name: "Course assessment plan",
+          level: 2,
+        }),
+      ).toHaveFocus();
+    });
+
+    // 2. Race: switch to lesson, submit pending attempt, switch to gradebook while needsGradebook is pending,
+    // then resolve attempt -> runGradebookRefresh aborts older needsGradebook and ignores its late error!
+    rerender(
+      <CourseWorkspace
+        id={courseWithLesson.id}
+        lessonId="l1"
+        showGradebook={false}
+        enrollmentVersion={courseWithLesson.version}
+        catalog={[courseWithLesson]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    await screen.findByRole("heading", { name: "Lesson One" });
+    await user.click(screen.getByLabelText("Option A"));
+    await user.click(
+      screen.getByRole("button", { name: "Submit practice response" }),
+    );
+
+    rerender(
+      <CourseWorkspace
+        id={courseWithLesson.id}
+        showGradebook
+        enrollmentVersion={courseWithLesson.version}
+        catalog={[courseWithLesson]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    await waitFor(() => expect(loadSignals).toHaveLength(1));
+    expect(loadSignals[0].aborted).toBe(false);
+
+    await act(async () => {
+      resolveAttempt({
+        id: "att-race-1",
+        course_id: courseWithLesson.id,
+        question_id: "q1",
+        content_version: courseWithLesson.version,
+        response: { response: 0 },
+        score: 1,
+        effective_score: 1,
+        max_score: 1,
+        appeal: null,
+        result: {
+          score: 1,
+          max_score: 1,
+          correct: true,
+          assessment_role: "formative",
+          grading_policy_version: "practice-v1",
+          feedback: {
+            diagnosis: "correct_result_reasoning_not_assessed",
+            misconception: null,
+            next_step: "Next.",
+            lesson_id: "l1",
+            reasoning_assessed: false,
+            provisional: false,
+          },
+        },
+        objective_ids: [],
+        created_at: "2026-12-26T12:00:00Z",
+      });
+    });
+
+    // Older needsGradebook signal is aborted and newer refresh renders cleanly
+    expect(loadSignals[0].aborted).toBe(true);
+    expect(
+      await screen.findByText("Fresh post-attempt gradebook"),
+    ).toBeInTheDocument();
+
+    // Even if the stale needsGradebook promise rejects with a non-abort error late, it must NOT overwrite or flash an alert
+    await act(async () => {
+      rejectStaleNeedsGradebook(new Error("Stale needsGradebook failure"));
+    });
+    expect(
+      screen.getByText("Fresh post-attempt gradebook"),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("alert")).toBeNull();
+  }, 15_000);
+});
+
+describe("course workspace review cancellation", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("passes an AbortSignal to api.reviewCard and skips the queue refetch after a cancelled rating", async () => {
+    const user = userEvent.setup();
+    const initialQueue: ReviewQueue = {
+      ...reviewQueue,
+      counts: { due: 1, new: 0, upcoming: 0 },
+      due: [
+        {
+          card_id: "card-1",
+          lesson_id: "l1",
+          lesson_title: "Lesson One",
+          front: "Front of card-1",
+          back: "Back of card-1",
+          learning_objective_ids: [],
+          schedule: null,
+          content_changed_since_last_review: false,
+        },
+      ],
+    };
+    vi.spyOn(api, "course").mockResolvedValue(course);
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "progress").mockResolvedValue([]);
+    vi.spyOn(api, "notes").mockResolvedValue([]);
+    vi.spyOn(api, "attempts").mockResolvedValue([]);
+    vi.spyOn(api, "gradebook").mockResolvedValue(gradebook);
+    vi.spyOn(api, "assessmentPlan").mockResolvedValue(assessmentPlan);
+    vi.spyOn(api, "gradedSubmissions").mockResolvedValue([]);
+    const queueSpy = vi
+      .spyOn(api, "reviewQueue")
+      .mockResolvedValue(initialQueue);
+    let capturedSignal: AbortSignal | undefined;
+    let resolveReview!: (
+      value: Awaited<ReturnType<typeof api.reviewCard>>,
+    ) => void;
+    const reviewCardSpy = vi
+      .spyOn(api, "reviewCard")
+      .mockImplementation((_courseId, _cardId, _rating, options) => {
+        capturedSignal = options?.signal;
+        return new Promise((resolve) => {
+          resolveReview = resolve;
+        });
+      });
+
+    render(
+      <CourseWorkspace
+        id={course.id}
+        showGradebook={false}
+        showReview
+        enrollmentVersion={course.version}
+        catalog={[course]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    expect(
+      await screen.findByText("Front of card-1", {}, { timeout: 10000 }),
+    ).toBeInTheDocument();
+    await user.click(screen.getByText("Reveal answer"));
+    await user.click(screen.getByRole("button", { name: /^Good:/ }));
+
+    expect(capturedSignal).toBeInstanceOf(AbortSignal);
+    expect(capturedSignal?.aborted).toBe(false);
+    expect(queueSpy).toHaveBeenCalledTimes(1);
+
+    await user.click(screen.getByRole("button", { name: "Cancel rating" }));
+    expect(capturedSignal?.aborted).toBe(true);
+
+    // A late settlement of the cancelled rating must not refetch the queue or show an error
+    await act(async () => {
+      resolveReview({
+        card_id: "card-1",
+        lesson_id: "l1",
+        rating: "good",
+        schedule: {
+          policy_version: "retrieval-schedule-v1",
+          last_rating: "good",
+          review_count: 1,
+          repetitions: 1,
+          ease: 2.5,
+          interval_days: 6,
+          due_at: "2026-10-16T12:00:00Z",
+          reviewed_at: "2026-10-10T12:00:00Z",
+          due: false,
+        },
+      });
+    });
+
+    expect(queueSpy).toHaveBeenCalledTimes(1);
+    expect(reviewCardSpy).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(screen.getByText("Front of card-1")).toBeInTheDocument();
   });
 });

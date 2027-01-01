@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0",
+  "course_id": "polymer-science-hydrogels-biofabrication-3d-printing",
+  "cases": [
+    {
+      "id": "pshb:project-m1-polymer-network-spec",
+      "prompt": "Dossier milestone 1 (suggested week 13). Implement the five-link synthetic polymer-hydrogel biofabrication screening pipeline for labs/biofab-dossier-candidates-synthetic.csv covering Link 1 (Q, G_sw, xi, D_g/D_0), Link 2 (Rabinowitsch gamma_w, Herschel-Bulkley tau_w, slump SF), Link 3 (Jacobs C_d and C_d/h_layer), Link 4 (planar L_O2 ceiling and Poiseuille shrinkage factor 1/s_lin^4), and Link 5 (synthetic CU CapEx and amortized C_construct). Verify every SI conversion and tag all outputs synthetic-original.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "pshb-16-obj-1"
+      ],
+      "rubric": [
+        {
+          "id": "m1-c1",
+          "criterion": "I verified exact SI conversions across kg/mol, um to m, mm^3/s, Pa, J/m^2, W/m^2, and synthetic CU across all five biofabrication screening equations.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m1-c2",
+          "criterion": "I kept dual-sided pass/fail flags separate per link (G_sw and D_g/D_0; tau_w and SF_slump; lower and upper C_d/h_layer; L_half <= L_O2 and s_lin >= 0.90; C_cap and C_construct).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m1-c3",
+          "criterion": "I labeled every output synthetic-original and documented the idealizing constitutive assumptions of each analytical link.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "pshb:project-m2-rehearsal-audit",
+      "prompt": "Dossier milestone 2 (suggested week 13). Reconcile rehearsal rows R_BIOFAB_1 and R_BIOFAB_2 against assignments/biofabrication-dossier-worked-example.md. Confirm R_BIOFAB_1 clears all five links (G_sw = 35458 Pa, D_g/D_0 = 65.02%, tau_w = 331.4 Pa, SF_slump = 1.748, C_d/h_layer = 1.525, L_O2 = 200.0 um, C_construct = 48.00 CU) and trace R_BIOFAB_2's failures to Link 2 wall shear (1436.8 Pa > 1200 Pa), Link 3 overcure print-through (C_d/h_layer = 4.316 > 1.80), and Link 5 cost (9600 CU CapEx, 82.00 CU/construct).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "pshb-16-obj-1",
+        "pshb-16-obj-2"
+      ],
+      "rubric": [
+        {
+          "id": "m2-c1",
+          "criterion": "I reproduced every quantitative metric for R_BIOFAB_1 and R_BIOFAB_2 within rounding against assignments/biofabrication-dossier-worked-example.md.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m2-c2",
+          "criterion": "I diagnosed R_BIOFAB_2's narrow nozzle (0.150 mm) and high consistency K = 45 Pa s^0.5 as the driver of its Link 2 wall-shear breach.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m2-c3",
+          "criterion": "I traced R_BIOFAB_2's Link 3 clogging risk to its unattenuated D_p = 220 um and its Link 5 failure to both high CapEx and insufficient throughput.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "pshb:project-m3-candidate-ranking",
+      "prompt": "Dossier milestone 3 (suggested week 14). Screen evaluation candidates P_BIOFAB_1 through P_BIOFAB_4 across all five links, confirm P_BIOFAB_2 as the unique all-pass biofabrication specification, and diagnose every failing candidate's bottlenecks: P_BIOFAB_1 (tight mesh D_g/D_0 = 34.92% and shrinkage s_lin = 0.850 amplifying Poiseuille pressure 1.916x), P_BIOFAB_3 (slump SF = 0.769 and undercure C_d/h_layer = 0.723), and P_BIOFAB_4 (hypoxic L_half = 175 um > L_O2 = 141.4 um plus 75.00 CU/construct despite clearing 8000 CU CapEx).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "pshb-16-obj-2"
+      ],
+      "rubric": [
+        {
+          "id": "m3-c1",
+          "criterion": "I computed all five links accurately for P_BIOFAB_1 through P_BIOFAB_4 and verified P_BIOFAB_2 as the unique all-pass construct.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m3-c2",
+          "criterion": "I articulated the stiffness-vs-mesh Pareto trade-off on P_BIOFAB_1 and the slump-vs-undercure trade-off on P_BIOFAB_3.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m3-c3",
+          "criterion": "I explained why P_BIOFAB_4 fails both Link 4 oxygen transport (elevated R_met = 0.040 mol/(m^3 s)) and Link 5 amortization (only 100 annual batches).",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "pshb:project-m4-data-hygiene-reconciliation",
+      "prompt": "Dossier milestone 4 (suggested week 14). Reconcile the two raw bench CSV tables labs/bioink-rheology-extrusion-synthetic.csv and labs/photocuring-swelling-audit-synthetic.csv: preserve blank sensor rows (E10 blank_run, D10 missing_batch) un-imputed, quarantine regime-breakdown rows (E11 wall-slip plug flow, D11 ambient oxygen radical inhibition), and verify the clean 3-replicate formulation and resin-batch means.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "pshb-11-obj-3",
+        "pshb-15-obj-3"
+      ],
+      "rubric": [
+        {
+          "id": "m4-c1",
+          "criterion": "I preserved missing-sensor rows E10 and D10 blank without silent imputation or substitution.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m4-c2",
+          "criterion": "I quarantined physical regime violations E11 (wall slip) and D11 (oxygen inhibition) from clean constitutive summary means.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m4-c3",
+          "criterion": "I reproduced clean replicate means across all three extrusion formulations and all three DLP resin batches.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "pshb:project-m5-limitations-nonclinical-scope",
+      "prompt": "Dossier milestone 5 (suggested week 14). Author a concise physical-limitations and non-clinical scope memo identifying at least three idealizations in the five-link dossier (for example, neutral dry-state Flory-Rehner omitting ionic Donnan and Peppas-Merrill solution reference states, steady laminar capillary flow omitting viscoelastic entry pressure and die swell, 1D Beer-Lambert omitting cell Mie scattering, or planar Krogh oxygen omitting radial curvature and axial depletion), propose one computational bounding check per idealization, and explicitly disclaim clinical implants, ISO 10993, cGMP, FDA/IRB clearance, and university credit.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "pshb-16-obj-3"
+      ],
+      "rubric": [
+        {
+          "id": "m5-c1",
+          "criterion": "I identified at least three explicit constitutive or transport idealizations in the five-link synthetic dossier.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m5-c2",
+          "criterion": "I specified a concrete computational sensitivity bound or verification experiment for each idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "m5-c3",
+          "criterion": "I explicitly disclaimed clinical implantation, ISO 10993 biocompatibility certification, cGMP manufacturing, FDA/IRB clearance, wet-lab UV/high-voltage licensing, and academic credit.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "pshb:case-construct-fidelity-identifiability",
+      "prompt": "Case studio analysis (suggested week 14). A single DLP calibration exposure at E_ref = 240.0 J/m^2 logs cure depth C_d = 69.31 um (optical caliper noise sigma_Cd = 3.00 um), identically matched by Model M1 (D_p = 100.0 um, E_c = 120.0 J/m^2) and Model M2 (D_p = 200.0 um, E_c = 169.71 J/m^2), while a separate single-shear-rate nozzle viscosity log leaves Herschel-Bulkley (tau_y, K, n) underdetermined. Prove Jacobian rank-1 deficiency (det F = 0) for single-dose Jacobs calibration; compute M1 vs M2 divergence at E_probe = 480.0 J/m^2 (138.63 vs 207.94 um, gap 69.31 um, 23.10 sigma); design minimal orthogonal sweeps (multi-dose working curve plus multi-shear-rate rheometry and SAOS); enforce conservative Model M2 bleed-through risk planning prior to discrimination; and close with an explicit non-clinical, non-implant, non-GMP scope statement.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "pshb-12-obj-1",
+        "pshb-16-obj-2",
+        "pshb-16-obj-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-c1",
+          "criterion": "I proved Jacobian rank-1 singularity (det F = 0) for single-dose Jacobs calibration (D_p, E_c) and single-shear-rate viscoplastic calibration.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-c2",
+          "criterion": "I calculated M1 vs M2 predictions at 480.0 J/m^2 (138.63 vs 207.94 um, gap 69.31 um, 23.10 sigma against 3.00 um noise).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-c3",
+          "criterion": "I designed orthogonal multi-dose DLP working-curve sweeps and multi-rate flow-curve/SAOS rheology sweeps to break parameter degeneracy.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-c4",
+          "criterion": "I applied conservative Model M2 bleed-through planning under ambiguity and explicitly disclaimed clinical implantation, ISO 10993, cGMP, FDA/IRB approval, and academic credit.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}
