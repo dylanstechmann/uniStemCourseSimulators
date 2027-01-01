@@ -732,7 +732,7 @@ def test_real_repository_exposes_degree_tracks_and_expanded_course_routes():
     ]
     assert [track.track_group for track in curriculum.degree_tracks[:4]] == ["mission"] * 4
     assert [track.track_group for track in curriculum.degree_tracks[4:]] == ["discipline"] * 24
-    assert len(repository.catalog()) == 114
+    assert len(repository.catalog()) == 115
     for track in curriculum.degree_tracks:
         assert track.track_group in ("mission", "discipline")
         disclaimer = track.non_credential_disclaimer.lower()

@@ -69,7 +69,7 @@ WAVE22_ITEMS = {
 EXPECTED_VERSIONS = {
     "instrumentation-and-sensors": "0.4.0",
     "lab-biosafety": "0.5.0",
-    "lab-measurement": "0.4.0",
+    "lab-measurement": "0.5.0",
     "materials-engineering-fabrication": "0.6.0",
     "mechanical-design": "0.4.0",
     "microbiology": "0.4.0",
