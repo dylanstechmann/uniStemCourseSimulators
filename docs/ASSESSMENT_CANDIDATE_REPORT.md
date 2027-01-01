@@ -30,7 +30,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | cellular-biomechanics | 0.6.0 | partial | unreviewed | formative-only | 0 |
 | chemical-engineering-foundations | 0.5.1 | partial | unreviewed | formative-only | 0 |
 | chemical-process-design-scale-up | 0.5.1 | partial | unreviewed | formative-only | 0 |
-| chemical-reaction-engineering-catalysis-separations | 0.2.1 | partial | unreviewed | formative-only | 0 |
+| chemical-reaction-engineering-catalysis-separations | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | circuits | 0.9.1 | partial | unreviewed | formative-only | 0 |
 | circuits-1 | 0.4.0 | partial | unreviewed | formative-only | 0 |
 | circuits-2 | 0.4.0 | partial | unreviewed | formative-only | 0 |
@@ -38,7 +38,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | computational-mechanics-fem-cfd-multiphysics | 0.2.1 | partial | unreviewed | formative-only | 0 |
 | computer-architecture-embedded-systems | 0.4.0 | partial | unreviewed | formative-only | 0 |
 | computer-vision-perception-autonomous-robotics | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| construction-engineering | 0.4.0 | partial | unreviewed | formative-only | 0 |
+| construction-engineering | 0.5.0 | partial | unreviewed | formative-only | 0 |
 | cryobiology-biopreservation-low-temperature-biophysics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | developmental-biology | 0.4.0 | partial | unreviewed | formative-only | 0 |
 | differential-equations | 0.8.0 | partial | unreviewed | formative-only | 0 |
@@ -80,7 +80,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | molecular-oncology | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | nanomedicine | 0.3.1 | partial | unreviewed | formative-only | 0 |
 | nuclear-engineering | 0.5.1 | partial | unreviewed | formative-only | 0 |
-| nuclear-systems-integration-capstone | 0.3.1 | partial | unreviewed | formative-only | 0 |
+| nuclear-systems-integration-capstone | 0.4.0 | partial | unreviewed | formative-only | 0 |
 | nuclear-thermal-hydraulics-materials | 0.5.1 | partial | unreviewed | formative-only | 0 |
 | numerical-methods | 0.5.0 | partial | unreviewed | formative-only | 0 |
 | operating-systems-realtime-distributed-lab-computing | 0.2.0 | partial | unreviewed | formative-only | 0 |
@@ -97,7 +97,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | plasma-physics-fusion-vacuum-cryogenic-systems | 0.2.1 | partial | unreviewed | formative-only | 0 |
 | polymer-science-hydrogels-biofabrication-3d-printing | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | power-electronics-motor-drives-actuation | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| power-systems-lab-energy | 0.3.1 | partial | unreviewed | formative-only | 0 |
+| power-systems-lab-energy | 0.4.0 | partial | unreviewed | formative-only | 0 |
 | precalculus | 0.4.0 | partial | unreviewed | formative-only | 0 |
 | precision-manufacturing-open-hardware-fabrication | 0.2.1 | partial | unreviewed | formative-only | 0 |
 | programming | 0.8.1 | partial | unreviewed | formative-only | 0 |
@@ -119,6 +119,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | structural-design-site-systems | 0.4.0 | partial | unreviewed | formative-only | 0 |
 | synthetic-biology-genetic-circuits | 0.2.1 | partial | unreviewed | formative-only | 0 |
 | systems-pharmacology-pkpd-drug-metabolism | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| systems-reliability-safety-engineering | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | thermodynamics | 0.3.1 | partial | unreviewed | formative-only | 0 |
 | tissue-engineered-drug-discovery | 0.4.0 | partial | unreviewed | formative-only | 0 |
 | transport | 0.8.1 | partial | unreviewed | formative-only | 0 |

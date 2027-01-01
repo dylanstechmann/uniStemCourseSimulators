@@ -7682,3 +7682,24 @@ Built on the Wave 23 head (`b35996e8`), Wave 24 was authored as five parallel br
 | `tools/check_security.py` | PASS: **5,091 source files, 0 findings**. |
 
 These are agent-run automated verification checks, not independent subject-matter, physics, chemistry, immunology, numerical-analysis, materials-science or owner review. All `115` packages remain `partial`, `unreviewed`, and `formative-only`.
+
+## Wave 25 — Reliability, Nuclear, Power, CRE & Construction Integration (2027-01-01)
+
+Wave 25 integrated five authored workstreams on `feat/wave25-reliability-nuclear-power-cre-construction` with five `--no-ff` merges: the new 14-lesson `systems-reliability-safety-engineering` `0.1.0` package, `nuclear-systems-integration-capstone` `0.4.0`, `power-systems-lab-energy` `0.4.0`, `chemical-reaction-engineering-catalysis-separations` `0.3.0`, and `construction-engineering` `0.5.0`. Added five link-only source records (`1,311` total registry records), placed the new course in three degree tracks and the `nuclear-plasma-radiation-systems` pathway, mapped it in `COURSE_ZONE_MAPPING` (`primary_zone: life-support`; secondaries `fabrication-yard`, `robotics-bay`, `bio-lab`), attached it to existing Study Tools `sample-size-confidence-interval` and `process-capability` (`91` tools unchanged) and Bench Practice protocol `experimental-design-and-governance-audit-triage` (`53` protocols unchanged), and corrected one raw-exponent hint (`1e5` → `100000`) in the deepened nuclear capstone bank.
+
+Integrated inventory: **116 courses, 2,183 lessons, 6,353 lesson objectives, 14,671 formative questions** (`6,712` numeric, `3,351` single_choice, `2,023` data_interpretation, `1,712` multiple_select, `401` structured across `115` courses, `209` symbolic across `92` courses, `207` graph across `91` courses, `56` file_upload), **9,232 retrieval cards, 703 cases, 1,311 source records**, `91` study tools, `53` bench protocols, `28` degree tracks, and `11` pathways.
+
+| Check | Result |
+| --- | --- |
+| `.venv/bin/python tools/validate_content.py` | PASS: 116 courses, 2,183 lessons, 14,671 questions, 9,232 cards, 703 cases; 0 errors, 0 warnings |
+| `.venv/bin/python tools/worked_arithmetic_audit.py --check` | PASS: 116 courses, 29,744 equations, 9,073 numeric keys, 17,036 hints, 13,490 tolerances in 54,770 texts; 0 findings |
+| `.venv/bin/python tools/assessment_candidates.py --check docs/ASSESSMENT_CANDIDATE_REPORT.md` | PASS (report regenerated) |
+| `.venv/bin/python tools/objective_coverage.py --check docs/COURSE_GAP_REPORT.md` and `docs/OBJECTIVE_COVERAGE_REPORT.md` | PASS: 116 packages, 2,183 lessons, 6,353 objectives, 14,671 practice items; 0 gaps |
+| `.venv/bin/python tools/settlement_contribution.py check` | PASS: frozen snapshot valid; live catalog deterministic (2,183 lessons) |
+| `.venv/bin/python -m pytest tests -q` | PASS: 13,774 passed, 1 skipped |
+| `cd backend && ../.venv/bin/python -m pytest -q` | PASS: 4,758 passed, 5 skipped |
+| `cd frontend && npm run lint && npm test -- --run && npm run build` (Node 24) | PASS: ESLint + Prettier clean; 38 test files / 790 tests passed; build passed |
+| `.venv/bin/python tools/check_security.py --bundle frontend/dist` | PASS: 5,128 source files, 0 findings |
+| `.venv/bin/ruff check backend tools tests` | PASS: all checks passed |
+
+All five developed packages remain partial, unreviewed and formative-only; measured workload, independent scientific review, graded release and university equivalence remain open gates.

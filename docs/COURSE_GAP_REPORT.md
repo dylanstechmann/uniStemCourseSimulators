@@ -28,7 +28,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | cellular-biomechanics | partial | 24 | 64 | 131 | 79 | 0 | 0 | 0 | 7 | 0 | 0 |
 | chemical-engineering-foundations | partial | 14 | 42 | 102 | 54 | 0 | 0 | 0 | 14 | 0 | 0 |
 | chemical-process-design-scale-up | partial | 14 | 42 | 102 | 54 | 0 | 0 | 0 | 14 | 0 | 0 |
-| chemical-reaction-engineering-catalysis-separations | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| chemical-reaction-engineering-catalysis-separations | partial | 19 | 57 | 142 | 88 | 0 | 0 | 0 | 7 | 0 | 0 |
 | circuits | partial | 29 | 84 | 158 | 99 | 0 | 0 | 0 | 5 | 0 | 0 |
 | circuits-1 | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | circuits-2 | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
@@ -36,7 +36,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | computational-mechanics-fem-cfd-multiphysics | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | computer-architecture-embedded-systems | partial | 16 | 48 | 114 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
 | computer-vision-perception-autonomous-robotics | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
-| construction-engineering | partial | 16 | 48 | 114 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
+| construction-engineering | partial | 18 | 54 | 138 | 84 | 0 | 0 | 0 | 7 | 0 | 0 |
 | cryobiology-biopreservation-low-temperature-biophysics | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | developmental-biology | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | differential-equations | partial | 25 | 68 | 152 | 86 | 0 | 0 | 0 | 4 | 0 | 0 |
@@ -78,7 +78,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | molecular-oncology | partial | 14 | 42 | 82 | 56 | 0 | 0 | 0 | 6 | 0 | 0 |
 | nanomedicine | partial | 17 | 51 | 120 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | nuclear-engineering | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
-| nuclear-systems-integration-capstone | partial | 8 | 24 | 52 | 40 | 0 | 0 | 0 | 6 | 0 | 0 |
+| nuclear-systems-integration-capstone | partial | 10 | 30 | 76 | 48 | 0 | 0 | 0 | 7 | 0 | 0 |
 | nuclear-thermal-hydraulics-materials | partial | 17 | 51 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | numerical-methods | partial | 19 | 57 | 141 | 88 | 0 | 0 | 0 | 6 | 0 | 0 |
 | operating-systems-realtime-distributed-lab-computing | partial | 16 | 48 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
@@ -95,7 +95,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | plasma-physics-fusion-vacuum-cryogenic-systems | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | polymer-science-hydrogels-biofabrication-3d-printing | partial | 16 | 48 | 120 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | power-electronics-motor-drives-actuation | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
-| power-systems-lab-energy | partial | 16 | 48 | 112 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
+| power-systems-lab-energy | partial | 18 | 54 | 136 | 84 | 0 | 0 | 0 | 7 | 0 | 0 |
 | precalculus | partial | 17 | 51 | 119 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | precision-manufacturing-open-hardware-fabrication | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | programming | partial | 28 | 78 | 145 | 93 | 0 | 0 | 0 | 5 | 0 | 0 |
@@ -117,12 +117,13 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | structural-design-site-systems | partial | 17 | 51 | 119 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | synthetic-biology-genetic-circuits | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | systems-pharmacology-pkpd-drug-metabolism | partial | 16 | 48 | 121 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| systems-reliability-safety-engineering | partial | 14 | 42 | 84 | 56 | 0 | 0 | 0 | 6 | 0 | 0 |
 | thermodynamics | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | tissue-engineered-drug-discovery | partial | 17 | 51 | 119 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | transport | partial | 25 | 68 | 150 | 85 | 0 | 0 | 0 | 7 | 0 | 0 |
 | water-resources-closed-loop-environmental-engineering | partial | 17 | 51 | 118 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 
-Totals: 115 packages, 2161 lessons, 6287 objectives, 14491 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 718 course outcomes that no lesson objective links to, 0 that no assessment lists.
+Totals: 116 packages, 2183 lessons, 6353 objectives, 14671 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 728 course outcomes that no lesson objective links to, 0 that no assessment lists.
 
 Each assessment with items lists the course outcomes its own items assess (item, then its tagged lesson objective,
 then that objective's outcome links), and `tools/validate_content.py` rejects an outcome that none of the

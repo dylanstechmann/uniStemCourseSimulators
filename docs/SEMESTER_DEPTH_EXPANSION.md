@@ -341,3 +341,15 @@ Wave 24 deepened five existing packages as parallel worktrees and integrated the
 - **`materials-science` `0.6.0`:** added lessons 15–16 (Bloch reciprocal space/tight-binding bands; p–n junction, diode and transistor physics) to the existing Modules 9/Period 9, reaching 16 lessons in 12 modules/14 periods, 48 objectives, 16 outcomes, 126 items, 62 cards and 6 cases; no new sources.
 
 Catalog totals after integration: 115 courses, 2,161 lessons, 14,491 formative questions, 9,144 retrieval cards, 697 self-assessment cases and 1,306 registry source records. All five packages remain partial, unreviewed and formative-only; measured workload, independent scientific review, graded release and university equivalence remain open gates.
+
+## Wave 25 reliability, nuclear, power, CRE and construction depth (2027-01-01)
+
+Wave 25 integrated five authored workstreams as parallel worktrees with `--no-ff` merges:
+
+- **`systems-reliability-safety-engineering` `0.1.0` (new):** 14 lessons in 7 modules, 42 objectives, 84 practice items (including 4 structured, 2 symbolic, 2 graph and 14 seeded items with 28 variants), 56 retrieval cards, 6 zero-point case prompts, four synthetic CSV tables, and a dry-lab project guide; five link-only NIST/MIT source records were added.
+- **`nuclear-systems-integration-capstone` `0.4.0`:** added lessons 9–10 (point kinetics/in-hour load following; control-rod worth and shutdown-margin evidence), reaching 10 lessons, 30 objectives, 76 items, 48 cards and 7 cases; no new sources.
+- **`power-systems-lab-energy` `0.4.0`:** added lessons 15–16 (unbalanced three-phase sequence load flow; grid-forming inverters and LCL fault ride-through), reaching 18 lessons, 54 objectives, 136 items, 84 cards and 6 cases; no new sources.
+- **`chemical-reaction-engineering-catalysis-separations` `0.3.0`:** added lessons 17–18 (cyclic adsorption PSA/TSA cyclic steady state; membrane gas separation modules/stage cut/area/purity and reactive-distillation boundary), reaching 19 lessons, 57 objectives, 142 items, 88 cards and 6 cases; no new sources.
+- **`construction-engineering` `0.5.0`:** added lessons 15–16 (deep foundations pile capacity/groups/downdrag; concrete proportioning/maturity/curing), reaching 18 lessons, 54 objectives, 138 items, 84 cards and 6 cases; no new sources.
+
+Catalog totals after integration: 116 courses, 2,183 lessons, 6,353 lesson objectives, 14,671 formative questions (401 structured across 115 courses, 209 symbolic across 92, 207 graph across 91), 9,232 retrieval cards, 703 self-assessment cases and 1,311 registry source records. All five packages remain partial, unreviewed and formative-only; measured workload, independent scientific review, graded release and university equivalence remain open gates.
