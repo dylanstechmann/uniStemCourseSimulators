@@ -59,7 +59,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | geroscience | 0.13.1 | partial | unreviewed | formative-only | 0 |
 | heat-mass-transfer | 0.4.1 | partial | unreviewed | formative-only | 0 |
 | hvac-cleanrooms-environmental-control | 0.2.1 | partial | unreviewed | formative-only | 0 |
-| immunology | 0.3.1 | partial | unreviewed | formative-only | 0 |
+| immunology | 0.4.0 | partial | unreviewed | formative-only | 0 |
 | instrumentation-and-sensors | 0.4.0 | partial | unreviewed | formative-only | 0 |
 | lab-biosafety | 0.5.0 | partial | unreviewed | formative-only | 0 |
 | lab-measurement | 0.5.0 | partial | unreviewed | formative-only | 0 |
@@ -68,7 +68,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | machine-learning-autonomous-science | 0.2.1 | partial | unreviewed | formative-only | 0 |
 | mass-spectrometry-proteomics-bioanalytical-instrumentation | 0.2.1 | partial | unreviewed | formative-only | 0 |
 | materials-engineering-fabrication | 0.6.0 | partial | unreviewed | formative-only | 0 |
-| materials-science | 0.5.1 | partial | unreviewed | formative-only | 0 |
+| materials-science | 0.6.0 | partial | unreviewed | formative-only | 0 |
 | mechanical-design | 0.4.0 | partial | unreviewed | formative-only | 0 |
 | mechanics-of-materials | 0.4.1 | partial | unreviewed | formative-only | 0 |
 | medicinal-chemistry | 0.4.1 | partial | unreviewed | formative-only | 0 |
@@ -82,7 +82,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | nuclear-engineering | 0.5.1 | partial | unreviewed | formative-only | 0 |
 | nuclear-systems-integration-capstone | 0.3.1 | partial | unreviewed | formative-only | 0 |
 | nuclear-thermal-hydraulics-materials | 0.5.1 | partial | unreviewed | formative-only | 0 |
-| numerical-methods | 0.4.0 | partial | unreviewed | formative-only | 0 |
+| numerical-methods | 0.5.0 | partial | unreviewed | formative-only | 0 |
 | operating-systems-realtime-distributed-lab-computing | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | optics-photonics-microscopy | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | optimal-control-state-estimation-robot-manipulation | 0.2.0 | partial | unreviewed | formative-only | 0 |
@@ -90,7 +90,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | organic-chemistry-2 | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | pcb-design-fabrication | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | pharmacology | 0.4.1 | partial | unreviewed | formative-only | 0 |
-| physical-chemistry | 0.4.1 | partial | unreviewed | formative-only | 0 |
+| physical-chemistry | 0.5.0 | partial | unreviewed | formative-only | 0 |
 | physics-em | 0.9.1 | partial | unreviewed | formative-only | 0 |
 | physics-mechanics | 0.8.1 | partial | unreviewed | formative-only | 0 |
 | physiology | 0.9.0 | partial | unreviewed | formative-only | 0 |
@@ -113,7 +113,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | signals-control | 0.7.1 | partial | unreviewed | formative-only | 0 |
 | statics | 0.4.0 | partial | unreviewed | formative-only | 0 |
 | statics-materials | 0.10.0 | partial | unreviewed | formative-only | 0 |
-| statistical-quantum-physics | 0.4.1 | partial | unreviewed | formative-only | 0 |
+| statistical-quantum-physics | 0.5.0 | partial | unreviewed | formative-only | 0 |
 | statistics | 0.11.0 | partial | unreviewed | formative-only | 0 |
 | stem-cell-biology | 0.4.0 | partial | unreviewed | formative-only | 0 |
 | structural-design-site-systems | 0.4.0 | partial | unreviewed | formative-only | 0 |

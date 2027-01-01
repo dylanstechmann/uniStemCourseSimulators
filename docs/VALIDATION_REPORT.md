@@ -7657,3 +7657,28 @@ Built on the Wave 22 head (`2b7d6773`), Wave 23 was authored as five parallel br
 | `tools/check_security.py --bundle frontend/dist` | PASS: **5,081 source files, 0 findings**. |
 
 These are agent-run automated verification checks, not independent subject-matter, quality-professional, regulatory, biosafety, or owner review. All `115` packages remain `partial`, `unreviewed`, and `formative-only`; no CLIA, GLP, FDA, accreditation or legal conclusion is made.
+
+## Wave 24 — Five-Course Quantitative Depth (`115` Total) (2027-01-01)
+
+Built on the Wave 23 head (`b35996e8`), Wave 24 was authored as five parallel branches on disjoint trees and integrated into `feat/wave24-statphys-pchem-immuno-numerics-materials` with sequential `--no-ff` merges (`023edec2`, `ffd761d8`, `c58c699c`, `3abcd0c8`, `6ae45d26`). The merged catalog stays at **115 partial packages** (`0` `catalog_only` nodes), with `28` degree tracks (`83` open-source projects), `11` pathways, `91` Study Tools across `9` lazy chunks, and `53` Bench Practice protocols across `15` lazy schematic chunks. Every package remains **`partial`, `unreviewed`, and `formative-only`**.
+
+- **Wave 24A (`statistical-quantum-physics` `0.4.1 → 0.5.0`):** Added lessons 18–19 (addition of angular momenta/Clebsch–Gordan coefficients; fine structure and Fermi's golden rule), reaching 19 modules/lessons, 57 objectives, 144 items, 88 cards and 6 cases, with one new link-only MIT OCW 8.06 comparator.
+- **Wave 24B (`physical-chemistry` `0.4.1 → 0.5.0`):** Added lessons 17–18 (polyatomic normal modes/symmetry; IR/Raman selection rules and depolarization), reaching 19 modules/lessons, 57 objectives, 144 items, 88 cards, 7 outcomes and 42 variants; no new sources.
+- **Wave 24C (`immunology` `0.3.1 → 0.4.0`):** Added lessons 16–17 (stochastic extinction/establishment; within-host viral escape and mutation-selection), reaching 18 modules/lessons, 54 objectives, 136 items, 84 cards, 7 outcomes and 50 variants; no new sources.
+- **Wave 24D (`numerical-methods` `0.4.0 → 0.5.0`):** Added lessons 17–18 (sparse elimination and fill; Arnoldi/GMRES), reaching 19 modules/lessons, 57 objectives, 141 items, 88 cards and 42 variants; no new sources.
+- **Wave 24E (`materials-science` `0.5.1 → 0.6.0`):** Added lessons 15–16 (Bloch reciprocal space/tight-binding bands; p–n junction, diode and transistor physics) to the existing Modules 9/Period 9, reaching 16 lessons in 12 modules/14 periods, 48 objectives, 16 outcomes, 126 items, 62 cards and 6 cases; no new sources.
+- **Integration resolution:** `content/sources/registry.json` grew from `1,305` to `1,306` unique link-only records by appending the single statphys fragment id; `mapped_courses` remains exactly `["statistical-quantum-physics"]`. All merges were conflict-free and `content/curriculum-map.json` needed no change (`115` packages, `28` tracks, `11` pathways). The new statphys practice bank used raw exponent notation in 51 learner-visible strings; these were rewritten to `×10ⁿ` form (and one 9-decimal mantissa rounded) so the catalog number-formatting guard stays green.
+- **Test binding:** Wave 20D/Wave 22D version pins were moved to the new versions, `EXPECTED_STRUCTURED_TOTAL` rose to `389`, and the backend repository pin now expects `materials-science` `0.6.0` with 16 lessons.
+
+| Actual command/check | Result |
+| --- | --- |
+| `tools/validate_content.py` | PASS: **115 courses, 2,161 lessons, 14,491 questions, 9,144 cards, 697 cases; 0 errors, 0 limitation/depth warnings**. |
+| `tools/worked_arithmetic_audit.py --check` | PASS: **115 courses, 29,491 equations, 8,919 numeric keys, 16,771 hints, 13,284 tolerances in 54,041 texts; 0 unexplained findings, 0 recorded exceptions, 0 stale exceptions**. |
+| `tools/objective_coverage.py --check docs/COURSE_GAP_REPORT.md`; same for `docs/OBJECTIVE_COVERAGE_REPORT.md`; `tools/assessment_candidates.py --check docs/ASSESSMENT_CANDIDATE_REPORT.md`; `tools/settlement_contribution.py check` | PASS (reports regenerated and drift-clean; frozen settlement snapshot valid; live catalog deterministic with 2,161 lessons). |
+| Full content pytest (`tests/content`) | PASS: **13,552 passed, 1 skipped, 0 failed**. |
+| Full backend pytest (`cd backend && ../.venv/bin/python -m pytest -q`) | PASS: **4,756 passed, 5 skipped, 0 failed** (all `115` courses, all authored keys and randomized variants, all `53` bench protocols). |
+| `ruff check backend tools tests` | PASS (`All checks passed!`). |
+| Frontend `npm run lint`, `npm run typecheck`, `npm test -- --run`, `npm run build` under Node `v24.24.0` | PASS: ESLint + Prettier + `tsc -b` clean; **38/38 test files, 790/790 Vitest tests passed**; Vite production build clean. |
+| `tools/check_security.py` | PASS: **5,091 source files, 0 findings**. |
+
+These are agent-run automated verification checks, not independent subject-matter, physics, chemistry, immunology, numerical-analysis, materials-science or owner review. All `115` packages remain `partial`, `unreviewed`, and `formative-only`.
