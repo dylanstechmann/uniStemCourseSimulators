@@ -1,4 +1,4 @@
-"""Electrical Power, Microgrids & Facility Energy Systems 0.3.0 validation, provenance, CSV & recalculations."""
+"""Electrical Power, Microgrids & Facility Energy Systems 0.4.0 validation, provenance, CSV & recalculations."""
 
 from __future__ import annotations
 
@@ -246,6 +246,60 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
             "",
         ),
         f"{CID}-15:feeder-rx-degeneracy": (0.600 / 0.400, ""),
+        f"{CID}-16:neutral-shift-voltage": (
+            abs(
+                60.0
+                + 40.0 * complex(-0.5, -math.sqrt(3.0) / 2.0)
+                + 20.0 * complex(-0.5, math.sqrt(3.0) / 2.0)
+            )
+            * 0.75,
+            "",
+        ),
+        f"{CID}-16:sequence-impedance-split": (
+            abs(complex(0.30 + 2 * 0.05, 0.80 + 2 * 0.30)),
+            "",
+        ),
+        f"{CID}-16:zero-sequence-current": (
+            abs(
+                60.0
+                + 40.0 * complex(-0.5, -math.sqrt(3.0) / 2.0)
+                + 20.0 * complex(-0.5, math.sqrt(3.0) / 2.0)
+            )
+            / 3.0,
+            "",
+        ),
+        f"{CID}-16:neutral-impedance-ceiling": (
+            20.0
+            / abs(
+                60.0
+                + 40.0 * complex(-0.5, -math.sqrt(3.0) / 2.0)
+                + 20.0 * complex(-0.5, math.sqrt(3.0) / 2.0)
+            ),
+            "",
+        ),
+        f"{CID}-16:neutral-shift-phase-voltage": (
+            math.hypot(277.13 - 22.50, 12.99),
+            "",
+        ),
+        f"{CID}-17:lcl-resonance-frequency": (
+            math.sqrt((2.0e-3 + 1.0e-3) / (2.0e-3 * 1.0e-3 * 12.0e-6)) / (2.0 * math.pi),
+            "",
+        ),
+        f"{CID}-17:lcl-damping-resistor": (
+            1.0
+            / (
+                3.0
+                * math.sqrt((2.0e-3 + 1.0e-3) / (2.0e-3 * 1.0e-3 * 12.0e-6))
+                * 12.0e-6
+            ),
+            "",
+        ),
+        f"{CID}-17:lcl-damping-loss": (3.0 * 40.0**2 * 2.485 / 1000.0, ""),
+        f"{CID}-17:frt-current-ceiling": (
+            1.20 * 250000.0 / (math.sqrt(3.0) * 480.0),
+            "",
+        ),
+        f"{CID}-17:frt-reactive-headroom": (math.sqrt(360.8**2 - 120.0**2), ""),
     }
 
 
@@ -298,6 +352,60 @@ def expected_variant_map() -> dict[str, tuple[float, str]]:
         f"{CID}-14:voltage-upgrade-loss-ratio": ((4.16 / 13.80) ** 2, ""),
         f"{CID}-15:identifiability-dpf-vs-thd": (
             math.sqrt((0.960 / 0.800) ** 2 - 1.0),
+            "",
+        ),
+        f"{CID}-16:neutral-shift-voltage": (
+            abs(
+                50.0
+                + 35.0 * complex(-0.5, -math.sqrt(3.0) / 2.0)
+                + 15.0 * complex(-0.5, math.sqrt(3.0) / 2.0)
+            )
+            * 0.60,
+            "",
+        ),
+        f"{CID}-16:sequence-impedance-split": (
+            abs(complex(0.24 + 2 * 0.04, 0.72 + 2 * 0.24)),
+            "",
+        ),
+        f"{CID}-16:zero-sequence-current": (
+            abs(
+                50.0
+                + 35.0 * complex(-0.5, -math.sqrt(3.0) / 2.0)
+                + 15.0 * complex(-0.5, math.sqrt(3.0) / 2.0)
+            )
+            / 3.0,
+            "",
+        ),
+        f"{CID}-16:neutral-impedance-ceiling": (
+            18.0
+            / abs(
+                50.0
+                + 35.0 * complex(-0.5, -math.sqrt(3.0) / 2.0)
+                + 15.0 * complex(-0.5, math.sqrt(3.0) / 2.0)
+            ),
+            "",
+        ),
+        f"{CID}-16:neutral-shift-phase-voltage": (
+            math.hypot(277.13 - 15.00, 10.39),
+            "",
+        ),
+        f"{CID}-17:lcl-resonance-frequency": (
+            math.sqrt((1.5e-3 + 0.75e-3) / (1.5e-3 * 0.75e-3 * 10.0e-6))
+            / (2.0 * math.pi),
+            "",
+        ),
+        f"{CID}-17:lcl-damping-resistor": (
+            1.0
+            / (
+                3.0
+                * math.sqrt((1.5e-3 + 0.75e-3) / (1.5e-3 * 0.75e-3 * 10.0e-6))
+                * 10.0e-6
+            ),
+            "",
+        ),
+        f"{CID}-17:lcl-damping-loss": (3.0 * 30.0**2 * 2.357 / 1000.0, ""),
+        f"{CID}-17:frt-current-ceiling": (
+            1.15 * 200000.0 / (math.sqrt(3.0) * 400.0),
             "",
         ),
     }
@@ -430,21 +538,43 @@ def expected_di_map() -> dict[str, dict[str, object]]:
             "loss_ratio": 0.60 / 0.40,
             "ident": "0",
         },
+        f"{CID}-16:unbalanced-sequence-table": {
+            "i_neutral_a": abs(
+                60.0
+                + 40.0 * complex(-0.5, -math.sqrt(3.0) / 2.0)
+                + 20.0 * complex(-0.5, math.sqrt(3.0) / 2.0)
+            ),
+            "v_neutral_v": abs(
+                60.0
+                + 40.0 * complex(-0.5, -math.sqrt(3.0) / 2.0)
+                + 20.0 * complex(-0.5, math.sqrt(3.0) / 2.0)
+            )
+            * 0.75,
+            "z0_mag_ohm": abs(complex(0.30 + 2 * 0.05, 0.80 + 2 * 0.30)),
+            "neutral_choice": "0",
+        },
+        f"{CID}-17:inverter-lcl-table": {
+            "f_res_hz": math.sqrt((2.0e-3 + 1.0e-3) / (2.0e-3 * 1.0e-3 * 12.0e-6))
+            / (2.0 * math.pi),
+            "damping_loss_kw": 3.0 * 40.0**2 * 2.485 / 1000.0,
+            "i_ceiling_a": 1.20 * 250000.0 / (math.sqrt(3.0) * 480.0),
+            "tradeoff_choice": "0",
+        },
     }
 
 
 def test_power_systems_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.1", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.4.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
     assert MANIFEST["prerequisites"]["course_ids"] == ["circuits-2", "physics-em", "thermodynamics"]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == []
-    assert len(MANIFEST["modules"]) == 16 and len(MANIFEST["duration"]["weeks"]) == 14
-    assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 48
-    assert len(BANK) == 112 and len(CARDS) == 76 and len(CASES) == 6
-    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") >= 2
-    assert sum(1 for q in BANK.values() if q["type"] == "graph") >= 2
+    assert len(MANIFEST["modules"]) == 18 and len(MANIFEST["duration"]["weeks"]) == 14
+    assert len(MANIFEST["outcomes"]) == 7 and len(MANIFEST["lesson_objectives"]) == 54
+    assert len(BANK) == 136 and len(CARDS) == 84 and len(CASES) == 6
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") >= 4
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") >= 3
     assert len({q["type"] for q in BANK.values()}) >= 4
     assert {qid for qid, q in BANK.items() if q["type"] == "numeric"} == set(expected_numeric_map())
     lesson_qids = {
@@ -465,11 +595,11 @@ def test_power_systems_package_structure_provenance_and_exclusions():
         assert sum(BANK[qid]["points"] for qid in assess["question_ids"]) == assess["points"]
 
     variant_items = [q for q in BANK.values() if q.get("randomization", {}).get("seeded")]
-    assert len(variant_items) == 15
+    assert len(variant_items) == 24
     assert all(q["randomization"]["generator_id"] == "authored-variants-v1" for q in variant_items)
 
     assert SOURCE_MAP["course_id"] == CID
-    assert len(SOURCE_MAP["modules"]) == 16
+    assert len(SOURCE_MAP["modules"]) == 18
     used_sources = {sid for m in SOURCE_MAP["modules"] for sid in m["source_ids"]}
     assert used_sources == EXPECTED_SOURCES
     assert all(m["original_content"] is True for m in SOURCE_MAP["modules"])
@@ -655,6 +785,16 @@ def test_power_systems_symbolic_and_graph_items_grade():
             "(E_usable / P_load) * eta_inv",
             "E_usable / (eta_inv * P_load)",
         ),
+        (
+            f"{CID}-16:symbolic-zero-sequence-current",
+            "I_a / 3 + I_b / 3 + I_c / 3",
+            "(I_a + I_b - I_c) / 3",
+        ),
+        (
+            f"{CID}-17:symbolic-lcl-damping-loss",
+            "I_rms^2 * R_d * 3",
+            "3 * I_rms * R_d",
+        ),
     ]
     for qid, equiv, wrong in symbolic_cases:
         item = BANK[qid]
@@ -666,6 +806,7 @@ def test_power_systems_symbolic_and_graph_items_grade():
     for qid in (
         f"{CID}-7:graph-inverter-fp-droop-curve",
         f"{CID}-8:graph-battery-ohmic-loss-scaling",
+        f"{CID}-17:graph-lcl-damping-loss-scaling",
     ):
         item = BANK[qid]
         assert item["type"] == "graph"

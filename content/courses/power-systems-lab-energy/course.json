@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "id": "power-systems-lab-energy",
   "title": "Electrical Power, Microgrids & Facility Energy Systems",
-  "description": "Quantitative electrical power, power-electronics, solar-plus-storage microgrid dispatch, protection coordination, power quality, and facility CHP thermal-energy recovery modeling across synthetic networks. Original, unreviewed, and formative-only.",
+  "description": "Quantitative electrical power, power-electronics, solar-plus-storage microgrid dispatch, protection coordination, power quality, unbalanced sequence-network load flow with neutral shift, grid-forming and grid-following inverter control with LCL resonance damping, fault-ride-through screening logic, and facility CHP thermal-energy recovery modeling across synthetic networks. Original, unreviewed, and formative-only.",
   "domain": "Electrical engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -16,7 +16,8 @@
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Electrical Power, Microgrids & Facility Energy Systems course package across 14 proposed weeks (16 modules/lessons, 96 practice items with seeded authored-variants-v1 variants, 64 retrieval cards, 1 synthetic CSV virtual lab, 1 optional integrative microgrid energy-budget project guide with rehearsal CSV and candidate CSV, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
       "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-11 and 12/lesson 13) to MIT 6.061 / 6.334 / 2.60J quantitative derivation rigor with step-by-step first-principles KaTeX proofs, quantitative scaling/regime tables, and model-breakdown confounders; added 12 derivation-level numeric practice items (96 -> 108 total, preserving 15 authored-variants-v1 items), 12 retrieval cards (64 -> 76 total), and a deepened quantitative power-systems-lab-energy:case rubric while preserving partial, unreviewed, formative-only status and null workload.",
-      "2026-12-24 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on balanced feeder voltage-drop ratio and microgrid storage autonomy duration; 2 interactive SVG coordinate-graph checks on inverter f-P droop scaling and Thevenin battery quadratic I²R heating loss; 108 -> 112 items) while preserving partial, unreviewed, formative-only status and non-licensing/non-operational scope exclusions."
+      "2026-12-24 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on balanced feeder voltage-drop ratio and microgrid storage autonomy duration; 2 interactive SVG coordinate-graph checks on inverter f-P droop scaling and Thevenin battery quadratic I²R heating loss; 108 -> 112 items) while preserving partial, unreviewed, formative-only status and non-licensing/non-operational scope exclusions.",
+      "2027-01-01 (0.4.0): Added two bounded lessons, power-systems-lab-energy-16 (unbalanced three-phase systems and sequence-network load flow with neutral shift) and power-systems-lab-energy-17 (grid-forming versus grid-following inverter control, LCL resonance damping, and fault-ride-through screening evidence logic), with 6 new objectives mapped to new outcome power-systems-lab-energy-outcome-7, 24 new practice items (112 -> 136, including two structured, two symbolic, and one graph item plus 9 seeded authored-variants-v1 variants across 9 randomized items; 15 -> 24 variants), and 8 new retrieval cards (76 -> 84). Remains partial, unreviewed, formative-only, with null workload and no grid-code compliance, interconnection approval, or licensing claims."
     ]
   },
   "prerequisites": {
@@ -64,6 +65,11 @@
       "id": "power-systems-lab-energy-outcome-6",
       "description": "Evaluate coupled microgrid energy-budget, CHP thermal-recovery, and fault-margin architectures while separating algebraic model identifiability from licensing or energized operations.",
       "bloom": "create"
+    },
+    {
+      "id": "power-systems-lab-energy-outcome-7",
+      "description": "Analyze unbalanced three-phase networks with symmetric components and neutral-shift bounds, and evaluate grid-forming versus grid-following inverter control, LCL resonance damping, and fault-ride-through screening evidence without compliance claims.",
+      "bloom": "analyze"
     }
   ],
   "lesson_objectives": [
@@ -450,6 +456,54 @@
       "course_outcome_ids": [
         "power-systems-lab-energy-outcome-6"
       ]
+    },
+    {
+      "id": "power-systems-lab-energy-16-objective-1",
+      "description": "Derive Fortescue sequence components and phase-to-sequence impedance relations for unbalanced three-phase networks.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "power-systems-lab-energy-outcome-7"
+      ]
+    },
+    {
+      "id": "power-systems-lab-energy-16-objective-2",
+      "description": "Compute neutral displacement voltage and neutral impedance ceilings for four-wire wye feeders carrying unbalanced currents.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "power-systems-lab-energy-outcome-7"
+      ]
+    },
+    {
+      "id": "power-systems-lab-energy-16-objective-3",
+      "description": "Apply bounded neutral conductor and voltage screening while documenting synthetic-model and non-operational limits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "power-systems-lab-energy-outcome-7"
+      ]
+    },
+    {
+      "id": "power-systems-lab-energy-17-objective-1",
+      "description": "Compare grid-forming and grid-following inverter control-loop roles during normal operation and voltage dips.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "power-systems-lab-energy-outcome-7"
+      ]
+    },
+    {
+      "id": "power-systems-lab-energy-17-objective-2",
+      "description": "Calculate LCL filter resonant frequency, passive damping resistance, and damping-loss trade-offs.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "power-systems-lab-energy-outcome-7"
+      ]
+    },
+    {
+      "id": "power-systems-lab-energy-17-objective-3",
+      "description": "Evaluate fault-ride-through screening evidence logic while separating synthetic analysis from grid-code compliance and interconnection approval.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "power-systems-lab-energy-outcome-7"
+      ]
     }
   ],
   "duration": {
@@ -590,14 +644,18 @@
       },
       {
         "week": 14,
-        "title": "Coupled sizing trade-offs & model-identifiability case analysis",
+        "title": "Coupled sizing trade-offs, unbalanced sequence-network load flow, GFM/GFL LCL and FRT screening, and model-identifiability case analysis",
         "lesson_ids": [
           "power-systems-lab-energy-14",
-          "power-systems-lab-energy-15"
+          "power-systems-lab-energy-15",
+          "power-systems-lab-energy-16",
+          "power-systems-lab-energy-17"
         ],
         "assessment_ids": [
           "power-systems-lab-energy-14-practice",
           "power-systems-lab-energy-15-practice",
+          "power-systems-lab-energy-16-practice",
+          "power-systems-lab-energy-17-practice",
           "power-systems-lab-energy-integrative-project",
           "power-systems-lab-energy-case"
         ]
@@ -1200,6 +1258,88 @@
           ]
         }
       ]
+    },
+    {
+      "id": "power-systems-lab-energy-module-17",
+      "title": "Unbalanced Three-Phase Systems and Sequence-Network Load Flow with Neutral Shift",
+      "source_ids": [
+        "pwrgrid-mit-ocw-6-061-spring-2011-calendar",
+        "pwrgrid-mit-ocw-6-061-spring-2011-readings"
+      ],
+      "lessons": [
+        {
+          "id": "power-systems-lab-energy-16",
+          "title": "Unbalanced Three-Phase Systems and Sequence-Network Load Flow with Neutral Shift",
+          "reading": "modules/15-unbalanced-three-phase-sequence-load-flow.md",
+          "objectives": [
+            "power-systems-lab-energy-16-objective-1",
+            "power-systems-lab-energy-16-objective-2",
+            "power-systems-lab-energy-16-objective-3"
+          ],
+          "worked_example": "Synthetic 480.0 V four-wire wye feeder SynthUnbal-16 with I_a = 60.0∠0° A, I_b = 40.0∠-120° A, and I_c = 20.0∠120° A has phasor sum 30.00 - j17.32 A (|I_N| = 34.64 A, |I_0| = 11.55 A). With Z_N = 0.75 ohm, neutral displacement is |V_N| = 25.98 V and phase-a load voltage falls to 254.96 V; Z_s = 0.30 + j0.80 ohm and Z_m = 0.05 + j0.30 ohm give |Z_0| = 1.456 ohm and |Z_1| = 0.559 ohm, while a 20.0 V displacement bound caps Z_N at 0.577 ohm.",
+          "question_ids": [
+            "power-systems-lab-energy-16:neutral-shift-voltage",
+            "power-systems-lab-energy-16:sequence-impedance-split",
+            "power-systems-lab-energy-16:zero-sequence-current",
+            "power-systems-lab-energy-16:neutral-impedance-ceiling",
+            "power-systems-lab-energy-16:unbalanced-sequence-table",
+            "power-systems-lab-energy-16:sequence-neutral-principles",
+            "power-systems-lab-energy-16:neutral-displacement-concept",
+            "power-systems-lab-energy-16:sequence-network-screening-audit",
+            "power-systems-lab-energy-16:symbolic-zero-sequence-current",
+            "power-systems-lab-energy-16:neutral-conductor-screening-bound",
+            "power-systems-lab-energy-16:neutral-shift-facts",
+            "power-systems-lab-energy-16:neutral-shift-phase-voltage"
+          ],
+          "card_ids": [
+            "power-systems-lab-energy-16-card-1",
+            "power-systems-lab-energy-16-card-2",
+            "power-systems-lab-energy-16-card-3",
+            "power-systems-lab-energy-16-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "power-systems-lab-energy-module-18",
+      "title": "Grid-Forming vs Grid-Following Inverters, LCL Resonance Damping, and Fault-Ride-Through Screening",
+      "source_ids": [
+        "pwrgrid-mit-ocw-6-334-spring-2007-syllabus",
+        "pwrgrid-mit-ocw-6-334-spring-2007-calendar"
+      ],
+      "lessons": [
+        {
+          "id": "power-systems-lab-energy-17",
+          "title": "Grid-Forming vs Grid-Following Inverters, LCL Resonance Damping, and Fault-Ride-Through Screening",
+          "reading": "modules/16-grid-forming-inverters-lcl-fault-ride-through.md",
+          "objectives": [
+            "power-systems-lab-energy-17-objective-1",
+            "power-systems-lab-energy-17-objective-2",
+            "power-systems-lab-energy-17-objective-3"
+          ],
+          "worked_example": "Synthetic inverter SynthInv-17 with L_1 = 2.0 mH, L_2 = 1.0 mH, and C_f = 12.0 uF has omega_res = 11180 rad/s (f_res = 1779 Hz), Z_0 = 7.454 ohm, and passive damping resistance R_d = 2.485 ohm; at I_rms = 40.0 A the three-phase damping loss is 11.93 kW. For a 250 kVA, 480 V unit with 1.20 pu current ceiling, I_max = 360.8 A and I_p = 120.0 A leaves I_q,max = 340.3 A of reactive headroom.",
+          "question_ids": [
+            "power-systems-lab-energy-17:lcl-resonance-frequency",
+            "power-systems-lab-energy-17:lcl-damping-resistor",
+            "power-systems-lab-energy-17:lcl-damping-loss",
+            "power-systems-lab-energy-17:frt-current-ceiling",
+            "power-systems-lab-energy-17:frt-reactive-headroom",
+            "power-systems-lab-energy-17:inverter-lcl-table",
+            "power-systems-lab-energy-17:gfm-gfl-control-principles",
+            "power-systems-lab-energy-17:frt-evidence-logic-concept",
+            "power-systems-lab-energy-17:gfm-frt-screening-audit",
+            "power-systems-lab-energy-17:symbolic-lcl-damping-loss",
+            "power-systems-lab-energy-17:graph-lcl-damping-loss-scaling",
+            "power-systems-lab-energy-17:gfm-passivity-tradeoff-concept"
+          ],
+          "card_ids": [
+            "power-systems-lab-energy-17-card-1",
+            "power-systems-lab-energy-17-card-2",
+            "power-systems-lab-energy-17-card-3",
+            "power-systems-lab-energy-17-card-4"
+          ]
+        }
+      ]
     }
   ],
   "assessments": [
@@ -1608,6 +1748,64 @@
       "objective_ids": [],
       "question_ids": [],
       "points": 0
+    },
+    {
+      "id": "power-systems-lab-energy-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Unbalanced Three-Phase Systems and Sequence-Network Load Flow with Neutral Shift practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "power-systems-lab-energy-16-objective-1",
+        "power-systems-lab-energy-16-objective-2",
+        "power-systems-lab-energy-16-objective-3",
+        "power-systems-lab-energy-outcome-7"
+      ],
+      "question_ids": [
+        "power-systems-lab-energy-16:neutral-shift-voltage",
+        "power-systems-lab-energy-16:sequence-impedance-split",
+        "power-systems-lab-energy-16:zero-sequence-current",
+        "power-systems-lab-energy-16:neutral-impedance-ceiling",
+        "power-systems-lab-energy-16:unbalanced-sequence-table",
+        "power-systems-lab-energy-16:sequence-neutral-principles",
+        "power-systems-lab-energy-16:neutral-displacement-concept",
+        "power-systems-lab-energy-16:sequence-network-screening-audit",
+        "power-systems-lab-energy-16:symbolic-zero-sequence-current",
+        "power-systems-lab-energy-16:neutral-conductor-screening-bound",
+        "power-systems-lab-energy-16:neutral-shift-facts",
+        "power-systems-lab-energy-16:neutral-shift-phase-voltage"
+      ],
+      "points": 18
+    },
+    {
+      "id": "power-systems-lab-energy-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Grid-Forming vs Grid-Following Inverters, LCL Resonance Damping, and Fault-Ride-Through Screening practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "power-systems-lab-energy-17-objective-1",
+        "power-systems-lab-energy-17-objective-2",
+        "power-systems-lab-energy-17-objective-3",
+        "power-systems-lab-energy-outcome-7"
+      ],
+      "question_ids": [
+        "power-systems-lab-energy-17:lcl-resonance-frequency",
+        "power-systems-lab-energy-17:lcl-damping-resistor",
+        "power-systems-lab-energy-17:lcl-damping-loss",
+        "power-systems-lab-energy-17:frt-current-ceiling",
+        "power-systems-lab-energy-17:frt-reactive-headroom",
+        "power-systems-lab-energy-17:inverter-lcl-table",
+        "power-systems-lab-energy-17:gfm-gfl-control-principles",
+        "power-systems-lab-energy-17:frt-evidence-logic-concept",
+        "power-systems-lab-energy-17:gfm-frt-screening-audit",
+        "power-systems-lab-energy-17:symbolic-lcl-damping-loss",
+        "power-systems-lab-energy-17:graph-lcl-damping-loss-scaling",
+        "power-systems-lab-energy-17:gfm-passivity-tradeoff-concept"
+      ],
+      "points": 19
     }
   ],
   "grading_policy": {
@@ -1663,12 +1861,17 @@
       "version": "0.3.1",
       "date": "2026-12-28",
       "summary": "Catalog-wide worked-solution arithmetic, rounding, drafting-text, hint, and numeric-tolerance integrity pass verified by tools/worked_arithmetic_audit.py. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.4.0",
+      "date": "2027-01-01",
+      "summary": "Added two bounded lessons: power-systems-lab-energy-16 (unbalanced three-phase systems, Fortescue symmetrical components, phase/sequence impedance, neutral displacement arithmetic, and bounded neutral screening) and power-systems-lab-energy-17 (grid-forming vs grid-following inverter control roles, LCL resonance and passive damping trade-offs, and fault-ride-through evidence logic). Added 6 objectives mapped to outcome-7, 24 practice items (112 -> 136, including 2 structured, 2 symbolic, and 1 graph item plus 9 seeded authored-variants-v1 variants), and 8 retrieval cards (76 -> 84). Remains partial, unreviewed, formative-only, with null workload and no grid-code compliance, interconnection approval, licensing, or energized-operation claims."
     }
   ],
   "limitations": [
     "Partial, unreviewed, formative-only course package with unmeasured workload (null).",
     "All feeders, transformers, converters, fault levels, PV/battery profiles, and CHP units are synthetic teaching models.",
-    "Provides no electrical licensing or PE stamp, utility interconnection approval, energized switching/commissioning SOP, commercial tariff/market-trading advice, or clinical/regulatory claim."
+    "Provides no electrical licensing or PE stamp, utility interconnection approval, grid-code compliance certification, energized switching/commissioning SOP, commercial tariff/market-trading advice, or clinical/regulatory claim."
   ],
   "intentionally_omitted": [
     "Electrical licensing, Professional Engineer (PE) sign-offs, NEC/IEEE/UL compliance certification, and utility interconnection filings.",

@@ -5626,6 +5626,1360 @@
           "2026-12-24 (0.3.0): Original synthetic power systems interactive graph item authored with AI assistance; no external dataset imported."
         ]
       }
+    },
+    {
+      "id": "power-systems-lab-energy-16:neutral-shift-voltage",
+      "type": "numeric",
+      "prompt": "Unbalanced 480.0 V four-wire wye feeder SynthUnbal-16A carries phase currents I_a = 60.0∠0° A, I_b = 40.0∠-120° A, and I_c = 20.0∠120° A. The neutral return has impedance Z_N = 0.75 ohm. Compute the neutral displacement voltage magnitude |V_N| in volts. Enter the bare number in volts.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 25.980762113533157,
+        "unit": "",
+        "tolerance": 0.3,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum the three phase-current phasors to get |I_N| = |I_a + I_b + I_c|, then multiply by Z_N.",
+        "solution": "Phasor sum = 30.00 - j17.32 A with magnitude 34.64 A, so |V_N| = 34.64 * 0.75 = 25.98 V.",
+        "lesson_ids": [
+          "power-systems-lab-energy-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Unbalanced 480.0 V four-wire wye feeder SynthUnbal-16A-V1 carries phase currents I_a = 50.0∠0° A, I_b = 35.0∠-120° A, and I_c = 15.0∠120° A. The neutral return has impedance Z_N = 0.60 ohm. Compute the neutral displacement voltage magnitude |V_N| in volts. Enter the bare number in volts.",
+            "solution_spec": {
+              "answer": 18.248287590894655,
+              "unit": "",
+              "tolerance": 0.3,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Sum the three phase-current phasors to get |I_N| = |I_a + I_b + I_c|, then multiply by Z_N.",
+              "solution": "Phasor sum magnitude is 30.41 A, so |V_N| = 30.41 * 0.60 = 18.25 V."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-16:sequence-impedance-split",
+      "type": "numeric",
+      "prompt": "Transposed synthetic feeder SynthUnbal-16B has per-phase self-impedance Z_s = 0.30 + j0.80 ohm and mutual impedance Z_m = 0.05 + j0.30 ohm. Compute the zero-sequence impedance magnitude |Z_0| in ohms using Z_0 = Z_s + 2*Z_m. Enter the bare number in ohms.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.4560219778561037,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Combine real and imaginary parts separately: Z_0 = Z_s + 2*Z_m, then take the modulus.",
+        "solution": "Z_0 = (0.30 + 2*0.05) + j(0.80 + 2*0.30) = 0.40 + j1.40 ohm, so |Z_0| = sqrt(0.40^2 + 1.40^2) = 1.456 ohm.",
+        "lesson_ids": [
+          "power-systems-lab-energy-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Transposed synthetic feeder SynthUnbal-16B-V1 has per-phase self-impedance Z_s = 0.24 + j0.72 ohm and mutual impedance Z_m = 0.04 + j0.24 ohm. Compute the zero-sequence impedance magnitude |Z_0| in ohms using Z_0 = Z_s + 2*Z_m. Enter the bare number in ohms.",
+            "solution_spec": {
+              "answer": 1.2419339757008019,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Combine real and imaginary parts separately: Z_0 = Z_s + 2*Z_m, then take the modulus.",
+              "solution": "Z_0 = 0.32 + j1.20 ohm, so |Z_0| = sqrt(0.32^2 + 1.20^2) = 1.242 ohm."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-16:zero-sequence-current",
+      "type": "numeric",
+      "prompt": "Unbalanced four-wire feeder SynthUnbal-16C carries phase currents I_a = 60.0∠0° A, I_b = 40.0∠-120° A, and I_c = 20.0∠120° A. Using Fortescue's transform I_0 = (I_a + I_b + I_c)/3, compute the zero-sequence current magnitude |I_0| in amperes. Enter the bare number in A.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 11.547005383792515,
+        "unit": "",
+        "tolerance": 0.15,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum the three current phasors first, take the magnitude, and divide by 3.",
+        "solution": "The phasor sum has magnitude 34.64 A, so |I_0| = 34.64 / 3 = 11.55 A.",
+        "lesson_ids": [
+          "power-systems-lab-energy-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Unbalanced four-wire feeder SynthUnbal-16C-V1 carries phase currents I_a = 50.0∠0° A, I_b = 35.0∠-120° A, and I_c = 15.0∠120° A. Using Fortescue's transform I_0 = (I_a + I_b + I_c)/3, compute the zero-sequence current magnitude |I_0| in amperes. Enter the bare number in A.",
+            "solution_spec": {
+              "answer": 10.137937550497032,
+              "unit": "",
+              "tolerance": 0.15,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Sum the three current phasors first, take the magnitude, and divide by 3.",
+              "solution": "The phasor sum has magnitude 30.41 A, so |I_0| = 30.41 / 3 = 10.14 A."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-16:neutral-impedance-ceiling",
+      "type": "numeric",
+      "prompt": "Unbalanced synthetic feeder SynthUnbal-16D has phase currents I_a = 60.0∠0° A, I_b = 40.0∠-120° A, and I_c = 20.0∠120° A. Compute the maximum allowable neutral impedance Z_N,max in ohms so neutral displacement stays within |V_N| <= 20.0 V, using Z_N,max = 20.0 / |I_a + I_b + I_c|. Enter the bare number in ohms.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.5773502691896258,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First compute |I_N| = |I_a + I_b + I_c|, then divide the 20.0 V displacement bound by that current magnitude.",
+        "solution": "The neutral current magnitude is 34.64 A, so Z_N,max = 20.0 / 34.64 = 0.577 ohm.",
+        "lesson_ids": [
+          "power-systems-lab-energy-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Unbalanced synthetic feeder SynthUnbal-16D-V1 has phase currents I_a = 50.0∠0° A, I_b = 35.0∠-120° A, and I_c = 15.0∠120° A. Compute the maximum allowable neutral impedance Z_N,max in ohms so neutral displacement stays within |V_N| <= 18.0 V, using Z_N,max = 18.0 / |I_a + I_b + I_c|. Enter the bare number in ohms.",
+            "solution_spec": {
+              "answer": 0.5918363542992863,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "First compute |I_N| = |I_a + I_b + I_c|, then divide the 18.0 V displacement bound by that current magnitude.",
+              "solution": "The neutral current magnitude is 30.41 A, so Z_N,max = 18.0 / 30.41 = 0.592 ohm."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-16:unbalanced-sequence-table",
+      "type": "data_interpretation",
+      "prompt": "Synthetic 480.0 V four-wire wye feeder SynthUnbal-16E carries unbalanced currents I_a = 60.0∠0° A, I_b = 40.0∠-120° A, and I_c = 20.0∠120° A through neutral impedance Z_N = 0.75 ohm. Per-phase line data are self-impedance Z_s = 0.30 + j0.80 ohm and mutual impedance Z_m = 0.05 + j0.30 ohm. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "power-systems-lab-energy-16-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "i_neutral_a",
+          "type": "numeric",
+          "prompt": "Neutral current magnitude |I_N| = |I_a + I_b + I_c| in A.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "v_neutral_v",
+          "type": "numeric",
+          "prompt": "Neutral displacement voltage magnitude |V_N| = |I_N| * Z_N in V.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "z0_mag_ohm",
+          "type": "numeric",
+          "prompt": "Zero-sequence impedance magnitude |Z_0| = |Z_s + 2*Z_m| in ohms.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "neutral_choice",
+          "type": "single_choice",
+          "prompt": "Which statement best explains why a blown neutral fuse can produce severe phase overvoltage on one phase?",
+          "options": [
+            "With the neutral return open, the neutral point is free to shift to satisfy KCL, so phase-to-neutral voltages can rise well above nominal.",
+            "Zero-sequence current increases to infinity through the open neutral.",
+            "Positive-sequence current disappears from the feeder."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "i_neutral_a",
+            "type": "numeric",
+            "answer": 34.64101615137754,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "v_neutral_v",
+            "type": "numeric",
+            "answer": 25.980762113533157,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "z0_mag_ohm",
+            "type": "numeric",
+            "answer": 1.4560219778561037,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "neutral_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute the phasor sum for I_N, multiply by Z_N, form Z_0 = Z_s + 2*Z_m, and check the neutral-fuse consequence.",
+        "solution": "|I_N| = 34.64 A, |V_N| = 25.98 V, and |Z_0| = 1.456 ohm; an open neutral lets the neutral point float and shifts phase voltages.",
+        "lesson_ids": [
+          "power-systems-lab-energy-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-16:sequence-neutral-principles",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about unbalanced three-phase systems and sequence networks.",
+      "options": [
+        "For a transposed line with self-impedance Z_s and mutual impedance Z_m, the zero-sequence impedance is Z_0 = Z_s + 2*Z_m.",
+        "Zero-sequence current I_a0 = (I_a + I_b + I_c)/3 requires a neutral or ground return path to flow.",
+        "Neutral displacement in a four-wire wye feeder can raise one phase-to-neutral voltage while lowering another even when source line-to-line voltages are balanced.",
+        "A balanced three-phase load always carries nonzero zero-sequence current because the three phase currents sum to 3*I_1."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall Z_0 = Z_s + 2*Z_m, the zero-sequence return-path requirement, and the meaning of neutral shift.",
+        "solution": "Statements 0, 1, and 2 are correct; balanced positive-sequence currents sum to zero, so zero-sequence current vanishes.",
+        "lesson_ids": [
+          "power-systems-lab-energy-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-16:neutral-displacement-concept",
+      "type": "single_choice",
+      "prompt": "In a four-wire wye feeder with unbalanced phase currents, what causes neutral displacement |V_N| > 0 at the load neutral?",
+      "options": [
+        "The nonzero phasor sum of the phase currents returns through the finite neutral impedance Z_N, creating a voltage drop |V_N| = |I_N| * Z_N.",
+        "Positive-sequence current circulates only inside a delta winding and has no neutral path.",
+        "Balanced positive-sequence current always sums to 3*I_1 in the neutral.",
+        "Neutral impedance has no effect because the source phase voltages are balanced."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply KCL at the load neutral node and relate neutral current to the neutral impedance voltage drop.",
+        "solution": "Unbalanced phase currents sum to a nonzero neutral current that drops across Z_N, shifting the neutral potential.",
+        "lesson_ids": [
+          "power-systems-lab-energy-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-16:sequence-network-screening-audit",
+      "type": "structured",
+      "prompt": "Evaluate two sequence-network and neutral-shift screening questions.",
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-16-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "zero_seq_path",
+          "type": "single_choice",
+          "prompt": "Which sequence component is blocked by an ungrounded wye-connected load with no neutral conductor?",
+          "options": [
+            "Zero sequence, because I_0 = (I_a + I_b + I_c)/3 requires a neutral or ground return path.",
+            "Positive sequence only.",
+            "Negative sequence only."
+          ],
+          "points": 1
+        },
+        {
+          "id": "neutral_open",
+          "type": "single_choice",
+          "prompt": "If the neutral conductor opens while unbalanced phase loads remain energized, what happens to neutral displacement in the bounded synthetic model?",
+          "options": [
+            "It becomes unbounded until load impedances and phase voltages rebalance at a floating neutral point.",
+            "It drops to exactly zero because I_N = 0.",
+            "It equals the positive-sequence current divided by 3."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "zero_seq_path",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "neutral_open",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "zero_seq_path",
+            "criterion": "Identifies that zero-sequence current needs a neutral or ground return path.",
+            "points": 1,
+            "evidence": [
+              "An ungrounded wye blocks the co-phasal zero-sequence sum from returning."
+            ]
+          },
+          {
+            "id": "neutral_open",
+            "criterion": "Recognizes floating-neutral voltage shift when the neutral return opens.",
+            "points": 1,
+            "evidence": [
+              "With the neutral path open, KCL forces the neutral node to float and rebalance across the unequal loads."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check zero-sequence return-path requirements and the consequence of an open neutral.",
+        "solution": "Zero sequence requires a return path, and an open neutral forces a floating neutral point that shifts phase voltages.",
+        "lesson_ids": [
+          "power-systems-lab-energy-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-16:symbolic-zero-sequence-current",
+      "type": "symbolic",
+      "prompt": "In a synthetic unbalanced three-phase system, enter a symbolic expression for the phase-a zero-sequence current I_0 in terms of the three phase currents I_a, I_b, and I_c using Fortescue's transform I_0 = (I_a + I_b + I_c)/3.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-16-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "(I_a + I_b + I_c) / 3",
+        "variables": [
+          "I_a",
+          "I_b",
+          "I_c"
+        ],
+        "assumptions": {
+          "I_a": {
+            "positive": true
+          },
+          "I_b": {
+            "positive": true
+          },
+          "I_c": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Apply the first row of the inverse Fortescue matrix and divide the phase-current sum by three.",
+        "solution": "Fortescue's inverse row 1 gives I_0 = (I_a + I_b + I_c)/3.",
+        "lesson_ids": [
+          "power-systems-lab-energy-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-16:neutral-conductor-screening-bound",
+      "type": "single_choice",
+      "prompt": "A synthetic four-wire feeder must keep neutral displacement |V_N| <= 15.0 V while carrying neutral current magnitude 30.0 A. Which maximum neutral return impedance satisfies the voltage screen?",
+      "options": [
+        "0.500 ohm",
+        "2.000 ohm",
+        "0.050 ohm",
+        "450 ohm"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Use Z_N,max = DeltaV_max / |I_N|.",
+        "solution": "Z_N,max = 15.0 / 30.0 = 0.500 ohm.",
+        "lesson_ids": [
+          "power-systems-lab-energy-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-16:neutral-shift-facts",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about neutral displacement screening and sequence impedance.",
+      "options": [
+        "For fixed neutral current, the maximum neutral impedance allowed by a displacement-voltage bound scales as Z_N,max = DeltaV_max / |I_N|.",
+        "In a balanced four-wire wye system, neutral current is zero at the fundamental frequency even though each phase carries load current.",
+        "Zero-sequence impedance Z_0 commonly exceeds positive-sequence impedance Z_1 because zero-sequence current includes a ground-return path.",
+        "Sequence networks remain independent at an unbalanced fault or open-phase point because the transformation decouples the fault boundary condition."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the neutral impedance ceiling, balanced phasor cancellation, and the ground-return contribution to Z_0.",
+        "solution": "Statements 0, 1, and 2 are correct; unbalanced points reconnect sequence networks through fault boundary conditions.",
+        "lesson_ids": [
+          "power-systems-lab-energy-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-16:neutral-shift-phase-voltage",
+      "type": "numeric",
+      "prompt": "Unbalanced 480.0 V wye feeder SynthUnbal-16F has source phase-a voltage V_a = 277.13∠0° V and neutral displacement V_n = 22.50 - j12.99 V. Compute the load phase-a voltage magnitude |V_a - V_n| in volts. Enter the bare number in volts.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 254.96112840980288,
+        "unit": "",
+        "tolerance": 0.3,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Subtract the neutral displacement phasor from V_a component by component, then take the magnitude.",
+        "solution": "V_a - V_n = 254.63 + j12.99 V, so |V_a - V_n| = 254.96 V.",
+        "lesson_ids": [
+          "power-systems-lab-energy-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Unbalanced 480.0 V wye feeder SynthUnbal-16F-V1 has source phase-a voltage V_a = 277.13∠0° V and neutral displacement V_n = 15.00 - j10.39 V. Compute the load phase-a voltage magnitude |V_a - V_n| in volts. Enter the bare number in volts.",
+            "solution_spec": {
+              "answer": 262.3358324743305,
+              "unit": "",
+              "tolerance": 0.3,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract the neutral displacement phasor from V_a component by component, then take the magnitude.",
+              "solution": "V_a - V_n = 262.13 + j10.39 V, so |V_a - V_n| = 262.34 V."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-17:lcl-resonance-frequency",
+      "type": "numeric",
+      "prompt": "Synthetic LCL-filtered inverter SynthInv-17A has inverter-side inductance L_1 = 2.0 mH, grid-side inductance L_2 = 1.0 mH, and filter capacitance C_f = 12.0 uF. Using f_res = (1/(2*pi)) * sqrt((L_1 + L_2) / (L_1 * L_2 * C_f)), compute the undamped resonance frequency f_res in Hz. Enter the bare number in Hz.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-17-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1779.4063585429428,
+        "unit": "",
+        "tolerance": 5.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert mH and uF to H and F, evaluate omega_res = sqrt((L_1 + L_2)/(L_1*L_2*C_f)), then divide by 2*pi.",
+        "solution": "omega_res = 11180 rad/s and f_res = 11180 / (2*pi) = 1779 Hz.",
+        "lesson_ids": [
+          "power-systems-lab-energy-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Synthetic LCL-filtered inverter SynthInv-17A-V1 has inverter-side inductance L_1 = 1.5 mH, grid-side inductance L_2 = 0.75 mH, and filter capacitance C_f = 10.0 uF. Using f_res = (1/(2*pi)) * sqrt((L_1 + L_2) / (L_1 * L_2 * C_f)), compute the undamped resonance frequency f_res in Hz. Enter the bare number in Hz.",
+            "solution_spec": {
+              "answer": 2250.7907903927653,
+              "unit": "",
+              "tolerance": 5.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert mH and uF to H and F, evaluate omega_res = sqrt((L_1 + L_2)/(L_1*L_2*C_f)), then divide by 2*pi.",
+              "solution": "omega_res = 14142 rad/s and f_res = 14142 / (2*pi) = 2251 Hz."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-17:lcl-damping-resistor",
+      "type": "numeric",
+      "prompt": "For synthetic LCL filter SynthInv-17B with L_1 = 2.0 mH, L_2 = 1.0 mH, and C_f = 12.0 uF, compute the passive damping resistance R_d = 1 / (3 * omega_res * C_f) in ohms, where omega_res = sqrt((L_1 + L_2) / (L_1 * L_2 * C_f)). Enter the bare number in ohms.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-17-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.4845199749997664,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute omega_res first in rad/s, then evaluate R_d = 1 / (3 * omega_res * C_f) with C_f in farads.",
+        "solution": "omega_res = 11180 rad/s, so R_d = 1 / (3 * 11180 * 12.0e-6) = 2.485 ohm.",
+        "lesson_ids": [
+          "power-systems-lab-energy-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "For synthetic LCL filter SynthInv-17B-V1 with L_1 = 1.5 mH, L_2 = 0.75 mH, and C_f = 10.0 uF, compute the passive damping resistance R_d = 1 / (3 * omega_res * C_f) in ohms, where omega_res = sqrt((L_1 + L_2) / (L_1 * L_2 * C_f)). Enter the bare number in ohms.",
+            "solution_spec": {
+              "answer": 2.3570226039551585,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute omega_res first in rad/s, then evaluate R_d = 1 / (3 * omega_res * C_f) with C_f in farads.",
+              "solution": "omega_res = 14142 rad/s, so R_d = 1 / (3 * 14142 * 10.0e-6) = 2.357 ohm."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-17:lcl-damping-loss",
+      "type": "numeric",
+      "prompt": "Synthetic inverter SynthInv-17C has passive damping resistor R_d = 2.485 ohm in series with each filter capacitor. Under the screening assumption that RMS current I_rms = 40.0 A circulates through each damping resistor, compute total three-phase damping loss P_d = 3 * I_rms^2 * R_d in kW. Enter the bare number in kW.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-17-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 11.928,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate P_d = 3 * I_rms^2 * R_d in watts, then divide by 1000 to convert to kW.",
+        "solution": "P_d = 3 * 40.0^2 * 2.485 / 1000 = 11.93 kW.",
+        "lesson_ids": [
+          "power-systems-lab-energy-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Synthetic inverter SynthInv-17C-V1 has passive damping resistor R_d = 2.357 ohm in series with each filter capacitor. Under the screening assumption that RMS current I_rms = 30.0 A circulates through each damping resistor, compute total three-phase damping loss P_d = 3 * I_rms^2 * R_d in kW. Enter the bare number in kW.",
+            "solution_spec": {
+              "answer": 6.3639,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate P_d = 3 * I_rms^2 * R_d in watts, then divide by 1000 to convert to kW.",
+              "solution": "P_d = 3 * 30.0^2 * 2.357 / 1000 = 6.364 kW."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-17:frt-current-ceiling",
+      "type": "numeric",
+      "prompt": "Synthetic grid-forming inverter SynthInv-17D is rated S_rated = 250.0 kVA at V_LL,rated = 480.0 V with a current ceiling k_ceil = 1.20 pu. Compute the maximum RMS line current ceiling I_max = k_ceil * S_rated / (sqrt(3) * V_LL,rated) in amperes. Enter the bare number in A.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-17-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 360.84391824351616,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute I_rated = S_rated / (sqrt(3) * V_LL,rated), then multiply by k_ceil.",
+        "solution": "I_rated = 250000 / (sqrt(3) * 480.0) = 300.7 A, so I_max = 1.20 * 300.7 = 360.8 A.",
+        "lesson_ids": [
+          "power-systems-lab-energy-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Synthetic grid-forming inverter SynthInv-17D-V1 is rated S_rated = 200.0 kVA at V_LL,rated = 400.0 V with a current ceiling k_ceil = 1.15 pu. Compute the maximum RMS line current ceiling I_max = k_ceil * S_rated / (sqrt(3) * V_LL,rated) in amperes. Enter the bare number in A.",
+            "solution_spec": {
+              "answer": 331.9764047840348,
+              "unit": "",
+              "tolerance": 1.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute I_rated = S_rated / (sqrt(3) * V_LL,rated), then multiply by k_ceil.",
+              "solution": "I_rated = 200000 / (sqrt(3) * 400.0) = 288.7 A, so I_max = 1.15 * 288.7 = 332.0 A."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-17:frt-reactive-headroom",
+      "type": "numeric",
+      "prompt": "During a synthetic voltage dip, inverter SynthInv-17E has current ceiling I_max = 360.8 A and active-current demand I_p = 120.0 A. Compute the remaining reactive-current headroom I_q,max = sqrt(I_max^2 - I_p^2) in amperes. Enter the bare number in A.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-17-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 340.25966554970927,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Square the current ceiling, subtract the squared active-current demand, and take the square root.",
+        "solution": "I_q,max = sqrt(360.8^2 - 120.0^2) = 340.3 A.",
+        "lesson_ids": [
+          "power-systems-lab-energy-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-17:inverter-lcl-table",
+      "type": "data_interpretation",
+      "prompt": "Synthetic inverter SynthInv-17F has LCL filter parameters L_1 = 2.0 mH, L_2 = 1.0 mH, C_f = 12.0 uF, damping resistor R_d = 2.485 ohm, RMS damping-branch current I_rms = 40.0 A, rating S_rated = 250.0 kVA at V_LL,rated = 480.0 V, and current ceiling k_ceil = 1.20 pu. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "power-systems-lab-energy-17-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "f_res_hz",
+          "type": "numeric",
+          "prompt": "Undamped LCL resonance frequency f_res in Hz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "damping_loss_kw",
+          "type": "numeric",
+          "prompt": "Three-phase damping loss P_d = 3 * I_rms^2 * R_d in kW.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "i_ceiling_a",
+          "type": "numeric",
+          "prompt": "Current ceiling I_max = k_ceil * S_rated / (sqrt(3) * V_LL,rated) in A.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tradeoff_choice",
+          "type": "single_choice",
+          "prompt": "Which statement best captures the passive damping passivity/efficiency trade-off?",
+          "options": [
+            "Increasing R_d suppresses the LCL resonance peak but increases continuous I^2*R loss in the damping resistors.",
+            "Increasing R_d improves efficiency while leaving the resonant peak unchanged.",
+            "R_d eliminates all switching harmonics without dissipating power."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "f_res_hz",
+            "type": "numeric",
+            "answer": 1779.4063585429428,
+            "unit": "",
+            "tolerance": 5.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "damping_loss_kw",
+            "type": "numeric",
+            "answer": 11.928,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "i_ceiling_a",
+            "type": "numeric",
+            "answer": 360.84391824351616,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tradeoff_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use the LCL resonance and damping-loss formulas, then compute I_max from the rating and ceiling, and recall the damping trade-off.",
+        "solution": "f_res = 1779 Hz, P_d = 11.93 kW, and I_max = 360.8 A; larger R_d damps resonance at the cost of higher continuous loss.",
+        "lesson_ids": [
+          "power-systems-lab-energy-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-17:gfm-gfl-control-principles",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about grid-following versus grid-forming inverter control.",
+      "options": [
+        "A grid-following inverter relies on a phase-locked loop to measure the grid angle before injecting current references.",
+        "A grid-forming inverter can synthesize an internal voltage vector and frequency without an external grid angle reference.",
+        "A current limiter can temporarily force a grid-forming inverter into current-limited behavior during a severe voltage dip.",
+        "A grid-forming inverter is immune to LCL filter resonance because it does not use PWM."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-17-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Compare PLL-based angle tracking, autonomous voltage synthesis, current-limit behavior, and LCL dynamics.",
+        "solution": "Statements 0, 1, and 2 are correct; a GFM inverter still uses a PWM bridge and LCL filter, so it remains susceptible to resonance.",
+        "lesson_ids": [
+          "power-systems-lab-energy-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-17:frt-evidence-logic-concept",
+      "type": "single_choice",
+      "prompt": "Which set of records is the strongest bounded evidence for a synthetic fault-ride-through screening conclusion?",
+      "options": [
+        "Pre-fault power, PCC voltage dip depth and duration, measured current ceiling and saturation interval, sequence voltages, GFM/GFL mode transitions, protection status, and recovery trajectory.",
+        "A single post-fault terminal voltage screenshot with no time axis or current trace.",
+        "Only the inverter nameplate rating and a claim that it meets a generic ride-through curve.",
+        "One phase current peak with no voltage measurement point or duration."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-17-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the evidence checklist: dip severity, duration, current ceiling saturation, mode transitions, and recovery.",
+        "solution": "Ride-through evidence must bind voltage dip, duration, current saturation, mode transitions, and recovery together.",
+        "lesson_ids": [
+          "power-systems-lab-energy-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-17:gfm-frt-screening-audit",
+      "type": "structured",
+      "prompt": "Evaluate two inverter control and fault-ride-through screening questions.",
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-17-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "lcl_resonance",
+          "type": "single_choice",
+          "prompt": "If a synthetic LCL filter's grid-side inductance L_2 decreases while L_1 and C_f are fixed, how does omega_res = sqrt((L_1 + L_2)/(L_1 L_2 C_f)) change?",
+          "options": [
+            "The resonant frequency increases because 1/L_2 grows in the (1/L_1 + 1/L_2)/C_f expression.",
+            "The resonant frequency decreases because L_eq increases.",
+            "The resonant frequency is unchanged because C_f is fixed."
+          ],
+          "points": 1
+        },
+        {
+          "id": "frt_claim",
+          "type": "single_choice",
+          "prompt": "Which claim is appropriately bounded for a synthetic screening exercise without compliance testing?",
+          "options": [
+            "The synthetic model meets its internal current and voltage bounds for the assumed dip; real grid-code compliance and interconnection approval are not established.",
+            "The inverter is certified compliant with all interconnection standards because the arithmetic passed.",
+            "Ride-through is guaranteed for any real grid fault because the model uses a fixed current ceiling."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "lcl_resonance",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "frt_claim",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "lcl_resonance",
+            "criterion": "Identifies the inverse dependence of LCL resonance on grid-side inductance.",
+            "points": 1,
+            "evidence": [
+              "omega_res^2 = (1/L_1 + 1/L_2)/C_f increases as L_2 decreases."
+            ]
+          },
+          {
+            "id": "frt_claim",
+            "criterion": "Maintains awareness-only, non-compliance boundary for synthetic FRT screening.",
+            "points": 1,
+            "evidence": [
+              "Synthetic arithmetic screens cannot establish grid-code compliance or interconnection approval."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check the LCL resonance scaling with L_2 and keep synthetic screening claims within awareness-only boundaries.",
+        "solution": "Decreasing L_2 raises omega_res, and a synthetic screening result supports only internal model bounds, not compliance approval.",
+        "lesson_ids": [
+          "power-systems-lab-energy-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-17:symbolic-lcl-damping-loss",
+      "type": "symbolic",
+      "prompt": "For a synthetic three-phase passively damped LCL filter under the screening assumption that RMS current I_rms circulates through one damping resistor R_d per phase, enter a symbolic expression for the total three-phase damping power loss P_d in terms of I_rms and R_d.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-17-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "3 * I_rms^2 * R_d",
+        "variables": [
+          "I_rms",
+          "R_d"
+        ],
+        "assumptions": {
+          "I_rms": {
+            "positive": true
+          },
+          "R_d": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Multiply the per-phase I^2*R loss by three phases: P_d = 3 * I_rms^2 * R_d.",
+        "solution": "Each damping resistor dissipates I_rms^2*R_d, so three phases give P_d = 3 * I_rms^2 * R_d.",
+        "lesson_ids": [
+          "power-systems-lab-energy-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-17:graph-lcl-damping-loss-scaling",
+      "type": "graph",
+      "prompt": "Using the synthetic passive LCL damping-resistor replicate loss measurements below (R_d fixed at values R_d = 0.50, 1.00, and 2.00 ohm with RMS current I_rms = 40.0 A, where P_d = 3 * I_rms^2 * R_d / 1000 in kW), compute each group's mean damping loss and plot the three (R_d, P_d) coordinates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Damping resistance R_d (ohm)",
+          "minimum": 0,
+          "maximum": 2.5
+        },
+        "y_axis": {
+          "label": "Mean damping loss P_d (kW)",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "points": [
+          {
+            "id": "r_0p5",
+            "label": "0.50 ohm"
+          },
+          {
+            "id": "r_1p0",
+            "label": "1.00 ohm"
+          },
+          {
+            "id": "r_2p0",
+            "label": "2.00 ohm"
+          }
+        ],
+        "observations": [
+          {
+            "id": "r_0p5",
+            "x": 0.5,
+            "values": [
+              2.36,
+              2.4,
+              2.44
+            ]
+          },
+          {
+            "id": "r_1p0",
+            "x": 1.0,
+            "values": [
+              4.75,
+              4.8,
+              4.85
+            ]
+          },
+          {
+            "id": "r_2p0",
+            "x": 2.0,
+            "values": [
+              9.54,
+              9.6,
+              9.66
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "power-systems-lab-energy-17-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "r_0p5",
+            "x": 0.5,
+            "y": 2.4,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "r_1p0",
+            "x": 1.0,
+            "y": 4.8,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "r_2p0",
+            "x": 2.0,
+            "y": 9.6,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "r_0p5_x",
+            "criterion": "Low damping-resistance coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first damping level is plotted at R_d = 0.50 ohm."
+            ]
+          },
+          {
+            "id": "r_0p5_y",
+            "criterion": "Low damping-resistance mean loss coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [2.36, 2.40, 2.44] average to P_d = 2.40 kW = 3*40^2*0.50/1000."
+            ]
+          },
+          {
+            "id": "r_1p0_x",
+            "criterion": "Mid damping-resistance coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The second damping level is plotted at R_d = 1.00 ohm."
+            ]
+          },
+          {
+            "id": "r_1p0_y",
+            "criterion": "Mid damping-resistance mean loss coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [4.75, 4.80, 4.85] average to P_d = 4.80 kW = 3*40^2*1.00/1000."
+            ]
+          },
+          {
+            "id": "r_2p0_x",
+            "criterion": "High damping-resistance coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The third damping level is plotted at R_d = 2.00 ohm."
+            ]
+          },
+          {
+            "id": "r_2p0_y",
+            "criterion": "High damping-resistance mean loss coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [9.54, 9.60, 9.66] average to P_d = 9.60 kW = 3*40^2*2.00/1000."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average each replicate group and evaluate P_d = 3 * I_rms^2 * R_d / 1000 with I_rms = 40.0 A.",
+        "solution": "The mean losses are 2.40, 4.80, and 9.60 kW at R_d = 0.50, 1.00, and 2.00 ohm, scaling linearly with damping resistance.",
+        "lesson_ids": [
+          "power-systems-lab-energy-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-17:gfm-passivity-tradeoff-concept",
+      "type": "single_choice",
+      "prompt": "In a synthetic GFM/GFL inverter screening study, why can excessive passive damping resistance R_d be counterproductive even though it lowers the LCL resonant peak?",
+      "options": [
+        "It increases continuous I^2*R loss and can create a low-impedance fundamental-voltage drop, trading resonance margin for efficiency and regulation penalty.",
+        "It raises f_res to infinity and removes the capacitor.",
+        "It makes the PLL gain negative in a grid-following inverter.",
+        "It eliminates the need for any current limiter during faults."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-17-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall that P_d = 3*I_rms^2*R_d grows with R_d and damping resistors also affect fundamental voltage drop.",
+        "solution": "Larger R_d suppresses resonance but increases continuous I^2*R loss and can worsen fundamental voltage regulation.",
+        "lesson_ids": [
+          "power-systems-lab-energy-17"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2027-01-01 (0.4.0): Original synthetic power-systems derivation practice item authored with AI assistance for Wave 25; no external problem, prose, code, or dataset imported."
+        ]
+      }
     }
   ]
 }
