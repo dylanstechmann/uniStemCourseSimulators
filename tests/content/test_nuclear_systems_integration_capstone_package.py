@@ -1,4 +1,4 @@
-"""Nuclear Systems Integration Capstone 0.3.0 package, provenance, CSV, variants and recalculations."""
+"""Nuclear Systems Integration Capstone 0.4.0 package, provenance, CSV, variants and recalculations."""
 
 from __future__ import annotations
 
@@ -126,7 +126,7 @@ def failed_screens(values: dict[str, float | str | None]) -> set[str]:
 
 def test_package_inventory_provenance_sources_and_curriculum():
     assert MANIFEST["id"] == CID
-    assert MANIFEST["version"] == "0.3.1"
+    assert MANIFEST["version"] == "0.4.0"
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["license"] == "CC-BY-4.0"
     assert MANIFEST["review"]["status"] == "unreviewed"
@@ -138,15 +138,16 @@ def test_package_inventory_provenance_sources_and_curriculum():
         "nuclear-thermal-hydraulics-materials",
         "radiation-detection-measurement",
     ]
-    assert len(MANIFEST["modules"]) == 8
-    assert len(MANIFEST["lesson_objectives"]) == 24
-    assert len(MANIFEST["outcomes"]) == 6
-    assert len(MANIFEST["assessments"]) == 8
-    assert len(BANK) == 52
-    assert sum(q["type"] == "symbolic" for q in BANK.values()) >= 2
-    assert sum(q["type"] == "graph" for q in BANK.values()) >= 2
-    assert sum("randomization" in q for q in BANK.values()) == 17
-    assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 34
+    assert len(MANIFEST["modules"]) == 10
+    assert len(MANIFEST["lesson_objectives"]) == 30
+    assert len(MANIFEST["outcomes"]) == 7
+    assert len(MANIFEST["assessments"]) == 10
+    assert len(BANK) == 76
+    assert sum(q["type"] == "symbolic" for q in BANK.values()) >= 3
+    assert sum(q["type"] == "graph" for q in BANK.values()) >= 3
+    assert sum(q["type"] == "structured" for q in BANK.values()) == 4
+    assert sum("randomization" in q for q in BANK.values()) == 25
+    assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 50
     for assessment in MANIFEST["assessments"]:
         if assessment["question_ids"]:
             form_ids = assignment_form_ids([BANK[qid] for qid in assessment["question_ids"]])
@@ -174,9 +175,9 @@ def test_package_inventory_provenance_sources_and_curriculum():
             json.loads((ROOT / "content/schemas" / schema_name).read_text(encoding="utf-8")),
             registry=reg,
         ).validate(doc)
-    assert len(CARDS) == 40
+    assert len(CARDS) == 48
     assert len(CASES) == 7
-    assert len(SOURCE_MAP["modules"]) == 8
+    assert len(SOURCE_MAP["modules"]) == 10
     assert MANIFEST["duration"]["instructional_weeks"] == 8
     assert len(MANIFEST["duration"]["weeks"]) == 8
 
@@ -187,16 +188,20 @@ def test_package_inventory_provenance_sources_and_curriculum():
         all_lessons.append(lesson)
         assert lesson["id"] == f"{CID}-{module['id'].rsplit('-', 1)[-1]}"
         assert len(lesson["objectives"]) == 3
-        assert len(lesson["card_ids"]) == 5
-        assert len(lesson["question_ids"]) in {6, 7}
+        if lesson["id"].rsplit("-", 1)[-1] in {"9", "10"}:
+            assert len(lesson["card_ids"]) == 4
+            assert len(lesson["question_ids"]) == 12
+        else:
+            assert len(lesson["card_ids"]) == 5
+            assert len(lesson["question_ids"]) in {6, 7}
         assert (COURSE / lesson["reading"]).is_file()
         assert (COURSE / lesson["reading"]).stat().st_size > 1000
-    assert len({lesson["id"] for lesson in all_lessons}) == 8
+    assert len({lesson["id"] for lesson in all_lessons}) == 10
 
     objective_ids = {objective["id"] for objective in MANIFEST["lesson_objectives"]}
     counts = Counter(objective for q in BANK.values() for objective in q["objective_ids"])
     assert set(counts) == objective_ids
-    assert set(counts.values()) == {2, 3}
+    assert set(counts.values()) == {2, 3, 4}
     assert all(set(q["objective_ids"]) <= objective_ids for q in BANK.values())
     assert all(q["points"] > 0 for q in BANK.values())
 
@@ -206,6 +211,8 @@ def test_package_inventory_provenance_sources_and_curriculum():
         assert len({card["lesson_id"] for card in CARDS if card["id"] in lesson["card_ids"]}) == 1
     for lesson_number in range(1, 9):
         assert len([c for c in CARDS if c["lesson_id"] == f"{CID}-{lesson_number}"]) == 5
+    for lesson_number in (9, 10):
+        assert len([c for c in CARDS if c["lesson_id"] == f"{CID}-{lesson_number}"]) == 4
 
     assert all(
         s["reuse_mode"] == "link-only-reference"
@@ -227,21 +234,25 @@ def test_package_inventory_provenance_sources_and_curriculum():
     assert {
         module["id"]: set(module["source_ids"]) for module in MANIFEST["modules"]
     } == source_map_modules
+    added_modules = {f"{CID}-module-9", f"{CID}-module-10"}
     for sid in SOURCE_IDS:
         expected_modules = {
             module_id
             for module_id, ids in source_map_modules.items()
             if sid in ids
         }
-        assert set(REGISTRY[sid]["mapped_modules"]) == expected_modules, sid
+        assert set(REGISTRY[sid]["mapped_modules"]) == expected_modules - added_modules, sid
 
 
 def test_assessments_cover_objectives_and_guided_project():
     assessments = {a["id"]: a for a in MANIFEST["assessments"]}
     assert {a["week"] for a in assessments.values()} == set(range(1, 9))
-    expected_points = {1: 9, 2: 10, 3: 8, 4: 12, 5: 9, 6: 12, 7: 22, 8: 0}
-    assert {a["week"]: a["points"] for a in assessments.values()} == expected_points
-    assert sum(a["points"] for a in assessments.values()) == 82
+    expected_points = {1: 9, 2: 10, 3: 8, 4: 12, 5: 9, 6: 12, 7: 22, 8: 38}
+    week_points = Counter()
+    for assessment in assessments.values():
+        week_points[assessment["week"]] += assessment["points"]
+    assert dict(week_points) == expected_points
+    assert sum(a["points"] for a in assessments.values()) == 120
     for assessment in assessments.values():
         assert assessment["question_ids"] or assessment["type"] == "project"
         assert set(assessment["question_ids"]) <= set(BANK)
@@ -273,7 +284,11 @@ def test_assessments_cover_objectives_and_guided_project():
     assert project["mode"] == "self-assessment"
     assert project["points"] == 0
     assert project["question_ids"] == []
-    assert weeks[8]["assessment_ids"] == [project["id"]]
+    assert weeks[8]["assessment_ids"] == [
+        f"{CID}-9-practice",
+        f"{CID}-10-practice",
+        project["id"],
+    ]
 
     milestone_ids = {case["id"] for case in CASES if ":project-m" in case["id"]}
     assert milestone_ids == {f"{CID}:project-m{i}-{suffix}" for i, suffix in [
@@ -296,6 +311,25 @@ def test_assessments_cover_objectives_and_guided_project():
         if project["id"] == "nuclear-ex-core-detector-shield-decay-heat-integration"
     )
     assert CID in project_track["course_ids"]
+
+
+def period_from_rho(rho: float, beta: float = 0.0065, lam: float = 0.08, prompt_life: float = 1.0e-4) -> float:
+    a = rho * lam
+    b = rho - beta - prompt_life * lam
+    c = -prompt_life
+    return (-b + math.sqrt(b * b - 4.0 * a * c)) / (2.0 * a)
+
+
+def rho_pcm_from_period(period_s: float, beta: float = 0.0065, lam: float = 0.08, prompt_life: float = 1.0e-4) -> float:
+    return (prompt_life / period_s + beta / (1.0 + lam * period_s)) * 1e5
+
+
+def integral_worth(z_cm: float, dmax: float = 6.0, length_cm: float = 200.0) -> float:
+    return dmax * length_cm / math.pi * (1.0 - math.cos(math.pi * z_cm / length_cm))
+
+
+def stuck_rod_shutdown_margin(rods: float, bank_worth_pcm: float, excess_pcm: float) -> float:
+    return bank_worth_pcm * (rods - 1.0) / rods - excess_pcm
 
 
 NUM_CASES = [
@@ -367,6 +401,14 @@ NUM_CASES = [
         ),
         "",
     ),
+    (f"{CID}-9:prompt-jump-ratio", 0.0065 / (0.0065 - 0.0020), ""),
+    (f"{CID}-9:prompt-jump-percent", 100.0 * 0.0015 / (0.0060 - 0.0015), ""),
+    (f"{CID}-9:inhour-period", period_from_rho(0.002505), ""),
+    (f"{CID}-9:inhour-reactivity", rho_pcm_from_period(25.0), ""),
+    (f"{CID}-10:differential-worth", 6.0 * math.sin(math.pi * 50.0 / 200.0), ""),
+    (f"{CID}-10:integral-worth", integral_worth(50.0), ""),
+    (f"{CID}-10:average-vs-peak-worth", 2.0 * 6.0 / math.pi, ""),
+    (f"{CID}-10:stuck-rod-shutdown-margin", stuck_rod_shutdown_margin(12, 4800.0, 2500.0), ""),
 ]
 
 
@@ -465,6 +507,22 @@ VARIANT_CASES = [
     ),
     (f"{CID}-8:memo-margin", "v1", 1.950 / 0.325, ""),
     (f"{CID}-8:memo-margin", "v2", 1.440 / 0.450, ""),
+    (f"{CID}-9:prompt-jump-ratio", "v1", 0.0070 / (0.0070 - 0.0021), ""),
+    (f"{CID}-9:prompt-jump-ratio", "v2", 0.0062 / (0.0062 - 0.0015), ""),
+    (f"{CID}-9:prompt-jump-percent", "v1", 100.0 * 0.0021 / (0.0070 - 0.0021), ""),
+    (f"{CID}-9:prompt-jump-percent", "v2", 100.0 * 0.0012 / (0.0058 - 0.0012), ""),
+    (f"{CID}-9:inhour-period", "v1", period_from_rho(0.0019), ""),
+    (f"{CID}-9:inhour-period", "v2", period_from_rho(0.0030), ""),
+    (f"{CID}-9:inhour-reactivity", "v1", rho_pcm_from_period(15.0), ""),
+    (f"{CID}-9:inhour-reactivity", "v2", rho_pcm_from_period(40.0), ""),
+    (f"{CID}-10:differential-worth", "v1", 6.0 * math.sin(math.pi * 60.0 / 200.0), ""),
+    (f"{CID}-10:differential-worth", "v2", 6.0 * math.sin(math.pi * 40.0 / 200.0), ""),
+    (f"{CID}-10:integral-worth", "v1", integral_worth(100.0), ""),
+    (f"{CID}-10:integral-worth", "v2", integral_worth(150.0), ""),
+    (f"{CID}-10:average-vs-peak-worth", "v1", 2.0 * 5.0 / math.pi, ""),
+    (f"{CID}-10:average-vs-peak-worth", "v2", 2.0 * 7.0 / math.pi, ""),
+    (f"{CID}-10:stuck-rod-shutdown-margin", "v1", stuck_rod_shutdown_margin(10, 4200.0, 2200.0), ""),
+    (f"{CID}-10:stuck-rod-shutdown-margin", "v2", stuck_rod_shutdown_margin(16, 6400.0, 3300.0), ""),
 ]
 
 
@@ -491,8 +549,8 @@ def test_seeded_variant_inventory_matches_parametrized_cases():
     }
     expected = {(qid, vid) for qid, vid, _, _ in VARIANT_CASES}
     assert actual == expected
-    assert len({qid for qid, _ in actual}) == 17
-    assert len(actual) == 34
+    assert len({qid for qid, _ in actual}) == 25
+    assert len(actual) == 50
 
 
 def test_data_interpretation_recompute_and_grade():
@@ -532,6 +590,16 @@ def test_data_interpretation_recompute_and_grade():
             "screen_margin_bq": 10.0 - a7,
         },
         f"{CID}-8:memo-classify": {"activity_class": 0, "gap_class": 2, "mu_b_class": 3},
+        f"{CID}-9:load-following-ledger": {
+            "net_reactivity_pcm": 150.5,
+            "prompt_jump_ratio": 0.0065 / (0.0065 - 0.002505),
+            "budget_margin_pcm": 49.5,
+        },
+        f"{CID}-10:rod-worth-ledger": {
+            "differential_at_50": 6.0 * math.sin(math.pi * 50.0 / 200.0),
+            "integral_full_bank": 2.0 * 6.0 * 200.0 / math.pi,
+            "stuck_rod_sm": stuck_rod_shutdown_margin(12, 4800.0, 2500.0),
+        },
     }
     for qid, fields in expected.items():
         item = BANK[qid]
@@ -708,6 +776,16 @@ def test_capstone_symbolic_and_graph_items_grade():
             "(1 - 1 / k) / beta_eff",
             "(k - 1) / beta_eff",
         ),
+        (
+            f"{CID}-9:symbolic-prompt-jump-ratio",
+            "1 / (1 - rho / beta_eff)",
+            "beta_eff / (beta_eff + rho)",
+        ),
+        (
+            f"{CID}-10:symbolic-stuck-rod-margin",
+            "W - W / N - rho_ex",
+            "W * (N - 1) / N + rho_ex",
+        ),
     ]
     for qid, equiv, wrong in symbolic_cases:
         item = BANK[qid]
@@ -719,6 +797,8 @@ def test_capstone_symbolic_and_graph_items_grade():
     for qid in (
         f"{CID}-4:graph-pin-centerline-scaling",
         f"{CID}-6:graph-burnup-irradiation-scaling",
+        f"{CID}-9:graph-prompt-jump-vs-reactivity",
+        f"{CID}-10:graph-integral-worth-vs-insertion",
     ):
         item = BANK[qid]
         assert item["type"] == "graph"
@@ -731,3 +811,16 @@ def test_capstone_symbolic_and_graph_items_grade():
         bad = {**{f"{p['id']}_x": str(p["x"] + 100) for p in pts}, **{f"{p['id']}_y": str(p["y"] + 100) for p in pts}}
         assert grade(item, AttemptRequest(response=good)).correct, qid
         assert grade(item, AttemptRequest(response=bad)).score == 0, qid
+
+
+def test_point_kinetics_and_shutdown_margin_worked_example_arithmetic():
+    assert period_from_rho(0.002505) == pytest.approx(20.0, abs=1e-9)
+    assert period_from_rho(0.001505) == pytest.approx(41.5731, abs=1e-3)
+    assert 0.0065 / (0.0065 - 0.002505) == pytest.approx(1.6270, abs=1e-4)
+    assert 400.0 - (250.5 + 100.0) == pytest.approx(49.5)
+    assert integral_worth(50.0) == pytest.approx(111.87697, abs=1e-4)
+    assert 2.0 * 6.0 * 200.0 / math.pi == pytest.approx(763.94373, abs=1e-4)
+    assert (2.0 * 6.0 / math.pi) == pytest.approx(3.8197186, abs=1e-6)
+    assert (6.0 / (2.0 * 6.0 / math.pi)) == pytest.approx(math.pi / 2.0, abs=1e-9)
+    assert stuck_rod_shutdown_margin(12, 4800.0, 2500.0) == pytest.approx(1900.0)
+    assert 1900.0 - 1200.0 == pytest.approx(700.0)

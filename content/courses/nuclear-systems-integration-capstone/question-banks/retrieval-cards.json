@@ -362,6 +362,78 @@
       ],
       "front": "What must the memo boundary statement explicitly exclude?",
       "back": "Radiation safety, licensing, waste classification, calibration traceability, human-dose compliance, real facility design, source handling, and any claim that a synthetic screen qualifies hardware for operation."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-9-card-1",
+      "lesson_id": "nuclear-systems-integration-capstone-9",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-9-objective-1"
+      ],
+      "front": "Write the prompt-jump power ratio for a constant reactivity step rho below beta_eff.",
+      "back": "n_plus/n_0 = beta_eff/(beta_eff - rho), a ratio above one for positive rho below beta_eff. It assumes a constant step and negligible delayed-precursor change during the prompt jump."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-9-card-2",
+      "lesson_id": "nuclear-systems-integration-capstone-9",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-9-objective-1"
+      ],
+      "front": "What is the one-group inhour relation between stable period T and reactivity rho?",
+      "back": "rho = Lambda/T + beta_eff/(1 + lambda*T), where Lambda is prompt neutron lifetime, beta_eff the effective delayed-neutron fraction and lambda the one-group precursor decay constant; positive rho gives a positive stable period."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-9-card-3",
+      "lesson_id": "nuclear-systems-integration-capstone-9",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-9-objective-2"
+      ],
+      "front": "How does negative temperature feedback change a synthetic load-following ledger?",
+      "back": "It contributes negative reactivity, reducing net reactivity from the commanded step. In the point-kinetics model a lower positive net reactivity lengthens the stable period, while the immediate prompt jump is still set by the applied step before feedback."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-9-card-4",
+      "lesson_id": "nuclear-systems-integration-capstone-9",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-9-objective-3"
+      ],
+      "front": "What are the main limits of the synthetic one-group point-kinetics and inhour screen?",
+      "back": "It is spatially collapsed, uses one effective precursor group and fixed constants, and the prompt-jump relation assumes a constant step with no precursor change. It is teaching arithmetic only, not an operational procedure, setpoint or licensing calculation."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-10-card-1",
+      "lesson_id": "nuclear-systems-integration-capstone-10",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-10-objective-1"
+      ],
+      "front": "How are differential and integral control-rod worth related?",
+      "back": "Differential worth D(z) is the local worth per unit insertion, and integral worth is W(z) = integral from 0 to z of D(xi) d(xi). For D(z) = Dmax*sin(pi*z/H), W(z) = (Dmax*H/pi)*(1 - cos(pi*z/H)) and full-bank worth is 2*Dmax*H/pi."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-10-card-2",
+      "lesson_id": "nuclear-systems-integration-capstone-10",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-10-objective-2"
+      ],
+      "front": "Write the equal-worth N-1 stuck-rod shutdown-margin expression.",
+      "back": "SM = W*(N-1)/N - rho_ex, where W is total bank worth, N is the number of equal-worth rods and rho_ex is core excess reactivity. The model removes one full rod worth and omits rod shadowing and detailed interactions."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-10-card-3",
+      "lesson_id": "nuclear-systems-integration-capstone-10",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-10-objective-3"
+      ],
+      "front": "What are the four evidence classes used in the defense-in-depth evidence table?",
+      "back": "Calculated, declared, assumed and unidentified. Track provenance through derived quantities: an integral worth calculated from an assumed differential curve is calculated but inherits the assumption, while unmodeled rod shadowing is omitted or unidentified."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-10-card-4",
+      "lesson_id": "nuclear-systems-integration-capstone-10",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-10-objective-1"
+      ],
+      "front": "What is the ratio of peak to average differential worth for a sinusoidal profile?",
+      "back": "For D(z) = Dmax*sin(pi*z/H), the full-insertion average is 2*Dmax/pi, so the peak-to-average ratio is pi/2, about 1.5708. The local differential worth differs strongly from the bank-average worth."
     }
   ]
 }
