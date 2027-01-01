@@ -9,9 +9,11 @@ Same-AI checks, not human review.
 
 from __future__ import annotations
 
+import csv
 import json
 import math
 import re
+import statistics
 from collections import Counter
 from copy import deepcopy
 from fractions import Fraction
@@ -43,6 +45,8 @@ CRYOPRESERVATION_READING = (COURSE / "modules/05-cryopreservation-and-thawing.md
 CONTAMINATION_READING = (COURSE / "modules/06-contamination-mycoplasma-and-authentication.md").read_text(encoding="utf-8")
 HPSC_READING = (COURSE / "modules/07-human-pluripotent-stem-cells.md").read_text(encoding="utf-8")
 RECORDS_READING = (COURSE / "modules/08-records-and-traceability.md").read_text(encoding="utf-8")
+SUSPENSION_READING = (COURSE / "modules/09-suspension-culture-growth-seeding-and-splits.md").read_text(encoding="utf-8")
+AUTOMATED_READING = (COURSE / "modules/10-automated-and-fluorescent-counting.md").read_text(encoding="utf-8")
 SYLLABUS = (COURSE / "syllabus.md").read_text(encoding="utf-8")
 CROSSWALK = (COURSE / "scope-crosswalk.md").read_text(encoding="utf-8")
 REGISTRY = {s["id"]: s for s in json.loads((ROOT / "content/sources/registry.json").read_text(encoding="utf-8"))["sources"]}
@@ -76,6 +80,19 @@ CRYOPRESERVATION_BANK = {qid: q for qid, q in BANK.items() if qid.startswith("ce
 CONTAMINATION_BANK = {qid: q for qid, q in BANK.items() if qid.startswith("cell-culture-practice-6:")}
 HPSC_BANK = {qid: q for qid, q in BANK.items() if qid.startswith("cell-culture-practice-7:")}
 RECORDS_BANK = {qid: q for qid, q in BANK.items() if qid.startswith("cell-culture-practice-8:")}
+SUSPENSION_BANK = {qid: q for qid, q in BANK.items() if qid.startswith("cell-culture-practice-9:")}
+AUTOMATED_BANK = {qid: q for qid, q in BANK.items() if qid.startswith("cell-culture-practice-10:")}
+PAIRED_CSV = COURSE / "labs/paired-hemocytometer-automated-counts-synthetic.csv"
+with PAIRED_CSV.open(encoding="utf-8", newline="") as _handle:
+    PAIRED_ROWS = list(csv.DictReader(_handle))
+NEW_MODULE_IDS = {"cell-culture-practice-module-9", "cell-culture-practice-module-10"}
+NEW_SOURCE_IDS = {
+    "iworima-2023-bench-suspension-platforms",
+    "cadena-herrera-2015-cell-counting-validation",
+    "bland-altman-1986-agreement",
+    "nist-cell-counting-cell-therapies",
+    "cai-2023-viability-assay-comparison",
+}
 
 
 def stated(text, *phrases):
@@ -146,9 +163,39 @@ RECORDS_KEYS = {
     "cell-culture-practice-8:affected-vessel-count": (
         len({"V-101", "V-102", "V-103", "V-105"}), len({"P-401", "P-402", "P-405"})),
 }
+SUSPENSION_KEYS = {
+    "cell-culture-practice-9:seeding-volume": (
+        0.45e6 * 40.0 / 1.80e6, 0.45e6 * 40.0 / 2.00e6),
+    "cell-culture-practice-9:fresh-medium-volume": (40.0 - 10.0, 40.0),
+    "cell-culture-practice-9:split-ratio": (54.0 / 18.0, 18.0 / 54.0),
+    "cell-culture-practice-9:pdl-increment": (math.log2(54.0 / 6.75), 54.0 / 6.75),
+    "cell-culture-practice-9:cumulative-pdl": (12.50 + 3.00, 12.50),
+    "cell-culture-practice-9:doubling-time": (48.0 / 3.00, 48.0 * 3.00),
+    "cell-culture-practice-9:total-versus-viable-density": (2.00 * 0.90, 2.00),
+}
+PAIRED_MANUAL = [(float(r["manual_run1_1e5_per_ml"]) + float(r["manual_run2_1e5_per_ml"])) / 2 for r in PAIRED_ROWS]
+PAIRED_AUTOMATED = [(float(r["automated_run1_1e5_per_ml"]) + float(r["automated_run2_1e5_per_ml"])) / 2 for r in PAIRED_ROWS]
+PAIRED_DIFFS = [a - m for a, m in zip(PAIRED_AUTOMATED, PAIRED_MANUAL, strict=True)]
+PAIRED_BIAS = statistics.mean(PAIRED_DIFFS)
+PAIRED_SD = statistics.stdev(PAIRED_DIFFS)
+PAIRED_MEAN_MANUAL = statistics.mean(PAIRED_MANUAL)
+PAIRED_AUTO_WITHIN = [float(r["automated_run1_1e5_per_ml"]) - float(r["automated_run2_1e5_per_ml"]) for r in PAIRED_ROWS]
+PAIRED_REPEAT_SD = statistics.stdev(PAIRED_AUTO_WITHIN) / math.sqrt(2)
+AUTOMATED_KEYS = {
+    "cell-culture-practice-10:bias-concentration": (PAIRED_BIAS * 100, PAIRED_BIAS),
+    "cell-culture-practice-10:bias-percent": (
+        100 * PAIRED_BIAS / PAIRED_MEAN_MANUAL, 100 * PAIRED_BIAS / statistics.mean(PAIRED_AUTOMATED)),
+    "cell-culture-practice-10:limits-of-agreement-upper": (
+        (PAIRED_BIAS + 1.96 * PAIRED_SD) * 100, PAIRED_BIAS * 100),
+    "cell-culture-practice-10:repeatability-sd": (
+        PAIRED_REPEAT_SD * 100, statistics.stdev(PAIRED_AUTO_WITHIN) * 100),
+    "cell-culture-practice-10:poisson-manual": (100 / math.sqrt(400), 100 / 400),
+    "cell-culture-practice-10:poisson-automated": (100 / math.sqrt(10000), 100 / 10000),
+}
 NUMERIC_KEYS = (
     COUNT_KEYS | ASEPTIC_KEYS | MEDIA_KEYS | PASSAGE_KEYS
     | CRYOPRESERVATION_KEYS | CONTAMINATION_KEYS | HPSC_KEYS | RECORDS_KEYS
+    | SUSPENSION_KEYS | AUTOMATED_KEYS
 )
 
 
@@ -186,7 +233,7 @@ def test_numeric_answer_limitation_is_recomputed_from_the_bank():
     units = sum(bool(spec["unit_required"]) for spec in specs)
     dimensions = sum(bool(spec["dimensions"]) for spec in specs)
     expected = f"Of the {len(specs)} numerical answers, {units} require units, {significant} check significant figures and {dimensions} check dimensions."
-    assert (len(specs), units, significant, dimensions) == (33, 0, 17, 0)
+    assert (len(specs), units, significant, dimensions) == (46, 0, 30, 0)
     assert expected in MANIFEST["limitations"]
 
 
@@ -211,6 +258,8 @@ def test_choice_items_accept_only_the_key():
     ("cell-culture-practice-6", CONTAMINATION_BANK, 12),
     ("cell-culture-practice-7", HPSC_BANK, 13),
     ("cell-culture-practice-8", RECORDS_BANK, 13),
+    ("cell-culture-practice-9", SUSPENSION_BANK, 12),
+    ("cell-culture-practice-10", AUTOMATED_BANK, 13),
 ])
 def test_items_map_to_objectives_and_link_the_lesson(lesson_id, bank, expected_count):
     lesson = LESSONS[lesson_id]
@@ -303,26 +352,29 @@ def test_early_readings_agree_on_current_package_availability():
 def test_honest_partial_scope_and_policy():
     assert [lesson["id"] for lesson in LESSONS.values()] == [
         "cell-culture-practice-1", "cell-culture-practice-4", "cell-culture-practice-2", "cell-culture-practice-3",
-        "cell-culture-practice-5", "cell-culture-practice-6", "cell-culture-practice-7", "cell-culture-practice-8"]
+        "cell-culture-practice-5", "cell-culture-practice-6", "cell-culture-practice-7", "cell-culture-practice-8",
+        "cell-culture-practice-9", "cell-culture-practice-10"]
     assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]) == (
-        "0.8.0", "partial", {"status": "unreviewed", "reviewed_version": None, "reviewers": []})
+        "0.9.0", "partial", {"status": "unreviewed", "reviewed_version": None, "reviewers": []})
     assert MANIFEST["grading_policy"]["mode"] == "formative-only" and not MANIFEST["grading_policy"]["categories"]
-    assert [a["mode"] for a in MANIFEST["assessments"]] == ["practice"] * 8
-    assert MANIFEST["duration"]["instructional_weeks"] == 8
+    assert [a["mode"] for a in MANIFEST["assessments"]] == ["practice"] * 10
+    assert MANIFEST["duration"]["instructional_weeks"] == 10
     assert [week["lesson_ids"] for week in MANIFEST["duration"]["weeks"]] == [
         ["cell-culture-practice-1"], ["cell-culture-practice-4"],
         ["cell-culture-practice-2"], ["cell-culture-practice-3"],
         ["cell-culture-practice-5"], ["cell-culture-practice-6"],
-        ["cell-culture-practice-7"], ["cell-culture-practice-8"]]
+        ["cell-culture-practice-7"], ["cell-culture-practice-8"],
+        ["cell-culture-practice-9"], ["cell-culture-practice-10"]]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["lab-measurement", "lab-biosafety", "cell-biology"]
-    assert len(CASES) == 8 and all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
+    assert len(CASES) == 10 and all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
     stated(SYLLABUS, "All eight outlined cell-culture topics are written", "not a cell-culture course",
            ASEPTIC_SIM_LINK, COUNT_SIM_LINK, MEDIA_SIM_LINK, PASSAGE_SIM_LINK,
            CRYOPRESERVATION_SIM_LINK, CONTAMINATION_SIM_LINK, HPSC_SIM_LINK)
-    assert CROSSWALK.count("| Absent, deferred |") == 0 and CROSSWALK.count("| **Covered** |") == 8
+    assert CROSSWALK.count("| Absent, deferred |") == 0 and CROSSWALK.count("| **Covered** |") == 10
     stated(CROSSWALK, "agent-run comparison", "Strictly copyrighted", "simulation choices")
     text = (json.dumps(MANIFEST) + SYLLABUS + ASEPTIC_READING + COUNTING_READING + MEDIA_READING + PASSAGE_READING
-            + CRYOPRESERVATION_READING + CONTAMINATION_READING + HPSC_READING + RECORDS_READING)
+            + CRYOPRESERVATION_READING + CONTAMINATION_READING + HPSC_READING + RECORDS_READING
+            + SUSPENSION_READING + AUTOMATED_READING)
     for allowed in ("certifying body", "cabinet certification", "certification and spill response"):
         text = text.replace(allowed, "")
     assert not re.search(r"\b(certif(ied|ication)|competent|qualified to|badge)\b", text, re.I)
@@ -330,6 +382,8 @@ def test_honest_partial_scope_and_policy():
 
 def test_sources_and_protocol_reference():
     for module in MANIFEST["modules"]:
+        if module["id"] in NEW_MODULE_IDS:
+            continue
         if module["id"] == "cell-culture-practice-module-7":
             assert "isscr-stem-cell-guidelines" in module["source_ids"]
         else:
@@ -542,7 +596,7 @@ def test_phase_b_history_is_preserved_in_the_joint_release():
     stated(history[0]["summary"], "lessons 5 and 6 jointly in Phase B", "72 items and 92 practice points",
            "24 cards and six cases", "Partial, unreviewed and formative-only")
     assert [entry["version"] for entry in MANIFEST["history"]] == [
-        "0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.7.1", "0.8.0"
+        "0.1.0", "0.2.0", "0.3.0", "0.4.0", "0.5.0", "0.6.0", "0.7.0", "0.7.1", "0.8.0", "0.9.0"
     ]
 
 
@@ -796,21 +850,22 @@ def merge_existing_source_with_deduplicated_appends(source, patch):
 def test_phase_c_inventory_schema_single_joint_history_and_final_scope():
     jsonschema.validate(MANIFEST, COURSE_SCHEMA)
     assert MANIFEST["title"] == CANONICAL_TITLE
-    assert (len(BANK), len(CARDS), len(CASES)) == (102, 32, 8)
-    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
-    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
-    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 2
-    assert len(MANIFEST["modules"]) == len(MANIFEST["assessments"]) == len(SOURCE_MAP) == 8
-    assert len(LESSONS) == len(MANIFEST["duration"]["weeks"]) == 8
-    assert len(MANIFEST["outcomes"]) == 10 and len(MANIFEST["lesson_objectives"]) == 40
-    assert [assessment["points"] for assessment in MANIFEST["assessments"]] == [17, 18, 19, 17, 14, 17, 17, 19]
-    assert sum(assessment["points"] for assessment in MANIFEST["assessments"]) == 138
+    assert (len(BANK), len(CARDS), len(CASES)) == (127, 40, 10)
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 4
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 4
+    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 4
+    assert len(MANIFEST["modules"]) == len(MANIFEST["assessments"]) == len(SOURCE_MAP) == 10
+    assert len(LESSONS) == len(MANIFEST["duration"]["weeks"]) == 10
+    assert len(MANIFEST["outcomes"]) == 12 and len(MANIFEST["lesson_objectives"]) == 46
+    assert [assessment["points"] for assessment in MANIFEST["assessments"]] == [17, 18, 19, 17, 14, 17, 17, 19, 18, 20]
+    assert sum(assessment["points"] for assessment in MANIFEST["assessments"]) == 176
     assert all(assessment["type"] == assessment["mode"] == "practice" for assessment in MANIFEST["assessments"])
-    assert [week["week"] for week in MANIFEST["duration"]["weeks"]] == list(range(1, 9))
+    assert [week["week"] for week in MANIFEST["duration"]["weeks"]] == list(range(1, 11))
     assert [lesson["id"] for lesson in LESSONS.values()] == [
         "cell-culture-practice-1", "cell-culture-practice-4", "cell-culture-practice-2",
         "cell-culture-practice-3", "cell-culture-practice-5", "cell-culture-practice-6",
         "cell-culture-practice-7", "cell-culture-practice-8",
+        "cell-culture-practice-9", "cell-culture-practice-10",
     ]
     history = [entry for entry in MANIFEST["history"] if entry["version"] == "0.5.0"]
     assert len(history) == 1
@@ -823,9 +878,9 @@ def test_phase_c_inventory_schema_single_joint_history_and_final_scope():
 
 def test_phase_c_numeric_union_preserves_every_independent_group():
     groups = (COUNT_KEYS, ASEPTIC_KEYS, MEDIA_KEYS, PASSAGE_KEYS, CRYOPRESERVATION_KEYS,
-              CONTAMINATION_KEYS, HPSC_KEYS, RECORDS_KEYS)
-    assert [len(group) for group in groups] == [6, 3, 4, 6, 7, 2, 3, 2]
-    assert len(NUMERIC_KEYS) == sum(len(group) for group in groups) == 33
+              CONTAMINATION_KEYS, HPSC_KEYS, RECORDS_KEYS, SUSPENSION_KEYS, AUTOMATED_KEYS)
+    assert [len(group) for group in groups] == [6, 3, 4, 6, 7, 2, 3, 2, 7, 6]
+    assert len(NUMERIC_KEYS) == sum(len(group) for group in groups) == 46
     assert set(HPSC_KEYS) == {qid for qid, item in HPSC_BANK.items() if item["type"] == "numeric"}
     assert set(RECORDS_KEYS) == {qid for qid, item in RECORDS_BANK.items() if item["type"] == "numeric"}
     for qid in HPSC_KEYS | RECORDS_KEYS:
@@ -1034,10 +1089,22 @@ def test_cell_culture_practice_symbolic_and_graph_items_grade():
                 "(N_live / (N_dead + N_live)) * 100",
                 "100 * N_live / N_dead",
             ),
+            (
+                "cell-culture-practice-9:symbolic-suspension-seed-volume",
+                "N_target * 1 / C_viable",
+                "N_target * C_viable",
+            ),
+            (
+                "cell-culture-practice-10:symbolic-bias-percent",
+                "(C_auto / C_manual - 1) * 100",
+                "(C_auto - C_manual) / C_manual",
+            ),
         ],
         (
             "cell-culture-practice-2:graph-serum-supplement-volume-vs-batch-size",
             "cell-culture-practice-3:graph-seed-inoculum-vs-target-cells",
+            "cell-culture-practice-9:graph-suspension-seed-volume",
+            "cell-culture-practice-10:graph-bias-by-level",
         ),
     )
 
@@ -1055,6 +1122,8 @@ def test_cell_culture_practice_katex_math_format_and_display_blocks():
         "06-contamination-mycoplasma-and-authentication.md": CONTAMINATION_READING,
         "07-human-pluripotent-stem-cells.md": HPSC_READING,
         "08-records-and-traceability.md": RECORDS_READING,
+        "09-suspension-culture-growth-seeding-and-splits.md": SUSPENSION_READING,
+        "10-automated-and-fluorescent-counting.md": AUTOMATED_READING,
     }
     for name, text in readings.items():
         assert text.count("$$") >= 4 and text.count("$$") % 2 == 0, name
@@ -1068,5 +1137,129 @@ def test_cell_culture_practice_structured_items_grade():
         (
             "cell-culture-practice-7:hpsc-qc-maintenance-audit-structured",
             "cell-culture-practice-8:genealogy-alcoa-trace-audit-structured",
+            "cell-culture-practice-9:suspension-plan-audit-structured",
+            "cell-culture-practice-10:method-comparison-audit-structured",
         ),
     )
+
+
+# Wave 23: bounded gap-closing lessons 9 and 10 --------------------------------
+
+
+@pytest.mark.parametrize("lesson_id,outcome_id", [
+    ("cell-culture-practice-9", "cell-culture-practice-outcome-11"),
+    ("cell-culture-practice-10", "cell-culture-practice-outcome-12"),
+])
+def test_wave23_new_lesson_mappings_cards_cases_and_source_map(lesson_id, outcome_id):
+    lesson = LESSONS[lesson_id]
+    objectives = [item for item in MANIFEST["lesson_objectives"] if item["id"].startswith(f"{lesson_id}-objective-")]
+    assert len(objectives) == 3
+    assert all(item["course_outcome_ids"] == [outcome_id] for item in objectives)
+    assessment = ASSESSMENTS[f"{lesson_id}-practice"]
+    assert assessment["objective_ids"] == [*lesson["objectives"], outcome_id]
+    case = next(case for case in CASES if case["id"] == f"{lesson_id}:case")
+    assert case["mode"] == "self-assessment" and set(case["objective_ids"]) == set(lesson["objectives"])
+    assert len(case["rubric"]) == 5 and "zero-point self-check" in case["limitations"][0]
+    cards = [card for card in CARDS if card["lesson_id"] == lesson_id]
+    assert len(cards) == 4 and {card["id"] for card in cards} == set(lesson["card_ids"])
+    assert {oid for card in cards for oid in card["objective_ids"]} == set(lesson["objectives"])
+    assert all(card["license"] == "CC-BY-4.0" for card in cards)
+    module = next(module for module in MANIFEST["modules"] if module["lessons"][0]["id"] == lesson_id)
+    mapped = next(item for item in SOURCE_MAP if item["module_id"] == module["id"])
+    assert mapped["source_ids"] == module["source_ids"]
+    assert mapped["original_content"] and mapped["license"] == "CC-BY-4.0"
+    assert mapped["relationship"].startswith("original-instruction")
+    assert "#/bench/" not in module["lessons"][0]["worked_example"]
+
+
+def test_wave23_new_sources_are_declared_and_not_reused_by_old_modules():
+    expected_by_module = {
+        "cell-culture-practice-module-9": {
+            "thermo-gibco-suspension-subculture", "thermo-gibco-maintaining-cultured-cells",
+            "iworima-2023-bench-suspension-platforms", "mit-ocw-20-109-spring-2010"},
+        "cell-culture-practice-module-10": {
+            "marienfeld-counting-grid-description", "marienfeld-counting-chamber-ifu",
+            "student-1907-haemacytometer-error", "strober-2015-trypan-blue-exclusion",
+            "cadena-herrera-2015-cell-counting-validation", "bland-altman-1986-agreement",
+            "cai-2023-viability-assay-comparison", "nist-cell-counting-cell-therapies",
+            "cdc-nih-bmbl-6", "mit-ocw-20-109-spring-2010"},
+    }
+    old_sources = {source for module in MANIFEST["modules"] if module["id"] not in NEW_MODULE_IDS
+                   for source in module["source_ids"]}
+    for module_id, expected in expected_by_module.items():
+        module = next(module for module in MANIFEST["modules"] if module["id"] == module_id)
+        assert set(module["source_ids"]) == expected
+        for sid in expected:
+            if sid in NEW_SOURCE_IDS:
+                assert sid not in old_sources
+                if sid in REGISTRY:
+                    source = REGISTRY[sid]
+                    assert source["reuse_mode"] == "link-only-reference"
+                    assert not source["permissions"]["quotation"]
+                    assert source["mapped_courses"] == ["cell-culture-practice"]
+                    assert module_id in source["mapped_modules"]
+            else:
+                assert "cell-culture-practice" in REGISTRY[sid]["mapped_courses"], sid
+
+
+def test_wave23_suspension_worked_arithmetic_and_reading_boundaries():
+    viable = 2.00e6 * 0.900
+    target_cells = 0.45e6 * 40.0
+    seed_volume = target_cells / viable
+    fresh_volume = 40.0 - seed_volume
+    harvest = 30.0 * 1.80e6
+    assert (viable, target_cells, seed_volume, fresh_volume) == pytest.approx((1.80e6, 18.0e6, 10.0, 30.0))
+    assert harvest == pytest.approx(54.0e6)
+    assert harvest / target_cells == pytest.approx(3.0)
+    assert math.log2(54.0 / 6.75) == pytest.approx(3.0)
+    assert 12.50 + 3.00 == pytest.approx(15.50)
+    assert 48.0 / 3.00 == pytest.approx(16.0)
+    stated(SUSPENSION_READING, "**Status:**", "1.80 × 10⁶", "10.0", "30.0 mL", "1:3.00", "54.0 × 10⁶",
+           "log₂(8) = 3.00", "15.50", "16.0", "aggregate", "clumping", "representative",
+           "no actionable bioreactor", "no bench simulation", "no new wet-lab protocol",
+           "not laboratory acceptance criteria", "Iworima", "PMC10722899", "2023")
+    assert "#/bench/" not in SUSPENSION_READING
+
+
+def test_wave23_paired_csv_and_method_comparison_arithmetic_are_independent():
+    assert len(PAIRED_ROWS) == 8
+    assert list(PAIRED_ROWS[0]) == [
+        "sample_id", "manual_run1_1e5_per_ml", "manual_run2_1e5_per_ml",
+        "automated_run1_1e5_per_ml", "automated_run2_1e5_per_ml",
+        "manual_viability_pct", "automated_viability_pct"]
+    assert PAIRED_BIAS == pytest.approx(0.0675)
+    assert PAIRED_SD == pytest.approx(0.03058944729337698)
+    assert PAIRED_BIAS * 100 == pytest.approx(6.75)
+    assert 100 * PAIRED_BIAS / PAIRED_MEAN_MANUAL == pytest.approx(1.3831967213114755)
+    assert (PAIRED_BIAS - 1.96 * PAIRED_SD) * 100 == pytest.approx(0.754468330498112)
+    assert (PAIRED_BIAS + 1.96 * PAIRED_SD) * 100 == pytest.approx(12.745531669501888)
+    assert PAIRED_REPEAT_SD * 100 == pytest.approx(4.407785320154729)
+    viability_diffs = [
+        float(r["automated_viability_pct"]) - float(r["manual_viability_pct"]) for r in PAIRED_ROWS]
+    assert statistics.mean(viability_diffs) == pytest.approx(-0.90)
+    assert 100 / math.sqrt(400) == pytest.approx(5.0)
+    assert 100 / math.sqrt(10000) == pytest.approx(1.0)
+    stated(AUTOMATED_READING, "**Status:**", "paired-hemocytometer-automated-counts-synthetic.csv",
+           "6.75 × 10³", "1.38%", "3.06 × 10³", "0.75 × 10³", "12.7 × 10³", "4.41 × 10³",
+           "0.90%", "5.00%", "1.00%", "AO", "PI", "spillover", "linearity", "validation",
+           "vendor-specific", "no bench simulator", "not a wet-lab protocol", "no ISO standard text",
+           "Bland and Altman", "Cadena-Herrera", "Cai et al.", "NIST")
+    assert "#/bench/" not in AUTOMATED_READING
+    assert PAIRED_CSV.is_file()
+    assert "labs/paired-hemocytometer-automated-counts-synthetic.csv" in MANIFEST["learner_resources"]
+
+
+def test_wave23_version_history_syllabus_and_crosswalk_references():
+    assert MANIFEST["version"] == "0.9.0"
+    history = [entry for entry in MANIFEST["history"] if entry["version"] == "0.9.0"]
+    assert len(history) == 1 and history[0]["date"] == "2027-01-01"
+    stated(history[0]["summary"], "lesson 9", "lesson 10", "127 total", "176 points", "eight retrieval cards",
+           "two zero-point self-check cases", "instructional weeks 8 -> 10", "partial, unreviewed and formative-only")
+    stated(SYLLABUS, "Version: 0.9.0", "One hundred and twenty-seven public formative items",
+           "176 practice points", "Forty retrieval cards", "ten zero-point self-check cases",
+           "Lesson 9 contributes 12 items (18 points)", "Lesson 10 contributes 13 items (20 points)",
+           "Iworima et al.", "Bland & Altman", "Cadena-Herrera", "PMC10872314")
+    stated(CROSSWALK, "version 0.9.0", "ten-lesson partial package", "Lesson 9", "Lesson 10",
+           "no actionable bioreactor parameters", "no vendor settings", "Iworima", "Bland JM and Altman DG",
+           "Cadena-Herrera", "Cai Y et al.", "NIST")
+    assert "Automated cell counters, fluorescent and flow-cytometric viability assays, and comparisons between methods." not in CROSSWALK

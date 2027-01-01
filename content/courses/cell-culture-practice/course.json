@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "id": "cell-culture-practice",
   "title": "Cell Culture Practice (partial: the eight outlined lessons)",
-  "description": "An eight-lesson partial package covering aseptic technique; media, supplements and reagent preparation; passaging; counting cells and viability; cryopreservation and thawing; contamination, mycoplasma and authentication; a bounded synthetic human pluripotent stem-cell maintenance loop; and records and traceability. All eight outlined lessons exist, but this is not a reviewed or measured cell-culture course: it remains partial, unreviewed and formative-only, has no project and establishes no competency, physical validation or institutional authorization.",
+  "description": "A ten-lesson partial package covering aseptic technique; media, supplements and reagent preparation; passaging; counting cells and viability; cryopreservation and thawing; contamination, mycoplasma and authentication; a bounded synthetic human pluripotent stem-cell maintenance loop; records and traceability; plus two bounded gap-closing lessons on suspension-culture growth-mode/seeding/split arithmetic and automated/fluorescent counting method comparison. All eight outlined lessons exist, but this is not a reviewed or measured cell-culture course: it remains partial, unreviewed and formative-only, has no project and establishes no competency, physical validation or institutional authorization.",
   "domain": "Life sciences laboratory",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -23,7 +23,8 @@
       "Original lesson-7 reading, practice, cards, zero-point self-check case and synthetic hPSC-maintenance simulation developed with substantial AI assistance on 2026-11-15. No physical hPSC protocol, competency or authorization is supplied.",
       "Original lesson 8 reading, public practice, retrieval cards, zero-point self-check case and synthetic three-table trace developed with substantial AI assistance on 2026-11-15; no bench protocol or model is intentionally supplied.",
       "2026-12-25 (0.6.0): Wave 18D added 4 original formative items (2 AST-allowlisted symbolic rational-expression checks on hemocytometer viable concentration and percent viability; 2 fixed-axis interactive SVG graph checks on 10% serum volume vs. finished batch size and seed inoculum volume vs. target viable cells; 96 -> 100 items, 122 -> 132 practice points, preserving all 33 existing numeric keys) across Lessons 2, 3, and 4 while remaining partial, unreviewed, and formative-only.",
-      "2026-12-26 (0.7.0): Wave 19D upgraded accessibility.math_format from unicode-text to latex-with-text-alternative and enriched all eight lesson readings with multi-line KaTeX display derivations and inline equations alongside preserved plain-text equivalents, keeping all 100 public practice items, 132 practice points, seven bench simulations, and the lesson-8 no-simulator boundary unchanged."
+      "2026-12-26 (0.7.0): Wave 19D upgraded accessibility.math_format from unicode-text to latex-with-text-alternative and enriched all eight lesson readings with multi-line KaTeX display derivations and inline equations alongside preserved plain-text equivalents, keeping all 100 public practice items, 132 practice points, seven bench simulations, and the lesson-8 no-simulator boundary unchanged.",
+      "2027-01-01 (0.9.0): Wave 23 appended bounded gap-closing lessons 9 (suspension-culture growth modes, seeding/split/PDL arithmetic, vessel and aggregate awareness, sampling) and 10 (manual versus automated image-based versus fluorescent viability counting awareness, paired method-comparison arithmetic from a synthetic CSV, Poisson comparison, interference and validation/linearity), with 25 practice items, eight cards, two zero-point cases, one synthetic CSV and five new link-only source records in the course fragment; remaining partial, unreviewed and formative-only with no project."
     ]
   },
   "prerequisites": {
@@ -90,6 +91,16 @@
       "id": "cell-culture-practice-outcome-10",
       "description": "Reconstruct an auditable synthetic cell-bank, passage and lot-use history, then defend a bounded contamination lead and quality-system handoff from joined records.",
       "bloom": "analyze"
+    },
+    {
+      "id": "cell-culture-practice-outcome-11",
+      "description": "Apply suspension-culture growth-mode awareness, viable-cell-density, seeding, split-ratio, population-doubling and doubling-time arithmetic, and bounded aggregate and sampling reasoning without claiming actionable bioreactor operation.",
+      "bloom": "apply"
+    },
+    {
+      "id": "cell-culture-practice-outcome-12",
+      "description": "Compare manual hemocytometer, automated image-based and fluorescent viability-counting methods at awareness level, calculate bias, precision, limits-of-agreement and Poisson comparison concepts, and evaluate interference, linearity and validation boundaries without vendor-specific or operational instructions.",
+      "bloom": "evaluate"
     }
   ],
   "lesson_objectives": [
@@ -412,11 +423,59 @@
       "course_outcome_ids": [
         "cell-culture-practice-outcome-10"
       ]
+    },
+    {
+      "id": "cell-culture-practice-9-objective-1",
+      "description": "Compare adherent and suspension growth modes and explain, at awareness level, how shake-flask, static and stirred or spinner vessels differ conceptually without deriving operable bioreactor settings.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "cell-culture-practice-outcome-11"
+      ]
+    },
+    {
+      "id": "cell-culture-practice-9-objective-2",
+      "description": "Calculate viable-cell density, seeding suspension volume, fresh-medium volume and yield-based split ratio for a synthetic suspension passage.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "cell-culture-practice-outcome-11"
+      ]
+    },
+    {
+      "id": "cell-culture-practice-9-objective-3",
+      "description": "Calculate suspension population-doubling and doubling-time values, and evaluate aggregate or clumping awareness, sampling representativeness and the limits of this simulation.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "cell-culture-practice-outcome-11"
+      ]
+    },
+    {
+      "id": "cell-culture-practice-10-objective-1",
+      "description": "Compare hemocytometer, automated image-based and fluorescent viability-counting principles, including AO/PI-type two-dye logic at awareness level, and name their main interference sources.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "cell-culture-practice-outcome-12"
+      ]
+    },
+    {
+      "id": "cell-culture-practice-10-objective-2",
+      "description": "Calculate bias, precision and approximate limits of agreement from paired method-comparison data, and compare Poisson counting uncertainty with method repeatability.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "cell-culture-practice-outcome-12"
+      ]
+    },
+    {
+      "id": "cell-culture-practice-10-objective-3",
+      "description": "Evaluate why linearity, method validation and pre-specified acceptance criteria matter, and interpret automated or fluorescent results without overclaiming accuracy or operating authority.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "cell-culture-practice-outcome-12"
+      ]
     }
   ],
   "duration": {
-    "instructional_weeks": 8,
-    "equivalent_structure": "A proposed, unmeasured eight-week partial block with one outlined lesson per week in the established minimal-churn order; not a reviewed workload or a complete course.",
+    "instructional_weeks": 10,
+    "equivalent_structure": "A proposed, unmeasured ten-week partial block with one lesson per week (the eight outlined lessons in the established minimal-churn order plus two bounded gap-closing lessons); not a reviewed workload or a complete course.",
     "weeks": [
       {
         "week": 1,
@@ -496,6 +555,26 @@
         ],
         "assessment_ids": [
           "cell-culture-practice-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Suspension culture: growth modes, seeding and splits (gap-closing lesson 9); conceptual arithmetic with no new bench protocol",
+        "lesson_ids": [
+          "cell-culture-practice-9"
+        ],
+        "assessment_ids": [
+          "cell-culture-practice-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Automated and fluorescent counting: methods, bias and validation (gap-closing lesson 10); conceptual comparison with no new bench protocol",
+        "lesson_ids": [
+          "cell-culture-practice-10"
+        ],
+        "assessment_ids": [
+          "cell-culture-practice-10-practice"
         ]
       }
     ]
@@ -879,6 +958,99 @@
           ]
         }
       ]
+    },
+    {
+      "id": "cell-culture-practice-module-9",
+      "title": "Suspension culture: growth modes, seeding and split arithmetic",
+      "source_ids": [
+        "thermo-gibco-suspension-subculture",
+        "thermo-gibco-maintaining-cultured-cells",
+        "iworima-2023-bench-suspension-platforms",
+        "mit-ocw-20-109-spring-2010"
+      ],
+      "lessons": [
+        {
+          "id": "cell-culture-practice-9",
+          "title": "Suspension culture: growth modes, seeding density and split arithmetic",
+          "reading": "modules/09-suspension-culture-growth-seeding-and-splits.md",
+          "objectives": [
+            "cell-culture-practice-9-objective-1",
+            "cell-culture-practice-9-objective-2",
+            "cell-culture-practice-9-objective-3"
+          ],
+          "worked_example": "A 40.0 mL synthetic suspension culture at 0.45 × 10⁶ viable cells/mL needs 18.0 × 10⁶ viable cells; with a stock of 1.80 × 10⁶ viable cells/mL (2.00 × 10⁶ total at 90.0% viability) that is 10.0 mL suspension plus 30.0 mL fresh medium. The 54.0 × 10⁶ viable harvest gives a yield-based 1:3.00 split; log₂(54.0/6.75) = 3.00 PDL takes 12.50 to 15.50 and gives a 16.0 h doubling time over 48.0 h.",
+          "question_ids": [
+            "cell-culture-practice-9:growth-mode-contrast",
+            "cell-culture-practice-9:vessel-aggregate-sampling-awareness",
+            "cell-culture-practice-9:seeding-volume",
+            "cell-culture-practice-9:fresh-medium-volume",
+            "cell-culture-practice-9:split-ratio",
+            "cell-culture-practice-9:pdl-increment",
+            "cell-culture-practice-9:cumulative-pdl",
+            "cell-culture-practice-9:doubling-time",
+            "cell-culture-practice-9:total-versus-viable-density",
+            "cell-culture-practice-9:symbolic-suspension-seed-volume",
+            "cell-culture-practice-9:graph-suspension-seed-volume",
+            "cell-culture-practice-9:suspension-plan-audit-structured"
+          ],
+          "card_ids": [
+            "cell-culture-practice-9-card-1",
+            "cell-culture-practice-9-card-2",
+            "cell-culture-practice-9-card-3",
+            "cell-culture-practice-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cell-culture-practice-module-10",
+      "title": "Automated and fluorescent counting: methods, bias and validation",
+      "source_ids": [
+        "marienfeld-counting-grid-description",
+        "marienfeld-counting-chamber-ifu",
+        "student-1907-haemacytometer-error",
+        "strober-2015-trypan-blue-exclusion",
+        "cadena-herrera-2015-cell-counting-validation",
+        "bland-altman-1986-agreement",
+        "cai-2023-viability-assay-comparison",
+        "nist-cell-counting-cell-therapies",
+        "cdc-nih-bmbl-6",
+        "mit-ocw-20-109-spring-2010"
+      ],
+      "lessons": [
+        {
+          "id": "cell-culture-practice-10",
+          "title": "Automated and fluorescent counting: methods, bias, precision and validation",
+          "reading": "modules/10-automated-and-fluorescent-counting.md",
+          "objectives": [
+            "cell-culture-practice-10-objective-1",
+            "cell-culture-practice-10-objective-2",
+            "cell-culture-practice-10-objective-3"
+          ],
+          "worked_example": "In the synthetic paired CSV, the mean automated-minus-manual bias is 0.0675 × 10⁵ = 6.75 × 10³ viable cells/mL (1.38% of the 4.88 × 10⁵ manual mean) with SD of differences 0.030589 × 10⁵ (3.06 × 10³), giving approximate 95% limits of agreement of 0.75 × 10³ to 12.7 × 10³ cells/mL; automated duplicate repeatability is 0.044078 × 10⁵ = 4.41 × 10³ cells/mL. Poisson uncertainty is 5.00% for 400 manual cells and 1.00% for 10,000 automated events.",
+          "question_ids": [
+            "cell-culture-practice-10:method-principles",
+            "cell-culture-practice-10:ao-pi-awareness",
+            "cell-culture-practice-10:interference-sources",
+            "cell-culture-practice-10:bias-concentration",
+            "cell-culture-practice-10:bias-percent",
+            "cell-culture-practice-10:limits-of-agreement-upper",
+            "cell-culture-practice-10:repeatability-sd",
+            "cell-culture-practice-10:poisson-manual",
+            "cell-culture-practice-10:poisson-automated",
+            "cell-culture-practice-10:symbolic-bias-percent",
+            "cell-culture-practice-10:graph-bias-by-level",
+            "cell-culture-practice-10:validation-linearity",
+            "cell-culture-practice-10:method-comparison-audit-structured"
+          ],
+          "card_ids": [
+            "cell-culture-practice-10-card-1",
+            "cell-culture-practice-10-card-2",
+            "cell-culture-practice-10-card-3",
+            "cell-culture-practice-10-card-4"
+          ]
+        }
+      ]
     }
   ],
   "assessments": [
@@ -1129,6 +1301,63 @@
         "cell-culture-practice-8:genealogy-alcoa-trace-audit-structured"
       ],
       "points": 19
+    },
+    {
+      "id": "cell-culture-practice-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Practice: suspension-culture seeding, splits, PDL and aggregate awareness",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "cell-culture-practice-9-objective-1",
+        "cell-culture-practice-9-objective-2",
+        "cell-culture-practice-9-objective-3",
+        "cell-culture-practice-outcome-11"
+      ],
+      "question_ids": [
+        "cell-culture-practice-9:growth-mode-contrast",
+        "cell-culture-practice-9:vessel-aggregate-sampling-awareness",
+        "cell-culture-practice-9:seeding-volume",
+        "cell-culture-practice-9:fresh-medium-volume",
+        "cell-culture-practice-9:split-ratio",
+        "cell-culture-practice-9:pdl-increment",
+        "cell-culture-practice-9:cumulative-pdl",
+        "cell-culture-practice-9:doubling-time",
+        "cell-culture-practice-9:total-versus-viable-density",
+        "cell-culture-practice-9:symbolic-suspension-seed-volume",
+        "cell-culture-practice-9:graph-suspension-seed-volume",
+        "cell-culture-practice-9:suspension-plan-audit-structured"
+      ],
+      "points": 18
+    },
+    {
+      "id": "cell-culture-practice-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Practice: counting method comparison, bias, precision and validation",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "cell-culture-practice-10-objective-1",
+        "cell-culture-practice-10-objective-2",
+        "cell-culture-practice-10-objective-3",
+        "cell-culture-practice-outcome-12"
+      ],
+      "question_ids": [
+        "cell-culture-practice-10:method-principles",
+        "cell-culture-practice-10:ao-pi-awareness",
+        "cell-culture-practice-10:interference-sources",
+        "cell-culture-practice-10:bias-concentration",
+        "cell-culture-practice-10:bias-percent",
+        "cell-culture-practice-10:limits-of-agreement-upper",
+        "cell-culture-practice-10:repeatability-sd",
+        "cell-culture-practice-10:poisson-manual",
+        "cell-culture-practice-10:poisson-automated",
+        "cell-culture-practice-10:symbolic-bias-percent",
+        "cell-culture-practice-10:graph-bias-by-level",
+        "cell-culture-practice-10:validation-linearity",
+        "cell-culture-practice-10:method-comparison-audit-structured"
+      ],
+      "points": 20
     }
   ],
   "grading_policy": {
@@ -1204,17 +1433,24 @@
       "version": "0.8.0",
       "date": "2026-12-29",
       "summary": "Wave 21D: added 2 multi-criterion structured analytic-rubric items"
+    },
+    {
+      "version": "0.9.0",
+      "date": "2027-01-01",
+      "summary": "Wave 23 added two bounded gap-closing lessons: lesson 9 (suspension culture growth modes, seeding density, split ratio, PDL/doubling arithmetic, shake-flask versus stirred/spinner awareness, aggregate/clumping and sampling representativeness) and lesson 10 (manual hemocytometer versus automated image-based versus fluorescent AO/PI-type counting awareness, paired bias/precision/limits-of-agreement arithmetic from a synthetic CSV, Poisson comparison, interference and validation/linearity). Added 25 public formative items (18 and 20 points; 127 total, 176 points; 13 new numeric keys, 46 numeric answers), eight retrieval cards (40 total), two zero-point self-check cases (10 total), and one synthetic CSV dataset; instructional weeks 8 -> 10. Five new link-only sources are recorded in the course source fragment. Remains partial, unreviewed and formative-only with no project, no new bench protocol and no actionable bioreactor or vendor settings."
     }
   ],
   "limitations": [
-    "All eight outlined lessons are present, but this remains an eight-lesson partial package, not a reviewed or measured cell-culture course. It is unreviewed and formative-only, with no graded assessment, project, measured workload or qualified review.",
-    "Of the 33 numerical answers, 0 require units, 17 check significant figures and 0 check dimensions.",
+    "All eight outlined lessons plus two bounded gap-closing lessons are present, but this remains a ten-lesson partial package, not a reviewed or measured cell-culture course. It is unreviewed and formative-only, with no graded assessment, project, measured workload or qualified review.",
+    "Of the 46 numerical answers, 0 require units, 30 check significant figures and 0 check dimensions.",
     "Practice items and simulations test decisions, calculations and contamination reasoning, not hand skill. Real aseptic manipulation, medium preparation, passaging, focusing, recognising cells and debris, pipetting and loading a chamber need supervised bench work.",
     "Lesson 4's top/left boundary convention, loading steps and simulation ranges are teaching choices; the manufacturer documents read do not prescribe them. Real counting procedures, density ranges and acceptance limits come from the device instructions and each laboratory's procedures.",
     "Lesson 1's T-75 working volume, clean-to-dirty zones, one-bottle rule, expired-label scenario, hidden-event probabilities, visible-growth threshold and simplified mycoplasma assay are teaching choices, not laboratory acceptance criteria or a validated sterility method.",
     "Lesson 2's synthetic 500 mL formulation, QC windows, volume-weighted osmolality approximation, 98% recovery, control volume, dates, 14-day expiry, hidden events and simplified assays are simulation choices, not laboratory acceptance criteria or physical validation.",
-    "Lesson 3 teaches suspension passaging conceptually but simulates only an adherent T-75 target-density workflow; it does not model suspension vessels, shaking, growth or centrifugation choices.",
+    "Lesson 3 teaches suspension passaging conceptually and lesson 9 adds suspension seeding, split, PDL and vessel-awareness arithmetic, but the package still simulates only an adherent T-75 target-density workflow; it does not model suspension vessels, shaking, growth, bioreactor operation or centrifugation choices.",
     "Lesson 3 confluence thresholds, exact T-75 volumes, dissociation-time bound, viability penalties, target density, PDL convention and numerical tolerances are simulation choices, not laboratory acceptance criteria or physical validation.",
+    "Lesson 9's 40.0 mL culture, 1.80 × 10⁶ viable cells/mL stock, 90.0% viability, 1:3.00 split, 3.00 PDL increment, 16.0 h doubling time and qualitative aggregate/sampling guidance are synthetic teaching choices, not laboratory acceptance criteria, process validation or operable bioreactor parameters.",
+    "Lesson 10's eight-sample CSV, bias/precision/limits-of-agreement and repeatability values, 1.96 limit and Poisson examples are synthetic teaching calculations; AO/PI and automated-counter descriptions are awareness-level, and no vendor settings, stain protocol, instrument operation or laboratory acceptance threshold is supplied.",
     "All cells, labels, counts, media batches and contamination events are synthetic. Nothing here establishes competency, qualification or authorisation to handle human or other primate cells.",
     "Lesson 5 uses a simplified DMSO slow-freeze/vapour-storage workflow; it does not teach vitrification, every cryoprotectant, cell-specific optimisation, full QC release or a complete cell-banking SOP.",
     "Lesson 5 volumes, temperatures, timing bounds, hidden recovery values, DMSO-removal efficiency, viability multipliers and numerical tolerances are simulation choices, not laboratory acceptance criteria or physical validation. Dye-exclusion recounts do not establish future growth, identity, sterility or release suitability.",
@@ -1225,14 +1461,17 @@
     "Lesson 8 teaches synthetic record joins and ledger arithmetic only; it intentionally has no bench protocol or model and therefore contributes no protocol link or checkpoint count.",
     "Lesson 8 names ALCOA and outlines incidents/deviations, but deeper document control, audit trails, investigations, corrective and preventive action, GLP and CLIA remain deferred to planned layer-4 lab-quality-systems and institutional procedures.",
     "The common-lot trace is an original synthetic reasoning example: a shared exposure is an investigation lead, not causal proof, physical validation or an institutional release decision.",
-    "Deeper stem-cell methods, automated counting/viability methods and full quality-system records, GLP/CLIA and investigations remain outside this package; lesson 8 hands those quality topics to planned layer-4 lab-quality-systems."
+    "Deeper stem-cell methods, flow-cytometric and production-gated viability methods, deeper method-validation statistics and full quality-system records, GLP/CLIA and investigations remain outside this package; lesson 8 hands quality topics to planned layer-4 lab-quality-systems, lesson 9 remains conceptual suspension arithmetic and lesson 10 remains awareness-level counting comparison."
   ],
   "intentionally_omitted": [
     "Graded assessments, a project, measured workload and review by a qualified person.",
     "Species identification, real diagnostic performance, a complete ASN-0002 implementation and physical rescue efficacy remain outside lesson 6; contamination response, mycoplasma evidence and bounded synthetic STR authentication are taught.",
-    "Automated cell counters, flow-cytometric and fluorescent viability assays, which are named but not taught.",
+    "Flow-cytometric, production-gated and vendor-specific automated-counter settings and stain protocols, which are outside scope; lesson 10 teaches awareness-level comparison of automated image-based and fluorescent viability counting only.",
+    "Suspension bioreactor operation, shaking or impeller parameters, growth models and a suspension bench simulator; lesson 9 is conceptual arithmetic and awareness only.",
     "Deeper quality-system documentation, investigations, corrective/preventive action, GLP and CLIA, reserved for planned layer 4 and institutional procedures.",
     "No lesson-8 bench protocol, model, simulator link or checkpoint count; this is an intentional outline decision, not a missing integration artifact."
   ],
-  "learner_resources": []
+  "learner_resources": [
+    "labs/paired-hemocytometer-automated-counts-synthetic.csv"
+  ]
 }
