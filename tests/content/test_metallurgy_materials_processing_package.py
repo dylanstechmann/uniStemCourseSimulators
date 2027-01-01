@@ -56,20 +56,30 @@ def load_csv(relative: str) -> list[dict[str, str]]:
 
 def eval_dossier_row(row):
     """Five-link synthetic alloy and process screening for one candidate row."""
-    c = float(row["C_wt"]); mn = float(row["Mn_wt"]); ni = float(row["Ni_wt"])
-    cr = float(row["Cr_wt"]); mo = float(row["Mo_wt"]); vv = float(row["V_wt"]); cu = float(row["Cu_wt"])
+    c = float(row["C_wt"])
+    mn = float(row["Mn_wt"])
+    ni = float(row["Ni_wt"])
+    cr = float(row["Cr_wt"])
+    mo = float(row["Mo_wt"])
+    vv = float(row["V_wt"])
+    cu = float(row["Cu_wt"])
     ce = c + mn / 6.0 + (cr + mo + vv) / 5.0 + (ni + cu) / 15.0
     ms = 539.0 - 423.0 * c - 30.4 * mn - 17.7 * ni - 12.1 * cr - 7.5 * mo
     di = 40.0 + 400.0 * (ce - 0.20)
-    section = float(row["section_mm"]); severity = float(row["quench_severity"])
+    section = float(row["section_mm"])
+    severity = float(row["quench_severity"])
     d_req = section / severity
-    temper_c = float(row["temper_C"]); temper_h = float(row["temper_h"])
+    temper_c = float(row["temper_C"])
+    temper_h = float(row["temper_h"])
     p_hj = (temper_c + 273.15) * (20.0 + math.log10(temper_h))
     hv = 1250.0 - 0.05 * p_hj
     hb = hv / 1.05
     uts = 3.45 * hb
-    sigma = float(row["service_stress_MPa"]); d_sigma = float(row["delta_sigma_MPa"])
-    a0 = float(row["a0_mm"]); k_ic = float(row["K_IC"]); y_factor = float(row["Y_factor"])
+    sigma = float(row["service_stress_MPa"])
+    d_sigma = float(row["delta_sigma_MPa"])
+    a0 = float(row["a0_mm"])
+    k_ic = float(row["K_IC"])
+    y_factor = float(row["Y_factor"])
     paris_c = float(row["paris_C_per_1e13"]) * 1e-13
     sigma_max = sigma + d_sigma / 2.0
     a_c = (k_ic / (y_factor * sigma_max)) ** 2 / math.pi * 1000.0
@@ -78,14 +88,19 @@ def eval_dossier_row(row):
         life = 2.0 * (math.sqrt(a_c * 1e-3) - math.sqrt(a0 * 1e-3)) / (
             paris_c * (y_factor * d_sigma * math.sqrt(math.pi)) ** 3
         )
-    t_service = float(row["service_T_K"]); lm_stress = float(row["lm_stress_MPa"])
+    t_service = float(row["service_T_K"])
+    lm_stress = float(row["lm_stress_MPa"])
     p_lm = 21000.0 - 5.0 * lm_stress
     t_rupture = 10.0 ** (p_lm / t_service - 20.0)
-    kp = float(row["kp_um2_h"]); ox_allow = float(row["oxidation_allow_um"])
+    kp = float(row["kp_um2_h"])
+    ox_allow = float(row["oxidation_allow_um"])
     x_ox = math.sqrt(kp * 20000.0)
-    volume = float(row["volume_cm3"]); density = float(row["density_g_cm3"])
-    price = float(row["price_CU_kg"]); batch_cost = float(row["ht_batch_CU"])
-    batch_n = float(row["batch_size"]); budget = float(row["budget_CU"])
+    volume = float(row["volume_cm3"])
+    density = float(row["density_g_cm3"])
+    price = float(row["price_CU_kg"])
+    batch_cost = float(row["ht_batch_CU"])
+    batch_n = float(row["batch_size"])
+    budget = float(row["budget_CU"])
     mass = volume * density / 1000.0
     c_material = mass * price
     c_process = batch_cost / batch_n
@@ -242,8 +257,8 @@ def calc(family: str, p: list) -> float:
         V_cm3, A_cm2 = p
         return V_cm3 / A_cm2
     if family == "weld_heat_input":
-        eta, U, I, v_mm_s = p
-        return eta * U * I / v_mm_s / 1000.0
+        eta, U, current, v_mm_s = p
+        return eta * U * current / v_mm_s / 1000.0
     if family == "weld_t85":
         H_kJ_mm, lam, T0 = p
         return (H_kJ_mm * 1000.0 / (2.0 * math.pi * lam)) * (1.0 / (500.0 - T0) - 1.0 / (800.0 - T0))
@@ -257,8 +272,8 @@ def calc(family: str, p: list) -> float:
         alpha_mm2_s, t_s = p
         return math.sqrt(4.0 * alpha_mm2_s * t_s)
     if family == "faraday_mass_g":
-        I, t_s, M, n = p
-        return I * t_s * M / (n * 96485.33212)
+        current, t_s, M, n = p
+        return current * t_s * M / (n * 96485.33212)
     if family == "corrosion_penetration_mm":
         i, M, n, rho, t_y = p
         return i * M * 1e-3 / (n * 96485.33212 * rho * 1000.0) * t_y * 3.15576e7 * 1000.0
@@ -718,7 +733,7 @@ def test_data_interpretation_fields_recompute_and_grade(qid: str, fid: str, fami
             response[spec["id"]] = str(spec["answer"])
     result = grade(item, AttemptRequest(response=response))
     assert result.correct, (qid, result.feedback.diagnosis)
-    wrong = response[fid] = f"{expected * 1.5 + 7.0:.12g}"
+    response[fid] = f"{expected * 1.5 + 7.0:.12g}"
     assert not grade(item, AttemptRequest(response=response)).correct, qid
 
 
