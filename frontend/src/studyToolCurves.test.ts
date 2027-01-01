@@ -17,8 +17,8 @@ function defaultsFor(id: StudyToolId) {
 const ALL_TOOL_IDS: StudyToolId[] = studyTools.map((tool) => tool.id);
 
 describe("interactive Study Tool SVG curves", () => {
-  it("covers all 87 Study Tools with finite curve series and accessible tables", () => {
-    expect(ALL_TOOL_IDS).toHaveLength(87);
+  it("covers all 91 Study Tools with finite curve series and accessible tables", () => {
+    expect(ALL_TOOL_IDS).toHaveLength(91);
   });
 
   it.each(ALL_TOOL_IDS)(

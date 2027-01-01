@@ -85,7 +85,11 @@ export type StudyToolId =
   | "pkpd-two-compartment-emax"
   | "flow-cytometry-compensation-poisson"
   | "rtos-rms-edf-schedulability-jitter"
-  | "hydrogel-flory-rehner-bioink-shear";
+  | "hydrogel-flory-rehner-bioink-shear"
+  | "uncertainty-propagation-sigfigs"
+  | "bioreactor-kla-otr"
+  | "servo-actuator-torque-inertia"
+  | "pv-array-battery-autonomy";
 
 export type StudyToolCategory =
   "foundational" | "regenerative" | "autonomous-labs" | "facilities-nuclear";
@@ -98,7 +102,8 @@ export type StudyToolChunkKey =
   | "autonomous-robotics"
   | "autonomous-computing"
   | "facilities-core"
-  | "facilities-energy-nuclear";
+  | "facilities-nuclear-reactor"
+  | "facilities-radiation-energy";
 
 export const studyToolCategories: { id: StudyToolCategory; label: string }[] = [
   {
@@ -315,7 +320,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "reactor-six-factor",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-nuclear-reactor",
     title: "Six-factor neutron multiplication",
     description:
       "Evaluate infinite and effective multiplication factors, reactivity in pcm and dollars, and prompt-critical margin for a synthetic lumped core.",
@@ -324,7 +329,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "gamma-shielding-attenuation",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-radiation-energy",
     title: "Gamma attenuation & buildup",
     description:
       "Compare narrow-beam exponential attenuation with a buildup-adjusted synthetic transmission rate, half-value layer, and tenth-value layer.",
@@ -333,7 +338,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "carnot-rankine-cycle",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-radiation-energy",
     title: "Carnot limit & cycle entropy balance",
     description:
       "Compare the reversible Carnot ceiling against an irreversible heat-engine cycle, tracking net power, rejected heat, and entropy generation.",
@@ -612,7 +617,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "bateman-decay-counting",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-nuclear-reactor",
     title: "Bateman two-member decay & counting",
     description:
       "Track parent and daughter activities through a synthetic A → B → stable chain and integrate the expected detector counts over a counting window.",
@@ -625,7 +630,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "one-group-inhour-prompt-jump",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-nuclear-reactor",
     title: "One-group inhour & prompt jump",
     description:
       "Solve the one-delayed-group inhour equation for asymptotic reactor period, prompt-jump amplitude, reactivity in dollars and sub-prompt margin.",
@@ -634,7 +639,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "counting-statistics-mda",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-radiation-energy",
     title: "Counting statistics & Currie MDA",
     description:
       "Compute net count rate, Poisson uncertainty, signal-to-noise ratio, Currie decision/detection limits and efficiency-corrected MDA for a synthetic counting measurement.",
@@ -647,7 +652,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "dnbr-quality-margin",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-nuclear-reactor",
     title: "Quality-dependent DNBR margin",
     description:
       "Evaluate a local equilibrium-quality, uniform and Tong-corrected CHF proxy, local DNBR, allowable heat flux and margin to a synthetic screening bound for user-supplied cumulative power and local heat flux.",
@@ -656,7 +661,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "natural-circulation-margin",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-nuclear-reactor",
     title: "Closed-loop natural-circulation margin",
     description:
       "Estimate single-phase Boussinesq loop mass flow, core temperature rise, buoyancy head, hot-leg subcooling margin and passive decay-heat capacity.",
@@ -665,7 +670,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "decay-heat-shutdown-budget",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-nuclear-reactor",
     title: "Decay-heat shutdown budget",
     description:
       "Estimate a single-exponential decay-heat proxy after shutdown, integrated removed energy, remaining energy and time to cross a declared screening threshold.",
@@ -677,7 +682,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "activation-saturation-activity",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-nuclear-reactor",
     title: "Activation saturation & cooling activity",
     description:
       "Compute constant-flux activation production rate, saturation activity, build-up during irradiation and activity after a decay interval under a single-product model.",
@@ -689,7 +694,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "fuel-pin-radial-conduction",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-nuclear-reactor",
     title: "Fuel-pin radial conduction",
     description:
       "Estimate cylindrical fuel-pin volumetric heat generation, centerline temperature, mid-radius temperature, surface heat flux and margin to a declared centerline screening limit.",
@@ -701,7 +706,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "multilayer-shield-transmission",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-radiation-energy",
     title: "Multilayer slab shield transmission",
     description:
       "Evaluate narrow-beam transmission through up to three slabs with layer thicknesses and linear attenuation coefficients, optional declared buildup factor, total optical depth and transmitted rate.",
@@ -894,7 +899,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "electrochem-nernst-butler-volmer",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-radiation-energy",
     title:
       "Electrochemical Nernst potential, cell polarization & round-trip efficiency",
     description:
@@ -1122,7 +1127,7 @@ export const studyToolCatalog: StudyToolMeta[] = [
   {
     id: "plasma-lawson-vacuum-conductance",
     category: "facilities-nuclear",
-    chunk: "facilities-energy-nuclear",
+    chunk: "facilities-radiation-energy",
     title:
       "Plasma physics: Debye length, Lawson triple product & UHV pump-down",
     description:
@@ -1249,6 +1254,62 @@ export const studyToolCatalog: StudyToolMeta[] = [
       "materials-engineering-fabrication",
       "fluid-mechanics",
       "bioreactors",
+    ],
+  },
+  {
+    id: "uncertainty-propagation-sigfigs",
+    category: "foundational",
+    chunk: "foundational-math-physics",
+    title: "Measurement uncertainty propagation & reporting",
+    description:
+      "Propagate independent standard uncertainties through a power-law product, split each input's variance share, and report the combined and expanded (k = 2) uncertainty.",
+    courseIds: [
+      "lab-measurement",
+      "engineering-design-experimental-methods",
+      "general-chemistry-1",
+      "physics-mechanics",
+    ],
+  },
+  {
+    id: "bioreactor-kla-otr",
+    category: "regenerative",
+    chunk: "regenerative-delivery-tissue",
+    title: "Bioreactor kLa oxygen transfer & uptake balance",
+    description:
+      "Estimate the volumetric oxygen mass-transfer coefficient from the Van ’t Riet power-per-volume and superficial-gas-velocity correlation, then compare oxygen transfer with cell oxygen uptake and size the agitation needed to hold a target cell density.",
+    courseIds: [
+      "bioreactors",
+      "biotherapeutic-manufacturing",
+      "cell-culture-practice",
+      "chemical-engineering-foundations",
+    ],
+  },
+  {
+    id: "servo-actuator-torque-inertia",
+    category: "autonomous-labs",
+    chunk: "autonomous-robotics",
+    title: "Servo sizing: reflected inertia, peak & RMS torque",
+    description:
+      "Reflect load inertia through a gearbox, compare it with motor inertia, and size peak, cruise, deceleration and RMS torque for a trapezoidal move with a dwell.",
+    courseIds: [
+      "robotics-mechatronics",
+      "robotics",
+      "power-electronics-motor-drives-actuation",
+      "precision-manufacturing-open-hardware-fabrication",
+    ],
+  },
+  {
+    id: "pv-array-battery-autonomy",
+    category: "facilities-nuclear",
+    chunk: "facilities-radiation-energy",
+    title: "PV array yield & battery autonomy sizing",
+    description:
+      "Convert array rating, peak sun hours and derating into daily and annual energy yield, then size usable battery energy, autonomy days and the array needed to close the daily load gap.",
+    courseIds: [
+      "power-systems-lab-energy",
+      "electrochemistry-batteries-energy-storage",
+      "water-resources-closed-loop-environmental-engineering",
+      "agriculture-construction-habitats",
     ],
   },
 ];

@@ -167,6 +167,14 @@ export const STUDY_TOOL_EQUATIONS: Record<StudyToolId, string> = {
     "SI = (MFI₊ − MFI₋)/(2 rSD); I₂,comp = I₂ − s₁₂ I₁; P(0) = e^(−λ); P(1) = λe^(−λ); P(≥2) = 1 − (1 + λ)e^(−λ); P(≥2|≥1) = P(≥2)/(1 − e^(−λ))",
   "rtos-rms-edf-schedulability-jitter":
     "U = Σ(Cᵢ/Tᵢ); U_LL(n) = n(2^(1/n) − 1); EDF margin = 1 − U; R₁ = C₁ + B₁; R₂ = C₂ + ⌈R₂/T₁⌉C₁; t_overrun = N_buf/(λ_burst − μ_drain)",
+  "uncertainty-propagation-sigfigs":
+    "q = Aⁿ Bᵐ; u_q/q = √[(n u_A/A)² + (m u_B/B)²]; u_q = |q| u_q/q; U = k u_q; share_i = (n_i u_i/x_i)²/Σ",
+  "bioreactor-kla-otr":
+    "kLa = C (P/V)^α v_s^β; OTR = 3600 kLa (C* − C_L); OUR = q_O2 X; X_max = OTR/q_O2; (P/V)_crit = [OUR/(3600 (C* − C_L) C v_s^β)]^(1/α)",
+  "servo-actuator-torque-inertia":
+    "J_ref = J_L/N²; ratio = J_ref/J_m; N_opt = √(J_L/J_m); T_acc = (J_L α + T_L)/(N η); T_dec = (T_L − J_L α)/(N η); T_rms = √(Σ Tᵢ²tᵢ/Σ tᵢ)",
+  "pv-array-battery-autonomy":
+    "E_day = P_kWp H_psh η_d; balance = E_day − E_load; E_usable = C_batt DoD η_rt; autonomy = E_usable/E_load; ARL = E_day/E_load; P_kWp,crit = E_load/(H_psh η_d)",
   "hydrogel-flory-rehner-bioink-shear":
     "Q_v = 1/v₂,s; ξ = v₂,s^(−1/3) l √(2 C_n M_c/M_r); C_d = max(0, D_p ln(E/E_c)); γ̇_w,app = 4Q/(πR³); γ̇_w = ((3n+1)/(4n))γ̇_w,app; τ_w = K γ̇_wⁿ; v_mean = Q/(πR²)",
 };

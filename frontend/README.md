@@ -60,15 +60,16 @@ on overview and `7 -> 4` on lessons), modularized `DegreeTrackExplorer` extracte
 from `CourseCatalog.tsx`, and unified client export helpers
 (`downloadFile.ts`, `flashcardExport.ts`). It supports guest/account sessions,
 version-pinned enrollment, safe KaTeX-capable lesson reading across all 110
-partial packages, 28 Goal-Driven Degree Tracks, 11 curriculum pathways, 87 Study
-Tools (across 4 UI categories split into 8 internal lazy chunks—`foundationalMathPhysicsTools`,
+partial packages, 28 Goal-Driven Degree Tracks, 11 curriculum pathways, 91 Study
+Tools (across 4 UI categories split into 9 internal lazy chunks—`foundationalMathPhysicsTools`,
 `foundationalChemAnalyticalTools`, `regenerativeBioTools`,
 `regenerativeDeliveryTissueTools`, `autonomousRoboticsTools`,
-`autonomousComputingTools`, `facilitiesCoreTools`, and
-`facilitiesEnergyNuclearTools`—so every lazy tool chunk stays `< 54 kB` raw,
-with client-side `"Pin baseline"` comparison curve overlay and side-by-side
-output delta table), and 50 Bench Practice simulations across 13 lazy WCAG 2.1
-SC 1.4.11 SVG chunks (`wave21FrontierLabsViews.tsx`).
+`autonomousComputingTools`, `facilitiesCoreTools`,
+`facilitiesNuclearReactorTools`, and `facilitiesRadiationEnergyTools`—so every
+lazy tool chunk stays `< 54 kB` raw, with client-side `"Pin baseline"`
+comparison curve overlay and side-by-side output delta table), and 50 Bench
+Practice simulations across 13 lazy WCAG 2.1 SC 1.4.11 SVG chunks
+(`wave21FrontierLabsViews.tsx`).
 
 Implemented learner and instructor workflows include:
 - **`Assessment`:** single-choice, multiple-select, numeric (with a non-leaky

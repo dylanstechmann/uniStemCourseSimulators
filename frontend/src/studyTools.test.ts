@@ -10,6 +10,7 @@ import {
   studyToolChunkModuleName,
 } from "./studyTools/categoryLoader";
 import { studyToolCatalog } from "./studyToolCatalog";
+import { buildStudyToolCurve } from "./studyToolCurves";
 import { STUDY_TOOL_EQUATIONS } from "./studyToolSearchIndex";
 import {
   calculateStudyTool,
@@ -342,7 +343,7 @@ describe("scientific study calculations", () => {
 
 describe("materials and chemical engineering study tools", () => {
   it("registers the study tools and their engineering course relationships", () => {
-    expect(studyTools).toHaveLength(87);
+    expect(studyTools).toHaveLength(91);
     expect(
       studyTools.find((tool) => tool.id === "water-storage-interval")
         ?.courseIds,
@@ -779,7 +780,7 @@ describe("storage vs generation dispatch and booking custody tool", () => {
 
 describe("Wave 4 cross-track study tools", () => {
   it("categorizes every tool across the 4 track groups and resolves course-linked tools", () => {
-    expect(studyTools).toHaveLength(87);
+    expect(studyTools).toHaveLength(91);
     expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(
       110,
     );
@@ -1253,8 +1254,8 @@ describe("radiation detection and measurement study tools", () => {
 });
 
 describe("Wave 13 domain-native study tools", () => {
-  it("reaches 87 tools with expected category counts", () => {
-    expect(studyTools).toHaveLength(87);
+  it("reaches 91 tools with expected category counts", () => {
+    expect(studyTools).toHaveLength(91);
     const counts = Object.fromEntries(
       studyToolCategories.map((cat) => [
         cat.id,
@@ -1262,10 +1263,10 @@ describe("Wave 13 domain-native study tools", () => {
       ]),
     );
     expect(counts).toEqual({
-      foundational: 23,
-      regenerative: 21,
-      "autonomous-labs": 16,
-      "facilities-nuclear": 27,
+      foundational: 24,
+      regenerative: 22,
+      "autonomous-labs": 17,
+      "facilities-nuclear": 28,
     });
   });
 
@@ -1655,8 +1656,8 @@ describe("Wave 15C-1 new course study tools", () => {
     "bayes-opt-gp-acquisition",
   ];
 
-  it("renders valid strict KaTeX equationTex for all 87 tools and avoids raw E-notation in Wave 15C-1 copy", () => {
-    expect(studyTools).toHaveLength(87);
+  it("renders valid strict KaTeX equationTex for all 91 tools and avoids raw E-notation in Wave 15C-1 copy", () => {
+    expect(studyTools).toHaveLength(91);
     for (const tool of studyTools) {
       expect(tool.equationTex.trim().length).toBeGreaterThan(0);
       const html = katex.renderToString(tool.equationTex, {
@@ -1881,9 +1882,9 @@ describe("Wave 16C-1 new course study tools", () => {
     "hvac-cleanroom-ach-psychrometrics",
   ];
 
-  it("renders strict KaTeX equationTex for all 87 tools, matches studyToolCatalog parity, uses camelCase field IDs, and enforces synthetic/limitations copy without raw E-notation", () => {
-    expect(studyTools).toHaveLength(87);
-    expect(studyToolCatalog).toHaveLength(87);
+  it("renders strict KaTeX equationTex for all 91 tools, matches studyToolCatalog parity, uses camelCase field IDs, and enforces synthetic/limitations copy without raw E-notation", () => {
+    expect(studyTools).toHaveLength(91);
+    expect(studyToolCatalog).toHaveLength(91);
     expect(
       studyTools.map(
         ({ id, category, chunk, title, description, courseIds }) => ({
@@ -1976,7 +1977,10 @@ describe("Wave 16C-1 new course study tools", () => {
       studyToolsForCourse("electrochemistry-batteries-energy-storage").map(
         (t) => t.id,
       ),
-    ).toEqual(["electrochem-nernst-butler-volmer"]);
+    ).toEqual([
+      "electrochem-nernst-butler-volmer",
+      "pv-array-battery-autonomy",
+    ]);
   });
 
   it("computes Taylor tool life, MRR, ideal roughness, Abbe offset error, thermal drift, and combined linear error", () => {
@@ -2017,7 +2021,10 @@ describe("Wave 16C-1 new course study tools", () => {
       studyToolsForCourse(
         "precision-manufacturing-open-hardware-fabrication",
       ).map((t) => t.id),
-    ).toEqual(["manufacturing-taylor-mrr-abbe"]);
+    ).toEqual([
+      "manufacturing-taylor-mrr-abbe",
+      "servo-actuator-torque-inertia",
+    ]);
   });
 
   it("computes leaky Hill repression, fold-change, and ribosomal-burden growth and output attenuation", () => {
@@ -2121,9 +2128,9 @@ describe("Wave 17C-1 new course study tools", () => {
     "water-ro-osmotic-uv-disinfection",
   ];
 
-  it("reaches 87 tools covering 110 courses with strict camelCase field IDs, strict KaTeX, catalog parity, and clean synthetic/limitations copy", () => {
-    expect(studyTools).toHaveLength(87);
-    expect(studyToolCatalog).toHaveLength(87);
+  it("reaches 91 tools covering 110 courses with strict camelCase field IDs, strict KaTeX, catalog parity, and clean synthetic/limitations copy", () => {
+    expect(studyTools).toHaveLength(91);
+    expect(studyToolCatalog).toHaveLength(91);
     expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(
       110,
     );
@@ -2357,7 +2364,10 @@ describe("Wave 17C-1 new course study tools", () => {
       studyToolsForCourse(
         "water-resources-closed-loop-environmental-engineering",
       ).map((t) => t.id),
-    ).toEqual(["water-ro-osmotic-uv-disinfection"]);
+    ).toEqual([
+      "water-ro-osmotic-uv-disinfection",
+      "pv-array-battery-autonomy",
+    ]);
   });
 });
 
@@ -2369,13 +2379,13 @@ describe("Wave 18C-1 new course study tools & equation search index", () => {
     "epigenetics-methylation-gompertz-clock",
   ];
 
-  it("keeps studyToolCatalog (87 tools, 110 courses) and STUDY_TOOL_EQUATIONS in exact sync with strict KaTeX and camelCase fields", () => {
-    expect(studyToolCatalog).toHaveLength(87);
-    expect(studyTools).toHaveLength(87);
+  it("keeps studyToolCatalog (91 tools, 110 courses) and STUDY_TOOL_EQUATIONS in exact sync with strict KaTeX and camelCase fields", () => {
+    expect(studyToolCatalog).toHaveLength(91);
+    expect(studyTools).toHaveLength(91);
     expect(
       new Set(studyToolCatalog.flatMap((tool) => tool.courseIds)).size,
     ).toBe(110);
-    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(87);
+    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(91);
     for (const tool of studyTools) {
       expect(STUDY_TOOL_EQUATIONS[tool.id]).toBe(tool.equation);
     }
@@ -2525,7 +2535,10 @@ describe("Wave 18C-1 new course study tools & equation search index", () => {
       studyToolsForCourse("power-electronics-motor-drives-actuation").map(
         (t) => t.id,
       ),
-    ).toEqual(["power-buck-mosfet-bldc-drive"]);
+    ).toEqual([
+      "power-buck-mosfet-bldc-drive",
+      "servo-actuator-torque-inertia",
+    ]);
   });
 
   it("computes spherical Thiele modulus, smooth effectiveness factor, Weisz–Prater, and breakthrough time across all regimes", () => {
@@ -2632,7 +2645,7 @@ describe("Wave 18C-1 new course study tools & equation search index", () => {
     ]);
   });
 
-  it("references only existing disk course directories and covers every authored course across 87 tools", () => {
+  it("references only existing disk course directories and covers every authored course across 91 tools", () => {
     const coursesDir = resolve(process.cwd(), "../content/courses");
     const diskCourses = new Set(
       readdirSync(coursesDir, { withFileTypes: true })
@@ -2640,7 +2653,7 @@ describe("Wave 18C-1 new course study tools & equation search index", () => {
         .map((entry) => entry.name),
     );
     expect(diskCourses.size).toBe(110);
-    expect(studyToolCatalog).toHaveLength(87);
+    expect(studyToolCatalog).toHaveLength(91);
 
     const coveredCourses = new Set<string>();
     for (const item of studyToolCatalog) {
@@ -2746,9 +2759,9 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
   ];
 
   it("validates strict camelCase fields, strict KaTeX, catalog parity, and clean synthetic/limitations copy for all 4 Wave 19 tools", () => {
-    expect(studyToolCatalog).toHaveLength(87);
-    expect(studyTools).toHaveLength(87);
-    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(87);
+    expect(studyToolCatalog).toHaveLength(91);
+    expect(studyTools).toHaveLength(91);
+    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(91);
 
     const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
     const strictCamelCase = /^[a-z][a-zA-Z0-9]*$/;
@@ -2981,27 +2994,34 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
     ).toEqual(["plasma-lawson-vacuum-conductance"]);
   });
 
-  it("covers all facilities-nuclear catalog tools across both split chunks with zero duplicates and matching calculations", async () => {
+  it("covers all facilities-nuclear catalog tools across all three split chunks with zero duplicates and matching calculations", async () => {
     clearStudyToolChunkCache();
-    const [coreMod, energyMod] = await Promise.all([
+    const [coreMod, reactorMod, energyMod] = await Promise.all([
       loadStudyToolChunkForTool("habitat-ledger"),
+      loadStudyToolChunkForTool("reactor-six-factor"),
       loadStudyToolChunkForTool("plasma-lawson-vacuum-conductance"),
     ]);
     const expectedIds = studyToolCatalog
       .filter((meta) => meta.category === "facilities-nuclear")
       .map((meta) => meta.id);
-    const combinedSpecs = [...coreMod.specs, ...energyMod.specs];
+    const combinedSpecs = [
+      ...coreMod.specs,
+      ...reactorMod.specs,
+      ...energyMod.specs,
+    ];
     expect(coreMod.category).toBe("facilities-nuclear");
+    expect(reactorMod.category).toBe("facilities-nuclear");
     expect(energyMod.category).toBe("facilities-nuclear");
-    expect(combinedSpecs).toHaveLength(27);
-    expect(new Set(combinedSpecs.map((s) => s.id)).size).toBe(27);
+    expect(combinedSpecs).toHaveLength(28);
+    expect(new Set(combinedSpecs.map((s) => s.id)).size).toBe(28);
     expect(new Set(combinedSpecs.map((s) => s.id))).toEqual(
       new Set(expectedIds),
     );
 
-    // Exercises both facilitiesCoreTools (habitat-ledger) and facilitiesEnergyNuclearTools (plasma)
+    // Exercises facilitiesCoreTools, facilitiesNuclearReactorTools and facilitiesRadiationEnergyTools
     for (const [mod, id] of [
       [coreMod, "habitat-ledger"],
+      [reactorMod, "reactor-six-factor"],
       [energyMod, "plasma-lawson-vacuum-conductance"],
     ] as const) {
       const tool = mod.specs.find((s) => s.id === id)!;
@@ -3029,25 +3049,45 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
     expect(coreMod.buildCurve(unknownTool, unknownInput)).toBeNull();
   });
 
-  it("loads only the single required facilities-nuclear sub-chunk per tool and maps all 87 catalog tools across 8 chunks with zero duplicates", async () => {
+  it("loads only the single required facilities-nuclear sub-chunk per tool and maps all 91 catalog tools across 9 chunks with zero duplicates", async () => {
     clearStudyToolChunkCache();
     expect(studyToolChunkForTool("habitat-ledger")).toBe("facilities-core");
+    expect(studyToolChunkForTool("reactor-six-factor")).toBe(
+      "facilities-nuclear-reactor",
+    );
     expect(studyToolChunkForTool("plasma-lawson-vacuum-conductance")).toBe(
-      "facilities-energy-nuclear",
+      "facilities-radiation-energy",
     );
     expect(studyToolChunkModuleName("facilities-core")).toBe(
       "facilitiesCoreTools",
     );
-    expect(studyToolChunkModuleName("facilities-energy-nuclear")).toBe(
-      "facilitiesEnergyNuclearTools",
+    expect(studyToolChunkModuleName("facilities-nuclear-reactor")).toBe(
+      "facilitiesNuclearReactorTools",
+    );
+    expect(studyToolChunkModuleName("facilities-radiation-energy")).toBe(
+      "facilitiesRadiationEnergyTools",
     );
 
     const coreMod = await loadStudyToolChunkForTool("habitat-ledger");
     expect(coreMod.specs.some((s) => s.id === "habitat-ledger")).toBe(true);
     expect(getCachedStudyToolChunkForTool("habitat-outage")).toBe(coreMod);
+    expect(getCachedStudyToolChunkForTool("reactor-six-factor")).toBeNull();
     expect(
       getCachedStudyToolChunkForTool("plasma-lawson-vacuum-conductance"),
     ).toBeNull();
+
+    clearStudyToolChunkCache();
+    const reactorMod = await loadStudyToolChunkForTool("reactor-six-factor");
+    expect(reactorMod.specs.some((s) => s.id === "reactor-six-factor")).toBe(
+      true,
+    );
+    expect(getCachedStudyToolChunkForTool("fuel-pin-radial-conduction")).toBe(
+      reactorMod,
+    );
+    expect(
+      getCachedStudyToolChunkForTool("plasma-lawson-vacuum-conductance"),
+    ).toBeNull();
+    expect(getCachedStudyToolChunkForTool("habitat-ledger")).toBeNull();
 
     clearStudyToolChunkCache();
     const energyMod = await loadStudyToolChunkForTool(
@@ -3056,10 +3096,10 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
     expect(
       energyMod.specs.some((s) => s.id === "plasma-lawson-vacuum-conductance"),
     ).toBe(true);
-    expect(getCachedStudyToolChunkForTool("reactor-six-factor")).toBe(
+    expect(getCachedStudyToolChunkForTool("pv-array-battery-autonomy")).toBe(
       energyMod,
     );
-    expect(getCachedStudyToolChunkForTool("habitat-ledger")).toBeNull();
+    expect(getCachedStudyToolChunkForTool("reactor-six-factor")).toBeNull();
 
     // Every catalog tool declares a chunk key that matches the loaded chunk specs and calculateStudyTool output
     const loadedChunks = new Map<string, typeof coreMod>();
@@ -3080,8 +3120,8 @@ describe("Wave 19C-1 new course study tools & internal facilities split", () => 
       );
     }
 
-    // All 8 submodules cover 100% of studyToolCatalog with zero duplicates and matching order in studyTools
-    expect(loadedChunks.size).toBe(8);
+    // All 9 submodules cover 100% of studyToolCatalog with zero duplicates and matching order in studyTools
+    expect(loadedChunks.size).toBe(9);
     const allChunkToolIds = [...loadedChunks.values()].flatMap((mod) =>
       mod.specs.map((spec) => spec.id),
     );
@@ -3118,9 +3158,9 @@ describe("Wave 20C-1 new course study tools & regenerative/foundational internal
   ];
 
   it("validates strict camelCase fields, strict KaTeX, catalog parity, and clean synthetic/limitations copy for all 4 Wave 20 tools", () => {
-    expect(studyToolCatalog).toHaveLength(87);
-    expect(studyTools).toHaveLength(87);
-    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(87);
+    expect(studyToolCatalog).toHaveLength(91);
+    expect(studyTools).toHaveLength(91);
+    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(91);
 
     const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
     const strictCamelCase = /^[a-z][a-zA-Z0-9]*$/;
@@ -3403,8 +3443,8 @@ describe("Wave 20C-1 new course study tools & regenerative/foundational internal
       "cryo-vitrification-warming-osmotic",
     );
     const regenIds = [...bioMod.specs, ...deliveryMod.specs].map((s) => s.id);
-    expect(regenIds).toHaveLength(21);
-    expect(new Set(regenIds).size).toBe(21);
+    expect(regenIds).toHaveLength(22);
+    expect(new Set(regenIds).size).toBe(22);
     expect(new Set(regenIds)).toEqual(
       new Set(
         studyToolCatalog
@@ -3426,8 +3466,8 @@ describe("Wave 20C-1 new course study tools & regenerative/foundational internal
     const foundIds = [...mathPhysMod.specs, ...chemAnalytMod.specs].map(
       (s) => s.id,
     );
-    expect(foundIds).toHaveLength(23);
-    expect(new Set(foundIds).size).toBe(23);
+    expect(foundIds).toHaveLength(24);
+    expect(new Set(foundIds).size).toBe(24);
     expect(new Set(foundIds)).toEqual(
       new Set(
         studyToolCatalog
@@ -3446,10 +3486,10 @@ describe("Wave 21 new course study tools & autonomous internal chunk split", () 
     "hydrogel-flory-rehner-bioink-shear",
   ];
 
-  it("validates strict camelCase fields, strict KaTeX, catalog parity (87 tools), and clean synthetic/limitations copy for all 4 Wave 21 tools", () => {
-    expect(studyToolCatalog).toHaveLength(87);
-    expect(studyTools).toHaveLength(87);
-    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(87);
+  it("validates strict camelCase fields, strict KaTeX, catalog parity (91 tools), and clean synthetic/limitations copy for all 4 Wave 21 tools", () => {
+    expect(studyToolCatalog).toHaveLength(91);
+    expect(studyTools).toHaveLength(91);
+    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(91);
 
     const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
     const strictCamelCase = /^[a-z][a-zA-Z0-9]*$/;
@@ -3704,7 +3744,7 @@ describe("Wave 21 new course study tools & autonomous internal chunk split", () 
     );
   });
 
-  it("splits autonomous-labs into autonomous-robotics and autonomous-computing lazy chunks (8 total chunks) with full catalog coverage", async () => {
+  it("splits autonomous-labs into autonomous-robotics and autonomous-computing lazy chunks (9 total chunks) with full catalog coverage", async () => {
     clearStudyToolChunkCache();
     expect(studyToolChunkForTool("workspace-overlap")).toBe(
       "autonomous-robotics",
@@ -3726,11 +3766,11 @@ describe("Wave 21 new course study tools & autonomous internal chunk split", () 
     );
 
     const uniqueChunks = new Set(studyToolCatalog.map((meta) => meta.chunk));
-    expect(uniqueChunks.size).toBe(8);
+    expect(uniqueChunks.size).toBe(9);
 
     // Loading autonomous-robotics must NOT load autonomous-computing
     const roboticsMod = await loadStudyToolChunkForTool("workspace-overlap");
-    expect(roboticsMod.specs).toHaveLength(8);
+    expect(roboticsMod.specs).toHaveLength(9);
     expect(
       getCachedStudyToolChunkForTool("control-lqr-kalman-mpc-horizon"),
     ).toBe(roboticsMod);
@@ -3751,8 +3791,8 @@ describe("Wave 21 new course study tools & autonomous internal chunk split", () 
     const autoIds = [...roboticsMod.specs, ...computingMod.specs].map(
       (s) => s.id,
     );
-    expect(autoIds).toHaveLength(16);
-    expect(new Set(autoIds).size).toBe(16);
+    expect(autoIds).toHaveLength(17);
+    expect(new Set(autoIds).size).toBe(17);
     expect(new Set(autoIds)).toEqual(
       new Set(
         studyToolCatalog
@@ -3776,5 +3816,250 @@ describe("Wave 21 new course study tools & autonomous internal chunk split", () 
       expect(chunkResult).toEqual(calculateStudyTool(tool, input));
       expect(mod.buildCurve(tool, input)).not.toBeNull();
     }
+  });
+});
+
+describe("Wave 22 study tools: uncertainty propagation, bioreactor oxygen transfer, servo sizing & PV autonomy", () => {
+  const wave22Ids: StudyToolId[] = [
+    "uncertainty-propagation-sigfigs",
+    "bioreactor-kla-otr",
+    "servo-actuator-torque-inertia",
+    "pv-array-battery-autonomy",
+  ];
+
+  it("registers 4 new tools with catalog metadata, equations and chunk assignments", () => {
+    expect(studyToolCatalog).toHaveLength(91);
+    expect(Object.keys(STUDY_TOOL_EQUATIONS)).toHaveLength(91);
+    const expectedChunks: Record<string, string> = {
+      "uncertainty-propagation-sigfigs": "foundational-math-physics",
+      "bioreactor-kla-otr": "regenerative-delivery-tissue",
+      "servo-actuator-torque-inertia": "autonomous-robotics",
+      "pv-array-battery-autonomy": "facilities-radiation-energy",
+    };
+    const expectedCategories: Record<string, string> = {
+      "uncertainty-propagation-sigfigs": "foundational",
+      "bioreactor-kla-otr": "regenerative",
+      "servo-actuator-torque-inertia": "autonomous-labs",
+      "pv-array-battery-autonomy": "facilities-nuclear",
+    };
+    for (const id of wave22Ids) {
+      const meta = studyToolCatalog.find((item) => item.id === id)!;
+      expect(meta).toBeDefined();
+      expect(meta.chunk).toBe(expectedChunks[id]);
+      expect(meta.category).toBe(expectedCategories[id]);
+      expect(studyToolChunkForTool(id)).toBe(meta.chunk);
+      expect(meta.courseIds.length).toBeGreaterThan(0);
+      expect(STUDY_TOOL_EQUATIONS[id].length).toBeGreaterThan(0);
+    }
+  });
+
+  it("uses camelCase fields, strict KaTeX and synthetic/limitations copy for all 4 Wave 22 tools", () => {
+    const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
+    const strictCamelCase = /^[a-z][a-zA-Z0-9]*$/;
+    for (const id of wave22Ids) {
+      const tool = studyTools.find((item) => item.id === id)!;
+      expect(STUDY_TOOL_EQUATIONS[id]).toBe(tool.equation);
+      for (const field of tool.fields) {
+        expect(field.id).toMatch(strictCamelCase);
+      }
+      const html = katex.renderToString(tool.equationTex, {
+        displayMode: true,
+        throwOnError: true,
+        strict: "error",
+      });
+      expect(html).toContain("katex");
+      expect(html).not.toContain("katex-error");
+      expect(tool.assumptions.toLowerCase()).toContain("synthetic");
+      expect(tool.assumptions.toLowerCase()).toContain("non-operational");
+      expect(tool.assumptions.toLowerCase()).toContain("limitations");
+      for (const text of [
+        tool.title,
+        tool.description,
+        tool.equation,
+        tool.assumptions,
+        ...tool.fields.map((field) => field.label),
+      ]) {
+        expect(text).not.toMatch(rawENotation);
+      }
+      for (const row of calculate(id)) {
+        expect(row.label).not.toMatch(rawENotation);
+        expect(row.unit).not.toMatch(rawENotation);
+      }
+    }
+  });
+
+  it("propagates power-law uncertainty, reports variance shares and guards overflow", () => {
+    const res = calculate("uncertainty-propagation-sigfigs");
+    const q = 34.2 ** 2 * Math.sqrt(1.8);
+    const relSqA = ((2 * 0.3) / 34.2) ** 2;
+    const relSqB = ((0.5 * 0.05) / 1.8) ** 2;
+    const rel = Math.sqrt(relSqA + relSqB);
+    expect(res[0].value).toBeCloseTo(q, 8);
+    expect(res[1].value).toBeCloseTo(rel * 100, 8);
+    expect(res[2].value).toBeCloseTo(q * rel, 8);
+    expect(res[3].value).toBeCloseTo(2 * q * rel, 8);
+    expect(res[4].value).toBeCloseTo((relSqA / (relSqA + relSqB)) * 100, 8);
+    expect(res[5].value).toBeCloseTo((relSqB / (relSqA + relSqB)) * 100, 8);
+    expect(res[4].value + res[5].value).toBeCloseTo(100, 8);
+
+    // Exact inputs give a zero combined uncertainty and no variance shares
+    const exact = calculate("uncertainty-propagation-sigfigs", {
+      absUncA: "0",
+      absUncB: "0",
+    });
+    expect(exact[1].value).toBe(0);
+    expect(exact[2].value).toBe(0);
+    expect(exact[4].value).toBe(0);
+    expect(exact[5].value).toBe(0);
+
+    // Inverse exponent n = -1 inverts the quantity
+    const inverse = calculate("uncertainty-propagation-sigfigs", {
+      exponentA: "-1",
+    });
+    expect(inverse[0].value).toBeCloseTo(Math.sqrt(1.8) / 34.2, 10);
+
+    // Only input B varies when its uncertainty is the sole source
+    const bOnly = calculate("uncertainty-propagation-sigfigs", {
+      absUncA: "0",
+    });
+    expect(bOnly[4].value).toBe(0);
+    expect(bOnly[5].value).toBeCloseTo(100, 8);
+
+    expect(() =>
+      calculate("uncertainty-propagation-sigfigs", {
+        valueA: "1e300",
+        exponentA: "3",
+      }),
+    ).toThrow(/numeric range/);
+  });
+
+  it("balances Van ’t Riet kLa oxygen transfer against cell oxygen uptake", () => {
+    const res = calculate("bioreactor-kla-otr");
+    const klaS = 0.026 * 1000 ** 0.4 * 0.01 ** 0.5;
+    const driving = 0.2 - 0.04;
+    const otr = klaS * 3600 * driving;
+    const our = 6 * 4;
+    expect(res[0].value).toBeCloseTo(klaS, 10);
+    expect(res[1].value).toBeCloseTo(klaS * 3600, 8);
+    expect(res[2].value).toBeCloseTo(otr, 8);
+    expect(res[3].value).toBeCloseTo(our, 8);
+    expect(res[4].value).toBeCloseTo(otr / our, 8);
+    expect(res[5].value).toBeCloseTo(otr / 6, 8);
+    const pCrit = (our / 3600 / driving / 0.026 / 0.1) ** (1 / 0.4);
+    expect(res[6].value).toBeCloseTo(pCrit, 6);
+
+    // More agitation raises kLa and closes a transfer deficit
+    const boosted = calculate("bioreactor-kla-otr", {
+      powerPerVolume: String(pCrit),
+    });
+    expect(boosted[4].value).toBeCloseTo(1, 6);
+
+    // Saturated broth leaves no driving force
+    expect(() =>
+      calculate("bioreactor-kla-otr", { dissolvedConc: "0.25" }),
+    ).toThrow(/below the saturation/);
+    expect(() =>
+      calculate("bioreactor-kla-otr", { exponentPower: "0.01" }),
+    ).toThrow(/at least 0.05/);
+    expect(studyToolsForCourse("bioreactors").map((t) => t.id)).toContain(
+      "bioreactor-kla-otr",
+    );
+  });
+
+  it("sizes servo peak, cruise, deceleration and RMS torque with reflected inertia", () => {
+    const res = calculate("servo-actuator-torque-inertia");
+    const omega = (300 * 2 * Math.PI) / 60;
+    const alpha = omega / 0.2;
+    const scale = 50 * 0.9;
+    const tAcc = (0.02 * alpha + 2) / scale;
+    const tCruise = 2 / scale;
+    const tDec = (2 - 0.02 * alpha) / scale;
+    const cycle = 2 * 0.2 + 0.8 + 0.5;
+    const tRms = Math.sqrt(
+      (tAcc ** 2 * 0.2 + tCruise ** 2 * 0.8 + tDec ** 2 * 0.2) / cycle,
+    );
+    expect(res[0].value).toBeCloseTo(0.02 / 50 ** 2, 12);
+    expect(res[1].value).toBeCloseTo(0.02 / 50 ** 2 / 0.0002, 10);
+    expect(res[2].value).toBeCloseTo(10, 10);
+    expect(res[3].value).toBeCloseTo(tAcc, 10);
+    expect(res[4].value).toBeCloseTo(tCruise, 10);
+    expect(res[5].value).toBeCloseTo(tDec, 10);
+    expect(res[6].value).toBeCloseTo(tRms, 10);
+    expect(res[7].value).toBeCloseTo(300 * 50, 8);
+    expect(res[5].value).toBeLessThan(0);
+
+    // Inertia-matched gearbox ratio N_opt = 10 halves reflected inertia relative to the 50:1 design
+    const matched = calculate("servo-actuator-torque-inertia", {
+      gearRatio: "10",
+    });
+    expect(matched[1].value).toBeCloseTo(1, 10);
+
+    expect(() =>
+      calculate("servo-actuator-torque-inertia", { gearEfficiency: "0" }),
+    ).toThrow(/at least 0.05/);
+    expect(
+      studyToolsForCourse("robotics-mechatronics").map((t) => t.id),
+    ).toContain("servo-actuator-torque-inertia");
+  });
+
+  it("computes PV daily yield, usable battery energy and standalone autonomy days", () => {
+    const res = calculate("pv-array-battery-autonomy");
+    expect(res[0].value).toBeCloseTo(5 * 4.5 * 0.8, 10);
+    expect(res[1].value).toBeCloseTo(5 * 4.5 * 0.8 - 12, 10);
+    expect(res[2].value).toBeCloseTo(20 * 0.8 * 0.9, 10);
+    expect(res[3].value).toBeCloseTo((20 * 0.8 * 0.9) / 12, 10);
+    expect(res[4].value).toBeCloseTo((5 * 4.5 * 0.8) / 12, 10);
+    expect(res[5].value).toBeCloseTo(12 / (4.5 * 0.8), 10);
+    expect(res[6].value).toBeCloseTo(5 * 4.5 * 0.8 * 365, 8);
+
+    const noBattery = calculate("pv-array-battery-autonomy", {
+      batteryKwh: "0",
+    });
+    expect(noBattery[2].value).toBe(0);
+    expect(noBattery[3].value).toBe(0);
+
+    expect(() =>
+      calculate("pv-array-battery-autonomy", { derateFactor: "1.5" }),
+    ).toThrow(/at most 1/);
+    expect(
+      studyToolsForCourse("power-systems-lab-energy").map((t) => t.id),
+    ).toContain("pv-array-battery-autonomy");
+  });
+
+  it("builds the default curve for every Wave 22 tool and splits facilities-nuclear into three lazy chunks", async () => {
+    clearStudyToolChunkCache();
+    for (const id of wave22Ids) {
+      const tool = studyTools.find((item) => item.id === id)!;
+      const input = Object.fromEntries(
+        [...tool.fields, ...(tool.controls ?? [])].map((field) => [
+          field.id,
+          field.initial,
+        ]),
+      );
+      expect(buildStudyToolCurve(tool, input)).not.toBeNull();
+    }
+
+    expect(studyToolChunkModuleName("facilities-nuclear-reactor")).toBe(
+      "facilitiesNuclearReactorTools",
+    );
+    expect(studyToolChunkModuleName("facilities-radiation-energy")).toBe(
+      "facilitiesRadiationEnergyTools",
+    );
+    const reactorMod = await loadStudyToolChunkForTool("reactor-six-factor");
+    const radiationMod = await loadStudyToolChunkForTool(
+      "pv-array-battery-autonomy",
+    );
+    expect(reactorMod.specs).toHaveLength(8);
+    expect(radiationMod.specs).toHaveLength(7);
+    expect(getCachedStudyToolChunkForTool("pv-array-battery-autonomy")).toBe(
+      radiationMod,
+    );
+    expect(getCachedStudyToolChunkForTool("reactor-six-factor")).toBe(
+      reactorMod,
+    );
+    expect(
+      new Set([...reactorMod.specs, ...radiationMod.specs].map((s) => s.id))
+        .size,
+    ).toBe(15);
   });
 });

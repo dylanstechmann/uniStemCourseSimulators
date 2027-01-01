@@ -221,6 +221,40 @@ const categorySpecs: StudyToolSpec[] = [
       posField("nozzleRadiusUm", "Nozzle inner radius R (μm)", "200"),
     ],
   },
+  {
+    id: "bioreactor-kla-otr",
+    equationTex:
+      "\\begin{gathered} k_L a = C\\left(\\frac{P}{V}\\right)^{\\alpha} v_s^{\\beta}, \\quad \\mathrm{OTR} = 3600\\,k_L a\\,(C^{*} - C_L) \\\\ \\mathrm{OUR} = q_{O_2} X, \\quad X_{\\max} = \\frac{\\mathrm{OTR}}{q_{O_2}}, \\quad \\left(\\frac{P}{V}\\right)_{\\mathrm{crit}} = \\left[\\frac{\\mathrm{OUR}}{3600\\,(C^{*} - C_L)\\,C\\,v_s^{\\beta}}\\right]^{1/\\alpha} \\end{gathered}",
+    assumptions:
+      "Van ’t Riet style empirical correlation kLa = C (P/V)^α v_s^β for a coalescing air–water system (C = 0.026, α = 0.4, β = 0.5 for P/V in W/m³ and v_s in m/s, giving kLa in s⁻¹), paired with steady-state oxygen transfer OTR = 3600 kLa (C* − C_L) and constant specific oxygen uptake qO2. Limitations: the correlation constants are fluid-, sparger- and scale-specific; the model ignores bubble-size distributions, coalescence inhibitors, headspace aeration, oxygen-enrichment, and transient dissolved-oxygen dynamics, and treats C* as a fixed temperature- and medium-dependent saturation value. Synthetic bioprocess teaching model only — non-operational, not a scale-up guarantee, cGMP process validation, or bioreactor release decision.",
+    fields: [
+      posField(
+        "powerPerVolume",
+        "Agitated power per volume P/V (W/m³)",
+        "1000",
+      ),
+      posField(
+        "superficialVelocity",
+        "Sparger superficial gas velocity v_s (m/s)",
+        "0.01",
+      ),
+      posField("correlationC", "Correlation constant C (s⁻¹)", "0.026"),
+      boundedField("exponentPower", "Power exponent α", "0.4", 0.05, 2),
+      boundedField("exponentVelocity", "Gas-velocity exponent β", "0.5", 0, 2),
+      posField(
+        "saturationConc",
+        "Saturation DO concentration C* (mmol/L)",
+        "0.2",
+      ),
+      nonNegField(
+        "dissolvedConc",
+        "Bulk dissolved oxygen C_L (mmol/L)",
+        "0.04",
+      ),
+      posField("specificOur", "Specific oxygen uptake qO2 (mmol/(gDW·h))", "6"),
+      posField("cellDensity", "Viable cell density X (gDW/L)", "4"),
+    ],
+  },
 ];
 
 const specs: StudyTool[] = hydrateCategoryTools("regenerative", categorySpecs);
@@ -583,6 +617,52 @@ function calculate(
         resultRow("Rabinowitsch true wall shear rate γ̇_w", gammaTrueS, "s⁻¹"),
         resultRow("Power-law nozzle wall shear stress τ_w", wallShearPa, "Pa"),
         resultRow("Mean extrusion velocity v_mean", meanVelMmS, "mm/s"),
+      ];
+      break;
+    }
+    case "bioreactor-kla-otr": {
+      const klaS =
+        values.correlationC *
+        values.powerPerVolume ** values.exponentPower *
+        values.superficialVelocity ** values.exponentVelocity;
+      if (!Number.isFinite(klaS) || klaS <= 0) {
+        throw new Error(
+          "kLa from the power-per-volume correlation underflows or exceeds the calculator’s numeric range.",
+        );
+      }
+      if (values.dissolvedConc >= values.saturationConc) {
+        throw new Error(
+          "Bulk dissolved oxygen C_L must stay below the saturation concentration C*.",
+        );
+      }
+      const driving = values.saturationConc - values.dissolvedConc;
+      const klaH = klaS * 3600;
+      const otr = klaH * driving;
+      const our = values.specificOur * values.cellDensity;
+      const base =
+        our /
+        3600 /
+        driving /
+        values.correlationC /
+        values.superficialVelocity ** values.exponentVelocity;
+      const pCrit = base ** (1 / values.exponentPower);
+      if (!Number.isFinite(otr) || !Number.isFinite(pCrit) || pCrit <= 0) {
+        throw new Error(
+          "Required agitation P/V exceeds the calculator’s numeric range; adjust the correlation constants or driving force.",
+        );
+      }
+      result = [
+        resultRow("Volumetric mass-transfer coefficient kLa (s⁻¹)", klaS),
+        resultRow("Volumetric mass-transfer coefficient kLa (h⁻¹)", klaH),
+        resultRow("Oxygen transfer rate OTR", otr, "mmol/(L·h)"),
+        resultRow("Oxygen uptake rate OUR", our, "mmol/(L·h)"),
+        resultRow("OTR / OUR margin", otr / our, "×"),
+        resultRow(
+          "Maximum sustainable cell density X_max",
+          otr / values.specificOur,
+          "gDW/L",
+        ),
+        resultRow("Agitation needed to match OUR", pCrit, "W/m³"),
       ];
       break;
     }
