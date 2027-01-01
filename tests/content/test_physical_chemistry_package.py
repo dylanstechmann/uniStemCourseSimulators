@@ -1,4 +1,4 @@
-"""Physical Chemistry 0.4.0 package validation, provenance, CSV & independent recalculations."""
+"""Physical Chemistry 0.5.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -14,7 +14,10 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
-from tests.content._symbolic_graph_helpers import assert_structured_rubric_items
+from tests.content._symbolic_graph_helpers import (
+    assert_structured_rubric_items,
+    assert_symbolic_and_graph_items,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/physical-chemistry"
@@ -204,6 +207,11 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     k1_500 = (K_BOLTZ * 500.0 / H_PLANCK) * math.exp(-40.0 / R_GAS - 76000.0 / (R_GAS * 500.0))
     k2_500 = (K_BOLTZ * 500.0 / H_PLANCK) * math.exp(-20.0 / R_GAS - 84000.0 / (R_GAS * 500.0))
 
+    # L17 (module 18)
+    rho17 = 3.0 * (1.80**2) / (45.0 * (2.40**2) + 4.0 * (1.80**2))
+    ratio18 = math.sqrt(45.0 * 0.300 / (3.0 - 4.0 * 0.300))
+    rho18 = 60.0 / 240.0
+
     return {
         f"{CID}-1:virial-z-factor": (z1, ""),
         f"{CID}-1:fugacity-coeff": (phi1, ""),
@@ -251,6 +259,14 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
         f"{CID}-15:synth-eyring": (k15, "s^-1"),
         f"{CID}-16:eyring-degen-400": (k1_400, "s^-1"),
         f"{CID}-16:eyring-split-500": (k2_500 / k1_500, ""),
+        f"{CID}-17:mode-count-nonlinear": (9.0, ""),
+        f"{CID}-17:mode-count-linear": (7.0, ""),
+        f"{CID}-17:c2v-reduction-a1": (3.0, ""),
+        f"{CID}-17:character-table-orthogonality": (4.0, ""),
+        f"{CID}-18:depolarization-from-invariants": (rho17, ""),
+        f"{CID}-18:anisotropy-ratio-from-rho": (ratio18, ""),
+        f"{CID}-18:depolarization-from-intensities": (rho18, ""),
+        f"{CID}-18:depolarization-limit-non-total": (0.75, ""),
     }
 
 
@@ -307,6 +323,9 @@ def expected_variant_map() -> dict[tuple[str, str], tuple[float, str]]:
     k15v = (K_BOLTZ * 480.0 / H_PLANCK) * math.exp(-25.0 / R_GAS - 88000.0 / (R_GAS * 480.0))
     k1_500 = (K_BOLTZ * 500.0 / H_PLANCK) * math.exp(-40.0 / R_GAS - 76000.0 / (R_GAS * 500.0))
     k2b_500 = (K_BOLTZ * 500.0 / H_PLANCK) * math.exp(-30.0 / R_GAS - 78000.0 / (R_GAS * 500.0))
+    rho17v = 3.0 * (1.50**2) / (45.0 * (1.80**2) + 4.0 * (1.50**2))
+    ratio18v = math.sqrt(45.0 * 0.500 / (3.0 - 4.0 * 0.500))
+    rho18v = 90.0 / 210.0
 
     return {
         (f"{CID}-1:virial-z-factor", "z-02"): (z1v, ""),
@@ -343,6 +362,14 @@ def expected_variant_map() -> dict[tuple[str, str], tuple[float, str]]:
         (f"{CID}-15:synth-eyring", "k-02"): (k15v, "s^-1"),
         (f"{CID}-16:eyring-degen-400", "eyr400-02"): (k1_500, "s^-1"),
         (f"{CID}-16:eyring-split-500", "split-02"): (k2b_500, "s^-1"),
+        (f"{CID}-17:mode-count-nonlinear", "modes-nonlinear-02"): (15.0, ""),
+        (f"{CID}-17:mode-count-linear", "modes-linear-02"): (10.0, ""),
+        (f"{CID}-17:c2v-reduction-a1", "c2v-a1-02"): (2.0, ""),
+        (f"{CID}-17:character-table-orthogonality", "orth-02"): (0.0, ""),
+        (f"{CID}-18:depolarization-from-invariants", "depol-inv-02"): (rho17v, ""),
+        (f"{CID}-18:anisotropy-ratio-from-rho", "aniso-02"): (ratio18v, ""),
+        (f"{CID}-18:depolarization-from-intensities", "depol-int-02"): (rho18v, ""),
+        (f"{CID}-18:depolarization-limit-non-total", "depol-limit-02"): (0.75, ""),
     }
 
 
@@ -463,25 +490,35 @@ def expected_di_map() -> dict[str, dict[str, object]]:
             "overtone_diff": 30.0,
             "virial_probe": "0",
         },
+        f"{CID}-17:c2v-species-table": {
+            "h2o_mode_count": 3.0,
+            "co2_mode_count": 4.0,
+            "co2_symmetric_stretch_type": "0",
+        },
+        f"{CID}-18:ir-raman-activity-table": {
+            "co2_ir_active_mode_count": 3.0,
+            "h2o_ir_active_mode_count": 3.0,
+            "co2_symmetric_stretch_activity": "0",
+        },
     }
 
 
 def test_physical_chemistry_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.4.1", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.5.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
     assert MANIFEST["prerequisites"]["course_ids"] == ["general-chemistry-2", "calculus-2"]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["physics-em"]
-    assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
-    assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 120 and len(CARDS) == 80 and len(CASES) == 6
-    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
-    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
-    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 2
-    assert sum(q["points"] for q in BANK.values()) == 185
-    assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 34
+    assert len(MANIFEST["modules"]) == 19 and len(MANIFEST["duration"]["weeks"]) == 14
+    assert len(MANIFEST["outcomes"]) == 7 and len(MANIFEST["lesson_objectives"]) == 57
+    assert len(MANIFEST["assessments"]) == 21
+    assert len(BANK) == 144 and len(CARDS) == 88 and len(CASES) == 6
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 4
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 4
+    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 3
+    assert sum(q["points"] for q in BANK.values()) == 222
+    assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 42
 
     expected_num = expected_numeric_map()
     actual_num = {qid for qid, q in BANK.items() if q["type"] == "numeric"}
@@ -707,5 +744,82 @@ def test_physical_chemistry_structured_items_grade():
         (
             f"{CID}-13:thermo-spectro-eyring-reconciliation-audit-structured",
             f"{CID}-16:identifiability-discrimination-audit-structured",
+            f"{CID}-18:normal-mode-selection-depolarization-audit-structured",
         ),
+    )
+
+
+def test_physical_chemistry_symmetry_and_depolarization_arithmetic():
+    """Independent character-table, mode-count, and depolarization checks."""
+    c2v = {
+        "A1": (1, 1, 1, 1),
+        "A2": (1, 1, -1, -1),
+        "B1": (1, -1, 1, -1),
+        "B2": (1, -1, -1, 1),
+    }
+    group_order = 4
+    for name, chars in c2v.items():
+        assert sum(c * c for c in chars) == group_order, name
+    for name_i, chars_i in c2v.items():
+        for name_j, chars_j in c2v.items():
+            inner = sum(a * b for a, b in zip(chars_i, chars_j))
+            assert inner == (group_order if name_i == name_j else 0), (name_i, name_j)
+
+    gamma_3n = (9, -1, 3, 1)
+    full = {
+        name: sum(g * c for g, c in zip(gamma_3n, chars)) // group_order
+        for name, chars in c2v.items()
+    }
+    assert full == {"A1": 3, "A2": 1, "B1": 3, "B2": 2}
+    assert 3 * 3 == 9 == sum(full.values())
+    external = {"A1": 1, "A2": 1, "B1": 2, "B2": 2}
+    vibrational = {name: full[name] - external[name] for name in c2v}
+    assert vibrational == {"A1": 2, "A2": 0, "B1": 1, "B2": 0}
+    assert sum(vibrational.values()) == 3 * 3 - 6 == 3
+
+    assert 3 * 3 - 5 == 4
+    assert 1 + 1 + 2 == 4
+    assert 3 * 4 - 5 == 7 and 3 * 5 - 6 == 9
+
+    for a_val, gamma_val, expected_rho in (
+        (2.40, 1.80, 1.0 / 28.0),
+        (0.0, 2.10, 0.75),
+        (1.20, 2.40, 17.28 / 87.84),
+    ):
+        rho = 3.0 * gamma_val**2 / (45.0 * a_val**2 + 4.0 * gamma_val**2)
+        assert rho == pytest.approx(expected_rho, abs=1e-12)
+    assert math.sqrt(45.0 * 0.300 / (3.0 - 4.0 * 0.300)) == pytest.approx(math.sqrt(7.5))
+    assert 50.0 / 250.0 == pytest.approx(0.200)
+    assert math.sqrt(45.0 * 0.200 / (3.0 - 4.0 * 0.200)) == pytest.approx(math.sqrt(9.0 / 2.2))
+
+    assert BANK[f"{CID}-17:c2v-reduction-a1"]["solution_spec"]["answer"] == pytest.approx(
+        full["A1"]
+    )
+    depol_item = BANK[f"{CID}-18:depolarization-from-invariants"]
+    assert depol_item["solution_spec"]["answer"] == pytest.approx(
+        3.0 * 1.80**2 / (45.0 * 2.40**2 + 4.0 * 1.80**2)
+    )
+
+
+def test_physical_chemistry_new_symbolic_and_graph_items_grade():
+    assert_symbolic_and_graph_items(
+        BANK,
+        (
+            (
+                f"{CID}-17:symbolic-mode-count-nonlinear",
+                "0 + 3 * N - 6",
+                "3 * N - 5",
+            ),
+            (
+                f"{CID}-18:symbolic-depolarization-ratio",
+                "3 * gamma**2 / (45 * a**2 + 4 * gamma**2)",
+                "3 * gamma**2 / (45 * a**2 + 7 * gamma**2)",
+            ),
+        ),
+        (
+            f"{CID}-17:graph-c2v-species-counts",
+            f"{CID}-18:graph-depolarization-intensity",
+        ),
+        symbolic_points=1.0,
+        graph_points=3.0,
     )
