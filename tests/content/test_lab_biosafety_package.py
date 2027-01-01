@@ -1,4 +1,4 @@
-"""Laboratory Safety and Biosafety 0.3.0: recomputed keys, stated source facts, schedule, project route and grading.
+"""Laboratory Safety and Biosafety 0.5.0: recomputed keys, stated source facts, schedule, project route and grading.
 
 Numeric keys are recomputed here (probability × consequence, fault-tree common-cause floor, well-mixed ACH room
 clearance, Q = v × A, two-stage HEPA LRV, C₁V₁ = C₂V₂, N = N₀ × 10^(−t/D) with heating lag and Bigelow z-scaling,
@@ -8,6 +8,7 @@ the item cites. Same-AI checks, not human review.
 
 from __future__ import annotations
 
+import csv
 import json
 import math
 from pathlib import Path
@@ -17,7 +18,10 @@ import pytest
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
 from courselab.variants import resolve_variant
-from tests.content._symbolic_graph_helpers import assert_symbolic_and_graph_items
+from tests.content._symbolic_graph_helpers import (
+    assert_structured_rubric_items,
+    assert_symbolic_and_graph_items,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/lab-biosafety"
@@ -30,6 +34,8 @@ READINGS = {lesson["id"]: (COURSE / lesson["reading"]).read_text(encoding="utf-8
 SYLLABUS = (COURSE / "syllabus.md").read_text(encoding="utf-8")
 CROSSWALK = (COURSE / "scope-crosswalk.md").read_text(encoding="utf-8")
 REGISTRY = {s["id"]: s for s in json.loads((ROOT / "content/sources/registry.json").read_text(encoding="utf-8"))["sources"]}
+SOURCE_MAP = {entry["module_id"]: entry for entry in json.loads((COURSE / "source-map.json").read_text(encoding="utf-8"))["modules"]}
+MATRIX_PATH = COURSE / "labs/oversight-triage-matrix.csv"
 
 
 def stated(text, *phrases):
@@ -78,6 +84,12 @@ KEYS = {
     ),
     "5:cumulative-exposure-prob": ((1 - (1 - 0.00250) ** 120) * 100, 120 * 0.00250 * 100),  # linear sum n*p
     "6:vapor-box-steady-state": ((180.0 / (12.0 * 0.500)) * 24.45 / 80.0, (180.0 / 12.0) * 24.45 / 80.0),  # no K_mix
+    # Wave 23 awareness-level additions (Lesson 7 exposure monitoring, Lesson 8 oversight triage).
+    "7:twa-two-segments": (2.25, 18.0 / 6.0),  # dividing by sampled hours only
+    "7:sample-air-concentration": (0.90 / 0.090, 0.0100),  # leaving the volume in litres
+    "7:percent-of-limit": (30.0, 8.00 / 2.40 * 100.0),  # inverting the limit-to-TWA ratio
+    "8:total-large-scale-volume": (3 * 4.0, 4.0 / 3.0),  # dividing by vessel count instead of multiplying
+    "8:triage-matrix-ibc-fraction": (7 / 8 * 100.0, 100.0),  # counting every row as requiring IBC review
 }
 
 
@@ -136,6 +148,12 @@ def test_readings_state_the_sourced_facts():
            "at least annually", "(d)(4)(iii)(A)", "BSL-2 practices, engineering controls and facilities")
     stated(READINGS["lab-biosafety-6"], "at least annually", "Chemical Hygiene Officer", "UN 2814", "UN 3373", "95 kPa", "−40 °C to +55 °C",
            "| 8 | Exposure controls/personal protection |")
+    stated(READINGS["lab-biosafety-7"], "awareness-level extension", "respirator selection", "hierarchy of controls",
+           "medical evaluation", "fit testing", "tuberculosis", "occupational-health", "respiratory protection program",
+           "exposure monitoring", "time-weighted average", "2.25", "10.0", "30.0%")
+    stated(READINGS["lab-biosafety-8"], "awareness-level", "NIH Guidelines", "Institutional Biosafety Committee", "select agents and toxins",
+           "CDC Import Permit Program", "USDA APHIS", "BSL-3", "ABSL-3", "large-scale", "biosafety officer", "responsible official",
+           "regulator", "labs/oversight-triage-matrix.csv", "12.0", "87.5%", "synthetic-original")
 
 
 def test_worked_example_arithmetic():
@@ -144,14 +162,42 @@ def test_worked_example_arithmetic():
     assert round(1000 * 5000 / 60000, 1) == 83.3 and round(500 * 5000 / 82500, 1) == 30.3
     assert 18 + 12 * 2.0 == 42 and 15 + 12 * 2.0 == 39 and 20 + 12 * 1.5 == 38
     stated(READINGS["lab-biosafety-project-guide"], "417 cubic feet per minute", "33.3 mL", "38 min", "4 × 3 = 12", "2 × 3 = 6")
+    assert (6.0 * 2.0 + 1.5 * 4.0) / 8.0 == 2.25 and (8.0 * 1.5 + 2.0 * 5.0) / 8.0 == 2.75
+    assert 0.90 / 0.090 == 10.0 and 1.20 / 0.150 == 8.0
+    assert 2.40 / 8.00 * 100 == 30.0 and 3.00 / 12.0 * 100 == 25.0
+    assert 3 * 4.0 == 12.0 and 5 * 2.5 == 12.5 and 7 / 8 * 100 == 87.5
+
+
+def test_oversight_triage_matrix_is_synthetic_and_consistent():
+    with MATRIX_PATH.open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    assert len(rows) == 8 and len({row["case_id"] for row in rows}) == 8
+    assert all(row["data_status"] == "synthetic-original" for row in rows)
+    yes = [row["case_id"] for row in rows if row["ibc_review_before_work"] == "yes"]
+    no = [row["case_id"] for row in rows if row["ibc_review_before_work"] == "no"]
+    assert yes == ["OT-02", "OT-03", "OT-04", "OT-05", "OT-06", "OT-07", "OT-08"]
+    assert no == ["OT-01"]
+    assert len(yes) / len(rows) * 100 == pytest.approx(BANK["lab-biosafety-8:triage-matrix-ibc-fraction"]["solution_spec"]["answer"])
+    large = next(row for row in rows if row["case_id"] == "OT-08")
+    vessels = int(large["vessels"])
+    per_vessel = float(large["litres_per_vessel"])
+    total = float(large["total_litres"])
+    assert vessels == 3 and per_vessel == 4.0 and total == pytest.approx(vessels * per_vessel) == 12.0
+    assert total > 10.0
+    assert BANK["lab-biosafety-8:total-large-scale-volume"]["solution_spec"]["answer"] == pytest.approx(3 * 4.0)
+    assert "synthetic-original" in READINGS["lab-biosafety-8"]
 
 
 def test_schedule_project_and_policy():
     weeks = MANIFEST["duration"]["weeks"]
     scheduled = [lesson for week in weeks for lesson in week["lesson_ids"]]
     lessons = [lesson["id"] for module in MANIFEST["modules"] for lesson in module["lessons"]]
-    assert len(weeks) == 6 and sorted(scheduled) == sorted(lessons) == sorted(set(lessons))
+    assert len(weeks) == 8 and MANIFEST["duration"]["instructional_weeks"] == 8
+    assert sorted(scheduled) == sorted(lessons) == sorted(set(lessons))
+    assert len(lessons) == len(MANIFEST["modules"]) == 9
+    assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 30
     assert MANIFEST["maturity"] == "partial" and MANIFEST["grading_policy"]["mode"] == "formative-only"
+    assert MANIFEST["review"]["status"] == "unreviewed" and MANIFEST["workload"]["estimated_total_hours"] is None
     assert len([c for c in CASES if ":project-m" in c["id"]]) == 5
     assert all(c["points"] == 0 for case in CASES for c in case["rubric"])
     assert "#/bench/class-ii-bsc-session-with-spill" in READINGS["lab-biosafety-3"]
@@ -167,20 +213,26 @@ def test_sources_and_comparator():
 
 
 def test_wave_6m_deepening_inventory_and_derivations():
-    assert MANIFEST["version"] == "0.4.0"
+    assert MANIFEST["version"] == "0.5.0"
     assert f"Version: {MANIFEST['version']}." in SYLLABUS
-    assert len(BANK) == 75
-    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
-    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
-    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 1
+    assert len(BANK) == 99
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 4
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 3
+    assert sum(1 for q in BANK.values() if q["type"] == "structured") == 3
     numeric = [q for q in BANK.values() if q["type"] == "numeric"]
     sig = sum(1 for q in numeric if q["solution_spec"]["significant_figures"])
-    assert len(numeric) == 29 and sig == 11
+    assert len(numeric) == 34 and sig == 16
+    assert sum(1 for q in BANK.values() if "randomization" in q) == 24
     assert f"Of the {len(numeric)} numerical answers, 0 require units, {sig} check significant figures" in " ".join(
         MANIFEST["limitations"]
     )
-    assert len(CARDS) == 32
+    assert len(CARDS) == 40
     assert len(CASES) == 6
+    assert MANIFEST["learner_resources"] == ["labs/oversight-triage-matrix.csv"]
+    history = [entry for entry in MANIFEST["history"] if entry["version"] == "0.5.0"]
+    assert len(history) == 1 and history[0]["date"] == "2027-01-01"
+    stated(history[0]["summary"], "Lessons 7", "8 (oversight beyond BSL-2", "75 -> 99", "32 -> 40", "partial", "unreviewed", "formative-only")
+    stated(CROSSWALK, "version 0.5.0", "2027-01-01", "75 → 99", "32 → 40")
     for i in range(1, 7):
         text = READINGS[f"lab-biosafety-{i}"]
         dd = text.count("$$")
@@ -207,10 +259,69 @@ def test_lab_biosafety_symbolic_and_graph_items_grade():
                 "-eta_hepa + 1",
                 "1 / eta_hepa",
             ),
+            (
+                "lab-biosafety-7:symbolic-twa-expression",
+                "t_s * C_s / T_shift",
+                "C_s * T_shift / t_s",
+            ),
+            (
+                "lab-biosafety-8:symbolic-total-culture-volume",
+                "V_each * n_vessels",
+                "V_each / n_vessels",
+            ),
         ],
         (
             "lab-biosafety-3:graph-bsc-face-velocity-vs-sash-height",
             "lab-biosafety-4:graph-bleach-stock-volume-vs-target-ppm",
+            "lab-biosafety-7:graph-twa-vs-sampled-duration",
         ),
     )
+
+
+def test_lab_biosafety_structured_items_grade():
+    assert_structured_rubric_items(
+        BANK,
+        (
+            "lab-biosafety-4:decontamination-log-reduction-audit-structured",
+            "lab-biosafety-7:respiratory-exposure-awareness-triage-structured",
+            "lab-biosafety-8:oversight-triage-audit-structured",
+        ),
+    )
+
+
+def test_new_lesson_sources_and_scope_guardrails():
+    assert set(SOURCE_MAP["lab-biosafety-module-7"]["source_ids"]) == {
+        "osha-respiratory-protection", "cdc-nih-bmbl-6", "absa-cbsp-examination-content"
+    }
+    assert set(SOURCE_MAP["lab-biosafety-module-8"]["source_ids"]) == {
+        "nih-biosafety-biosecurity-policy", "cdc-aphis-federal-select-agent-program",
+        "cdc-import-permit-program", "usda-aphis-biotechnology-permits",
+        "cdc-nih-bmbl-6", "absa-cbsp-examination-content",
+    }
+    assert len([entry for entry in MANIFEST["modules"] if entry["id"] in {"lab-biosafety-module-7", "lab-biosafety-module-8"}]) == 2
+    lesson7 = READINGS["lab-biosafety-7"].casefold()
+    lesson8 = READINGS["lab-biosafety-8"].casefold()
+    for phrase in ("does not teach respirator selection", "fit-test", "medical", "gives no medical advice", "no operational"):
+        assert phrase in lesson7, phrase
+    for phrase in ("strictly awareness-level and non-operational", "does not provide the select-agent list",
+                   "not legal advice", "does not give construction specifications"):
+        assert phrase in lesson8, phrase
+    forbidden_agent_names = (
+        "bacillus anthracis", "yersinia pestis", "francisella tularensis", "ebola virus",
+        "variola virus", "botulinum", "ricin", "burkholderia pseudomallei",
+    )
+    for name in forbidden_agent_names:
+        assert name not in lesson8 and name not in lesson7, name
+    for assessment_id in ("lab-biosafety-7-practice", "lab-biosafety-8-practice"):
+        assessment = next(a for a in MANIFEST["assessments"] if a["id"] == assessment_id)
+        assert assessment["points"] == sum(BANK[qid]["points"] for qid in assessment["question_ids"])
+    for lesson_id in ("lab-biosafety-7", "lab-biosafety-8"):
+        lesson = next(
+            lesson for module in MANIFEST["modules"] for lesson in module["lessons"]
+            if lesson["id"] == lesson_id
+        )
+        assert len(lesson["objectives"]) == 3
+        assert all(q["feedback"]["lesson_ids"] == [lesson_id] for qid, q in BANK.items() if qid.startswith(f"{lesson_id}:"))
+        assert all(qid in BANK for qid in lesson["question_ids"])
+        assert {card["lesson_id"] for card in CARDS if card["id"] in lesson["card_ids"]} == {lesson_id}
 

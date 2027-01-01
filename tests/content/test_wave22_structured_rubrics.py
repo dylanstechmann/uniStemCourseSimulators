@@ -68,7 +68,7 @@ WAVE22_ITEMS = {
 # The catalogue-wide arithmetic audit patch-pinned 0.3.1 minors; a new item class takes the next minor.
 EXPECTED_VERSIONS = {
     "instrumentation-and-sensors": "0.4.0",
-    "lab-biosafety": "0.4.0",
+    "lab-biosafety": "0.5.0",
     "lab-measurement": "0.4.0",
     "materials-engineering-fabrication": "0.6.0",
     "mechanical-design": "0.4.0",
@@ -101,8 +101,8 @@ def test_course_has_a_structured_item_and_the_new_item_is_present(course_id: str
     assert structured, course_id
     assert qid in structured
     assert manifest["version"] == EXPECTED_VERSIONS[course_id]
-    assert manifest["history"][-1]["version"] == EXPECTED_VERSIONS[course_id]
-    assert "Wave 22D" in manifest["history"][-1]["summary"]
+    assert manifest["history"][-1]["version"] == manifest["version"]
+    assert any("Wave 22D" in entry["summary"] for entry in manifest["history"])
 
 
 @pytest.mark.parametrize("course_id", sorted(WAVE22_ITEMS))
