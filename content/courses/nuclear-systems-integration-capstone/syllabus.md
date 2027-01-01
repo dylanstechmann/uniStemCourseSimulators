@@ -1,10 +1,10 @@
 # Nuclear Systems Integration Capstone
 
-Version: 0.3.1.
+Version: 0.4.0.
 
 ## Course description
 
-Eight-week synthetic integration capstone linking system-boundary and mission sizing, neutronics and burnup, thermal-hydraulic and decay-heat margins, fuel-pin conduction and material damage, shielding and detection, fuel-cycle mass balance, uncertainty and identifiability, and a design-review memo. Original, AI-assisted, unreviewed, and formative-only.
+Eight-week synthetic integration capstone linking system-boundary and mission sizing, neutronics and burnup, thermal-hydraulic and decay-heat margins, fuel-pin conduction and material damage, shielding and detection, fuel-cycle mass balance, point-kinetics and inhour load-following ledgers, control-rod worth and stuck-rod shutdown-margin evidence, uncertainty and identifiability, and a design-review memo. Original, AI-assisted, unreviewed, and formative-only.
 
 ## Status and scope
 
@@ -25,7 +25,7 @@ Nuclear Engineering; Nuclear Thermal-Hydraulics & Materials; Radiation Detection
 | 5 | Multilayer shielding, activity inference & source-term screens | Shielding, Detection & Source-Term Screening | nuclear-systems-integration-capstone-5-practice |
 | 6 | Feed/product/tails balance, burnup energy & waste proxy | Fuel-Cycle Mass Balance, Burnup & Waste Proxy | nuclear-systems-integration-capstone-6-practice |
 | 7 | Integrated audit, uncertainty propagation & identifiability | Capstone Project Guide: Synthetic Nuclear-System Integration Audit | nuclear-systems-integration-capstone-project-rehearsal |
-| 8 | Design-review memo, evidence classes & bounded claims | Capstone Design-Review Memo | nuclear-systems-integration-capstone-integrative-project |
+| 8 | Design-review memo, load-following kinetics, rod worth, shutdown margin & evidence classes | Capstone Design-Review Memo; Point Kinetics & Inhour Load-Following Ledger; Control-Rod Worth, Shutdown Margin & Defense-in-Depth Evidence Mapping | nuclear-systems-integration-capstone-9-practice; nuclear-systems-integration-capstone-10-practice; nuclear-systems-integration-capstone-integrative-project |
 
 ## Learning outcomes
 
@@ -35,14 +35,15 @@ Nuclear Engineering; Nuclear Thermal-Hydraulics & Materials; Radiation Detection
 - **nuclear-systems-integration-capstone-outcome-4** (assess): Assess fuel-pin radial conduction and material-damage proxies while naming unevaluated failure modes.
 - **nuclear-systems-integration-capstone-outcome-5** (apply): Screen multilayer shielding, detector activity inference, source terms and fuel-cycle mass balances with explicit model limits.
 - **nuclear-systems-integration-capstone-outcome-6** (create): Integrate evidence, uncertainty, identifiability and limitations into a design-review memo without making licensing, safety, waste-classification or traceability claims.
+- **nuclear-systems-integration-capstone-outcome-7** (apply): Apply one-group point-kinetics and inhour screening arithmetic to synthetic load-following ledgers and map control-rod worth, stuck-rod shutdown margins and defense-in-depth evidence classes without operational reactor procedure or licensing claims.
 
 ## Assessment and grading
 
-All eight assessments are formative or self-assessment: six weekly practice sets, one 12-item data-analysis rehearsal and one optional ungraded project with five milestone records and two case records. Public practice solutions are released after an attempt. There are no grades, deadlines, late penalties or protected exam keys.
+All ten assessments are formative or self-assessment: eight practice sets, one 12-item data-analysis rehearsal and one optional ungraded project with five milestone records and two case records. Public practice solutions are released after an attempt. There are no grades, deadlines, late penalties or protected exam keys.
 
 ## Readings and synthetic resources
 
-Each of the eight lessons has a Markdown reading and six or seven public practice items (52 total across numeric, symbolic, interactive graph, data-interpretation, structured, single-choice, and multiple-select formats, including 34 seeded `authored-variants-v1` alternates across 17 of the 21 numeric items); lessons 7 and 8 also supply the integrated rehearsal questions. Forty retrieval cards support recall. Synthetic CSV tables cover the integrated audit, rehearsal, candidate screens and fuel-cycle mass balance. All rows are labeled synthetic-original. The capstone guide and a separate worked example state their assumptions, units and screen thresholds.
+Each of the ten lessons has a Markdown reading; lessons 1-8 carry six or seven public practice items and lessons 9-10 carry twelve each (76 total across numeric, symbolic, interactive graph, data-interpretation, structured, single-choice, and multiple-select formats, including 50 seeded `authored-variants-v1` alternates across 25 of the 29 numeric items); lessons 7 and 8 also supply the integrated rehearsal questions. Forty-eight retrieval cards support recall. Synthetic CSV tables cover the integrated audit, rehearsal, candidate screens and fuel-cycle mass balance. All rows are labeled synthetic-original. The capstone guide and a separate worked example state their assumptions, units and screen thresholds.
 
 ## Linked Study Tools
 
