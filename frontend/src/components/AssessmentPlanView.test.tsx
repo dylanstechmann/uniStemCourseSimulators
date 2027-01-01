@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import type { AssessmentPlan } from "../types";
 import { AssessmentPlanView } from "./AssessmentPlanView";
@@ -190,5 +191,101 @@ describe("versioned assessment plan", () => {
       name: "Open assignment",
     });
     expect(upcomingButton).toBeDisabled();
+  });
+});
+
+describe("assessment plan mode filter", () => {
+  function mixedPlan(): AssessmentPlan {
+    const base = {
+      category_id: null,
+      week: 1,
+      points: 1,
+      item_count: 1,
+      objective_count: 1,
+      release_at: null,
+      due_at: null,
+      attempt_limit: null,
+      attempt_scoring: "highest" as const,
+      schedule_status: "practice" as const,
+    };
+    return {
+      course_id: "cell-biology",
+      content_version: "0.9.1",
+      grading_mode: "formative-only",
+      course_grade_status: "not_configured",
+      categories: [],
+      category_aggregation: "points",
+      attempt_policy: "Unlimited practice.",
+      solution_release: "After an attempt.",
+      late_policy: "No deadlines.",
+      appeals: "Request human review.",
+      assessments: [
+        {
+          ...base,
+          id: "practice-one",
+          title: "Molecular structure practice",
+          type: "practice",
+          mode: "practice",
+        },
+        {
+          ...base,
+          id: "homework-one",
+          title: "Controls homework",
+          type: "homework",
+          mode: "graded",
+          schedule_status: "open",
+        },
+        {
+          ...base,
+          id: "self-check",
+          title: "Self check",
+          type: "self",
+          mode: "self-assessment",
+        },
+      ],
+    };
+  }
+
+  it("filters activities by mode, reports the visible count, and clears back to all", async () => {
+    const user = userEvent.setup();
+    render(<AssessmentPlanView plan={mixedPlan()} onOpenPractice={vi.fn()} />);
+
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Showing all 3 activities",
+    );
+    const modeSelect = screen.getByRole("combobox", { name: "Activity mode" });
+    expect(
+      within(modeSelect).getByRole("option", { name: "All activities" }),
+    ).toBeInTheDocument();
+    expect(
+      within(modeSelect).getByRole("option", { name: "Practice" }),
+    ).toBeInTheDocument();
+    expect(
+      within(modeSelect).getByRole("option", { name: "Graded" }),
+    ).toBeInTheDocument();
+
+    await user.selectOptions(modeSelect, "graded");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Showing 1 of 3 activities",
+    );
+    expect(
+      screen.getByRole("row", { name: /Controls homework/ }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("row", { name: /Molecular structure practice/ }),
+    ).toBeNull();
+
+    await user.selectOptions(modeSelect, "practice");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Showing 1 of 3 activities",
+    );
+    expect(screen.queryByRole("row", { name: /Controls homework/ })).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "Clear filter" }));
+    expect(modeSelect).toHaveValue("all");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Showing all 3 activities",
+    );
+    expect(screen.getAllByRole("row")).toHaveLength(4);
   });
 });
