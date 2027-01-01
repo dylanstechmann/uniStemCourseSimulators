@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "id": "lab-biosafety",
   "title": "Laboratory Safety and Biosafety",
-  "description": "Assess biological risk, apply Biosafety Level 1 and 2 practices, select and use biological safety cabinets, decontaminate and sterilize with verification, work safely with human materials and hazardous chemicals, and respond to exposures.",
+  "description": "Assess biological risk, apply Biosafety Level 1 and 2 practices, select and use biological safety cabinets, decontaminate and sterilize with verification, work safely with human materials and hazardous chemicals, recognise respiratory-protection and occupational-exposure awareness boundaries, and route oversight beyond BSL-2 to institutional and regulatory programs.",
   "domain": "Life sciences laboratory",
   "level": "Year 1",
   "maturity": "partial",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -16,7 +16,8 @@
     "modifications": [
       "Original readings, worked examples, practice and cards developed with substantial AI assistance on 2026-10-30 and 2026-10-31 as layer 1 of the wet-lab practice track, adapting guidance from BMBL 6th edition and OSHA standards (US federal works) with attribution.",
       "2026-12-21 (0.2.0): Wave 6M quantitative deepening of core modules 01–06 with synthetic first-principles KaTeX derivations (multiplicative likelihood-consequence scoring, fault-tree independent barriers vs. common-cause failure floor & aerosol source-term mass balance; well-mixed ACH room airborne clearance & negative-pressure orifice airflow; BSC sash-height continuity, Type A2 recirculation mass balance & two-stage HEPA MPPS penetration/gasket bypass; Chick–Watson kinetics, HOCl/OCl⁻ speciation & Bigelow D/z/F₀ cold-spot lethality; occupational TWA & repeated-exposure cumulative probability 1 − (1 − p)^n; chemical vapor steady-state box model vs. PEL/STEL & exothermic acid/base dilution calorimetry), quantitative regime-scaling tables, and operational confounders; added 6 derivation-level numeric practice items (64 -> 70; 23 -> 29 numeric; 5 -> 11 sigfig), 6 retrieval cards (26 -> 32), and deepened lab-biosafety:case self-check rubric. Remains partial, unreviewed, formative-only, and strictly separate from employer training, regulatory certification, medical advice, or operational pathogen protocols.",
-      "2026-12-25 (0.3.0): Wave 18D added 4 original formative items (2 AST-allowlisted symbolic rational-expression checks on room air changes per hour Q_m3h/V_room and single-stage HEPA penetration fraction 1 - eta_hepa; 2 fixed-axis interactive SVG graph checks on BSC inflow face velocity vs. sash opening height H and 6.0% bleach stock volume vs. target free-chlorine concentration C_2; 70 -> 74 items, preserving all 29 existing numeric keys) across Lessons 2, 3, and 4 while remaining partial, unreviewed, and formative-only."
+      "2026-12-25 (0.3.0): Wave 18D added 4 original formative items (2 AST-allowlisted symbolic rational-expression checks on room air changes per hour Q_m3h/V_room and single-stage HEPA penetration fraction 1 - eta_hepa; 2 fixed-axis interactive SVG graph checks on BSC inflow face velocity vs. sash opening height H and 6.0% bleach stock volume vs. target free-chlorine concentration C_2; 70 -> 74 items, preserving all 29 existing numeric keys) across Lessons 2, 3, and 4 while remaining partial, unreviewed, and formative-only.",
+      "2027-01-01 (0.5.0): Wave 23 added awareness-level Lessons 7 (respiratory protection and occupational exposure awareness) and 8 (oversight beyond BSL-2: NIH Guidelines, IBC review, select-agent/import-export concepts, BSL-3/ABSL-3 and animal/plant/large-scale awareness), with 24 new practice items (75 -> 99; +5 numeric including 4 seeded variants, +9 single-choice, +5 multiple-select, +2 symbolic, +1 fixed-axis graph, +2 structured analytic-rubric), 8 retrieval cards (32 -> 40), a synthetic oversight triage matrix in labs/oversight-triage-matrix.csv, and link-only official awareness references. Remains partial, unreviewed, formative-only, and strictly non-operational; route decisions to qualified institutional and regulatory officials."
     ]
   },
   "prerequisites": {
@@ -51,6 +52,16 @@
       "id": "lab-biosafety-outcome-4",
       "description": "Work safely with human materials and hazardous chemicals, respond to exposures, and recognise when shipping requires trained personnel.",
       "bloom": "apply"
+    },
+    {
+      "id": "lab-biosafety-outcome-5",
+      "description": "Recognise when respiratory protection and occupational exposure monitoring may be considered, and route program decisions to occupational-health and biosafety professionals.",
+      "bloom": "understand"
+    },
+    {
+      "id": "lab-biosafety-outcome-6",
+      "description": "Describe how institutional and regulatory oversight—including IBC review, the NIH Guidelines, select-agent and import/export rules and higher-containment elements—applies before work beyond BSL-2.",
+      "bloom": "understand"
     }
   ],
   "lesson_objectives": [
@@ -245,11 +256,59 @@
       "course_outcome_ids": [
         "lab-biosafety-outcome-4"
       ]
+    },
+    {
+      "id": "lab-biosafety-7-objective-1",
+      "description": "Explain when respiratory protection may be considered in a biosafety context after the hierarchy of controls, and distinguish awareness from respirator selection or use.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-biosafety-outcome-5"
+      ]
+    },
+    {
+      "id": "lab-biosafety-7-objective-2",
+      "description": "Describe why medical evaluation, fit testing and training belong to an institutional respiratory protection program, and state that selection, fit testing and medical clearance require qualified professionals.",
+      "bloom": "remember",
+      "course_outcome_ids": [
+        "lab-biosafety-outcome-5"
+      ]
+    },
+    {
+      "id": "lab-biosafety-7-objective-3",
+      "description": "Name aerosol-transmissible risk examples such as tuberculosis at awareness level and explain what occupational exposure monitoring estimates and why one sample cannot replace an institutional assessment.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-biosafety-outcome-5"
+      ]
+    },
+    {
+      "id": "lab-biosafety-8-objective-1",
+      "description": "Explain the roles of the NIH Guidelines and an Institutional Biosafety Committee in reviewing recombinant and synthetic nucleic-acid work.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "lab-biosafety-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-biosafety-8-objective-2",
+      "description": "Recognise at awareness level when select-agent, import/export, BSL-3/ABSL-3, animal, plant and large-scale biosafety oversight may apply.",
+      "bloom": "remember",
+      "course_outcome_ids": [
+        "lab-biosafety-outcome-6"
+      ]
+    },
+    {
+      "id": "lab-biosafety-8-objective-3",
+      "description": "Route oversight questions to an institutional biosafety officer, IBC, responsible official or regulator instead of deciding containment or registration alone.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "lab-biosafety-outcome-6"
+      ]
     }
   ],
   "duration": {
-    "instructional_weeks": 6,
-    "equivalent_structure": "Proposed six-week module of one reading and practice set per week, with the cabinet simulation in week 3 and an optional project in week 6. It prepares for, and does not replace, institutional biosafety, bloodborne-pathogen and chemical-hygiene training. The schedule has not been measured or reviewed.",
+    "instructional_weeks": 8,
+    "equivalent_structure": "Proposed eight-week module of one reading and practice set per week, with the cabinet simulation in week 3, the optional iPSC biosafety plan project in week 6 and awareness-level respiratory-protection and oversight lessons in weeks 7–8. It prepares for, and does not replace, institutional biosafety, bloodborne-pathogen, chemical-hygiene, respiratory-protection and oversight training. The schedule has not been measured or reviewed.",
     "weeks": [
       {
         "week": 1,
@@ -312,6 +371,26 @@
           "lab-biosafety-6-practice",
           "lab-biosafety-project-rehearsal-practice",
           "lab-biosafety-biosafety-plan-project"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Respiratory protection and occupational exposure awareness",
+        "lesson_ids": [
+          "lab-biosafety-7"
+        ],
+        "assessment_ids": [
+          "lab-biosafety-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Oversight beyond BSL-2: NIH Guidelines, IBC review, select agents and higher containment",
+        "lesson_ids": [
+          "lab-biosafety-8"
+        ],
+        "assessment_ids": [
+          "lab-biosafety-8-practice"
         ]
       }
     ]
@@ -615,6 +694,93 @@
           ]
         }
       ]
+    },
+    {
+      "id": "lab-biosafety-module-7",
+      "title": "Respiratory protection and occupational exposure awareness",
+      "source_ids": [
+        "osha-respiratory-protection",
+        "cdc-nih-bmbl-6",
+        "absa-cbsp-examination-content"
+      ],
+      "lessons": [
+        {
+          "id": "lab-biosafety-7",
+          "title": "Respiratory protection and occupational exposure awareness",
+          "reading": "modules/07-respiratory-protection-and-occupational-exposure-awareness.md",
+          "objectives": [
+            "lab-biosafety-7-objective-1",
+            "lab-biosafety-7-objective-2",
+            "lab-biosafety-7-objective-3"
+          ],
+          "worked_example": "A synthetic worker's personal sample gives 6.0 ppm for 2.0 h and 1.5 ppm for 4.0 h, an 8.0 h TWA of 2.25 ppm; the awareness response is to bring the result to occupational health and the biosafety officer, not to choose a respirator or make a medical decision locally.",
+          "question_ids": [
+            "lab-biosafety-7:twa-two-segments",
+            "lab-biosafety-7:sample-air-concentration",
+            "lab-biosafety-7:percent-of-limit",
+            "lab-biosafety-7:respiratory-hierarchy-choice",
+            "lab-biosafety-7:program-prerequisites-choice",
+            "lab-biosafety-7:program-elements-multi",
+            "lab-biosafety-7:fit-test-meaning-choice",
+            "lab-biosafety-7:aerosol-risk-examples-multi",
+            "lab-biosafety-7:exposure-monitoring-choice",
+            "lab-biosafety-7:symbolic-twa-expression",
+            "lab-biosafety-7:graph-twa-vs-sampled-duration",
+            "lab-biosafety-7:respiratory-exposure-awareness-triage-structured"
+          ],
+          "card_ids": [
+            "lab-biosafety-7-card-1",
+            "lab-biosafety-7-card-2",
+            "lab-biosafety-7-card-3",
+            "lab-biosafety-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-biosafety-module-8",
+      "title": "Oversight beyond BSL-2: NIH Guidelines, IBC review, select agents and higher containment",
+      "source_ids": [
+        "nih-biosafety-biosecurity-policy",
+        "cdc-aphis-federal-select-agent-program",
+        "cdc-import-permit-program",
+        "usda-aphis-biotechnology-permits",
+        "cdc-nih-bmbl-6",
+        "absa-cbsp-examination-content"
+      ],
+      "lessons": [
+        {
+          "id": "lab-biosafety-8",
+          "title": "Oversight beyond BSL-2: NIH Guidelines, IBC review, select agents and higher containment",
+          "reading": "modules/08-oversight-beyond-bsl-2.md",
+          "objectives": [
+            "lab-biosafety-8-objective-1",
+            "lab-biosafety-8-objective-2",
+            "lab-biosafety-8-objective-3"
+          ],
+          "worked_example": "In the synthetic oversight triage matrix, a non-recombinant routine host needs no IBC review, while CRISPR-edited human cells, a lentiviral vector, transgenic mice, a contained recombinant plant and three 4.0 L vessels totalling 12.0 L each route to the biosafety officer and IBC before work; 7 of 8 cases require review, or 87.5%.",
+          "question_ids": [
+            "lab-biosafety-8:total-large-scale-volume",
+            "lab-biosafety-8:triage-matrix-ibc-fraction",
+            "lab-biosafety-8:nih-ibc-role-choice",
+            "lab-biosafety-8:ibc-trigger-example-choice",
+            "lab-biosafety-8:ibc-scope-multi",
+            "lab-biosafety-8:select-agent-choice",
+            "lab-biosafety-8:select-agent-elements-multi",
+            "lab-biosafety-8:import-export-choice",
+            "lab-biosafety-8:bsl3-elements-choice",
+            "lab-biosafety-8:animal-plant-large-scale-multi",
+            "lab-biosafety-8:symbolic-total-culture-volume",
+            "lab-biosafety-8:oversight-triage-audit-structured"
+          ],
+          "card_ids": [
+            "lab-biosafety-8-card-1",
+            "lab-biosafety-8-card-2",
+            "lab-biosafety-8-card-3",
+            "lab-biosafety-8-card-4"
+          ]
+        }
+      ]
     }
   ],
   "assessments": [
@@ -792,6 +958,62 @@
       "points": 13
     },
     {
+      "id": "lab-biosafety-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Practice: respiratory protection and occupational exposure awareness",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "lab-biosafety-7-objective-1",
+        "lab-biosafety-7-objective-2",
+        "lab-biosafety-7-objective-3",
+        "lab-biosafety-outcome-5"
+      ],
+      "question_ids": [
+        "lab-biosafety-7:twa-two-segments",
+        "lab-biosafety-7:sample-air-concentration",
+        "lab-biosafety-7:percent-of-limit",
+        "lab-biosafety-7:respiratory-hierarchy-choice",
+        "lab-biosafety-7:program-prerequisites-choice",
+        "lab-biosafety-7:program-elements-multi",
+        "lab-biosafety-7:fit-test-meaning-choice",
+        "lab-biosafety-7:aerosol-risk-examples-multi",
+        "lab-biosafety-7:exposure-monitoring-choice",
+        "lab-biosafety-7:symbolic-twa-expression",
+        "lab-biosafety-7:graph-twa-vs-sampled-duration",
+        "lab-biosafety-7:respiratory-exposure-awareness-triage-structured"
+      ],
+      "points": 19
+    },
+    {
+      "id": "lab-biosafety-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Practice: oversight beyond BSL-2: NIH Guidelines, IBC review, select agents and higher containment",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "lab-biosafety-8-objective-1",
+        "lab-biosafety-8-objective-2",
+        "lab-biosafety-8-objective-3",
+        "lab-biosafety-outcome-6"
+      ],
+      "question_ids": [
+        "lab-biosafety-8:total-large-scale-volume",
+        "lab-biosafety-8:triage-matrix-ibc-fraction",
+        "lab-biosafety-8:nih-ibc-role-choice",
+        "lab-biosafety-8:ibc-trigger-example-choice",
+        "lab-biosafety-8:ibc-scope-multi",
+        "lab-biosafety-8:select-agent-choice",
+        "lab-biosafety-8:select-agent-elements-multi",
+        "lab-biosafety-8:import-export-choice",
+        "lab-biosafety-8:bsl3-elements-choice",
+        "lab-biosafety-8:animal-plant-large-scale-multi",
+        "lab-biosafety-8:symbolic-total-culture-volume",
+        "lab-biosafety-8:oversight-triage-audit-structured"
+      ],
+      "points": 18
+    },
+    {
       "id": "lab-biosafety-project-rehearsal-practice",
       "type": "practice",
       "mode": "practice",
@@ -872,19 +1094,27 @@
       "version": "0.4.0",
       "date": "2027-01-01",
       "summary": "Wave 22D: added 1 three-criterion structured analytic-rubric item (3 points; 74 -> 75 practice items) to lab-biosafety-4. Remains partial, unreviewed, and formative-only with null workload."
+    },
+    {
+      "version": "0.5.0",
+      "date": "2027-01-01",
+      "summary": "Wave 23: added awareness-level Lessons 7 (respiratory protection and occupational exposure awareness) and 8 (oversight beyond BSL-2: NIH Guidelines, IBC review, select-agent/import-export concepts, BSL-3/ABSL-3 and animal/plant/large-scale awareness); +24 practice items (75 -> 99: +5 numeric with 4 seeded variants, +9 single-choice, +5 multiple-select, +2 symbolic, +1 fixed-axis graph, +2 structured analytic-rubric), +8 retrieval cards (32 -> 40), a synthetic oversight triage matrix in labs/oversight-triage-matrix.csv, and link-only official awareness references. Remains partial, unreviewed, formative-only and non-operational with null workload."
     }
   ],
   "limitations": [
-    "A six-week module that prepares for, and does not replace, the biosafety, bloodborne-pathogen and chemical-hygiene training an employer must provide; the schedule is proposed, not measured, and unreviewed by a biosafety professional.",
-    "Practice items test knowledge and decisions, not technique; donning and doffing PPE, cabinet work and spill response need supervised practice.",
-    "Of the 29 numerical answers, 0 require units, 11 check significant figures and 0 check dimensions.",
-    "Regulatory requirements are paraphrased for teaching from the US federal texts read on 2026-10-30; the regulations, your institution's plans and your biosafety officer govern real work, and requirements outside the United States differ.",
-    "Risk scores, aerosol fractions, D-values and load lags are synthetic illustrations."
+    "An eight-week module that prepares for, and does not replace, the biosafety, bloodborne-pathogen, chemical-hygiene, respiratory-protection and oversight training an employer must provide; the schedule is proposed, not measured, and unreviewed by a biosafety professional.",
+    "Practice items test knowledge and decisions, not technique; donning and doffing PPE, cabinet work, spill response, respirator use and oversight submissions need supervised practice and institutional review.",
+    "Of the 34 numerical answers, 0 require units, 16 check significant figures and 0 check dimensions.",
+    "Lessons 7 and 8 are strictly awareness-level and non-operational: they do not teach respirator selection, fit testing, medical clearance, select-agent registration or security, import/export permit applications, BSL-3/ABSL-3 design or operations, or agent-specific protocols; route those decisions to qualified institutional and regulatory officials.",
+    "Regulatory requirements are paraphrased for teaching from the US federal texts and official pages read for this package; the regulations, your institution's plans, your biosafety officer and responsible official govern real work, and requirements outside the United States differ. The NIH policy page notes that biosafety oversight is being modernised, so verify the current policy.",
+    "Risk scores, aerosol fractions, D-values, load lags, exposure values and oversight-triage matrix rows are synthetic illustrations."
   ],
   "intentionally_omitted": [
     "Graded assessments, measured workload and review by a qualified person; the biosafety plan project is an optional, ungraded self-check.",
-    "BSL-3, BSL-4 and the animal biosafety levels; select agents; the NIH Guidelines for recombinant work; respiratory protection programs; import and export permits. See the scope crosswalk.",
+    "Operational respiratory protection program administration (respirator selection, fit-test procedure, medical evaluation), operational NIH Guidelines section-by-section review, select-agent registration and security procedures, import/export permit applications, BSL-3/ABSL-3 design and operating procedures, agent-specific containment tables and operational animal or plant protocols. Lessons 7–8 provide awareness and routing only; see the scope crosswalk.",
     "Program-management and facility-review tasks of the ABSA CBSP outline, which are for biosafety professionals rather than bench workers."
   ],
-  "learner_resources": []
+  "learner_resources": [
+    "labs/oversight-triage-matrix.csv"
+  ]
 }

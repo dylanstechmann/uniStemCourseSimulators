@@ -30,7 +30,7 @@ SKIP_KEYS = {"solution_spec", "graph_spec", "id", "question_ids", "history"}
 
 TARGET_COUNTS = {
     "lab-measurement": (24, 20),
-    "lab-biosafety": (20, 16),
+    "lab-biosafety": (24, 20),
     "bioreactors": (24, 20),
     "cellular-biomechanics": (24, 20),
     "biochemistry": (24, 20),
@@ -116,6 +116,10 @@ def _expected_alternates() -> dict[str, dict[str, float]]:
             "lab-biosafety-6:vapor-box-steady-state": (240.0 / (15.0 * 0.400)) * 24.45 / 92.1,
             "lab-biosafety-project:rehearsal-inflow": 100 * 4.0 * 10.0 / 12,
             "lab-biosafety-project:rehearsal-bleach": 750 * 5000 / 60000,
+            "lab-biosafety-7:twa-two-segments": (8.0 * 1.5 + 2.0 * 5.0) / 8.0,
+            "lab-biosafety-7:sample-air-concentration": 1.20 / 0.150,
+            "lab-biosafety-7:percent-of-limit": 3.00 / 12.0 * 100.0,
+            "lab-biosafety-8:total-large-scale-volume": 5 * 2.5,
         },
         "bioreactors": {
             "bioreactors-1:check": math.log(2) / 20.0,
