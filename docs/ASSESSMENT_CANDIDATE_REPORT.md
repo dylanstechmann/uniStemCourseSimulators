@@ -71,6 +71,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | mechanical-design | 0.3.1 | partial | unreviewed | formative-only | 0 |
 | mechanics-of-materials | 0.4.1 | partial | unreviewed | formative-only | 0 |
 | medicinal-chemistry | 0.4.1 | partial | unreviewed | formative-only | 0 |
+| metallurgy-materials-processing | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | microbiology | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | microfluidics-lab-on-a-chip | 0.2.1 | partial | unreviewed | formative-only | 0 |
 | molecular-biology | 0.4.1 | partial | unreviewed | formative-only | 0 |

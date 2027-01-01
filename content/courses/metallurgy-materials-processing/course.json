@@ -1,0 +1,1489 @@
+{
+  "schema_version": "1.0",
+  "id": "metallurgy-materials-processing",
+  "title": "Metallurgy and Materials Processing: Microstructure, Heat Treatment & Failure Analysis",
+  "description": "University-level metallurgy and materials-processing package spanning crystal structures, planar density and defect populations, binary phase diagrams and the lever rule, Fick and Arrhenius diffusion with carburising profiles, classical nucleation, heterogeneous wetting and JMAK transformation kinetics, Fe-Fe3C microstructures and pearlite spacing, TTT and CCT diagrams with austenitising, quenching, martensite-start and Hollomon-Jaffe tempering calculations, Orowan precipitation hardening and Lifshitz-Slyozov-Wagner coarsening in aluminium alloys and nickel superalloys, Hollomon and Taylor strain hardening with recovery and recrystallisation, Chvorinov solidification and riser feeding, weld heat input, t8/5 cooling, carbon equivalent and dilution, Faraday and Pilling-Bedworth corrosion and parabolic oxidation, Griffith, stress-intensity, Paris-law and Larson-Miller failure analysis, and hardness, tensile and materials-selection testing, culminating in a five-link synthetic alloy and process dossier. Original, unreviewed and formative-only.",
+  "domain": "Materials and manufacturing engineering",
+  "level": "Year 3 / Year 4",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2027-01-01 (0.1.0): Initial AI-assisted original Metallurgy and Materials Processing course package across 14 proposed weeks (14 modules and lessons, 42 lesson objectives mapped to 6 course outcomes, 96 practice items (48 numeric, 14 single-choice, 14 multiple-select, 13 data-interpretation, 3 AST-allowlisted SymPy symbolic, 2 fixed-axis coordinate-graph and 2 four-criterion structured items, 13 of the numeric items carrying seeded authored-variants-v1 variants) and 56 retrieval cards, 3 synthetic CSV laboratory tables, an optional five-link synthetic alloy and process dossier with a separate worked example, and 6 zero-point Case Studio prompts). Personal hobby and learning STEM project with strict non-operational scope and link-only third-party references; no external prose, figures, problems or measured datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "materials-science",
+      "thermodynamics",
+      "mechanics-of-materials",
+      "materials-engineering-fabrication"
+    ],
+    "recommended_course_ids": [
+      "statistics",
+      "physical-chemistry",
+      "fluid-mechanics"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Crystal structure basics, bonding, and introductory phase and property concepts (or completion of materials-science)",
+      "Chemical thermodynamics, free energy, activity and the phase rule (or completion of thermodynamics)",
+      "Stress, strain, elastic constants and yield criteria (or completion of mechanics-of-materials)",
+      "Manufacturing process families, tolerances and process capability (or completion of materials-engineering-fabrication)"
+    ],
+    "statement": "Recommended sequence: Materials Science, Thermodynamics, Mechanics of Materials and Materials Engineering & Fabrication, with Statistics, Physical Chemistry and Fluid Mechanics recommended for complementary data-analysis, thermodynamic and heat-transfer depth. This package is an unreviewed, formative-only hobby and learning resource and confers no credit or equivalency."
+  },
+  "outcomes": [
+    {
+      "id": "mmp-outcome-1",
+      "description": "Quantify crystal structure, defect populations, phase equilibria and diffusion kinetics from lattice geometry, mass balance and Arrhenius transport.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "mmp-outcome-2",
+      "description": "Predict microstructure evolution from a thermal schedule across nucleation, grain growth, Fe-Fe3C transformations, TTT/CCT behaviour, precipitation and recrystallisation.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "mmp-outcome-3",
+      "description": "Specify and audit heat-treatment, casting and welding parameters using hardenability, cooling-rate, modulus, heat-input and feeding calculations.",
+      "bloom": "apply"
+    },
+    {
+      "id": "mmp-outcome-4",
+      "description": "Evaluate corrosion, oxidation, fracture, fatigue and creep failure modes with electrochemical, fracture-mechanics and life-prediction models.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "mmp-outcome-5",
+      "description": "Audit synthetic test and process datasets with strict missing-data hygiene and independently recompute hardness, tensile and materials-selection quantities.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "mmp-outcome-6",
+      "description": "Integrate composition, process, life and cost screens into an alloy and process dossier while stating the non-operational scope of every result.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "mmp-1-obj-1",
+      "description": "Read metallic crystal structures from the lattice parameter, coordination and packing factor",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "mmp-outcome-1"
+      ]
+    },
+    {
+      "id": "mmp-1-obj-2",
+      "description": "Compute theoretical density, planar density, Burgers vector magnitude and a Schmid-resolved shear stress",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mmp-outcome-1"
+      ]
+    },
+    {
+      "id": "mmp-1-obj-3",
+      "description": "Classify point, line and planar defects and explain which behaviour each one controls",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mmp-outcome-1"
+      ]
+    },
+    {
+      "id": "mmp-2-obj-1",
+      "description": "Read binary phase diagrams and identify the liquidus, solidus, tie lines and invariant reactions",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "mmp-outcome-1"
+      ]
+    },
+    {
+      "id": "mmp-2-obj-2",
+      "description": "Apply the lever rule forwards and in reverse, and count degrees of freedom with the condensed phase rule",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mmp-outcome-1"
+      ]
+    },
+    {
+      "id": "mmp-2-obj-3",
+      "description": "Separate equilibrium phase-fraction predictions from observed non-equilibrium microstructures",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mmp-outcome-1"
+      ]
+    },
+    {
+      "id": "mmp-3-obj-1",
+      "description": "Apply Fick's first and second laws to steady and transient one-dimensional diffusion",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mmp-outcome-1"
+      ]
+    },
+    {
+      "id": "mmp-3-obj-2",
+      "description": "Evaluate Arrhenius diffusivity, compare two temperatures and solve a semi-infinite carburising profile",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mmp-outcome-1"
+      ]
+    },
+    {
+      "id": "mmp-3-obj-3",
+      "description": "Size a homogenisation soak and explain why short-circuit paths bend apparent activation energies",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mmp-outcome-1"
+      ]
+    },
+    {
+      "id": "mmp-4-obj-1",
+      "description": "Evaluate critical nucleus radius and nucleation barrier from interfacial energy and driving free energy",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mmp-outcome-2"
+      ]
+    },
+    {
+      "id": "mmp-4-obj-2",
+      "description": "Apply the heterogeneous wetting factor and the JMAK transformation-kinetics framework",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mmp-outcome-2"
+      ]
+    },
+    {
+      "id": "mmp-4-obj-3",
+      "description": "Connect grain growth and Hall-Petch strengthening to an annealing schedule",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mmp-outcome-2"
+      ]
+    },
+    {
+      "id": "mmp-5-obj-1",
+      "description": "Read the Fe-Fe3C diagram and identify the eutectoid, eutectic and peritectic reactions",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "mmp-outcome-2"
+      ]
+    },
+    {
+      "id": "mmp-5-obj-2",
+      "description": "Compute proeutectoid, pearlite and total cementite fractions with the lever rule",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mmp-outcome-2"
+      ]
+    },
+    {
+      "id": "mmp-5-obj-3",
+      "description": "Relate pearlite spacing to undercooling, cooling rate and hardness",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mmp-outcome-2"
+      ]
+    },
+    {
+      "id": "mmp-6-obj-1",
+      "description": "Read TTT and CCT diagrams and predict the microstructure from a cooling path",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "mmp-outcome-2",
+        "mmp-outcome-3"
+      ]
+    },
+    {
+      "id": "mmp-6-obj-2",
+      "description": "Compute instantaneous cooling rate, martensite start temperature and martensite fraction",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mmp-outcome-2",
+        "mmp-outcome-3"
+      ]
+    },
+    {
+      "id": "mmp-6-obj-3",
+      "description": "Specify an annealing, normalising, quenching and tempering schedule with a defensible parameter set",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "mmp-outcome-2",
+        "mmp-outcome-3"
+      ]
+    },
+    {
+      "id": "mmp-7-obj-1",
+      "description": "Sequence the precipitation reactions from supersaturated solid solution to incoherent equilibrium phase",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "mmp-outcome-2"
+      ]
+    },
+    {
+      "id": "mmp-7-obj-2",
+      "description": "Compute Orowan bypass stress, particle spacing and Lifshitz-Slyozov coarsening",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mmp-outcome-2"
+      ]
+    },
+    {
+      "id": "mmp-7-obj-3",
+      "description": "Diagnose under-ageing and over-ageing from kinetic and coarsening calculations",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mmp-outcome-2"
+      ]
+    },
+    {
+      "id": "mmp-8-obj-1",
+      "description": "Evaluate Hollomon flow stress and Taylor dislocation strengthening for a deformed metal",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mmp-outcome-2"
+      ]
+    },
+    {
+      "id": "mmp-8-obj-2",
+      "description": "Order recovery, recrystallisation and grain growth and quantify each with a kinetic law",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mmp-outcome-2"
+      ]
+    },
+    {
+      "id": "mmp-8-obj-3",
+      "description": "Connect an annealing schedule to a recrystallised grain size and a resulting strength",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mmp-outcome-2"
+      ]
+    },
+    {
+      "id": "mmp-9-obj-1",
+      "description": "Apply Chvorinov's rule and the casting modulus to predict solidification time",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mmp-outcome-3"
+      ]
+    },
+    {
+      "id": "mmp-9-obj-2",
+      "description": "Size a feeding riser and compute the volumetric shrinkage it must supply",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mmp-outcome-3"
+      ]
+    },
+    {
+      "id": "mmp-9-obj-3",
+      "description": "Explain shrinkage porosity, gas porosity, hot tearing and macrosegregation from thermal arguments",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mmp-outcome-3"
+      ]
+    },
+    {
+      "id": "mmp-10-obj-1",
+      "description": "Compute weld heat input and the 800 to 500 degrees Celsius cooling time",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mmp-outcome-3"
+      ]
+    },
+    {
+      "id": "mmp-10-obj-2",
+      "description": "Evaluate carbon equivalent, dilution and heat-affected-zone width",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mmp-outcome-3"
+      ]
+    },
+    {
+      "id": "mmp-10-obj-3",
+      "description": "Choose preheat and heat-input measures that control heat-affected-zone hardness and cracking",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mmp-outcome-3"
+      ]
+    },
+    {
+      "id": "mmp-11-obj-1",
+      "description": "Convert corrosion current into mass loss and uniform penetration with Faraday's law",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mmp-outcome-4"
+      ]
+    },
+    {
+      "id": "mmp-11-obj-2",
+      "description": "Apply the Pilling-Bedworth ratio and the parabolic oxidation rate law",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mmp-outcome-4"
+      ]
+    },
+    {
+      "id": "mmp-11-obj-3",
+      "description": "Distinguish uniform from localised attack and select a defensible protection measure",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mmp-outcome-4"
+      ]
+    },
+    {
+      "id": "mmp-12-obj-1",
+      "description": "Apply linear elastic fracture mechanics to compute stress intensity and critical crack size",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mmp-outcome-4"
+      ]
+    },
+    {
+      "id": "mmp-12-obj-2",
+      "description": "Integrate the Paris law for fatigue life and invert the Larson-Miller parameter for creep rupture",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mmp-outcome-4"
+      ]
+    },
+    {
+      "id": "mmp-12-obj-3",
+      "description": "Match a fracture-surface observation to the failure mechanism and the governing calculation",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "mmp-outcome-4"
+      ]
+    },
+    {
+      "id": "mmp-13-obj-1",
+      "description": "Compute tensile quantities and convert hardness into an estimated strength",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mmp-outcome-5"
+      ]
+    },
+    {
+      "id": "mmp-13-obj-2",
+      "description": "Derive and compare specific strength, specific stiffness and resilience indices",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "mmp-outcome-5"
+      ]
+    },
+    {
+      "id": "mmp-13-obj-3",
+      "description": "Select a test that matches the failure mode, the geometry and the required confidence",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mmp-outcome-5"
+      ]
+    },
+    {
+      "id": "mmp-14-obj-1",
+      "description": "Implement the five independent dossier screens for a synthetic alloy and process candidate",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mmp-outcome-6"
+      ]
+    },
+    {
+      "id": "mmp-14-obj-2",
+      "description": "Recompute the two rehearsal candidates and reproduce their pass and fail flags exactly",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "mmp-outcome-6"
+      ]
+    },
+    {
+      "id": "mmp-14-obj-3",
+      "description": "State the non-operational scope of the dossier and name the mechanism behind each failure",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "mmp-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Crystal structures, planar density and point and line defects",
+        "lesson_ids": [
+          "mmp-1"
+        ],
+        "assessment_ids": [
+          "mmp-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Binary phase diagrams, the lever rule and the Gibbs phase rule",
+        "lesson_ids": [
+          "mmp-2"
+        ],
+        "assessment_ids": [
+          "mmp-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Diffusion: Fick's laws, Arrhenius dependence and carburising profiles",
+        "lesson_ids": [
+          "mmp-3"
+        ],
+        "assessment_ids": [
+          "mmp-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Nucleation, grain growth and transformation kinetics",
+        "lesson_ids": [
+          "mmp-4"
+        ],
+        "assessment_ids": [
+          "mmp-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Iron-carbon steels: Fe-Fe3C microstructures and pearlite",
+        "lesson_ids": [
+          "mmp-5"
+        ],
+        "assessment_ids": [
+          "mmp-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "TTT and CCT curves, austenitising, quenching and tempering",
+        "lesson_ids": [
+          "mmp-6"
+        ],
+        "assessment_ids": [
+          "mmp-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Precipitation hardening: aluminium alloys and nickel superalloys",
+        "lesson_ids": [
+          "mmp-7"
+        ],
+        "assessment_ids": [
+          "mmp-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Work hardening, recovery and recrystallisation",
+        "lesson_ids": [
+          "mmp-8"
+        ],
+        "assessment_ids": [
+          "mmp-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Casting and solidification: Chvorinov, risers and shrinkage",
+        "lesson_ids": [
+          "mmp-9"
+        ],
+        "assessment_ids": [
+          "mmp-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Welding, joining and heat-affected zones",
+        "lesson_ids": [
+          "mmp-10"
+        ],
+        "assessment_ids": [
+          "mmp-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Aqueous corrosion and high-temperature oxidation",
+        "lesson_ids": [
+          "mmp-11"
+        ],
+        "assessment_ids": [
+          "mmp-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Fracture, fatigue and creep failure analysis",
+        "lesson_ids": [
+          "mmp-12"
+        ],
+        "assessment_ids": [
+          "mmp-12-practice"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Materials selection and mechanical testing",
+        "lesson_ids": [
+          "mmp-13"
+        ],
+        "assessment_ids": [
+          "mmp-13-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Capstone dossier rehearsal, alloy and process project, and failure case",
+        "lesson_ids": [
+          "mmp-14"
+        ],
+        "assessment_ids": [
+          "mmp-project-rehearsal-practice",
+          "mmp-integrative-project",
+          "mmp-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, synthetic CSV reconciliation and optional dossier durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "metallurgy-materials-processing-module-1",
+      "title": "Crystal Structures, Planar Density & Point and Line Defects",
+      "source_ids": [
+        "mmp-mit-3-091",
+        "mmp-nist-mml"
+      ],
+      "lessons": [
+        {
+          "id": "mmp-1",
+          "title": "Crystal Structures, Planar Density & Point and Line Defects",
+          "reading": "modules/01-crystal-structures-planar-density-and-defects.md",
+          "worked_example": "FCC copper with a = 0.3615 nm gives a theoretical density of 8.935 g/cm^3 from four atoms per cell, a (100) planar density of 15.3 atoms/nm^2, a Burgers vector of 0.2556 nm and a Schmid-resolved shear stress of 70.48 MPa at 150 MPa; a copper-in-nickel misfit of 2.568 percent and a 1200 K vacancy fraction of 38.68 per million sites complete the audit.",
+          "objectives": [
+            "mmp-1-obj-1",
+            "mmp-1-obj-2",
+            "mmp-1-obj-3"
+          ],
+          "question_ids": [
+            "mmp-1:theoretical-density-fcc",
+            "mmp-1:planar-density-100",
+            "mmp-1:dislocation-density",
+            "mmp-1:schmid-resolved-shear",
+            "mmp-1:symbolic-burgers-squared",
+            "mmp-1:point-defect-audit",
+            "mmp-1:structure-property-select",
+            "mmp-1:defect-identification-multiselect"
+          ],
+          "card_ids": [
+            "mmp-1-card-1",
+            "mmp-1-card-2",
+            "mmp-1-card-3",
+            "mmp-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metallurgy-materials-processing-module-2",
+      "title": "Binary Phase Diagrams, the Lever Rule & the Gibbs Phase Rule",
+      "source_ids": [
+        "mmp-mit-3-012",
+        "mmp-mit-3-091"
+      ],
+      "lessons": [
+        {
+          "id": "mmp-2",
+          "title": "Binary Phase Diagrams, the Lever Rule & the Gibbs Phase Rule",
+          "reading": "modules/02-phase-diagrams-lever-rule-and-gibbs-phase-rule.md",
+          "worked_example": "A 45.0 wt% B alloy with alpha at 8.0 wt% B and liquid at 55.0 wt% B is 21.28 percent alpha by the lever rule, the liquid fraction rises to 62.36 percent just above the 550 degree Celsius eutectic at 61.9 wt% B, and the inverse lever rule returns 35.0 wt% B for a 40 percent alpha target between 5.0 and 80.0 wt% B.",
+          "objectives": [
+            "mmp-2-obj-1",
+            "mmp-2-obj-2",
+            "mmp-2-obj-3"
+          ],
+          "question_ids": [
+            "mmp-2:lever-alpha-fraction",
+            "mmp-2:lever-liquid-at-eutectic",
+            "mmp-2:inverse-lever-composition",
+            "mmp-2:symbolic-lever-alpha",
+            "mmp-2:phase-rule-degrees",
+            "mmp-2:cooling-curve-lever-audit",
+            "mmp-2:phase-diagram-select",
+            "mmp-2:phase-diagram-multiselect"
+          ],
+          "card_ids": [
+            "mmp-2-card-1",
+            "mmp-2-card-2",
+            "mmp-2-card-3",
+            "mmp-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metallurgy-materials-processing-module-3",
+      "title": "Diffusion: Fick's Laws, Arrhenius Dependence & Carburising Profiles",
+      "source_ids": [
+        "mmp-mit-3-012",
+        "mmp-doe-material-science"
+      ],
+      "lessons": [
+        {
+          "id": "mmp-3",
+          "title": "Diffusion: Fick's Laws, Arrhenius Dependence & Carburising Profiles",
+          "reading": "modules/03-diffusion-fick-arrhenius-and-carburising.md",
+          "worked_example": "Carbon in FCC iron at 1223 K gives log10 D of -10.96 and a diffusivity 3.0045 times the 1023 K value; a 10 h carburise at 1.0 times 10^-11 m^2/s places 0.2196 wt% C at 2.0 mm below a 1.20 wt% C surface, and a 0.50 mm segregation spacing needs 173.6 h to homogenise at D = 4.0 times 10^-13 m^2/s.",
+          "objectives": [
+            "mmp-3-obj-1",
+            "mmp-3-obj-2",
+            "mmp-3-obj-3"
+          ],
+          "question_ids": [
+            "mmp-3:arrhenius-log10-d",
+            "mmp-3:fick-first-flux",
+            "mmp-3:carburized-surface-carbon",
+            "mmp-3:homogenisation-time",
+            "mmp-3:diffusion-pair-audit",
+            "mmp-3:diffusion-mechanism-select",
+            "mmp-3:diffusion-multiselect"
+          ],
+          "card_ids": [
+            "mmp-3-card-1",
+            "mmp-3-card-2",
+            "mmp-3-card-3",
+            "mmp-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metallurgy-materials-processing-module-4",
+      "title": "Nucleation, Grain Growth & Transformation Kinetics",
+      "source_ids": [
+        "mmp-mit-3-012",
+        "mmp-doe-material-science"
+      ],
+      "lessons": [
+        {
+          "id": "mmp-4",
+          "title": "Nucleation, Grain Growth & Transformation Kinetics",
+          "reading": "modules/04-nucleation-grain-growth-and-transformation-kinetics.md",
+          "worked_example": "A 0.20 J/m^2 interface with a 2.0 times 10^7 J/m^3 driving force gives a 20 nm critical radius and a 3.351 times 10^-16 J barrier that a 30 degree contact angle reduces by the 0.01286 wetting factor; JMAK kinetics then transform 63.21 percent in 100 s, and 100 s of growth from 12.0 micrometre yields a 17.44 micrometre grain with a 125.99 MPa Hall-Petch yield strength.",
+          "objectives": [
+            "mmp-4-obj-1",
+            "mmp-4-obj-2",
+            "mmp-4-obj-3"
+          ],
+          "question_ids": [
+            "mmp-4:critical-nucleus-radius",
+            "mmp-4:nucleation-barrier",
+            "mmp-4:heterogeneous-wetting-factor",
+            "mmp-4:jmak-transformed-fraction",
+            "mmp-4:grain-growth-hall-petch-audit",
+            "mmp-4:nucleation-select",
+            "mmp-4:nucleation-growth-multiselect"
+          ],
+          "card_ids": [
+            "mmp-4-card-1",
+            "mmp-4-card-2",
+            "mmp-4-card-3",
+            "mmp-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metallurgy-materials-processing-module-5",
+      "title": "Iron-Carbon Steels: Fe-Fe3C Microstructures & Pearlite",
+      "source_ids": [
+        "mmp-mit-3-012",
+        "mmp-doe-material-science"
+      ],
+      "lessons": [
+        {
+          "id": "mmp-5",
+          "title": "Iron-Carbon Steels: Fe-Fe3C Microstructures & Pearlite",
+          "reading": "modules/05-iron-carbon-steels-fe3c-microstructures-and-pearlite.md",
+          "worked_example": "A 0.90 wt% C steel carries 13.15 percent cementite, a 0.40 wt% C steel carries 48.78 percent proeutectoid ferrite and 51.22 percent pearlite with 5.666 percent total cementite, and 50 K of undercooling below 1000 K gives a 23.33 nm pearlite spacing with mean hardness rising from 235.3 HV at 1 degree Celsius per second to 401.0 HV at 100 degrees Celsius per second.",
+          "objectives": [
+            "mmp-5-obj-1",
+            "mmp-5-obj-2",
+            "mmp-5-obj-3"
+          ],
+          "question_ids": [
+            "mmp-5:proeutectoid-ferrite-fraction",
+            "mmp-5:cementite-fraction-hyper-eutectoid",
+            "mmp-5:pearlite-interlamellar-spacing",
+            "mmp-5:graph-hardness-vs-cooling-rate",
+            "mmp-5:pearlite-fraction-audit",
+            "mmp-5:fe-c-microstructure-select",
+            "mmp-5:fe-c-multiselect"
+          ],
+          "card_ids": [
+            "mmp-5-card-1",
+            "mmp-5-card-2",
+            "mmp-5-card-3",
+            "mmp-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metallurgy-materials-processing-module-6",
+      "title": "TTT/CCT Curves, Austenitising, Quenching & Tempering",
+      "source_ids": [
+        "mmp-mit-3-012",
+        "mmp-doe-material-science"
+      ],
+      "lessons": [
+        {
+          "id": "mmp-6",
+          "title": "TTT/CCT Curves, Austenitising, Quenching & Tempering",
+          "reading": "modules/06-ttt-cct-curves-austenitising-quenching-and-tempering.md",
+          "worked_example": "A 45 s time constant into a 25 degree Celsius bath cools at 15.0 K/s at 700 degrees Celsius, a 0.40 C 0.80 Mn 0.20 Cr steel has M_s of 343.1 degrees Celsius and reaches 96.97 percent martensite at 25 degrees Celsius, the 300 K/s critical cooling rate clears the 550 degree Celsius nose, and a 2 h temper at 600 degrees Celsius gives a Hollomon-Jaffe parameter of 17723.",
+          "objectives": [
+            "mmp-6-obj-1",
+            "mmp-6-obj-2",
+            "mmp-6-obj-3"
+          ],
+          "question_ids": [
+            "mmp-6:cooling-rate-at-700c",
+            "mmp-6:martensite-start-temperature",
+            "mmp-6:martensite-fraction-at-room-temperature",
+            "mmp-6:hollomon-jaffe-parameter",
+            "mmp-6:heat-treatment-schedule-audit",
+            "mmp-6:cct-curve-audit",
+            "mmp-6:ttt-select",
+            "mmp-6:heat-treatment-multiselect"
+          ],
+          "card_ids": [
+            "mmp-6-card-1",
+            "mmp-6-card-2",
+            "mmp-6-card-3",
+            "mmp-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metallurgy-materials-processing-module-7",
+      "title": "Precipitation Hardening: Aluminium Alloys & Nickel Superalloys",
+      "source_ids": [
+        "mmp-mit-3-012",
+        "mmp-nist-mml"
+      ],
+      "lessons": [
+        {
+          "id": "mmp-7",
+          "title": "Precipitation Hardening: Aluminium Alloys & Nickel Superalloys",
+          "reading": "modules/07-precipitation-hardening-aluminium-and-superalloys.md",
+          "worked_example": "A 75 GPa matrix with b = 0.255 nm and 40 nm spacing gives a 62.16 MPa Orowan stress, 8.0 nm precipitates at a 0.10 volume fraction sit 36.61 nm apart, gamma-prime grows from 5.0 nm to 6.883 nm after 100 h at K = 2.0 nm^3/h, and a 10 h ageing time constant precipitates 22.36 percent in 4.0 h.",
+          "objectives": [
+            "mmp-7-obj-1",
+            "mmp-7-obj-2",
+            "mmp-7-obj-3"
+          ],
+          "question_ids": [
+            "mmp-7:orowan-bypass-stress",
+            "mmp-7:lsw-coarsening-radius",
+            "mmp-7:particle-spacing-from-fraction",
+            "mmp-7:ageing-response-audit",
+            "mmp-7:precipitation-strengthening-select",
+            "mmp-7:precipitation-multiselect"
+          ],
+          "card_ids": [
+            "mmp-7-card-1",
+            "mmp-7-card-2",
+            "mmp-7-card-3",
+            "mmp-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metallurgy-materials-processing-module-8",
+      "title": "Work Hardening, Recovery & Recrystallisation",
+      "source_ids": [
+        "mmp-mit-3-032",
+        "mmp-mit-3-012"
+      ],
+      "lessons": [
+        {
+          "id": "mmp-8",
+          "title": "Work Hardening, Recovery & Recrystallisation",
+          "reading": "modules/08-work-hardening-recovery-and-recrystallisation.md",
+          "worked_example": "Hollomon hardening with K = 620 MPa and n = 0.22 gives 435.1 MPa at a true strain of 0.20, a 2.0 times 10^14 per square metre dislocation density raises the Taylor stress to 124.85 MPa, recrystallisation at 650 degrees Celsius takes 30.81 h, and 300 s of JMAK kinetics plus 600 s of growth gives 23.66 percent transformed and a 24.58 micrometre grain.",
+          "objectives": [
+            "mmp-8-obj-1",
+            "mmp-8-obj-2",
+            "mmp-8-obj-3"
+          ],
+          "question_ids": [
+            "mmp-8:hollomon-flow-stress",
+            "mmp-8:taylor-dislocation-strengthening",
+            "mmp-8:recrystallisation-time",
+            "mmp-8:recrystallisation-softening-audit",
+            "mmp-8:work-hardening-select",
+            "mmp-8:recovery-recrystallisation-multiselect"
+          ],
+          "card_ids": [
+            "mmp-8-card-1",
+            "mmp-8-card-2",
+            "mmp-8-card-3",
+            "mmp-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metallurgy-materials-processing-module-9",
+      "title": "Casting & Solidification: Chvorinov, Risers & Shrinkage",
+      "source_ids": [
+        "mmp-doe-material-science",
+        "mmp-nist-mml"
+      ],
+      "lessons": [
+        {
+          "id": "mmp-9",
+          "title": "Casting & Solidification: Chvorinov, Risers & Shrinkage",
+          "reading": "modules/09-casting-solidification-chvorinov-risers-and-shrinkage.md",
+          "worked_example": "A 500 cm^3 casting with 350 cm^2 of cooling area and B = 2.5 min/cm^2 solidifies in 5.10 min, a 1.2 cm modulus section needs an 86.4 mm riser at a 1.2 modulus ratio, 3.5 percent contraction of 1200 cm^3 demands 42.0 cm^3 of feed metal, and the 8 cm cube takes 3.556 min against 1.653 min for the 20 by 20 by 2 cm plate.",
+          "objectives": [
+            "mmp-9-obj-1",
+            "mmp-9-obj-2",
+            "mmp-9-obj-3"
+          ],
+          "question_ids": [
+            "mmp-9:symbolic-chvorinov",
+            "mmp-9:chvorinov-solidification-time",
+            "mmp-9:riser-diameter",
+            "mmp-9:solidification-shrinkage-volume",
+            "mmp-9:casting-modulus-audit",
+            "mmp-9:casting-defect-select",
+            "mmp-9:solidification-multiselect"
+          ],
+          "card_ids": [
+            "mmp-9-card-1",
+            "mmp-9-card-2",
+            "mmp-9-card-3",
+            "mmp-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metallurgy-materials-processing-module-10",
+      "title": "Welding, Joining & Heat-Affected Zones",
+      "source_ids": [
+        "mmp-mit-3-37",
+        "mmp-doe-material-science"
+      ],
+      "lessons": [
+        {
+          "id": "mmp-10",
+          "title": "Welding, Joining & Heat-Affected Zones",
+          "reading": "modules/10-welding-joining-and-heat-affected-zones.md",
+          "worked_example": "A 24.0 V 220 A weld at 0.80 efficiency and 5.0 mm/s deposits 844.8 J/mm, giving t8/5 of 2.694 s at 0.040 J/(mm s K) and a 20 degree Celsius preheat; the steel carbon equivalent is 0.4093, dilution is 13.04 percent and the heat-affected zone grows to 6.573 mm.",
+          "objectives": [
+            "mmp-10-obj-1",
+            "mmp-10-obj-2",
+            "mmp-10-obj-3"
+          ],
+          "question_ids": [
+            "mmp-10:weld-heat-input",
+            "mmp-10:t85-cooling-time",
+            "mmp-10:carbon-equivalent-iih",
+            "mmp-10:weld-dilution-haz-audit",
+            "mmp-10:weld-metallurgy-select",
+            "mmp-10:joining-multiselect"
+          ],
+          "card_ids": [
+            "mmp-10-card-1",
+            "mmp-10-card-2",
+            "mmp-10-card-3",
+            "mmp-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metallurgy-materials-processing-module-11",
+      "title": "Aqueous Corrosion & High-Temperature Oxidation",
+      "source_ids": [
+        "mmp-nist-mml",
+        "mmp-mit-3-012"
+      ],
+      "lessons": [
+        {
+          "id": "mmp-11",
+          "title": "Aqueous Corrosion & High-Temperature Oxidation",
+          "reading": "modules/11-aqueous-corrosion-and-high-temperature-oxidation.md",
+          "worked_example": "Faraday dissolution at 0.50 A for 30 days removes 375.1 g of iron, 0.10 A/m^2 penetrates 0.1161 mm in a year, wustite on iron has a Pilling-Bedworth ratio of 1.7769, and a 0.45 micrometre squared per hour parabolic constant gives a 6.708 micrometre scale at 100 h with mean mass gains of 1.00, 2.19 and 4.91 mg/cm^2.",
+          "objectives": [
+            "mmp-11-obj-1",
+            "mmp-11-obj-2",
+            "mmp-11-obj-3"
+          ],
+          "question_ids": [
+            "mmp-11:faraday-mass-loss",
+            "mmp-11:corrosion-penetration-rate",
+            "mmp-11:pilling-bedworth-ratio",
+            "mmp-11:graph-oxidation-mass-gain",
+            "mmp-11:corrosion-oxidation-audit",
+            "mmp-11:corrosion-control-select",
+            "mmp-11:corrosion-oxidation-multiselect"
+          ],
+          "card_ids": [
+            "mmp-11-card-1",
+            "mmp-11-card-2",
+            "mmp-11-card-3",
+            "mmp-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metallurgy-materials-processing-module-12",
+      "title": "Fracture, Fatigue & Creep Failure Analysis",
+      "source_ids": [
+        "mmp-mit-3-032",
+        "mmp-doe-material-science"
+      ],
+      "lessons": [
+        {
+          "id": "mmp-12",
+          "title": "Fracture, Fatigue & Creep Failure Analysis",
+          "reading": "modules/12-fracture-fatigue-and-creep-failure-analysis.md",
+          "worked_example": "A 210 GPa glass with 1.2 J/m^2 and a 1.0 mm crack fractures at 12.67 MPa, a 2.0 mm crack at 250 MPa gives 22.19 MPa m^0.5, Paris integration from 0.50 mm to 6.0 mm yields 40759 cycles, a 55 MPa m^0.5 toughness at 300 MPa caps the critical depth at 10.01 mm, and the Larson-Miller inversion gives 20015 h at 823 K.",
+          "objectives": [
+            "mmp-12-obj-1",
+            "mmp-12-obj-2",
+            "mmp-12-obj-3"
+          ],
+          "question_ids": [
+            "mmp-12:griffith-fracture-stress",
+            "mmp-12:stress-intensity-crack",
+            "mmp-12:paris-law-life",
+            "mmp-12:larson-miller-rupture-time",
+            "mmp-12:failure-analysis-audit",
+            "mmp-12:fracture-mode-select",
+            "mmp-12:failure-multiselect"
+          ],
+          "card_ids": [
+            "mmp-12-card-1",
+            "mmp-12-card-2",
+            "mmp-12-card-3",
+            "mmp-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metallurgy-materials-processing-module-13",
+      "title": "Materials Selection & Mechanical Testing",
+      "source_ids": [
+        "mmp-mit-3-032",
+        "mmp-nist-mml"
+      ],
+      "lessons": [
+        {
+          "id": "mmp-13",
+          "title": "Materials Selection & Mechanical Testing",
+          "reading": "modules/13-materials-selection-and-mechanical-testing.md",
+          "worked_example": "250 HBW converts to 862.5 MPa, a 12.0 mm specimen at 120 kN measures 1061 MPa, Ti-6Al-4V reaches 25.31 km of specific strength against 4.533 km for a 350 MPa steel, the modulus of resilience is 0.2917 MJ/m^3 and a 50.0 to 56.0 mm gauge extension is 12.0 percent elongation.",
+          "objectives": [
+            "mmp-13-obj-1",
+            "mmp-13-obj-2",
+            "mmp-13-obj-3"
+          ],
+          "question_ids": [
+            "mmp-13:uts-from-brinell-hardness",
+            "mmp-13:uts-from-maximum-force",
+            "mmp-13:specific-strength-index",
+            "mmp-13:tensile-test-audit",
+            "mmp-13:testing-select",
+            "mmp-13:selection-testing-multiselect"
+          ],
+          "card_ids": [
+            "mmp-13-card-1",
+            "mmp-13-card-2",
+            "mmp-13-card-3",
+            "mmp-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metallurgy-materials-processing-module-14",
+      "title": "Capstone Project Guide: Alloy and Process Selection with a Failure-Analysis Dossier",
+      "source_ids": [
+        "mmp-mit-3-032",
+        "mmp-nist-mml"
+      ],
+      "lessons": [
+        {
+          "id": "mmp-14",
+          "title": "Capstone Project Guide: Alloy and Process Selection with a Failure-Analysis Dossier",
+          "reading": "assignments/capstone-alloy-process-dossier-project-guide.md",
+          "worked_example": "Rehearsal candidate R_ALLOY_1 passes all five screens (CE 0.516, M_s 380.0 degrees Celsius, 5.0 mm critical depth with 1.105 times 10^5 cycles of life, 100000 h rupture life, 77.46 micrometre scale and 165.0 CU unit cost), whereas R_ALLOY_2 fails tempering at 745.7 MPa, fatigue at 8721.7 cycles and cost at 167.4 CU while passing composition and creep-oxidation; candidate P_ALLOY_2 alone passes all five.",
+          "objectives": [
+            "mmp-14-obj-1",
+            "mmp-14-obj-2",
+            "mmp-14-obj-3"
+          ],
+          "question_ids": [
+            "mmp-14:rehearsal-r1-fatigue-life",
+            "mmp-14:rehearsal-r1-creep-life",
+            "mmp-14:rehearsal-r2-tempered-hardness",
+            "mmp-14:dossier-submission-audit",
+            "mmp-14:dossier-gate-select",
+            "mmp-14:dossier-scope-multiselect"
+          ],
+          "card_ids": [
+            "mmp-14-card-1",
+            "mmp-14-card-2",
+            "mmp-14-card-3",
+            "mmp-14-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "mmp-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Crystal Structures, Planar Density & Point and Line Defects practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "mmp-1-obj-1",
+        "mmp-1-obj-2",
+        "mmp-1-obj-3",
+        "mmp-outcome-1"
+      ],
+      "question_ids": [
+        "mmp-1:theoretical-density-fcc",
+        "mmp-1:planar-density-100",
+        "mmp-1:dislocation-density",
+        "mmp-1:schmid-resolved-shear",
+        "mmp-1:symbolic-burgers-squared",
+        "mmp-1:point-defect-audit",
+        "mmp-1:structure-property-select",
+        "mmp-1:defect-identification-multiselect"
+      ],
+      "points": 16
+    },
+    {
+      "id": "mmp-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Binary Phase Diagrams, the Lever Rule & the Gibbs Phase Rule practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "mmp-2-obj-1",
+        "mmp-2-obj-2",
+        "mmp-2-obj-3",
+        "mmp-outcome-1"
+      ],
+      "question_ids": [
+        "mmp-2:lever-alpha-fraction",
+        "mmp-2:lever-liquid-at-eutectic",
+        "mmp-2:inverse-lever-composition",
+        "mmp-2:symbolic-lever-alpha",
+        "mmp-2:phase-rule-degrees",
+        "mmp-2:cooling-curve-lever-audit",
+        "mmp-2:phase-diagram-select",
+        "mmp-2:phase-diagram-multiselect"
+      ],
+      "points": 16
+    },
+    {
+      "id": "mmp-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Diffusion: Fick's Laws, Arrhenius Dependence & Carburising Profiles practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "mmp-3-obj-1",
+        "mmp-3-obj-2",
+        "mmp-3-obj-3",
+        "mmp-outcome-1"
+      ],
+      "question_ids": [
+        "mmp-3:arrhenius-log10-d",
+        "mmp-3:fick-first-flux",
+        "mmp-3:carburized-surface-carbon",
+        "mmp-3:homogenisation-time",
+        "mmp-3:diffusion-pair-audit",
+        "mmp-3:diffusion-mechanism-select",
+        "mmp-3:diffusion-multiselect"
+      ],
+      "points": 14
+    },
+    {
+      "id": "mmp-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Nucleation, Grain Growth & Transformation Kinetics practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "mmp-4-obj-1",
+        "mmp-4-obj-2",
+        "mmp-4-obj-3",
+        "mmp-outcome-2"
+      ],
+      "question_ids": [
+        "mmp-4:critical-nucleus-radius",
+        "mmp-4:nucleation-barrier",
+        "mmp-4:heterogeneous-wetting-factor",
+        "mmp-4:jmak-transformed-fraction",
+        "mmp-4:grain-growth-hall-petch-audit",
+        "mmp-4:nucleation-select",
+        "mmp-4:nucleation-growth-multiselect"
+      ],
+      "points": 14
+    },
+    {
+      "id": "mmp-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Iron-Carbon Steels: Fe-Fe3C Microstructures & Pearlite practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "mmp-5-obj-1",
+        "mmp-5-obj-2",
+        "mmp-5-obj-3",
+        "mmp-outcome-2"
+      ],
+      "question_ids": [
+        "mmp-5:proeutectoid-ferrite-fraction",
+        "mmp-5:cementite-fraction-hyper-eutectoid",
+        "mmp-5:pearlite-interlamellar-spacing",
+        "mmp-5:graph-hardness-vs-cooling-rate",
+        "mmp-5:pearlite-fraction-audit",
+        "mmp-5:fe-c-microstructure-select",
+        "mmp-5:fe-c-multiselect"
+      ],
+      "points": 18.0
+    },
+    {
+      "id": "mmp-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "TTT/CCT Curves, Austenitising, Quenching & Tempering practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "mmp-6-obj-1",
+        "mmp-6-obj-2",
+        "mmp-6-obj-3",
+        "mmp-outcome-2",
+        "mmp-outcome-3"
+      ],
+      "question_ids": [
+        "mmp-6:cooling-rate-at-700c",
+        "mmp-6:martensite-start-temperature",
+        "mmp-6:martensite-fraction-at-room-temperature",
+        "mmp-6:hollomon-jaffe-parameter",
+        "mmp-6:heat-treatment-schedule-audit",
+        "mmp-6:cct-curve-audit",
+        "mmp-6:ttt-select",
+        "mmp-6:heat-treatment-multiselect"
+      ],
+      "points": 18
+    },
+    {
+      "id": "mmp-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Precipitation Hardening: Aluminium Alloys & Nickel Superalloys practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "mmp-7-obj-1",
+        "mmp-7-obj-2",
+        "mmp-7-obj-3",
+        "mmp-outcome-2"
+      ],
+      "question_ids": [
+        "mmp-7:orowan-bypass-stress",
+        "mmp-7:lsw-coarsening-radius",
+        "mmp-7:particle-spacing-from-fraction",
+        "mmp-7:ageing-response-audit",
+        "mmp-7:precipitation-strengthening-select",
+        "mmp-7:precipitation-multiselect"
+      ],
+      "points": 12
+    },
+    {
+      "id": "mmp-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Work Hardening, Recovery & Recrystallisation practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "mmp-8-obj-1",
+        "mmp-8-obj-2",
+        "mmp-8-obj-3",
+        "mmp-outcome-2"
+      ],
+      "question_ids": [
+        "mmp-8:hollomon-flow-stress",
+        "mmp-8:taylor-dislocation-strengthening",
+        "mmp-8:recrystallisation-time",
+        "mmp-8:recrystallisation-softening-audit",
+        "mmp-8:work-hardening-select",
+        "mmp-8:recovery-recrystallisation-multiselect"
+      ],
+      "points": 12
+    },
+    {
+      "id": "mmp-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Casting & Solidification: Chvorinov, Risers & Shrinkage practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "mmp-9-obj-1",
+        "mmp-9-obj-2",
+        "mmp-9-obj-3",
+        "mmp-outcome-3"
+      ],
+      "question_ids": [
+        "mmp-9:symbolic-chvorinov",
+        "mmp-9:chvorinov-solidification-time",
+        "mmp-9:riser-diameter",
+        "mmp-9:solidification-shrinkage-volume",
+        "mmp-9:casting-modulus-audit",
+        "mmp-9:casting-defect-select",
+        "mmp-9:solidification-multiselect"
+      ],
+      "points": 14
+    },
+    {
+      "id": "mmp-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Welding, Joining & Heat-Affected Zones practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "mmp-10-obj-1",
+        "mmp-10-obj-2",
+        "mmp-10-obj-3",
+        "mmp-outcome-3"
+      ],
+      "question_ids": [
+        "mmp-10:weld-heat-input",
+        "mmp-10:t85-cooling-time",
+        "mmp-10:carbon-equivalent-iih",
+        "mmp-10:weld-dilution-haz-audit",
+        "mmp-10:weld-metallurgy-select",
+        "mmp-10:joining-multiselect"
+      ],
+      "points": 12
+    },
+    {
+      "id": "mmp-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Aqueous Corrosion & High-Temperature Oxidation practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "mmp-11-obj-1",
+        "mmp-11-obj-2",
+        "mmp-11-obj-3",
+        "mmp-outcome-4"
+      ],
+      "question_ids": [
+        "mmp-11:faraday-mass-loss",
+        "mmp-11:corrosion-penetration-rate",
+        "mmp-11:pilling-bedworth-ratio",
+        "mmp-11:graph-oxidation-mass-gain",
+        "mmp-11:corrosion-oxidation-audit",
+        "mmp-11:corrosion-control-select",
+        "mmp-11:corrosion-oxidation-multiselect"
+      ],
+      "points": 18.0
+    },
+    {
+      "id": "mmp-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Fracture, Fatigue & Creep Failure Analysis practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "mmp-12-obj-1",
+        "mmp-12-obj-2",
+        "mmp-12-obj-3",
+        "mmp-outcome-4"
+      ],
+      "question_ids": [
+        "mmp-12:griffith-fracture-stress",
+        "mmp-12:stress-intensity-crack",
+        "mmp-12:paris-law-life",
+        "mmp-12:larson-miller-rupture-time",
+        "mmp-12:failure-analysis-audit",
+        "mmp-12:fracture-mode-select",
+        "mmp-12:failure-multiselect"
+      ],
+      "points": 14
+    },
+    {
+      "id": "mmp-13-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Materials Selection & Mechanical Testing practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "mmp-13-obj-1",
+        "mmp-13-obj-2",
+        "mmp-13-obj-3",
+        "mmp-outcome-5"
+      ],
+      "question_ids": [
+        "mmp-13:uts-from-brinell-hardness",
+        "mmp-13:uts-from-maximum-force",
+        "mmp-13:specific-strength-index",
+        "mmp-13:tensile-test-audit",
+        "mmp-13:testing-select",
+        "mmp-13:selection-testing-multiselect"
+      ],
+      "points": 12
+    },
+    {
+      "id": "mmp-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone rehearsal: synthetic alloy and process dossier screening (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "mmp-14-obj-1",
+        "mmp-14-obj-2",
+        "mmp-14-obj-3",
+        "mmp-outcome-6"
+      ],
+      "question_ids": [
+        "mmp-14:rehearsal-r1-fatigue-life",
+        "mmp-14:rehearsal-r1-creep-life",
+        "mmp-14:rehearsal-r2-tempered-hardness",
+        "mmp-14:dossier-submission-audit",
+        "mmp-14:dossier-gate-select",
+        "mmp-14:dossier-scope-multiselect"
+      ],
+      "points": 13
+    },
+    {
+      "id": "mmp-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Synthetic alloy and process dossier milestones M1 to M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "mmp-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Failure-mechanism discrimination case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/tensile-hardness-microstructure-synthetic.csv",
+    "labs/jominy-tempering-hardenability-synthetic.csv",
+    "labs/casting-weld-solidification-synthetic.csv",
+    "assignments/capstone-alloy-process-dossier-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2027-01-01",
+      "summary": "Initial AI-assisted original Metallurgy and Materials Processing course package across 14 proposed weeks (14 modules and lessons, 42 lesson objectives, 96 practice items (48 numeric, 14 single-choice, 14 multiple-select, 13 data-interpretation, 3 AST-allowlisted SymPy symbolic, 2 fixed-axis coordinate-graph and 2 four-criterion structured items, 13 of the numeric items carrying seeded authored-variants-v1 variants) and 56 retrieval cards, 3 synthetic lab CSVs, a five-link synthetic alloy and process dossier with separate worked example, and 6 zero-point Case Studio prompts). Remains partial, unreviewed and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "Alloy compositions, hardness values, Jominy-style tempering tables, casting moduli, weld heat inputs, corrosion rates and fatigue lives are synthetic-original teaching models rather than measurements from real heats, castings or welds.",
+    "Strictly non-operational: this package provides no heat-treatment specification, no welding procedure qualification, no machine-safety authorization, no production release approval and no structural sign-off.",
+    "Full thermo-mechanical finite-element simulation, CALPHAD phase-equilibrium calculation, Grossmann hardenability analysis, Jominy end-quench correlation and fitness-for-service assessment under a recognised standard are not implemented.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances.",
+    "Hardness conversions, carbon-equivalent formulae and Larson-Miller constants are empirical teaching correlations and are not design allowables.",
+    "This package is a personal hobby and learning project developed with substantial AI assistance."
+  ],
+  "intentionally_omitted": [
+    "Heat-treatment procedure specifications, welding procedure qualification records, foundry process qualification and production release approval.",
+    "Laboratory safety authorisation for molten metal, quench oils, high-temperature furnaces, welding arcs, and corrosion or oxidation test rigs.",
+    "Accredited mechanical-testing laboratory certification, ISO 6892 tensile compliance, ASTM E384 microindentation compliance and ISO 17025 calibration.",
+    "Qualified failure-analysis reports, structural sign-off, fitness-for-service determinations and residual-life certification for real plant.",
+    "Summative graded examinations, protected assessment keys and qualified human subject-matter review."
+  ]
+}
