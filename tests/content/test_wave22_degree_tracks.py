@@ -2,8 +2,8 @@
 
 Wave 22 added four frontier `0.1.0` partial course packages (`molecular-oncology`,
 `pcb-design-fabrication`, `metallurgy-materials-processing`, and `molecular-lab-practice`),
-structured analytic-rubric items in the last eleven zero-structured packages (`380` across
-`114`, with the pinned `agriculture-construction-habitats` package still zero), `91`
+structured analytic-rubric items across `115` courses (`401` total, with the pinned
+`agriculture-construction-habitats` package still zero), `91`
 deterministic Study Tools across `9` lazy chunks, and `53` Bench Practice protocols across
 `15` lazy schematic chunks. These checks bind the merged catalog state to the degree-track
 and pathway maps and to the counts published in `docs/DEGREE_TRACKS.md`.
@@ -65,13 +65,13 @@ EXPECTED_TRACK_MEMBERSHIP = {
 # The snapshot-pinned agriculture survey intentionally keeps zero structured items.
 PINNED_ZERO_STRUCTURED = {"agriculture-construction-habitats"}
 
-EXPECTED_COURSE_COUNT = 115
+EXPECTED_COURSE_COUNT = 116
 EXPECTED_STUDY_TOOL_COUNT = 91
 EXPECTED_STUDY_TOOL_CHUNK_COUNT = 9
 EXPECTED_BENCH_PROTOCOL_COUNT = 53
 EXPECTED_BENCH_CHUNK_COUNT = 15
-EXPECTED_STRUCTURED_TOTAL = 389
-EXPECTED_STRUCTURED_COURSES = 114
+EXPECTED_STRUCTURED_TOTAL = 401
+EXPECTED_STRUCTURED_COURSES = 115
 
 
 def _read_json(path: Path) -> dict:
@@ -251,7 +251,7 @@ def test_wave22_validator_reports_documented_inventory():
         ),
     }
     assert report.inventory["courses"] == independent["courses"] == EXPECTED_COURSE_COUNT
-    assert report.inventory["cases"] == independent["cases"] == 697
+    assert report.inventory["cases"] == independent["cases"] == 703
 
 
 def test_wave22_inventory_counts_match_published_docs():
@@ -307,11 +307,11 @@ def test_wave22_degree_tracks_markdown_cites_new_courses_and_counts():
     courses = _load_courses()
 
     for expected in (
-        "**115 authored partial course packages**",
+        "**116 authored partial course packages**",
         "**91** deterministic Study Tools",
         "**53** stateful Bench Practice simulations",
-        "`115/115`",
-        "(115 Total)",
+        "`116/116`",
+        "(116 Total)",
     ):
         assert expected in doc, f"Missing expected content in docs/DEGREE_TRACKS.md: {expected}"
 

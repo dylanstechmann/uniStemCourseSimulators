@@ -34,21 +34,13 @@ BANK = {
 CARDS = json.loads((COURSE / "question-banks/retrieval-cards.json").read_text(encoding="utf-8"))["cards"]
 CASES = json.loads((COURSE / "rubrics/case-studio.json").read_text(encoding="utf-8"))["cases"]
 SOURCE_MAP = json.loads((COURSE / "source-map.json").read_text(encoding="utf-8"))
-FRAGMENT_PATH = Path("/tmp/wave25/fragments/systems-reliability-safety-engineering-sources.json")
-
-
 def _load_source_records() -> dict[str, dict]:
-    records = {
+    return {
         source["id"]: source
         for source in json.loads(
             (ROOT / "content/sources/registry.json").read_text(encoding="utf-8")
         )["sources"]
     }
-    if FRAGMENT_PATH.is_file():
-        fragment = json.loads(FRAGMENT_PATH.read_text(encoding="utf-8"))
-        for source in fragment["sources"] if isinstance(fragment, dict) else fragment:
-            records.setdefault(source["id"], source)
-    return records
 
 
 REGISTRY = _load_source_records()
